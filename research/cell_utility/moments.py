@@ -49,6 +49,32 @@ def quantize(w):
     return np.rint(w.T * Q).astype(np.int64).tolist()
 
 
+def contract_id(c):
+    """Independently mirror HeadLearningContractV1's byte order for this profile."""
+    data = bytearray(b"hepta.head-learning.q24.unit-weight.bias-one.v1\0")
+    for k in ("encoder", "feature_schema", "normalization", "target_units", "objective", "prior"):
+        data.extend(bytes.fromhex(c[k + "_digest"]))
+    for v in (c["generation"], c["feature_width"], len(c["action_ids"])):
+        data.extend(v.to_bytes(8, "big"))
+    for name in c["action_ids"]:
+        action = name.encode()
+        data.extend(len(action).to_bytes(8, "big"))
+        data.extend(action)
+    return hashlib.sha256(data).hexdigest()
+
+
+def verify_local(reply, domain, steps):
+    """Check every shard before adding it. Only a local audit can see these rows."""
+    if (reply["profile"] != "hepta.head-learning.moments.q48.v1" or
+            reply["contract_digest"] != contract_id(contract(domain)) or
+            reply["sample_count"] != len(steps)):
+        raise ValueError("worker binding")
+    x, y = matrix(steps, len(ACTIONS[domain]))
+    for key, expected in (("gram_q48_decimal", x.T @ x), ("rhs_q48_decimal", y.T @ x)):
+        if reply[key] != [str(int(v) * Q**2) for v in expected.ravel()]:
+            raise ValueError("worker statistics mismatch")
+
+
 def fit(binary, domain, steps):
     # Partition by teacher and task. Threads supervise separate local Rust processes.
     # The simulator has a trusted local row inventory. There is no secure transport.
@@ -57,7 +83,8 @@ def fit(binary, domain, steps):
     buckets = {}
     for s in steps:
         buckets.setdefault((s.teacher, int(s.source[:8], 16) % 4), []).append(s)
-    parts = [shard(domain, b) for _, b in sorted(buckets.items())]
+    ordered = [b for _, b in sorted(buckets.items())]
+    parts = [shard(domain, b) for b in ordered]
     with ThreadPoolExecutor(max_workers=4) as pool:
         replies = list(pool.map(lambda p: native(binary, [p]), parts))
     central = native(binary, parts)
@@ -69,7 +96,8 @@ def fit(binary, domain, steps):
     online = []
     # Up to 32767 binary rows, so Q48 sums fit signed i64. Never assume
     # that bound for arbitrary Hepta feature vectors or unrestricted inputs.
-    for reply, p in zip(replies, parts, strict=True):
+    for reply, p, batch in zip(replies, parts, ordered, strict=True):
+        verify_local(reply, domain, batch)
         if reply["sample_count"] != len(p["rows"]):
             raise ValueError("missing observations")
         for key, dest in (("gram_q48_decimal", gram), ("rhs_q48_decimal", rhs.T)):
