@@ -9,7 +9,8 @@ SETS = {"evidence":("evidence_tick","evidence_verdict"),"fund":("fund_step",),
         "trace":("trace_add","trace_mix"),"merge":("trace_merge",),"branch":("branch_vote",),"leaf":("leaf_update",),
         "room":("room_risk","room_choice"),"fold":("site_fold","site_mac"),
         "linear":("linear_add","linear_close"),
-        "decay":("decay_update","decay_term","decay_sum","decay_vote")}
+        "decay":("decay_update","decay_term","decay_sum","decay_vote"),
+        "niche":("niche_kt","niche_gate")}
 
 if __name__=="__main__":
     build_hia.MODULES = {k:"roles/"+k+".hepta" for k in SETS[sys.argv[1]]}
