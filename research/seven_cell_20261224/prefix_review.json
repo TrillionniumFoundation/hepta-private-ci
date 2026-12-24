@@ -1,0 +1,539 @@
+{
+  "actual_bytes": 83420640,
+  "actual_preads": 5213790,
+  "forecasts": 4895520,
+  "guards": [
+    {
+      "clipped": 91782,
+      "exhausted": 27,
+      "min_read_balance": 0,
+      "min_score_balance": 0,
+      "read_blocked": 2907,
+      "reverted": 3376,
+      "switched": 2205,
+      "time_without_reads": 215969,
+      "time_without_score": 20505
+    },
+    {
+      "clipped": 2910,
+      "exhausted": 27,
+      "min_read_balance": 0,
+      "min_score_balance": 2198,
+      "read_blocked": 2907,
+      "reverted": 2909,
+      "switched": 2672,
+      "time_without_reads": 215969,
+      "time_without_score": 0
+    }
+  ],
+  "known": 478711,
+  "logical_bytes_saved": 6240,
+  "logical_packet_bytes": 344064,
+  "n": 489552,
+  "native": 3900315,
+  "passed": false,
+  "savings_vs_local": 390,
+  "success": 0,
+  "tasks": {
+    "CO": {
+      "comparison": {
+        "action_only": {
+          "accepted": false,
+          "brier": 0.058373795897480735,
+          "gain": 0.0005678996010913164,
+          "joint": 0,
+          "reads": 134195,
+          "saved": -1
+        },
+        "adaptive": {
+          "accepted": false,
+          "brier": 0.0577205779838057,
+          "gain": -8.531831258372178e-05,
+          "joint": 2,
+          "reads": 134092,
+          "saved": -104
+        },
+        "clock": {
+          "accepted": false,
+          "brier": 0.0579611077284108,
+          "gain": 0.00015521143202137854,
+          "joint": 3,
+          "reads": 134093,
+          "saved": -103
+        },
+        "joint": {
+          "accepted": false,
+          "brier": 0.05839537651285139,
+          "gain": 0.0005894802164619739,
+          "joint": 2,
+          "reads": 134101,
+          "saved": -95
+        },
+        "local": {
+          "accepted": false,
+          "brier": 0.058425748355900683,
+          "gain": 0.0006198520595112627,
+          "joint": 1,
+          "reads": 134199,
+          "saved": 3
+        },
+        "local_clock": {
+          "accepted": false,
+          "brier": 0.05781346308189449,
+          "gain": 7.566785505063656e-06,
+          "joint": 3,
+          "reads": 134137,
+          "saved": -59
+        },
+        "no_clock": {
+          "accepted": false,
+          "brier": 0.05827630047230105,
+          "gain": 0.0004704041759116289,
+          "joint": 2,
+          "reads": 134203,
+          "saved": 7
+        },
+        "outside": {
+          "accepted": false,
+          "brier": 0.058419640627064645,
+          "gain": 0.0006137443306752265,
+          "joint": 2,
+          "reads": 134102,
+          "saved": -94
+        },
+        "parent": {
+          "accepted": false,
+          "brier": 0.05979600700339471,
+          "gain": 0.0019901107070052913,
+          "joint": 2,
+          "reads": 134118,
+          "saved": -78
+        },
+        "protected": {
+          "accepted": false,
+          "brier": 0.05780589629638942,
+          "gain": 0.0,
+          "joint": 0,
+          "reads": 134196,
+          "saved": 0
+        }
+      },
+      "guards": [
+        {
+          "clipped": 20106,
+          "exhausted": 10,
+          "min_read_balance": 0,
+          "min_score_balance": 356,
+          "read_blocked": 2135,
+          "reverted": 2186,
+          "switched": 534,
+          "time_without_reads": 90694,
+          "time_without_score": 0
+        },
+        {
+          "clipped": 2135,
+          "exhausted": 10,
+          "min_read_balance": 0,
+          "min_score_balance": 96777,
+          "read_blocked": 2135,
+          "reverted": 2135,
+          "switched": 585,
+          "time_without_reads": 90694,
+          "time_without_score": 0
+        }
+      ],
+      "passed": false,
+      "raw_vs_frozen": {
+        "accepted": false,
+        "brier": 0.0579611077284108,
+        "gain": 0.00024052974460510033,
+        "joint": 5,
+        "reads": 134093,
+        "saved": 1
+      },
+      "raw_vs_local": {
+        "accepted": false,
+        "brier": 0.058425748355900683,
+        "gain": 0.0007051703720949845,
+        "joint": 7,
+        "reads": 134199,
+        "saved": 107
+      }
+    },
+    "NO2": {
+      "comparison": {
+        "action_only": {
+          "accepted": false,
+          "brier": 0.04256414177187949,
+          "gain": 0.000882519392790556,
+          "joint": 1,
+          "reads": 131644,
+          "saved": -1
+        },
+        "adaptive": {
+          "accepted": false,
+          "brier": 0.04153170850915625,
+          "gain": -0.00014991386993267928,
+          "joint": 0,
+          "reads": 131576,
+          "saved": -69
+        },
+        "clock": {
+          "accepted": false,
+          "brier": 0.04163540216264611,
+          "gain": -4.6220216442828044e-05,
+          "joint": 2,
+          "reads": 131566,
+          "saved": -79
+        },
+        "joint": {
+          "accepted": false,
+          "brier": 0.04268974376988246,
+          "gain": 0.0010081213907935256,
+          "joint": 7,
+          "reads": 131741,
+          "saved": 96
+        },
+        "local": {
+          "accepted": false,
+          "brier": 0.04271275635259254,
+          "gain": 0.001031133973503609,
+          "joint": 6,
+          "reads": 131768,
+          "saved": 123
+        },
+        "local_clock": {
+          "accepted": false,
+          "brier": 0.04182265151597974,
+          "gain": 0.0001410291368908085,
+          "joint": 2,
+          "reads": 131596,
+          "saved": -49
+        },
+        "no_clock": {
+          "accepted": false,
+          "brier": 0.042535783610438735,
+          "gain": 0.0008541612313497987,
+          "joint": 7,
+          "reads": 131782,
+          "saved": 137
+        },
+        "outside": {
+          "accepted": false,
+          "brier": 0.04275454781076513,
+          "gain": 0.0010729254316761956,
+          "joint": 7,
+          "reads": 131741,
+          "saved": 96
+        },
+        "parent": {
+          "accepted": true,
+          "brier": 0.04471294585436684,
+          "gain": 0.0030313234752779032,
+          "joint": 11,
+          "reads": 131976,
+          "saved": 331
+        },
+        "protected": {
+          "accepted": false,
+          "brier": 0.041681622379088935,
+          "gain": 0.0,
+          "joint": 0,
+          "reads": 131645,
+          "saved": 0
+        }
+      },
+      "guards": [
+        {
+          "clipped": 12037,
+          "exhausted": 5,
+          "min_read_balance": 0,
+          "min_score_balance": 0,
+          "read_blocked": 286,
+          "reverted": 299,
+          "switched": 672,
+          "time_without_reads": 42477,
+          "time_without_score": 2556
+        },
+        {
+          "clipped": 289,
+          "exhausted": 5,
+          "min_read_balance": 0,
+          "min_score_balance": 2198,
+          "read_blocked": 286,
+          "reverted": 288,
+          "switched": 683,
+          "time_without_reads": 42477,
+          "time_without_score": 0
+        }
+      ],
+      "passed": false,
+      "raw_vs_frozen": {
+        "accepted": false,
+        "brier": 0.04163540216264611,
+        "gain": 0.00010369365348985122,
+        "joint": 3,
+        "reads": 131566,
+        "saved": -10
+      },
+      "raw_vs_local": {
+        "accepted": true,
+        "brier": 0.04271275635259254,
+        "gain": 0.0011810478434362882,
+        "joint": 11,
+        "reads": 131768,
+        "saved": 192
+      }
+    },
+    "O3": {
+      "comparison": {
+        "action_only": {
+          "accepted": false,
+          "brier": 0.024749368747951004,
+          "gain": 0.00048590809086381616,
+          "joint": 0,
+          "reads": 129368,
+          "saved": -137
+        },
+        "adaptive": {
+          "accepted": false,
+          "brier": 0.02294427512845927,
+          "gain": -0.0013191855286279162,
+          "joint": 0,
+          "reads": 129233,
+          "saved": -272
+        },
+        "clock": {
+          "accepted": false,
+          "brier": 0.023059176278285753,
+          "gain": -0.0012042843788014372,
+          "joint": 3,
+          "reads": 129246,
+          "saved": -259
+        },
+        "joint": {
+          "accepted": false,
+          "brier": 0.02546498475243722,
+          "gain": 0.001201524095350031,
+          "joint": 6,
+          "reads": 129752,
+          "saved": 247
+        },
+        "local": {
+          "accepted": false,
+          "brier": 0.025528437688538026,
+          "gain": 0.0012649770314508376,
+          "joint": 6,
+          "reads": 129780,
+          "saved": 275
+        },
+        "local_clock": {
+          "accepted": false,
+          "brier": 0.02371082108537845,
+          "gain": -0.0005526395717087397,
+          "joint": 4,
+          "reads": 129337,
+          "saved": -168
+        },
+        "no_clock": {
+          "accepted": false,
+          "brier": 0.025389827761031353,
+          "gain": 0.001126367103944165,
+          "joint": 6,
+          "reads": 129743,
+          "saved": 238
+        },
+        "outside": {
+          "accepted": false,
+          "brier": 0.025490643459730088,
+          "gain": 0.001227182802642899,
+          "joint": 6,
+          "reads": 129763,
+          "saved": 258
+        },
+        "parent": {
+          "accepted": true,
+          "brier": 0.030947906638132846,
+          "gain": 0.006684445981045658,
+          "joint": 12,
+          "reads": 130400,
+          "saved": 895
+        },
+        "protected": {
+          "accepted": false,
+          "brier": 0.024263460657087187,
+          "gain": 0.0,
+          "joint": 0,
+          "reads": 129505,
+          "saved": 0
+        }
+      },
+      "guards": [
+        {
+          "clipped": 50336,
+          "exhausted": 3,
+          "min_read_balance": 0,
+          "min_score_balance": 0,
+          "read_blocked": 396,
+          "reverted": 801,
+          "switched": 821,
+          "time_without_reads": 26880,
+          "time_without_score": 8471
+        },
+        {
+          "clipped": 396,
+          "exhausted": 3,
+          "min_read_balance": 0,
+          "min_score_balance": 435252257051,
+          "read_blocked": 396,
+          "reverted": 396,
+          "switched": 1226,
+          "time_without_reads": 26880,
+          "time_without_score": 0
+        }
+      ],
+      "passed": false,
+      "raw_vs_frozen": {
+        "accepted": false,
+        "brier": 0.023059176278285753,
+        "gain": 0.00011490114982647913,
+        "joint": 6,
+        "reads": 129246,
+        "saved": 13
+      },
+      "raw_vs_local": {
+        "accepted": true,
+        "brier": 0.025528437688538026,
+        "gain": 0.002584162560078754,
+        "joint": 12,
+        "reads": 129780,
+        "saved": 547
+      }
+    },
+    "SO2": {
+      "comparison": {
+        "action_only": {
+          "accepted": false,
+          "brier": 0.008698355058252342,
+          "gain": 0.00016670276534138447,
+          "joint": 0,
+          "reads": 125915,
+          "saved": 0
+        },
+        "adaptive": {
+          "accepted": false,
+          "brier": 0.008520136192227043,
+          "gain": -1.1516100683915748e-05,
+          "joint": 2,
+          "reads": 125918,
+          "saved": 3
+        },
+        "clock": {
+          "accepted": false,
+          "brier": 0.008560088724440687,
+          "gain": 2.8436431529729295e-05,
+          "joint": 2,
+          "reads": 125920,
+          "saved": 5
+        },
+        "joint": {
+          "accepted": false,
+          "brier": 0.008607375438198955,
+          "gain": 7.57231452879981e-05,
+          "joint": 5,
+          "reads": 125905,
+          "saved": -10
+        },
+        "local": {
+          "accepted": false,
+          "brier": 0.008685493103167954,
+          "gain": 0.00015384081025699686,
+          "joint": 2,
+          "reads": 125904,
+          "saved": -11
+        },
+        "local_clock": {
+          "accepted": false,
+          "brier": 0.00862757307575842,
+          "gain": 9.592078284746237e-05,
+          "joint": 5,
+          "reads": 125928,
+          "saved": 13
+        },
+        "no_clock": {
+          "accepted": false,
+          "brier": 0.008564478554427902,
+          "gain": 3.2826261516943247e-05,
+          "joint": 4,
+          "reads": 125918,
+          "saved": 3
+        },
+        "outside": {
+          "accepted": false,
+          "brier": 0.00861033201537041,
+          "gain": 7.867972245945187e-05,
+          "joint": 4,
+          "reads": 125908,
+          "saved": -7
+        },
+        "parent": {
+          "accepted": false,
+          "brier": 0.00900614225203853,
+          "gain": 0.00047448995912757313,
+          "joint": 8,
+          "reads": 125961,
+          "saved": 46
+        },
+        "protected": {
+          "accepted": false,
+          "brier": 0.008531652292910958,
+          "gain": 0.0,
+          "joint": 0,
+          "reads": 125915,
+          "saved": 0
+        }
+      },
+      "guards": [
+        {
+          "clipped": 9303,
+          "exhausted": 9,
+          "min_read_balance": 0,
+          "min_score_balance": 0,
+          "read_blocked": 90,
+          "reverted": 90,
+          "switched": 178,
+          "time_without_reads": 55918,
+          "time_without_score": 9478
+        },
+        {
+          "clipped": 90,
+          "exhausted": 9,
+          "min_read_balance": 0,
+          "min_score_balance": 566000809856,
+          "read_blocked": 90,
+          "reverted": 90,
+          "switched": 178,
+          "time_without_reads": 55918,
+          "time_without_score": 0
+        }
+      ],
+      "passed": false,
+      "raw_vs_frozen": {
+        "accepted": false,
+        "brier": 0.008560088724440687,
+        "gain": 3.995253221364504e-05,
+        "joint": 2,
+        "reads": 125920,
+        "saved": 2
+      },
+      "raw_vs_local": {
+        "accepted": false,
+        "brier": 0.008685493103167954,
+        "gain": 0.00016535691094091262,
+        "joint": 3,
+        "reads": 125904,
+        "saved": -14
+      }
+    }
+  }
+}
