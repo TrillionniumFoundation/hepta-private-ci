@@ -1,0 +1,147 @@
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from dataclasses import replace
+from pathlib import Path
+import sqlite3
+import tempfile
+from threading import Barrier
+import unittest
+
+from .authority import Answer, Host, MAX_NS, Plan, Refused, Service
+
+
+class AdmissionTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.db = Path(temp.name) / "service"
+        self.node = Path(temp.name) / "node"
+        row = (Answer("joint", 2, 3), Answer("claude", 1, 4), Answer("gpt", 1, 5), None)
+        self.plan = Plan("toy", "probe", ("e0", "e1"), (row, row))
+        self.now = 100
+        self.service = Service(self.db, self.plan, initialize=True, clock=lambda: self.now)
+        self.addCleanup(self.service.close)
+        self.view = self.service.view()
+        self.host = self.open_host(True)
+        self.addCleanup(self.host.close)
+
+    def open_host(self, create=False):
+        return Host(self.node, 3, self.view.issuer, self.view.plan,
+                    initialize=create, clock=lambda: self.now)
+
+    def reopen(self):
+        return Service(self.db, self.plan, expected=self.view.issuer, clock=lambda: self.now)
+
+    def test_current_commit_replay_staleness_and_inheritance(self):
+        self.assertEqual(self.service.commit(3, 1, self.view), self.view.answer)
+        withdrawn = self.service.update(self.view, "claude")
+        with self.assertRaises(Refused):
+            self.service.update(self.view, "advance")
+        current = self.service.update(withdrawn, "advance")
+        self.assertEqual((current.generation, current.answer.heads), (1, "gpt"))
+        with closing(self.reopen()) as svc:
+            self.assertEqual(svc.view(), current)
+            for nonce, stale in ((1, current), (2, self.view), (2, withdrawn),
+                                 (2, replace(current, answer=self.view.answer))):
+                with self.assertRaises(Refused):
+                    svc.commit(3, nonce, stale)
+            empty = svc.update(current, "gpt")
+            with self.assertRaises(Refused):
+                svc.commit(3, 2, empty)
+            with self.assertRaises(Refused):
+                svc.issue(3, 5, empty)
+
+    def test_competing_connections_commit_once(self):
+        gate = Barrier(4)
+
+        def contender(_):
+            with closing(self.reopen()) as svc:
+                gate.wait(timeout=5)
+                try:
+                    svc.commit(3, 14, self.view)
+                except Refused:
+                    return False
+                return True
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            self.assertEqual(sum(pool.map(contender, range(4))), 1)
+
+    def test_write_failure_has_no_admission(self):
+        self.service.db.execute("""CREATE TEMP TRIGGER interrupt BEFORE INSERT ON admissions
+                                BEGIN SELECT RAISE(ABORT,'injected'); END""")
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.service.commit(3, 1, self.view)
+        with closing(self.reopen()) as other:
+            self.assertEqual(other.commit(3, 1, self.view), self.view.answer)
+
+    def test_authority_loss_never_creates_fresh_state(self):
+        with self.assertRaises(sqlite3.OperationalError):
+            Service(self.db.with_suffix(".missing"), self.plan, expected=self.view.issuer)
+        with self.assertRaises(Refused):
+            Service(self.db, self.plan, expected="other")
+        with self.assertRaises(FileExistsError):
+            Service(self.db, self.plan, initialize=True)
+        with self.assertRaises(Refused):
+            Service(self.db, replace(self.plan, probe="other"), expected=self.view.issuer)
+
+    def test_lease_boundary_and_wrong_node(self):
+        lease = self.service.issue(3, 10, self.view)
+        for invalid in (0, -1, True, MAX_NS + 1):
+            with self.assertRaises(Refused):
+                self.service.issue(3, invalid, self.view)
+        with self.assertRaises(Refused):
+            self.host.install(replace(lease, node=4))
+        self.host.install(lease)
+        self.now = 109
+        self.assertEqual(self.host.use(1), (self.view.answer, self.now))
+        with self.assertRaisesRegex(Refused, "replay"):
+            self.host.use(1)
+        self.now = 110
+        with self.assertRaisesRegex(Refused, "expired"):
+            self.host.use(2)
+
+    def test_late_expiry_burns_nonce(self):
+        lease = self.service.issue(3, 10, self.view)
+        self.host.install(lease)
+        self.host.clock = iter((109, 110)).__next__
+        with self.assertRaisesRegex(Refused, "expired after reservation"):
+            self.host.use(1)
+        self.now = 120
+        self.host.clock = lambda: self.now
+        self.host.install(self.service.issue(3, 10, self.view))
+        with self.assertRaisesRegex(Refused, "replay"):
+            self.host.use(1)
+
+    def test_known_withdrawal_stale_grants_and_clock_regression(self):
+        self.host.install(self.service.issue(3, 10, self.view))
+        delayed = self.service.issue(3, 10, self.view)
+        current = self.service.update(self.view, "claude")
+        self.host.observe(current)
+        with self.assertRaises(Refused):
+            self.host.observe(self.view)
+        with self.assertRaises(Refused):
+            self.host.install(delayed)
+        with self.assertRaises(Refused):
+            self.host.use(1)
+        self.host.install(self.service.issue(3, 10, current))
+        self.now -= 1
+        with self.assertRaisesRegex(Refused, "clock"):
+            self.host.use(1)
+        self.now += 2
+        with self.assertRaisesRegex(Refused, "no lease"):
+            self.host.use(1)
+
+    def test_process_reopen_requires_new_lease_and_retains_spent_ids(self):
+        lease = self.service.issue(3, 10, self.view)
+        self.host.install(lease)
+        self.host.use(1)
+        self.host.close()
+        with closing(self.open_host()) as other:
+            with self.assertRaises(Refused):
+                other.use(2)
+            with self.assertRaises(Refused):
+                other.install(lease)
+            other.install(self.service.issue(3, 10, self.view))
+            with self.assertRaisesRegex(Refused, "replay"):
+                other.use(1)
+            self.assertEqual(other.use(2)[0], self.view.answer)
