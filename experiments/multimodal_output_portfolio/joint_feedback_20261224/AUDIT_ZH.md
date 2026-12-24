@@ -73,3 +73,11 @@
 - [输出完成分支](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4e0ae50bd75ac3637f3b53b1ab102743432dda01/research/ndu_completion_20261219/affine_buffer_words_20261222/v1/review/ROOT_SOURCE_REVIEW_ZH.md)的 f1/f3 字缓冲源码审阅允许继续进行限定请求，尚有物理存储分离、执行器与留存产物等条件。不能把这项局部工作当作整个张量后端的实机证明。这里的 HIA 结果只依赖已固定、单独验证的扣账核。
 
 上述其他分支数据取自其已提交的报告和记录。本次独立执行的是本目录里的训练、交付和原生扣款。
+
+## 第三次增量核对
+
+远端清单仍为 5,905 个头。按实际取回的对象标识核对新版本，分支在列举和抓取期间仍有写入。研究目录 db707d36 对复核主干的差异只有该目录 621 个新增文件。经远端重新抓取并解包该目录，编译 Python 源码并运行 64 个公开和指定依赖的检查入口。后续提交需要重新验证。
+
+- [HCSN 视听边界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/ec7aeb0f5828d1f13267108820e821900b8cf3a2/tools/hcsn/hx_strip_20261224/AV_BOUNDARY.md)使用 1,152 个可学习配对系数和每地址八个重发单元。[历史消融设计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/ec7aeb0f5828d1f13267108820e821900b8cf3a2/tools/hcsn/hx_strip_20261224/ROLL_RESIDUAL_PLAN.md)也区分静态响应和跨时的再发行贡献。三个核心文件 roll_cell、killed、strip 与本次锁定的 5a91afbe 逐对象相同。该研究目标为配对和改写，本目录[条件增量](ROLL_BANK_ZH.md)直接比较联合输出效用。
+- [七类 Cell 的迁移比较](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68d5180bbc9602e38489528eb76b3cc565b6a800/research/seven_cell_20261224/DISCOVERY_ZH.md)在三个开发源接受更新后，固定父规则更换搜索程序，四个外层来源、两种底座只得到一胜五平两负。执行迭代与递归收益仍须分别判断。其 2,400 个外层输入预先冻结动作，评分程序与训练步骤隔离，尚无另一个独立受托评分人。
+- [输出完成控制的 r11](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8577a655c42ce24de69f249e185f0300093877b0/research/ndu_completion_20261219/physical_runtime_recovery_20261222/segmented_acquisition_v2/r11/actual_v1/README_ZH.md)实际复核了一个分段的完整读回和元数据。该段零安装、零模型运行。不能据此把原有执行器和整机接入缺口标记完成。

@@ -472,3 +472,37 @@ python3 after_live.py "$DEBIT" "$ROOM"
 python3 after_ledger.py
 python3 verify_after.py
 ~~~
+
+## 21　同宽再发行与条件增量
+
+在第 17 节的环境中保留原 HCSN 模块。另从私有仓库 5a91afbe305821231e6d6733a0f595845a07d772 的 tools/hcsn/hx_strip_20261224 仅取 roll_cell.py、killed.py、strip.py 到独立目录 ROLLSRC。后两个文件与第 17 节版本相同。以下命令在 Bash 下使用六个并行进程，每个进程一个 CPU 线程。verify_roll 和 verify_conditional 只读已提交的文件。单独重跑导数和训练时使用独立副本。
+
+~~~bash
+set -e
+umask 077
+export PYTHONPATH="$ROLLSRC:$PYTHONPATH" OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+run_paired_fits() {
+  local script="$1" worker pid
+  local -a children=()
+  for worker in 0 1 2 3 4 5
+  do
+    python3 "$script" --worker "$worker" 6 &
+    children+=($!)
+  done
+  for pid in "${children[@]}"
+  do
+    wait "$pid"
+  done
+  python3 "$script"
+}
+python3 test_roll_bank.py
+run_paired_fits roll_fit.py
+python3 roll_eval.py
+python3 roll_live.py "$DEBIT"
+python3 verify_roll.py
+python3 test_conditional_roll.py
+run_paired_fits conditional_fit.py
+python3 conditional_eval.py
+python3 conditional_eval.py "$DEBIT"
+python3 verify_conditional.py
+~~~
