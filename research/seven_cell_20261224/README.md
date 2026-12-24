@@ -8,7 +8,7 @@
 
 - [七类进展、神经科学依据与 HIA 开发顺序](ARCHITECTURE_ZH.md)
 - [数学推导、适用条件与反例](THEORY_ZH.md)
-- [实验记录、成本与负结果](RESULTS_ZH.md)
+- [实验记录、成本与负结果](RESULTS_ZH.md) · [独立复核的 Worker 双父结果](worker_recheck.json)
 - [改进器交换、两代搜索与训练分布干预](IMPROVER_ZH.md)
 - [正式 V4 九处失败的原始定位、修复与计时](v4/README.md)
 - [构建、复算与证据范围](REPRODUCE.md)
@@ -78,4 +78,4 @@ $C_{\rm full}$ 包含获得反馈、试错、比较所有候选、推理、缓�
 
 先把普通任务经过的状态、动作费、实际消费、独立评分和下一代使用放进同一条记录，再让学习规则逐步接管可撤销的决定。当前可以继续做局部 HIA 优化、真实宿主接线和对照实验。暂不把七个职责分别部署成七个模型，也不替换默认选择策略。
 
-版本入口为 [#8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)、[#8795](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8795)、[#8667](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8667)、[#8796](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8796) 与 [#8781 的第十九版记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8e5896a0fc4f78a5060bd66ee73c4e8146e5a1ba/research/cell_system_audit_20261223/AUDIT_ZH.md)。另见 [V4 失败和收集终态](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3fd371a34996e00d1cee410fcbfaaa937ac1693d/research/cell_system_audit_20261223/learn_a4_b2_formal_v4_terminal_v1/README_ZH.md)。本分支不改变产品默认行为。
+版本入口为 [#8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)、[#8795](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8795)、[#8667](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8667)、[#8796](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8796) 与 [#8781 的第二十版记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5af22bba0bf244889079456fb9ccd7733bee38c8/research/cell_system_audit_20261223/AUDIT_ZH.md)。另见 [V4 失败和收集终态](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3fd371a34996e00d1cee410fcbfaaa937ac1693d/research/cell_system_audit_20261223/learn_a4_b2_formal_v4_terminal_v1/README_ZH.md)。本分支不改变产品默认行为。

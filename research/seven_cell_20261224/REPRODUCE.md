@@ -121,3 +121,14 @@ cmp "$T/source_map.json" "$R/source_map.json"
 ```
 
 通过 HeptaRuntime 在 Colab T4 上实际完成一次 [延迟迁移实验](panel.json)，已收集并回收。Kaggle 的三次请求返回 HTTP 错误，无可用设备结果。另一项图像任务首次在提供方参数解析阶段失败，已释放。修复参数解析后，Colab 分配请求处于 `RECONCILIATION_REQUIRED`，未观察到实际分配，提交至内核的次数为零。截至 2026-12-24 12:38 UTC 再查仍待核对。未重派这项不确定请求。图像数据结果来自 CPU 和本机真实 HIA 计算。其余宿主验证在独立 Linux 主机执行。没有把等待、既有实验运行时长和并发任务时长加成本轮人工研究时长。
+
+## 6. 同期 Worker 原件的可选独立复核
+
+完整 Worker 原件留在原存储域。[复核代码](worker_recheck.py) 仅依赖 Python 标准库。按顺序传入本次受控普通测试收档结果文件、独立原生执行目录和两份独立记录的预期摘要。预期摘要来自受控验收记录，须与当次测试和独立执行相符。原件中的 JUnit 和二进制路径须仍然有效。程序不加载模型，不写文件，不读取正式终评。
+
+```bash
+python3 -B "$R/worker_recheck.py" "$COLLECTION_RESULT" "$EXECUTION_DIRECTORY" \
+    "$EXPECTED_COLLECTION_SHA256" "$EXPECTED_EXECUTION_SHA256"
+```
+
+输出只含[复算摘要](worker_recheck.json)。受控记录、原始绑定参数和测试二进制没有复制到仓库。

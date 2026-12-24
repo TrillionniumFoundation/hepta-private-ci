@@ -122,6 +122,22 @@ A 写入参数 0，B 写入 $2^{24}$。分别读取 first 和 latest，推进两
 
 [2026-12-24 12:05 UTC 的平台记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bd610d1850443ba2823a09a347143cd705bcbbe0/research/cell_system_audit_20261223/platform_snapshot_v20/README.md) 对 [#8792 的 CI](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51529838132) 列出 39 项中 22 成功、6 取消、5 运行、3 排队、3 跳过。四个 Windows Bazel 分片成功。12:41 UTC 复查时工作流尚无整体成功结论。此处未将平台任务成功推为特定测试逐项通过。
 
-另一份[新 Worker 集成测试](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bd610d1850443ba2823a09a347143cd705bcbbe0/research/cell_system_audit_20261223/mem_conditional_credit_v1/native_worker_failed_compile_v1/README.md) 编译时退出 101，新增的 artifacts.rs 第 187 行出现 MutexGuard 借用类型错误，episode.rs 第 181 行使用了对外不可见的 decode。对应的 Nextest 和该测试要求的 21 次原生调用均未发生。这里使用的 Agentd 示例和 Worker 包属于不同源码范围，不能替代其验收。
+另一份[新 Worker 集成测试的首轮构建](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bd610d1850443ba2823a09a347143cd705bcbbe0/research/cell_system_audit_20261223/mem_conditional_credit_v1/native_worker_failed_compile_v1/README.md) 编译时退出 101，新增的 artifacts.rs 第 187 行出现 MutexGuard 借用类型错误，episode.rs 第 181 行使用了对外不可见的 decode。这一轮的 Nextest 和原生调用均未发生。
+
+### 7.1 后续 Worker 独立执行与本轮重新核算
+
+[上游第二十版](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5af22bba0bf244889079456fb9ccd7733bee38c8/research/cell_system_audit_20261223/AUDIT_ZH.md) 已记录四个文件的修复及后续运行。我们在受控原件上另写[只读复核](worker_recheck.py)，比对修复前后源码清单，核对实际 197 个 JUnit 用例、默认跳过 1 项、同一份测试二进制的单独执行、全部 618 个文件的字节数及摘要、三类原生库、21 次调用与两条来源链。首次工件复核因外层文件寻址失败，修订复核通过。本次没有重跑该原生任务，也没有把这 197 项加到本分支三包测试总数上。
+
+| 版本 | 父偏置 | 读出 | 目标 | 信用 | 候选偏置 |
+|---|---:|---:|---:|---:|---:|
+| A | 8,388,608 | 2,097,152 | 0 | 1,048,576 | 7,864,320 |
+| B | −8,388,608 | −2,097,152 | 1,048,576 | −1,572,864 | −7,602,176 |
+
+校验按读出为父偏置四分之一、信用为残差一半、候选从父偏置减去一半信用计算。候选除偏置以外的解码字段全部保持相同。与本分支示例相比，这里的父值、目标、步长、结算顺序和恢复方式都不同。
+
+复核器开发中先发现返回字段有两种命名，再发现初稿选中了初始化帧，实际要用下一次推进后的状态。现按操作码核对初始化、推进和结算的完整传递。两条版本迹的数值状态恰好相同，只有上下文区分它们。每个父版本分别检查错用初始化、交换推进来源、交换结算帧及更改保存的状态字节，8 项全部拒绝。
+
+[独立复算结果](worker_recheck.json) 显示原生返回总时长 413,298 纳秒，宿主传输合计 4,545,817,537 纳秒，前者计入后者。六次重复请求和两次同进程重开没有新增调用。没有采用候选，也没有独立未来任务评价。源码修复、运行和上游检查均属另一条开发线，本次贡献是独立复核及错配检验。
+
 
 [正式 V4 终态与修复](v4/README.md) 区分完整收档、正式试验失败和本分支合成回归。单元限制仍是 1,200 秒。旧研究不能用改名后的候选继续填补，也没有释放 E。这里所有对比都不构成在真实工作上胜过通用强 agent 的证明。

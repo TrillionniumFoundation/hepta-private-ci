@@ -85,6 +85,8 @@
 
 [仓内最新的实例数研究](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3fd371a34996e00d1cee410fcbfaaa937ac1693d/research/cell_system_audit_20261223/cell_instance_ndu_v1/ROOT_REVIEW_AND_RESULTS_ZH.md) 核算了 6 个有限例子。它们补充了上面的二动作判据。两份独立报告在该模型下的净值是 +1/32，完全复制的两份是 −1/16。另一例里单项收益各为 −1/8，联合却为 +1/4。新增实例必须记录共同输入和共享失败来源，合并与双实例联合试用也应成为候选。单个实例的边际收益无法给出全局最优个数。
 
+首个接入点应复用 ObjectiveStart 已有的 NDU 继续决策，在上层宿主把执行委托给真实 Worker，提交前后按原请求身份读取实际输出，再由独立评分方产生结果。[Agentd 清单](../../codex-rs/hepta-agentd/Cargo.toml) 把 Worker 限在开发依赖中，[Worker 清单](../../codex-rs/hepta-infer-worker-host/Cargo.toml) 已有对 Agentd 的普通依赖。直接给 Agentd 再加一条到 Worker 的普通依赖会形成环。可在共同类型层定义窄接口，在上层注入实现，或由现有进程边界传递请求和回执。
+
 1. 在 `hepta-types` 复用已有角色和定义。在 `hepta-neuron` 给状态封装增加内核族、字节布局、数值版本和恢复规则。保持历史 Sparse 编解码行为，MemPair 有单独验证器。新增内核先写已知正确输入、非法边界及跨版本读回样例。
 2. 在 `hepta-infer-worker-host` 绑定实际当前模型参数、generation、编码器、内核、时间窗及读取的前驱版本。在 `hepta-agentd` 记录下一份状态和本次真正用于选择的依赖，缺少任一依赖就进入明确的未决或拒绝状态。不能从全体候选列表猜测哪个输出真正被用到。
 3. 在 `hepta-learning-artifacts` 连接经验、冻结训练集、拟合、独立比较、选择、下一次消费、重启和回滚。以普通任务 A 产生数据，B 决定采用，C 使用获选版本，重启后 D 从相同版本继续。正例须真的改变行为；退化与零效应必须保持原父代。在同一版本、同一预算、同一安装映像上完成才算产品闭环。
