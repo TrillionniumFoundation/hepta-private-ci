@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.e96.offline-install-successor-authorization.v1",
+  "stage": "install",
+  "source_manifest_sha256": "52d065a9d8daf74bf5ad8a8e4cda64f50ce1dc6e28051ffb9ca9f803ec446208",
+  "owned_root": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1",
+  "idempotency_key": "ndu-e96-physical-runtime-install-282018167c22-v3",
+  "archive_H": {
+    "complete": true,
+    "durable": true,
+    "exit_code": 0,
+    "job_id": "1a2aa1174cb-d253-209d2",
+    "request_digest": "46c87c501d9d9f6632de23737c37e5c494f84722ca7a50bbff3bd488f057e9c7",
+    "stderr_eof": true,
+    "stdout_eof": true,
+    "terminal_confirmed": true
+  },
+  "archive_files": {
+    "MANIFEST.json": {
+      "bytes": 1772,
+      "sha256": "014a85d8cb5d8b56f586b7ae4f9821eaab3a84e367a31151d30959cdd9f5328b"
+    },
+    "RESULT.json": {
+      "bytes": 15219,
+      "sha256": "9b3c6a7a8eea9c7f9c93decc95bd0468648e5fc0a1ea515736269536f206f00b"
+    }
+  },
+  "venv_H": {
+    "complete": true,
+    "durable": true,
+    "exit_code": 0,
+    "job_id": "1a2aa170d84-d253-20a73",
+    "request_digest": "2fd54fdf44e7ddcb6a46c1570fabdca8e89f18b6800180b73b11c26b330714e2",
+    "stderr_eof": true,
+    "stdout_eof": true,
+    "terminal_confirmed": true
+  },
+  "venv_files": {
+    "MANIFEST.json": {
+      "bytes": 216,
+      "sha256": "fc8cd167895f6e9441d9012a2b81395440ac873b3aa12c620f92d03e3a8535f6"
+    },
+    "RESULT.json": {
+      "bytes": 19012,
+      "sha256": "cbed49fe7f0aad1a111592593e8bfdcecc3fecdc95dd177916d065e2492c72b9"
+    },
+    "VENV_FILES.json": {
+      "bytes": 548,
+      "sha256": "df9b69c36a9df0fccfcf2ab34ea401f13fbf1efcc61c97132753cff3d123ff2b"
+    }
+  },
+  "failed_install_H": {
+    "job_id": "1a2aa192a61-d253-20ab3",
+    "request_digest": "38d704f55e90a5df74c5297b916883641fdf1dfb1faf054c7c970fe462db42da",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "failed_install_files": {
+    "RESULT.json": {
+      "bytes": 24669,
+      "sha256": "58f1c148c904803a8e8ff266f88c3ed39bb12187b65adc1133f3edecaed63de4"
+    },
+    "MANIFEST.json": {
+      "bytes": 218,
+      "sha256": "6432d64f04e1717b9fe47d75f2377eb9f92c10efd612e14c4d18bd53420e8291"
+    }
+  },
+  "source_publication_receipt": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "branch": "research/ndu-completion-control-20261219-ec2b",
+    "commit": "7577f91e791b9afa0a56b6be479e644816c4a868",
+    "review_commit": "fac844211e07fc6bd62e8cb85c0da640f0262bad",
+    "all10_full_normal_ref_equal": true,
+    "scope": "New C3 install-only attempt into actual unchanged C2 empty venv; no numeric qualification",
+    "actual_venv_commit": "de6f8fda4b3746c397031249e65b637b3f128f0b",
+    "prior_failed_install_commit": "3420de319ed785687ea54226888111f66438c628",
+    "fixed_pip_source_actual_commit": "fe74519ca82d01087113146255648ef5c78c4c82"
+  },
+  "authorization_is_actual": true
+}
