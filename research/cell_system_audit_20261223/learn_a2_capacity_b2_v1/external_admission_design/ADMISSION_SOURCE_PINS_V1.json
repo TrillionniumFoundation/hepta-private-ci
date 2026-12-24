@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.research.b2.external-admission-source-pins.static.v1",
+  "status": "STATIC_ONLY_NO_ACTUAL_ADMISSION",
+  "sources": [
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/capacity_common.py",
+      "bytes": 10370,
+      "sha256": "e0cd69344b4a57704d57d788fed4580e9a33f7b1cf124401195f43053df48b0c"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/capacity_run.py",
+      "bytes": 9841,
+      "sha256": "483fc06fdf4dfb1ead9b533104079cfd42615fc3434912cf0532684970e2ad3f"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/qualify_capacity.py",
+      "bytes": 7436,
+      "sha256": "29a2e4afbdd2cf269a7ed8880bb94ef3e95cd6ca4a86b207f3478e183e93900e"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/wrapper_capacity.py",
+      "bytes": 8419,
+      "sha256": "a086d916a86ce2a81f762fbfd06ac72490a7c0264bf714da68da025674c5027b"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/QUALIFICATION_PROTOCOL_B2.json",
+      "bytes": 4274,
+      "sha256": "981dfdc4223316bf572b444a38a8b4f0ae95ca4bbb53b6cfd824792245c1e92e"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/QUALIFICATION_MANIFEST_B2.json",
+      "bytes": 3634,
+      "sha256": "69b32b8c2afe9fb99c8636ebb6b81ba4e549fe2de2e752dc7fc3a4f9572cf144"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/EXECUTION_PLAN_QUALIFICATION_B2.json",
+      "bytes": 2232,
+      "sha256": "b1ac3f58f31172f796a1a766dbfd3b0b556aa6481c8f7ade4b4c32415d52170e"
+    }
+  ],
+  "fixed_identity": {
+    "candidate_source_manifest_sha256": "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1",
+    "qualification_core_manifest_sha256": "a0235c57aae45bb69aa18f39b6da9b116cd72c6e0354da1aca935c40dc6e84e7",
+    "parent_source_manifest_sha256": "460ca447d95612183d20856a9cc3cdbf535243f692a26c6ceb354ac149b6925d",
+    "parent_binary_sha256": "f447a5078ee05e42913efdf10d8a500a5528b035a84e3c5ab8953106eb34bf3e",
+    "parent_qualification_sha256": "660c74f40c422d3d75dcbe6a9eab03925880da22fdcbb72e919e3e3f8a58f6ad",
+    "product_head": "555b6055d7ff17abf1e503821dd95f9839213511"
+  },
+  "root_owned_dynamic_originals_not_yet_read_here": [
+    "actual_root_go",
+    "new_build_result",
+    "new_binary",
+    "h_request_launch_authoritative_terminal",
+    "input",
+    "wrapper_result",
+    "child_result",
+    "child_terminal_gate",
+    "observed_interval",
+    "six_case_raw_results",
+    "actual_cgroup_and_inherited_fsize"
+  ],
+  "execution_plan": {
+    "host": "pocket4",
+    "idempotency_key": "cell-fcf2-a2-b2-capacity-six-cli-20261223-v1",
+    "original_budget_ns": 180000000000,
+    "outer_timeout_seconds": 240,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "qualification_logical_bytes": 4294967296,
+    "production_unit_bytes": 536870912
+  },
+  "no_execution": {
+    "builds": 0,
+    "qualification_runs": 0,
+    "reader_calls": 0,
+    "native_calls": 0,
+    "official_payload_reads": 0,
+    "production_source_imports": 0,
+    "git_ref_mutations": 0
+  },
+  "external_observed_and_h_required": true,
+  "scope": "Standalone static checklist; actual authoritative h schema must be read before implementing a field adapter; no candidate PASS result is constructed.",
+  "prior_review": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-b2-capacity-runner-review-20261223-v1/STATIC_REVIEW_V1_ZH.md",
+    "bytes": 6968,
+    "sha256": "bd4716bd927495f9431565326abec087f174a0578b2a9121fdf8df5baf1ea446"
+  }
+}
