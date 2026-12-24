@@ -33,6 +33,9 @@ mod warm_preparation;
 #[path = "objective_memory_physical_materials_tests.rs"]
 mod material_read;
 
+#[path = "objective_memory_authority_tests.rs"]
+mod authority_record;
+
 #[path = "objective_memory_current_cut_tests.rs"]
 mod current_cut;
 
