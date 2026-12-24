@@ -1,0 +1,188 @@
+{
+  "actual_causal_effect": null,
+  "actual_cost": null,
+  "actual_net": null,
+  "code": "42bfc1b72a1ad82dea3bcb84d15340a6f9a66590edd72f4fdbc386ae12b614f3",
+  "execution": false,
+  "general_engine": "d8a852d9366ebfd2b163e5597541f5ca9f4181e27aefca87cf953c7a61b767b8",
+  "new_independent_dialogues": 0,
+  "original_gates": {
+    "comparison": true,
+    "passed": false,
+    "quality": false
+  },
+  "parent": "659d9a573ddd5272ece8d001d03793dd2891b8bd",
+  "pins": {
+    "../PLAN.md": "bcb005a98465d86f045bb2338a7adb1ce12413efb7ce02914b202b87eb3230e1",
+    "../results.json": "0e4949629ee01e66e05397f1cb6aadc6ba98daa087616619d977d061de70f32d",
+    "../score.py": "0d1fa0da71d823108f427f2ab02d77f117b62e8472ff3527f261fbafefed94d4",
+    "PLAN.md": "55fbca9141fe57714ff0bb726856738c12f326a115312c56f7509686f630b1ba"
+  },
+  "plan": "89960e0591284126e8004c0ebf5253108d04cd51",
+  "primary": "guard_recent_primary",
+  "primary_sensitivity": {
+    "all_complete": {
+      "0": {
+        "absolute": [
+          "1249",
+          "1249"
+        ],
+        "relative": [
+          "1249",
+          "1249"
+        ]
+      },
+      "1": {
+        "absolute": [
+          "-3020",
+          "-3020"
+        ],
+        "relative": [
+          "-3020",
+          "-3020"
+        ]
+      },
+      "1/4": {
+        "absolute": [
+          "727/4",
+          "727/4"
+        ],
+        "relative": [
+          "727/4",
+          "727/4"
+        ]
+      },
+      "4": {
+        "absolute": [
+          "-15827",
+          "-15827"
+        ],
+        "relative": [
+          "-15827",
+          "-15827"
+        ]
+      },
+      "ignore_empty": {
+        "absolute": [
+          "-3064",
+          "-3064"
+        ],
+        "relative": [
+          "-3064",
+          "-3064"
+        ]
+      },
+      "missed_service": {
+        "absolute": [
+          "-3330",
+          "-3330"
+        ],
+        "relative": [
+          "-12817/5",
+          "-12817/5"
+        ]
+      },
+      "severity": {
+        "absolute": [
+          "-7880",
+          "-6608"
+        ],
+        "relative": [
+          "-7880",
+          "-6608"
+        ]
+      },
+      "severity_plus_charges": {
+        "absolute": [
+          "-839953/100",
+          "-712753/100"
+        ],
+        "relative": [
+          "-839953/100",
+          "-712753/100"
+        ]
+      }
+    },
+    "diagnostic": {
+      "edge_cases": {
+        "1561": {
+          "correct": [
+            0,
+            1249
+          ],
+          "net": {
+            "absolute": [
+              "-6244",
+              "1"
+            ],
+            "relative": [
+              "-6244",
+              "1"
+            ]
+          },
+          "nonempty_correct": [
+            0,
+            1205
+          ]
+        },
+        "747": {
+          "correct": [
+            0,
+            747
+          ],
+          "net": {
+            "absolute": [
+              "-2988",
+              "747"
+            ],
+            "relative": [
+              "-2988",
+              "747"
+            ]
+          },
+          "nonempty_correct": [
+            0,
+            747
+          ]
+        }
+      },
+      "guaranteed": null,
+      "possible": [
+        747,
+        1561
+      ]
+    },
+    "excluding_empty_break_even": "1205/4269",
+    "ledger": {
+      "actual_calls_with_no_complete_option": 3100,
+      "ambiguous_complete": 1830,
+      "ambiguous_incomplete": 424,
+      "calls": 7666,
+      "complete": 5518,
+      "complete_extra": 952,
+      "complete_key": [
+        1162,
+        1586
+      ],
+      "complete_method": [
+        244,
+        668
+      ],
+      "complete_true_wrong": 3317,
+      "complete_value_error": 1487,
+      "complete_wrong": 4269,
+      "empty_exact": 44,
+      "exact": 1249,
+      "incomplete_extra": 117,
+      "incomplete_true": 1017,
+      "nonempty_exact": 1205,
+      "opportunities": 24363
+    },
+    "uniform_error_break_even": "1249/4269"
+  },
+  "production": false,
+  "reward": false,
+  "routes_checked": 16,
+  "schema": "complete-outcome-summary-v1",
+  "statistical_authorization": false
+}
