@@ -1,0 +1,84 @@
+{
+  "attempted_not_passed": 1,
+  "bootstrap_read_reservation": 19059,
+  "cases": [
+    {
+      "attempted": true,
+      "detail": {
+        "calls": [
+          {
+            "args": [
+              "v18",
+              "v22"
+            ],
+            "block": "b4",
+            "callee": "f6",
+            "out": "v23",
+            "pc": 572,
+            "range": [
+              14106,
+              14167
+            ],
+            "sha256": "4f8d957e6a6b3f94382e20cb83aaf306f7dc0959f6a5fb91294ddfaa14ba9857"
+          }
+        ],
+        "frame_bytes": 1952,
+        "range": [
+          13576,
+          16276
+        ]
+      },
+      "name": "N01_actual_whole_function_binding",
+      "passed": true,
+      "status": "passed"
+    },
+    {
+      "attempted": true,
+      "name": "N02_full_f7_conditional_proof",
+      "passed": false,
+      "returned_query_count": 0,
+      "status": "incomplete"
+    }
+  ],
+  "cleanup_errors": [],
+  "compiler_before_after_equal": true,
+  "elapsed_before_metadata_seconds": 0.608811347046867,
+  "first_error": {
+    "message": "E_HIA_SAFE_CORE: f7 validation incomplete:f7 DAG unsupported operator:if",
+    "notes": [],
+    "type": "SafeCoreRejected"
+  },
+  "inherited_before_after_equal": true,
+  "input_before_after_equal": true,
+  "neural_model_calls": 0,
+  "new_HIA_compiler_calls": 0,
+  "new_Native_calls": 0,
+  "new_solver_checks": {
+    "answers": {
+      "sat": 0,
+      "unknown": 0,
+      "unsat": 0
+    },
+    "planned_max": 11,
+    "returned": 0,
+    "started": 0
+  },
+  "not_run_cases": 14,
+  "passed": false,
+  "prior_callee_solver_replays": 0,
+  "production_adopted": false,
+  "requires_actual_H0_and_full_EOF": true,
+  "retained_callee_before_after_equal": true,
+  "schema": "ndu.affine-f7-loop-caller-qualification.v1",
+  "source_before_after_equal": true,
+  "source_revision": 2,
+  "tracked_io_before_metadata": {
+    "os_close_attempts": 2294,
+    "os_open_attempts": 2294,
+    "os_read_calls": 5162,
+    "read_calls": 2294,
+    "read_reserved": 73305638,
+    "read_returned": 73303344
+  },
+  "whole_affine_proved": false
+}

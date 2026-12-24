@@ -1,0 +1,250 @@
+{
+  "assumptions": [
+    "The full fixed text is IMMUTABLE and DISJOINT from writable result and the complete 8192-byte combined stack.",
+    "Execution begins at the fixed local f7 offset under the private argument/result ABI.",
+    "Valid initialized disjoint argument/result/combined-stack storage; no concurrent writes or asynchronous faults.",
+    "The same-image f6 call obeys its retained complete word/frame model; a separate new Core obligation proves the exact total jam formula used here.",
+    "On callee abort no caller continuation or external result write occurs; normal return writes exactly its eight-byte result slot.",
+    "Child-private bytes may change arbitrarily; their projection relies on the validated fixed caller frame and inaccessible combined-stack region.",
+    "UD2 is nonreturning abort; original Python Core/x86 models and fixed Z3 are trusted."
+  ],
+  "callee_frame_contracts_are_premises": true,
+  "complete": false,
+  "counts": {
+    "child_machine_instructions_executed": 0,
+    "core": null,
+    "f6_core_model": {
+      "complete": true,
+      "processed_blocks": 5,
+      "processed_operations": 17,
+      "started": true,
+      "terminal_outcomes": 5
+    },
+    "new_f6_core_lemma_queries": 0,
+    "old_callee_solver_replays": 0,
+    "summary_applications": 0
+  },
+  "decode": {},
+  "elapsed_seconds": 0.1931602149270475,
+  "first_error": {
+    "message": "f7 DAG unsupported operator:if",
+    "notes": [],
+    "phase": "f6_core_formula",
+    "type": "ValueError"
+  },
+  "full_function_in_python_models": false,
+  "hardware_ISA_proved": false,
+  "io": {
+    "attempted_files": 0,
+    "completed_files": 0,
+    "failures": [],
+    "reserved_bytes": 0,
+    "returned_write_bytes": 0
+  },
+  "limits": {
+    "model": {
+      "argument_table_bytes": 48,
+      "call_sites": 1,
+      "combined_stack_bytes": 8192,
+      "core_processed_blocks": 8192,
+      "core_processed_operations": 65536,
+      "decoded_instructions": 512,
+      "full_image_bytes": 35798,
+      "function_arity": 3,
+      "function_bytes": 2700,
+      "high_backedges": 8,
+      "low_backedges": 55,
+      "low_backedges_after_high": 0,
+      "machine_paths": 4096,
+      "machine_steps": 524288,
+      "memory_byte_bits": 8,
+      "private_child_stack_bytes": 4096,
+      "private_parent_stack_bytes": 4096,
+      "queries": 7,
+      "query_bytes_each": 2097152,
+      "result_table_bytes": 8,
+      "source_blocks": 13,
+      "source_names": 85,
+      "source_operations": 51,
+      "summary_applications": 64,
+      "timeout_ms": 60000,
+      "word_bits": 64
+    },
+    "proof": {
+      "queries": 7,
+      "query_bytes_each": 1048576,
+      "query_files": 40,
+      "query_output_bytes": 18874368,
+      "serialization": {
+        "arity": 8192,
+        "assertions": 64,
+        "atom_bytes": 256,
+        "depth": 4096,
+        "edges": 262144,
+        "extra_solver_checks": 0,
+        "free_constants": 256,
+        "identity_bytes": 33554432,
+        "nodes": 65536,
+        "parser_calls": 1,
+        "query_bytes": 1048576,
+        "sort_bytes": 96
+      },
+      "serialization_profile": "ndu.f7.smtlib-shared-dag-exact-roundtrip.v2",
+      "timeout_ms": 60000
+    }
+  },
+  "obligations": [
+    {
+      "expected": "unsat",
+      "function": "f7",
+      "name": "f6_complete_core_total_jam_word_spec",
+      "query_file": "f7-00-f6_complete_core_total_jam_word_spec.smt2",
+      "result": null,
+      "returned": false,
+      "serialization": {
+        "assertions": 1,
+        "complete": false,
+        "edges": 35,
+        "emitted_bytes": 0,
+        "emitted_terms": 0,
+        "extra_solver_checks": 0,
+        "free_constants": 1,
+        "identity_bytes": 0,
+        "limits": {
+          "arity": 8192,
+          "assertions": 64,
+          "atom_bytes": 256,
+          "depth": 4096,
+          "edges": 262144,
+          "extra_solver_checks": 0,
+          "free_constants": 256,
+          "identity_bytes": 33554432,
+          "nodes": 65536,
+          "parser_calls": 1,
+          "query_bytes": 1048576,
+          "sort_bytes": 96
+        },
+        "macro_definitions": 0,
+        "maximum_depth": 9,
+        "nodes": 22,
+        "parser_calls": 0,
+        "parser_returned": false,
+        "phase": "inventory",
+        "profile": "ndu.f7.smtlib-shared-dag-exact-roundtrip.v2",
+        "roundtrip_equal_assertions": 0,
+        "solver_assertions_equal": false,
+        "walk_pops": 50
+      },
+      "serialization_elapsed_seconds": 0.0007257771212607622,
+      "started": false
+    }
+  ],
+  "phase": "f6_core_formula",
+  "production_adopted": false,
+  "profile": "hia.affine-retained-flat.conditional-full-f7.x86_64.v1",
+  "retained_callee_contracts": {
+    "bytes": 128365,
+    "canonical_core_sha256": "db2dea0cef514c07b94c059f5ee064da522493497daf0832fe7714023a9dbc9e",
+    "files": 33,
+    "immutable_text_and_writable_separation": "additional explicit caller/loader premise, not observed mapping",
+    "leaf_query_count": 15,
+    "local_proof_sha256": "933f4597ce2af737bc1cb1cdd1369f94a2871cdac3846126302f61e8dc945670",
+    "manifest_sha256": "07bbe2497eb2e74f847dd5232ed88b29496f9f2d5957383ec5dc159b03976f5a",
+    "new_leaf_solver_calls": 0,
+    "original_H_evidence_scope": "Root separately verified H0 and complete streams; this API does not query H",
+    "original_H_job": "1a2a8db058d-d253-1e1e9",
+    "qualification_result_sha256": "46e5907c9ef9235b38bef6935df47082200f20e6a934072d1fdd450b70958597",
+    "solver": {
+      "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+      "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+      "name": "Z3",
+      "version": "4.15.4"
+    },
+    "status": "retained_local_model_evidence",
+    "whole_affine_proved": false
+  },
+  "schema": "hepta.hia.affine-full-f7-validation.v1",
+  "serialized_receipt_authorizes_execution": false,
+  "solver": {
+    "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+    "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+    "name": "Z3",
+    "version": "4.15.4"
+  },
+  "source_identity": {
+    "existing/hepta/__init__.py": "43cd8172431b605cf0dde08fded7f88fce808aab7018b2b0158334c114ff7fec",
+    "existing/hepta/artifact_publication.py": "09e17b2982a990706e8ee2ee23d3c009b1d2753261c5da2cf76927529122360d",
+    "existing/hepta/elf_shared_abi.py": "f9afbaa95a3aa5a9163546da42b601d3ac98648d8da68e6122008e381177ed02",
+    "existing/hepta/hia_agent_assembly.py": "e37095496bf159ad573a31214d4d73e916648b4f0664edb541014f54681fbc03",
+    "existing/hepta/hia_capability_flow.py": "305b5f747761f72c57dd5ff726ef6ef1350242cbdd5524931b7548eb5d7a5587",
+    "existing/hepta/hia_core_admission_native.py": "6e1d39ce90531645f7e5db1324b7de9e909fdd2f595188d734b2799333dade7c",
+    "existing/hepta/hia_function_shape_native.py": "c13520b9aa18f0fb52167e0d35f4cf67e5c57cf5b3156c881847141eb32b3bed",
+    "existing/hepta/hia_instruction_policy_native.py": "73e771f4819199849f2d6148ec9d6e6c1ad9e90c847e6f95c7f32214e5e30e23",
+    "existing/hepta/hia_json_canonical_native.py": "78c595b1cc59f6bb4c9afb371b116264a7afe623debb2d1f8172ee9da16b165d",
+    "existing/hepta/hia_json_decode.py": "7abc295b7a64502f71e410dce8903a917d431527b3fb627958cd08e3b23f43d4",
+    "existing/hepta/hia_json_decode_native.py": "5ed167e86808547e48e0d4cf75b97d678e421dda7f388adb2bdf82b7e7e4dbca",
+    "existing/hepta/hia_json_preflight.py": "a416fd10b755bbc0ae106e57076a940ee9c4732bd6a156ccf6bd50872d7b6f30",
+    "existing/hepta/hia_json_preflight_native.py": "22c2223521276c9654207177c88315d81232e16813bb73a7d9fdfbccdf63c676",
+    "existing/hepta/hia_opcodes.py": "05d09dad1057b9a929389ac80de1fddf533652e63160434ace41818c22f0289b",
+    "existing/hepta/hia_program.py": "76a222745e13fe29825a661be206243f137ada7b57292b07ab7513a40146fb92",
+    "existing/hepta/hia_program_shape_native.py": "e69825796cea37b008f585d589f597cd40efa74e42ba4d8ea6dfecb8a1cffb0a",
+    "existing/hepta/hia_program_tools.py": "273106e522628b1218b928a641d86400936c8a11bf98317f5ffc9577671e8b5d",
+    "existing/hepta/hia_safe_core.py": "9d7f95fe06ec70ab984b24c750339b288e421ceb6849c4d2547501b213f8c79b",
+    "existing/hepta/hia_safe_core_elf.py": "2f6ef7c6ade26d54d3d02ba1f35e450086a4c1ea81b60dbeb3f1f0b30a07cb6f",
+    "existing/hepta/hia_safe_core_x64.py": "8a6e2248ecf57df25718b59e918cd6c0db1090ec1898a8d902e42efb75e762a7",
+    "existing/hepta/hia_schema.py": "b6bd0864fbe2a90e8f2f705da1d81c8b1afae001d8608f54f8f1fca477cdf253",
+    "existing/hepta/hia_sha256_native.py": "0f7fd574dfcc886e559c594eccb8f2aec163154a3c61080aabe9a93332a02013",
+    "extension/hia_affine_call_binding.py": "395ea513fde1c36384eccf2c67b74f1c104695f1b24b9e57df6f09e1249a18dd",
+    "extension/hia_affine_call_evidence.py": "897deef1d136afc962b675e73b2f7809e503062a747bcb00dd647a573879b175",
+    "extension/hia_affine_f7_binding.py": "0b60f90d378bdaf18f62f45a4021e66ba3cd5e9f44525c81e81f470028aef252",
+    "extension/hia_affine_f7_dag.py": "af68c4958135e214eb4b70c338853fcf5dd4c45fff2919bd9f455c8241207211",
+    "extension/hia_affine_f7_decode.py": "dc964b49ba18a309195c0e3862621d8a00ba865a316473dc42da9641d3ab88d0",
+    "extension/hia_affine_f7_machine.py": "93978e2d686be9de29b24ac17814806c9908584aab58308ad4cf810e3e137651",
+    "extension/hia_affine_f7_proof.py": "93408129e8805777c7b2a51089e1538d0ec0129ba5b7c61c32025cd7213e7844",
+    "extension/hia_affine_f7_receipt.py": "fbe47e4b4971a3f23f7bfddd86d19cf5f4fb7ee8ddd70d0b4aea45b9fd401a9f",
+    "extension/hia_affine_f7_reference.py": "0455512b108984cbf3d49833fc6f62303a405f8eea06936fb46d842ad66e2a70",
+    "extension/hia_affine_f7_summary.py": "829835a9eb4a94271c42c1f29e1cd7e4d2414752015dd6f5117bb9a69dcd588c",
+    "extension/hia_affine_leaf_binding.py": "8d9d6be23ba93db4b5ba9250625dd8d3bada667ee93ad9acf3ead6a26e8831f3",
+    "extension/hia_affine_leaf_decode.py": "87275eac0777d68d09b572ce901506bd72b17c7b4f78212b34f3b72e2afea987",
+    "extension/hia_affine_leaf_machine.py": "c1c379dfd31e4285f960c85037ed333a747510089d6547f8f5e817ec6379cbfe",
+    "extension/hia_affine_leaf_proof.py": "c19c5c8fbcfdfec282a779f0dbc8323b1b4fbc730ab087db095e38557d4c7fcf",
+    "extension/hia_affine_leaf_receipt.py": "ded5974e8fa233dff47ed26236868e4ddce6dadbc5746fddaa5796f9e5f1b768",
+    "extension/hia_affine_leaf_reference.py": "6d9d877102ccc6f7f36e6957acb90c491f512a85257ddc122689a01e4ff23f9a"
+  },
+  "status": "unknown",
+  "subject": {
+    "call_sites": [
+      {
+        "args": [
+          "v18",
+          "v22"
+        ],
+        "block": "b4",
+        "callee": "f6",
+        "out": "v23",
+        "pc": 572,
+        "range": [
+          14106,
+          14167
+        ],
+        "sha256": "4f8d957e6a6b3f94382e20cb83aaf306f7dc0959f6a5fb91294ddfaa14ba9857"
+      }
+    ],
+    "canonical_core_sha256": "db2dea0cef514c07b94c059f5ee064da522493497daf0832fe7714023a9dbc9e",
+    "full_image_sha256": "01f1c51157ff814e95eca3cc13c80cd35fe8a9fdba7bb1e162924cb36b701742",
+    "full_source_sha256": "cf68384259202610de61344d2d19ac146fa882b2c2e84b45f4cf2be132319a7f",
+    "function": "f7",
+    "local_text_sha256": "9c916aae6c157729673845dac61816e39a94dcbf5a58852b9b5376d68bc639f5",
+    "range": [
+      13576,
+      16276
+    ]
+  },
+  "unproved": [
+    "public caller-to-f7 reachability and all other bodies",
+    "hardware/loader validity of immutable text and stack separation",
+    "whole-affine three-buffer effects and hardware ISA",
+    "original public lowering_refinement and production admission"
+  ],
+  "whole_affine_lowering_refinement": false
+}
