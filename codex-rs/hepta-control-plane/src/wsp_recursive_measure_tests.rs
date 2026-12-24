@@ -490,3 +490,409 @@ fn negative_rounding_and_a_harmed_root_remain_visible() {
     );
 }
 
+#[test]
+fn rne_half_ties_clip_and_wide_addition_match_hand_values() {
+    for (terminal, expected) in [(1, 0), (3, 2), (-1, 0), (-3, -2)] {
+        let mut value = path(0, 0, "rne", 0);
+        value.terminal = q(terminal);
+        value.events[0].discount = q(S / 2);
+        let receipt = reference_recursive_scalar_v1(&value).unwrap();
+        assert_eq!(receipt.values()[0].raw(), expected);
+        assert_eq!(receipt.projection_count(), 0);
+    }
+    for raw in [i64::MIN, i64::MAX] {
+        let mut value = path(0, 0, "clip", raw);
+        value.terminal = q(raw);
+        value.events[0].discount = q(S);
+        let receipt = reference_recursive_scalar_v1(&value).unwrap();
+        assert_eq!(receipt.values()[0].raw(), raw);
+        assert_eq!(receipt.projection_count(), 1);
+    }
+    let mut bad = path(0, 0, "bad", 0);
+    bad.events[0].discount = q(S + 1);
+    assert_eq!(
+        reference_recursive_scalar_v1(&bad).unwrap_err(),
+        RecursiveMeasureErrorV1::ScalarPath(RecursiveUtilityError::InvalidDiscount)
+    );
+}
+
+#[test]
+fn caps_hierarchy_and_uniform_mass_reject_without_evaluation() {
+    let (spec, _) = fixture(&[vec![(1, 0, 1)]], &[1], /*common_mass*/ 1);
+    let mut bad = spec.clone();
+    bad.common_path_mass = MAX_RECURSIVE_INTEGER_MASS_V1 + 1;
+    assert!(prepare_recursive_measure_v1(bad).is_err());
+    let mut bad = spec.clone();
+    bad.roots[0].mass = u64::MAX;
+    assert!(prepare_recursive_measure_v1(bad).is_err());
+    let mut bad = spec.clone();
+    bad.root_weighting = RecursiveRootWeightingV1::Uniform;
+    bad.roots[0].mass = 2;
+    assert!(prepare_recursive_measure_v1(bad).is_err());
+    let mut bad = spec.clone();
+    bad.context.hierarchy.swap(0, 1);
+    assert!(prepare_recursive_measure_v1(bad).is_err());
+    let mut bad = spec;
+    bad.roots[0].path_pairs[0].candidate_event_count = 513;
+    assert!(prepare_recursive_measure_v1(bad).is_err());
+    let rows = vec![vec![(1, 0, 0)]; 65];
+    let (mut bad, _) = fixture(&rows, &vec![1; 65], /*common_mass*/ 1);
+    for root in &mut bad.roots {
+        root.path_pairs[0].baseline_event_count = 512;
+        root.path_pairs[0].candidate_event_count = 512;
+    }
+    assert_eq!(
+        prepare_recursive_measure_v1(bad).unwrap_err(),
+        RecursiveMeasureErrorV1::LimitExceeded("total events")
+    );
+}
+
+#[test]
+fn raw_path_change_and_cross_law_shard_mix_reject() {
+    let (spec, mut inputs) = fixture(&[vec![(1, 0, 1)]], &[1], /*common_mass*/ 1);
+    let prepared = prepare_recursive_measure_v1(spec).unwrap();
+    let pairs = evaluate_pairs(&prepared, &inputs);
+    let shard = make_recursive_shard_v1(&prepared, pairs).unwrap();
+    inputs[0].candidate.events[0].instant = q(/*raw*/ 2);
+    assert_eq!(
+        evaluate_recursive_path_pair_reference_v1(&prepared, &inputs[0]).unwrap_err(),
+        RecursiveMeasureErrorV1::BindingMismatch
+    );
+    let mut other = prepared.spec().clone();
+    other.context.law_digest = d("another-law");
+    let other = prepare_recursive_measure_v1(other).unwrap();
+    assert_eq!(
+        merge_recursive_shards_v1(&other, &[shard]).unwrap_err(),
+        RecursiveMeasureErrorV1::BindingMismatch
+    );
+}
+
+#[test]
+fn hia_numeric_wire_checks_all_reserved_bytes_and_failure_preimage() {
+    let mut value = path(0, 0, "wire", 0);
+    value.terminal = q(/*raw*/ -3);
+    value.events[0].discount = q(S / 2);
+    let reference = reference_recursive_scalar_v1(&value).unwrap();
+    assert_eq!(reference.hia_request().input().len(), 88);
+    assert_eq!(reference.expected_output().len(), 80);
+    assert_eq!(&reference.hia_request().input()[..8], b"NDUREC01");
+    assert_eq!(&reference.expected_output()[..8], b"NDURSO01");
+    assert_eq!(
+        &reference.expected_output()[64..72],
+        &(-2_i64).to_le_bytes()
+    );
+    assert_eq!(
+        &reference.expected_output()[72..80],
+        &(-3_i64).to_le_bytes()
+    );
+    assert!(
+        check_hia_recursive_numeric_output_v1(&reference, 0, reference.expected_output()).is_ok()
+    );
+    let mut corrupt = reference.expected_output().to_vec();
+    corrupt[32] = 1;
+    assert_eq!(
+        check_hia_recursive_numeric_output_v1(&reference, 0, &corrupt).unwrap_err(),
+        RecursiveMeasureErrorV1::HiaOutputMismatch
+    );
+    let initial = reference.hia_request().initial_output();
+    for status in 1..=6 {
+        assert_eq!(
+            check_hia_recursive_numeric_output_v1(&reference, status, initial).unwrap_err(),
+            RecursiveMeasureErrorV1::HiaStatus(status)
+        );
+    }
+    let mut changed = initial.to_vec();
+    changed[0] ^= 1;
+    assert_eq!(
+        check_hia_recursive_numeric_output_v1(&reference, 4, &changed).unwrap_err(),
+        RecursiveMeasureErrorV1::InvalidHiaBytes
+    );
+    assert_eq!(
+        check_hia_recursive_numeric_output_v1(&reference, 7, initial).unwrap_err(),
+        RecursiveMeasureErrorV1::InvalidHiaBytes
+    );
+}
+
+#[test]
+fn unknown_owner_unknown_price_and_incomplete_price_categories_reject() {
+    let (spec, _) = fixture(&[vec![(1, 0, 1)]], &[1], /*common_mass*/ 1);
+    let prepared = prepare_recursive_measure_v1(spec).unwrap();
+    assert_eq!(
+        resolve_recursive_measure_context_v1(&prepared, &SyntheticContextSource(None)).unwrap_err(),
+        RecursiveMeasureErrorV1::UnknownOwner
+    );
+    let source = registered(&prepared, synthetic_prices());
+    assert_eq!(
+        resolve_recursive_measure_context_v1(&prepared, &source).unwrap_err(),
+        RecursiveMeasureErrorV1::UnknownPricing
+    );
+
+    let mut spec = prepared.spec().clone();
+    let prices = synthetic_prices();
+    spec.costs.pricing_digest = Some(Digest32::of_bytes(&pricing_bytes(Some(&prices)).unwrap()));
+    let prepared = prepare_recursive_measure_v1(spec).unwrap();
+    let mut source = registered(&prepared, prices.clone());
+    assert!(
+        !resolve_recursive_measure_context_v1(&prepared, &source)
+            .unwrap()
+            .conditional_prices()
+    );
+    source.0.as_mut().unwrap().owner_id = id("unregistered-owner");
+    assert_eq!(
+        resolve_recursive_measure_context_v1(&prepared, &source).unwrap_err(),
+        RecursiveMeasureErrorV1::UnknownOwner
+    );
+    let mut source = registered(&prepared, prices);
+    source.0.as_mut().unwrap().pricing.pop();
+    assert_eq!(
+        resolve_recursive_measure_context_v1(&prepared, &source).unwrap_err(),
+        RecursiveMeasureErrorV1::UnknownPricing
+    );
+}
+
+#[test]
+fn declared_scenario_prices_remain_conditional_and_duplicate_costs_reject() {
+    let (mut spec, _) = fixture(&[vec![(1, 0, 1)]], &[1], /*common_mass*/ 1);
+    let mut prices = synthetic_prices();
+    prices[0].authority = WeightPriceAuthority::DeclaredScenario {
+        declaration_digest: d("synthetic-declared-scenario"),
+    };
+    spec.costs.pricing_digest = Some(Digest32::of_bytes(&pricing_bytes(Some(&prices)).unwrap()));
+    let prepared = prepare_recursive_measure_v1(spec).unwrap();
+    assert!(
+        resolve_recursive_measure_context_v1(&prepared, &registered(&prepared, prices))
+            .unwrap()
+            .conditional_prices()
+    );
+    let mut bad = prepared.spec().clone();
+    bad.costs.accounts[1].accounting_id = bad.costs.accounts[0].accounting_id.clone();
+    assert!(prepare_recursive_measure_v1(bad).is_err());
+    let mut bad = prepared.spec().clone();
+    bad.costs.accounts[0].treatment = RecursiveCostTreatmentV1::SharedSunkAtDecision;
+    bad.costs.accounts[0].arm = RecursiveCostArmV1::Candidate;
+    assert!(prepare_recursive_measure_v1(bad).is_err());
+}
+
+struct SyntheticHiaPort(BTreeMap<[u8; 32], HiaRecursiveObservationV1>);
+impl RecursiveHiaOwnerPortV1 for SyntheticHiaPort {
+    fn execute_recursive_scalar(
+        &mut self,
+        request: &HiaRecursiveRequestV1,
+    ) -> Result<HiaRecursiveObservationV1, RecursiveMeasureErrorV1> {
+        self.0
+            .get(request.request_digest().as_array())
+            .cloned()
+            .ok_or(RecursiveMeasureErrorV1::BindingMismatch)
+    }
+}
+
+#[test]
+fn owner_port_agreement_is_explicit_and_never_native_authentication() {
+    let (mut spec, inputs) = fixture(&[vec![(1, 0, 1)]], &[1], /*common_mass*/ 1);
+    spec.execution_policy = RecursiveExecutionPolicyV1::RequireHiaOwnerPortAgreement;
+    let prices = synthetic_prices();
+    spec.costs.pricing_digest = Some(Digest32::of_bytes(&pricing_bytes(Some(&prices)).unwrap()));
+    let prepared = prepare_recursive_measure_v1(spec).unwrap();
+    let context =
+        resolve_recursive_measure_context_v1(&prepared, &registered(&prepared, prices)).unwrap();
+    let pair = evaluate_recursive_path_pair_reference_v1(&prepared, &inputs[0]).unwrap();
+    assert_eq!(
+        make_recursive_shard_v1(&prepared, vec![pair.clone()]).unwrap_err(),
+        RecursiveMeasureErrorV1::MissingHiaEvidence
+    );
+    let observations = [
+        mock_hia_observation(&prepared, pair.baseline(), "synthetic-exec-parent"),
+        mock_hia_observation(&prepared, pair.candidate(), "synthetic-exec-candidate"),
+    ];
+    let mut port = SyntheticHiaPort(
+        observations
+            .iter()
+            .map(|observation| (*observation.request_digest.as_array(), observation.clone()))
+            .collect(),
+    );
+    let returned = [
+        port.execute_recursive_scalar(pair.baseline().hia_request())
+            .unwrap(),
+        port.execute_recursive_scalar(pair.candidate().hia_request())
+            .unwrap(),
+    ];
+    let native = bind_hia_recursive_pair_v1(&prepared, &context, pair.clone(), returned).unwrap();
+    let cohort = merge_recursive_shards_v1(
+        &prepared,
+        &[make_recursive_shard_v1(&prepared, vec![native]).unwrap()],
+    )
+    .unwrap();
+    assert_eq!(cohort.hia_owner_port_pairs(), 1);
+    assert!(!cohort.native_execution_authenticated_by_this_module());
+    assert!(!cohort.global_ndu_comparison_evaluated());
+    assert!(!cohort.authority().grants_any());
+
+    let mut wrong = observations.clone();
+    wrong[0].target.owner_id = id("unknown-hia-owner");
+    assert_eq!(
+        bind_hia_recursive_pair_v1(&prepared, &context, pair.clone(), wrong).unwrap_err(),
+        RecursiveMeasureErrorV1::UnknownHiaOwner
+    );
+    let mut wrong = observations.clone();
+    wrong[0].request_digest = d("wrong-request");
+    assert_eq!(
+        bind_hia_recursive_pair_v1(&prepared, &context, pair.clone(), wrong).unwrap_err(),
+        RecursiveMeasureErrorV1::BindingMismatch
+    );
+    let mut wrong = observations;
+    wrong[1].output[64] ^= 1;
+    assert_eq!(
+        bind_hia_recursive_pair_v1(&prepared, &context, pair, wrong).unwrap_err(),
+        RecursiveMeasureErrorV1::HiaOutputMismatch
+    );
+}
+
+#[test]
+fn counts_mass_and_wide_accumulator_have_explicit_limits() {
+    let (spec, _) = fixture(&[vec![(1, 0, 0)]], &[1], /*common_mass*/ 1);
+    let mut bad = spec.clone();
+    bad.roots = vec![bad.roots[0].clone(); MAX_RECURSIVE_ROOTS_V1 + 1];
+    assert_eq!(
+        prepare_recursive_measure_v1(bad).unwrap_err(),
+        RecursiveMeasureErrorV1::LimitExceeded("roots")
+    );
+    let mut bad = spec;
+    bad.roots[0].path_pairs =
+        vec![bad.roots[0].path_pairs[0].clone(); MAX_RECURSIVE_PATH_PAIRS_V1 + 1];
+    assert_eq!(
+        prepare_recursive_measure_v1(bad).unwrap_err(),
+        RecursiveMeasureErrorV1::LimitExceeded("path pairs")
+    );
+    let mass = MAX_RECURSIVE_INTEGER_MASS_V1;
+    let (spec, inputs) = fixture(&[vec![(mass, i64::MIN, i64::MAX)]], &[mass], mass);
+    let prepared = prepare_recursive_measure_v1(spec).unwrap();
+    let result = all_in_one(&prepared, &inputs);
+    let denominator = mass * mass;
+    let difference = i128::from(i64::MAX) - i128::from(i64::MIN);
+    assert_eq!(result.delta().denominator(), denominator);
+    assert_eq!(
+        result.delta().numerator_raw(),
+        i128::from(denominator) * difference
+    );
+    assert_eq!(
+        result.delta().directed_raw_band().unwrap().upper_raw,
+        difference
+    );
+    let (bad, _) = fixture(
+        &[vec![(1, 0, 0)], vec![(1, 0, 0)]],
+        &[1, u64::MAX],
+        /*common_mass*/ 1,
+    );
+    assert_eq!(
+        prepare_recursive_measure_v1(bad).unwrap_err(),
+        RecursiveMeasureErrorV1::Arithmetic
+    );
+}
+
+#[test]
+fn complete_path_expectation_keeps_clip_inside_each_path() {
+    let (mut spec, mut inputs) =
+        fixture(&[vec![(1, 0, 0), (1, 0, 0)]], &[1], /*common_mass*/ 2);
+    spec.context.lower = q(/*raw*/ 0);
+    spec.context.upper = q(S);
+    for (j, input) in inputs.iter_mut().enumerate() {
+        for path in [&mut input.baseline, &mut input.candidate] {
+            path.lower = q(/*raw*/ 0);
+            path.upper = q(S);
+            path.events[0].instant = q(S / 2);
+            path.events[0].discount = q(S);
+            path.terminal = q(if j == 0 { 0 } else { S });
+        }
+    }
+    repin(&mut spec, &inputs);
+    let prepared = prepare_recursive_measure_v1(spec).unwrap();
+    let result = all_in_one(&prepared, &inputs);
+    assert_eq!(result.candidate().numerator_raw(), i128::from(3 * S / 2));
+    assert_eq!(result.candidate().denominator(), 2);
+    assert_eq!(
+        result.candidate().directed_raw_band().unwrap().lower_raw,
+        i128::from(3 * S / 4)
+    );
+    let mut wrong_nested = inputs[0].candidate.clone();
+    wrong_nested.terminal = q(S / 2);
+    assert_eq!(
+        reference_recursive_scalar_v1(&wrong_nested)
+            .unwrap()
+            .values()[0]
+            .raw(),
+        S
+    );
+}
+
+#[test]
+fn discounted_recursive_value_does_not_relabel_undiscounted_gain() {
+    let (mut spec, mut inputs) = fixture(&[vec![(1, 0, 0)]], &[1], /*common_mass*/ 1);
+    spec.context.lower = q(-4 * S);
+    spec.context.upper = q(4 * S);
+    let pair = &mut inputs[0];
+    for (is_candidate, path) in [(false, &mut pair.baseline), (true, &mut pair.candidate)] {
+        path.lower = q(-4 * S);
+        path.upper = q(4 * S);
+        path.events[0].instant = q(if is_candidate { -S } else { 0 });
+        path.events[0].discount = q(S / 4);
+        path.events.push(UtilityEvent {
+            sequence: 2,
+            event_digest: d(if is_candidate {
+                "candidate-second"
+            } else {
+                "parent-second"
+            }),
+            preference_digest: d("synthetic-event-preference"),
+            instant: q(if is_candidate { 9 * S / 4 } else { S }),
+            discount: q(/*raw*/ 0),
+        });
+    }
+    repin(&mut spec, &inputs);
+    let prepared = prepare_recursive_measure_v1(spec).unwrap();
+    let result = all_in_one(&prepared, &inputs);
+    assert_eq!(result.baseline().numerator_raw(), i128::from(S / 4));
+    assert_eq!(result.candidate().numerator_raw(), i128::from(-7 * S / 16));
+    assert!(result.delta().numerator_raw() < 0);
+    // The undiscounted sum would improve from S to 5*S/4.
+}
+
+#[test]
+fn single_step_entry_is_separate_and_rejects_long_paths() {
+    let value = path(0, 0, "single", 17);
+    let full = reference_recursive_scalar_v1(&value).unwrap();
+    let single = reference_recursive_single_step_v1(&value).unwrap();
+    assert_eq!(full.expected_output(), single.expected_output());
+    assert_eq!(full.hia_request().input(), single.hia_request().input());
+    assert_eq!(
+        single.hia_request().entrypoint(),
+        "wsp_recursive_step_q32_v1"
+    );
+    assert_ne!(
+        full.hia_request().request_digest(),
+        single.hia_request().request_digest()
+    );
+    let mut long = value;
+    let mut second = long.events[0].clone();
+    second.sequence = 2;
+    second.event_digest = d("synthetic-second-event");
+    long.events.push(second);
+    assert_eq!(
+        reference_recursive_single_step_v1(&long).unwrap_err(),
+        RecursiveMeasureErrorV1::LimitExceeded("single-step horizon")
+    );
+    let (mut spec, mut inputs) = fixture(&[vec![(1, 0, 1)]], &[1], /*common_mass*/ 1);
+    spec.execution_policy = RecursiveExecutionPolicyV1::RequireHiaOwnerPortAgreement;
+    spec.context.hia_target.as_mut().unwrap().kernel = RecursiveHiaKernelV1::SingleStepQ32V1;
+    let prepared = prepare_recursive_measure_v1(spec.clone()).unwrap();
+    let pair = evaluate_recursive_path_pair_reference_v1(&prepared, &inputs[0]).unwrap();
+    assert_eq!(
+        pair.baseline().hia_request().entrypoint(),
+        HIA_RECURSIVE_STEP_ENTRY_V1
+    );
+    inputs[0].candidate = long;
+    repin(&mut spec, &inputs);
+    assert_eq!(
+        prepare_recursive_measure_v1(spec).unwrap_err(),
+        RecursiveMeasureErrorV1::LimitExceeded("single-step horizon")
+    );
+}
