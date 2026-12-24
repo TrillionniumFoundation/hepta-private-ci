@@ -535,3 +535,12 @@ python3 joint_votes_eval.py
 python3 joint_votes_live.py "$DEBIT"
 python3 verify_joint_votes.py
 ~~~
+
+## 23　资本乘加
+
+复用第 2 节的 cost.json 与 objective.json。对 weighted、portion、quarter 分别运行同名 Python 文件生成工作负载。按顺序将费用文件的 1260 换为 615、450、342，按原工具流程重新构建同名 HIA 源。前两份保留失败状态，实验未使用这两份机器码。仅在 quarter 的三项验证及产物摘要均吻合后，设置 QUARTER 为实际动态库路径。DEBIT 沿用前节。公开核对仅需前一行。
+
+~~~
+python3 verify_quarter.py
+python3 native_quarter.py "$QUARTER" "$DEBIT"
+~~~
