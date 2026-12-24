@@ -62,7 +62,7 @@ def decisions(scores,split=512):
     return dict(direct=direct,filtered=filtered,primary=proposed),dict(outside=cut,cancel=level)
 
 
-def train(dev,texts):
+def cohort(dev):
     cal = sorted((r for r in dev if label(r[1])==3),key=lambda r:root(["gate-cal",r[0]]))[:512]
     skip = set(cal)
     available = [r for r in dev if r not in skip]
@@ -71,10 +71,19 @@ def train(dev,texts):
                   key=lambda i:root(["gate-train",available[i][0]]))[:64] for k in names),[])
     require(len(cal)==512 and len(names)==27 and len(set(idx))==1728,"cohort")
     y = np.eye(27)[[names.index(available[i][1]) for i in idx]]
+    return available,idx,y,cal
+
+
+def vocabulary():
+    return FeatureUnion([("words",TfidfVectorizer(ngram_range=(1,2),max_features=8192)),
+                        ("chars",TfidfVectorizer(analyzer="char_wb",ngram_range=(3,5),max_features=8192))])
+
+
+def train(dev,texts):
+    available,idx,y,cal = cohort(dev)
     extra = [norm(x) for x in [*REQUESTS["conflicting"],*DENIALS]]
     start = time.perf_counter_ns()
-    vec = FeatureUnion([("words",TfidfVectorizer(ngram_range=(1,2),max_features=8192)),
-                        ("chars",TfidfVectorizer(analyzer="char_wb",ngram_range=(3,5),max_features=8192))])
+    vec = vocabulary()
     x = normalize(vec.fit_transform([s for s,_ in available])[idx])
     z = normalize(vec.transform([s for s,_ in cal]+texts+extra))
     centroid = z@normalize(np.asarray(x.T@y).T).T
