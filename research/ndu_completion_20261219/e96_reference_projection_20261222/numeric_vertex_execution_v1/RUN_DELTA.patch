@@ -1,0 +1,153 @@
+--- execution_review_v2/run_vertex_lp.py
++++ numeric_execution_review_v1/run_numeric_vertex.py
+@@ -137,13 +137,17 @@
+ import traceback
+ 
+ CORE = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/core_review_v1")
++LEGACY = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v2")
++NUMERIC = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_core_review_v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_execution_review_v1")
++LEGACY_PIN = dict(bytes=2789,sha256="0844421bc1a6212f1ffb39a2f6904652512aa4c771dec91251d6670ea7305539")
++NUMERIC_PIN = dict(bytes=1559,sha256="fa261aea38b666e023ff77d077b45459abefeb0a9b1bb491b7c1d393f5bfb273")
+-ROOT = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v2")
+ CORE_PIN = dict(bytes=3053,sha256="d1234f3dc781596b5b6200f2c5f6f02826651a2d3ac7e5f1e23b01de107bc9b7")
+ RUNS = {
++ "qualification":dict(root="/home/qian-qi/.cache/ndu-e96-robust-numeric-qualification-282018167c22-v1",
++    key="ndu-e96-robust-numeric-qualification-282018167c22-v1",work_seconds=240,final_seconds=280),
++ "actual":dict(root="/home/qian-qi/.cache/ndu-e96-robust-numeric-result-282018167c22-v1",
++    key="ndu-e96-robust-numeric-actual-282018167c22-v1",work_seconds=840,final_seconds=880)}
+- "qualification":dict(root="/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-qualification-282018167c22-v2",
+-    key="ndu-e96-robust-vertex-lp-qualification-282018167c22-v2",work_seconds=240,final_seconds=280),
+- "actual":dict(root="/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-result-282018167c22-v2",
+-    key="ndu-e96-robust-vertex-lp-actual-282018167c22-v2",work_seconds=840,final_seconds=880)}
+ 
+ 
+ def qualification(book, value, source_pin):
+@@ -164,11 +168,12 @@
+     need(result["stage"]=="qualification" and result["passed"] is True
+          and result["failure"] is None and result["source_manifest"]==source_pin
+          and result["core_manifest"]==CORE_PIN
++         and result["numeric_core_manifest"]==NUMERIC_PIN and result["legacy_manifest"]==LEGACY_PIN
+          and result["source_before_after_equal"] is result["runtime_before_after_equal"] is True
+          and study["passed"] is True and study["expected_outcomes"]==25
+          and len(study["outcomes"])==25 and all(v["passed"] is True for v in study["outcomes"])
++         and study["expected_APIs"]==45 and study["successful_proposals"]==20
++         and study["successful_checks"]==16 and study["expected_API_rejections"]==9
+-         and study["successful_proposals"]==study["successful_checks"]==18
+-         and study["expected_API_rejections"]==7
+          and result["progress"]["cleanup_failures"]==[]
+          and result["output"]["errors"]==[], "same_source_complete_finite_qualification")
+     return dict(result=observed,H=public)
+@@ -192,7 +197,7 @@
+     bootstrap(boot)
+     from e96_qual_owner_io import Book, inventory, need
+     import e96_qual_owner_gate as gate
++    need(__debug__ and Path(__file__).resolve(strict=True)==ROOT/"run_numeric_vertex.py",
+-    need(__debug__ and Path(__file__).resolve(strict=True)==ROOT/"run_vertex_lp.py",
+          "fixed_unoptimized_vertex_entry")
+     book = Book(checkpoint)
+     auth, auth_pin = book.json(Path(sys.argv[2]))
+@@ -200,15 +205,19 @@
+          and set(auth)=={"schema","stage","idempotency_key","run_root","source_manifest",
+                         "publications","qualification","actual_matrix_LP_authorized",
+                         "model_or_AD_authorized"}
++         and auth["schema"]=="hepta.robust-vertex.numeric-authorization.v1"
+-         and auth["schema"]=="hepta.robust-vertex-LP.authorization.v1"
+          and auth["stage"]==stage and auth["idempotency_key"]==profile["key"]
+          and auth["run_root"]==str(run) and auth["model_or_AD_authorized"] is False
+          and auth["actual_matrix_LP_authorized"] is (stage=="actual")
++         and set(auth["publications"])=={"entry","core","numeric_core","legacy_execution"}, "single_stage_actual_authorization")
+-         and set(auth["publications"])=={"entry","core"}, "single_stage_actual_authorization")
+     own, own_pin = book.json(ROOT/"SOURCE_MANIFEST.json",auth["source_manifest"])
+     gate.publication(auth["publications"]["entry"],own_pin["sha256"])
+     gate.publication(auth["publications"]["core"],CORE_PIN["sha256"],
+                      "57b450c3dfd377ddb297fe86beb2c412e091e13f")
++    gate.publication(auth["publications"]["numeric_core"],NUMERIC_PIN["sha256"],
++                     "9b77e0534e7db3a645d3d0a65355c437c6cca397")
++    gate.publication(auth["publications"]["legacy_execution"],LEGACY_PIN["sha256"],
++                     "f57d575b01251a78d10ddf43edc67bb751b33ead")
+     if stage=="actual":
+         prior = qualification(book,auth["qualification"],own_pin)
+     else:
+@@ -221,7 +230,8 @@
+     metadata = Metadata()
+     state, study, output, reader, primary = {}, None, None, None, None
+     before = after = runtime_before = runtime_after = modules_before = modules_after = None
++    roots = [(ROOT,own_pin),(CORE,CORE_PIN),(NUMERIC,NUMERIC_PIN),(LEGACY,LEGACY_PIN)]
++    numeric_environment = None
+-    roots = [(ROOT,own_pin),(CORE,CORE_PIN)]
+     try:
+         metadata.write(run/"AUTHORIZATION_COPY.json",auth)
+         before = source(book,roots,bindings["files"])
+@@ -230,18 +240,26 @@
+         extra, unused = book.json(Path(bindings["extra"]["path"]),bindings["extra"])
+         runtime_before = gate.runtime(book,retained,extra)
+         metadata.write(run/"RUNTIME_BEFORE.json",runtime_before)
++        import_roots = [ROOT,NUMERIC,LEGACY,CORE,Path(bindings["scalar_root"]),Path(bindings["output_root"]),
+-        import_roots = [ROOT,CORE,Path(bindings["scalar_root"]),Path(bindings["output_root"]),
+                         Path(bindings["arithmetic_root"]),QUAL]
+         expected_paths = [str(p) for p in import_roots+[gate.STDLIB,gate.STDLIB/"lib-dynload",gate.SITE]]
+         sys.path[:] = expected_paths
++        thread_keys=("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS",
++                     "NUMEXPR_NUM_THREADS","VECLIB_MAXIMUM_THREADS")
++        numeric_environment=dict(before={k:os.environ.get(k) for k in thread_keys},
++            fixed={k:"1" for k in thread_keys},
++            scope="Explicit process-local configured values; actual hardware FLOPs not inferred.")
++        for key in thread_keys: os.environ[key]="1"
+         import numpy
++        need(numpy.__version__=="2.3.5","same_fixed_numpy_runtime")
++        numeric_environment["after"]={k:os.environ.get(k) for k in thread_keys}
+         from vertex_lp_output import LPOutput
+         output = LPOutput(run)
+         if stage=="qualification":
++            from qualify_numeric_vertex import execute
+-            from qualify_vertex_lp import execute
+         else:
+             from vertex_matrix_io import ReadSet
++            from numeric_matrix_study import execute
+-            from vertex_matrix_study import execute
+         module_roots = [str(p) for p in import_roots]
+         modules_before = gate.modules(module_roots,expected_paths)
+         if stage=="qualification":
+@@ -288,8 +306,9 @@
+         if primary is None: primary = error
+     passed = primary is None and study is not None and study["passed"] is True
+     failure = None if primary is None else dict(type=type(primary).__name__,message=str(primary))
++    result = dict(schema="hepta.robust-vertex.numeric-direct-result.v1",stage=stage,passed=passed,
+-    result = dict(schema="hepta.robust-vertex-LP.direct-result.v1",stage=stage,passed=passed,
+         failure=failure,study=study,progress=state,source_manifest=own_pin,core_manifest=CORE_PIN,
++        numeric_core_manifest=NUMERIC_PIN,legacy_manifest=LEGACY_PIN,numeric_environment=numeric_environment,
+         qualification=prior,inputs=None if reader is None else reader.report(),
+         output=None if output is None else output.report(),bootstrap=boot,
+         metadata_reads_before_RESULT=book.report(),
+@@ -302,13 +321,13 @@
+         actual_qplus_or_global_improvement_proved=False,actual_H_terminal_required=True)
+     metadata.write(run/"RESULT.json",result)
+     if deadline_failure:
++        print(json.dumps(dict(schema="hepta.robust-vertex.numeric-terminal.v1",passed=False,
+-        print(json.dumps(dict(schema="hepta.robust-vertex-LP.terminal.v1",passed=False,
+             complete=False,failure=failure,result=metadata.pins[str(run/"RESULT.json")],
+             final_inventory=None,deadline_failure=True),sort_keys=True,separators=(",",":")),flush=True)
+         return 1
+     found = inventory(run,final_checkpoint,192 << 20,64)
+     files = {name:book.read(run/name,limit=64 << 20) for name in sorted(found["files"])}
++    metadata.write(run/"MANIFEST.json",dict(schema="hepta.robust-vertex.numeric-files.v1",files=files))
+-    metadata.write(run/"MANIFEST.json",dict(schema="hepta.robust-vertex-LP.files.v1",files=files))
+     book.read(run/"MANIFEST.json",metadata.pins[str(run/"MANIFEST.json")],1 << 20)
+     final = inventory(run,final_checkpoint,192 << 20,64)
+     if passed:
+@@ -319,10 +338,12 @@
+             expected.update(call[k] for k in ("output_file","failure_file") if k in call)
+         if stage=="qualification":
+             expected.add("QUALIFICATION.json")
++            need(len(expected)==56,"all_fixed_qualification_outputs")
++        else:
++            need(len(expected)==19,"all_fixed_actual_outputs")
+-            need(len(expected)==54,"all_fixed_qualification_outputs")
+         need(set(final["files"])==expected,"complete_output_inventory_including_final_metadata")
+     final_checkpoint()
++    print(json.dumps(dict(schema="hepta.robust-vertex.numeric-terminal.v1",stage=stage,passed=passed,
+-    print(json.dumps(dict(schema="hepta.robust-vertex-LP.terminal.v1",stage=stage,passed=passed,
+         result=metadata.pins[str(run/"RESULT.json")],manifest=metadata.pins[str(run/"MANIFEST.json")],
+         final_inventory=final,explicit_read_bytes=book.bytes+(0 if reader is None else reader.bytes),
+         metadata_reserved=metadata.reserved,elapsed_before_stdout_seconds=time.monotonic()-start,
