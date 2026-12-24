@@ -149,7 +149,9 @@ async fn physical_memory_guard_rechecks_sqlite_after_last_admission_verifier() {
         "objective_memory_physical_input_unavailable"
     );
     assert!(
-        error.detail().contains("final CognitiveStore owner cut changed"),
+        error
+            .detail()
+            .contains("final CognitiveStore owner cut changed"),
         "{}",
         error.detail()
     );
