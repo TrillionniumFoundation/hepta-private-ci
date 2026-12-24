@@ -1,0 +1,36 @@
+hia-asm.v1 hepta.hia.program.v6 hcsn_moment_pair
+exports(moment_pair)
+fn moment_pair(a:u64,b:u64,m:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64,m:u64)
+  mask:u64 = const() {"value":4294967295}
+  shift:u64 = const() {"value":32}
+  cap:u64 = const() {"value":4261413375}
+  scale:u64 = const() {"value":255}
+  al:u64 = bit.and(a,mask)
+  ah:u64 = int.shr.checked(a,shift)
+  bl:u64 = bit.and(b,mask)
+  bh:u64 = int.shr.checked(b,shift)
+  m8:u64 = bit.and(m,scale)
+  l:u64 = int.mul.checked(bl,m8)
+  h:u64 = int.mul.checked(bh,m8)
+  lo:u64 = int.add.checked(al,l)
+  hi:u64 = int.add.checked(ah,h)
+  lok:bool = compare.le(lo,cap)
+  hik:bool = compare.le(hi,cap)
+  bok:bool = compare.le(bl,cap)
+  topok:bool = compare.le(bh,cap)
+  mok:bool = compare.le(m,scale)
+  legalout:bool = bool.and(lok,hik)
+  legalin:bool = bool.and(bok,topok)
+  both:bool = bool.and(legalout,legalin)
+  ok:bool = bool.and(both,mok)
+  branch ok valid(lo,hi) invalid()
+block valid(low:u64,high:u64)
+  power:u64 = const() {"value":32}
+  upper:u64 = int.shl.checked(high,power)
+  result:u64 = bit.or(low,upper)
+  ret(result)
+block invalid()
+  sentinel:u64 = const() {"value":4294967295}
+  ret(sentinel)
+end
