@@ -1,0 +1,284 @@
+{
+  "schema": "hepta.hcsn.two-discount-identification.delivery.v1",
+  "generated_utc": "2026-12-18T09:18:29.879259+00:00",
+  "source_commit": "f8547b4ca9061ed39e89a201a31f93baa0888bcc",
+  "raw_evidence_commit": "444569d4c8077eecf5cf91b239cdffd0fd7b5e03",
+  "raw_publication_status": "Original first-run outputs and execution/review receipts published by root after reconnection.",
+  "execution_exit_code": 0,
+  "formal_case_counts": {
+    "density_and_covariance": 6,
+    "jacobian": 3,
+    "near_discount": 3,
+    "expected_rejections": 11,
+    "total": 23
+  },
+  "all_formal_cases_passed": true,
+  "near_sensitivity_check_passed": true,
+  "development_tests_passed": 7,
+  "summary_sha256": "9782ea7d5fe9c5720ce64d377f4d824967759d216b0e4d1f4e8bf6de056d724a",
+  "source_current_matches_run": {
+    "inverse.py": true,
+    "test_inverse.py": true,
+    "verify.py": true,
+    "protocol.json": true,
+    "README.md": true
+  },
+  "recovery": {
+    "original_files_preserved": true,
+    "formal_panel_rerun": false,
+    "raw_reconstructed_from_summary": false,
+    "case_files_rechecked": 23,
+    "receipt": "recovery_review.json"
+  },
+  "metrics": {
+    "max_drift_absolute_error": 2.6645352591003757e-15,
+    "max_sigma_relative_error": 7.882583474838611e-15,
+    "max_mean_relative_error": 3.309803779598706e-16,
+    "max_covariance_absolute_error": 8.326672684688674e-17,
+    "max_covariance_relative_error": 6.484530621891047e-16,
+    "max_precision_agreement_relative_error": "9.51623159328723E-100",
+    "max_jacobian_scaled_absolute_error": 1.5137019463717975e-11,
+    "max_near_physical_relative_error": 4.975408973706408e-10,
+    "max_near_exact_input_scaled_error": 2.2709107322905353e-16
+  },
+  "interpretation": "Local known-distance constant-coefficient perpetual identification. Same-path covariance retained; near-discount arbitrary perturbation conditioning does not imply diverging paired-sample variance. No performance or finite-sample learning claim.",
+  "frozen_readme_modified": false,
+  "inventory_excludes_manifest_itself": true,
+  "file_count_excluding_manifest": 39,
+  "files": [
+    {
+      "path": "README.md",
+      "group": "frozen_source",
+      "bytes": 7520,
+      "sha256": "4080379423ea4a9df354ab6f19214a8b922edb93447d56393fd6cb1441f943f6"
+    },
+    {
+      "path": "RESULTS_ZH.md",
+      "group": "postrun_report_or_review",
+      "bytes": 6755,
+      "sha256": "9fe5ba4704ddd86a74a6235131dce4b01a63020dba8b1e98ce41d5065f51d324"
+    },
+    {
+      "path": "SAME_PATH_LIMIT_ZH.md",
+      "group": "postrun_report_or_review",
+      "bytes": 5860,
+      "sha256": "1eec6e9e4242a0d47cfedb96034c2b56dd3253ea78f6a0f6e9ca09655a10416f"
+    },
+    {
+      "path": "development_tests_v1.json",
+      "group": "development_receipt",
+      "bytes": 1524,
+      "sha256": "943dc0504f743e73b13ec7729822b00e8b01f2f97a495ed958f63b2377546566"
+    },
+    {
+      "path": "execution_run_v1.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 2122,
+      "sha256": "ec59936a2798c8d94e990fd3f5e1125134a73df24cdb26543958ee4326a1eab8"
+    },
+    {
+      "path": "format_source_identity.json",
+      "group": "development_receipt",
+      "bytes": 2000,
+      "sha256": "f1ae205a553c381c1b2df97507b76d7e72d12d58bea8e8c8dea3d3a9b515a8cf"
+    },
+    {
+      "path": "frozen_ready_v1.json",
+      "group": "development_receipt",
+      "bytes": 2010,
+      "sha256": "b9477bf0ee24f1967264895d67e02e9049e24532207ea3ea7830bb891c8309bb"
+    },
+    {
+      "path": "independent_review.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 2298,
+      "sha256": "5882ee6646ca91a9fa10be19fb789351a759a85aa8ba8f190d4927ee648d1014"
+    },
+    {
+      "path": "inverse.py",
+      "group": "frozen_source",
+      "bytes": 11000,
+      "sha256": "dc5ba38692cf4877477b288bca12c10a8658a4eacfde17de0e3ca70b577af1af"
+    },
+    {
+      "path": "lint_source_identity.json",
+      "group": "development_receipt",
+      "bytes": 1121,
+      "sha256": "ea5a7a4443da2c6918d01629a959cfe24e18bb04200f2c7c26b2867f266f70f0"
+    },
+    {
+      "path": "protocol.json",
+      "group": "frozen_source",
+      "bytes": 4160,
+      "sha256": "0d15fde37648fedde0d1a3e6bf88891bfe61c9036ff115dc5f6e77af4b7a6ebd"
+    },
+    {
+      "path": "recovery_review.json",
+      "group": "postrun_report_or_review",
+      "bytes": 2397,
+      "sha256": "fe140c9c9f843bc3fc6716e7a5e3813e97139344a047058adf2007cf50b2a7d5"
+    },
+    {
+      "path": "run_v1/density_fast_negative.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 4437,
+      "sha256": "3b27e7f848853944a11e557b9057e45ee51ca4a83ef1d742f24cc2bf7d2baf58"
+    },
+    {
+      "path": "run_v1/density_fast_positive.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 4456,
+      "sha256": "4780f25d011d6f17a25b1feae1b4cecd0c066df6a9e880a3553fda6a9191ec5a"
+    },
+    {
+      "path": "run_v1/density_negative.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 4502,
+      "sha256": "0dae94f3bcb61adf7f63582cf507ccd7ee9ddf04203a44f3832eb31b364788f1"
+    },
+    {
+      "path": "run_v1/density_positive.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 4462,
+      "sha256": "44e15e80ce6d0d12b6a72fcefe070361888c24da3c74289a22540d261943ce44"
+    },
+    {
+      "path": "run_v1/density_zero.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 4483,
+      "sha256": "fe1e32628d52636ceb12450b1e700b26381ec774b59e027d4991acdbd8438ec1"
+    },
+    {
+      "path": "run_v1/density_zero_small_probability.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 4483,
+      "sha256": "bd41119cd8526cbb42371f21682e40d3b5ac6913c360d1c4f5857263c0cbb522"
+    },
+    {
+      "path": "run_v1/jacobian_negative.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 593,
+      "sha256": "488a4dc434bcd2b0f0f7693dd697c78b91a979f3a4de512f63686a6e4204c424"
+    },
+    {
+      "path": "run_v1/jacobian_positive.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 594,
+      "sha256": "9f37d1b21ed22284d261257326c7905ea6da36a1f2e3baf9cab6b6b440137c9a"
+    },
+    {
+      "path": "run_v1/jacobian_zero.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 587,
+      "sha256": "3f71bc061392f67e95a18b640501a8c2ac797da10ce7cb1f7320e756a4707c2c"
+    },
+    {
+      "path": "run_v1/near_gap_1e2.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 1904,
+      "sha256": "d843773ff30aa879c51a9d984c1a4c770bfab3f49e7f2bb098ca90454d8c8ce8"
+    },
+    {
+      "path": "run_v1/near_gap_1e4.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 1905,
+      "sha256": "6aecc7a100ff45b3ac6425d1378724c184e84259ebb0476d399bc2d4d85d45ce"
+    },
+    {
+      "path": "run_v1/near_gap_1e6.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 1912,
+      "sha256": "8b79aa1bde02042b914d4e9d7470cd86a4b1e66bde6989d8355d49ebbfd27049"
+    },
+    {
+      "path": "run_v1/rejection_discount_order.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 278,
+      "sha256": "71a38a11492bef0be545d6f0370968eb4ef6114d58f97e00726cb0a3191318dd"
+    },
+    {
+      "path": "run_v1/rejection_infeasible_diffusion.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 282,
+      "sha256": "5a57d16f46406597e8a9f2e6ddafc4f87696c5d80fc9612b0b596cb4173dee06"
+    },
+    {
+      "path": "run_v1/rejection_nonpositive_distance.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 284,
+      "sha256": "93fbdf0a641ade0ee8512cd8a813b13e165a4efb035b9c23c812ec21c1a1f852"
+    },
+    {
+      "path": "run_v1/rejection_probability_one.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 268,
+      "sha256": "a692207e44b8698dc99f7e306c61d6bfaba98785355fed17bfc8673397e8e842"
+    },
+    {
+      "path": "run_v1/rejection_probability_order.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 270,
+      "sha256": "fd17fdd5960b8c82de21e4c1d641cdabe625517b73f535d355a3c3d1e29f0767"
+    },
+    {
+      "path": "run_v1/rejection_probability_zero.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 269,
+      "sha256": "9e0f2904cf2e64e0a1f2afe944936f54d0adc84c652543289edd94dde5a50b51"
+    },
+    {
+      "path": "run_v1/rejection_unrepresentable_parameters.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 293,
+      "sha256": "12e7ca5255051b1c06a2475b403f17db5ac7a6add0d15a9c021fa47cd28b95db"
+    },
+    {
+      "path": "run_v1/rejection_unresolved_diffusion_boundary.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 310,
+      "sha256": "2df0924d85909835cfc638525bd8a35353f1dc493a41022ed58d71947a545944"
+    },
+    {
+      "path": "run_v1/rejection_unresolved_discount_gap.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 319,
+      "sha256": "49a36c32a4320f792e287ef0647cf2803d0adaacdc531becfb9cedbdac100d88"
+    },
+    {
+      "path": "run_v1/rejection_unresolved_probability_gap.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 301,
+      "sha256": "44cb54fa22fc3c5a24452b1012b4fe05fdda163e436580587e17255694aa0a87"
+    },
+    {
+      "path": "run_v1/rejection_zero_diffusion_boundary.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 286,
+      "sha256": "d7d3b2f0032a2b930507e7bc3a1742a10e5334c7e534d12f645fbe8664fbdfd3"
+    },
+    {
+      "path": "run_v1/started.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 769,
+      "sha256": "4994ea717cd9c079d86efbd30dc1d97c341bdf202d504f9e3ff1e79c5ba65735"
+    },
+    {
+      "path": "run_v1/summary.json",
+      "group": "published_raw_or_execution_review",
+      "bytes": 45004,
+      "sha256": "9782ea7d5fe9c5720ce64d377f4d824967759d216b0e4d1f4e8bf6de056d724a"
+    },
+    {
+      "path": "test_inverse.py",
+      "group": "frozen_source",
+      "bytes": 7201,
+      "sha256": "35123579f0d823efce5dab6bd8c646d01a0311786d6df8d0dfb485d53196b6cc"
+    },
+    {
+      "path": "verify.py",
+      "group": "frozen_source",
+      "bytes": 15787,
+      "sha256": "e90e6d93e748f4a450a450b8c26deb9e7877f32e497317adc150b8c41c506b49"
+    }
+  ]
+}

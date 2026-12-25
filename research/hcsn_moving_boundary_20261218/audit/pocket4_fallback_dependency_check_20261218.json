@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.hcsn.pocket4-fallback-dependency-observation.v1",
+  "scope": "Read-only checks on the single configured host pocket4. No environment creation, installation, credentials, provider allocation or qualification execution.",
+  "frozen_source_commit": "5aa2d88759b67f35de88d16a283068dace42d7a0",
+  "historical_record": {
+    "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5aa2d88759b67f35de88d16a283068dace42d7a0/research/hcsn_moving_boundary_20261218/audit/compute_readiness.json",
+    "job_id": "1a287d12da5-774e-4787",
+    "torch": "2.13.0+cpu",
+    "explicit_interpreter_path_available": false,
+    "interpretation": "The historical summary contains no interpreter path, so it cannot identify the environment used by that earlier Torch observation."
+  },
+  "completed_probe": {
+    "request_time_utc": "2026-12-18T09:39:31.126Z",
+    "job_id": "1a288857d18-774e-4da7",
+    "idempotency_key": "hcsn-cusp-fallback-pocket4-20261218-v1",
+    "status": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stderr_bytes": 0,
+    "observation": {
+      "observed_utc": "2026-12-18T09:39:53.207880+00:00",
+      "sys_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "modules": {
+        "numpy": {
+          "imported": true,
+          "version": "2.3.5",
+          "seconds": 0.3308056208770722
+        },
+        "scipy": {
+          "imported": false,
+          "error_type": "ModuleNotFoundError",
+          "seconds": 0.00018033385276794434
+        },
+        "torch": {
+          "imported": false,
+          "error_type": "ModuleNotFoundError",
+          "seconds": 0.00005619716830551624
+        }
+      },
+      "cwd": "/home/[account_redacted]",
+      "disk": {
+        "free_bytes": 220949090304,
+        "total_bytes": 1966736678912
+      }
+    },
+    "scope": "Read-only Python/dependency/cwd/disk check. No experiment or allocation started.",
+    "stdout_bytes": 506
+  },
+  "bounded_entry_probe": {
+    "host_alias": "pocket4",
+    "job_id": "1a2888d50f4-774e-4e0b",
+    "idempotency_key": "hcsn-cusp-fallback-pocket4-entries-20261218-v1",
+    "executable": "/usr/bin/python3",
+    "command_semantics": "Use shutil.which for python3, python, uv, virtualenv and pip3; query Python executable/version/prefix and venv/pip module availability; run uv --version only if found.",
+    "launch_state_observed": "launched",
+    "terminal_state": "unknown",
+    "exit_code": null,
+    "status_call": {
+      "attempts": 1,
+      "error": "direct SSH original deadline expired; no automatic retry"
+    },
+    "read_call": {
+      "attempts": 1,
+      "error": "direct SSH original deadline expired; no automatic retry"
+    },
+    "stdout_observed": false,
+    "disposition": "Preserve this durable job identity. No restart, cancellation or installation attempted. Primary workspace recovered and root directed returning to its frozen environment."
+  },
+  "required_runtime_from_frozen_sources": {
+    "external_modules": [
+      "numpy",
+      "scipy"
+    ],
+    "torch_required": false
+  },
+  "primary_v1_observed_versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "limitations": "The completed probe describes /usr/bin/python3 only; missing SciPy/Torch there does not establish their absence in all host environments. The entry probe has no observed terminal output."
+}

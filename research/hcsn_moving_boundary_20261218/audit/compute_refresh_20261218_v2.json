@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.hcsn.compute-refresh.v2",
+  "recorded_utc": "2026-12-18 11:32:51 UTC",
+  "scope": "Bounded read-only host and executable discovery; no successful provider evaluation or scientific job allocation.",
+  "host_health": [
+    {
+      "host": "pocket4",
+      "platform": "linux",
+      "authenticated_ssh": true,
+      "reachable": true,
+      "status": "healthy",
+      "ssh_roundtrip_ms": 2744.521083
+    },
+    {
+      "host": "main",
+      "platform": "macos",
+      "authenticated_ssh": true,
+      "reachable": true,
+      "status": "healthy",
+      "ssh_roundtrip_ms": 69.559333
+    }
+  ],
+  "entry_discovery": [
+    {
+      "host": "main",
+      "job_id": "1a288e7a9e4-774e-51a5",
+      "executable": "/usr/bin/which",
+      "arguments": [
+        "hepta-compute",
+        "hepta",
+        "hepta-runtime",
+        "python3"
+      ],
+      "exit_code": 1,
+      "output_complete": true,
+      "stdout": "/usr/bin/python3\n",
+      "interpretation": "Only python3 was found on this job PATH; this does not prove the other programs are absent from the host."
+    },
+    {
+      "host": "pocket4",
+      "job_id": "1a288e76603-774e-519a",
+      "executable": "/usr/bin/which",
+      "arguments": [
+        "hepta-compute",
+        "hepta",
+        "hepta-runtime",
+        "python3"
+      ],
+      "exit_code": 1,
+      "output_complete": true,
+      "stdout_bytes_reported": 17,
+      "stdout_observed": false,
+      "read_error_code": "INVALID_ARGUMENT",
+      "interpretation": "Status was terminal but bounded log read did not return stdout; no executable path inferred."
+    },
+    {
+      "host": "rog",
+      "job_id": "1a288e9c6ba-774e-51c2",
+      "executable": "/usr/bin/which",
+      "arguments": [
+        "hepta-compute"
+      ],
+      "launch_state": "launch_unknown",
+      "terminal_state": "unknown",
+      "status_error_code": "INVALID_ARGUMENT",
+      "redacted_status_error": "Remote SSH connection closed before an authoritative job status was returned.",
+      "automatic_retry": false
+    }
+  ],
+  "provider_evaluation_attempt": {
+    "host": "rog",
+    "requested_executable": "hepta-compute",
+    "arguments": [
+      "evaluate",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "60",
+      "--json"
+    ],
+    "admitted": false,
+    "error_code": "INVALID_ARGUMENT",
+    "reason": "This runtime requires an absolute executable path without parent traversal.",
+    "job_id": null
+  },
+  "provider_current_readiness": {
+    "colab": {
+      "ready": null,
+      "authenticated": null
+    },
+    "kaggle": {
+      "ready": null,
+      "authenticated": null
+    }
+  },
+  "successful_provider_evaluations": 0,
+  "provider_allocations": 0,
+  "training_jobs_started": 0,
+  "credential_changes": 0,
+  "unlocks": 0,
+  "interpretation": "Authenticated SSH is not provider authentication. Earlier six-profile failures remain historical; this refresh does not establish current provider availability or a global outage. No unknown discovery job was restarted."
+}

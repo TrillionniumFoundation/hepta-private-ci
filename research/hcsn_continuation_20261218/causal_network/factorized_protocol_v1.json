@@ -1,0 +1,76 @@
+{
+  "schema": "hcsn-factorized-transport-qualification-v1",
+  "status": "frozen before first numerical execution",
+  "parent_source_sha256": "fde9becb7781b5d31c922f014c3f4a83128012e753a58dcc447a300e66b1a867",
+  "reused_payload": "gpu_run_v2/gpu_payload_v2.json",
+  "reused_payload_identity": "a22db42a9039914fc5766328690c65aea52a92154521fbc84260b1bc37dc8474",
+  "case_steps": [
+    8,
+    16
+  ],
+  "dtype": "float64",
+  "devices": [
+    "cpu",
+    "cuda"
+  ],
+  "cpu_threads": 1,
+  "value_atol": 1e-10,
+  "value_rtol": 1e-09,
+  "gradient_atol": 2e-09,
+  "gradient_rtol": 2e-08,
+  "single_oracle_checks": [
+    "all boundary and intensity outputs",
+    "complete terminal density,queue,count,boundary",
+    "all 24 shared physical/controller coordinates including both sigmas",
+    "all input coordinates"
+  ],
+  "batch_oracle_count": 3,
+  "batch_rules": [
+    "base",
+    "0.7*base+0.13",
+    "reverse(base)-0.09"
+  ],
+  "batch_checks": [
+    "intensity against retained per-sample oracle",
+    "shared parameter gradient equals retained manual sum",
+    "input gradients equal retained individual manual values"
+  ],
+  "chunk_checks": {
+    "split_rule": "steps//2",
+    "state": "pass complete differentiable state; do not detach between chunks",
+    "objective": "same signed intensity and full terminal-state objective as retained manual oracle",
+    "compare": "joined intensity and boundary sequences, complete terminal state, and full signed-objective gradient"
+  },
+  "warm_leaf_checks": {
+    "start_rule": "steps//2, which exceeds the fixed delay so all queue coordinates are legal",
+    "state_source": "one retained dense warm seam per device, detached once then copied as leaves to both backends",
+    "compare": "all density,queue,count,boundary leaf gradients plus all parameter/input gradients"
+  },
+  "guard_controls": [
+    "inherited invalid warm shape/dtype/nonfinite/negative/padding and profile controls",
+    "finite positive original fixture with first drift set to 2.0 must reject factor bound above 80",
+    "no clipping or detached core matrix"
+  ],
+  "factor_exponent_limit": 80.0,
+  "timing_device": "cuda",
+  "timing_batches": [
+    1,
+    8,
+    32
+  ],
+  "timing_warmups": 2,
+  "timing_repeats": 7,
+  "timing_order": "alternate dense-first and factorized-first in paired repeats",
+  "timing_scope": "guarded CUDA forward plus backward; fresh shared differentiable zero-drift kernel and parameter views each execution; common constants/profile reused; transfers, setup, garbage collection and artifact serialization excluded",
+  "memory_scope": "per paired arm: gradients cleared, prior graph released, synchronize, record baseline and reset peak; save absolute allocated peak, peak minus baseline and reserved bytes; not process RSS or device-global usage",
+  "comparison_scope": "same FP64 finite map on the common accepted domain; no task-quality or Transformer/SNN superiority claim",
+  "scientific_budget_seconds": 480,
+  "allocation_limit_seconds": 600,
+  "retention": "freeze implementation, final runner, protocol and payload before execution; atomically save raw values, gradients, timings, memory and failures after every record; no oracle regeneration or threshold retuning",
+  "pre_timing_records": 127,
+  "expected_records": 133,
+  "artifacts": [
+    "factorized_results.json",
+    "factorized_arrays.npz"
+  ]
+}

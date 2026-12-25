@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.hcsn.sparse-cusp-forward.runner-static-checks.v1",
+  "utc": "2026-12-18T11:04:20.944308+00:00",
+  "runner_sha256": "40538f9770a211ca5cec1a598a5c1eaa6563a4de582386e243ed48769917bd26",
+  "runner_ast_sha256": "53e2ed42fc8b572ddcba38a2fc8755756bc96e320eef9ad92c86ed7eccbf6f00",
+  "protocol_sha256": "81d459d617098ae4d9013e825408850f1e7c4c29a25fc67a3e85e3b600c6a6d1",
+  "ast_parse_and_compile": true,
+  "reference_budget_arithmetic": true,
+  "static_api_review": {
+    "tape_fields_match_root_source": true,
+    "zero_beta_structural_rows_retained": true,
+    "unit_release_indexing_matches_section_7": true,
+    "count_gate_precedes_reinjection_gate": true,
+    "late_count_only_rejection_matches_protocol": true,
+    "budget_rejects_before_grid": true
+  },
+  "checks": [
+    {
+      "command": "ruff check --no-cache qualify_forward.py (draft)",
+      "finding": "I001 import grouping; package classification changed when __init__.py was created",
+      "exit_code": 1
+    },
+    {
+      "command": "ruff check --no-cache --fix qualify_forward.py",
+      "finding": "Import grouping only; 0 remaining",
+      "exit_code": 0
+    },
+    {
+      "command": "ruff format --no-cache qualify_forward.py",
+      "finding": "Formatted scoped runner",
+      "exit_code": 0
+    },
+    {
+      "command": "just fmt (codex-rs, absolute task venv tool)",
+      "finding": "No changed files need formatting",
+      "exit_code": 0
+    },
+    {
+      "command": "ruff check --no-cache qualify_forward.py (final)",
+      "finding": "All checks passed",
+      "exit_code": 0
+    }
+  ],
+  "metadata_creation_attempts": [
+    {
+      "attempt": 1,
+      "result": "forward_frozen_sources.json created; x-mode refused existing root-owned forward_static_checks.json without changing it; scientific calls 0"
+    },
+    {
+      "attempt": 2,
+      "result": "Use distinct qualify_forward_static_checks.json for runner receipt; root core receipt unchanged"
+    }
+  ],
+  "root_core_static_receipt_sha256": "8b5ef4bbe5f6479d429ce25dca7d3d01b83668322a8eb01ad3007f16a895f95e",
+  "scientific_calls": 0,
+  "qualification_runs": 0,
+  "scope": "Static checks only; no numerical outcome is asserted."
+}

@@ -1,0 +1,334 @@
+{
+  "schema": "hepta.hcsn.aggregate-forward-retained-evidence-review.v1",
+  "scientific_reexecution": false,
+  "scope": "Python standard-library arithmetic over retained arrays and scalar records; no NumPy, SciPy, operator evaluation, tests, or benchmarks.",
+  "source_commit": "c1d20fefa03021106b3e5ecd90c9c148e00dd22e",
+  "summary_sha256": "3d4d9e45936cfe35d00dd80196028b662dd443fa11113caebe571cc795c73fa0",
+  "summary_expected_hash_matches": true,
+  "protocol_matches_current": true,
+  "stage_count": 15,
+  "stage_counts": {
+    "physical": 4,
+    "domain": 10,
+    "budget": 1
+  },
+  "stage_files": [
+    {
+      "name": "case_one_interval_no_reset",
+      "file": "stage_00_case_one_interval_no_reset.json",
+      "sha256": "e0dc289f83cdf7de681562220b26e8fd32ce63a9f1576ed48e634428e28a07a2",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "case_flat_no_reset",
+      "file": "stage_01_case_flat_no_reset.json",
+      "sha256": "95ddd9b351b505adc67c397ee77f18264a37209f24fe5ad164c9b7d48677e012",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "case_hump_with_reset",
+      "file": "stage_02_case_hump_with_reset.json",
+      "sha256": "c5069d2350d0349cedb3592b5ee4ec9f5799a9662fc78e477a87a291a30d0cce",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "case_alternating_delay_one",
+      "file": "stage_03_case_alternating_delay_one.json",
+      "sha256": "e6312341f29b9a323188ba7b4c625da8574430dc6578dbaedad6a020a93e74d4",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "domain_nonuniform_times",
+      "file": "stage_04_domain_nonuniform_times.json",
+      "sha256": "8cbd428d71aa7406c6736daa9730904d20071c50555b50dcb0c8954007fdf18b",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "domain_misaligned_delay",
+      "file": "stage_05_domain_misaligned_delay.json",
+      "sha256": "3939d84b6d21816c0aa82f4aeee2c12f3a7f2a283ba36253c110f226f8fac361",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "domain_nonpositive_reset",
+      "file": "stage_06_domain_nonpositive_reset.json",
+      "sha256": "9ff412e8e93e34ff834f7f28f32746f49628fac0c8b44c8f99bd48c1200eadcd",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "domain_nonfinite_boundary",
+      "file": "stage_07_domain_nonfinite_boundary.json",
+      "sha256": "16234147966151e12b6d25aadd73064f66b444ba72010e05f17587414a912094",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "domain_nonpositive_sigma",
+      "file": "stage_08_domain_nonpositive_sigma.json",
+      "sha256": "2ca4be232d9689fa4803217e59ba50325837b318355416c7f8cab87e736498a9",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "domain_wrong_boundary_shape",
+      "file": "stage_09_domain_wrong_boundary_shape.json",
+      "sha256": "c420e8ccea3258677e656a36601fb16c423c88f63c3b5e4a982c905decec3bf7",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "domain_unsupported_tiny_sigma",
+      "file": "stage_10_domain_unsupported_tiny_sigma.json",
+      "sha256": "a4883a1ab8cd23f0247485c080646e41e55fb1ab8d64e23d77f95f3ab07ea359",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "domain_unresolved_spatial_grid",
+      "file": "stage_11_domain_unresolved_spatial_grid.json",
+      "sha256": "8f3869df3a1a1afa08da913069fc84cdebdf2dd95baba34a5637877fee0e918d",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "domain_trainable_times_configuration",
+      "file": "stage_12_domain_trainable_times_configuration.json",
+      "sha256": "ddf0d30c89351ce89aab3614c6926a01c9478e3876780b5e7553d37a32c27a56",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "domain_trainable_refractory_configuration",
+      "file": "stage_13_domain_trainable_refractory_configuration.json",
+      "sha256": "4021a4ec12e9881d56c898a5ccf5956b076c5e7f6548225b43881f99746aff21",
+      "matches_summary": true,
+      "reported_passed": true
+    },
+    {
+      "name": "budget",
+      "file": "stage_14_budget.json",
+      "sha256": "42ab1421e8591769faeabad7abbefe007934b78a0378b16e4d45433ea6f84e47",
+      "matches_summary": true,
+      "reported_passed": true
+    }
+  ],
+  "source_count": 8,
+  "source_current_sha256": {
+    "aggregate_renewal/__init__.py": "1b69b65948bd633f34e42ccbb952d6717ad64638e4b1ef25262b6b4f4f2feacb",
+    "aggregate_renewal/forward.py": "497028382e2e3e868ee9e7e5274ec90aefaba05cae581fa360f299ef5aeb6056",
+    "aggregate_renewal/qualify.py": "393b658e9b55daf350b7b1771d568d55805f6b379ff25bd92c4bc269b505e1d9",
+    "aggregate_renewal/protocol_v1.json": "de29c8fb06331eaf3000a4b977ff892860af77a065d641b9d91b6653ee49dfe3",
+    "aggregate_renewal/README.md": "feb5df334366bd4847ae698c3de5af03f8b786fb292d32a39b943404f4032250",
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+    "renewal_transport.py": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+    "renewal_vjp/manual.py": "7d0083e0c006f39e07b3de5ffa3cb8ab1389030de51850ccca02d52a999e5c1d"
+  },
+  "source_before_after_manifest_current_equal": true,
+  "manifest_sha256": "c90c5758a2b8a207765e131b8b2fef409d3eb8abeb5132d32a3dcf989ce027e2",
+  "manifest_before_after_current_equal": true,
+  "cases": [
+    {
+      "name": "one_interval_no_reset",
+      "intervals": 1,
+      "nodes": 128,
+      "shape_correct": true,
+      "finite_nonnegative_density": true,
+      "maximum_intensity_error": 0.0,
+      "maximum_density_error": 0.0,
+      "count_absolute_error": 0.0,
+      "stored_errors_exact": true,
+      "parity_tolerances_pass": true,
+      "count_reconstruction_error": 0.0,
+      "first_reset_index_matches_delay_plus_two": true,
+      "first_reset_increment_reported_only": null,
+      "saved_density_bytes_recomputed": 2048,
+      "saved_density_bytes_match": true,
+      "array_estimate_formula_matches": true,
+      "terminal_grid_mass": 0.9323710322073838,
+      "old_active_mass": 0.9323710322073873,
+      "terminal_quantity_gap": 3.4416913763379853e-15,
+      "invariances": [
+        {
+          "name": "boundary_shift",
+          "intensity_max_error": 0.0,
+          "count_error": 0.0,
+          "stored_intensity_error_matches": true,
+          "intensity_count_tolerances_pass": true,
+          "density_max_error_reported_only": 8.881784197001252e-16
+        },
+        {
+          "name": "drift_and_boundary_velocity_shift",
+          "intensity_max_error": 0.0,
+          "count_error": 0.0,
+          "stored_intensity_error_matches": true,
+          "intensity_count_tolerances_pass": true,
+          "density_max_error_reported_only": 4.440892098500626e-16
+        }
+      ]
+    },
+    {
+      "name": "flat_no_reset",
+      "intervals": 8,
+      "nodes": 128,
+      "shape_correct": true,
+      "finite_nonnegative_density": true,
+      "maximum_intensity_error": 5.551115123125783e-17,
+      "maximum_density_error": 1.3322676295501878e-15,
+      "count_absolute_error": 0.0,
+      "stored_errors_exact": true,
+      "parity_tolerances_pass": true,
+      "count_reconstruction_error": 0.0,
+      "first_reset_index_matches_delay_plus_two": true,
+      "first_reset_increment_reported_only": null,
+      "saved_density_bytes_recomputed": 9216,
+      "saved_density_bytes_match": true,
+      "array_estimate_formula_matches": true,
+      "terminal_grid_mass": 0.5177056217312663,
+      "old_active_mass": 0.5177056217312694,
+      "terminal_quantity_gap": 3.1086244689504383e-15,
+      "invariances": [
+        {
+          "name": "boundary_shift",
+          "intensity_max_error": 0.0,
+          "count_error": 0.0,
+          "stored_intensity_error_matches": true,
+          "intensity_count_tolerances_pass": true,
+          "density_max_error_reported_only": 0.0
+        },
+        {
+          "name": "drift_and_boundary_velocity_shift",
+          "intensity_max_error": 0.0,
+          "count_error": 0.0,
+          "stored_intensity_error_matches": true,
+          "intensity_count_tolerances_pass": true,
+          "density_max_error_reported_only": 2.220446049250313e-16
+        }
+      ]
+    },
+    {
+      "name": "hump_with_reset",
+      "intervals": 8,
+      "nodes": 128,
+      "shape_correct": true,
+      "finite_nonnegative_density": true,
+      "maximum_intensity_error": 2.220446049250313e-16,
+      "maximum_density_error": 8.881784197001252e-16,
+      "count_absolute_error": 1.1102230246251565e-16,
+      "stored_errors_exact": true,
+      "parity_tolerances_pass": true,
+      "count_reconstruction_error": 1.1102230246251565e-16,
+      "first_reset_index_matches_delay_plus_two": true,
+      "first_reset_increment_reported_only": 0.30813658856341875,
+      "saved_density_bytes_recomputed": 9216,
+      "saved_density_bytes_match": true,
+      "array_estimate_formula_matches": true,
+      "terminal_grid_mass": 0.7977458595519291,
+      "old_active_mass": 0.8251889310549412,
+      "terminal_quantity_gap": 0.027443071503012062,
+      "invariances": [
+        {
+          "name": "boundary_shift",
+          "intensity_max_error": 4.440892098500626e-16,
+          "count_error": 1.1102230246251565e-16,
+          "stored_intensity_error_matches": true,
+          "intensity_count_tolerances_pass": true,
+          "density_max_error_reported_only": 8.881784197001252e-16
+        },
+        {
+          "name": "drift_and_boundary_velocity_shift",
+          "intensity_max_error": 3.3306690738754696e-16,
+          "count_error": 1.1102230246251565e-16,
+          "stored_intensity_error_matches": true,
+          "intensity_count_tolerances_pass": true,
+          "density_max_error_reported_only": 8.881784197001252e-16
+        }
+      ]
+    },
+    {
+      "name": "alternating_delay_one",
+      "intervals": 16,
+      "nodes": 128,
+      "shape_correct": true,
+      "finite_nonnegative_density": true,
+      "maximum_intensity_error": 4.440892098500626e-16,
+      "maximum_density_error": 1.7763568394002505e-15,
+      "count_absolute_error": 1.1102230246251565e-16,
+      "stored_errors_exact": true,
+      "parity_tolerances_pass": true,
+      "count_reconstruction_error": 0.0,
+      "first_reset_index_matches_delay_plus_two": true,
+      "first_reset_increment_reported_only": 0.08842888116199665,
+      "saved_density_bytes_recomputed": 17408,
+      "saved_density_bytes_match": true,
+      "array_estimate_formula_matches": true,
+      "terminal_grid_mass": 0.9402206933681138,
+      "old_active_mass": 0.9614002450427959,
+      "terminal_quantity_gap": 0.021179551674682107,
+      "invariances": [
+        {
+          "name": "boundary_shift",
+          "intensity_max_error": 2.275957200481571e-15,
+          "count_error": 1.1102230246251565e-16,
+          "stored_intensity_error_matches": true,
+          "intensity_count_tolerances_pass": true,
+          "density_max_error_reported_only": 6.217248937900877e-15
+        },
+        {
+          "name": "drift_and_boundary_velocity_shift",
+          "intensity_max_error": 8.881784197001252e-16,
+          "count_error": 1.1102230246251565e-16,
+          "stored_intensity_error_matches": true,
+          "intensity_count_tolerances_pass": true,
+          "density_max_error_reported_only": 8.881784197001252e-16
+        }
+      ]
+    }
+  ],
+  "maximum_intensity_error": 4.440892098500626e-16,
+  "maximum_density_error": 1.7763568394002505e-15,
+  "maximum_count_error": 1.1102230246251565e-16,
+  "maximum_count_reconstruction_error": 1.1102230246251565e-16,
+  "domain_expected_exception_types_match": true,
+  "domain_execution_reported_only": true,
+  "budget_result_reported": {
+    "checks": {
+      "old_budget_enforced": true,
+      "new_budget_estimate": true,
+      "exact_budget_accepts": true,
+      "below_budget_rejects_before_grid": true,
+      "fixed_times_copied": true,
+      "fixed_times_read_only": true
+    },
+    "old_rejection": {
+      "passed": true,
+      "exception_type": "MemoryError",
+      "message": "estimated array workspace 12423344 exceeds budget 3145728"
+    },
+    "new_estimated_bytes": 2278528,
+    "below_estimate_rejection": {
+      "passed": true,
+      "exception_type": "MemoryError",
+      "message": "aggregate array estimate 2278528 exceeds budget 2278527",
+      "quadrature_calls": 0
+    },
+    "interpretation": "Named-array analytical accounting and allocation guards only, not measured RSS, end-to-end speed or proof that all physical inputs are numerically resolved.",
+    "passed": true
+  },
+  "new_budget_estimate_formula_recomputed": 2278528,
+  "limitations": [
+    "Transformed density arrays are not retained, so invariance density maxima remain reported results.",
+    "Initial-cohort first-hit arrays are not retained, so first-reset increments and pre-reset support are not independently recomputed.",
+    "NumPy read-only flags, rejection execution, local partition checks and budget allocation guards are reported retained observations, not repeated here.",
+    "Terminal grid mass and old active_mass are distinct quantities; no equality or conservation certificate.",
+    "This review establishes retained finite-quadrature evidence consistency, not continuum accuracy or performance."
+  ],
+  "all_recomputed_checks_pass": true,
+  "new_budget_estimate_matches_recorded": true
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "hcsn.har.training-verifier-independent-static-review.v1",
+  "date": "2026-12-18",
+  "timezone": "America/New_York",
+  "training_verifier_static_ready": true,
+  "scientific_execution": false,
+  "saved_training_verifier_executed": false,
+  "torch_imported": false,
+  "sources": [
+    {
+      "file": "audit_common.py",
+      "bytes": 4258,
+      "sha256": "7cf771e6f6074f475ec5e323524476f0912224be02a3cd81052f46a8555bc9a3",
+      "ast_parsed": true
+    },
+    {
+      "file": "dataset_receipts.py",
+      "bytes": 3520,
+      "sha256": "0e5f030aa7baf50341d356a952d470fd4bae8cb4eb6ddb37e67032d607dfb607",
+      "ast_parsed": true
+    },
+    {
+      "file": "record_checks.py",
+      "bytes": 5061,
+      "sha256": "d333d13d7eeb43e09ec9f471ed18cbb93d72b16038a608973b09ab8de85beb2b",
+      "ast_parsed": true
+    },
+    {
+      "file": "verify_saved.py",
+      "bytes": 9918,
+      "sha256": "afaf2fb1c21569e433aa9e8565c19510ac80245124799bc1bf157428a36f58ba",
+      "ast_parsed": true
+    },
+    {
+      "file": "neural_records.py",
+      "bytes": 8207,
+      "sha256": "bb77e1c17329e2cda11c2f35f4302aeafdc7f861b52b5459c50081b4ab1dff23",
+      "ast_parsed": true
+    },
+    {
+      "file": "ridge_records.py",
+      "bytes": 8606,
+      "sha256": "fdc755f809966451ba24aaf11c59b51a0e06f712ca2c8594de345bd8e550ccdc",
+      "ast_parsed": true
+    },
+    {
+      "file": "TRAINING_STATIC_REVIEW_ZH.md",
+      "bytes": 3895,
+      "sha256": "f14f2b0da3c61c3b30418f18522d9eb1d698d3b8073bbcb0dc4a43ba44a963ec",
+      "ast_parsed": false
+    }
+  ],
+  "frozen_bindings": {
+    "protocol_v1.json": {
+      "bytes": 7494,
+      "sha256": "e58329ed579533bbcb095edadc5721096c7069380e154aa5b37b1daaaeaea32e"
+    },
+    "TASK_SOURCE_MANIFEST.json": {
+      "bytes": 2355,
+      "sha256": "76c57728a56a65b1d015a866c1ecb2387bdc1d7ef2fca79c8777efdc0d3e68b0"
+    },
+    "qualification_protocol_v1.json": {
+      "bytes": 2587,
+      "sha256": "5444df4f26af66d2384780414ea056043eb9ee461740169fe0ded6a5bfa311ce"
+    },
+    "QUALIFICATION_SOURCE_MANIFEST.json": {
+      "bytes": 824,
+      "sha256": "0957f479930767c4ab49eac222ae3b3ae55f33ccbf26d0d95d6e00aace7763ae"
+    }
+  },
+  "scope": "Static code and arithmetic-design review; no training outcome or raw-record validation claim",
+  "known_evidence_limits": [
+    "Checkpoint bytes hashed without loading Torch state",
+    "No retained per-example ridge features to reconstruct Gram/RHS",
+    "Past timing and online intermediate training losses checked as receipts only"
+  ]
+}

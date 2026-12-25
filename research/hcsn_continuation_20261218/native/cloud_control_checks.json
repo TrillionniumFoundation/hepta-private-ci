@@ -1,0 +1,60 @@
+{
+  "schema": "hcsn.official-cloud.control-checks.v1",
+  "passed": true,
+  "new_scientific_execution": false,
+  "remote_commands_issued": false,
+  "historical_request_id": "hcsn-causal-renewal-t4-20261218-v2",
+  "verified_artifacts": [
+    {
+      "name": "hcsn_gpu_arrays.npz",
+      "bytes": 60561,
+      "sha256": "254138262b569bd250b9b7677ea68e14404b2ab9f2b0703b3f65210106e95eba"
+    },
+    {
+      "name": "hcsn_gpu_results.json",
+      "bytes": 20763,
+      "sha256": "d17fb27bb31db5ecc7e1ae37ce77f9719dc7bd623722fd952c5a59111a9e684d"
+    }
+  ],
+  "source_payload_and_execution_payload_kept_distinct": true,
+  "rejections": [
+    {
+      "case": "wrong_request_id",
+      "rejected": true,
+      "reason": "Router request identity or provider mismatch"
+    },
+    {
+      "case": "wrong_source_hash",
+      "rejected": true,
+      "reason": "Frozen scientific intent differs from the router record"
+    },
+    {
+      "case": "repeated_submission",
+      "rejected": true,
+      "reason": "Scientific submission count exceeds the qualified single attempt"
+    },
+    {
+      "case": "not_collected",
+      "rejected": true,
+      "reason": "The official router has not confirmed collection"
+    },
+    {
+      "case": "runtime_not_released",
+      "rejected": true,
+      "reason": "Release of this request's owned runtime was not confirmed"
+    },
+    {
+      "case": "missing_artifact",
+      "rejected": true,
+      "reason": "The official collection reports missing scientific artifacts"
+    },
+    {
+      "case": "artifact_metadata_mismatch",
+      "rejected": true,
+      "reason": "Collected artifact metadata differs from the remote manifest"
+    }
+  ],
+  "helper_sha256": "927c154fa59a4648ec3e60d4d91d2a5adffb49cf99ab92d79cc93ef05a0a1451",
+  "fixture_sha256": "0454dc33845551bad80708e7aa46328bff71df6bdf40bc95d7ddb6f94e2a2bc2",
+  "checker_sha256": "f281c2448dd1eae47389773b910d1cb9dcd7a739b541d8f14d54da4a9dfff48b"
+}

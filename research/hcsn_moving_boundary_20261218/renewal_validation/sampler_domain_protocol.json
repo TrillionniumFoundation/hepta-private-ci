@@ -1,0 +1,11 @@
+{
+  "profile": "renewal-sampler-domain-replay-v1",
+  "previous_result": "renewal_validation/run_v1.json",
+  "previous_result_sha256": "7014bf1cfc8ae06b0f4348918bc4465e95bc6f8565f1671286cafc70e14f945f",
+  "previous_published_commit": "9fe6d9180c1e2d517ad4ea99815137d9f47c8586",
+  "retained_case_count": 5,
+  "retained_paths_per_case": 65536,
+  "acceptance": "All scalar moments, histogram bins, seeds, count bounds, proposal counts and calendar diagnostics exactly equal the original five records.",
+  "scope": "Replay of existing seeds after explicit arithmetic-domain rejection checks; zero new independent paths and no timing claim.",
+  "development_unit_tests": {"tests_passed": 5, "reported_seconds": 0.033, "covered": ["variance underflow/overflow", "boundary rate overflow", "event histogram budget", "conditional mean overflow", "legal infinite escape time"]}
+}

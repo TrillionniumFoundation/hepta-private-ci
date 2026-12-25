@@ -1,0 +1,123 @@
+{
+  "schema": "hcsn.official-cloud.lifecycle.v1",
+  "request_id": "hcsn-causal-factorized-t4-20261218-v1",
+  "provider": "colab",
+  "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+  "state": "COLLECTED",
+  "created_at": "2026-12-19T02:10:12.985589+00:00",
+  "updated_at": "2026-12-19T02:12:55.429987+00:00",
+  "source_sha256": "482044bb36371695ccca9ee0026c606c5ee507281edfd49488661d6d8cbba5be",
+  "source_commit": "547c56d2c7dc2d6c64e9a1d0eb575b2e23eda048",
+  "source_bytes": 82699,
+  "embedded_scientific_payload_sha256": "553d33d6c42eb04bf520542d8d2958f671470d9607363fa5f9e8f43acf1b312a",
+  "allocation_seconds": 600,
+  "source_budget_seconds": 480,
+  "outcome": {
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded",
+    "accelerator_requested": "T4",
+    "accelerator_execution_verification": "requires_task_specific_artifact"
+  },
+  "cloud_process": {
+    "state": "succeeded",
+    "cloud_execution_stopped": true,
+    "code_sha256": "482044bb36371695ccca9ee0026c606c5ee507281edfd49488661d6d8cbba5be",
+    "submit_attempts": 1,
+    "error_code": null
+  },
+  "provider_execution_payload_sha256": "eeb75afe5455537ddb8927f9b8726ea76e157666501c81a7ce19cd1152a5af6b",
+  "actual_spec": {
+    "accelerator": "T4",
+    "shape": "STANDARD",
+    "variant": "GPU"
+  },
+  "release": {
+    "phase": "released",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "runtime_submit_attempts": 1,
+    "kernel_submit_attempts": 1,
+    "release_submit_attempts": 1,
+    "updated_at": "2026-12-19T02:12:55.346919+00:00"
+  },
+  "effects": {
+    "allocate": {
+      "status": "confirmed",
+      "at": "2026-12-19T02:10:50.909529+00:00"
+    },
+    "bind": {
+      "status": "confirmed",
+      "at": "2026-12-19T02:11:03.370986+00:00"
+    },
+    "release": {
+      "status": "confirmed",
+      "at": "2026-12-19T02:12:46.563396+00:00"
+    },
+    "run": {
+      "status": "confirmed",
+      "at": "2026-12-19T02:11:15.756053+00:00"
+    },
+    "submit_local": {
+      "status": "confirmed",
+      "at": "2026-12-19T02:11:14.767051+00:00"
+    }
+  },
+  "artifact_manifest": {
+    "factorized_arrays.npz": {
+      "sha256": "1d27708018fa150d3112e87b6f4f71f46abb5cc388c051c4e9621a1d04d56efd",
+      "size": 247318
+    },
+    "factorized_results.json": {
+      "sha256": "73039cd0d2852900f8484e8ddaed2cd992d2e95b6e41fac8d2908e69ff0a5057",
+      "size": 65303
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "d9266122f3ff858faa65a88672fd02296b9460d2a65381deddd31fe5e2ceb6e6",
+      "size": 7729
+    }
+  },
+  "downloaded_artifacts": [
+    {
+      "name": "factorized_arrays.npz",
+      "bytes": 247318,
+      "sha256": "1d27708018fa150d3112e87b6f4f71f46abb5cc388c051c4e9621a1d04d56efd"
+    },
+    {
+      "name": "factorized_results.json",
+      "bytes": 65303,
+      "sha256": "73039cd0d2852900f8484e8ddaed2cd992d2e95b6e41fac8d2908e69ff0a5057"
+    }
+  ],
+  "missing_expected_artifacts": [],
+  "logs": {
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete": true
+    },
+    "stdout": {
+      "bytes": 7729,
+      "sha256": "d9266122f3ff858faa65a88672fd02296b9460d2a65381deddd31fe5e2ceb6e6",
+      "complete": true
+    }
+  },
+  "account_aliases_identity_hashes_endpoints_and_kernel_ids_omitted": true,
+  "scientific_qualification": "Requires separate task-specific raw artifact validation",
+  "locally_verified_artifacts": [
+    {
+      "name": "factorized_arrays.npz",
+      "bytes": 247318,
+      "sha256": "1d27708018fa150d3112e87b6f4f71f46abb5cc388c051c4e9621a1d04d56efd"
+    },
+    {
+      "name": "factorized_results.json",
+      "bytes": 65303,
+      "sha256": "73039cd0d2852900f8484e8ddaed2cd992d2e95b6e41fac8d2908e69ff0a5057"
+    }
+  ],
+  "collection_identity_verified": true
+}

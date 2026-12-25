@@ -1,0 +1,165 @@
+{
+  "schema": "causal-network-independent-raw-review-v1",
+  "scope": "Recomputed saved stencils, chains, permutations, controller/checkpoint identities and oracle copies; no solver rerun.",
+  "source_file_count": 15,
+  "source_mismatches": [],
+  "sources_unchanged": true,
+  "protocol_bytes_match": true,
+  "record_count": 10,
+  "scalar_derivative_comparisons": 192,
+  "maximum_errors": {
+    "cold_fd": 4.4116221786794085e-10,
+    "chain_forward": 0.0,
+    "chain_gradient": 4.440892098500626e-16,
+    "permutation": 0.0
+  },
+  "records": [
+    {
+      "name": "cold_fd_8_2e-06",
+      "stored_passed": true,
+      "maximum_error": 2.534508714013839e-10,
+      "scalar_comparisons": 40,
+      "group_maximum_errors": {
+        "boundary_weights": 1.1893029096265995e-10,
+        "flux_weights": 9.148706098249804e-11,
+        "input_weights": 4.220112106989582e-11,
+        "bias": 6.488813653060532e-11,
+        "physical": 2.534508714013839e-10,
+        "initial_boundary": 7.053574391235884e-11,
+        "inputs": 7.479468505997141e-11
+      },
+      "recomputed_passed": true
+    },
+    {
+      "name": "cold_fd_8_1e-06",
+      "stored_passed": true,
+      "maximum_error": 2.806115340092674e-10,
+      "scalar_comparisons": 40,
+      "group_maximum_errors": {
+        "boundary_weights": 1.7200829215829883e-10,
+        "flux_weights": 9.148706098249804e-11,
+        "input_weights": 1.1416845246969842e-10,
+        "bias": 5.080669218671119e-11,
+        "physical": 2.806115340092674e-10,
+        "initial_boundary": 1.5024592681101012e-11,
+        "inputs": 1.9180517590866586e-10
+      },
+      "recomputed_passed": true
+    },
+    {
+      "name": "checkpoint_chain_8",
+      "stored_passed": true,
+      "forward_error": 0.0,
+      "gradient_error": 2.220446049250313e-16,
+      "controller_identity_matches": true,
+      "checkpoint_cells_passed": [
+        true,
+        true
+      ],
+      "recomputed_passed": true
+    },
+    {
+      "name": "detached_message_control_8",
+      "stored_passed": true,
+      "maximum_difference": 0.20498917213419188,
+      "recomputed_passed": true
+    },
+    {
+      "name": "permutation_8",
+      "stored_passed": true,
+      "maximum_error": 0.0,
+      "recomputed_passed": true
+    },
+    {
+      "name": "cold_fd_16_2e-06",
+      "stored_passed": true,
+      "maximum_error": 4.4116221786794085e-10,
+      "scalar_comparisons": 56,
+      "group_maximum_errors": {
+        "boundary_weights": 9.767536432447876e-11,
+        "flux_weights": 4.888036503336579e-11,
+        "input_weights": 4.3861561951907824e-11,
+        "bias": 1.7889675851812115e-11,
+        "physical": 4.4116221786794085e-10,
+        "initial_boundary": 4.2278403000750586e-11,
+        "inputs": 1.449629835387125e-10
+      },
+      "recomputed_passed": true
+    },
+    {
+      "name": "cold_fd_16_1e-06",
+      "stored_passed": true,
+      "maximum_error": 3.820992411363022e-10,
+      "scalar_comparisons": 56,
+      "group_maximum_errors": {
+        "boundary_weights": 1.4723157588936164e-10,
+        "flux_weights": 1.0439151626462362e-10,
+        "input_weights": 1.5488386441442348e-10,
+        "bias": 7.171442606423994e-11,
+        "physical": 3.820992411363022e-10,
+        "initial_boundary": 2.494849604683935e-10,
+        "inputs": 2.3901499963258077e-10
+      },
+      "recomputed_passed": true
+    },
+    {
+      "name": "checkpoint_chain_16",
+      "stored_passed": true,
+      "forward_error": 0.0,
+      "gradient_error": 4.440892098500626e-16,
+      "controller_identity_matches": true,
+      "checkpoint_cells_passed": [
+        true,
+        true
+      ],
+      "recomputed_passed": true
+    },
+    {
+      "name": "detached_message_control_16",
+      "stored_passed": true,
+      "maximum_difference": 0.2062819572042515,
+      "recomputed_passed": true
+    },
+    {
+      "name": "permutation_16",
+      "stored_passed": true,
+      "maximum_error": 0.0,
+      "recomputed_passed": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "steps": 8,
+      "cut": 3,
+      "controller_identity_matches": true,
+      "cells_passed": [
+        true,
+        true
+      ],
+      "scope": "Density shape/positivity checked; no independent saved seam-density oracle."
+    },
+    {
+      "steps": 16,
+      "cut": 5,
+      "controller_identity_matches": true,
+      "cells_passed": [
+        true,
+        true
+      ],
+      "scope": "Density shape/positivity checked; no independent saved seam-density oracle."
+    }
+  ],
+  "oracles": [
+    {
+      "file": "oracle_8.json",
+      "sha256": "24cfdb88e7ddb245533d7a8aabe79cd1040c01b594dc4d4c45b7ce8cd3053401",
+      "matches_qualification": true
+    },
+    {
+      "file": "oracle_16.json",
+      "sha256": "30a023465c6e1feaaa71d4558e61465fa84d2e813688d806cdd8b6ece205cbbd",
+      "matches_qualification": true
+    }
+  ],
+  "passed": true
+}

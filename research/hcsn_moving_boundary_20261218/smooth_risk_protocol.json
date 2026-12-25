@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.hcsn.smooth-stopping-risk.protocol.v1",
+  "model": "Fixed deterministic continuous polygon boundary, constant sigma, q>0; partial margin derivative with boundary held fixed.",
+  "spatial_nodes": [
+    192,
+    384
+  ],
+  "time_nodes": [
+    32,
+    64
+  ],
+  "cutoff": 4.0,
+  "discount": 0.7,
+  "mass_tolerance": 1e-08,
+  "minimum_one_minus_k": 1e-06,
+  "margins": [
+    -0.1,
+    0.0,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.4,
+    0.8,
+    1.6
+  ],
+  "contact_margins": [
+    0.02,
+    0.01,
+    0.005,
+    0.0025,
+    0.00125
+  ],
+  "value_refinement_tolerance": 2e-08,
+  "normalization_refinement_tolerance": 2e-08,
+  "affine_closed_form_relative_tolerance": 2e-08,
+  "contact_quadratic_relative_tolerance": 0.03,
+  "contact_prediction": "(1-P(x))/x^2 -> A_T/(sigma^2*C_q), with q>0 and first boundary segment of positive length.",
+  "retention": "Retain every path, every grid, all raw values and all errors. Do not clip probabilities or replace a failed grid silently.",
+  "interpretation": "Qualification of a C1 stopping-risk normalization; no financial-contract feasibility, equity Call, endogenous boundary, multimodal task or training-speed claim.",
+  "times": [
+    0.0,
+    0.25,
+    0.6,
+    1.1,
+    1.6
+  ],
+  "drift": 0.03,
+  "sigma": 0.28,
+  "cases": {
+    "level": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "ramp_up": [
+      0,
+      0.01,
+      0.024,
+      0.044,
+      0.064
+    ],
+    "ramp_down": [
+      0,
+      -0.0125,
+      -0.03,
+      -0.055,
+      -0.08
+    ],
+    "hump": [
+      0,
+      0.04,
+      0.075,
+      0.025,
+      -0.02
+    ],
+    "alternating": [
+      0,
+      -0.025,
+      0.045,
+      -0.035,
+      0.03
+    ]
+  },
+  "case_provenance": "Five newly fixed qualification paths; not relabeled historical frontier experiments.",
+  "flat_zero_discount_limit": {
+    "q_values": [
+      0.001,
+      0.0001,
+      1e-05
+    ],
+    "sigma": 0.3,
+    "horizon": 1.0,
+    "margins": [
+      0.1,
+      0.3,
+      0.6
+    ],
+    "maximum_last_q_error": 2e-05,
+    "meaning": "Check small positive q against the independent flat analytical q=0 limit; the generic q=0 interface remains unsupported."
+  },
+  "reference_decimal_digits": 120,
+  "affine_reference_cases": [
+    [
+      -0.25,
+      0.3,
+      1.6
+    ],
+    [
+      0.0,
+      0.3,
+      1.6
+    ],
+    [
+      0.2,
+      0.3,
+      1.6
+    ],
+    [
+      -12.1,
+      1.0,
+      1.0
+    ],
+    [
+      -20.0,
+      1.0,
+      1.0
+    ]
+  ]
+}

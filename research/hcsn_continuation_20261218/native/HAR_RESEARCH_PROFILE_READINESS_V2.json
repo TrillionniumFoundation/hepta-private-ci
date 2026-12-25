@@ -1,0 +1,57 @@
+{
+  "schema": "hcsn.official-colab.research-profile-readiness.v2",
+  "route": "official configured account manager",
+  "account_binding": "Same observed configured account used by retained qualification and first V1 seed; alias omitted",
+  "command": [
+    "hepta-colab-account",
+    "__observed_account__",
+    "manage",
+    "readiness"
+  ],
+  "operation": "read-only",
+  "allocation_performed": false,
+  "first_controller": {
+    "id": "1a28c44b566-774e-718d",
+    "idempotency_key": "hcsn-r18-research-profile-readiness-20261218-v1",
+    "request_digest": "82d82644da37477eb0bd1236dbba258c48f4bc879b8121a0c3b859dc50e1e47c",
+    "created_unix_ms": 1797649642854,
+    "launch_state": "launch_unknown",
+    "launch_error": "Remote launch outcome unavailable"
+  },
+  "first_unknown_fence": {
+    "state": "retired_unobserved",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "fence_sha256": "00d0a7993c2c761db20f57f49a1e396a9ddc1b99fe8cc03f2d5875a775064b92",
+    "retirement_publication_confirmed": true
+  },
+  "observed_controller": {
+    "id": "1a28c46a332-774e-71a9",
+    "idempotency_key": "hcsn-r18-research-profile-readiness-after-fence-20261218-v1",
+    "request_digest": "82d82644da37477eb0bd1236dbba258c48f4bc879b8121a0c3b859dc50e1e47c",
+    "created_unix_ms": 1797649769266,
+    "launch_state": "launched"
+  },
+  "terminal": {
+    "job_id": "1a28c46a332-774e-71a9",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "at_unix_ms": 1797649776137
+  },
+  "result": {
+    "allocation_blockers": [],
+    "authorized": true,
+    "can_create": true,
+    "job_profile_supported": true,
+    "resource_profiles": [
+      "legacy-600s-32m-v1",
+      "research-3600s-128m-v1"
+    ],
+    "status": "ready"
+  },
+  "selection_of_runtime_profile_still_required": true,
+  "science_executed": false
+}

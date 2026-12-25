@@ -1,0 +1,39 @@
+{
+  "schema": "hcsn.cloud.cli-help-refresh.v1",
+  "purpose": "Read-only installed launcher hash and --help queries for plan/execute/inspect/collect",
+  "new_scientific_request": false,
+  "allocation_requested": false,
+  "limits_source": "Previously observed and successfully exercised official contract; this refresh produced no newer help",
+  "attempts": [
+    {
+      "host": "rog",
+      "job_id": "1a28c0a0c4e-774e-6e7e",
+      "idempotency_key": "hcsn-r18-next-cloud-cli-contract-20261218-v1",
+      "request_digest": "c41e761b252bf60ed93d74ede611cd870214432c683edff3df048b27e37bf169",
+      "launch_state": "launch_unknown",
+      "historical_execution_outcome": "unknown",
+      "retirement_state": "retired_unobserved",
+      "future_original_launch_fenced": true,
+      "fence_sha256": "40bb67d86c2b794729711d86169f26610803e60da7dd6ed71cb183e17a8c5deb",
+      "original_request_must_not_be_replayed": true
+    },
+    {
+      "host": "rog",
+      "job_id": "1a28c0dea67-774e-6ec9",
+      "idempotency_key": "hcsn-r18-next-cloud-cli-contract-20261218-v2",
+      "request_digest": "c41e761b252bf60ed93d74ede611cd870214432c683edff3df048b27e37bf169",
+      "launch_state": "launch_unknown",
+      "historical_execution_outcome": "unknown",
+      "retirement_state": "retired_unobserved",
+      "future_original_launch_fenced": true,
+      "fence_sha256": "29c180e49112e5d8c8c15409e99b24be5e69809e19428ab6c59a6404d87113cb",
+      "original_request_must_not_be_replayed": true
+    }
+  ],
+  "desktop_launcher_probe": {
+    "path": "/home/qian-qi/.local/bin/hepta-compute",
+    "observed": "file not found",
+    "new_installation": false
+  },
+  "qualification": "Only --help was requested, never an actual plan/execute/collect. Both original helper identities are fenced; historical execution outcomes remain unknown."
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "hcsn.continuum-state.protocol.v1",
+  "status": "draft-no-scientific-execution-authorized",
+  "source_manifest": "FROZEN_SOURCES.json",
+  "claim": "Independent exact-space observations of already retained cold constant-drift flux; no modification or rerun of the frozen renewal solver.",
+  "parameter_order": ["x0", "reset_margin", "drift", "sigma", "refractory", "horizon"],
+  "parameters_without_drift": [0.23, 0.17, 0.31, 0.25, 1.0],
+  "drifts": [-0.12, 0.0, 0.12],
+  "grids": [128, 256, 512, 1024],
+  "origin_scientific_source_commit": "691f7eb8ce886fe0d5362bcccb96280a744a16e9",
+  "origin": {
+    "arrays": {
+      "path": "../continuum_time/results/run_v1/arrays.npz",
+      "bytes": 1816956,
+      "sha256": "711dca99835de4db6e7e57e1240e18843e8cdb5988540615ec1be42c8c1d0e98"
+    },
+    "summary": {
+      "path": "../continuum_time/results/run_v1/summary.json",
+      "bytes": 187995,
+      "sha256": "8d99a0fa70d5ef05a65fcb8006a94a2cf7d02375cb9650dfe8af75db4fedf2eb"
+    },
+    "manifest": {
+      "path": "../continuum_time/FROZEN_SOURCES.json",
+      "bytes": 1157,
+      "sha256": "d60370d7bfcd036d08c4a93c80f3ed8c6d77fc55d9765d945f554631c2fd0d3a"
+    },
+    "protocol": {
+      "path": "../continuum_time/protocol_v1.json",
+      "bytes": 1586,
+      "sha256": "3ce482251a7c0f3b67909b1771dbe820a97d6e6f5b76f13a0851ac0d1618df25"
+    }
+  },
+  "origin_requirements": {
+    "complete": true,
+    "passed": true,
+    "records": 66,
+    "selected_grid_records": 12,
+    "reuse": "Copy the existing J_h, count, reference J/count/time derivative and time arrays by their frozen record keys; do not import or execute the origin solver.",
+    "preservation": "Original files remain unchanged and all input hashes are checked again after the new observation run."
+  },
+  "reference": {
+    "digits": 70,
+    "density": "Integrate age=u^2; the u=0 transformed endpoint is 2*J(T-r)/(sigma*sqrt(2*pi)). Split at all shifted renewal support points.",
+    "independent_check": "Compare transformed convolutions with finite cohort formulas for active mass, reset density and second moment; compute refractory mass independently from first-hit CDF differences.",
+    "absolute_tolerance_decimal": "1e-45",
+    "relative_tolerance_decimal": "1e-45",
+    "kernel_probes": "For each grid, use the first, middle and final retained release ages; compare all three new float64 kernels to mp70.",
+    "kernel_probe_atol": 5e-13,
+    "kernel_probe_rtol": 5e-12
+  },
+  "observations": {
+    "original": ["active_mass", "reset_density", "second_moment"],
+    "new_candidate_measure": "rho_h(y)dy + h*J_h(T-r)/2 delta_reset",
+    "weak_tests": ["1", "y^2"],
+    "refractory": "Trapezoid over the original retained queue J_h(T-r),...,J_h(T)",
+    "no_state_reinterpretation": "The half-weight atom defines a separate derived weak measure. It is not an ordinary density value, exact conservation, a new product state or a qualified VJP."
+  },
+  "asymptotic_checks": {
+    "grid": 1024,
+    "active_error_divided_by_h": "-J(T-r)/2",
+    "density_error_divided_by_sqrt_h": "zeta(1/2)*J(T-r)/(sigma*sqrt(2*pi))",
+    "leading_coefficient_atol": 1e-6,
+    "leading_coefficient_rtol": 0.01,
+    "weak_active_error_divided_by_h2": "Jprime(T-r)/12",
+    "weak_second_error_divided_by_h2": "(reset^2*Jprime(T-r)-(2*drift*reset+sigma^2)*J(T-r))/12",
+    "weak_total_mass_error_divided_by_h2": "Jprime(T)/12",
+    "weak_coefficient_atol": 2e-6,
+    "weak_coefficient_rtol": 0.05,
+    "refinement_ratios": "Save every ratio and observed order as diagnostics; do not require monotonicity or order two when the leading coefficient vanishes or roundoff dominates.",
+    "no_post_result_changes": "A failed finite-panel coefficient comparison stays failed; do not change grids or thresholds and rerun it."
+  },
+  "ordinary_arithmetic_atol": 1e-12,
+  "ordinary_arithmetic_rtol": 1e-11,
+  "expected_records": {"reference": 3, "grid": 12, "asymptotic": 3, "total": 18},
+  "persistence": "Retain mp70 decimal values, all selected original arrays and their key mapping, all new release ages/kernels/weights/products/initial terms/queues, all observed values/errors/coefficients/ratios and every failure. Save NPZ and JSON atomically after each record; their cross-file hashes must be verified on recovery.",
+  "execution": "One formal run after independent review, source freeze and publication. No exploratory numeric panel, original-solver rerun, GPU run, gradient test or automatic retry.",
+  "scope_exclusions": ["finite spatial quadrature or cutoff", "adaptive or feedback boundary", "arbitrary warm state", "refractory gradients", "product-state modification", "pointwise meaning of the Dirac atom", "second-order total-variation convergence", "BP or performance advantage"]
+}

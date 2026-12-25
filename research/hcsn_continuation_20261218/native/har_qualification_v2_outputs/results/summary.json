@@ -1,0 +1,182 @@
+{
+  "schema": "hcsn.har.qualification-result.v1",
+  "panel_size": 203,
+  "passed": true,
+  "complete": true,
+  "records": [
+    {
+      "case": "population_float64_cpu",
+      "status": "evaluated",
+      "checks": {
+        "values": {
+          "maximum_absolute_error": 4.440892098500626e-16,
+          "maximum_scaled_error": 1.0443425916433674e-05,
+          "finite": true,
+          "passed": true
+        },
+        "jacobian": {
+          "maximum_absolute_error": 1.0658141036401503e-14,
+          "maximum_scaled_error": 2.091898397754837e-06,
+          "finite": true,
+          "passed": true
+        },
+        "domain": {
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "population_float32_cpu",
+      "status": "evaluated",
+      "checks": {
+        "values": {
+          "maximum_absolute_error": 6.156868401774318e-07,
+          "maximum_scaled_error": 0.004692063480721556,
+          "finite": true,
+          "passed": true
+        },
+        "jacobian": {
+          "maximum_absolute_error": 1.0193943431602293e-05,
+          "maximum_scaled_error": 0.004752739475912116,
+          "finite": true,
+          "passed": true
+        },
+        "domain": {
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "population_float32_cuda",
+      "status": "evaluated",
+      "checks": {
+        "values": {
+          "maximum_absolute_error": 6.156868401774318e-07,
+          "maximum_scaled_error": 0.0020978558259185202,
+          "finite": true,
+          "passed": true
+        },
+        "jacobian": {
+          "maximum_absolute_error": 1.0267581345146937e-05,
+          "maximum_scaled_error": 0.004752739475912116,
+          "finite": true,
+          "passed": true
+        },
+        "domain": {
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "classifier_float32_cpu",
+      "status": "evaluated",
+      "shared_flat_initialization": true,
+      "models": [
+        {
+          "model": "hcsn",
+          "shape": [
+            8,
+            6
+          ],
+          "parameter_count": 102174,
+          "finite": true,
+          "passed": true
+        },
+        {
+          "model": "gelu",
+          "shape": [
+            8,
+            6
+          ],
+          "parameter_count": 102174,
+          "finite": true,
+          "passed": true
+        },
+        {
+          "model": "lif",
+          "shape": [
+            8,
+            6
+          ],
+          "parameter_count": 102174,
+          "finite": true,
+          "passed": true
+        },
+        {
+          "model": "transformer",
+          "shape": [
+            8,
+            6
+          ],
+          "parameter_count": 107142,
+          "finite": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "classifier_float32_cuda",
+      "status": "evaluated",
+      "shared_flat_initialization": true,
+      "models": [
+        {
+          "model": "hcsn",
+          "shape": [
+            8,
+            6
+          ],
+          "parameter_count": 102174,
+          "finite": true,
+          "passed": true
+        },
+        {
+          "model": "gelu",
+          "shape": [
+            8,
+            6
+          ],
+          "parameter_count": 102174,
+          "finite": true,
+          "passed": true
+        },
+        {
+          "model": "lif",
+          "shape": [
+            8,
+            6
+          ],
+          "parameter_count": 102174,
+          "finite": true,
+          "passed": true
+        },
+        {
+          "model": "transformer",
+          "shape": [
+            8,
+            6
+          ],
+          "parameter_count": 107142,
+          "finite": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "protocol_sha256": "5444df4f26af66d2384780414ea056043eb9ee461740169fe0ded6a5bfa311ce",
+  "source_manifest_sha256": "0957f479930767c4ab49eac222ae3b3ae55f33ccbf26d0d95d6e00aace7763ae",
+  "model_sha256": "8348f9be12cffc2999219a017f97addfa5f622e0f05cb94561caf23455a488a0",
+  "torch_version": "2.14.1+cu130",
+  "cuda_version": "13.0",
+  "cuda_device": "Tesla T4",
+  "elapsed_seconds": 7.668738645000019,
+  "cuda_capability": [
+    7,
+    5
+  ],
+  "frozen_identity_after": true
+}
