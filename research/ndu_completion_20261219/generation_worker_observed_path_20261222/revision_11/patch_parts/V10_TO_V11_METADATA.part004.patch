@@ -1,0 +1,70 @@
+-    "new_helper_lines": 207,
+     "existing_worker_inputs_file_lines": 580,
+     "worker_inputs_only_one_changed_line": true
+   },
+@@ -21,7 +24,22 @@
+       "passes": 2,
+       "total": 209612
+     },
++    "total": 9639104,
++    "v10_and_observation": {
++      "files": 4,
++      "bytes": 284802,
++      "passes": 2,
++      "total": 569604
++    },
++    "rules_isolation": {
++      "files": 7,
++      "bytes": 110730,
++      "passes": 2,
++      "total": 221460
++    },
++    "total_reads": 62,
++    "new_returned_bytes": 791064,
++    "new_reads": 22
+-    "total": 8848040
+   },
+   "macro_write": {
+     "backup": 6776,
+@@ -38,7 +56,9 @@
+     "subtotal": 4494071,
+     "tree_manifest_expected_bytes": 1782434,
+     "not_actual_v10_output": true,
++    "not_complete_upper_bound": true,
++    "current_v11_size_upper_bound": null,
++    "historical_only": true
+-    "not_complete_upper_bound": true
+   },
+   "estimate_is_not_future_success_or_complete_upper_bound": true,
+   "actual_cumulative_gate": 8388608,
+@@ -62,21 +82,25 @@
+   },
+   "bootstrap": {
+     "files": 64,
++    "returned_bytes": 1939248,
+-    "returned_bytes": 1913060,
+     "per_read_extra_byte_reservation": true,
++    "summed_request_upper": 1939312,
+-    "summed_request_upper": 1913124,
+     "cap_bytes": 4194304,
+     "cap_calls": 64
+   },
+-  "initial_retained_metadata_is_current_v10": true,
+   "historical_failed_metadata_preserved": true,
+   "Cargo_may_add_local_links": true,
++  "six_known_names_observed_first_last": "r2 six and r3 six, independent two passes",
+-  "six_known_names_observed_first_last": true,
+   "full_cache_gates_remain_required": true,
+   "original40_case_block_same": true,
+   "new_encoder8_and_thin4_excluded": true,
+   "source_only": true,
+   "author_H": 0,
+   "author_host": 0,
++  "author_refs": 0,
++  "initial_retained_metadata_is_current_v11": true,
++  "complete_disk_roots": 13,
++  "retained_repair_roots": 1,
++  "future_actual_H": null,
++  "future_actual_cases": null
+-  "author_refs": 0
+ }
