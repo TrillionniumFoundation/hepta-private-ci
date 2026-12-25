@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.common-clock-colab-public-receipt.v1",
+  "request_id": "ndu-common-clock-1786-v2",
+  "provider": "colab",
+  "source_commit": "2433677a75b87d8627fc5666cdbf994b59f556f9",
+  "source_sha256": "896df468af140f2b319a0986246c1c7658ea49c9e99b4aa02144411d3366f01e",
+  "protocol_sha256": "7724ea8a7b667f4cdc4a4966669b25b6262c9b82de2adccf903cb082aafc46b1",
+  "bundle_sha256": "e27d9f80929336814f5a344df897c3d9f097d9e26904292e91170d2c0778350e",
+  "archive_sha256": "3850277eb4531015230c5a47a5a9c174b24511838f17738488909ba7eadf8eef",
+  "archive_bytes": 23325,
+  "result_sha256": "5be658f6f066397b38b5002484bf758b8247482df89042987621cefa40ae5851",
+  "router_state": "COLLECTED",
+  "provider_terminal_state": "succeeded",
+  "provider_submit_attempts": 1,
+  "normal_resource_release_confirmed": true,
+  "scientific_attempts_across_source_revisions": 2,
+  "first_attempt": "sampling_completed_then_NumPy_bool_JSON_serialization_failure_preserved",
+  "second_attempt": "only_explicit_bool_source_correction_and_protocol_v2_then_single_dispatch",
+  "original_transport_launch_worker_absent": true,
+  "same_request_transport_launch_retry_disclosed": true,
+  "source_unchanged": true,
+  "protocol_unchanged": true,
+  "scientific_complete": true,
+  "all_realized_checks_pass": true,
+  "independent_verification": {
+    "schema": "hepta.common-clock-independent-verification.v1",
+    "attempt": 2,
+    "method": "stdlib_exact_fraction_polynomial_optima_explicit_matrix_and_interval_recalculation_no_resampling",
+    "numerical_or_exact_comparisons": 58,
+    "integrity_verified": true,
+    "reported_values_consistent": true,
+    "archive_sha256": "3850277eb4531015230c5a47a5a9c174b24511838f17738488909ba7eadf8eef",
+    "source_sha256": "896df468af140f2b319a0986246c1c7658ea49c9e99b4aa02144411d3366f01e",
+    "protocol_sha256": "7724ea8a7b667f4cdc4a4966669b25b6262c9b82de2adccf903cb082aafc46b1",
+    "result_sha256": "5be658f6f066397b38b5002484bf758b8247482df89042987621cefa40ae5851",
+    "all_realized_checks_pass": true,
+    "all_six_variance_intervals_cover_truth": true,
+    "residuals": {
+      "simultaneous": {
+        "estimated_contrast": -0.9999500209897416,
+        "truth": -1,
+        "interval": [
+          -1.023916702983693,
+          -0.9766415796805863
+        ],
+        "covers_truth": true,
+        "rejects_affine_covariance": true
+      },
+      "switching": {
+        "estimated_contrast": 0.0008761452940773129,
+        "truth": 0,
+        "interval": [
+          -0.04398998749848837,
+          0.04574285482994633
+        ],
+        "covers_truth": true,
+        "rejects_affine_covariance": false
+      }
+    },
+    "constant_control_optimization": {
+      "simultaneous": {
+        "weight_fraction": "457/860",
+        "value_fraction": "70389/344000",
+        "wrong_clock_loss_fraction": "81/215",
+        "wrong_clock_loss": 0.3767441860465116
+      },
+      "switching": {
+        "weight_fraction": "19/20",
+        "value_fraction": "-2137/8000",
+        "wrong_clock_loss_fraction": "243/9245",
+        "wrong_clock_loss": 0.026284478096268254
+      }
+    },
+    "covariance_difference_exact": [
+      [
+        "1109/2000",
+        "-827/10000"
+      ],
+      [
+        "-827/10000",
+        "169/2000"
+      ]
+    ],
+    "covariance_difference_determinant_exact": "1000399/25000000",
+    "scope": "synthetic_gaussian_model_diagnostic",
+    "model_training_performed": false,
+    "natural_media_calibration": false
+  },
+  "runtime": {
+    "address_space_limit_bytes": 536870912,
+    "blas_threads": 1,
+    "child_exit_code": 0,
+    "child_peak_rss_kib_linux": 42052,
+    "child_system_cpu_seconds": 0.04001,
+    "child_user_cpu_seconds": 0.18747,
+    "ended_utc": "2026-12-19T01:09:09.253567+00:00",
+    "memory_limit_kind": "address_space_not_RSS",
+    "package_installations": 0,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "requested_cpu_seconds": 60,
+    "requested_wall_seconds": 60,
+    "result_environment": {
+      "numpy": "2.4.6",
+      "python": "3.13.18"
+    },
+    "scientific_dispatches": 1,
+    "scientific_retries": 0,
+    "scientific_wall_seconds_including_imports": 0.2750232109999615,
+    "started_utc": "2026-12-19T01:09:08.975266+00:00",
+    "timed_out": false
+  },
+  "fixed_protocol_workload": {
+    "scalar_increments": 393216,
+    "standard_normal_draws": 1376256,
+    "counts_are_from_frozen_program_not_independent_counter": true
+  },
+  "scope": "synthetic_Gaussian_covariance_and_constant_control_diagnostic",
+  "natural_media_calibration": false,
+  "model_training_performed": false
+}

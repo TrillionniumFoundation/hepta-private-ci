@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.ndu-common-clock-diagnostic.v1",
+  "research_date": "2026-12-18",
+  "scope": "synthetic_gaussian_model_diagnostic",
+  "natural_media_calibration": false,
+  "model_training_performed": false,
+  "source_sha256": "896df468af140f2b319a0986246c1c7658ea49c9e99b4aa02144411d3366f01e",
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6"
+  },
+  "sampling": {
+    "seed": 20261218,
+    "count_per_condition": 65536,
+    "duration": 0.05
+  },
+  "confidence": {
+    "family_alpha": 0.01,
+    "number_of_variances": 6,
+    "tail_x": 7.090076835776092,
+    "method": "union_bound_over_two_sided_Laurent_Massart_chi_square_intervals",
+    "assumption": "independent_Gaussian_draws_within_each_frozen_condition"
+  },
+  "calibration": {
+    "simultaneous": {
+      "samples": [
+        {
+          "weight": 0.0,
+          "true_covariance_rate": 1.09,
+          "estimated_covariance_rate": 1.0923002119772802,
+          "joint_confidence_interval": [
+            1.0698137616710262,
+            1.1155056946595954
+          ]
+        },
+        {
+          "weight": 0.5,
+          "true_covariance_rate": 0.065,
+          "estimated_covariance_rate": 0.06509877636105135,
+          "joint_confidence_interval": [
+            0.06375863160634983,
+            0.06648177392062495
+          ]
+        },
+        {
+          "weight": 1.0,
+          "true_covariance_rate": 1.04,
+          "estimated_covariance_rate": 1.0377973827243059,
+          "joint_confidence_interval": [
+            1.0164329455313963,
+            1.0598449745204905
+          ]
+        }
+      ],
+      "midpoint_affine_covariance_residual": -0.9999500209897416,
+      "true_midpoint_residual": -1.0,
+      "residual_joint_confidence_interval": [
+        -1.023916702983693,
+        -0.9766415796805863
+      ],
+      "contains_true_residual": true,
+      "rejects_affine_covariance_at_family_level": true
+    },
+    "switching": {
+      "samples": [
+        {
+          "weight": 0.0,
+          "true_covariance_rate": 1.09,
+          "estimated_covariance_rate": 1.0894555057020308,
+          "joint_confidence_interval": [
+            1.0670276174518791,
+            1.1126005537332466
+          ]
+        },
+        {
+          "weight": 0.5,
+          "true_covariance_rate": 1.065,
+          "estimated_covariance_rate": 1.0730038001814133,
+          "joint_confidence_interval": [
+            1.0509145921352807,
+            1.0957993382854434
+          ]
+        },
+        {
+          "weight": 1.0,
+          "true_covariance_rate": 1.04,
+          "estimated_covariance_rate": 1.0547998040726412,
+          "joint_confidence_interval": [
+            1.0330853494591148,
+            1.0772086055342913
+          ]
+        }
+      ],
+      "midpoint_affine_covariance_residual": 0.0008761452940773129,
+      "true_midpoint_residual": 0.0,
+      "residual_joint_confidence_interval": [
+        -0.04398998749848837,
+        0.04574285482994633
+      ],
+      "contains_true_residual": true,
+      "rejects_affine_covariance_at_family_level": false
+    }
+  },
+  "constant_control_optimization": {
+    "simultaneous": {
+      "optimal_weight_fraction": "457/860",
+      "optimal_weight": 0.5313953488372093,
+      "optimal_certainty_equivalent_fraction": "70389/344000",
+      "optimal_certainty_equivalent": 0.20461918604651164,
+      "grid_best_weight": 0.5314,
+      "grid_value_gap": 4.651162788249508e-11,
+      "analytic_grid_gap_upper_bound": 1.34375e-09,
+      "other_model_optimal_weight": 0.95,
+      "actual_value_at_other_model_weight": -0.172125,
+      "loss_from_wrong_clock_model": 0.3767441860465116,
+      "fraction_vs_float_error": 0.0
+    },
+    "switching": {
+      "optimal_weight_fraction": "19/20",
+      "optimal_weight": 0.95,
+      "optimal_certainty_equivalent_fraction": "-2137/8000",
+      "optimal_certainty_equivalent": -0.267125,
+      "grid_best_weight": 0.9500000000000001,
+      "grid_value_gap": 0.0,
+      "analytic_grid_gap_upper_bound": 9.375e-11,
+      "other_model_optimal_weight": 0.5313953488372093,
+      "actual_value_at_other_model_weight": -0.2934094780962683,
+      "loss_from_wrong_clock_model": 0.026284478096268254,
+      "fraction_vs_float_error": 0.0
+    }
+  },
+  "matrix_identity": {
+    "max_absolute_error": 1.3877787807814457e-17,
+    "eigenvalues": [
+      0.07037294406267314,
+      0.568627055937327
+    ]
+  },
+  "checks": {
+    "matrix_covariance_identity": true,
+    "matrix_covariance_difference_psd": true,
+    "fraction_optima_match_float": true,
+    "dense_grid_within_analytic_bound": true,
+    "realized_joint_intervals_cover_analytic_residuals": true,
+    "simultaneous_rejects_affine_null": true,
+    "switching_does_not_reject_affine_null": true
+  },
+  "all_realized_checks_pass": true
+}
