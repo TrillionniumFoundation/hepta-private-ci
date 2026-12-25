@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.root.finite-recursive-ndu.actual-review.v2",
+  "result": {
+    "bytes": 24252,
+    "sha256": "01807febe1219aaa47805eff886841fd1061ba0cf82ce84cfbe0846a5f31720a"
+  },
+  "all20cases_passed": true,
+  "normal_cases": 12,
+  "specified_rejection_cases": 8,
+  "actual_API": {
+    "requests": 22,
+    "complete": 14,
+    "rejected": 8,
+    "actions": 44,
+    "atoms": 56,
+    "states": 33,
+    "policies": 10,
+    "q32_products": 6,
+    "neural_units": 2
+  },
+  "actual_work": {
+    "integer_ops": 18579,
+    "gcd_steps": 3633,
+    "rational_ops": 2451,
+    "comparisons": 894,
+    "input_rationals": 342,
+    "states": 33,
+    "actions": 44,
+    "atoms": 56,
+    "neural_units": 2,
+    "q32_products": 6,
+    "policies": 10,
+    "max_integer_bits": 99
+  },
+  "source_and_independent_review_bound": true,
+  "exact_field_correction_checked": true,
+  "C11": {
+    "root_value": "7/4",
+    "selected_state_map": [
+      1,
+      1,
+      1
+    ],
+    "enumerated_maps": 8,
+    "maximum_equal_to_DP": true,
+    "expected_physical_cost": "3",
+    "maximum_path_cost": 4
+  },
+  "rejections": [
+    "nonmonotone_driver",
+    "covariance_floor",
+    "increment_not_centered",
+    "representation_incomplete",
+    "pathwise_budget",
+    "successor_budget_binding",
+    "work_limit_integer_ops",
+    "rational_not_canonical"
+  ],
+  "regression_semantics": "Separate continuation z, Euler z_F, both orthogonal residuals and projection correction.",
+  "original_v1_not_executed": true,
+  "actual_calls": 1,
+  "elapsed_milliseconds_coarse_clock": 18,
+  "method": "pure V8 session JavaScript exact rational qualification",
+  "continuous_FBSDE_solved": false,
+  "production_conditional_law_verified": false,
+  "real_neural_generation_or_training": 0,
+  "original_two_context_optimum_unchanged": true
+}
