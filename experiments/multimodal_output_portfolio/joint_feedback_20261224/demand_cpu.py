@@ -31,13 +31,15 @@ def run(root,smoke=False):
     code=runpy.run_path(str(path))
     torch.set_num_threads(1)
     inputs,_=code["data"]("cpu",code["PUBLIC_NUMBERS"])
-    p=code["attach"](code["Finer"](inputs,slice(0,200 if smoke else CUTOFF),"cpu"))
+    from demand_reduce import slim
+    p=slim(code,inputs,200 if smoke else CUTOFF)
     make=code["Buyer"]
     unit=make(p,"cpu")
     before=code["fingerprint"](unit)
     require(before==read("motion-training.json")["start"],"starts")
     if smoke:
-        reference=unit.assess(p)[0]
+        dense=code["attach"](code["Finer"](inputs,slice(0,200),"cpu"))
+        reference=unit.assess(dense)[0]
         reference.sum().backward()
     for h in ("opt","rec"):
         x=getattr(p.tariff,h)
@@ -67,12 +69,27 @@ def run(root,smoke=False):
         solver=torch.optim.AdamW([{"params":[x for k,x in net.named_parameters() if k not in ("actor","plan")],
                                    "lr":.005},{"params":[net.plan,net.actor],"lr":.012}],foreach=False)
         history=[]
-        for j in range(1,STAGES+1):
+        first=1
+        partial=checkpoint.with_suffix(".active")
+        if partial.is_file():
+            saved=torch.load(partial,map_location="cpu",weights_only=True)
+            require(saved["lo"]==lo and saved["source"]==src["program"] and
+                    saved["cpu"]==digest("demand_cpu.py"),"interrupted state")
+            net.load_state_dict(saved["net"])
+            solver.load_state_dict(saved["solver"])
+            history=saved["history"]
+            first=saved["j"]+1
+        for j in range(first,STAGES+1):
             x=code["step"](net,solver,p)
             if j in (1,8,32,96,STAGES):
                 require(torch.isfinite(x).all(),"finite")
                 history.append(dict(step=j,losses=x.tolist()))
                 print(lo,j,round(time.monotonic()-start,2),resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)
+            if j%16==0:
+                temp=checkpoint.with_suffix(".writing")
+                torch.save(dict(j=j,lo=lo,source=src["program"],cpu=digest("demand_cpu.py"),
+                                net=net.state_dict(),solver=solver.state_dict(),history=history),temp)
+                temp.replace(partial)
         block=dict(lo=lo,source=src["program"],start=before[lo:lo+4],cpu=digest("demand_cpu.py"),
                    state=net.state_dict(),trace=history,hard=code["measures"](net,p,True),
                    soft=code["measures"](net,p,False),prefix=code["check_paths"](net,p))
@@ -95,7 +112,7 @@ def run(root,smoke=False):
                        for k in blocks[0][label]}
     trace=[dict(step=v["step"],losses=sum((b["trace"][j]["losses"]for b in blocks),[]))
            for j,v in enumerate(blocks[0]["trace"])]
-    files=("demand-source.json","demand_cpu.py","motion-training.json","demand-compute.json")
+    files=("demand-source.json","demand_reduce.py","demand_cpu.py","motion-training.json","demand-compute.json")
     dump(out,dict(device="cpu",torch=str(torch.__version__),actual_cuda=False,block=4,params=unit.num,
             sources={k:digest(k)for k in files},trace=trace,steps=STAGES,checkpoint=digest(path),
             draw=DIGEST,fits=DEMAND_FITS,start=before,final=final,fees=PRICES,thresholds=p.thresholds,cuts=p.cuts,
