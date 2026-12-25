@@ -1,5 +1,20 @@
-//! Actual original QVI steps with an explicit all-boundary terminal readout.
+//! Actual QVI carry with explicit drivers and one terminal all-boundary head.
 use super::*;
+
+/// Crate-private execution state; the public HCSNO002 exit contract is unchanged.
+#[derive(Clone, Debug)]
+pub(crate) struct BoundaryCursor<'model> {
+    owner: &'model HcsnQviBoundaryOutputModelV2,
+    source_digest: Digest32,
+    input_digest: Digest32,
+    observed: [f64; 64],
+    initial_identity: HcsnQviInitialIdentityV1,
+    encoded: [f64; 5],
+    state: qvi::State,
+    event_count: [f64; 8],
+    maximum_mass_error: f64,
+    executed_ticks: usize,
+}
 
 impl HcsnQviBoundaryOutputModelV2 {
     /// Run exactly the requested prefix and then one fused paired projection.
@@ -12,6 +27,15 @@ impl HcsnQviBoundaryOutputModelV2 {
         if !HCSN_QVI_BOUNDARY_OUTPUT_EXITS_V2.contains(&depth) {
             return Err(HcsnQviBoundaryOutputErrorV2::Exit);
         }
+        let mut cursor = self.start_cursor(input)?;
+        cursor.advance_to(depth, cursor.encoded())?;
+        cursor.finish()
+    }
+
+    pub(crate) fn start_cursor(
+        &self,
+        input: &HcsnQviObservedImageV1,
+    ) -> Result<BoundaryCursor<'_>, HcsnQviBoundaryOutputErrorV2> {
         if input.source_digest.is_zero()
             || input.pixels.iter().enumerate().any(|(i, value)| {
                 !value.is_finite() || !(0.0..=1.0).contains(value) || (!visible(i) && *value != 0.0)
@@ -42,21 +66,74 @@ impl HcsnQviBoundaryOutputModelV2 {
                 features: encoded,
             },
         )?;
-        let mut state = initial.state().clone();
-        let mut event_count = [0.0; 8];
-        let mut executed_ticks = 0;
-        let mut maximum_mass_error = (0..8)
+        let state = initial.state().clone();
+        let maximum_mass_error = (0..8)
             .map(|cell| (state.mass(cell) - 1.0).abs())
             .fold(/*init*/ 0.0_f64, f64::max);
-        for _ in 0..depth {
-            let tick = self.model.step(&state, encoded)?;
-            state = tick.state;
-            for (cell, total) in event_count.iter_mut().enumerate() {
-                *total += tick.events[cell];
-                maximum_mass_error = maximum_mass_error.max((state.mass(cell) - 1.0).abs());
-            }
-            executed_ticks += 1;
+        Ok(BoundaryCursor {
+            owner: self,
+            source_digest: input.source_digest,
+            input_digest: Digest32::of_bytes(&input_bytes),
+            observed: input.pixels,
+            initial_identity: initial.identity().clone(),
+            encoded,
+            state,
+            event_count: [0.0; 8],
+            maximum_mass_error,
+            executed_ticks: 0,
+        })
+    }
+}
+
+impl BoundaryCursor<'_> {
+    pub(crate) fn encoded(&self) -> [f64; 5] {
+        self.encoded
+    }
+
+    pub(crate) fn state(&self) -> &qvi::State {
+        &self.state
+    }
+
+    pub(crate) fn depth(&self) -> usize {
+        self.executed_ticks
+    }
+
+    pub(crate) fn readout(&self) -> [f64; 8] {
+        self.state.boundary.map(|b| 2.0 * (b - qvi::LOW) / qvi::SPAN - 1.0)
+    }
+
+    /// Commit all actual ticks together, preserving the full 400-dimensional carry.
+    pub(crate) fn advance_to(
+        &mut self,
+        depth: usize,
+        driver: [f64; 5],
+    ) -> Result<(), HcsnQviBoundaryOutputErrorV2> {
+        if !HCSN_QVI_BOUNDARY_OUTPUT_EXITS_V2.contains(&depth) || depth < self.executed_ticks {
+            return Err(HcsnQviBoundaryOutputErrorV2::Exit);
         }
+        if driver.iter().any(|value| !value.is_finite()) {
+            return Err(HcsnQviBoundaryOutputErrorV2::Input);
+        }
+        let mut next = self.clone();
+        while next.executed_ticks < depth {
+            let tick = next.owner.model.step(&next.state, driver)?;
+            next.state = tick.state;
+            for (cell, total) in next.event_count.iter_mut().enumerate() {
+                *total += tick.events[cell];
+                next.maximum_mass_error = next.maximum_mass_error.max((next.state.mass(cell) - 1.0).abs());
+            }
+            next.executed_ticks += 1;
+        }
+        *self = next;
+        Ok(())
+    }
+
+    /// Consume the carry and perform the paired head once; no future prefix is run.
+    pub(crate) fn finish(self) -> Result<HcsnQviBoundaryPairedOutputV2, HcsnQviBoundaryOutputErrorV2> {
+        let Self {
+            owner, source_digest, input_digest, observed, initial_identity, encoded,
+            state, event_count, maximum_mass_error, executed_ticks,
+        } = self;
         let boundary_features = state
             .boundary
             .map(|b| 2.0 * (b - qvi::LOW) / qvi::SPAN - 1.0);
@@ -64,9 +141,9 @@ impl HcsnQviBoundaryOutputModelV2 {
             boundary_features
                 .iter()
                 .enumerate()
-                .map(|(i, value)| value * self.parameters.head_weights[i][j])
+                .map(|(i, value)| value * owner.parameters.head_weights[i][j])
                 .sum::<f64>()
-                + self.parameters.head_bias[j]
+                + owner.parameters.head_bias[j]
         });
         if logits.iter().any(|v| !v.is_finite()) {
             return Err(HcsnQviBoundaryOutputErrorV2::NumericalFailure);
@@ -81,7 +158,7 @@ impl HcsnQviBoundaryOutputModelV2 {
         for probability in &mut token_probabilities {
             *probability /= total;
         }
-        let mut image = input.pixels;
+        let mut image = observed;
         let mut missing = 0;
         for (index, value) in image.iter_mut().enumerate() {
             if !visible(index) {
@@ -97,12 +174,12 @@ impl HcsnQviBoundaryOutputModelV2 {
         }
         let image_u8 = image.map(|value| (255.0 * value).round_ties_even() as u8);
         Ok(HcsnQviBoundaryPairedOutputV2 {
-            model_digest: self.digest,
-            checkpoint_digest: self.parameters.checkpoint_digest,
-            source_checkpoint_digest: self.parameters.source_checkpoint_digest,
-            source_digest: input.source_digest,
-            input_digest: Digest32::of_bytes(&input_bytes),
-            initial_identity: initial.identity().clone(),
+            model_digest: owner.digest,
+            checkpoint_digest: owner.parameters.checkpoint_digest,
+            source_checkpoint_digest: owner.parameters.source_checkpoint_digest,
+            source_digest,
+            input_digest,
+            initial_identity,
             encoded,
             state,
             boundary_features,
@@ -110,7 +187,7 @@ impl HcsnQviBoundaryOutputModelV2 {
             token_probabilities,
             image,
             image_u8,
-            exit_depth: depth,
+            exit_depth: executed_ticks,
             executed_ticks,
             charged_units: 3 + executed_ticks,
             event_count,

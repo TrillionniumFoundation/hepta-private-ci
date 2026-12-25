@@ -239,3 +239,84 @@ fn rejected_inputs_and_quantized_sampling_keep_the_independent_profile_contract(
     assert_eq!(model.encode(), original);
     Ok(())
 }
+
+#[test]
+fn explicit_two_driver_cursor_retains_complete_carry_and_initial_identity() -> TestResult {
+    let mut p = parameters();
+    p.body[..20].fill(/*value*/ 0.7);
+    let model = HcsnQviBoundaryOutputModelV2::from_parameters(p)?;
+    let observed = input();
+    let mut cursor = model.start_cursor(&observed)?;
+    let initial = cursor.clone().finish()?;
+    let driver_a = [0.65, -0.3, 0.2, 0.1, -0.1];
+    let driver_b = [-0.55, 0.2, -0.1, -0.2, 0.3];
+    let mut expected = initial.state.clone();
+    let mut events = [0.0; 8];
+    for driver in [driver_a, driver_b] {
+        for _ in 0..16 {
+            let tick = model.model.step(&expected, driver)?;
+            expected = tick.state;
+            for (total, value) in events.iter_mut().zip(tick.events) {
+                *total += value;
+            }
+        }
+    }
+    cursor.advance_to(/*depth*/ 16, driver_a)?;
+    let mid_state = state_words(cursor.state());
+    cursor.advance_to(/*depth*/ 32, driver_b)?;
+    assert_ne!(mid_state, state_words(cursor.state()));
+    assert_eq!(cursor.depth(), 32);
+    let readout = cursor.readout();
+    let output = cursor.finish()?;
+    assert_eq!(
+        (
+            state_words(&output.state), output.event_count,
+            output.initial_identity, output.encoded, output.boundary_features,
+            output.executed_ticks, output.charged_units,
+        ),
+        (
+            state_words(&expected), events, initial.initial_identity,
+            initial.encoded, readout, 32, 35,
+        )
+    );
+    let mut reset = model.start_cursor(&observed)?;
+    reset.advance_to(/*depth*/ 16, driver_b)?;
+    assert_ne!(state_words(reset.state()), state_words(&output.state));
+    let held = model.infer_at_exit(&observed, /*depth*/ 32)?;
+    assert_ne!(state_words(&held.state), state_words(&output.state));
+    Ok(())
+}
+
+#[test]
+fn invalid_cursor_advance_leaves_the_entire_terminal_output_unchanged() -> TestResult {
+    let model = HcsnQviBoundaryOutputModelV2::from_parameters(parameters())?;
+    let mut cursor = model.start_cursor(&input())?;
+    cursor.advance_to(/*depth*/ 32, cursor.encoded())?;
+    let before = cursor.clone().finish()?;
+    for depth in [1, 16, 65] {
+        assert_eq!(
+            cursor.advance_to(depth, cursor.encoded()).err(),
+            Some(HcsnQviBoundaryOutputErrorV2::Exit)
+        );
+    }
+    let mut invalid = cursor.encoded();
+    invalid[4] = f64::NAN;
+    assert_eq!(
+        cursor.advance_to(/*depth*/ 64, invalid).err(),
+        Some(HcsnQviBoundaryOutputErrorV2::Input)
+    );
+    let after = cursor.finish()?;
+    assert_eq!(
+        (
+            state_words(&after.state), after.event_count, after.maximum_mass_error,
+            after.initial_identity, after.input_digest, after.logits, after.image_u8,
+            after.executed_ticks, after.charged_units,
+        ),
+        (
+            state_words(&before.state), before.event_count, before.maximum_mass_error,
+            before.initial_identity, before.input_digest, before.logits, before.image_u8,
+            before.executed_ticks, before.charged_units,
+        )
+    );
+    Ok(())
+}
