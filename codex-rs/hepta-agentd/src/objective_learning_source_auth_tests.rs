@@ -1,18 +1,25 @@
 //! Deterministic clock cuts for historical signatures, with explicit fixture
 //! keys. Full journal/source joins are exercised by the signed-ingress tests.
 
+#[cfg(unix)]
+use std::io::Write;
+#[cfg(unix)]
+use std::os::unix::fs::OpenOptionsExt;
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
+
+#[cfg(not(unix))]
+use codex_hepta_authbus::AuthBusAuthorityError;
+#[cfg(unix)]
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+#[cfg(not(unix))]
+use pretty_assertions::assert_eq;
 use serde_json::json;
 
 use super::*;
 
-#[test]
-fn historical_source_expiry_does_not_renew_actions_or_override_current_revocation()
--> anyhow::Result<()> {
-    // This authentication cut is platform-neutral. Its identity must not
-    // depend on the Linux-only Root learning checkpoint test support: the
-    // same historical signature/revocation cases run on Windows as well.
+fn fixture_identity() -> anyhow::Result<(tempfile::TempDir, AgentdIdentity)> {
     let directory = tempfile::tempdir()?;
     let root = directory.path().canonicalize()?;
     let fleet_root = codex_hepta_paths::HeptaFleetRoot::parse(root.join("fleet"))?;
@@ -38,6 +45,17 @@ fn historical_source_expiry_does_not_renew_actions_or_override_current_revocatio
         control_socket: registered.layout.agentd_control_socket().to_path_buf(),
         app_server_socket: registered.layout.app_server_socket().to_path_buf(),
     };
+    std::fs::create_dir_all(&identity.home_root)?;
+    Ok((directory, identity))
+}
+
+#[cfg(unix)]
+#[test]
+fn historical_source_expiry_does_not_renew_actions_or_override_current_revocation()
+-> anyhow::Result<()> {
+    // Positive historical authentication requires the actual private registry
+    // loader. Unsupported platforms exercise its explicit refusal below.
+    let (_directory, identity) = fixture_identity()?;
     let mut record = crate::objective_runtime::tests::record(
         "historical.learning.source",
         /*sequence*/ 1,
@@ -67,9 +85,23 @@ fn historical_source_expiry_does_not_renew_actions_or_override_current_revocatio
     let mut value = json!({
         "schema_version": 1, "agent_id": identity.agent_id.as_str(),
         "issuer_id": record.authentication.issuer_id.as_str(), "key_epoch": 1,
-        "public_key_hex": public_key_hex, "revoked": false, "thread_ids": []
+        "public_key_hex": public_key_hex, "revoked": false,
+        "thread_ids": ["thread:historical-learning-source"]
     });
-    let trust: TextTrust = serde_json::from_value(value.clone())?;
+    std::fs::set_permissions(
+        &identity.home_root,
+        std::fs::Permissions::from_mode(/*mode*/ 0o700),
+    )?;
+    let trust_path = identity.home_root.join("historical-source-trust.json");
+    let mut trust_file = std::fs::OpenOptions::new()
+        .create_new(true)
+        .write(true)
+        .mode(0o600)
+        .open(&trust_path)?;
+    trust_file.write_all(&serde_json::to_vec(&value)?)?;
+    trust_file.sync_all()?;
+    drop(trust_file);
+    let trust = TextTrust::load(&trust_path, &identity)?;
     // Original admitted time is 1000 ms; the current cut is past expiry.
     assert!(!authentication_is_current(
         &record, &trust, &identity, /*now_ms*/ 2_000
@@ -82,15 +114,53 @@ fn historical_source_expiry_does_not_renew_actions_or_override_current_revocatio
         authenticate_learning_source_at(&corrupted, &trust, &identity, /*now_ms*/ 2_000).is_err()
     );
     value["revoked"] = json!(true);
-    let revoked: TextTrust = serde_json::from_value(value.clone())?;
+    std::fs::write(&trust_path, serde_json::to_vec(&value)?)?;
+    let revoked = TextTrust::load(&trust_path, &identity)?;
     assert!(
         authenticate_learning_source_at(&record, &revoked, &identity, /*now_ms*/ 2_000).is_err()
     );
     value["revoked"] = json!(false);
     value["key_epoch"] = json!(2);
-    let rotated: TextTrust = serde_json::from_value(value)?;
+    std::fs::write(&trust_path, serde_json::to_vec(&value)?)?;
+    let rotated = TextTrust::load(&trust_path, &identity)?;
     assert!(
         authenticate_learning_source_at(&record, &rotated, &identity, /*now_ms*/ 2_000).is_err()
     );
+    Ok(())
+}
+
+#[cfg(not(unix))]
+#[test]
+fn historical_source_trust_registry_refuses_without_modifying_fixture_bytes() -> anyhow::Result<()>
+{
+    let (_directory, identity) = fixture_identity()?;
+    let key = SigningKey::from_bytes(&[91; 32]);
+    let public_key_hex: String = key
+        .verifying_key()
+        .as_bytes()
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
+    let trust_path = identity.home_root.join("historical-source-trust.json");
+    let expected_error = format!(
+        "AuthBus text: {}",
+        AuthBusAuthorityError::InvalidIssuerRegistry
+    );
+    for (revoked, key_epoch) in [(false, 1), (true, 1), (false, 2)] {
+        let value = json!({
+            "schema_version": 1, "agent_id": identity.agent_id.as_str(),
+            "issuer_id": "issuer:historical-learning-source", "key_epoch": key_epoch,
+            "public_key_hex": public_key_hex, "revoked": revoked,
+            "thread_ids": ["thread:historical-learning-source"]
+        });
+        let original_bytes = serde_json::to_vec(&value)?;
+        std::fs::write(&trust_path, &original_bytes)?;
+        let result = TextTrust::load(&trust_path, &identity);
+        assert!(
+            matches!(&result, Err(AgentdError::Invalid(message)) if message == &expected_error),
+            "unsupported private registry must refuse authority: {result:?}"
+        );
+        assert_eq!(std::fs::read(&trust_path)?, original_bytes);
+    }
     Ok(())
 }

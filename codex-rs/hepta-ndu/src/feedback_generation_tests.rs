@@ -254,3 +254,123 @@ fn bounded_protocol_rejects_oversized_and_unfinished_sessions() {
         Some(std::io::ErrorKind::UnexpectedEof)
     );
 }
+
+#[test]
+fn completion_protocol_requires_feedback_before_emitting() -> Result<(), Box<dyn Error>> {
+    let latent = "11".repeat(32);
+    let refined = "22".repeat(32);
+    let input = format!(
+        "INIT\t1\t4\t2\t1\t2\t0\t{latent}\n\
+         CHOOSE_COMPLETION\t1\t0\t0\t0\t{latent}\tincomplete\trefine\t-0.5\t1\n\
+         CHOOSE_COMPLETION\t1\t1\t1\t0\t{latent}\temittable\temit\t-0.25\t2\n\
+         REFINED\t1\t1\t1\t0\t{refined}\n\
+         CHOOSE_COMPLETION\t1\t0\t0\t0\t{latent}\temittable\temit\t-0.25\t2\n\
+         CHOOSE_COMPLETION\t1\t1\t1\t0\t{refined}\temittable\temit\t-0.25\t2\trefine\t-0.4\t1\n\
+         EMITTED\t1\t2\t{latent}\t{latent}\t{latent}\t{latent}\n"
+    );
+    let mut output = Vec::new();
+    run_feedback_generation_protocol(Cursor::new(input), &mut output)?;
+    assert_eq!(
+        String::from_utf8(output)?,
+        "OK\tINIT\t1\t0\t4\t0\tready\n\
+         OK\tCHOOSE_COMPLETION\t1\t1\t3\t1\trefine\t-5.00000000000000000e-1\n\
+         ERR\tPendingExecution\n\
+         OK\tREFINED\t1\t1\t3\t1\tready\n\
+         ERR\tSnapshotMismatch\n\
+         OK\tCHOOSE_COMPLETION\t1\t2\t1\t1\temit\t-2.50000000000000000e-1\n\
+         OK\tEMITTED\t1\t2\t1\t1\tsealed\n"
+    );
+    Ok(())
+}
+
+#[test]
+fn completion_protocol_rejects_illegal_tables_without_mutation() -> Result<(), Box<dyn Error>> {
+    let latent = "11".repeat(32);
+    let input = format!(
+        "INIT\t1\t4\t2\t1\t2\t0\t{latent}\n\
+         CHOOSE_COMPLETION\t1\t0\t0\t0\t{latent}\tincomplete\temit\t-0.25\t2\n\
+         CHOOSE_COMPLETION\t1\t0\t0\t0\t{latent}\tincomplete\temit\t-0.25\t2\trefine\t-0.5\t1\n\
+         CHOOSE_COMPLETION\t1\t0\t0\t0\t{latent}\temittable\trefine\t-0.5\t1\n\
+         CHOOSE\t1\t0\t0\t0\t{latent}\trefine\t-0.5\t1\n\
+         CHOOSE_COMPLETION\t1\t0\t0\t0\t{latent}\temittable\temit\t-0.25\t2\n\
+         EMITTED\t1\t1\t{latent}\t{latent}\t{latent}\t{latent}\n"
+    );
+    let mut output = Vec::new();
+    run_feedback_generation_protocol(Cursor::new(input), &mut output)?;
+    assert_eq!(
+        String::from_utf8(output)?,
+        "OK\tINIT\t1\t0\t4\t0\tready\n\
+         ERR\tInvalidTable\n\
+         ERR\tInvalidTable\n\
+         ERR\tInvalidTable\n\
+         ERR\tInvalidTable\n\
+         OK\tCHOOSE_COMPLETION\t1\t1\t2\t0\temit\t-2.50000000000000000e-1\n\
+         OK\tEMITTED\t1\t1\t2\t0\tsealed\n"
+    );
+    Ok(())
+}
+
+#[test]
+fn completion_protocol_rejects_unaffordable_refinement_without_mutation()
+-> Result<(), Box<dyn Error>> {
+    let latent = "11".repeat(32);
+    for (budget, maximum_depth) in [(2, 2), (4, 0)] {
+        let input = format!(
+            "INIT\t1\t{budget}\t2\t1\t{maximum_depth}\t0\t{latent}\n\
+             CHOOSE_COMPLETION\t1\t0\t0\t0\t{latent}\tincomplete\trefine\t-0.5\t1\n\
+             CHOOSE_COMPLETION\t1\t0\t0\t0\t{latent}\tincomplete\trefine\t-0.5\t1\n\
+             CHOOSE\t1\t0\t0\t0\t{latent}\temit\t-1\t2\n\
+             EMITTED\t1\t1\t{latent}\t{latent}\t{latent}\t{latent}\n"
+        );
+        let mut output = Vec::new();
+        run_feedback_generation_protocol(Cursor::new(input), &mut output)?;
+        let remaining = budget - 2;
+        assert_eq!(
+            String::from_utf8(output)?,
+            format!(
+                "OK\tINIT\t1\t0\t{budget}\t0\tready\n\
+                 ERR\tNoFeasibleRefinement\n\
+                 ERR\tNoFeasibleRefinement\n\
+                 OK\tCHOOSE\t1\t1\t{remaining}\t0\temit\t-1.00000000000000000e0\n\
+                 OK\tEMITTED\t1\t1\t{remaining}\t0\tsealed\n"
+            )
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn completion_protocol_rejects_malformed_fields_before_mutation() -> Result<(), Box<dyn Error>> {
+    let latent = "11".repeat(32);
+    let prefix = format!("CHOOSE_COMPLETION\t1\t0\t0\t0\t{latent}");
+    let malformed = [
+        format!("{prefix}\tincomplete"),
+        format!("{prefix}\tincomplete\trefine\t-1"),
+        format!("{prefix}\tincomplete\trefine\t-1\t1\textra"),
+        format!("{prefix}\tincomplete\trefine\t-1\t1\temit\t-1"),
+        format!("{prefix}\tcomplete\trefine\t-1\t1"),
+        format!("{prefix}\tincomplete\tunknown\t-1\t1"),
+        format!("{prefix}\tincomplete\trefine\tnot_a_value\t1"),
+        format!("{prefix}\tincomplete\trefine\t-1\tnot_a_cost"),
+        format!("CHOOSE_COMPLETION\t1\tx\t0\t0\t{latent}\tincomplete\trefine\t-1\t1"),
+        "CHOOSE_COMPLETION\t1\t0\t0\t0\tbad_digest\tincomplete\trefine\t-1\t1".to_string(),
+    ];
+    for command in malformed {
+        let input = format!(
+            "INIT\t1\t4\t2\t1\t2\t0\t{latent}\n\
+             {command}\n\
+             CHOOSE\t1\t0\t0\t0\t{latent}\temit\t-1\t2\n\
+             EMITTED\t1\t1\t{latent}\t{latent}\t{latent}\t{latent}\n"
+        );
+        let mut output = Vec::new();
+        run_feedback_generation_protocol(Cursor::new(input), &mut output)?;
+        assert_eq!(
+            String::from_utf8(output)?,
+            "OK\tINIT\t1\t0\t4\t0\tready\n\
+             ERR\tInvalidProtocol\n\
+             OK\tCHOOSE\t1\t1\t2\t0\temit\t-1.00000000000000000e0\n\
+             OK\tEMITTED\t1\t1\t2\t0\tsealed\n"
+        );
+    }
+    Ok(())
+}
