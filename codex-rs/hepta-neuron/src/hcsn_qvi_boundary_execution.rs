@@ -99,7 +99,9 @@ impl BoundaryCursor<'_> {
     }
 
     pub(crate) fn readout(&self) -> [f64; 8] {
-        self.state.boundary.map(|b| 2.0 * (b - qvi::LOW) / qvi::SPAN - 1.0)
+        self.state
+            .boundary
+            .map(|b| 2.0 * (b - qvi::LOW) / qvi::SPAN - 1.0)
     }
 
     /// Commit all actual ticks together, preserving the full 400-dimensional carry.
@@ -120,7 +122,9 @@ impl BoundaryCursor<'_> {
             next.state = tick.state;
             for (cell, total) in next.event_count.iter_mut().enumerate() {
                 *total += tick.events[cell];
-                next.maximum_mass_error = next.maximum_mass_error.max((next.state.mass(cell) - 1.0).abs());
+                next.maximum_mass_error = next
+                    .maximum_mass_error
+                    .max((next.state.mass(cell) - 1.0).abs());
             }
             next.executed_ticks += 1;
         }
@@ -129,10 +133,20 @@ impl BoundaryCursor<'_> {
     }
 
     /// Consume the carry and perform the paired head once; no future prefix is run.
-    pub(crate) fn finish(self) -> Result<HcsnQviBoundaryPairedOutputV2, HcsnQviBoundaryOutputErrorV2> {
+    pub(crate) fn finish(
+        self,
+    ) -> Result<HcsnQviBoundaryPairedOutputV2, HcsnQviBoundaryOutputErrorV2> {
         let Self {
-            owner, source_digest, input_digest, observed, initial_identity, encoded,
-            state, event_count, maximum_mass_error, executed_ticks,
+            owner,
+            source_digest,
+            input_digest,
+            observed,
+            initial_identity,
+            encoded,
+            state,
+            event_count,
+            maximum_mass_error,
+            executed_ticks,
         } = self;
         let boundary_features = state
             .boundary

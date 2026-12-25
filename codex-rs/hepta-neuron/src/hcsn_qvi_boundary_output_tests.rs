@@ -270,13 +270,22 @@ fn explicit_two_driver_cursor_retains_complete_carry_and_initial_identity() -> T
     let output = cursor.finish()?;
     assert_eq!(
         (
-            state_words(&output.state), output.event_count,
-            output.initial_identity, output.encoded, output.boundary_features,
-            output.executed_ticks, output.charged_units,
+            state_words(&output.state),
+            output.event_count,
+            output.initial_identity,
+            output.encoded,
+            output.boundary_features,
+            output.executed_ticks,
+            output.charged_units,
         ),
         (
-            state_words(&expected), events, initial.initial_identity,
-            initial.encoded, readout, 32, 35,
+            state_words(&expected),
+            events,
+            initial.initial_identity,
+            initial.encoded,
+            readout,
+            32,
+            35,
         )
     );
     let mut reset = model.start_cursor(&observed)?;
@@ -308,14 +317,26 @@ fn invalid_cursor_advance_leaves_the_entire_terminal_output_unchanged() -> TestR
     let after = cursor.finish()?;
     assert_eq!(
         (
-            state_words(&after.state), after.event_count, after.maximum_mass_error,
-            after.initial_identity, after.input_digest, after.logits, after.image_u8,
-            after.executed_ticks, after.charged_units,
+            state_words(&after.state),
+            after.event_count,
+            after.maximum_mass_error,
+            after.initial_identity,
+            after.input_digest,
+            after.logits,
+            after.image_u8,
+            after.executed_ticks,
+            after.charged_units,
         ),
         (
-            state_words(&before.state), before.event_count, before.maximum_mass_error,
-            before.initial_identity, before.input_digest, before.logits, before.image_u8,
-            before.executed_ticks, before.charged_units,
+            state_words(&before.state),
+            before.event_count,
+            before.maximum_mass_error,
+            before.initial_identity,
+            before.input_digest,
+            before.logits,
+            before.image_u8,
+            before.executed_ticks,
+            before.charged_units,
         )
     );
     Ok(())

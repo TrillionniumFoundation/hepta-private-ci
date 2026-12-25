@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.native-all8-test-counts-public.v1",
+  "command": [
+    "just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-neuron"
+  ],
+  "tests_run": 350,
+  "passed": 350,
+  "failed": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "elapsed_seconds": 20.585589447058737,
+  "exact_summary_line": "Summary [   6.934s] 350 tests run: 350 passed, 0 skipped",
+  "raw_log_identities": [
+    {
+      "name": "native_tests.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native_tests.stderr",
+      "bytes": 49842,
+      "sha256": "48d3672685f7dbd84a61110e93c0b9e03070a62f0bef0b015bc5399d8c7b1d06"
+    },
+    {
+      "name": "probe_build.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "probe_build.stderr",
+      "bytes": 690,
+      "sha256": "366458f36a5ac359fbfb9754217d1908bfddad5929a9463ebf763f23087b8539"
+    },
+    {
+      "name": "TESTED_SOURCE_MANIFEST.json",
+      "bytes": 30919,
+      "sha256": "0e5d9bdcb4cd6cf8becc63a22ff01befb746b480743be9a83157163418160c54"
+    },
+    {
+      "name": "TEST_GATE.json",
+      "bytes": 213,
+      "sha256": "10512bed5b08a2aafc828fe030bd34c06a12fbae885032af9ca45c9709b8fe8e"
+    },
+    {
+      "name": "PROBE_EXECUTIONS.json",
+      "bytes": 31044,
+      "sha256": "dcfdff7adf81458060de27533f9bb529a4bc2c50792ccb81d545f0e8c013158b"
+    },
+    {
+      "name": "PROBE_BUILD_GATE.json",
+      "bytes": 159,
+      "sha256": "db9f54b033abcabbc2b3996958200a08bf4d6f7938493942beda1b559a10f561"
+    },
+    {
+      "name": "clone.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "clone.stderr",
+      "bytes": 855808,
+      "sha256": "8529e30f1cbaf1beee870ff0cd7015e5d6143bfdaebf0683e5266495ba72b335"
+    }
+  ],
+  "test_source_publication": "04e50d405438a5a01dfd5446d3c0ced364d8cec8",
+  "probe_source_publication": "ec98d219df36b6fc52ce1829fca19266ca4bf4e6",
+  "complete_native_probe_cases": 72,
+  "source_scope": "preserved original9950816 tested working files plus the six exact published stage1-to-3 overlays; added frozen probe example before probe build",
+  "infrastructure_failures": [
+    "local clone succeeded but checkout failed because original Git blobs were unavailable",
+    "read-only exact GitHub fetch timed out after90seconds before tests"
+  ],
+  "fix_and_fmt_executed": false,
+  "tests_repeated": false,
+  "raw_logs_retained_unchanged": true,
+  "private_host_paths_excluded_from_this_receipt": true
+}

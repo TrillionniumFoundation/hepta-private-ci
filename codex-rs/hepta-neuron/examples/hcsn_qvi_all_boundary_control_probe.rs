@@ -1,5 +1,4 @@
 //! Exact observed-only HCSNI002 requests for the separate trained HCSNC002 owner.
-use std::io::Read;
 use codex_hepta_neuron::HCSN_QVI_ALL_BOUNDARY_CONTROL_BYTES_V2;
 use codex_hepta_neuron::HCSN_QVI_ALL_BOUNDARY_CONTROL_PROFILE_V2;
 use codex_hepta_neuron::HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2;
@@ -11,10 +10,14 @@ use codex_hepta_neuron::HcsnQviBoundaryOutputModelV2;
 use codex_hepta_neuron::HcsnQviObservedImageV1;
 use codex_hepta_neuron::hcsn_qvi;
 use codex_hepta_types::Digest32;
-use serde_json::{Value, json};
+use serde_json::Value;
+use serde_json::json;
+use std::io::Read;
 
 fn word(bytes: &[u8]) -> f64 {
-    let mut value = [0; 8]; value.copy_from_slice(bytes); f64::from_le_bytes(value)
+    let mut value = [0; 8];
+    value.copy_from_slice(bytes);
+    f64::from_le_bytes(value)
 }
 
 fn digest(value: &Value) -> Result<Digest32, Box<dyn std::error::Error>> {
@@ -36,20 +39,38 @@ fn state(value: &hcsn_qvi::State) -> Value {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = std::env::args_os().skip(/*n*/ 1);
-    let output_path = args.next().ok_or("expected output, control and expected binding paths")?;
-    let control_path = args.next().ok_or("expected output, control and expected binding paths")?;
-    let expected_path = args.next().ok_or("expected output, control and expected binding paths")?;
-    if args.next().is_some() { return Err("expected exactly three artifact paths".into()); }
+    let output_path = args
+        .next()
+        .ok_or("expected output, control and expected binding paths")?;
+    let control_path = args
+        .next()
+        .ok_or("expected output, control and expected binding paths")?;
+    let expected_path = args
+        .next()
+        .ok_or("expected output, control and expected binding paths")?;
+    if args.next().is_some() {
+        return Err("expected exactly three artifact paths".into());
+    }
     let mut output_bytes = Vec::new();
-    std::fs::File::open(output_path)?.take(HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2 as u64 + 1).read_to_end(&mut output_bytes)?;
+    std::fs::File::open(output_path)?
+        .take(HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2 as u64 + 1)
+        .read_to_end(&mut output_bytes)?;
     let output = HcsnQviBoundaryOutputModelV2::decode(&output_bytes)?;
     let mut control_bytes = Vec::new();
-    std::fs::File::open(control_path)?.take(HCSN_QVI_ALL_BOUNDARY_CONTROL_BYTES_V2 as u64 + 1).read_to_end(&mut control_bytes)?;
+    std::fs::File::open(control_path)?
+        .take(HCSN_QVI_ALL_BOUNDARY_CONTROL_BYTES_V2 as u64 + 1)
+        .read_to_end(&mut control_bytes)?;
     let mut expected_bytes = Vec::new();
-    std::fs::File::open(expected_path)?.take(/*limit*/ 4097).read_to_end(&mut expected_bytes)?;
-    if expected_bytes.len() > 4096 { return Err("binding input exceeds limit".into()); }
+    std::fs::File::open(expected_path)?
+        .take(/*limit*/ 4097)
+        .read_to_end(&mut expected_bytes)?;
+    if expected_bytes.len() > 4096 {
+        return Err("binding input exceeds limit".into());
+    }
     let expected: Value = serde_json::from_slice(&expected_bytes)?;
-    if expected.as_object().map(|object| object.len()) != Some(4) { return Err("binding needs four fields".into()); }
+    if expected.as_object().map(|object| object.len()) != Some(4) {
+        return Err("binding needs four fields".into());
+    }
     let binding = HcsnQviAllBoundaryControlBindingV2 {
         checkpoint_digest: digest(&expected["checkpoint_digest"])?,
         previous_checkpoint_digest: digest(&expected["previous_checkpoint_digest"])?,
@@ -61,24 +82,48 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Err("binary F64 or binding roundtrip differs".into());
     }
     let mut request = Vec::new();
-    std::io::stdin().take(/*limit*/ 581).read_to_end(&mut request)?;
-    if request.len() != 580 || &request[..8] != b"HCSNI002" { return Err("expected exact HCSNI002 request".into()); }
-    let mut tag = [0; 4]; tag.copy_from_slice(&request[8..12]);
+    std::io::stdin()
+        .take(/*limit*/ 581)
+        .read_to_end(&mut request)?;
+    if request.len() != 580 || &request[..8] != b"HCSNI002" {
+        return Err("expected exact HCSNI002 request".into());
+    }
+    let mut tag = [0; 4];
+    tag.copy_from_slice(&request[8..12]);
     let mode = u32::from_be_bytes(tag);
-    let mut source = [0; 32]; source.copy_from_slice(&request[12..44]);
+    let mut source = [0; 32];
+    source.copy_from_slice(&request[12..44]);
     let input = HcsnQviObservedImageV1 {
         source_digest: Digest32::from_array(source),
         pixels: std::array::from_fn(|i| word(&request[44 + 8 * i..52 + 8 * i])),
     };
     let token_uniform = word(&request[556..564]);
     let policy_uniforms = [word(&request[564..572]), word(&request[572..580])];
-    if mode != 0 && policy_uniforms != [0.0, 0.0] { return Err("non-sampled mode must omit policy draws".into()); }
+    if mode != 0 && policy_uniforms != [0.0, 0.0] {
+        return Err("non-sampled mode must omit policy draws".into());
+    }
     let result = match mode {
-        0 => model.infer_controlled(&input, HcsnQviAllBoundarySelectionV2::Sampled { policy_uniforms }, token_uniform)?,
-        1 => model.infer_controlled(&input, HcsnQviAllBoundarySelectionV2::Greedy, token_uniform)?,
+        0 => model.infer_controlled(
+            &input,
+            HcsnQviAllBoundarySelectionV2::Sampled { policy_uniforms },
+            token_uniform,
+        )?,
+        1 => {
+            model.infer_controlled(&input, HcsnQviAllBoundarySelectionV2::Greedy, token_uniform)?
+        }
         2..=8 => {
-            use HcsnQviAllBoundaryRouteV2::{A, AA, AB, B, BA, BB, Emit};
-            model.infer_static(&input, [Emit, A, B, AA, AB, BA, BB][mode as usize - 2], token_uniform)?
+            use HcsnQviAllBoundaryRouteV2::A;
+            use HcsnQviAllBoundaryRouteV2::AA;
+            use HcsnQviAllBoundaryRouteV2::AB;
+            use HcsnQviAllBoundaryRouteV2::B;
+            use HcsnQviAllBoundaryRouteV2::BA;
+            use HcsnQviAllBoundaryRouteV2::BB;
+            use HcsnQviAllBoundaryRouteV2::Emit;
+            model.infer_static(
+                &input,
+                [Emit, A, B, AA, AB, BA, BB][mode as usize - 2],
+                token_uniform,
+            )?
         }
         _ => return Err("undeclared control mode".into()),
     };
