@@ -958,3 +958,17 @@ def retained_v14_oom(authority, deadline):
                 require(value["message"]["level"] == "warning", "v14_saved_diagnostic_not_error")
         require(counts == {"compiler-artifact":1174,"build-script-executed":104,"compiler-message":102},
                 "same_v14_partial_cargo_observation")
+        row["facts"] = {"observed_profile_passed":6,"new_forty_credit":0,
+            "compile_records":counts,"compile_build_finished":False,"compile_success":False,
+            "compile_receipt_present":False,"compile_process_group_absent":None,
+            "compile_wait_or_pipe_EOF_proved":False,"producer_RESULT_or_manifest_present":False,
+            "historical_source_before_after_available":False,"tree_files":10461,"tree_bytes":110392201,
+            "current_tree_still_requires_full_read":True,"published_cause":V14_CAUSE,
+            "global_writer_absence_proved":False,"past_six_not_counted_as_current":True}
+        require(len(json.dumps(row,sort_keys=True,separators=(",",":")).encode()) <= 16384,
+                "compact_v14_observation_not_embedded_raw_files")
+        row["complete"] = True
+        return row
+    except BaseException as exc:
+        row["first_error"] = {"type":type(exc).__name__,"message":str(exc)}
+        raise
