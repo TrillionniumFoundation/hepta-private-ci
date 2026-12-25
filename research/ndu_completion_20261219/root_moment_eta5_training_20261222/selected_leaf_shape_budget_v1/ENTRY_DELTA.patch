@@ -1,0 +1,111 @@
+--- a/run_tests.py
++++ b/run_tests.py
+@@ -1,19 +1,17 @@
+-"""Exactly twelve selected-leaf tests; retain the original fourteen-file physical gate."""
++"""Eight fixed shape/budget tests; retain the original fourteen-file physical gate."""
+ import sys, time
+ START, CPU_START = time.monotonic(), time.process_time()
+ import ctypes, hashlib, importlib.util, json, os, signal, traceback, unittest
+ from pathlib import Path
+-HERE = Path("/home/qian-qi/.cache/ndu-selected-leaf-tests-282018167c22-v1/source_v1")
++HERE = Path("/home/qian-qi/.cache/ndu-selected-leaf-shape-budget-tests-282018167c22-v1/source_v1")
+ OUT = HERE.parent / "run_v1"
+ VENV = Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv")
+ SITE = VENV / "lib/python3.14/site-packages"
+-NAMES = ["test_01_support_boundaries_and_explicit_rng","test_02_selected_values_match_full_tree","test_03_no_full_tree_and_per_operator_mac","test_04_full_support_expectation_and_all_parameter_gradients","test_05_one_leaf_each_stratum_independent_scalar_formula","test_06_probability_gradient_and_stopped_proposal","test_07_reward_gradient","test_08_fixed_cost_probability_gradient","test_09_sample_count_weighted_context_batches","test_10_original_default_and_state_are_unchanged","test_11_invalid_contracts_reject_before_forward","test_12_budget_and_partial_failure_ledger"]
+-FILES = {"model.py", "reference_model.py", "selected_leaf.py", "test_selected_leaf.py",
++NAMES = ["test_01_original_values_and_gradients_are_bit_identical","test_02_large_external_weight_is_rejected_before_forward","test_03_every_generator_parameter_shape_is_checked","test_04_missing_and_extra_generator_keys_are_rejected","test_05_actor_weight_and_bias_shapes_are_checked","test_06_parameter_and_module_types_are_closed","test_07_operation_reservation_precedes_call_and_preserves_partial_work","test_08_model_subclass_and_used_method_shadows_are_rejected"]
++FILES = {"model.py", "selected_leaf_v1.py", "selected_leaf.py", "test_selected_leaf_shapes.py",
+          "bootstrap.py", "recovered_runtime.py", "RUNTIME.json", "EPOCH_BINDINGS.json", "run_tests.py"}
+-EXPECTED_WORK = dict(selected_calls=23, selected_completed=10, importance_units=3, reference_calls=8,
+-    reverse_calls=14, attempted_mac=13907008, returned_mac=13902912, moment_exp_returned=2050,
+-    reference_returned_mac=10342912, reference_moment_exp=3200)
+-record = dict(schema="hepta.selected-leaf.twelve-tests.v1", passed=False, first_error=None, cleanup_errors=[],
++EXPECTED_WORK = {"candidate_calls":35,"candidate_completed":1,"candidate_rejected":34,"legacy_calls":1,"legacy_completed":1,"operation_units":1,"legacy_gate_only_calls":1,"reverse_calls":2,"candidate_attempted_mac":65536,"candidate_returned_mac":65536,"legacy_attempted_mac":65536,"legacy_returned_mac":65536,"unit_attempted_mac":8192,"unit_returned_mac":4096,"candidate_moment_exp":10,"legacy_moment_exp":10}
++record = dict(schema="hepta.selected-leaf.shape-budget-tests.v1", passed=False, first_error=None, cleanup_errors=[],
+               testsRun=0, failures=[], errors=[], skipped=[], expectedFailures=[], unexpectedSuccesses=[], started_tests=[],
+               runtime_scope="14 critical files only; no 703-file or installed-tree requalification", optimizer_updates=0,
+               scientific_scope="synthetic semantic tests, not training or endpoint acceptance",
+@@ -48,23 +46,28 @@
+     for name, row in profile["files"].items():
+         check(170 if phase.endswith("after") else 150); record[phase][name] = recovered.bound_row(reader, row)
+ def work_snapshot():
+-    module = sys.modules.get("test_selected_leaf")
++    module = sys.modules.get("test_selected_leaf_shapes")
+     if module is None: return None
+-    selected_rows = getattr(module, "SELECTED_WORK", [])
+-    references, reverse = getattr(module, "REFERENCE_CALLS", []), getattr(module, "AD_CALLS", [])
+-    value = dict(selected_and_unit_work=selected_rows, reference_calls=references, reverse_calls=reverse)
+-    record["registered_work"] = value
+-    calls = [row["work"] for row in selected_rows if row["role"] == "selected_call"]
+-    units = [row for row in selected_rows if row["role"] == "importance_unit"]
+-    observed = dict(selected_calls=len(calls), selected_completed=sum(w["completed"] for w in calls),
+-        importance_units=len(units), reference_calls=len(references), reverse_calls=len(reverse),
+-        attempted_mac=sum(w["linear_attempted_mac"] for w in calls),
+-        returned_mac=sum(w["linear_returned_mac"] for w in calls),
+-        moment_exp_returned=sum(row["work"]["moment_exp_returned_elements"] for row in selected_rows),
+-        reference_returned_mac=sum(e["planned_linear_mac"] for e in references if e["returned"]),
+-        reference_moment_exp=sum(e["planned_moment_exp"] for e in references if e["returned"]))
+-    value["observed"] = observed
+-    value["all_reference_reverse_unit_returned"] = all(e["returned"] for e in references + reverse + units)
++    rows, rejected = getattr(module, "WORK", []), getattr(module, "REJECTIONS", [])
++    reverse, guards, units = (getattr(module, name, []) for name in ("AD_CALLS", "CONTRACT_CALLS", "UNITS"))
++    candidate = [r["work"] for r in rows if r["role"] == "candidate_call"]
++    legacy = [r["work"] for r in rows if r["role"] == "legacy_call"]
++    direct = [r["work"] for r in rows if r["role"] == "operation_unit"]
++    observed = dict(candidate_calls=len(candidate), candidate_completed=sum(w["completed"] for w in candidate),
++        candidate_rejected=len(rejected), legacy_calls=len(legacy), legacy_completed=sum(w["completed"] for w in legacy),
++        operation_units=len(direct), legacy_gate_only_calls=len(guards), reverse_calls=len(reverse),
++        candidate_attempted_mac=sum(w["linear_attempted_mac"] for w in candidate),
++        candidate_returned_mac=sum(w["linear_returned_mac"] for w in candidate),
++        legacy_attempted_mac=sum(w["linear_attempted_mac"] for w in legacy),
++        legacy_returned_mac=sum(w["linear_returned_mac"] for w in legacy),
++        unit_attempted_mac=sum(w["linear_attempted_mac"] for w in direct),
++        unit_returned_mac=sum(w["linear_returned_mac"] for w in direct),
++        candidate_moment_exp=sum(w["moment_exp_returned_elements"] for w in candidate),
++        legacy_moment_exp=sum(w["moment_exp_returned_elements"] for w in legacy))
++    record["registered_work"] = dict(work=rows, rejections=rejected, reverse_calls=reverse,
++        legacy_guard_calls=guards, operation_units=units, observed=observed,
++        all_expected_checks_complete=(len(units) == 1 and all(r["passed"] for r in rejected + units)
++                                     and all(r["returned"] for r in reverse + guards)))
+     return observed
+ def paths():
+     return {n: v for n, m in sorted(sys.modules.items()) if isinstance(v := getattr(m, "__dict__", {}).get("__file__"), str)}
+@@ -83,7 +86,7 @@
+     with (HERE / "SOURCE_FREEZE.json").open("rb") as stream: raw_freeze = stream.read(65537)
+     record["source_IO"]["read_calls"] += 1; record["source_IO"]["returned_bytes"] += len(raw_freeze)
+     need(len(raw_freeze) <= 65536 and hashlib.sha256(raw_freeze).hexdigest() == sys.argv[1], "freeze_sha")
+-    f = json.loads(raw_freeze); need(f["schema"] == "hepta.selected-leaf.twelve-tests.freeze.v1" and set(f["files"]) == FILES and f["source_root"] == str(HERE), "fixed_source_set"); freeze = f
++    f = json.loads(raw_freeze); need(f["schema"] == "hepta.selected-leaf.shape-budget-tests.freeze.v1" and set(f["files"]) == FILES and f["source_root"] == str(HERE), "fixed_source_set"); freeze = f
+     freeze_pin = dict(bytes=len(raw_freeze), sha256=sys.argv[1]); record["source_freeze"] = freeze_pin
+     need(set(p.name for p in HERE.iterdir()) == FILES | {"SOURCE_FREEZE.json"} and all(p.is_file() and not p.is_symlink() for p in HERE.iterdir()), "exact_source_inventory")
+     raw = sources("source_before"); sys.path[:] = [str(HERE), str(SITE), "/usr/lib/python314.zip", "/usr/lib/python3.14", "/usr/lib/python3.14/lib-dynload"]
+@@ -99,20 +102,20 @@
+     need(np.__version__ == p["package_versions"]["numpy"] and torch.__version__ == p["package_versions"]["torch"]
+          and torch.version.cuda is None and torch.version.hip is None, "fixed_CPU_versions")
+     torch.set_num_threads(2); torch.set_num_interop_threads(1); torch.use_deterministic_algorithms(True)
+-    for name in ("model", "reference_model", "selected_leaf", "test_selected_leaf"): load(name, raw)
+-    for name in ("bootstrap", "recovered_runtime", "model", "reference_model", "selected_leaf", "test_selected_leaf"):
++    for name in ("model", "selected_leaf_v1", "selected_leaf", "test_selected_leaf_shapes"): load(name, raw)
++    for name in ("bootstrap", "recovered_runtime", "model", "selected_leaf_v1", "selected_leaf", "test_selected_leaf_shapes"):
+         need(Path(sys.modules[name].__file__) == HERE / (name + ".py"), "local_module_path:" + name)
+     for name, module in (("numpy", np), ("torch", torch)): need(Path(module.__file__) == SITE / name / "__init__.py", "package_path:" + name)
+     need(torch.get_num_threads() == 2 and torch.get_num_interop_threads() == 1 and rounding() == 0, "numeric_settings")
+     record["runtime"] = dict(executable=sys.executable, python=sys.version, prefix=sys.prefix, numpy=np.__version__, torch=torch.__version__,
+                             threads=2, interop_threads=1, deterministic=torch.are_deterministic_algorithms_enabled(), FE_TONEAREST=rounding())
+-    record["module_paths_before"] = paths(); case = sys.modules["test_selected_leaf"].SelectedLeafTests
+-    need(unittest.defaultTestLoader.getTestCaseNames(case) == NAMES, "exact_twelve_test_names")
++    record["module_paths_before"] = paths(); case = sys.modules["test_selected_leaf_shapes"].ShapeBudgetTests
++    need(unittest.defaultTestLoader.getTestCaseNames(case) == NAMES, "exact_eight_test_names")
+     unittest.TextTestRunner(stream=sys.stderr, verbosity=2, resultclass=Result).run(unittest.TestSuite(case(n) for n in NAMES))
+-    check(); need(result.testsRun == 12 and result.wasSuccessful() and not result.skipped and not result.expectedFailures
+-                  and not result.unexpectedSuccesses, "twelve_actual_tests")
+-    need(work_snapshot() == EXPECTED_WORK and record["registered_work"]["all_reference_reverse_unit_returned"],
+-         "complete_selected_reference_reverse_work")
++    check(); need(result.testsRun == 8 and result.wasSuccessful() and not result.skipped and not result.expectedFailures
++                  and not result.unexpectedSuccesses, "eight_actual_tests")
++    need(work_snapshot() == EXPECTED_WORK and record["registered_work"]["all_expected_checks_complete"],
++         "complete_shape_and_budget_work")
+     record["numeric_after"] = dict(FE_TONEAREST=rounding(), threads=torch.get_num_threads(), interop_threads=torch.get_num_interop_threads())
+     need(record["numeric_after"] == dict(FE_TONEAREST=0, threads=2, interop_threads=1), "numeric_settings_after")
+     record["passed"] = True
