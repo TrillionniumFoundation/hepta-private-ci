@@ -1,0 +1,43 @@
+{
+  "schema": "hepta-fixed-main-ci-two-job-triage-v1",
+  "commit": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+  "observed_from_existing_github_logs": true,
+  "new_ci_execution": false,
+  "jobs": [
+    {
+      "job_id": 159452650108,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51580547573/job/159452650108",
+      "observed_wall_limit_seconds": 3600,
+      "exit_code": 124,
+      "observed_assertion": "v8-poc tests::sandbox_feature_matches_linked_v8 at v8-poc/src/lib.rs:71",
+      "scope": "The log shows V8 feature assertion failures before the impact execution timed out. This is not a complete diagnosis of all CI failures.",
+      "v8_linked_sandbox": true,
+      "v8_wrapper_feature_sandbox": false,
+      "v8_assertion_attempts_failed": 2,
+      "v8_dependency_features": [
+        "default",
+        "use_custom_libcxx",
+        "v8_enable_pointer_compression",
+        "v8_enable_sandbox"
+      ],
+      "login_test_retry": {
+        "name": "suite::v2::account::login_account_chatgpt_redirects_to_hosted_success_page",
+        "attempt_1": "failed",
+        "attempt_2": "passed",
+        "classification": "flaky_in_this_existing_log"
+      },
+      "timeout_elapsed_seconds": 3600.7611701710002
+    },
+    {
+      "job_id": 159452650442,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51580547573/job/159452650442",
+      "exit_code": 1,
+      "observed_failure": "Bazel/Starlark formatter failed; just fmt-check",
+      "scope": "Existing fixed-main formatting failure; no claim that all other repository checks are passing.",
+      "misclassified_file": "tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json",
+      "root_cause": "Broad BUILD.* matching handed a scientific JSON record to the Starlark formatter",
+      "record_original_git_blob": "da6aa77e1e55bd15c3f109aa98b77ea2ce92160d"
+    }
+  ],
+  "scope": "Only these two existing job logs were diagnosed; native scopes and fixes are tracked separately, and full CI is not declared green."
+}
