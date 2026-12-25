@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.shared-mean-TI.core-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_only": true,
+  "executed": false,
+  "profile": "hepta.shared-mean-TI-cache.visible-token-halves.v1",
+  "files": [
+    {
+      "relative": "shared_ti_v1/source/shared_ti_state.py",
+      "blob_sha": "cb6265ef0f0d97b8644af960adc76c81904d46d6",
+      "bytes": 12814,
+      "sha256": "3b233a2637a8ca7d451fe6950929095873f6e6758e876b1ca1007d98d97bdad6",
+      "lines": 235,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "shared_ti_v1/source/shared_ti_catalog.py",
+      "blob_sha": "cff06225100a10500767b4a512a9d15ec1f4755c",
+      "bytes": 10587,
+      "sha256": "f966131c849390bca96faf7afffbddea547a80540a9e38f7b44a02bd09d0e520",
+      "lines": 195,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "shared_ti_v1/source/shared_ti_score.py",
+      "blob_sha": "07851d16009106ee2078bd70e4e945438374b6a9",
+      "bytes": 10352,
+      "sha256": "3774d1b9f15e8e1dbdb9b839902b7b216445f8468f4b2f877192ec99a21f0fab",
+      "lines": 164,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "shared_ti_v1/source/shared_ti_study.py",
+      "blob_sha": "e43429ed8eba7b2fdebc9915421fac941e9a7996",
+      "bytes": 11050,
+      "sha256": "0e535c6bfa0861c0061550d0a7166e977410cfbfe6f4fda519aa0e3272d983cc",
+      "lines": 178,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "shared_ti_v1/source/shared_ti_cases.py",
+      "blob_sha": "d476789814827816723f220810564d012921a53b",
+      "bytes": 10085,
+      "sha256": "abfe50e4b3abf9793d0580139fd658302084906f32adc64645991edc57da36c4",
+      "lines": 184,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "shared_ti_v1/source/single_path_generate.py",
+      "blob_sha": "a5ef311c7052799e3eab4f40e8d53ebe7cb82589",
+      "bytes": 9288,
+      "sha256": "f58ac7ba96e7087a3ab7213fd95d853690993900a8c963f3edd686f8c122cdbc",
+      "lines": 155,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "shared_ti_v1/GENERATE_OPT_IN.patch",
+      "blob_sha": "61ab931eea04062be5ee4a13f27c5dd8e97432ed",
+      "bytes": 3591,
+      "sha256": "ca036360a0b63edfe5926423ee935cdfb482005bce5986b4e559281a2b0d3db6",
+      "lines": 58,
+      "full_readback": "full_equal"
+    }
+  ],
+  "exact_parent": {
+    "name": "single_path_generate.py",
+    "blob_sha": "c7d10eda3c4725d02fd09d317b683d77a807c8b9",
+    "bytes": 8745,
+    "sha256": "85bd3509a9548508bdf35c47669841b37bb49ef80f035b41baa7a9f6c6f060af"
+  },
+  "patch": {
+    "hunks": 4,
+    "added": 15,
+    "removed": 7,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "actual_scope": {
+    "contexts": [
+      {
+        "index": 0,
+        "id": 1059
+      },
+      {
+        "index": 1,
+        "id": 205
+      }
+    ],
+    "prefix": "mean600 actual TI prefix",
+    "choice": "original image_refiner only on the same captured 90-D context and 64-D mean base logits",
+    "tables": 9,
+    "visible_partition": "refined_token < 5; refined_token >= 5",
+    "actual_MAC": 487040,
+    "new_certified_exp": 40,
+    "new_LP": 0,
+    "new_training": 0,
+    "physical_cost": null
+  },
+  "qualification": {
+    "cases": 9,
+    "path_calls": 9,
+    "returns": 7,
+    "designated_path_rejections": 2,
+    "counterfactual_calls": 5,
+    "returns_counterfactual": 2,
+    "designated_counterfactual_rejections": 3,
+    "linear_MAC": 115360,
+    "actual_result": null
+  },
+  "new_owner": false,
+  "outer_identity_and_request": "Not included in this core index; fixed reuse plan follows."
+}
