@@ -4,7 +4,25 @@
 
 **建议保留 V8 的宿主和权责边界，把细胞内部的计算、状态与改变自己的方式拆开。** 一个有状态、可追溯后果、可拒绝更新的 DecisionCell 可以作为共同基本单位。先保留七种功能职责，允许同一职责产生多种时间尺度和专业化实例。本次在一个 Rust 候选树中接通了类型化时间状态、持久记忆信用、分裂与学习阶段恢复，在研究程序中跑通了七个 HIA 数值职责。现有证据不支持一般性递归自我改进或全面胜过已有 Agent。
 
-## 最新验证
+## 当前判断和直接证据
+
+**建立以细胞为单位的系统在工程上可行。** 最小单元是带明确输入、状态转移、行动提案和结果回执的决策实例。共享干细胞按时钟、读写权限、记忆寿命、损失和错误成本分化。先以七项职责做消融，数值内核按需要复用或复制。尚无证据支持七是最优数量。建议在原宿主内增量重构类型化状态、读取来源和改进器接口，保留外部执行与采用权限。无须先重写整个框架。
+
+**RSI 仍未成立。** [两代改进器实验](LINEAGE.md)中 25 条路径都无法达到预先要求的跨来源行为变化。[受控普通任务](SUCCESSIONS.md)已经能连续采用两代模型，最后的行为仍可能回到起点。更新手续、某个内核更快、改进器在未来任务上变得更好，是三个不同的终点。
+
+| 问题 | 当前证据 | 对后续开发的限制 |
+|---|---|---|
+| 时间迹和记忆能否一致恢复 | [CJ06](CJ06.md)共用一份日志和见证。两种并发未完成操作的两种收尾次序均验证。每种末帧截断位置均做双向检查 | 保留两个独立提交，不能宣称业务发布原子性。旧 CJ04 信用日志仍绑定旧运行头 |
+| 能否把真实记忆读给下一步 | [四进程联测](PAIR.md)实际调用寄存器 24 次和时间核 2 次。[带来源的请求](BOUND_PAIR.md)区分重复值和代次，最终冷读没有新计算 | 需要可信输入保管和读回端口。最近 Neuron 424 项通过、无跳过，属于定向测试 |
+| HIA 哪一处确有加速 | [固定字段访问改写](REGISTER.md)在两台机器分别取得 2.41 和 2.37 倍的配对中位加速，每台 24/24。新库下重复四进程验收，旧库不能冒充新登记 | 只覆盖数值循环及返回核验。不能原地更改既有日志的库身份 |
+| 有选择地写入能否增益 | [12 个新来源](EVENT.md)的 1,307 个未来位置，事件策略计费后对每步、定期、直接方法只赢 4、6、3 个来源。[合并计算](FUSED.md)把计分调用从 7,899 降到 5,285，[原生对照](NATIVE.md)没有稳定的单独时间收益 | 暂不作为统一默认。保留直接和定期基线。阈值变大不能保证写入变少 |
+| 七项职责是否进入普通任务 | [七类联合](SEVEN_LIVE.md)签收 84 次决策，购买 36 次，净分 1,116，父代也是 1,116，全不读 1,120。[两轮实测](PRICE_LIVE.md)中简化协议把三种传输量降到 1,619、1,622、1,652 字节 | 三种方法复用相同输入，模型按受控服务回应。最后 Agentd 340 项通过，6 项跳过。减少字节没有给出尾延迟优势 |
+| 计算和交付能否整包复核 | [十六模块](JOINT.md)接入[守护进程测试](AGENTD_HIA.md)。[十八模块复算](SCHEDULE.md)核对 22 个导出、两次进程加载和 13 份数值文件。[列序下界](ORDERED.md)为 464 字节，[交互计价](BATCH_PRICE.md)要另算 | 研究包未成为默认安装，缓冲区寄存器按独立清单复核 |
+| 可塑性和泛化 | [在线组合](MIX.md)弱于验证段单选。[原始目标复核](WIDE.md)确认截断问题，[另外六个来源](WIDE_EXTERNAL.md)扩区程序各赢 4/6，但两个起点均落后固定搜索 | 先修观测范围并比较等成本的固定、可学习和不更新策略。保持与采用都需要独立证据 |
+
+[计算神经科学依据与可证伪假设](SCIENCE.md) · [实验与推导](STUDIES.md) · [首轮复现](REPRODUCE.md)
+
+## 较早的验证
 
 | 目标 | 新增事实 | 决定 |
 |---|---|---|
@@ -44,6 +62,8 @@
 
 [再次扫描](refresh_iteration.json)以 25adf48 为本分支截面，覆盖 5,911 个尖端、5,886 个提交、5,850 棵根树。相对首次新增 5 个分支，前移 4 个，主干不变。仍只有一个尖端同时出现指定时间核与 MEM 信用文件，尚无同树包含这两项和顶层 HIA 清单。
 
+[12 月 25 日再次核对](refresh_dec25.json)以 d33cd92 为本分支截面。5,916 个分支指向 5,891 个不同提交、5,855 棵根树。相对首次新增 10 个分支，12 个分支的尖端有变化，未删除分支，主干不变。时间核与持久信用路径仍只在一个尖端同时出现。研究子目录里的联合 HIA 构建不能算作顶层生产清单。
+
 全分支覆盖的是尖端树，未逐行审读全部历史、执行所有分支或恢复已撤回材料。精确路径没有命中时，其他命名仍可能实现同样功能。代码中出现一个类型也不能证明运行时曾调用它。遵守[隐私说明](../PRIVACY_REDACTION_NOTICE_20261224.md)，这里只提交公开数据的程序与汇总。
 
 三个 HIA 清单的口径不同。[0f3d844](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0f3d844e0a8caa475af0a57076681a194d5a02e7/hia/joint_module_roles.json) 为 76 个可选生产模块和 3 个保留对照，[8c1456b](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8c1456bad6b6169c68591fece26f2da111d82b06/hia/joint_module_roles.json) 为 111 和 5，[f5018b4](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f5018b4451fed384a4e84ad205931ce7fb523a99/hia/joint_module_roles.json) 为 92 和 5。三份清单的路径和源摘要核对均为零不一致。模块有重叠，不相加。实际加载字节、主机 ABI、构建链、运行预算和默认启用仍需整包复验。
@@ -65,7 +85,7 @@
 | 职责 | 现有角色及最强证据 | 本次 HIA 和下一项开发 | 判断是否继续分化 |
 |---|---|---|---|
 | **PERC 感知** | Representation。[共享编码](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68d5180bbc9602e38489528eb76b3cc565b6a800/research/seven_cell_20261224/SITE_ZH.md)在 128 个窗口把四头前向由 512 降至 128，读出相同 | `perceive` 只使用廉价最高票、首邻一致性、半径。下步在[共享编码](../../codex-rs/hepta-neuron/src/shared_encoder.rs)与[多模态入口](../../codex-rs/hepta-neuron/src/multimodal_stem.rs)绑定采样与可用时间，批量输出缺失掩码和可复用统计量 | 与独立编码、同价缓存比较，按新来源测误差、延迟、失效和缺模态表现。共享引起负迁移才复制适配层 |
-| **MEM 记忆** | MemoryRead。[V6](../../qualification/memory-cell-v6/RESULTS.md)中参数读者未超过同路由的精确读者，结构搜索计费后仍选固定结构 | `remember` 用四个 16 位槽累计反馈。[持久信用](../../codex-rs/hepta-neuron/src/cell_mem_credit_owner.rs)保留首次、最新写入与实际读取的版本。下步绑定 HIA 寄存器真实返回与普通任务的读集 | 与 exact-key、仅最新、固定容量回放比较。过期、撤回和跨主体误用是硬约束。只有前向未用信息能改善新任务且覆盖维护费时才增生 |
+| **MEM 记忆** | MemoryRead。[V6](../../qualification/memory-cell-v6/RESULTS.md)中参数读者未超过同路由的精确读者，结构搜索计费后仍选固定结构 | `remember` 用四个 16 位槽累计反馈。[持久信用](../../codex-rs/hepta-neuron/src/cell_mem_credit_owner.rs)保留首次、最新写入与实际读取的版本。[HIA 返回与读集已在 CJ06 中绑定](BOUND_PAIR.md)。下步把这一绑定接入普通任务和迟到的反馈结算 | 与 exact-key、仅最新、固定容量回放比较。过期、撤回和跨主体误用是硬约束。只有前向未用信息能改善新任务且覆盖维护费时才增生 |
 | **PRED 预测** | Predictor。[受限头分析](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68d5180bbc9602e38489528eb76b3cc565b6a800/research/seven_cell_20261224/SITE_THEORY_ZH.md)在 211 个窗口的 Brier 下界 0.09040，高于趋势回归 0.03699 | `predict` 计算相对净值，`temporal_q24` 跟踪多时间尺度。下一步提供条件分布、延迟及不确定性，按组比较线性残差、GRU、状态空间模型与 HCSN | 按时间外推报告 Brier、CRPS、校准与决策价值。若最优可达值仍落后，先扩展输入或读出族 |
 | **CTRL 控制** | Value、Decision、Planner、Router。[有限状态规划](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68d5180bbc9602e38489528eb76b3cc565b6a800/research/seven_cell_20261224/VALUE_ZH.md)核对 497,295 个状态，跨环境收益仍不稳定 | `control` 按价选父阈值。下一步把等待、再读、直接答、退出列成有成本的互斥行动，加入未来状态和 NDU 延续价值 | 同预算比较固定阈值、一步信息价值、有限动态规划。必须超过强基线且不突破尾延迟与预算 |
 | **ACT 行动** | ActionProposal。[真实读取交接](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68d5180bbc9602e38489528eb76b3cc565b6a800/research/seven_cell_20261224/HANDOFF_ZH.md)中 236 份意图、269 次读取，仍有两份待定 | `read_gate` 只给允许读取的长度，宿主负责真正执行。下一步把意图、幂等键、目标对象和最终效果读回接到普通工具调用 | 与现有工具路由器并行记录，报告精确对象匹配、完整序列、漏做、重复和未决。收到模型文本不足以判成功 |
@@ -82,7 +102,7 @@
 |---|---|---|
 | [学习所有者 0a14acb](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0a14acb1056b3b51dd257e728b3cd6619096fe8c) | 从 [68d5180](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/68d5180bbc9602e38489528eb76b3cc565b6a800) 移植显式接入的 [AgentdLearningOwnerV1](../../codex-rs/hepta-agentd/src/learning_owner.rs)。经历、数据、训练、评估、提案、选择、下一任务逐段预留和确认。采用 7 段、保持 6 段换进程复核 | 新测例使用受控回执。真实主体认证、独立防回退见证、普通任务默认自动学习仍待接入 |
 | [多内核 2d64710](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/2d6471077dc95e91def3de67a23e41b6e8f0fa1f) | 移植 [f42e330](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f42e3301166abb982cf98653c71f2cee1fd436d9) 的 [CellKernelV1](../../codex-rs/hepta-neuron/src/cell_kernel.rs)，默认 Sparse，新增 [TemporalTrace](../../codex-rs/hepta-neuron/src/temporal_trace.rs)。保留旧字节样例 | 内核是封闭实现。时间核目前是单极点平滑器，不能替代训练过的序列模型 |
-| [记忆与分裂 2399047](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/2399047e1810b88adcb018b7ec5642539c46a1c2) | 以 [0709c7d](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0709c7d3d80f1ee1a3a0216b5b5fc2c7a2650089) 的 neuron/src 为基础合并冲突。[回放](../../codex-rs/hepta-neuron/src/cell_journal_profile.rs)在打开目录时按类型固定。写前和恢复共同[重算状态](../../codex-rs/hepta-neuron/src/cell_journal_transition.rs) | CJ03 支持类型化核，CJ04 支持 Sparse 与 MEM，CJ05 支持指定的 Sparse 分裂。时间与 MEM 仍为两份日志，未证明跨日志原子发布及任意混合分裂 |
+| [记忆与分裂 2399047](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/2399047e1810b88adcb018b7ec5642539c46a1c2) | 以 [0709c7d](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0709c7d3d80f1ee1a3a0216b5b5fc2c7a2650089) 的 neuron/src 为基础合并冲突。[回放](../../codex-rs/hepta-neuron/src/cell_journal_profile.rs)在打开目录时按类型固定。写前和恢复共同[重算状态](../../codex-rs/hepta-neuron/src/cell_journal_transition.rs) | CJ03 支持类型化核，CJ04 支持 Sparse 与 MEM，CJ05 支持指定的 Sparse 分裂。该提交仍用两份日志，此后由 [CJ06](CJ06.md) 增加共享选项。尚未证明跨日志原子发布及任意混合分裂 |
 | [七职责研究链 3ffbe02](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3ffbe0237d2654fcf6c385380c2630744acbe59c) | [五个新入口](roles.hepta)、[学习](local_credit.hepta)和[实际读取](read_gate.hepta)贯通 HIA、Rust 版本切换和冷读。另有独立的[时间内核](temporal_q24.hepta) | 这条路径使用公开分类任务和宿主。生产联合清单、加载字节、实时延迟、端到端收益和自动采用仍需在同一版本证明 |
 
 [联合脚本](REPRODUCE.md)的 Neuron 414 项、Agentd 327 项、Learning Artifacts 190 项通过，8 项跳过。包含[跨日志例子](../../codex-rs/hepta-neuron/src/cell_temporal_mem_tests.rs)。先持久预留 MEM，保存返回，重开后重复确认仍只提交一次。已恢复的值 6 与原时间状态 4 合成为 5，下一进程看到相同结果。这里使用受控模型与寄存器端口。独立 HIA 路径另有二进制和输入摘要，两条证据不能合并宣称默认守护进程已通过。
