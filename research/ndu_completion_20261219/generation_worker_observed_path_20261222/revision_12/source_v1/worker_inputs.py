@@ -348,3 +348,299 @@ def copy_parent(prior, deadline):
     changes = {
         wrapper["production"]["path"]: ("model_worker_generation.rs", "OBSERVED_PATH.patch"),
         wrapper["validation_overlay"]["parent_test_path"]: ("generation_execution.rs", "TEST_ATTACH.patch"),
+    }
+    profile = json.loads(raw_file(SOURCE / "PROFILE_OVERLAY.json", deadline))
+    require(profile["schema"] == "ndu.worker.explicit-profile-overlay.v1" and
+            len(profile["files"]) == 5, "five_fixed_profile_overlays")
+    for row in profile["files"]:
+        rel = row["path"]
+        require(rel in expected and rel not in changes and
+                {k: expected[rel][k] for k in ("bytes", "sha256")} == row["parent"],
+                "profile_overlay_exact_built_parent")
+        require(file_identity(SOURCE / row["name"], deadline) == row["candidate"],
+                "profile_overlay_fixed_full_source")
+        changes[rel] = (row["name"], row["patch"].encode("utf-8"))
+    memory = json.loads(raw_file(SOURCE / "MEMORY_OVERLAY.json", deadline))
+    require(memory["schema"] == "ndu.worker.ordinary-total-memory-overlay.v1" and
+            len(memory["files"]) == 2, "two_fixed_memory_overlays")
+    for row in memory["files"]:
+        rel = row["path"]
+        require(rel in expected and rel not in changes and
+                {k: expected[rel][k] for k in ("bytes", "sha256")} == row["parent"],
+                "memory_overlay_exact_built_parent")
+        require(file_identity(SOURCE / row["name"], deadline) == row["candidate"],
+                "memory_overlay_fixed_full_source")
+        changes[rel] = (row["name"], row["patch"].encode("utf-8"))
+    audio = json.loads(raw_file(SOURCE / "AUDIO_OVERLAY.json", deadline))
+    require(audio["schema"] == "ndu.worker.audio-twenty-three-overlay.v1" and
+            len(audio["files"]) == 7 and
+            {k:audio["built_parent_result"][k] for k in ("bytes","sha256")} == PRIOR_PIN,
+            "seven_audio_sources_same_actual_built_parent")
+    audio_added, audio_seen = [], set()
+    for row in audio["files"]:
+        rel = row["path"]
+        safe_relative(rel)
+        require(rel not in changes and rel not in audio_seen and row["mode"] == "100644",
+                "distinct_fixed_audio_source")
+        audio_seen.add(rel)
+        require(file_identity(SOURCE / row["name"], deadline) ==
+                {k:row[k] for k in ("bytes","sha256")}, "audio_fixed_full_source")
+        if row["patch"] is None:
+            require(rel not in expected and row["parent"] ==
+                    {"absent_in_complete_built_parent_required":True}, "audio_new_path_absent")
+            audio_added.append(row)
+        else:
+            require(rel == "codex-rs/hepta-infer-worker-host/src/lib.rs" and
+                    {k:expected[rel][k] for k in ("mode","bytes","sha256")} ==
+                    {k:row["parent"][k] for k in ("mode","bytes","sha256")},
+                    "audio_lib_exact_actual_built_parent")
+            patch = raw_file(SOURCE / row["patch"]["name"], deadline)
+            require({"bytes":len(patch),"sha256":sha256(patch).hexdigest()} ==
+                    {k:row["patch"][k] for k in ("bytes","sha256")}, "audio_lib_literal_patch_pin")
+            changes[rel] = (row["name"], patch)
+    require(len(audio_added) == 6 and len(audio_seen) == 7, "audio_one_existing_six_added")
+    observed = {}
+    INPUTS["copy_progress"] = {"complete": False, "active": None, "files": 0, "bytes": 0}
+    TREE.mkdir(mode=0o700)
+    for rel, pin in expected.items():
+        safe_relative(rel)
+        INPUTS["copy_progress"]["active"] = rel
+        old, dest = BASE_TREE / rel, TREE / rel
+        dest.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        check_time(deadline)
+        if pin["mode"] == "120000":
+            before = old.lstat()
+            require(stat.S_ISLNK(before.st_mode), "parent_link_kind")
+            raw = os.readlink(old).encode()
+            require(len(raw) == pin["bytes"] and sha256(raw).hexdigest() == pin["sha256"] and
+                    stamp(before) == stamp(old.lstat()), "parent_link_bytes")
+            os.symlink(raw.decode("utf-8", "strict"), dest)
+            observed[rel] = pin
+            INPUTS["copy_progress"]["files"] += 1
+            INPUTS["copy_progress"]["bytes"] += pin["bytes"]
+            continue
+        if rel in changes:
+            name, patch = changes[rel]
+            original = raw_file(old, deadline)
+            candidate = raw_file(SOURCE / name, deadline)
+            patch_raw = patch if isinstance(patch, bytes) else raw_file(SOURCE / patch, deadline)
+            require(exact_patch(original, patch_raw, rel) == candidate,
+                    "literal_original_overlay_bytes")
+            write_new(dest, candidate)
+            actual = {"bytes": len(candidate), "sha256": sha256(candidate).hexdigest()}
+        else:
+            stream, primary = dest.open("xb"), None
+            try:
+                actual, _, _ = read_file(old, deadline, dest=stream)
+                require(actual == {k: pin[k] for k in ("bytes", "sha256")}, "copied_parent_full_identity")
+                stream.flush()
+                os.fsync(stream.fileno())
+            except BaseException as exc:
+                primary = exc
+                raise
+            finally:
+                close_one(stream, primary)
+        os.chmod(dest, 0o755 if pin["mode"] == "100755" else 0o644)
+        observed[rel] = dict(actual, mode=pin["mode"])
+        INPUTS["copy_progress"]["files"] += 1
+        INPUTS["copy_progress"]["bytes"] += actual["bytes"]
+    rel = wrapper["validation_overlay"]["new_module_path"]
+    require(rel not in expected, "new_only_test_module")
+    dest = TREE / rel
+    dest.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    raw = raw_file(SOURCE / "observed_path_tests.rs", deadline)
+    write_new(dest, raw)
+    os.chmod(dest, 0o644)
+    observed[rel] = {"mode": "100644", "bytes": len(raw), "sha256": sha256(raw).hexdigest()}
+    INPUTS["copy_progress"]["files"] += 1
+    INPUTS["copy_progress"]["bytes"] += len(raw)
+    for row in audio_added:
+        rel = row["path"]
+        require(rel not in observed, "audio_create_only_target")
+        raw = raw_file(SOURCE / row["name"], deadline)
+        require({"bytes":len(raw),"sha256":sha256(raw).hexdigest()} ==
+                {k:row[k] for k in ("bytes","sha256")}, "audio_copy_exact_source")
+        dest = TREE / rel
+        write_new(dest, raw)
+        os.chmod(dest, 0o644)
+        observed[rel] = {"mode":"100644","bytes":len(raw),"sha256":sha256(raw).hexdigest()}
+        INPUTS["copy_progress"]["files"] += 1
+        INPUTS["copy_progress"]["bytes"] += len(raw)
+    require(len(observed) == 10460 and sum(r["bytes"] for r in observed.values()) == 110331776,
+            "exact_joint_successor_tree_count_bytes")
+    tree_identities(TREE, observed, deadline)
+    for directory in TREE.parents:
+        for suffix in (".cargo/config", ".cargo/config.toml"):
+            require(not os.path.lexists(directory / suffix), "new_checkout_ancestor_config_absent")
+    metadata(OUTPUT / "PATCHED_TREE_MANIFEST.json", observed)
+    INPUTS["copy_progress"].update(complete=True, active=None, files=len(observed),
+                                  bytes=sum(r["bytes"] for r in observed.values()))
+    return observed
+
+
+RETAINED_V7 = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7")
+V7_RESULT = {"bytes": 1186251, "sha256": "da8f5311c56f941c02542f918df75af586a1ae64b3f268333c7c2d664ed6b4da"}
+V7_MANIFEST = {"bytes": 120, "sha256": "d05facb159d585b633cade75329ada9e2048b517220233878c5301d0fe314b4c"}
+V7_H = {"job_id": "1a2ad0c387d-d253-262d4",
+    "request_digest": "89be0ea9772a91cf0b36fe6e127b7bfbdceaf3636203aafb8c7682c9eef19e3d",
+    "exit_code": 1, "complete": True, "durable": True, "terminal_confirmed": True,
+    "stdout_eof": True, "stderr_eof": True, "timed_out": False, "cancelled": False}
+
+
+def retained_v7_failure(authority, deadline):
+    require(authority["retained_v7_H"] == V7_H and
+            authority["retained_v7_result"] == V7_RESULT and
+            authority["retained_v7_manifest"] == V7_MANIFEST, "exact_closed_v7_failure_authority")
+    output = RETAINED_V7 / "validation_run_v1"
+    manifest = pinned_json(output / "OUTPUT_MANIFEST.json", V7_MANIFEST, deadline)
+    require(manifest == {"files": {"RESULT.json": V7_RESULT}}, "complete_original_v7_manifest")
+    failure = pinned_json(output / "RESULT.json", V7_RESULT, deadline)
+    require(failure["schema"] == "ndu.worker.joint-original17-audio23.warm.v7" and
+            failure["passed"] is False and failure["passed_cases"] == 0 and
+            failure["commands"] == [] and failure["current_old_process_observations"] == [] and
+            failure["source_freeze_sha256"] == "dac4aee0b447ae31d3c8e718b4698eb2ce0d0523d62962ae28ebb0f9be0a167f" and
+            failure["source_before"] == failure["source_after"] and
+            len(failure["source_before"]) == 104 and
+            failure["phases"] == dict(admission="incomplete", warm="not_run", profile="not_run",
+                compile="not_run", borrow="not_run", runtime="not_run", memory="not_run", audio="not_run") and
+            failure["first_error"] == {"type": "RuntimeError", "message": "original_installed_compiler_profile"} and
+            failure["cleanup_errors"] == [{"phase": "compiler", "type": "RuntimeError", "message": "compiler_after"}] and
+            failure["python_cleanup"] == [], "original_v7_epoch_failure_no_commands_preserved")
+    return {"root": str(RETAINED_V7), "result": V7_RESULT, "manifest": V7_MANIFEST,
+            "actual_H": V7_H, "framework_completed_cases": 0, "Cargo_commands": 0,
+            "historical_profile_gate_passed": False, "failed_current_snapshots_saved": False,
+            "historical_v1_v5_v6_process_group_absent": False}
+
+
+RETAINED_V8 = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8")
+V8_RESULT = {"bytes": 4581793, "sha256": "819f2d431f09630bc6e015b58b79290cdf57fbb4160de26f6b5dae835b091cdd"}
+V8_MANIFEST = {"bytes": 1506, "sha256": "a7f0729bcb5a140607dccc95f614ed7cd34e5016217b8220c23c15e2520f86c3"}
+V8_H = {"job_id": "1a2ad3eda56-d253-266e8",
+    "request_digest": "98ac58f399149d130fa8ccc144b81a8a6ed46f147f5f45b18c8d0173d1e0b8db",
+    "exit_code": 1, "complete": True, "durable": True, "terminal_confirmed": True,
+    "stdout_eof": True, "stderr_eof": True, "timed_out": False, "cancelled": False}
+
+
+def retained_v8_failure(authority, deadline):
+    require(authority["retained_v8_H"] == V8_H and
+            type(authority["retained_v8_H"]["exit_code"]) is int and
+            authority["retained_v8_result"] == V8_RESULT and
+            authority["retained_v8_manifest"] == V8_MANIFEST,
+            "exact_closed_v8_compile_failure_authority")
+    output = RETAINED_V8 / "validation_run_v1"
+    manifest = pinned_json(output / "OUTPUT_MANIFEST.json", V8_MANIFEST, deadline)
+    require(set(manifest) == {"files"} and len(manifest["files"]) == 11 and
+            manifest["files"]["RESULT.json"] == V8_RESULT and
+            sum(p["bytes"] for p in manifest["files"].values()) == 6266695,
+            "complete_original_v8_manifest")
+    failure = pinned_json(output / "RESULT.json", V8_RESULT, deadline)
+    require(failure["schema"] == "ndu.worker.joint-original17-audio23.warm-epoch.v8" and
+            failure["passed"] is False and failure["passed_cases"] == 6 and
+            failure["source_freeze_sha256"] == "12975a788d74eb6e8bbddaf59ae31cc47a7566641b34beef71e6be28b7015ef3" and
+            len(failure["source_before"]) == 115 and failure["source_before"] == failure["source_after"] and
+            failure["first_error"] == {"type": "RuntimeError", "message": "actual_expected_exit"} and
+            failure["cleanup_errors"] == [] and failure["python_cleanup"] == [] and
+            failure["phases"] == dict(admission="completed", warm="completed",
+                profile="completed", compile="incomplete", borrow="not_run", runtime="not_run",
+                memory="not_run", audio="not_run") and len(failure["commands"]) == 2,
+            "v8_six_passed_compile_failed_remaining_not_run")
+    rows = {"RESULT.json": V8_RESULT}
+    receipt = None
+    for relative, pin in manifest["files"].items():
+        if relative == "RESULT.json":
+            continue
+        safe_relative(relative)
+        keep = relative == "commands/compile_real_worker_host.receipt.json"
+        found, raw, _ = read_file(output / relative, deadline, pin["bytes"], keep=keep)
+        require(found == pin, "unchanged_v8_original_output:" + relative)
+        rows[relative] = found
+        if keep:
+            receipt = json.loads(raw)
+    command = failure["commands"][1]
+    require(command["name"] == "compile_real_worker_host" and command["complete"] is False and
+            command["expected_exit"] == 0 and command["validation_error"] == failure["first_error"] and
+            command["receipt"] == receipt and command["receipt_pin"] ==
+            rows["commands/compile_real_worker_host.receipt.json"] and
+            type(receipt["returncode"]) is int and receipt["returncode"] == 101 and
+            receipt["first_error"] == {"type": "RuntimeError", "message": "child_exit_nonzero"} and
+            receipt["passed"] is False and receipt["cleanup_error"] is None and
+            all(receipt[k] is True for k in
+                ("started", "wait_returned", "waitpid_ECHILD", "process_group_absent")) and
+            receipt["eof"] == {"stdout": True, "stderr": True},
+            "v8_real_nonzero_compile_receipt_preserved")
+    epoch = failure["host_runtime_epoch"]
+    require(epoch["admitted"] is True and epoch["first_error"] is None and
+            all(epoch["snapshots"][side]["equal_expected"] is True and
+                epoch["snapshots"][side]["error"] is None for side in ("before", "after")) and
+            epoch["snapshots"]["before"]["profile"] == epoch["snapshots"]["after"]["profile"],
+            "v8_new_epoch_closed_but_compile_failed")
+    return {"root": str(RETAINED_V8), "result": V8_RESULT, "manifest": V8_MANIFEST,
+            "actual_H": V8_H, "files": rows, "framework_completed_cases": 6,
+            "remaining_34_not_run": True, "this_compile_process_group_absent": True,
+            "historical_v1_v5_v6_process_group_absent": False}
+
+
+RETAINED_V11 = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11")
+V11_RESULT = {"bytes":1232451,"sha256":"08579b7f8a1993da4d0ce187bdcc245106522402b4c8088d1fda70a525a7aa50"}
+V11_MANIFEST = {"bytes":120,"sha256":"8bfc95e23680cc7ab9f15fc70d58a9c969e926ef18ad8b9a00b480453428d83c"}
+V11_H = {"job_id":"1a2ae1653c2-d253-28017","request_digest":"40b7f526992cc50ee97e04ff08a9189c89a53457c54b3903b58129ecb240fb99","exit_code":1,"complete":True,"durable":True,"terminal_confirmed":True,"stdout_eof":True,"stderr_eof":True,"timed_out":False,"cancelled":False}
+
+
+def retained_v11_failure(authority, deadline):
+    slot = ("retained_v11_failure_after" if "retained_v11_failure_before" in INPUTS
+            else "retained_v11_failure_before")
+    require(slot not in INPUTS, "two_v11_failure_passes")
+    row = {"root": str(RETAINED_V11), "result": V11_RESULT, "manifest": V11_MANIFEST,
+           "actual_H": V11_H, "complete": False, "observations": {}, "facts": None,
+           "first_error": None}
+    INPUTS[slot] = row
+    try:
+        require(authority["retained_v11_H"] == V11_H and
+                type(authority["retained_v11_H"]["exit_code"]) is int and
+                authority["retained_v11_result"] == V11_RESULT and
+                authority["retained_v11_manifest"] == V11_MANIFEST,
+                "exact_closed_v11_epoch_plan_failure_authority")
+        if slot.endswith("_after"):
+            require(INPUTS["retained_v11_failure_before"]["complete"], "complete_v11_failure_before")
+        data = {}
+        for name, wanted in (("OUTPUT_MANIFEST.json", V11_MANIFEST), ("RESULT.json", V11_RESULT)):
+            path = RETAINED_V11 / "validation_run_v1" / name
+            found, raw, metadata_before = read_file(path, deadline, wanted["bytes"], keep=True)
+            row["observations"][str(path)] = {"pin": found, "metadata": metadata_before}
+            require(found == wanted, "exact_v11_original:" + name)
+            data[name] = json.loads(raw)
+        require(data["OUTPUT_MANIFEST.json"] == {"files": {"RESULT.json": V11_RESULT}},
+                "complete_original_v11_single_result_manifest")
+        failed = data["RESULT.json"]
+        expected_error = {"type": "RuntimeError", "message": "fixed_new_host_runtime_epoch_plan"}
+        require(failed["schema"] == "ndu.worker.joint-original17-audio23.repaired-cache-macro.v11" and
+                failed["passed"] is False and failed["passed_cases"] == 0 and failed["commands"] == [] and
+                failed["source_freeze_sha256"] == "d054e9da9cbf9b27dd03059230f2f845232d3324f2e14dfd0b5a991a4cf10083" and
+                len(failed["source_before"]) == 121 and failed["source_before"] == failed["source_after"] and
+                failed["first_error"] == expected_error and
+                failed["cleanup_errors"] == failed["python_cleanup"] == [] and
+                failed["phases"] == dict(admission="incomplete", warm="not_run", profile="not_run",
+                    compile="not_run", borrow="not_run", runtime="not_run", memory="not_run", audio="not_run"),
+                "v11_plan_root_failure_not_worker_pass")
+        epoch, repair = failed["host_runtime_epoch"], failed["inputs"]["cache_repair_epoch"]
+        require(epoch["admitted"] is False and epoch["input_pins"] == epoch["snapshots"] == {} and
+                epoch["difference_rows_attempted"] == epoch["difference_rows_returned"] == 0 and
+                epoch["first_error"] == dict(phase="admission", **expected_error) and
+                epoch["IO"] == [{"read_bytes":5056,"read_calls":2,"write_bytes":0,"write_calls":0}] and
+                all(repair[k] is True for k in ("admitted", "after_complete",
+                    "rules_admitted", "rules_after_complete")) and
+                failed["current_old_process_observations"] == [] and failed["disk_accounting"] is None,
+                "v11_prior_repairs_closed_current_warm_not_reached")
+        row["facts"] = {"framework_passed": 0, "command_count": 0, "first_error": expected_error,
+            "phases": failed["phases"], "source_count": 121, "source_before_after_equal": True,
+            "epoch_admitted": False, "epoch_snapshots": 0, "epoch_evidence_files_read": 0,
+            "r2_and_r3_closed": True, "warm_or_macro_reached_by_this_program": False,
+            "global_filesystem_or_writer_absence_proved": False,
+            "historical_process_group_absent_false_preserved": True}
+        require(len(json.dumps(row, sort_keys=True, separators=(",", ":")).encode()) <= 8192,
+                "compact_v11_failure_summary_not_embedded_RESULT")
+        row["complete"] = True
+        return row
+    except BaseException as exc:
+        row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+        raise
