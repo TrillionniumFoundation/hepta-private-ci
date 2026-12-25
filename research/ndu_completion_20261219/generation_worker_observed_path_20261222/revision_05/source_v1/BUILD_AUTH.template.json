@@ -1,0 +1,89 @@
+{
+  "schema": "ndu.worker.build.authorization.v5",
+  "source_freeze_sha256": null,
+  "dependency_H": {
+    "job_id": "1a2abd2ccb1-d253-23a86",
+    "request_digest": "2b8b737e545706a24ebaea8ffd28da3b9f0b2c24d902dca4b71ff46c09588ae5",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "dependency_result": {
+    "bytes": 3767560,
+    "sha256": "f67d5e09f3954d63ede5c87b617fcca673fb52f532ae9c01ef9071d36eb663cf"
+  },
+  "dependency_manifest": {
+    "bytes": 378211,
+    "sha256": "d762324f374a96e8388cac45540c7e2ce79ec11e7de7a0d16f657a33139c50c1"
+  },
+  "old_failed_result": {
+    "bytes": 3595166,
+    "sha256": "9713d92e81c4bc94186132f8a41de343962dc4daf0f965e65a8229481efbbcbc"
+  },
+  "instruction": "Only Root fills current source_freeze_sha256, writes new v5 transport and binds its whole SHA in one build request. Preserve original dependency and all v1/v2/v3/v4 failures. v4 native six passed but framework completed zero; v3/v4 command closure does not change historical v1 false.",
+  "retained_v2_H": {
+    "job_id": "1a2ac34f445-d253-24746",
+    "request_digest": "aaac638ca4187cc272f7b61e1f41f60b610225a04da198db6e7b56ea1ca83e3e",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "retained_v2_result": {
+    "bytes": 2387061,
+    "sha256": "5c84ff5f4c263c86adeefa94fade375a83a1edf0143d6577ef50162a59268d48"
+  },
+  "retained_v2_manifest": {
+    "bytes": 120,
+    "sha256": "452494fa684efb28994aed96886d0586f40b150a9d9e754360f837eb2c0fee00"
+  },
+  "retained_v3_H": {
+    "job_id": "1a2ac571375-d253-24c04",
+    "request_digest": "888518352c4862afc00cdde13bea87b591706176e89ee09f87e53cd6fce8f65e",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "retained_v3_result": {
+    "bytes": 3964518,
+    "sha256": "33fd97d51f869cb8e17cee2821135d2ef074c6fb4aeb85aa621b1bac714b5e02"
+  },
+  "retained_v3_manifest": {
+    "bytes": 939,
+    "sha256": "042ced77f9567024b6084ff4de1658b976bc288da39b6500b90fdd4ba9d98158"
+  },
+  "retained_v4_H": {
+    "job_id": "1a2ac7d69b3-d253-25131",
+    "request_digest": "00b58dd820a9a647639ff4b19d739b27572cd4be2dab3adab4908be160ae12b1",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "retained_v4_result": {
+    "bytes": 3969682,
+    "sha256": "2f0fe412d6b4dbdf1f514a155cebb79870a2a79b6ef849326aaa72169dd271ec"
+  },
+  "retained_v4_manifest": {
+    "bytes": 938,
+    "sha256": "78f315f5558551e471235e11a8255b9dd71075fe57f8a2d3aaf53af2463635fd"
+  }
+}
