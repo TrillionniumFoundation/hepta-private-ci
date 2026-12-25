@@ -39,18 +39,22 @@ def check_archive():
         sha256(b[:-1]).hexdigest()
         == "cd628d742066672c8c3ac0eaa76ebc552e2e4707f491a7321dd8a4c3b4ecb45d"
     )
-    obj = json.loads(b)
+    arms = "z q zt lif point skip tanh zshift tshift gru attn".split()
+    sizes = {arm: {"attn": 31745, "gru": 31569}.get(arm, 31585) for arm in arms}
+    return check_rows(json.loads(b), sizes, [11, 37, 83])
+
+
+def check_rows(obj, sizes, seeds):
+    arms = list(sizes)
     assert obj["device"] == "Tesla T4" and obj["cuda"] == "13.0"
     assert obj["source"] == ROOT_HASH and obj["lengths"] == [13942, 1742, 1742]
     assert max(obj["check"].values()) < 3.0e-5 and obj["lif"] < 1.0e-5
     assert obj["warmup"] > 0 and obj["start"] > 0
-    arms = "z q zt lif point skip tanh zshift tshift gru attn".split()
-    seeds = [11, 37, 83]
     todo = {(a, s) for a in arms for s in seeds}
     for r in obj["results"]:
         arm = r["kind"]
         todo.remove((arm, r["seed"]))
-        assert r["parameters"] == {"attn": 31745, "gru": 31569}.get(arm, 31585)
+        assert r["parameters"] == sizes[arm]
         assert r["device"] == "cuda" and r["query"] > 0 and r["seconds"] > 0
         assert len(r["checks"]) == 4 and 0 <= max(r["checks"]) < 1.0e-4
         h = r["history"]

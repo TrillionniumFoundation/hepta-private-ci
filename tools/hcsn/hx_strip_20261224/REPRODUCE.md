@@ -768,3 +768,12 @@ python char_job.py
 python check_restart_sparse.py --file "$out/shakespeare_bytes.txt"
 (cd "$out" && python "$src/restart_sparse.py" shakespeare_bytes.txt)
 ```
+
+双时刻定价实验复用同一语料与训练器。
+
+```bash
+python check_restart_pair.py
+python restart_pair_package.py "$out/pair_job.py"
+(cd "$out" && python -c 'import pair_job as a; a.run_char("shakespeare_bytes.txt")')
+(cd "$out" && python pair_job.py)
+```
