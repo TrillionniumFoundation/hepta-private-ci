@@ -1,0 +1,93 @@
+{
+  "artifacts": [
+    "PRECHECK.json",
+    "FRACTIONS.private.json",
+    "RESULT.json",
+    "stdout",
+    "stderr",
+    "outer_terminal_receipt"
+  ],
+  "authorized_new_work": {
+    "LPs": 0,
+    "candidates": 0,
+    "full_history_controllers": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "policy_PMFS": 0,
+    "single_exact_probability_diagnostic_runs": 1,
+    "value_DPs": 0,
+    "weight_changes": 0
+  },
+  "compute": {
+    "CPU_hard_seconds": 32,
+    "CPU_soft_seconds": 30,
+    "address_space_bytes": 268435456,
+    "outer_wall_seconds": 50,
+    "output_limit_each_bytes": 33554432,
+    "rational_bit_limit": 65536,
+    "threads": 1,
+    "wall_seconds": 45
+  },
+  "control_aggregation": "sum exact P0/P1 separately over identical parent/action/child before residual check",
+  "execution": "Run unchanged source once after static review, with a new task-private output directory under /tmp; retain failures; no automatic rerun.",
+  "fixed_extent": {
+    "closure_scalars": 833,
+    "maximum_aggregate_residual_checks": 437,
+    "maximum_tick": 6,
+    "maximum_witness_edges_rewalked": 12,
+    "nodes": 396,
+    "original_event_edges": 437
+  },
+  "input_archive": {
+    "bytes": 727420,
+    "sha256": "fc1072463d66ab1a85eddde2353db431b0dc0f5c6756c58c92caec577cd31a94"
+  },
+  "input_manifest": {
+    "bytes": 3387,
+    "sha256": "f3c5d98e15e487ca3a4c2dd668b08f24d505e9142296e1fbc23dd4c551d37ff5"
+  },
+  "no_success_assertion": "both exact positive and negative diagnostics are valid results; failure of this potential is not impossibility of all shared policies or reductions",
+  "original_loader_source": {
+    "bytes": 45232,
+    "sha256": "3cfd20f6e31ba7ec4f6c59f91e0f9f5eaa291ce0033e614492309ab633d7f76b"
+  },
+  "original_result_reference": {
+    "bytes": 15223,
+    "sha256": "acf14e97997e4e6533bda3a1da1ddcd8934d42231ed38246dce14278580a9d5e"
+  },
+  "outcomes": [
+    "potential_exists",
+    "counterexample_found",
+    "input_or_resource_failure_preserved"
+  ],
+  "proof": {
+    "bytes": 8463,
+    "sha256": "537b1eeed9f5fe9c3caaaf95bf60cc4c173464ebfd483b4a7e4649006960fad5"
+  },
+  "publication_scope": "research probability graph and proof only; no production adoption or 159 realizability claim",
+  "required_checks": [
+    "all archive and manifest pins",
+    "all 833 scalars consumed once",
+    "same node/fee/tick/action graph",
+    "all 437 event support classes and aggregated support classes",
+    "row stochasticity",
+    "root rho=1",
+    "separate primary and secondary reachability",
+    "actual public-state+exact-fee aliases",
+    "finite nonnegative rho from canonical positive-primary path",
+    "every aggregated residual exact, zero tolerance",
+    "if failure: shortest-depth two-history cross-product witness, all smaller-depth edges consistent",
+    "law-specific terminal posterior and tick+1 call records"
+  ],
+  "schema": "hepta-two-law-potential-diagnostic-protocol-v1",
+  "source": {
+    "bytes": 20052,
+    "sha256": "90ed87f73b6e877b2a97f975d6468c54a8cb677dca711fdc89f5d11eb6da84a4"
+  },
+  "source_probability_contract": {
+    "primary": "original 833 exact closure Fractions; no learned float replacement",
+    "secondary": "original independent binary64 numbers converted to exact Fraction, row normalized exactly; original child+exact-fee map",
+    "terminal": "separate per-law original posterior; never inferred from control-state RN"
+  },
+  "status": "frozen_for_static_review_before_single_run"
+}

@@ -1,0 +1,35 @@
+{
+  "checkpoint_reads_by_reviewer": 0,
+  "cpu_affinity_observed": [
+    0
+  ],
+  "durable_remote_request": {
+    "bytes": 1102,
+    "sha256": "4ff4132560345524c550d665ffc91a95ac8a7fa57b77cce5148e687b608585a1"
+  },
+  "job_id": "1a2adf20091-d253-27c18",
+  "maximum_RSS_KiB_observed": 46432,
+  "new_native_or_model_calls_by_reviewer": 0,
+  "post_completion_observation": {
+    "bytes": 47433,
+    "sha256": "091577128d24e0b5c2081902e838369bc5d75c75ee3cf7639e7466384fdf3b99"
+  },
+  "post_completion_unit_load_state": "not-found",
+  "qualification": "The request and retained worker request contain the intended limits. The completed unit is unloaded; infinity and Nice=0 from its later systemctl show are default missing-unit values, not runtime measurements. No independent running-cgroup enforcement evidence is claimed. No diagnostic rerun was made.",
+  "runtime_cgroup_values_retained": false,
+  "same_job_request_and_unit": true,
+  "schema": "hepta.base170.independent-resource-review.v1",
+  "start_request": {
+    "bytes": 618,
+    "sha256": "d1ebef2253bda9df06de4414b156ab5f472b338a0d426818d7836da9979321dc"
+  },
+  "status": "submitted_and_durably_recorded_limits_verified",
+  "submitted_limits": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 19,
+    "timeout_seconds": 180
+  },
+  "systemd_unit_name_recorded": true,
+  "worker_execution_mode": "operator"
+}

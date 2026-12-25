@@ -1,0 +1,1498 @@
+{
+  "CPU_hard_seconds": 190,
+  "CPU_soft_seconds": 180,
+  "Runtime_dispatch_registered": false,
+  "SIGKILL_windows": [
+    "before_draw_commit",
+    "after_draw_commit",
+    "after_owned_complete",
+    "after_joint_complete",
+    "publish_before_commit",
+    "publish_after_commit",
+    "rollback_after_fence",
+    "owned_terminal_lost"
+  ],
+  "actual_user_kernel_roles": [
+    "root",
+    "affine"
+  ],
+  "catalog_candidates": [
+    "read_reserve_k0",
+    "maxmargin_k32"
+  ],
+  "compiler_commit": "4c1b7b8775acbbf4d68b36a42a313bb3a362e7a3",
+  "compiler_git_identity": {
+    "bytes": 74496,
+    "sha256": "4edc7804249be8f30bd972b1e0d02f584d0ed9d4d035946e56ae2f2a00ec723c"
+  },
+  "completed_native_qualification_runs_at_freeze": 0,
+  "cross_process_qualification": "During before_draw_commit child owns the physical journal flock; actual parent begin/publish must BUSY before owner/RNG/native; parent readonly inspect must work. Child killed, original request recovers.",
+  "eta": "1",
+  "external_action_exactly_once": false,
+  "failure_rule": "keep source/terminal/logs/DB and stop; do not change candidates or automatically rerun; review any revised protocol before new native execution",
+  "fake_or_unused_quality_patch_roles": false,
+  "fault_injection": [
+    "named process interruption only, real native kernel retained",
+    "isolated root-slot removal for partial acquire",
+    "isolated ancestor-stage metadata removal; explicit exact fixture restoration after retained fence"
+  ],
+  "formal_admission_per_journal": {
+    "affine_case_count": 1,
+    "baseline_equals_candidate_artifact": true,
+    "core_encoding_evaluation_and_adoption_not_bypassed": true,
+    "root_case_count": 2,
+    "separate_from_owned_count": true
+  },
+  "freeze_revision": 5,
+  "frozen_outputs": [
+    "RESULT.json",
+    "main_state.sqlite",
+    "copied_metadata.sqlite",
+    "native_dispatch.private.jsonl",
+    "draws.private.jsonl",
+    "formal_calls.private.jsonl",
+    "root.so",
+    "affine.so",
+    "unknown/unknown_state.sqlite",
+    "unknown/native_dispatch.private.jsonl",
+    "unknown/draws.private.jsonl",
+    "unknown/formal_calls.private.jsonl",
+    "unknown/root.so",
+    "unknown/affine.so",
+    "named child configurations and stdout/stderr files"
+  ],
+  "frozen_utc": "2026-12-25T17:11:31.703165+00:00",
+  "installation_source": {
+    "hepta/__init__.py": {
+      "bytes": 93,
+      "sha256": "43cd8172431b605cf0dde08fded7f88fce808aab7018b2b0158334c114ff7fec"
+    },
+    "hepta/__main__.py": {
+      "bytes": 56,
+      "sha256": "70d01cf96e5cc66c9f53b4191216a91085eb50a38c266219f9fbd3ee0ff61353"
+    },
+    "hepta/artifact_publication.py": {
+      "bytes": 6374,
+      "sha256": "09e17b2982a990706e8ee2ee23d3c009b1d2753261c5da2cf76927529122360d"
+    },
+    "hepta/artifact_publication_native.py": {
+      "bytes": 13973,
+      "sha256": "792a3c7f76469cdb4a49da67afd51070f15cd99dd53fa842fe2f3192f4b8bf02"
+    },
+    "hepta/clang_capture.py": {
+      "bytes": 20223,
+      "sha256": "9e57d955ec8456ebee4b78148c8542faaf3142f9521b17e171749ca7349733a7"
+    },
+    "hepta/cli.py": {
+      "bytes": 15319,
+      "sha256": "1de18e16d2792d731b16d0cf98616d8b520c143b6110ffecbc0608f9aaafb9a6"
+    },
+    "hepta/darwin_capture.py": {
+      "bytes": 7394,
+      "sha256": "e7d081c40a9f85c7b77e7d46ed16177e82a05c424f15507f968238b0e250699c"
+    },
+    "hepta/elf_shared_abi.py": {
+      "bytes": 11420,
+      "sha256": "f9afbaa95a3aa5a9163546da42b601d3ac98648d8da68e6122008e381177ed02"
+    },
+    "hepta/hia_aarch64_elf.py": {
+      "bytes": 6494,
+      "sha256": "8d71f69231533eeaafcafa31beb2d89f9455ec095554a630a10b95a3bc25f097"
+    },
+    "hepta/hia_adaptive.py": {
+      "bytes": 30777,
+      "sha256": "e1c37cab4f525f4cbd974f0419c8abffa52de6709c37eb0c2f20e9ccb2672c52"
+    },
+    "hepta/hia_agent_assembly.py": {
+      "bytes": 38179,
+      "sha256": "2c7c2a62ec3a118f7118bc586adc6dd53ce38c9a51f7997548a0f887c9b6f2a7"
+    },
+    "hepta/hia_agent_binary64_format_native.py": {
+      "bytes": 1530,
+      "sha256": "6188d2a863ed4b8032e3e5692b7d2c711cf22c2d8cf8ad24a718290bfd173795"
+    },
+    "hepta/hia_agent_binary64_native.py": {
+      "bytes": 1656,
+      "sha256": "a753fcd6ecc58cf9517715a41c350d3ef0d1361b56aaf7d74007f914d58adcb1"
+    },
+    "hepta/hia_agent_buffers.py": {
+      "bytes": 8823,
+      "sha256": "e71239529e0900c2efed0cbeecfacb308690de2b46bdcef4f7b122d3bf5695b3"
+    },
+    "hepta/hia_agent_candidate_native.py": {
+      "bytes": 4833,
+      "sha256": "a61452a75d55b9b155d6fbe91b78b8060b2fd1c44187af2fbb384f6f0daa43e1"
+    },
+    "hepta/hia_agent_contract.py": {
+      "bytes": 31350,
+      "sha256": "ced846e4cd7761a9b20040dc34db3daf67a1b99cb62f825d3206a022e9dc42de"
+    },
+    "hepta/hia_agent_data_json_native.py": {
+      "bytes": 3795,
+      "sha256": "1a1539bd66536aa118ce36ae817d17a716a6a2cde60a05d1524c5b42271bf505"
+    },
+    "hepta/hia_agent_exec.py": {
+      "bytes": 909,
+      "sha256": "05ff21ed82659d6830450e1d000dbbd7f72f5baf65b5d3b0725638fcb864b93b"
+    },
+    "hepta/hia_agent_identity_native.py": {
+      "bytes": 2022,
+      "sha256": "3756a7d6e524ac7455746431c22d380921d373981eebf18e3f3657f9794fa1fc"
+    },
+    "hepta/hia_agent_journal_native.py": {
+      "bytes": 23954,
+      "sha256": "f9f52835efeae72dfe85c7b40250069b48c48b37616f63a93e275bbf70319984"
+    },
+    "hepta/hia_agent_leaf_execution.py": {
+      "bytes": 18778,
+      "sha256": "6c6bd1227e2102b1fd6b5a039d65ff995eafbb5a49cc84ebab4cf1cfc7b0c2c8"
+    },
+    "hepta/hia_agent_leaf_service.py": {
+      "bytes": 27198,
+      "sha256": "e2edf9c93ef185341952102c5ad769f32c3c83e79e3387634a0e53d72e92a72e"
+    },
+    "hepta/hia_agent_macro_discovery.py": {
+      "bytes": 4926,
+      "sha256": "3ee3f31f21719d0eee7414d8bee8ccb046d213ea44310764c21b727eac3c9951"
+    },
+    "hepta/hia_agent_macro_policy.py": {
+      "bytes": 32255,
+      "sha256": "73c8fb3c5e65d0df9d3bd1db28a0e390dbbb5066ea0fdb5da2647be00f81f2f2"
+    },
+    "hepta/hia_agent_payload_schema_native.py": {
+      "bytes": 610,
+      "sha256": "0b43e911169262e515c959bf22acfb00fc5c1fe209f2180f1594f5d64edaf90a"
+    },
+    "hepta/hia_agent_plan_schema_native.py": {
+      "bytes": 755,
+      "sha256": "0c37dfd826e245d899417fb555e51170edee61fb07c68cb5db93fc8a85884d4c"
+    },
+    "hepta/hia_agent_runner.py": {
+      "bytes": 23425,
+      "sha256": "1d2961b04d8d49d3bacd0cc568710bf9004a52fa8e934c8be6af1f6e95e174e1"
+    },
+    "hepta/hia_agent_scalar_call_execution.py": {
+      "bytes": 21973,
+      "sha256": "865b4204845b5f1d70450a19ce8d83803fbd1d1cb405cbeda125674840eb6d5b"
+    },
+    "hepta/hia_agent_scalar_call_service.py": {
+      "bytes": 8035,
+      "sha256": "1371f2b30d9871fe386bae67a733a48f72ea52c4e83c12e5756fc9c0b11cdcca"
+    },
+    "hepta/hia_agent_schema_native.py": {
+      "bytes": 1767,
+      "sha256": "004d2ff3a71fa74fa3e64a5117ec59c74f8f73bac169a5c6bb36e2a2b73cce35"
+    },
+    "hepta/hia_agent_selfhost_execution.py": {
+      "bytes": 18007,
+      "sha256": "b6c514d424c01d423f35cd69a87f02400fbea43d75b6d2c2e96d68d7eb2c6480"
+    },
+    "hepta/hia_agent_service.py": {
+      "bytes": 257641,
+      "sha256": "27f1983bbd0ca7dbc440f521ccce87a89ef3d630c8eedbd277cd4f64e5b76b9a"
+    },
+    "hepta/hia_agent_slice_native.py": {
+      "bytes": 7031,
+      "sha256": "0668422e78cff3a58963ac1fd1836abc8c720c90b7661f03e133a640e2c69460"
+    },
+    "hepta/hia_agent_snapshot_json_native.py": {
+      "bytes": 1907,
+      "sha256": "182279489d58fcfbfbc639e368dede9d08fcac1ef11267a81752f672353373f0"
+    },
+    "hepta/hia_agent_snapshot_native.py": {
+      "bytes": 3822,
+      "sha256": "1d3b0df887c064c281af3bb690a68a97a4d2c1c7c63e94bc6939a2b304dcfb73"
+    },
+    "hepta/hia_agent_store.py": {
+      "bytes": 21825,
+      "sha256": "d51503beefbf043075deb7e626f1810b42d8842a51da21f4f71abddf1a3f0f9e"
+    },
+    "hepta/hia_agent_verify_response_schema_native.py": {
+      "bytes": 600,
+      "sha256": "4252fe4d03bb94801f749c8ed5706842fed400e73661af8f501d3a0acbbfd842"
+    },
+    "hepta/hia_agent_worker.py": {
+      "bytes": 25708,
+      "sha256": "46b992daf6050327a92fd0fb39d02bad1a1d046dd25fb445844c8bffd3e05fb5"
+    },
+    "hepta/hia_android_arm64_scalar.py": {
+      "bytes": 7100,
+      "sha256": "d6509a26e58a873d8397f67613af8fa1d6361ba7634cd46d80033c348bf9cf1b"
+    },
+    "hepta/hia_arm64_encoding_native.py": {
+      "bytes": 6324,
+      "sha256": "bad86486c93a93fc5b6840a1bb289abec74b3ea04adf52fee8da0b3e329d1ec3"
+    },
+    "hepta/hia_arm64_final_image.py": {
+      "bytes": 15069,
+      "sha256": "4fc0e25a203e641d8cf775e483ff40d1edddfa97580f51aa0490a230bd29ed4c"
+    },
+    "hepta/hia_arm64_linked_validation.py": {
+      "bytes": 7763,
+      "sha256": "f648db39c4da5719ade362e391d3aecfb3f0098de8f9fdd806af4a165c60ebdc"
+    },
+    "hepta/hia_arm64_object_container_native.py": {
+      "bytes": 6824,
+      "sha256": "3a9e63c7e008ee151f445a33f94bbbe2c5361b0da7196e3007545121b8dc46ee"
+    },
+    "hepta/hia_arm64_object_format.py": {
+      "bytes": 8424,
+      "sha256": "acd6e16dbd8054041a332da71ddc11aae8258c3568a036fe79bf3255fdb45f15"
+    },
+    "hepta/hia_arm64_object_machine.py": {
+      "bytes": 11832,
+      "sha256": "90cf7d22ac77a7d06e57d02b243a4374b71ed20f325a125a50fcfe987374b7e6"
+    },
+    "hepta/hia_arm64_object_proof.py": {
+      "bytes": 28952,
+      "sha256": "9a18ebddd3b511204c6f684763cbee949a1f10ffb18489bae363716fd841ab06"
+    },
+    "hepta/hia_arm64_object_validation.py": {
+      "bytes": 19826,
+      "sha256": "a3d936e0110b39f7446802089719a700f77ab9930edc89d9e40cab62c5c22c54"
+    },
+    "hepta/hia_arm64_pie_image.py": {
+      "bytes": 27091,
+      "sha256": "5b82e21725f51164e6e8220a9d449211746cb843e3afd534cf26ed423f1e1e8c"
+    },
+    "hepta/hia_arm64_pie_validation.py": {
+      "bytes": 12210,
+      "sha256": "430ad9f2237a1d0bb81f3fcbc9d031096d03f5c2fdc132fe57ada24dcd653bf8"
+    },
+    "hepta/hia_arm64_scalar.py": {
+      "bytes": 14040,
+      "sha256": "3e8d14c1e8c004b018b4fe4ff501d09eed33d23ca980b59c67069b284b23b284"
+    },
+    "hepta/hia_arm64_scalar_core_json_native.py": {
+      "bytes": 13186,
+      "sha256": "621f0f90c958ad7890516fdecf688af10658e4e0ed9d70dae9a8509e669d2bb9"
+    },
+    "hepta/hia_arm64_scalar_core_native.py": {
+      "bytes": 11096,
+      "sha256": "1e41147824432824ea383c01de8106324e0a36ff8e34d6a49ddbfc312ed608fb"
+    },
+    "hepta/hia_arm64_scalar_lowering_native.py": {
+      "bytes": 8175,
+      "sha256": "32e335c6bff858d68398ca0a6d3a3ad5eaff9617dba6809012ab96a380b75689"
+    },
+    "hepta/hia_arm64_scalar_native.py": {
+      "bytes": 10446,
+      "sha256": "12b682c919c1fda68388744e08840bd18315e24d8b3524b7d953875cd3cee66e"
+    },
+    "hepta/hia_arm64_scalar_native_lowering.py": {
+      "bytes": 10350,
+      "sha256": "0399bac8435e162952c0995c74a170040939c2deda5f89f087cd9931c5246c81"
+    },
+    "hepta/hia_arm64_scalar_native_object.py": {
+      "bytes": 9983,
+      "sha256": "648bf8e7eddf002bd080f657662ce70bd7e62fe91a6e7f3260680b15931f2b6f"
+    },
+    "hepta/hia_arm64_scalar_packet_native.py": {
+      "bytes": 5819,
+      "sha256": "bf90ddd16fbc5d6b8d14583123b0ca5d13f5a9a1858b3a59296c6007b9325a42"
+    },
+    "hepta/hia_artifact_session.py": {
+      "bytes": 29551,
+      "sha256": "6e7fa1c20b25da6f085b1c43603e66df758609399a580da8afa32583b5a67453"
+    },
+    "hepta/hia_assembly_core_native.py": {
+      "bytes": 3585,
+      "sha256": "966c938447f7cda0699cd756888a796f31f763ac3af1b3c572c19356f231d09e"
+    },
+    "hepta/hia_assembly_native_profile.py": {
+      "bytes": 3675,
+      "sha256": "4253d3c05a462314813202186644e4372b669e1b10c55696ac0d8baa474b6898"
+    },
+    "hepta/hia_assembly_renderer_native.py": {
+      "bytes": 1718,
+      "sha256": "6b4597dfc1285e295532751462a43d7fcf8d8f259601931be58b76b7f902fd38"
+    },
+    "hepta/hia_assembly_source_positions.py": {
+      "bytes": 8404,
+      "sha256": "2478ec226eab60db26ca5b1d0544b3fa2fa2e06220d3bac3be4c465895339b10"
+    },
+    "hepta/hia_assurance_profile.py": {
+      "bytes": 3602,
+      "sha256": "864b5b1a7383b818dffd976421c9dce5fa8dd9c459c36ca9052c833584f70e2e"
+    },
+    "hepta/hia_background_optimizer.py": {
+      "bytes": 29432,
+      "sha256": "d5a3c81eb0d7907fe872565b6ca6605708f8a6f13fd5a8d55788a9a13a095f7b"
+    },
+    "hepta/hia_borrowed_cfg_modules.py": {
+      "bytes": 17572,
+      "sha256": "ea76dcae148517b529017e43100a8ddf5c4dcc0a279acffd3cf3b75cba277c3f"
+    },
+    "hepta/hia_borrowed_cfg_native.py": {
+      "bytes": 19847,
+      "sha256": "8d4f48284499099ebde9e6626fb5c82bab9a7582ba92311a73c8d4a722bf9662"
+    },
+    "hepta/hia_borrowed_module_native.py": {
+      "bytes": 19414,
+      "sha256": "0507f217156ab46749f53a034a13d5c9315c194cf995a01b4702571313c35788"
+    },
+    "hepta/hia_borrowed_modules.py": {
+      "bytes": 17791,
+      "sha256": "8be5f3457fea0555b48946ca37e4d6cf05c038d107740471754b755ae3e87e0f"
+    },
+    "hepta/hia_borrowed_write_modules.py": {
+      "bytes": 14984,
+      "sha256": "a09bd53b777320131b285352f4baf77eece377df5d734da8a3769b560bdd9ef0"
+    },
+    "hepta/hia_borrowed_write_native.py": {
+      "bytes": 19889,
+      "sha256": "b7e4f55048a3dd66efa07695bb74914bf542287d50308da774fee60aad41d2dc"
+    },
+    "hepta/hia_bounded_memory.py": {
+      "bytes": 2744,
+      "sha256": "3413e3f7dfb77b7672eba6b99b1a2320cb6bd61c3842f37976ee4507ed1a4a3d"
+    },
+    "hepta/hia_bounded_unroll.py": {
+      "bytes": 14745,
+      "sha256": "06268254148d1deea4966b4383ddcfe5ffdcb1855e7158be2120dd8922244032"
+    },
+    "hepta/hia_bounded_wire.py": {
+      "bytes": 1252,
+      "sha256": "653c896e3536a0c1be035144344e6d572ce25d8ea223105eecb3be0c21e82286"
+    },
+    "hepta/hia_byte_sum.py": {
+      "bytes": 11201,
+      "sha256": "a808103de7a3af495cd3fe14a271595a7e4f4ef2d1bb20cbebbd55c820161d7c"
+    },
+    "hepta/hia_byte_wrapper_native.py": {
+      "bytes": 1314,
+      "sha256": "a090a59b49296aa5ab94cc90a2e61f01e91d452350c3cb6a08c66480d1dc3368"
+    },
+    "hepta/hia_byte_wrapper_selection.py": {
+      "bytes": 9742,
+      "sha256": "b126f85c0d8ffd05fd10754c502efdf341a2f4235754fdc6f1536bd98bdcd29f"
+    },
+    "hepta/hia_call_expansion.py": {
+      "bytes": 22259,
+      "sha256": "7afea7ec08b47468ef7409a50c32e11d0baebc9302c04a51f4b7010d1202ca42"
+    },
+    "hepta/hia_candidate_budget_native.py": {
+      "bytes": 9845,
+      "sha256": "d0fe66ff4605644807d387f28e03dcf6d1a2e39769740ef74e3cd70510551948"
+    },
+    "hepta/hia_capability_flow.py": {
+      "bytes": 3064,
+      "sha256": "305b5f747761f72c57dd5ff726ef6ef1350242cbdd5524931b7548eb5d7a5587"
+    },
+    "hepta/hia_capability_renaming_native.py": {
+      "bytes": 5844,
+      "sha256": "ada73917685e0076a65e0015d21508677f529bdbac1a0e2375ef110ef70a51cb"
+    },
+    "hepta/hia_cli_native.py": {
+      "bytes": 29960,
+      "sha256": "7f69fa79cdc11714678d5ab22f4e6f21107a15271bbf2b2a5648a1355af69f2c"
+    },
+    "hepta/hia_compiler_leaf_producer.py": {
+      "bytes": 7007,
+      "sha256": "700f82a1f6a8950f9655b02ce6229bbf7a19ff92cdd5f612f26264f0d3349926"
+    },
+    "hepta/hia_compiler_producer.py": {
+      "bytes": 10203,
+      "sha256": "cfce05e9df4034df604453c51a9f5af4805a6662767389276af8241096fbf776"
+    },
+    "hepta/hia_complete_pipeline_agent.py": {
+      "bytes": 27723,
+      "sha256": "36942a09279c5be873e10b01d363e6af69817e9daa5935ba79bf1c6a56c45489"
+    },
+    "hepta/hia_complete_pipeline_producer.py": {
+      "bytes": 15165,
+      "sha256": "bc7c402b830d9e7bc86488ab5595a6e981800152db622918c47d03950a57c69c"
+    },
+    "hepta/hia_complete_pipeline_source.py": {
+      "bytes": 14806,
+      "sha256": "afb96cfd976956e3980e320caf356df03ca8d44f65c7f2613669bb61328321e7"
+    },
+    "hepta/hia_composite_constructor_errors.py": {
+      "bytes": 1106,
+      "sha256": "d19bd1da6a08a4e78994fb97005061279569c2bb865486f8707927b281a583db"
+    },
+    "hepta/hia_composite_constructor_native.py": {
+      "bytes": 21045,
+      "sha256": "30dfbd3d89466b102512e8d9ef547eddb5982dff3f8a1da6f0b2f56b26db889d"
+    },
+    "hepta/hia_composite_function_tokens.py": {
+      "bytes": 8264,
+      "sha256": "d60f6e87242d85adbf752d7a3fdebc84bfb3949b0c0d11fb338ddfae679b6906"
+    },
+    "hepta/hia_composite_functions_errors.py": {
+      "bytes": 7456,
+      "sha256": "64324171706dc1f8646b124653327bd2d84b6d1ba5f110e7f4d356993a05f604"
+    },
+    "hepta/hia_composite_functions_native.py": {
+      "bytes": 21388,
+      "sha256": "5937cfc67acb33e74775bb5bb96ed4d735cc282a0dbd8afdcb178fdd83de8d1d"
+    },
+    "hepta/hia_composite_module_source_map.py": {
+      "bytes": 16871,
+      "sha256": "e19c1f89a89bb092d31ec9b0c54a705377a751ed2c053f0ca723f399fd3df8d2"
+    },
+    "hepta/hia_composite_origin.py": {
+      "bytes": 17919,
+      "sha256": "2388b658025d4ccfc626825e05ddecc9230968b53920db4ea2527596a0df0554"
+    },
+    "hepta/hia_composite_outer_native.py": {
+      "bytes": 19278,
+      "sha256": "acd0e3907035abf0df884746a06c0998a361182a54edc100de2f743b55f0fe37"
+    },
+    "hepta/hia_composite_source_map.py": {
+      "bytes": 13810,
+      "sha256": "33b4a97d4c75d94c7e086a83435d58c49de811757e08eeb5ebdfab15e0390aaf"
+    },
+    "hepta/hia_composite_types_native.py": {
+      "bytes": 22462,
+      "sha256": "18a7ad425674355559db78186a7bf4d993e0aff6a6e3fc45e4988ee4847905fb"
+    },
+    "hepta/hia_continuation.py": {
+      "bytes": 6079,
+      "sha256": "6168a1cd0f828245c01a58a1fa507c24d608d7c2da3f81b17bce102a80ccd7c4"
+    },
+    "hepta/hia_core_admission_native.py": {
+      "bytes": 6672,
+      "sha256": "0a815c2c82bcef64d7e26656cb4499df97e7f3d1edc142d9b8f522d4eb1e8624"
+    },
+    "hepta/hia_core_admission_sources.py": {
+      "bytes": 2569,
+      "sha256": "0d904f4b9b57de2e958e7c09f767a070e1c155efef8edf4af9d9bf0ff3964ca5"
+    },
+    "hepta/hia_core_api.py": {
+      "bytes": 26192,
+      "sha256": "fb097d6cfbe509554b8a011c327f698e047629d77e74f0e9307604bf03d976d8"
+    },
+    "hepta/hia_core_diagnostic_protocol.py": {
+      "bytes": 929,
+      "sha256": "7ce318ef23bf9fc8465a4ac655816ab0542cb84b363d8b9bdd94a6fc5b20236a"
+    },
+    "hepta/hia_core_emitter_native.py": {
+      "bytes": 2698,
+      "sha256": "7823b44924666a31ddc60fc8fa67da10ac98bc5ea575863dc9b8c53f63bd0a1a"
+    },
+    "hepta/hia_core_emitter_selection.py": {
+      "bytes": 9835,
+      "sha256": "de87f0103c4d8f462cb1053e3f2fddfca0c65b787b918549f2e692ab46081644"
+    },
+    "hepta/hia_core_json_frontend_native.py": {
+      "bytes": 2728,
+      "sha256": "0096940b5354d0c846535b189fff70392ec2f71f853139fc51dffd00b0160beb"
+    },
+    "hepta/hia_core_json_intake_native.py": {
+      "bytes": 18521,
+      "sha256": "0f2928c207f21323c8c8422debce61341e47d001d0c312530ed6e14db0717270"
+    },
+    "hepta/hia_core_loan_module_linker_native.py": {
+      "bytes": 8098,
+      "sha256": "5312bcda5861d53bee5b7ab708c750d83623824b30188247f9c9ee85d5074375"
+    },
+    "hepta/hia_core_loan_module_object_native.py": {
+      "bytes": 7732,
+      "sha256": "9739603194886ece669c7aafc336a1fe46984fd43c110dca25ffc1045a5ddff6"
+    },
+    "hepta/hia_core_lowering_native.py": {
+      "bytes": 21280,
+      "sha256": "1318348b9c435dd8481281f7616ca5f33b498ddcd59f864e8beea1c07d9712d6"
+    },
+    "hepta/hia_core_lowering_selection.py": {
+      "bytes": 10433,
+      "sha256": "8684ba2008a44efadf20ec0736b98a0f8848a509bfe5854c7a072de645834c8d"
+    },
+    "hepta/hia_core_module_graph_image.py": {
+      "bytes": 2415,
+      "sha256": "8441b6562181755529a60f4784a84c544935c6ceb6b4d0ceb1733a7bbc6d5359"
+    },
+    "hepta/hia_core_module_graph_native.py": {
+      "bytes": 17742,
+      "sha256": "ba8b39565bede5f2bc9848f9d31ee41ed588a516afbcf499778d6d0b5b130f80"
+    },
+    "hepta/hia_core_patch_native.py": {
+      "bytes": 6065,
+      "sha256": "624b97556b80df11a12de85edd513625ecccdde9dad4925617437a12da165100"
+    },
+    "hepta/hia_core_upgrade.py": {
+      "bytes": 8607,
+      "sha256": "550608c7b654c0af45cda8f122230188c1989069fda2dac4e05c285f7ce77570"
+    },
+    "hepta/hia_core_workspace_facts_native.py": {
+      "bytes": 1823,
+      "sha256": "ef75b80424f570cc73cc176cffa1c54a896e139468c6ab04f994e199c3cb4820"
+    },
+    "hepta/hia_core_workspace_json_native.py": {
+      "bytes": 3561,
+      "sha256": "21404338dbbbd9946d6d806010698d33eb34970a19f313a1c046fb5ef4c1caa1"
+    },
+    "hepta/hia_core_workspace_materialize_native.py": {
+      "bytes": 1397,
+      "sha256": "b63e98af3f170ceddc6823cf266013e33f1a1d0dbb8fed236bcd57c86d448360"
+    },
+    "hepta/hia_crc_kernel.py": {
+      "bytes": 5641,
+      "sha256": "5ee0c37280bf4bee6c8b6c3254220ba89c36d14ad8ca9e8c83b296d230a8468c"
+    },
+    "hepta/hia_crc_linear.py": {
+      "bytes": 6375,
+      "sha256": "33a838d0aa89cc845c4256f8b2183243c1de3dacda85fbaa918b54b0c648cccc"
+    },
+    "hepta/hia_current_module_sources.py": {
+      "bytes": 2226,
+      "sha256": "102e6fcb633b24d251b491e4f86891996b9493327c38dcf91afa41910fa3b431"
+    },
+    "hepta/hia_default_native.py": {
+      "bytes": 24442,
+      "sha256": "1fcff8c78eb757c19c7c10d55a903954787cb281d1609533b2f0c41a0694ac4a"
+    },
+    "hepta/hia_default_native_pin.py": {
+      "bytes": 97,
+      "sha256": "5cc6c54f6f380372159bc19c605c86313ac308a3bb0929dd77484c4f1e6c2448"
+    },
+    "hepta/hia_diagnostics.py": {
+      "bytes": 6805,
+      "sha256": "41a95831631ea04d0fc1708567a6271a3f5a37f8e52cb98eaa1a76a3b3becdee"
+    },
+    "hepta/hia_durable_queue.py": {
+      "bytes": 25616,
+      "sha256": "6c7212b891242da141f573e5e93964047ca1774bf554e78cf3354dd2e9d3b9e6"
+    },
+    "hepta/hia_economic_search.py": {
+      "bytes": 11634,
+      "sha256": "39bf5582cb348103c7d1b75ae7a24bd1688c27848a0a2d394e73f7c6adbd0be4"
+    },
+    "hepta/hia_edit_batch.py": {
+      "bytes": 14037,
+      "sha256": "7aedff21b35289f3bed175db833fb13a5947a0c1491a54ab318af1f89732b949"
+    },
+    "hepta/hia_edit_query.py": {
+      "bytes": 25272,
+      "sha256": "d9f553f7f4fad0f0e1c39bb66bb33068f29c14e5a4e5fc0f49ed73efcb5f938c"
+    },
+    "hepta/hia_elf_shared_linker_native.py": {
+      "bytes": 2822,
+      "sha256": "d73a267836f377b5060a0a4e55654a1885233fb254209be66723bd8fa66783c2"
+    },
+    "hepta/hia_entry_layout.py": {
+      "bytes": 6899,
+      "sha256": "cb7db6d76119d1dd3285caaaa14530b340ab3a23ab55d987153ba4caac0b6f88"
+    },
+    "hepta/hia_evaluate_reference_wire_native.py": {
+      "bytes": 3721,
+      "sha256": "8d6d37564dc51f79b48eb7888bb9e2fda31d6d0c82d73ad7cfad12bd31b7d9b9"
+    },
+    "hepta/hia_execution_budget.py": {
+      "bytes": 3051,
+      "sha256": "c80e104b6b45dff989ba13c1ac523c0c780de7d23ce32e28c199cf627adf8ae4"
+    },
+    "hepta/hia_execution_budget_native.py": {
+      "bytes": 18804,
+      "sha256": "60476815528305252fe9d2d76559d851b60fb7472840910f118b3cbecb73c69e"
+    },
+    "hepta/hia_execution_observation_native.py": {
+      "bytes": 847,
+      "sha256": "3e0256ce0a4cc80ce8d1331db531894f7b1ab2744a1d7f2b9e831a82f6732858"
+    },
+    "hepta/hia_execution_observation_selection.py": {
+      "bytes": 10205,
+      "sha256": "6c1d40e0d821b2a7c1205f3b8ef878033b4f398d785c773960920962904f679d"
+    },
+    "hepta/hia_finite_actions.py": {
+      "bytes": 10587,
+      "sha256": "1a43781b3f5a24780f17867ec42b350b22266b26c2c3074ac0cc88789e9f1079"
+    },
+    "hepta/hia_finite_context.py": {
+      "bytes": 56671,
+      "sha256": "ef4c98b53c67be1d1a0b5b897517099bc88fdcd88c32d4fee2c0f6c087eec18c"
+    },
+    "hepta/hia_full_cost_gate.py": {
+      "bytes": 10756,
+      "sha256": "a6d8e5f7355089dc1071d9ce72a5c59973fe9610e31002a3d212176092fa3e49"
+    },
+    "hepta/hia_function_shape_native.py": {
+      "bytes": 3974,
+      "sha256": "c13520b9aa18f0fb52167e0d35f4cf67e5c57cf5b3156c881847141eb32b3bed"
+    },
+    "hepta/hia_guarded_batch.py": {
+      "bytes": 24153,
+      "sha256": "03ddf6d99fab1decf12307d32ae10432874e9fc8460acbacca0db308e93ad90d"
+    },
+    "hepta/hia_guarded_optimization.py": {
+      "bytes": 25800,
+      "sha256": "22c975b02844137070d8682486f94cc36438c03567e6c83d4edb870632966b40"
+    },
+    "hepta/hia_heap_bound.py": {
+      "bytes": 81338,
+      "sha256": "c316a39671059eca8248f24b929ddaf40fff1911e722ebf29edf41bcd8eb819d"
+    },
+    "hepta/hia_host_import.py": {
+      "bytes": 2641,
+      "sha256": "f58b477c044929b8228fc7dc30f66ba33c377654c521098c2f2bdbfe9a93af93"
+    },
+    "hepta/hia_host_region.py": {
+      "bytes": 42153,
+      "sha256": "3c7abd2d020b8f72cbc905bf9de52af4b18e333d0f773b369bd4ce31b84b9945"
+    },
+    "hepta/hia_hosted_scalar_producer.py": {
+      "bytes": 34261,
+      "sha256": "99cfb97d7c2b4f9561beb2b83f9b8e5edf80ad53eedeec532cfe49832efd1852"
+    },
+    "hepta/hia_incremental.py": {
+      "bytes": 22452,
+      "sha256": "85429a716da029cc09ed4fc40cff0fc48ff5f1a0b943e5520d1507bb24aac230"
+    },
+    "hepta/hia_inductive.py": {
+      "bytes": 6862,
+      "sha256": "66eb6077d727b15b7f206c9f87bb30b5fa50b7befa7757caca7f79ab1334f6ce"
+    },
+    "hepta/hia_initialization.py": {
+      "bytes": 11968,
+      "sha256": "bba535d6f5d9439bf6a3968c08a1c582a629ab2eac0cacd548783b5b40e9db16"
+    },
+    "hepta/hia_installed_module_workspace.py": {
+      "bytes": 6707,
+      "sha256": "c8980e3e3fa05172e9c89a081433630f1598e41637f0b876a38db44cce802a8f"
+    },
+    "hepta/hia_installed_release_helper_ops.py": {
+      "bytes": 5839,
+      "sha256": "db94c7bbe3cf85f68b9262755644b13a5ad6927f9633fedc123cc6f06281ecdd"
+    },
+    "hepta/hia_installed_release_journal.py": {
+      "bytes": 19286,
+      "sha256": "37d61c2943cacd782804429c862acdb5fdd677c26ffcc66080cec8a105c70933"
+    },
+    "hepta/hia_installed_release_ledger_native.py": {
+      "bytes": 3198,
+      "sha256": "641f44b2855332a0d2c45fb3cef121c873e5d1cb26dd3506d6386469e965b086"
+    },
+    "hepta/hia_installed_release_ledger_protocol.py": {
+      "bytes": 3215,
+      "sha256": "1ba7eb15105513f571f5922b939c9a1cd244d820d34db4cbcbba61f5d334e2d4"
+    },
+    "hepta/hia_instruction_policy_native.py": {
+      "bytes": 3257,
+      "sha256": "73e771f4819199849f2d6148ec9d6e6c1ad9e90c847e6f95c7f32214e5e30e23"
+    },
+    "hepta/hia_invocation_bank.py": {
+      "bytes": 11572,
+      "sha256": "8e65009da3e41bc1429504a530478416e366a53ed95ea96e54d5f6b5fc3849ff"
+    },
+    "hepta/hia_json_canonical_native.py": {
+      "bytes": 3780,
+      "sha256": "002480a3af657bc6d28668d742a2f94425686db294b724ccbd9fe283b503357d"
+    },
+    "hepta/hia_json_decode.py": {
+      "bytes": 2842,
+      "sha256": "0f122e34ed779ed7eb1e2ed43e3cba18c0e6ff342c47a2d7c83cab5e8aec2e7e"
+    },
+    "hepta/hia_json_decode_native.py": {
+      "bytes": 6764,
+      "sha256": "5ed167e86808547e48e0d4cf75b97d678e421dda7f388adb2bdf82b7e7e4dbca"
+    },
+    "hepta/hia_json_preflight.py": {
+      "bytes": 10619,
+      "sha256": "026841bfdc0729838e739e5943b5571ed2b3f6338747bb543e001b25b5231964"
+    },
+    "hepta/hia_json_preflight_native.py": {
+      "bytes": 16636,
+      "sha256": "d5c3cefcaf95d90369bb77f1b96bf0cfde2579831ee9c1224e0d695768e50dff"
+    },
+    "hepta/hia_json_wire_native.py": {
+      "bytes": 21643,
+      "sha256": "3838d2a5efddefd07f6f526f9e84637fbae7b210dc0a4046b30dbd66fd41180d"
+    },
+    "hepta/hia_language_registry.py": {
+      "bytes": 21052,
+      "sha256": "dd8ddd242504b6088f5fab3c2a8e863484cb9f22eaa21d154a46757b10b2ad31"
+    },
+    "hepta/hia_linux_kernel.py": {
+      "bytes": 23240,
+      "sha256": "3598b2cd68409e051283870b85f7c0528f9d293193da45f103cbf443e091f507"
+    },
+    "hepta/hia_loaded_source.py": {
+      "bytes": 10098,
+      "sha256": "5a87d223045d7d1f0042b0ccccbd1e38bb5f5619c5fa15115246a01406cc6781"
+    },
+    "hepta/hia_machine_aarch64_direct.py": {
+      "bytes": 12232,
+      "sha256": "3dc939414a1c69e5db69a818123e89389b4b3d51eb739443f05fd25f8c52ecf0"
+    },
+    "hepta/hia_machine_aarch64_elf.py": {
+      "bytes": 7648,
+      "sha256": "5de61dd4d97d902708392a7916686b7ae02548c9b688ee20f07fa79f77fae30c"
+    },
+    "hepta/hia_machine_aarch64_macho.py": {
+      "bytes": 7274,
+      "sha256": "1bb62a114f63f63f8d88701df5119bc0751e43eb371095b5d5ac5447f5690fe5"
+    },
+    "hepta/hia_machine_elf.py": {
+      "bytes": 8088,
+      "sha256": "c577ec1ef6cb1fb1e0bf58db2df66ae1b29c0685d40477c7d6d1a0ff37b09e31"
+    },
+    "hepta/hia_machine_encoding_native.py": {
+      "bytes": 11753,
+      "sha256": "b001c9d90904c69bceddfde035b924735f6ca92f227b88233713f66ebfc5f8de"
+    },
+    "hepta/hia_machine_instructions_native.py": {
+      "bytes": 7405,
+      "sha256": "de132b5e62707ab39e3d29b1124fbe685b49277a9d5500b33271cf5e97a75bc0"
+    },
+    "hepta/hia_machine_object_native.py": {
+      "bytes": 2028,
+      "sha256": "3dbde86e89e1fd3202d209cca9cb0e3c07b9fd0e55c43cf0bfc2178e5d742d59"
+    },
+    "hepta/hia_machine_object_selection.py": {
+      "bytes": 9957,
+      "sha256": "25672cb6ea4ca6ecb5615888abf89ee2eb75c729e9e2a0139d6c53cade9497fe"
+    },
+    "hepta/hia_machine_plan.py": {
+      "bytes": 17992,
+      "sha256": "9d79d2a80d474af87b1ba77fb1087b92b7e0f5167e3ffe9e633fdcb873cd95b1"
+    },
+    "hepta/hia_machine_plan_aarch64.py": {
+      "bytes": 4573,
+      "sha256": "8ceb90abdf80f6af383ade167ecf353d48f9bdeea2cca31f6756dd193a8358c9"
+    },
+    "hepta/hia_machine_plan_native.py": {
+      "bytes": 14603,
+      "sha256": "1b4cf4a136bdf6a25cdc929e189c7df98dd3fab92cf7b1a53efe056f69f9f87e"
+    },
+    "hepta/hia_machine_state_native.py": {
+      "bytes": 10555,
+      "sha256": "f6bbe9de37c6a70b841fe236bf4e4a3f28b6dde77aef661d33690f82cb9155a1"
+    },
+    "hepta/hia_machine_x64.py": {
+      "bytes": 15167,
+      "sha256": "545b1f8a1a302cb70d30e6432af2b565c9a787454f5286c467fe1a7f0bbaa121"
+    },
+    "hepta/hia_module_compiler_producer.py": {
+      "bytes": 25889,
+      "sha256": "136249dbef1e51a1be067943f92b951cc6638a27f89b6c5bb2c289ada94d61bd"
+    },
+    "hepta/hia_module_compiler_v9_core_producer.py": {
+      "bytes": 25871,
+      "sha256": "ecb87df4740ef8176fad57d916b03cec8f2a93fcab05d43b529500ffab29e12a"
+    },
+    "hepta/hia_module_compiler_v9_generation_core_producer.py": {
+      "bytes": 21786,
+      "sha256": "1c34e56b77dbb9b42914b986156d9422d6cc73aeaade67c2b52da7e4b371b060"
+    },
+    "hepta/hia_module_compiler_v9_generation_json_producer.py": {
+      "bytes": 24454,
+      "sha256": "733b148e26a666ed6092fbc5415e625b89261939b193d6b1750ca72f9396a81b"
+    },
+    "hepta/hia_module_compiler_v9_generation_producer.py": {
+      "bytes": 44628,
+      "sha256": "577560c03b93130bb8fab6f9555aa6c2e922a114a39aa96999684eb7f069bba1"
+    },
+    "hepta/hia_module_compiler_v9_producer.py": {
+      "bytes": 33436,
+      "sha256": "56242f0e2355e4d5db68d1ec0e22ca173b5c237b676a21905a63481ae6214bf7"
+    },
+    "hepta/hia_module_core_json_intake.py": {
+      "bytes": 17537,
+      "sha256": "faec2e73198d9e2bf58ce77b7e8c617603feb83f058d91a480d19a13981b4666"
+    },
+    "hepta/hia_module_import_scope.py": {
+      "bytes": 4593,
+      "sha256": "ba1f192a182fa5c59c300ea3adfa31c38ea5dc79c0372d515c9be437d0711b9b"
+    },
+    "hepta/hia_module_interface.py": {
+      "bytes": 25154,
+      "sha256": "d07187897b51da003c837d294404bd2015ba0ca7350a7387427d1a48a8eda0e3"
+    },
+    "hepta/hia_module_package.py": {
+      "bytes": 22028,
+      "sha256": "b96e8a6adba2acf176937ce80d1becb1b8be8017b21e444f4b3bd5f61446e524"
+    },
+    "hepta/hia_module_package_diagnostics.py": {
+      "bytes": 8339,
+      "sha256": "52eb57459505fa5a51216bafcba112a86e6313e3edc1b8884cf31024b16b2890"
+    },
+    "hepta/hia_module_source_map.py": {
+      "bytes": 14437,
+      "sha256": "81fa846714615a5561d90af0e8982361c7761bb74ebb001cd067e3be5899057d"
+    },
+    "hepta/hia_multiversion.py": {
+      "bytes": 50538,
+      "sha256": "140df5b3882a48b50053f9d28a67f5797d454a515c04d59a61826d92c8b74435"
+    },
+    "hepta/hia_narrowing.py": {
+      "bytes": 24765,
+      "sha256": "7f30ae46f04008913b349f7ca0c51453622e79882e2d01eb2add3c229ca501c6"
+    },
+    "hepta/hia_native_aarch64_byte_abi.py": {
+      "bytes": 6132,
+      "sha256": "41df0bc9d50f92d08e1f30b301924ce8d13d2e4cbc099e7bab49bd01380aa43a"
+    },
+    "hepta/hia_native_admission_io.py": {
+      "bytes": 14792,
+      "sha256": "0fd10458b236c0732a5ff797bf1d1696b81ff5e45900c7006a38c244192d7f67"
+    },
+    "hepta/hia_native_byte_abi.py": {
+      "bytes": 6602,
+      "sha256": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39"
+    },
+    "hepta/hia_native_byte_runner.py": {
+      "bytes": 12794,
+      "sha256": "b049c58b6b7e4d8196e14b32eff18184279712193b15590edfce2d349978efbc"
+    },
+    "hepta/hia_native_continuation.py": {
+      "bytes": 9027,
+      "sha256": "5185377faaae04a438f9dfe61b2e547b70b1eaff6d9ca05df718ff448704ee15"
+    },
+    "hepta/hia_native_continuation_inprocess.py": {
+      "bytes": 7782,
+      "sha256": "34081d23cab3733dcdc26fa233cde63056b3d149f89de72c3f20059191718eaa"
+    },
+    "hepta/hia_native_continuation_selection.py": {
+      "bytes": 5917,
+      "sha256": "0b21aec25122b2b03918fc26cf0bd9dfeb2432b7d897bd4cd40cabdeb6ff379d"
+    },
+    "hepta/hia_native_delivery.py": {
+      "bytes": 50071,
+      "sha256": "08687e1997e8d4c7cc5f9807398f6fd765767af3b49d3b3b4b449383ce0167aa"
+    },
+    "hepta/hia_native_differential.py": {
+      "bytes": 42855,
+      "sha256": "023edd809b1460484084c8c65251622119efc712c0502e8575d49c9424eab02a"
+    },
+    "hepta/hia_native_helpers.py": {
+      "bytes": 52578,
+      "sha256": "789022ff0514877512f27fcaf330f14b1bc681f6361e65952047b7b6b8122d39"
+    },
+    "hepta/hia_native_paired_replay.py": {
+      "bytes": 9918,
+      "sha256": "0b3fcb3020715ec3c522d3659aa35768c1d050146b9ac592b189e53aba0f5abc"
+    },
+    "hepta/hia_native_retirement.py": {
+      "bytes": 17498,
+      "sha256": "934fcf26a56295afb828867430526e02234d7b5f409f1f272e838730953978ed"
+    },
+    "hepta/hia_ndu.py": {
+      "bytes": 22703,
+      "sha256": "affa916479adc7d9c232a24b247f10d6c52fe03363fbba4e13711726eb5b961d"
+    },
+    "hepta/hia_ndu_cache.py": {
+      "bytes": 10543,
+      "sha256": "2d6865a449b6e448d8cc2731517bb0be94061aa4b8b9adb2874834703d60cc36"
+    },
+    "hepta/hia_ndu_cost.py": {
+      "bytes": 33221,
+      "sha256": "f29ce1dd1355b461d8c58a70ae85cf1a93435090baeed2c0ea1b990dc8006882"
+    },
+    "hepta/hia_ndu_dynamic.py": {
+      "bytes": 23776,
+      "sha256": "67d8384e886f8aae0b3253e6983143cb648be50d9df2fd7ec67b9e8f00c2c4be"
+    },
+    "hepta/hia_ndu_module_costs.py": {
+      "bytes": 9451,
+      "sha256": "dc8a7bff063d5464ba7afc73b5f36e099f0165078dab9d75a38264e39801022e"
+    },
+    "hepta/hia_ndu_optimizer.py": {
+      "bytes": 29402,
+      "sha256": "cff354df1dd9cca34cffd5a92775678562a7caa1c97e3b80b7f23aed60551576"
+    },
+    "hepta/hia_ndu_persistent_ranker.py": {
+      "bytes": 27424,
+      "sha256": "e7b5085df25af2c746a93748dfe794b739d76dcc738d3ff69a7bd1c12ea5504c"
+    },
+    "hepta/hia_ndu_policy.py": {
+      "bytes": 12707,
+      "sha256": "3169839978df292b8972ec0d8b911b927b235599ba79610a6ca544ca0ed5a111"
+    },
+    "hepta/hia_ndu_prepared_ranker.py": {
+      "bytes": 13421,
+      "sha256": "e62f45d582013d23a78d60d441dad1f059330addf9412b7ed1439f33f9323b03"
+    },
+    "hepta/hia_ndu_raw_model.py": {
+      "bytes": 11857,
+      "sha256": "8702aa1489345b23780e0ace0d815b542a93aeb058216f6d1c6ff983e1993491"
+    },
+    "hepta/hia_ndu_raw_session.py": {
+      "bytes": 8355,
+      "sha256": "b83099b55ddf0e8fc158e3a5d92e6dc33b643a6f77656afb39075b523ff735a2"
+    },
+    "hepta/hia_ndu_response.py": {
+      "bytes": 8829,
+      "sha256": "3c1951bbedc53940727660c683ddd2bba4fe1c6b5ea164f5ee5eca17a8d8a948"
+    },
+    "hepta/hia_ndu_scalar_selection.py": {
+      "bytes": 7110,
+      "sha256": "280e287cde21fec7e49f38c07ada2f9f15a9b3c7fd8038432951abbf4b95f101"
+    },
+    "hepta/hia_ndu_session.py": {
+      "bytes": 17575,
+      "sha256": "78bb0ce6d745a75dd8c6c14d671f21217cae0c6ecaaddeb43bf49189b5d7fba0"
+    },
+    "hepta/hia_ndu_stateful.py": {
+      "bytes": 24271,
+      "sha256": "830b7dd13988d734f388d711ac25571693d073c2ec549d8f8ddea41b6949e107"
+    },
+    "hepta/hia_nominal_json_native.py": {
+      "bytes": 7472,
+      "sha256": "0eb702f4278126a5c8ee0bfe2939378a92b87867a0dac4f8d0db1c8ce2b3808f"
+    },
+    "hepta/hia_opcodes.py": {
+      "bytes": 25433,
+      "sha256": "89b65445d62f2b2c1476a8b70bb7dddf432aedba9bc021793c66cdcb5e705a75"
+    },
+    "hepta/hia_optimization.py": {
+      "bytes": 48274,
+      "sha256": "4fbcb58f7c5d159e5653d3969cfbbb5eb4dbf2b3362f97217d793fb055607384"
+    },
+    "hepta/hia_optimization_contract.py": {
+      "bytes": 12329,
+      "sha256": "e1dba71f07784fbeeb1539189046d2320e23eeee4f21ce4212524adf1ed82cdc"
+    },
+    "hepta/hia_optimization_models.py": {
+      "bytes": 8255,
+      "sha256": "81803b851b78f1a6603dda89a728855f7cfb11d208205771419af07fcaff3304"
+    },
+    "hepta/hia_oracle.py": {
+      "bytes": 307,
+      "sha256": "b0e75d3f80eafef54c98431e04ed449816368d9e1902267b26bfde3c0da900e3"
+    },
+    "hepta/hia_owned_leases.py": {
+      "bytes": 25434,
+      "sha256": "fd698d6609ec02df5fc2bcd3e6378d04d2bffb00c3e768bf287cbcfe4e7217bc"
+    },
+    "hepta/hia_paired_holdout.py": {
+      "bytes": 5545,
+      "sha256": "ab330d1c80fb7b9828f68831e492fd9c113ec5e71b534d5a7e2a2d1587137f80"
+    },
+    "hepta/hia_patch_impact.py": {
+      "bytes": 8527,
+      "sha256": "b61710dc320c4b65206a2e6efed67ac525e900a782886be6c289e8acc681e3a1"
+    },
+    "hepta/hia_planning.py": {
+      "bytes": 12492,
+      "sha256": "4eec407232fc664fe36612ea95ad42af74ef23f42205f6b02a0c81e1fbe80a0f"
+    },
+    "hepta/hia_prepared.py": {
+      "bytes": 4515,
+      "sha256": "bf0285705531f3950aaec6c2f31ac60fe13a354079a2218239676d7b619afe87"
+    },
+    "hepta/hia_producer_scope_state.py": {
+      "bytes": 743,
+      "sha256": "43e5a2a38bf8f812a9947ab226bb88357b35df3f9d3761ca07f2a8bf827e96f9"
+    },
+    "hepta/hia_program.py": {
+      "bytes": 49522,
+      "sha256": "be01d89f00518a23ebd229a6fa906fec9fac00607f4b451b501a37c8b61ede11"
+    },
+    "hepta/hia_program_aarch64.py": {
+      "bytes": 25585,
+      "sha256": "acf68a7164514dddc559830d15b27ced165ffc82820dcfa75599ebd0a2094192"
+    },
+    "hepta/hia_program_aarch64_direct.py": {
+      "bytes": 45197,
+      "sha256": "d21bd17a3d06a4d94c2ef3208afa6227aaae0d56e62f0d7325ca3b333ef3d95c"
+    },
+    "hepta/hia_program_composite.py": {
+      "bytes": 71598,
+      "sha256": "937e76e8c77622120cb0851a1535198e04e28eb91dbb9d53a0650dc073d50a8c"
+    },
+    "hepta/hia_program_llvm.py": {
+      "bytes": 61723,
+      "sha256": "8ddd1a2fef1760b477c4f461eec0340b6674a7cfc8a5f7fdd9315c37e2f58630"
+    },
+    "hepta/hia_program_native.py": {
+      "bytes": 57791,
+      "sha256": "6af8724c9127b1357ec1d3906f5d5e0a732736fb8f5361b0237c82612dfc592c"
+    },
+    "hepta/hia_program_runtime.py": {
+      "bytes": 30899,
+      "sha256": "db118314608168799a0d2c1210cec04ba38981a329e8da6cf4debcd07b267aa0"
+    },
+    "hepta/hia_program_selfhost.py": {
+      "bytes": 29436,
+      "sha256": "35969f13533711e821832cec40f0d4d41c3555b05e07b783cbd9956bd30a064d"
+    },
+    "hepta/hia_program_shape_native.py": {
+      "bytes": 2704,
+      "sha256": "e69825796cea37b008f585d589f597cd40efa74e42ba4d8ea6dfecb8a1cffb0a"
+    },
+    "hepta/hia_program_tools.py": {
+      "bytes": 24204,
+      "sha256": "ab6b1916832b3a2e5b3e32f39cb2255a9e9d7616b9ef7880e767975aad0377fd"
+    },
+    "hepta/hia_proof_contract.py": {
+      "bytes": 43954,
+      "sha256": "796f5700e7aeb08060b80340c52f8d9510b33d04f3e8023032cc5bb8df8a512c"
+    },
+    "hepta/hia_queue_commit.py": {
+      "bytes": 11548,
+      "sha256": "fa27649b45d9175b7176c3566d6b59f3bf10472795825f6cdd0d8c70e391f08d"
+    },
+    "hepta/hia_reduction.py": {
+      "bytes": 12993,
+      "sha256": "f91c44c6d810d344b23b9207436bc987fdd94dfae072eb409357d4df7e8318aa"
+    },
+    "hepta/hia_result_cache.py": {
+      "bytes": 8375,
+      "sha256": "2023525c1474f7c8f7f4c6b1fe95b13148ea63771c17a8e35fa40670d2bba65f"
+    },
+    "hepta/hia_retirement_effects.py": {
+      "bytes": 3335,
+      "sha256": "d4de0f5f98949a510ee4550a7d28f8c6bdf9f15d5959eea6f161b951233ab9b9"
+    },
+    "hepta/hia_retirement_state_native.py": {
+      "bytes": 30474,
+      "sha256": "312b6e5771218e276d7add681d2e8412ee1dfff200bf939cc7e49aefa43eb564"
+    },
+    "hepta/hia_routes.py": {
+      "bytes": 10000,
+      "sha256": "6d844188ac372ee4b1b1b1ed2da3b378e3f90e8e8693e9a4b7bd7eec4e2a6e16"
+    },
+    "hepta/hia_rust_byte_cleanup.py": {
+      "bytes": 7293,
+      "sha256": "8475962d02380e040c383105b77021bc420181d2ac599818a58a76c05b797e98"
+    },
+    "hepta/hia_rust_byte_dag.py": {
+      "bytes": 23449,
+      "sha256": "738164528fb198e2c7c03b6029ebd610d4f38fd759f7b48588bead8b8bc559da"
+    },
+    "hepta/hia_rust_crosscheck.py": {
+      "bytes": 37286,
+      "sha256": "9125fe4136d9e4c3120f364e13e6a158661d8799a5107773e3a256f123c93884"
+    },
+    "hepta/hia_safe_core.py": {
+      "bytes": 57903,
+      "sha256": "fbe0eaafdbfb7a7e17d0460105d8db07f55dbeb7d594a320dcb6b824f9e51b78"
+    },
+    "hepta/hia_safe_core_discovery.py": {
+      "bytes": 5323,
+      "sha256": "ddbeeb8286881ecd3ef91b904c95fe4bb6edee62c3053b2d5906249ed38a24e1"
+    },
+    "hepta/hia_safe_core_elf.py": {
+      "bytes": 23510,
+      "sha256": "f3388eb091a0d8bc15caac3eed450d4aa57dc787c04dae6d0119662124b5f257"
+    },
+    "hepta/hia_safe_core_elf_inventory_native.py": {
+      "bytes": 36080,
+      "sha256": "97f3234134459bd92165ad43ca181d3328e469c85cbfd3fc19a358142cdd239a"
+    },
+    "hepta/hia_safe_core_leaf_elf.py": {
+      "bytes": 12884,
+      "sha256": "57e177e703756efbe72d02f197c74625d28ac50347e04e29b90a5a59226ea657"
+    },
+    "hepta/hia_safe_core_loaded.py": {
+      "bytes": 17158,
+      "sha256": "1e91d6358d3f2d8874fb72d3a310fa55bc4d4f8c6e82d475d19f38eacb0ec6a1"
+    },
+    "hepta/hia_safe_core_partitions.py": {
+      "bytes": 4490,
+      "sha256": "402e96f818070b4851875636a0c2282047e333bfea474c00051ad7ecb9e12f8a"
+    },
+    "hepta/hia_safe_core_selfhost_elf.py": {
+      "bytes": 2271,
+      "sha256": "77ee378ef0ae40c5e92c9dea59692625683eb34be9e40f23894069262822c0a9"
+    },
+    "hepta/hia_safe_core_source_calls_elf.py": {
+      "bytes": 9196,
+      "sha256": "fb175d5cdcdbd7c212a3cc7e84543fa8d77887a12093ad22953871eeb25820b5"
+    },
+    "hepta/hia_safe_core_static_elf.py": {
+      "bytes": 7085,
+      "sha256": "d02a5bb5f7e33b44701b972c13ebfd4711bd8757cefcd64c744e8f069b1c225f"
+    },
+    "hepta/hia_safe_core_x64.py": {
+      "bytes": 27292,
+      "sha256": "dc28de7fed8e351147e6d976f93faebb14ac105b585b81ee96094a907a0058d9"
+    },
+    "hepta/hia_scalar_call_equivalence.py": {
+      "bytes": 17612,
+      "sha256": "a3112652d51cfa90dae123dfe22c136869549d27476d400d7fc1a9f96623fc93"
+    },
+    "hepta/hia_scalar_call_execution_scope.py": {
+      "bytes": 2051,
+      "sha256": "8f02c01312518051b70a221c35853d50481eb8185e6b967ef9d045b37cc97f2a"
+    },
+    "hepta/hia_scalar_call_proof.py": {
+      "bytes": 9714,
+      "sha256": "7e4210a2cbc565c2a34cda9a90fb4de80a45d843d8cde7fb8d1afef30dc104cb"
+    },
+    "hepta/hia_scalar_call_validation.py": {
+      "bytes": 12129,
+      "sha256": "76265b09c7819e29b8e6e5ff3df3e26abdb2d04cf2fd06d27b64d88cc59d9f04"
+    },
+    "hepta/hia_scalar_helper_module_frontend_native.py": {
+      "bytes": 4922,
+      "sha256": "3693d597006e122c011aaf7d038b8b7be7255a771dcdd784a8a2102edd2e17f4"
+    },
+    "hepta/hia_scalar_helper_modules.py": {
+      "bytes": 2856,
+      "sha256": "acf95905f787f2c8fd5cff69e67d6d6fe8a7e005dadfb12cbcefe9fdfbe29fb2"
+    },
+    "hepta/hia_scalar_helper_native_frontend.py": {
+      "bytes": 1476,
+      "sha256": "c07764dadef95a2bc6a5ef4fae25ddfba78d08ea576965fb84e78e5317f15750"
+    },
+    "hepta/hia_scalar_helper_native_packet.py": {
+      "bytes": 1548,
+      "sha256": "19fbbdfad52ce6669de20753f04ea4972de59352a5ef41a19d1826579f97d750"
+    },
+    "hepta/hia_scalar_leaf.py": {
+      "bytes": 17459,
+      "sha256": "c14331019d253dace845e3d4f072ecfb2e2611faf482a71efbfd4ce0d8a3659b"
+    },
+    "hepta/hia_scalar_leaf_immediates_native.py": {
+      "bytes": 8561,
+      "sha256": "a7b9d470bbfc3ca6a0e667a174cdafbf6df41ae7954ad6f52a814eedbf5326e8"
+    },
+    "hepta/hia_scalar_leaf_immediates_protocol.py": {
+      "bytes": 1281,
+      "sha256": "2adfbc6de81f9e7e84e75329a5fc2576c137b0f82fae9031fdafb6fabd4d39c0"
+    },
+    "hepta/hia_scalar_leaf_native.py": {
+      "bytes": 14743,
+      "sha256": "63dfe567c38d6a52f936d9faa724383ecd39bfeab3d5045ffdac8196d2836a43"
+    },
+    "hepta/hia_scalar_leaf_native_shared.py": {
+      "bytes": 10399,
+      "sha256": "e2870c65129451ba5d228004a5f88a78ac727d8e90adcb2cfbd1ef35073879be"
+    },
+    "hepta/hia_scalar_leaf_protocol.py": {
+      "bytes": 1439,
+      "sha256": "c87d5fb7ddb0eaab6f72d0f4bb52b1d3343610afac6bbe0f9a88fd8a798afbc1"
+    },
+    "hepta/hia_scalar_lowering_check.py": {
+      "bytes": 31375,
+      "sha256": "ce622a85751a8108babf2eda2286eb7ca5fb9ac3b3ebee06cd5552fea59e181b"
+    },
+    "hepta/hia_scalar_module_object_native.py": {
+      "bytes": 8764,
+      "sha256": "f99dda3a5b4c0a9f62f5e8ff6a4db254a97a844f6b855c89afcad1a7e395d39a"
+    },
+    "hepta/hia_scalar_modules.py": {
+      "bytes": 31502,
+      "sha256": "43bc66d0e005514fc5411b5cc3d2138e2a86c07b24ef574e4f63163cabe0f254"
+    },
+    "hepta/hia_scalar_proof_contract.py": {
+      "bytes": 11147,
+      "sha256": "bfdd4258a4979b9db9173595acb6456b2afd120268619fd34fa720272f730ff0"
+    },
+    "hepta/hia_scalar_record_pipeline_source.py": {
+      "bytes": 31947,
+      "sha256": "94a01adc21e272802b3b233839a681debcb4f8ca96c3bb855103cb3d5a228888"
+    },
+    "hepta/hia_scalar_reference_wire.py": {
+      "bytes": 13978,
+      "sha256": "43a801a0ff8bd55eb0a67403149fdf4ea01e1f1121877dd5287798de18f91775"
+    },
+    "hepta/hia_scalar_state.py": {
+      "bytes": 12171,
+      "sha256": "f8951828b9d12b1e9fa658dd06bd7dac61d7b20d5bc5e44c4f66f3a8ca484beb"
+    },
+    "hepta/hia_scalar_totality.py": {
+      "bytes": 18328,
+      "sha256": "9a7d3523031d31101385c69d374ee3c533e730049047b2b9e09d2ccd8faa500f"
+    },
+    "hepta/hia_schema.py": {
+      "bytes": 5793,
+      "sha256": "5fcd97ac08de8ab618f047a47388e15c543c0ec7ac109cb9666eedae670e067d"
+    },
+    "hepta/hia_selfhost_leaf_proof.py": {
+      "bytes": 10961,
+      "sha256": "249e2b80d8a2a37d2b8de27d46ef454d7b32008bef0ca332ec3f481626f1bf20"
+    },
+    "hepta/hia_selfhost_scalar_shared.py": {
+      "bytes": 10973,
+      "sha256": "dfd02d1d4e0da82c7f5d908e6c1a3c9de93c3c15ff7fc9501a3970f51471ca21"
+    },
+    "hepta/hia_selfhost_shared_proof.py": {
+      "bytes": 11021,
+      "sha256": "26884c3c226efcf9872121d9626adbd9e113b0dadd7f1524664af020e84193f3"
+    },
+    "hepta/hia_sha256_native.py": {
+      "bytes": 2312,
+      "sha256": "0f7fd574dfcc886e559c594eccb8f2aec163154a3c61080aabe9a93332a02013"
+    },
+    "hepta/hia_sha256_stream_native.py": {
+      "bytes": 2729,
+      "sha256": "95557ec0f9fb9d027290213d9b7e269a4feef7c2f5c8e90348e83db5b060b2ab"
+    },
+    "hepta/hia_slot_ledger_native.py": {
+      "bytes": 24625,
+      "sha256": "effad4808b99e88e490345d296675855f82b4d1b90df4a25948cef31baf95aa2"
+    },
+    "hepta/hia_slot_result_native.py": {
+      "bytes": 6784,
+      "sha256": "f1370cbdfaa6fe26b24b617049a500ef991e2c0ba234c59dda24ba52b12d8238"
+    },
+    "hepta/hia_source_map.py": {
+      "bytes": 37017,
+      "sha256": "a1cb584ada1ca3c77984318a835cd6e333df495f4a2f32c0cc385de5c4752a93"
+    },
+    "hepta/hia_specialization.py": {
+      "bytes": 6736,
+      "sha256": "3d87cd790dd41a8011c725de3cd0bb5e06be2492ba9aaa2a81c0d045ab704fbf"
+    },
+    "hepta/hia_stateful.py": {
+      "bytes": 44950,
+      "sha256": "e85ac7270b2edf9c3b998e62b01033aac7aab6d610b1395cdb2e25891e5f6b49"
+    },
+    "hepta/hia_static_budget.py": {
+      "bytes": 23656,
+      "sha256": "827962b3c788c94c24f387b60798a666ec24cad8cdb1c3ea7ae9884366e8f907"
+    },
+    "hepta/hia_swap_opt.py": {
+      "bytes": 3869,
+      "sha256": "136c3c5f79921c65256da5ae74e48177ca7579268cb7bbd02648b3bae806dce1"
+    },
+    "hepta/hia_task_helpers_native.py": {
+      "bytes": 5796,
+      "sha256": "9dc0223190e45f08f93eb01c914eed3e73d2c4d2fb2a79f4efde1b19b72f9da7"
+    },
+    "hepta/hia_translation_validation.py": {
+      "bytes": 25421,
+      "sha256": "1b3bc18ad72609cf8f89ae9efe657e1e5f532d438120f8c5535e7cbb85619eeb"
+    },
+    "hepta/hia_typed_workspace_agent.py": {
+      "bytes": 32827,
+      "sha256": "bff166ca18221232c8dc2a97745c4419b405a91f8260eefe9c3e93613e8963a3"
+    },
+    "hepta/hia_typed_workspace_producer.py": {
+      "bytes": 9670,
+      "sha256": "f9b181773a0ed0ff37e5e4be61a25a63628b9c5b71be348c9e0a6a5d8218db16"
+    },
+    "hepta/hia_v8_leaf_translation.py": {
+      "bytes": 22577,
+      "sha256": "ead490407727e7ded9337ad05d77999d614609f371f714ce75db577aa732b85e"
+    },
+    "hepta/hia_worker_artifact_bundle.py": {
+      "bytes": 8379,
+      "sha256": "614108bb085405e266d2df3dbd097b1f92101c48b3966dc1053f383bf4131440"
+    },
+    "hepta/hia_worker_bundle.py": {
+      "bytes": 7771,
+      "sha256": "a32cee8164ac6b3cd9062fa6e637a37dcb3a34e11b0047015c3d6af3098384dc"
+    },
+    "hepta/hia_worker_report_native.py": {
+      "bytes": 20176,
+      "sha256": "c8539747922892195722f72f9b763eb1d9503b4fe80318eee33ee88a812ed597"
+    },
+    "hepta/hia_worker_request_native.py": {
+      "bytes": 5101,
+      "sha256": "38d65bea0fe1ea7d5694bbecb06276183afe987405dbfa40f43224e20e43e9b0"
+    },
+    "hepta/hia_worker_scheduling_bundle.py": {
+      "bytes": 17689,
+      "sha256": "112e10ed38deb987743103e5e6d2807df6a4db6b84009b0406fe9cd97890db3c"
+    },
+    "hepta/hia_x86_search.py": {
+      "bytes": 29449,
+      "sha256": "32faf9913b91e54b41979f5a6eda8d9da7069f353d528e8d454602c2115e9ff6"
+    },
+    "hepta/native_mapping_identity.py": {
+      "bytes": 5583,
+      "sha256": "e85114ea20081dc97ccca299e80a954c3c2165de63d22b776948a1c4001ff010"
+    },
+    "hepta/native_tool_identity.py": {
+      "bytes": 3742,
+      "sha256": "0a67117d44d32154c0743a7111fd96170891386d0bd0164ae2955cc793846810"
+    },
+    "hepta/object_structure.py": {
+      "bytes": 6155,
+      "sha256": "4fb0b3d962e4b7f6ba508257bf605f4403d402e4f3d7e05cffa084b91651f5a8"
+    },
+    "hepta/object_symbols.py": {
+      "bytes": 14652,
+      "sha256": "aff81d724d08ed4a8c3189e3370f75e234daa010ec9e9855aedc1019d55a693f"
+    },
+    "hepta/windows_capture.py": {
+      "bytes": 9497,
+      "sha256": "0daadfd048cdf08d31344cd2485e78ef3efaac4055850f0ea13501e813414baa"
+    },
+    "tests/test_hia_owned_leases.py": {
+      "bytes": 22225,
+      "sha256": "b3b401d5babe8dc75ae486c9e0e31a23ea39e472ac3da2f09add42282c6b0bb2"
+    },
+    "tools/check_hia_arm64_linked_function.py": {
+      "bytes": 17792,
+      "sha256": "5ba2790d90e21081ac839ad30eeca5f6b3bc2efc578c6ed18439385c757492b6"
+    },
+    "tools/check_hia_arm64_scalar_object.py": {
+      "bytes": 15428,
+      "sha256": "91e7b1dd2504f3c8de5025e92d33436153b7958818c219eed5b9edbb68fc7fdb"
+    },
+    "tools/generate_hia_artifact_publication.py": {
+      "bytes": 14842,
+      "sha256": "80f66021e7b3fdb97360bab5d2624561822937d3952a4d36972a17ffdffcf56b"
+    },
+    "tools/hia_agent_native_qualification.py": {
+      "bytes": 26017,
+      "sha256": "6c3cc066fec04a9a70963c0c974c14a81af73a5dc3a21ae295cfd9dbaab05dbd"
+    },
+    "tools/hia_agent_native_transport.py": {
+      "bytes": 14525,
+      "sha256": "86c100d949c1740f040e2aa3759b2709a0e5fb153a6c9860931fc67720e06dc4"
+    },
+    "tools/hia_mcp_author_closure.py": {
+      "bytes": 20795,
+      "sha256": "804cd0acb1719ec39e889efd903ee161fea05bbeda565aa1d0af9ea1e9319605"
+    },
+    "tools/hia_native_store_contract.py": {
+      "bytes": 6529,
+      "sha256": "c7eed6e8640bce065af5e636820f3040981dd843465ba6e0bb1f217075a17332"
+    },
+    "tools/hia_selfhost_cases.py": {
+      "bytes": 2782,
+      "sha256": "abaef65d2d979ff8f8f67b0a233c6e63db995026ca6130178ded66e7f6d141be"
+    },
+    "tools/hia_selfhost_child.py": {
+      "bytes": 9389,
+      "sha256": "e7558d8f5d2adbae94125666f551df223546ecd078c2eccd8c56448af4c4400d"
+    },
+    "tools/hia_selfhost_contract.py": {
+      "bytes": 182349,
+      "sha256": "477395d51394c742968e19677016741f74e0ba947e8b821cb714ab869cc01f50"
+    },
+    "tools/hia_selfhost_limits.py": {
+      "bytes": 1853,
+      "sha256": "e232997b64253b8f8150785b8947f78d91dfe93a0b41537edc54eaeede52a055"
+    },
+    "tools/hia_selfhost_names.py": {
+      "bytes": 48688,
+      "sha256": "ffb3aaec6ba5c779e406bda7a647d288fbdf2a64c54d0260be4998da1ec78c3a"
+    },
+    "tools/qualify_hia_selfhost.py": {
+      "bytes": 68286,
+      "sha256": "4ecf8bc5029dc2ee6c64bb359deca1a8e3103c5a39e281427c7b04ea4879a80e"
+    }
+  },
+  "large_state_location": "new private temporary directory supplied via --state-root; no compiler/model/repository copy",
+  "legacy_generation_pattern_source": {
+    "commit": "1ee84ed38eaf43e19bb5633b3e4c2a2b77a55b1e",
+    "legacy_source_modified": false,
+    "new_typed_schema": true,
+    "path": "experiments/weight/hia_ndu_owner_20261225_7b12/maxaffine_generation_v1/generation_owner.py"
+  },
+  "local_files": {
+    "README.zh.md": {
+      "bytes": 7489,
+      "sha256": "256a047492a8bce8574e3eeefa2a7e70759ba4c1394322aa1bb01349e61770a7"
+    },
+    "SOURCE_CATALOG.private.json": {
+      "bytes": 30439,
+      "sha256": "c2468a79eb8fbb2b306154f6251345f57de2e8bd98ac4c74106b122c25a540ab"
+    },
+    "additions/hepta/hia_episode_root_coin.py": {
+      "bytes": 11193,
+      "sha256": "a530de8e9d1c44cbd7f8af9476659f3106a431e372f3975ed882957d2d55be61"
+    },
+    "evidence/EDGE_SOURCE.private.json": {
+      "bytes": 6400,
+      "sha256": "57ab33f2fe8c03cd9f8c1f60a91958a4dc38ee28f12f908741d9211a6afa1174"
+    },
+    "freeze_protocol.py": {
+      "bytes": 7513,
+      "sha256": "428839a6357fdc63c54e3ef70661b5c8175846f6905262adcab31e1a566445c8"
+    },
+    "joint_bundle.py": {
+      "bytes": 59324,
+      "sha256": "b6b92b32447d21434e6ff7b91fa03a947b4c9334ae3a2f5711d585a9c2f4241e"
+    },
+    "prepare_inputs.py": {
+      "bytes": 8225,
+      "sha256": "26c56c30b1b6eafec5123708b067c5dfa33b0ad61df62d5c023c1e5f01577c61"
+    },
+    "qualify.py": {
+      "bytes": 42089,
+      "sha256": "dfce3ea13ee3d5ac7022f2fca139720b1ccda43ffaa1f3a20c1792e932db2104"
+    },
+    "reference/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "reference/affine159.hia": {
+      "bytes": 21493,
+      "sha256": "fed59c13b8dc9c69266838769817d31957beb1b360e742c3fc1f12dbf8447048"
+    },
+    "reference/codec.py": {
+      "bytes": 2388,
+      "sha256": "52a24c6a6ddfa180828cb6939232be5fbccbbce0179951f3775418d4f931ea09"
+    },
+    "reference/root_coin.hia": {
+      "bytes": 276,
+      "sha256": "e5db48b26e8c93caa236b851ca00ccf878b41d670c414904e84c76c303d2b841"
+    }
+  },
+  "locking": "cooperative single active mutator across processes; private 0600 regular zero-length single-link lock file, descriptor/path inode bound; no concurrent multi-process native admission claimed",
+  "new_full_model_encoder_backward_LP_DP_calls": 0,
+  "physical_costs_added_to_source_NDU": false,
+  "primary_qualification": {
+    "active_leases": 0,
+    "actual_paths": [
+      [
+        0,
+        2,
+        9,
+        23,
+        66,
+        149,
+        389
+      ],
+      [
+        0,
+        2,
+        9,
+        23,
+        66,
+        149,
+        391
+      ],
+      [
+        0,
+        2,
+        9,
+        23,
+        66,
+        149,
+        392
+      ]
+    ],
+    "baseline_candidate_stop_restored_root_calls": 3,
+    "final_selected": "read_reserve_k0",
+    "four_root_crash_calls": 4,
+    "owned_complete": 44,
+    "stage_native_calls": 16,
+    "three_source_paths_calls": 21
+  },
+  "prior_protocol_sha256": "2ccc4971b0c339a1b341c4e5f58b5271d3eed80605bb517be28ed64c171c7997",
+  "production_adoption": false,
+  "public_derivation": {
+    "added_field": "public_derivation",
+    "changed_fields": [
+      "large_state_location"
+    ],
+    "original_protocol": {
+      "bytes": 56725,
+      "sha256": "62b104d4426abe3ed2bab9e40b37c5710839d4ad3e06583ce6c473313739b4aa"
+    },
+    "original_unchanged": true
+  },
+  "qualification_runs_at_freeze": 2,
+  "quality_scope": "all8 full6 Q192 scores and target actions plus original source two-law budget evidence; secondary J atK32 is worse thanK0; no two-law non-degradation or population gate",
+  "reused_affine_codec_commit": "1ee84ed38eaf43e19bb5633b3e4c2a2b77a55b1e",
+  "reused_root_coordinator_commit": "bd66bc316647cbc5e031397e2182dad87778ded9",
+  "revision_reason": "q2 stopped at candidate import before user kernel execution because root assembly source header v2 was declared v1. Select root hia-asm.v2 and affine hia-asm.v1 exactly as their pinned source headers and original successful qualification drivers. Only this declaration changed; core, parameters and matrix unchanged. q1/q2 failures and unexecuted v3 static rejection retained.",
+  "root_baseline_action": "SUBMIT_0=4; not STOP=0",
+  "schema": "hepta.joint-source-bundle-protocol.v1",
+  "scientific_scope": "existing first-world state+fee graph and eight positive-support rows; caller attests source observations and branch emissions; full encoder/environment probabilities not executed",
+  "status_at_freeze": "not_executed; independent root review required before one native qualification",
+  "thresholds": [
+    0,
+    427465620
+  ],
+  "unknown_qualification": {
+    "native_terminal_lost_before_owned_commit": true,
+    "out_of_band_child_return_is_not_recovery_authority": true,
+    "owned_complete": 8,
+    "owned_pending": 1,
+    "root_lease_retained_after_safe_close": 1,
+    "root_native_calls": 1,
+    "stage_native_calls": 8
+  },
+  "user_kernel_executions_before_this_revision": 0,
+  "wall_seconds": 240
+}

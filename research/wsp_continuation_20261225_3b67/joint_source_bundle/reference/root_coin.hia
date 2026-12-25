@@ -1,0 +1,9 @@
+hia-asm.v2 hepta.hia.program.v8 native_root_coin
+fn root_action(draw:u32,threshold:u32) -> (u8) effects() entry(entry)
+block entry(*)
+  below:bool = compare.lt(draw,threshold)
+  wait:u8 = const 1
+  submit:u8 = const 4
+  action:u8 = select(below,wait,submit)
+  ret(action)
+end

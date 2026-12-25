@@ -1,0 +1,127 @@
+{
+  "LP": "two fixed minimum-L1 numerical proposals, linear inequalities with the reserve on all adjustable comparisons, coordinate box [-original L2 radius,+radius]; not a replacement of L2 ball by L1",
+  "LP_reserves": [
+    "0",
+    "1/4294967296"
+  ],
+  "LP_solver": "highs-ds",
+  "LP_time_limit": 15.0,
+  "LP_tolerances": {
+    "dual": 1e-10,
+    "primal": 1e-10
+  },
+  "acceptance": [
+    "all original F64 policy.action targets match",
+    "all exact dyadic affine targets and proper strict/weak inequalities match",
+    "all original Q96 codec admissions pass",
+    "exact rational sum(delta_i^2)<=original radius^2"
+  ],
+  "action_contract": "legal mask; a must beat b<a strictly, may tie b>a; lowest index wins",
+  "cache_fallback": "if some target rows absent, execute pinned original frozen NumpyPolicy on missing physical rows plus all first-world cached physical rows; exact byte match H49/q3 on cache overlap required; no new model weights or worlds",
+  "cache_reuse": "old teacher-support NPZ only as frozen feature/base-score cache; old target labels and old fitted weights not reused",
+  "cached_inputs": {
+    "bytes": 459273,
+    "sha256": "e20e8c0f4a6cef71abc498dfb653dc5a10c025a5e6232a4c53321dfe6a9cd31b"
+  },
+  "candidate_representations": [
+    "raw saved F64",
+    "round-nearest-even to Q48 from the exact saved F64 words"
+  ],
+  "center": "159 positive-zero F64 words; analytic-terminal-only parent, not original E6 control",
+  "coin_result": {
+    "bytes": 168426,
+    "sha256": "2887835039676c9bf69f43fbe7b94e19e788025365bc40faf35e59e50599b144"
+  },
+  "coordinate_order": "3x53 C-order WAIT, READ, REPAIR; H48,bias,canonical fee,remaining_tick/6,rho/A,A",
+  "date": "2026-12-25",
+  "environment_policy": "record actual Python NumPy SciPy HiGHS, reuse installed packages without installation or environment mutation",
+  "eta": "84307385024375687/72057594037927936",
+  "execution": "isolated ROG LAN fallback authorized after Colab accounts observed with pre-existing runtimes; one CPU",
+  "failure": "retain partial artifacts and exact failure, no automatic rerun, no target/radius/eta feature changes after result",
+  "fixed_conflict_certificate": "only fully binding feature/base/mask row; fixed decoder dominance or exact identical input with inconsistent target",
+  "graph_input": {
+    "bytes": 727420,
+    "sha256": "fc1072463d66ab1a85eddde2353db431b0dc0f5c6756c58c92caec577cd31a94"
+  },
+  "graph_source": {
+    "bytes": 45232,
+    "sha256": "3cfd20f6e31ba7ec4f6c59f91e0f9f5eaa291ce0033e614492309ab633d7f76b"
+  },
+  "input_domain": "original exact Q96 codec and abs<=32 admission on phi/base; no silent flush or quantization of features",
+  "limits": {
+    "AS_bytes": 2147483648,
+    "CPU_hard": 100,
+    "CPU_soft": 90,
+    "artifact_bytes": 67108864,
+    "wall_seconds": 120
+  },
+  "live_model_mutation": false,
+  "minimum_edit_claim": "numerical minimum-L1 proposals only; selected lowest exact L2 among up to4 candidates, not proof of global minimum-L2",
+  "model": {
+    "bytes": 172222,
+    "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+  },
+  "native_K32": 427465620,
+  "native_calls": 0,
+  "new_model_backward_calls": 0,
+  "new_worlds": 0,
+  "numerical_failure": "retain every arm; no infeasibility proof unless explicit fixed-decoder or identical-input witness; positive fixed margin failure does not rule out all strict solutions",
+  "old_DP_reruns": 0,
+  "old_LP_reruns": 0,
+  "preservation": "all original encoder, core, belief, model bytes, profile eta/normalization/mask unchanged; target actions fixed on selected positive support; no added off-support action preservation constraints or generalization claim",
+  "prior_work_difference": "old QP target was1052 teacher-support states across177 worlds; this task targets only the new pinned constrained-occupancy policy after root WAIT, derived after old study",
+  "production_adoption": false,
+  "quality_reuse": "full two-law source policy equality by forward induction only after all target rows pass; root uses same K; no LP/DP/PMF recomputation; no extra physical costs covered",
+  "radius": "708199901541993/1125899906842624",
+  "reference_files": {
+    "CONTRACT.zh.md": {
+      "bytes": 3810,
+      "sha256": "6e6d54a0ade4e250213395d45f79e55496dbf709c00794d49f1dde2cc274af5c"
+    },
+    "PROTOCOL.json": {
+      "bytes": 5311,
+      "sha256": "d4614bd44dfef980d168f26dac99e2c5ce0b63cf0618ff9917ff99ce12e20cbe"
+    },
+    "codec.py": {
+      "bytes": 2388,
+      "sha256": "52a24c6a6ddfa180828cb6939232be5fbccbbce0179951f3775418d4f931ea09"
+    },
+    "e6.json.gz": {
+      "bytes": 172222,
+      "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+    },
+    "joint_deploy.py": {
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "legacy_task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "policy.py": {
+      "bytes": 990,
+      "sha256": "5d457ed876993a595328294c9015e6442bf3ffd408323f613a746655e2f1fe93"
+    },
+    "prepare_teacher.py": {
+      "bytes": 11276,
+      "sha256": "6920bd48553ed0652bdd3324ab11ce9371d8e8823ac2372bd6a2c7e89ed78eae"
+    },
+    "risk_graph.py": {
+      "bytes": 6474,
+      "sha256": "0e0fb02c2a300b6e661f01e42efd78ce8ec0f85b4f1b521d7c1e280f66aa4c4a"
+    }
+  },
+  "root_gate": "external uniform-u32 draw<K, never fitted into159",
+  "schema": "hepta.continuation159-fixed-LP-target.v1",
+  "scientific_runs_at_freeze": 0,
+  "selection": "minimum exact squared-L2 among the fixed accepted candidates, then L1, arm index and representation label; never based on secondary numeric quality",
+  "target_policy": {
+    "bytes": 4780,
+    "sha256": "d5de6fe26136b951d1219947be29a5bc59cb523d9d6e682a208adc9a0ce35a5a"
+  },
+  "target_scope": "union of exact positive conditional occupancy under root WAIT then frozen deterministic policy, for both archived laws; root excluded"
+}
