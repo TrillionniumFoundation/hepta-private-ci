@@ -1,0 +1,16 @@
+# Policy-column C1 fixture 最小修订复核
+
+完整核对修订7件33046 B及已审v3七Python共65777 B；14件98823 B首末全文、版本和SHA相同。
+固定新清单570464d0b23eb9987bc818e8a7d620ec8bd4972e6087f56fb11dba1f46c79f66。两hunk、27增/2删精确重建新helper14561 B，SHA04087db66e2ee80bb2c5323fe5108884579596ac17563cd3f1541435b8c817f3。
+C1在源码层闭合，未发现该窄修订新增确定阻断。此结论不代替未来40例实际结果。
+
+新增synthetic model身份同时写policy/law scope与catalog，并重新计算完整projection摘要。原slot0→a0保留，新增已注册slot1→a0.alternative；稳定descriptor/parameters各自明确。
+故不再仅利用“索引越出已注册范围”。node所用slot变为1，仍声称action_id=a0，成为严格的目录身份错配。
+所有完整叶trace中node_id=r的Decision.action.index也同步为1。随后逐叶调用未改verify_path，核三条完整trace。
+原rejected函数在try之前调用mutate；新三次verify_path均位于mutate内，因此其失败会直接使fixture失败，不能被指定拒绝catch吞掉。
+这些precheck确实只依旧path规则，不调用新Information核。只有三条旧trace都正常返回后，才尝试export并要求精确frozen_action_index_binding。
+按源码手推，catalog合法且scope/投影自洽；node的(kind,state,index)取到a0.alternative而声明a0，恰在新门失败。这完整隔离了C1。
+
+修订只增加verify_path导入和上述mutator；其余helper全文由精确patch保留。六生产/原fixture入口模块与v3完全相同，40名称/预期顺序、5正/35拒绝与原手算数值oracle均相同。
+额外工作为三个有限旧trace验证，不增加Fraction/模型/decoder/LP/exp/log；同30秒H、512MiB和原输出合同。后继入口必须消费新module与plan覆盖，不能继续加载旧helper后声称C1已测。
+原v2/v3及前次独审保持；本次0H进程/import/AST/候选调用/fixture/科学/SMT/Native/Rust/Git。只字节读取、字面差分、手工控制流审与报告。
