@@ -207,6 +207,13 @@ impl AgentdState {
             receipt.clone(),
             deadline,
             live,
+            if codex_hepta_codex_adapter::PROMPT_RUNTIME_RETAIN_OUTPUT_HISTORY_V1 {
+                crate::prompt_runtime::OriginalCanonicalPolicyAcknowledgement::from_admission(
+                    admission,
+                )?
+            } else {
+                None
+            },
         )?);
         use_owner.require_current()?;
         let runner = self

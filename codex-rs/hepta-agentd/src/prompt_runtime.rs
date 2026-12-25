@@ -63,9 +63,12 @@ mod compilation;
 mod current;
 #[path = "prompt_runtime_recovery.rs"]
 mod recovery;
+pub use recovery::CanonicalPolicyAppendBindingV1;
 pub(crate) use recovery::CanonicalProviderRecovery;
 use recovery::CanonicalRecoveryDraft;
 use recovery::CanonicalRunCheckpoint;
+pub(crate) use recovery::OriginalCanonicalPolicyAcknowledgement;
+pub(crate) use recovery::OwnedPromptCompletedOutputV1;
 
 pub use compilation::AgentdCurrentPromptCompilationV1;
 pub use compilation::AgentdCurrentPromptContextV1;
@@ -144,6 +147,8 @@ struct PromptRuntimeState {
     canonical_schema: bool,
     // Once physical output evidence is written, never encode an older schema.
     completed_output_schema: bool,
+    // Retained policy ACKs require a format old readers explicitly reject.
+    policy_ack_schema: bool,
 }
 
 /// Long-lived Agentd owner shared with the embedded App Server.
@@ -310,6 +315,7 @@ impl AgentdPromptRuntimeOwner {
                 if state.canonical_runs.len() >= recovery::MAX_CANONICAL_CHECKPOINTS {
                     return Err(AgentdPromptRuntimeError::CapacityExceeded);
                 }
+                state.policy_ack_schema |= checkpoint.has_policy_acknowledgement();
                 state.canonical_runs.insert(key.clone(), checkpoint);
                 state.canonical_schema = true;
             }
@@ -1069,11 +1075,19 @@ impl PromptRuntimeStore {
 
 fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
     StoredPromptRuntimeState {
-        schema: match (state.canonical_schema, state.completed_output_schema) {
-            (false, false) => PROMPT_RUNTIME_SCHEMA,
-            (true, false) => recovery::CANONICAL_RUNTIME_SCHEMA,
-            (false, true) => COMPLETED_OUTPUT_RUNTIME_SCHEMA,
-            (true, true) => CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA,
+        schema: if state.policy_ack_schema {
+            if state.completed_output_schema {
+                recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
+            } else {
+                recovery::POLICY_ACK_RUNTIME_SCHEMA
+            }
+        } else {
+            match (state.canonical_schema, state.completed_output_schema) {
+                (false, false) => PROMPT_RUNTIME_SCHEMA,
+                (true, false) => recovery::CANONICAL_RUNTIME_SCHEMA,
+                (false, true) => COMPLETED_OUTPUT_RUNTIME_SCHEMA,
+                (true, true) => CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA,
+            }
         },
         staged: state
             .staged
@@ -1110,6 +1124,8 @@ fn restore_state(
             | recovery::CANONICAL_RUNTIME_SCHEMA
             | COMPLETED_OUTPUT_RUNTIME_SCHEMA
             | CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA
+            | recovery::POLICY_ACK_RUNTIME_SCHEMA
+            | recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
     ) || (matches!(
         stored.schema,
         PROMPT_RUNTIME_SCHEMA | COMPLETED_OUTPUT_RUNTIME_SCHEMA
@@ -1127,10 +1143,18 @@ fn restore_state(
         recovery::LEGACY_CANONICAL_RUNTIME_SCHEMA
             | recovery::CANONICAL_RUNTIME_SCHEMA
             | CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA
+            | recovery::POLICY_ACK_RUNTIME_SCHEMA
+            | recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
     );
     state.completed_output_schema = matches!(
         stored.schema,
-        COMPLETED_OUTPUT_RUNTIME_SCHEMA | CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA
+        COMPLETED_OUTPUT_RUNTIME_SCHEMA
+            | CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA
+            | recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
+    );
+    state.policy_ack_schema = matches!(
+        stored.schema,
+        recovery::POLICY_ACK_RUNTIME_SCHEMA | recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
     );
     for checkpoint in stored.canonical_runs {
         if state

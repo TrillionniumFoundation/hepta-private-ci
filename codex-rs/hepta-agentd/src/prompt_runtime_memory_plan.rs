@@ -418,6 +418,7 @@ impl PromptContextObservation {
         attached: &crate::RunReceipt,
         thread: &str,
         turn: &str,
+        original_policy: Option<&crate::prompt_runtime::OriginalCanonicalPolicyAcknowledgement>,
     ) -> Result<Arc<dyn Send + Sync>, AgentdPromptPipelineError> {
         let plan = self
             .source
@@ -440,7 +441,8 @@ impl PromptContextObservation {
             attached,
             &plan.provider_id,
         )
-        .map_err(AgentdPromptPipelineError::Stage)?;
+        .map_err(AgentdPromptPipelineError::Stage)?
+        .with_original_policy_receipt(original_policy);
         let disposition = self.source.stage_for_prepared_with_recovery(
             prepared,
             thread,

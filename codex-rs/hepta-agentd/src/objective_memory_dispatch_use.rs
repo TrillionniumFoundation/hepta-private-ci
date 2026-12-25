@@ -45,6 +45,7 @@ pub(super) struct CanonicalUse {
     expected: Mutex<RunReceipt>,
     deadline: tokio::time::Instant,
     live: Arc<AtomicBool>,
+    original_policy: Option<crate::prompt_runtime::OriginalCanonicalPolicyAcknowledgement>,
 }
 
 impl CanonicalUse {
@@ -55,6 +56,7 @@ impl CanonicalUse {
         expected: RunReceipt,
         deadline: tokio::time::Instant,
         live: Arc<AtomicBool>,
+        original_policy: Option<crate::prompt_runtime::OriginalCanonicalPolicyAcknowledgement>,
     ) -> Result<Self, AgentdError> {
         let snapshot = prepared.run_snapshot();
         let attachment = prepared.context_attachment();
@@ -92,6 +94,7 @@ impl CanonicalUse {
             expected: Mutex::new(expected),
             deadline,
             live,
+            original_policy,
         };
         result.require_current()?;
         Ok(result)
@@ -266,7 +269,13 @@ impl ObjectiveMemoryInputSourceFactoryV1 for CanonicalSourceFactory {
         let stage = self
             .current
             .prompt
-            .stage_memory_turn(&self.current.prepared, &attached, thread, turn)
+            .stage_memory_turn(
+                &self.current.prepared,
+                &attached,
+                thread,
+                turn,
+                self.current.original_policy.as_ref(),
+            )
             .map_err(|error| model_error(invalid(error)))?;
         self.current.require_current().map_err(model_error)?;
         Ok(Arc::new(CanonicalSource {

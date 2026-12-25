@@ -15,11 +15,23 @@ use codex_hepta_learning_ledger::RunStartRecordV1;
 
 pub(super) const LEGACY_CANONICAL_RUNTIME_SCHEMA: u32 = 2;
 pub(super) const CANONICAL_RUNTIME_SCHEMA: u32 = 3;
+pub(super) const POLICY_ACK_RUNTIME_SCHEMA: u32 = 6;
+pub(super) const POLICY_ACK_COMPLETED_RUNTIME_SCHEMA: u32 = 7;
 pub(super) const MAX_CANONICAL_CHECKPOINTS: usize = MAX_STAGED_TURNS + MAX_DISPATCH_RECORDS;
 
 #[path = "prompt_runtime_recovery_binding.rs"]
 mod binding;
 use binding::StoredCanonicalBinding;
+
+#[path = "prompt_runtime_policy_receipt.rs"]
+mod policy_receipt;
+pub use policy_receipt::CanonicalPolicyAppendBindingV1;
+pub(crate) use policy_receipt::OriginalCanonicalPolicyAcknowledgement;
+use policy_receipt::StoredCanonicalPolicyAcknowledgement;
+
+#[path = "prompt_runtime_completed_observation.rs"]
+mod completed_observation;
+pub(crate) use completed_observation::OwnedPromptCompletedOutputV1;
 
 /// Only the retained original Prompt plan mints this private write input.
 pub(super) struct CanonicalRecoveryDraft {
@@ -28,6 +40,7 @@ pub(super) struct CanonicalRecoveryDraft {
     attached: RunReceipt,
     canonical_binding: StoredCanonicalBinding,
     provider_id: String,
+    policy_acknowledgement: Option<StoredCanonicalPolicyAcknowledgement>,
 }
 
 impl CanonicalRecoveryDraft {
@@ -78,7 +91,16 @@ impl CanonicalRecoveryDraft {
             attached: attached.clone(),
             canonical_binding,
             provider_id: provider_id.to_owned(),
+            policy_acknowledgement: None,
         })
+    }
+
+    pub(super) fn with_original_policy_receipt(
+        mut self,
+        original: Option<&OriginalCanonicalPolicyAcknowledgement>,
+    ) -> Self {
+        self.policy_acknowledgement = original.map(OriginalCanonicalPolicyAcknowledgement::stored);
+        self
     }
 
     pub(super) fn finish(
@@ -110,6 +132,7 @@ impl CanonicalRecoveryDraft {
             stage_deadline_ms: attachment.deadline_ms,
             canonical_binding: Some(self.canonical_binding),
             provider_id: Some(self.provider_id),
+            policy_acknowledgement: self.policy_acknowledgement,
         };
         checkpoint.validate()?;
         Ok(checkpoint)
@@ -141,6 +164,8 @@ pub(super) struct CanonicalRunCheckpoint {
     canonical_binding: Option<StoredCanonicalBinding>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     provider_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    policy_acknowledgement: Option<StoredCanonicalPolicyAcknowledgement>,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -190,6 +215,10 @@ impl StoredRunSnapshot {
 }
 
 impl CanonicalRunCheckpoint {
+    pub(super) fn has_policy_acknowledgement(&self) -> bool {
+        self.policy_acknowledgement.is_some()
+    }
+
     pub(super) fn key(&self) -> PromptRuntimeKey {
         PromptRuntimeKey {
             thread_id: self.thread_id.clone(),
@@ -269,6 +298,9 @@ impl CanonicalRunCheckpoint {
                 &self.context_digest,
                 &self.compilation_receipt_digest,
             )?;
+        }
+        if let Some(policy) = &self.policy_acknowledgement {
+            policy.require_checkpoint(self)?;
         }
         if self.publication_sequence == 0
             || self.stage_deadline_ms == 0
@@ -463,7 +495,13 @@ pub(super) fn validate_canonical_state(
     state: &PromptRuntimeState,
 ) -> Result<(), AgentdPromptRuntimeError> {
     if state.canonical_runs.len() > MAX_CANONICAL_CHECKPOINTS
-        || (!state.canonical_schema && !state.canonical_runs.is_empty())
+        || (!state.canonical_schema
+            && (!state.canonical_runs.is_empty() || state.policy_ack_schema))
+        || (!state.policy_ack_schema
+            && state
+                .canonical_runs
+                .values()
+                .any(CanonicalRunCheckpoint::has_policy_acknowledgement))
     {
         return Err(AgentdPromptRuntimeError::CorruptState);
     }
