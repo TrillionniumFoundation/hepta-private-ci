@@ -179,7 +179,20 @@ mod cognitive_marker;
 
 #[path = "production_reconciliation_cursor.rs"]
 mod reconciliation_cursor;
+#[path = "production_replay_grant.rs"]
+mod replay_grant;
+#[path = "production_replay_grant_effect.rs"]
+mod replay_grant_effect;
+#[path = "production_replay_grant_profile.rs"]
+mod replay_grant_profile;
 pub(crate) use reconciliation_cursor::ReconciliationCursor;
+pub use replay_grant::PreparedReplayGrantV1;
+pub use replay_grant::ProductionReplayGrantCapability;
+pub use replay_grant::ProductionReplayGrantError;
+pub use replay_grant::ReplayGrantPreparationV1;
+pub use replay_grant::ReplayGrantReadbackV1;
+pub use replay_grant_effect::ReplayGrantEffectReceiptV1;
+pub use replay_grant_profile::ReplayGrantProposalV1;
 #[path = "production_terminal_journal.rs"]
 mod terminal_journal;
 
@@ -839,6 +852,19 @@ impl ProductionDurableWriter {
         writer.live_verifier = Some(retained_verifier);
         writer.verify_authority().await?;
         Ok(writer)
+    }
+
+    /// Close the original SQLite pool while retaining this writer's owner
+    /// fences. A shared writer refuses before affecting any live clone.
+    /// Completion is a close barrier; cancelling this future is not.
+    pub async fn close(self) -> Result<(), ProductionWriterError> {
+        if Arc::strong_count(&self._writer_lock) != 1 {
+            return Err(ProductionWriterError::Invalid(
+                "cannot close a shared original writer".to_string(),
+            ));
+        }
+        self.store.clone().close().await;
+        Ok(())
     }
 
     /// Revalidate the external authority immediately before a semantic owner

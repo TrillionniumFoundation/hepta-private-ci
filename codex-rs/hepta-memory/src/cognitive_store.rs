@@ -284,9 +284,13 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
         "cognitive_operation_destination_terminal_disposition_lookup",
         "index",
     ),
+    ("replay_grant_effect_v1", "table"),
+    ("replay_grant_effect_v1_no_replace", "trigger"),
+    ("replay_grant_effect_v1_no_update", "trigger"),
+    ("replay_grant_effect_v1_no_delete", "trigger"),
 ];
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "32a44894d12d39f2bd34e66692a16bc8b15bf2ddb44d368e2705034528c4bc83";
+    "e0b259dd1ad130d818d65367aaf35e7a624f8273bf771021e777e1d16f203d87";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {

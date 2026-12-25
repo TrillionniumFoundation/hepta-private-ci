@@ -31,12 +31,20 @@ async fn pre_boundary_proof_upgrade_preserves_the_existing_owner_witness() -> Te
     assert_eq!(before.len(), 1);
     // Source16d's v19 -> v20 guard is canonical v22 -> v23 in the union.
     // Isolate that exact prior schema/ledger after a real owner witness.
-    // Migration 23 adds only this trigger; no proof or older migration bytes
-    // are changed. This fixture is not a production recovery fallback.
+    // Remove the empty Replay24 schema as well to retain that exact v22 cut.
+    // No proof or older migration bytes are changed. This is only a fixture.
+    let replay_effects: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM replay_grant_effect_v1")
+        .fetch_one(&fixture.writer.store.pool)
+        .await?;
+    assert_eq!(replay_effects, 0);
     sqlx::raw_sql(
         "BEGIN IMMEDIATE;
+         DROP TRIGGER replay_grant_effect_v1_no_replace;
+         DROP TRIGGER replay_grant_effect_v1_no_update;
+         DROP TRIGGER replay_grant_effect_v1_no_delete;
+         DROP TABLE replay_grant_effect_v1;
          DROP TRIGGER cognitive_operation_pre_boundary_rejections_no_replace;
-         DELETE FROM _sqlx_migrations WHERE version = 23;
+         DELETE FROM _sqlx_migrations WHERE version IN (23, 24);
          COMMIT;",
     )
     .execute(&fixture.writer.store.pool)
@@ -65,7 +73,7 @@ async fn pre_boundary_proof_upgrade_preserves_the_existing_owner_witness() -> Te
     .await?;
     assert_eq!(
         migrated.iter().map(|row| row.0).collect::<Vec<_>>(),
-        (1..=23).collect::<Vec<_>>()
+        (1..=24).collect::<Vec<_>>()
     );
     assert_eq!(&migrated[..22], legacy.as_slice());
     reopened.wait_eligible(&claim).await?;

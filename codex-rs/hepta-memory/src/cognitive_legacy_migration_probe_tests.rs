@@ -77,6 +77,13 @@ fn legacy_migrator(extent: LegacyExtent) -> Migrator {
                 .into_sql_str(),
             false,
         ));
+        migrations.push(Migration::new(
+            24,
+            "legacy replay grant effect".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0024_replay_grant_effect.sql").into_sql_str(),
+            false,
+        ));
     }
     Migrator::with_migrations(migrations)
 }
@@ -133,6 +140,11 @@ fn source16d_migrator() -> Migrator {
             23,
             "source16d destination terminal insert guard",
             include_str!("../migrations/0019_kernel_operation_destination_insert_guard.sql"),
+        ),
+        (
+            24,
+            "source16d replay grant effect",
+            include_str!("../migrations/0024_replay_grant_effect.sql"),
         ),
     ] {
         migrations.push(Migration::new(
@@ -596,10 +608,12 @@ async fn completed_arm22_appends_only_the_new_guard_without_relabeling_history()
     pool.close().await;
     let store = CognitiveStore::open(&layout).await.unwrap();
     let migrated = ledger(&store.pool).await;
-    assert_eq!(migrated.len(), 23);
+    assert_eq!(migrated.len(), 24);
     assert_eq!(&migrated[..22], original.as_slice());
     assert_eq!(migrated[22].0, 23);
     assert_eq!(migrated[22].1, "legacy pre boundary rejection insert guard");
+    assert_eq!(migrated[23].0, 24);
+    assert_eq!(migrated[23].1, "legacy replay grant effect");
     assert_eq!(business(&store.pool).await, retained);
     assert_eq!(
         store
@@ -676,10 +690,10 @@ async fn source16d_recognition_rejects_mixed_changed_or_dirty_original_records()
 
 #[tokio::test]
 async fn completed_source16d_reopens_without_rewriting_its_original_records() {
-    let (_temp, layout, pool) = source16d_fixture(23, 254).await;
+    let (_temp, layout, pool) = source16d_fixture(24, 254).await;
     let original = ledger(&pool).await;
     let retained = business(&pool).await;
-    assert_eq!(original.len(), 23);
+    assert_eq!(original.len(), 24);
     pool.close().await;
     let store = CognitiveStore::open(&layout).await.unwrap();
     assert_eq!(ledger(&store.pool).await, original);

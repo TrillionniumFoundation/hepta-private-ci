@@ -134,10 +134,40 @@ async fn notes_fence_migration_preserves_v21_ack_rows_restrict_children_and_sche
         entries
             .iter()
             .filter(|row| row.0 != "table" || row.1 != "cognitive_local_events")
+            .filter(|row| {
+                row.1 != "cognitive_operation_pre_boundary_rejections_no_replace"
+                    && row.2 != "replay_grant_effect_v1"
+            })
             .cloned()
             .collect::<Vec<_>>()
     };
     assert_eq!(unchanged(&after_schema), unchanged(&schema));
+    // Only these exact append-only objects are new after the historical cut.
+    let mut added = after_schema
+        .iter()
+        .filter(|row| {
+            row.1 == "cognitive_operation_pre_boundary_rejections_no_replace"
+                || row.2 == "replay_grant_effect_v1"
+        })
+        .map(|row| (row.0.as_str(), row.1.as_str()))
+        .collect::<Vec<_>>();
+    added.sort_unstable();
+    assert_eq!(
+        added,
+        [
+            ("index", "sqlite_autoindex_replay_grant_effect_v1_1"),
+            ("index", "sqlite_autoindex_replay_grant_effect_v1_2"),
+            ("table", "replay_grant_effect_v1"),
+            (
+                "trigger",
+                "cognitive_operation_pre_boundary_rejections_no_replace"
+            ),
+            ("trigger", "replay_grant_effect_v1_no_delete"),
+            ("trigger", "replay_grant_effect_v1_no_replace"),
+            ("trigger", "replay_grant_effect_v1_no_update"),
+        ]
+    );
+
     let definition = after_schema
         .iter()
         .find(|row| row.0 == "table" && row.1 == "cognitive_local_events")

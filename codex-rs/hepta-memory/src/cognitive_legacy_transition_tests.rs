@@ -464,6 +464,7 @@ impl Fixture {
                 "bd1b427a9f23ee9f9ce0afa19d304869f0d50197fd9acaffe6aaabc67e442e08"
             }
             (_, 23) => "32a44894d12d39f2bd34e66692a16bc8b15bf2ddb44d368e2705034528c4bc83",
+            (_, 24) => REQUIRED_SCHEMA_ORACLE_SHA256,
             _ => unreachable!(),
         })
         .unwrap();
@@ -582,7 +583,7 @@ impl Fixture {
             &after[..self.original_ledger.len()],
             self.original_ledger.as_slice()
         );
-        assert_eq!(after.len(), 23);
+        assert_eq!(after.len(), 24);
         if let Some((path, bytes)) = &self.original_retained_image {
             assert_eq!(&std::fs::read(path).unwrap(), bytes);
         }
@@ -1047,8 +1048,8 @@ async fn completed_same_schema_lineage_substitution_cannot_satisfy_the_original_
         (OriginalFamily::Arm, OriginalFamily::Source16d),
         (OriginalFamily::Source16d, OriginalFamily::Arm),
     ] {
-        let fixture = Fixture::new_for(original_family, 23, LeaseFixture::Active, false).await;
-        let substitute = Fixture::new_for(substitute_family, 23, LeaseFixture::Active, false).await;
+        let fixture = Fixture::new_for(original_family, 24, LeaseFixture::Active, false).await;
+        let substitute = Fixture::new_for(substitute_family, 24, LeaseFixture::Active, false).await;
         assert_eq!(
             fixture.original.head.last_current.schema_digest,
             substitute.original.head.last_current.schema_digest

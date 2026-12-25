@@ -53,6 +53,11 @@ static LEGACY_MIGRATOR: LazyLock<Migrator> = LazyLock::new(|| {
             "legacy pre boundary rejection insert guard",
             include_str!("../migrations/0023_pre_boundary_rejection_insert_guard.sql"),
         ),
+        (
+            24,
+            "legacy replay grant effect",
+            include_str!("../migrations/0024_replay_grant_effect.sql"),
+        ),
     ] {
         migrations.push(Migration::new(
             version,
@@ -116,6 +121,11 @@ static SOURCE16D_MIGRATOR: LazyLock<Migrator> = LazyLock::new(|| {
             "source16d destination terminal insert guard",
             include_str!("../migrations/0019_kernel_operation_destination_insert_guard.sql"),
         ),
+        (
+            24,
+            "source16d replay grant effect",
+            include_str!("../migrations/0024_replay_grant_effect.sql"),
+        ),
     ] {
         migrations.push(Migration::new(
             version,
@@ -123,6 +133,39 @@ static SOURCE16D_MIGRATOR: LazyLock<Migrator> = LazyLock::new(|| {
             MigrationType::Simple,
             sql.into_sql_str(),
             /*no_tx*/ false,
+        ));
+    }
+    Migrator::with_migrations(migrations)
+});
+
+// The original ordinary814 lineage shares canonical migrations 1..=22 but
+// committed Replay at 23 and the pre-boundary guard at 24. These fixed SQL
+// bytes retain its original descriptions/checksums; existing rows are not
+// relabelled to the canonical guard23/Replay24 order.
+static REPLAY_GRANT_MIGRATOR: LazyLock<Migrator> = LazyLock::new(|| {
+    let mut migrations = MIGRATOR
+        .iter()
+        .take_while(|migration| migration.version <= 22)
+        .cloned()
+        .collect::<Vec<_>>();
+    for (version, description, sql) in [
+        (
+            23,
+            "replay grant effect",
+            include_str!("../migrations/0024_replay_grant_effect.sql"),
+        ),
+        (
+            24,
+            "pre boundary rejection insert guard",
+            include_str!("../migrations/0023_pre_boundary_rejection_insert_guard.sql"),
+        ),
+    ] {
+        migrations.push(Migration::new(
+            version,
+            description.into(),
+            MigrationType::Simple,
+            sql.into_sql_str(),
+            false,
         ));
     }
     Migrator::with_migrations(migrations)
@@ -136,6 +179,7 @@ pub(super) enum LegacyPrefix {
     Original21,
     Reconciled22,
     Reconciled23,
+    Reconciled24,
     Source16d16,
     Source16d17,
     Source16d18,
@@ -144,6 +188,9 @@ pub(super) enum LegacyPrefix {
     Source16d21,
     Source16d22,
     Source16dReconciled23,
+    Source16dReconciled24,
+    ReplayGrant23,
+    ReplayGrantReconciled24,
 }
 
 impl LegacyPrefix {
@@ -155,6 +202,7 @@ impl LegacyPrefix {
             Self::Original21 => 21,
             Self::Reconciled22 => 22,
             Self::Reconciled23 => 23,
+            Self::Reconciled24 => 24,
             Self::Source16d16 => 16,
             Self::Source16d17 => 17,
             Self::Source16d18 => 18,
@@ -163,6 +211,9 @@ impl LegacyPrefix {
             Self::Source16d21 => 21,
             Self::Source16d22 => 22,
             Self::Source16dReconciled23 => 23,
+            Self::Source16dReconciled24 => 24,
+            Self::ReplayGrant23 => 23,
+            Self::ReplayGrantReconciled24 => 24,
         }
     }
 
@@ -171,12 +222,20 @@ impl LegacyPrefix {
     pub(super) const fn is_complete(self) -> bool {
         matches!(
             self,
-            Self::Reconciled22 | Self::Reconciled23 | Self::Source16dReconciled23
+            Self::Reconciled22
+                | Self::Reconciled23
+                | Self::Reconciled24
+                | Self::Source16dReconciled23
+                | Self::Source16dReconciled24
+                | Self::ReplayGrantReconciled24
         )
     }
 
     pub(super) const fn is_current_schema(self) -> bool {
-        matches!(self, Self::Reconciled23 | Self::Source16dReconciled23)
+        matches!(
+            self,
+            Self::Reconciled24 | Self::Source16dReconciled24 | Self::ReplayGrantReconciled24
+        )
     }
 
     const fn is_source16d(self) -> bool {
@@ -190,14 +249,17 @@ impl LegacyPrefix {
                 | Self::Source16d21
                 | Self::Source16d22
                 | Self::Source16dReconciled23
+                | Self::Source16dReconciled24
         )
     }
 
     pub(super) const fn completed_prefix(self) -> Self {
         if self.is_source16d() {
-            Self::Source16dReconciled23
+            Self::Source16dReconciled24
+        } else if matches!(self, Self::ReplayGrant23 | Self::ReplayGrantReconciled24) {
+            Self::ReplayGrantReconciled24
         } else {
-            Self::Reconciled23
+            Self::Reconciled24
         }
     }
 
@@ -210,7 +272,10 @@ impl LegacyPrefix {
             Self::Reconciled22 => {
                 "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1"
             }
-            Self::Reconciled23 => REQUIRED_SCHEMA_ORACLE_SHA256,
+            Self::Reconciled23 => {
+                "32a44894d12d39f2bd34e66692a16bc8b15bf2ddb44d368e2705034528c4bc83"
+            }
+            Self::Reconciled24 => REQUIRED_SCHEMA_ORACLE_SHA256,
             Self::Source16d16 => "c448a01d9749d7c409bb9c384ceaa7245ef6aca0eda722ac3ec8b2501602bed0",
             Self::Source16d17 => "55a697816bedf97c5fa3ef36a4d9d39d98f6f572d825a38541afe62e19203773",
             Self::Source16d18 => "efe57698e8999796cd0aa95a279ba85ef5ed05a823d016fb8cefd0d36d7dd46d",
@@ -218,7 +283,14 @@ impl LegacyPrefix {
             Self::Source16d20 => "bd1b427a9f23ee9f9ce0afa19d304869f0d50197fd9acaffe6aaabc67e442e08",
             Self::Source16d21 => "a4ce85f4bb57e1ba2027e4ca1852533d130fd00ab6fb7f3bdc95e59d399b4512",
             Self::Source16d22 => "fa61a9d2238668933bf08890d8ed76afefaab1f4fd7db30e32b9c8fa52d37d60",
-            Self::Source16dReconciled23 => REQUIRED_SCHEMA_ORACLE_SHA256,
+            Self::Source16dReconciled23 => {
+                "32a44894d12d39f2bd34e66692a16bc8b15bf2ddb44d368e2705034528c4bc83"
+            }
+            Self::Source16dReconciled24 => REQUIRED_SCHEMA_ORACLE_SHA256,
+            Self::ReplayGrant23 => {
+                "1da33d701c2e6d0e538f8a825e3eddebef19513d7a6cb9d9e28cefea606174cc"
+            }
+            Self::ReplayGrantReconciled24 => REQUIRED_SCHEMA_ORACLE_SHA256,
         }
     }
 
@@ -233,6 +305,7 @@ impl LegacyPrefix {
             Self::Original21,
             Self::Reconciled22,
             Self::Reconciled23,
+            Self::Reconciled24,
             Self::Source16d16,
             Self::Source16d17,
             Self::Source16d18,
@@ -241,6 +314,9 @@ impl LegacyPrefix {
             Self::Source16d21,
             Self::Source16d22,
             Self::Source16dReconciled23,
+            Self::Source16dReconciled24,
+            Self::ReplayGrant23,
+            Self::ReplayGrantReconciled24,
         ]
         .into_iter()
         .find(|prefix| prefix.schema_digest() == digest)
@@ -269,7 +345,7 @@ impl LegacyPrefix {
                 "cognitive_operation_pre_boundary_rejections_no_replace",
             ],
             Self::Reconciled22 => &["cognitive_operation_pre_boundary_rejections_no_replace"],
-            Self::Reconciled23 => &[],
+            Self::Reconciled23 | Self::Reconciled24 => &[],
             Self::Source16d16 => &[
                 "cognitive_objective_sender_requests",
                 "cognitive_objective_sender_requests_no_update",
@@ -339,16 +415,40 @@ impl LegacyPrefix {
                 "cognitive_operation_destination_terminal_disposition_lookup",
             ],
             Self::Source16d22 => &["cognitive_operation_destination_terminal_no_reinsert"],
-            Self::Source16dReconciled23 => &[],
+            Self::Source16dReconciled23 | Self::Source16dReconciled24 => &[],
+            Self::ReplayGrant23 => &["cognitive_operation_pre_boundary_rejections_no_replace"],
+            Self::ReplayGrantReconciled24 => &[],
         };
         REQUIRED_SCHEMA_OBJECTS
             .iter()
             .copied()
             .filter(|(name, _)| !absent.contains(name))
+            .filter(|(name, _)| {
+                matches!(
+                    self,
+                    Self::Reconciled24
+                        | Self::Source16dReconciled24
+                        | Self::ReplayGrant23
+                        | Self::ReplayGrantReconciled24
+                ) || ![
+                    "replay_grant_effect_v1",
+                    "replay_grant_effect_v1_no_replace",
+                    "replay_grant_effect_v1_no_update",
+                    "replay_grant_effect_v1_no_delete",
+                ]
+                .contains(name)
+            })
             .collect()
     }
 
-    fn from_version(version: i64, source16d: bool) -> Option<Self> {
+    fn from_version(version: i64, source16d: bool, replay_grant: bool) -> Option<Self> {
+        if replay_grant {
+            return match version {
+                23 => Some(Self::ReplayGrant23),
+                24 => Some(Self::ReplayGrantReconciled24),
+                _ => None,
+            };
+        }
         match (source16d, version) {
             (false, 18) => Some(Self::Original18),
             (false, 19) => Some(Self::Original19),
@@ -356,6 +456,7 @@ impl LegacyPrefix {
             (false, 21) => Some(Self::Original21),
             (false, 22) => Some(Self::Reconciled22),
             (false, 23) => Some(Self::Reconciled23),
+            (false, 24) => Some(Self::Reconciled24),
             (true, 16) => Some(Self::Source16d16),
             (true, 17) => Some(Self::Source16d17),
             (true, 18) => Some(Self::Source16d18),
@@ -364,6 +465,7 @@ impl LegacyPrefix {
             (true, 21) => Some(Self::Source16d21),
             (true, 22) => Some(Self::Source16d22),
             (true, 23) => Some(Self::Source16dReconciled23),
+            (true, 24) => Some(Self::Source16dReconciled24),
             _ => None,
         }
     }
@@ -374,7 +476,12 @@ pub(super) fn migrator() -> &'static Migrator {
 }
 
 pub(super) fn migrator_for(prefix: LegacyPrefix) -> &'static Migrator {
-    if prefix.is_source16d() {
+    if matches!(
+        prefix,
+        LegacyPrefix::ReplayGrant23 | LegacyPrefix::ReplayGrantReconciled24
+    ) {
+        &REPLAY_GRANT_MIGRATOR
+    } else if prefix.is_source16d() {
         &SOURCE16D_MIGRATOR
     } else {
         migrator()
@@ -399,7 +506,7 @@ pub(super) async fn recognize(
     let rows: Vec<Identity> = sqlx::query_as(
         "SELECT version, substr(description, 1, 129), length(CAST(description AS BLOB)),
                 success, substr(checksum, 1, 49), length(checksum), typeof(checksum)
-         FROM _sqlx_migrations ORDER BY version LIMIT 24",
+         FROM _sqlx_migrations ORDER BY version LIMIT 25",
     )
     .fetch_all(&mut *connection)
     .await
@@ -422,19 +529,31 @@ pub(super) async fn recognize(
     let claims_source = rows
         .iter()
         .any(|row| row.0 == 16 && row.4.as_slice() == source16.checksum.as_ref());
-    if claims_original && claims_source {
+    let replay23 = REPLAY_GRANT_MIGRATOR
+        .iter()
+        .find(|migration| migration.version == 23)
+        .ok_or_else(|| {
+            CognitiveStoreError::Corrupt(
+                "compiled original Replay migration 23 is missing".to_string(),
+            )
+        })?;
+    let claims_replay = rows
+        .iter()
+        .any(|row| row.0 == 23 && row.4.as_slice() == replay23.checksum.as_ref());
+    if u8::from(claims_original) + u8::from(claims_source) + u8::from(claims_replay) > 1 {
         return Err(CognitiveStoreError::Corrupt(
             "mixed original migration lineages".to_string(),
         ));
     }
-    if !claims_original && !claims_source {
+    if !claims_original && !claims_source && !claims_replay {
         return Ok(None);
     }
-    let prefix = LegacyPrefix::from_version(rows.len() as i64, claims_source).ok_or_else(|| {
-        CognitiveStoreError::Corrupt(
-            "original migration lineage is incomplete or has unknown entries".to_string(),
-        )
-    })?;
+    let prefix = LegacyPrefix::from_version(rows.len() as i64, claims_source, claims_replay)
+        .ok_or_else(|| {
+            CognitiveStoreError::Corrupt(
+                "original migration lineage is incomplete or has unknown entries".to_string(),
+            )
+        })?;
     for (row, expected) in rows.iter().zip(migrator_for(prefix).iter()) {
         if row.0 != expected.version
             || row.1 != expected.description
@@ -458,6 +577,9 @@ pub(super) async fn normal_migrator(
 ) -> Result<&'static Migrator, CognitiveStoreError> {
     match recognize(connection).await? {
         Some(prefix) if prefix.is_complete() => Ok(migrator_for(prefix)),
+        // This exact original canonical-prefix branch appended its guard at 24.
+        // Preserve that ordinary upgrade without rewriting its Replay23 record.
+        Some(LegacyPrefix::ReplayGrant23) => Ok(&REPLAY_GRANT_MIGRATOR),
         Some(prefix) => Err(CognitiveStoreError::Corrupt(format!(
             "original migration lineage at prefix {}; explicit independently authenticated Current transition is required",
             prefix.version()

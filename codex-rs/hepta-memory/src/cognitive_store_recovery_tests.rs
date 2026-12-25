@@ -723,7 +723,7 @@ async fn retirement_schema_oracle_rejects_legacy_cut_before_recovery_io() {
     let current = store.recovery_anchor().await.expect("schema22 current cut");
     assert_eq!(
         current.schema_digest.as_str(),
-        "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1"
+        super::super::REQUIRED_SCHEMA_ORACLE_SHA256
     );
     // This is a negative lineage input, not an authenticated legacy witness.
     // Only the schema digest is changed; current state/owner/profile stay exact.
