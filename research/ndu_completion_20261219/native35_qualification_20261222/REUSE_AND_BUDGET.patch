@@ -1,0 +1,167 @@
+--- a/native35_tests.py
++++ b/native35_tests.py
+@@ -149,15 +149,25 @@
+                 bool(row["executable"]), "unique_real_lib_test_executable")
+         path = Path(row["executable"])
+         artifacts[package] = {"path": str(path),
+-            "pin": checks.artifact_pin(path, target, deadline), "compiler_artifact": row}
+-        _artifact(artifacts[package], package, tree, target, deadline)
++            "pin": None, "compiler_artifact": row}
+     require(len(finished) == 1 and finished[0]["success"] is True and
+             set(artifacts) == set(PACKAGES) and len({a["path"] for a in artifacts.values()}) == 3,
+             "three_unique_successful_lib_test_artifacts")
++    sizes = {}
++    for package, artifact in artifacts.items():
++        path = Path(artifact["path"])
++        require(path.parent == target / "x86_64-unknown-linux-gnu/ci-test/deps" and
++                path.resolve(strict=True) == path, "three_canonical_artifact_paths")
++        sizes[package] = path.stat().st_size
++    require(all(type(n) is int and 0 < n <= 512 * 1024 ** 2 for n in sizes.values()) and
++            sum(sizes.values()) <= 1024 ** 3, "three_artifacts_total_read_reservation")
++    for package, artifact in artifacts.items():
++        _artifact(artifact, package, tree, target, deadline, initial=True)
++        require(artifact["pin"]["bytes"] == sizes[package], "reserved_artifact_size_unchanged")
+     return artifacts
+ 
+ 
+-def _artifact(artifact, package, tree, target, deadline):
++def _artifact(artifact, package, tree, target, deadline, initial=False):
+     row, path = artifact["compiler_artifact"], Path(artifact["path"])
+     directory = tree / "codex-rs" / PACKAGES[package]
+     require(row["reason"] == "compiler-artifact" and
+@@ -167,7 +177,11 @@
+             row["executable"] == str(path) and str(path) in row["filenames"] and
+             path.parent == target / "x86_64-unknown-linux-gnu/ci-test/deps", "fixed_native_lib_test")
+     pin = checks.artifact_pin(path, target, deadline)
+-    require(pin == artifact["pin"], "actual_native_artifact_bytes")
++    if initial:
++        require(artifact["pin"] is None, "fresh_artifact_pin_from_compiler")
++        artifact["pin"] = pin
++    else:
++        require(pin == artifact["pin"], "actual_native_artifact_bytes")
+     return pin
+ 
+ 
+@@ -185,6 +199,8 @@
+ def run_stage(stage, artifacts, tree, target, output, env, deadline, meter):
+     require(STATE["stage"] is None and stage in ("unit29", "cli6"), "one_fixed_native35_stage")
+     require(set(artifacts) == set(PACKAGES), "same_three_compiled_artifacts")
++    require(sum(a["pin"]["bytes"] for a in artifacts.values()) <= 1024 ** 3,
++            "same_three_artifacts_total_read_cap")
+     STATE["stage"] = stage
+     groups = [g for g in GROUPS.values() if g["stage"] == stage]
+     expected = 29 if stage == "unit29" else 6
+--- a/native35_disk.py
++++ b/native35_disk.py
+@@ -1,4 +1,4 @@
+-"""Eighteen complete roots; both OOM outputs retained, same active and aggregate disk caps."""
++"""Twenty-one complete roots; both OOM outputs retained, same active and aggregate disk caps."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -7,7 +7,8 @@
+ import time
+ from byte_inputs import require, check_time, stamp, read_file
+ from cargo_disk import CargoDisk
+-from worker_inputs import RUN_ROOT, WARM_ROOT
++RUN_ROOT = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1")
++WARM_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6")
+ 
+ GIB = 1024 ** 3
+ AGGREGATE_LIMIT = 20 * GIB
+@@ -28,9 +29,12 @@
+     "retained_cancelled_v13": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13"),
+     "retained_oom_v14": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v14"),
+     "retained_oom_v15": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15"),
++    "retained_v16": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16"),
++    "retained_C01": Path("/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1"),
++    "retained_remaining33": Path("/home/qian-qi/.cache/ndu-worker-v16-remaining33-282018167c22-v1"),
+     "retained_cache_repair": Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1"),
+ }
+-ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_v16": RUN_ROOT}
++ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_native35": RUN_ROOT}
+ COPY_LINK = "checkout_v1/codex-rs/vendor/bubblewrap/LICENSE"
+ COPY_PIN = {"bytes": 7, "sha256": "400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22"}
+ NEW_LINK = "dependency_run_v1/cargo_home/git/checkouts/nucleo-425d994cd74b3654/4253de9/matcher/LICENSE"
+@@ -145,10 +149,10 @@
+                     row["bytes"] += st.st_size
+                     if label in ACTIVE_ROOTS:
+                         require(active_prefix + row["bytes"] <= NEW_ROOT_LIMIT,
+-                                "warm_v6_plus_new_v15_12GiB")
++                                "warm_v6_plus_new_native35_12GiB")
+                     total = prefix_bytes + row["bytes"]
+                     self.peak = max(self.peak, total)
+-                    require(total <= AGGREGATE_LIMIT, "all_seventeen_roots_20GiB")
++                    require(total <= AGGREGATE_LIMIT, "all_twenty_one_roots_20GiB")
+                 if strict:
+                     require(stamp(before) == stamp(directory.lstat()), "closed_directory_metadata")
+             if strict:
+@@ -176,7 +180,7 @@
+     def sample(self, root, deadline=None, strict=False):
+         deadline = self.deadline if deadline is None else deadline
+         require(Path(root) == Path(self.assets) and self.samples_attempted < 600,
+-                "same_seventeen_root_meter_sample_cap")
++                "same_twenty_one_root_meter_sample_cap")
+         self.samples_attempted += 1
+         started = time.monotonic_ns()
+         self.last = {"complete": False, "roots": {}, "old_assets_bytes": None,
+@@ -204,10 +208,10 @@
+             self.last_completed_source = {"root": str(root), "complete": True,
+                 "sample": self.samples_attempted, "started_ns": started,
+                 "completed_ns": completed, "aggregate_bytes": total, "active_build_bytes": active,
+-                "old_assets_bytes": old, "seventeen_roots": [str(root),
++                "old_assets_bytes": old, "twenty_one_roots": [str(root),
+                     *(str(v) for v in RETAINED_ROOTS.values()),
+                     *(str(v) for v in ACTIVE_ROOTS.values())],
+-                "scope": "complete seventeen-root observation, sampled not atomic"}
++                "scope": "complete twenty_one-root observation, sampled not atomic"}
+             return self.last["aggregate_bytes"]
+         except BaseException as exc:
+             self.last["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+@@ -221,9 +225,9 @@
+         return self.sample(root)
+ 
+     def report(self):
+-        return {"schema": "ndu.worker.aggregate-disk-meter.v15", "sampled_not_atomic": True,
++        return {"schema": "hepta.native35.aggregate-disk-meter.v1", "sampled_not_atomic": True,
+                 "regular_sizes_counted_by_path": True, "old_assets_limit_bytes": 2 * GIB,
+-                "active_v6_plus_new_v15_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
++                "active_v6_plus_new_native35_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+                 "minimum_free_before_build_bytes": MINIMUM_FREE,
+                 "old": self.base.report(), "retained_roots": {k: str(v) for k, v in RETAINED_ROOTS.items()},
+                 "active_roots": {k: str(v) for k, v in ACTIVE_ROOTS.items()},
+--- a/native35_proc.py
++++ b/native35_proc.py
+@@ -7,7 +7,7 @@
+ import time
+ import byte_inputs as bio
+ from byte_inputs import require, check_time, read_block, close_one, IO
+-from worker_cache_reuse import OLD_ROOT
++OLD_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1")
+ 
+ UNITS = ("hepta-runtime-job-1a2abe23064-d253-23c4a.service",
+          "hepta-runtime-job-1a2ac34f445-d253-24746.service",
+@@ -25,7 +25,10 @@
+          "hepta-runtime-job-1a2ae4441ed-d253-28524.service",
+          "hepta-runtime-job-1a2ae7d222e-d253-28ba2.service",
+          "hepta-runtime-job-1a2aeb55947-d253-29212.service",
+-         "hepta-runtime-job-1a2aed8650a-d253-29549.service")
++         "hepta-runtime-job-1a2aed8650a-d253-29549.service",
++         "hepta-runtime-job-1a2af053c97-d253-29971.service",
++         "hepta-runtime-job-1a2af20dcea-d253-29bed.service",
++         "hepta-runtime-job-1a2af254e3e-d253-29c3a.service")
+ ROOTS = (OLD_ROOT, Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4"),
+@@ -40,7 +43,10 @@
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v13"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v14"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v15"),
+-         Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1"))
++         Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1"),
++         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16"),
++         Path("/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1"),
++         Path("/home/qian-qi/.cache/ndu-worker-v16-remaining33-282018167c22-v1"))
+ UID = 1000
+ PID_CAP, ENTRY_CAP = 4096, 8192
+ CGROUP_CAP, CWD_CAP = 16384, 8192
