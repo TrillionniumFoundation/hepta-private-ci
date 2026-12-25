@@ -142,7 +142,7 @@ pub(super) fn serve_bound_lanes(
                 request_bound: 1,
                 response_bound: 1,
             };
-            workers.push(scope.spawn(move || service.serve(lane, stream, policy, pidfd)));
+            workers.push(scope.spawn(move || service.serve_until(lane, stream, policy, pidfd, end)));
         }
         for worker in workers {
             worker

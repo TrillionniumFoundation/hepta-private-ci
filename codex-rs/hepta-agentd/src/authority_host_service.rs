@@ -5,6 +5,7 @@ use std::io;
 use std::os::fd::OwnedFd;
 use std::os::unix::net::UnixStream;
 use std::sync::Arc;
+use std::time::Instant;
 
 use codex_hepta_contracts::FinalUseBinding;
 use codex_hepta_contracts::FinalUseRevocations;
@@ -307,8 +308,24 @@ impl HostAuthorityService {
         &self,
         lane: HostAuthorityLane,
         stream: UnixStream,
+        policy: HostAuthorityPeerPolicy,
+        owner_pidfd: OwnedFd,
+    ) -> Result<(), HostIssuerTransportError> {
+        let end = Instant::now()
+            .checked_add(policy.lifetime)
+            .ok_or(HostIssuerTransportError::InvalidConfiguration)?;
+        self.serve_until(lane, stream, policy, owner_pidfd, end)
+    }
+
+    /// The launcher retains this absolute end before starting any lane thread.
+    /// Channel construction may shorten it, but scheduling cannot renew it.
+    pub(crate) fn serve_until(
+        &self,
+        lane: HostAuthorityLane,
+        stream: UnixStream,
         mut policy: HostAuthorityPeerPolicy,
         owner_pidfd: OwnedFd,
+        end: Instant,
     ) -> Result<(), HostIssuerTransportError> {
         let bound = match lane {
             HostAuthorityLane::Observation => 16 * 1024,
@@ -325,6 +342,7 @@ impl HostAuthorityService {
             checkpoint.validate_peer(policy.peer).map_err(unavailable)?;
         }
         let mut channel = HostAuthorityPeerChannel::from_stream(stream, policy, owner_pidfd)?;
+        channel.limit_original_end(end)?;
         while channel.exchange(|bytes| self.handle(lane, bytes))? {}
         Ok(())
     }
