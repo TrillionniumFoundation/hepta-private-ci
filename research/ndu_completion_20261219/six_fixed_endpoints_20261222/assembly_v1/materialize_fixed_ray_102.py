@@ -26,7 +26,7 @@ def read(path, pin):
     before=path.lstat()
     need(stat.S_ISREG(before.st_mode) and before.st_nlink==1 and before.st_size==pin["bytes"]
          and before.st_size<=8<<20,"single_complete_input")
-    need(IO["read_bytes"]+before.st_size<=64<<20 and IO["reads"]<2048,"source_read_budget")
+    need(IO["read_bytes"]+before.st_size+1<=64<<20 and IO["reads"]<2048,"source_read_budget")
     with os.fdopen(os.open(path,os.O_RDONLY|os.O_NOFOLLOW),"rb") as stream:
         need(stamp(os.fstat(stream.fileno()))==stamp(before),"opened_source_identity")
         raw=stream.read(before.st_size+1)
@@ -97,7 +97,7 @@ out=(json.dumps(state,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n")
 need(len(out)<=512<<10 and time.monotonic()-START<85,"bounded_final_result")
 with os.fdopen(os.open(RESULT,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600),"wb") as stream:
     need(stream.write(out)==len(out),"complete_result_write"); stream.flush(); os.fsync(stream.fileno())
-need(RESULT.read_bytes()==out,"complete_result_readback")
+need(read(RESULT,identity(out))==out,"complete_result_readback")
 print(json.dumps({"passed":state["passed"],"created":len(state["created"]),"targets":len(state["targets"]),
                   "first_error":state["first_error"],"result":identity(out)},sort_keys=True),flush=True)
 sys.exit(0 if state["passed"] else 1)
