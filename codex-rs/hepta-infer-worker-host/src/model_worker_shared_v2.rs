@@ -297,7 +297,9 @@ fn validate_batch_feature_content_v2(
 }
 
 #[cfg(test)]
-fn validate_batch_partition_v2(requests: &[SharedNeuronFeatureRequestV2]) -> Result<(), Error> {
+pub(super) fn validate_batch_partition_v2(
+    requests: &[SharedNeuronFeatureRequestV2],
+) -> Result<(), Error> {
     let first = requests.first().ok_or(Error::FeatureLimit)?;
     let mut cells = BTreeSet::new();
     if requests.iter().any(|item| {

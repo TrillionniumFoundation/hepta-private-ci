@@ -350,6 +350,7 @@ impl NeuronSharedFeatureBatchDriverV2 for GatedHeadCpuDriverV2 {
         if requests.is_empty() || requests.len() > 32 {
             return Err(Error::RequestCapacity);
         }
+        super::shared_v2::validate_batch_partition_v2(requests)?;
         let next_batch_calls = self
             .batch_calls
             .checked_add(1)
@@ -752,6 +753,10 @@ mod tests {
             driver.run_shared_neuron_features_batch_v2(&handle, &vec![valid.clone(); 33]),
             Err(Error::RequestCapacity)
         ));
+        assert_eq!(
+            driver.run_shared_neuron_features_batch_v2(&handle, &[valid.clone(), valid.clone()]),
+            Err(Error::FeatureContract)
+        );
         assert!(matches!(
             driver.run_shared_neuron_features_batch_v2(&handle, &[valid.clone(), late_invalid]),
             Err(Error::FeatureOutputMismatch)
