@@ -834,3 +834,14 @@ python check_restart_grid.py --root "$out"
 python check_restart_tail.py --object "$out/online_cdf.o"
 (cd "$out" && python "$src/restart_tail.py" "$out/online_cdf.o" "$out")
 ```
+
+字符网络可直接用仓库中的 8 位权重，前两条不需要原文。完整重建先产生静态 256 步表，再编译四份权重。最后一条用 C++ 每帧遍历每个单元并核对独热化简。
+
+```bash
+python restart_boundary_model.py 'To be, or not to ' --dense
+python check_restart_compile.py --native
+(cd "$out" && python "$src/restart_decouple.py" . && python "$src/restart_compile.py" .)
+cmp "$out/boundary8.hxb" boundary8.hxb
+python check_restart_compile.py --native --root "$out"
+(cd "$out" && python "$src/restart_select.py" .)
+```
