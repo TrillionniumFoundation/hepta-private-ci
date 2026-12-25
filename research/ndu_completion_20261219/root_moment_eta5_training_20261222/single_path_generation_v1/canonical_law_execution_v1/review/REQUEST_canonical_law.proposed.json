@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.canonical-single-path-law.request-template.v1",
+  "source_only": true,
+  "stage": "canonical_law",
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1/pycache",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_source_v1/run_canonical_law.py",
+      "--stage",
+      "canonical_law",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/AUTH_canonical_law_v1.json",
+      "--authorization-sha256",
+      "<ROOT_ACTUAL_AUTH_SHA256>"
+    ],
+    "timeout_seconds": 300,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-selected-v2-positive-frontier-law-six-282018167c22-v1"
+  },
+  "source_freeze": {
+    "bytes": 6344,
+    "sha256": "fda06bca13fa508b289f592a6bb28d9be01c1977956f5f1f7e632ac56de6f088"
+  },
+  "source_manifest": {
+    "bytes": 10827,
+    "sha256": "ac3a3393e810893715e928a93f074c9501f75af2b542ba0b2f55cb5097beeb45"
+  },
+  "authorization_template": {
+    "bytes": 6388,
+    "sha256": "845e60398ebbf0f6819bd4425edac1200395ac631c2a038f21793d9d14b464e8"
+  },
+  "expected_work": {
+    "groups": 6,
+    "generate_calls_cap": 1920,
+    "new_full_tree_calls": 0,
+    "full_support_forward_linear_MAC": 24178560,
+    "forward_linear_MAC_reservation": 27832320,
+    "extra_image_exports_cap": 122880,
+    "identity_bytes": 719184,
+    "public_copy_bytes": 2048,
+    "public_hash_bytes": 4096,
+    "saved_paths_compared": 30,
+    "original_strict_paths_preserved": 8
+  },
+  "expected_outputs": {
+    "root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1",
+    "names": [
+      "LAW_initial_baseline_P0.json",
+      "LAW_initial_baseline_P1.json",
+      "LAW_mean600_P0.json",
+      "LAW_mean600_P1.json",
+      "LAW_full_root600_P0.json",
+      "LAW_full_root600_P1.json",
+      "SAVED30_COMPARISON.json",
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "law_files": 6,
+    "law_each_bytes": 3145728,
+    "SAVED30_bytes": 1048576,
+    "RESULT_bytes": 6291456,
+    "total_bytes": 33554432,
+    "late_failure": "FINALIZATION_FAILED.json",
+    "complete_byte_readback": true
+  },
+  "prerequisites": {
+    "qualification": {
+      "job_id": "1a2ae2c9622-d253-282ac",
+      "request_digest": "a2acb24ba97f848fd237b7c1ec33d6880a4e6e656f65090c6b1f7c8aec608f44",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "capture": {
+      "job_id": "1a2ae0123f7-d253-27d8d",
+      "request_digest": "7638bcf1a263c10a4c322b8670d073c1d17e89f5875f7da02de9ae0435da5423",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "original_comparison": {
+      "job_id": "1a2ae5054c3-d253-28690",
+      "request_digest": "f838e1e35428270f0ccd7df489c0528b560510c1a65b5105831b6cb19a6f9c5e",
+      "exit_code": 1,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "actual_canonical_law": null
+  },
+  "preconditions": [
+    "Root reviews/publishes47 immutable source files and completes whole-byte create-only source readback.",
+    "Root fills only source_publication/source_review_complete in AUTH; fixed source/input/prerequisite pins remain unchanged.",
+    "New output root must not exist. This H enumerates six selected-path laws; no previous16/18/capture or full-tree reference is rerun.",
+    "Original negative30 remains exit1 and8/30 strict. Every new error, zero support, incomplete frontier, word mismatch and partial charge is retained; no automatic retry."
+  ],
+  "scope": "New finite selected-path arithmetic law for the same six known training pairs; not old batch-law equivalence, new P/C feasibility, CE, RNG or full physical/decoder proof.",
+  "actual_H": null
+}

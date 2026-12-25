@@ -1,0 +1,215 @@
+--- run_actual_paths.py
++++ run_canonical_law.py
+@@ -1,4 +1,4 @@
+-"""Six fixed actual-weight references and thirty selected paths; inherited bounded outer and Epoch."""
++"""Six fixed canonical single-path laws and saved negative30 comparison; inherited bounded outer/Epoch."""
+ import argparse
+ import ctypes
+ import hashlib
+@@ -11,7 +11,7 @@
+ import traceback
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1")
+-SOURCE = ROOT / "actual_comparison_source_v1"
++SOURCE = ROOT / "canonical_law_source_v1"
+ OUTPUT, STAGE, OUTPUT_CAP = None, None, None
+ IO = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+ READBACK = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+@@ -20,7 +20,10 @@
+ 
+ 
+ def file_limit(name):
+-    return (6 << 20) if name == "RESULT.json" else (3 << 19) if name == "COMPARISONS.json" else (4 << 20)
++    if name == "RESULT.json": return 6 << 20
++    if name in tuple("LAW_" + p + "_P" + str(i) + ".json" for p in
++                     ("initial_baseline", "mean600", "full_root600") for i in (0, 1)): return 3 << 20
++    return (1 << 20) if name == "SAVED30_COMPARISON.json" else (4 << 20)
+ 
+ 
+ def need(ok, why):
+@@ -108,55 +111,32 @@
+ 
+ def actual_inputs(inputs, plan):
+     rows = {n: dict(r) for n, r in inputs["weight_inputs"].items()}
+-    for role in ("qualification", "capture"):
++    for role in ("qualification", "capture", "original_comparison"):
+         prior = plan["prerequisites"][role]
+-        for kind, filename in (("result", "RESULT.json"), ("manifest", "MANIFEST.json")):
++        kinds = (("result", "RESULT.json"), ("manifest", "MANIFEST.json"))
++        if role == "original_comparison": kinds += (("comparisons", "COMPARISONS.json"),)
++        for kind, filename in kinds:
+             rows[role + "_" + kind] = dict(path=str(Path(prior["output"]) / filename), **prior[kind])
+-    need(len(rows) == 12, "eight_original_NPZs_and_four_closed_prerequisites")
++    need(len(rows) == 15, "eight_original_NPZs_and_seven_closed_prerequisites")
+     return rows
+ 
+ 
+-def study_summary(report):
+-    keys = ("schema", "prepared", "completed", "strict_equivalent", "first_error", "first_mismatch",
+-        "final_errors", "identities", "public_before", "public_after", "identity_reserved",
+-        "identity_returned", "public_copy_bytes", "public_hash_bytes", "data_join", "actual_path_calls",
+-        "selected_mac_reserved", "selected_mac_returned", "path_totals", "expected", "scope",
+-        "normal_exact_cost", "total_forward_mac_reserved", "total_forward_mac_returned",
+-        "training_updates", "reverse_calls", "random_draws", "explicit_moment_exp", "root_log_calls",
+-        "physical_budget_pass", "decoder_equivalence", "conditional_uniformity",
+-        "old_batch64_snapshot_word_equivalence")
+-    summary = {k: report.get(k) for k in keys}
+-    calls = [p["work"] for g in report["groups"] for p in g["paths"] if p["work"] is not None]
+-    summary["selected_partial_work"] = {phase: {
+-        k: sum(w[phase][k] for w in calls) for k in (calls[0][phase] if calls else ())}
+-        for phase in ("attempted", "returned")}
+-    summary["groups"] = [dict(policy=g["policy"], index=g["index"], identity=g["identity"],
+-        status=g["status"], paths=[dict(route=p["route"], status=p["status"], error=p["error"])
+-                                 for p in g["paths"]]) for g in report["groups"]]
+-    summary["reference_partial_work"] = {k: v for k, v in report["reference"].items()
+-                                        if k not in ("exports", "reference_nodes")}
+-    summary["decode"] = dict(archives=len(report["decode"]["archives"]),
+-        members=report["decode"]["members"], reserved_bytes=report["decode"]["reserved_bytes"],
+-        returned_bytes=report["decode"]["returned_bytes"])
+-    summary["detail_artifact"] = "COMPARISONS.json"
+-    return summary
+ 
+-
+ def main():
+     global FINAL_DEADLINE, OUTPUT, STAGE, OUTPUT_CAP
+     start = time.monotonic(); FINAL_DEADLINE = start + 280
+     parser = argparse.ArgumentParser(__doc__)
+-    parser.add_argument("--stage", choices=("comparison",), required=True)
++    parser.add_argument("--stage", choices=("canonical_law",), required=True)
+     parser.add_argument("--authorization", type=Path, required=True)
+     parser.add_argument("--authorization-sha256", required=True)
+     args = parser.parse_args()
+-    STAGE, OUTPUT, OUTPUT_CAP = args.stage, ROOT / "actual_comparison_v1", 8 << 20
+-    need(Path(__file__).resolve() == SOURCE / "run_actual_paths.py", "fixed_source_root")
+-    need(args.authorization == ROOT / "AUTH_comparison_v1.json"
++    STAGE, OUTPUT, OUTPUT_CAP = args.stage, ROOT / "canonical_law_pilot_v1", 32 << 20
++    need(Path(__file__).resolve() == SOURCE / "run_canonical_law.py", "fixed_source_root")
++    need(args.authorization == ROOT / "AUTH_canonical_law_v1.json"
+          and args.authorization.stat().st_size <= 65536, "fixed_bounded_AUTH")
+     auth_pin = dict(bytes=args.authorization.stat().st_size, sha256=args.authorization_sha256)
+     auth = json.loads(checked(args.authorization, auth_pin))
+-    need(auth["schema"] == "hepta.single-path.actual-comparison-authorization.v1"
++    need(auth["schema"] == "hepta.canonical-single-path-law.authorization.v1"
+          and auth["stage"] == STAGE and auth["source_root"] == str(SOURCE)
+          and auth["output"] == str(OUTPUT) and auth["source_review_complete"] is True
+          and auth["automatic_retry"] is False and auth["work_seconds"] == 240
+@@ -165,23 +145,24 @@
+          and all(c in "0123456789abcdef" for c in auth["source_publication"]),
+          "actual_Root_stage_authorization")
+     OUTPUT.mkdir(parents=True, exist_ok=False)
+-    record = dict(schema="hepta.single-path.actual-comparison-owner-result.v1", source_revision=1,
++    record = dict(schema="hepta.canonical-single-path-law.owner-result.v1", source_revision=1,
+         stage=STAGE, output=str(OUTPUT), passed=False, first_error=None, final_errors=[],
+         outputs={}, source_before={}, source_after={}, input_before={}, input_after={},
+         source_freeze=auth["source_freeze"], source_manifest=auth["source_manifest"],
+         current_epoch=None, study=None, qualification_admission=None, capture_admission=None,
++        original_comparison_admission=None,
+         authorization=auth, authorization_pin=auth_pin, runtime_preflight_status="not_started",
+-        post_numeric_serialization_scope="Complete comparison JSON follows the inherited numeric after-snapshot. No NPZ serialization, old qualification, capture, training or reverse is executed.")
++        post_numeric_serialization_scope="Law and saved-comparison JSON follows the inherited numeric after-snapshot. No NPZ serialization, old qualification, capture, full-tree reference, training or reverse is executed.")
+     sources, input_paths, expected_inputs, input_caps = {}, {}, {}, {}
+     epoch, study, rounding, report = None, None, None, None
+     try:
+         freeze_raw = checked(SOURCE / "SOURCE_FREEZE.json", auth["source_freeze"])
+         manifest_raw = checked(SOURCE / "SOURCE_MANIFEST.json", auth["source_manifest"])
+         freeze, manifest = json.loads(freeze_raw), json.loads(manifest_raw)
+-        need(freeze["schema"] == "hepta.single-path.actual-comparison-freeze.v1"
++        need(freeze["schema"] == "hepta.canonical-single-path-law.freeze.v1"
+              and freeze["source_root"] == str(SOURCE), "fixed_execution_freeze")
+         sources = freeze["files"]
+-        need(len(sources) == 38 and all("/" not in n and "\\" not in n for n in sources),
++        need(len(sources) == 45 and all("/" not in n and "\\" not in n for n in sources),
+              "bounded_flat_source_set")
+         need(all({k: manifest["files"][n][k] for k in ("bytes", "sha256")} == p for n, p in sources.items()),
+              "source_manifest_freeze_join")
+@@ -189,19 +170,25 @@
+         record["source_before"] = {name: pin(raw) for name, raw in source_raw.items()}
+         core_sources(source_raw, sources)
+         plan, inputs = json.loads(source_raw["EXECUTION_PLAN.json"]), json.loads(source_raw["INPUT_PLAN.json"])
+-        fixed = json.loads(source_raw["FIXED_COMPARISON_PLAN.json"])
+-        need(plan["schema"] == "hepta.single-path.actual-comparison-plan.v1"
++        fixed = json.loads(source_raw["CANONICAL_LAW_PLAN.json"])
++        old_freeze = json.loads(source_raw["OLD_COMPARISON_FREEZE.json"])
++        need(plan["schema"] == "hepta.canonical-single-path-law.execution-plan.v1"
+              and plan["source_root"] == str(SOURCE) and plan["output"] == str(OUTPUT)
+              and auth["profile"] == plan["profile"]
+              and inputs["current_runtime_history"] == plan["current_system"]
+-             and pin(source_raw["FIXED_COMPARISON_PLAN.json"]) == plan["fixed_design"]
++             and pin(source_raw["CANONICAL_LAW_PLAN.json"]) == plan["fixed_design"]
++             and pin(source_raw["OLD_COMPARISON_FREEZE.json"])
++                 == plan["prerequisites"]["original_comparison"]["source_freeze"]
++             and old_freeze["files"] == plan["prerequisites"]["original_comparison"]["source_files"]
+              and fixed["input_npzs"] == inputs["weight_inputs"]
+              and auth["qualification"] == {k: plan["prerequisites"]["qualification"][k]
+-                                          for k in ("actual_H", "result", "manifest")},
+-             "fixed_actual_stage_and_closed_qualification")
++                                          for k in ("actual_H", "result", "manifest")}
++             and auth["original_comparison"] == {k: plan["prerequisites"]["original_comparison"][k]
++                                      for k in ("actual_H", "result", "manifest", "comparisons")},
++             "fixed_canonical_stage_and_closed_prior_records")
+         record["profile"] = plan
+         rows = actual_inputs(inputs, plan)
+-        need(auth["input_paths"] == {n: r["path"] for n, r in rows.items()}, "fixed_twelve_input_paths")
++        need(auth["input_paths"] == {n: r["path"] for n, r in rows.items()}, "fixed_fifteen_input_paths")
+         input_paths = {n: Path(r["path"]) for n, r in rows.items()}
+         expected_inputs = {n: {k: r[k] for k in ("bytes", "sha256")} for n, r in rows.items()}
+         input_caps = {n: (6 << 20 if n.endswith("_result") else 4 << 20) for n in rows}
+@@ -239,7 +226,8 @@
+         import law_run_checks as _unchanged_old_checks
+         import single_path_cases as _unchanged_single_path_checks
+         import evaluate_saved_law
+-        import path_comparison_study as study
++        import canonical_law_study as study
++        import canonical_law_admission as negative_admission
+         import path_comparison_admission as admission
+         need(sys.version_info[:3] == (3, 14, 4) and np.__version__ == "2.3.5"
+              and torch.__version__ == "2.14.0+cpu" and torch.version.cuda is None and torch.version.hip is None,
+@@ -255,14 +243,19 @@
+             input_raw["qualification_manifest"], auth["qualification"], plan["prerequisites"]["qualification"], sources)
+         record["capture_admission"] = admission.capture(input_raw["capture_result"],
+             input_raw["capture_manifest"], plan["prerequisites"]["capture"], sources, inputs)
++        saved, record["original_comparison_admission"] = negative_admission.original_comparison(
++            input_raw["original_comparison_result"], input_raw["original_comparison_manifest"],
++            input_raw["original_comparison_comparisons"], plan["prerequisites"]["original_comparison"],
++            sources, inputs, fixed["contexts"])
+         report = study.new_record()
+-        need(report["expected"] == plan["expected_work"]
+-             and fixed["contexts"] == [{"row": i, "id": n} for i, n in study.CONTEXTS]
+-             and fixed["policies"] == list(study.ORDER), "fixed_predeclared_comparison_scope")
+-        prepared = study.prepare({n: input_raw[n] for n in inputs["weight_inputs"]}, inputs, report)
++        need(fixed["policies"] == list(study.ORDER)
++             and [(r["index"], r["identity"]) for r in fixed["contexts"]] == list(study.CONTEXTS)
++             and fixed["new_full_tree_calls"] == fixed["new_training_updates"]
++                 == fixed["new_reverse_calls"] == 0, "fixed_predeclared_canonical_scope")
++        prepared = study.prepare({n: input_raw[n] for n in inputs["weight_inputs"]}, inputs, report, fixed)
+         epoch.snapshot("before")
+         need(time.monotonic() < start + 240, "work_deadline_before_stage")
+-        study.run(prepared, start + 240, report)
++        study.run(prepared, saved, start + 240, report)
+         need(torch.get_num_threads() == 2 and torch.get_num_interop_threads() == 1
+              and torch.are_deterministic_algorithms_enabled() and rounding() == 0, "numeric_settings_after")
+     except BaseException:
+@@ -283,12 +276,19 @@
+     final(lambda: checked(SOURCE / "SOURCE_FREEZE.json", auth["source_freeze"]))
+     final(lambda: checked(SOURCE / "SOURCE_MANIFEST.json", auth["source_manifest"]))
+     if report is not None:
+-        final(lambda: put("COMPARISONS.json", json_bytes(report)))
+-        record["study"] = study_summary(report)
++        for group in report["groups"]:
++            final(lambda g=group: put(g["artifact"], json_bytes(study.group_payload(g))))
++        saved_work = report["saved30_work"]
++        comparison_payload = dict(result=report["saved30"], work=None if saved_work is None
++            else {k: v for k, v in saved_work.items() if k != "rows"},
++            partial_rows=[] if saved_work is None or report["saved30"] is not None else saved_work["rows"])
++        final(lambda: put("SAVED30_COMPARISON.json", json_bytes(comparison_payload)))
++        final(lambda: record.__setitem__("study", study.summary(report)))
+     record["outputs"] = dict(WRITES["files"])
+-    stage_complete = (report is not None and report["strict_equivalent"] is True
++    stage_complete = (report is not None and report["passed"] is True
+         and record["qualification_admission"] is not None and record["capture_admission"] is not None
+-        and set(record["outputs"]) == {"COMPARISONS.json"})
++        and record["original_comparison_admission"] is not None
++        and set(record["outputs"]) == set(study.OUTPUT_NAMES) | {"SAVED30_COMPARISON.json"})
+     success = (record["first_error"] is None and not record["final_errors"]
+         and record["source_before"] == record["source_after"] == sources
+         and record["input_before"] == record["input_after"] == expected_inputs
