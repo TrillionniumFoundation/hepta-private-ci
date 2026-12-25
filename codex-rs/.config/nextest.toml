@@ -127,6 +127,15 @@ slow-timeout = { period = "45s", terminate-after = 2 }
 max-threads = 1
 
 [[profile.default.overrides]]
+# These two capacity checks fill the actual 64 MiB WAL and replay its retained
+# records. Keep the production limit, real syncs, and all cold-replay checks;
+# serialize their filesystem load and give that workload a bounded watchdog.
+filter = 'package(=codex-hepta-infer-core) & binary(=codex_hepta_infer_core) & (test(=durable_control::neuron::tests::native_compaction_preserves_pending_receipt_space_at_the_actual_wal_limit) | test(=durable_control::neuron::tests::pending_receipt_budget_is_protected_from_other_appends_and_released_by_result))'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 6 }
+retries = 0
+
+[[profile.default.overrides]]
 filter = 'package(codex-hepta-learning-ledger) & test(history_exceeds_v1_record_capacity_without_resetting_chain_or_limits)'
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 6 }

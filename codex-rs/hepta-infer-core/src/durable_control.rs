@@ -796,6 +796,10 @@ impl DurableInferenceControl {
             return Err(error);
         }
         let started = std::time::Instant::now();
+        // Once persistence begins, an unwind must not reuse an in-memory view
+        // that may lag the durable journal. Clear only after the append and
+        // its observations have returned and local byte accounting is updated.
+        self.poisoned = true;
         let persisted = self
             .file
             .write_all(encoded.as_bytes())
@@ -810,6 +814,7 @@ impl DurableInferenceControl {
             return Err(error.into());
         }
         self.journal_bytes = next_bytes;
+        self.poisoned = false;
         Ok(())
     }
 }
@@ -1295,3 +1300,7 @@ mod production_tests;
 #[cfg(test)]
 #[path = "durable_control_metrics_tests.rs"]
 mod metrics_tests;
+
+#[cfg(test)]
+#[path = "durable_metrics_panic_tests.rs"]
+mod metrics_panic_tests;

@@ -50,6 +50,9 @@ impl DurableInferenceControl {
     /// This reports telemetry health only. A durable flush and the caller's
     /// independent authorization checks are still required for qualification.
     pub fn production_metrics_ready(&self) -> bool {
+        if self.poisoned {
+            return false;
+        }
         let Some(sink) = &self.metrics.sink else {
             return false;
         };
@@ -90,6 +93,8 @@ impl DurableInferenceControl {
 
 impl WalMetrics {
     pub(super) fn record(&self, path: &Path, encoded: &str, started: Instant, succeeded: bool) {
+        #[cfg(test)]
+        super::metrics_panic_tests::panic_if_armed();
         if let Some(sink) = &self.sink
             && sink
                 .record(PhaseMetricEventV1 {
