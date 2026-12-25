@@ -14,6 +14,9 @@ use std::time::Duration;
 #[path = "cell_paired_forecast_tests.rs"]
 mod forecast;
 
+#[path = "cell_outside_series_tests.rs"]
+mod outside;
+
 const CASE: &str = "cell_journal::tests::temporal::paired::native::four_process_pair";
 const PHASE: &str = "HEPTA_TEST_PAIR_PHASE";
 const PEER: &str = "HEPTA_TEST_PAIR_SOCKET";

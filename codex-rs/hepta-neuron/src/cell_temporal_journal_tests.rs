@@ -115,7 +115,16 @@ impl CellInputEncoderV1<TemporalTraceConfigV1> for TraceEncoder {
 }
 
 #[derive(Default)]
+enum FixtureReadout {
+    #[default]
+    Zero,
+    #[cfg(unix)]
+    Current,
+}
+
+#[derive(Default)]
 struct RecordedModel {
+    readout: FixtureReadout,
     calls: usize,
     reads: usize,
     receipt: Option<NeuronFeatureReceiptV1>,
@@ -145,7 +154,17 @@ impl NeuronInferenceControlPort for RecordedModel {
                 encoder_digest: request.encoder_digest,
                 head_digest: request.head_digest,
                 drive_q24: request.feature_vector_q24.clone(),
-                prediction_q24: vec![0; 2],
+                prediction_q24: match self.readout {
+                    FixtureReadout::Zero => vec![0; 2],
+                    #[cfg(unix)]
+                    FixtureReadout::Current => vec![
+                        *request
+                            .feature_vector_q24
+                            .first()
+                            .ok_or(NeuronModelError::Rejected)?,
+                        0,
+                    ],
+                },
                 queue_age_micros: 3,
                 latency_micros: 20,
                 observed_memory_bytes: 4096,

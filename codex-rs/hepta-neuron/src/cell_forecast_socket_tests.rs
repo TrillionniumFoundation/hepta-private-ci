@@ -17,17 +17,23 @@ impl CreditPeer {
         let Some(path) = std::env::var_os("HEPTA_TEST_FORECAST_PEER") else {
             return Ok(None);
         };
-        let mut channel = UnixStream::connect(path)?;
+        Self::from_channel(UnixStream::connect(path)?, scenario).map(Some)
+    }
+
+    pub(crate) fn from_channel(
+        mut channel: UnixStream,
+        scenario: u8,
+    ) -> Result<Self, std::io::Error> {
         let limit = Some(Duration::from_secs(15));
         channel.set_write_timeout(limit)?;
         channel.set_read_timeout(limit)?;
         channel.write_all(&[scenario])?;
         let mut image = [0; 32];
         channel.read_exact(&mut image)?;
-        Ok(Some(Self {
+        Ok(Self {
             channel,
             image: Digest32::from_array(image),
-        }))
+        })
     }
 
     fn exchange(&mut self, source: &[u8], output: &mut [u8; 80]) -> Result<u64, std::io::Error> {
