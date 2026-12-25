@@ -748,3 +748,16 @@ python restart_solve_package.py "$out/solve_job.py"
 (cd "$out" && python -c 'import solve_job as a; a.case(a.create(True),137,128,2048,2)')
 (cd "$out" && python solve_job.py)
 ```
+
+字符因果预测。将 [字符文件](https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt) 另存为输出目录的 `shakespeare_bytes.txt`。默认短检查不用原文。完整计数和 CPU 缩小检查先验证输入摘要。设备版本会读取同一公开文件。
+
+```bash
+python check_restart_char.py --file "$out/shakespeare_bytes.txt"
+python restart_char_package.py "$out/char_job.py"
+(
+cd "$out"
+python "$src/restart_char_counts.py" shakespeare_bytes.txt
+python -c 'import char_job as a; a.run_char("shakespeare_bytes.txt")'
+python char_job.py
+)
+```
