@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.root-moment-eta5-training.semantic-test-plan.v1",
+  "status": "source_only_not_executed",
+  "entry": {
+    "name": "test_root_moment_eta5.py",
+    "bytes": 13099,
+    "sha256": "3d172dae9b5972ac357f4fea052b61b1f187a17cbfe61e97e6bbfb8a7ae76b06",
+    "blob_sha": "01a7a620d818ae7bbca9736344cf1b8f1099e592",
+    "lines": 262,
+    "full_readback_equal": true
+  },
+  "test_count": 8,
+  "tests": [
+    {
+      "name": "test_two_leaf_mean_increases_root_ce_decreases",
+      "purpose": "两叶均值目标与根 CE 的确切分歧，另核 M 导数和中心差分。",
+      "formula": "p=(1/2,1/2), c=0, r±=a+bθ±θ; a=1/2,b=1/4,θ=1/4. U'=b>0; J'=b−tanh(5θ)<0; M=e^(−5(a+bθ))cosh(5θ).",
+      "expected": "Both analytic signs and explicit θ±10^-6 comparison; dM analytic/autograd/central difference agree."
+    },
+    {
+      "name": "test_probability_parameter_gradient_and_difference",
+      "purpose": "概率路径未 detach。",
+      "formula": "p=sigmoid(θ), r=(0.2,0.8), c=0; dM=p(1−p)(e^-1−e^-4), θ=0.3.",
+      "expected": "Nonzero analytic, autograd and central-difference derivatives agree."
+    },
+    {
+      "name": "test_reward_parameter_gradient_and_difference",
+      "purpose": "奖励路径未 detach。",
+      "formula": "p=(1/4,3/4), r=(θ,0.7), c=0; dM=−5(1/4)e^(−5θ), θ=0.4.",
+      "expected": "Strictly negative analytic, autograd and central-difference derivatives agree."
+    },
+    {
+      "name": "test_fixed_cost_contributes_through_probability_gradient",
+      "purpose": "固定叶成本仍通过分布产生导数。",
+      "formula": "p=sigmoid(−0.2), g=(0.5,0.5), c=(6080,14496), fee=5e−6. dE[c]=(c0−c1)p(1−p); dU=−fee*dE[c].",
+      "expected": "Constant costs require no gradient; expected-cost derivative is nonzero. Net-reward moment derivative includes both fixed costs."
+    },
+    {
+      "name": "test_sample_count_weighted_batches_equal_full_moment",
+      "purpose": "同一参数点完整 M 与分批 M 的样本数加权一致；梯度也一致。",
+      "formula": "Four fixed rows partitioned as 1+3: M_all=(M_1+3 M_3)/4; same identity for derivative.",
+      "expected": "Values/gradients equal; unweighted two-batch average differs. Loss([1,4])=2.5 with gradient (0.5,0.5), without log."
+    },
+    {
+      "name": "test_default_model_values_and_gradients_match_parent",
+      "purpose": "旧默认算术、输出字段和梯度回归。",
+      "formula": "Full byte-identical original JointLowCost vs candidate, deterministic two-row arrays, four old arms plus joint greedy path.",
+      "expected": "Every old output, parameter and present gradient tensor is torch.equal; absent gradients remain absent."
+    },
+    {
+      "name": "test_root_mode_one_tree_and_independent_leaf_oracle",
+      "purpose": "真实 320 叶实现、单树调用、独立标量 oracle、生成器及控制器梯度和评分接线。",
+      "formula": "For each of two rows, math.fsum(p_i*math.exp(−5*(g_i−fee*c_i))) over all 320 returned leaves.",
+      "expected": "Exactly one delegated tree/reward call per objective; 2×320 law; scalar moment agreement; actor/generator gradients finite; score_training preserves per-row moments and mean."
+    },
+    {
+      "name": "test_explicit_mode_and_moment_admission",
+      "purpose": "新 profile 限定和不合法 moment 拒绝。",
+      "formula": "Unknown mode; root+static_T; root+greedy; empty/nonpositive/nonfinite/wrong-rank moment.",
+      "expected": "Specified ValueError; invalid model modes before tree; invalid fit modes before args/output/model/data access."
+    }
+  ],
+  "arithmetic": {
+    "dtype": "torch.float64",
+    "analytic_isclose_rtol": 2e-12,
+    "analytic_isclose_atol": 2e-12,
+    "finite_difference_step": 0.000001,
+    "finite_difference_rtol": 0.000002,
+    "finite_difference_atol": 2e-9,
+    "complete_320_leaf_oracle_rtol": 5e-13,
+    "complete_320_leaf_oracle_atol": 5e-13,
+    "default_tensor_values_and_gradients": "exact torch.equal within one fixed runtime; not a cross-runtime bitwise promise"
+  },
+  "fixtures": {
+    "generator": "All 16 actual parameter shapes; arange/mod/dyadic constants, no RNG or checkpoint read",
+    "actor": "Actual 96×3 weights, 3 bias, 96 mean/scale; deterministic dyadic constants",
+    "rows": 2,
+    "input_shape": [
+      2,
+      128
+    ],
+    "target_shape": [
+      2,
+      64
+    ],
+    "labels": [
+      1,
+      7
+    ],
+    "ids": [
+      0,
+      1
+    ],
+    "checkpoint_read": false,
+    "training_data_read": false,
+    "optimizer_updates": 0,
+    "real_model_subclass": "CountedModel delegates super().tree and super().flat_rewards unchanged; only call counting and retaining rewards",
+    "mock_model_or_module": false,
+    "real_file_writes_in_test": false
+  },
+  "invocation": {
+    "working_directory": "Root-created isolated candidate directory with the four mapped adjacent modules",
+    "executable": null,
+    "argv_after_executable": [
+      "-B",
+      "test_root_moment_eta5.py"
+    ],
+    "root_must_bind": [
+      "fixed interpreter and NumPy/Torch runtime with CPU float64 support",
+      "all source identities including unchanged parent_model.py/common.py",
+      "bounded execution request, output collection and actual terminal result"
+    ],
+    "H_request": null,
+    "qualification_result": null
+  },
+  "limits_of_claim": [
+    "No candidate import, AST parsing, numerical evaluation, optimizer step, H or test execution occurred in source preparation.",
+    "The tests include real tensor model evaluation when Root executes them; they are not a stdlib-only qualification.",
+    "The fixed-parameter 1+3 partition identity makes no claim about losses evaluated after different optimizer updates.",
+    "Scalar log is used only by the two-leaf counterexample oracle, never by the new training loss.",
+    "No physical q+, outward-interval certification, external-domain improvement or training-run budget is qualified by this source package."
+  ]
+}

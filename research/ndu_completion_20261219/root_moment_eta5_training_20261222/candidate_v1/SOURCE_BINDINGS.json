@@ -1,0 +1,196 @@
+{
+  "schema": "hepta.root-moment-eta5-training.source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "logical_candidate_directory": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/candidate_v1",
+  "parent_ref": "e0d4ad9ec4526b10e952214d3b83b73d9b6688a5",
+  "parent_directory": "research/ndu_completion_20261219/joint_low_cost_training_20261221",
+  "parent_files": [
+    {
+      "path": "research/ndu_completion_20261219/joint_low_cost_training_20261221/model.py",
+      "ref": "e0d4ad9ec4526b10e952214d3b83b73d9b6688a5",
+      "blob_sha": "c21205677686c71407528d618f92ebadbdf66fae",
+      "bytes": 9383,
+      "sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891",
+      "first_last_full_equal": true
+    },
+    {
+      "path": "research/ndu_completion_20261219/joint_low_cost_training_20261221/train.py",
+      "ref": "e0d4ad9ec4526b10e952214d3b83b73d9b6688a5",
+      "blob_sha": "b1aa53d03aeb7d6340416d74a99868f0f269b90d",
+      "bytes": 13593,
+      "sha256": "fff8a30aedce78ca020f1da33d51593162fcf1615e4503d01ce5882d8ee105c3",
+      "first_last_full_equal": true
+    },
+    {
+      "path": "research/ndu_completion_20261219/joint_low_cost_training_20261221/common.py",
+      "ref": "e0d4ad9ec4526b10e952214d3b83b73d9b6688a5",
+      "blob_sha": "1a8104b54f489ba08e613c5337a436985082496d",
+      "bytes": 7157,
+      "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952",
+      "first_last_full_equal": true
+    }
+  ],
+  "replacements": [
+    {
+      "relative_path": "model.py",
+      "parent": {
+        "path": "research/ndu_completion_20261219/joint_low_cost_training_20261221/model.py",
+        "ref": "e0d4ad9ec4526b10e952214d3b83b73d9b6688a5",
+        "blob_sha": "c21205677686c71407528d618f92ebadbdf66fae",
+        "bytes": 9383,
+        "sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891",
+        "first_last_full_equal": true
+      },
+      "candidate": {
+        "name": "model.py",
+        "bytes": 10136,
+        "sha256": "0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16",
+        "blob_sha": "6653e8041cc9214523510f2f23d6d7df3e412929",
+        "lines": 193,
+        "full_readback_equal": true
+      }
+    },
+    {
+      "relative_path": "train.py",
+      "parent": {
+        "path": "research/ndu_completion_20261219/joint_low_cost_training_20261221/train.py",
+        "ref": "e0d4ad9ec4526b10e952214d3b83b73d9b6688a5",
+        "blob_sha": "b1aa53d03aeb7d6340416d74a99868f0f269b90d",
+        "bytes": 13593,
+        "sha256": "fff8a30aedce78ca020f1da33d51593162fcf1615e4503d01ce5882d8ee105c3",
+        "first_last_full_equal": true
+      },
+      "candidate": {
+        "name": "train.py",
+        "bytes": 15367,
+        "sha256": "53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808",
+        "blob_sha": "2a953759ed032f5443c8afad7938b97fc77ef81e",
+        "lines": 255,
+        "full_readback_equal": true
+      }
+    }
+  ],
+  "fixtures": {
+    "entry": {
+      "name": "test_root_moment_eta5.py",
+      "bytes": 13099,
+      "sha256": "3d172dae9b5972ac357f4fea052b61b1f187a17cbfe61e97e6bbfb8a7ae76b06",
+      "blob_sha": "01a7a620d818ae7bbca9736344cf1b8f1099e592",
+      "lines": 262,
+      "full_readback_equal": true
+    },
+    "required_adjacent_modules": [
+      {
+        "relative_path": "model.py",
+        "identity": {
+          "name": "model.py",
+          "bytes": 10136,
+          "sha256": "0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16",
+          "blob_sha": "6653e8041cc9214523510f2f23d6d7df3e412929",
+          "lines": 193,
+          "full_readback_equal": true
+        },
+        "role": "actual candidate production model"
+      },
+      {
+        "relative_path": "train.py",
+        "identity": {
+          "name": "train.py",
+          "bytes": 15367,
+          "sha256": "53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808",
+          "blob_sha": "2a953759ed032f5443c8afad7938b97fc77ef81e",
+          "lines": 255,
+          "full_readback_equal": true
+        },
+        "role": "actual candidate fit, scoring and loss functions"
+      },
+      {
+        "relative_path": "common.py",
+        "identity": {
+          "path": "research/ndu_completion_20261219/joint_low_cost_training_20261221/common.py",
+          "ref": "e0d4ad9ec4526b10e952214d3b83b73d9b6688a5",
+          "blob_sha": "1a8104b54f489ba08e613c5337a436985082496d",
+          "bytes": 7157,
+          "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952",
+          "first_last_full_equal": true
+        },
+        "role": "unchanged original utility and training support"
+      },
+      {
+        "relative_path": "parent_model.py",
+        "identity": {
+          "path": "research/ndu_completion_20261219/joint_low_cost_training_20261221/model.py",
+          "ref": "e0d4ad9ec4526b10e952214d3b83b73d9b6688a5",
+          "blob_sha": "c21205677686c71407528d618f92ebadbdf66fae",
+          "bytes": 9383,
+          "sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891",
+          "first_last_full_equal": true
+        },
+        "role": "byte-identical full original model under an independent import name; no mock"
+      }
+    ],
+    "original_alias_bytes_must_be_unchanged": true
+  },
+  "patch": {
+    "name": "ROOT_MOMENT_ETA5.patch",
+    "bytes": 8351,
+    "sha256": "295c6c90f117ba329ee0ef6adfa6504699f1637ad587e27bcbe304663bdee134",
+    "blob_sha": "95955a8e0fefb55f674be5028bc95202991ec326",
+    "lines": 145,
+    "full_readback_equal": true,
+    "strip": 1,
+    "relative_base": "parent_directory or isolated copy",
+    "fuzz": 0,
+    "hunks": 9,
+    "added": 55,
+    "deleted": 11,
+    "verification": [
+      {
+        "path": "model.py",
+        "hunks": 3,
+        "added": 18,
+        "deleted": 4,
+        "exact_forward": true,
+        "exact_reverse": true
+      },
+      {
+        "path": "train.py",
+        "hunks": 6,
+        "added": 37,
+        "deleted": 7,
+        "exact_forward": true,
+        "exact_reverse": true
+      }
+    ]
+  },
+  "unchanged_text_regions": {
+    "main": true,
+    "static": true,
+    "model_before_objective": true,
+    "exported": true
+  },
+  "api": {
+    "default": "mean_utility",
+    "new_mode": "root_moment_eta5",
+    "eta": 5,
+    "model": "JointLowCost.objective(..., objective_mode='root_moment_eta5')",
+    "training": "fit(..., objective_mode='root_moment_eta5')",
+    "static_T_in_new_mode": "rejected before fit filesystem/model access",
+    "greedy_in_new_mode": "rejected before model tree evaluation",
+    "legacy_cli_and_main_changed": false,
+    "new_cli_or_training_plan_added": false
+  },
+  "status": {
+    "source_only": true,
+    "candidate_imported": false,
+    "ast_or_compile_executed": false,
+    "fixtures_executed": false,
+    "optimizer_or_model_executed": false,
+    "host_write": false,
+    "H_dispatch": false,
+    "tree_commit_ref_write": false,
+    "actual_result": null,
+    "production_runtime_profile": null,
+    "legacy_freeze_admits_modified_sources": false
+  }
+}
