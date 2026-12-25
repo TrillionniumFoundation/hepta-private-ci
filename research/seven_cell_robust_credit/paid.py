@@ -80,11 +80,18 @@ def gate(lib):
     return api
 
 
-def plan(visible, ledger, lib, arm, dest):
+def plan(visible, ledger, lib, arm, dest, *readback):
     locked = json.loads((HERE/"locks.json").read_bytes())["labels"]
     raw = ledger.read_bytes()
     require(sha256(raw).hexdigest() == locked["actions_sha256"], "lock")
     masks = json.loads(raw)["rows"]
+    native = None
+    if readback:
+        rows, digest = readback
+        material = rows.read_bytes()
+        require(arm == "label" and sha256(material).hexdigest() == str(digest), "native binding")
+        native = json.loads(material)
+        require(len(native) == 256, "native coverage")
     api = gate(lib)
     orders = []
     with np.load(visible) as v:
@@ -100,6 +107,16 @@ def plan(visible, ledger, lib, arm, dest):
             pred, count = vote(y, near)
             group = 4*count + 2*(y[near[:, 0]] == pred) + (r > median)
             mask = masks[j][0][NAMES.index(arm)]
+            if native is not None:
+                row = native[j]
+                pairs = row["groups"]
+                require(row["task"] == j and row["rows"] == len(c) and
+                        len(dict(pairs)) == len(pairs) and set(group.tolist()) <= set(dict(pairs)),
+                        "native group coverage")
+                require(all(type(g) is int and 0 <= g < 32 and type(bit) is int
+                            and bit == (mask >> g) & 1 for g, bit in pairs), "native disagreement")
+                # Final read decisions come from the reopened CLI outputs.
+                mask = sum(bit << g for g, bit in pairs)
             remaining = len(c)*width
             selected = []
             for row, g in enumerate(group.tolist()):
@@ -108,6 +125,8 @@ def plan(visible, ledger, lib, arm, dest):
                 if amount:
                     selected.append(row)
                     remaining -= amount
+            if native is not None:
+                require(len(selected) == native[j]["reads"], "native read tally")
             orders.append([k, metric, int(v[k+"_offset"]), width, pred.tolist(), selected])
     write(dest, json.dumps(orders, separators=(",", ":")).encode())
 
