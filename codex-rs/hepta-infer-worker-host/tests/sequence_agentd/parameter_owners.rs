@@ -42,12 +42,14 @@ pub(super) struct OwnedParameters {
 }
 
 impl OwnedParameters {
-    pub(super) fn new(root: &Path, parameter_root: &Path, value: &Fixture, expiry: u64) -> Result<Self> {
-        let material = reader::parameter_material(
-            expiry,
-            generation(/*value*/ 1),
-            &id("cell.agentd"),
-        );
+    pub(super) fn new(
+        root: &Path,
+        parameter_root: &Path,
+        value: &Fixture,
+        expiry: u64,
+    ) -> Result<Self> {
+        let material =
+            reader::parameter_material(expiry, generation(/*value*/ 1), &id("cell.agentd"));
         let mut artifacts = artifacts::Artifacts::new(root, b"encoder", b"sequence-adapter")?;
         let manifests = artifacts.publish_head(/*generation*/ 1, &material.head_bytes)?;
         let artifact = checked(LoadedSequenceHeadV1::load(
@@ -101,8 +103,12 @@ impl OwnedParameters {
         checked(bundle.seal())?;
         files::create_dir(parameter_root)?;
         let fresh = |name: &str| -> Result<File> {
-            Ok(OpenOptions::new().read(true).write(true).create_new(true)
-                .mode(0o600).open(parameter_root.join(name))?)
+            Ok(OpenOptions::new()
+                .read(true)
+                .write(true)
+                .create_new(true)
+                .mode(0o600)
+                .open(parameter_root.join(name))?)
         };
         let parameter_config = AgentdCellParameterJournalConfigV1 {
             scope: origin_scope.clone(),
@@ -112,15 +118,25 @@ impl OwnedParameters {
         };
         let witness = parameter_witness(fresh("witness")?, &parameter_config)?;
         let mut parameter_owner = checked(AgentdCellParameterJournalV1::bootstrap(
-            fresh("journal")?, witness, parameter_config.clone(),
+            fresh("journal")?,
+            witness,
+            parameter_config.clone(),
         ))?;
         let predecessor = checked(parameter_owner.owner())?.head_digest();
-        let receipt = checked(parameter_owner.publish(CellParameterBundlePublishRequestV1 {
-            operation_id: bundle.bundle_id.clone(), expected_head_digest: predecessor,
-            bundle: bundle.clone(),
-        }))?;
+        let receipt = checked(
+            parameter_owner.publish(CellParameterBundlePublishRequestV1 {
+                operation_id: bundle.bundle_id.clone(),
+                expected_head_digest: predecessor,
+                bundle: bundle.clone(),
+            }),
+        )?;
         File::open(parameter_root)?.sync_all()?;
-        File::open(parameter_root.parent().ok_or("parameter directory parent")?)?.sync_all()?;
+        File::open(
+            parameter_root
+                .parent()
+                .ok_or("parameter directory parent")?,
+        )?
+        .sync_all()?;
         let source = material.sequence.identity();
         let output_schema = digest("managed-scalar-output-schema");
         let layout = AgentdSequenceParameterLayoutV1 {
@@ -205,17 +221,25 @@ impl OwnedParameters {
     pub(super) fn reopen_parameters(self, root: &Path, expected: JournalAnchor) -> Result<Self> {
         let original = Arc::try_unwrap(self.parameters)
             .map_err(|_| "live Reader prevents original parameter owner close")?;
-        let mut original = original.into_inner().map_err(|_| "original parameter mutex")?;
+        let mut original = original
+            .into_inner()
+            .map_err(|_| "original parameter mutex")?;
         if checked(original.current_anchor())? != Some(expected) {
             return Err("original independently retained parameter witness".into());
         }
         drop(original);
         let existing = |name: &str| -> Result<File> {
-            Ok(OpenOptions::new().read(true).write(true).open(root.join(name))?)
+            Ok(OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(root.join(name))?)
         };
         let witness = parameter_witness(existing("witness")?, &self.parameter_config)?;
         let mut recovered = checked(AgentdCellParameterJournalV1::recover(
-            existing("journal")?, witness, self.parameter_config.clone(), expected,
+            existing("journal")?,
+            witness,
+            self.parameter_config.clone(),
+            expected,
         ))?;
         let owner = checked(recovered.owner())?;
         let replay = checked(owner.replay_receipt(&self.receipt))?;
@@ -223,12 +247,16 @@ impl OwnedParameters {
             disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
             ..self.receipt.clone()
         };
-        if replay != expected_replay || owner.current() != Some(&self.bundle)
+        if replay != expected_replay
+            || owner.current() != Some(&self.bundle)
             || owner.head_digest() != self.receipt.head_digest
         {
             return Err("recovered original parameter receipt and bundle".into());
         }
-        Ok(Self { parameters: Arc::new(Mutex::new(recovered)), ..self })
+        Ok(Self {
+            parameters: Arc::new(Mutex::new(recovered)),
+            ..self
+        })
     }
 
     pub(super) fn provider(&self) -> Result<SequenceReaderProviderV1> {
@@ -265,7 +293,10 @@ impl OwnedParameters {
             },
             &trust,
         ))?;
-        let owner = self.artifacts.owner.lock()
+        let owner = self
+            .artifacts
+            .owner
+            .lock()
             .map_err(|_| "fixture artifact mutex")?;
         let current = checked(owner.current_registry_view(/*now*/ 20))?;
         let manifest = current
@@ -274,8 +305,7 @@ impl OwnedParameters {
             .ok_or("original selected manifest")?;
         let mut signed = SignedArtifactSelectionV1 {
             selection_id: checked(AgentdCellParameterNextUseV1::selection_id_for(
-                &origin,
-                &target,
+                &origin, &target,
             ))?,
             artifact_id: manifest.artifact_id.clone(),
             registry_id: trust.registry_id,
@@ -317,18 +347,30 @@ impl OwnedParameters {
     }
 }
 
-fn parameter_witness(file: File, config: &AgentdCellParameterJournalConfigV1) -> Result<FileAnchorWitnessStore> {
-    checked(FileAnchorWitnessStore::open(file, JournalScope {
-        scope_digest: config.scope.digest(), objective_digest: config.owner_binding,
-    }, generation(/*value*/ 1), config.maximum_records))
+fn parameter_witness(
+    file: File,
+    config: &AgentdCellParameterJournalConfigV1,
+) -> Result<FileAnchorWitnessStore> {
+    checked(FileAnchorWitnessStore::open(
+        file,
+        JournalScope {
+            scope_digest: config.scope.digest(),
+            objective_digest: config.owner_binding,
+        },
+        generation(/*value*/ 1),
+        config.maximum_records,
+    ))
 }
 
 fn reference(manifest: &LearningArtifactManifestV2) -> Result<CasArtifactRefV1> {
     Ok(CasArtifactRefV1 {
         artifact_id: manifest.artifact_id.clone(),
         content_digest: manifest.bytes_digest,
-        manifest_digest: checked(validate_artifact_manifest_v2(manifest.clone(), /*now*/ 20))?
-            .manifest_digest,
+        manifest_digest: checked(validate_artifact_manifest_v2(
+            manifest.clone(),
+            /*now*/ 20,
+        ))?
+        .manifest_digest,
         compatibility_digest: manifest.compatibility_digest,
         encoded_size_bytes: manifest.encoded_size_bytes,
     })

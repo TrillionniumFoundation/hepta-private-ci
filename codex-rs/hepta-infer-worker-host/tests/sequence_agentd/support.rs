@@ -151,12 +151,8 @@ pub(super) fn metrics_for_generation(
     context: &SequenceReaderPlanContextV1,
     generation: Generation,
 ) -> NeuronMetricsGroupCommitWriterV1 {
-    NeuronMetricsGroupCommitWriterV1::open(
-        open(path, "metrics"),
-        context.scope_digest,
-        generation,
-    )
-    .expect("original metrics")
+    NeuronMetricsGroupCommitWriterV1::open(open(path, "metrics"), context.scope_digest, generation)
+        .expect("original metrics")
 }
 
 pub(super) fn owners(

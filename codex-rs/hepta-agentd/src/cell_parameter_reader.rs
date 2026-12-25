@@ -185,13 +185,16 @@ impl AgentdCellParameterReaderV1 {
             let bundle = owner.current().ok_or(AgentdCellParameterErrorV1::Binding)?;
             check_selection(bundle, &selected)?;
             let artifacts = artifacts_guard.insert(artifacts_owner.try_lock().map_err(lock_error)?);
-            loaded = Some(load_owned_cell_parameter_closure_v1(
-                owner,
-                artifacts,
-                &selected.receipt,
-                input.take().ok_or(AgentdCellParameterErrorV1::Binding)?,
-                &mut clock,
-            ).map_err(AgentdCellParameterErrorV1::Closure)?);
+            loaded = Some(
+                load_owned_cell_parameter_closure_v1(
+                    owner,
+                    artifacts,
+                    &selected.receipt,
+                    input.take().ok_or(AgentdCellParameterErrorV1::Binding)?,
+                    &mut clock,
+                )
+                .map_err(AgentdCellParameterErrorV1::Closure)?,
+            );
             Ok(())
         })?;
         let loaded = loaded.ok_or(AgentdCellParameterErrorV1::Binding)?;
@@ -238,7 +241,8 @@ impl AgentdCellParameterReaderV1 {
         let mut artifacts_guard = None;
         parameters.with_current(&mut |owner| {
             let artifacts = artifacts_guard.insert(artifacts_owner.try_lock().map_err(lock_error)?);
-            self.loaded.revalidate(owner, artifacts, (self.clock)())
+            self.loaded
+                .revalidate(owner, artifacts, (self.clock)())
                 .map_err(AgentdCellParameterErrorV1::Closure)
         })?;
         self.invalidated = false;

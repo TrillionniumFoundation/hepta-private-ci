@@ -35,7 +35,10 @@ impl AgentdCellScoringPortV1 for Observer {
         let checkpoint = features.checkpoint();
         assert_eq!(checkpoint.receipt.scope, self.target);
         assert_eq!(checkpoint.receipt.bundle_digest, self.bundle);
-        assert_eq!(checkpoint.partition_snapshot.definition_digest, self.definition);
+        assert_eq!(
+            checkpoint.partition_snapshot.definition_digest,
+            self.definition
+        );
         assert!(!checkpoint.journal_header_digest.is_zero());
         assert!(!self.selection.is_zero());
         let scored = self.inner.score_committed(features, request)?;
@@ -58,16 +61,23 @@ async fn selected_durable_parameter_next_use_commits_and_replays_once() -> issue
     let (template, _) = signed::signed_fixture();
     let parameter_path = directory.path().join("parameter-artifacts");
     let parameter_owner_path = directory.path().join("parameter-owner");
-    let mut parameters = owned::OwnedParameters::new(&parameter_path, &parameter_owner_path, &template, expiry)?;
+    let mut parameters =
+        owned::OwnedParameters::new(&parameter_path, &parameter_owner_path, &template, expiry)?;
     let mut target = parameters.origin_scope.clone();
     target.run_id = template.request.run_id.clone();
     assert_ne!(target.run_id, parameters.origin_scope.run_id);
     // Sign once for this target; cold replay retains these exact selection bytes.
     let selection = parameters.select(&parameter_path, target.clone())?;
     let (original_parameter_head, parameter_anchor) = {
-        let mut owner = parameters.parameters.lock().expect("original durable parameter owner");
+        let mut owner = parameters
+            .parameters
+            .lock()
+            .expect("original durable parameter owner");
         let head = owner.owner().expect("original current core").head_digest();
-        let anchor = owner.current_anchor().expect("original witness").expect("acknowledged seed");
+        let anchor = owner
+            .current_anchor()
+            .expect("original witness")
+            .expect("acknowledged seed");
         (head, anchor)
     };
     let parameter_files = parameter_bytes(&parameter_owner_path)?;
@@ -133,28 +143,29 @@ async fn selected_durable_parameter_next_use_commits_and_replays_once() -> issue
             /*drive_index*/ 0,
         )
         .expect("actual original-owner Reader composition");
-        let stage = prepared.into_stage(AgentdSequenceParameterStageOwnersV1 {
-            run: ordinary.run,
-            host: ordinary.host,
-            control: ordinary.control,
-            context: ordinary.context,
-            attempt_file: ordinary.attempt_file,
-            resources: ordinary.resources,
-            step: ordinary.step,
-            clock_micros: ordinary.clock_micros,
-            scorer: Observer {
-                inner: ordinary.scorer,
-                target: target.clone(),
-                bundle: parameters.definition.bundle_digest,
-                definition: parameters
-                    .definition
-                    .semantic_digest()
-                    .expect("selected full definition"),
-                selection: selection_digest,
-                observed: Arc::clone(&observed),
-            },
-        })
-        .expect("actual target population and parameter stage");
+        let stage = prepared
+            .into_stage(AgentdSequenceParameterStageOwnersV1 {
+                run: ordinary.run,
+                host: ordinary.host,
+                control: ordinary.control,
+                context: ordinary.context,
+                attempt_file: ordinary.attempt_file,
+                resources: ordinary.resources,
+                step: ordinary.step,
+                clock_micros: ordinary.clock_micros,
+                scorer: Observer {
+                    inner: ordinary.scorer,
+                    target: target.clone(),
+                    bundle: parameters.definition.bundle_digest,
+                    definition: parameters
+                        .definition
+                        .semantic_digest()
+                        .expect("selected full definition"),
+                    selection: selection_digest,
+                    observed: Arc::clone(&observed),
+                },
+            })
+            .expect("actual target population and parameter stage");
         let mut cold_listener = Some(listener);
         let server = if attempt == 0 {
             let expected_scope = target.digest().into_array();
@@ -209,7 +220,10 @@ async fn selected_durable_parameter_next_use_commits_and_replays_once() -> issue
             .clone();
         assert_eq!(observation.selection_digest, selection_digest);
         assert_eq!(
-            observation.checkpoint.activation_q24().expect("actual activation"),
+            observation
+                .checkpoint
+                .activation_q24()
+                .expect("actual activation"),
             &[10_485_760, 0, 0, 0, 0]
         );
         assert_eq!(
@@ -262,12 +276,18 @@ async fn selected_durable_parameter_next_use_commits_and_replays_once() -> issue
             .completed_execution_count(),
             1
         );
-        let mut journal = parameters.parameters.lock().expect("original durable parameter owner");
+        let mut journal = parameters
+            .parameters
+            .lock()
+            .expect("original durable parameter owner");
         let owner = journal.owner().expect("same current recovered core");
         assert_eq!(owner.head_digest(), original_parameter_head);
         assert_eq!(owner.current(), Some(&parameters.bundle));
         assert_eq!(owner.records().len(), 1);
-        assert_eq!(journal.current_anchor().expect("same witness"), Some(parameter_anchor));
+        assert_eq!(
+            journal.current_anchor().expect("same witness"),
+            Some(parameter_anchor)
+        );
         drop(journal);
         assert_eq!(parameter_bytes(&parameter_owner_path)?, parameter_files);
         previous_files = Some(original_bytes(directory.path()));
@@ -289,5 +309,8 @@ async fn selected_durable_parameter_next_use_commits_and_replays_once() -> issue
 }
 
 fn parameter_bytes(path: &std::path::Path) -> issuer::Result<[Vec<u8>; 2]> {
-    Ok([std::fs::read(path.join("journal"))?, std::fs::read(path.join("witness"))?])
+    Ok([
+        std::fs::read(path.join("journal"))?,
+        std::fs::read(path.join("witness"))?,
+    ])
 }

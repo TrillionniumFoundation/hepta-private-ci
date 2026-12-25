@@ -86,11 +86,16 @@ fn fixture(root: &Path) -> Result<Fixture> {
     ))?;
     let reader = checked(CellSequenceReaderV1::bind(
         &provider,
-        checked(CellSequenceReadoutV1::new(/*width*/ 5, /*drive_index*/ 0))?,
+        checked(CellSequenceReadoutV1::new(
+            /*width*/ 5, /*drive_index*/ 0,
+        ))?,
         sequence.identity().base.source_frontier_digest,
     ))?;
-    let manifest = checked(validate_artifact_manifest_v2(manifests[2].clone(), /*now*/ 20))?
-        .manifest_digest;
+    let manifest = checked(validate_artifact_manifest_v2(
+        manifests[2].clone(),
+        /*now*/ 20,
+    ))?
+    .manifest_digest;
     let mut definition = definition::definition(raw_weights, /*n*/ 1, &base, manifest)?;
     let actual = reader.runtime();
     definition.native.model_digest = reader.head_digest();
@@ -178,16 +183,25 @@ fn independently_selected_next_use_binds_actual_reader_and_rejects_changed_reado
             &target,
             &origin.bundle().head.artifact.artifact_id,
         )?;
-        let next = checked(AgentdCellParameterNextUseV1::bind(origin, target, verifier, signed))?;
+        let next = checked(AgentdCellParameterNextUseV1::bind(
+            origin, target, verifier, signed,
+        ))?;
         let prepared = PreparedSequenceParameterCellV1::bind_next_use(
-            next, sequence, runtime, config, drive_index,
+            next,
+            sequence,
+            runtime,
+            config,
+            drive_index,
         );
         if drive_index == 0 {
             checked(prepared)?;
         } else {
             assert!(matches!(prepared, Err(SequenceParameterErrorV1::Binding)));
         }
-        let parameters = owners.parameters.lock().map_err(|_| "fixture parameter mutex")?;
+        let parameters = owners
+            .parameters
+            .lock()
+            .map_err(|_| "fixture parameter mutex")?;
         assert_eq!(parameters.current(), Some(&original));
         assert_eq!(parameters.records().len(), 1);
     }

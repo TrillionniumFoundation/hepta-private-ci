@@ -21,12 +21,19 @@ impl Fixture {
     pub(super) fn new() -> Self {
         let root = tempfile::tempdir().expect("new owner directory");
         for name in ["journal", "witness"] {
-            let file = OpenOptions::new().read(true).write(true).create_new(true)
-                .open(root.path().join(name)).expect("new original file");
+            let file = OpenOptions::new()
+                .read(true)
+                .write(true)
+                .create_new(true)
+                .open(root.path().join(name))
+                .expect("new original file");
             file.sync_all().expect("durable empty file");
         }
         #[cfg(unix)]
-        File::open(root.path()).expect("parent").sync_all().expect("durable parent");
+        File::open(root.path())
+            .expect("parent")
+            .sync_all()
+            .expect("durable parent");
         Self {
             root,
             config: AgentdCellParameterJournalConfigV1 {
@@ -43,8 +50,11 @@ impl Fixture {
         }
     }
     pub(super) fn file(&self, name: &str) -> File {
-        OpenOptions::new().read(true).write(true)
-            .open(self.root.path().join(name)).expect("existing original file")
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(self.root.path().join(name))
+            .expect("existing original file")
     }
     pub(super) fn witness(&self) -> FileAnchorWitnessStore {
         FileAnchorWitnessStore::open(
@@ -55,16 +65,23 @@ impl Fixture {
             },
             Generation::new(/*value*/ 1).expect("owner witness generation"),
             self.config.maximum_records,
-        ).expect("same actual file witness")
+        )
+        .expect("same actual file witness")
     }
     pub(super) fn bootstrap(&self) -> Result<Journal, Error> {
         Journal::bootstrap(self.file("journal"), self.witness(), self.config.clone())
     }
     pub(super) fn recover(&self, expected: JournalAnchor) -> Result<Journal, Error> {
-        Journal::recover(self.file("journal"), self.witness(), self.config.clone(), expected)
+        Journal::recover(
+            self.file("journal"),
+            self.witness(),
+            self.config.clone(),
+            expected,
+        )
     }
     pub(super) fn bytes(&self) -> [Vec<u8>; 2] {
-        ["journal", "witness"].map(|name| std::fs::read(self.root.path().join(name)).expect("original bytes"))
+        ["journal", "witness"]
+            .map(|name| std::fs::read(self.root.path().join(name)).expect("original bytes"))
     }
     pub(super) fn append(&self, bytes: &[u8]) {
         let mut file = self.file("journal");
@@ -83,7 +100,10 @@ fn artifact(name: &str) -> CasArtifactRefV1 {
         encoded_size_bytes: 32,
     }
 }
-pub(super) fn request(owner: &CellParameterBundleOwnerV1, operation: &str) -> CellParameterBundlePublishRequestV1 {
+pub(super) fn request(
+    owner: &CellParameterBundleOwnerV1,
+    operation: &str,
+) -> CellParameterBundlePublishRequestV1 {
     let n = owner.records().len() as u64 + 1;
     let base = artifact("base");
     let adapter = artifact("adapter");
@@ -107,7 +127,11 @@ pub(super) fn request(owner: &CellParameterBundleOwnerV1, operation: &str) -> Ce
         shared_base: base.clone(),
         adapter: CellComponentRefV1 {
             component_id: id("adapter"),
-            mode: if n == 1 { CellComponentModeV1::Reinitialized } else { CellComponentModeV1::Cloned },
+            mode: if n == 1 {
+                CellComponentModeV1::Reinitialized
+            } else {
+                CellComponentModeV1::Cloned
+            },
             source_artifact_digest: (n != 1).then_some(adapter.content_digest),
             compatibility_digest: adapter.compatibility_digest,
             artifact: adapter.clone(),
@@ -121,7 +145,11 @@ pub(super) fn request(owner: &CellParameterBundleOwnerV1, operation: &str) -> Ce
         },
         state_schema_digest: digest("unchanged state schema"),
         optimizer_lineage_digest: digest("declared host publication fixture"),
-        artifact_manifest: CellArtifactManifestV1::from_entries(id(&format!("members-{n}")), vec![base, adapter, head]).expect("exact three refs"),
+        artifact_manifest: CellArtifactManifestV1::from_entries(
+            id(&format!("members-{n}")),
+            vec![base, adapter, head],
+        )
+        .expect("exact three refs"),
         rollback_target: None,
         bundle_digest: Digest32::ZERO,
     };

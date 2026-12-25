@@ -87,7 +87,13 @@ pub(super) fn encode(
 
 pub(super) fn decode(
     bytes: &[u8],
-) -> Result<(CellParameterBundlePublishRequestV1, CellParameterBundleReceiptV1), Error> {
+) -> Result<
+    (
+        CellParameterBundlePublishRequestV1,
+        CellParameterBundleReceiptV1,
+    ),
+    Error,
+> {
     if bytes.is_empty() || bytes.len() > MAX_RECORD_BYTES {
         return Err(Error::InvalidRecord);
     }
@@ -152,7 +158,8 @@ impl Writer {
         if bytes.is_empty() || bytes.len() > MAX_ID_BYTES {
             return Err(Error::Capacity);
         }
-        self.0.extend_from_slice(&(bytes.len() as u16).to_be_bytes());
+        self.0
+            .extend_from_slice(&(bytes.len() as u16).to_be_bytes());
         self.0.extend_from_slice(bytes);
         Ok(())
     }
@@ -213,16 +220,28 @@ impl<'a> Reader<'a> {
         Ok(self.take(/*size*/ 1)?[0])
     }
     fn u64(&mut self) -> Result<u64, Error> {
-        Ok(u64::from_be_bytes(self.take(/*size*/ 8)?.try_into().map_err(|_| Error::InvalidRecord)?))
+        Ok(u64::from_be_bytes(
+            self.take(/*size*/ 8)?
+                .try_into()
+                .map_err(|_| Error::InvalidRecord)?,
+        ))
     }
     fn digest(&mut self) -> Result<Digest32, Error> {
-        Ok(Digest32::from_array(self.take(/*size*/ 32)?.try_into().map_err(|_| Error::InvalidRecord)?))
+        Ok(Digest32::from_array(
+            self.take(/*size*/ 32)?
+                .try_into()
+                .map_err(|_| Error::InvalidRecord)?,
+        ))
     }
     fn generation(&mut self) -> Result<Generation, Error> {
         Generation::new(self.u64()?).map_err(|_| Error::InvalidRecord)
     }
     fn id(&mut self) -> Result<StableId, Error> {
-        let size = u16::from_be_bytes(self.take(/*size*/ 2)?.try_into().map_err(|_| Error::InvalidRecord)?) as usize;
+        let size = u16::from_be_bytes(
+            self.take(/*size*/ 2)?
+                .try_into()
+                .map_err(|_| Error::InvalidRecord)?,
+        ) as usize;
         if size == 0 || size > MAX_ID_BYTES {
             return Err(Error::InvalidRecord);
         }

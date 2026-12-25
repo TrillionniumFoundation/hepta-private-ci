@@ -13,7 +13,9 @@ mod sealed {
     pub trait Sealed {}
     impl Sealed for std::sync::Mutex<codex_hepta_learning_artifacts::CellParameterBundleOwnerV1> {}
     impl<W: codex_hepta_neuron::AnchorWitnessStore + Send> Sealed
-        for std::sync::Mutex<crate::AgentdCellParameterJournalV1<W>> {}
+        for std::sync::Mutex<crate::AgentdCellParameterJournalV1<W>>
+    {
+    }
 }
 
 /// Sealed to the two existing owner mechanisms. Implementations borrow the

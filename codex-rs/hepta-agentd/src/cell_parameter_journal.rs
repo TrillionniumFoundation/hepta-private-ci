@@ -135,7 +135,10 @@ impl<W: AnchorWitnessStore> AgentdCellParameterJournalV1<W> {
             return Err(Error::BootstrapRequiresEmpty);
         }
         value.file.0.seek(SeekFrom::Start(0))?;
-        value.file.0.write_all(&value.header)
+        value
+            .file
+            .0
+            .write_all(&value.header)
             .and_then(|()| value.file.0.sync_all())
             .map_err(|_| Error::CommitUncertain)?;
         value.length = value.header.len() as u64;
@@ -153,7 +156,8 @@ impl<W: AnchorWitnessStore> AgentdCellParameterJournalV1<W> {
         expected: JournalAnchor,
     ) -> Result<Self, Error> {
         let mut value = Self::locked(file, witness, config)?;
-        if expected.sequence == 0 || expected.checkpoint_digest.is_zero()
+        if expected.sequence == 0
+            || expected.checkpoint_digest.is_zero()
             || value.witness.current().map_err(Error::Witness)? != Some(expected)
         {
             return Err(Error::WitnessMismatch);
@@ -183,7 +187,9 @@ impl<W: AnchorWitnessStore> AgentdCellParameterJournalV1<W> {
             if size == 0 || size > codec::MAX_RECORD_BYTES {
                 return Err(Error::InvalidRecord);
             }
-            let end = length.checked_add(size as u64 + 36).ok_or(Error::Capacity)?;
+            let end = length
+                .checked_add(size as u64 + 36)
+                .ok_or(Error::Capacity)?;
             if end > original_length {
                 break;
             }
@@ -220,9 +226,17 @@ impl<W: AnchorWitnessStore> AgentdCellParameterJournalV1<W> {
             return Err(Error::CommitUncertain);
         }
         if length != original_length {
-            value.file.0.set_len(length).map_err(|_| Error::CommitUncertain)?;
+            value
+                .file
+                .0
+                .set_len(length)
+                .map_err(|_| Error::CommitUncertain)?;
         }
-        value.file.0.sync_all().map_err(|_| Error::CommitUncertain)?;
+        value
+            .file
+            .0
+            .sync_all()
+            .map_err(|_| Error::CommitUncertain)?;
         value.length = length;
         value.healthy = true;
         Ok(value)
@@ -271,22 +285,35 @@ impl<W: AnchorWitnessStore> AgentdCellParameterJournalV1<W> {
         }
         let payload = codec::encode(&request, &receipt)?;
         let next = self.next_anchor(&payload)?;
-        let end = self.length.checked_add(payload.len() as u64 + 36).ok_or(Error::Capacity)?;
+        let end = self
+            .length
+            .checked_add(payload.len() as u64 + 36)
+            .ok_or(Error::Capacity)?;
         if end > self.config.maximum_journal_bytes
             || staged.records().len() > self.config.maximum_records
         {
             return Err(Error::Capacity);
         }
         self.healthy = false;
-        if self.file.0.seek(SeekFrom::End(0)).map_err(|_| Error::CommitUncertain)? != self.length {
+        if self
+            .file
+            .0
+            .seek(SeekFrom::End(0))
+            .map_err(|_| Error::CommitUncertain)?
+            != self.length
+        {
             return Err(Error::CommitUncertain);
         }
-        self.file.0.write_all(&(payload.len() as u32).to_be_bytes())
+        self.file
+            .0
+            .write_all(&(payload.len() as u32).to_be_bytes())
             .and_then(|()| self.file.0.write_all(&payload))
             .and_then(|()| self.file.0.write_all(next.checkpoint_digest.as_array()))
             .and_then(|()| self.file.0.sync_all())
             .map_err(|_| Error::CommitUncertain)?;
-        self.witness.compare_and_swap(self.anchor, next).map_err(|_| Error::CommitUncertain)?;
+        self.witness
+            .compare_and_swap(self.anchor, next)
+            .map_err(|_| Error::CommitUncertain)?;
         self.owner = staged;
         self.anchor = Some(next);
         self.length = end;
@@ -295,9 +322,14 @@ impl<W: AnchorWitnessStore> AgentdCellParameterJournalV1<W> {
     }
 
     fn next_anchor(&self, payload: &[u8]) -> Result<JournalAnchor, Error> {
-        let sequence = self.anchor.map_or(0, |anchor| anchor.sequence)
-            .checked_add(/*rhs*/ 1).ok_or(Error::Capacity)?;
-        let prior = self.anchor.map_or_else(|| Digest32::of_bytes(&self.header), |a| a.checkpoint_digest);
+        let sequence = self
+            .anchor
+            .map_or(0, |anchor| anchor.sequence)
+            .checked_add(/*rhs*/ 1)
+            .ok_or(Error::Capacity)?;
+        let prior = self
+            .anchor
+            .map_or_else(|| Digest32::of_bytes(&self.header), |a| a.checkpoint_digest);
         let digest = Digest32::of_parts(&[
             b"hepta.agentd.cell-parameter-journal.frame.v1\0",
             prior.as_array(),
@@ -305,7 +337,10 @@ impl<W: AnchorWitnessStore> AgentdCellParameterJournalV1<W> {
             &(payload.len() as u64).to_be_bytes(),
             payload,
         ]);
-        Ok(JournalAnchor { sequence, checkpoint_digest: digest })
+        Ok(JournalAnchor {
+            sequence,
+            checkpoint_digest: digest,
+        })
     }
 }
 

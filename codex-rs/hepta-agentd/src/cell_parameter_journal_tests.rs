@@ -11,30 +11,53 @@ fn durable_owner_replays_original_requests_after_real_successor_and_cold_open() 
     let mut owner = f.bootstrap().expect("explicit new owner");
     assert_eq!(owner.current_anchor().expect("new frontier"), None);
     let first = request(owner.owner().expect("original core"), "original-operation");
-    let receipt = owner.publish(first.clone()).expect("first durable publication");
+    let receipt = owner
+        .publish(first.clone())
+        .expect("first durable publication");
     let bytes = f.bytes();
     let replay = CellParameterBundleReceiptV1 {
         disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
-        ..receipt.clone()
+        ..receipt
     };
     assert_eq!(owner.publish(first.clone()).expect("exact retry"), replay);
     assert_eq!(f.bytes(), bytes);
     let mut conflict = first.clone();
     conflict.expected_head_digest = digest("different original predecessor");
-    assert!(matches!(owner.publish(conflict), Err(Error::Owner(CellParameterBundleErrorV1::IdentityConflict(_)))));
+    assert!(matches!(
+        owner.publish(conflict),
+        Err(Error::Owner(CellParameterBundleErrorV1::IdentityConflict(
+            _
+        )))
+    ));
     assert_eq!(f.bytes(), bytes);
     let second = request(owner.owner().expect("same core"), "actual-successor");
-    let successor = owner.publish(second.clone()).expect("real second publication");
-    let anchor = owner.current_anchor().expect("witnessed frontier").expect("published");
-    let records = vec![first.bundle.clone(), second.bundle.clone()];
+    let successor = owner
+        .publish(second.clone())
+        .expect("real second publication");
+    let anchor = owner
+        .current_anchor()
+        .expect("witnessed frontier")
+        .expect("published");
+    let records = vec![first.bundle.clone(), second.bundle];
     assert_eq!(owner.owner().expect("same core").records(), records);
     let retained = f.bytes();
     drop(owner);
     let mut reopened = f.recover(anchor).expect("same journal and witness");
-    assert_eq!(reopened.current_anchor().expect("same frontier"), Some(anchor));
-    assert_eq!(reopened.owner().expect("replayed core").head_digest(), successor.head_digest);
+    assert_eq!(
+        reopened.current_anchor().expect("same frontier"),
+        Some(anchor)
+    );
+    assert_eq!(
+        reopened.owner().expect("replayed core").head_digest(),
+        successor.head_digest
+    );
     assert_eq!(reopened.owner().expect("replayed core").records(), records);
-    assert_eq!(reopened.publish(first).expect("old exact retry after successor"), replay);
+    assert_eq!(
+        reopened
+            .publish(first)
+            .expect("old exact retry after successor"),
+        replay
+    );
     assert_eq!(f.bytes(), retained);
 }
 
@@ -50,8 +73,14 @@ fn recovery_removes_only_an_incomplete_suffix_after_the_exact_witness() {
         drop(owner);
         f.append(&tail);
         let mut reopened = f.recover(anchor).expect("safe incomplete-tail repair");
-        assert_eq!(reopened.current_anchor().expect("unchanged frontier"), Some(anchor));
-        assert_eq!(reopened.owner().expect("same history").records(), &[original.bundle]);
+        assert_eq!(
+            reopened.current_anchor().expect("unchanged frontier"),
+            Some(anchor)
+        );
+        assert_eq!(
+            reopened.owner().expect("same history").records(),
+            &[original.bundle]
+        );
         assert_eq!(f.bytes(), before);
     }
 }
@@ -67,7 +96,10 @@ fn recovery_rejects_scope_substitution_and_bootstrap_on_existing_history() {
     let before = f.bytes();
     let mut changed = f.config.clone();
     changed.scope.run_id = id("another-origin-run");
-    assert!(matches!(Journal::recover(f.file("journal"), f.witness(), changed, anchor), Err(Error::ScopeMismatch)));
+    assert!(matches!(
+        Journal::recover(f.file("journal"), f.witness(), changed, anchor),
+        Err(Error::ScopeMismatch)
+    ));
     assert!(matches!(f.bootstrap(), Err(Error::BootstrapRequiresEmpty)));
     assert_eq!(f.bytes(), before);
 }
@@ -84,10 +116,13 @@ fn an_exact_retry_remains_readable_at_the_durable_record_limit() {
     let before = f.bytes();
     let third = request(owner.owner().expect("core"), "beyond-bound");
     assert!(matches!(owner.publish(third), Err(Error::Capacity)));
-    assert_eq!(owner.publish(first).expect("old exact retry"), CellParameterBundleReceiptV1 {
-        disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
-        ..receipt
-    });
+    assert_eq!(
+        owner.publish(first).expect("old exact retry"),
+        CellParameterBundleReceiptV1 {
+            disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
+            ..receipt
+        }
+    );
     assert_eq!(f.bytes(), before);
 }
 
