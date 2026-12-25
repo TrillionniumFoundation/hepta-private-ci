@@ -1,0 +1,252 @@
+{
+  "CPU_seconds": 0.436864165,
+  "all_theta_claim_scope": "fixed original global policy, same frozen single-world two-law graph",
+  "common_policy": {
+    "J_affine_in_theta": true,
+    "all_theta_CVaR_constant_exact": "168614770048751371/144115188075855872",
+    "same_396_action_table_for_both_laws": true,
+    "same_maximum_loss_tail": [
+      {
+        "law": "learned_exact",
+        "mass_at_least_1_20": true,
+        "maximum_loss_exact": "168614770048751371/144115188075855872",
+        "probability_at_maximum_loss": {
+          "Q48": [
+            49881053903110,
+            49881053903111
+          ],
+          "display": 0.17721310251456593,
+          "sha256": "4a1622d01a1052426e7feba34f580f7c373672d229877da6f772dea6b172c794"
+        }
+      },
+      {
+        "law": "archived_independent",
+        "mass_at_least_1_20": true,
+        "maximum_loss_exact": "168614770048751371/144115188075855872",
+        "probability_at_maximum_loss": {
+          "Q48": [
+            49628221908681,
+            49628221908682
+          ],
+          "display": 0.17631486282951983,
+          "sha256": "b613f64a2547002260b55ba30a386be8e061c951cf6a8a0a3e3f281992fecd01"
+        }
+      }
+    ],
+    "sha256": "a65e1f863949b3ec796abfa8790f86711b23b0e70d78d5bdfb50e68e78998b5b",
+    "worst_J_equals_known_law_upper": true,
+    "worst_prior": "theta=1 (learned_exact)"
+  },
+  "completed": true,
+  "counts": {
+    "closure_scalars": 833,
+    "complete_eta_policy_words": 109296,
+    "complete_eta_scores": 276,
+    "edges": 437,
+    "input_files_verified": 32,
+    "new_full_root_PMFS_equal": 6,
+    "nodes": 396,
+    "saved_joint_PMFS_decoded": 4
+  },
+  "fixed_common_policy_metrics": {
+    "archived_independent": {
+      "e6": {
+        "CVaR": {
+          "Q48": [
+            295548725546188,
+            295548725546189
+          ],
+          "display": 1.05,
+          "sha256": "c170b2c401405cdb832f0ed413d1eb98a039b3c6537c7bfa966e2511299dcaa6"
+        },
+        "J": {
+          "Q48": [
+            -27143244718544,
+            -27143244718543
+          ],
+          "display": -0.09643217679859889,
+          "sha256": "037494d2ee12d95e578ff6848313cf0d18aa6d9f01b6708f9050a04953d2283c"
+        },
+        "calls": {
+          "Q48": [
+            1970324836974592,
+            1970324836974592
+          ],
+          "display": 7.0,
+          "sha256": "4c9b47913d7a6e9b6d7759f082f0c9bd431c070d2d412efcb5c86d41979c4166"
+        },
+        "mean": {
+          "Q48": [
+            66447185037749,
+            66447185037750
+          ],
+          "display": 0.23606782320140113,
+          "sha256": "c3e2a44b92723c0e8139765af6bf8a008697d1b10019df8f2c9e4becf125082a"
+        }
+      },
+      "global": {
+        "CVaR": {
+          "Q48": [
+            329325722751467,
+            329325722751468
+          ],
+          "display": 1.17,
+          "sha256": "5cfb7c485fb8cf626d9364114f0b0123c43e53793a449f7279da5c28319fb0cd"
+        },
+        "J": {
+          "Q48": [
+            32333107794868,
+            32333107794869
+          ],
+          "display": 0.11487027434096032,
+          "sha256": "b2a999aadcbc277f40770a371d881e2eb13c1fc22988bee981cb40d17173afe1"
+        },
+        "calls": {
+          "Q48": [
+            1970324836974592,
+            1970324836974592
+          ],
+          "display": 7.0,
+          "sha256": "4c9b47913d7a6e9b6d7759f082f0c9bd431c070d2d412efcb5c86d41979c4166"
+        },
+        "mean": {
+          "Q48": [
+            134367786852481,
+            134367786852482
+          ],
+          "display": 0.47737027434096035,
+          "sha256": "55aaa070448e1db048e208f373a4fb3cb02c7bf1b1875937e485a5f8b1988298"
+        }
+      }
+    },
+    "learned_exact": {
+      "e6": {
+        "CVaR": {
+          "Q48": [
+            295548725546188,
+            295548725546189
+          ],
+          "display": 1.05,
+          "sha256": "c170b2c401405cdb832f0ed413d1eb98a039b3c6537c7bfa966e2511299dcaa6"
+        },
+        "J": {
+          "Q48": [
+            -33464044579268,
+            -33464044579267
+          ],
+          "display": -0.11888816892475379,
+          "sha256": "e6f0b2d881b215848d51af8bd163177dad8c42b18795516c3d1aaf2dae77ba18"
+        },
+        "calls": {
+          "Q48": [
+            1970324836974592,
+            1970324836974592
+          ],
+          "display": 7.0,
+          "sha256": "4c9b47913d7a6e9b6d7759f082f0c9bd431c070d2d412efcb5c86d41979c4166"
+        },
+        "mean": {
+          "Q48": [
+            60126385177025,
+            60126385177026
+          ],
+          "display": 0.21361183107524623,
+          "sha256": "fbd5f5d936e451489aa601d8d33371c5195411e8e2e92c6982500dcb4607e4e3"
+        }
+      },
+      "global": {
+        "CVaR": {
+          "Q48": [
+            329325722751467,
+            329325722751468
+          ],
+          "display": 1.17,
+          "sha256": "5cfb7c485fb8cf626d9364114f0b0123c43e53793a449f7279da5c28319fb0cd"
+        },
+        "J": {
+          "Q48": [
+            31827443806010,
+            31827443806011
+          ],
+          "display": 0.11307379497086814,
+          "sha256": "b6fe17c594b5e9b789403cd6e7c1f8e6976b567e5452f153c752fbd6ccd342ba"
+        },
+        "calls": {
+          "Q48": [
+            1970324836974592,
+            1970324836974592
+          ],
+          "display": 7.0,
+          "sha256": "4c9b47913d7a6e9b6d7759f082f0c9bd431c070d2d412efcb5c86d41979c4166"
+        },
+        "mean": {
+          "Q48": [
+            133862122863623,
+            133862122863624
+          ],
+          "display": 0.47557379497086816,
+          "sha256": "7c53e59d45635237784304d28848e8fa37685f1aced50ce54376ecb2f9a42707"
+        }
+      }
+    }
+  },
+  "hard_budget_optimum_closed": false,
+  "known_law_upper": {
+    "Q48": [
+      31827443806010,
+      31827443806011
+    ],
+    "display": 0.11307379497086814,
+    "sha256": "b6fe17c594b5e9b789403cd6e7c1f8e6976b567e5452f153c752fbd6ccd342ba"
+  },
+  "new_Actor": 0,
+  "new_DP": 0,
+  "new_actual_eta_or_mixture_search": 0,
+  "new_candidates": 0,
+  "new_gradients": 0,
+  "new_probability_propagation": 0,
+  "new_weights": 0,
+  "new_worlds": 0,
+  "old_upper_source": "original exact all-eta DAG execution, not independent repricing",
+  "original_E6_four_gates": {
+    "archived_independent": {
+      "J_strictly_higher": true,
+      "all_four": false,
+      "calls_not_higher": true,
+      "mean_not_lower": true,
+      "risk_increase": {
+        "Q48": [
+          33776997205278,
+          33776997205279
+        ],
+        "display": 0.12,
+        "sha256": "7d9cf62d21d1dfd47780159a0e54cf8520be8776a7e0d2dcddfbc32e431da86d"
+      },
+      "risk_not_higher": false
+    },
+    "learned_exact": {
+      "J_strictly_higher": true,
+      "all_four": false,
+      "calls_not_higher": true,
+      "mean_not_lower": true,
+      "risk_increase": {
+        "Q48": [
+          33776997205278,
+          33776997205279
+        ],
+        "display": 0.12,
+        "sha256": "7d9cf62d21d1dfd47780159a0e54cf8520be8776a7e0d2dcddfbc32e431da86d"
+      },
+      "risk_not_higher": false
+    }
+  },
+  "phase": "COMPLETED",
+  "population_or_parameter_domain_quality_closed": false,
+  "robust_unconstrained_all_eta_common_history_optimum_closed": true,
+  "schema": "hepta-global-eta-robust-closure-result-v1",
+  "selected_eta_exact": "168614770048751371/144115188075855872",
+  "selected_original_ordinal": 211,
+  "unfinished_operation": null,
+  "upper_is_reused_DAG_execution_not_repriced": true,
+  "wall_seconds": 0.8994420139970316
+}

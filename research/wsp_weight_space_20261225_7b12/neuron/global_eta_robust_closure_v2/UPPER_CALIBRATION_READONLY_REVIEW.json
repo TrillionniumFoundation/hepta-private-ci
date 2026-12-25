@@ -1,0 +1,37 @@
+{
+  "files": {
+    "GLOBAL_ETA_UPPER_BOUND_REUSE_20261225.zh.md": {
+      "bytes": 6112,
+      "sha256": "7b1b47184624260a75ad31b8496867ca5f1979bb27c3b3ddce4cc383c800024e"
+    },
+    "STATE_CALIBRATION_AND_REPAIRABILITY_20261225.zh.md": {
+      "bytes": 12234,
+      "sha256": "2fac6158b02eb6db93a2db7ec1f32e020fa87d076ec714573bbc4d9019189161"
+    }
+  },
+  "global_eta_review": {
+    "checks": [
+      "known-law fixed-eta state-sufficient Bellman bound covers history randomization",
+      "common finite terminal-loss knots suffice because max-policy support convex between knots",
+      "unknown-law single-side upper requires all-theta common-policy witness",
+      "shared maximum-loss with tail mass threshold makes mixture CVaR constant",
+      "full276 execution provenance and all-score verification remains concrete audit condition"
+    ],
+    "identified_mathematical_blocker": false,
+    "scope": "no new all-eta or other DP; original numerical upper relies on fixed original implementation and execution"
+  },
+  "new_Actor": 0,
+  "new_DP": 0,
+  "new_qualification": 0,
+  "new_saved_numeric_audit": 0,
+  "schema": "hepta-parent-upper-and-calibration-mathematics-readonly-review-v1",
+  "state_calibration_review": {
+    "affine_input_fold": true,
+    "clipping_counterexample": true,
+    "external_paper_and_checkpoint_claims": "not independently verified by this mathematical review",
+    "mask_statement_is_explicit_solution_only": true,
+    "physical_to_normalized_bias_required": true,
+    "required_clarification": "Information-alias impossibility requires equality of all downstream decision inputs, including action mask, fixed decoder side inputs and any state/memory. Equality only of neural representation is insufficient when masks differ. Existing terminal E6 witnesses already use the same mask.",
+    "system_conjugacy_with_full_memory": true
+  }
+}

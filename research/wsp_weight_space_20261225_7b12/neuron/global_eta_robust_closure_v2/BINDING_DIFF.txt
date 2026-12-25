@@ -1,0 +1,26 @@
+--- audit.initial.py
++++ audit.py
+@@ -110,6 +110,23 @@
+         old = json.loads(bodies['old_result'])
+         old_protocol = json.loads(bodies['old_protocol'])
+         full_protocol = json.loads(bodies['full_protocol'])
++        full_audit = json.loads(bodies['full_audit'])
++        full_aggregate = json.loads(bodies['full_aggregate'])
++        provenance = json.loads(bodies['full_provenance'])
++        assert full_audit['passed'] is True and full_aggregate['completed'] is True
++        assert full_audit['all_14_parts_all_members_verified'] is True
++        assert full_audit['all_396_complete_local_Bellman_certificates_rechecked'] is True
++        assert full_audit['catalog_pin'] == pin(bodies['full_catalog'])
++        assert full_aggregate['independent_audit_pin'] == pin(bodies['full_audit'])
++        assert full_protocol['profile']['node'] == 0 and full_protocol['profile']['depth'] == 6
++        assert full_protocol['profile']['prefix_calls'] == 0
++        semantics = full_protocol['semantics']
++        assert (semantics['gamma'],semantics['CVaR_alpha'],semantics['lambda'],
++                semantics['per_inclusive_decision_cost']) == ('1/4','19/20','5','1/100')
++        assert semantics['eta'] == old_protocol['anchor_eta']
++        for field, key in (('previous_protocol','old_protocol'),('previous_input','old_input_zip'),
++                           ('previous_result','old_result'),('previous_source','old_source')):
++            assert provenance[field] == pin(bodies[key])
+         assert old['completed'] is True and old['phase'] == 'completed'
+         assert old['protocol'] == pin(bodies['old_protocol'])
+         assert old['completed_eta_count'] == 276 and old['counts']['pricing_eta_completions'] == 277
