@@ -53,3 +53,54 @@ pub(crate) fn memory_revision(
         citations: vec![citation],
     }
 }
+
+tokio::task_local! {
+    // Test-only time is local to the scoped future, not the process or thread.
+    static LEASE_TEST_UNIX_SECONDS: std::cell::Cell<u64>;
+}
+
+pub(crate) fn lease_test_unix_seconds() -> Option<u64> {
+    LEASE_TEST_UNIX_SECONDS.try_with(std::cell::Cell::get).ok()
+}
+
+pub(crate) async fn with_lease_test_unix_seconds<T>(
+    seconds: u64,
+    future: impl std::future::Future<Output = T>,
+) -> T {
+    LEASE_TEST_UNIX_SECONDS
+        .scope(std::cell::Cell::new(seconds), future)
+        .await
+}
+
+pub(crate) fn advance_lease_test_unix_seconds_to(seconds: u64) {
+    LEASE_TEST_UNIX_SECONDS.with(|current| {
+        assert!(
+            seconds >= current.get(),
+            "test lease clock must not move backwards"
+        );
+        current.set(seconds);
+    });
+}
+
+#[tokio::test]
+async fn lease_test_clock_is_scoped_restored_and_not_inherited_by_spawn() {
+    assert_eq!(lease_test_unix_seconds(), None);
+    with_lease_test_unix_seconds(/*seconds*/ 100, async {
+        assert_eq!(lease_test_unix_seconds(), Some(100));
+        assert_eq!(
+            tokio::spawn(async { lease_test_unix_seconds() })
+                .await
+                .expect("independent task joins"),
+            None
+        );
+        with_lease_test_unix_seconds(/*seconds*/ 200, async {
+            assert_eq!(lease_test_unix_seconds(), Some(200));
+        })
+        .await;
+        assert_eq!(lease_test_unix_seconds(), Some(100));
+        advance_lease_test_unix_seconds_to(/*seconds*/ 102);
+        assert_eq!(lease_test_unix_seconds(), Some(102));
+    })
+    .await;
+    assert_eq!(lease_test_unix_seconds(), None);
+}

@@ -13,10 +13,21 @@ pub(crate) struct LockedFile(File);
 
 impl LockedFile {
     pub(crate) fn acquire(file: File) -> Result<Self, JournalError> {
+        Self::lock(file, File::try_lock)
+    }
+
+    pub(crate) fn acquire_shared(file: File) -> Result<Self, JournalError> {
+        Self::lock(file, File::try_lock_shared)
+    }
+
+    fn lock(
+        file: File,
+        try_lock: fn(&File) -> Result<(), TryLockError>,
+    ) -> Result<Self, JournalError> {
         if !file.metadata()?.is_file() {
             return Err(JournalError::NotRegular);
         }
-        match file.try_lock() {
+        match try_lock(&file) {
             Ok(()) => Ok(Self(file)),
             Err(TryLockError::WouldBlock) => Err(JournalError::Busy),
             Err(TryLockError::Error(error)) => Err(error.into()),

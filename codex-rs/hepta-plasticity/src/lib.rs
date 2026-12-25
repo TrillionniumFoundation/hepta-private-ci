@@ -10,6 +10,7 @@
 
 mod cell_split;
 mod cell_split_candidate;
+mod cell_split_topology;
 pub mod coverage_v1;
 mod durable_registry;
 mod generator_v3;
@@ -50,6 +51,8 @@ pub use cell_split_candidate::CellSplitEvidenceV1;
 pub use cell_split_candidate::CellSplitStateMappingV1;
 pub use cell_split_candidate::propose_cell_split_candidate_v1;
 pub use cell_split_candidate::verify_cell_split_candidate_v1;
+pub use cell_split_topology::CellSplitTopologyCandidateErrorV1;
+pub use cell_split_topology::CellSplitTopologyCandidateV1;
 pub use durable_registry::DurableProposalAppendReceiptV1;
 pub use durable_registry::DurableProposalRegistry;
 pub use durable_registry::DurableProposalRegistryError;
@@ -201,3 +204,7 @@ pub fn read_versioned_proposal(
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cell_split_topology_tests.rs"]
+mod cell_split_topology_tests;

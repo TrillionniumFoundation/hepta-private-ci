@@ -1,0 +1,126 @@
+{
+  "CPU_seconds_before_RESULT": 0.9669774619999999,
+  "Pocket4_or_Hepta_data_reads": 0,
+  "completed": true,
+  "error": null,
+  "external_LLM_calls": 0,
+  "max_rss_KiB": 60984,
+  "production_changes": 0,
+  "protocol": {
+    "bytes": 1402,
+    "sha256": "9844efe7ecd385d9acacb8c73fc9a6987d32544b99158ffed7336deaf7905405"
+  },
+  "source_commit": "cbd76b57e6ecfc0be0fda3c797146cb06e82f7be",
+  "steps": [
+    {
+      "CPU_seconds": 0.22212389100000002,
+      "name": "official_synthetic_demo",
+      "report": {
+        "backpropagation_steps": 0,
+        "example": "synthetic-mechanics-only",
+        "feedback_count": 75,
+        "llm_calls": 0,
+        "native_reload_max_error": 0.0,
+        "query_BU20": {
+          "original": -2.9309776663353133e-16,
+          "updated": 0.8476527138439386
+        },
+        "query_MSE": {
+          "original": 0.00464080644959493,
+          "updated": 0.001958806046622593
+        },
+        "query_count": 150,
+        "selection": {
+          "changed_parameters": 128,
+          "feedback_count": 75,
+          "pair_loss": 0.6713725860177387,
+          "query_outcomes_used": false,
+          "recipe": "output_lambda0.1_radius1.0",
+          "status": "updated",
+          "trials": [
+            {
+              "pair_loss": 0.6931471805599454,
+              "recipe": "unchanged",
+              "utility": 4.1999285527347517e-16
+            },
+            {
+              "pair_loss": 0.6838947969894402,
+              "recipe": "output_lambda0.1_radius0.25",
+              "utility": 0.7530286539349179
+            },
+            {
+              "pair_loss": 0.6713725860177387,
+              "recipe": "output_lambda0.1_radius1.0",
+              "utility": 0.7530286539349179
+            },
+            {
+              "pair_loss": 0.684031583504531,
+              "recipe": "output_lambda1.0_radius0.25",
+              "utility": 0.7430583510711012
+            },
+            {
+              "pair_loss": 0.6787846945832628,
+              "recipe": "output_lambda1.0_radius1.0",
+              "utility": 0.7430583510711012
+            },
+            {
+              "pair_loss": 0.6898713533328227,
+              "recipe": "output_lambda10.0_radius0.25",
+              "utility": 0.574340060957975
+            },
+            {
+              "pair_loss": 0.6898713533328227,
+              "recipe": "output_lambda10.0_radius1.0",
+              "utility": 0.574340060957975
+            },
+            {
+              "pair_loss": 0.6838947969894402,
+              "recipe": "multilayer_lambda0.1_radius0.25",
+              "utility": 0.7530286539349179
+            },
+            {
+              "pair_loss": 0.6713725860177387,
+              "recipe": "multilayer_lambda0.1_radius1.0",
+              "utility": 0.7530286539349179
+            },
+            {
+              "pair_loss": 0.684031583504531,
+              "recipe": "multilayer_lambda1.0_radius0.25",
+              "utility": 0.7430583510711012
+            },
+            {
+              "pair_loss": 0.6787846945832628,
+              "recipe": "multilayer_lambda1.0_radius1.0",
+              "utility": 0.7430583510711012
+            },
+            {
+              "pair_loss": 0.6898713533328227,
+              "recipe": "multilayer_lambda10.0_radius0.25",
+              "utility": 0.574340060957975
+            },
+            {
+              "pair_loss": 0.6898713533328227,
+              "recipe": "multilayer_lambda10.0_radius1.0",
+              "utility": 0.574340060957975
+            }
+          ],
+          "utility": 0.7530286539349179
+        }
+      },
+      "wall_seconds": 0.2268714629999522
+    },
+    {
+      "CPU_seconds": 0.7330647989999999,
+      "errors": 0,
+      "failures": 0,
+      "name": "official_tests",
+      "skipped": 0,
+      "successful": true,
+      "testsRun": 18,
+      "toy_static_Adam_recipe_steps_in_one_test": 80,
+      "wall_seconds": 0.7396423520001463
+    }
+  ],
+  "timing_scope": "result clocks before writing RESULT; terminal stdout includes fsync",
+  "wall_seconds_before_RESULT": 0.981672036999953
+}
