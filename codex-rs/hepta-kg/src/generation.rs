@@ -105,9 +105,14 @@ impl KnowledgeSupportV2 {
         query_rules::validate(self)
     }
 
+    #[cfg(not(feature = "hia-native"))]
+    fn try_visible_at(&self, unix_seconds: i64) -> Result<bool, KnowledgeGenerationErrorV2> {
+        Ok(self.visible_at(unix_seconds))
+    }
+
     #[cfg(feature = "hia-native")]
-    fn visible_at(&self, unix_seconds: i64) -> bool {
-        query_rules::visible_at(self, unix_seconds)
+    fn try_visible_at(&self, unix_seconds: i64) -> Result<bool, KnowledgeGenerationErrorV2> {
+        query_rules::try_visible_at(self, unix_seconds)
     }
 }
 
@@ -617,7 +622,7 @@ fn query_relations_impl<const MEASURE_WORK: bool>(
                     work.visibility_supports_inspected =
                         work.visibility_supports_inspected.saturating_add(1);
                 }
-                if support.visible_at(at) {
+                if support.try_visible_at(at)? {
                     node_is_visible = true;
                     break;
                 }
@@ -742,7 +747,7 @@ fn collect_relation_query_edges<'edge, const MEASURE_WORK: bool>(
                         work.relation_supports_inspected =
                             work.relation_supports_inspected.saturating_add(1);
                     }
-                    if support.visible_at(at) {
+                    if support.try_visible_at(at)? {
                         visible = true;
                         break;
                     }
@@ -767,7 +772,7 @@ fn collect_relation_query_edges<'edge, const MEASURE_WORK: bool>(
                     work.relation_supports_inspected =
                         work.relation_supports_inspected.saturating_add(1);
                 }
-                if support.visible_at(at) {
+                if support.try_visible_at(at)? {
                     budget.charge(1)?;
                     supports.push(support.clone());
                 }
@@ -1153,6 +1158,7 @@ pub enum KnowledgeGenerationErrorV2 {
     DuplicateRelationKind,
     InvalidQueryLimit,
     AuthorityGranted,
+    NativeBoundary,
 }
 
 impl fmt::Display for KnowledgeGenerationErrorV2 {

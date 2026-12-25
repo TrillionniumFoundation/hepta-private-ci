@@ -1,6 +1,5 @@
 //! Typed transport for the existing pure knowledge-query predicates.
 
-#[cfg(feature = "hia-native")]
 use super::KnowledgeGenerationErrorV2;
 #[cfg(feature = "hia-native")]
 use super::KnowledgeQueryAdmissionErrorV2;
@@ -19,25 +18,27 @@ const REPLY_BYTES: usize = 192;
 pub(super) fn validate(support: &KnowledgeSupportV2) -> Result<(), KnowledgeGenerationErrorV2> {
     let reply = evaluate(encode_support(
         /* operation */ 1, support, /* now */ 0,
-    ));
+    ))?;
     match reply.status {
         0 => Ok(()),
         1 => Err(KnowledgeGenerationErrorV2::EmptyDigest("support_fact")),
         2 => Err(KnowledgeGenerationErrorV2::EmptyDigest("support_validity")),
         3 => Err(KnowledgeGenerationErrorV2::InvalidValidityWindow),
-        status => panic!("unexpected HIA support-validation status: {status}"),
+        _ => Err(KnowledgeGenerationErrorV2::NativeBoundary),
     }
 }
 
 #[cfg(feature = "hia-native")]
-pub(super) fn visible_at(support: &KnowledgeSupportV2, unix_seconds: i64) -> bool {
-    evaluate(encode_support(
+pub(super) fn try_visible_at(
+    support: &KnowledgeSupportV2,
+    unix_seconds: i64,
+) -> Result<bool, KnowledgeGenerationErrorV2> {
+    let reply = evaluate(encode_support(
         /* operation */ 2,
         support,
         unix_seconds,
-    ))
-    .value
-        == 1
+    ))?;
+    Ok(reply.value == 1)
 }
 
 #[cfg(feature = "hia-native")]
@@ -46,7 +47,7 @@ pub(super) fn external(
 ) -> Result<SupportWorkBudget, KnowledgeQueryAdmissionErrorV2> {
     let reply = evaluate(encode_budget(
         /* operation */ 3, maximum, /* used */ 0, /* amount */ 0,
-    ));
+    ))?;
     match reply.status {
         0 => Ok(SupportWorkBudget {
             maximum: Some(reply.value),
@@ -56,7 +57,7 @@ pub(super) fn external(
             requested_support_work: reply.value,
             maximum_support_work: reply.aux,
         }),
-        status => panic!("unexpected HIA external-budget status: {status}"),
+        _ => Err(KnowledgeGenerationErrorV2::NativeBoundary.into()),
     }
 }
 
@@ -70,7 +71,7 @@ pub(super) fn charge(
         budget.maximum,
         budget.used,
         saturating_u64(amount),
-    ));
+    ))?;
     match reply.status {
         0 => {
             budget.used = reply.value;
@@ -78,14 +79,14 @@ pub(super) fn charge(
         }
         5 => {
             let Some(maximum_support_work) = budget.maximum else {
-                panic!("HIA rejected an unbounded budget");
+                return Err(KnowledgeGenerationErrorV2::NativeBoundary.into());
             };
             Err(KnowledgeQueryAdmissionErrorV2::BudgetExceeded {
                 maximum_support_work,
                 attempted_support_work: reply.aux,
             })
         }
-        status => panic!("unexpected HIA support-charge status: {status}"),
+        _ => Err(KnowledgeGenerationErrorV2::NativeBoundary.into()),
     }
 }
 
@@ -96,21 +97,21 @@ pub(super) fn admit_external_query_shape(
     let reply = evaluate(encode_shape(
         query.seed_node_ids.len(),
         query.relation_kinds.len(),
-    ));
+    ))?;
     match reply.status {
         0 => Ok(()),
         6 => Err(KnowledgeGenerationErrorV2::InvalidQueryLimit),
-        status => panic!("unexpected HIA query-shape status: {status}"),
+        _ => Err(KnowledgeGenerationErrorV2::NativeBoundary),
     }
 }
 
 #[cfg(feature = "hia-native")]
-fn evaluate(source: [u8; SOURCE_BYTES]) -> Reply {
+fn evaluate(source: [u8; SOURCE_BYTES]) -> Result<Reply, KnowledgeGenerationErrorV2> {
     let mut reply = [0xa5; REPLY_BYTES];
     let written = codex_utils_hia_native::knowledge_query_rules(&source, &mut reply, &mut [])
-        .unwrap_or_else(|error| panic!("HIA knowledge-query ABI failed: {error}"));
+        .map_err(|_| KnowledgeGenerationErrorV2::NativeBoundary)?;
     #[cfg(test)]
-    let written = tests::corrupt_reply(written, &mut reply);
+    let written = tests::corrupt_reply(word(&source, /* index */ 1), written, &mut reply);
     decode(&source, written, &reply)
 }
 
@@ -183,16 +184,20 @@ struct Reply {
     aux: u64,
 }
 
-fn decode(source: &[u8; SOURCE_BYTES], written: u32, reply: &[u8; REPLY_BYTES]) -> Reply {
-    assert!(
-        written == REPLY_BYTES as u32
-            && word(reply, /* index */ 0) == 1
-            && reply[8..16] == source[8..16]
-            && reply[40..48] == [0; 8]
-            && reply[48..176] == source[..]
-            && reply[176..] == [0; 16],
-        "HIA knowledge-query reply framing differs"
-    );
+fn decode(
+    source: &[u8; SOURCE_BYTES],
+    written: u32,
+    reply: &[u8; REPLY_BYTES],
+) -> Result<Reply, KnowledgeGenerationErrorV2> {
+    if !(written == REPLY_BYTES as u32
+        && word(reply, /* index */ 0) == 1
+        && reply[8..16] == source[8..16]
+        && reply[40..48] == [0; 8]
+        && reply[48..176] == source[..]
+        && reply[176..] == [0; 16])
+    {
+        return Err(KnowledgeGenerationErrorV2::NativeBoundary);
+    }
     let result = Reply {
         status: word(reply, /* index */ 2),
         value: word(reply, /* index */ 3),
@@ -212,8 +217,10 @@ fn decode(source: &[u8; SOURCE_BYTES], written: u32, reply: &[u8; REPLY_BYTES]) 
         5 => matches!(result.status, 0 | 6) && result.value == 0 && result.aux == 0,
         _ => false,
     };
-    assert!(canonical, "HIA knowledge-query reply fields differ");
-    result
+    if !canonical {
+        return Err(KnowledgeGenerationErrorV2::NativeBoundary);
+    }
+    Ok(result)
 }
 
 #[cfg(test)]

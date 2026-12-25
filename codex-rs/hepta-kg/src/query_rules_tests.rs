@@ -9,9 +9,6 @@ use generation::KnowledgeGenerationErrorV2;
 use generation::KnowledgeQueryAdmissionErrorV2;
 use generation::KnowledgeRelationQueryV2;
 use pretty_assertions::assert_eq;
-#[cfg(feature = "hia-native")]
-use std::panic::AssertUnwindSafe;
-use std::panic::catch_unwind;
 
 #[allow(dead_code)]
 mod original {
@@ -68,7 +65,7 @@ fn support_validation_and_visibility_preserve_original_signed_boundaries() {
                         let expected = original::evaluate(words(encode_support(
                             /* operation */ 2, &value, now,
                         )));
-                        assert_eq!(value.visible_at(now), expected[1] == 1);
+                        assert_eq!(value.try_visible_at(now), Ok(expected[1] == 1));
                     }
                 }
             }
@@ -315,26 +312,33 @@ fn reply_admission_rejects_wrong_size_tag_echo_reserved_and_semantic_shape() {
         let expected = original::evaluate(words(source));
         assert_eq!(
             decode(&source, REPLY_BYTES as u32, &reply),
-            Reply {
+            Ok(Reply {
                 status: expected[0],
                 value: expected[1],
                 aux: expected[2]
-            }
+            })
         );
         for written in [0, REPLY_BYTES as u32 - 1, REPLY_BYTES as u32 + 1, u32::MAX] {
-            assert!(catch_unwind(|| decode(&source, written, &reply)).is_err());
+            assert_eq!(
+                decode(&source, written, &reply),
+                Err(KnowledgeGenerationErrorV2::NativeBoundary)
+            );
         }
         for offset in (0..16).chain(40..192) {
             let mut bad = reply;
             bad[offset] ^= 1;
-            assert!(
-                catch_unwind(|| decode(&source, REPLY_BYTES as u32, &bad)).is_err(),
+            assert_eq!(
+                decode(&source, REPLY_BYTES as u32, &bad),
+                Err(KnowledgeGenerationErrorV2::NativeBoundary),
                 "framing byte {offset}"
             );
         }
         let mut bad = reply;
         bad[16..24].copy_from_slice(&u64::MAX.to_le_bytes());
-        assert!(catch_unwind(|| decode(&source, REPLY_BYTES as u32, &bad)).is_err());
+        assert_eq!(
+            decode(&source, REPLY_BYTES as u32, &bad),
+            Err(KnowledgeGenerationErrorV2::NativeBoundary)
+        );
         let mut bad = reply;
         let offset = if word(&source, /* index */ 1) == 3 {
             32
@@ -344,7 +348,10 @@ fn reply_admission_rejects_wrong_size_tag_echo_reserved_and_semantic_shape() {
             24
         };
         bad[offset..offset + 8].copy_from_slice(&u64::MAX.to_le_bytes());
-        assert!(catch_unwind(|| decode(&source, REPLY_BYTES as u32, &bad)).is_err());
+        assert_eq!(
+            decode(&source, REPLY_BYTES as u32, &bad),
+            Err(KnowledgeGenerationErrorV2::NativeBoundary)
+        );
     }
 }
 
@@ -353,28 +360,61 @@ fn reply_admission_rejects_wrong_size_tag_echo_reserved_and_semantic_shape() {
 enum Corruption {
     Byte(usize),
     Written(u32),
+    UnboundedRejection,
 }
 
 #[cfg(feature = "hia-native")]
 thread_local! {
-    static CORRUPTION: std::cell::Cell<Option<Corruption>> = const { std::cell::Cell::new(None) };
+    static CORRUPTION: std::cell::Cell<Option<(u64, Corruption)>> =
+        const { std::cell::Cell::new(None) };
 }
 
 #[cfg(feature = "hia-native")]
-pub(super) fn corrupt_reply(written: u32, reply: &mut [u8; REPLY_BYTES]) -> u32 {
-    match CORRUPTION.with(std::cell::Cell::take) {
+pub(super) fn corrupt_reply(operation: u64, written: u32, reply: &mut [u8; REPLY_BYTES]) -> u32 {
+    let corruption = CORRUPTION.with(|slot| match slot.get() {
+        Some((expected_operation, _)) if expected_operation == operation => {
+            slot.take().map(|(_, corruption)| corruption)
+        }
+        _ => None,
+    });
+    match corruption {
         Some(Corruption::Byte(offset)) => {
             reply[offset] ^= 128;
             written
         }
         Some(Corruption::Written(value)) => value,
+        Some(Corruption::UnboundedRejection) => {
+            let used = word(reply, /* index */ 10);
+            reply[16..24].copy_from_slice(&5_u64.to_le_bytes());
+            reply[24..32].copy_from_slice(&used.to_le_bytes());
+            reply[32..40].copy_from_slice(&42_u64.to_le_bytes());
+            written
+        }
         None => written,
     }
 }
 
 #[cfg(feature = "hia-native")]
+fn with_corruption<T>(operation: u64, corruption: Corruption, request: impl FnOnce() -> T) -> T {
+    struct Reset;
+    impl Drop for Reset {
+        fn drop(&mut self) {
+            CORRUPTION.with(|slot| slot.set(None));
+        }
+    }
+    CORRUPTION.with(|slot| {
+        assert!(slot.get().is_none(), "one operation fault per request");
+        slot.set(Some((operation, corruption)));
+    });
+    let _reset = Reset;
+    let result = request();
+    CORRUPTION.with(|slot| assert!(slot.get().is_none(), "requested operation was reached"));
+    result
+}
+
+#[cfg(feature = "hia-native")]
 #[test]
-fn malformed_native_charge_reply_panics_before_used_changes() {
+fn malformed_native_charge_reply_returns_typed_error_before_used_changes() {
     for corruption in [
         Corruption::Byte(0),
         Corruption::Byte(8),
@@ -389,16 +429,186 @@ fn malformed_native_charge_reply_panics_before_used_changes() {
             maximum: Some(2),
             used: 1,
         };
-        CORRUPTION.with(|slot| slot.set(Some(corruption)));
-        let result = catch_unwind(AssertUnwindSafe(|| budget.charge(/* amount */ 1)));
-        assert!(result.is_err());
+        let result = with_corruption(/* operation */ 4, corruption, || budget.charge(1));
+        assert_eq!(
+            result,
+            Err(KnowledgeQueryAdmissionErrorV2::Query(
+                KnowledgeGenerationErrorV2::NativeBoundary
+            ))
+        );
         assert_eq!((budget.maximum, budget.used), (Some(2), 1));
+        assert_eq!(budget.charge(1), Ok(()));
+        assert_eq!((budget.maximum, budget.used), (Some(2), 2));
     }
     let mut budget = generation::SupportWorkBudget {
         maximum: Some(0),
         used: 0,
     };
-    CORRUPTION.with(|slot| slot.set(Some(Corruption::Byte(24))));
-    assert!(catch_unwind(AssertUnwindSafe(|| budget.charge(/* amount */ 1))).is_err());
+    assert_eq!(
+        with_corruption(
+            /* operation */ 4,
+            Corruption::Byte(24),
+            || budget.charge(1)
+        ),
+        Err(KnowledgeQueryAdmissionErrorV2::Query(
+            KnowledgeGenerationErrorV2::NativeBoundary
+        ))
+    );
     assert_eq!((budget.maximum, budget.used), (Some(0), 0));
+    assert_eq!(
+        budget.charge(1),
+        Err(KnowledgeQueryAdmissionErrorV2::BudgetExceeded {
+            maximum_support_work: 0,
+            attempted_support_work: 1,
+        })
+    );
+    assert_eq!((budget.maximum, budget.used), (Some(0), 0));
+
+    let mut unbounded = generation::SupportWorkBudget {
+        maximum: None,
+        used: 7,
+    };
+    assert_eq!(
+        with_corruption(/* operation */ 4, Corruption::UnboundedRejection, || {
+            unbounded.charge(1)
+        }),
+        Err(KnowledgeQueryAdmissionErrorV2::Query(
+            KnowledgeGenerationErrorV2::NativeBoundary
+        ))
+    );
+    assert_eq!((unbounded.maximum, unbounded.used), (None, 7));
+    assert_eq!(unbounded.charge(1), Ok(()));
+    assert_eq!((unbounded.maximum, unbounded.used), (None, 7));
+}
+
+#[cfg(feature = "hia-native")]
+fn temporal_external_query() -> (generation::KnowledgeGenerationV2, KnowledgeRelationQueryV2) {
+    let left = StableId::new("node:query-rules-a").expect("id");
+    let right = StableId::new("node:query-rules-b").expect("id");
+    let graph = generation::build_complete_generation(
+        Generation::new(1).expect("generation"),
+        generation::KnowledgeProjectionInputV2 {
+            source_snapshot_digest: Digest32::from_array([5; 32]),
+            generation_vector_digest: Digest32::from_array([6; 32]),
+            graph_profile_digest: Digest32::from_array([7; 32]),
+            complete_source_cut: true,
+            nodes: [left.clone(), right.clone()]
+                .into_iter()
+                .map(|node_id| generation::KnowledgeNodeV2 {
+                    node_id,
+                    node_kind_id: StableId::new("kind:entity").expect("id"),
+                    payload_digest: Digest32::from_array([3; 32]),
+                    supports: vec![support()],
+                })
+                .collect(),
+            edges: vec![generation::KnowledgeEdgeV2 {
+                identity: generation::KnowledgeEdgeIdentityV2 {
+                    source_node_id: left.clone(),
+                    relation: generation::KnowledgeRelationKindV2::Supports,
+                    target_node_id: right,
+                },
+                confidence: codex_hepta_types::ProbabilityQ32::from_raw(1_u64 << 31)
+                    .expect("probability"),
+                validity_digest: Digest32::from_array([4; 32]),
+                supports: vec![support()],
+            }],
+        },
+    )
+    .expect("complete native generation");
+    let request = KnowledgeRelationQueryV2 {
+        query_id: StableId::new("query:native-boundary").expect("id"),
+        generation_digest: graph.generation_digest,
+        seed_node_ids: vec![left],
+        relation_kinds: Vec::new(),
+        valid_at_unix_seconds: Some(0),
+        maximum_edges: 1,
+    };
+    (graph, request)
+}
+
+#[cfg(feature = "hia-native")]
+fn malformed_public_replies() -> [Corruption; 8] {
+    [
+        Corruption::Written(0),
+        Corruption::Byte(0),
+        Corruption::Byte(8),
+        Corruption::Byte(16),
+        Corruption::Byte(32),
+        Corruption::Byte(40),
+        Corruption::Byte(48),
+        Corruption::Byte(176),
+    ]
+}
+
+#[cfg(feature = "hia-native")]
+#[test]
+fn malformed_native_full_external_queries_return_typed_errors_without_partial_receipts() {
+    let (graph, request) = temporal_external_query();
+    let maximum = Some(generation::MAX_QUERY_SUPPORT_WORK_V2);
+    let expected = generation::query_relations_external(&graph, request.clone(), maximum)
+        .expect("normal full query");
+    for operation in 1..=5 {
+        for corruption in malformed_public_replies() {
+            let result = with_corruption(operation, corruption, || {
+                generation::query_relations_external(&graph, request.clone(), maximum)
+            });
+            assert_eq!(
+                result,
+                Err(KnowledgeQueryAdmissionErrorV2::Query(
+                    KnowledgeGenerationErrorV2::NativeBoundary
+                )),
+                "full query operation {operation}"
+            );
+            assert_eq!(
+                generation::query_relations_external(&graph, request.clone(), maximum),
+                Ok(expected.clone())
+            );
+        }
+    }
+}
+
+#[cfg(feature = "hia-native")]
+#[test]
+fn malformed_native_indexed_external_queries_return_typed_errors_without_partial_receipts() {
+    let (graph, request) = temporal_external_query();
+    let verified = generation::VerifiedKnowledgeGenerationV2::new(graph).expect("verified index");
+    let maximum = Some(generation::MAX_QUERY_SUPPORT_WORK_V2);
+    let expected = verified
+        .query_relations_external(request.clone(), maximum)
+        .expect("normal indexed query");
+    // Operation 1 is index construction; public indexed queries execute 2..=5.
+    for operation in 2..=5 {
+        for corruption in malformed_public_replies() {
+            let result = with_corruption(operation, corruption, || {
+                verified.query_relations_external(request.clone(), maximum)
+            });
+            assert_eq!(
+                result,
+                Err(KnowledgeQueryAdmissionErrorV2::Query(
+                    KnowledgeGenerationErrorV2::NativeBoundary
+                )),
+                "indexed query operation {operation}"
+            );
+            assert_eq!(
+                verified.query_relations_external(request.clone(), maximum),
+                Ok(expected.clone())
+            );
+        }
+    }
+}
+
+#[cfg(feature = "hia-native")]
+#[test]
+fn malformed_native_index_validation_returns_typed_error_and_next_build_succeeds() {
+    let (graph, _) = temporal_external_query();
+    for corruption in malformed_public_replies() {
+        let result = with_corruption(/* operation */ 1, corruption, || {
+            generation::VerifiedKnowledgeGenerationV2::new(graph.clone())
+        });
+        assert_eq!(
+            result.map(|_| ()),
+            Err(KnowledgeGenerationErrorV2::NativeBoundary)
+        );
+        assert!(generation::VerifiedKnowledgeGenerationV2::new(graph.clone()).is_ok());
+    }
 }

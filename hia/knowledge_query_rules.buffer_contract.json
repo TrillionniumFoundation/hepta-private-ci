@@ -1,7 +1,7 @@
 {
   "decision_placement": [
     "KnowledgeSupportV2::validate preserves support_fact, support_validity, and validity-window priority at its original validation point.",
-    "KnowledgeSupportV2::visible_at replaces only its existing temporal predicate; tombstone and support selection order stay with the caller.",
+    "KnowledgeSupportV2::try_visible_at propagates native boundary errors at the existing temporal predicate. The default visible_at bool body is unchanged and wrapped in Ok; tombstone and support selection order stay with the caller.",
     "SupportWorkBudget::external remains before external query shape/validation and initializes the same bounded budget.",
     "SupportWorkBudget::charge is invoked at each original work accounting point. Mutate used only after a complete successful native reply; retain it on every original error or protocol failure.",
     "admit_external_query_shape retains its original location after external budget admission and before full query validation.",
@@ -15,7 +15,7 @@
   },
   "native_error_mapping": {
     "business_errors": "Exact original enum variants and fields above. BudgetExceeded preserves the prior used state; an error is never converted to an admitted query.",
-    "protocol_failure": "Invocation failure, unknown opcode/status pair, noncanonical result widths/reserved fields, wrong return size, or request echo mismatch panic before caller state mutation. There is no Rust business fallback on the HIA feature path."
+    "protocol_failure": "Invocation failure, unknown opcode/status pair, noncanonical result fields/reserved bytes, wrong return size, request echo mismatch, or rejection of an unbounded charge returns KnowledgeGenerationErrorV2::NativeBoundary before caller state mutation. External query admission preserves it as KnowledgeQueryAdmissionErrorV2::Query(NativeBoundary) and returns no partial receipt. There is no Rust business fallback or production panic catch on the HIA feature path."
   },
   "ownership": {
     "output": "A canonical call writes exactly the first 192 bytes. All remaining output bytes are untouched.",
@@ -53,22 +53,28 @@
   "qualification_binding_scope": "This independent module contract binds the original fixtures, case/oracle/ABI scripts, typed implementation and tests, and its dedicated safe bridge. Shared feature tables, package/build registration, validation plan and platform routes are bound separately by the full candidate source manifest and original build/consumer gates; they are not recursively embedded in each module contract.",
   "qualification_inputs": [
     {
-      "bytes": 43836,
-      "git_blob": "b4254cb8cd136520d6c93ce180be2b2c09856982",
+      "bytes": 7545,
+      "git_blob": "181a1632165d99b3446f70248a48d43ddf8b5ae4",
+      "path": "codex-rs/hepta-kg/src/indexed_query.rs",
+      "sha256": "b78e1e2ddc979080a69ef9987c1f88112df08d8fadb8440957ebd14c190a33f1"
+    },
+    {
+      "bytes": 44098,
+      "git_blob": "f5583d691527713a361de912115ae3f5b85e5a5b",
       "path": "codex-rs/hepta-kg/src/generation.rs",
-      "sha256": "453cb442ca2c8eebf22707818fb62dfa2378bc8b4da8eb57c0c8079a2d6c4aa6"
+      "sha256": "779cf45e1dfcd7371a3ec71f0801663473ee2dafaab6554152c39dccbcada30a"
     },
     {
-      "bytes": 7186,
-      "git_blob": "567dbe73dd4ecc9fe0a4597e4539199ceca2c3a6",
+      "bytes": 7312,
+      "git_blob": "bf9d640422e6a298c1eb60d588a9227aaa9c5333",
       "path": "codex-rs/hepta-kg/src/query_rules.rs",
-      "sha256": "8fbaf4dcf5503f8d3eefcc2d119601b043fe7a001b9cabaeac837cf07f6c3b80"
+      "sha256": "6d7d5fcad40cf89ea3d2ec7158f02229e95ec5a42732e71a0c201281c842cd80"
     },
     {
-      "bytes": 14066,
-      "git_blob": "edabf94830279f8a23cb4eea9050caedda21bd97",
+      "bytes": 21784,
+      "git_blob": "fc605ae592dacb1a47cf055a357ee3b3ba7743e5",
       "path": "codex-rs/hepta-kg/src/query_rules_tests.rs",
-      "sha256": "ec1e5bf67803d5b38544b063ed198c137add0c8f80f3bf83bb7d9029f87d51f1"
+      "sha256": "655ad0aee12de832b776f7ff9a0c6e883036a16519dceb9d517838456c2a9516"
     },
     {
       "bytes": 638,
