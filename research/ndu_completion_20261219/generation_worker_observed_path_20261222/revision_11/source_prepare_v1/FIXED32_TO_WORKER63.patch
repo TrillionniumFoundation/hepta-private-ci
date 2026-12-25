@@ -1,0 +1,168 @@
+--- a/fixed32/materialize_sources.py
++++ b/fixed63/materialize_sources.py
+@@ -1,4 +1,4 @@
++"""Materialize fixed63 sources:51 pinned v10 files and12 inline; no candidate execution."""
+-"""Materialize only the frozen32 UTF8 sources; no candidate import or execution."""
+ import argparse
+ import hashlib
+ import json
+@@ -9,15 +9,16 @@
+ import time
+ import traceback
+ 
++ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11")
+-ROOT = Path("/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1")
+ PREP = ROOT / "source_prepare_v1"
+ SELF, BUNDLE = PREP / "materialize_sources.py", PREP / "SOURCE_BUNDLE.json"
++TARGET, OUTPUT = ROOT / "source_v1", ROOT / "source_prepare_result_v1"
++OLD_SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/source_v1")
+-TARGET, OUTPUT = ROOT / "execution_source_v1", ROOT / "source_prepare_result_v1"
+ PYTHON = Path("/usr/bin/python3.14")
+ PYTHON_PIN = dict(bytes=7477160, sha256="52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41")
++BUNDLE_PIN = {"bytes":275037,"sha256":"94fb4e4fb077f8fb1b4b4afeff237995a10ed49add7c0d141560116581023f35"}
++MAP_PIN = {"bytes":42776,"sha256":"20b45b4fbb751475204b614030d1f0645fcaab75156a1d121a6fa28ff573cd00"}
++NAMES = ["AUDIO_LIB.patch","AUDIO_OVERLAY.json","audio_owner_driver_tests.rs","audio_owner_driver.rs","audio_owner_io.rs","audio_qualification.py","audio_text_artifact.rs","audio_text_completion_tests.rs","audio_text_completion.rs","audio_worker_lib.rs","borrow_escape_rejected.rs","borrow_mutation_rejected.rs","borrow_ok.rs","BUILD_AUTH.template.json","build_profile.py","byte_inputs.py","CACHE_LINK_PAIRS.json","CACHE_PLAN.json","cache_repair_epoch.py","cargo_disk.py","compile_resources.py","compiler_epoch.py","CONFIG_CLOSURE.json","DEPENDENCY_PLAN.json","event_write_rejected.rs","generation_execution.rs","HOST_RUNTIME_EPOCH.json","LOCK_GRAPH.json","memory_model_worker_tests.rs","memory_model_worker.rs","MEMORY_OVERLAY.json","model_worker_generation.rs","MODULES.json","ndu_profile_evaluator_tests.rs","ndu_profile_evaluator.rs","ndu_profile_owner_tests.rs","ndu_profile_owner.rs","ndu_profile_scoring.rs","observed_path_tests.rs","OBSERVED_PATH.patch","ORIGINAL_BUILD_AUTH.json","ORIGINAL_VALIDATION_PLAN.json","ORIGINAL_WRAPPER_PROTOCOL_ZH.md","owned_cache.py","owned_command.py","OWNER_REUSE.patch","prepare_cache.py","PROFILE_OVERLAY.json","PROTOCOL_ZH.md","run_stage.py","SOURCE_BINDINGS.json","SOURCE_FREEZE.json","SOURCE_SELECTION.json","TEST_ATTACH.patch","TOOL_PLAN.json","warm_state.py","worker_build.py","worker_cache_reuse.py","worker_checks.py","worker_disk.py","worker_inputs.py","worker_proc_observation.py","WRAPPER_BINDINGS.json"]
+-BUNDLE_PIN = dict(bytes=355278, sha256="bdcaef3be5647b5440eaec9d8e241715c9379da5d9600415fd2da50a97c6cc54")
+-MAP_PIN = dict(bytes=10512, sha256="7551b77520c4f15c4457cd1921e2e0ee7b39de50bc45d5ff953295f1296a8a9e")
+-NAMES = ["law_full_metrics.py","capture_internal_law.py","saved_internal_law.py","saved_law_catalog.py","law_snapshot_decode.py","law_cases.py","law_format_cases.py","evaluate_saved_law.py","exact_law.py","positive_midpoint.py","INPUT_PLAN.json","CORE_SOURCE_MANIFEST.json","CORE_SOURCE_FREEZE.json","model.py","train.py","common.py","selected_metrics.py","training_shape.py","rescore_arrays.py","bootstrap.py","recovered_runtime.py","rescore_runtime.py","RUNTIME.json","EPOCH_BINDINGS.json","CURRENT_PROFILE_1.json","CURRENT_RUNTIME_ROOT_REVIEW.json","law_capture_study.py","law_run_checks.py","run_internal_law.py","EXECUTION_PLAN.json","SOURCE_FREEZE.json","SOURCE_MANIFEST.json"]
+ IO = dict(opens=0, read_calls=0, reserved_bytes=0, returned_bytes=0, write_attempts=0, write_calls=0,
+           write_reserved=0, write_returned=0, directory_syncs=0, reads=[], writes=[], cleanup_errors=[])
+ START = time.monotonic()
+@@ -60,14 +61,14 @@
+         need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
+              and type(expected["bytes"]) is int and 0 <= expected["bytes"] <= 8 << 20
+              and before.st_size == expected["bytes"], "ordinary_single_link_exact_size")
++        need(IO["opens"] < 240 and IO["reserved_bytes"] + expected["bytes"] + 1 <= 32 << 20,
+-        need(IO["opens"] < 80 and IO["reserved_bytes"] + expected["bytes"] + 1 <= 32 << 20,
+              "whole_read_before_open_cap")
+         IO["opens"] += 1; IO["reserved_bytes"] += expected["bytes"] + 1
+         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+         need(stamp(os.fstat(fd)) == row["before"], "same_open_file")
+         remaining = expected["bytes"] + 1
+         while remaining:
++            need(time.monotonic() < FINAL and IO["read_calls"] < 512, "bounded_read_request")
+-            need(time.monotonic() < FINAL and IO["read_calls"] < 256, "bounded_read_request")
+             IO["read_calls"] += 1
+             block = os.read(fd, remaining)
+             IO["returned_bytes"] += len(block)
+@@ -116,8 +117,8 @@
+     need(path.parent == (OUTPUT if report else TARGET)
+          and path.name in (("RESULT.json", "MANIFEST.json", "FINALIZATION_FAILED.json") if report else NAMES),
+          "only_exact_fixed_destinations")
++    need(time.monotonic() < (FINAL if report else WORK) and len(raw) <= 1 << 20
++         and IO["write_attempts"] < 66 and IO["write_reserved"] + len(raw) <= 4 << 20,
+-    need(time.monotonic() < (FINAL if report else WORK) and len(raw) <= ((1 << 20) if report else 65536)
+-         and IO["write_attempts"] < 35 and IO["write_reserved"] + len(raw) <= 2 << 20,
+          "write_reservation_cap")
+     directory(path.parent)
+     IO["write_attempts"] += 1; IO["write_reserved"] += len(raw)
+@@ -125,8 +126,12 @@
+     IO["writes"].append(row)
+     fd, primary = None, None
+     try:
++        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
++                     0o600 if report else 0o644)
+-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
+         need(stat.S_ISREG(os.fstat(fd).st_mode) and os.fstat(fd).st_nlink == 1, "new_ordinary_file")
++        if not report:
++            os.fchmod(fd, 0o644)
++            need(stat.S_IMODE(os.fstat(fd).st_mode) == 0o644, "exact_map_source_mode")
+         while row["returned"] < len(raw):
+             need(time.monotonic() < (FINAL if report else WORK) and IO["write_calls"] < 128, "bounded_write_request")
+             IO["write_calls"] += 1
+@@ -158,11 +163,12 @@
+          and all(c in "0123456789abcdef" for c in args.source_sha256), "fixed_source_pin_argument")
+     directory(ROOT); directory(PREP)
+     OUTPUT.mkdir(mode=0o700, exist_ok=False)
++    record = dict(schema="ndu.worker.v11.materialization-result.v1", passed=False,
+-    record = dict(schema="hepta.internal-soft-law.materialization-result.v1", passed=False,
+         target=str(TARGET), bundle=BUNDLE_PIN, original_map=MAP_PIN, first_error=None,
+         final_errors=[], input_before={}, input_after={}, target_created=False,
+         attempts=[], files_before={}, files_after={}, inventory=[], source_executed=False,
++        model_calls=0, candidate_imports=0, target_directory_after=None,
++        reused_inputs=0, inline_inputs=0, validation_H_started=False)
+-        model_calls=0, candidate_imports=0, target_directory_after=None)
+     inputs = [(SELF, dict(bytes=args.source_bytes, sha256=args.source_sha256)),
+               (BUNDLE, BUNDLE_PIN), (PYTHON, PYTHON_PIN)]
+     payloads = []
+@@ -173,25 +179,46 @@
+             raw_inputs[path.name] = raw
+             record["input_before"][str(path)] = observed
+         bundle = json.loads(raw_inputs[BUNDLE.name])
++        need(bundle["schema"] == "ndu.worker.v11.fixed-source-bundle.v1"
++             and bundle["target"] == str(TARGET) and bundle["total_files"] == 63
++             and bundle["total_bytes"] == 1931525
++             and (bundle["readonly_files"], bundle["inline_files"]) == (51, 12)
++             and (bundle["readonly_bytes"], bundle["inline_bytes"]) == (1733655, 197870),
++             "fixed_bundle")
+-        need(bundle["schema"] == "hepta.internal-soft-law.fixed-source-bundle.v1"
+-             and bundle["target"] == str(TARGET) and bundle["total_files"] == 32
+-             and bundle["total_bytes"] == 322741, "fixed_bundle")
+         need(pin(bundle["map"]["text"].encode("utf-8")) == MAP_PIN, "original_map_complete_bytes")
+         mapping = json.loads(bundle["map"]["text"])
++        need(mapping["target_root"] == str(TARGET) and mapping["create_only"] is True
++             and mapping["no_links"] is True and mapping["mode"] == 0o644
++             and mapping["file_count"] == 63 and mapping["total_bytes"] == 1931525
++             and (mapping["reuse_file_count"], mapping["new_file_count"]) == (51, 12)
++             and len(mapping["files"]) == len(bundle["files"]) == 63, "fixed_original_map")
++        directory(OLD_SOURCE)
+-        need(mapping["source_root"] == str(TARGET) and mapping["mode"] == "create_only"
+-             and mapping["total_files"] == 32 and mapping["total_bytes"] == 322741
+-             and len(mapping["files"]) == len(bundle["files"]) == 32, "fixed_original_map")
+         for item, row in zip(bundle["files"], mapping["files"]):
+             name = item["relative"]
+             need(name in NAMES and "/" not in name and "\\" not in name and name not in (".", "..")
+                  and {k: item[k] for k in ("relative", "bytes", "sha256", "blob_sha")}
+                      == {k: row[k] for k in ("relative", "bytes", "sha256", "blob_sha")}
+                  and row["destination"] == str(TARGET / name), "exact_original_member_projection")
++            expected = {k: item[k] for k in ("bytes", "sha256")}
++            if item["storage"] == "native_v10":
++                origin = OLD_SOURCE / name
++                need(row["source_kind"] == "unchanged_v10_payload"
++                     and item["source"] == row["reuse_native_source"] == str(origin),
++                     "exact_v10_readonly_origin")
++                inputs.append((origin, expected))
++                raw, observed = read(origin, expected)
++                record["input_before"][str(origin)] = observed
++                record["reused_inputs"] += 1
++            else:
++                need(item["storage"] == "inline_utf8" and row["source_kind"] == "new_immutable_blob",
++                     "only_declared_new_inline_source")
++                raw = item["text"].encode("utf-8")
++                need(pin(raw) == expected, "UTF8_payload_pin")
++                record["inline_inputs"] += 1
+-            raw = item["text"].encode("utf-8")
+-            need(pin(raw) == {k: item[k] for k in ("bytes", "sha256")}, "UTF8_payload_pin")
+             payloads.append((name, raw))
++        need([n for n, _ in payloads] == NAMES and sum(len(v) for _, v in payloads) == 1931525
++             and record["reused_inputs"] == 51 and record["inline_inputs"] == 12,
++             "all63_ordered_original_texts")
+-        need([n for n, _ in payloads] == NAMES and sum(len(v) for _, v in payloads) == 322741,
+-             "all32_ordered_original_texts")
+         need(time.monotonic() < WORK, "before_materialization_deadline")
+         TARGET.mkdir(mode=0o700, exist_ok=False)
+         record["target_created"] = True
+@@ -212,12 +239,12 @@
+         def inventory():
+             with os.scandir(TARGET) as entries:
+                 for entry in entries:
++                    need(len(record["inventory"]) < 63, "bounded_target_inventory")
+-                    need(len(record["inventory"]) < 32, "bounded_target_inventory")
+                     record["inventory"].append(entry.name)
+                     s = entry.stat(follow_symlinks=False)
+                     need(entry.name in NAMES and stat.S_ISREG(s.st_mode) and s.st_nlink == 1,
+                          "inventory_only_frozen_ordinary_members")
++            need(sorted(record["inventory"]) == sorted(NAMES), "complete63_inventory")
+-            need(sorted(record["inventory"]) == sorted(NAMES), "complete32_inventory")
+         final(inventory)
+         for name, raw in payloads:
+             if name in record["files_before"]:
+@@ -226,7 +253,7 @@
+     for path, expected in inputs:
+         final(lambda p=path, e=expected: record["input_after"].__setitem__(str(p), read(p, e)[1]))
+     record["passed"] = (record["first_error"] is None and not record["final_errors"]
++        and len(record["files_before"]) == 63 and record["files_before"] == record["files_after"]
+-        and len(record["files_before"]) == 32 and record["files_before"] == record["files_after"]
+         and record["input_before"] == record["input_after"] and not IO["cleanup_errors"])
+     record["IO_before_RESULT"] = json.loads(json.dumps(IO))
+     record["wall_before_RESULT"] = time.monotonic() - START

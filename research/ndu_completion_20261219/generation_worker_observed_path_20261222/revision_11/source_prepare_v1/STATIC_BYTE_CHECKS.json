@@ -1,0 +1,29 @@
+{
+  "schema": "ndu.worker.v11.materializer-static-checks.v1",
+  "parent_source": {"bytes":13622,"sha256":"387f6cf03e8000e42da54d31ef28f5d9185da32a0e1cb37856c17f555d7fb467","blob":"d47400df0a6cfb9407bf97558e26f600a4b9aaa3"},
+  "candidate_source": {"bytes":15967,"sha256":"bc9997ec7205d3b71a3d9b2c9fe6b05f4132c25ea398b894577efaeff14a2dfd","blob":"65a176ccc0cd32fa82eb861518194f2fc9dfe59d"},
+  "patch": {"bytes":12839,"sha256":"0c2e2ba672120cae20b91e80f2b26f1bd94e400f42563f1a2f878e22c35b5613","blob":"41216f2c1f06fd3066284fb14bc9750df1fde819"},
+  "delta": {"hunks":9,"added":53,"deleted":26,"old_lines":261,"new_lines":288},
+  "zero_fuzz_forward_reverse": true,
+  "unchanged_functions": [
+    "need",
+    "pin",
+    "stamp",
+    "close",
+    "directory",
+    "sync_directory"
+  ],
+  "read_body_only_two_numeric_caps_changed": true,
+  "read_loop_opened_fstat_close_error_and_EOF_byte_checks_unchanged": true,
+  "new_bundle_full_original_map_SHA": {"bytes":42776,"sha256":"20b45b4fbb751475204b614030d1f0645fcaab75156a1d121a6fa28ff573cd00","blob":"39dcca61fb1f46c16bdcb757f7f389673315a40c"},
+  "all63_member_bytes_SHA_blob_and_target_names_equal": true,
+  "all51_fixed_native_paths_root_v10": true,
+  "new12_full_UTF8_hashes_equal": true,
+  "normal_IO": {"input_files_with_interpreter":54,"input_read_rounds":2,"target_read_rounds":2,"read_opens_before_reports":234,"read_opens_with_two_reports":236,"os_read_calls_if_each_file_request_returns_complete_then_EOF":472,"returned_bytes_before_reports":22866688,"reserved_bytes_before_reports":22866922,"report_read_returned_upper":1048832,"normal_reserved_read_upper":23915756,"normal_destination_files":65,"with_late_failure_file":66,"normal_source_write_bytes":1931525,"all_target_plus_RESULT_manifest_and_late_failure_reserved_upper":4028933},
+  "mode420_explicit_on_new_descriptors_only": true,
+  "root_only_dispatch": true,
+  "source_only": true,
+  "old_fixed32_actual_not_new63_evidence": true,
+  "author": {"H":0,"host":0,"ref":0,"Python_AST_import":0,"worker":0},
+  "future_actual": null
+}
