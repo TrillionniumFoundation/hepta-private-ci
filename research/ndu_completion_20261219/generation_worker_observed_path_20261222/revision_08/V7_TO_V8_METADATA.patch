@@ -15,3 +15,502 @@
 +  "retained_v7_H": {
 +    "job_id": "1a2ad0c387d-d253-262d4",
 +    "request_digest": "89be0ea9772a91cf0b36fe6e127b7bfbdceaf3636203aafb8c7682c9eef19e3d",
++    "exit_code": 1,
++    "complete": true,
++    "durable": true,
++    "terminal_confirmed": true,
++    "stdout_eof": true,
++    "stderr_eof": true,
++    "timed_out": false,
++    "cancelled": false
++  },
++  "retained_v7_result": {
++    "bytes": 1186251,
++    "sha256": "da8f5311c56f941c02542f918df75af586a1ae64b3f268333c7c2d664ed6b4da"
++  },
++  "retained_v7_manifest": {
++    "bytes": 120,
++    "sha256": "d05facb159d585b633cade75329ada9e2048b517220233878c5301d0fe314b4c"
++  },
++  "host_runtime_epoch": {
++    "schema": "ndu.worker.explicit-new-host-runtime-epoch.v8",
++    "diagnostic_H": {
++      "job_id": "1a2ad1b1c9f-d253-2643a",
++      "request_digest": "fe2b1a1d03bc82f89f8c5b5cd8158f929098d8fa662fdfc39a5041012dd72087",
++      "exit_code": 0,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "original_profile": {
++      "bytes": 64682,
++      "sha256": "c4e9afccca1957fc0f189ffe8e6d21fc80d7883613eadfd8fadbde297934e92f"
++    },
++    "current_profile": {
++      "bytes": 64682,
++      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++    },
++    "diagnostic_result": {
++      "bytes": 3978,
++      "sha256": "6557ef385be2e78153603c660aca2a31a91454cfd63284dfeeeb9b006a144851"
++    },
++    "diagnostic_manifest": {
++      "bytes": 1302,
++      "sha256": "0ff7a47a85443c282249848cdd57843bd11c04826a9003d387cbeac4d73ae25d"
++    },
++    "differences": {
++      "bytes": 18394,
++      "sha256": "a59670772fcb938e5810cc921a31154cd59064c4cd9a01802c041bc0bafa8d93"
++    },
++    "historical_v7_passed": false,
++    "old_environment_reproduction": false,
++    "current_whole_profile_equality_required_before_after": true,
++    "system_library_modifications_authorized": false
++  }
+-  "instruction": "Root fills only this v7 source_freeze_sha256 in a separate create-only v7 transport and binds its whole SHA to the request. Retained v6 is an actual failed warm parent, not a 40-case pass. Original dependency authority is read and verified at its fixed original path by retained.old_metadata; no substitute dependency authorization is accepted from this transport. Current warm gate verifies all fixed source/evidence and does not infer no writers or historical process-group absence."
+ }
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,20 +1,20 @@
+ {
++  "schema": "ndu.worker.warm-forty-source-bindings.v8",
+-  "schema": "ndu.worker.warm-forty-source-bindings.v7",
+   "source_only": true,
++  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/source_v1",
++  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8",
++  "parent_source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/source_v1",
++  "parent_source_publication": "df86e9ee608634392329e352cd5012ed4b268faf",
+-  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/source_v1",
+-  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7",
+-  "parent_source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/source_v1",
+-  "parent_source_publication": "6f6d40552b703486e69af7467f87e2418a78c47a",
+   "parent_freeze": {
++    "bytes": 20403,
++    "sha256": "dac4aee0b447ae31d3c8e718b4698eb2ce0d0523d62962ae28ebb0f9be0a167f"
+-    "bytes": 16192,
+-    "sha256": "bab9f0ca809dd0ebe525e5a8983ffb0edf212450c29c5b3149d331a9373b6bbd"
+   },
+   "inherited_historical_bindings": {
++    "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/source_v1/SOURCE_BINDINGS.json",
++    "bytes": 10438,
++    "sha256": "51f5c17942a379c671cf3980b523ccbd5e8f9ce47828b57badc70ac7905e1cc7",
++    "blob": "229d832485f78360708af518bf059a210ba3e3c0",
++    "scope": "All inherited v6 warm state, original Owner/tests/dependency and historical failures remain fixed. New v8 authority, host-runtime epoch and v7 evidence additions are explicit below."
+-    "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/source_v1/SOURCE_BINDINGS.json",
+-    "bytes": 18414,
+-    "sha256": "c0b56330c44570b0387aa18b55cebb4272c6b7d8ba2404a6731eafea1f87b562",
+-    "blob": "316bce425e216f97e445e1f53c8e7fbd38968b84",
+-    "scope": "All unchanged original source/owner/test/dependency/old failure facts; current v7 paths and scopes are below."
+   },
+   "warm_parent": {
+     "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6",
+@@ -54,21 +54,22 @@
+     "checkout": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+     "cargo_home": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+     "target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
++    "new_output": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/validation_run_v1",
++    "new_tmp": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/validation_run_v1/tmp",
++    "new_authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/transport_v1/BUILD_AUTH.json"
+-    "new_output": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/validation_run_v1",
+-    "new_tmp": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/validation_run_v1/tmp",
+-    "new_authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/transport_v1/BUILD_AUTH.json"
+   },
+   "writable_generated_subtrees": [
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/validation_run_v1"
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/validation_run_v1"
+   ],
+   "preserved_readonly_domains": [
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/source_v1",
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/transport_v1",
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/validation_run_v1",
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/CACHE_MANIFEST.json",
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7"
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1"
+   ],
+   "extra_protected_inventory": {
+     "files_max": 512,
+@@ -126,7 +127,8 @@
+       "hepta-runtime-job-1a2ac571375-d253-24c04.service",
+       "hepta-runtime-job-1a2ac7d69b3-d253-25131.service",
+       "hepta-runtime-job-1a2ac9afafe-d253-255a5.service",
++      "hepta-runtime-job-1a2acd38444-d253-25d05.service",
++      "hepta-runtime-job-1a2ad0c387d-d253-262d4.service"
+-      "hepta-runtime-job-1a2acd38444-d253-25d05.service"
+     ],
+     "roots": [
+       "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1",
+@@ -134,7 +136,8 @@
+       "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3",
+       "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4",
+       "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5",
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6",
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7"
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6"
+     ],
+     "scope": "Visible exact-unit cgroups and readable same-UID old-root cwd matches reject. Unreadable same-UID cwd is unknown/incomplete. Two non-atomic current observations; no global no-writer or historical group-absence proof.",
+     "reads_env": false,
+@@ -150,11 +153,9 @@
+     "memory_bytes": 4294967296,
+     "cpu_percent": 200,
+     "aggregate_disk_bytes": 21474836480,
+-    "active_v6_plus_v7_bytes": 12884901888,
+     "minimum_free_bytes": 12884901888,
+     "old_assets_bytes_cap": 2147483648,
++    "all_roots": 9,
+-    "all_roots": 8,
+-    "retained_v1_to_v5_metadata_unchanged_within_new_invocation": true,
+     "whole_root_scan_attempts": 600,
+     "scan_completion_interval_ns": 10000000000,
+     "per_root_directories": 30000,
+@@ -167,7 +168,9 @@
+     "output_bytes": 1073741824,
+     "output_files": 256,
+     "bootstrap_read_bytes": 4194304,
++    "bootstrap_read_calls": 64,
++    "active_v6_plus_v8_bytes": 12884901888,
++    "retained_v1_to_v5_and_v7_metadata_unchanged_within_new_invocation": true
+-    "bootstrap_read_calls": 64
+   },
+   "unchanged_runtime": {
+     "owned_command": {
+@@ -217,11 +220,11 @@
+       "blob": "ba75ae2f4cd284a57185793db2a10efc36572814"
+     }
+   },
++  "current_identity_count": 115,
++  "current_runtime_payloads": 58,
++  "current_materialized_files": 59,
++  "external_identity_count": 56,
++  "bootstrap_reads": 60,
+-  "current_identity_count": 104,
+-  "current_runtime_payloads": 56,
+-  "current_materialized_files": 57,
+-  "external_identity_count": 47,
+-  "bootstrap_reads": 58,
+   "historical_disk_arithmetic": {
+     "v6_last_complete_sample": 13,
+     "aggregate_bytes": 12737513394,
+@@ -232,7 +235,8 @@
+     "not_current_or_future_capacity": true,
+     "v1_later_net_entries": -144,
+     "v1_later_net_bytes": -238420420,
++    "exact_changed_paths": null,
++    "scope": "Inherited v6 sample only. It excludes the subsequently created v7 and new v8 roots. The current nine-root meter alone admits capacity under unchanged 20/12 GiB caps."
+-    "exact_changed_paths": null
+   },
+   "current_unit_service_observation": {
+     "source": "Root message only; no new service query by author",
+@@ -240,7 +244,8 @@
+     "ControlGroup": null,
+     "cgroup_path_inferred": false,
+     "global_writer_absence_inferred": false,
++    "not_a_new_H_gate_proof": true,
++    "scope": "Historical six-unit message only; no new author query. v7 additionally enters both future current /proc observations; no unit absence is prefilled."
+-    "not_a_new_H_gate_proof": true
+   },
+   "actual_H": null,
+   "actual_Cargo": null,
+@@ -249,5 +254,136 @@
+   "host_writes": 0,
+   "ref_writes": 0,
+   "physical_model_execution_claim": false,
++  "HIA_whole_backend_claim": false,
++  "retained_v7": {
++    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7",
++    "publication": "25446c3b87008a08ab222600889d7053b0133473",
++    "H": {
++      "job_id": "1a2ad0c387d-d253-262d4",
++      "request_digest": "89be0ea9772a91cf0b36fe6e127b7bfbdceaf3636203aafb8c7682c9eef19e3d",
++      "exit_code": 1,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "result": {
++      "bytes": 1186251,
++      "sha256": "da8f5311c56f941c02542f918df75af586a1ae64b3f268333c7c2d664ed6b4da"
++    },
++    "manifest": {
++      "bytes": 120,
++      "sha256": "d05facb159d585b633cade75329ada9e2048b517220233878c5301d0fe314b4c"
++    },
++    "source_freeze": {
++      "bytes": 20403,
++      "sha256": "dac4aee0b447ae31d3c8e718b4698eb2ce0d0523d62962ae28ebb0f9be0a167f"
++    },
++    "framework_passed_cases": 0,
++    "Cargo_commands": 0,
++    "first_error": {
++      "type": "RuntimeError",
++      "message": "original_installed_compiler_profile"
++    },
++    "cleanup_errors": [
++      {
++        "phase": "compiler",
++        "type": "RuntimeError",
++        "message": "compiler_after"
++      }
++    ],
++    "current_snapshots_in_failed_result": null,
++    "not_reconstructed_by_later_diagnostic": true
++  },
++  "host_runtime_epoch": {
++    "plan": {
++      "bytes": 4139,
++      "sha256": "ed30cee39c923a42bdb500f4c596394e92e7b84ca03a0d70b443fb5cfaf2f73c",
++      "blob": "4492a975969cd1fa880e54b36037c09382860ef7"
++    },
++    "authorization": {
++      "schema": "ndu.worker.explicit-new-host-runtime-epoch.v8",
++      "diagnostic_H": {
++        "job_id": "1a2ad1b1c9f-d253-2643a",
++        "request_digest": "fe2b1a1d03bc82f89f8c5b5cd8158f929098d8fa662fdfc39a5041012dd72087",
++        "exit_code": 0,
++        "complete": true,
++        "durable": true,
++        "terminal_confirmed": true,
++        "stdout_eof": true,
++        "stderr_eof": true,
++        "timed_out": false,
++        "cancelled": false
++      },
++      "original_profile": {
++        "bytes": 64682,
++        "sha256": "c4e9afccca1957fc0f189ffe8e6d21fc80d7883613eadfd8fadbde297934e92f"
++      },
++      "current_profile": {
++        "bytes": 64682,
++        "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++      },
++      "diagnostic_result": {
++        "bytes": 3978,
++        "sha256": "6557ef385be2e78153603c660aca2a31a91454cfd63284dfeeeb9b006a144851"
++      },
++      "diagnostic_manifest": {
++        "bytes": 1302,
++        "sha256": "0ff7a47a85443c282249848cdd57843bd11c04826a9003d387cbeac4d73ae25d"
++      },
++      "differences": {
++        "bytes": 18394,
++        "sha256": "a59670772fcb938e5810cc921a31154cd59064c4cd9a01802c041bc0bafa8d93"
++      },
++      "historical_v7_passed": false,
++      "old_environment_reproduction": false,
++      "current_whole_profile_equality_required_before_after": true,
++      "system_library_modifications_authorized": false
++    },
++    "actual_diagnostic_publication": "a8becd69913d46c21fe02929fa9b39a091ab1e8f",
++    "all_six_actual_pins": {
++      "RESULT.json": {
++        "bytes": 3978,
++        "sha256": "6557ef385be2e78153603c660aca2a31a91454cfd63284dfeeeb9b006a144851"
++      },
++      "DIFFERENCES.json": {
++        "bytes": 18394,
++        "sha256": "a59670772fcb938e5810cc921a31154cd59064c4cd9a01802c041bc0bafa8d93"
++      },
++      "OUTPUT_MANIFEST.json": {
++        "bytes": 1302,
++        "sha256": "0ff7a47a85443c282249848cdd57843bd11c04826a9003d387cbeac4d73ae25d"
++      },
++      "ORIGINAL_PROFILE.json": {
++        "bytes": 64682,
++        "sha256": "c4e9afccca1957fc0f189ffe8e6d21fc80d7883613eadfd8fadbde297934e92f"
++      },
++      "CURRENT_PROFILE_1.json": {
++        "bytes": 64682,
++        "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++      },
++      "CURRENT_PROFILE_2.json": {
++        "bytes": 64682,
++        "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++      }
++    },
++    "old_actual_parent_function_bytes_unchanged": true,
++    "TOOL_PLAN_and_build_profile_bytes_unchanged": true,
++    "complete_returned_current_profiles_saved_before_comparison": true,
++    "partial_snapshot_not_exposed_by_original_reader_not_fabricated": true,
++    "whole_field_equality_before_and_after": true,
++    "metadata_omissions_for_admission": false,
++    "original_profile_relabelled_as_current": false,
++    "new_profile_total_read_cap_each": 2147483648,
++    "current_snapshot_attempts_max": 2,
++    "diagnostic_original_files_read_three_passes": 3,
++    "diagnostic_bytes_three_passes": 653160,
++    "v7_result_and_manifest_read_passes": 4,
++    "v7_result_manifest_bytes_four_passes": 4745484,
++    "v7_freeze_outer_identity_passes": 2,
++    "all_charged_to_original_limits": true
++  }
+-  "HIA_whole_backend_claim": false
+ }
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -1,4 +1,4 @@
++# Worker warm v8：显式新主机 runtime epoch、同一 v6 生成域
+-# Worker warm v7：同一 v6 生成域，独立 v7 证据
+ 
+ ## 1. 实际范围
+ 本包只交源码、完整身份、精确差分与一次请求模板。作者零 H、Cargo、AST/import、模型、host/ref 写入。Root 唯一装配与实际执行。
+@@ -10,11 +10,11 @@
+ 
+ | 域 | 固定路径 | 本轮行为 |
+ | --- | --- | --- |
++| 新 source/transport | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8 | Root create-only 物化；执行只读 |
+-| 新 source/transport | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7 | Root create-only 物化；执行只读 |
+ | 当前 checkout | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1 | 原完整 10460/110331776 B 表首末核，零复制 |
+ | 原生成 cache | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home | Cargo 使用；原 2268/343508292 B 输入首末核 |
+ | 原生成 target | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1 | Cargo 增量构建；保留 canonical 路径 |
++| 新 evidence/tmp/logs | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/validation_run_v1 | create-only 输出；不写旧 evidence |
+-| 新 evidence/tmp/logs | /home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/validation_run_v1 | create-only 输出；不写旧 evidence |
+ 
+ 主入口不调用 copy_parent 或 dependent_cache；不另起 target/Owner，不下载。原复制函数保留为未调用历史源，不冒充本轮 copy_complete。
+ Cargo 的正常指纹/cache 语义仍是工具链前提；没有独立证明所有既存 object 的源码因果。真实命令、实际 artifact、执行结果及最后全 SHA 都必须保存，不将 warm 等同于已编译通过。
+@@ -22,8 +22,8 @@
+ warm 首批 onerror 缺口由 FIX01 的三处最小后继修复；旧首批原件仍保留，最终 freeze 只消费修复后的三 SHA。
+ 
+ ## 3. 同一次准入和关闭
++新 AUTH 只允许 Root 填本 freeze SHA；另绑定原 v6 H/RESULT/MF/freeze、v7 失败与实际诊断所确定的新 runtime epoch。模板含 v2–v5 与 cadence 的原实际身份，不包含任何本轮通过断言。
++原 dependency authority 从固定旧路径及固定 SHA 原样验证；不接受新 transport 替换这些原依赖。历史 actual_parent/COMPILER_PROFILE、原 1278 cache、v2–v5 原失败、35 cadence 成员的首末门保持；当前 installed profile 按第7节明确的新 epoch 严格首末核对。历史 10453 基线树沿用末端整树身份检查；本轮实际编译的 v6 10460 树另做完整首末核，不把旧冷复制中的基线树前置扫描说成本次仍已执行。
+-新 AUTH 只允许 Root 填本 freeze SHA；另绑定原 v6 H/RESULT/MF/freeze。模板含 v2–v5 与 cadence 的原实际身份，不包含任何新通过断言。
+-原 dependency authority 从固定旧路径及固定 SHA 原样验证；不接受新 transport 替换这些原依赖。原编译器、原 1278 cache、v2–v5 原失败、35 cadence 成员的首末门保持。历史 10453 基线树沿用末端整树身份检查；本轮实际编译的 v6 10460 树另做完整首末核，不把旧冷复制中的基线树前置扫描说成本次仍已执行。
+ warm_state 从实际 v6 RESULT 取得完整 100 原 source pins，两遍全文核；从原 manifest 取得全部 12 成员，追加 manifest 本身、原 cache manifest、FINALIZATION_FAILED 及旧 AUTH。
+ FINALIZATION_FAILED 与旧 AUTH 先检查真实保存语义，再以本轮首次完整读取的真实 SHA 固定；没有声称作者预先持有它们的历史整件 SHA。所有 pin、当前 metadata 与费用写入 RESULT。
+ 受保护遍历最多 512 文件、1024 目录、每遍 64 MiB、单件 32 MiB；未知文件直接拒绝，目录读取错误直接传播。旧 evidence 未读/改变、目录不完整、输入不匹配均不能进入成功。
+@@ -31,23 +31,38 @@
+ 新结果中 warm 的 before_complete/after_complete 和 protected_after_equal 必须真实成立；任意关闭错误沿原 first-error/cleanup 路径转为失败。无旧结果回填。
+ 
+ ## 4. 当前进程、磁盘与时间
++原两次有限 /proc 算法同时包含 v6 和 v7 精确 unit/root，阶段是 before_warm、before_compile。可见 cgroup 未读或无效、精确 unit 命中、可读同 UID 旧 root cwd 命中均拒绝。
+-原两次有限 /proc 算法加入 v6 精确 unit/root，阶段是 before_warm、before_compile。可见 cgroup 未读或无效、精确 unit 命中、可读同 UID 旧 root cwd 命中均拒绝。
+ 同 UID cwd PermissionError 只记录 unknown/coverage incomplete；不提权、不读 env/cmdline、不 kill。Root 的六 unit 两 scope not-found 观测没有 ControlGroup，不能猜路径或断言全机无 writer。
++每次完整 meter 覆盖旧 assets、v1–v5、保留 v7、活动 v6、新 v8，共九根。v1–v5 和 v7 本轮首个完整样本后的 metadata 不变门保留；变化仍拒绝，并保存 count delta 与前后 digest，exact_changed_paths=null。
++总 20 GiB；活动 v6+v8 整根合计 12 GiB；构建前 free>=12 GiB。原 assets 2 GiB、每根 30000 目录/100000 entries、600 次扫描尝试保持。
++从 v6 第13次完整样本推得 old assets+v1–v5 为 8411142062 B；加 12 GiB 后距 20 GiB 尚有 178792530 B。这只是同一保存样本的算术，尚未包含其后产生的 v7/v8，不是当前容量或完成保证；当前九根样本才用于本次容量门。
+-每次完整 meter 覆盖旧 assets、v1–v5、活动 v6、新 v7，共八根。v1–v5 本轮首个完整样本后的 metadata 不变门保留；变化仍拒绝，并保存 count delta 与前后 digest，exact_changed_paths=null。
+-总 20 GiB；活动 v6+v7 整根合计 12 GiB；构建前 free>=12 GiB。原 assets 2 GiB、每根 30000 目录/100000 entries、600 次扫描尝试保持。
+-从 v6 第13次完整样本推得 old assets+v1–v5 为 8411142062 B；加 12 GiB 后距 20 GiB 尚有 178792530 B。这只是同一保存样本的算术，不是当前容量或完成保证。
+ 仍是最近完整样本的完成时刻+10 s，共享 cadence；每命令新采样/最近来源分列，零新返回时本命令 peak=null。回调使用该命令真实 deadline。它不是原子磁盘配额。
+ H1800 s/4 GiB/CPU200，work1680 s、final1760 s、两 Cargo 共享1500 s；时间均上限。借用各30 s、runtime/memory各60 s、audio list10 s/run30 s，全部受剩余 work deadline。
+ 
+ ## 5. 原十命令与四十项
+ 六 profile、一个真实 worker-host integration+lib no-run 编译、四个 rustc borrow 命令、runtime、memory、audio list/run，总十条命令。
++案例仍分 original17 与 audio23；完整名称/判断使用原 FIXED_CASE_PLAN。default features、Cargo.lock、Rust 工具字节、Owner 生命周期代码、receipt 精确 JSON 字节门和 finish snapshot 门不改。
+-案例仍分 original17 与 audio23；完整名称/判断使用原 FIXED_CASE_PLAN。default features、Cargo.lock、compiler、Owner 生命周期代码、receipt 精确 JSON 字节门和 finish snapshot 门不改。
+ memory 与 audio 消费同一次真实 lib-test；integration 不能冒充 lib artifact。原两条非 test rlib 门、test artifact manifest/source/profile 门和末端 artifact full SHA 保持。
+ 任何一组失败保存真实已观察案例、未运行项、原 argv/stdin/receipt/两流及成本；不续第二 H。历史 proc6/finish5/copy3/receipt8/cadence6 不重跑。
+ 这些是 worker/借用/内存/文件协议资格；即使本次40项通过，也不等于音频模型实际执行、physical MAC、decoder/full law 或 HIA whole backend 已完成。
+ 
+ ## 6. 完整源和费用
++固定运行 payload58+freeze1，共59件；bootstrap 加原独立7723 B Owner 共60次，仍4 MiB/64读帽。
++外部固定身份56项，当前 source+freeze+external 共115；warm 另外完整核原v6的100项。这两个计数不混用。
+-固定运行 payload56+freeze1，共57件；bootstrap 加原独立7723 B Owner 共58次，仍4 MiB/64读帽。
+-外部固定身份47项，当前 source+freeze+external 共104；warm 另外完整核原v6的100项。这两个计数不混用。
+ 原 Python read8 GiB/200000 calls、write1 GiB、累计 metadata8 MiB、输出1 GiB/256件保持。新增只读费用进入同一 IO，不增加总帽，不保证最终编译日志一定装得下。
++map只物化59个新小源，不复制原 checkout/cache/target；实际 AUTH 与运行输出另由 Root 创建。旧 source/RESULT/manifest/未知 group 状态不改变。
++
++## 7. 显式新 epoch 与完整 current 快照
++
++v7 H 1a2ad0c387d-d253-262d4 的原 40 项全部未运行；完整 RESULT 1186251 B / da8f5311c56f941c02542f918df75af586a1ae64b3f268333c7c2d664ed6b4da 保留 first_error=original_installed_compiler_profile 和 cleanup compiler_after。
++原 MF 120 B / d05facb159d585b633cade75329ada9e2048b517220233878c5301d0fe314b4c 与原 v7 freeze 原样固定。后继 retained_v7_failure 首末消费原 RESULT/MF，不把后来的 profile 代填失败瞬间。
++诊断 H 1a2ad1b1c9f-d253-2643a 的六原件 217720 B 已完整核收；两 current 原字均 64682 B / 76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4。
++诊断显示七路径 metadata 的 42 个叶差及 libc.so.6/libm.so.6 两个内容 SHA 差；这不是纯 metadata 变化。完整 ORIGINAL_PROFILE 仍为 c4e9afcc…历史源，未改为新内容。
++HOST_RUNTIME_EPOCH 固定六原件与原 H/pins；compiler_epoch 逐项核完整 manifest/诊断成功条件、两 current 原字相同和44个唯一叶差，并从原profile完整重建新profile。
++旧 actual_parent 原样返回 historical_compiler，必须等于诊断 ORIGINAL_PROFILE。新 expected 只来自上述实际 current；不把旧 profile gate 删掉字段后冒称通过。
++原 build_profile 和97路径/5manifest/7fixed的 TOOL_PLAN 字节不改。每次 before/after 都调用同一原 reader 并比较全 schema/路径、aliases、metadata、bytes、SHA 等全部字段。
++完整返回的 before/after profile 先存 RESULT.host_runtime_epoch.snapshots，再 require 严格相等；主异常和收尾异常分别保留。内部未返回时仅保存真实未返回/错误/IO，不补造部分 profile。
++外层 source_identities 对诊断六原件和原 v7 RESULT/MF/freeze 都做首末整 SHA。本轮成功必须两个 current returned=true/equal_expected=true；任何改变仍失败。
++附加 evidence 读取照原总账计：诊断6件三遍653160 B；v7 RESULT/MF四遍4745484 B，加 v7 freeze两遍40806 B和计划/源码。两 current snapshot 尝试上限仍2次、原每次2 GiB帽，未增加 compiler 调用。
++两完整 current 对象写入原 RESULT 受原8 MiB累计metadata帽；最终真实写盘/readback/完整inventory必须通过。不保证任何未来日志或系统输入变化仍可准入。
++新epoch仅覆盖声明的安装输入；不是全OS/动态loaded closure证明，不是恢复旧环境，不是更改系统库。所有40项仍必须在本轮新命令/实际产物下完整通过后才可报告成功。
+-map只物化57个新小源，不复制原 checkout/cache/target；实际 AUTH 与运行输出另由 Root 创建。旧 source/RESULT/manifest/未知 group 状态不改变。
+--- a/SOURCE_FREEZE.json
++++ b/SOURCE_FREEZE.json
+@@ -1,7 +1,7 @@
+ {
++  "schema": "ndu.worker.warm-forty-source-freeze.v8",
++  "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8",
++  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/source_v1",
+-  "schema": "ndu.worker.warm-forty-source-freeze.v7",
+-  "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7",
+-  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/source_v1",
+   "source_only": true,
+   "files": {
+     "AUDIO_LIB.patch": {
+@@ -57,8 +57,8 @@
+       "sha256": "22aeb8d7e01c4580c2669efb17f887f1d7f2f8c6afb797ac3dbe91c7bb54eba0"
+     },
+     "BUILD_AUTH.template.json": {
++      "bytes": 6485,
++      "sha256": "1c0f1f810650d1797e0e71c3cf443b58a81f10b581a7a3a5900dc0ddb99b3d7f"
+-      "bytes": 4515,
+-      "sha256": "ea4b57f595e3c6584491ea81fb715eb296f5c5e66c15b605337ed37eefc9bb3c"
+     },
+     "build_profile.py": {
+       "bytes": 1778,
+@@ -66,7 +66,7 @@
+     },
+     "byte_inputs.py": {
+       "bytes": 9534,
++      "sha256": "dc0b5af65df0f76722b010c0b1b2dcb04ea92e6afec37624cb55bb4162bde342"
+-      "sha256": "211c924223df1d5f3da78bde4f3fd1e1d365eb9e6cf4e1eedf062e5ba65cea9f"
+     },
+     "CACHE_LINK_PAIRS.json": {
+       "bytes": 6302,
+@@ -177,16 +177,16 @@
+       "sha256": "0f478b8b0b27628fbc04f19c5db86f8b76e26b71a4ca245974e391da41abbc64"
+     },
+     "PROTOCOL_ZH.md": {
++      "bytes": 9986,
++      "sha256": "c53b36cb75b7bd78207dc52c51a79ddf3a61ec10f10e80cf04bb812b7df1920b"
+-      "bytes": 7165,
+-      "sha256": "1fbdcf2681697cf5cfba409cdb11d6d6502aa9fdcaab6068b95491e7d9983571"
+     },
+     "run_stage.py": {
++      "bytes": 4054,
++      "sha256": "9f2cd50b1e322b2445d090e6c77ab386f86b7e614eebc5c486dd2af14a6c4bbb"
+-      "bytes": 4036,
+-      "sha256": "e99c4040b33f14591d78edd14daab8e8b5e9b9506f4fda99a653afb00754cd4a"
+     },
+     "SOURCE_BINDINGS.json": {
++      "bytes": 15879,
++      "sha256": "ad49fb867af93f6cb8688e35d63d4c6c9fe756bd5a99f4a9d07c8e6d7aef0ea4"
+-      "bytes": 10438,
+-      "sha256": "51f5c17942a379c671cf3980b523ccbd5e8f9ce47828b57badc70ac7905e1cc7"
+     },
+     "TEST_ATTACH.patch": {
+       "bytes": 332,
+@@ -201,8 +201,8 @@
+       "sha256": "c8199a5fe43a75a1c440a89046b1a74e227df5773e9c1ee0d07eee13f53057ef"
+     },
+     "worker_build.py": {
++      "bytes": 17899,
++      "sha256": "7d4f457c363b89a9b8affe129dfe0af5e7d5d4caf718c09b33775c6decc9e5d6"
+-      "bytes": 17300,
+-      "sha256": "b68bba917b6cd30954e23fd8798adf5c243a84a65849b7f5de40b23eb4862bf3"
+     },
+     "worker_cache_reuse.py": {
+       "bytes": 9882,
+@@ -213,20 +213,28 @@
+       "sha256": "cf9e01b3aad6f671d01658fea4600e8fe0f3b7acd4fe0e741b689dde2d25cdd2"
+     },
+     "worker_disk.py": {
++      "bytes": 12455,
++      "sha256": "b9622d643d63e092b2ee30ff5c10ba4af0ff6d54c7191a856739bc816ae82ce9"
+-      "bytes": 12341,
+-      "sha256": "1693a0ea46ca816936127505ca6e6e880462d4e9d90b04a666799a742d69e002"
+     },
+     "worker_inputs.py": {
++      "bytes": 31751,
++      "sha256": "8189c88ffcae5849bde283ffb77c6fdb358ff04947d564b3ff809db615196c76"
