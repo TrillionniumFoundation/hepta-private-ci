@@ -90,7 +90,7 @@ impl Resources {
         let mut resources = Self {
             session: None,
             library: None,
-            guard: Some(retired.guard),
+            guard: Some(retired.guard.into_owner()),
             observer,
             retirement: retired.retirement,
             last_state: None,
@@ -375,7 +375,7 @@ impl Resources {
             Ok(()) => ExitDisposition::Released,
             Err(reason) => ExitDisposition::Retained(reason),
         };
-        let report = OwnerExit {
+        let mut report = OwnerExit {
             owner_thread: std::thread::current().id(),
             disposition,
             final_state: self.last_state,
@@ -397,6 +397,18 @@ impl Resources {
         };
         if matches!(disposition, ExitDisposition::Retained(_)) {
             self.retain();
+        } else {
+            // Preserve the report above, then destroy all descriptor-owning
+            // native objects before releasing the provider admission fences.
+            drop(self.session.take());
+            drop(self.library.take());
+            if let Some(admission) = self.guard.as_mut().and_then(|guard| guard.provider.take())
+                && admission.acknowledge_closed().is_err()
+            {
+                report.disposition =
+                    ExitDisposition::Retained(RetainedReason::PhysicalStateUnknown);
+                self.retain();
+            }
         }
         self.finished = true;
         report

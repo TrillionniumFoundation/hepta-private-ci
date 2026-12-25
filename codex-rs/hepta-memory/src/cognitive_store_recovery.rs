@@ -45,6 +45,9 @@ use crate::framing::frame_part;
 #[path = "cognitive_store_recovery_read_only.rs"]
 mod read_only;
 pub use read_only::RecoveredCognitiveReadOnly;
+#[path = "cognitive_store_recovery_source.rs"]
+mod source;
+use source::RetainedColdSource;
 
 const PROFILE: &str = "hepta:cognitive:exact-current-cut:v1";
 const MAX_ROWS: i64 = 262_144;
@@ -186,29 +189,37 @@ impl CognitiveStore {
                     "cognitive recovery root is redirected".to_string(),
                 )
             })?;
-        let exclusive_guard = CognitiveStoreOpenGuard::acquire_exclusive(&canonical_root)
-            .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+        let exclusive_guard = std::sync::Arc::new(
+            CognitiveStoreOpenGuard::acquire_exclusive(&canonical_root)
+                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?,
+        );
         let source_path = resolve_active_database_path(&canonical_root)
             .map_err(|error| CognitiveRecoveryError::Indeterminate(error.to_string()))?;
         let sqlite_home = AbsolutePathBuf::try_from(canonical_root.clone())
             .map_err(|error| CognitiveRecoveryError::Invalid(error.to_string()))?;
         let config = SqliteConfig::from_sqlite_home(sqlite_home);
-        let source_guard = config
-            .bind_existing_recovery_database(&source_path)
-            .map_err(recovery_error)?;
+        let source_guard = RetainedColdSource::bind(&config, &source_path)?;
 
         let candidate = canonical_root.join(recovered_database_filename(expected, &writer_fence));
         config
-            .materialize_identity_bound_recovery_copy(&source_guard, &candidate)
+            .materialize_identity_bound_recovery_copy(&source_guard.guard, &candidate)
             .map_err(recovery_error)?;
+
+        let provider = super::provider::SqliteProvider::register(
+            &candidate,
+            std::sync::Arc::clone(&exclusive_guard),
+        )
+        .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
 
         let result = async {
             let commit_gate = CognitiveCommitGate::default();
             let connection_gate = commit_gate.clone();
             let pool = config
-                .open_durable_evidence_pool_guarded(&candidate, move || {
-                    connection_gate.commit_allowed()
-                })
+                .open_durable_evidence_pool_observed(
+                    &candidate,
+                    move || connection_gate.commit_allowed(),
+                    provider.observer(),
+                )
                 .await
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             let authenticated = async {
@@ -250,12 +261,18 @@ impl CognitiveStore {
                 return Err(error);
             }
             pool.close().await;
-
-            config
-                .checkpoint_private_recovery_database(&candidate)
+            provider
+                .wait_closed(pool.options().get_acquire_timeout())
                 .await
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
 
+            config
+                .checkpoint_private_recovery_database_observed(&candidate, provider.observer())
+                .await
+                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+
+            let candidate_files = super::provider::ColdAdmission::acquire(&candidate)
+                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             cleanup_candidate_sidecars(&candidate)?;
             protect_database_file(&candidate)
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
@@ -271,12 +288,15 @@ impl CognitiveStore {
                     .and_then(|directory| directory.sync_all())
                     .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             }
+            drop(candidate_files);
 
             let connection_gate = commit_gate.clone();
             let pool = config
-                .open_durable_evidence_pool_guarded(&candidate, move || {
-                    connection_gate.commit_allowed()
-                })
+                .open_durable_evidence_pool_observed(
+                    &candidate,
+                    move || connection_gate.commit_allowed(),
+                    provider.observer(),
+                )
                 .await
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             let final_check = async {
@@ -318,18 +338,33 @@ impl CognitiveStore {
                 commit_gate,
                 owner_agent_id: layout.agent_id().clone(),
                 path: candidate.clone(),
-                _open_guard: Some(std::sync::Arc::new(exclusive_guard)),
+                _open_guard: Some(exclusive_guard),
+                provider: Some(provider.clone()),
             })
         }
         .await;
 
         match result {
             Ok(store) => Ok(store),
-            Err(error) => Err(reconcile_failed_recovery_candidate(
-                &canonical_root,
-                &candidate,
-                error,
-            )),
+            Err(error) => {
+                provider.disable();
+                // Never unlink a candidate with an unknown physical handle.
+                // Its leaked obligation retains the original recovery fence.
+                if provider
+                    .wait_closed(std::time::Duration::from_secs(30))
+                    .await
+                    .is_err()
+                {
+                    return Err(error);
+                }
+                let _candidate_files = super::provider::ColdAdmission::acquire(&candidate)
+                    .map_err(|failure| CognitiveRecoveryError::Unavailable(failure.to_string()))?;
+                Err(reconcile_failed_recovery_candidate(
+                    &canonical_root,
+                    &candidate,
+                    error,
+                ))
+            }
         }
     }
 }

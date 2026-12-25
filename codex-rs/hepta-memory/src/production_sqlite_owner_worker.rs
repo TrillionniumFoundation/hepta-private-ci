@@ -4,7 +4,8 @@
 //! native owner can be created here only after all five captured connections
 //! returned their original successful close results and that same pool closed,
 //! while retaining its actual database/lease lock. This private qualification
-//! route is not a proof about detached or previously unresolved connections.
+//! route additionally requires the physical provider ledger and admission
+//! fences to exclude detached, unresolved, and separately registered handles.
 //! No numeric scope is an authority, and no loader Rc is made Send.
 
 use std::any::Any;
@@ -59,8 +60,45 @@ pub(super) struct Settings {
 /// This handoff carries all five original close results and the actual guard.
 pub(super) struct RetiredDatabase {
     path: PathBuf,
-    guard: OwnerFences,
+    guard: UnopenedFences,
     retirement: retirement::RetirementObserver,
+}
+
+/// Only a fully acknowledged SQLx retirement can construct this value. While
+/// it remains here, no native resource has been created, so abandoning the
+/// unused handoff can release admission. Taking it into Resources permanently
+/// ends this exception: the real owner's cleanup then controls every release.
+struct UnopenedFences(Option<OwnerFences>);
+
+impl UnopenedFences {
+    fn into_owner(mut self) -> OwnerFences {
+        let mut guard = self.0.take().unwrap_or_else(|| {
+            std::panic::panic_any("unused handoff retains its actual fences".to_owned())
+        });
+        if let Some(admission) = guard.provider.as_mut() {
+            admission.enter_native_owner();
+        }
+        guard
+    }
+}
+
+impl Drop for UnopenedFences {
+    fn drop(&mut self) {
+        let Some(mut guard) = self.0.take() else {
+            return;
+        };
+        if std::thread::panicking() {
+            std::mem::forget(guard);
+            return;
+        }
+        let released = guard
+            .provider
+            .take()
+            .is_some_and(|admission| admission.release_unopened().is_ok());
+        if !released {
+            std::mem::forget(guard);
+        }
+    }
 }
 
 /// Keep both the writer locks and the exact original recovery/open fence.
@@ -69,6 +107,7 @@ pub(super) struct RetiredDatabase {
 pub(super) struct OwnerFences {
     writer: Arc<DurableWriterLock>,
     _store: CognitiveStore,
+    provider: Option<crate::cognitive_store::provider::NativeAdmission>,
 }
 
 impl RetiredDatabase {

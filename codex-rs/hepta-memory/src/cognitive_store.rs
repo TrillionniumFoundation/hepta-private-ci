@@ -56,6 +56,10 @@ pub(crate) use gate::CognitiveCommitGate;
 mod write_transaction;
 pub(crate) use write_transaction::CognitiveWriteTransaction;
 
+#[path = "cognitive_provider.rs"]
+pub(crate) mod provider;
+use provider::SqliteProvider;
+
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
 
@@ -242,6 +246,7 @@ pub struct CognitiveStore {
     pub(crate) pool: SqlitePool,
     pub(crate) commit_gate: CognitiveCommitGate,
     pub(crate) owner_agent_id: AgentId,
+    pub(crate) provider: Option<SqliteProvider>,
     path: PathBuf,
     _open_guard: Option<Arc<CognitiveStoreOpenGuard>>,
 }
@@ -329,6 +334,9 @@ impl CognitiveStore {
             path,
             commit_gate: CognitiveCommitGate::for_read_only_view(),
             _open_guard: None,
+            // Existing-pool views inherit its observer through SQLx options.
+            // A view itself cannot request a writable native handoff.
+            provider: None,
         }
     }
 
@@ -352,8 +360,14 @@ impl CognitiveStore {
             .map_err(unavailable)?;
         let commit_gate = CognitiveCommitGate::default();
         let connection_gate = commit_gate.clone();
+        let provider =
+            SqliteProvider::register(&path, Arc::clone(&open_guard)).map_err(unavailable)?;
         let pool = sqlite_config
-            .open_durable_evidence_pool_guarded(&path, move || connection_gate.commit_allowed())
+            .open_durable_evidence_pool_observed(
+                &path,
+                move || connection_gate.commit_allowed(),
+                provider.observer(),
+            )
             .await
             .map_err(unavailable)?;
         MIGRATOR.run(&pool).await.map_err(classify_migrate_error)?;
@@ -375,6 +389,7 @@ impl CognitiveStore {
             path,
             commit_gate,
             _open_guard: Some(open_guard),
+            provider: Some(provider),
         })
     }
 
@@ -391,7 +406,10 @@ impl CognitiveStore {
     pub fn close(self) -> impl Future<Output = ()> + Send {
         // A second actual lock reference quarantines this generation if the
         // future is never polled or its owner is lost before SQLite acknowledges close.
-        let fence = std::mem::ManuallyDrop::new(self._open_guard.clone());
+        if let Some(provider) = &self.provider {
+            provider.disable();
+        }
+        let fence = std::mem::ManuallyDrop::new((self._open_guard.clone(), self.provider.clone()));
         async move {
             let closing = tokio::spawn(async move {
                 self.commit_gate.close_owned_tasks().await;

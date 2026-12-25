@@ -10,9 +10,11 @@ use sqlx::ConnectOptions;
 use sqlx::Error;
 use sqlx::SqlitePool;
 use sqlx::sqlite::SqliteConnectOptions;
+use sqlx::sqlite::SqliteConnectionObserver;
 use sqlx::sqlite::SqliteJournalMode;
 use sqlx::sqlite::SqliteSynchronous;
 use std::path::Path;
+use std::sync::Arc;
 use std::time::Duration;
 
 impl SqliteConfig {
@@ -31,20 +33,39 @@ impl SqliteConfig {
     where
         F: Fn() -> bool + Send + Sync + 'static,
     {
-        let options = SqliteConnectOptions::new()
-            .filename(path)
-            .create_if_missing(/*create*/ true)
-            .journal_mode(SqliteJournalMode::Wal)
-            .synchronous(SqliteSynchronous::Full)
-            .foreign_keys(/*on*/ true)
-            // REPLACE performs an implicit DELETE. Its delete triggers run only
-            // with recursive triggers enabled; do not depend on build defaults.
-            // Set this on connection creation so every pool reconnect is fenced.
-            .pragma("recursive_triggers", "ON")
-            .busy_timeout(Duration::from_secs(/*secs*/ 5))
-            .log_statements(LevelFilter::Off);
         commit_guard::pool_options(commit_allowed)
-            .connect_with(options)
+            .connect_with(guarded_options(path))
             .await
     }
+
+    /// Preserve the original guarded five-slot pool while observing every
+    /// physical handle, including reconnects and cloned connection options.
+    pub async fn open_durable_evidence_pool_observed<F>(
+        &self,
+        path: &Path,
+        commit_allowed: F,
+        observer: Arc<dyn SqliteConnectionObserver>,
+    ) -> Result<SqlitePool, Error>
+    where
+        F: Fn() -> bool + Send + Sync + 'static,
+    {
+        commit_guard::pool_options(commit_allowed)
+            .connect_with(guarded_options(path).connection_observer(observer))
+            .await
+    }
+}
+
+fn guarded_options(path: &Path) -> SqliteConnectOptions {
+    SqliteConnectOptions::new()
+        .filename(path)
+        .create_if_missing(/*create*/ true)
+        .journal_mode(SqliteJournalMode::Wal)
+        .synchronous(SqliteSynchronous::Full)
+        .foreign_keys(/*on*/ true)
+        // REPLACE performs an implicit DELETE. Its delete triggers run only
+        // with recursive triggers enabled; do not depend on build defaults.
+        // Set this on connection creation so every pool reconnect is fenced.
+        .pragma("recursive_triggers", "ON")
+        .busy_timeout(Duration::from_secs(/*secs*/ 5))
+        .log_statements(LevelFilter::Off)
 }

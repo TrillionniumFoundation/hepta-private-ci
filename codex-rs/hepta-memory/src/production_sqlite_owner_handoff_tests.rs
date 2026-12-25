@@ -120,6 +120,7 @@ async fn actual_handoff_keeps_recovery_fence_after_last_store_drop_until_native_
         .expect("actual native durable open");
     assert!(worker.startup().opened());
     assert!(CognitiveStoreOpenGuard::acquire_exclusive(&owner_layout.cognitive_root()).is_err());
+    assert!(CognitiveStore::open(&owner_layout).await.is_err());
     let observer = worker.join();
     observer.inspect(|joined| {
         let owner = joined.owner.as_ref().expect("native close observation");
@@ -226,6 +227,7 @@ async fn actual_unpolled_retirement_retains_recovery_fence_after_last_store_drop
     store.pool.close().await;
     drop(store);
     assert!(CognitiveStoreOpenGuard::acquire_exclusive(&owner_layout.cognitive_root()).is_err());
+    assert!(CognitiveStore::open(&owner_layout).await.is_err());
 }
 
 #[tokio::test]
@@ -299,4 +301,5 @@ async fn actual_native_unknown_retains_recovery_fence_after_disposal_and_join() 
         );
     });
     assert!(CognitiveStoreOpenGuard::acquire_exclusive(&owner_layout.cognitive_root()).is_err());
+    assert!(CognitiveStore::open(&owner_layout).await.is_err());
 }

@@ -582,7 +582,7 @@ impl FederatedMemoryReader {
             return Ok(Vec::new());
         }
         let database_path = owner_layout.cognitive_root().join(COGNITIVE_DB_FILENAME);
-        let pool = open_read_only_pool(&database_path).await?;
+        let (pool, provider) = open_read_only_pool(&database_path).await?;
         verify_read_only_store(&pool, owner_layout.agent_id()).await?;
         let rows = sqlx::query(
             "SELECT e.*, e.owner_workspace_sha256 AS workspace_sha256
@@ -594,11 +594,13 @@ impl FederatedMemoryReader {
         .fetch_all(&pool)
         .await
         .map_err(unavailable)?;
-        let owner = Arc::new(CognitiveStore::from_read_only_pool(
+        let mut owner = CognitiveStore::from_read_only_pool(
             pool,
             owner_layout.agent_id().clone(),
             database_path,
-        ));
+        );
+        owner.provider = Some(provider);
+        let owner = Arc::new(owner);
         let mut readers = Vec::new();
         for row in rows {
             let event = decode_event(row)?;
@@ -1143,7 +1145,9 @@ fn require_authorized(
     }
 }
 
-async fn open_read_only_pool(path: &Path) -> Result<SqlitePool, CognitiveStoreError> {
+async fn open_read_only_pool(
+    path: &Path,
+) -> Result<(SqlitePool, crate::cognitive_store::provider::SqliteProvider), CognitiveStoreError> {
     let metadata = std::fs::metadata(path).map_err(unavailable)?;
     if !metadata.is_file()
         || canonical_path_without_redirection(path)
@@ -1164,8 +1168,12 @@ async fn open_read_only_pool(path: &Path) -> Result<SqlitePool, CognitiveStoreEr
             .to_path_buf(),
     )
     .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?;
+    let recovery =
+        crate::cognitive_store::CognitiveStoreOpenGuard::acquire_shared(sqlite_home.as_path())?;
+    let provider = crate::cognitive_store::provider::SqliteProvider::register(path, recovery)
+        .map_err(unavailable)?;
     let pool = SqliteConfig::from_sqlite_home(sqlite_home)
-        .open_read_only_pool(path)
+        .open_read_only_pool_observed(path, provider.observer())
         .await
         .map_err(unavailable)?;
     sqlx::query("PRAGMA query_only = ON")
@@ -1181,7 +1189,7 @@ async fn open_read_only_pool(path: &Path) -> Result<SqlitePool, CognitiveStoreEr
             "federated cognitive connection is not query-only".to_string(),
         ));
     }
-    Ok(pool)
+    Ok((pool, provider))
 }
 
 async fn verify_read_only_store(

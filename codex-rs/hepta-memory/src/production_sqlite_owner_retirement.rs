@@ -4,9 +4,9 @@
 //! This path captures the original five idle connections with try_acquire,
 //! stops new admission, and preserves every explicit close Result. A pool that
 //! cannot supply the complete capacity does not receive a native handoff.
-//! This qualification path assumes the original independent five-slot pool
-//! with no escaped or historically unresolved connection outside its current
-//! capacity. Capturing five slots cannot establish that historical premise.
+//! The independent physical provider ledger must also have no outstanding
+//! handles. Capturing five slots alone cannot prove absence of escaped or
+//! historically unresolved connections.
 
 use std::fmt;
 use std::future::Future;
@@ -20,6 +20,7 @@ use std::time::Duration;
 use super::super::DurableWriterLock;
 use super::OwnerFences;
 use super::RetiredDatabase;
+use super::UnopenedFences;
 use crate::CognitiveStore;
 
 const ORIGINAL_POOL_CAPACITY: u32 = 5;
@@ -63,6 +64,7 @@ pub(in crate::production_writer) enum Refusal {
     CloseFailed,
     TimedOut,
     AlreadyConsumed,
+    ProviderAdmission,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -244,44 +246,59 @@ pub(super) fn start<'store>(
         pool_close_returned: false,
         guard_retained: false,
     })));
+    let mut refusal = if !guard.covers_database(store.path()) {
+        Some(Refusal::WrongDatabaseGuard)
+    } else if capacity != ORIGINAL_POOL_CAPACITY {
+        Some(Refusal::UnsupportedCapacity { actual: capacity })
+    } else if budget.maximum_wait.is_zero()
+        || budget.maximum_wait > MAXIMUM_WAIT
+        || budget.maximum_wait > store.pool.options().get_acquire_timeout()
+        || budget.maximum_capture_polls < ORIGINAL_POOL_CAPACITY
+        || budget.maximum_capture_polls > MAXIMUM_CAPTURE_POLLS
+    {
+        Some(Refusal::InvalidBudget)
+    } else {
+        None
+    };
+    let provider = if refusal.is_none() {
+        match store
+            .provider
+            .as_ref()
+            .map(crate::cognitive_store::provider::SqliteProvider::reserve_native)
+        {
+            Some(Ok(admission)) => Some(admission),
+            Some(Err(_)) | None => {
+                refusal = Some(Refusal::ProviderAdmission);
+                None
+            }
+        }
+    } else {
+        None
+    };
     // The actual guard is protected even if the returned future is never polled.
     let mut hold = GuardHold {
         guard: Some(OwnerFences {
             writer: guard,
             _store: store.clone(),
+            provider,
         }),
         observer: observer.clone(),
     };
     let progress = observer.clone();
     let future = async move {
-        let refusal = if !hold
-            .guard
-            .as_ref()
-            .unwrap_or_else(|| std::panic::panic_any("owned guard".to_owned()))
-            .writer
-            .covers_database(store.path())
-        {
-            Some(Refusal::WrongDatabaseGuard)
-        } else if capacity != ORIGINAL_POOL_CAPACITY {
-            Some(Refusal::UnsupportedCapacity { actual: capacity })
-        } else if budget.maximum_wait.is_zero()
-            || budget.maximum_wait > MAXIMUM_WAIT
-            || budget.maximum_wait > store.pool.options().get_acquire_timeout()
-            || budget.maximum_capture_polls < ORIGINAL_POOL_CAPACITY
-            || budget.maximum_capture_polls > MAXIMUM_CAPTURE_POLLS
-        {
-            Some(Refusal::InvalidBudget)
-        } else {
-            None
-        };
         let result = if let Some(reason) = refusal {
             Err(reason)
         } else {
             progress.update(|state| state.scope_verified = true);
-            match tokio::time::timeout(
-                budget.maximum_wait,
-                close_captured(store, &progress, budget),
-            )
+            match tokio::time::timeout(budget.maximum_wait, async {
+                close_captured(store, &progress, budget).await?;
+                hold.guard
+                    .as_mut()
+                    .and_then(|guard| guard.provider.as_mut())
+                    .ok_or(Refusal::ProviderAdmission)?
+                    .admit_after_closes()
+                    .map_err(|_| Refusal::ProviderAdmission)
+            })
             .await
             {
                 Ok(result) => result,
@@ -296,11 +313,11 @@ pub(super) fn start<'store>(
                 });
                 Ok(RetiredDatabase {
                     path: store.path().to_owned(),
-                    guard: hold.guard.take().unwrap_or_else(|| {
+                    guard: UnopenedFences(Some(hold.guard.take().unwrap_or_else(|| {
                         std::panic::panic_any(
                             "guard retained until all original closes returned".to_owned(),
                         )
-                    }),
+                    }))),
                     retirement: progress,
                 })
             }

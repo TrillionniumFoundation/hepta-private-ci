@@ -19,12 +19,14 @@ use sqlx::SqlitePool;
 use sqlx::migrate::Migrator;
 use sqlx::sqlite::SqliteAutoVacuum;
 use sqlx::sqlite::SqliteConnectOptions;
+use sqlx::sqlite::SqliteConnectionObserver;
 use sqlx::sqlite::SqliteJournalMode;
 use sqlx::sqlite::SqlitePoolOptions;
 use sqlx::sqlite::SqliteSynchronous;
 use std::path::Path;
 use std::path::PathBuf;
 use std::str::FromStr;
+use std::sync::Arc;
 use std::time::Duration;
 use std::time::Instant;
 
@@ -355,13 +357,27 @@ impl SqliteConfig {
     /// never the suspect source. A single connection permits the journal-mode
     /// switch that a pool's other live handles would otherwise block.
     pub async fn checkpoint_private_recovery_database(&self, path: &Path) -> Result<(), Error> {
-        let options = SqliteConnectOptions::new()
-            .filename(path)
-            .create_if_missing(false)
-            .synchronous(SqliteSynchronous::Full)
-            .foreign_keys(true)
-            .busy_timeout(Duration::from_secs(5))
-            .log_statements(LevelFilter::Off);
+        self.checkpoint_recovery_options(recovery_checkpoint_options(path))
+            .await
+    }
+
+    /// Observe the checkpoint handle while retaining the original checkpoint,
+    /// journal-mode transition and explicit close result.
+    pub async fn checkpoint_private_recovery_database_observed(
+        &self,
+        path: &Path,
+        observer: Arc<dyn SqliteConnectionObserver>,
+    ) -> Result<(), Error> {
+        self.checkpoint_recovery_options(
+            recovery_checkpoint_options(path).connection_observer(observer),
+        )
+        .await
+    }
+
+    async fn checkpoint_recovery_options(
+        &self,
+        options: SqliteConnectOptions,
+    ) -> Result<(), Error> {
         let mut connection = options.connect().await?;
         let checkpoint = async {
             let (busy, _, _): (i32, i32, i32) = sqlx::query_as("PRAGMA wal_checkpoint(TRUNCATE)")
@@ -408,16 +424,42 @@ impl SqliteConfig {
 
     /// Open an existing Codex SQLite database without creating or modifying it.
     pub async fn open_read_only_pool(&self, path: &Path) -> Result<SqlitePool, Error> {
-        let options = SqliteConnectOptions::new()
-            .filename(path)
-            .create_if_missing(false)
-            .read_only(true)
-            .log_statements(LevelFilter::Off);
         SqlitePoolOptions::new()
             .max_connections(1)
-            .connect_with(options)
+            .connect_with(read_only_options(path))
             .await
     }
+
+    /// Preserve the original single-connection read-only pool while observing
+    /// its actual physical lifetime and every attempted reconnect.
+    pub async fn open_read_only_pool_observed(
+        &self,
+        path: &Path,
+        observer: Arc<dyn SqliteConnectionObserver>,
+    ) -> Result<SqlitePool, Error> {
+        SqlitePoolOptions::new()
+            .max_connections(1)
+            .connect_with(read_only_options(path).connection_observer(observer))
+            .await
+    }
+}
+
+fn recovery_checkpoint_options(path: &Path) -> SqliteConnectOptions {
+    SqliteConnectOptions::new()
+        .filename(path)
+        .create_if_missing(false)
+        .synchronous(SqliteSynchronous::Full)
+        .foreign_keys(true)
+        .busy_timeout(Duration::from_secs(5))
+        .log_statements(LevelFilter::Off)
+}
+
+fn read_only_options(path: &Path) -> SqliteConnectOptions {
+    SqliteConnectOptions::new()
+        .filename(path)
+        .create_if_missing(false)
+        .read_only(true)
+        .log_statements(LevelFilter::Off)
 }
 
 #[cfg(test)]
