@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.root.ndu-owner-positive-fixture-repair.v1",
+  "actual_failure_publication": "6b2e12d11cace17300acbe873e115f38195b8eca",
+  "actual_Cargo_tests": 6,
+  "actual_Cargo_passed": 5,
+  "actual_Cargo_failed": 1,
+  "failed_name": "owner::tests::explicit_profile_owner_accepts_valid_single_axis_weights",
+  "original_error": "Store(Io(NotFound))",
+  "store_contract_blob": "4fb64e91b45e3653b77a59f6f5ed3e2650929b0e",
+  "original_test_blob": "7e1a24c1d8a964183ca973a7dd7701b0fb6e5cd4",
+  "candidate_test_blob": "aea06aeb38db13cbe240cd51d8f2cfb98e7a889c",
+  "candidate_bytes": 11994,
+  "candidate_sha256": "f2c55404f1183f9d588a5d347d00d104224343420f13f065c2d68db7436e5b09",
+  "exact_patch": {
+    "hunks": 1,
+    "additions": 5,
+    "deletions": 1
+  },
+  "production_commit": "101d10a568823fd34f3cff3fba8caf175883d632",
+  "fix": "Use the live TempDir root and set its mode to 0700 like the original Fixture; no absent child is supplied.",
+  "production_owner_store_unchanged": true,
+  "invalid_policy_absent_root_cases_unchanged": true,
+  "actual_fixed_test_execution": null
+}
