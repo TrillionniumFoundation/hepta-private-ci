@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.native-cell-ndu-step-tests.v1",
+  "status": "source_only_no_compile_no_execution",
+  "target_os": "linux",
+  "cases": [
+    {
+      "id": 1,
+      "exact_name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::cases::native_step_query_binds_complete_input_profile_and_resource_fields",
+      "expected": "1 synchronous input test; complete input changes alter digest, original selected catalog retained",
+      "cell_commits": 0,
+      "native_claims": 0,
+      "sse_responses": 0,
+      "actual": null
+    },
+    {
+      "id": 2,
+      "exact_name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::cases::native_step_consumes_real_cell_and_original_complete_ndu_receipt",
+      "expected": "1 real Cell; original evaluator equality; no extra Cell journal write from data admission",
+      "cell_commits": 1,
+      "native_claims": 0,
+      "sse_responses": 0,
+      "actual": null
+    },
+    {
+      "id": 3,
+      "exact_name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::cases::native_step_rejects_stale_input_scope_profile_and_expiry",
+      "expected": "1 real Cell; wrong request/scope/source profile/expiry rejected",
+      "cell_commits": 1,
+      "native_claims": 0,
+      "sse_responses": 0,
+      "actual": null
+    },
+    {
+      "id": 4,
+      "exact_name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::cases::native_step_rejects_catalog_substitution_and_infeasible_selected_action",
+      "expected": "1 real Cell; missing/extra candidate, missing hard mask, infeasible selected rejected",
+      "cell_commits": 1,
+      "native_claims": 0,
+      "sse_responses": 0,
+      "actual": null
+    },
+    {
+      "id": 5,
+      "exact_name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::cases::native_step_missing_or_unimplemented_provider_has_no_native_effect",
+      "expected": "None fails before owner; unavailable mapping gives original Rejected with modeled debit and no Native record",
+      "cell_commits": 0,
+      "native_claims": 0,
+      "sse_responses": 0,
+      "actual": null
+    },
+    {
+      "id": 6,
+      "exact_name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::async_cases::native_step_real_loop_refreshes_state_and_evaluates_again_at_final_use",
+      "expected": "two real local SSE turns; new actual output/state/input; admission and effect NDU each step",
+      "cell_commits": 2,
+      "native_claims": 2,
+      "sse_responses": 2,
+      "actual": null
+    },
+    {
+      "id": 7,
+      "exact_name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::async_cases::native_step_exact_candidate_local_seal_uses_fresh_binding_without_new_turn",
+      "expected": "one real local SSE turn; second Cell for original local Committed candidate, no second turn",
+      "cell_commits": 2,
+      "native_claims": 1,
+      "sse_responses": 1,
+      "actual": null
+    },
+    {
+      "id": 8,
+      "exact_name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::async_cases::native_step_stale_later_cell_and_final_use_refusal_preserve_original_abort",
+      "expected": "old Cell rejected next step; separate current-resource refusal after original claim uses original pre-effect abort",
+      "cell_commits": 2,
+      "native_claims": 2,
+      "sse_responses": 1,
+      "actual": null
+    }
+  ],
+  "expected_totals": {
+    "methods": 8,
+    "original_cell_commits": 9,
+    "original_cell_feature_final_use": 9,
+    "original_native_final_use_claims": 5,
+    "local_sse_responses": 4,
+    "original_cognitive_hosts": 3,
+    "real_model_weights": 0
+  },
+  "actual": null,
+  "compile": {
+    "crate": "codex-hepta-infer-worker-host",
+    "cargo_manifest": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+    "args": [
+      "test",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "--lib",
+      "--offline",
+      "--locked",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "default_features": true,
+    "lock_unchanged": true,
+    "artifact_requirement": "This invocation's lib test artifact: package/manifest/source src/lib.rs, target.kind contains lib, profile.test true, nonempty executable, full byte identity. Prior generation_execution artifact is not sufficient."
+  },
+  "run": {
+    "owner": "existing owned command only; no new owner",
+    "list_args": [
+      "--list"
+    ],
+    "execution": "one exact name at a time, --exact --test-threads=1 --nocapture; compare actual list and all eight named outcomes; retain full streams/receipts/partial counts",
+    "physical_env_requirement": "Original CognitiveTestHost must resolve a pinned real codex executable through existing HEPTA_COGNITIVE_TEST_CODEX_EXE/runfiles/cargo_bin. No replacement mock driver or new model download.",
+    "deadline": "Root binds original outer owner resource/deadline contract after checking actual toolchain/artifact availability; no new H authorized by this source plan.",
+    "unknowns": [
+      "compile success",
+      "actual artifact identity",
+      "codex binary availability",
+      "all eight actual outcomes",
+      "actual resource charges"
+    ],
+    "old_results_not_reused": [
+      "worker40",
+      "Cell8",
+      "thin audio4",
+      "any model weights result"
+    ]
+  },
+  "scope": "Finite local SSE plus original Cell/Native owners. Constant Q24 test encoder is declared and is not a production numeric mapping."
+}
