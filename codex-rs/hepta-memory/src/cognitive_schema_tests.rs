@@ -52,7 +52,7 @@ async fn assert_original_schema_selection(pool: &SqlitePool) {
     let batched = read_required_schema_objects(pool)
         .await
         .expect("bounded schema batch");
-    assert_eq!(batched.len(), 131, "the migration-16 schema inventory");
+    assert_eq!(batched.len(), 131, "the unchanged required schema inventory");
     for ((name, _), row) in REQUIRED_SCHEMA_OBJECTS.iter().zip(batched) {
         // This is the original production statement, including its unordered
         // first-row selection when a table and trigger share a name.
@@ -148,3 +148,6 @@ async fn batched_schema_lookup_preserves_extra_same_name_missing_and_wrong_class
     ));
     pool.close().await;
 }
+
+#[path = "cognitive_federation_migration_tests.rs"]
+mod federation_terminal;
