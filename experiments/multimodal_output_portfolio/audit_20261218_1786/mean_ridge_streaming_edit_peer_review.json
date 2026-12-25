@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.ndu.mathematical-peer-review.v1",
+  "reviewer": "/root/ndu_theory",
+  "date": "2026-12-18",
+  "document": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/mean_ridge_streaming_edit_zh.md",
+    "sha256": "b8b8eeeb500ed26274430f8f826b18804c679ce0d03d85dade6ff69ca9462dcf",
+    "bytes": 5393,
+    "lines": 94
+  },
+  "source_correspondence": {
+    "commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d",
+    "path": "codex-rs/hepta-neuron/src/masked_head_ridge.rs",
+    "sha256": "2a731f304eea47a632f14ccce36b000206508da9b4cfb9cdb006980c8864b1d6",
+    "checked": "Per-action count normalization; fixed prior with bias regularization; N=0 unchanged prior; actual checked integer residual with floor N*P*Q; N=1 tighter direct bound remains distinct."
+  },
+  "checks": [
+    {
+      "section": "1",
+      "result": "The unique real solution p+(G+n*lambda*I)^(-1)(h-Gp) equals the normal equation for mean squared error plus fixed-prior ridge."
+    },
+    {
+      "section": "2",
+      "result": "Adding m rows changes A by G_B+m*lambda*I. Subtracting the new normal equation at theta_n yields the stated residual term minus m*lambda*(theta_n-p). The 1/2 versus 2/3 example is exact."
+    },
+    {
+      "section": "3",
+      "result": "Removing m<n actual rows changes A by -G_R-m*lambda*I and the right-hand correction by minus removed residuals plus m*lambda*(theta_n-p). Positive definiteness follows from the actual remaining Gram and positive count. Label-only correction uses unchanged A and h difference; stable sample IDs cannot be duplicated."
+    },
+    {
+      "section": "4",
+      "result": "The fixed-prior one-row and duplicated-row optima are both 1/2; changing the prior to 1/2 gives 3/4, so rolling the prior changes the objective."
+    },
+    {
+      "section": "5",
+      "result": "Woodbury is valid after first including the full diagonal shift B=A_n+m*lambda*I. No rank-one or empirical speed claim is inferred from the algebra."
+    },
+    {
+      "section": "6",
+      "result": "With Q=2^24 and lambda=P/Q the raw normal equation is (G_raw+n*P*Q*I)w_star=Q*h_raw+n*P*Q*p_raw. PSD of the actual Gram gives the raw parameter bound ||r||_1/(n*P*Q); divide by Q for real parameter units. The added sentence correctly permits nonintegral continuous w_star."
+    },
+    {
+      "section": "scope",
+      "result": "Exact real minimizers, finite-word deployment verification, source eligibility, historical ACK and policy adoption remain distinct. No incrementally maintained factor or floating residual replaces full current integer statistics."
+    }
+  ],
+  "clarification_applied": "Section 6 explicitly states that w_star is the real optimum expressed in raw Q24 coordinates, and the real parameter norm bound is the raw bound divided by Q.",
+  "verification": {
+    "document_mutated_by_peer": false,
+    "solver_or_fit_executed": false,
+    "sampling_executed": false,
+    "rust_executed": false
+  },
+  "conclusion": {
+    "passed": true,
+    "required_changes": []
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.ndu.affine-q56.independent-peer.v1",
+  "status": "passed_after_three_line_proof_clarification",
+  "files": [
+    {
+      "name": "affine_q56_reference.py",
+      "sha256": "6e583c2fe0aa20fa9399f72142e7a13dab1b7f862aa638e2e21a3b9c1776849f",
+      "bytes": 4706
+    },
+    {
+      "name": "verify_affine_q56_reference.py",
+      "sha256": "5cc784830aadad59cfa435b633832aae3d5010998d8439da62d2348f37b1fd7d",
+      "bytes": 5718
+    },
+    {
+      "name": "AFFINE_Q56_INTEGER_BOUNDS_ZH.md",
+      "sha256": "6a4b0765d01ffe15f1c89145a0d95ca52e536e6d9a5347149f33d10b621ee55e",
+      "role": "final clarified proof"
+    },
+    {
+      "name": "AFFINE_Q56_READBACK.json",
+      "sha256": "80844e99f60910d3874fd82856bb71abb65bdddd0ca8334cafd6fb329c33f313",
+      "bytes": 1262,
+      "role": "original execution record still binds original proof hash"
+    },
+    {
+      "name": "AFFINE_Q56_CASES.json",
+      "sha256": "b3745f0a00fa66c00ca4b2f9456607e8a6d553897676b204601a81bc7878c5ae",
+      "bytes": 1571822
+    }
+  ],
+  "original_archive": {
+    "name": "AFFINE_Q56_ORIGINAL_NUMERIC_RUN.zip",
+    "bytes": 124066,
+    "sha256": "586f134ccc6df74c71442bb1b0463836b63e49b271e5012da9c6d77014febe1e",
+    "crc_checked": true,
+    "original_proof_sha256": "9cec68ad7a66afc7b080174bfd4efd1924b2ab225d04defe36dae5078a904e22",
+    "unchanged_code_reader_cases_and_readback_compared_byte_for_byte": true
+  },
+  "clarification": {
+    "exact_document_difference_lines": 3,
+    "algorithm_changed": false,
+    "vectors_changed": false,
+    "reader_rerun": false,
+    "points": [
+      "One-step epsilon_B + M epsilon_D + 2^-33 assumes continuation itself is exactly represented Q32.",
+      "For input xi_hat approximating true xi, add nonnegative D_hat times the continuation input error, while M bounds true xi.",
+      "Coefficient bounds such as 600*S^2 and 9600*S may be attained; final powers of two remain strict upper bounds."
+    ]
+  },
+  "source_pins": [
+    {
+      "path": "codex-rs/hepta-ndu/src/fixed.rs",
+      "commit": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+      "git_blob": "eb6b1fe339c7ebdfc2d647cebebd899e7a0a507a",
+      "sha256": "f400db811f757422339f5800de2451a7250bc582726c70c617138461ea52ead2"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "commit": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+      "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb"
+    }
+  ],
+  "mathematical_checks": [
+    "Exact integer domains exclude booleans/non-integers and reject out-of-range duration/rate/intercept. Model time and Q32 parameters define the mathematical problem, not an unstated real-parameter approximation.",
+    "Minimum range-reduction k satisfies delta*t/2^k <= 1/2; delta*t <= 4800 gives k <= 14.",
+    "Nonnegative outward recurrence encloses r^j/j! and r^j/(j+1)!; sign-aware sums plus P17/P16 and Q17/Q16 Taylor remainder signs enclose exp and its integral.",
+    "Intersection with known ranges preserves truth. Zero time gives exact integral zero; zero rate gives exact discount one, without division by rate.",
+    "Doubling D^2 and H*(1+D) uses the same previous state; monotonic nonnegative interval arithmetic remains sound despite correlated D/H errors.",
+    "Negative intercept products are reordered before mathematical floor/ceil. Absolute nearest-even rounding is sign-symmetric, including negative half ties.",
+    "Endpoint maximum error includes both interval uncertainty and Q32 midpoint rounding, so no duplicated output rounding allowance is needed.",
+    "For exact Q32 continuation and successful original checked multiplication, epsilon_B + M*epsilon_D + 2^-33 bounds the unprojected step; approximate continuation adds D_hat*epsilon_xi.",
+    "Full input-domain bounds keep all intermediates strictly below 2^123, hence within signed i128. H <= 600 and |B| <= 4800 do not authorize old terminal/instant admission domains.",
+    "Read original fixed.rs multiplication and recursive.rs admission/projection: source authentication is upstream, discount in [0,1], instant and terminal bounds are explicit, projection is separate."
+  ],
+  "read_only_existing_result_verification": {
+    "cases": 1120,
+    "distinct_time_rate_pairs": 224,
+    "original_reader_reported_decimal_precision": 200,
+    "original_reader_reported_one_step_checks": 4480,
+    "original_reader_reported_invalid_input_checks": 12,
+    "original_reader_reported_signed_half_ties": 6,
+    "max_recorded_intermediate_magnitude_bits": 122,
+    "max_recorded_subdivisions_log2": 14,
+    "case_file_hash_and_bytes_match": true,
+    "case_interval_order_and_discount_range_checked": true,
+    "case_error_fields_recomputed_from_saved_integer_endpoints": true,
+    "original_source_hashes_match_preserved_initial_artifacts": true,
+    "independent_decimal_exp_recomputed_by_peer": false,
+    "reference_algorithm_rerun_by_peer": false
+  },
+  "limitations": [
+    "Mathematical enclosure proof is the full-domain claim; 1120 fixed numeric fixtures are diagnostic coverage, not a full-domain sampling proof.",
+    "Decimal exp/integral values are independent numeric references, not directed certified bounds. The reference reader uses the tested nearest-even helper for target construction; exact rounding logic was reviewed separately.",
+    "No physical clock/Outcome source, encoder/model training, scientific sampling, native Rust test, HIA execution, adoption or deployment performed.",
+    "No speed or resource-performance conclusion is drawn from the original short readback duration."
+  ],
+  "remaining_required_changes": []
+}

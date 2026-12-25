@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.ndu.native-turn-duration.source-review.v1",
+  "intended_path": "ndu-audit-evidence/native_turn_duration_v1_source_review.json",
+  "base_commit": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+  "branch": "research/ndu-native-duration-20261219-1786",
+  "worktree": "/workspace/scratch/1786ac297790/ndu-native-turn-duration",
+  "status": "author_static_review_passed_frozen_pending_root_and_native",
+  "files": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration.rs",
+      "sha256": "90447675a1e4745064daf6b7a809a8f798633c5b2da75d136738a0092f360416",
+      "git_blob": "9e0c8bea248740702ec45cbcf839515be36ff863",
+      "bytes": 8036,
+      "lines": 204,
+      "remote_staged": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration_tests.rs",
+      "sha256": "42f139ee789201068768b469b313fc62eaa0c3fd24f08cd871897be2773c77d9",
+      "git_blob": "2d190496db3d6d9f8793ba972a258f2a51f1c845",
+      "bytes": 5851,
+      "lines": 113,
+      "remote_staged": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "sha256": "1c774ca35f8b7f4dcc859c1e5f7b7067d388dc51d04777c45b7b6b9c1312fa17",
+      "git_blob": "0d8eeda32b23e9b91d804d191c173b1af73f1af2",
+      "bytes": 68018,
+      "lines": 1606,
+      "remote_staged": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "sha256": "7847fa9d55a5f34633765b3dbf2c847dc6dad790102063cf6823957eead5b458",
+      "git_blob": "0bc6dc4230789a010ed6eda6a88d56df20fee5e4",
+      "bytes": 10678,
+      "lines": 294,
+      "remote_staged": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "sha256": "05e4df3c213c82c7542ff4789bb22ba5627b7fad5122bf8a48a3721c654a930f",
+      "git_blob": "aaff1e653bfe113980e79c1f1d19f48943fb0f2e",
+      "bytes": 36997,
+      "lines": 1023,
+      "remote_staged": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+      "sha256": "cdafe1452d10b81d9f0c037280cc1696a4c86d7875bd787c8f1da500ab8d12cb",
+      "git_blob": "8eabd94cde554d7c90e2d0302e30809d952bca5d",
+      "bytes": 10886,
+      "lines": 318,
+      "remote_staged": true
+    }
+  ],
+  "remote_readback": "All six actual local files staged as immutable Git blobs and independently read back byte-for-byte.",
+  "patch": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/native_turn_duration_v1_source.patch",
+    "sha256": "06d68f7d43c744ee26fcc4b2df83ae32447386b96092bdf1cf7f8116d050e65f",
+    "bytes": 28930,
+    "diffstat": "6 files changed, 427 insertions(+), 9 deletions(-)"
+  },
+  "inverse_exact": {
+    "native_app_server_after_removing_only_capture_hooks_exports_and_signature_wiring": true,
+    "native_run_control_after_removing_only_new_APIs_and_disabled_sampler_wiring": true
+  },
+  "scope": [
+    "Prospective same-invocation std::time::Instant only; the original client connection, request digest and exact correlated terminal bind the fact.",
+    "Start is a host sample after FinalUse.enter and before submission, not a socket-write or remote accelerator start timestamp. End follows acceptance by the original opaque-event terminal verifier.",
+    "Known observation and wrapper fields are private, have no Deserialize or public clock constructor, and the observation is DENY_ALL.",
+    "Old APIs use Disabled, with no clock sampling or digest work in the capture hooks. Existing run_bound output type, errors, owner mutations, serialization, request/terminal digests and ACK paths remain unchanged.",
+    "Checked duration subtraction and integer nanosecond conversion preserve missing/foreign/backwards/overflow cases as Unknown. Genuine representable zero elapsed is permitted.",
+    "Cancellation, provider failure and owner loss are not converted to success by an elapsed observation.",
+    "Timing is not journaled: cold terminal reads and reconciliation return their original output with Unknown; no duration is reconstructed and no new physical request is sent.",
+    "This does not create a complete durable Segment, Observer label, billing measurement, grant, K transition or four-modality selected-path producer."
+  ],
+  "tests": {
+    "new_unit_names": [
+      "elapsed_conversion_preserves_zero_and_rejects_reverse_or_overflow",
+      "no_live_start_or_terminal_remains_unknown_and_disabled_never_samples",
+      "actual_capture_keeps_late_cancellation_and_owner_loss_separate",
+      "changed_live_domain_request_or_settled_terminal_cannot_make_a_duration"
+    ],
+    "extended_existing": [
+      "real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone: actual CLI/Agentd/FinalUse/mock-provider fresh call, source identity, outer actual elapsed bound, drop/reopen exact old output plus Unknown and one provider request.",
+      "reopened_dispatch_and_completed_duplicate_never_connect_to_provider: indeterminate cold read plus Unknown, original old API duplicate/changed payload/terminal checks retained.",
+      "pre_dispatch_cancellation_and_connection_failure_release_without_usage_claims: first attempt uses new API, original release/no-usage/error behavior and old API cold read retained."
+    ],
+    "executed": false,
+    "fixture_boundary": "The four unit tests use the existing explicit test-support opaque-event fixture. The extended actual Agentd/CLI integration remains a separate required native execution; no synthetic fixture is described as a completed physical run."
+  },
+  "validation": {
+    "git_diff_check": "passed",
+    "sha256_and_git_blob_identity": "all six matched",
+    "just_fmt": {
+      "status": "unavailable",
+      "exit_code": 127,
+      "reason": "just: command not found; cargo and rustfmt are also absent"
+    },
+    "rust_compile": "not_run",
+    "native_tests": "not_run",
+    "scientific_fit": "not_run",
+    "sampling": "not_run"
+  },
+  "instructions": {
+    "root_agents_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "subdirectory_agents": "No codex-rs, worker-host, client, core or relevant src AGENTS file at fixed L1.",
+    "positional_literal_comments": "New connection_id, capacity and nanos literals annotated with their exact parameter names."
+  },
+  "publication": "No existing L1/M0/M1 branch moved. Parent reviews and integrates this independent candidate."
+}

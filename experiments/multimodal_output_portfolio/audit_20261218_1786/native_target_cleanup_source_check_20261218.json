@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.audit.native-target-cleanup.source-check.v1",
+  "source_commit": "ad3fbbbf8233abb0c7ccb3d937155619ede50adc",
+  "observed_utc": "2026-12-19T05:19:08.830288+00:00",
+  "search_scope": [
+    "codex-rs/hepta-infer-core",
+    "codex-rs/hepta-infer-worker-host",
+    "codex-rs/hepta-neuron",
+    "codex-rs/hepta-agentd/src/test_support.rs",
+    "codex-rs/core/tests/common",
+    "codex-rs/utils/cargo-bin"
+  ],
+  "search_pattern": "CARGO_TARGET_DIR|remove_dir_all|TempDir::from_path|TempDir::new_in|TempDir::with_prefix_in|target_directory",
+  "no_target_environment_or_target_directory_hits": true,
+  "explicit_cleanup_files": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/durable_history_tests.rs",
+      "sha256": "2ed6f5f02e069824e72c2975661c92d9d850e7d9bab4ab24dd525abb315bd11c",
+      "temporary_parent_lines": [
+        30
+      ],
+      "explicit_cleanup_lines": [
+        19
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs",
+      "sha256": "4a1fe46ee1fd46b79097181303793476aeeb9523a4ae7db758dd6eac0314a726",
+      "temporary_parent_lines": [
+        25
+      ],
+      "explicit_cleanup_lines": [
+        46
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+      "sha256": "fb9fa84ed38673e09fcc1ef64cc9b182863672b290a4c85025eabb38fdeea682",
+      "temporary_parent_lines": [
+        37
+      ],
+      "explicit_cleanup_lines": [
+        80
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs",
+      "sha256": "8f73d54c99d0c2bbeb35486f097e0ae699539f8ea76612bf7936700093dc3288",
+      "temporary_parent_lines": [
+        77
+      ],
+      "explicit_cleanup_lines": [
+        101
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_anchor_tests.rs",
+      "sha256": "8e0ec2235ad093b3b3c48ca603296b32560be9eeb5b43c14087cba7deb23c0e9",
+      "temporary_parent_lines": [
+        71
+      ],
+      "explicit_cleanup_lines": [
+        114
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_segment_tests.rs",
+      "sha256": "0a08df46c305f13709da87425b5f4667fa5999355ecc24ff69ac7b8f7b1bead0",
+      "temporary_parent_lines": [
+        40
+      ],
+      "explicit_cleanup_lines": [
+        72
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_tests.rs",
+      "sha256": "6fe8271500c11fd6e5e445d238e636a9de4edd17e08318ee38bf9b5189f7bab8",
+      "temporary_parent_lines": [
+        38
+      ],
+      "explicit_cleanup_lines": [
+        69
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model_tests.rs",
+      "sha256": "d8756e4ff6076dbf3aef0751fe49189bcec00777e0a50bcdc8aa162283f36fe8",
+      "temporary_parent_lines": [
+        217
+      ],
+      "explicit_cleanup_lines": [
+        239
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_tests.rs",
+      "sha256": "22f46764c49b7cfb01ac89e40a0e25a70f3f5c716bf1b2b623f8af8d553f7dee",
+      "temporary_parent_lines": [
+        48
+      ],
+      "explicit_cleanup_lines": [
+        74
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_body_scope_tests.rs",
+      "sha256": "3872f5ca873e2e00e895337f22de2cc42dce37ef6b8e49ac01ff97393141b3f8",
+      "temporary_parent_lines": [
+        67
+      ],
+      "explicit_cleanup_lines": [
+        93
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/witness_tests.rs",
+      "sha256": "44a706ea03dfa28db804c696aeeb2ba5baaddefc2e3d60d24977e5a7001ed4fe",
+      "temporary_parent_lines": [
+        26
+      ],
+      "explicit_cleanup_lines": [
+        51
+      ]
+    },
+    {
+      "path": "codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+      "sha256": "265b57f1898aad849a1212e84ec6d07ed2631fd15b3d95508a7b076b408e9030",
+      "temporary_parent_lines": [
+        114
+      ],
+      "explicit_cleanup_lines": [
+        269
+      ]
+    }
+  ],
+  "finding": "11 three-package explicit recursive removals own newly created uniquely prefixed children of std::env::temp_dir(), not a Cargo target path. The extra cargo-bin integration test also owns a separately named temporary child and is not an explicitly selected package in the A gate. No reviewed path explains disappearance of the complete private ROOT/target.",
+  "sun_len_fixture": {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+    "temporary_creation": "tempfile::tempdir()? then join(\"h\")",
+    "overrides_TMPDIR": false,
+    "interpretation": "Short environment TMPDIR affects this fixture naturally; no source change or test filter is required."
+  },
+  "limits": [
+    "Read-only source search does not rule out unreviewed outer execution infrastructure, other processes, or runtime state not present in source.",
+    "Actual target disappearance and build/test receipts are supplied by runtime agent; this source review does not independently observe Mac filesystem state."
+  ],
+  "executed": "source reads and this evidence write only; no test, build, cleanup, environment mutation or scientific execution"
+}

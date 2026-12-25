@@ -1,0 +1,130 @@
+{
+  "kind": "cell_terminal_cohort_source_review_v1",
+  "status": "five_source_files_frozen_both_independent_source_reviews_passed_native_pending",
+  "base_commit": "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0",
+  "base_tree": "f374de9c1354b3aba6443896b6b07446985ac995",
+  "worktree": "/workspace/scratch/1786ac297790/ndu-cell-terminal-cohort",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort.rs",
+      "sha256": "5d6b5b93ec5f28e940a8d52c41ee06eb495d23857fa25867801b04d35cd2975d",
+      "lines": 224
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_tests.rs",
+      "sha256": "5c8122113a49eb05857e1047bb3375465584fdc921d5ed244dc5f30e6292a428",
+      "lines": 210
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_test_support.rs",
+      "sha256": "0732770f28bd2c15d9df11813a296e0fbcd8c29b1d85f20a96add071601b614f",
+      "lines": 118
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+      "sha256": "469b1fb0ce2910b17ae78b1f38b7aa769c643dbe877de1031a36024217f05356",
+      "lines": 318
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "c8b01858ded968f9e5455790963b3f1f33d08b1d0d6123c67ee9eb047d251f0a",
+      "lines": 360
+    }
+  ],
+  "change_size": {
+    "production_new_lines": 224,
+    "tests_new_lines": 210,
+    "test_support_new_lines": 118,
+    "existing_E_additions": 5,
+    "existing_lib_additions": 2,
+    "total_additions": 559,
+    "deletions": 0
+  },
+  "source_review": {
+    "complete_original_dataset": "J actual owner observation is retained without cropping; every authenticated Decision has a unique active same-episode terminal Outcome.",
+    "scope": "Each original Memory Replay source must exactly match the same typed eta=0 selected-action terminal-mean contract, prior, action order, behavior, run snapshot and delay. No new scope is granted.",
+    "targets": "Original Q32 Outcomes are retained; missing/pending/censored/ambiguous/unit/time/delay or out-of-domain rows reject the entire cohort. Existing Q32-to-Q24 ties-even conversion is reused.",
+    "sample_identity": "Original Decision event digest uses unchanged E sample domain; new Dataset names and corrected Outcomes do not create new sample IDs. Existing statistics reject duplicate samples.",
+    "currentness": "Full record equality, current Memory sources and original signatures are checked at actual authbus time after the last Ledger read; revalidation compares stable historical entries, not observed_current_head. frozen_at regression rejects.",
+    "retention": "Arc retains J deduplicated source/history material once; clones and borrowed records do not confer continuing training or use authority.",
+    "fit": "Unchanged masked ridge consumes all unit-weight rows with per-action normalization. Full owner checks occur before and after numeric work. Numeric result, post-check denial and numeric-only elapsed wall time remain separately available.",
+    "abi": "Independent CellHead critic generation 7 to 8 is separate from behavior Cell generation 1 and gated drive/prediction ABI. Old E/F ABI and lineage are unchanged.",
+    "permissions": "No automatic propensity, importance weighting, activation, selection, adoption, causal sufficiency, heldout qualification or global-NDU claim."
+  },
+  "tests_authored_not_executed": [
+    "two_real_sources_full_dataset_fit_n2_payload_and_preserved_auxiliary_rows",
+    "any_ineligible_second_row_rejects_the_whole_uncropped_cohort",
+    "exact_common_scope_prior_and_action_order_are_required_for_every_row",
+    "numeric_failure_is_retained_with_the_postfit_source_result",
+    "stable_decision_samples_allow_unrelated_cell_progress_but_require_current_corrections_and_sources",
+    "final_clock_checks_the_original_whole_dataset_generator_and_memory_windows",
+    "mixed_late_abstain_and_timely_read_keep_actual_selected_actions_and_declared_propensities"
+  ],
+  "independent_N2_fixture_oracle": {
+    "X_aug": [
+      [
+        1,
+        "1/2",
+        1
+      ],
+      [
+        -1,
+        "1/2",
+        1
+      ]
+    ],
+    "labels": [
+      1,
+      2
+    ],
+    "lambda": 1,
+    "prior": [
+      0,
+      0,
+      0
+    ],
+    "real_solution": [
+      "-1/4",
+      "1/3",
+      "2/3"
+    ],
+    "expected_q24": [
+      -4194304,
+      5592405,
+      11184811
+    ],
+    "statement": "Analytical fixture expectation only; no native fit was executed locally."
+  },
+  "checks": {
+    "tracked_git_diff_check": {
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    "new_file_diff_checks": {
+      "exit_code_each": 1,
+      "diagnostics": [],
+      "note": "git diff --no-index from /dev/null reports the file differences; no whitespace diagnostics."
+    },
+    "Bazel": "Existing src/**/*.rs globs include the new sibling modules; no include_str/include_bytes or dependency changes.",
+    "native_tests": "not executed; Rust/cargo/rustfmt/just unavailable locally; native execution delegated to root/runtime",
+    "science": "no training, scientific sampling or new experiment executed"
+  },
+  "independent_review_state": {
+    "root": {
+      "status": "all_five_files_and_seven_tests_static_review_passed",
+      "file": "cell_terminal_cohort_root_review_20261218.json",
+      "sha256": "28b27e1df6414d02b2fb99d4efdb63505bcb906dae07d3698ed5a7e75078754f"
+    },
+    "theory": {
+      "status": "all_five_files_and_seven_tests_static_review_passed",
+      "file": "cell_terminal_cohort_K_source_peer_review.json",
+      "sha256": "7a017f299cc5bb867f690e7eebc3abb6bdece03c4d22e55bfd9f8cdfb9aa71d5"
+    }
+  },
+  "remaining_boundaries": [
+    "No K cohort artifact publication or cold loading yet; old F cannot accept a multi-row attempt.",
+    "Owner reads are successive current observations, not an atomic cross-owner snapshot.",
+    "Fixture values and deterministic test control receipts do not constitute natural-model or encoder training.",
+    "No continuous authority between revalidation boundaries."
+  ]
+}

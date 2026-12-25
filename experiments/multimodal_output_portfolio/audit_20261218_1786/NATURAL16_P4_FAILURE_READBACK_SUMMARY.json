@@ -1,0 +1,180 @@
+{
+  "schema": "hepta.natural16-p4-original-failure-readback.v1",
+  "fixed_context_commit": "a355b451d226d24c01d508362ee91f64a92d9437",
+  "archive": {
+    "name": "NATURAL16_P4_ORIGINAL_FAILURE.zip",
+    "bytes": 45532,
+    "sha256": "6b727cafcab83be61607eeceb4ab6fdaece1a9c70a9177127f191611153ddea6"
+  },
+  "archive_members": 16,
+  "original_files": 15,
+  "all_original_hashes_and_zip_crc_verified": true,
+  "original_manifest": {
+    "name": "ORIGINALS_MANIFEST.json",
+    "bytes": 5683,
+    "sha256": "dc3c86fcc8beb241ce0f737282c0b5b102e64d19a0a12664920a17bc92c770f7"
+  },
+  "read_only": true,
+  "new_scientific_execution": false,
+  "remote_mutation": false,
+  "job": {
+    "id": "1a28cab7734-774e-765c",
+    "host": "desktop",
+    "idempotency_key": "ndu-epic16-bank-v10-p-root-20261218-v1",
+    "request_digest": "cf9de1a1e075f64362033d69d373ebd3d628fb662b75a5ffe0890e84bc633000"
+  },
+  "terminal": {
+    "state": "failed",
+    "exit_code": 1,
+    "timed_out": false,
+    "cancelled": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true
+  },
+  "result": {
+    "schema": "epic16-natural-media-preparation-v10",
+    "exit_code": 1,
+    "complete": false,
+    "accepted": false,
+    "decoded_contexts": 0,
+    "encoder_forwards": 0,
+    "pending_context": {
+      "index": 0,
+      "video_id": "P03_26"
+    },
+    "error_type": "AttributeError",
+    "error": "'Type' object has no attribute 'type'",
+    "cpu_seconds": 18.0253,
+    "wall_seconds": 18.42781300516799,
+    "whole_process_wall_seconds": 18.530837152153254,
+    "reported_process_peak_rss_bytes": 87011328,
+    "completed_file_bytes": 222086,
+    "decoder_runtime": {
+      "av": "19.1.0",
+      "ffmpeg_libraries": {
+        "libavcodec": [
+          63,
+          24,
+          100
+        ],
+        "libavdevice": [
+          63,
+          5,
+          100
+        ],
+        "libavfilter": [
+          12,
+          8,
+          100
+        ],
+        "libavformat": [
+          63,
+          16,
+          100
+        ],
+        "libavutil": [
+          61,
+          19,
+          100
+        ],
+        "libswresample": [
+          7,
+          6,
+          100
+        ],
+        "libswscale": [
+          10,
+          5,
+          100
+        ]
+      },
+      "numpy": "2.4.6",
+      "pillow": "13.0.0"
+    }
+  },
+  "root_cause": {
+    "source": "epic_media_windows.py",
+    "source_sha256": "91c54659e75a8d8ecc4e5bd2c54dcf44202b2ab4a06ffe34fe6f05b7cafc7c35",
+    "line": 107,
+    "expression": "[str(s.type) for s in chosen.side_data]",
+    "observed_failure": "Type mapping key has no .type attribute",
+    "classification": "source/API incompatibility, not timeout or infrastructure-only failure",
+    "complete_context_outputs": 0,
+    "original_media_hash_records_before_failure": 16
+  },
+  "environment_admission": {
+    "restoration_succeeded": true,
+    "restoration_receipt": {
+      "name": "ENVIRONMENT_RESTORATION_RECEIPT.original.json",
+      "bytes": 39511,
+      "sha256": "fd1e36104ecefa9db590f818dea6e46dd0d4d2ea16f0100551c64ece14fa59c6"
+    },
+    "restoration_terminal": {
+      "name": "ENVIRONMENT_RESTORATION_TERMINAL.original.json",
+      "bytes": 733,
+      "sha256": "a7c3fb0d46997a8714aebf7725ae66b35eec918ebeb600b3e4b8023651ae748d"
+    },
+    "runtime_lock": {
+      "bytes": 2971,
+      "git_blob": "2e57ba51cea8f9188b8099881d92517a9f99a4bc",
+      "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623"
+    },
+    "old_training_admission_source_git_blob": "2ed1741f50ab7f60fd596972f9ec65c1b4657186",
+    "old_training_required_installation_receipt_sha256": "1d3881510a5f3113eaed3280119a72d89d095781d4c1aee8e45d3c9d0e87dc26",
+    "new_receipt_satisfies_old_exact_installation_pin": false,
+    "model_or_encoder_ABI_tested_by_restoration": false,
+    "decoder_versions_verified_by_actual_P": {
+      "av": "19.1.0",
+      "ffmpeg_libraries": {
+        "libavcodec": [
+          63,
+          24,
+          100
+        ],
+        "libavdevice": [
+          63,
+          5,
+          100
+        ],
+        "libavfilter": [
+          12,
+          8,
+          100
+        ],
+        "libavformat": [
+          63,
+          16,
+          100
+        ],
+        "libavutil": [
+          61,
+          19,
+          100
+        ],
+        "libswresample": [
+          7,
+          6,
+          100
+        ],
+        "libswscale": [
+          10,
+          5,
+          100
+        ]
+      },
+      "numpy": "2.4.6",
+      "pillow": "13.0.0"
+    },
+    "required_followup": [
+      "Preserve and classify this failed source revision; freeze any correction as a new source and request.",
+      "Rebind a reviewed new environment-admission contract to its successful terminal, exact restoration receipt/source/input, installed RECORD ledger and payload identities, complete version map, runtime_lock and interpreter bytes; do not replace only one receipt SHA.",
+      "P completion, accepted exact media outputs, actual 64 encoder forwards and complete 295-file bank admission are still not established by this failed job."
+    ]
+  },
+  "limits": [
+    "This is a readback of one fixed P job, not a global assertion that no later distinct P/E64 job exists.",
+    "The process result wall/CPU/RSS measurements are the original producer measurements, not independently recomputed outer runtime totals.",
+    "The archived source and metadata are complete as listed; this archive does not include all original video bytes or the complete installed package ledger."
+  ]
+}

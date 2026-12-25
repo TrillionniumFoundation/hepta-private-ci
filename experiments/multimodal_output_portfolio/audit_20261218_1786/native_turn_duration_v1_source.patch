@@ -1,0 +1,650 @@
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_app_server.rs b/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
+index 9879a974af..0d8eeda32b 100644
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
+@@ -75,6 +75,13 @@ use codex_utils_absolute_path::AbsolutePathBuf;
+ mod capture;
+ #[path = "native_run_control.rs"]
+ mod control;
++#[path = "native_turn_duration.rs"]
++mod duration;
++pub use duration::NativeDurationObservationV1;
++pub use duration::NativeDurationUnknownReasonV1;
++pub use duration::NativeObservedDurationV1;
++pub use duration::NativeRunWithDurationV1;
++use duration::NativeDurationCapture;
+ pub use capture::NativeObservedTurnV1;
+ pub use capture::NativeTurnCaptureCapacityV1;
+ pub use capture::NativeTurnObservationOwnerV1;
+@@ -491,6 +498,7 @@ impl AppServerModelDriver {
+         intelligence: Option<&NativeIntelligenceRunBinding>,
+         cancellation: &CancellationToken,
+         pending_capture: &mut Option<PendingNativeTurn>,
++        duration: &mut NativeDurationCapture,
+     ) -> Result<NativeRunOutput> {
+         if prompt.is_empty() || prompt.len() > MAX_PROMPT_BYTES {
+             return Err("prompt must contain 1..32768 bytes".into());
+@@ -853,6 +861,7 @@ impl AppServerModelDriver {
+         // From here on, a missing acknowledgement is reconcile-only. Recovery
+         // cannot recreate the local pre-effect proof that is deliberately lost.
+         drop(pre_effect_abort);
++        duration.submitted(request_id, &adapter_intent, client.connection_id());
+         let response = timeout(
+             send_budget,
+             send_authorized_turn_start(&mut client, entered_use, turn_params),
+@@ -979,6 +988,7 @@ impl AppServerModelDriver {
+                 cancellation,
+                 Some(&owner),
+                 &binding,
++                duration,
+             )
+             .await;
+         if let Err(reason) = &result {
+@@ -1018,6 +1028,7 @@ impl AppServerModelDriver {
+                     &grace,
+                     /*owner*/ None,
+                     &binding,
++                    duration,
+                 )
+                 .await;
+             loss_recorded?;
+@@ -1087,6 +1098,7 @@ impl AppServerModelDriver {
+         cancellation: &CancellationToken,
+         owner: Option<&AgentdClient>,
+         binding: &CodexTurnBinding,
++        duration: &mut NativeDurationCapture,
+     ) -> std::result::Result<Option<RemoteAppServerObservedEvent>, String> {
+         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
+         loop {
+@@ -1105,6 +1117,7 @@ impl AppServerModelDriver {
+             match event.event() {
+                 AppServerEvent::ServerNotification(_) => {
+                     if observe_event(output, &event, binding)? {
++                        duration.correlated_terminal(binding, &event, output);
+                         return Ok(self.observation_owner.as_ref().map(|_| event));
+                     }
+                 }
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs b/codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs
+index fdfed42f1a..aaff1e653b 100644
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs
+@@ -6,7 +6,7 @@ use codex_app_server_protocol::TurnCompletedNotification;
+ use codex_app_server_protocol::TurnItemsView;
+ use codex_app_server_protocol::TurnStartedNotification;
+ 
+-fn binding() -> CodexTurnBinding {
++pub(super) fn binding() -> CodexTurnBinding {
+     let payload_digest = Digest32::of_bytes(b"test-turn-payload");
+     CodexTurnBinding {
+         intent: CodexOperationIntent {
+@@ -32,7 +32,7 @@ fn binding() -> CodexTurnBinding {
+     }
+ }
+ 
+-fn observed(notification: ServerNotification) -> RemoteAppServerObservedEvent {
++pub(super) fn observed(notification: ServerNotification) -> RemoteAppServerObservedEvent {
+     RemoteAppServerObservedEvent::from_test_event(
+         AppServerEvent::ServerNotification(Box::new(notification)),
+         7,
+@@ -49,7 +49,7 @@ fn observe_for_test(
+     observe_event(output, &observed(notification), &binding)
+ }
+ 
+-fn output() -> NativeRunOutput {
++pub(super) fn output() -> NativeRunOutput {
+     NativeRunOutput {
+         thread_id: "thread-a".to_string(),
+         turn_id: "turn-a".to_string(),
+@@ -100,7 +100,7 @@ fn appended_reconciliation_reason_stays_within_durable_utf8_byte_limit() {
+     assert!(reason.ends_with(truncate_utf8(&note, MAX_STOP_REASON_BYTES - 2)));
+ }
+ 
+-fn terminal(thread: &str, turn: &str, status: TurnStatus) -> ServerNotification {
++pub(super) fn terminal(thread: &str, turn: &str, status: TurnStatus) -> ServerNotification {
+     ServerNotification::TurnCompleted(TurnCompletedNotification {
+         thread_id: thread.to_string(),
+         turn: Turn {
+@@ -598,8 +598,9 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
+     let mut durable = DurableInferenceControl::open(&journal, 8)
+         .map_err(|error| format!("open physical worker journal: {error}"))?;
+ 
+-    let accepted = driver
+-        .run(
++    let outer_started = std::time::Instant::now();
++    let observed_run = driver
++        .run_with_duration(
+             &mut durable,
+             NativeAdmission {
+                 request_id: ACCEPT_REQUEST_ID.to_string(),
+@@ -610,6 +611,15 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
+             &CancellationToken::new(),
+         )
+         .await?;
++    let outer_elapsed = outer_started.elapsed();
++    let (accepted, duration) = observed_run.into_parts();
++    let NativeDurationObservationV1::Observed(duration) = duration else {
++        return Err("fresh correlated physical call omitted its host duration".into());
++    };
++    assert!(u128::from(duration.elapsed_nanos()) <= outer_elapsed.as_nanos());
++    assert_eq!(duration.request_id(), ACCEPT_REQUEST_ID);
++    assert_eq!(duration.authority(), codex_hepta_types::AuthorityPosture::DENY_ALL);
++    assert_eq!(Some(duration.correlation_digest().to_string()), accepted.codex_terminal_correlation_digest);
+     assert!(
+         accepted.succeeded(),
+         "fresh context must reach a successful real TurnStart"
+@@ -624,6 +634,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
+     assert!(accepted_record.turn_id.is_some());
+     assert_eq!(accepted_record.observation.as_ref(), Some(&accepted));
+     assert_eq!(accepted_record.pre_dispatch_stop, None);
++    assert_eq!(Some(duration.request_digest().to_string()), accepted_record.dispatch.as_ref().unwrap().codex_request_digest);
++    assert_eq!(Some(duration.connection_id()), accepted_record.dispatch.as_ref().unwrap().codex_connection_id);
+ 
+     let captured = capture
+         .get(ACCEPT_REQUEST_ID)?
+@@ -682,6 +694,22 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
+         "physical model request must contain the exact verified cognitive context"
+     );
+ 
++    // Timing is deliberately not persisted. A cold duplicate returns the exact
++    // original terminal output without making another provider request.
++    drop(durable);
++    let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
++    let replayed = driver.run_with_duration(
++        &mut durable,
++        NativeAdmission { request_id: ACCEPT_REQUEST_ID.to_string(), maximum_in_flight: 1 },
++        "answer from the verified memory".to_string(),
++        Some("lemon".to_string()),
++        &CancellationToken::new(),
++    ).await?;
++    assert_eq!(replayed.into_parts(), (accepted, NativeDurationObservationV1::Unknown(
++        NativeDurationUnknownReasonV1::NotProspectivelyCaptured)));
++    assert_eq!(durable.native_record(ACCEPT_REQUEST_ID), Some(&accepted_record));
++    assert_eq!(response_mock.requests().len(), 1);
++
+     let race_memory = host
+         .seed_verified_memory("worker-final-use-race", RACE_MEMORY)
+         .await?;
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_run_control.rs b/codex-rs/hepta-infer-worker-host/src/native_run_control.rs
+index 3fa347b310..0bc6dc4230 100644
+--- a/codex-rs/hepta-infer-worker-host/src/native_run_control.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_run_control.rs
+@@ -11,7 +11,9 @@ use super::AppServerModelDriver;
+ use super::NativeOwnerAuthority;
+ use super::NativeRunOutput;
+ use super::NativeRunStatus;
++use super::NativeRunWithDurationV1;
+ use super::Result;
++use super::duration::NativeDurationCapture;
+ 
+ /// Explicit local capacity policy; the first request pins the journal's limit.
+ /// This limits admitted runs, not provider tokens, billing or device memory.
+@@ -42,6 +44,7 @@ impl AppServerModelDriver {
+         context_query: Option<String>,
+         cancellation: &CancellationToken,
+     ) -> Result<NativeRunOutput> {
++        let mut duration = NativeDurationCapture::disabled();
+         self.run_bound(
+             control,
+             admission,
+@@ -49,6 +52,7 @@ impl AppServerModelDriver {
+             context_query,
+             /*intelligence*/ None,
+             cancellation,
++            &mut duration,
+         )
+         .await
+     }
+@@ -64,6 +68,7 @@ impl AppServerModelDriver {
+         intelligence: NativeIntelligenceRunBinding,
+         cancellation: &CancellationToken,
+     ) -> Result<NativeRunOutput> {
++        let mut duration = NativeDurationCapture::disabled();
+         self.run_bound(
+             control,
+             admission,
+@@ -71,10 +76,58 @@ impl AppServerModelDriver {
+             context_query,
+             Some(&intelligence),
+             cancellation,
++            &mut duration,
+         )
+         .await
+     }
+ 
++    /// The original durable run plus a separate prospective host observation.
++    /// Reopen/reconciliation stays Unknown; no timing is added to the journal.
++    pub async fn run_with_duration(
++        &self,
++        control: &mut DurableInferenceControl,
++        admission: NativeAdmission,
++        prompt: String,
++        context_query: Option<String>,
++        cancellation: &CancellationToken,
++    ) -> Result<NativeRunWithDurationV1> {
++        let mut duration = NativeDurationCapture::enabled();
++        let output = self.run_bound(
++            control,
++            admission,
++            prompt,
++            context_query,
++            /*intelligence*/ None,
++            cancellation,
++            &mut duration,
++        ).await?;
++        Ok(duration.finish(output))
++    }
++
++    /// Uses the same original handoff, FinalUse and settlement gates. A measured
++    /// duration is not an Observer label or authorization to train or dispatch.
++    pub async fn run_intelligence_with_duration(
++        &self,
++        control: &mut DurableInferenceControl,
++        admission: NativeAdmission,
++        prompt: String,
++        context_query: Option<String>,
++        intelligence: NativeIntelligenceRunBinding,
++        cancellation: &CancellationToken,
++    ) -> Result<NativeRunWithDurationV1> {
++        let mut duration = NativeDurationCapture::enabled();
++        let output = self.run_bound(
++            control,
++            admission,
++            prompt,
++            context_query,
++            Some(&intelligence),
++            cancellation,
++            &mut duration,
++        ).await?;
++        Ok(duration.finish(output))
++    }
++
+     async fn run_bound(
+         &self,
+         control: &mut DurableInferenceControl,
+@@ -83,6 +136,7 @@ impl AppServerModelDriver {
+         context_query: Option<String>,
+         intelligence: Option<&NativeIntelligenceRunBinding>,
+         cancellation: &CancellationToken,
++        duration: &mut NativeDurationCapture,
+     ) -> Result<NativeRunOutput> {
+         if prompt.is_empty() || prompt.len() > super::MAX_PROMPT_BYTES {
+             return Err("prompt must contain 1..32768 bytes".into());
+@@ -169,6 +223,7 @@ impl AppServerModelDriver {
+                 intelligence,
+                 cancellation,
+                 &mut pending_capture,
++                duration,
+             )
+             .await
+         {
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs b/codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs
+index c3ef8bf870..8eabd94cde 100644
+--- a/codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs
+@@ -1,5 +1,7 @@
+ use super::*;
+ use crate::native_app_server::NativeWorkerConfig;
++use crate::native_app_server::NativeDurationObservationV1;
++use crate::native_app_server::NativeDurationUnknownReasonV1;
+ use codex_hepta_contracts::AgentId;
+ use codex_hepta_infer_core::durable_control::native::NativeDispatch;
+ use std::path::PathBuf;
+@@ -83,8 +85,8 @@ async fn reopened_dispatch_and_completed_duplicate_never_connect_to_provider() {
+     let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+     let cancellation = CancellationToken::new();
+     // The nonexistent socket makes any accidental second dispatch fail.
+-    let unknown = driver
+-        .run(
++    let observed = driver
++        .run_with_duration(
+             &mut control,
+             admission(),
+             "prompt".to_string(),
+@@ -93,6 +95,9 @@ async fn reopened_dispatch_and_completed_duplicate_never_connect_to_provider() {
+         )
+         .await
+         .unwrap();
++    let (unknown, duration) = observed.into_parts();
++    assert_eq!(duration, NativeDurationObservationV1::Unknown(
++        NativeDurationUnknownReasonV1::NotProspectivelyCaptured));
+     assert_eq!(unknown.status, NativeRunStatus::Indeterminate);
+     assert_eq!(unknown.observed_output_tokens, None);
+     assert!(!unknown.terminal_observed);
+@@ -167,7 +172,7 @@ async fn pre_dispatch_cancellation_and_connection_failure_release_without_usage_
+         }
+         assert!(
+             driver
+-                .run(
++                .run_with_duration(
+                     &mut control,
+                     admission(),
+                     "prompt".to_string(),
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_turn_duration.rs b/codex-rs/hepta-infer-worker-host/src/native_turn_duration.rs
+new file mode 100644
+index 0000000000..9e0c8bea24
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_duration.rs
+@@ -0,0 +1,204 @@
++//! Prospective, process-local host submission-to-terminal observations.
++//!
++//! This is neither a durable Segment nor a provider execution/billing clock.
++//! Only the live owner can construct a measured value; replay has no live clock.
++
++use std::time::Instant;
++
++use codex_app_server_client::RemoteAppServerObservedEvent;
++use codex_hepta_codex_adapter::CodexOperationIntent;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++
++use super::CodexTurnBinding;
++use super::NativeRunOutput;
++use super::codex_request_digest;
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum NativeDurationUnknownReasonV1 {
++    NotProspectivelyCaptured,
++    NoCorrelatedTerminal,
++    SourceMismatch,
++    ClockWentBackwards,
++    DurationOverflow,
++}
++
++/// A fact produced inside one live invocation, with no deserialization path.
++/// Nanoseconds are the integer representation, not a precision guarantee.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct NativeObservedDurationV1 {
++    request_id: String,
++    request_digest: Digest32,
++    connection_id: u64,
++    thread_id: String,
++    turn_id: String,
++    correlation_digest: Digest32,
++    elapsed_nanos: u64,
++}
++
++impl NativeObservedDurationV1 {
++    pub fn request_id(&self) -> &str { &self.request_id }
++    pub fn request_digest(&self) -> Digest32 { self.request_digest }
++    /// Process-local identity, not a cross-restart clock epoch.
++    pub fn connection_id(&self) -> u64 { self.connection_id }
++    pub fn correlation_digest(&self) -> Digest32 { self.correlation_digest }
++    pub fn elapsed_nanos(&self) -> u64 { self.elapsed_nanos }
++    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum NativeDurationObservationV1 {
++    Observed(NativeObservedDurationV1),
++    Unknown(NativeDurationUnknownReasonV1),
++}
++
++/// The original settled output and a separate live observation. A measured
++/// interval never changes cancellation, owner loss, usage or success semantics.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct NativeRunWithDurationV1 {
++    output: NativeRunOutput,
++    duration: NativeDurationObservationV1,
++}
++
++impl NativeRunWithDurationV1 {
++    pub fn output(&self) -> &NativeRunOutput { &self.output }
++    pub fn duration(&self) -> &NativeDurationObservationV1 { &self.duration }
++    pub fn into_parts(self) -> (NativeRunOutput, NativeDurationObservationV1) {
++        (self.output, self.duration)
++    }
++}
++
++struct Started {
++    at: Instant,
++    request_id: String,
++    request_digest: Digest32,
++    connection_id: u64,
++    thread_id: String,
++}
++
++enum CaptureState {
++    Disabled,
++    AwaitingSubmission,
++    Started(Started),
++    Finished(NativeDurationObservationV1),
++}
++
++/// Private to the original driver. Callers cannot supply a timestamp or epoch.
++pub(super) struct NativeDurationCapture {
++    state: CaptureState,
++}
++
++impl NativeDurationCapture {
++    pub(super) fn disabled() -> Self { Self { state: CaptureState::Disabled } }
++    pub(super) fn enabled() -> Self { Self { state: CaptureState::AwaitingSubmission } }
++
++    /// Called after FinalUse entry, immediately before host submission begins.
++    pub(super) fn submitted(
++        &mut self,
++        request_id: &str,
++        intent: &CodexOperationIntent,
++        connection_id: u64,
++    ) {
++        match self.state {
++            CaptureState::Disabled | CaptureState::Finished(_) => return,
++            CaptureState::Started(_) => {
++                self.state = CaptureState::Finished(NativeDurationObservationV1::Unknown(
++                    NativeDurationUnknownReasonV1::SourceMismatch,
++                ));
++                return;
++            }
++            CaptureState::AwaitingSubmission => {}
++        }
++        let Some(source) = intent.app_server_binding.as_ref().filter(|source| {
++            source.connection_id == connection_id
++                && source.client_user_message_id.as_str() == request_id
++        }) else {
++            self.state = CaptureState::Finished(NativeDurationObservationV1::Unknown(
++                NativeDurationUnknownReasonV1::SourceMismatch,
++            ));
++            return;
++        };
++        self.state = CaptureState::Started(Started {
++            at: Instant::now(),
++            request_id: request_id.to_owned(),
++            request_digest: codex_request_digest(intent),
++            connection_id: source.connection_id,
++            thread_id: intent.thread_id.to_string(),
++        });
++    }
++
++    /// Called only after the original opaque event passed terminal correlation.
++    pub(super) fn correlated_terminal(
++        &mut self,
++        binding: &CodexTurnBinding,
++        event: &RemoteAppServerObservedEvent,
++        output: &NativeRunOutput,
++    ) {
++        if !matches!(self.state, CaptureState::Started(_)) { return; }
++        let ended = Instant::now();
++        let CaptureState::Started(started) = std::mem::replace(
++            &mut self.state,
++            CaptureState::AwaitingSubmission,
++        ) else { unreachable!("checked private capture state"); };
++        let correlation = output.codex_terminal_correlation_digest.as_deref()
++            .and_then(|value| value.parse::<Digest32>().ok());
++        let observation = if !output.terminal_observed
++            || event.connection_id() != started.connection_id
++            || codex_request_digest(&binding.intent) != started.request_digest
++            || binding.intent.thread_id.as_str() != started.thread_id
++            || output.thread_id != started.thread_id
++            || output.turn_id != binding.turn_id.as_str()
++            || correlation.is_none()
++        {
++            NativeDurationObservationV1::Unknown(NativeDurationUnknownReasonV1::SourceMismatch)
++        } else {
++            match elapsed_nanos(started.at, ended) {
++                Ok(elapsed_nanos) => NativeDurationObservationV1::Observed(NativeObservedDurationV1 {
++                    request_id: started.request_id,
++                    request_digest: started.request_digest,
++                    connection_id: started.connection_id,
++                    thread_id: started.thread_id,
++                    turn_id: output.turn_id.clone(),
++                    correlation_digest: correlation.expect("checked correlation"),
++                    elapsed_nanos,
++                }),
++                Err(reason) => NativeDurationObservationV1::Unknown(reason),
++            }
++        };
++        self.state = CaptureState::Finished(observation);
++    }
++
++    pub(super) fn finish(self, output: NativeRunOutput) -> NativeRunWithDurationV1 {
++        let mut duration = match self.state {
++            CaptureState::Disabled | CaptureState::AwaitingSubmission =>
++                NativeDurationObservationV1::Unknown(NativeDurationUnknownReasonV1::NotProspectivelyCaptured),
++            CaptureState::Started(_) =>
++                NativeDurationObservationV1::Unknown(NativeDurationUnknownReasonV1::NoCorrelatedTerminal),
++            CaptureState::Finished(value) => value,
++        };
++        if let NativeDurationObservationV1::Observed(value) = &duration
++            && (!output.terminal_observed
++                || output.thread_id != value.thread_id
++                || output.turn_id != value.turn_id
++                || output.codex_terminal_correlation_digest.as_deref()
++                    .and_then(|text| text.parse::<Digest32>().ok()) != Some(value.correlation_digest))
++        {
++            duration = NativeDurationObservationV1::Unknown(NativeDurationUnknownReasonV1::SourceMismatch);
++        }
++        NativeRunWithDurationV1 { output, duration }
++    }
++}
++
++fn elapsed_nanos(start: Instant, end: Instant) -> Result<u64, NativeDurationUnknownReasonV1> {
++    let elapsed = end.checked_duration_since(start)
++        .ok_or(NativeDurationUnknownReasonV1::ClockWentBackwards)?;
++    duration_nanos(elapsed)
++}
++
++fn duration_nanos(elapsed: std::time::Duration) -> Result<u64, NativeDurationUnknownReasonV1> {
++    u64::try_from(elapsed.as_nanos()).map_err(|_| NativeDurationUnknownReasonV1::DurationOverflow)
++}
++
++#[cfg(test)]
++#[path = "native_turn_duration_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_turn_duration_tests.rs b/codex-rs/hepta-infer-worker-host/src/native_turn_duration_tests.rs
+new file mode 100644
+index 0000000000..2d190496db
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_duration_tests.rs
+@@ -0,0 +1,113 @@
++use super::*;
++use std::time::Duration;
++
++use codex_app_server_client::AppServerEvent;
++use codex_app_server_protocol::TurnStatus;
++
++use crate::native_app_server::NativeBoundaryStatus;
++use crate::native_app_server::NativeOwnerAuthority;
++use crate::native_app_server::observe_event;
++use crate::native_app_server::tests::{binding, observed, output, terminal};
++
++#[test]
++fn elapsed_conversion_preserves_zero_and_rejects_reverse_or_overflow() {
++    let start = Instant::now();
++    let later = start + Duration::from_nanos(/*nanos*/ 17);
++    assert_eq!(elapsed_nanos(start, later), Ok(17));
++    assert_eq!(elapsed_nanos(start, start), Ok(0));
++    assert_eq!(elapsed_nanos(later, start), Err(NativeDurationUnknownReasonV1::ClockWentBackwards));
++    assert_eq!(duration_nanos(Duration::from_nanos(u64::MAX)), Ok(u64::MAX));
++    assert_eq!(duration_nanos(Duration::from_nanos(u64::MAX) + Duration::from_nanos(/*nanos*/ 1)),
++        Err(NativeDurationUnknownReasonV1::DurationOverflow));
++}
++
++#[test]
++fn no_live_start_or_terminal_remains_unknown_and_disabled_never_samples() {
++    let binding = binding();
++    let event = observed(terminal("thread-a", "turn-a", TurnStatus::Completed));
++    let mut output = output();
++    assert!(observe_event(&mut output, &event, &binding).unwrap());
++    for mut capture in [NativeDurationCapture::disabled(), NativeDurationCapture::enabled()] {
++        capture.correlated_terminal(&binding, &event, &output);
++        let value = capture.finish(output.clone());
++        assert_eq!(value.into_parts(), (output.clone(), NativeDurationObservationV1::Unknown(
++            NativeDurationUnknownReasonV1::NotProspectivelyCaptured)));
++    }
++    let mut disabled = NativeDurationCapture::disabled();
++    disabled.submitted("message-a", &binding.intent, /*connection_id*/ 7);
++    disabled.correlated_terminal(&binding, &event, &output);
++    assert_eq!(disabled.finish(output.clone()).duration(), &NativeDurationObservationV1::Unknown(
++        NativeDurationUnknownReasonV1::NotProspectivelyCaptured));
++    let mut started = NativeDurationCapture::enabled();
++    started.submitted("message-a", &binding.intent, /*connection_id*/ 7);
++    assert_eq!(started.finish(output).duration(), &NativeDurationObservationV1::Unknown(
++        NativeDurationUnknownReasonV1::NoCorrelatedTerminal));
++}
++
++#[test]
++fn actual_capture_keeps_late_cancellation_and_owner_loss_separate() {
++    let binding = binding();
++    let event = observed(terminal("thread-a", "turn-a", TurnStatus::Completed));
++    let mut output = output();
++    let outer = Instant::now();
++    let mut capture = NativeDurationCapture::enabled();
++    capture.submitted("message-a", &binding.intent, /*connection_id*/ 7);
++    assert!(observe_event(&mut output, &event, &binding).unwrap());
++    capture.correlated_terminal(&binding, &event, &output);
++    output.boundary_status = NativeBoundaryStatus::Cancelled;
++    output.owner_authority = NativeOwnerAuthority::Lost { reason: "original owner revoked".into() };
++    output.stop_reason = Some("cancelled after physical completion".into());
++    let original = output.clone();
++    let captured = capture.finish(output);
++    assert_eq!(captured.output(), &original);
++    assert!(!captured.output().succeeded());
++    let NativeDurationObservationV1::Observed(value) = captured.duration() else {
++        panic!("correlated live event must retain its physical interval");
++    };
++    assert_eq!(value.request_id(), "message-a");
++    assert_eq!(value.request_digest(), codex_request_digest(&binding.intent));
++    assert_eq!(value.connection_id(), event.connection_id());
++    assert_eq!(value.authority(), AuthorityPosture::DENY_ALL);
++    assert_eq!(Some(value.correlation_digest().to_string()), original.codex_terminal_correlation_digest);
++    assert!(u128::from(value.elapsed_nanos()) <= outer.elapsed().as_nanos());
++}
++
++#[test]
++fn changed_live_domain_request_or_settled_terminal_cannot_make_a_duration() {
++    let binding = binding();
++    let event = observed(terminal("thread-a", "turn-a", TurnStatus::Completed));
++    let mut output = output();
++    assert!(observe_event(&mut output, &event, &binding).unwrap());
++    for change in 0..4 {
++        let mut capture = NativeDurationCapture::enabled();
++        let mut changed_binding = binding.clone();
++        let mut final_output = output.clone();
++        capture.submitted("message-a", &binding.intent, /*connection_id*/ 7);
++        let foreign = RemoteAppServerObservedEvent::from_test_event(
++            AppServerEvent::ServerNotification(Box::new(terminal("thread-a", "turn-a", TurnStatus::Completed))),
++            /*connection_id*/ 8, Some("test-app-server".into()), Some("/home/agent".into()));
++        match change {
++            0 => capture.correlated_terminal(&binding, &foreign, &output),
++            1 => {
++                changed_binding.intent.deadline_ms += 1;
++                capture.correlated_terminal(&changed_binding, &event, &output);
++            }
++            2 => {
++                capture.correlated_terminal(&binding, &event, &output);
++                final_output.turn_id = "other-turn".into();
++            }
++            _ => {
++                capture.correlated_terminal(&binding, &event, &output);
++                final_output.codex_terminal_correlation_digest = None;
++            }
++        }
++        let original = final_output.clone();
++        assert_eq!(capture.finish(final_output).into_parts(),
++            (original, NativeDurationObservationV1::Unknown(NativeDurationUnknownReasonV1::SourceMismatch)));
++    }
++    let mut wrong_start = NativeDurationCapture::enabled();
++    wrong_start.submitted("other-message", &binding.intent, /*connection_id*/ 7);
++    wrong_start.correlated_terminal(&binding, &event, &output);
++    assert_eq!(wrong_start.finish(output).duration(), &NativeDurationObservationV1::Unknown(
++        NativeDurationUnknownReasonV1::SourceMismatch));
++}

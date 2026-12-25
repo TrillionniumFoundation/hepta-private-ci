@@ -1,0 +1,85 @@
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs b/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs
+index 22af0fb668..4ca48c359d 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs
+@@ -178,8 +178,23 @@ impl Fixture {
+         );
+         let source_id =
+             AgentId::parse("00000000-0000-4000-8000-000000000031").expect("source owner");
++        // Memory creates its cognitive subtree, not a registered Fleet owner.
++        // Register the source before any store can leave a partial agent root.
++        let source_workspace = canonical.join("source-workspace");
++        std::fs::create_dir(&source_workspace).expect("source workspace");
++        let source_record = registry
++            .register(
++                AgentManifest::new(
++                    source_id,
++                    WorkspaceBinding::new(&source_workspace, &fleet)
++                        .expect("source workspace binding"),
++                    ResourceBudget::local_default(),
++                )
++                .expect("source manifest"),
++            )
++            .expect("register source owner");
+         let source = Arc::new(
+-            CognitiveStore::open(&fleet.layout().agent(&source_id))
++            CognitiveStore::open(&source_record.layout)
+                 .await
+                 .expect("source Memory"),
+         );
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs b/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs
+index 0c60411a40..951733238c 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs
+@@ -35,6 +35,51 @@ use support::digest;
+ use support::id;
+ use support::learning;
+ 
++#[tokio::test]
++async fn native_source_memory_preserves_a_complete_reloadable_fleet() {
++    let fixture = Fixture::new(WitnessMode::Writable).await;
++    let fleet = codex_hepta_paths::HeptaFleetRoot::parse(fixture.identity.fleet_root.clone())
++        .expect("original Fleet root");
++    let reopened = codex_hepta_fleet::FleetRegistry::open_existing(fleet)
++        .expect("all registered owners remain complete after opening Memory");
++    let snapshot = reopened.load().expect("reload the whole Fleet");
++    assert_eq!(
++        snapshot,
++        fixture.registry.load().expect("same durable registry")
++    );
++    assert_eq!(snapshot.agents.len(), 2);
++    let source = snapshot
++        .agent(fixture.source.owner_agent_id())
++        .expect("Memory source has a registered owner");
++    let consumer = snapshot
++        .agent(&fixture.identity.agent_id)
++        .expect("consumer remains registered");
++    assert_eq!(
++        source,
++        &reopened
++            .load_agent(fixture.source.owner_agent_id())
++            .expect("source manifest and lifecycle survive reload")
++    );
++    assert_eq!(
++        fixture.source.path().parent(),
++        Some(source.layout.cognitive_root())
++    );
++    assert_eq!(&consumer.layout, &fixture.identity.layout);
++    assert_eq!(consumer.lifecycle.lifecycle, AgentLifecycle::Running);
++    assert_eq!(source.lifecycle.lifecycle, AgentLifecycle::Stopped);
++    assert_ne!(source.manifest.agent_id, consumer.manifest.agent_id);
++    assert!(!source
++        .manifest
++        .workspace
++        .as_path()
++        .starts_with(consumer.manifest.workspace.as_path()));
++    assert!(!consumer
++        .manifest
++        .workspace
++        .as_path()
++        .starts_with(source.manifest.workspace.as_path()));
++}
++
+ #[tokio::test]
+ async fn native_reads_the_existing_product_sink_and_appends_ms_signed_outcome() {
+     let mut fixture = Fixture::new(WitnessMode::Writable).await;

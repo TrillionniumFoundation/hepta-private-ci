@@ -1,0 +1,457 @@
+{
+  "schema": "hepta.current-terminal.original-formatter.collection.v1",
+  "status": "complete_verified",
+  "source_commit": "8dd489514f7bd33a4824a82089e199cc2b898234",
+  "source_tree": "3d557a6dcc2cdaab78e9a4835b4b18fd7b5dd8f8",
+  "base_commit": "f24a18f814175fd2b8ce8a3f7b8047d7ef00c5fe",
+  "job_id": "1a28d2ce55c-774e-7af6",
+  "request_digest": "2ff9991cf2ebb894f364e10918a707a9e5b0379f736dd8a45c7f54665d74c218",
+  "scope_plan": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1/SCOPE_PLAN.json",
+    "bytes": 7680,
+    "sha256": "e98ce032a3f9ac3c8b66b52cb97de42a4436e015682b714b03feae581f3447ae"
+  },
+  "controller": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1/run_current_terminal_formatter.py",
+    "bytes": 12902,
+    "sha256": "3846cff1b8d7b14dd32f9d62ae914615d533a54e33e173ef823ea7801fc550ae"
+  },
+  "bootstrap": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1/bootstrap_stdin.py",
+    "bytes": 1310,
+    "sha256": "0036a6bf156153a8dd0b56deda1e44c2f9f13a61c5d78053b14d7dd508b95f8c"
+  },
+  "verifier": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1/verify_collection.py",
+    "bytes": 8775,
+    "sha256": "e482f28eef80dc11092b4b40232038d36bd113a8e9be8b84b70d4d384c5a1060"
+  },
+  "archive": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1_delivery.zip",
+    "bytes": 101430,
+    "sha256": "42c43eb059d70295e469d95473fe549a74adb474bf81e783bf5091e6117fb009"
+  },
+  "archive_member_count": 47,
+  "all_member_crc_passed": true,
+  "receipt": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1_delivery/FORMAT_RECEIPT.json",
+    "bytes": 23168,
+    "sha256": "88c08be3ba96835f47e535762b6f40c1904c8979e2a769563bfa023bdff11982"
+  },
+  "format_patch": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1_delivery/format-only.patch",
+    "bytes": 66591,
+    "sha256": "fc3c1aecd632ed87d97bde749d4df317584fa3ea6d87a127bc8587c64c6aece9"
+  },
+  "selected_count": 12,
+  "changed_count": 8,
+  "changed_paths": [
+    "codex-rs/hepta-agentd/src/lib.rs",
+    "codex-rs/hepta-agentd/src/native_terminal_current.rs",
+    "codex-rs/hepta-agentd/src/native_terminal_current_cases.rs",
+    "codex-rs/hepta-agentd/src/native_terminal_current_tests.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+    "codex-rs/hepta-learning-ledger/src/production_active_outcome_tests.rs"
+  ],
+  "all_postimages": [
+    {
+      "bytes": 19360,
+      "git_blob": "d28f0ce70832b9c4244690435fba54d6dcd357b6",
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "30143650ed9d27f6125f54d7307cd65054e1e96703f835c7914d1ec34a187e78"
+    },
+    {
+      "bytes": 9630,
+      "git_blob": "0fae3e51e7657b56dfd7f72012a9ab1327715db0",
+      "path": "codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+      "sha256": "da772eb647a67de6cd23058e09534afd54ebffd8c25d1d4f5be6f041e2b4767f"
+    },
+    {
+      "bytes": 8697,
+      "git_blob": "0b0f410334ba1926f63c85b4b3484fd6266d486e",
+      "path": "codex-rs/hepta-agentd/src/native_terminal_current.rs",
+      "sha256": "7b2c17712a63f92f361c0b4176e5ce4790e06e143a8912d3f7bc9e574c764f54"
+    },
+    {
+      "bytes": 14439,
+      "git_blob": "f9701b1dcabd0068827985145b01e678901fc552",
+      "path": "codex-rs/hepta-agentd/src/native_terminal_current_cases.rs",
+      "sha256": "9cf1009860fa09b4d535b4c2a826cf94880b4f801ccd84f43f0571e5b08e0b0d"
+    },
+    {
+      "bytes": 290,
+      "git_blob": "25334a40c36dc29e05b3589f5e591bc871db5ec2",
+      "path": "codex-rs/hepta-agentd/src/native_terminal_current_tests.rs",
+      "sha256": "9c208644db66aa3fe3ac3f193cbce4c1c52ec373eb9b764d19066ae70265227a"
+    },
+    {
+      "bytes": 21527,
+      "git_blob": "2ca767d478170c440eb110d80525cc4ec39cc473",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "sha256": "375d66fe84392e00df9d9b8a7854b7219d7659db20b7dad8a581b22083d322a1"
+    },
+    {
+      "bytes": 5921,
+      "git_blob": "a3cb31bca1a53b5b50c38d8efc6753d9e33380e9",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "sha256": "d4aa5342ff6c5fb62be112c1301704ea454e0e4b328ffd1eb9871ff2cad2aeb1"
+    },
+    {
+      "bytes": 18603,
+      "git_blob": "638abbb813be3463fbd51f9a3e6e64e939164430",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "sha256": "e41750f8a92214c6b1ddd5aa87794ef021252fd95d59df10c7a306c6640055e4"
+    },
+    {
+      "bytes": 48909,
+      "git_blob": "92864358f8c5aa798c4bec35024063544fe3c54d",
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "sha256": "0dd203e762253f4816e2c2bef15d12bd2ec82eaecba50b09cd11b992f4b286d2"
+    },
+    {
+      "bytes": 1365,
+      "git_blob": "b7143bfecaeb337a65cba68e5c03d8f11d798937",
+      "path": "codex-rs/hepta-learning-ledger/src/production_active_outcome.rs",
+      "sha256": "cb571f74a78be3525afaa531b49bbf6be8cbe1ed396798d647c69c848fa4a590"
+    },
+    {
+      "bytes": 7932,
+      "git_blob": "48b3e1905629ebfb04f4a0494b1bea5735db2c93",
+      "path": "codex-rs/hepta-learning-ledger/src/production_active_outcome_tests.rs",
+      "sha256": "8180bca012635096eeb1280c7aa579955fe2ff38a378056e5455fcd781ac65f9"
+    },
+    {
+      "bytes": 32281,
+      "git_blob": "5c671137d33f1207b316b24193073e13c9aec241",
+      "path": "codex-rs/hepta-learning-ledger/src/production_tests.rs",
+      "sha256": "668c38434239cf6ab8fb1a78883cbdb45ed4afe6c3301f99813d925636d2abe1"
+    }
+  ],
+  "tools": [
+    {
+      "path": "/opt/homebrew/Cellar/just/1.58.0/bin/just",
+      "sha256": "bf4c17d493fcae13994243c3626d5a8272d7fb093c43881a7e3a9c697d80d213",
+      "version": "just 1.58.0"
+    },
+    {
+      "path": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt",
+      "sha256": "d3bf25e0aef37bbe0951090017f8c1f913cf5ac50e8108747c6e704c2ac1f8b9",
+      "version": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)"
+    }
+  ],
+  "commands": [
+    {
+      "label": "tool-just",
+      "exit_code": 0
+    },
+    {
+      "label": "tool-rustfmt",
+      "exit_code": 0
+    },
+    {
+      "label": "rustup-which",
+      "exit_code": 0
+    },
+    {
+      "label": "git-3",
+      "exit_code": 0
+    },
+    {
+      "label": "git-4",
+      "exit_code": 0
+    },
+    {
+      "label": "git-5",
+      "exit_code": 0
+    },
+    {
+      "label": "git-6",
+      "exit_code": 0
+    },
+    {
+      "label": "just-fmt",
+      "exit_code": 0
+    },
+    {
+      "label": "just-fmt-check",
+      "exit_code": 0
+    }
+  ],
+  "members": [
+    {
+      "path": "FORMAT_RECEIPT.json",
+      "bytes": 23168,
+      "sha256": "88c08be3ba96835f47e535762b6f40c1904c8979e2a769563bfa023bdff11982"
+    },
+    {
+      "path": "final-status.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final-status.stdout",
+      "bytes": 708,
+      "sha256": "007a71f13953567e627fb0483f6a28a292d2f6384c9e8b58b112f2db9150a891"
+    },
+    {
+      "path": "format-only.patch",
+      "bytes": 66591,
+      "sha256": "fc3c1aecd632ed87d97bde749d4df317584fa3ea6d87a127bc8587c64c6aece9"
+    },
+    {
+      "path": "format-only.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "formatted/codex-rs/hepta-agentd/src/lib.rs",
+      "bytes": 19360,
+      "sha256": "30143650ed9d27f6125f54d7307cd65054e1e96703f835c7914d1ec34a187e78"
+    },
+    {
+      "path": "formatted/codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+      "bytes": 9630,
+      "sha256": "da772eb647a67de6cd23058e09534afd54ebffd8c25d1d4f5be6f041e2b4767f"
+    },
+    {
+      "path": "formatted/codex-rs/hepta-agentd/src/native_terminal_current.rs",
+      "bytes": 8697,
+      "sha256": "7b2c17712a63f92f361c0b4176e5ce4790e06e143a8912d3f7bc9e574c764f54"
+    },
+    {
+      "path": "formatted/codex-rs/hepta-agentd/src/native_terminal_current_cases.rs",
+      "bytes": 14439,
+      "sha256": "9cf1009860fa09b4d535b4c2a826cf94880b4f801ccd84f43f0571e5b08e0b0d"
+    },
+    {
+      "path": "formatted/codex-rs/hepta-agentd/src/native_terminal_current_tests.rs",
+      "bytes": 290,
+      "sha256": "9c208644db66aa3fe3ac3f193cbce4c1c52ec373eb9b764d19066ae70265227a"
+    },
+    {
+      "path": "formatted/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "bytes": 21527,
+      "sha256": "375d66fe84392e00df9d9b8a7854b7219d7659db20b7dad8a581b22083d322a1"
+    },
+    {
+      "path": "formatted/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "bytes": 5921,
+      "sha256": "d4aa5342ff6c5fb62be112c1301704ea454e0e4b328ffd1eb9871ff2cad2aeb1"
+    },
+    {
+      "path": "formatted/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "bytes": 18603,
+      "sha256": "e41750f8a92214c6b1ddd5aa87794ef021252fd95d59df10c7a306c6640055e4"
+    },
+    {
+      "path": "formatted/codex-rs/hepta-learning-ledger/src/production.rs",
+      "bytes": 48909,
+      "sha256": "0dd203e762253f4816e2c2bef15d12bd2ec82eaecba50b09cd11b992f4b286d2"
+    },
+    {
+      "path": "formatted/codex-rs/hepta-learning-ledger/src/production_active_outcome.rs",
+      "bytes": 1365,
+      "sha256": "cb571f74a78be3525afaa531b49bbf6be8cbe1ed396798d647c69c848fa4a590"
+    },
+    {
+      "path": "formatted/codex-rs/hepta-learning-ledger/src/production_active_outcome_tests.rs",
+      "bytes": 7932,
+      "sha256": "8180bca012635096eeb1280c7aa579955fe2ff38a378056e5455fcd781ac65f9"
+    },
+    {
+      "path": "formatted/codex-rs/hepta-learning-ledger/src/production_tests.rs",
+      "bytes": 32281,
+      "sha256": "668c38434239cf6ab8fb1a78883cbdb45ed4afe6c3301f99813d925636d2abe1"
+    },
+    {
+      "path": "git-3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-3.stdout",
+      "bytes": 123,
+      "sha256": "0ce2199b16638b1bf1b4288582abeeb0206aa1cfb8b968a0527a9152bab301ae"
+    },
+    {
+      "path": "git-4.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-4.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-5.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-5.stdout",
+      "bytes": 488,
+      "sha256": "1d43b0a20f7db1f0f46f878a7bf5884abf36e562e1c44228ed657dd0cb7ac853"
+    },
+    {
+      "path": "git-6.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "git-6.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "just-fmt-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "just-fmt-check.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "just-fmt.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "just-fmt.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "prefmt/codex-rs/hepta-agentd/src/lib.rs",
+      "bytes": 19360,
+      "sha256": "26595acc3026455f687232d0dfac295236b1d541b5159c12eb003afad1099b2a"
+    },
+    {
+      "path": "prefmt/codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+      "bytes": 9630,
+      "sha256": "da772eb647a67de6cd23058e09534afd54ebffd8c25d1d4f5be6f041e2b4767f"
+    },
+    {
+      "path": "prefmt/codex-rs/hepta-agentd/src/native_terminal_current.rs",
+      "bytes": 8408,
+      "sha256": "fef8eb307b1187a2ee5afeb3da5ca2c5614217a058f5d081da8d0b6096d5b640"
+    },
+    {
+      "path": "prefmt/codex-rs/hepta-agentd/src/native_terminal_current_cases.rs",
+      "bytes": 12823,
+      "sha256": "357dadc3692fc7dbe5897fa79711137403c962fdbbf75f36c0f7b7cd79453f47"
+    },
+    {
+      "path": "prefmt/codex-rs/hepta-agentd/src/native_terminal_current_tests.rs",
+      "bytes": 290,
+      "sha256": "330eeb0c758e0f2001d3a09a9c246ad920c0e79f5349971ce4cd3f4577bec5ef"
+    },
+    {
+      "path": "prefmt/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "bytes": 21011,
+      "sha256": "5c41a211ce2f471bc964a5f4a2e50665a0d458fa5ff58d937ec039f8ce5473fe"
+    },
+    {
+      "path": "prefmt/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "bytes": 5458,
+      "sha256": "8919d0f555fe08f80d1b2b0c43b5af62643315f5898a723d3673d541dad24c08"
+    },
+    {
+      "path": "prefmt/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "bytes": 18152,
+      "sha256": "00da9264d2072700d90ae7ef47977f3b660cff691b129c9de7ccf99fbc163d05"
+    },
+    {
+      "path": "prefmt/codex-rs/hepta-learning-ledger/src/production.rs",
+      "bytes": 48909,
+      "sha256": "0dd203e762253f4816e2c2bef15d12bd2ec82eaecba50b09cd11b992f4b286d2"
+    },
+    {
+      "path": "prefmt/codex-rs/hepta-learning-ledger/src/production_active_outcome.rs",
+      "bytes": 1365,
+      "sha256": "cb571f74a78be3525afaa531b49bbf6be8cbe1ed396798d647c69c848fa4a590"
+    },
+    {
+      "path": "prefmt/codex-rs/hepta-learning-ledger/src/production_active_outcome_tests.rs",
+      "bytes": 6656,
+      "sha256": "79875718fdd71d78007847b99a292eb2c504445f222c4ce2b55bb9f867723e54"
+    },
+    {
+      "path": "prefmt/codex-rs/hepta-learning-ledger/src/production_tests.rs",
+      "bytes": 32281,
+      "sha256": "668c38434239cf6ab8fb1a78883cbdb45ed4afe6c3301f99813d925636d2abe1"
+    },
+    {
+      "path": "rustup-which.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rustup-which.stdout",
+      "bytes": 73,
+      "sha256": "100418e8b7da22188f7740db038f6641723b24982f4e1e8572abfd51568a3ef9"
+    },
+    {
+      "path": "tool-just.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tool-just.stdout",
+      "bytes": 12,
+      "sha256": "5f61500d03d8e5947e434b80f148a9d93c09293ab3186fd5fc5138e6ff8c03ea"
+    },
+    {
+      "path": "tool-rustfmt.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tool-rustfmt.stdout",
+      "bytes": 45,
+      "sha256": "58e77f09cbe97eb2d0ab9174e5523494d03814f2879c8e187ed66370320abc7c"
+    }
+  ],
+  "collection_chunks": [
+    {
+      "chunk_sha256": "7c7169c1716294c0a2370597b1e0117a6fca3c8165efe732dbf6c3dab62a996c",
+      "eof": false,
+      "next_offset": 65536,
+      "offset": 0,
+      "path": "/Users/qianqi/HeptaRuntimeTasks/ndu-current-terminal-fmt-1786-20261219-v1/FORMAT_DELIVERY.zip",
+      "size": 101430,
+      "version": "16777232:762816111:101430:1797664860588562363:1797664860588562363"
+    },
+    {
+      "chunk_sha256": "714e63da5cd26e458e61189824630808cd9965ea556b6823c64e3b1c4cfb71d4",
+      "eof": true,
+      "next_offset": 101430,
+      "offset": 65536,
+      "path": "/Users/qianqi/HeptaRuntimeTasks/ndu-current-terminal-fmt-1786-20261219-v1/FORMAT_DELIVERY.zip",
+      "size": 101430,
+      "version": "16777232:762816111:101430:1797664860588562363:1797664860588562363"
+    }
+  ],
+  "checks": {
+    "original_author_sources_unchanged": true,
+    "published_source_readback_exact": true,
+    "prefmt_all_exact": true,
+    "postimages_all_exact": true,
+    "patch_applies_exactly_to_all_postimages": true,
+    "original_helper_commands_and_per_file_cwd_checked": true,
+    "no_extra_selected_files": true
+  },
+  "source_materialization_is_full_checkout": false,
+  "native_build_or_tests_executed": false,
+  "scientific_experiments_executed": false,
+  "git_refs_modified": false,
+  "limitations": [
+    "Formatting is not Rust compilation, test execution or scientific validation.",
+    "Controller original source and receipt assert before/after tool and support identities; no tool was installed.",
+    "Original process-start receipt remains a private local original, excluded from the public formatter ZIP."
+  ]
+}

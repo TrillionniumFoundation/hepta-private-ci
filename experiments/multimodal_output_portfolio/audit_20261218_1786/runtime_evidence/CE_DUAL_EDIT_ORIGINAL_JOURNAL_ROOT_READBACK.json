@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.ce-dual-original-journal-root-readback.v1",
+  "source_commit": "cbbf94e6bba3c47519a57044092e7d4fee0e388a",
+  "results": {
+    "git_blob": "3182c95ca7c31700071a67eb82dbf1afc789bea9",
+    "bytes": 3081176,
+    "sha256": "e2df99f9a1db362bf9ef214747c98197717110e5888ff1954f65b76d7abe6491"
+  },
+  "attempts": {
+    "git_blob": "10243013f573c5eb16e5da0689fd0bd6a30bbb52",
+    "bytes": 2866213,
+    "sha256": "80db70e366583d307ac82dc99ddd1b53009ad28d865ec7e929c452ed793f01d3"
+  },
+  "checks": [
+    "264 planned, attempted and completed",
+    "no abort, all attempts validated",
+    "full 528-record journal and 264 final records",
+    "264 unique fit identities and 4664 retained trace rows",
+    "Every started record matches ordered attempt_starts and final fit identity",
+    "All original finished fields exactly equal final fit fields; only final-record addition is validated=true"
+  ],
+  "completed_fit_identity_count": 264,
+  "trace_rows": 4664,
+  "original_fields_compared": 4752,
+  "timing_table": [
+    {
+      "case": "n1_eta0.5",
+      "median_wall_ms": {
+        "gradient": 8.991537999918364,
+        "primal_dense": 1.456380000036006,
+        "primal_woodbury": 0.997058999928413,
+        "dual": 0.864395999997214
+      },
+      "paired_baseline": "primal_woodbury",
+      "paired_ratio": {
+        "count": 11,
+        "max": 1.2709535819610056,
+        "median": 0.9284852377302536,
+        "min": 0.6029087194530351
+      }
+    },
+    {
+      "case": "n1_eta1",
+      "median_wall_ms": {
+        "gradient": 9.465961999922001,
+        "primal_dense": 1.782685999842215,
+        "primal_woodbury": 1.0900820002461842,
+        "dual": 0.8697729999767034
+      },
+      "paired_baseline": "primal_woodbury",
+      "paired_ratio": {
+        "count": 11,
+        "max": 1.646116549063465,
+        "median": 0.8088509600867235,
+        "min": 0.5234012386991632
+      }
+    },
+    {
+      "case": "n8_eta0.5",
+      "median_wall_ms": {
+        "gradient": 4.006779000064853,
+        "primal_dense": 1.4219960003174492,
+        "primal_woodbury": 1.0865439999179216,
+        "dual": 1.2721569996756443
+      },
+      "paired_baseline": "primal_woodbury",
+      "paired_ratio": {
+        "count": 11,
+        "max": 1.4554667551989395,
+        "median": 1.1592569641530304,
+        "min": 0.5359815541775377
+      }
+    },
+    {
+      "case": "n8_eta1",
+      "median_wall_ms": {
+        "gradient": 5.092845000035595,
+        "primal_dense": 1.492679999955726,
+        "primal_woodbury": 1.0185199998886674,
+        "dual": 1.1987010002485476
+      },
+      "paired_baseline": "primal_woodbury",
+      "paired_ratio": {
+        "count": 11,
+        "max": 1.8733990227649482,
+        "median": 1.1445984594373837,
+        "min": 0.7607529132596111
+      }
+    },
+    {
+      "case": "n64_eta0.5",
+      "median_wall_ms": {
+        "gradient": 4.823180000130378,
+        "primal_dense": 1.34097499994823,
+        "primal_woodbury": 1.2617729998964933,
+        "dual": 1.9263300000602612
+      },
+      "paired_baseline": "primal_woodbury",
+      "paired_ratio": {
+        "count": 11,
+        "max": 2.3564618993701147,
+        "median": 1.5037075020197597,
+        "min": 1.377564899919515
+      }
+    },
+    {
+      "case": "n64_eta1",
+      "median_wall_ms": {
+        "gradient": 4.714013000011619,
+        "primal_dense": 1.6406979998464521,
+        "primal_woodbury": 1.5894380003373954,
+        "dual": 3.0722159999641008
+      },
+      "paired_baseline": "primal_woodbury",
+      "paired_ratio": {
+        "count": 11,
+        "max": 2.985356481858799,
+        "median": 1.8632667686664814,
+        "min": 1.0546046013823207
+      }
+    }
+  ],
+  "scope": "Pure readback and exact structural comparison of original saved records; no optimizer, sampling, forward pass or new reference computation.",
+  "passed": true
+}

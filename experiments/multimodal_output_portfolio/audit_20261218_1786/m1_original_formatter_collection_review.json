@@ -1,0 +1,496 @@
+{
+  "schema": 1,
+  "status": "original_formatter_and_check_completed",
+  "scope_plan": {
+    "path": "m1_original_formatter_scope_plan.json",
+    "sha256": "0f5c128f88115100f752122afafff2cb9740ca97c8ee4305959fb5c2222d3a47",
+    "git_blob": "7dca1bea7dc09acc350ccfeb2beb56361fb8a22f",
+    "root_approved_before_dispatch": true
+  },
+  "source_commit": "19550fd5764f6a420914973fec35f10251b9789f",
+  "source_tree": "33e424da0b96a350b8f66382f9ab3a833447c683",
+  "comparison_base": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+  "scope": "All 14 Rust files changed by M0 and M1 from fixed L1; the original helper formats the full approved file bytes.",
+  "native_build_or_tests_executed": false,
+  "scientific_experiments_executed": false,
+  "source_worktree_or_original_reviews_modified": false,
+  "input_manifest": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort.rs",
+      "git_blob": "34754c10c61d698cb82d78b5b279ee7ac4bb659a",
+      "sha256": "21e71f24b89a6b9f7b31c93ccce84492b8fcfc71d35b67c7c48fadaadeaf82ac",
+      "bytes": 14287,
+      "lines": 236,
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric.rs",
+      "git_blob": "c45c8a3e89d4b627f04b5c14b6da8fa2e09d8730",
+      "sha256": "8d00c16020db202684323a93a2e890ab968c60ba809a368be2a4e86443ee7db2",
+      "bytes": 16421,
+      "lines": 279,
+      "status": "added",
+      "additions": 279,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric_test_support.rs",
+      "git_blob": "ce63aa333fab249367cd1971ed37e9783e955fec",
+      "sha256": "d5475dd231e5f1184945ad3b9ef1690c701808cb818a17186402005fbdabc3c8",
+      "bytes": 10870,
+      "lines": 165,
+      "status": "added",
+      "additions": 165,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric_tests.rs",
+      "git_blob": "da1a2546e17a5c30a63b144805b5b1587d98df95",
+      "sha256": "a94dd34fb6db9d93038e5486c0daacffcb66b99cdae157f411d769e0c153c1d2",
+      "bytes": 13830,
+      "lines": 200,
+      "status": "added",
+      "additions": 200,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication.rs",
+      "git_blob": "549be3e34d5b22762b767f583bd22f06675a7733",
+      "sha256": "f3b24f30f019cc4be175f9cec1f4d5a1b4ecda576a055c0c10bb326447523d74",
+      "bytes": 11894,
+      "lines": 213,
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_runtime.rs",
+      "git_blob": "906852967a14ee983bd7c30a805e4a2a9052db08",
+      "sha256": "97afbb1aec53a002b291229e160bf87b2be289f76993756b1206ce6b881b49b6",
+      "bytes": 8963,
+      "lines": 169,
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_test_support.rs",
+      "git_blob": "0afbe3b3ffee79681b0774d4c5ee4f278c8d5014",
+      "sha256": "63aae2bbe79c12f2f6b148a3790f01bc35d722a76d6dfcaf37bdf341140e8af2",
+      "bytes": 9352,
+      "lines": 140,
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+      "git_blob": "ab59fb7733886362f9c73d19db72c16be642aef8",
+      "sha256": "81e208b64d8fe50dd7c05a3dfb475c418c50e5534a980ff8f86b24f565b36eb5",
+      "bytes": 18211,
+      "lines": 327,
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob": "11ad4b115de686f5e7f24fd732483117130df124",
+      "sha256": "bf453d4e7a67dbf28bcdf6ed987afd39006ebb98810d7f6a643d2567abb18260",
+      "bytes": 19456,
+      "lines": 369,
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "git_blob": "c898451aaa03d059f86c2735ee750071ee087cb5",
+      "sha256": "352af8ed966aae2640d9881a8008954f9e2d8655b97fbe32730c051c762d1d0c",
+      "bytes": 12085,
+      "lines": 387,
+      "status": "modified",
+      "additions": 39,
+      "deletions": 14
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_historical.rs",
+      "git_blob": "aa147cd7ee2632fa5c58165e67366a51ff6b94d0",
+      "sha256": "12f07d82fffaa83ebb0da5c119dffe41cb39946fc0d968d96c4f57062ede95bb",
+      "bytes": 4255,
+      "lines": 104,
+      "status": "added",
+      "additions": 104,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_historical_tests.rs",
+      "git_blob": "3e632d6ac34d2c04d404e75bb6047a9f975c7ae5",
+      "sha256": "b80a352580f9b73a7ef3b436a889bbe3440e87346f54e3bf8b39ad1447ddc135",
+      "bytes": 5534,
+      "lines": 106,
+      "status": "added",
+      "additions": 106,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+      "git_blob": "189285098d956737a42176a768cdd00ff6913877",
+      "sha256": "b7bb87aff8679b0a7d7667239db60057071a8073f082ffd0df9f8e794e6e427f",
+      "bytes": 6980,
+      "lines": 282,
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "git_blob": "70a19ad3ec115cbf0a9072d61034d00b2c21e712",
+      "sha256": "afe3013e86a6ef29392cb02574da732a5db0d3e5aa146123967a58043f9a5080",
+      "bytes": 18360,
+      "lines": 482,
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "path": "justfile",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "bytes": 7838
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "bytes": 2030
+    },
+    {
+      "path": "scripts/format.py",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "bytes": 18117
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "bytes": 78
+    },
+    {
+      "path": "codex-rs/rustfmt.toml",
+      "git_blob": "f9686f9732d3d48311c41c4fd06b40781928b8ec",
+      "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c",
+      "bytes": 164
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "bytes": 23519
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "git_blob": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+      "sha256": "35ac40d3a3a82f3c5cc7ed104caf6ecdd2325b02862b867f74ea6f039bc5ec16",
+      "bytes": 4856
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "git_blob": "dbd650a75e7ebe47d2642bc653468355d42cd2e3",
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+      "bytes": 495
+    }
+  ],
+  "tools": {
+    "probe_sha256": "d34dcf4764c0b0ff9af87a2dc1f21717965c023ff5b313d9eeacf881646eb845",
+    "just": "/opt/homebrew/Cellar/just/1.58.0/bin/just",
+    "just_version": "just 1.58.0",
+    "just_sha256": "bf4c17d493fcae13994243c3626d5a8272d7fb093c43881a7e3a9c697d80d213",
+    "rustfmt": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt",
+    "rustfmt_version": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)",
+    "rustfmt_sha256": "d3bf25e0aef37bbe0951090017f8c1f913cf5ac50e8108747c6e704c2ac1f8b9",
+    "rustup_toolchain": "1.96.0",
+    "rustup_auto_install": "0",
+    "path_binding": "Verified toolchain bin first in process PATH; shutil.which('rustfmt').resolve() exactly equals the pinned binary. Tool SHA asserted before and after original formatter."
+  },
+  "controller": {
+    "all_22_inputs_verified": true,
+    "archive": "/tmp/ndu-1786-delivery/m1_original_formatter_v1/M1_FORMAT_INPUT.zip",
+    "ast_passed": true,
+    "bytes": 59662,
+    "delta_sha256": "2283fa53f207935b78d4e852ae49240854bfbc4d341d457527e44c02c6d41c18",
+    "input_json_sha256": "8dd75872d55e17583424258bee32426471d2c81d25ded0476f5a3dc2a7b3e35e",
+    "runner_sha256": "e3b2fda44c16c1c6b72e2cf5f6399182d251ae34aaf3bbd490367df0fb132e49",
+    "sha256": "df56de8f480f240b97f5c8c39c37a3de76b28ee304a8df3c7bc33617fc05509c",
+    "path": "/tmp/ndu-1786-delivery/m1_original_formatter_v1/run_m1_formatter.py",
+    "lines": 225,
+    "changes_from_n_v2": "Only source/tree pins, the exact selected/support manifests, 22 input count, and per-file owning-crate whitelist changed. Formatter commands, env checks, exception handling and complete collection are retained."
+  },
+  "execution": {
+    "host": "mac",
+    "job_id": "1a28d10ade4-774e-79ff",
+    "idempotency_key": "ndu-m1-original-fmt-1786-20261219-v1",
+    "request_digest": "339de83adfe0cdc6724db0931d3443b3c6adbd4a867c27f5550484e86429d9b2",
+    "created_unix_ms": 1797663010276,
+    "env": {
+      "PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/opt/rustup/bin:/Users/qianqi/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "RUSTUP_TOOLCHAIN": "1.96.0",
+      "RUSTUP_AUTO_INSTALL": "0",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "status": {
+      "at_unix_ms": 1797663011796,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a28d10ade4-774e-79ff",
+      "launch_nonce": "532206b50f18199d7e4833175e783871",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 380,
+          "stored": 380
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"delivery\": \"/Users/qianqi/HeptaRuntimeTasks/ndu-m1-formatter-1786-20261219-v1/FORMAT_DELIVERY.zip\", \"delivery_bytes\": 136750, \"delivery_sha256\": \"ca020c9a5fd4f5b6ad4e33dfd1889fc968ffff4fdfb007072a7413c5a4943f7c\", \"exit_code\": 0, \"receipt\": \"/Users/qianqi/HeptaRuntimeTasks/ndu-m1-formatter-1786-20261219-v1/evidence/FORMAT_RECEIPT.json\", \"status\": \"formatted_and_check_passed\"}\n",
+    "stderr": ""
+  },
+  "collection": {
+    "archive": "/tmp/ndu-1786-delivery/m1_original_formatter_v1_delivery.zip",
+    "archive_bytes": 136750,
+    "archive_sha256": "ca020c9a5fd4f5b6ad4e33dfd1889fc968ffff4fdfb007072a7413c5a4943f7c",
+    "changed_count": 11,
+    "commands": [
+      [
+        "tool-just",
+        0
+      ],
+      [
+        "tool-rustfmt",
+        0
+      ],
+      [
+        "rustup-which",
+        0
+      ],
+      [
+        "git-3",
+        0
+      ],
+      [
+        "git-4",
+        0
+      ],
+      [
+        "git-5",
+        0
+      ],
+      [
+        "git-6",
+        0
+      ],
+      [
+        "just-fmt",
+        0
+      ],
+      [
+        "just-fmt-check",
+        0
+      ]
+    ],
+    "crc_all_passed": true,
+    "patch_bytes": 187371,
+    "patch_sha256": "d88eaac922ab3139dc8fcb6ca53b222a2159f7ae2b4f5c930aa9fe837f06ca7b",
+    "receipt": "/tmp/ndu-1786-delivery/m1_original_formatter_v1_delivery/FORMAT_RECEIPT.json",
+    "receipt_sha256": "fc2aab523ab08ce29c8ada0594ac8ae322d057e5f3cad6b15ea0920eadbad207",
+    "selected_count": 14,
+    "chunks": [
+      {
+        "offset": 0,
+        "next_offset": 65536,
+        "size": 136750,
+        "version": "16777232:762321024:136750:1797663011765968370:1797663011765968370",
+        "chunk_sha256": "47f64eb8197cadd1f69982336966c4f3f5d4cc4c62c3f2fd358a0fc68b973bf1",
+        "eof": false
+      },
+      {
+        "offset": 65536,
+        "next_offset": 131072,
+        "size": 136750,
+        "version": "16777232:762321024:136750:1797663011765968370:1797663011765968370",
+        "chunk_sha256": "336516b196a5e571c10cd5f93fcc4b7c43718a59491f8e03ffa1c86e21e93f3c",
+        "eof": false
+      },
+      {
+        "offset": 131072,
+        "next_offset": 136750,
+        "size": 136750,
+        "version": "16777232:762321024:136750:1797663011765968370:1797663011765968370",
+        "chunk_sha256": "654570dbffdbf566baa8fc051a9332130706fbd879c0a6c29a378b11bbbaa13c",
+        "eof": true
+      }
+    ]
+  },
+  "final_files": [
+    {
+      "bytes": 16674,
+      "changed": true,
+      "git_blob": "96ae6466866a3642a692ce801b6b6ae8f9fb5e1b",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort.rs",
+      "sha256": "38e15f1c25f3eb92bb8469afad5aa688ffb8ca936856faa5b819bcc95f856e7e",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 18461,
+      "changed": true,
+      "git_blob": "6ecfa2e03b86f407235e74e025f3cde72d823900",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric.rs",
+      "sha256": "3b01ebe24092177a96637b9e8d645d040b41bd732af9f124faf1f5b7fe4463bb",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 14988,
+      "changed": true,
+      "git_blob": "0bf6bc71a85d7bc99c4745e4571bb27c5faf6abe",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric_test_support.rs",
+      "sha256": "c6dccc67223bdd990ad2043d6a0d5b14ea8e7e1f5f785108367be1294d8b19fb",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 17716,
+      "changed": true,
+      "git_blob": "397e81c1bbffe1919fa86b5eda23563a2a0729a2",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric_tests.rs",
+      "sha256": "587bdfa2135278ed79e3ff075d55d05285bc0004482ca65cccd308c8a1d148b0",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 13122,
+      "changed": true,
+      "git_blob": "dbf06a251b9e7ef8c7313687c198d551a207a4bc",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication.rs",
+      "sha256": "a807cc159d5160b5719246e4cf4d4a8c3393892bf1a20af0d632c58fea06700a",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 9589,
+      "changed": true,
+      "git_blob": "ad4cb13f522c4b63198b7e1b39ff282e91001933",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_runtime.rs",
+      "sha256": "9bd9ecabc1d9e75885eb645d9540c48abf326d52dc186c247cda2b83f9ac67c0",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 11186,
+      "changed": true,
+      "git_blob": "1446b30bffbf3bb26e8278da371d158a09848617",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_test_support.rs",
+      "sha256": "6f8a903550b293d738daf170b5b12775111e752af2272065b5ac22024fa8034a",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 20291,
+      "changed": true,
+      "git_blob": "135e8480f1a0b9517f3493ee3fc4280f21116502",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+      "sha256": "ac9d10335c68fe99b83ee57259d95e9ea93f39dbcd445a803081435d1846210a",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 19456,
+      "changed": true,
+      "git_blob": "c2fc93c7828fd8e46dd5901174d5c65b53ae7402",
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "e50dcbc9ce949da11b3c47f14fab30973fad0a3e2a0a1e053c1613e2a547d02b",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 12085,
+      "changed": false,
+      "git_blob": "c898451aaa03d059f86c2735ee750071ee087cb5",
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "sha256": "352af8ed966aae2640d9881a8008954f9e2d8655b97fbe32730c051c762d1d0c",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 4255,
+      "changed": false,
+      "git_blob": "aa147cd7ee2632fa5c58165e67366a51ff6b94d0",
+      "path": "codex-rs/hepta-neuron/src/cell_head_historical.rs",
+      "sha256": "12f07d82fffaa83ebb0da5c119dffe41cb39946fc0d968d96c4f57062ede95bb",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 6191,
+      "changed": true,
+      "git_blob": "ed7536d86ddfcb1a4c6eb3f8f5d38e4c581f69e7",
+      "path": "codex-rs/hepta-neuron/src/cell_head_historical_tests.rs",
+      "sha256": "281421970c93f3b172d99268401d649510c1316a1baaa6eb64bda8b92b061482",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 6980,
+      "changed": false,
+      "git_blob": "189285098d956737a42176a768cdd00ff6913877",
+      "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+      "sha256": "b7bb87aff8679b0a7d7667239db60057071a8073f082ffd0df9f8e794e6e427f",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 18360,
+      "changed": true,
+      "git_blob": "504af15622b199c5ccd8da111ff4076e7b26666d",
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "93cdebad38813a247ee74e00f0a83c53a37017a34f0ab7c022139deac1d4dcad",
+      "staged_and_read_back": true
+    }
+  ],
+  "checks": {
+    "all_22_input_bytes_bound_to_exact_m1_github_blobs": true,
+    "all14_selected_in_original_helper": true,
+    "original_two_crate_contexts_and_edition2024_verified": true,
+    "original_just_fmt_exit_code": 0,
+    "original_just_fmt_check_exit_code": 0,
+    "helper_configuration_and_tools_unchanged": true,
+    "prefmt_index_and_full_prefmt_bytes_preserved": true,
+    "selected_count": 14,
+    "changed_count": 11,
+    "unchanged_selected_count": 3,
+    "whole_delivery_sha_and_all_zip_crcs_verified": true,
+    "all14_postimages_exactly_read_back_from_github": true,
+    "changed11_created_without_ref_mutation": true
+  },
+  "limitations": [
+    "This is successful formatting and formatting-check evidence only, not Rust compilation or native tests.",
+    "The task-only Git support baseline is not a complete M1 checkout or a new source identity.",
+    "All affected file lines can be reformatted, including inherited K/L source lines; changes stay within the approved 14 files.",
+    "The original M0/M1/L1/N trees and source reviews are not edited. Parent may publish the exact changed11 blobs as a format-only child of M1.",
+    "No CLI build, model run, scientific experiment, native limit/skip change, installation, shared configuration change or old A target operation was performed."
+  ]
+}

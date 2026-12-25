@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.runtime-saved-vector-reader-recovered-bindings.v1",
+  "reviewer": "runtime_resources",
+  "supplements": {
+    "path": "ndu-audit-evidence/ce_dual_saved_vector_runtime_formula_peer_20261219.json",
+    "sha256": "5983904c4c5f4dc53cd3d86ab85035006a59a2a750797922023aae52c33a2d05",
+    "git_blob": "a6e0293374c30cace716b4abdbbb8e4ca23e9f79"
+  },
+  "reader": {
+    "path": "ndu-audit-evidence/review_ce_dual_saved_vectors.py",
+    "bytes": 11100,
+    "sha256": "10b35af2b4c1e982bb3c633af7c94e54e1b6e2606c19930aac3a976bfe8d59de"
+  },
+  "artifacts": [
+    {
+      "path": "ndu-audit-evidence/ce_dual_saved_vector_root_review_20261219_v2.json",
+      "bytes": 29671,
+      "sha256": "64379523dee3d0ab3c7066aca8a1962dda148261e7f56dec444807c2e74d3e3e",
+      "role": "final_reader_output"
+    },
+    {
+      "path": "ndu-audit-evidence/ce_dual_saved_vector_root_review_20261219.json",
+      "bytes": 287,
+      "sha256": "1cd2a8ad9a492b71d987ab5d55fd4f2faf75d8184d18dd4d3334e924a1dc2f7d",
+      "role": "retained_initial_negative_output"
+    },
+    {
+      "path": "ndu-audit-evidence/ce_dual_decimal_comparison_diagnostic.json",
+      "bytes": 489,
+      "sha256": "94315ff0f7009ac79b34031533ca780a31ce6709b302066ae0f69c0b6ae9dc5c",
+      "role": "retained_conditioning_diagnostic"
+    },
+    {
+      "path": "ndu-audit-evidence/ce_dual_reader_conditioning_fix.patch",
+      "bytes": 2624,
+      "sha256": "0d2ba8e87ace62ca89cae248882c170cf64ca87f81592fe9b792ec7466a013bc",
+      "role": "retained_conditioning_patch"
+    }
+  ],
+  "method": "Read the recovered local original bytes and hash with Python hashlib.sha256. The observed final reader hash equals the reader bound by the earlier formula peer.",
+  "conclusion": "Previously pending exact byte bindings are now complete. The earlier peer's historical null bindings remain preserved.",
+  "numerical_recomputation": false,
+  "new_fit_sampling_test_or_build": false
+}

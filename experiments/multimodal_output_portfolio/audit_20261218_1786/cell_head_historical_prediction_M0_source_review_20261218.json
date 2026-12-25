@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.audit.source-review.v1",
+  "component": "M0 historical read-only fixed-head numerical prediction",
+  "base_commit": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+  "base_tree": "6b3d2efc467b69d602d74ffb401e3d174f4cf056",
+  "worktree": "/workspace/scratch/1786ac297790/ndu-cell-historical-prediction",
+  "branch": "research/ndu-cell-historical-prediction-20261218-1786",
+  "observed_utc": "2026-12-19T05:27:12.132213+00:00",
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "sha256": "352af8ed966aae2640d9881a8008954f9e2d8655b97fbe32730c051c762d1d0c",
+      "lines": 387
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_historical.rs",
+      "sha256": "12f07d82fffaa83ebb0da5c119dffe41cb39946fc0d968d96c4f57062ede95bb",
+      "lines": 104
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_historical_tests.rs",
+      "sha256": "b80a352580f9b73a7ef3b436a889bbe3440e87346f54e3bf8b39ad1447ddc135",
+      "lines": 106
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+      "sha256": "b7bb87aff8679b0a7d7667239db60057071a8073f082ffd0df9f8e794e6e427f",
+      "lines": 282
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "afe3013e86a6ef29392cb02574da732a5db0d3e5aa146123967a58043f9a5080",
+      "lines": 482
+    }
+  ],
+  "diff": {
+    "added_lines": 254,
+    "deleted_lines": 14,
+    "files": 5
+  },
+  "static_review": "passed; source frozen for root and independent peer",
+  "native_status": "not executed; no local Rust/cargo/rustfmt/just; runtime owner coordinates actual gate",
+  "peer_status_at_freeze": "root and theory pending; later status must be recorded separately, not overwrite this review",
+  "api": {
+    "method": "CellHeadV1::predict_historical_features_q24_v1",
+    "new_result": "CellHeadHistoricalPredictionV1",
+    "new_error": "CellHeadHistoricalErrorV1",
+    "no_live_action_digest_or_abstain_field": true,
+    "authority": "AuthorityPosture::DENY_ALL",
+    "numerical_meaning": "checked affine Q24 values on supplied vector; no source authentication, Encoder run, behavior receipt, model-use grant or policy adoption"
+  },
+  "verified_source_equalities": {
+    "live_encoder_generation_route_width_checks_and_error_order": "byte-identical to fixed base",
+    "checked_affine_arithmetic_body": "byte-identical moved block",
+    "live_abstain_digest_and_output_construction": "byte-identical moved block",
+    "old_output_type_error_enum_canonical_digest_shape_validation_helpers": "byte-identical",
+    "original_live_tests": "byte-identical prefix; only nested historical test module appended"
+  },
+  "new_guards": [
+    "encoder digest equals immutable head",
+    "feature length equals validated head input width before iteration",
+    "each feature lies in inclusive original +/-8 Q24 range",
+    "same checked i128 arithmetic, toward-zero Q48-to-Q24 truncation, output range and nonnegative uncertainty"
+  ],
+  "tests": [
+    "historical_prediction_matches_live_values_and_preserves_legacy_digest",
+    "historical_prediction_does_not_relabel_the_live_batch_generation",
+    "historical_prediction_keeps_signed_truncation_and_input_limits",
+    "both_entry_points_reject_output_range_and_negative_uncertainty"
+  ],
+  "test_scope": [
+    "reuse original private live fixture; no new Encoder driver implementation",
+    "legacy live output golden SHA-256 from fixed pre-M0 byte framing",
+    "different head generation accepts pure historical query while original live batch remains rejected",
+    "positive/negative subword truncation and inclusive input endpoints, out-of-domain/width/encoder rejection",
+    "both entry points reject excessive output and negative uncertainty"
+  ],
+  "legacy_digest_vector": {
+    "file": "cell_head_M0_legacy_digest_vector.json",
+    "sha256": "34ff96463211f4c6637f4ee4fa74681d5a79fb36b8b1e34ff4abee798a72d5f9",
+    "actual_execution": "Python standard-library hashing of fixed known byte vectors only; no native or scientific computation",
+    "live_action_digest": "62d06aafe4918c27782e5eaca71cbdf6c2efb924d52fbe99df97be4d4fe2fb61"
+  },
+  "validation": {
+    "git_diff_check_exit": 0,
+    "new_file_trailing_whitespace_scan": "passed",
+    "no_new_dependency_or_compile_time_data_reads": true,
+    "scientific_fit_sampling_or_experiment": "none",
+    "push": "not performed by this agent"
+  },
+  "remaining_scope": "M1 must authenticate real separate complete owner datasets/current use and exact prior canonical bytes; M0 alone provides no heldout evidence or natural-model training result"
+}

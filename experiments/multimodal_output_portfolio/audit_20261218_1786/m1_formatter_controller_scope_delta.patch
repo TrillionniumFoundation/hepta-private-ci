@@ -1,0 +1,78 @@
+--- N_v2/run_duration_formatter.py
++++ M1_v1/run_m1_formatter.py
+@@ -14,22 +14,39 @@
+ ROOT = Path(__file__).resolve().parent
+ SOURCE = ROOT / "source"
+ EVIDENCE = ROOT / "evidence"
+-PIN = "5532c4e34e92d9a0604642964ff186eb56e0234f"
+-TREE = "5393eb4d80bee51770569431da06af7d6b7cd296"
++PIN = "19550fd5764f6a420914973fec35f10251b9789f"
++TREE = "33e424da0b96a350b8f66382f9ab3a833447c683"
+ JUST = Path("/opt/homebrew/Cellar/just/1.58.0/bin/just")
+ RUSTFMT = Path("/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt")
+ TOOL_HASHES = {
+     str(JUST): "bf4c17d493fcae13994243c3626d5a8272d7fb093c43881a7e3a9c697d80d213",
+     str(RUSTFMT): "d3bf25e0aef37bbe0951090017f8c1f913cf5ac50e8108747c6e704c2ac1f8b9",
+ }
+-EXPECTED_SELECTED = sorted("codex-rs/hepta-infer-worker-host/src/" + name for name in (
+-    "native_app_server.rs", "native_run_control.rs", "native_turn_duration.rs",
+-    "native_app_server_tests.rs", "native_run_control_tests.rs", "native_turn_duration_tests.rs",
++EXPECTED_SELECTED = sorted((
++    "codex-rs/hepta-agentd/src/cell_terminal_cohort.rs",
++    "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric.rs",
++    "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric_test_support.rs",
++    "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric_tests.rs",
++    "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication.rs",
++    "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_runtime.rs",
++    "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_test_support.rs",
++    "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
++    "codex-rs/hepta-agentd/src/lib.rs",
++    "codex-rs/hepta-neuron/src/cell_head.rs",
++    "codex-rs/hepta-neuron/src/cell_head_historical.rs",
++    "codex-rs/hepta-neuron/src/cell_head_historical_tests.rs",
++    "codex-rs/hepta-neuron/src/cell_head_tests.rs",
++    "codex-rs/hepta-neuron/src/lib.rs",
+ ))
+ EXPECTED_SUPPORT = sorted((
+-    "justfile", "scripts/just-shell.py", "scripts/format.py", "codex-rs/Cargo.toml",
+-    "codex-rs/rust-toolchain.toml", "codex-rs/rustfmt.toml",
+-    "codex-rs/hepta-infer-worker-host/Cargo.toml",
++    "justfile",
++    "scripts/just-shell.py",
++    "scripts/format.py",
++    "codex-rs/rust-toolchain.toml",
++    "codex-rs/rustfmt.toml",
++    "codex-rs/Cargo.toml",
++    "codex-rs/hepta-agentd/Cargo.toml",
++    "codex-rs/hepta-neuron/Cargo.toml",
+ ))
+ 
+ def digest(data):
+@@ -76,7 +93,7 @@
+         assert sorted(bundle["selected"]) == EXPECTED_SELECTED
+         assert sorted(bundle["support"]) == EXPECTED_SUPPORT
+         files = {item["path"]: item for item in bundle["files"]}
+-        assert len(files) == len(bundle["files"]) == 13
++        assert len(files) == len(bundle["files"]) == 22
+         assert sorted(files) == sorted(EXPECTED_SELECTED + EXPECTED_SUPPORT)
+         receipt["input_manifest"] = [{key: value for key, value in item.items() if key != "content"}
+                                      for item in bundle["files"]]
+@@ -128,9 +145,17 @@
+         receipt["original_formatter_commands"] = [
+             {"args": list(command.args), "cwd": str(command.cwd)} for command in groups[0].commands
+         ]
++        expected_crates = {
++            str((SOURCE / path).resolve()): SOURCE / Path(path).parents[1]
++            for path in EXPECTED_SELECTED
++        }
++        assert len(groups[0].commands) == len(EXPECTED_SELECTED)
+         for command in groups[0].commands:
+             assert command.args[:5] == ("rustfmt", "--edition", "2024", "--config", "imports_granularity=Item,skip_children=true")
+-            assert command.cwd == SOURCE / "codex-rs/hepta-infer-worker-host"
++            assert len(command.args) == 7 and command.args[5] == "--"
++            assert command.args[-1] in expected_crates
++            assert command.cwd == expected_crates[command.args[-1]]
++        assert {command.args[-1] for command in groups[0].commands} == set(expected_crates)
+         write_json(EVIDENCE / "FORMAT_RECEIPT.json", receipt)
+         formatted = run("just-fmt", [str(JUST), "fmt"], SOURCE / "codex-rs")
+         checked = run("just-fmt-check", [str(JUST), "fmt", "--check"], SOURCE / "codex-rs")

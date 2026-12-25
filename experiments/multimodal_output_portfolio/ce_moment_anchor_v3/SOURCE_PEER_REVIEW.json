@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.ce-moment-v3-independent-source-peer.v1",
+  "status": "pre_execution_review_passed",
+  "source_hashes": {
+    "run_v3.py": "043c5a631dc9b8560e681cbff322524aa9993bb4d50bb80ee1779aeea816f256",
+    "proper_loss.py": "395813c343681c2775219cfdf8a1c439ddbea5c618a30287d081b46c5388f7ef",
+    "problem.py": "200e46b2e88d5bd53e922af2995feefb0474723617df93eab353fb287f5bec2c",
+    "fit_model.py": "120096b48c38fee409d00975baa654a13739d603487b313614bc90c04ea98d04",
+    "curve_bounds.py": "74deceadbb01d096608a1c39e633e64e713aa7b7992a2b8bf678a3b92958132d",
+    "BASELINE_PROTOCOL_V2.json": "3b13b03a1664963bab220eb29be2efaba8b38537f948e939124a8c1b3cbec6d2",
+    "BASELINE_RESULT_V2.json": "41cbce3f9c98267b560d66c562caffdae919e8da8f531951ad636f21a1d7afd1",
+    "BASELINE_FITS_V2.json": "82417e34852b54030ccdf167fb8d848b6dd46613e19b39fb81f6754ab5273071",
+    "DERIVATION_ZH.md": "4acfa478a21b8e8763d1d38454ea9dcd7df8b5b9ee951682a43d25fd5a637d4b"
+  },
+  "protocol_sha256": "56479ef9049f54df64e61c8b7321113b59284fec291b47d2df9a957132bbb693",
+  "preparation_receipt_sha256": "f6a1459271eb3b06c201675be100e3ea3ced9df90c6e9c8dae519eea449957e7",
+  "scientific_modules_imported": false,
+  "fit_or_sampling_performed": false,
+  "new_fit_coefficients_read": false,
+  "checks": {
+    "all_nine_source_hashes_match_final_protocol": true,
+    "all_python_AST_and_JSON_parse": true,
+    "four_reused_modules_byte_identical_to_v2": true,
+    "three_v2_control_artifacts_byte_identical_to_actual_archives": true,
+    "fixed_free_coordinate_sets_match": true,
+    "independent_rational_reconstruction_of_original_96_complete_rows": true,
+    "all_offsets_and_centered_targets_exactly_binary64_representable": true,
+    "per_row_offset_matches_fixed_polynomial": true,
+    "ridge_constant_algebra": true
+  },
+  "exact_algebra": {
+    "means": [
+      "1/2",
+      "3/4"
+    ],
+    "variances": [
+      "0",
+      "49/16"
+    ],
+    "mean_fixed_ridge_per_lambda": "13/32",
+    "moment_fixed_ridge_per_lambda": "2609/512",
+    "moment_fixed_coefficients": [
+      "1/2",
+      "0",
+      "0",
+      "0",
+      "3/4",
+      "-49/16",
+      "0",
+      "0"
+    ]
+  },
+  "manual_source_review": {
+    "per_row_centering": "Fraction original outcome minus mu_a-eta*variance_a/2; exact dyadic conversion in this fixed dataset",
+    "free_gradient_coordinates": "All eight original objective derivatives retained; residual uses six mean or four moment free coordinates only",
+    "JSON_serialization": "NumPy-derived comparison fields converted to Python bool or float; archive arrays stored in NPZ",
+    "failure_retention": "Each of four declared fits attempted once; per-fit exceptions and verification exceptions retained; positive regret and original objective increases retained",
+    "law_scope": "Only frozen risk-independent terminal law; protocol explicitly denies generic target-law admission",
+    "theory_sections_5_7": "Gradient perturbation B and strong-convex bound, joint sample-moment bound, complete-joint child eta*D recursion, compact-metric optimal-policy right-derivative argument checked",
+    "full_ridge_comparison": "Both arms restore all fixed coefficients and their ridge constant before comparison",
+    "initialization": "Original zero free-coefficient initialization; v2 coefficients used only after fits for reproduction check"
+  },
+  "required_document_qualifications_resolved": [
+    "Compact metric policy set for subsequence proof",
+    "Every child return and stage reward bounded for zero-risk derivative exchange",
+    "Memory limit denotes address space; actual RSS measured separately"
+  ],
+  "source_function_lines": {
+    "save": [
+      31,
+      36
+    ],
+    "number": [
+      39,
+      40
+    ],
+    "training_moments": [
+      43,
+      52
+    ],
+    "fixed_coefficients": [
+      55,
+      58
+    ],
+    "fixed_offset": [
+      61,
+      63
+    ],
+    "full_coefficients": [
+      66,
+      70
+    ],
+    "original_domain": [
+      73,
+      80
+    ],
+    "fit_one": [
+      83,
+      125
+    ],
+    "independent_stationarity": [
+      128,
+      165
+    ],
+    "policies": [
+      168,
+      214
+    ],
+    "main": [
+      217,
+      309
+    ]
+  },
+  "scope": "Static implementation and mathematics review, not empirical performance or optimizer runtime verification; future actual FIT files require separate result review."
+}

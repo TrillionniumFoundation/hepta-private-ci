@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.ndu.fixed-l1-startup-failure.v1",
+  "run_id": 50454115020,
+  "job_id": 155678723068,
+  "source_commit": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+  "source_tree": "6b3d2efc467b69d602d74ffb401e3d174f4cf056",
+  "controller_commit": "bb6d8beab5e9a42916bdab9fa61da10938097b83",
+  "status": "failed",
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'just'",
+  "started_at": "2026-12-19T06:50:36.533345+00:00",
+  "finished_at": "2026-12-19T06:50:36.802400+00:00",
+  "native_phases": {
+    "cli": {
+      "reason": "earlier prerequisite failed",
+      "status": "not_dispatched"
+    },
+    "fix": {
+      "reason": "earlier prerequisite failed",
+      "status": "not_dispatched"
+    },
+    "fmt": {
+      "reason": "earlier prerequisite failed",
+      "status": "not_dispatched"
+    },
+    "metadata": {
+      "reason": "earlier prerequisite failed",
+      "status": "not_dispatched"
+    },
+    "test": {
+      "reason": "earlier prerequisite failed",
+      "status": "not_dispatched"
+    }
+  },
+  "source_clean_after_failure": true,
+  "cargo_lock_unchanged": true,
+  "root_crc_passed": true,
+  "root_members": [
+    {
+      "name": "NATIVE_GATE_RECEIPT.json",
+      "bytes": 23073,
+      "sha256": "59ca2bd169edaf42d5c73ef0d73a88b6c3d06cb36c2703cd75450a1ca3a5949a"
+    },
+    {
+      "name": "WORKFLOW_PHASES.json",
+      "bytes": 446,
+      "sha256": "b4cb18381928b1cee578cefe54fa4bf89a6023abd4e7dd88df73665162601a65"
+    },
+    {
+      "name": "REQUEST.json",
+      "bytes": 126,
+      "sha256": "dae48142a61b2a41a5cde6cc8043261ba50d6b18ee7fc14e1f5ffa56e17b3b20"
+    },
+    {
+      "name": "disk-after.json",
+      "bytes": 1224,
+      "sha256": "8bfbd2ece9ece0118c2896244873699bd121fb64b4d4661d4dd321ba7e686b4e"
+    },
+    {
+      "name": "disk-prepare.json",
+      "bytes": 3951,
+      "sha256": "d22d129160e41ef0c775800abb1cc146f3aad358882c7e12365baeb5d2e2f3fa"
+    },
+    {
+      "name": "driver.log",
+      "bytes": 21077,
+      "sha256": "6cb738c404976b936d10028678f4c2b980bc780a390c41f389323562f9d8ef71"
+    },
+    {
+      "name": "prerequisites.log",
+      "bytes": 4929,
+      "sha256": "f194fa5684e7acaa46e0c53217a36ba01ad26eabd30c4d18f31dbd4a38129733"
+    },
+    {
+      "name": "source_changes.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "originals": [
+    {
+      "name": "L1_NATIVE_FIRST_FAILURE_50454115020.zip",
+      "bytes": 9775,
+      "sha256": "c72f850501688a19a4737f669f0cfc176e837e0c8196393f6977081ffb640768"
+    },
+    {
+      "name": "L1_NATIVE_FIRST_FAILURE_50454115020.log",
+      "bytes": 132324,
+      "sha256": "05ff087aeabfc8dc84d0740666346d1b9fc5efe600eb5175d80c1d1390570a26"
+    },
+    {
+      "name": "L1_NATIVE_FIRST_FAILURE_50454115020_JOBS.json",
+      "bytes": 6691,
+      "sha256": "2f4bd0f4913023a4d29849f371236103d02f95828bee0ccdd797a0e3a8c7b08c"
+    }
+  ],
+  "cause": "just was installed by the existing action into the custom task CARGO_HOME/bin; this directory was absent from the later step PATH. The fixed rust-toolchain action only appends it when rustup is absent.",
+  "fix_scope": "Append the existing task Cargo bin path to GITHUB_PATH during initialization. Source, driver, dependencies and native execution contracts are unchanged.",
+  "native_tests_executed": false,
+  "actual_test_failure": false,
+  "replacement_controller_commit": "a28c3e38e5f2044713af36f941fe043825ffe8a8",
+  "replacement_run_id": 50457442651
+}

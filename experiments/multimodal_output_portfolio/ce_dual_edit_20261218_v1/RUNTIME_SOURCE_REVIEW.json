@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.ce-dual-edit.runtime-readonly-peer.v1",
+  "reviewer": "/root/runtime_resources",
+  "source_root": "/workspace/scratch/1786ac297790/ce_dual_edit_v1",
+  "files": [
+    {
+      "name": "compare.py",
+      "sha256": "d045d4be2519a727ad5d3a23357ecb179d11f0e8c8466c097d3f5e28a2c5612b"
+    },
+    {
+      "name": "reference.py",
+      "sha256": "629bfdc69e5975f4194d61cd4adc87045dfdec19452ce4187c9c21b535bd5031"
+    },
+    {
+      "name": "PROTOCOL.md",
+      "sha256": "b22ce2e1ec33d71b9f705f4f5b5d3bd9fc5de5ae119b5c7575377db8469caa9b"
+    },
+    {
+      "name": "SOURCE_MANIFEST.json",
+      "sha256": "63188fa52fbb76f7dd0d55cf9a8836316686250476eaa9272dc98ccc4650cd16"
+    },
+    {
+      "name": "PREPARATION.json",
+      "sha256": "8ddd9c82d8fcee078ed687b298ea901af0eeff6f960f16b3ee127dc90b1e26cb"
+    }
+  ],
+  "method": "Full read-only comparison of benchmark/reference/protocol and manifest identities. No scientific module import, fit, sampling or benchmark execution.",
+  "checks": {
+    "primal_objective_gradient_hessian": "ell, psi, exp(eta*r) Hessian with mean normalization and ridge on all 65 coordinates are consistent.",
+    "dual_objective": "D(v)=mean(v*r0-ell_star(v))-||X^T v||^2/(2*lambda*n^2), theta=p-X^T v/(lambda*n); signs and mean factors correct.",
+    "dual_derivatives": "Negative-dual gradient and Hessian use log1p(eta*v)/eta and diagonal 1/[n*(1+eta*v)] plus Gram/(lambda*n^2).",
+    "woodbury": "-g/lambda + X^T solve(n*diag(exp(-eta*r))+Gram/lambda,X*g)/lambda^2 matches exact inverse identity.",
+    "reference": "80-digit evaluation reconstructs original finite binary64 values by exact integer ratios, recomputes J/gradient/D/gap independently, accepts closed conjugate boundary with value 1/eta^2, rejects negative reported gaps without clipping.",
+    "numerical_limits": "Reference has no outward rounding or proved arithmetic error bound. Gradient/gap distances remain conditional numerical diagnostics.",
+    "stopping_and_timing": "All methods stop on the same computed primal-gradient tolerance; method-specific preparation and Gram formation are inside every fit timer. Shared construction, JSON/fsync, and reference work are outside fit timers but inside whole-study budget.",
+    "pairing": "Fixed case/repeat loop yields exactly one record per method/repeat. Per-case paired ratios require all eleven records validated; common-order filtering preserves repeat alignment. Failed completed attempts remain in all timing distributions.",
+    "budget": "BudgetExceeded derives from BaseException, is not swallowed by reference's except Exception, exits remaining study through the outer handler; 59/60 CPU and 89/90 wall boundaries do not imply guaranteed final serialization before hard termination.",
+    "partial_evidence": "Started and completed attempts are append+fsync journaled; missing final vectors and unfinished starts are retained. Environment is written before the first fit.",
+    "scope": "Six deterministic dyadic cases; 6*11*4=264 planned fits. No iid/coverage claim, encoder/decoder training, complete-backbone BP comparison, or production HIA measurement."
+  },
+  "runtime_collection_requirements": [
+    "Use the frozen compare.py in a fresh subprocess so thread environment is set before NumPy import; keep original CPU/wall/AS limits and all outputs.",
+    "An exit code 0 alone is not all-fit success: compare.main preserves aborts/negative solver statuses in results and may exit normally. Read abort, attempted/completed counts, all_fits_completed, all_attempts_validated and per-fit statuses.",
+    "If a hard limit prevents results.json, preserve run_started/environment/inputs/attempts/references fragments and mark the study partial. Do not refit to produce a complete summary.",
+    "Do not turn numerical high-precision checks into certified parameter-distance or global policy guarantees."
+  ],
+  "required_source_corrections_remaining": [],
+  "conclusion": "Read-only source peer passes for the exact hashes above. Native execution and scientific results are still pending."
+}

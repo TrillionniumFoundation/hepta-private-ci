@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.ndu.cell-terminal-heldout-metric.source-review.v1",
+  "task": "M1",
+  "intended_path": "ndu-audit-evidence/cell_terminal_cohort_metric_M1_source_review_20261218.json",
+  "base_commit": "fb846cd2b8eb0a2281e86f012c3270e5bc27e2ca",
+  "base_tree": "f0174a6542be1a0d85bf967b6c5ee1a346b4623e",
+  "status": "author_static_review_passed_frozen",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric.rs",
+      "git_blob": "c45c8a3e89d4b627f04b5c14b6da8fa2e09d8730",
+      "sha256": "8d00c16020db202684323a93a2e890ab968c60ba809a368be2a4e86443ee7db2",
+      "bytes": 16421,
+      "lines": 279,
+      "readback_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric_tests.rs",
+      "git_blob": "da1a2546e17a5c30a63b144805b5b1587d98df95",
+      "sha256": "a94dd34fb6db9d93038e5486c0daacffcb66b99cdae157f411d769e0c153c1d2",
+      "bytes": 13830,
+      "lines": 200,
+      "readback_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric_test_support.rs",
+      "git_blob": "ce63aa333fab249367cd1971ed37e9783e955fec",
+      "sha256": "d5475dd231e5f1184945ad3b9ef1690c701808cb818a17186402005fbdabc3c8",
+      "bytes": 10870,
+      "lines": 165,
+      "readback_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_runtime.rs",
+      "git_blob": "906852967a14ee983bd7c30a805e4a2a9052db08",
+      "sha256": "97afbb1aec53a002b291229e160bf87b2be289f76993756b1206ce6b881b49b6",
+      "bytes": 8963,
+      "lines": 169,
+      "readback_exact": true,
+      "base_sha256": "674c051316d7538f8a28ff87b2c58f619c91a6392405ae129421a24ee6eac60d",
+      "inverse_exact_base": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication.rs",
+      "git_blob": "549be3e34d5b22762b767f583bd22f06675a7733",
+      "sha256": "f3b24f30f019cc4be175f9cec1f4d5a1b4ecda576a055c0c10bb326447523d74",
+      "bytes": 11894,
+      "lines": 213,
+      "readback_exact": true,
+      "base_sha256": "66d9d88039a27c3ae7e097a52a480f4993d00df824fb8d8dae2f9e1fea8eaf9a",
+      "inverse_exact_base": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort.rs",
+      "git_blob": "34754c10c61d698cb82d78b5b279ee7ac4bb659a",
+      "sha256": "21e71f24b89a6b9f7b31c93ccce84492b8fcfc71d35b67c7c48fadaadeaf82ac",
+      "bytes": 14287,
+      "lines": 236,
+      "readback_exact": true,
+      "base_sha256": "5b0f3a3c544d6ea13390ac332888b5e5dc86da90244fef1840fb9680a24d41db",
+      "inverse_exact_base": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+      "git_blob": "ab59fb7733886362f9c73d19db72c16be642aef8",
+      "sha256": "81e208b64d8fe50dd7c05a3dfb475c418c50e5534a980ff8f86b24f565b36eb5",
+      "bytes": 18211,
+      "lines": 327,
+      "readback_exact": true,
+      "base_sha256": "bee074933e0611b97d22bbcc1ea1e7f36d1303ab116ea6d3672aedc6c60b952f",
+      "inverse_exact_base": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob": "11ad4b115de686f5e7f24fd732483117130df124",
+      "sha256": "bf453d4e7a67dbf28bcdf6ed987afd39006ebb98810d7f6a643d2567abb18260",
+      "bytes": 19456,
+      "lines": 369,
+      "readback_exact": true,
+      "base_sha256": "7bbfdf22b7f2b6b58dd5d7f1839c929c4e70daef69d246760df6ad3dd755418f",
+      "inverse_exact_base": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_test_support.rs",
+      "git_blob": "0afbe3b3ffee79681b0774d4c5ee4f278c8d5014",
+      "sha256": "63aae2bbe79c12f2f6b148a3790f01bc35d722a76d6dfcaf37bdf341140e8af2",
+      "bytes": 9352,
+      "lines": 140,
+      "readback_exact": true,
+      "base_sha256": "88331426da170f39aba7f82f1349750e182d5ae619d99a939715063ae7151c19",
+      "inverse_exact_base": true
+    }
+  ],
+  "recovery": {
+    "source": "Actual 271-line prior peer tool output retained by ndu_theory; not reconstructed from a summary",
+    "original_git_blob": "8d98263eb0f7379f781275d6762288414d494b97",
+    "original_sha256": "8c0444aa4830edb31eac00a641fca5d15e84952e9d28ec6b9443c2577fdf73c9",
+    "patches": [
+      [
+        "    /// No fitting, Encoder execution, Cell transition or policy selection occurs.\n",
+        "    /// No fitting, Encoder execution, Cell transition or policy selection occurs.\n    /// Only pure prediction/arithmetic failures may retain a fully revalidated\n    /// cache. Source, binding and publication failures close this handle.\n"
+      ],
+      [
+        "        let numerical = metric_values(model, heldout, &prior, prior_pin);",
+        "        let numerical = match metric_values(model, heldout, &prior, prior_pin) {\n            Ok(value) => Ok(value),\n            Err(error @ (Error::Prediction(_) | Error::Arithmetic)) => Err(error),\n            Err(error) => return Err(error),\n        };"
+      ],
+      [
+        "    if rows.is_empty() || rows.len() != heldout.rows().len() || rows.len() != heldout.observed().entries().len() {",
+        "    if rows.is_empty() || rows.len() != heldout.rows().len()\n        || rows.len() != heldout.observed().entries().len() || rows.len() != heldout.outcomes().len()\n    {"
+      ]
+    ],
+    "inverse_exact_original": true,
+    "inherited_files": "Complete exact M0 source plus private module/four-type re-exports and one test helper pub(super); inverse exact for all six files.",
+    "local_draft": "Executor offline. Partial local support draft is not assumed complete or used as final source.",
+    "staging": "Immutable blobs only; this agent did not move refs, create a commit/PR, or modify frozen M0/L1 source."
+  },
+  "scope": [
+    "Descriptive unit-weight eta=0 selected-action prediction error on rounded Q24 labels; original Q32 Outcomes stay in private provenance.",
+    "One actual Cell owner, two complete original Ledger Datasets; all Memory relations, original signatures and declared common profile are revalidated. No Dataset slicing or fabricated feature receipt.",
+    "Split excludes common Decision IDs, event digests, episodes and physical Cell commit anchors. Equal numerical features alone are not overlap.",
+    "Actual prior canonical bytes are decoded with original contract generation/prior/Encoder/shape pins. Candidate generation does not replace prior generation.",
+    "Exact per-row Q48 squared errors, micro and original action-order sums/counts. Count zero has no defined MSE; no propensity inference or importance weights.",
+    "Two independent writer locks are never nested. Final actual time follows all owner I/O, then both original full Dataset/source credential windows and current registry are rechecked.",
+    "Cache take occurs before first await. Only Prediction/Arithmetic failures can retain fully revalidated cache; all source/binding/publication failures close it."
+  ],
+  "limitations": [
+    "No cross-owner atomic snapshot or continuing use authority.",
+    "No statistical independence, causal/off-policy policy value, calibration, adoption, CellUpdate activation or natural-media Encoder training claim.",
+    "Public numerical report is DENY_ALL. Original live CellHead gates and digest are unchanged."
+  ],
+  "tests": {
+    "defined_count": 7,
+    "executed": false,
+    "names": [
+      "complete_two_owner_holdout_uses_original_prior_bytes_and_selected_action_q48_loss",
+      "distinct_dataset_names_cannot_hide_decision_episode_or_physical_commit_overlap",
+      "actual_prior_parameters_and_original_generation_are_required_and_fail_closed",
+      "either_owner_source_revocation_or_heldout_correction_closes_without_losing_ack",
+      "final_owner_files_and_heldout_withdrawal_fail_closed_but_unrelated_notice_does_not",
+      "pure_historical_output_range_error_preserves_only_a_fully_revalidated_cache",
+      "final_clock_checks_both_original_datasets_and_the_shorter_heldout_relation"
+    ],
+    "owners": "Original Ledger files, actual Cell commits, Memory approvals, Generator/Observer/Evaluator signatures, actual artifact ACK, owner drop/reopen and File cold load.",
+    "oracle": "Actual loaded candidate parameters feed independent two-row formula (2*w0+w1+2*bias)/2 and bias, with toward-zero division and exact SSE. Prior SSE=703687441776640 Q48. No assumed nearest-word fit golden.",
+    "parameter_check": "9*(w0+Q/4)^2+(3*w1-Q)^2+(3*bias-2*Q)^2 <= 9*64^2 for exact N2 real optimum (-1/4,1/3,2/3).",
+    "numerical_failure": "lambda=1/16 exact optimum (-8/17,4/7,8/7), x=(-8,8,1):1128/119>8. Margin176/119>64*sqrt(129)/2^24, so every accepted64-raw-error candidate is out of range. Analytic fixture condition, not an executed fit.",
+    "time": "Heldout original relation expiry=min(training original relation expiry)-1, so at heldout+1 training remains at its inclusive endpoint. Original credentials/owned complete records; no sleep or public replacement clock."
+  },
+  "query_uniqueness": {
+    "fixed_commit": "fb846cd2b8eb0a2281e86f012c3270e5bc27e2ca",
+    "conclusion": "Same original Cell owner's full witnessed history rejects assigning an already committed scope/operation/semantic request to another anchor. Physical sequence+digest overlap check is sufficient within this owner.",
+    "sources": [
+      {
+        "file": "cell_owner.rs",
+        "git_blob": "71b69648a67b768e62dd9321e9ec14a43c4651a2",
+        "sha256": "e0e6d804ef3e728fbdfeaec6b921b461f1ebe8769e16a44ef4517c2d4e6b3851",
+        "evidence": [
+          {
+            "start": 115,
+            "end": 133,
+            "text": "115:         &self,\n116:         admission: &CellInferenceAdmissionV1,\n117:     ) -> Result<(), CellExecutionError> {\n118:         let partition = self\n119:             .partitions\n120:             .iter()\n121:             .find(|p| p.snapshot.scope == admission.snapshot.scope)\n122:             .ok_or(CellExecutionError::ScopeMismatch)?;\n123:         if let Some(receipt) = partition\n124:             .receipts\n125:             .iter()\n126:             .find(|r| r.operation_id == admission.operation_id)\n127:         {\n128:             return if receipt.semantic_request_digest == admission.semantic_request_digest {\n129:                 Err(CellExecutionError::OperationAlreadyCommitted)\n130:             } else {\n131:                 Err(CellExecutionError::OperationConflict)\n132:             };\n133:         }"
+          },
+          {
+            "start": 165,
+            "end": 184,
+            "text": "165:         &self,\n166:         proposal: &CellStateProposalV1,\n167:         now_micros: u64,\n168:     ) -> Result<Option<CellDecisionReceiptV1>, CellExecutionError> {\n169:         let partition = self\n170:             .partitions\n171:             .iter()\n172:             .find(|p| p.snapshot.scope == proposal.snapshot.scope)\n173:             .ok_or(CellExecutionError::ScopeMismatch)?;\n174:         if let Some(receipt) = partition\n175:             .receipts\n176:             .iter()\n177:             .find(|r| r.operation_id == proposal.receipt.operation_id)\n178:         {\n179:             return if receipt == &proposal.receipt {\n180:                 Ok(Some(receipt.clone()))\n181:             } else {\n182:                 Err(CellExecutionError::OperationConflict)\n183:             };\n184:         }"
+          },
+          {
+            "start": 244,
+            "end": 267,
+            "text": "244: \n245:     /// Fence all prepared work. Source invalidation resets temporal state\n246:     /// explicitly; it never reuses a checkpoint containing deleted input.\n247:     pub fn reset_at_frontier(\n248:         &mut self,\n249:         scope: &CellScopeV1,\n250:         source_frontier: Digest32,\n251:         writer_epoch: u64,\n252:     ) -> Result<(), CellExecutionError> {\n253:         self.check_reset(scope, source_frontier, writer_epoch)?;\n254:         let partition = self\n255:             .partitions\n256:             .iter_mut()\n257:             .find(|p| &p.snapshot.scope == scope)\n258:             .ok_or(CellExecutionError::ScopeMismatch)?;\n259:         let revision = partition.snapshot.revision + 1;\n260:         partition.snapshot.source_frontier = source_frontier;\n261:         partition.snapshot.writer_epoch = writer_epoch;\n262:         partition.snapshot.revision = revision;\n263:         partition.snapshot.checkpoint = None;\n264:         Ok(())\n265:     }\n266: }\n267: "
+          },
+          {
+            "start": 354,
+            "end": 376,
+            "text": "354:         &mut self,\n355:         proposal: CellStateProposalV1,\n356:         now_micros: u64,\n357:     ) -> Result<CellDecisionReceiptV1, CellExecutionError> {\n358:         if let Some(receipt) = self.check_commit(&proposal, now_micros)? {\n359:             return Ok(receipt);\n360:         }\n361:         let proposal = proposal.settle_at(now_micros)?;\n362:         let partition = self\n363:             .partitions\n364:             .iter_mut()\n365:             .find(|p| p.snapshot.scope == proposal.snapshot.scope)\n366:             .ok_or(CellExecutionError::ScopeMismatch)?;\n367:         let revision = partition.snapshot.revision + 1;\n368:         // No fallible operation follows publication. Exclusive mutable ownership\n369:         // serializes writers; every scope keeps its own checkpoint and receipts.\n370:         partition.snapshot.checkpoint = Some(proposal.checkpoint);\n371:         partition.snapshot.revision = revision;\n372:         partition.receipts.push(proposal.receipt.clone());\n373:         partition.pending = None;\n374:         Ok(proposal.receipt)\n375:     }\n376: "
+          }
+        ]
+      },
+      {
+        "file": "cell_journal.rs",
+        "git_blob": "a13c90d9af9fc981a585d9127c525490e16d181e",
+        "sha256": "29e5d700f07eaa09287830e3658015a4cbf03d136506d1bbe1cfab14f411fe91",
+        "evidence": [
+          {
+            "start": 392,
+            "end": 411,
+            "text": "392:         self.owner.reconcile(scope, operation_id, operation_digest)\n393:     }\n394: \n395:     fn commit(\n396:         &mut self,\n397:         proposal: CellStateProposalV1,\n398:         now_micros: u64,\n399:     ) -> Result<CellDecisionReceiptV1, CellExecutionError> {\n400:         self.require_healthy()?;\n401:         let index = self.partition_index(&proposal.snapshot.scope)?;\n402:         if let Some(receipt) = self.owner.check_commit(&proposal, now_micros)? {\n403:             return Ok(receipt);\n404:         }\n405:         let proposal = proposal.settle_at(now_micros)?;\n406:         let payload = encode_commit(index, &proposal, now_micros);\n407:         self.persist(payload)?;\n408:         // Exclusive mutable ownership preserves the validated CAS while file\n409:         // and witness are written; only the target partition is then updated.\n410:         match self.owner.commit(proposal, now_micros) {\n411:             Ok(receipt) => Ok(receipt),"
+          }
+        ]
+      },
+      {
+        "file": "cell_journal_history.rs",
+        "git_blob": "e5da3aabf4af9466c48ff42598fd75e0c6a9d2a9",
+        "sha256": "db750cbe0479acd4451d65c574bd3de780dfbe009d653e65c69c77c8be962e1d",
+        "evidence": [
+          {
+            "start": 251,
+            "end": 274,
+            "text": "251:                 if anchor.sequence > self.max_records as u64 {\n252:                     return Err(CellExecutionError::CapacityExceeded.into());\n253:                 }\n254:                 if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {\n255:                     return Err(CellExecutionError::JournalCorrupt.into());\n256:                 }\n257:                 let query = requested.get(&anchor.sequence);\n258:                 if let Some((_, query)) = query {\n259:                     match owner.lookup(\n260:                         &query.scope,\n261:                         &query.operation_id,\n262:                         query.semantic_request_digest,\n263:                     ) {\n264:                         Ok(None) | Err(CellExecutionError::InferencePending) => {}\n265:                         Ok(Some(_)) => {\n266:                             return Err(ReadFailure::Query(CellExecutionError::OperationConflict));\n267:                         }\n268:                         Err(error) => return Err(ReadFailure::Query(error)),\n269:                     }\n270:                 }\n271:                 let before_revision = query\n272:                     .map(|(_, query)| owner.snapshot(&query.scope).map(|s| s.revision))\n273:                     .transpose()?;\n274:                 let admission = match (material, query) {"
+          }
+        ]
+      },
+      {
+        "file": "journal.rs",
+        "git_blob": "37222cef754551cd0434effbeb86feaba460e708",
+        "sha256": "439b74ceef55a58645667923a3361f3337263c296740beeb0e0e779c80f99a6a",
+        "evidence": [
+          {
+            "start": 35,
+            "end": 48,
+            "text": "35:     pub scope_digest: Digest32,\n36:     pub objective_digest: Digest32,\n37: }\n38: \n39: /// Minimum acknowledged history retained by a separate trusted host store.\n40: /// The host must authenticate and scope this witness; a supplied digest is not\n41: /// a credential. Do not reconstruct the witness from the file being recovered.\n42: #[derive(Clone, Copy, Debug, Eq, PartialEq)]\n43: pub struct JournalAnchor {\n44:     pub sequence: u64,\n45:     pub checkpoint_digest: Digest32,\n46: }\n47: \n48: #[derive(Clone, Copy)]"
+          }
+        ]
+      }
+    ],
+    "boundary": "No uniqueness claim across unrelated Cell owners or statistical independence within either cohort."
+  },
+  "validation": {
+    "rust_compile_or_native_tests": "not_run",
+    "scientific_fit_or_sampling": "not_run",
+    "source_delimiters": "Balanced new support/tests only; not a parser/compile.",
+    "blob_readback": "All nine exact",
+    "inverse_checks": "All six inherited files and three core recovery patches exact",
+    "sha256": "Pure in-memory SHA-256 verified on empty and abc standard vectors",
+    "anticipated_diff": {
+      "added": 668,
+      "removed": 1,
+      "note": "Text-derived count; root final Git compare pending."
+    }
+  }
+}

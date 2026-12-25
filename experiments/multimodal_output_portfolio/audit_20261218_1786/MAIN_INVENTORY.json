@@ -1,0 +1,838 @@
+{
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "main_snapshot": "14454b96147fb56f24b9ac83fc61c0b08a2cc6d7",
+  "tree": "87f0ecddc26c51a1a35b4339ca36f9311c85c0d8",
+  "tracked_files": 12595,
+  "source_bytes": 176181489,
+  "cargo_manifests": 239,
+  "extensions": {
+    "": 214,
+    ".toml": 272,
+    ".md": 621,
+    ".yaml": 17,
+    ".py": 532,
+    ".secure": 1,
+    ".json": 859,
+    ".sh": 43,
+    ".yml": 99,
+    ".ps1": 8,
+    ".txt": 468,
+    ".png": 7,
+    ".plist": 4,
+    ".rs": 6881,
+    ".bazel": 233,
+    ".lock": 35,
+    ".js": 43,
+    ".bzl": 11,
+    ".zst": 2,
+    ".ts": 714,
+    ".h": 5,
+    ".snap": 751,
+    ".proto": 3,
+    ".zip": 2,
+    ".lark": 1,
+    ".nix": 2,
+    ".codexpolicy": 1,
+    ".sql": 241,
+    ".csv": 2,
+    ".model": 1,
+    ".bin": 5,
+    ".hcsnq": 4,
+    ".part1": 1,
+    ".part2": 1,
+    ".golden": 157,
+    ".zsh": 1,
+    ".mjs": 4,
+    ".pem": 3,
+    ".html": 5,
+    ".xml": 3,
+    ".sbpl": 4,
+    ".patch": 44,
+    ".svg": 6,
+    ".cjs": 2,
+    ".orig": 16,
+    ".ftl": 7,
+    ".age": 3,
+    ".gz": 51,
+    ".stderr": 30,
+    ".star": 11,
+    ".jpeg": 1,
+    ".css": 1,
+    ".jsonl": 2,
+    ".marker": 1,
+    ".el": 1,
+    ".c": 7,
+    ".jpg": 1,
+    ".build": 6,
+    ".bpf": 1,
+    ".spec": 1,
+    ".in": 1,
+    ".cfg": 1,
+    ".manifest": 1,
+    ".xz": 7,
+    ".part": 13,
+    ".source": 4,
+    ".b64": 3,
+    ".stdout": 20,
+    ".diff": 3,
+    ".log": 26,
+    ".cpp": 1,
+    ".exit": 6,
+    ".part000": 1,
+    ".part001": 1,
+    ".part002": 1,
+    ".part003": 1,
+    ".part004": 1,
+    ".part005": 1,
+    ".part006": 1,
+    ".part007": 1,
+    ".part008": 1,
+    ".part009": 1,
+    ".part010": 1,
+    ".part011": 1,
+    ".part012": 1,
+    ".part013": 1,
+    ".part014": 1,
+    ".part015": 1,
+    ".part016": 1,
+    ".part017": 1,
+    ".part018": 1,
+    ".part019": 1,
+    ".part020": 1,
+    ".part021": 1,
+    ".part022": 1,
+    ".part023": 1,
+    ".part024": 1,
+    ".part025": 1,
+    ".part026": 1,
+    ".part027": 1,
+    ".part028": 1,
+    ".part029": 1,
+    ".part030": 1,
+    ".part031": 1,
+    ".part032": 1,
+    ".part033": 1,
+    ".part034": 1,
+    ".part035": 1,
+    ".part036": 1,
+    ".part037": 1,
+    ".part038": 1,
+    ".part039": 1,
+    ".part040": 1,
+    ".part041": 1,
+    ".part042": 1,
+    ".part043": 1,
+    ".part044": 1,
+    ".part045": 1,
+    ".part046": 1,
+    ".part047": 1,
+    ".sqlite": 2,
+    ".ipynb": 1,
+    ".typed": 2,
+    ".sha256": 1,
+    ".tpl": 2
+  },
+  "packages_by_state": {
+    "source_implemented": 25,
+    "source_implemented_execution_pending": 20,
+    "source_implemented_semantic_review_pending": 2,
+    "planned": 43,
+    "blocked_external": 1
+  },
+  "modules": [
+    {
+      "module": "platform.types",
+      "plane": "foundation",
+      "roots": [
+        "codex-rs/hepta-types"
+      ],
+      "files": 54,
+      "rust_files": 38,
+      "test_paths": 16,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/platform.types/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "platform.wire",
+      "plane": "foundation",
+      "roots": [
+        "codex-rs/hepta-wire"
+      ],
+      "files": 18,
+      "rust_files": 15,
+      "test_paths": 7,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/platform.wire/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "source_composed_read_only_and_registered_port_adapters",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "kernel.authority",
+      "plane": "kernel",
+      "roots": [
+        "codex-rs/hepta-contracts",
+        "codex-rs/ext/hepta-governance"
+      ],
+      "files": 70,
+      "rust_files": 61,
+      "test_paths": 19,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/kernel.authority/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "source_composed_runtime_fleet_registered_bao_host_and_agentd_browser_not_product_activated",
+      "production_writer_state": "authority_owner_source_implemented_not_activated"
+    },
+    {
+      "module": "kernel.operations",
+      "plane": "kernel",
+      "roots": [
+        "codex-rs/hepta-operations",
+        "codex-rs/hepta-memory",
+        "codex-rs/hepta-agentd",
+        "codex-rs/hepta-automation"
+      ],
+      "files": 376,
+      "rust_files": 323,
+      "test_paths": 152,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/kernel.operations/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "agentd_runtime_lifecycle_source_composed_external_authority_activation_pending",
+      "production_writer_state": "durable_cognitive_store_owner_implemented_not_activated"
+    },
+    {
+      "module": "kernel.evidence",
+      "plane": "qualification",
+      "roots": [
+        "codex-rs/hepta-evidence"
+      ],
+      "files": 54,
+      "rust_files": 38,
+      "test_paths": 15,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/kernel.evidence/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "agentd_composed_config_gated",
+      "production_writer_state": "agentd_authenticated_writer_established_config_gated"
+    },
+    {
+      "module": "runtime.supervisor",
+      "plane": "control",
+      "roots": [
+        "codex-rs/hepta-supervisor"
+      ],
+      "files": 84,
+      "rust_files": 77,
+      "test_paths": 26,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/runtime.supervisor/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "runtime.fleet",
+      "plane": "control",
+      "roots": [
+        "codex-rs/hepta-fleet"
+      ],
+      "files": 23,
+      "rust_files": 21,
+      "test_paths": 5,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/runtime.fleet/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "runtime.agentd",
+      "plane": "composition",
+      "roots": [
+        "codex-rs/hepta-agentd"
+      ],
+      "files": 170,
+      "rust_files": 165,
+      "test_paths": 84,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/runtime.agentd/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "daemon_lifecycle_and_durable_run_start_projection_composed_physical_codex_pending",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "runtime.codex",
+      "plane": "execution",
+      "roots": [
+        "codex-rs/codex-app-server",
+        "codex-rs/hepta-codex-adapter"
+      ],
+      "files": 17,
+      "rust_files": 12,
+      "test_paths": 5,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/runtime.codex/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "composed_candidate_exact_head_qualification_pending",
+      "production_writer_state": "existing_app_server_owner"
+    },
+    {
+      "module": "auth.authbus",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-authbus",
+        "codex-rs/hepta-authbus-p1-3-qualification"
+      ],
+      "files": 33,
+      "rust_files": 24,
+      "test_paths": 9,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/auth.authbus/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "secrets.heptabao",
+      "plane": "external_control",
+      "roots": [
+        "external/HeptaBao",
+        "codex-rs/hepta-bao-adapter"
+      ],
+      "files": 21,
+      "rust_files": 11,
+      "test_paths": 4,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/secrets.heptabao/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "inference.control",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-infer-core",
+        "codex-rs/hepta-inferd"
+      ],
+      "files": 29,
+      "rust_files": 25,
+      "test_paths": 11,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/inference.control/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "inference.worker",
+      "plane": "adapter",
+      "roots": [
+        "codex-rs/hepta-infer-worker-host"
+      ],
+      "files": 41,
+      "rust_files": 38,
+      "test_paths": 15,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/inference.worker/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "objective.compiler",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-objective"
+      ],
+      "files": 25,
+      "rust_files": 23,
+      "test_paths": 7,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/objective.compiler/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": true,
+      "product_caller_state": "source_composed_authenticated_agentd_not_activated",
+      "production_writer_state": "not_applicable_stateless"
+    },
+    {
+      "module": "utility.ndu",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-ndu"
+      ],
+      "files": 60,
+      "rust_files": 56,
+      "test_paths": 22,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/utility.ndu/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "request_local_read_only_source_composed_current_execution_pending_authenticated_owner_source_candidate_not_product_composed",
+      "production_writer_state": "durable_writer_source_candidate_not_selected_or_activated"
+    },
+    {
+      "module": "neuron.runtime",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-neuron"
+      ],
+      "files": 129,
+      "rust_files": 100,
+      "test_paths": 53,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/neuron.runtime/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "agentd_owner_source_compiled_not_daemon_lifecycle_composed",
+      "production_writer_state": "durable_v1_owner_external_witness_source_implemented_not_activated"
+    },
+    {
+      "module": "intuition.policy",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-intuition"
+      ],
+      "files": 17,
+      "rust_files": 13,
+      "test_paths": 5,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/intuition.policy/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "prompt.registry",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-prompt-registry"
+      ],
+      "files": 14,
+      "rust_files": 12,
+      "test_paths": 4,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/prompt.registry/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "prompt.optimizer",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-prompt-optimizer"
+      ],
+      "files": 26,
+      "rust_files": 24,
+      "test_paths": 5,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/prompt.optimizer/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "context.compiler",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-context-compiler"
+      ],
+      "files": 17,
+      "rust_files": 14,
+      "test_paths": 6,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/context.compiler/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "legacy_v1_read_only_source_composed_verified_v2_not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "intelligence.control",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-intelligence"
+      ],
+      "files": 50,
+      "rust_files": 44,
+      "test_paths": 23,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/intelligence.control/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "configured_objective_ingress_routed_default_provider_absent",
+      "production_writer_state": "none_by_design_composition_facade"
+    },
+    {
+      "module": "cognitive.types",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-cognitive-types"
+      ],
+      "files": 22,
+      "rust_files": 19,
+      "test_paths": 7,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/cognitive.types/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "cognitive.store",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-cognitive-store",
+        "codex-rs/hepta-memory"
+      ],
+      "files": 119,
+      "rust_files": 97,
+      "test_paths": 41,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/cognitive.store/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": true,
+      "product_caller_state": "normal_agentd_runtime_capability_composed_external_bootstrap_pending",
+      "production_writer_state": "sealed_same_transaction_provenance_writer_source_bound_qualification_pending"
+    },
+    {
+      "module": "cognitive.read",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-cognitive-read"
+      ],
+      "files": 11,
+      "rust_files": 9,
+      "test_paths": 5,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/cognitive.read/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "composed_local_host",
+      "production_writer_state": "not_applicable_read_only"
+    },
+    {
+      "module": "memory.retrieval",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-memory-retrieval"
+      ],
+      "files": 19,
+      "rust_files": 17,
+      "test_paths": 8,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/memory.retrieval/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "source_composed_explicit_profile_not_product_qualified",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "memory.federation",
+      "plane": "adapter",
+      "roots": [
+        "codex-rs/hepta-memory-federation"
+      ],
+      "files": 7,
+      "rust_files": 5,
+      "test_paths": 2,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/memory.federation/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "composed_candidate_pending_execution",
+      "production_writer_state": "not_applicable_read_only"
+    },
+    {
+      "module": "knowledge.graph",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-kg"
+      ],
+      "files": 9,
+      "rust_files": 7,
+      "test_paths": 3,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/knowledge.graph/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "composed_cognitive_read_default_agentd_write_and_prompt_optimizer_pending_exact_head",
+      "production_writer_state": "candidate_agentd_default_fail_closed_pending_exact_head"
+    },
+    {
+      "module": "compact.engine",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-compact-engine"
+      ],
+      "files": 28,
+      "rust_files": 25,
+      "test_paths": 9,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/compact.engine/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "learning.ledger",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-learning-ledger"
+      ],
+      "files": 54,
+      "rust_files": 44,
+      "test_paths": 18,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/learning.ledger/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "qualification_consumer_composed_live_product_not_established",
+      "production_writer_state": "source_implemented_host_not_established"
+    },
+    {
+      "module": "learning.operator",
+      "plane": "qualification",
+      "roots": [
+        "codex-rs/hepta-bellman-operator"
+      ],
+      "files": 20,
+      "rust_files": 17,
+      "test_paths": 7,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/learning.operator/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "explicit_read_consumer_composed_default_learning_loop_absent",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "learning.eval",
+      "plane": "qualification",
+      "roots": [
+        "codex-rs/hepta-intelligence-eval"
+      ],
+      "files": 73,
+      "rust_files": 67,
+      "test_paths": 29,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/learning.eval/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "product_qualification_receipt_consumed_by_evaluated_shadow",
+      "production_writer_state": "qualification_evidence_sink_contract_composed_target_host_binding_unproved"
+    },
+    {
+      "module": "learning.artifacts",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-learning-artifacts"
+      ],
+      "files": 72,
+      "rust_files": 63,
+      "test_paths": 26,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/learning.artifacts/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "explicit_read_and_writer_service_composed",
+      "production_writer_state": "named_owner_service_composed_source_qualification_pending"
+    },
+    {
+      "module": "learning.plasticity",
+      "plane": "qualification",
+      "roots": [
+        "codex-rs/hepta-plasticity"
+      ],
+      "files": 25,
+      "rust_files": 23,
+      "test_paths": 5,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/learning.plasticity/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "agentd_process_bootstrap_and_named_learning_producer_source_composed_self_iteration_trigger_not_product_composed_or_target_host_qualified",
+      "production_writer_state": "agentd_append_only_parameter_and_topology_anchor_fence_journal_plus_final_use_runtime_topology_executor_source_implemented_target_host_unproved"
+    },
+    {
+      "module": "automation.taskflow",
+      "plane": "domain",
+      "roots": [
+        "codex-rs/hepta-automation"
+      ],
+      "files": 72,
+      "rust_files": 48,
+      "test_paths": 22,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/automation.taskflow/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "agentd_app_server_and_capability_negotiated_calendar_v2_control_composed_external_effect_product_caller_pending",
+      "production_writer_state": "automation_store_durable_schedule_occurrence_taskflow_owner_established"
+    },
+    {
+      "module": "channel.matrix",
+      "plane": "adapter",
+      "roots": [
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrixd",
+        "codex-rs/hepta-matrix-store",
+        "codex-rs/hepta-matrix-protocol"
+      ],
+      "files": 105,
+      "rust_files": 81,
+      "test_paths": 31,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/channel.matrix/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "browser.servo",
+      "plane": "adapter",
+      "roots": [
+        "apps/hepta-browser",
+        "third_party/servo-patches"
+      ],
+      "files": 34,
+      "rust_files": 1,
+      "test_paths": 10,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/browser.servo/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "ui.control",
+      "plane": "presentation",
+      "roots": [
+        "apps/hepta-control-ui"
+      ],
+      "files": 51,
+      "rust_files": 38,
+      "test_paths": 12,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/ui.control/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "ui.native",
+      "plane": "presentation",
+      "roots": [
+        "apps/hepta-native"
+      ],
+      "files": 6,
+      "rust_files": 0,
+      "test_paths": 2,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/ui.native/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_established"
+    },
+    {
+      "module": "control.runtime",
+      "plane": "control",
+      "roots": [
+        "codex-rs/hepta-control-plane"
+      ],
+      "files": 66,
+      "rust_files": 61,
+      "test_paths": 25,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/control.runtime/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "not_composed",
+      "production_writer_state": "not_composed"
+    },
+    {
+      "module": "control.engineering",
+      "plane": "engineering",
+      "roots": [
+        "tools/hepta-engineering-control"
+      ],
+      "files": 77,
+      "rust_files": 0,
+      "test_paths": 33,
+      "native_hia_paths": 0,
+      "guide": "docs/modules/control.engineering/TECHNICAL.md",
+      "guide_exists": true,
+      "source_status": "existing_bound",
+      "declared_production_implementation": false,
+      "product_caller_state": "repository_product_caller_dual_lane_defined_execution_pending",
+      "production_writer_state": "named_product_owner_composed_execution_pending"
+    }
+  ],
+  "scope": "Complete file and declared module inventory; source presence does not imply line-by-line or runtime validation."
+}

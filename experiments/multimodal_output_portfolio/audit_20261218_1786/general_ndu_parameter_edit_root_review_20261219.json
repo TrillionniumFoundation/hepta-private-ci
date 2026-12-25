@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.math.root-review.v1",
+  "document": "general_ndu_parameter_edit_contract_zh.md",
+  "sha256": "40a21025493ec39cf8c959ace54863bc21b4e386d8360f63ffbffb693622331b",
+  "result": "passed",
+  "observed_utc": "2026-12-19T05:31:07.495305+00:00",
+  "checks": [
+    "Critic-only parameters do not enter the fixed true BSDE, so their derivative of true U is zero.",
+    "Same-filtration sensitivity multiplier has positive g_z stochastic-exponential sign; weighted linear BSDE Ito cross terms cancel correctly.",
+    "Conditional square projection is exact for the frozen path target; representation, statistical, continuation and linearization errors remain separate.",
+    "Driver Taylor remainder requires Lipschitz gradient along the actual segment; affine driver plus same terminal is a sufficient zero-error condition only.",
+    "The bounded sine terminal example has identical action-conditional marginal laws but opposite root utilities for the same allowed directional Lipschitz driver.",
+    "The counterexample does not apply to an entropic or separately symmetric driver without its own admissibility proof.",
+    "Entropic sufficient target explicitly starts at current t; already incurred costs are not counted again.",
+    "Unbounded lognormal path target despite bounded V blocks automatic reuse of +/-8 labels; b=0 yields the stated sufficient support bound."
+  ],
+  "primary_source_verified": "Ankirchner-Imkeller-dos Reis 2007 author full text, Theorem2.1 under C1/C2; direct equations here proved separately.",
+  "source_review_record": "general_ndu_parameter_edit_source_review.json",
+  "source_review_sha256": "5cb2f91a4c3f13418a78949ca1eb13031c12d3530ba0d9a0207a24107800e885",
+  "new_solver_or_fit_or_sampling": false,
+  "remaining": "No actual typed recursive path target owner implemented; no claim of global NDU improvement."
+}

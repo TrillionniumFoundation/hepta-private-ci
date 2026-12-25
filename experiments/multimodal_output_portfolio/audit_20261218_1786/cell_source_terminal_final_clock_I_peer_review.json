@@ -1,0 +1,50 @@
+{
+  "candidate": "I",
+  "baseline_commit": "615a755b6e1764e6462b50c30fb3b2a5f6dc72c2",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_replay.rs",
+      "sha256": "31ff3755883f59fcaf2edf1f9cfb37d28efaefeac8e616c5e671b204daf648bf",
+      "lines": 180
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+      "sha256": "0d1412caded921b93e045ebad4c321a9da6d1623e8baac568d4fa0ca88491628",
+      "lines": 313
+    }
+  ],
+  "patch": {
+    "filename": "cell_source_terminal_final_clock_I.patch",
+    "sha256": "10af0613188c53901037512dcb8067e2132de7574b7ca9bbfcdc9c2eb6b340ce"
+  },
+  "scope": "Independent read-only peer review of the two final-clock edits; no native execution.",
+  "D_findings": [
+    "The last Memory re-read and require_same_source still precede the final learning-writer closure.",
+    "read_at performs the original early source-window rejection and owner dataset read.",
+    "After the last owner I/O, current_time samples actual authbus time and revalidates the same original Memory window.",
+    "The complete original relation verifier uses that new now, including dataset producer validity, exact record coverage and original Generator evidence/identity.",
+    "The original relation digest must still match, and no further await or file I/O follows before the returned observation.",
+    "The first owner-read closure remains an early check; it is not relied upon as the final currentness boundary."
+  ],
+  "E_findings": [
+    "The previously reviewed E source SHA is unchanged.",
+    "E independently checks the post-I/O actual time for source, complete dataset/Generator evidence, Outcome times and frozen_at.",
+    "E revalidate and both fit-boundary checks inherit this fix; F retains its own separate final-clock check."
+  ],
+  "compatibility": [
+    "Public API, error variants, signed payloads/domains and exact relation aggregation are unchanged.",
+    "No numeric solver, target quantization, costs, source credentials or historical receipts are rewritten.",
+    "frozen_at remains absent from immutable F publication identity.",
+    "Known expiry endpoint semantics are inherited from original Memory and evidence validators."
+  ],
+  "required_corrections_remaining": [],
+  "supersedes_followup_only": {
+    "earlier_review": "terminal_freeze_final_clock_peer_review.json",
+    "sha256": "89d6f18ecf13825dfeb63eba497e0cc79df5ce903f1b10626e61fbe60105ee0d",
+    "resolved_item": "The separately identified standalone D final-clock boundary is now closed by this two-file candidate; the earlier E review is preserved unchanged."
+  },
+  "validation_limits": [
+    "Static source and caller review only; native gate remains pending.",
+    "Successive current owner observations are not a cross-owner atomic revocation snapshot."
+  ]
+}

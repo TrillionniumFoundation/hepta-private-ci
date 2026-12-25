@@ -1,0 +1,218 @@
+{
+  "schema": 2,
+  "status": "source_review_complete_static_checks_passed_native_not_dispatched",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "author": "ndu_code_audit",
+  "candidate_files": [
+    {
+      "path": ".github/workflows/hepta-ndu-l1-native.yml",
+      "git_blob": "a900b9e901f88f3e8b9c119b6195be656e5cc817",
+      "sha256": "33d93acb050c2971e00c786de2e5f85901ef843f53a21a95afafc1a23ae1cc7d",
+      "bytes": 8505,
+      "lines": 198,
+      "readback_exact": true
+    },
+    {
+      "path": "scripts/hepta_ndu_l1_native_gate.py",
+      "git_blob": "f48ca106ad2961a4ab4715cb46a774ebdb99858f",
+      "sha256": "115a0ef6abc747acc6ba35d9fac43e39d9493fd25b686db9c836561513c839c7",
+      "bytes": 12879,
+      "lines": 238,
+      "readback_exact": true
+    }
+  ],
+  "fixed_source": {
+    "commit": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+    "tree": "6b3d2efc467b69d602d74ffb401e3d174f4cf056",
+    "pr": 8647,
+    "complete_checkout": true,
+    "format_comparison": "09c83d7406bae8e0b063f4b094f0c233a5d60326",
+    "comparison_semantics": "Exact two-tree scoped file comparison; no shallow-history ancestry claim."
+  },
+  "packages": [
+    "codex-hepta-infer-core",
+    "codex-hepta-infer-worker-host",
+    "codex-hepta-neuron",
+    "codex-hepta-agentd"
+  ],
+  "queued_ci_snapshot": {
+    "run_id": 50448386938,
+    "status": "queued",
+    "conclusion": null,
+    "jobs": [
+      {
+        "id": 155660654502,
+        "name": "Select blocking CI scope",
+        "status": "queued"
+      },
+      {
+        "id": 155660654757,
+        "name": "Blob size policy / Blob size policy",
+        "status": "queued"
+      },
+      {
+        "id": 155660654811,
+        "name": "Codespell / Check for spelling errors",
+        "status": "queued"
+      }
+    ],
+    "coverage": "Original owner/reverse-consumer plus opaque/build.rs selection may be wide, but no emitted package plan was observed. Queued status is not four-package execution evidence. The new workflow can also queue."
+  },
+  "execution": {
+    "source_and_control": "Separate immutable complete L1 checkout and reviewed controller checkout.",
+    "trigger": "Normal push to ci/ndu-l1-native-* changing either candidate file; workflow_dispatch also declared, not assumed available before publication.",
+    "permissions": {
+      "contents": "read"
+    },
+    "runner": "ubuntu-24.04",
+    "job_timeout_minutes": 120,
+    "per_command_timeout_seconds": 3600,
+    "per_command_log_limit_bytes": 67108864,
+    "cargo_build_jobs": 2,
+    "limits": "Reuse original hepta_ci_exec defaults and unchanged nextest local profile, retry, timeout, ignored registration and no-fail-fast rules.",
+    "tools": {
+      "rust": "1.96.0",
+      "components": [
+        "clippy",
+        "rustfmt",
+        "rust-src"
+      ],
+      "just": "1.51.0",
+      "nextest": "0.9.103"
+    },
+    "fmt": "just fmt --base 09c83d7406bae8e0b063f4b094f0c233a5d60326 --check. Original negative result makes total gate fail but does not prevent actual CLI/four-package diagnostics on unchanged clean L1.",
+    "cli": "Original runtime_binaries helper: cargo build --locked -p codex-cli --bin codex --message-format=json-render-diagnostics. Verify metadata owner/package/target/src_path/non-test profile and canonical executable under actual target; retain SHA256 and bytes.",
+    "cli_environment": [
+      "HEPTA_COGNITIVE_TEST_CODEX_EXE",
+      "CARGO_BIN_EXE_codex"
+    ],
+    "cli_revalidation": "Rehash actual compiler artifact before test, after test and after fix. Missing/changed executable fails, never rebuilt by fallback.",
+    "test": "just test --locked -p codex-hepta-infer-core -p codex-hepta-infer-worker-host -p codex-hepta-neuron -p codex-hepta-agentd",
+    "fix": "just fix --locked with the same four packages. Retain any actual diff and fail. No source reset or retest.",
+    "paths": "Task-owned RUNNER_TEMP Cargo home/target, same job throughout; short /tmp/hn.* TMPDIR before installation/build/test chain.",
+    "source_inventory": "Actual source/tree/clean status and exact L1 Cargo.lock SHA; tracked MODULES.json and all tui/frames files present. Complete checkout, no sparse source.",
+    "v8": "Original checksum-verified V8 helper.",
+    "assertions_filters_skips_or_limits_changed": false,
+    "automatic_rerun_added": false
+  },
+  "evidence": {
+    "receipts": "Exclusive initializing/running main receipt and original per-command exact source/exit/timing/log records. Absent/running/not_dispatched are not passing.",
+    "logs": "Original merged stdout/stderr per-command logs at unchanged 64 MiB bound; exceeding limit is failure.",
+    "cli": "Original compiler-artifact output, canonical path, SHA, byte count and actual target checks.",
+    "junit": "Copy/hash original local JUnit from either actual target or wrapper fallback path. A successful test without JUnit fails evidence collection.",
+    "patch": "Full git status and git diff --binary HEAD patch independently retained before JUnit/lock errors. No source reset.",
+    "workflow": "REQUEST.json and original setup/disk logs plus final step outcomes, including setup failure.",
+    "artifact_retention_days": 14
+  },
+  "static_validation": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/fixed_l1_native_gate_candidate",
+    "record": "STATIC_REVIEW.json",
+    "driver_ast": true,
+    "yaml_parse": true,
+    "bash_syntax_steps": 10,
+    "embedded_python_ast_blocks": 3,
+    "source_tree_and_package_constants": true,
+    "driver_imported_or_executed": false,
+    "native_run": false,
+    "scientific_run": false,
+    "ref_mutation_or_dispatch": false,
+    "no_future_module": true,
+    "active_phase_terminal_status": "Only previously running phases receive failed/interrupted status with original error and underlying SystemExit code. Never-started phases remain not_dispatched.",
+    "record_sha256": "a8264fd26c9541e5c2afe67ec1515dd946b2cde7b3dc1a9facc503e4801bb2e7",
+    "record_bytes": 1708
+  },
+  "source_evidence": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "bytes": 22519
+    },
+    {
+      "path": "justfile",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "bytes": 7838
+    },
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "git_blob": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+      "sha256": "191292fc761c1e276446c1d09bf72733c8cfa7c6d00a909e45c8639051b420f0",
+      "bytes": 10737
+    },
+    {
+      "path": "scripts/hepta_ci_dependencies.py",
+      "git_blob": "8ebc74760c48015fe00978a2d642c40c7b5d2284",
+      "sha256": "6bd043a3c3c1cb2bca1a5800e0fcac5204e949b568f211e7900b1a63591420ab",
+      "bytes": 33945
+    },
+    {
+      "path": "scripts/hepta_ci_exec.py",
+      "git_blob": "c9434b3a4afb31f80e323d543936386a2fa738de",
+      "sha256": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1",
+      "bytes": 12863
+    },
+    {
+      "path": "scripts/hepta_ci_runtime_binaries.py",
+      "git_blob": "96ddaaa079d549c89335b9af5868105df4c23be6",
+      "sha256": "63d83ce7fcd76c3c1a25de8ac2828b725a89a47da3281f22a2d85c16c86a3035",
+      "bytes": 7547
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "bytes": 10206
+    },
+    {
+      "path": "scripts/format.py",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "bytes": 18117
+    },
+    {
+      "path": "scripts/hepta_ci_v8.py",
+      "git_blob": "ec37399ea946a839e6161f3076eff3c291b52091",
+      "sha256": "530994abf5992a4482d8468cea88a5c15e5dcbf798d814afb185920bee5ae808",
+      "bytes": 2335
+    },
+    {
+      "path": ".github/scripts/hepta_runner_disk.py",
+      "git_blob": "4729a895f3ea317f43036ec9f39d8e6de8cbb36e",
+      "sha256": "fa749673cb75bf6f2b4d9af4877f187c02c238ba8b7e2befd8a5fb520b7b78f4",
+      "bytes": 10319
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138",
+      "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+      "bytes": 5681
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "bytes": 78
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "git_blob": "f6e76802cbc4c30923a7324a28086d9860588155",
+      "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+      "bytes": 419825
+    }
+  ],
+  "limitations": [
+    "No new native result exists at source review time.",
+    "Normal workflow runner allocation is not guaranteed.",
+    "Only fixed L1 is selected; M0 and M1 are excluded.",
+    "Abrupt death can leave partial/running receipts; those never qualify as pass.",
+    "Linux outcome cannot be reported as a completed macOS gate.",
+    "No assumed total count or guessed initial skip identity is used.",
+    "No artifact adoption, training or deployment authority is added."
+  ],
+  "supersedes_preview": {
+    "git_blob": "cce097d2e9a01521c5fe7a0931bf61f1dee73133",
+    "sha256": "9204b00336030c3cc3a7e33b4380acaec60f41cdffb2472ca417652b84c02a8c",
+    "reason": "Root required no __future__ import and explicit terminal failure/interruption for the previously active phase; original preview remains immutable."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.audit.cell-terminal-publication.final-clock-review.v1",
+  "base_commit": "d8a26c1aac33956999375a1846f766b493e242ca",
+  "worktree": "/workspace/scratch/1786ac297790/ndu-cell-terminal-publication",
+  "change_scope": [
+    "private pure final-source helper",
+    "one deterministic original-credential expiry regression"
+  ],
+  "production_clock": "authbus_ingress::now_ms sampled after actual registry and Ledger I/O; no public override",
+  "production_validator_inputs": "same owner-read records, original frozen source, original signed relationships, same owner verifier",
+  "new_test": "final_source_check_rejects_elapsed_original_windows_without_sleep_or_resigning",
+  "assertions": [
+    "original actual valid time accepted",
+    "Generator evidence original inclusive endpoint accepted",
+    "Generator evidence endpoint + 1 ms rejected as ValidityWindow",
+    "dataset producer original expiry + 1 ms rejected as Dataset error",
+    "Memory original exclusive endpoint and + 1000 ms rejected as Source error",
+    "one original feature-control execution; no fit in new test"
+  ],
+  "source_identity": "existing Cell/Memory/Ledger fixture and original signatures; no resigning or substituted records between time checks",
+  "public_api_changed": false,
+  "dependencies_changed": false,
+  "scientific_execution": false,
+  "rust_tests_executed": false,
+  "git_diff_check_passed": true,
+  "peer_review": {
+    "agent": "/root/ndu_code_audit",
+    "result": "passed_read_only_source_review",
+    "required_corrections": [],
+    "checked": [
+      "same original credential and source windows",
+      "evidence inclusive and Memory exclusive endpoints",
+      "private helper with real post-I/O production clock",
+      "two modified source SHA256 values"
+    ]
+  },
+  "files": {
+    "codex-rs/hepta-agentd/src/cell_terminal_head.rs": {
+      "sha256": "45c96e1054386e6dca3620166b82e297021f1baa407d97cdeaeeae8b9e91c66a",
+      "lines": 309,
+      "bytes": 17272
+    },
+    "codex-rs/hepta-agentd/src/lib.rs": {
+      "sha256": "dbf902c08f47f11684b0606a634b393e040ad727271f005b23a5bda06eda1dbc",
+      "lines": 354,
+      "bytes": 18557
+    },
+    "codex-rs/hepta-agentd/src/cell_terminal_head_publication.rs": {
+      "sha256": "e9cc59cb21fed9afed64a69b91ef9617a345e1f5a6ba8cceb785a17ab295a908",
+      "lines": 226,
+      "bytes": 11778
+    },
+    "codex-rs/hepta-agentd/src/cell_terminal_head_publication_runtime.rs": {
+      "sha256": "c48d00c26394bb5f66f8a50d1f835866dc320e319cac546c68015186fc8b8123",
+      "lines": 162,
+      "bytes": 8632
+    },
+    "codex-rs/hepta-agentd/src/cell_terminal_head_publication_test_support.rs": {
+      "sha256": "2966658db344b62843e19fb54369a6eabe75228ca6b36db697f962e0e09e6415",
+      "lines": 137,
+      "bytes": 9138
+    },
+    "codex-rs/hepta-agentd/src/cell_terminal_head_publication_tests.rs": {
+      "sha256": "d2565627459e10aa7123414294f0942d8d403a041c7ad4c26789e3ca9032e771",
+      "lines": 215,
+      "bytes": 14387
+    }
+  },
+  "static_order_check": "actual records I/O, actual now_ms, private pure validation, bounded synchronous consume",
+  "other_four_source_hashes_unchanged": true,
+  "total_publication_regression_tests": 8
+}

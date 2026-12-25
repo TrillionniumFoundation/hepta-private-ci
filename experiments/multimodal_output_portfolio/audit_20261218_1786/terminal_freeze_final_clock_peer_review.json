@@ -1,0 +1,34 @@
+{
+  "baseline_commit": "615a755b6e1764e6462b50c30fb3b2a5f6dc72c2",
+  "reviewed_file": {
+    "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+    "sha256": "0d1412caded921b93e045ebad4c321a9da6d1623e8baac568d4fa0ca88491628",
+    "lines": 313
+  },
+  "required_corrections_remaining_for_this_fix": [],
+  "confirmed_order": [
+    "Take read_at inside the learning writer lock.",
+    "Read and revalidate the original complete dataset using read_at; this is the last owner I/O in the closure.",
+    "Take a fresh actual authbus now after that I/O.",
+    "Revalidate the original Memory window at now/1000 using its unchanged endpoint convention.",
+    "Run the complete relation verifier at now, including original dataset producer validity and original Generator evidence/identity.",
+    "Require the same relation digest; validate unique current Outcome and all original units/terminal/time conditions at now.",
+    "Return outcome, unchanged exact target quantization, and now as frozen_at."
+  ],
+  "caller_coverage": [
+    "revalidate_cell_terminal_row_v1 calls this same freezer; its source and stable sample comparisons remain unchanged.",
+    "fit_cell_terminal_head_v1 uses this revalidation both before and after solving; result() gates on source_after first.",
+    "F retains its own post-I/O final-source checks; those checks were not used as a substitute for fixing E."
+  ],
+  "identity_compatibility": [
+    "No public API, signing payload/domain, profile, row/statistics/fit algorithm, target values or source credential content changes.",
+    "frozen_at is deliberately excluded from F publication-source/manifest bindings; existing F tests check this exclusion."
+  ],
+  "separate_observed_followup": {
+    "path": "codex-rs/hepta-agentd/src/cell_decision_replay.rs",
+    "function": "observe_cell_decision_replay_v1",
+    "boundary": "The final writer closure in the fixed-G standalone D API still samples current_time before read_dataset_records. Move its final clock after the read if claiming the same final-I/O currentness for D itself. E now closes its own boundary independently; this is not a remaining defect in the reviewed E patch.",
+    "reported_to_root": true
+  },
+  "validation": "Independent read-only static source/dependency review. No Rust tests, fitting or sampling executed."
+}

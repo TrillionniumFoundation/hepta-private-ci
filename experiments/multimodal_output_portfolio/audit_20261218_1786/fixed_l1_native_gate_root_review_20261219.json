@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.ndu.fixed-l1-native-gate.root-review.v1",
+  "reviewer": "root",
+  "fixed_source": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+  "fixed_tree": "6b3d2efc467b69d602d74ffb401e3d174f4cf056",
+  "workflow": {
+    "git_blob": "a900b9e901f88f3e8b9c119b6195be656e5cc817",
+    "sha256": "33d93acb050c2971e00c786de2e5f85901ef843f53a21a95afafc1a23ae1cc7d"
+  },
+  "driver": {
+    "git_blob": "f48ca106ad2961a4ab4715cb46a774ebdb99858f",
+    "sha256": "115a0ef6abc747acc6ba35d9fac43e39d9493fd25b686db9c836561513c839c7"
+  },
+  "checks": [
+    "Complete source/tree identity is fixed independently of the controller branch. All four selectors are explicit; source is not moved to M0 or M1.",
+    "Root read the complete workflow and driver, original execution and runtime-binary helpers, and relevant original just/nextest configuration.",
+    "Original 3600-second per-command and 64 MiB combined-log limits are unchanged. No skip, retry, timeout or sandbox environment rule was relaxed.",
+    "Nonmutating fmt check uses an explicit changed-source base. Its failure is retained while diagnostics can continue on the unchanged original source; any nonzero phase prevents success.",
+    "The original compiler-artifact parser binds actual CLI owner/target/source, canonical path, target directory, hash and size. Both original fixture environment names are set; executable bytes are rechecked.",
+    "No test rerun follows scoped fix. Any source change fails original source-identity checks and is retained as a patch.",
+    "Root-required no-__future__ and active-phase failure/interruption bookkeeping fixes were read back in the final immutable driver.",
+    "Setup and execution failures have separate phase evidence; originals include merged raw stdout/stderr, not separate channel logs.",
+    "Final source patch, lock identity and JUnit collection are independent; missing required successful-test JUnit cannot yield pass."
+  ],
+  "source_review_passed": true,
+  "native_build_test_or_gate_execution_performed_by_review": false,
+  "publication_authorized_by_user": true,
+  "existing_ci_observation": "Earlier L1 differential scope run has not produced an observed four-package native result; this workflow may also queue."
+}

@@ -1,0 +1,234 @@
+{
+  "author": "ndu_code_audit",
+  "base": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+  "checks": {
+    "call_site_search": true,
+    "git_diff_check": true,
+    "git_diff_check_exit_code": 0,
+    "required_original_dependency_sources_read": true,
+    "rust_compile": false,
+    "rust_tests": false,
+    "scientific_run": false,
+    "whole_source_read": true,
+    "writer_files_modified": false
+  },
+  "exact_source_preservation": [
+    {
+      "equal_to_original_bytes": true,
+      "new_sha256": "1c774ca35f8b7f4dcc859c1e5f7b7067d388dc51d04777c45b7b6b9c1312fa17",
+      "normalized_sha256": "219cf3c44c0787383509233057f479be66bc848bdb6ecaf1a68c7ac74319b795",
+      "original": {
+        "bytes": 67440,
+        "git_blob": "9879a974af05c094450fe4fe3c02335035fd23b1",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+        "sha256": "219cf3c44c0787383509233057f479be66bc848bdb6ecaf1a68c7ac74319b795"
+      },
+      "remove_exact_block_once": "#[path = \"native_turn_duration.rs\"]\nmod duration;\npub use duration::NativeDurationObservationV1;\npub use duration::NativeDurationUnknownReasonV1;\npub use duration::NativeObservedDurationV1;\npub use duration::NativeRunWithDurationV1;\nuse duration::NativeDurationCapture;\n",
+      "remove_exact_whole_lines": [
+        "        duration: &mut NativeDurationCapture,\n",
+        "        duration.submitted(request_id, &adapter_intent, client.connection_id());\n",
+        "                duration,\n",
+        "                    duration,\n",
+        "                        duration.correlated_terminal(binding, &event, output);\n"
+      ],
+      "removed_whole_line_occurrences": {
+        "                        duration.correlated_terminal(binding, &event, output);\n": 1,
+        "                    duration,\n": 1,
+        "                duration,\n": 1,
+        "        duration.submitted(request_id, &adapter_intent, client.connection_id());\n": 1,
+        "        duration: &mut NativeDurationCapture,\n": 2
+      },
+      "result": "All original owner, FinalUse, send, observe, error, shutdown and reconciliation code is byte-identical after removing only the listed additions.",
+      "scope": "entire native_app_server.rs"
+    },
+    {
+      "equal_to_original_slice_bytes": true,
+      "new_file_sha256": "7847fa9d55a5f34633765b3dbf2c847dc6dad790102063cf6823957eead5b458",
+      "normalized_slice_sha256": "61afd88f6da4c56125be91412993f72f8bd37350bb0bf555b159b4586bf0e2ef",
+      "original_file": {
+        "bytes": 8723,
+        "git_blob": "3fa347b310b5f00655d8ae0f0d83679763de0732",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+        "sha256": "b16305ee9662776e9126f0070e25554a10c6ecd36911bc6188137d570b7482e0"
+      },
+      "original_slice_sha256": "61afd88f6da4c56125be91412993f72f8bd37350bb0bf555b159b4586bf0e2ef",
+      "remove_exact_whole_lines": [
+        "        duration: &mut NativeDurationCapture,\n",
+        "                duration,\n"
+      ],
+      "removed_whole_line_occurrences": {
+        "                duration,\n": 1,
+        "        duration: &mut NativeDurationCapture,\n": 1
+      },
+      "result": "All original request validation, reservation, recovery, refusal, settlement, capture publication and error paths in run_bound are byte-identical after removing only sampler plumbing.",
+      "scope": "run_bound signature/body through the impl end",
+      "slice_after_first": "    async fn run_bound(",
+      "slice_before_first_after_start": "\nfn native_source_payload_digest("
+    }
+  ],
+  "extended_existing_tests": [
+    "real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+    "reopened_dispatch_and_completed_duplicate_never_connect_to_provider",
+    "pre_dispatch_cancellation_and_connection_failure_release_without_usage_claims"
+  ],
+  "files": [
+    {
+      "bytes": 68018,
+      "lines": 1606,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "sha256": "1c774ca35f8b7f4dcc859c1e5f7b7067d388dc51d04777c45b7b6b9c1312fa17",
+      "verified_against_author_frozen_sha256": true
+    },
+    {
+      "bytes": 10678,
+      "lines": 294,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "sha256": "7847fa9d55a5f34633765b3dbf2c847dc6dad790102063cf6823957eead5b458",
+      "verified_against_author_frozen_sha256": true
+    },
+    {
+      "bytes": 8036,
+      "lines": 204,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration.rs",
+      "sha256": "90447675a1e4745064daf6b7a809a8f798633c5b2da75d136738a0092f360416",
+      "verified_against_author_frozen_sha256": true
+    },
+    {
+      "bytes": 36997,
+      "lines": 1023,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "sha256": "05e4df3c213c82c7542ff4789bb22ba5627b7fad5122bf8a48a3721c654a930f",
+      "verified_against_author_frozen_sha256": true
+    },
+    {
+      "bytes": 10886,
+      "lines": 318,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+      "sha256": "cdafe1452d10b81d9f0c037280cc1696a4c86d7875bd787c8f1da500ab8d12cb",
+      "verified_against_author_frozen_sha256": true
+    },
+    {
+      "bytes": 5851,
+      "lines": 113,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration_tests.rs",
+      "sha256": "42f139ee789201068768b469b313fc62eaa0c3fd24f08cd871897be2773c77d9",
+      "verified_against_author_frozen_sha256": true
+    }
+  ],
+  "findings": [
+    {
+      "area": "Old APIs",
+      "result": "run and run_intelligence use Disabled. Both sampler hooks return before clock reads or digest work when disabled. Original output/error/settlement/publication semantics are retained."
+    },
+    {
+      "area": "Authentic start and end",
+      "result": "Start uses std::time::Instant after original verified FinalUse.enter and before original send_authorized_turn_start. End uses the same std clock only after original observe_event successfully correlates an opaque RemoteAppServerObservedEvent terminal."
+    },
+    {
+      "area": "Provenance",
+      "result": "Original client creates private ObservedEvent fields from its initialized connection. Original adapter verifies transport connection/version/home and thread/turn terminal relation. The sampler additionally binds original request digest, request ID, connection, thread, turn and terminal correlation digest."
+    },
+    {
+      "area": "Timing representation",
+      "result": "checked_duration_since rejects reversed clocks; checked u64 conversion rejects overflow. Real zero is preserved; unknown observations do not substitute zero. Nanosecond representation is not a precision guarantee."
+    },
+    {
+      "area": "Recovery",
+      "result": "Cold/reconciled/previously dispatched paths never create sampler Started state. Existing reconcile/no-replay logic is untouched; Unknown(NotProspectivelyCaptured) is returned when no live start exists."
+    },
+    {
+      "area": "Cancellation and owner loss",
+      "result": "Late physical terminal may retain a duration while original cancellation/boundary/owner-loss status remains unchanged. Measured duration does not imply succeeded(). Finish rechecks terminal/thread/turn/correlation against the settled output."
+    },
+    {
+      "area": "Errors and ACK",
+      "result": "New wrappers use the original run_bound result with ?. If original settlement or observation publication errors, the original Err propagates and no live duration is returned. There is no changed ACK boundary or partial-success wrapper."
+    },
+    {
+      "area": "Authority and persistence",
+      "result": "Measured fields are private and have no Deserialize path. Authority is DENY_ALL. No native journal schema, wire DTO, billing record, Observer label, Memory permission or durable Segment is added."
+    },
+    {
+      "area": "Build discovery",
+      "result": "Existing Cargo module declarations and Bazel codex_rust_crate src/**/*.rs inclusion cover the new source/test module; original Cargo test-support and Bazel dependency replacements already provide the opaque-event test fixture."
+    },
+    {
+      "area": "Final requested correction",
+      "result": "New numeric positional arguments carry exact connection_id/capacity/nanos comments required by AGENTS; final correction is comment-only."
+    }
+  ],
+  "format_status": {
+    "reported_by_author": "just fmt attempted, exit 127 because just is unavailable",
+    "reviewer_did_not_run_formatter": true
+  },
+  "limitations": [
+    "Source review is not native compile/runtime evidence.",
+    "Fixed L1 GitHub Actions gate excludes these new duration files.",
+    "This is a process-local host observation, not provider execution time, billing duration, a cross-restart epoch or a durable Segment.",
+    "Native errors can intentionally return no duration, so complete physical-cost logging is not claimed.",
+    "New measurement carries no training, artifact adoption or model dispatch authorization."
+  ],
+  "new_tests": [
+    "elapsed_conversion_preserves_zero_and_rejects_reverse_or_overflow",
+    "no_live_start_or_terminal_remains_unknown_and_disabled_never_samples",
+    "actual_capture_keeps_late_cancellation_and_owner_loss_separate",
+    "changed_live_domain_request_or_settled_terminal_cannot_make_a_duration"
+  ],
+  "original_dependency_identities": [
+    {
+      "bytes": 57963,
+      "git_blob": "7935dbe2ce86c2f3760e39380b389f637246e0e3",
+      "path": "codex-rs/app-server-client/src/remote.rs",
+      "sha256": "15cb779b92d2f828d99b1dff58060d6072505c9038780e1745ff375186ca5afb"
+    },
+    {
+      "bytes": 28169,
+      "git_blob": "30c74cd64174248c651d6497126c5354bcfac201",
+      "path": "codex-rs/hepta-codex-adapter/src/lib.rs",
+      "sha256": "b611e897c8aeeea0dffff81f69bd49962d1596049be35f936e8f8d4fe850b261"
+    },
+    {
+      "bytes": 33550,
+      "git_blob": "de71aa4a4b75b46cff0f95a9adfd69dd6704bab6",
+      "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "sha256": "eba55c1ef36ccfa0d8c283033df8b7c763fec817e501af653819820d3c8d6e58"
+    },
+    {
+      "bytes": 32377,
+      "git_blob": "fa4efe81fcd627f5424abcb73d2d715bcf76e632",
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "sha256": "b18cc16470745330ac948b411f4d4ef13d5ebad4cf8e977d0234cb7fac70aead"
+    },
+    {
+      "bytes": 529,
+      "git_blob": "b203d2be5461869c0526a602b6f8aee60e33dbfa",
+      "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+      "sha256": "ee30b1de4e8b36e66044dc00a6f0d66877be983d9328a2c68b12be195bb0c6ba"
+    },
+    {
+      "bytes": 1694,
+      "git_blob": "758c2aed704a8a71b5f4514a010d0deb5add0790",
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "sha256": "ef7b277b730b9e5812fbdb2adf67123f019dfd86d8ff58595383fde940e78746"
+    },
+    {
+      "bytes": 35262,
+      "git_blob": "2192bc6d945bf42bf02393d4d196ab0817760226",
+      "path": "defs.bzl",
+      "sha256": "e50295ae5155e5ec28ae102edb7aa3b054dde494e6332e7a2e551862de1cf813"
+    },
+    {
+      "bytes": 22519,
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "path": "AGENTS.md",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    }
+  ],
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "required_changes_remaining": [],
+  "reviewed_at_utc": "2026-12-19T06:29:28.193143+00:00",
+  "schema": 1,
+  "scope": "Prospective process-local host send-to-correlated-terminal duration; separate read-only observation beside original settled NativeRunOutput.",
+  "status": "independent_source_peer_passed_native_not_executed",
+  "test_review": "Read all four new unit tests and complete diffs of the three existing tests. Real Agentd/AppServer/source-built CLI fixture uses its existing mock Responses endpoint. It binds measured interval to original durable request/correlation and cold reopens without a second provider request. No tests were run by this reviewer."
+}
