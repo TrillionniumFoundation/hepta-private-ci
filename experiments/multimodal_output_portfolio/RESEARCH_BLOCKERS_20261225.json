@@ -1,10 +1,10 @@
 {
   "schema": "hepta.multimodal-output-portfolio.blockers.v1",
-  "observed_at_utc": "2026-12-25T11:53:25Z",
+  "observed_at_utc": "2026-12-25T12:31:47Z",
   "base_main": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
-  "last_observed_research_head": "2993f1edfd2bda33e4468eb4f535c524666fe6f1",
-  "ci_observation_at_utc": "2026-12-25T11:48:41Z",
-  "ci_observation_head": "329b6308a6cf69adde04ed9e0230ae9116d47722",
+  "last_observed_research_head": "65f366d8fdfb29cb6cbd56bc40bbb1cf555be9a5",
+  "ci_observation_at_utc": "2026-12-25T12:31:47Z",
+  "ci_observation_head": "65f366d8fdfb29cb6cbd56bc40bbb1cf555be9a5",
   "objective": "Encoder-conditioned Hepta generation controlled by global NDU under a dynamic output and compute portfolio",
   "all_original_blockers_closed": false,
   "twenty_hours_continuous_research_claimed": false,
@@ -12,103 +12,175 @@
   "status_semantics": "qualified applies only to the stated finite implementation or mathematical profile",
   "items": [
     {
-      "id": "repository_scope", "status": "partially_reviewed",
+      "id": "repository_scope",
+      "status": "partially_reviewed",
       "observed": "18,326 main tree leaves and 5,916 head references inventoried; 55 initial main files and additional relevant dependencies reviewed",
       "exit": "Explicit coverage of all research-critical implementations, callers, artifacts and failure paths; tree inventory is not every-line review",
-      "evidence": ["learning_direction_20261225/AUDIT_SOURCE_COVERAGE.json"]
+      "evidence": [
+        "learning_direction_20261225/AUDIT_SOURCE_COVERAGE.json"
+      ]
     },
     {
-      "id": "input_initialization_and_readout", "status": "qualified_for_declared_profile",
+      "id": "input_initialization_and_readout",
+      "status": "qualified_for_declared_profile",
       "observed": "Full 400-coordinate QVI initialization; eight current boundaries fix the old depth-zero rank limit; two trained direct models mapped without new updates",
       "exit": "Preserve source model costs, complete output law and actual serialization with explicit new readout semantics",
-      "evidence": ["hepta_readout_20261225/RESULTS_ZH.md", "hepta_readout_20261225/NATIVE_BOUNDARY_RESULTS_ZH.md"]
+      "evidence": [
+        "hepta_readout_20261225/RESULTS_ZH.md",
+        "hepta_readout_20261225/NATIVE_BOUNDARY_RESULTS_ZH.md"
+      ]
     },
     {
-      "id": "full_state_dynamics_and_credit", "status": "qualified_for_declared_profile",
+      "id": "full_state_dynamics_and_credit",
+      "status": "qualified_for_declared_profile",
       "observed": "Full carry, reset, initial-state, payoff, policy-score and actor-state VJPs; finite differences and deliberate chain omissions recorded",
       "exit": "The complete declared finite forward graph and derivative agree; this does not establish arbitrary architecture correctness",
-      "evidence": ["hepta_all_boundary_control_20261225/QUALIFICATION_RESULTS_ZH.md", "hepta_all_boundary_control_20261225/results/qualification_v1/qualification.json", "continuous_allocation_20261225/ADMISSIBILITY_ZH.md"]
+      "evidence": [
+        "hepta_all_boundary_control_20261225/QUALIFICATION_RESULTS_ZH.md",
+        "hepta_all_boundary_control_20261225/results/qualification_v1/qualification.json",
+        "continuous_allocation_20261225/ADMISSIBILITY_ZH.md"
+      ]
     },
     {
-      "id": "strong_static_training_comparison", "status": "completed_negative_result",
+      "id": "strong_static_training_comparison",
+      "status": "completed_negative_result",
       "observed": "Old 16 independent 240-update models completed; static winners beat joint sampled policies in both seeds; all candidates and originals retained",
       "exit": "All predeclared arms and costs are present; favorable performance is a separate question",
-      "evidence": ["hepta_controlled_training_20261225/CONTROLLED_TRAINING_RESULTS_ZH.md"]
+      "evidence": [
+        "hepta_controlled_training_20261225/CONTROLLED_TRAINING_RESULTS_ZH.md"
+      ]
     },
     {
-      "id": "corrected_all_eight_empirical_benefit", "status": "actual_colab_training_active",
-      "observed": "32 models, two seeds, cold/warm starts, joint plus seven separately trained static arms; source and qualification precede actual Colab execution",
+      "id": "corrected_all_eight_empirical_benefit",
+      "status": "seed17_complete_negative_seed71_active",
+      "observed": "Seed17 all16 models and117 actual validation candidates complete; static winner CE0.7862100733801727 work3, no gain over strongest static. Even the fixed warm joint target-informed path ceiling0.7830981991411834 is lower. Seed71 original Colab training continues; no confirmation.",
       "exit": "Complete all trajectories, 117 validation candidates per seed, actual PNG/token laws, original training costs and fixed selection; assess benefit from the retained results",
-      "evidence": ["hepta_all_boundary_control_20261225/ALL_BOUNDARY_PROTOCOL.json", "hepta_all_boundary_control_20261225/results/runtime_execution_v1"]
+      "evidence": [
+        "hepta_all_boundary_control_20261225/ALL_BOUNDARY_PROTOCOL.json",
+        "hepta_all_boundary_control_20261225/results/runtime_execution_v1",
+        "hepta_all_boundary_control_20261225/results/validation_seed17/ORIGINAL_ARCHIVE.json",
+        "route_envelope_20261225/RESULTS_ZH.md"
+      ]
     },
     {
-      "id": "continuous_physical_portfolio", "status": "actual_colab_training_active",
-      "observed": "Separate 12-model projected Armijo study with real actuator mixing and current feedback; first qualification passed and feedback seed17 reached 240 accepted updates",
+      "id": "continuous_physical_portfolio",
+      "status": "actual_colab_training_active",
+      "observed": "First seed all6 models completed240 accepted steps in24 original Colab segments; second seed active. Fixed37-candidate validation per seed is being prepared; no claim of benefit.",
       "exit": "Complete feedback, four endpoints and half-allocation for both seeds; retain all rejected proposal costs, resume chains, 37 validation candidates per seed and actual codecs",
-      "evidence": ["continuous_allocation_20261225/PROJECTED_SOURCE_MANIFEST.json", "continuous_allocation_20261225/PROJECTED_RESULTS_ZH.md"]
+      "evidence": [
+        "continuous_allocation_20261225/PROJECTED_SOURCE_MANIFEST.json",
+        "continuous_allocation_20261225/PROJECTED_RESULTS_ZH.md"
+      ]
     },
     {
-      "id": "recursive_utility_full_qvi_graph", "status": "qualified_for_declared_profile",
+      "id": "recursive_utility_full_qvi_graph",
+      "status": "qualified_for_declared_profile",
       "observed": "Stage-specific 4/2/1 backups on the real all-boundary graph; uniform-risk reduction, 36 derivative comparisons and omitted-chain negatives passed",
       "exit": "Finite recursive graph qualified; changing stage risk alone does not establish a general stochastic BSDE or a superior policy",
-      "evidence": ["hepta_recursive_control_20261225/THEORY_ZH.md", "hepta_recursive_control_20261225/QUALIFICATION_RESULTS_ZH.md"]
+      "evidence": [
+        "hepta_recursive_control_20261225/THEORY_ZH.md",
+        "hepta_recursive_control_20261225/QUALIFICATION_RESULTS_ZH.md"
+      ]
     },
     {
-      "id": "visible_filtration_and_general_ndu", "status": "active_derivation_and_source_review",
-      "observed": "Existing binary m/z implicit tanh driver and affine recursive profiles located; hidden innovation signs and unknown targets cannot be treated as visible state",
+      "id": "visible_filtration_and_general_ndu",
+      "status": "finite_public_goal_qualified_conditional_target_law_open",
+      "observed": "Real21-state/20-edge full400 QVI with observed physical binary innovation and frozen dissipative neural driver passed146 derivative comparisons,630 joint-atom replay and omission/identity checks. Fixed public goal is known before rollout; unknown target conditional law remains open.",
       "exit": "Fixed external monotone neural utility driver, visible innovation classes including codec collisions, conditional target law, unique backward solve and complete VJPs on actual transitions",
-      "evidence": ["hepta_recursive_control_20261225/THEORY_ZH.md", "natural_four_modality_audit_20261225/README_ZH.md"]
+      "evidence": [
+        "hepta_recursive_control_20261225/THEORY_ZH.md",
+        "natural_four_modality_audit_20261225/README_ZH.md",
+        "nonentropic_innovation_20261225/THEORY_AND_INTERFACE_ZH.md",
+        "hepta_innovation_ndu_20261225/THEORY_ZH.md",
+        "hepta_innovation_ndu_20261225/QUALIFICATION_RESULTS_ZH.md"
+      ]
     },
     {
-      "id": "terminal_codec_transfer", "status": "qualified_for_declared_profile",
+      "id": "terminal_codec_transfer",
+      "status": "qualified_for_declared_profile",
       "observed": "Fixed-law half-visible digit image profile: terminal uint8 serialization changes CE by at most 1/1020 in real arithmetic; pairwise gains lose at most 1/510",
       "exit": "Keep the fixed-law, fixed-domain, terminal-only scope; subsequent feedback-induced law changes require a separate bound",
-      "evidence": ["codec_risk_transfer_20261225/THEORY_ZH.md", "codec_risk_transfer_20261225/RESULTS_ZH.md"]
+      "evidence": [
+        "codec_risk_transfer_20261225/THEORY_ZH.md",
+        "codec_risk_transfer_20261225/RESULTS_ZH.md"
+      ]
     },
     {
-      "id": "feedback_law_transfer", "status": "qualified_for_declared_profile",
+      "id": "feedback_law_transfer",
+      "status": "qualified_for_declared_profile",
       "observed": "Paired positive complete finite laws: exact joint law/payoff identity and three comparison bounds; 24 fixed high-precision checks and law-only feedback negative passed",
       "exit": "Complete path pairing and actual probabilities are caller obligations; F64 interval evaluation has no outward-rounding or population claim",
-      "evidence": ["feedback_law_transfer_20261225/THEORY_ZH.md", "feedback_law_transfer_20261225/RESULTS_ZH.md"]
+      "evidence": [
+        "feedback_law_transfer_20261225/THEORY_ZH.md",
+        "feedback_law_transfer_20261225/RESULTS_ZH.md"
+      ]
     },
     {
-      "id": "natural_four_modalities", "status": "source_review_and_private_execution_preparation",
-      "observed": "Original bank and head8 recovered; every old terminal already has four payloads. New input memory and pooled objective candidates are being frozen",
+      "id": "natural_four_modalities",
+      "status": "source_frozen_input_capacity_revision_active",
+      "observed": "Complete memory/copy source and pooled objective frozen at23328a manifest after two independent reviews; no natural model or codec run in this profile. Original bank and full head8 retained.",
       "exit": "Qualify and execute complete 8 train plus 8 already-used evaluation contexts, every candidate and copy-only comparison; preserve negative outcomes and development-data labels",
-      "resource_blocker": "Private environment-only request rejected before allocation: NO_READY_ACCOUNT / ACCOUNT_OR_REQUEST_BUSY while both owned public cohorts run",
-      "artifact_constraint": "Originals exceed one 96 MiB artifact limit; independently bind parameter, train-selection and post-selection evaluation phases",
-      "evidence": ["natural_four_modality_audit_20261225/README_ZH.md", "natural_four_modality_audit_20261225/METADATA_RECEIPT.json"]
+      "resource_blocker": "Most recent private environment request rejected before allocation while owned public cohorts active. Actual private inputs total cap8MiB makes original complete-predecessor train/eval entry inadmissible.",
+      "artifact_constraint": "Uncompressed journal bounds each output phase below80MiB within96MiB artifact cap; input predecessor lower bound29,765,940bytes still exceeds8MiB. Single-candidate transfer and complete train aggregation are being prepared.",
+      "evidence": [
+        "natural_four_modality_audit_20261225/README_ZH.md",
+        "natural_four_modality_audit_20261225/METADATA_RECEIPT.json",
+        "natural_memory_decoder_20261225/SOURCE_MANIFEST.json",
+        "natural_memory_decoder_20261225/RESOURCE_ADMISSION_BLOCKER.json"
+      ]
     },
     {
-      "id": "all_boundary_native_controller", "status": "source_frozen_qualification_active",
-      "observed": "HCSNC002 codec and full-carry sampled/greedy/static execution published; first new scoped gate passed 350 tests, with paired trained-model probes pending",
+      "id": "all_boundary_native_controller",
+      "status": "qualified_for_declared_profile",
+      "observed": "350 tests and72 cold/warm trained-model requests; independent45,472 coordinates maxscaled3.798476924587045e-15,72 tokens and4608 pixels exact. Four fixed inputs selected Emit0 dynamically; deeper carry covered by static routes and tests. Post-test format reviewed without scientific rerun.",
       "exit": "Original checkpoints exported, independent Python/native comparisons complete, legacy APIs unchanged; tested and subsequent fix/fmt source identities kept distinct",
-      "evidence": ["hepta_all_boundary_control_20261225/native_carry_stage3", "hepta_all_boundary_control_20261225/native_carry_stage4"]
+      "evidence": [
+        "hepta_all_boundary_control_20261225/native_carry_stage3",
+        "hepta_all_boundary_control_20261225/native_carry_stage4",
+        "hepta_all_boundary_control_20261225/results/native_all8_v1/PUBLIC_QUALIFICATION_RECEIPT.json",
+        "hepta_all_boundary_control_20261225/results/native_all8_v1/PUBLIC_ARCHIVE_MANIFEST.json"
+      ]
     },
     {
-      "id": "hia_backend_scope", "status": "integer_runtime_qualified_float_training_open",
+      "id": "hia_backend_scope",
+      "status": "integer_runtime_qualified_float_training_open",
       "observed": "480 machine/VM budget comparisons and 11,280 actual HIA ELF calls in the old inference profile",
       "exit": "Versioned floating-point/model backend and training integration on real workloads; the budget71 kernel is not automatically compatible with budget38",
-      "evidence": ["hia_budget_20261225/LIVE_RESULTS_ZH.md"]
+      "evidence": [
+        "hia_budget_20261225/LIVE_RESULTS_ZH.md"
+      ]
     },
     {
-      "id": "hardware_cost_and_scaling", "status": "open_measurement_protocol_requested",
-      "observed": "Unit prices are fixed abstract task prices; CPU timing and source-model training costs are retained without speedup claims",
+      "id": "hardware_cost_and_scaling",
+      "status": "open_measurement_protocol_requested",
+      "observed": "Abstract costs and actual CPU training costs retained. Hepta work3 includes full state initialization while original direct work4 includes hidden stage, so equal unit labels cannot establish hardware efficiency. Explicit same-host measurement protocol requested.",
       "exit": "Matched operation and end-to-end hardware measurements followed by separately frozen cost calibration; never retune current prices after results",
-      "evidence": ["continuous_allocation_20261225/SEARCH_PROTOCOL.json"]
+      "evidence": [
+        "continuous_allocation_20261225/SEARCH_PROTOCOL.json"
+      ]
     },
     {
-      "id": "unseen_quality_and_foundation_scale", "status": "open",
+      "id": "unseen_quality_and_foundation_scale",
+      "status": "open",
       "observed": "Digits models are small conditional generators; natural encoder is frozen; all 8+8 natural rows were already used",
       "exit": "Frozen model selection, untouched data, meaningful cross-modal semantics, strong matched baselines and scale/cost evidence",
       "current_digit_517_confirmation_forward_or_score_performed": false,
-      "evidence": ["hepta_initial_state_20261225/EIGHT_RUN_VALIDATION_RESULTS_ZH.md", "natural_four_modality_audit_20261225/README_ZH.md"]
+      "evidence": [
+        "hepta_initial_state_20261225/EIGHT_RUN_VALIDATION_RESULTS_ZH.md",
+        "natural_four_modality_audit_20261225/README_ZH.md",
+        "hepta_initial_state_20261225/DIRECT_CHECKPOINT_AUDIT_20261225.json"
+      ],
+      "matched_baseline_blocker": "Warm all8 has original direct240 plus new240. Original direct checkpoints lack Adam moments and full per-step history; any new comparison must declare zero-state warm restart or separately reproduce a fresh run, never invent exact resume."
     },
     {
-      "id": "ordinary_product_integration_and_ci", "status": "open",
-      "observed": "At the stated observation PR8806 was open, draft and mergeable, 72 commits/497 files, current checks queued; earlier unrelated CI failures retained",
+      "id": "ordinary_product_integration_and_ci",
+      "status": "open",
+      "observed": "At12:31:47UTC PR8806 open/draft,91commits/599changedfiles, mergeable true but mergeable_state blocked; current checks pending/queued. Earlier unrelated CI failures and cancellations retained.",
       "exit": "Ordinary encoder/generator/controller/reward-version assembly, compatible model/runtime versions and passing required gates; mergeability is not successful CI",
-      "evidence": ["learning_direction_20261225/AUDIT_SOURCE_COVERAGE.json", "native_joint_20261223/INTEGRATION_ZH.md"]
+      "evidence": [
+        "learning_direction_20261225/AUDIT_SOURCE_COVERAGE.json",
+        "native_joint_20261223/INTEGRATION_ZH.md"
+      ]
     }
   ]
 }
