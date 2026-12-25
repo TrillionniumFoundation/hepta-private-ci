@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.seven-fixed-rescore.authorization.v1",
+  "profile": "seven_fixed_weights_current_epoch_full_metrics_v1",
+  "source_root": "/home/qian-qi/.cache/ndu-seven-fixed-endpoint-rescore-282018167c22-v1/source_v4",
+  "output": "/home/qian-qi/.cache/ndu-seven-fixed-endpoint-rescore-282018167c22-v1/run_v4",
+  "source_publication": "57766cfafabcef1de33edd7668f430692de05d7a",
+  "source_freeze": {
+    "bytes": 3017,
+    "sha256": "50d329aa44215632f9321b1ee744994e4cb4dc977b4dc7d64d87ea55c6c2fe41"
+  },
+  "source_manifest": {
+    "bytes": 8379,
+    "sha256": "1b88240efe6d752cb028fa3ea5a919ae4ec4c104d1745a50a1f9eff7f6faf4c9"
+  },
+  "automatic_retry": false,
+  "work_seconds": 240,
+  "final_seconds": 280,
+  "input_paths": {
+    "train": "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/train.npz",
+    "cohort": "/home/qian-qi/.cache/hepta-ndu-state-flag-edit-282018167c22-v1/frozen_v2/inputs/data.npz",
+    "initial_generator": "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/generator_1103.npz",
+    "initial_actor": "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/actor_1103.npz",
+    "old_initial_full": "/home/qian-qi/.cache/ndu-same-mu-fixed-training-282018167c22-v1/train_run_v1/same_mu_n1/1103_joint/initial_training.npz",
+    "old_initial_legacy": "/home/qian-qi/.cache/ndu-selected-leaf-training-282018167c22-v1/train_run_v1/selected_leaf_root_moment_eta5/1103_joint/initial_training.npz",
+    "old_context_baseline": "/home/qian-qi/.cache/ndu-same-mu-fixed-training-282018167c22-v1/train_run_v1/same_mu_n1/1103_joint/context_baseline.npz",
+    "mean600_generator": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1/mean_utility/1103_joint/generator.npz",
+    "mean600_actor": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1/mean_utility/1103_joint/actor.npz",
+    "mean600_old": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/comparison_run_v1/mean600.rows.npz",
+    "full_root600_generator": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1/root_moment_eta5/1103_joint/generator.npz",
+    "full_root600_actor": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1/root_moment_eta5/1103_joint/actor.npz",
+    "full_root600_old": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/comparison_run_v1/moment600.rows.npz",
+    "raw_selected600_generator": "/home/qian-qi/.cache/ndu-selected-leaf-training-282018167c22-v1/train_run_v1/selected_leaf_root_moment_eta5/1103_joint/generator.npz",
+    "raw_selected600_actor": "/home/qian-qi/.cache/ndu-selected-leaf-training-282018167c22-v1/train_run_v1/selected_leaf_root_moment_eta5/1103_joint/actor.npz",
+    "raw_selected600_old": "/home/qian-qi/.cache/ndu-selected-leaf-training-282018167c22-v1/train_run_v1/selected_leaf_root_moment_eta5/1103_joint/final_training.npz",
+    "cv_n1_600_generator": "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/train_run_v1/cv_n1/1103_joint/generator.npz",
+    "cv_n1_600_actor": "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/train_run_v1/cv_n1/1103_joint/actor.npz",
+    "cv_n1_600_old": "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/train_run_v1/cv_n1/1103_joint/final_training.npz",
+    "cv_n2_600_generator": "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/train_run_v1/cv_n2/1103_joint/generator.npz",
+    "cv_n2_600_actor": "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/train_run_v1/cv_n2/1103_joint/actor.npz",
+    "cv_n2_600_old": "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/train_run_v1/cv_n2/1103_joint/final_training.npz",
+    "same_mu600_generator": "/home/qian-qi/.cache/ndu-same-mu-fixed-training-282018167c22-v1/train_run_v1/same_mu_n1/1103_joint/generator.npz",
+    "same_mu600_actor": "/home/qian-qi/.cache/ndu-same-mu-fixed-training-282018167c22-v1/train_run_v1/same_mu_n1/1103_joint/actor.npz",
+    "same_mu600_old": "/home/qian-qi/.cache/ndu-same-mu-fixed-training-282018167c22-v1/train_run_v1/same_mu_n1/1103_joint/final_training.npz"
+  },
+  "source_revision": 4,
+  "source_review_complete": true,
+  "runtime_preflight_scope": "This H performs the eighteen-file preflight before NumPy/Torch imports; no external completed-preflight assertion.",
+  "prior_failed_execution": {
+    "source_revision": 3,
+    "source_freeze": {
+      "name": "SOURCE_FREEZE.json",
+      "blob_sha": "cf8ba3e67a8cffe44bb97ac2cd5a8ea6edba15af",
+      "bytes": 2933,
+      "sha256": "388f343bcafe6f272e258e57c4cba6205ed3d95a39e373ee59b9d67c393dc5c7",
+      "lines": 1,
+      "readback": true
+    },
+    "result": {
+      "name": "rescore_v3_actual_failure_RESULT.json",
+      "blob_sha": "4eb2de61444ca06c90e88f45ddb44bf1c91cacf0",
+      "bytes": 840467,
+      "sha256": "370684cbe27caf4723fa4379bad1515c419afcab2ca81f88acf89713f9a02236",
+      "lines": 1
+    },
+    "actual_H": {
+      "job_id": "1a2ad604d8e-d253-269ef",
+      "request_digest": "df3a449b7aeb3cb76b317894b4f090baac0d7c886804ffd400585ac5f268a847",
+      "exit_code": 1,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "stdout_bytes": 356,
+      "stderr_bytes": 0
+    },
+    "normal_ref": "25ac45bff9b8135134f9339b3612cdd681df75d0",
+    "scope": "Real bounded_loaded_file_union failure before scoring. All9 layout/module cases completed; all7 scores not attempted. Preserved; no retry of the old idempotency key."
+  },
+  "loaded_epoch_budget": {
+    "file_count_cap": 2048,
+    "observed_prior_union": 1887,
+    "readers": 8,
+    "opens_per_reader": 512,
+    "global_opens": 4100,
+    "global_calls": 16384,
+    "global_reserved_bytes": 2147483648,
+    "unchanged_local_reader_caps": {
+      "opens": 1024,
+      "calls": 8192,
+      "reserved_bytes": 2147483648
+    },
+    "before_score_check": "After the first complete full-SHA snapshot, project the entire second full-SHA pass plus two remaining maps using observed file sizes. Save projection; reject if it cannot fit current counters and unchanged2GiB byte cap. Actual requests remain precharged separately."
+  },
+  "result_single_file_bytes": 6291456
+}
