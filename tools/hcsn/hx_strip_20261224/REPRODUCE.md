@@ -657,3 +657,14 @@ python "$src/check_pilot_dot.py" --object "$out/pilot_dot.o"
 python check_restart.py --full
 (cd "$out" && python "$src/check_restart.py" --save)
 ```
+
+绝对边界重启算子。带 `--full` 重做 4,096 帧、完整区间和 160 万条周期采样的对照。
+
+```bash
+python check_restart_wire.py --full
+(
+cd "$out"
+python "$src/restart_box.py" --save
+python "$src/check_restart_wire.py" --save
+)
+```

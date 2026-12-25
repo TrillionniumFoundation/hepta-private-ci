@@ -62,3 +62,12 @@ cmp "$out/branch_fourth.json" branch_fourth.json
 python -c 'import json,refresh; refresh.audit(json.load(open("branch_fifth.json"))["delta"])' > "$out/branch_fifth.json"
 cmp "$out/branch_fifth.json" branch_fifth.json
 ```
+
+## 第六次复查
+
+2026-12-25 01:04 UTC 再读全部引用。与第五次相比，十项变动清单中有三处更新。主分支仍为 `c85ff8b89`。[第六份清单](branch_sixth.json)含 5,905 个分支、5,879 个不同尖端，新匹配源码对象共 522 件、2,343,760 字节。其中 510 件来自研究分支 `1d1fafdf`，12 件来自 `9c9603ea`。该快照上的研究分支相对主分支已有 241 个提交。路径和源码指纹审计不会自动检验所有算法语义。
+
+```bash
+python -c 'import json,refresh; refresh.audit(json.load(open("branch_sixth.json"))["delta"])' > "$out/branch_sixth.json"
+cmp "$out/branch_sixth.json" branch_sixth.json
+```
