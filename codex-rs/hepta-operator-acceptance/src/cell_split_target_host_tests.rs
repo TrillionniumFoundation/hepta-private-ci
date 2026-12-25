@@ -1,19 +1,6 @@
 use super::*;
+use crate::test_support::private_tempdir;
 use pretty_assertions::assert_eq;
-
-fn private_directory() -> std::io::Result<tempfile::TempDir> {
-    #[cfg(unix)]
-    let directory = {
-        use std::os::unix::fs::PermissionsExt as _;
-
-        tempfile::Builder::new()
-            .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
-            .tempdir()
-    };
-    #[cfg(not(unix))]
-    let directory = tempfile::tempdir();
-    directory
-}
 
 #[test]
 fn local_harness_persists_restart_and_no_resurrection() {
@@ -39,11 +26,18 @@ fn local_harness_persists_restart_and_no_resurrection() {
     harness.retain().expect("retain");
     harness.retire().expect("retire");
 
-    let directory = private_directory().expect("private directory");
+    let directory = private_tempdir("private directory");
     // Close the fixture handle before the durable owner replaces this path.
+    #[cfg(not(windows))]
     let path = tempfile::NamedTempFile::new_in(directory.path())
         .expect("tempfile")
         .into_temp_path();
+    #[cfg(windows)]
+    let path = {
+        let path = directory.path().join("target-host-fixture.json");
+        crate::test_support::windows_custody::write_private_fixture(&path, b"");
+        path
+    };
     harness.persist(&path).expect("persist");
     let reopened = CellSplitTargetHostHarnessV1::reopen(&path).expect("reopen");
     assert_eq!(reopened.report(), harness.report());
@@ -148,11 +142,18 @@ fn reopening_fixture_rejects_forged_production_claims() {
         /* resource_budget_units */ 10,
     )
     .expect("harness");
-    let directory = private_directory().expect("private directory");
+    let directory = private_tempdir("private directory");
     // Close the fixture handle before the durable owner replaces this path.
+    #[cfg(not(windows))]
     let path = tempfile::NamedTempFile::new_in(directory.path())
         .expect("tempfile")
         .into_temp_path();
+    #[cfg(windows)]
+    let path = {
+        let path = directory.path().join("target-host-fixture.json");
+        crate::test_support::windows_custody::write_private_fixture(&path, b"");
+        path
+    };
     harness.persist(&path).expect("persist");
     let mut value: serde_json::Value =
         serde_json::from_slice(&std::fs::read(&path).expect("read")).expect("json");

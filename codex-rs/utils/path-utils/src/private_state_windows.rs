@@ -85,12 +85,24 @@ pub(crate) use creation_security::with_private_security;
 mod directory;
 pub use directory::canonical_existing_path_without_reparse;
 
+#[path = "private_state_windows_identity.rs"]
+mod identity;
+pub use identity::require_non_impersonating_thread;
+
+#[path = "private_state_windows_snapshot.rs"]
+mod snapshot;
+pub use snapshot::private_state_snapshot;
+
 #[path = "private_state_windows_recovery.rs"]
 mod recovery;
 pub use recovery::PrivateStateSnapshot;
 pub use recovery::create_new_private_state_child;
+pub use recovery::create_private_publication_staging;
+pub use recovery::create_private_recovery_copy;
+pub use recovery::discard_private_recovery_copy;
 pub use recovery::open_existing_private_state_directory_for_sync;
 pub use recovery::open_frozen_private_state_child;
+pub use recovery::open_private_recovery_source;
 pub use recovery::private_state_directory_snapshot;
 pub use recovery::private_state_file_snapshot;
 

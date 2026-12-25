@@ -5,15 +5,15 @@
 
 use super::HandleKind;
 use super::child_path;
+use super::directory;
 use super::final_path;
 use super::open_existing_private_state_directory;
 use super::unsafe_state;
 use super::validate_handle;
-use std::ffi::c_void;
+use std::ffi::OsStr;
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::io;
-use std::mem::size_of;
 use std::os::windows::fs::OpenOptionsExt;
 use std::os::windows::io::AsRawHandle;
 use std::path::Component;
@@ -21,44 +21,18 @@ use std::path::Path;
 use std::path::Prefix;
 use std::ptr;
 use windows_sys::Win32::Foundation::HANDLE;
-use windows_sys::Win32::Foundation::HLOCAL;
-use windows_sys::Win32::Foundation::LocalFree;
-use windows_sys::Win32::Security::Authorization::GetSecurityInfo;
-use windows_sys::Win32::Security::DACL_SECURITY_INFORMATION;
-use windows_sys::Win32::Security::GetSecurityDescriptorLength;
-use windows_sys::Win32::Security::IsValidSecurityDescriptor;
-use windows_sys::Win32::Security::OWNER_SECURITY_INFORMATION;
-use windows_sys::Win32::Storage::FileSystem::FILE_BASIC_INFO;
+use windows_sys::Win32::Storage::FileSystem::FILE_DISPOSITION_INFO;
 use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_OPEN_REPARSE_POINT;
-use windows_sys::Win32::Storage::FileSystem::FILE_ID_INFO;
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_READ;
-use windows_sys::Win32::Storage::FileSystem::FILE_STANDARD_INFO;
-use windows_sys::Win32::Storage::FileSystem::FileBasicInfo;
-use windows_sys::Win32::Storage::FileSystem::FileIdInfo;
-use windows_sys::Win32::Storage::FileSystem::FileStandardInfo;
+use windows_sys::Win32::Storage::FileSystem::FileDispositionInfo;
 use windows_sys::Win32::Storage::FileSystem::GetDriveTypeW;
-use windows_sys::Win32::Storage::FileSystem::GetFileInformationByHandleEx;
 use windows_sys::Win32::Storage::FileSystem::GetVolumeInformationByHandleW;
+use windows_sys::Win32::Storage::FileSystem::SetFileInformationByHandle;
 
 // GetDriveTypeW's DRIVE_FIXED result (WinBase.h / windows-sys WindowsProgramming).
 const DRIVE_FIXED: u32 = 3;
 
-/// One retained object's identity, mutation metadata, owner and DACL.
-///
-/// Equality excludes access time, which a read may update. This is a bounded
-/// observation; callers must revalidate before and after reading retained bytes.
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub struct PrivateStateSnapshot {
-    volume: u64,
-    file_id: [u8; 16],
-    attributes: u32,
-    links: u32,
-    length: i64,
-    created: i64,
-    written: i64,
-    changed: i64,
-    descriptor: Vec<u8>,
-}
+pub use super::snapshot::PrivateStateSnapshot;
 
 /// Retain an existing private directory with the write right needed for a real
 /// directory flush. Missing paths and unsafe descriptors are never repaired.
@@ -174,83 +148,65 @@ fn require_local_ntfs(file: &File) -> io::Result<()> {
 fn snapshot(file: &File, kind: HandleKind) -> io::Result<PrivateStateSnapshot> {
     validate_handle(file, kind)?;
     require_local_ntfs(file)?;
-    let mut basic: FILE_BASIC_INFO = unsafe { std::mem::zeroed() };
-    let mut standard: FILE_STANDARD_INFO = unsafe { std::mem::zeroed() };
-    let mut identity: FILE_ID_INFO = unsafe { std::mem::zeroed() };
-    // All buffers are initialized, correctly aligned fixed Win32 structures.
-    for (class, buffer, size) in [
-        (
-            FileBasicInfo,
-            (&mut basic as *mut FILE_BASIC_INFO).cast::<c_void>(),
-            size_of::<FILE_BASIC_INFO>(),
-        ),
-        (
-            FileStandardInfo,
-            (&mut standard as *mut FILE_STANDARD_INFO).cast::<c_void>(),
-            size_of::<FILE_STANDARD_INFO>(),
-        ),
-        (
-            FileIdInfo,
-            (&mut identity as *mut FILE_ID_INFO).cast::<c_void>(),
-            size_of::<FILE_ID_INFO>(),
-        ),
-    ] {
-        if unsafe {
-            GetFileInformationByHandleEx(file.as_raw_handle() as HANDLE, class, buffer, size as u32)
-        } == 0
-        {
-            return Err(io::Error::last_os_error());
-        }
+    let observed = super::snapshot::private_state_snapshot(file)?;
+    validate_handle(file, kind)?;
+    Ok(observed)
+}
+
+/// Opens a source child relative to the retained parent, denying write/delete
+/// sharing. All clones must be dropped before a writer can acquire the source.
+pub fn open_private_recovery_source(parent: &File, name: &OsStr) -> io::Result<File> {
+    validate_handle(parent, HandleKind::Directory)?;
+    let file = directory::open_recovery_child(parent, name, /*create*/ false)?;
+    validate_handle(&file, HandleKind::File)?;
+    Ok(file)
+}
+
+/// Creates a new private copy relative to the retained parent. Existing files
+/// are never opened, overwritten, truncated, re-owned, or re-permissioned.
+pub fn create_private_recovery_copy(parent: &File, name: &OsStr) -> io::Result<File> {
+    validate_handle(parent, HandleKind::Directory)?;
+    let file = directory::open_recovery_child(parent, name, /*create*/ true)?;
+    if let Err(error) = validate_handle(&file, HandleKind::File) {
+        // FILE_CREATE has already made our entry. Retain ownership through
+        // validation failure and delete that exact new object, never a name.
+        discard_private_recovery_copy(&file)?;
+        return Err(error);
     }
-    if standard.DeletePending != 0 || standard.EndOfFile < 0 {
-        return Err(unsafe_state(
-            "recovery object is deleted or has invalid length",
-        ));
+    Ok(file)
+}
+
+/// Creates a new private staging file for a retained-owner write-through
+/// publication. This file alone permits delete sharing so its name can be
+/// published while its handle remains owned; it still denies writer sharing.
+pub fn create_private_publication_staging(parent: &File, name: &OsStr) -> io::Result<File> {
+    validate_handle(parent, HandleKind::Directory)?;
+    let file = directory::open_publication_child(parent, name)?;
+    if let Err(error) = validate_handle(&file, HandleKind::File) {
+        discard_private_recovery_copy(&file)?;
+        return Err(error);
     }
-    struct Descriptor(*mut c_void);
-    impl Drop for Descriptor {
-        fn drop(&mut self) {
-            if !self.0.is_null() {
-                unsafe { LocalFree(self.0 as HLOCAL) };
-            }
-        }
-    }
-    let mut raw = ptr::null_mut();
-    let code = unsafe {
-        GetSecurityInfo(
+    Ok(file)
+}
+
+/// Deletes only an owned create-new copy through its retained DELETE handle.
+/// This never resolves a pathname during cleanup; the last handle closes it.
+pub fn discard_private_recovery_copy(file: &File) -> io::Result<()> {
+    let information = FILE_DISPOSITION_INFO { DeleteFile: 1 };
+    // SAFETY: this fixed-size information buffer and owned handle remain live
+    // throughout the synchronous call. A source read-only handle lacks DELETE.
+    let result = unsafe {
+        SetFileInformationByHandle(
             file.as_raw_handle() as HANDLE,
-            1,
-            OWNER_SECURITY_INFORMATION | DACL_SECURITY_INFORMATION,
-            ptr::null_mut(),
-            ptr::null_mut(),
-            ptr::null_mut(),
-            ptr::null_mut(),
-            &mut raw,
+            FileDispositionInfo,
+            (&information as *const FILE_DISPOSITION_INFO).cast(),
+            std::mem::size_of::<FILE_DISPOSITION_INFO>() as u32,
         )
     };
-    let descriptor = Descriptor(raw);
-    if code != 0 || descriptor.0.is_null() {
-        return Err(unsafe_state("recovery descriptor read failed"));
+    if result == 0 {
+        return Err(io::Error::last_os_error());
     }
-    let length = unsafe { GetSecurityDescriptorLength(descriptor.0) } as usize;
-    if !(20..=1_048_576).contains(&length)
-        || unsafe { IsValidSecurityDescriptor(descriptor.0) } == 0
-    {
-        return Err(unsafe_state("recovery descriptor is malformed"));
-    }
-    let bytes = unsafe { std::slice::from_raw_parts(descriptor.0.cast::<u8>(), length) }.to_vec();
-    validate_handle(file, kind)?;
-    Ok(PrivateStateSnapshot {
-        volume: identity.VolumeSerialNumber,
-        file_id: identity.FileId.Identifier,
-        attributes: basic.FileAttributes,
-        links: standard.NumberOfLinks,
-        length: standard.EndOfFile,
-        created: basic.CreationTime,
-        written: basic.LastWriteTime,
-        changed: basic.ChangeTime,
-        descriptor: bytes,
-    })
+    Ok(())
 }
 
 #[cfg(test)]

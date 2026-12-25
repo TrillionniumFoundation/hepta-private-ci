@@ -2,8 +2,11 @@ use std::fs::File;
 #[cfg(not(windows))]
 use std::fs::OpenOptions;
 use std::io::Read;
+#[cfg(not(windows))]
 use std::io::Seek;
+#[cfg(not(windows))]
 use std::io::SeekFrom;
+#[cfg(not(windows))]
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
@@ -18,6 +21,10 @@ use crate::AcceptanceError;
 #[cfg(windows)]
 #[path = "durable_windows.rs"]
 mod windows;
+
+#[cfg(any(windows, test))]
+#[path = "durable_publication.rs"]
+mod publication;
 
 pub(crate) const SIDECAR_LOCK_FILE: &str = ".operator-acceptance.lock";
 pub(crate) const MAX_SMALL_FILE_BYTES: usize = 1024 * 1024;
@@ -79,7 +86,7 @@ pub(crate) fn verify_secure_directory(path: &Path, label: &str) -> Result<(), Ac
     }
     verify_private_mode(&metadata, label)?;
     #[cfg(windows)]
-    windows::DirectoryGuard::open(path, false)?;
+    windows::verify_directory(path)?;
     Ok(())
 }
 
@@ -114,6 +121,8 @@ pub(crate) fn secure_read_with_snapshot(
     if before.len() > max_bytes as u64 {
         return Err(invalid("input artifact exceeds its read bound"));
     }
+    #[cfg(all(test, windows))]
+    windows::custody_tests::before_read(path);
     let mut bytes = Vec::new();
     (&mut file)
         .take(max_bytes.saturating_add(1) as u64)
@@ -215,11 +224,11 @@ fn sidecar_parent(path: &Path) -> Result<&Path, AcceptanceError> {
         .ok_or_else(|| invalid("sidecar artifact has no parent"))
 }
 
+#[cfg(not(windows))]
 fn write_new_file(path: &Path, bytes: &[u8]) -> Result<(File, std::fs::Metadata), AcceptanceError> {
     let parent = sidecar_parent(path)?;
     verify_secure_directory(parent, "sidecar directory")?;
     let parent_before = std::fs::symlink_metadata(parent)?;
-    #[cfg(not(windows))]
     let mut file = {
         let mut options = OpenOptions::new();
         options.create_new(true).read(true).write(true);
@@ -232,13 +241,9 @@ fn write_new_file(path: &Path, bytes: &[u8]) -> Result<(File, std::fs::Metadata)
         }
         options.open(path)?
     };
-    #[cfg(windows)]
-    let (mut file, directory) = windows::create_new(path)?;
     file.write_all(bytes)?;
     file.sync_all()?;
     let fd_after = file.metadata()?;
-    #[cfg(windows)]
-    let windows_after = windows::FileSnapshot::capture(&file, "sidecar artifact")?;
     let path_after = std::fs::metadata(path)?;
     let link_after = std::fs::symlink_metadata(path)?;
     verify_regular_metadata(&link_after, "sidecar artifact")?;
@@ -250,8 +255,6 @@ fn write_new_file(path: &Path, bytes: &[u8]) -> Result<(File, std::fs::Metadata)
             "sidecar artifact path changed during durable write",
         ));
     }
-    #[cfg(windows)]
-    windows::verify_unchanged(&file, path, &windows_after, "sidecar artifact")?;
     file.seek(SeekFrom::Start(0))?;
     let mut fd_bytes = Vec::with_capacity(bytes.len());
     file.read_to_end(&mut fd_bytes)?;
@@ -259,22 +262,26 @@ fn write_new_file(path: &Path, bytes: &[u8]) -> Result<(File, std::fs::Metadata)
         return Err(invalid("sidecar artifact differs after durable write"));
     }
     // The original writer descriptor is retained for the creation receipt.
-    // A frozen Windows input cannot be opened against our own live writer.
-    #[cfg(not(windows))]
     if secure_read(path, bytes.len())? != bytes {
         return Err(invalid("sidecar artifact differs after durable write"));
     }
-    #[cfg(windows)]
-    windows::verify_unchanged(&file, path, &windows_after, "sidecar artifact")?;
     let parent_after = std::fs::symlink_metadata(parent)?;
     if parent_after.file_type().is_symlink() || !same_file_identity(&parent_before, &parent_after) {
         return Err(invalid("sidecar parent changed during durable write"));
     }
-    #[cfg(windows)]
-    directory.verify()?;
     Ok((file, fd_after))
 }
 
+#[cfg(windows)]
+pub(crate) fn write_private_atomic_replace(
+    path: &Path,
+    temporary_path: &Path,
+    bytes: &[u8],
+) -> Result<(), AcceptanceError> {
+    windows::write_private_atomic_replace(path, temporary_path, bytes)
+}
+
+#[cfg(not(windows))]
 pub(crate) fn write_private_atomic_replace(
     path: &Path,
     temporary_path: &Path,

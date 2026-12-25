@@ -236,5 +236,9 @@ fn durable_publication_distinguishes_create_from_replace() {
     write_private_atomic_replace(&artifact, &staging, b"second")
         .expect("durably replace the old artifact");
     assert_eq!(secure_read(&artifact, 16).unwrap(), b"second");
-    assert_eq!(std::fs::read_dir(directory.path()).unwrap().count(), 1);
+    assert_eq!(
+        std::fs::read_dir(directory.path()).unwrap().count(),
+        2,
+        "the failed create-only publication retains its owned staging file for recovery"
+    );
 }
