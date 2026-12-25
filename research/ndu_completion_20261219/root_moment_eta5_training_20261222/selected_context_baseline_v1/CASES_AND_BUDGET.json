@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.selected-context-baseline.fixed-cases-budget.v1",
+  "source_only": true,
+  "executed": false,
+  "actual_H": null,
+  "names": [
+    "test_01_zero_baseline_preserves_values_and_eighteen_gradients",
+    "test_02_complete_proposal_weighted_value_and_gradient_match_root",
+    "test_03_signed_estimate_and_partial_reduction_cost_are_retained",
+    "test_04_mean_baseline_is_not_a_variance_optimum",
+    "test_05_invalid_baselines_reject_before_any_selected_forward",
+    "test_06_duplicate_two_draws_preserve_value_and_record_higher_cost",
+    "test_07_context_weighted_batches_preserve_the_same_fixed_objective",
+    "test_08_original_dynamic_and_budget_rejections_remain_effective",
+    "test_09_no_full_tree_or_hidden_rng_and_original_default_is_unchanged",
+    "test_10_fixed_sixteen_draw_full_gradient_variance_is_reported"
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "expect": "zero baseline gives bit-identical original value/loss/all18grad; CV reduction still28",
+      "cv_completed": 1,
+      "core_completed": 1,
+      "reverse": 2
+    },
+    {
+      "id": "C02",
+      "expect": "all320 leaves weighted by their actual nonuniform proposal match full root value/all18grad within fixed tolerance; record mass residual",
+      "cv_completed": 1,
+      "full_reference": 1,
+      "reverse": 2
+    },
+    {
+      "id": "C03",
+      "expect": "signed loss -1/2 returned; scalar unit one return, one entered throw, one pre-reservation refusal",
+      "reducer_unit": 1,
+      "scalar_unit": 1
+    },
+    {
+      "id": "C04",
+      "expect": "exact distinct scalar and gradient counterexamples; no stochastic execution",
+      "raw_scalar_variance": "1/100000000",
+      "CV_scalar_variance": "96059601/250000000000",
+      "raw_gradient_variance": "0",
+      "CV_gradient_variance": "4"
+    },
+    {
+      "id": "C05",
+      "expect": "six invalid baselines rejected before selected starts",
+      "rejections": 6,
+      "linear_MAC": 0
+    },
+    {
+      "id": "C06",
+      "expect": "duplicated words preserve value/gradient; n1/n2 MAC32768/59744; not an independent variance-halving experiment",
+      "cv_completed": 2,
+      "reverse": 2
+    },
+    {
+      "id": "C07",
+      "expect": "same fixed model 4-context vs1+3 weighted losses/all18grad; no parameter update",
+      "cv_completed": 3,
+      "reverse": 2
+    },
+    {
+      "id": "C08",
+      "expect": "static,greedy and insufficient forward budget rejected through original public core",
+      "rejections": 3,
+      "linear_MAC": 0
+    },
+    {
+      "id": "C09",
+      "expect": "full-tree entry points never entered during wrapper; default full-tree before/after equal and model/RNG/baseline unchanged",
+      "cv_completed": 1,
+      "full_reference": 2
+    },
+    {
+      "id": "C10",
+      "expect": "16 paired synthetic draws and full18grad trace sample variances both finite; no ordering gate",
+      "cv_completed": 16,
+      "full_reference": 1,
+      "reverse": 32
+    }
+  ],
+  "expected_registered_work": {
+    "cv_calls": 33,
+    "cv_completed": 24,
+    "cv_rejected": 9,
+    "selected_started": 27,
+    "selected_completed": 24,
+    "standalone_core_calls": 1,
+    "standalone_core_completed": 1,
+    "reducer_units": 1,
+    "scalar_units": 1,
+    "reverse_calls": 40,
+    "reference_calls": 4,
+    "cv_attempted_mac": 3126592,
+    "cv_returned_mac": 3126592,
+    "standalone_core_attempted_mac": 32768,
+    "standalone_core_returned_mac": 32768,
+    "reference_returned_mac": 2585728,
+    "cv_moment_exp": 465,
+    "standalone_core_moment_exp": 5,
+    "reference_moment_exp": 640,
+    "cv_scalar_attempted": 2092,
+    "cv_scalar_returned": 2092,
+    "unit_scalar_attempted": 30,
+    "unit_scalar_returned": 29,
+    "variance_gradient_values": 463072,
+    "variance_sample_sets_started": 16,
+    "variance_sample_sets_returned": 16,
+    "variance_statistics_scalar_attempted": 1852288,
+    "variance_statistics_scalar_returned": 1852288
+  },
+  "totals": {
+    "forward_linear_MAC": 5745088,
+    "moment_exp": 1110,
+    "reverse": 40,
+    "optimizer_updates": 0
+  },
+  "fixed_fixture": {
+    "batch_max": 4,
+    "complete_enumeration_selected_contexts": 1,
+    "parameter_tensors": 18,
+    "parameter_elements": 14471,
+    "variance_seed": 1511103,
+    "variance_samples": 16,
+    "variance_values": 463072,
+    "variance_array_bytes": 3704576
+  },
+  "expected_scalar_scope": "Wrapper counts add/sub/mul/div/reduction scalar elements; original selected ledger separately counts linear_MAC and moment_exp. No claim to count comparisons, copies, RNG kernels, all ATen operations, backward MAC or hardware instructions.",
+  "numerical_comparison": {
+    "zero_baseline": "bitwise",
+    "all_leaf_and_batch": "rtol3e-10/atol3e-12",
+    "signed_estimate": "exact representable -1/2",
+    "variance_ordering_required": false
+  },
+  "budget": {
+    "H_seconds": 180,
+    "work_seconds": 150,
+    "final_seconds": 170,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "materialized_files": 10,
+    "materialized_bytes": 88525,
+    "source_completed_reads": 20,
+    "source_returned_bytes": 177050,
+    "source_max_returned_if_overlong": 177070,
+    "source_requested_bytes": 241425,
+    "critical_before_after_files": 28,
+    "critical_returned_bytes": 998606496,
+    "critical_reserved_bytes": 998606552,
+    "critical_read_calls": 1002,
+    "output_max_files": 2,
+    "output_MAX_BYTES": 4194816,
+    "source_each_MAX_BYTES": 65536,
+    "source_dynamic_global_cap": "fixed9files twice and freeze twice",
+    "critical_existing_caps": {
+      "opens": 1024,
+      "read_calls": 8192,
+      "reserved_bytes": 2147483648
+    },
+    "result_MAX_BYTES": 4194304,
+    "manifest_MAX_BYTES": 512
+  },
+  "new_fit_cost_comparison": {
+    "n1": {
+      "per_context": 32768,
+      "training": 1258291200,
+      "scoring": 1393707392,
+      "total": 2651998592
+    },
+    "n2": {
+      "per_context": 59744,
+      "training": 2294169600,
+      "scoring": 1393707392,
+      "total": 3687876992
+    },
+    "full": {
+      "per_context": 646432,
+      "training": 24822988800,
+      "scoring": 1393707392,
+      "total": 26216696192
+    }
+  },
+  "status": "Only source/hand-count checks. No test, Torch import, AD, optimizer or training executed in this delivery."
+}
