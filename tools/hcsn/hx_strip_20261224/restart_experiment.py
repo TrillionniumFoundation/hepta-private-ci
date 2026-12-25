@@ -16,6 +16,11 @@ import torch
 class Stream(Kernel):
     def __init__(self, device):
         super().__init__(device, torch.float32)
+        if device.type == "cuda":
+            self.context = PTR()
+            checked(self.driver.cuCtxGetCurrent(ct.byref(self.context)), "primary context")
+            if not self.context.value:
+                raise RuntimeError("expected a materialized CUDA context")
         self.coeff = torch.cat(
             (
                 torch.tensor(CONTRACT, dtype=torch.float64),
@@ -24,6 +29,23 @@ class Stream(Kernel):
         ).to(device=device, dtype=torch.float32)
 
     def run(self, x, op, tape=None):
+        if self.device.type != "cuda":
+            return self._run(x, op, tape)
+        # A backward worker may start without the CUDA context that owns the module.
+        cur = PTR()
+        checked(self.driver.cuCtxGetCurrent(ct.byref(cur)), "query thread context")
+        if cur.value == self.context.value:
+            return self._run(x, op, tape)
+        checked(self.driver.cuCtxPushCurrent_v2(self.context), "enter module context")
+        try:
+            return self._run(x, op, tape)
+        finally:
+            previous = PTR()
+            checked(self.driver.cuCtxPopCurrent_v2(ct.byref(previous)), "restore thread context")
+            if previous.value != self.context.value:
+                raise RuntimeError("unexpected CUDA context change")
+
+    def _run(self, x, op, tape=None):
         if (
             x.ndim != 3
             or x.device != self.device
@@ -129,7 +151,7 @@ def check(unit):
         * torch.tensor([0.01, 0.2, 1.0, 2.0, 4.0, 16.0, 128.0])[:, None, None]
     )
     v = torch.randn(*u.shape, generator=g)
-    y = u.to(unit.device).requires_grad_()
+    y = u.to(unit.device).detach().requires_grad_()
     y0 = u.double().detach().requires_grad_()
     a = unit(y)
     b = reference(y0)
