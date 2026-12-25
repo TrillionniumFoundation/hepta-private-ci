@@ -1,0 +1,236 @@
+"""Selected dependency closures for the frozen dynamic 320-leaf root moment.
+No full-tree evaluation, model mutation, optimizer, filesystem or hidden RNG.
+"""
+import torch
+
+from model import (ACTOR, BASE, BUDGET, FEE, IMAGE, ROUTES, TEXT, WIDTHS,
+                   JointLowCost, key)
+
+DENOMINATOR = 1 << 20
+FLOOR_DENOMINATOR = 8
+MAX_BATCH = 64
+MAX_DRAWS = 100
+RESIDUAL_MACS = (ACTOR, TEXT + 2 * ACTOR, TEXT + IMAGE + 2 * ACTOR,
+                 IMAGE + 2 * ACTOR, IMAGE + TEXT + 2 * ACTOR)
+PHYSICAL_MACS = tuple(BASE + value for value in RESIDUAL_MACS)
+MAX_FORWARD_MACS = MAX_BATCH * (BASE + MAX_DRAWS * sum(RESIDUAL_MACS))
+
+
+def need(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def new_work():
+    return dict(schema="hepta.selected-leaf.forward-work.v1", linear_events=[],
+                linear_attempted_mac=0, linear_returned_mac=0,
+                moment_exp_attempted_elements=0, moment_exp_returned_elements=0,
+                planned_mac=None, completed=False, first_error=None)
+
+
+def balanced_counts(batch):
+    need(type(batch) is int and 1 <= batch <= MAX_BATCH, "batch_count")
+    result = []
+    for width in WIDTHS:
+        counts = torch.full((batch, width), DENOMINATOR // width, dtype=torch.int64)
+        counts[:, :DENOMINATOR % width] += 1
+        result.append(counts)
+    return tuple(result)
+
+
+def make_words(generator, batch, samples=(1, 1, 1, 1, 1)):
+    """Caller fixes an independent CPU generator and this plan before drawing."""
+    need(isinstance(generator, torch.Generator) and str(generator.device) == "cpu",
+         "explicit_cpu_leaf_generator")
+    need(type(batch) is int and 1 <= batch <= MAX_BATCH, "batch_count")
+    need(type(samples) is tuple and len(samples) == 5
+         and all(type(n) is int and 1 <= n <= MAX_DRAWS for n in samples), "sample_plan")
+    return tuple(torch.randint(DENOMINATOR, (batch, n), dtype=torch.int64,
+                               device="cpu", generator=generator) for n in samples)
+
+
+def _cpu(value, dtype, shape):
+    return (isinstance(value, torch.Tensor) and value.device.type == "cpu"
+            and value.dtype == dtype and tuple(value.shape) == tuple(shape))
+
+
+def _plan(inputs, target, label, counts, words):
+    need(isinstance(inputs, torch.Tensor) and inputs.ndim == 2, "inputs_rank")
+    batch = len(inputs)
+    need(1 <= batch <= MAX_BATCH and _cpu(inputs, torch.float64, (batch, 128))
+         and _cpu(target, torch.float64, (batch, 64))
+         and _cpu(label, torch.int64, (batch,)), "input_shapes_dtype_device")
+    need(bool(torch.isfinite(inputs).all()) and bool(torch.isfinite(target).all())
+         and bool(((inputs >= 0) & (inputs <= 1)).all())
+         and bool(((target >= 0) & (target <= 1)).all())
+         and bool(((inputs[:, 64:] == 0) | (inputs[:, 64:] == 1)).all())
+         and bool(((label >= 0) & (label < 10)).all()), "input_domain")
+    need(type(counts) is tuple and type(words) is tuple
+         and len(counts) == len(words) == 5, "five_route_plans")
+    selections = []
+    for width, count, draw in zip(WIDTHS, counts, words):
+        need(_cpu(count, torch.int64, (batch, width)), "proposal_count_shape")
+        floor = (DENOMINATOR + FLOOR_DENOMINATOR * width - 1) // (FLOOR_DENOMINATOR * width)
+        need(bool(((count >= floor) & (count <= DENOMINATOR)).all()), "proposal_support_floor")
+        need(bool((count.sum(-1) == DENOMINATOR).all()), "proposal_count_sum")
+        need(isinstance(draw, torch.Tensor) and draw.ndim == 2
+             and 1 <= draw.shape[1] <= MAX_DRAWS
+             and _cpu(draw, torch.int64, (batch, draw.shape[1])), "draw_shape")
+        need(bool(((draw >= 0) & (draw < DENOMINATOR)).all()), "draw_range")
+        cumulative = count.cumsum(-1)
+        index = (draw[:, :, None] >= cumulative[:, None, :]).sum(-1)
+        selected_count = count.gather(1, index)
+        probability = (selected_count.to(torch.float64) / DENOMINATOR).detach()
+        selections.append((index, selected_count, probability))
+    return batch, selections
+
+
+def _model(model, arm):
+    need(isinstance(model, JointLowCost), "fixed_model_class")
+    need(arm in ("actor_only", "generator_only", "joint"), "dynamic_training_arm")
+    need(all(p.device.type == "cpu" and p.dtype == torch.float64
+             for p in model.parameters())
+         and _cpu(model.mean, torch.float64, (96,))
+         and _cpu(model.scale, torch.float64, (96,))
+         and _cpu(model.costs, torch.float64, (320,))
+         and not model.mean.requires_grad and not model.scale.requires_grad
+         and bool(torch.isfinite(model.mean).all()) and bool(torch.isfinite(model.scale).all())
+         and bool((model.scale >= 1e-3).all()), "model_cpu_f64")
+    theta_active = arm != "actor_only"
+    actor_active = arm != "generator_only"
+    need(all(p.requires_grad == theta_active for p in model.theta.values())
+         and model.alpha.requires_grad == actor_active
+         and model.beta.requires_grad == actor_active, "training_arm_flags")
+    expected = torch.repeat_interleave(torch.tensor(PHYSICAL_MACS, dtype=torch.float64),
+                                      torch.tensor(WIDTHS, dtype=torch.int64))
+    need(torch.equal(model.costs, expected) and not model.costs.requires_grad,
+         "original_physical_cost_buffer")
+
+
+def _op(work, name, value, out_width, operation):
+    mac = value.numel() * out_width
+    event = dict(name=name, shape=list(value.shape), out_width=out_width,
+                 mac=mac, returned=False)
+    work["linear_events"].append(event)
+    work["linear_attempted_mac"] += mac
+    result = operation()
+    event["returned"] = True
+    work["linear_returned_mac"] += mac
+    return result
+
+
+def _linear(model, name, value, work, tag):
+    out_width = model.theta[key(name + ".weight")].shape[0]
+    return _op(work, tag + "/" + name, value, out_width,
+               lambda: model.linear(name, value))
+
+
+def _mlp(model, name, value, work, tag):
+    hidden = _linear(model, name + ".0", value, work, tag).tanh()
+    return _linear(model, name + ".2", hidden, work, tag)
+
+
+def _actor(model, context, probabilities, token, used, spent, legal, work, tag):
+    features = model.features(context, probabilities, token, used, spent)
+    normalized = (features - model.mean) / model.scale
+    scores = _op(work, tag, normalized, 3, lambda: normalized @ model.alpha + model.beta)
+    mask = torch.tensor(legal, dtype=torch.bool, device="cpu")
+    return scores.masked_fill(~mask, -torch.inf).softmax(-1)
+
+
+def _importance_term(mass, quality, cost, proposal, work):
+    work["moment_exp_attempted_elements"] += mass.numel()
+    exponential = torch.exp(-5.0 * (quality - FEE * cost))
+    work["moment_exp_returned_elements"] += exponential.numel()
+    return mass * exponential / proposal.detach()
+
+
+def selected_moment(model, inputs, target, label, counts, words, *, work,
+                    arm="joint", static=False, greedy=False,
+                    forward_mac_limit=MAX_FORWARD_MACS):
+    """Each route is an independently sampled stratum; return their sum, not /5.
+    counts/words are caller-owned, immutable for this call. Only proposal is detached.
+    work is a fresh caller-retained ledger, including failed attempted operations.
+    """
+    need(type(work) is dict and work == new_work(), "fresh_work")
+    try:
+        need(static is False and greedy is False, "stochastic_dynamic_tree_only")
+        need(type(forward_mac_limit) is int and 0 < forward_mac_limit <= MAX_FORWARD_MACS,
+             "finite_forward_mac_limit")
+        _model(model, arm)
+        batch, selected = _plan(inputs, target, label, counts, words)
+        plan_mac = batch * (BASE + sum(len(index[0]) * cost
+                           for (index, _, _), cost in zip(selected, RESIDUAL_MACS)))
+        work["planned_mac"] = plan_mac
+        need(plan_mac <= forward_mac_limit, "forward_plan_exceeds_budget")
+        h = _mlp(model, "encoder", inputs, work, "draft").tanh()
+        tl = _linear(model, "text_head", h, work, "draft")
+        il = _linear(model, "image_head", h, work, "draft")
+        p0, image0 = tl.softmax(-1), il.sigmoid()
+        strata, estimated = {}, []
+        offset = 0
+        for route, width, (leaf, chosen_count, proposal) in zip(ROUTES, WIDTHS, selected):
+            n = leaf.shape[1]
+            token0 = leaf if width == 10 else leaf // 10
+            token1 = leaf if width == 10 else leaf % 10
+            original_image = image0[:, None, :].expand(batch, n, 64)
+            root_probabilities = p0[:, None, :].expand(batch, n, 10)
+            context0 = model.context(h, token0, original_image)
+            a0 = _actor(model, context0, root_probabilities, token0, (0, 0), BASE,
+                        (1, 1, 1), work, route + "/actor0")
+            mass = p0.gather(1, token0)
+            image, terminal_token = original_image, token0
+            if route == "STOP":
+                mass = mass * a0[..., 0]
+            elif route in ("T", "TI"):
+                pt = (tl[:, None, :] + _mlp(model, "text_refiner", context0, work, route)).softmax(-1)
+                context_t = model.context(h, token1, original_image)
+                at = _actor(model, context_t, pt, token1, (1, 0), BASE + ACTOR + TEXT,
+                            (1, 0, 1), work, route + "/actor_t")
+                mass = mass * a0[..., 1] * pt.gather(-1, token1[..., None]).squeeze(-1)
+                mass = mass * at[..., 0 if route == "T" else 2]
+                terminal_token = token1
+                if route == "TI":
+                    image = (il[:, None, :] + _mlp(model, "image_refiner", context_t,
+                                                   work, route)).sigmoid()
+            else:
+                image = (il[:, None, :] + _mlp(model, "image_refiner", context0,
+                                               work, route)).sigmoid()
+                context_i = model.context(h, token0, image)
+                ai = _actor(model, context_i, root_probabilities, token0, (0, 1),
+                            BASE + ACTOR + IMAGE, (1, 1, 0), work, route + "/actor_i")
+                mass = mass * a0[..., 2]
+                if route == "I":
+                    mass = mass * ai[..., 0]
+                else:
+                    pit = (tl[:, None, :] + _mlp(model, "text_refiner", context_i,
+                                               work, route)).softmax(-1)
+                    mass = mass * ai[..., 1] * pit.gather(-1, token1[..., None]).squeeze(-1)
+                    terminal_token = token1
+            quality = model.reward(image, terminal_token, target, label)
+            cost = model.costs[offset + leaf]
+            importance = _importance_term(mass, quality, cost, proposal, work)
+            need(bool(torch.isfinite(importance).all()) and bool(torch.isfinite(mass).all())
+                 and bool(torch.isfinite(quality).all())
+                 and bool(((mass >= 0) & (mass <= 1 + 2e-13)).all())
+                 and bool(((quality >= -2e-13) & (quality <= 1 + 2e-13)).all())
+                 and bool((cost <= BUDGET).all()), "finite_selected_leaf")
+            strata[route] = dict(leaf=leaf, proposal_count=chosen_count, proposal=proposal,
+                                mass=mass, quality=quality, physical_cost=cost,
+                                importance_moment=importance)
+            estimated.append(importance.mean(-1))
+            offset += width
+        moment = torch.stack(estimated, dim=-1).sum(-1)
+        need(bool(torch.isfinite(moment).all()) and bool((moment >= 0).all()),
+             "finite_nonnegative_estimated_moment")
+        need(len(work["linear_events"]) == 25
+             and work["linear_attempted_mac"] == work["linear_returned_mac"] == plan_mac
+             and work["moment_exp_attempted_elements"] == work["moment_exp_returned_elements"]
+             == sum(index.numel() for index, _, _ in selected), "complete_forward_ledger")
+        work["completed"] = True
+        return dict(schema="hepta.selected-leaf.root-moment-estimate.v1",
+                    estimated_moment=moment, loss=moment.mean(), strata=strata)
+    except BaseException as error:
+        if work["first_error"] is None:
+            work["first_error"] = dict(type=type(error).__name__, message=str(error)[:1000])
+        raise
