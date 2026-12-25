@@ -40,7 +40,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class Registry:
-    def __init__(self, evidence):
+    def __init__(self, evidence, *, scope="pull,push"):
+        require(scope in ("pull", "pull,push"), "unexpected registry token scope")
         self.evidence, self.log = evidence, []
         evidence.state["registry_requests"] = self.log
         self.prefix = "/v2/" + REGISTRY_REPOSITORY + "/"
@@ -53,7 +54,7 @@ class Registry:
         query = urllib.parse.urlencode(
             {
                 "service": "ghcr.io",
-                "scope": "repository:" + REGISTRY_REPOSITORY + ":pull,push",
+                "scope": "repository:" + REGISTRY_REPOSITORY + ":" + scope,
             }
         )
         status, headers, raw = self.exchange(

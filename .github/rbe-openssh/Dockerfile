@@ -7,6 +7,7 @@ FROM original-${TARGETARCH}
 
 USER root
 WORKDIR /workspace
+RUN ["/usr/bin/install", "-d", "-o", "0", "-g", "0", "-m", "0555", "/usr/local/lib/hepta-rbe-openssh"]
 COPY --chmod=0444 image_prepare.py tool_supply.py /usr/local/lib/hepta-rbe-openssh/
 RUN ["/usr/bin/python3", "-I", "-B", "/usr/local/lib/hepta-rbe-openssh/image_prepare.py", "install"]
 

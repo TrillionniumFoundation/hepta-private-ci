@@ -22,14 +22,18 @@ from common import (
 )
 
 
-def retained_files(directory, manifest):
-    wanted = {
-        "usr/local/lib/hepta-rbe-openssh/image_prepare.py",
-        "usr/local/lib/hepta-rbe-openssh/tool_supply.py",
-        "usr/bin/ssh-keygen",
-        "usr/local/share/hepta-rbe-openssh/install.json",
-        "usr/local/share/hepta-rbe-openssh/tool-test.json",
-    }
+def retained_files(directory, manifest, wanted=None):
+    wanted = (
+        set(wanted)
+        if wanted is not None
+        else {
+            "usr/local/lib/hepta-rbe-openssh/image_prepare.py",
+            "usr/local/lib/hepta-rbe-openssh/tool_supply.py",
+            "usr/bin/ssh-keygen",
+            "usr/local/share/hepta-rbe-openssh/install.json",
+            "usr/local/share/hepta-rbe-openssh/tool-test.json",
+        }
+    )
     tracked = set(wanted)
     for name in wanted:
         parent = name.rpartition("/")[0]
