@@ -310,20 +310,102 @@ async fn actual_ignore_insert_can_commit_with_zero_changes_and_no_event() {
     library.verify_artifacts().expect("actual inputs unchanged");
 }
 
+/// Own the exact lock fixture child even when an assertion unwinds.
+struct PragmaLockChild(std::process::Child);
+
+impl Drop for PragmaLockChild {
+    fn drop(&mut self) {
+        if matches!(self.0.try_wait(), Ok(Some(_))) {
+            return;
+        }
+        drop(self.0.stdin.take());
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
+
 #[tokio::test]
 #[expect(
     clippy::disallowed_methods,
     reason = "The original SQLx initializer must observe the same exclusive schema lock for comparison with the native initializer's reconstructed error."
 )]
 async fn actual_post_open_pragma_failure_reconstructs_original_sqlx_error() {
+    use std::io::Read;
+    use std::io::Write;
+    use std::process::Command;
+    use std::process::Stdio;
+
+    const LOCK_PATH: &str = "HEPTA_MEMORY_SQLITE_PRAGMA_LOCK_PATH";
+    const TEST: &str = "local_sqlite_durable_profile::native_tests::actual_post_open_pragma_failure_reconstructs_original_sqlx_error";
+    if let Some(path) = std::env::var_os(LOCK_PATH) {
+        let path = PathBuf::from(path);
+        assert!(path.is_absolute());
+        let mut locker = connect(&path).await;
+        sqlx::raw_sql("CREATE TABLE qualification_lock (value INTEGER); BEGIN EXCLUSIVE;")
+            .execute(&mut locker)
+            .await
+            .expect("fixed exclusive schema lock");
+        let pending = path.with_extension("schema-lock-pending");
+        let mut ready = std::fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(&pending)
+            .expect("unique schema lock readiness marker");
+        write!(ready, "{}", std::process::id()).expect("schema lock child identity");
+        ready.sync_all().expect("publish held schema lock");
+        drop(ready);
+        std::fs::rename(pending, path.with_extension("schema-lock-ready"))
+            .expect("publish complete schema lock marker");
+        let mut release = [0_u8; 1];
+        assert_eq!(
+            std::io::stdin().read(&mut release).expect("parent release"),
+            0
+        );
+        sqlx::query("ROLLBACK")
+            .execute(&mut locker)
+            .await
+            .expect("fixture lock rollback");
+        locker.close().await.expect("locker closed");
+        return;
+    }
+
     let library = library();
-    let file = tempfile::NamedTempFile::new().expect("fresh database only");
+    let directory = tempfile::tempdir().expect("private schema lock fixture");
+    let file = tempfile::NamedTempFile::new_in(directory.path()).expect("fresh database only");
     let path = file.path().canonicalize().expect("absolute fixture");
-    let mut locker = connect(&path).await;
-    sqlx::raw_sql("CREATE TABLE qualification_lock (value INTEGER); BEGIN EXCLUSIVE;")
-        .execute(&mut locker)
-        .await
-        .expect("fixed exclusive schema lock");
+    let ready = path.with_extension("schema-lock-ready");
+    // The SQLx SQLite and the private provider have different inode-lock tables.
+    // POSIX locks from one process do not conflict with that same process.
+    // Hold the original SQLx lock in a separate process so both initializers
+    // encounter the same actual file lock, without substituting either provider.
+    let mut locker = PragmaLockChild(
+        Command::new(std::env::current_exe().expect("current test executable"))
+            .args(["--exact", TEST, "--nocapture", "--test-threads=1"])
+            .env(LOCK_PATH, &path)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::inherit())
+            .stderr(Stdio::inherit())
+            .spawn()
+            .expect("original SQLx lock child"),
+    );
+    let ready_deadline = tokio::time::Instant::now() + Duration::from_secs(30);
+    loop {
+        if let Some(status) = locker.0.try_wait().expect("lock child status") {
+            panic!("schema lock child exited before its readiness marker: {status}");
+        }
+        if ready.is_file() {
+            assert_eq!(
+                std::fs::read_to_string(&ready).expect("schema lock marker"),
+                locker.0.id().to_string()
+            );
+            break;
+        }
+        assert!(
+            tokio::time::Instant::now() < ready_deadline,
+            "schema lock child did not become ready"
+        );
+        tokio::time::sleep(Duration::from_millis(10)).await;
+    }
     let mut session = library
         .create_durable_reconcile(/*owner*/ 41, /*database*/ 73, &path)
         .expect("durable profile");
@@ -365,11 +447,22 @@ async fn actual_post_open_pragma_failure_reconstructs_original_sqlx_error() {
     session
         .destroy()
         .expect("failed initializer physically closed");
-    sqlx::query("ROLLBACK")
-        .execute(&mut locker)
-        .await
-        .expect("fixture lock rollback");
-    locker.close().await.expect("locker closed");
+    drop(locker.0.stdin.take().expect("owned lock release pipe"));
+    let close_deadline = tokio::time::Instant::now() + Duration::from_secs(30);
+    loop {
+        if let Some(status) = locker.0.try_wait().expect("lock child close status") {
+            assert!(
+                status.success(),
+                "original SQLx lock child failed: {status}"
+            );
+            break;
+        }
+        assert!(
+            tokio::time::Instant::now() < close_deadline,
+            "schema lock child did not acknowledge rollback and close"
+        );
+        tokio::time::sleep(Duration::from_millis(10)).await;
+    }
     library.verify_artifacts().expect("actual inputs unchanged");
 }
 

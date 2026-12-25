@@ -26,7 +26,7 @@ fn authority() -> ProductionAuthorityLease {
         /*authority_epoch*/ 1,
         /*owner_epoch*/ 2,
         /*lease_expires_at_unix_seconds*/ u64::MAX,
-        ProductionAuthorityToken::from_verified_bytes(b"original opaque token\0tail".to_vec())
+        ProductionAuthorityToken::from_verified_bytes(b"original opaque token:tail".to_vec())
             .unwrap(),
     )
     .unwrap()
@@ -292,9 +292,12 @@ async fn authority_native_real_factory_and_live_writer_keep_opposite_verifier_or
         );
 
         let retained: Arc<dyn ProductionAuthorityVerifier> = verifier.clone();
+        let mut persisted_authority = authority();
+        // The live store persists this setup deadline as a SQLite INTEGER.
+        persisted_authority.lease_expires_at_unix_seconds = i64::MAX as u64;
         let mut writer = ProductionDurableWriter::open_with_live_verifier(
             store.clone(),
-            authority(),
+            persisted_authority,
             retained,
             lease_id,
             /*generation*/ 1,
