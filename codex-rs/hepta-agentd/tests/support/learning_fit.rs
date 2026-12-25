@@ -61,6 +61,63 @@ fn strictly_better(stage: ScoreUse, incumbent: FixedQ32, proposed: FixedQ32) -> 
     Ok(reply[1] == 1)
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Scenario {
+    Stable,
+    Retain,
+    Delayed,
+    Shift,
+    Matched,
+}
+
+impl Scenario {
+    fn first(self) -> &'static str {
+        match self {
+            Self::Retain | Self::Delayed => "abstain",
+            _ => "read",
+        }
+    }
+
+    fn first_use_key(self) -> &'static str {
+        match self {
+            Self::Shift | Self::Matched | Self::Retain => "abstain",
+            _ => "read",
+        }
+    }
+
+    fn second_key(self) -> &'static str {
+        match self {
+            Self::Shift | Self::Matched => "abstain",
+            _ => "read",
+        }
+    }
+
+    fn final_action(self) -> &'static str {
+        match self {
+            Self::Shift | Self::Retain => "abstain",
+            _ => "read",
+        }
+    }
+
+    fn probes(self) -> &'static [&'static str] {
+        match self {
+            Self::Shift => &["abstain", "abstain"],
+            Self::Matched => &["read", "abstain"],
+            _ => &[],
+        }
+    }
+
+    fn case(self) -> &'static str {
+        match self {
+            Self::Stable => "learning_fit::owner_fit_qualified_then_use",
+            Self::Retain => "learning_fit::owner_fit_distribution_change_retains_parent",
+            Self::Delayed => "learning_fit::adopt_after_retention",
+            Self::Shift => "learning_fit::adopt_two_successive_generations",
+            Self::Matched => "learning_fit::retain_on_equal_budget_mixed_probes",
+        }
+    }
+}
+
 struct Fit {
     handle: SharedTerminalRuntimeHandleV1,
     keys: Arc<owners::Signing>,
@@ -192,24 +249,21 @@ impl Fit {
         )
     }
 
+    fn source(&self, snapshot: &Snapshot) -> TestResult<&Capture> {
+        self.captures
+            .iter()
+            .find(|item| item.append.event_digest == snapshot.request.completed_task_receipt)
+            .ok_or_else(|| "missing operation source".into())
+    }
+
     async fn respond(&mut self, stage: Stage, snapshot: &Snapshot) -> TestResult<Option<Receipt>> {
         let coordinator = LearningIterationCoordinatorV1::from_snapshot(snapshot.clone())?;
         assert_eq!(coordinator.next_stage(), Some(stage));
         let mut receipt = fixture::receipt(&coordinator);
         let observation = match stage {
             Stage::Experience => Obs::Experience {
-                episode_digest: self
-                    .captures
-                    .last()
-                    .ok_or("experience")?
-                    .binding
-                    .outcome_support_digest()?,
-                completed_task_receipt: self
-                    .captures
-                    .last()
-                    .ok_or("experience")?
-                    .append
-                    .event_digest,
+                episode_digest: self.source(snapshot)?.binding.outcome_support_digest()?,
+                completed_task_receipt: self.source(snapshot)?.append.event_digest,
             },
             Stage::Dataset => self.freeze(snapshot).await?,
             Stage::Training => self.fit(snapshot).await?,
@@ -300,13 +354,7 @@ impl Fit {
             }
         };
         receipt.evidence_digest = match stage {
-            Stage::Experience => {
-                self.captures
-                    .last()
-                    .ok_or("experience")?
-                    .append
-                    .chain_digest
-            }
+            Stage::Experience => self.source(snapshot)?.append.chain_digest,
             Stage::Dataset => {
                 self.frozen
                     .as_ref()
@@ -426,8 +474,12 @@ mod continuation;
 #[path = "learning_restart.rs"]
 mod restart;
 
-fn test_request() -> LearningIterationRequestV1 {
+fn test_request(scenario: Scenario) -> LearningIterationRequestV1 {
     let mut request = fixture::request();
+    if !scenario.probes().is_empty() {
+        // Four additional probe tasks, two signed records per task.
+        request.budget.maximum_dataset_rows = 18;
+    }
     request.budget.maximum_dataset_bytes = 65_536;
     request.budget.maximum_artifact_bytes = 65_536;
     request.budget.maximum_training_milliseconds = 5_000;
@@ -437,15 +489,16 @@ fn test_request() -> LearningIterationRequestV1 {
     request
 }
 
-async fn exercise(key: &'static str) -> TestResult<()> {
+async fn exercise(scenario: Scenario) -> TestResult<()> {
+    let key = scenario.first();
     if let Ok(control) = std::env::var(restart::CONTROL) {
-        return restart::resume(key, &control);
+        return restart::resume(scenario, &control);
     }
     let server = responses::start_mock_server().await;
     let mut handle = None;
     let mut host = host::DriverHost::start_configured(
         &server.uri(),
-        /*expected_turns*/ 8,
+        8 + 2 * u8::try_from(scenario.probes().len())?,
         |config, ledger, signing| {
             let (worker, driver) =
                 AgentdLearningRuntimeV1::channel(ledger.clone(), Arc::clone(&signing.verifier));
@@ -474,7 +527,7 @@ async fn exercise(key: &'static str) -> TestResult<()> {
         "read",
     )
     .await?;
-    let mut request = test_request();
+    let mut request = test_request(scenario);
     request.agent_id = fixture::id(host.identity.agent_id.as_str());
     request.source_run_id = a2.binding.observation.run_id.clone();
     request.completed_task_receipt = a2.append.event_digest;
@@ -578,7 +631,15 @@ async fn exercise(key: &'static str) -> TestResult<()> {
         ports.read_candidate()?
     };
     assert_eq!(action, key);
-    let c = trial(&mut host, &mut control, &server, "c-next-use", action, key).await?;
+    let c = trial(
+        &mut host,
+        &mut control,
+        &server,
+        "c-next-use",
+        action,
+        scenario.first_use_key(),
+    )
+    .await?;
     let mut checkpoint = selected.clone();
     checkpoint.extend_from_slice(c.append.event_digest.as_array());
     persist(&directory.join("checkpoint"), &checkpoint)?;
@@ -599,6 +660,7 @@ async fn exercise(key: &'static str) -> TestResult<()> {
         &ports,
         &done,
         history,
+        scenario,
     )
     .await?;
     host.shutdown().await;
@@ -625,19 +687,40 @@ async fn exercise(key: &'static str) -> TestResult<()> {
         .clone();
     assert_eq!(chosen.digest()?.as_array(), selected.as_slice());
     drop(recovered);
-    restart::confirm(key, &ports, &binding, &done, &chosen, &second)
+    restart::confirm(scenario, &ports, &binding, &done, &chosen, &second)
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn owner_fit_qualified_then_use() -> TestResult<()> {
     tokio::task::LocalSet::new()
-        .run_until(exercise("read"))
+        .run_until(exercise(Scenario::Stable))
         .await
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn owner_fit_distribution_change_retains_parent() -> TestResult<()> {
     tokio::task::LocalSet::new()
-        .run_until(exercise("abstain"))
+        .run_until(exercise(Scenario::Retain))
+        .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn adopt_after_retention() -> TestResult<()> {
+    tokio::task::LocalSet::new()
+        .run_until(exercise(Scenario::Delayed))
+        .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn adopt_two_successive_generations() -> TestResult<()> {
+    tokio::task::LocalSet::new()
+        .run_until(exercise(Scenario::Shift))
+        .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn retain_on_equal_budget_mixed_probes() -> TestResult<()> {
+    tokio::task::LocalSet::new()
+        .run_until(exercise(Scenario::Matched))
         .await
 }

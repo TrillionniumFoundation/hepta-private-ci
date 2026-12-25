@@ -106,10 +106,10 @@ def execute(crate,ops,owned):
             stop.set()
             worker.join()
     check(not errors,"invalid exchanges")
-    check(totals["evaluate"]==4 and totals["evaluate_accept"]==1 and totals["evaluate_ties"]==2,
+    check(totals["evaluate"]==10 and totals["evaluate_accept"]==5 and totals["evaluate_ties"]==3,
           "two held-out pairs per fixture")
-    check(totals["recover"]==1 and totals["recover_accept"]==1,"missing recovered model")
-    check(totals["predict"]==6 and totals["predict_accept"]==5,"candidate and parent projections")
+    check(totals["recover"]==5 and totals["recover_accept"]==4,"missing recovered model")
+    check(totals["predict"]==18 and totals["predict_accept"]==15,"candidate and parent projections")
     return dict(calls=totals,package=PIN,loaded=len(owned),available=len(ops),
                 used=["verify","lineage_pick"],authority=False,fixture=True,
                 code=sha256(Path(__file__).read_bytes()).hexdigest())

@@ -16,6 +16,8 @@ pub(super) struct CompletedRound {
     pub(super) storage: tempfile::TempDir,
     pub(super) rule: Digest32,
     pub(super) head: Digest32,
+    pub(super) pin: TabularPayloadPinV1,
+    pub(super) selected: Digest32,
 }
 
 pub(super) async fn second_round(
@@ -26,6 +28,7 @@ pub(super) async fn second_round(
     previous: &Fit,
     done: &Snapshot,
     history: Vec<Capture>,
+    scenario: Scenario,
 ) -> TestResult<CompletedRound> {
     let state = LearningIterationCoordinatorV1::from_snapshot(done.clone())?;
     let selected = state.next_task_bundle().ok_or("previous selection")?;
@@ -97,6 +100,17 @@ pub(super) async fn second_round(
             .await,
         Ok(())
     );
+    // The source remains the previous C. Additional signed observations
+    // are available for fitting only after C completes and before A2 freezes.
+    for (i, key) in scenario.probes().iter().enumerate() {
+        for action in ["read", "abstain"] {
+            let label = format!("probe-{i}-{action}");
+            ports
+                .captures
+                .push(trial(host, control, server, &label, action, key).await?);
+        }
+    }
+    assert_eq!(ports.captures.len(), 5 + 2 * scenario.probes().len());
     assert_eq!(
         lane.drive(&mut ports).await,
         Ok(Progress::Pending(Stage::Evaluation))
@@ -107,10 +121,70 @@ pub(super) async fn second_round(
         previous.read_candidate()?
     };
     let proposal = ports.read_candidate()?;
-    assert_eq!(proposal, parent_action);
-    let left = trial(host, control, server, "b2-proposal", proposal, "read").await?;
-    let right = trial(host, control, server, "b2-parent", parent_action, "read").await?;
-    assert_eq!(left.intent.outcome.value, right.intent.outcome.value);
+    assert_eq!(parent_action, scenario.first());
+    assert_eq!(proposal, scenario.final_action());
+    let fitted = ports.fitted.as_ref().ok_or("fit")?;
+    let model = fitted.trained.artifact();
+    let Obs::Training { candidate, .. } = &fitted.observation else {
+        return Err("missing second training observation".into());
+    };
+    assert_eq!(candidate.generation, selected.generation.next()?);
+    assert_eq!(candidate.rollback_predecessor, Some(selected.digest()?));
+    assert_eq!(
+        candidate
+            .training_lineage
+            .as_ref()
+            .ok_or("lineage")?
+            .source_bundle,
+        selected.digest()?
+    );
+    let pin = TabularPayloadPinV1 {
+        payload_digest: candidate.components.heads,
+        artifact_digest: model.artifact_digest,
+        objective_digest: model.objective_digest,
+        dataset_digest: model.dataset_digest,
+        sensor_core_digest: model.sensor_core_digest,
+        training_profile_digest: model.training_profile_digest,
+        generation: model.generation,
+    };
+    let candidate_id = candidate.digest()?;
+    let loaded =
+        LoadedTabularOperatorV1::from_pinned_payload(&std::fs::read(dir.join("candidate"))?, &pin)?;
+    let (hits_read, n_read, hits_skip, n_skip) = match scenario {
+        Scenario::Stable => (3, 3, 0, 2),
+        Scenario::Retain => (1, 2, 2, 3),
+        Scenario::Delayed => (1, 2, 1, 3),
+        Scenario::Shift => (2, 5, 2, 4),
+        Scenario::Matched => (3, 5, 1, 4),
+    };
+    for (action, hits, count) in [("read", hits_read, n_read), ("abstain", hits_skip, n_skip)] {
+        let actual = loaded
+            .predict(&ports.profile.sensor_id, &fixture::id(action))?
+            .value
+            .raw();
+        assert_eq!(
+            actual,
+            (i64::from(hits) * FixedQ32::ONE.raw() + i64::from(count / 2)) / i64::from(count)
+        );
+    }
+    let left = trial(
+        host,
+        control,
+        server,
+        "b2-proposal",
+        proposal,
+        scenario.second_key(),
+    )
+    .await?;
+    let right = trial(
+        host,
+        control,
+        server,
+        "b2-parent",
+        parent_action,
+        scenario.second_key(),
+    )
+    .await?;
     let measured = if strictly_better(
         ScoreUse::Evaluate,
         right.intent.outcome.value.ok_or("right")?,
@@ -120,6 +194,14 @@ pub(super) async fn second_round(
     } else {
         LearningEvaluationDispositionV1::NoUpdate
     };
+    let adopted = matches!(scenario, Scenario::Delayed | Scenario::Shift);
+    assert_eq!(
+        measured == LearningEvaluationDispositionV1::Qualified,
+        adopted
+    );
+    if !adopted {
+        assert_eq!(left.intent.outcome.value, right.intent.outcome.value);
+    }
     ports.evaluation = Some((
         measured,
         Digest32::of_parts(&[
@@ -133,22 +215,65 @@ pub(super) async fn second_round(
         Ok(Progress::Pending(Stage::NextUse))
     );
     let mut checkpoint = std::fs::read(dir.join("selection"))?;
-    assert_eq!(checkpoint, selected.digest()?.as_array());
-    let next = trial(host, control, server, "c2-next", parent_action, "read").await?;
+    let chosen = if adopted {
+        candidate_id
+    } else {
+        selected.digest()?
+    };
+    assert_eq!(checkpoint, chosen.as_array());
+    let action = if adopted {
+        let mut transition = selected.digest()?.as_array().to_vec();
+        transition.extend_from_slice(&checkpoint);
+        persist(&dir.join("cutover"), &transition)?;
+        ports.read_candidate()?
+    } else {
+        parent_action
+    };
+    let next = trial(
+        host,
+        control,
+        server,
+        "c2-next",
+        action,
+        scenario.second_key(),
+    )
+    .await?;
+    assert_eq!(
+        next.intent.outcome.value == Some(FixedQ32::ONE),
+        !matches!(scenario, Scenario::Retain | Scenario::Matched)
+    );
     checkpoint.extend_from_slice(next.append.event_digest.as_array());
     persist(&dir.join("checkpoint"), &checkpoint)?;
     ports.used = Some(next);
     let Ok(Progress::Complete(final_state)) = lane.drive(&mut ports).await else {
         return Err("second use not acknowledged".into());
     };
-    assert_eq!(final_state.receipts.len(), 6);
+    assert_eq!(final_state.receipts.len(), if adopted { 7 } else { 6 });
+    assert_eq!(ports.dispatched.len(), final_state.receipts.len());
     assert_eq!(final_state.request.selected_bundle, *selected);
     assert_ne!(final_state.head_digest, done.head_digest);
-    assert_eq!(host.records().await?.len(), 16);
-    assert!(matches!(&final_state.receipts[5].observation,
-        Obs::RetainedModelNextUse { retained_bundle, .. } if *retained_bundle==selected.digest()?));
+    assert_eq!(
+        host.records().await?.len(),
+        16 + 4 * scenario.probes().len()
+    );
+    let last = &final_state
+        .receipts
+        .last()
+        .ok_or("missing next use")?
+        .observation;
+    if adopted {
+        assert!(
+            matches!(last, Obs::NextUse { candidate_bundle, .. } if *candidate_bundle == chosen)
+        );
+    } else {
+        assert!(
+            matches!(last, Obs::RetainedModelNextUse { retained_bundle, .. } if *retained_bundle == chosen)
+        );
+    }
     Ok(CompletedRound {
         storage: ports.storage,
+        selected: chosen,
+        pin,
         rule,
         head: final_state.head_digest,
     })

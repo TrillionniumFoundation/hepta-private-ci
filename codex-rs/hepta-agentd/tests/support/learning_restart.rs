@@ -5,7 +5,7 @@ use super::*;
 
 pub(super) const CONTROL: &str = "HEPTA_TERMINAL_FIT_RESTART";
 
-pub(super) fn resume(expected: &str, control: &str) -> TestResult<()> {
+pub(super) fn resume(scenario: Scenario, control: &str) -> TestResult<()> {
     let parts: Vec<String> = serde_json::from_str(control)?;
     let [
         agent,
@@ -25,11 +25,17 @@ pub(super) fn resume(expected: &str, control: &str) -> TestResult<()> {
         next_dir,
         next_rule,
         next_head,
+        next_selected,
+        next_payload,
+        next_artifact,
+        next_dataset,
+        next_sensor,
+        next_profile,
     ] = parts.as_slice()
     else {
         return Err("invalid recovery inputs".into());
     };
-    let mut request = test_request();
+    let mut request = test_request(scenario);
     request.agent_id = fixture::id(agent);
     request.source_run_id = fixture::id(source);
     request.completed_task_receipt = task.parse()?;
@@ -90,7 +96,7 @@ pub(super) fn resume(expected: &str, control: &str) -> TestResult<()> {
         )?);
         "read"
     };
-    assert_eq!(decision, expected);
+    assert_eq!(decision, scenario.first());
     let first = owner.snapshot().expect("first recovery");
     verify_files(here, first, chosen)?;
     let mut request = first.request.clone();
@@ -136,13 +142,46 @@ pub(super) fn resume(expected: &str, control: &str) -> TestResult<()> {
     );
     let final_state = second.snapshot().expect("second recovery");
     assert_eq!(final_state.head_digest.to_string(), *next_head);
-    assert_eq!(final_state.receipts.len(), 6);
-    assert_eq!(
-        second.selected().expect("continuation choice"),
-        Some(chosen)
-    );
-    verify_files(next, final_state, chosen)?;
-    persist(&next.join("readback"), decision.as_bytes())?;
+    let resumed = second
+        .selected()
+        .expect("continuation choice")
+        .ok_or("selection")?;
+    assert_eq!(resumed.digest()?.to_string(), *next_selected);
+    verify_files(next, final_state, resumed)?;
+    let action = if resumed == chosen {
+        assert_eq!(final_state.receipts.len(), 6);
+        decision
+    } else {
+        assert_eq!(final_state.receipts.len(), 7);
+        assert_eq!(resumed.rollback_predecessor, Some(chosen.digest()?));
+        assert_eq!(resumed.generation, chosen.generation.next()?);
+        let lineage = resumed.training_lineage.as_ref().ok_or("second lineage")?;
+        assert_eq!(lineage.source_bundle, chosen.digest()?);
+        assert_eq!(lineage.update_rule, next_rule.parse()?);
+        let second_pin = TabularPayloadPinV1 {
+            payload_digest: next_payload.parse()?,
+            artifact_digest: next_artifact.parse()?,
+            objective_digest: objective.parse()?,
+            dataset_digest: next_dataset.parse()?,
+            sensor_core_digest: next_sensor.parse()?,
+            training_profile_digest: next_profile.parse()?,
+            generation: resumed.generation,
+        };
+        assert_eq!(second_pin.payload_digest, resumed.components.heads);
+        assert_eq!(second_pin.dataset_digest, lineage.dataset);
+        let payload = std::fs::read(next.join("candidate"))?;
+        let loaded = LoadedTabularOperatorV1::from_pinned_payload(&payload, &second_pin)?;
+        let sense = fixture::id("terminal");
+        let read = loaded.predict(&sense, &fixture::id("read"))?;
+        let abstain = loaded.predict(&sense, &fixture::id("abstain"))?;
+        if strictly_better(ScoreUse::Recover, abstain.value, read.value)? {
+            "read"
+        } else {
+            "abstain"
+        }
+    };
+    assert_eq!(action, scenario.final_action());
+    persist(&next.join("readback"), action.as_bytes())?;
     persist(Path::new("readback"), decision.as_bytes())?;
     Ok(())
 }
@@ -188,7 +227,7 @@ fn verify_files(
 }
 
 pub(super) fn confirm(
-    key: &str,
+    scenario: Scenario,
     ports: &Fit,
     binding: &Binding,
     snapshot: &Snapshot,
@@ -225,12 +264,14 @@ pub(super) fn confirm(
             .to_owned(),
         second.rule.to_string(),
         second.head.to_string(),
+        second.selected.to_string(),
+        second.pin.payload_digest.to_string(),
+        second.pin.artifact_digest.to_string(),
+        second.pin.dataset_digest.to_string(),
+        second.pin.sensor_core_digest.to_string(),
+        second.pin.training_profile_digest.to_string(),
     ])?;
-    let case = if key == "read" {
-        "learning_fit::owner_fit_qualified_then_use"
-    } else {
-        "learning_fit::owner_fit_distribution_change_retains_parent"
-    };
+    let case = scenario.case();
     let child = std::process::Command::new(std::env::current_exe()?)
         .current_dir(ports.storage.path())
         .env(CONTROL, control)
@@ -239,11 +280,11 @@ pub(super) fn confirm(
     assert!(child.success());
     assert_eq!(
         std::fs::read(second.storage.path().join("readback"))?,
-        key.as_bytes()
+        scenario.final_action().as_bytes()
     );
     assert_eq!(
         std::fs::read(ports.storage.path().join("readback"))?,
-        key.as_bytes()
+        scenario.first().as_bytes()
     );
     Ok(())
 }
