@@ -448,3 +448,317 @@ def recheck_fixed_inputs():
         observed, _, _ = read_file(Path(value["path"]), value["metadata"], limit=REPORT_LIMIT)
         need(observed == value["pin"], "fixed_proof_or_authority_changed")
 
+
+def operation_intent(seq, package, kind, relative):
+    value = package["files"][relative]["metadata"] if kind == "unlink" else package["directories"][relative]
+    return {"event": "intent", "seq": seq, "root_version": CONTEXT["version"],
+            "package": package["name"], "kind": kind, "relative": relative,
+            "expected_device": value[0], "expected_inode": value[1]}
+
+
+def operation_done(seq):
+    return {"event": "done", "seq": seq, "observed_remaining_links": 0, "parent_directory_fsynced": True}
+
+
+def validate_all():
+    STATE["phase"] = "complete_selected_set_and_content_validation"
+    version, root_record = CONTEXT["version"], CONTEXT["root_record"]
+    src, registry = BASES[version] / "src", BASES[version] / "src" / REGISTRY
+    inspect(src, root_record["metadata"], directory=True)
+    CONTEXT["registry_metadata"] = inspect(registry, root_record["registry_metadata"], directory=True)
+    for package in PACKAGES:
+        STATE["active_package"] = package["name"]
+        verify_package(package)
+    recheck_fixed_inputs()
+    for package in PACKAGES:
+        for relative, row in package["files"].items():
+            inspect(package["path"] / relative, row["metadata"])
+        for relative, value in package["directories"].items():
+            inspect(package["path"] / relative, value, directory=True)
+        archive = package["summary"]["archive"]
+        inspect(Path(archive["path"]), archive["metadata"])
+    inspect(src, root_record["metadata"], directory=True)
+    inspect(registry, CONTEXT["registry_metadata"], directory=True)
+    operations, digest, reserved = [], sha256(), 0
+    for package in PACKAGES:
+        entries = [("unlink", r) for r in sorted(package["files"])]
+        entries += [("rmdir", r) for r in sorted(package["directories"],
+                    key=lambda s: (len(PurePosixPath(s).parts), s), reverse=True)]
+        for kind, relative in entries:
+            seq = len(operations)
+            need(seq < LIMITS["mutation_calls"], "mutation_count_before_delete")
+            intent = operation_intent(seq, package, kind, relative)
+            raw = encode(intent)
+            reserved += len(raw) + len(encode(operation_done(seq)))
+            digest.update(raw)
+            operations.append((package, kind, relative, intent))
+    need(reserved <= OUTPUT_LIMIT - RESERVED - COST["written_bytes"], "entire_journal_reserved_before_delete")
+    CONTEXT["selection_fully_validated"] = True
+    CONTEXT["operation_count"], CONTEXT["operation_plan_sha256"] = len(operations), digest.hexdigest()
+    validation = {"schema": "hepta.registry-source-retirement.validation.v1",
+                  "source": INPUTS["source"], "authority": INPUTS["authority"],
+                  "probe_status_preserved": CONTEXT["probe_status"], "proof_inputs": {
+                      name: INPUTS[name] for name in REPORT_NAMES},
+                  "root_version": version, "root_record": root_record,
+                  "selected_count": len(PACKAGES), "operation_count": len(operations),
+                  "operation_plan_sha256": digest.hexdigest(), "journal_bytes_reserved": reserved,
+                  "packages": [{"name": p["name"], "source_set_sha256": p["summary"]["source_set_sha256"],
+                                "files": len(p["files"]), "directories": len(p["directories"]),
+                                "archive": p["summary"]["archive"]} for p in PACKAGES],
+                  "scope": "full current selected names, content hashes and metadata checked before first namespace mutation",
+                  "last_all_selected_metadata_equal": True, "global_writer_absence_proved": False}
+    writer = Log("VALIDATION.json")
+    writer.put(validation)
+    writer.close()
+    header = {"event": "authorized_plan", "authority_sha256": INPUTS["authority"]["pin"]["sha256"],
+              "operation_plan_sha256": digest.hexdigest(), "root_version": version,
+              "operation_count": len(operations), "probe_original_status": CONTEXT["probe_status"]}
+    need(reserved + len(encode(header)) <= OUTPUT_LIMIT - RESERVED - COST["written_bytes"],
+         "journal_and_validation_fit_before_delete")
+    Log("JOURNAL.jsonl").put(header, durable=True)
+    sync(OUT_FD)
+    STATE["active_package"] = None
+    return operations
+
+
+def open_parent(registry_fd, package, relative):
+    metadata(os.fstat(registry_fd), CONTEXT["registry_metadata"], directory=True)
+    fds = []
+    try:
+        current = os.open(package["name"], os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC,
+                          dir_fd=registry_fd)
+        fds.append(current)
+        metadata(os.fstat(current), DIR_NOW[(package["name"], "")], directory=True)
+        parent = str(PurePosixPath(relative).parent)
+        if parent != ".":
+            built = []
+            for part in PurePosixPath(parent).parts:
+                built.append(part)
+                current = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC,
+                                  dir_fd=current)
+                fds.append(current)
+                metadata(os.fstat(current), DIR_NOW[(package["name"], "/".join(built))], directory=True)
+        return current, fds, "" if parent == "." else parent
+    except BaseException as exc:
+        close_fds(reversed(fds), exc)
+        raise
+
+
+def unlink_or_empty_directory(registry_fd, package, kind, relative, intent):
+    clock()
+    source_record = package["files"][relative] if kind == "unlink" else None
+    expected = source_record["metadata"] if source_record else DIR_NOW[(package["name"], relative)]
+    fds, object_fd = [], None
+    parent_relative, failure = None, None
+    try:
+        if relative:
+            parent_fd, fds, parent_relative = open_parent(registry_fd, package, relative)
+            name = PurePosixPath(relative).name
+        else:
+            parent_fd, name = registry_fd, package["name"]
+            metadata(os.fstat(parent_fd), CONTEXT["registry_metadata"], directory=True)
+        parent_expected = DIR_NOW[(package["name"], parent_relative)] if relative else CONTEXT["registry_metadata"]
+        parent_before = metadata(os.fstat(parent_fd), parent_expected, directory=True)
+        before = metadata(os.stat(name, dir_fd=parent_fd, follow_symlinks=False), expected,
+                          directory=kind == "rmdir")
+        flags = os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW
+        if kind == "rmdir":
+            flags |= os.O_DIRECTORY
+        object_fd = os.open(name, flags, dir_fd=parent_fd)
+        metadata(os.fstat(object_fd), before, directory=kind == "rmdir")
+        if kind == "unlink":
+            observed, _ = read_fd(object_fd, before)
+            need(observed == source_record["pin"], "last_full_file_hash_before_unlink")
+        else:
+            with os.scandir(object_fd) as entries:
+                for entry in entries:
+                    charge_entry()
+                    raise RuntimeError("selected_directory_not_empty:" + entry.name)
+        metadata(os.stat(name, dir_fd=parent_fd, follow_symlinks=False), before,
+                 directory=kind == "rmdir")
+        metadata(os.fstat(parent_fd), parent_before, directory=True)
+        LOGS["JOURNAL.jsonl"].put(intent, durable=True)
+        STATE["pending"] = dict(intent, namespace_call_returned=False, inode_unlinked_observed=False)
+        clock()
+        metadata(os.fstat(parent_fd), parent_before, directory=True)
+        metadata(os.stat(name, dir_fd=parent_fd, follow_symlinks=False), before,
+                 directory=kind == "rmdir")
+        metadata(os.fstat(object_fd), before, directory=kind == "rmdir")
+        STATE["namespace_calls_attempted"] += 1
+        need(STATE["namespace_calls_attempted"] <= LIMITS["mutation_calls"], "mutation_call_limit")
+        if kind == "unlink":
+            os.unlink(name, dir_fd=parent_fd)
+        else:
+            os.rmdir(name, dir_fd=parent_fd)
+        STATE["namespace_calls_returned"] += 1
+        STATE["pending"]["namespace_call_returned"] = True
+        after = stamp(os.fstat(object_fd))
+        need(after[:5] == before[:5] and after[5] == 0 and
+             (kind == "rmdir" or (after[6], after[7], after[9]) == (before[6], before[7], before[9])),
+             "opened_expected_inode_observed_unlinked")
+        STATE["pending"]["inode_unlinked_observed"] = True
+        sync(parent_fd)
+        parent_after = metadata(os.fstat(parent_fd), directory=True)
+        need(parent_after[:5] == parent_before[:5] and
+             parent_after[5] == parent_before[5] - (1 if kind == "rmdir" else 0),
+             "parent_stable_identity_and_expected_link_delta")
+        if relative:
+            DIR_NOW[(package["name"], parent_relative)] = parent_after
+        else:
+            CONTEXT["registry_metadata"] = parent_after
+        LOGS["JOURNAL.jsonl"].put(operation_done(intent["seq"]), durable=True)
+        STATE["confirmed_operations"] += 1
+        if kind == "unlink":
+            STATE["removed_regular_files"] += 1
+            STATE["removed_logical_file_bytes"] += before[6]
+            STATE["removed_file_512_blocks"] += before[9]
+        else:
+            STATE["removed_directories"] += 1
+        STATE["pending"] = None
+    except BaseException as exc:
+        failure = exc
+        raise
+    finally:
+        close_fds([object_fd] + list(reversed(fds)), failure)
+
+
+def apply_plan(operations):
+    version = CONTEXT["version"]
+    src = BASES[version] / "src"
+    src_fd, registry_fd, failure = None, None, None
+    STATE["phase"] = "retiring_explicit_checked_names"
+    try:
+        inspect(src, CONTEXT["root_record"]["metadata"], directory=True)
+        src_fd = os.open(src, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        metadata(os.fstat(src_fd), CONTEXT["root_record"]["metadata"], directory=True)
+        registry_fd = os.open(REGISTRY, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC,
+                              dir_fd=src_fd)
+        metadata(os.fstat(registry_fd), CONTEXT["registry_metadata"], directory=True)
+        for package, kind, relative, intent in operations:
+            STATE["active_package"] = package["name"]
+            metadata(os.stat(REGISTRY, dir_fd=src_fd, follow_symlinks=False),
+                     CONTEXT["registry_metadata"], directory=True)
+            unlink_or_empty_directory(registry_fd, package, kind, relative, intent)
+        STATE["phase"] = "post_retirement_preserved_inputs"
+        for package in PACKAGES:
+            try:
+                os.stat(package["name"], dir_fd=registry_fd, follow_symlinks=False)
+            except FileNotFoundError:
+                pass
+            else:
+                raise RuntimeError("selected_package_reappeared:" + package["name"])
+            archive = package["summary"]["archive"]
+            observed, _, _ = read_file(Path(archive["path"]), archive["metadata"])
+            need(observed == archive["pin"], "retained_archive_after_full_hash")
+        metadata(os.fstat(registry_fd), CONTEXT["registry_metadata"], directory=True)
+        inspect(src, CONTEXT["root_record"]["metadata"], directory=True)
+        recheck_fixed_inputs()
+        need(STATE["pending"] is None and STATE["confirmed_operations"] == len(operations),
+             "all_explicit_operations_confirmed")
+        LOGS["JOURNAL.jsonl"].put({"event": "retirement_complete",
+             "confirmed_operations": len(operations), "all_retained_archives_after_full_hash": True},
+             final=True, durable=True)
+        STATE["phase"], STATE["active_package"] = "completed", None
+    except BaseException as exc:
+        failure = exc
+        raise
+    finally:
+        close_fds([registry_fd, src_fd], failure)
+
+
+def main():
+    global OUT_FD, OUTPUT
+    passed, ready, final_error = False, False, None
+    try:
+        need(len(sys.argv) == 4 and hexword(sys.argv[1]) and sys.argv[2] in ("1", "5") and
+             hexword(sys.argv[3]), "source_sha_root_version_authority_sha")
+        version = int(sys.argv[2])
+        OUTPUT = ROOT / ("root_v" + str(version) + "_run_v1")
+        need(Path(__file__).absolute() == SOURCE, "fixed_apply_source_path")
+        inspect(ROOT, directory=True)
+        OUTPUT.mkdir(mode=0o700)
+        output_meta = inspect(OUTPUT, directory=True)
+        OUT_FD = os.open(OUTPUT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        metadata(os.fstat(OUT_FD), output_meta, directory=True)
+        ready = True
+        source_pin, _, source_meta = read_file(SOURCE, limit=128 * 1024)
+        need(source_pin["sha256"] == sys.argv[1], "actual_apply_source_sha256")
+        INPUTS["source"] = {"path": str(SOURCE), "pin": source_pin, "metadata": source_meta}
+        STATE["phase"] = "root_authority_and_single_probe"
+        authorize(version, sys.argv[1], sys.argv[3])
+        operations = validate_all()
+        need(not STATE["cleanup_errors"], "no_cleanup_failure_before_any_mutation")
+        apply_plan(operations)
+        passed = not STATE["cleanup_errors"]
+    except BaseException as exc:
+        if STATE["first_error"] is None:
+            STATE["first_error"] = err(exc)
+    for name in ("VALIDATION.json", "JOURNAL.jsonl"):
+        if name in LOGS and not LOGS[name].close_attempted:
+            try:
+                LOGS[name].close()
+            except BaseException as exc:
+                STATE["cleanup_errors"].append({"phase": "close_" + name, **err(exc)})
+                if STATE["first_error"] is None:
+                    STATE["first_error"] = err(exc)
+    passed = passed and STATE["first_error"] is None and not STATE["cleanup_errors"]
+    result = {"schema": "hepta.registry-source-retirement.result.v1", "passed": passed,
+              "state": STATE, "limits": LIMITS, "fixed_inputs": INPUTS,
+              "root_version": CONTEXT.get("version"), "selected_count": len(PACKAGES),
+              "selection_fully_validated_before_mutation": CONTEXT.get("selection_fully_validated", False),
+              "operation_count": CONTEXT.get("operation_count"),
+              "operation_plan_sha256": CONTEXT.get("operation_plan_sha256"),
+              "original_probe_status_preserved": CONTEXT.get("probe_status"),
+              "actual_probe_h_as_authorized_by_root": CONTEXT.get("probe_h"),
+              "no_rollback_attempted": True, "unselected_packages_not_intentionally_modified": True,
+              "global_writer_absence_proved": False,
+              "concurrent_namespace_race_eliminated": False,
+              "free_disk_bytes_not_measured": True,
+              "cost_before_result": dict(COST), "elapsed_seconds_before_result": time.monotonic() - START,
+              "files_before_result": {k: v.identity() for k, v in LOGS.items()},
+              "python": {"executable": sys.executable, "version": sys.version},
+              "network_calls": 0, "model_calls": 0, "cargo_calls": 0}
+    if ready:
+        try:
+            writer = Log("RESULT.json")
+            writer.put(result, final=True)
+            writer.close()
+            manifest = Log("MANIFEST.json")
+            manifest.put({"schema": "hepta.registry-source-retirement.manifest.v1",
+                          "files": {k: v.identity() for k, v in LOGS.items() if k != "MANIFEST.json"},
+                          "passed": passed, "first_error": STATE["first_error"],
+                          "cost_before_manifest": dict(COST)}, final=True)
+            manifest.close()
+            clock(final=True)
+            need(stamp(OUTPUT.lstat())[:2] == output_meta[:2] and
+                 OUTPUT.resolve(strict=True) == OUTPUT, "retained_owned_report_directory")
+            sync(OUT_FD)
+        except BaseException as exc:
+            final_error = err(exc)
+    for name, writer in LOGS.items():
+        if not writer.close_attempted:
+            try:
+                writer.close()
+            except BaseException as exc:
+                STATE["cleanup_errors"].append({"phase": "last_close_" + name, **err(exc)})
+                if final_error is None:
+                    final_error = err(exc)
+    if OUT_FD is not None:
+        try:
+            os.close(OUT_FD)
+        except BaseException as exc:
+            if final_error is None:
+                final_error = err(exc)
+        OUT_FD = None
+    completed = passed and ready and final_error is None
+    sys.stdout.write(json.dumps({"passed": completed, "first_error": STATE["first_error"],
+         "final_error": final_error, "confirmed_operations": STATE["confirmed_operations"],
+         "pending": STATE["pending"], "removed_regular_files": STATE["removed_regular_files"],
+         "removed_directories": STATE["removed_directories"],
+         "result": LOGS["RESULT.json"].identity() if "RESULT.json" in LOGS else None,
+         "cost_after_reports": COST}, sort_keys=True, allow_nan=False) + "\n")
+    return 0 if completed else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
