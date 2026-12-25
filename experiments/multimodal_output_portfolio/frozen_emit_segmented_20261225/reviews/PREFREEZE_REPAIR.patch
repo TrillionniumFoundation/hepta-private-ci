@@ -1,0 +1,186 @@
+--- previous/METHODS_ZH.md
++++ revised/METHODS_ZH.md
+@@ -29,3 +29,7 @@
+ 每段采用原r2 journal的固定f_max/g_max，调度式1.5×8×(49f_max+4g_max)+90；49包括4×12候选与首段anchor一次。后段使用同一保守式。它不是最坏运行时间证明。实际executor施加外层120/600秒，child分别110/570秒；ZIP的32MiB限制是事后检查。
+ 
+ 所有首次失败、stdout/stderr、完整源/输入、参数/路径/决策和实际成本原件均保留。超时不自动重跑模型计算。没有新定时任务或云认证查询，也不把本地执行称为Colab。尚不声称生成质量提升、全局最优或所有研究问题闭合。
++
++## 冻结前停止边界修正
++
++原5b98草稿未执行。独审发现search_exhausted时current仍为梯度点，不能要求它等于最后一个已付候选调用。修订只在新续跑层为已完成operation补入同次参数digest，current须对应一个真实完成记录并与保存参数一致；其后的拒绝调用全部留账。新增固定12候选全拒绝后恢复与先拒绝再零步的纯fixture资格，终止状态不得重新推进。原23源码与真实训练协议不变。
+--- previous/PREFREEZE_REVISION.json
++++ revised/PREFREEZE_REVISION.json
+@@ -0,0 +1,16 @@
++{
++  "schema": "hepta.frozen-emit.continuation-prefreeze-revision.v1",
++  "original_manifest": "5b98f48abc57a749a78bbe6070af0322c94b6c0368910425750afca265f1fd7d",
++  "original_source_archive_sha256": "2eb4909bf3d111e394c210ca7be2f3a7669599cc9cdfd5818a0929ee0dd02c22",
++  "independent_review_sha256": "0c5677ef9160cdecc35e47d8218d7a2d4e491cdda73f3f4952ba4a64ad07ca7b",
++  "issue": "A legal exhausted search retains current at the gradient point, earlier than its12 paid rejected candidates. Requiring current to be the last operation rejects legal termination.",
++  "repair": "The new runner records each completed assessment parameter digest. Current ID must reference a completed record at the saved parameters, not necessarily the last paid call. Original23 files remain unchanged.",
++  "regressions": [
++    "12 candidate vetoes followed by exact exhausted checkpoint restore",
++    "terminal state cannot continue, before any additional call",
++    "fixed scalar1/ascent2^-59: first rejected candidate then zero representable step, preserving the paid first call"
++  ],
++  "original_scientific_executions": 0,
++  "revised_scientific_executions": 0,
++  "no_numerical_training_protocol_change": true
++}
+--- previous/PROTOCOL.json
++++ revised/PROTOCOL.json
+@@ -78,7 +78,13 @@
+     "gradient_calls": 0,
+     "refusals": 16,
+     "Hepta_training_updates": 0,
+-    "old_suite_repeated": false
++    "old_suite_repeated": false,
++    "stopped_boundaries": {
++      "search_exhausted": "current gradient ID1 while paid candidate IDs2..13 retained; restore must pass",
++      "terminal_resume_refusals": 1,
++      "zero_after_rejection": "fixed scalar1 with ascent2^-59; first proposal rejected, second zero;1 candidate call retained",
++      "new_real_model_calls": 0
++    }
+   },
+   "assembly": {
+     "verify_all_complete_segments": true,
+--- previous/continuation_qualification.py
++++ revised/continuation_qualification.py
+@@ -5,6 +5,7 @@
+ from recording import write_json
+ from continuation_qualification_parity import algorithm_parity,physical_cache_parity
+ from continuation_qualification_refusals import run_refusals
++from continuation_qualification_stopping import run_stopping
+ 
+ def run(store,anchor,reference,binding,parent_qualification,parent_root):
+     parent_root=Path(parent_root)
+@@ -18,13 +19,14 @@
+         store,anchor,reference,binding,parent_qualification,observed,fixture)
+     physical=physical_cache_parity(
+         store,anchor,reference,binding,parent_qualification,observed,split)
++    stopping=run_stopping(store,anchor,reference,binding,parent_qualification,observed,fixture)
+     refusals=run_refusals(store,first_checkpoint,binding,anchor,reference)
+     if refusals["count"]!=16 or refusals["physical_calls"]!=0:
+         raise AssertionError("The fixed refusal matrix is incomplete")
+     result={"schema":"hepta.frozen-emit.continuation-qualification.v1","status":"passed",
+             "binding":binding,"parent_qualification":parent_qualification,
+             "algorithm_parity":algorithm,"physical_cache_parity":physical,
+-            "continuation_refusals":refusals["count"],"new_rng_draws":0,
++            "continuation_refusals":refusals["count"],"stopped_boundary_checks":stopping,"new_rng_draws":0,
+             "fit_selection_evaluation_generated":False,"actual_new_hepta_training_updates":0,
+             "old_gradient_qualification_repeated":False,
+             "qualification_scope":"resumable execution, complete-state admission and cached Emit comparison"}
+--- previous/continuation_qualification_fixture.py
++++ revised/continuation_qualification_fixture.py
+@@ -50,3 +50,12 @@
+     def retain(arrays,prefix,parameters,tree,objective):
+         arrays.update({prefix+"_fixture_parameter_"+k:v for k,v in parameters.items()})
+     return SimpleNamespace(core=real_reference.core,support=SimpleNamespace(retain_model=retain))
++
++class VetoEvaluator(QuadraticEvaluator):
++    """Every actual candidate fails the declared external-value filter."""
++    def assess(self,parameters,*,gradient=False,ablation="complete"):
++        value=super().assess(parameters,gradient=gradient,ablation=ablation)
++        delta=self.anchor.free_vector(parameters)-self.anchor.free_vector()
++        value.metrics["external_root_ce"]=-float(np.sum(delta*delta))
++        for row in value.paths:row["external_net_terminal_ce"]=value.metrics["external_root_ce"]
++        return value
+--- previous/continuation_qualification_stopping.py
++++ revised/continuation_qualification_stopping.py
+@@ -0,0 +1,52 @@
++"""Legitimate stopped states retain paid rejected candidates without replay."""
++from types import SimpleNamespace
++import numpy as np
++from recording import Store,write_json
++from projected_search import search
++from continuation_training import initialize,advance
++from continuation_state import restore_checkpoint
++from continuation_qualification_fixture import VetoEvaluator,fixture_reference
++
++def run_stopping(store,anchor,reference,binding,qualification,observed,split):
++    ref=fixture_reference(reference)
++    part=Store(store.root/"fixture_exhausted")
++    store.journal("before_legal_exhausted_checkpoint")
++    state,evaluator=initialize(part,anchor,ref,binding,qualification,
++                              observed=observed,split=split,evaluator_class=VetoEvaluator)
++    seal=advance(part,anchor,ref,state,evaluator,1,None)
++    if (seal["optimizer_status"]!="search_exhausted" or state["updates"]!=0
++            or len(state["operations"])!=14 or state["current_metrics"]["assessment_id"]!=1
++            or state["operations"][-1]["assessment_id"]!=13):
++        raise AssertionError("The fixture did not preserve the gradient point and12 rejected candidates")
++    before=VetoEvaluator.constructors
++    restored,again=restore_checkpoint(part.root,binding,anchor,ref,VetoEvaluator)
++    if VetoEvaluator.constructors!=before or restored["current_metrics"]!=state["current_metrics"]:
++        raise AssertionError("A legal exhausted checkpoint did not restore exactly")
++    calls=again.assessment_sequence
++    try:
++        advance(part,anchor,ref,restored,again,2,"a"*64)
++    except ValueError:
++        pass
++    else:
++        raise AssertionError("A terminated search was resumed")
++    if again.assessment_sequence!=calls:
++        raise AssertionError("Terminal-state rejection replayed a model call")
++    events=[];evaluated=[]
++    def evaluate(candidate,index):
++        evaluated.append(index)
++        delta=float(candidate[0]-1.)
++        return SimpleNamespace(metrics={"root_recursive_utility":(2.**-59)*delta,
++                                        "external_root_ce":-delta*delta})
++    def record(event,candidate,value):
++        events.append(event)
++    zero=search(np.array([1.]),np.array([2.**-59]),0.,0.,evaluate,record)
++    if (zero["status"]!="zero_representable_projected_step" or evaluated!=[0]
++            or [r["status"] for r in events]!=["rejected","zero_representable_projected_step"]):
++        raise AssertionError("A rejected call followed by a zero displacement was not retained")
++    result={"legal_exhausted_restore":True,"paid_assessments_retained":14,
++            "current_assessment_id":1,"last_paid_assessment_id":13,
++            "terminal_resume_refusals":1,"resume_physical_calls":0,
++            "zero_after_rejection":{"candidate_calls":len(evaluated),"events":events},
++            "fixture_only":True,"new_hepta_model_calls":0}
++    write_json(store.root/"STOPPED_BOUNDARY_CHECKS.json",result)
++    return result
+--- previous/continuation_state.py
++++ revised/continuation_state.py
+@@ -51,8 +51,10 @@
+             or [r["assessment_id"] for r in operations]!=list(range(len(operations)))
+             or any(r["status"]!="completed" for r in operations)):
+         raise ValueError("The completed assessment sequence is inconsistent")
+-    if state["current_metrics"]["assessment_id"]!=len(operations)-1:
+-        raise ValueError("Current metrics are not the last completed assessment")
++    current_id=state["current_metrics"]["assessment_id"]
++    if (type(current_id) is not int or not 0<=current_id<len(operations)
++            or operations[current_id].get("parameters_sha256")!=state["current_metrics"]["parameters_sha256"]):
++        raise ValueError("Current metrics do not identify a completed assessment at the saved parameters")
+ 
+ def save_checkpoint(root,state,evaluator,anchor):
+     check_history(state,anchor)
+--- previous/continuation_training.py
++++ revised/continuation_training.py
+@@ -26,6 +26,7 @@
+     records={"anchor":save_model(store.root,"models/anchor",parameters,anchor,0,0)}
+     store.journal("before_anchor_tree",parameters_sha256=records["anchor"]["metadata"]["parameters_sha256"])
+     base=evaluator.assess(parameters)
++    evaluator.operation_records[-1]["parameters_sha256"]=base.metrics["parameters_sha256"]
+     store.assessment("anchor_full_tree",base,anchor,reference,full=True)
+     state={"binding":binding,"qualification":qualification,"split":split,
+            "vector":vector,"records":records,"record_owners":{"anchor":1},
+@@ -58,6 +59,7 @@
+         store.journal("before_gradient",iteration=iteration)
+         try:
+             current=evaluator.assess(parameters,gradient=True)
++            evaluator.operation_records[-1]["parameters_sha256"]=current.metrics["parameters_sha256"]
+             store.assessment(name+"_gradient",current,anchor,reference)
+             ascent=-current.free_gradient
+             def evaluate(candidate,index):
+@@ -65,7 +67,9 @@
+                 trial_name=name+f"_trial{index:02d}"
+                 store.journal("before_trial",iteration=iteration,trial=index)
+                 try:
+-                    return evaluator.assess(candidate_parameters)
++                    value=evaluator.assess(candidate_parameters)
++                    evaluator.operation_records[-1]["parameters_sha256"]=value.metrics["parameters_sha256"]
++                    return value
+                 except Exception as error:
+                     store.failure(trial_name+"_failure",error,candidate_parameters)
+                     raise

@@ -1,0 +1,104 @@
+{
+  "blocking_findings": [
+    {
+      "flow": "At iteration start current is the completed gradient assessment. Each rejected trial appends a later completed operation. When search returns search_exhausted, current/vector correctly remain at the prior accepted parameters, as in original training. save_checkpoint nevertheless rejects because check_history requires current_metrics.assessment_id == len(operations)-1. This rejects a valid original early stop and prevents assembling its unchanged early-final candidate.",
+      "id": "CURRENT_METRICS_NEED_NOT_BE_LAST_CALL",
+      "location": "continuation_state.check_history versus continuation_training.advance on search_exhausted or zero-representable step after earlier rejected trials",
+      "original_abi_caution": "Real parent Evaluator.operation_records lacks parameters_sha256 (assessment_id/status/public counts only); the quadratic fixture adds it. A stronger new digest link must be added by the new runner, without assuming the fixture-only field exists on real parent operations or modifying parent source.",
+      "required_resolution": "Retain all actual rejected operations and the correct current parameters. Reference the specific completed assessment for current_metrics rather than impose latest-call identity; retain the current parameter digest checks. Add fixed synthetic legitimate exhaustion and zero-after-rejection boundary checks before first execution. Do not replace current with a rejected trial or delete paid calls."
+    }
+  ],
+  "conclusion": "One concrete legitimate-termination blocker before first qualification; remaining reviewed continuation/caching/source/phase/selection scope aligns with the parent within the stated exact-environment contract.",
+  "coverage": "All12newPython files and4metadata/protocol documents; compared changed training loop to original c718 training/projected_search/Evaluator/Store/outer-source-closure contracts. No imports or scientific execution.",
+  "new_scientific_runs": 0,
+  "not_certified": [
+    "First continuation numerical qualification, not yet executed",
+    "Actual fit/selection/evaluation improvement",
+    "Worst-case570s or32MiB guarantee",
+    "Arbitrary forged phase manifests or reflective Python tampering"
+  ],
+  "other_reviewed_points": [
+    "Restore bypasses Evaluator.__init__, qvi forward and prepare. FlatStateWords is only an immutable Emit comparison cache, never physical propagation state. New assessments retain original full operator/VJP calls.",
+    "All9 F64 parameter blocks, free78, observed words, Emit400/encoded5/output42, law digest, current/base metrics/history/global order and source/environment binding are retained. Original optimizer has no Adam/momentum state.",
+    "Accepted-step path preserves gradient-before-search order, all12 fixed steps, Armijo plus physical-CE filter, checkpoints8/16/24/32 and early-final candidate semantics.",
+    "Assembly verifies complete phase manifests, predecessor hashes, history/operation prefixes, and copies original candidate NPZ/checkpoint bytes. An incomplete fit does not release selection input generation.",
+    "Selection/evaluation preserve original candidates_on_split, Emit3, CE>=Emit3+1e-10 gate and NDU/index tie; evaluation never reselects.",
+    "Outer copies own/parent/reference/anchor/prior-phase files before child imports; exact host/Python/NumPy bound, single child, failure/timeout prefixes retained, no automatic retry. Scheduling is explicitly not a worst-case runtime proof and archive limit is checked after complete retention.",
+    "New qualification compares full32quadratic with8x4 and separately1realEmit/2fullQVI/16refusals. It does not repeat original gradient qualification or establish real training improvement."
+  ],
+  "reviewer": "repo_audit",
+  "schema": "hepta.frozen-emit.segmented-independent-review.initial.v1",
+  "scientific_imports": 0,
+  "source_manifest_sha256": "5b98f48abc57a749a78bbe6070af0322c94b6c0368910425750afca265f1fd7d",
+  "source_members": {
+    "METHODS_ZH.md": {
+      "bytes": 3530,
+      "sha256": "8afdd412aca4354a0854e8c1eab463a396388905d9bc02d92af2421a3960dfeb"
+    },
+    "PROTOCOL.json": {
+      "bytes": 3778,
+      "sha256": "13102cb18bd11b5fbc6a2d8b2cb1153ad5668b9103f253c85e303ea08994e35e"
+    },
+    "REPRODUCE.md": {
+      "bytes": 2801,
+      "sha256": "8a00ece22277371aaad481ee32a274740042906aa361650ec10badc4e1789038"
+    },
+    "SOURCE_PROVENANCE.json": {
+      "bytes": 1396,
+      "sha256": "e4c8e0711463f7c4a11b0c7f575d088b6f62eaac09d93ec301e96556c5f52971"
+    },
+    "continuation_assembly.py": {
+      "bytes": 6010,
+      "sha256": "13a7d1fa786869ab8739e69a85475886bbfa6fd408289ee83ef266024773dd2c"
+    },
+    "continuation_entry.py": {
+      "bytes": 6320,
+      "sha256": "8c8ae0c6099493dd083bb15156f271595039b8e543f36c5aedc36bc2af8b7722"
+    },
+    "continuation_identity.py": {
+      "bytes": 4504,
+      "sha256": "2a56e75d875af6a5e89da6cd383a4243b30788ce7308ec2ec59d058247d1b138"
+    },
+    "continuation_qualification.py": {
+      "bytes": 1969,
+      "sha256": "c78f9c431a9ae313dd51c395f81b169ef59b0385e27533877ddb3d74e61404ec"
+    },
+    "continuation_qualification_fixture.py": {
+      "bytes": 2974,
+      "sha256": "b4e160d45a66e70034466123aa091a05308834feaca202e5e9d39a5a504482be"
+    },
+    "continuation_qualification_parity.py": {
+      "bytes": 7822,
+      "sha256": "4d3a57308baad0f232a8fbc5bde00dace5555c8ad5733f0a2c87bb0141b25426"
+    },
+    "continuation_qualification_refusals.py": {
+      "bytes": 3929,
+      "sha256": "8af67de00f941623f655013b0e84cdfdd8add3857ed36eb27124703481330f35"
+    },
+    "continuation_resources.py": {
+      "bytes": 1353,
+      "sha256": "cc7700d611ee786994746b72229294887b545c927c33ece4b3f4814b9a7e4810"
+    },
+    "continuation_selection.py": {
+      "bytes": 4097,
+      "sha256": "00c16e4b29984a317415affc20c8b7eab17b00eb04141c59c2c3d4b496054983"
+    },
+    "continuation_state.py": {
+      "bytes": 6825,
+      "sha256": "97c3bedf7d8e5a1aec3c75e5574484b6546df3aec39c0bfea71328c9375053ee"
+    },
+    "continuation_training.py": {
+      "bytes": 9237,
+      "sha256": "1725db244695986421ef9a9d1d263b69a7d86cd7a3b8639ad14f9a7e4b35991c"
+    },
+    "run_once.py": {
+      "bytes": 6348,
+      "sha256": "bfd09c78366dda58a42d5d56aafe44268e57b3c62a691c688e0936ce7a4e61b0"
+    }
+  },
+  "source_mutations": 0,
+  "source_original_archive": {
+    "bytes": 29730,
+    "sha256": "2eb4909bf3d111e394c210ca7be2f3a7669599cc9cdfd5818a0929ee0dd02c22"
+  }
+}
