@@ -1,6 +1,32 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V31 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
+用户日期：2026-12-22，America/New_York。本页为 V32 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
+
+## V32 增量：九门实际接受、复制窗口闭合与新的构建阻断
+
+九门首次可行实验已经实际完成。H `1a2ab00e355-d253-224d7` 正常退出0，完整、持久、终态与双EOF均确认；外层原RESULT 1238578 B/SHA256 `b3d1492ffb4c79c3d87537d9291349eb2dee9c0d795c31d029015144ca0d9681` 已全文读取、原样分件发表。[原件与结果说明](e96_robust_first_feasible_20261222/science_actual_v2/README_ZH.md)，[Root复核](e96_robust_first_feasible_20261222/science_actual_v2/ROOT_REVIEW.json)，[独立审阅](e96_robust_first_feasible_20261222/science_actual_v2/independent_review/REVIEW_ZH.md)。
+
+| seed / 首次接受槽 | 均匀根增益下界 | 固定epsilon鲁棒根增益下界 | 鲁棒像素差support |
+| --- | ---: | ---: | ---: |
+| 7103 / k4 | 2.374489164e-10 | 2.098692087e-10 | -4.125329741e-10 |
+| 8207 / k6 | 3.633656549e-11 | 2.444150387e-11 | -3.698526038e-11 |
+| 9301 / k4 | 2.210336646e-10 | 2.039070657e-10 | -4.921720972e-10 |
+
+集合严格是 `(511/512) uniform_512 + (1/512) simplex_512`，eta=5；并非任意TV球或逐输入Pareto。原五门（含均匀根的实际reference Armijo p/4）与四个新增鲁棒门全部通过。未声称鲁棒Armijo。Root对三selected完成1650项精确有理数/160-bit端点复算；独审全文读取37件7517224 B并完成7382项检查。复算消费已保存统计量和全部512对ratio端点，没有冒称重新从全部NPZ/trace构造每个比率。
+
+10历史槽保留、新运行7槽、接受3槽、另7槽未运行；新增拒绝的7103/k3、9301/k3、8207/k4、8207/k5全部保留。旧7103/k2、8207/k3、9301/k2原五门接受但鲁棒像素拒绝的事实不改。本轮3654次前向、2317595392注册Linear MAC、0新reverse；历史4303770112 MAC及既存9216次reverse单列，reverse_MAC未知。三者收益很小，仍有许多单context指标下降；真实留出集、population界、共享参数外层训练收益和同预算优势继续未决，production_adopted与real_holdout_qualified为false。
+
+像素分解原v1首次资格实际H `1a2ab1c92b3-d253-227c4` 退出0，18项固定案例为11返回/7指定拒绝，8件421059 B原件均全文核对并发表。[资格原件与核收](e96_saved_pixel_decomposition_20261222/qualification_v1/ROOT_REVIEW.json)。随后保存数据实际H `1a2ab1f28e0-d253-22817` 也退出0，双EOF5607/0；13件6452404 B，主RESULT1207280 B/SHA256 `f83629eb449f7d471e3513f6cf7ab2e632bd583a4c7b140e117c7c03fb64bd6f`。73输入完整首末相同、1536行、0新model/AD/LP/exp-log；Root已收主RESULT与六个小原件，三份diagnostic与row-stream的独立归因复核继续。原完整-X参数保留，无所谓pycache修订v2。Rscore、参考梯度差与参数曲率不能互相冒充，未知桥界仍为空。
+
+HIA固定affine复制窗口实际H `1a2ab111824-d253-2269e` 退出0，16项检查、12次SMT为5SAT/7UNSAT/0UNKNOWN，27件61958 B全部Root全文读取并发表。[实际原件与Root审阅](affine_publish_copy_20261222/v1/actual/ROOT_REVIEW.json)。该结果仅覆盖固定镜像的201 B窗口及明确u64/非别名/容量/私有frame前提；whole-f0调用可达性、物理ISA桥、整个affine lowering、原子发布与production尚未闭合。
+
+Rust v3实际H `1a2ab0f545c-d253-22672` 以original_cache_input_unchanged退出1，五阶段not_run；完整3605923 B失败原件已保留。[v3失败](generation_owner_real_rust_20261222/build_only_v3/actual_failure/ROOT_REVIEW.json)。v4最小修订保留原内容pin，改为完整首遍建立本run metadata、末遍比同一基线；22源、五父文件精确差分及36件独审身份均已核收并推送。[v4源审阅](generation_owner_real_rust_20261222/build_only_v4/review/ROOT_REVIEW.json)。
+
+v4实际H `1a2ab243d8b-d253-228ae` 已退出1，完整持久终态、双EOF413/0；首错是个人Cargo缓存的fiat-crypto-0.3.0.crate原归档缺失。原RESULT3653915 B/SHA256 `589e507fddaded699004b95ed5a55f26ddae5560c63a692c830d295170be6617` 正在全文核收，不能称编译或八测试通过。下一步先核已物化owned快照的原字节和运行时依赖闭包；不重物化、不联网安装、不扩大预算，也不把缺失个人源假写为已观测。
+
+真实未参与选择的留出集目前仍未取得，正在核上游训练及预处理来源。当前固定512已经参与选择，不能重新切分后称其未见测试。新外部集必须先冻结来源、预处理、当前三个候选和比较协议，再做无自适应选槽的成对评估。
+
+以下V31及更早内容是对应时点的历史快照；当前状态以本节为准。没有声称所有blocker闭合、全仓逐文件语义审完或连续20小时推理已实现。
 
 ## V31 增量：真实构建失败闭环、135源绑定与新32实际资格
 
