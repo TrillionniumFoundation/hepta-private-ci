@@ -1,0 +1,3343 @@
+{
+  "complete": true,
+  "groups": {
+    "cold_a": {
+      "measured": {
+        "component_sum_ns": {
+          "count": 5120,
+          "maximum_ns": 4077752,
+          "mean_ns": 2321488.1302734376,
+          "median_ns": 2229000.5,
+          "minimum_ns": 2148857,
+          "p90_ns": 2465986,
+          "p95_ns": 2693692,
+          "p99_ns": 3869262
+        },
+        "decode_ns": {
+          "count": 5120,
+          "maximum_ns": 142866,
+          "mean_ns": 49368.4798828125,
+          "median_ns": 46311.5,
+          "minimum_ns": 38782,
+          "p90_ns": 61124,
+          "p95_ns": 69009,
+          "p99_ns": 90028
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 5490,
+          "mean_ns": 871.5927734375,
+          "median_ns": 832.0,
+          "minimum_ns": 591,
+          "p90_ns": 1072,
+          "p95_ns": 1182,
+          "p99_ns": 1493
+        },
+        "encode_ns": {
+          "count": 5120,
+          "maximum_ns": 157844,
+          "mean_ns": 54513.2533203125,
+          "median_ns": 50724.0,
+          "minimum_ns": 41197,
+          "p90_ns": 70031,
+          "p95_ns": 78827,
+          "p99_ns": 100858
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 4206020,
+          "mean_ns": 2379482.0525390627,
+          "median_ns": 2284093.0,
+          "minimum_ns": 2198778,
+          "p90_ns": 2532330,
+          "p95_ns": 2774542,
+          "p99_ns": 3959390
+        },
+        "model_ns": {
+          "count": 5120,
+          "maximum_ns": 3867319,
+          "mean_ns": 2216058.342578125,
+          "median_ns": 2131538.0,
+          "minimum_ns": 2060941,
+          "p90_ns": 2337206,
+          "p95_ns": 2560653,
+          "p99_ns": 3679529
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 5120,
+          "maximum_ns": 4111143,
+          "mean_ns": 2332105.471484375,
+          "median_ns": 2238502.5,
+          "minimum_ns": 2157060,
+          "p90_ns": 2478810,
+          "p95_ns": 2712556,
+          "p99_ns": 3891513
+        },
+        "token_format_ns": {
+          "count": 5120,
+          "maximum_ns": 5600,
+          "mean_ns": 676.46171875,
+          "median_ns": 611.0,
+          "minimum_ns": 391,
+          "p90_ns": 922,
+          "p95_ns": 1092,
+          "p99_ns": 1542
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 116748,
+          "mean_ns": 46245.965625,
+          "median_ns": 44263.0,
+          "minimum_ns": 39754,
+          "p90_ns": 52367,
+          "p95_ns": 59852,
+          "p99_ns": 71563
+        }
+      },
+      "warmup": {
+        "component_sum_ns": {
+          "count": 512,
+          "maximum_ns": 7526540,
+          "mean_ns": 2669982.724609375,
+          "median_ns": 2237802.0,
+          "minimum_ns": 2174822,
+          "p90_ns": 3947878,
+          "p95_ns": 4035061,
+          "p99_ns": 4133414
+        },
+        "decode_ns": {
+          "count": 512,
+          "maximum_ns": 155600,
+          "mean_ns": 56958.501953125,
+          "median_ns": 48029.5,
+          "minimum_ns": 39894,
+          "p90_ns": 87473,
+          "p95_ns": 92943,
+          "p99_ns": 109093
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 1994,
+          "mean_ns": 940.12890625,
+          "median_ns": 842.0,
+          "minimum_ns": 581,
+          "p90_ns": 1342,
+          "p95_ns": 1433,
+          "p99_ns": 1633
+        },
+        "encode_ns": {
+          "count": 512,
+          "maximum_ns": 4757749,
+          "mean_ns": 70206.9296875,
+          "median_ns": 51712.0,
+          "minimum_ns": 42689,
+          "p90_ns": 90969,
+          "p95_ns": 99656,
+          "p99_ns": 119903
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 7658725,
+          "mean_ns": 2734880.09765625,
+          "median_ns": 2293690.5,
+          "minimum_ns": 2227341,
+          "p90_ns": 4037155,
+          "p95_ns": 4128475,
+          "p99_ns": 4221839
+        },
+        "model_ns": {
+          "count": 512,
+          "maximum_ns": 4017098,
+          "mean_ns": 2541078.3125,
+          "median_ns": 2136251.5,
+          "minimum_ns": 2080077,
+          "p90_ns": 3745712,
+          "p95_ns": 3842843,
+          "p99_ns": 3946977
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 512,
+          "maximum_ns": 7576973,
+          "mean_ns": 2682690.4453125,
+          "median_ns": 2247509.5,
+          "minimum_ns": 2183229,
+          "p90_ns": 3970350,
+          "p95_ns": 4056992,
+          "p99_ns": 4152690
+        },
+        "token_format_ns": {
+          "count": 512,
+          "maximum_ns": 6161,
+          "mean_ns": 798.8515625,
+          "median_ns": 651.0,
+          "minimum_ns": 401,
+          "p90_ns": 1212,
+          "p95_ns": 1382,
+          "p99_ns": 1994
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 87834,
+          "mean_ns": 50949.6328125,
+          "median_ns": 44633.0,
+          "minimum_ns": 40706,
+          "p90_ns": 69309,
+          "p95_ns": 71924,
+          "p99_ns": 80019
+        }
+      }
+    },
+    "cold_aa": {
+      "measured": {
+        "component_sum_ns": {
+          "count": 5120,
+          "maximum_ns": 8163508,
+          "mean_ns": 4398290.995703125,
+          "median_ns": 4267666.0,
+          "minimum_ns": 4015836,
+          "p90_ns": 4621064,
+          "p95_ns": 4801062,
+          "p99_ns": 7278690
+        },
+        "decode_ns": {
+          "count": 5120,
+          "maximum_ns": 213418,
+          "mean_ns": 79751.1716796875,
+          "median_ns": 77294.0,
+          "minimum_ns": 41808,
+          "p90_ns": 101630,
+          "p95_ns": 112599,
+          "p99_ns": 149168
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 5059,
+          "mean_ns": 888.3322265625,
+          "median_ns": 851.0,
+          "minimum_ns": 582,
+          "p90_ns": 1092,
+          "p95_ns": 1223,
+          "p99_ns": 1533
+        },
+        "encode_ns": {
+          "count": 5120,
+          "maximum_ns": 284340,
+          "mean_ns": 91825.63671875,
+          "median_ns": 87127.0,
+          "minimum_ns": 43972,
+          "p90_ns": 125695,
+          "p95_ns": 141935,
+          "p99_ns": 187931
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 8263574,
+          "mean_ns": 4475113.0361328125,
+          "median_ns": 4342861.0,
+          "minimum_ns": 4071320,
+          "p90_ns": 4707556,
+          "p95_ns": 4891659,
+          "p99_ns": 7413782
+        },
+        "model_ns": {
+          "count": 5120,
+          "maximum_ns": 7907441,
+          "mean_ns": 4224730.234179688,
+          "median_ns": 4093406.0,
+          "minimum_ns": 3927221,
+          "p90_ns": 4416053,
+          "p95_ns": 4573446,
+          "p99_ns": 6952001
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 5120,
+          "maximum_ns": 8192913,
+          "mean_ns": 4415773.728320313,
+          "median_ns": 4284708.0,
+          "minimum_ns": 4024502,
+          "p90_ns": 4644228,
+          "p95_ns": 4826027,
+          "p99_ns": 7317101
+        },
+        "token_format_ns": {
+          "count": 5120,
+          "maximum_ns": 8476,
+          "mean_ns": 1095.6208984375,
+          "median_ns": 972.0,
+          "minimum_ns": 461,
+          "p90_ns": 1694,
+          "p95_ns": 1984,
+          "p99_ns": 2605
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 118561,
+          "mean_ns": 58130.357421875,
+          "median_ns": 56249.5,
+          "minimum_ns": 41337,
+          "p90_ns": 68308,
+          "p95_ns": 75791,
+          "p99_ns": 97332
+        }
+      },
+      "warmup": {
+        "component_sum_ns": {
+          "count": 512,
+          "maximum_ns": 9650581,
+          "mean_ns": 4299294.900390625,
+          "median_ns": 4245734.0,
+          "minimum_ns": 4049390,
+          "p90_ns": 4477497,
+          "p95_ns": 4568536,
+          "p99_ns": 4711734
+        },
+        "decode_ns": {
+          "count": 512,
+          "maximum_ns": 166400,
+          "mean_ns": 79356.9453125,
+          "median_ns": 79393.5,
+          "minimum_ns": 44823,
+          "p90_ns": 93715,
+          "p95_ns": 97442,
+          "p99_ns": 120825
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 2454,
+          "mean_ns": 871.076171875,
+          "median_ns": 842.0,
+          "minimum_ns": 601,
+          "p90_ns": 1052,
+          "p95_ns": 1152,
+          "p99_ns": 1423
+        },
+        "encode_ns": {
+          "count": 512,
+          "maximum_ns": 4795350,
+          "mean_ns": 99341.095703125,
+          "median_ns": 88820.5,
+          "minimum_ns": 46878,
+          "p90_ns": 113802,
+          "p95_ns": 122788,
+          "p99_ns": 133469
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 9798736,
+          "mean_ns": 4374308.58984375,
+          "median_ns": 4324922.5,
+          "minimum_ns": 4103119,
+          "p90_ns": 4568847,
+          "p95_ns": 4648245,
+          "p99_ns": 4801932
+        },
+        "model_ns": {
+          "count": 512,
+          "maximum_ns": 4705031,
+          "mean_ns": 4118624.546875,
+          "median_ns": 4068664.5,
+          "minimum_ns": 3952689,
+          "p90_ns": 4291580,
+          "p95_ns": 4361841,
+          "p99_ns": 4481765
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 512,
+          "maximum_ns": 9712605,
+          "mean_ns": 4316749.265625,
+          "median_ns": 4265136.0,
+          "minimum_ns": 4058886,
+          "p90_ns": 4502934,
+          "p95_ns": 4589766,
+          "p99_ns": 4733785
+        },
+        "token_format_ns": {
+          "count": 512,
+          "maximum_ns": 2365,
+          "mean_ns": 1101.236328125,
+          "median_ns": 1052.0,
+          "minimum_ns": 461,
+          "p90_ns": 1563,
+          "p95_ns": 1833,
+          "p99_ns": 2164
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 83556,
+          "mean_ns": 56369.1875,
+          "median_ns": 55618.5,
+          "minimum_ns": 42700,
+          "p90_ns": 63649,
+          "p95_ns": 65633,
+          "p99_ns": 71223
+        }
+      }
+    },
+    "cold_emit": {
+      "measured": {
+        "component_sum_ns": {
+          "count": 5120,
+          "maximum_ns": 1434525,
+          "mean_ns": 258356.6369140625,
+          "median_ns": 236721.0,
+          "minimum_ns": 222446,
+          "p90_ns": 343409,
+          "p95_ns": 373757,
+          "p99_ns": 395758
+        },
+        "decode_ns": {
+          "count": 5120,
+          "maximum_ns": 1237587,
+          "mean_ns": 34655.147265625,
+          "median_ns": 31608.0,
+          "minimum_ns": 28914,
+          "p90_ns": 44403,
+          "p95_ns": 48681,
+          "p99_ns": 55844
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 4008,
+          "mean_ns": 422.94921875,
+          "median_ns": 391.0,
+          "minimum_ns": 311,
+          "p90_ns": 551,
+          "p95_ns": 631,
+          "p99_ns": 731
+        },
+        "encode_ns": {
+          "count": 5120,
+          "maximum_ns": 189052,
+          "mean_ns": 36602.449609375,
+          "median_ns": 33602.0,
+          "minimum_ns": 30487,
+          "p90_ns": 47399,
+          "p95_ns": 52237,
+          "p99_ns": 59651
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 1500186,
+          "mean_ns": 303883.6671875,
+          "median_ns": 278610.0,
+          "minimum_ns": 262038,
+          "p90_ns": 403302,
+          "p95_ns": 438969,
+          "p99_ns": 462672
+        },
+        "model_ns": {
+          "count": 5120,
+          "maximum_ns": 592214,
+          "mean_ns": 186229.330859375,
+          "median_ns": 170382.5,
+          "minimum_ns": 160079,
+          "p90_ns": 250406,
+          "p95_ns": 271646,
+          "p99_ns": 285683
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 5120,
+          "maximum_ns": 1451285,
+          "mean_ns": 265864.3357421875,
+          "median_ns": 243383.5,
+          "minimum_ns": 228546,
+          "p90_ns": 353989,
+          "p95_ns": 385499,
+          "p99_ns": 408993
+        },
+        "token_format_ns": {
+          "count": 5120,
+          "maximum_ns": 6583,
+          "mean_ns": 446.7599609375,
+          "median_ns": 410.0,
+          "minimum_ns": 280,
+          "p90_ns": 591,
+          "p95_ns": 671,
+          "p99_ns": 801
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 94376,
+          "mean_ns": 37350.95,
+          "median_ns": 34424.0,
+          "minimum_ns": 31709,
+          "p90_ns": 48500,
+          "p95_ns": 52638,
+          "p99_ns": 56766
+        }
+      },
+      "warmup": {
+        "component_sum_ns": {
+          "count": 512,
+          "maximum_ns": 5398121,
+          "mean_ns": 353208.8984375,
+          "median_ns": 353660.0,
+          "minimum_ns": 232123,
+          "p90_ns": 400637,
+          "p95_ns": 441713,
+          "p99_ns": 471057
+        },
+        "decode_ns": {
+          "count": 512,
+          "maximum_ns": 164897,
+          "mean_ns": 45330.337890625,
+          "median_ns": 45545.0,
+          "minimum_ns": 30897,
+          "p90_ns": 53911,
+          "p95_ns": 58950,
+          "p99_ns": 66574
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 1803,
+          "mean_ns": 570.345703125,
+          "median_ns": 571.0,
+          "minimum_ns": 351,
+          "p90_ns": 721,
+          "p95_ns": 812,
+          "p99_ns": 952
+        },
+        "encode_ns": {
+          "count": 512,
+          "maximum_ns": 4638525,
+          "mean_ns": 56450.431640625,
+          "median_ns": 47929.0,
+          "minimum_ns": 32410,
+          "p90_ns": 56366,
+          "p95_ns": 61985,
+          "p99_ns": 70371
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 5542270,
+          "mean_ns": 412957.16796875,
+          "median_ns": 416531.0,
+          "minimum_ns": 272007,
+          "p90_ns": 469966,
+          "p95_ns": 518206,
+          "p99_ns": 543903
+        },
+        "model_ns": {
+          "count": 512,
+          "maximum_ns": 591803,
+          "mean_ns": 250274.005859375,
+          "median_ns": 260180.0,
+          "minimum_ns": 167843,
+          "p90_ns": 290892,
+          "p95_ns": 317171,
+          "p99_ns": 346386
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 512,
+          "maximum_ns": 5459766,
+          "mean_ns": 363805.09765625,
+          "median_ns": 364258.5,
+          "minimum_ns": 238424,
+          "p90_ns": 414413,
+          "p95_ns": 457443,
+          "p99_ns": 484994
+        },
+        "token_format_ns": {
+          "count": 512,
+          "maximum_ns": 1804,
+          "mean_ns": 583.77734375,
+          "median_ns": 571.5,
+          "minimum_ns": 361,
+          "p90_ns": 731,
+          "p95_ns": 801,
+          "p99_ns": 892
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 80651,
+          "mean_ns": 48302.30859375,
+          "median_ns": 50654.5,
+          "minimum_ns": 32961,
+          "p90_ns": 58158,
+          "p95_ns": 59752,
+          "p99_ns": 63378
+        }
+      }
+    },
+    "cold_greedy": {
+      "measured": {
+        "component_sum_ns": {
+          "count": 5120,
+          "maximum_ns": 5336461,
+          "mean_ns": 777433.8158203125,
+          "median_ns": 296618.5,
+          "minimum_ns": 267759,
+          "p90_ns": 4169536,
+          "p95_ns": 4321097,
+          "p99_ns": 4843951
+        },
+        "decode_ns": {
+          "count": 5120,
+          "maximum_ns": 88114,
+          "mean_ns": 38180.8060546875,
+          "median_ns": 36022.0,
+          "minimum_ns": 30397,
+          "p90_ns": 46647,
+          "p95_ns": 53229,
+          "p99_ns": 61615
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 5220,
+          "mean_ns": 989.1384765625,
+          "median_ns": 872.0,
+          "minimum_ns": 521,
+          "p90_ns": 1503,
+          "p95_ns": 1733,
+          "p99_ns": 2144
+        },
+        "encode_ns": {
+          "count": 5120,
+          "maximum_ns": 91340,
+          "mean_ns": 40455.8919921875,
+          "median_ns": 37720.0,
+          "minimum_ns": 31980,
+          "p90_ns": 50093,
+          "p95_ns": 57006,
+          "p99_ns": 70432
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 5415327,
+          "mean_ns": 831473.1421875,
+          "median_ns": 347318.0,
+          "minimum_ns": 314466,
+          "p90_ns": 4236389,
+          "p95_ns": 4388924,
+          "p99_ns": 4926325
+        },
+        "model_ns": {
+          "count": 5120,
+          "maximum_ns": 5208321,
+          "mean_ns": 697336.00859375,
+          "median_ns": 221442.5,
+          "minimum_ns": 203980,
+          "p90_ns": 4080859,
+          "p95_ns": 4226029,
+          "p99_ns": 4713299
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 5120,
+          "maximum_ns": 5347921,
+          "mean_ns": 785033.6009765625,
+          "median_ns": 303556.0,
+          "minimum_ns": 273860,
+          "p90_ns": 4177149,
+          "p95_ns": 4329493,
+          "p99_ns": 4858329
+        },
+        "token_format_ns": {
+          "count": 5120,
+          "maximum_ns": 7985,
+          "mean_ns": 471.970703125,
+          "median_ns": 441.0,
+          "minimum_ns": 301,
+          "p90_ns": 582,
+          "p95_ns": 651,
+          "p99_ns": 841
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 99746,
+          "mean_ns": 45211.0935546875,
+          "median_ns": 42369.0,
+          "minimum_ns": 37160,
+          "p90_ns": 57617,
+          "p95_ns": 62116,
+          "p99_ns": 70542
+        }
+      },
+      "warmup": {
+        "component_sum_ns": {
+          "count": 512,
+          "maximum_ns": 5317646,
+          "mean_ns": 790807.330078125,
+          "median_ns": 308365.0,
+          "minimum_ns": 272810,
+          "p90_ns": 4184071,
+          "p95_ns": 4258550,
+          "p99_ns": 4829825
+        },
+        "decode_ns": {
+          "count": 512,
+          "maximum_ns": 145171,
+          "mean_ns": 39656.1796875,
+          "median_ns": 37615.0,
+          "minimum_ns": 31378,
+          "p90_ns": 47960,
+          "p95_ns": 52918,
+          "p99_ns": 67967
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 2955,
+          "mean_ns": 995.869140625,
+          "median_ns": 886.5,
+          "minimum_ns": 571,
+          "p90_ns": 1533,
+          "p95_ns": 1764,
+          "p99_ns": 2365
+        },
+        "encode_ns": {
+          "count": 512,
+          "maximum_ns": 4495702,
+          "mean_ns": 50784.515625,
+          "median_ns": 39794.5,
+          "minimum_ns": 33092,
+          "p90_ns": 50795,
+          "p95_ns": 56455,
+          "p99_ns": 80319
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 5429274,
+          "mean_ns": 845940.240234375,
+          "median_ns": 359691.0,
+          "minimum_ns": 318163,
+          "p90_ns": 4254112,
+          "p95_ns": 4327850,
+          "p99_ns": 4914603
+        },
+        "model_ns": {
+          "count": 512,
+          "maximum_ns": 4716424,
+          "mean_ns": 698864.21875,
+          "median_ns": 229457.5,
+          "minimum_ns": 206315,
+          "p90_ns": 4085658,
+          "p95_ns": 4153725,
+          "p99_ns": 4677532
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 512,
+          "maximum_ns": 5355706,
+          "mean_ns": 798873.595703125,
+          "median_ns": 315964.0,
+          "minimum_ns": 278950,
+          "p90_ns": 4191976,
+          "p95_ns": 4267006,
+          "p99_ns": 4845504
+        },
+        "token_format_ns": {
+          "count": 512,
+          "maximum_ns": 3517,
+          "mean_ns": 506.546875,
+          "median_ns": 471.0,
+          "minimum_ns": 340,
+          "p90_ns": 631,
+          "p95_ns": 682,
+          "p99_ns": 1212
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 94005,
+          "mean_ns": 45835.44921875,
+          "median_ns": 42850.0,
+          "minimum_ns": 37951,
+          "p90_ns": 57988,
+          "p95_ns": 62727,
+          "p99_ns": 80310
+        }
+      }
+    },
+    "cold_sampled": {
+      "measured": {
+        "component_sum_ns": {
+          "count": 5120,
+          "maximum_ns": 8033058,
+          "mean_ns": 836811.60546875,
+          "median_ns": 309186.0,
+          "minimum_ns": 278869,
+          "p90_ns": 4199480,
+          "p95_ns": 4316369,
+          "p99_ns": 4966521
+        },
+        "decode_ns": {
+          "count": 5120,
+          "maximum_ns": 114002,
+          "mean_ns": 39868.3625,
+          "median_ns": 36889.0,
+          "minimum_ns": 31108,
+          "p90_ns": 50264,
+          "p95_ns": 56516,
+          "p99_ns": 78066
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 6752,
+          "mean_ns": 1039.6818359375,
+          "median_ns": 881.0,
+          "minimum_ns": 541,
+          "p90_ns": 1664,
+          "p95_ns": 1964,
+          "p99_ns": 2655
+        },
+        "encode_ns": {
+          "count": 5120,
+          "maximum_ns": 140813,
+          "mean_ns": 43514.9525390625,
+          "median_ns": 39573.5,
+          "minimum_ns": 32891,
+          "p90_ns": 55804,
+          "p95_ns": 64581,
+          "p99_ns": 98524
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 8135719,
+          "mean_ns": 893055.300390625,
+          "median_ns": 360562.0,
+          "minimum_ns": 324866,
+          "p90_ns": 4265503,
+          "p95_ns": 4389194,
+          "p99_ns": 5050437
+        },
+        "model_ns": {
+          "count": 5120,
+          "maximum_ns": 7826643,
+          "mean_ns": 751901.30625,
+          "median_ns": 231571.5,
+          "minimum_ns": 212657,
+          "p90_ns": 4105515,
+          "p95_ns": 4205792,
+          "p99_ns": 4802614
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 5120,
+          "maximum_ns": 8057002,
+          "mean_ns": 845257.5884765625,
+          "median_ns": 316229.5,
+          "minimum_ns": 284932,
+          "p90_ns": 4207115,
+          "p95_ns": 4324814,
+          "p99_ns": 4981578
+        },
+        "token_format_ns": {
+          "count": 5120,
+          "maximum_ns": 5801,
+          "mean_ns": 487.30234375,
+          "median_ns": 451.0,
+          "minimum_ns": 310,
+          "p90_ns": 621,
+          "p95_ns": 711,
+          "p99_ns": 1182
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 112580,
+          "mean_ns": 46551.157421875,
+          "median_ns": 43211.0,
+          "minimum_ns": 37741,
+          "p90_ns": 60012,
+          "p95_ns": 64941,
+          "p99_ns": 78968
+        }
+      },
+      "warmup": {
+        "component_sum_ns": {
+          "count": 512,
+          "maximum_ns": 6378474,
+          "mean_ns": 879880.552734375,
+          "median_ns": 327971.0,
+          "minimum_ns": 289169,
+          "p90_ns": 4252760,
+          "p95_ns": 4439559,
+          "p99_ns": 5252132
+        },
+        "decode_ns": {
+          "count": 512,
+          "maximum_ns": 181349,
+          "mean_ns": 43488.255859375,
+          "median_ns": 39699.0,
+          "minimum_ns": 32961,
+          "p90_ns": 56776,
+          "p95_ns": 66785,
+          "p99_ns": 89547
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 5159,
+          "mean_ns": 1179.451171875,
+          "median_ns": 1022.0,
+          "minimum_ns": 571,
+          "p90_ns": 1964,
+          "p95_ns": 2244,
+          "p99_ns": 2996
+        },
+        "encode_ns": {
+          "count": 512,
+          "maximum_ns": 5477233,
+          "mean_ns": 58461.7890625,
+          "median_ns": 42920.0,
+          "minimum_ns": 35256,
+          "p90_ns": 64140,
+          "p95_ns": 79428,
+          "p99_ns": 111358
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 6547858,
+          "mean_ns": 938266.783203125,
+          "median_ns": 381652.0,
+          "minimum_ns": 335485,
+          "p90_ns": 4323512,
+          "p95_ns": 4528153,
+          "p99_ns": 5342922
+        },
+        "model_ns": {
+          "count": 512,
+          "maximum_ns": 5142589,
+          "mean_ns": 776219.49609375,
+          "median_ns": 244110.5,
+          "minimum_ns": 218277,
+          "p90_ns": 4144077,
+          "p95_ns": 4274510,
+          "p99_ns": 5028836
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 512,
+          "maximum_ns": 6453352,
+          "mean_ns": 888491.5703125,
+          "median_ns": 335626.0,
+          "minimum_ns": 295641,
+          "p90_ns": 4261225,
+          "p95_ns": 4451520,
+          "p99_ns": 5268764
+        },
+        "token_format_ns": {
+          "count": 512,
+          "maximum_ns": 1683,
+          "mean_ns": 531.560546875,
+          "median_ns": 480.0,
+          "minimum_ns": 330,
+          "p90_ns": 672,
+          "p95_ns": 892,
+          "p99_ns": 1493
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 115155,
+          "mean_ns": 48375.5546875,
+          "median_ns": 44538.0,
+          "minimum_ns": 38923,
+          "p90_ns": 63298,
+          "p95_ns": 69529,
+          "p99_ns": 85169
+        }
+      }
+    },
+    "direct240": {
+      "measured": {
+        "component_sum_ns": {
+          "count": 5120,
+          "maximum_ns": 276415,
+          "mean_ns": 86142.619140625,
+          "median_ns": 80319.5,
+          "minimum_ns": 75061,
+          "p90_ns": 110042,
+          "p95_ns": 122508,
+          "p99_ns": 159808
+        },
+        "decode_ns": {
+          "count": 5120,
+          "maximum_ns": 101319,
+          "mean_ns": 28527.9240234375,
+          "median_ns": 26764.5,
+          "minimum_ns": 24846,
+          "p90_ns": 34475,
+          "p95_ns": 39052,
+          "p99_ns": 53379
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 5911,
+          "mean_ns": 266.026953125,
+          "median_ns": 250.0,
+          "minimum_ns": 190,
+          "p90_ns": 331,
+          "p95_ns": 391,
+          "p99_ns": 521
+        },
+        "encode_ns": {
+          "count": 5120,
+          "maximum_ns": 75370,
+          "mean_ns": 28992.1712890625,
+          "median_ns": 27221.0,
+          "minimum_ns": 24746,
+          "p90_ns": 35746,
+          "p95_ns": 39955,
+          "p99_ns": 53810
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 324956,
+          "mean_ns": 111212.5357421875,
+          "median_ns": 103768.5,
+          "minimum_ns": 97291,
+          "p90_ns": 141674,
+          "p95_ns": 159167,
+          "p99_ns": 203890
+        },
+        "model_ns": {
+          "count": 5120,
+          "maximum_ns": 147074,
+          "mean_ns": 28025.9328125,
+          "median_ns": 25627.0,
+          "minimum_ns": 23764,
+          "p90_ns": 37270,
+          "p95_ns": 42759,
+          "p99_ns": 59842
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 5120,
+          "maximum_ns": 294409,
+          "mean_ns": 92446.714453125,
+          "median_ns": 86060.0,
+          "minimum_ns": 80289,
+          "p90_ns": 118561,
+          "p95_ns": 132387,
+          "p99_ns": 176158
+        },
+        "token_format_ns": {
+          "count": 5120,
+          "maximum_ns": 4438,
+          "mean_ns": 330.5640625,
+          "median_ns": 310.0,
+          "minimum_ns": 230,
+          "p90_ns": 411,
+          "p95_ns": 491,
+          "p99_ns": 711
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 61384,
+          "mean_ns": 18288.0333984375,
+          "median_ns": 17012.0,
+          "minimum_ns": 15529,
+          "p90_ns": 22822,
+          "p95_ns": 26359,
+          "p99_ns": 32310
+        }
+      },
+      "warmup": {
+        "component_sum_ns": {
+          "count": 512,
+          "maximum_ns": 7268748,
+          "mean_ns": 110425.05859375,
+          "median_ns": 90829.0,
+          "minimum_ns": 77534,
+          "p90_ns": 125974,
+          "p95_ns": 144470,
+          "p99_ns": 179433
+        },
+        "decode_ns": {
+          "count": 512,
+          "maximum_ns": 161531,
+          "mean_ns": 31505.896484375,
+          "median_ns": 29064.0,
+          "minimum_ns": 25988,
+          "p90_ns": 39754,
+          "p95_ns": 46487,
+          "p99_ns": 65452
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 8235,
+          "mean_ns": 300.244140625,
+          "median_ns": 261.0,
+          "minimum_ns": 190,
+          "p90_ns": 390,
+          "p95_ns": 461,
+          "p99_ns": 551
+        },
+        "encode_ns": {
+          "count": 512,
+          "maximum_ns": 6893289,
+          "mean_ns": 45679.0,
+          "median_ns": 30552.0,
+          "minimum_ns": 25598,
+          "p90_ns": 41388,
+          "p95_ns": 47839,
+          "p99_ns": 62036
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 7402968,
+          "mean_ns": 137646.171875,
+          "median_ns": 116141.5,
+          "minimum_ns": 100066,
+          "p90_ns": 162543,
+          "p95_ns": 187961,
+          "p99_ns": 227003
+        },
+        "model_ns": {
+          "count": 512,
+          "maximum_ns": 210753,
+          "mean_ns": 32556.048828125,
+          "median_ns": 30111.0,
+          "minimum_ns": 24656,
+          "p90_ns": 42328,
+          "p95_ns": 52678,
+          "p99_ns": 66604
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 512,
+          "maximum_ns": 7343197,
+          "mean_ns": 117743.28515625,
+          "median_ns": 97381.5,
+          "minimum_ns": 83105,
+          "p90_ns": 136454,
+          "p95_ns": 157423,
+          "p99_ns": 194603
+        },
+        "token_format_ns": {
+          "count": 512,
+          "maximum_ns": 1763,
+          "mean_ns": 383.869140625,
+          "median_ns": 360.0,
+          "minimum_ns": 231,
+          "p90_ns": 501,
+          "p95_ns": 602,
+          "p99_ns": 762
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 58128,
+          "mean_ns": 19391.109375,
+          "median_ns": 17693.0,
+          "minimum_ns": 15980,
+          "p90_ns": 25487,
+          "p95_ns": 29135,
+          "p99_ns": 34885
+        }
+      }
+    },
+    "direct480": {
+      "measured": {
+        "component_sum_ns": {
+          "count": 5120,
+          "maximum_ns": 238362,
+          "mean_ns": 95900.7578125,
+          "median_ns": 80751.0,
+          "minimum_ns": 74058,
+          "p90_ns": 151152,
+          "p95_ns": 161972,
+          "p99_ns": 174533
+        },
+        "decode_ns": {
+          "count": 5120,
+          "maximum_ns": 106409,
+          "mean_ns": 31524.090625,
+          "median_ns": 27011.0,
+          "minimum_ns": 24896,
+          "p90_ns": 47588,
+          "p95_ns": 50785,
+          "p99_ns": 55474
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 1643,
+          "mean_ns": 300.8865234375,
+          "median_ns": 260.0,
+          "minimum_ns": 191,
+          "p90_ns": 451,
+          "p95_ns": 491,
+          "p99_ns": 571
+        },
+        "encode_ns": {
+          "count": 5120,
+          "maximum_ns": 84518,
+          "mean_ns": 31743.1833984375,
+          "median_ns": 27110.0,
+          "minimum_ns": 24456,
+          "p90_ns": 48751,
+          "p95_ns": 52327,
+          "p99_ns": 57257
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 310669,
+          "mean_ns": 123709.6265625,
+          "median_ns": 104285.0,
+          "minimum_ns": 96350,
+          "p90_ns": 194673,
+          "p95_ns": 208809,
+          "p99_ns": 224408
+        },
+        "model_ns": {
+          "count": 5120,
+          "maximum_ns": 127718,
+          "mean_ns": 31955.9490234375,
+          "median_ns": 25818.0,
+          "minimum_ns": 23634,
+          "p90_ns": 53580,
+          "p95_ns": 58389,
+          "p99_ns": 64170
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 5120,
+          "maximum_ns": 261277,
+          "mean_ns": 103197.4791015625,
+          "median_ns": 86582.0,
+          "minimum_ns": 79579,
+          "p90_ns": 163755,
+          "p95_ns": 176599,
+          "p99_ns": 190495
+        },
+        "token_format_ns": {
+          "count": 5120,
+          "maximum_ns": 5259,
+          "mean_ns": 376.6482421875,
+          "median_ns": 311.0,
+          "minimum_ns": 221,
+          "p90_ns": 631,
+          "p95_ns": 701,
+          "p99_ns": 791
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 82704,
+          "mean_ns": 19986.516015625,
+          "median_ns": 16992.0,
+          "minimum_ns": 15649,
+          "p90_ns": 30056,
+          "p95_ns": 31699,
+          "p99_ns": 34354
+        }
+      },
+      "warmup": {
+        "component_sum_ns": {
+          "count": 512,
+          "maximum_ns": 5380939,
+          "mean_ns": 111641.48828125,
+          "median_ns": 92276.5,
+          "minimum_ns": 77814,
+          "p90_ns": 131293,
+          "p95_ns": 135804,
+          "p99_ns": 180336
+        },
+        "decode_ns": {
+          "count": 512,
+          "maximum_ns": 189083,
+          "mean_ns": 33337.927734375,
+          "median_ns": 29950.5,
+          "minimum_ns": 25678,
+          "p90_ns": 42148,
+          "p95_ns": 44393,
+          "p99_ns": 60443
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 1873,
+          "mean_ns": 316.05078125,
+          "median_ns": 281.0,
+          "minimum_ns": 210,
+          "p90_ns": 421,
+          "p95_ns": 451,
+          "p99_ns": 601
+        },
+        "encode_ns": {
+          "count": 512,
+          "maximum_ns": 4942482,
+          "mean_ns": 42898.0859375,
+          "median_ns": 30677.0,
+          "minimum_ns": 25798,
+          "p90_ns": 42309,
+          "p95_ns": 44102,
+          "p99_ns": 57577
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 5525239,
+          "mean_ns": 140694.65234375,
+          "median_ns": 117925.0,
+          "minimum_ns": 100377,
+          "p90_ns": 170277,
+          "p95_ns": 175517,
+          "p99_ns": 226152
+        },
+        "model_ns": {
+          "count": 512,
+          "maximum_ns": 245648,
+          "mean_ns": 34687.703125,
+          "median_ns": 30773.0,
+          "minimum_ns": 24666,
+          "p90_ns": 45976,
+          "p95_ns": 47849,
+          "p99_ns": 71012
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 512,
+          "maximum_ns": 5457352,
+          "mean_ns": 119526.9765625,
+          "median_ns": 99164.5,
+          "minimum_ns": 83416,
+          "p90_ns": 141945,
+          "p95_ns": 147054,
+          "p99_ns": 194963
+        },
+        "token_format_ns": {
+          "count": 512,
+          "maximum_ns": 5360,
+          "mean_ns": 401.720703125,
+          "median_ns": 361.0,
+          "minimum_ns": 230,
+          "p90_ns": 511,
+          "p95_ns": 561,
+          "p99_ns": 842
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 65392,
+          "mean_ns": 20627.9921875,
+          "median_ns": 18033.0,
+          "minimum_ns": 16080,
+          "p90_ns": 27301,
+          "p95_ns": 28343,
+          "p99_ns": 35807
+        }
+      }
+    },
+    "native_model0_mode0": {
+      "measured": {
+        "call_and_drop_ns": {
+          "count": 5120,
+          "maximum_ns": 102541,
+          "mean_ns": 13633.983203125,
+          "median_ns": 5831.0,
+          "minimum_ns": 5290,
+          "p90_ns": 65752,
+          "p95_ns": 66414,
+          "p99_ns": 69629
+        },
+        "call_ns": {
+          "count": 5120,
+          "maximum_ns": 102411,
+          "mean_ns": 13550.976953125,
+          "median_ns": 5751.0,
+          "minimum_ns": 5210,
+          "p90_ns": 65662,
+          "p95_ns": 66313,
+          "p99_ns": 69509
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 1283,
+          "mean_ns": 83.00625,
+          "median_ns": 80.0,
+          "minimum_ns": 50,
+          "p90_ns": 101,
+          "p95_ns": 111,
+          "p99_ns": 140
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 212115,
+          "mean_ns": 51581.1623046875,
+          "median_ns": 37911.0,
+          "minimum_ns": 36488,
+          "p90_ns": 139440,
+          "p95_ns": 141684,
+          "p99_ns": 147435
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 114012,
+          "mean_ns": 37743.98203125,
+          "median_ns": 31890.0,
+          "minimum_ns": 30818,
+          "p90_ns": 73297,
+          "p95_ns": 74660,
+          "p99_ns": 78396
+        }
+      },
+      "warmup": {
+        "call_and_drop_ns": {
+          "count": 512,
+          "maximum_ns": 97291,
+          "mean_ns": 13517.822265625,
+          "median_ns": 5851.0,
+          "minimum_ns": 5520,
+          "p90_ns": 65693,
+          "p95_ns": 66073,
+          "p99_ns": 67166
+        },
+        "call_ns": {
+          "count": 512,
+          "maximum_ns": 97171,
+          "mean_ns": 13436.37890625,
+          "median_ns": 5775.5,
+          "minimum_ns": 5450,
+          "p90_ns": 65602,
+          "p95_ns": 65963,
+          "p99_ns": 67065
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 240,
+          "mean_ns": 81.443359375,
+          "median_ns": 80.0,
+          "minimum_ns": 60,
+          "p90_ns": 100,
+          "p95_ns": 100,
+          "p99_ns": 120
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 199692,
+          "mean_ns": 51432.248046875,
+          "median_ns": 38101.5,
+          "minimum_ns": 36879,
+          "p90_ns": 139890,
+          "p95_ns": 140852,
+          "p99_ns": 145131
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 102121,
+          "mean_ns": 37715.736328125,
+          "median_ns": 32069.5,
+          "minimum_ns": 30817,
+          "p90_ns": 73937,
+          "p95_ns": 74419,
+          "p99_ns": 77775
+        }
+      }
+    },
+    "native_model0_mode1": {
+      "measured": {
+        "call_and_drop_ns": {
+          "count": 5120,
+          "maximum_ns": 112560,
+          "mean_ns": 12993.5798828125,
+          "median_ns": 5822.0,
+          "minimum_ns": 5370,
+          "p90_ns": 65662,
+          "p95_ns": 66484,
+          "p99_ns": 68689
+        },
+        "call_ns": {
+          "count": 5120,
+          "maximum_ns": 112459,
+          "mean_ns": 12902.808984375,
+          "median_ns": 5750.0,
+          "minimum_ns": 5280,
+          "p90_ns": 65562,
+          "p95_ns": 66384,
+          "p99_ns": 68578
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 43031,
+          "mean_ns": 90.7708984375,
+          "median_ns": 80.0,
+          "minimum_ns": 50,
+          "p90_ns": 100,
+          "p95_ns": 110,
+          "p99_ns": 131
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 209049,
+          "mean_ns": 50387.2916015625,
+          "median_ns": 37801.0,
+          "minimum_ns": 36398,
+          "p90_ns": 139230,
+          "p95_ns": 141835,
+          "p99_ns": 147284
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 117018,
+          "mean_ns": 37194.0109375,
+          "median_ns": 31799.0,
+          "minimum_ns": 30718,
+          "p90_ns": 73166,
+          "p95_ns": 74750,
+          "p99_ns": 78747
+        }
+      },
+      "warmup": {
+        "call_and_drop_ns": {
+          "count": 512,
+          "maximum_ns": 69319,
+          "mean_ns": 12856.0625,
+          "median_ns": 5830.0,
+          "minimum_ns": 5480,
+          "p90_ns": 65592,
+          "p95_ns": 66093,
+          "p99_ns": 67205
+        },
+        "call_ns": {
+          "count": 512,
+          "maximum_ns": 69209,
+          "mean_ns": 12774.81640625,
+          "median_ns": 5751.0,
+          "minimum_ns": 5410,
+          "p90_ns": 65492,
+          "p95_ns": 65953,
+          "p99_ns": 67105
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 281,
+          "mean_ns": 81.24609375,
+          "median_ns": 80.0,
+          "minimum_ns": 60,
+          "p90_ns": 100,
+          "p95_ns": 101,
+          "p99_ns": 120
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 181007,
+          "mean_ns": 50446.796875,
+          "median_ns": 37990.0,
+          "minimum_ns": 36819,
+          "p90_ns": 139520,
+          "p95_ns": 140893,
+          "p99_ns": 144399
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 114694,
+          "mean_ns": 37393.701171875,
+          "median_ns": 31964.5,
+          "minimum_ns": 30928,
+          "p90_ns": 73687,
+          "p95_ns": 74498,
+          "p99_ns": 76944
+        }
+      }
+    },
+    "native_model0_mode2": {
+      "measured": {
+        "call_and_drop_ns": {
+          "count": 5120,
+          "maximum_ns": 12574,
+          "mean_ns": 5807.2546875,
+          "median_ns": 5720.0,
+          "minimum_ns": 5330,
+          "p90_ns": 5992,
+          "p95_ns": 6242,
+          "p99_ns": 8054
+        },
+        "call_ns": {
+          "count": 5120,
+          "maximum_ns": 12453,
+          "mean_ns": 5730.85078125,
+          "median_ns": 5641.0,
+          "minimum_ns": 5250,
+          "p90_ns": 5921,
+          "p95_ns": 6161,
+          "p99_ns": 7954
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 341,
+          "mean_ns": 76.40390625,
+          "median_ns": 80.0,
+          "minimum_ns": 50,
+          "p90_ns": 90,
+          "p95_ns": 90,
+          "p99_ns": 100
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 204572,
+          "mean_ns": 26245.60234375,
+          "median_ns": 25798.0,
+          "minimum_ns": 24576,
+          "p90_ns": 26589,
+          "p95_ns": 27912,
+          "p99_ns": 37309
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 198690,
+          "mean_ns": 20238.5744140625,
+          "median_ns": 19887.0,
+          "minimum_ns": 18765,
+          "p90_ns": 20408,
+          "p95_ns": 21450,
+          "p99_ns": 29224
+        }
+      },
+      "warmup": {
+        "call_and_drop_ns": {
+          "count": 512,
+          "maximum_ns": 17502,
+          "mean_ns": 5862.638671875,
+          "median_ns": 5741.0,
+          "minimum_ns": 5420,
+          "p90_ns": 6021,
+          "p95_ns": 6662,
+          "p99_ns": 8205
+        },
+        "call_ns": {
+          "count": 512,
+          "maximum_ns": 17432,
+          "mean_ns": 5786.578125,
+          "median_ns": 5661.0,
+          "minimum_ns": 5340,
+          "p90_ns": 5941,
+          "p95_ns": 6592,
+          "p99_ns": 8135
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 111,
+          "mean_ns": 76.060546875,
+          "median_ns": 80.0,
+          "minimum_ns": 50,
+          "p90_ns": 90,
+          "p95_ns": 90,
+          "p99_ns": 91
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 69690,
+          "mean_ns": 26496.56640625,
+          "median_ns": 25868.0,
+          "minimum_ns": 24896,
+          "p90_ns": 26871,
+          "p95_ns": 28723,
+          "p99_ns": 37229
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 52798,
+          "mean_ns": 20433.9375,
+          "median_ns": 19947.0,
+          "minimum_ns": 18965,
+          "p90_ns": 20528,
+          "p95_ns": 22332,
+          "p99_ns": 29565
+        }
+      }
+    },
+    "native_model0_mode3": {
+      "measured": {
+        "call_and_drop_ns": {
+          "count": 5120,
+          "maximum_ns": 83746,
+          "mean_ns": 37151.6166015625,
+          "median_ns": 36558.0,
+          "minimum_ns": 35877,
+          "p90_ns": 37710,
+          "p95_ns": 39344,
+          "p99_ns": 52048
+        },
+        "call_ns": {
+          "count": 5120,
+          "maximum_ns": 83676,
+          "mean_ns": 37079.6380859375,
+          "median_ns": 36488.0,
+          "minimum_ns": 35817,
+          "p90_ns": 37640,
+          "p95_ns": 39273,
+          "p99_ns": 51957
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 291,
+          "mean_ns": 71.978515625,
+          "median_ns": 70.0,
+          "minimum_ns": 50,
+          "p90_ns": 81,
+          "p95_ns": 90,
+          "p99_ns": 130
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 133579,
+          "mean_ns": 62171.0943359375,
+          "median_ns": 61143.5,
+          "minimum_ns": 59692,
+          "p90_ns": 63117,
+          "p95_ns": 65502,
+          "p99_ns": 88285
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 84117,
+          "mean_ns": 24817.6888671875,
+          "median_ns": 24366.0,
+          "minimum_ns": 23443,
+          "p90_ns": 25046,
+          "p95_ns": 26630,
+          "p99_ns": 36318
+        }
+      },
+      "warmup": {
+        "call_and_drop_ns": {
+          "count": 512,
+          "maximum_ns": 65883,
+          "mean_ns": 37178.267578125,
+          "median_ns": 36568.0,
+          "minimum_ns": 35937,
+          "p90_ns": 37119,
+          "p95_ns": 39414,
+          "p99_ns": 52959
+        },
+        "call_ns": {
+          "count": 512,
+          "maximum_ns": 65693,
+          "mean_ns": 37107.078125,
+          "median_ns": 36498.0,
+          "minimum_ns": 35877,
+          "p90_ns": 37029,
+          "p95_ns": 39334,
+          "p99_ns": 52808
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 190,
+          "mean_ns": 71.189453125,
+          "median_ns": 70.0,
+          "minimum_ns": 50,
+          "p90_ns": 80,
+          "p95_ns": 81,
+          "p99_ns": 91
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 128680,
+          "mean_ns": 62180.234375,
+          "median_ns": 61174.0,
+          "minimum_ns": 60143,
+          "p90_ns": 63098,
+          "p95_ns": 65192,
+          "p99_ns": 87824
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 62376,
+          "mean_ns": 24802.302734375,
+          "median_ns": 24375.5,
+          "minimum_ns": 23654,
+          "p90_ns": 24927,
+          "p95_ns": 25999,
+          "p99_ns": 34625
+        }
+      }
+    },
+    "native_model0_mode5": {
+      "measured": {
+        "call_and_drop_ns": {
+          "count": 5120,
+          "maximum_ns": 119122,
+          "mean_ns": 68273.89609375,
+          "median_ns": 67236.0,
+          "minimum_ns": 66374,
+          "p90_ns": 69580,
+          "p95_ns": 71935,
+          "p99_ns": 93835
+        },
+        "call_ns": {
+          "count": 5120,
+          "maximum_ns": 119062,
+          "mean_ns": 68201.9265625,
+          "median_ns": 67165.0,
+          "minimum_ns": 66314,
+          "p90_ns": 69510,
+          "p95_ns": 71844,
+          "p99_ns": 93725
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 261,
+          "mean_ns": 71.96953125,
+          "median_ns": 70.0,
+          "minimum_ns": 50,
+          "p90_ns": 81,
+          "p95_ns": 90,
+          "p99_ns": 121
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 147284,
+          "mean_ns": 95112.282421875,
+          "median_ns": 93645.0,
+          "minimum_ns": 92071,
+          "p90_ns": 96590,
+          "p95_ns": 100477,
+          "p99_ns": 132597
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 70892,
+          "mean_ns": 26635.651953125,
+          "median_ns": 26169.0,
+          "minimum_ns": 24986,
+          "p90_ns": 26900,
+          "p95_ns": 28564,
+          "p99_ns": 38532
+        }
+      },
+      "warmup": {
+        "call_and_drop_ns": {
+          "count": 512,
+          "maximum_ns": 120385,
+          "mean_ns": 68156.48828125,
+          "median_ns": 67255.0,
+          "minimum_ns": 66594,
+          "p90_ns": 69069,
+          "p95_ns": 71924,
+          "p99_ns": 85590
+        },
+        "call_ns": {
+          "count": 512,
+          "maximum_ns": 120265,
+          "mean_ns": 68085.40234375,
+          "median_ns": 67185.5,
+          "minimum_ns": 66534,
+          "p90_ns": 68999,
+          "p95_ns": 71844,
+          "p99_ns": 85510
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 120,
+          "mean_ns": 71.0859375,
+          "median_ns": 70.0,
+          "minimum_ns": 50,
+          "p90_ns": 80,
+          "p95_ns": 81,
+          "p99_ns": 90
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 167683,
+          "mean_ns": 94908.048828125,
+          "median_ns": 93674.5,
+          "minimum_ns": 92352,
+          "p90_ns": 96089,
+          "p95_ns": 100086,
+          "p99_ns": 120103
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 46947,
+          "mean_ns": 26550.7578125,
+          "median_ns": 26229.0,
+          "minimum_ns": 25518,
+          "p90_ns": 26840,
+          "p95_ns": 28203,
+          "p99_ns": 33182
+        }
+      }
+    },
+    "native_model1_mode0": {
+      "measured": {
+        "call_and_drop_ns": {
+          "count": 5120,
+          "maximum_ns": 54793,
+          "mean_ns": 6549.96171875,
+          "median_ns": 5821.0,
+          "minimum_ns": 5360,
+          "p90_ns": 6192,
+          "p95_ns": 7033,
+          "p99_ns": 36268
+        },
+        "call_ns": {
+          "count": 5120,
+          "maximum_ns": 54612,
+          "mean_ns": 6469.6427734375,
+          "median_ns": 5741.0,
+          "minimum_ns": 5290,
+          "p90_ns": 6121,
+          "p95_ns": 6943,
+          "p99_ns": 36157
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 541,
+          "mean_ns": 80.3189453125,
+          "median_ns": 80.0,
+          "minimum_ns": 50,
+          "p90_ns": 100,
+          "p95_ns": 110,
+          "p99_ns": 131
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 134441,
+          "mean_ns": 39517.3673828125,
+          "median_ns": 37860.0,
+          "minimum_ns": 36578,
+          "p90_ns": 39584,
+          "p95_ns": 43561,
+          "p99_ns": 90759
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 83235,
+          "mean_ns": 32767.5462890625,
+          "median_ns": 31829.0,
+          "minimum_ns": 30717,
+          "p90_ns": 33072,
+          "p95_ns": 35917,
+          "p99_ns": 54582
+        }
+      },
+      "warmup": {
+        "call_and_drop_ns": {
+          "count": 512,
+          "maximum_ns": 38531,
+          "mean_ns": 6508.45703125,
+          "median_ns": 5850.0,
+          "minimum_ns": 5420,
+          "p90_ns": 6091,
+          "p95_ns": 6913,
+          "p99_ns": 36087
+        },
+        "call_ns": {
+          "count": 512,
+          "maximum_ns": 38421,
+          "mean_ns": 6430.029296875,
+          "median_ns": 5770.5,
+          "minimum_ns": 5340,
+          "p90_ns": 6021,
+          "p95_ns": 6823,
+          "p99_ns": 35997
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 201,
+          "mean_ns": 78.427734375,
+          "median_ns": 80.0,
+          "minimum_ns": 60,
+          "p90_ns": 90,
+          "p95_ns": 100,
+          "p99_ns": 110
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 92552,
+          "mean_ns": 39392.486328125,
+          "median_ns": 38031.0,
+          "minimum_ns": 36969,
+          "p90_ns": 38973,
+          "p95_ns": 40846,
+          "p99_ns": 90087
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 55854,
+          "mean_ns": 32686.5546875,
+          "median_ns": 31980.0,
+          "minimum_ns": 31068,
+          "p90_ns": 32671,
+          "p95_ns": 34284,
+          "p99_ns": 53580
+        }
+      }
+    },
+    "native_model1_mode1": {
+      "measured": {
+        "call_and_drop_ns": {
+          "count": 5120,
+          "maximum_ns": 19246,
+          "mean_ns": 5926.1265625,
+          "median_ns": 5811.0,
+          "minimum_ns": 5350,
+          "p90_ns": 6131,
+          "p95_ns": 6423,
+          "p99_ns": 8986
+        },
+        "call_ns": {
+          "count": 5120,
+          "maximum_ns": 19096,
+          "mean_ns": 5846.4447265625,
+          "median_ns": 5731.0,
+          "minimum_ns": 5280,
+          "p90_ns": 6051,
+          "p95_ns": 6332,
+          "p99_ns": 8876
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 210,
+          "mean_ns": 79.6818359375,
+          "median_ns": 80.0,
+          "minimum_ns": 50,
+          "p90_ns": 91,
+          "p95_ns": 101,
+          "p99_ns": 130
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 82214,
+          "mean_ns": 38420.2705078125,
+          "median_ns": 37770.0,
+          "minimum_ns": 36338,
+          "p90_ns": 39052,
+          "p95_ns": 40987,
+          "p99_ns": 54832
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 75992,
+          "mean_ns": 32294.6052734375,
+          "median_ns": 31759.0,
+          "minimum_ns": 30627,
+          "p90_ns": 32661,
+          "p95_ns": 34444,
+          "p99_ns": 46015
+        }
+      },
+      "warmup": {
+        "call_and_drop_ns": {
+          "count": 512,
+          "maximum_ns": 10479,
+          "mean_ns": 5877.0,
+          "median_ns": 5831.0,
+          "minimum_ns": 5430,
+          "p90_ns": 6031,
+          "p95_ns": 6132,
+          "p99_ns": 7464
+        },
+        "call_ns": {
+          "count": 512,
+          "maximum_ns": 10409,
+          "mean_ns": 5798.638671875,
+          "median_ns": 5751.0,
+          "minimum_ns": 5350,
+          "p90_ns": 5961,
+          "p95_ns": 6052,
+          "p99_ns": 7374
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 111,
+          "mean_ns": 78.361328125,
+          "median_ns": 80.0,
+          "minimum_ns": 50,
+          "p90_ns": 90,
+          "p95_ns": 100,
+          "p99_ns": 101
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 66974,
+          "mean_ns": 38291.232421875,
+          "median_ns": 37960.0,
+          "minimum_ns": 36979,
+          "p90_ns": 38772,
+          "p95_ns": 40025,
+          "p99_ns": 46266
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 56205,
+          "mean_ns": 32217.326171875,
+          "median_ns": 31919.5,
+          "minimum_ns": 31098,
+          "p90_ns": 32571,
+          "p95_ns": 33723,
+          "p99_ns": 39684
+        }
+      }
+    },
+    "native_model1_mode2": {
+      "measured": {
+        "call_and_drop_ns": {
+          "count": 5120,
+          "maximum_ns": 29495,
+          "mean_ns": 5855.931640625,
+          "median_ns": 5740.0,
+          "minimum_ns": 5280,
+          "p90_ns": 6032,
+          "p95_ns": 6302,
+          "p99_ns": 8847
+        },
+        "call_ns": {
+          "count": 5120,
+          "maximum_ns": 29385,
+          "mean_ns": 5779.3677734375,
+          "median_ns": 5661.0,
+          "minimum_ns": 5220,
+          "p90_ns": 5961,
+          "p95_ns": 6222,
+          "p99_ns": 8766
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 902,
+          "mean_ns": 76.5638671875,
+          "median_ns": 80.0,
+          "minimum_ns": 50,
+          "p90_ns": 90,
+          "p95_ns": 90,
+          "p99_ns": 101
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 82384,
+          "mean_ns": 26353.579296875,
+          "median_ns": 25849.0,
+          "minimum_ns": 24615,
+          "p90_ns": 26700,
+          "p95_ns": 28303,
+          "p99_ns": 38903
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 67065,
+          "mean_ns": 20296.75,
+          "median_ns": 19917.0,
+          "minimum_ns": 18825,
+          "p90_ns": 20468,
+          "p95_ns": 21801,
+          "p99_ns": 30386
+        }
+      },
+      "warmup": {
+        "call_and_drop_ns": {
+          "count": 512,
+          "maximum_ns": 26790,
+          "mean_ns": 5850.5078125,
+          "median_ns": 5761.0,
+          "minimum_ns": 5380,
+          "p90_ns": 5992,
+          "p95_ns": 6101,
+          "p99_ns": 7454
+        },
+        "call_ns": {
+          "count": 512,
+          "maximum_ns": 26279,
+          "mean_ns": 5774.33203125,
+          "median_ns": 5681.0,
+          "minimum_ns": 5300,
+          "p90_ns": 5921,
+          "p95_ns": 6021,
+          "p99_ns": 7374
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 511,
+          "mean_ns": 76.17578125,
+          "median_ns": 80.0,
+          "minimum_ns": 50,
+          "p90_ns": 90,
+          "p95_ns": 90,
+          "p99_ns": 91
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 71764,
+          "mean_ns": 26304.1796875,
+          "median_ns": 25939.0,
+          "minimum_ns": 24856,
+          "p90_ns": 26570,
+          "p95_ns": 27652,
+          "p99_ns": 36839
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 44453,
+          "mean_ns": 20255.1796875,
+          "median_ns": 19972.5,
+          "minimum_ns": 19046,
+          "p90_ns": 20508,
+          "p95_ns": 21570,
+          "p99_ns": 28964
+        }
+      }
+    },
+    "native_model1_mode3": {
+      "measured": {
+        "call_and_drop_ns": {
+          "count": 5120,
+          "maximum_ns": 73658,
+          "mean_ns": 37109.2970703125,
+          "median_ns": 36529.0,
+          "minimum_ns": 35847,
+          "p90_ns": 37519,
+          "p95_ns": 39113,
+          "p99_ns": 52189
+        },
+        "call_ns": {
+          "count": 5120,
+          "maximum_ns": 73598,
+          "mean_ns": 37037.3259765625,
+          "median_ns": 36458.0,
+          "minimum_ns": 35777,
+          "p90_ns": 37449,
+          "p95_ns": 39053,
+          "p99_ns": 52098
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 320,
+          "mean_ns": 71.97109375,
+          "median_ns": 70.0,
+          "minimum_ns": 50,
+          "p90_ns": 81,
+          "p95_ns": 90,
+          "p99_ns": 120
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 104275,
+          "mean_ns": 62081.433203125,
+          "median_ns": 61094.0,
+          "minimum_ns": 59751,
+          "p90_ns": 63007,
+          "p95_ns": 65572,
+          "p99_ns": 88014
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 67586,
+          "mean_ns": 24769.799609375,
+          "median_ns": 24336.0,
+          "minimum_ns": 23394,
+          "p90_ns": 25027,
+          "p95_ns": 26530,
+          "p99_ns": 35897
+        }
+      },
+      "warmup": {
+        "call_and_drop_ns": {
+          "count": 512,
+          "maximum_ns": 55764,
+          "mean_ns": 36929.08203125,
+          "median_ns": 36548.0,
+          "minimum_ns": 35917,
+          "p90_ns": 36989,
+          "p95_ns": 38562,
+          "p99_ns": 52528
+        },
+        "call_ns": {
+          "count": 512,
+          "maximum_ns": 55684,
+          "mean_ns": 36857.578125,
+          "median_ns": 36478.0,
+          "minimum_ns": 35857,
+          "p90_ns": 36919,
+          "p95_ns": 38502,
+          "p99_ns": 52468
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 461,
+          "mean_ns": 71.50390625,
+          "median_ns": 70.0,
+          "minimum_ns": 50,
+          "p90_ns": 80,
+          "p95_ns": 81,
+          "p99_ns": 91
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 89006,
+          "mean_ns": 61670.837890625,
+          "median_ns": 61114.0,
+          "minimum_ns": 59622,
+          "p90_ns": 62256,
+          "p95_ns": 63748,
+          "p99_ns": 80149
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 35125,
+          "mean_ns": 24543.43359375,
+          "median_ns": 24356.0,
+          "minimum_ns": 23454,
+          "p90_ns": 24856,
+          "p95_ns": 25338,
+          "p99_ns": 30016
+        }
+      }
+    },
+    "native_model1_mode5": {
+      "measured": {
+        "call_and_drop_ns": {
+          "count": 5120,
+          "maximum_ns": 112119,
+          "mean_ns": 68170.38984375,
+          "median_ns": 67205.0,
+          "minimum_ns": 66353,
+          "p90_ns": 69571,
+          "p95_ns": 71645,
+          "p99_ns": 91642
+        },
+        "call_ns": {
+          "count": 5120,
+          "maximum_ns": 112059,
+          "mean_ns": 68098.41796875,
+          "median_ns": 67135.0,
+          "minimum_ns": 66283,
+          "p90_ns": 69509,
+          "p95_ns": 71574,
+          "p99_ns": 91561
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 280,
+          "mean_ns": 71.971875,
+          "median_ns": 70.0,
+          "minimum_ns": 50,
+          "p90_ns": 81,
+          "p95_ns": 90,
+          "p99_ns": 130
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 159067,
+          "mean_ns": 95015.801171875,
+          "median_ns": 93615.0,
+          "minimum_ns": 92032,
+          "p90_ns": 96530,
+          "p95_ns": 99796,
+          "p99_ns": 128309
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 67346,
+          "mean_ns": 26642.6064453125,
+          "median_ns": 26179.0,
+          "minimum_ns": 25207,
+          "p90_ns": 26911,
+          "p95_ns": 28633,
+          "p99_ns": 38662
+        }
+      },
+      "warmup": {
+        "call_and_drop_ns": {
+          "count": 512,
+          "maximum_ns": 118602,
+          "mean_ns": 68176.1640625,
+          "median_ns": 67195.5,
+          "minimum_ns": 66414,
+          "p90_ns": 69409,
+          "p95_ns": 71174,
+          "p99_ns": 92853
+        },
+        "call_ns": {
+          "count": 512,
+          "maximum_ns": 118521,
+          "mean_ns": 68105.677734375,
+          "median_ns": 67125.0,
+          "minimum_ns": 66334,
+          "p90_ns": 69349,
+          "p95_ns": 71103,
+          "p99_ns": 92773
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 110,
+          "mean_ns": 70.486328125,
+          "median_ns": 70.0,
+          "minimum_ns": 50,
+          "p90_ns": 80,
+          "p95_ns": 81,
+          "p99_ns": 91
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 172672,
+          "mean_ns": 95000.20703125,
+          "median_ns": 93645.0,
+          "minimum_ns": 92132,
+          "p90_ns": 96189,
+          "p95_ns": 100277,
+          "p99_ns": 125564
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 55203,
+          "mean_ns": 26624.521484375,
+          "median_ns": 26199.0,
+          "minimum_ns": 25527,
+          "p90_ns": 26830,
+          "p95_ns": 28413,
+          "p99_ns": 36348
+        }
+      }
+    },
+    "warm_a": {
+      "measured": {
+        "component_sum_ns": {
+          "count": 5120,
+          "maximum_ns": 5593618,
+          "mean_ns": 2273272.3228515624,
+          "median_ns": 2215284.5,
+          "minimum_ns": 2147575,
+          "p90_ns": 2333179,
+          "p95_ns": 2426863,
+          "p99_ns": 3897056
+        },
+        "decode_ns": {
+          "count": 5120,
+          "maximum_ns": 147565,
+          "mean_ns": 46259.4017578125,
+          "median_ns": 43311.0,
+          "minimum_ns": 38722,
+          "p90_ns": 52958,
+          "p95_ns": 58549,
+          "p99_ns": 102191
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 5190,
+          "mean_ns": 749.4076171875,
+          "median_ns": 712.0,
+          "minimum_ns": 531,
+          "p90_ns": 872,
+          "p95_ns": 962,
+          "p99_ns": 1363
+        },
+        "encode_ns": {
+          "count": 5120,
+          "maximum_ns": 207987,
+          "mean_ns": 50442.558203125,
+          "median_ns": 46637.0,
+          "minimum_ns": 40565,
+          "p90_ns": 59811,
+          "p95_ns": 67987,
+          "p99_ns": 110005
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 5687882,
+          "mean_ns": 2329020.6685546874,
+          "median_ns": 2269105.0,
+          "minimum_ns": 2197386,
+          "p90_ns": 2393151,
+          "p95_ns": 2489340,
+          "p99_ns": 3995459
+        },
+        "model_ns": {
+          "count": 5120,
+          "maximum_ns": 5331909,
+          "mean_ns": 2175188.8193359375,
+          "median_ns": 2122661.5,
+          "minimum_ns": 2064308,
+          "p90_ns": 2223024,
+          "p95_ns": 2307001,
+          "p99_ns": 3685590
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 5120,
+          "maximum_ns": 5619555,
+          "mean_ns": 2283340.2548828125,
+          "median_ns": 2224527.0,
+          "minimum_ns": 2155928,
+          "p90_ns": 2345092,
+          "p95_ns": 2439427,
+          "p99_ns": 3920438
+        },
+        "token_format_ns": {
+          "count": 5120,
+          "maximum_ns": 4118,
+          "mean_ns": 632.1359375,
+          "median_ns": 571.0,
+          "minimum_ns": 380,
+          "p90_ns": 831,
+          "p95_ns": 992,
+          "p99_ns": 1443
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 105617,
+          "mean_ns": 44659.5501953125,
+          "median_ns": 42920.0,
+          "minimum_ns": 39925,
+          "p90_ns": 48801,
+          "p95_ns": 52438,
+          "p99_ns": 74379
+        }
+      },
+      "warmup": {
+        "component_sum_ns": {
+          "count": 512,
+          "maximum_ns": 7053428,
+          "mean_ns": 2262592.564453125,
+          "median_ns": 2223686.0,
+          "minimum_ns": 2157974,
+          "p90_ns": 2320164,
+          "p95_ns": 2389624,
+          "p99_ns": 2786664
+        },
+        "decode_ns": {
+          "count": 512,
+          "maximum_ns": 131876,
+          "mean_ns": 45063.0625,
+          "median_ns": 43892.0,
+          "minimum_ns": 40045,
+          "p90_ns": 48841,
+          "p95_ns": 51997,
+          "p99_ns": 68608
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 1543,
+          "mean_ns": 733.00390625,
+          "median_ns": 721.0,
+          "minimum_ns": 541,
+          "p90_ns": 831,
+          "p95_ns": 891,
+          "p99_ns": 1182
+        },
+        "encode_ns": {
+          "count": 512,
+          "maximum_ns": 4401775,
+          "mean_ns": 56844.34375,
+          "median_ns": 46897.0,
+          "minimum_ns": 41778,
+          "p90_ns": 54832,
+          "p95_ns": 58169,
+          "p99_ns": 75270
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 7177650,
+          "mean_ns": 2317807.197265625,
+          "median_ns": 2278192.0,
+          "minimum_ns": 2209169,
+          "p90_ns": 2379495,
+          "p95_ns": 2450047,
+          "p99_ns": 2897130
+        },
+        "model_ns": {
+          "count": 512,
+          "maximum_ns": 3336560,
+          "mean_ns": 2159362.376953125,
+          "median_ns": 2131733.0,
+          "minimum_ns": 2071542,
+          "p90_ns": 2217042,
+          "p95_ns": 2268428,
+          "p99_ns": 2516811
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 512,
+          "maximum_ns": 7088404,
+          "mean_ns": 2272452.1796875,
+          "median_ns": 2233749.0,
+          "minimum_ns": 2166189,
+          "p90_ns": 2332448,
+          "p95_ns": 2402037,
+          "p99_ns": 2813374
+        },
+        "token_format_ns": {
+          "count": 512,
+          "maximum_ns": 1793,
+          "mean_ns": 589.77734375,
+          "median_ns": 571.0,
+          "minimum_ns": 410,
+          "p90_ns": 682,
+          "p95_ns": 722,
+          "p99_ns": 1001
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 86762,
+          "mean_ns": 44349.685546875,
+          "median_ns": 43095.0,
+          "minimum_ns": 40125,
+          "p90_ns": 47679,
+          "p95_ns": 50064,
+          "p99_ns": 63739
+        }
+      }
+    },
+    "warm_aa": {
+      "measured": {
+        "component_sum_ns": {
+          "count": 5120,
+          "maximum_ns": 6815549,
+          "mean_ns": 4449911.992773438,
+          "median_ns": 4285249.0,
+          "minimum_ns": 4063428,
+          "p90_ns": 5042420,
+          "p95_ns": 5299700,
+          "p99_ns": 5522396
+        },
+        "decode_ns": {
+          "count": 5120,
+          "maximum_ns": 163094,
+          "mean_ns": 81151.619140625,
+          "median_ns": 80575.0,
+          "minimum_ns": 42329,
+          "p90_ns": 103163,
+          "p95_ns": 110867,
+          "p99_ns": 128791
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 5019,
+          "mean_ns": 942.0322265625,
+          "median_ns": 902.0,
+          "minimum_ns": 611,
+          "p90_ns": 1182,
+          "p95_ns": 1282,
+          "p99_ns": 1563
+        },
+        "encode_ns": {
+          "count": 5120,
+          "maximum_ns": 215692,
+          "mean_ns": 95436.673828125,
+          "median_ns": 93033.5,
+          "minimum_ns": 45084,
+          "p90_ns": 130002,
+          "p95_ns": 141224,
+          "p99_ns": 161261
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 6941372,
+          "mean_ns": 4526881.7236328125,
+          "median_ns": 4362288.0,
+          "minimum_ns": 4119751,
+          "p90_ns": 5133291,
+          "p95_ns": 5384929,
+          "p99_ns": 5617994
+        },
+        "model_ns": {
+          "count": 5120,
+          "maximum_ns": 6490061,
+          "mean_ns": 4271170.080078125,
+          "median_ns": 4108545.0,
+          "minimum_ns": 3953631,
+          "p90_ns": 4813415,
+          "p95_ns": 5083468,
+          "p99_ns": 5290033
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 5120,
+          "maximum_ns": 6850793,
+          "mean_ns": 4467856.151171875,
+          "median_ns": 4302897.0,
+          "minimum_ns": 4073815,
+          "p90_ns": 5065885,
+          "p95_ns": 5320339,
+          "p99_ns": 5549907
+        },
+        "token_format_ns": {
+          "count": 5120,
+          "maximum_ns": 6031,
+          "mean_ns": 1211.5875,
+          "median_ns": 1132.0,
+          "minimum_ns": 441,
+          "p90_ns": 1843,
+          "p95_ns": 2064,
+          "p99_ns": 2474
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 119924,
+          "mean_ns": 57728.5125,
+          "median_ns": 56265.0,
+          "minimum_ns": 41727,
+          "p90_ns": 69028,
+          "p95_ns": 74338,
+          "p99_ns": 84648
+        }
+      },
+      "warmup": {
+        "component_sum_ns": {
+          "count": 512,
+          "maximum_ns": 9415754,
+          "mean_ns": 4419779.828125,
+          "median_ns": 4200632.0,
+          "minimum_ns": 4025716,
+          "p90_ns": 5268120,
+          "p95_ns": 5374901,
+          "p99_ns": 5483493
+        },
+        "decode_ns": {
+          "count": 512,
+          "maximum_ns": 156501,
+          "mean_ns": 71479.818359375,
+          "median_ns": 69514.0,
+          "minimum_ns": 43481,
+          "p90_ns": 95227,
+          "p95_ns": 104415,
+          "p99_ns": 123150
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 2044,
+          "mean_ns": 890.955078125,
+          "median_ns": 842.0,
+          "minimum_ns": 621,
+          "p90_ns": 1132,
+          "p95_ns": 1192,
+          "p99_ns": 1513
+        },
+        "encode_ns": {
+          "count": 512,
+          "maximum_ns": 4679494,
+          "mean_ns": 91951.271484375,
+          "median_ns": 79879.0,
+          "minimum_ns": 46797,
+          "p90_ns": 117088,
+          "p95_ns": 131656,
+          "p99_ns": 151272
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 9557669,
+          "mean_ns": 4491117.583984375,
+          "median_ns": 4269745.5,
+          "minimum_ns": 4079756,
+          "p90_ns": 5359282,
+          "p95_ns": 5453307,
+          "p99_ns": 5573140
+        },
+        "model_ns": {
+          "count": 512,
+          "maximum_ns": 5919576,
+          "mean_ns": 4254349.564453125,
+          "median_ns": 4040503.0,
+          "minimum_ns": 3933794,
+          "p90_ns": 5057249,
+          "p95_ns": 5162685,
+          "p99_ns": 5265066
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 512,
+          "maximum_ns": 9475856,
+          "mean_ns": 4435905.30078125,
+          "median_ns": 4214908.0,
+          "minimum_ns": 4035193,
+          "p90_ns": 5291185,
+          "p95_ns": 5395589,
+          "p99_ns": 5510433
+        },
+        "token_format_ns": {
+          "count": 512,
+          "maximum_ns": 2735,
+          "mean_ns": 1108.21875,
+          "median_ns": 1007.0,
+          "minimum_ns": 481,
+          "p90_ns": 1723,
+          "p95_ns": 2004,
+          "p99_ns": 2434
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 86391,
+          "mean_ns": 54016.32421875,
+          "median_ns": 52142.5,
+          "minimum_ns": 42720,
+          "p90_ns": 65312,
+          "p95_ns": 71774,
+          "p99_ns": 81412
+        }
+      }
+    },
+    "warm_emit": {
+      "measured": {
+        "component_sum_ns": {
+          "count": 5120,
+          "maximum_ns": 748887,
+          "mean_ns": 244910.5716796875,
+          "median_ns": 234084.5,
+          "minimum_ns": 222802,
+          "p90_ns": 260987,
+          "p95_ns": 283829,
+          "p99_ns": 425302
+        },
+        "decode_ns": {
+          "count": 5120,
+          "maximum_ns": 105387,
+          "mean_ns": 32814.183203125,
+          "median_ns": 31168.0,
+          "minimum_ns": 29144,
+          "p90_ns": 35726,
+          "p95_ns": 40696,
+          "p99_ns": 56665
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 6372,
+          "mean_ns": 410.3220703125,
+          "median_ns": 390.0,
+          "minimum_ns": 300,
+          "p90_ns": 451,
+          "p95_ns": 571,
+          "p99_ns": 812
+        },
+        "encode_ns": {
+          "count": 5120,
+          "maximum_ns": 156532,
+          "mean_ns": 34600.2072265625,
+          "median_ns": 32871.0,
+          "minimum_ns": 30346,
+          "p90_ns": 37711,
+          "p95_ns": 42810,
+          "p99_ns": 60012
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 840106,
+          "mean_ns": 288043.9548828125,
+          "median_ns": 275363.0,
+          "minimum_ns": 262319,
+          "p90_ns": 307454,
+          "p95_ns": 333241,
+          "p99_ns": 499161
+        },
+        "model_ns": {
+          "count": 5120,
+          "maximum_ns": 484474,
+          "mean_ns": 176648.141015625,
+          "median_ns": 168785.0,
+          "minimum_ns": 161691,
+          "p90_ns": 187339,
+          "p95_ns": 202147,
+          "p99_ns": 307633
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 5120,
+          "maximum_ns": 779262,
+          "mean_ns": 251994.548828125,
+          "median_ns": 240664.0,
+          "minimum_ns": 228796,
+          "p90_ns": 268691,
+          "p95_ns": 293878,
+          "p99_ns": 440892
+        },
+        "token_format_ns": {
+          "count": 5120,
+          "maximum_ns": 4068,
+          "mean_ns": 437.7181640625,
+          "median_ns": 420.0,
+          "minimum_ns": 290,
+          "p90_ns": 501,
+          "p95_ns": 581,
+          "p99_ns": 811
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 83816,
+          "mean_ns": 35420.908203125,
+          "median_ns": 33753.0,
+          "minimum_ns": 31519,
+          "p90_ns": 38271,
+          "p95_ns": 43852,
+          "p99_ns": 57247
+        }
+      },
+      "warmup": {
+        "component_sum_ns": {
+          "count": 512,
+          "maximum_ns": 8511175,
+          "mean_ns": 374325.640625,
+          "median_ns": 354314.0,
+          "minimum_ns": 243293,
+          "p90_ns": 388965,
+          "p95_ns": 399966,
+          "p99_ns": 517997
+        },
+        "decode_ns": {
+          "count": 512,
+          "maximum_ns": 254605,
+          "mean_ns": 46753.99609375,
+          "median_ns": 45580.0,
+          "minimum_ns": 33071,
+          "p90_ns": 51076,
+          "p95_ns": 54701,
+          "p99_ns": 80240
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 2224,
+          "mean_ns": 592.056640625,
+          "median_ns": 581.0,
+          "minimum_ns": 351,
+          "p90_ns": 681,
+          "p95_ns": 722,
+          "p99_ns": 882
+        },
+        "encode_ns": {
+          "count": 512,
+          "maximum_ns": 7368644,
+          "mean_ns": 62743.890625,
+          "median_ns": 47494.0,
+          "minimum_ns": 35136,
+          "p90_ns": 54061,
+          "p95_ns": 57798,
+          "p99_ns": 91651
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 8709904,
+          "mean_ns": 436620.56640625,
+          "median_ns": 415159.5,
+          "minimum_ns": 286474,
+          "p90_ns": 456080,
+          "p95_ns": 472030,
+          "p99_ns": 600239
+        },
+        "model_ns": {
+          "count": 512,
+          "maximum_ns": 883427,
+          "mean_ns": 263610.919921875,
+          "median_ns": 261181.0,
+          "minimum_ns": 174174,
+          "p90_ns": 283128,
+          "p95_ns": 289700,
+          "p99_ns": 364650
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 512,
+          "maximum_ns": 8593146,
+          "mean_ns": 385231.3828125,
+          "median_ns": 364815.0,
+          "minimum_ns": 250147,
+          "p90_ns": 400497,
+          "p95_ns": 415063,
+          "p99_ns": 537251
+        },
+        "token_format_ns": {
+          "count": 512,
+          "maximum_ns": 2275,
+          "mean_ns": 624.77734375,
+          "median_ns": 611.0,
+          "minimum_ns": 421,
+          "p90_ns": 732,
+          "p95_ns": 781,
+          "p99_ns": 962
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 113832,
+          "mean_ns": 50525.333984375,
+          "median_ns": 50925.0,
+          "minimum_ns": 34815,
+          "p90_ns": 54652,
+          "p95_ns": 57286,
+          "p99_ns": 66023
+        }
+      }
+    },
+    "warm_greedy": {
+      "measured": {
+        "component_sum_ns": {
+          "count": 5120,
+          "maximum_ns": 416176,
+          "mean_ns": 280969.57578125,
+          "median_ns": 278580.0,
+          "minimum_ns": 268681,
+          "p90_ns": 286204,
+          "p95_ns": 294460,
+          "p99_ns": 341477
+        },
+        "decode_ns": {
+          "count": 5120,
+          "maximum_ns": 84167,
+          "mean_ns": 32576.6095703125,
+          "median_ns": 32100.0,
+          "minimum_ns": 30016,
+          "p90_ns": 34024,
+          "p95_ns": 36358,
+          "p99_ns": 39874
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 4559,
+          "mean_ns": 613.98359375,
+          "median_ns": 591.0,
+          "minimum_ns": 461,
+          "p90_ns": 712,
+          "p95_ns": 762,
+          "p99_ns": 952
+        },
+        "encode_ns": {
+          "count": 5120,
+          "maximum_ns": 86422,
+          "mean_ns": 34934.7884765625,
+          "median_ns": 34424.0,
+          "minimum_ns": 32080,
+          "p90_ns": 36388,
+          "p95_ns": 39043,
+          "p99_ns": 44824
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 476118,
+          "mean_ns": 327259.7732421875,
+          "median_ns": 324530.5,
+          "minimum_ns": 313315,
+          "p90_ns": 333242,
+          "p95_ns": 344192,
+          "p99_ns": 394986
+        },
+        "model_ns": {
+          "count": 5120,
+          "maximum_ns": 315598,
+          "mean_ns": 212428.062890625,
+          "median_ns": 210657.5,
+          "minimum_ns": 203530,
+          "p90_ns": 216524,
+          "p95_ns": 221633,
+          "p99_ns": 257209
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 5120,
+          "maximum_ns": 427026,
+          "mean_ns": 287425.2513671875,
+          "median_ns": 284971.0,
+          "minimum_ns": 274652,
+          "p90_ns": 292886,
+          "p95_ns": 301282,
+          "p99_ns": 350544
+        },
+        "token_format_ns": {
+          "count": 5120,
+          "maximum_ns": 3968,
+          "mean_ns": 416.13125,
+          "median_ns": 411.0,
+          "minimum_ns": 311,
+          "p90_ns": 461,
+          "p95_ns": 480,
+          "p99_ns": 551
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 84608,
+          "mean_ns": 39026.1787109375,
+          "median_ns": 38391.0,
+          "minimum_ns": 36668,
+          "p90_ns": 41607,
+          "p95_ns": 42750,
+          "p99_ns": 47980
+        }
+      },
+      "warmup": {
+        "component_sum_ns": {
+          "count": 512,
+          "maximum_ns": 5271959,
+          "mean_ns": 307736.55859375,
+          "median_ns": 295015.0,
+          "minimum_ns": 270242,
+          "p90_ns": 322140,
+          "p95_ns": 354160,
+          "p99_ns": 405186
+        },
+        "decode_ns": {
+          "count": 512,
+          "maximum_ns": 134421,
+          "mean_ns": 35372.66015625,
+          "median_ns": 34730.0,
+          "minimum_ns": 30858,
+          "p90_ns": 39093,
+          "p95_ns": 43250,
+          "p99_ns": 47899
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 6131,
+          "mean_ns": 663.00390625,
+          "median_ns": 621.0,
+          "minimum_ns": 481,
+          "p90_ns": 791,
+          "p95_ns": 921,
+          "p99_ns": 1032
+        },
+        "encode_ns": {
+          "count": 512,
+          "maximum_ns": 4450618,
+          "mean_ns": 46294.484375,
+          "median_ns": 37254.5,
+          "minimum_ns": 32611,
+          "p90_ns": 42309,
+          "p95_ns": 44964,
+          "p99_ns": 52668
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 5383729,
+          "mean_ns": 356547.306640625,
+          "median_ns": 343425.0,
+          "minimum_ns": 314907,
+          "p90_ns": 376362,
+          "p95_ns": 407239,
+          "p99_ns": 458996
+        },
+        "model_ns": {
+          "count": 512,
+          "maximum_ns": 684417,
+          "mean_ns": 224957.580078125,
+          "median_ns": 221743.5,
+          "minimum_ns": 203971,
+          "p90_ns": 239376,
+          "p95_ns": 263221,
+          "p99_ns": 314737
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 512,
+          "maximum_ns": 5308328,
+          "mean_ns": 314895.716796875,
+          "median_ns": 302053.5,
+          "minimum_ns": 276416,
+          "p90_ns": 330095,
+          "p95_ns": 361975,
+          "p99_ns": 415004
+        },
+        "token_format_ns": {
+          "count": 512,
+          "maximum_ns": 941,
+          "mean_ns": 448.830078125,
+          "median_ns": 441.0,
+          "minimum_ns": 301,
+          "p90_ns": 511,
+          "p95_ns": 561,
+          "p99_ns": 631
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 73587,
+          "mean_ns": 40790.54296875,
+          "median_ns": 39554.0,
+          "minimum_ns": 36949,
+          "p90_ns": 44583,
+          "p95_ns": 48601,
+          "p99_ns": 58129
+        }
+      }
+    },
+    "warm_sampled": {
+      "measured": {
+        "component_sum_ns": {
+          "count": 5120,
+          "maximum_ns": 2930473,
+          "mean_ns": 341600.9060546875,
+          "median_ns": 288693.5,
+          "minimum_ns": 275233,
+          "p90_ns": 343191,
+          "p95_ns": 444549,
+          "p99_ns": 2305820
+        },
+        "decode_ns": {
+          "count": 5120,
+          "maximum_ns": 80360,
+          "mean_ns": 34447.854296875,
+          "median_ns": 32731.0,
+          "minimum_ns": 30186,
+          "p90_ns": 39985,
+          "p95_ns": 46446,
+          "p99_ns": 51937
+        },
+        "drop_ns": {
+          "count": 5120,
+          "maximum_ns": 7083,
+          "mean_ns": 690.06328125,
+          "median_ns": 631.0,
+          "minimum_ns": 480,
+          "p90_ns": 912,
+          "p95_ns": 1062,
+          "p99_ns": 1483
+        },
+        "encode_ns": {
+          "count": 5120,
+          "maximum_ns": 83155,
+          "mean_ns": 36626.359765625,
+          "median_ns": 34704.0,
+          "minimum_ns": 31990,
+          "p90_ns": 42400,
+          "p95_ns": 50745,
+          "p99_ns": 56585
+        },
+        "iteration_ns": {
+          "count": 5120,
+          "maximum_ns": 3016695,
+          "mean_ns": 390629.2490234375,
+          "median_ns": 335485.0,
+          "minimum_ns": 319786,
+          "p90_ns": 397090,
+          "p95_ns": 514629,
+          "p99_ns": 2366422
+        },
+        "model_ns": {
+          "count": 5120,
+          "maximum_ns": 2788018,
+          "mean_ns": 269408.9087890625,
+          "median_ns": 219950.0,
+          "minimum_ns": 210572,
+          "p90_ns": 258582,
+          "p95_ns": 342869,
+          "p99_ns": 2221963
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 5120,
+          "maximum_ns": 2943910,
+          "mean_ns": 348578.659765625,
+          "median_ns": 295230.0,
+          "minimum_ns": 281525,
+          "p90_ns": 351415,
+          "p95_ns": 456151,
+          "p99_ns": 2313083
+        },
+        "token_format_ns": {
+          "count": 5120,
+          "maximum_ns": 4839,
+          "mean_ns": 427.719921875,
+          "median_ns": 411.0,
+          "minimum_ns": 291,
+          "p90_ns": 511,
+          "p95_ns": 591,
+          "p99_ns": 691
+        },
+        "verification_ns": {
+          "count": 5120,
+          "maximum_ns": 81542,
+          "mean_ns": 41157.9337890625,
+          "median_ns": 39103.0,
+          "minimum_ns": 36868,
+          "p90_ns": 46336,
+          "p95_ns": 55523,
+          "p99_ns": 62617
+        }
+      },
+      "warmup": {
+        "component_sum_ns": {
+          "count": 512,
+          "maximum_ns": 5412050,
+          "mean_ns": 365069.712890625,
+          "median_ns": 305985.5,
+          "minimum_ns": 282037,
+          "p90_ns": 350934,
+          "p95_ns": 458194,
+          "p99_ns": 2457202
+        },
+        "decode_ns": {
+          "count": 512,
+          "maximum_ns": 137466,
+          "mean_ns": 36422.69921875,
+          "median_ns": 35216.0,
+          "minimum_ns": 30958,
+          "p90_ns": 41397,
+          "p95_ns": 47639,
+          "p99_ns": 54622
+        },
+        "drop_ns": {
+          "count": 512,
+          "maximum_ns": 6211,
+          "mean_ns": 733.61328125,
+          "median_ns": 661.0,
+          "minimum_ns": 521,
+          "p90_ns": 942,
+          "p95_ns": 1112,
+          "p99_ns": 1744
+        },
+        "encode_ns": {
+          "count": 512,
+          "maximum_ns": 4708329,
+          "mean_ns": 47876.98046875,
+          "median_ns": 37775.5,
+          "minimum_ns": 32781,
+          "p90_ns": 44753,
+          "p95_ns": 52318,
+          "p99_ns": 58179
+        },
+        "iteration_ns": {
+          "count": 512,
+          "maximum_ns": 5519581,
+          "mean_ns": 415665.673828125,
+          "median_ns": 354706.5,
+          "minimum_ns": 326569,
+          "p90_ns": 403392,
+          "p95_ns": 528495,
+          "p99_ns": 2537522
+        },
+        "model_ns": {
+          "count": 512,
+          "maximum_ns": 2651995,
+          "mean_ns": 279587.34765625,
+          "median_ns": 231501.0,
+          "minimum_ns": 215541,
+          "p90_ns": 264332,
+          "p95_ns": 351666,
+          "p99_ns": 2302603
+        },
+        "pipeline_including_codec_verification_ns": {
+          "count": 512,
+          "maximum_ns": 5447297,
+          "mean_ns": 372557.734375,
+          "median_ns": 313054.0,
+          "minimum_ns": 288297,
+          "p90_ns": 359310,
+          "p95_ns": 469736,
+          "p99_ns": 2470045
+        },
+        "token_format_ns": {
+          "count": 512,
+          "maximum_ns": 1362,
+          "mean_ns": 449.072265625,
+          "median_ns": 431.0,
+          "minimum_ns": 301,
+          "p90_ns": 531,
+          "p95_ns": 601,
+          "p99_ns": 691
+        },
+        "verification_ns": {
+          "count": 512,
+          "maximum_ns": 80129,
+          "mean_ns": 42171.154296875,
+          "median_ns": 40069.5,
+          "minimum_ns": 37410,
+          "p90_ns": 47229,
+          "p95_ns": 56375,
+          "p99_ns": 69509
+        }
+      }
+    }
+  },
+  "interpretation": {
+    "HIA_model_acceleration_claim": false,
+    "cross_language_architecture_speedup_claim": false,
+    "hidden_target_or_quality_evaluation": false,
+    "population_latency_guarantee": false,
+    "same_parameter_count_or_training_flops_claim": false,
+    "unit_price_changed": false
+  },
+  "measured_components": [
+    "native complete public API and result destruction",
+    "Python complete batch-one model call",
+    "PNG encode",
+    "PNG decode",
+    "token format"
+  ],
+  "measurement_seal_sha256": "478c82c64e693e60140af829c7f0be3c3e1bceca0a7dbc78bc1ecfbfb669b035",
+  "not_separately_measured": [
+    "native encoder",
+    "native full400 initialization",
+    "native carry16",
+    "native actor",
+    "native paired head"
+  ],
+  "physical_counts_including_warmups": {
+    "native": {
+      "controller": 25344,
+      "initialization": 56320,
+      "paired_head": 56320,
+      "route_depth": 36608,
+      "ticks": 585728,
+      "work": 780032
+    },
+    "python": {
+      "controller_evaluations": 25344,
+      "decoder_examples": 67584,
+      "initialization_calls": 56320,
+      "qvi_step_calls": 585728,
+      "qvi_tick_examples": 585728
+    }
+  },
+  "schema": "hepta.cost.descriptive-summary.v2",
+  "totals": {
+    "all_rows": 123904,
+    "measured_rows": 112640,
+    "warmup_rows": 11264
+  }
+}

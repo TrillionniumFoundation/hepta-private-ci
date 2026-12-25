@@ -21,7 +21,12 @@ fn cost_harness_digest_parser_preserves_every_byte_and_rejects_ambiguous_text() 
     let bytes = std::array::from_fn(|index| index as u8 * 7);
     let expected = Digest32::from_array(bytes);
     assert_eq!(digest(&json!(expected.to_string())).unwrap(), expected);
-    for invalid in ["0".repeat(/*n*/ 63), "0".repeat(/*n*/ 65), "g".repeat(/*n*/ 64), format!(" {expected}")] {
+    for invalid in [
+        "0".repeat(/*n*/ 63),
+        "0".repeat(/*n*/ 65),
+        "g".repeat(/*n*/ 64),
+        format!(" {expected}"),
+    ] {
         assert!(digest(&json!(invalid)).is_err());
     }
     assert!(digest(&json!(42)).is_err());

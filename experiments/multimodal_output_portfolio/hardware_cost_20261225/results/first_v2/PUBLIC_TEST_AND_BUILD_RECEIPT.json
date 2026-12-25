@@ -1,0 +1,58 @@
+{
+  "bazel_lock_update_required": false,
+  "binary_bytes": 3850032,
+  "binary_sha256": "8d643a988913711302057ef186487c72a880257079182a5527745a3feca598f0",
+  "cargo_lock_unchanged": true,
+  "cargo_nextest": "0.9.154",
+  "dependency_changes": false,
+  "full_physical_worktree_claimed_equal_to_c85": false,
+  "nextest_binary_sha256": "3ab09363065037ea302360f70540d238accf40685d7501b65a48f91e4f1fc472",
+  "old_tests_or_science_repeated": false,
+  "preceding_zero_science_failures": [
+    "local clone missing promisor object",
+    "peripheral environment file absent during initial assembly",
+    "cargo-nextest directory absent from initial PATH; original command failed before compilation"
+  ],
+  "profile": "release",
+  "rust_toolchain": "1.96.0",
+  "schema": "hepta.cost.public-build-receipt.v2",
+  "source_commit": "02e16b07c2dd2975e479b181087aaad8f6d1d0c6",
+  "source_manifest_sha256": "e27baf82367230b80bdb3d4a24027bb45919c7d360539eb1c3d0bae513742d4d",
+  "test_and_build_steps": [
+    {
+      "exit_code": 0,
+      "finished_utc": "2026-12-25T16:20:13.826748+00:00",
+      "label": "nextest_version",
+      "started_utc": "2026-12-25T16:20:13.816777+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "93345b086681da543ab3235bdeac581e43824575011d3d0b57cfef707f92392c",
+      "wall_seconds": 0.009952784050256014
+    },
+    {
+      "exit_code": 0,
+      "finished_utc": "2026-12-25T16:20:22.293840+00:00",
+      "label": "tests",
+      "started_utc": "2026-12-25T16:20:13.828061+00:00",
+      "stderr_sha256": "5133db5d117f1bc25683b0f989334c58fd601298ea83b57a7eb7f715b378d251",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 8.465802353108302
+    },
+    {
+      "exit_code": 0,
+      "finished_utc": "2026-12-25T16:20:35.161010+00:00",
+      "label": "release_build",
+      "started_utc": "2026-12-25T16:20:22.295449+00:00",
+      "stderr_sha256": "a788833e2418068541c00c27abbdb7f565337e84e99459984c5b4b259fc4bbcd",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 12.8655811320059
+    }
+  ],
+  "tests": {
+    "filter": "test(cost_harness_)",
+    "original_stderr_sha256": "5133db5d117f1bc25683b0f989334c58fd601298ea83b57a7eb7f715b378d251",
+    "passed": 2,
+    "run": 2,
+    "skipped": 0
+  },
+  "workspace_scope": "Materialized existing local tracked-file snapshot plus exact published native/dependency overlays; all necessary local Cargo paths admitted before compile. Peripheral missing files were not fabricated."
+}
