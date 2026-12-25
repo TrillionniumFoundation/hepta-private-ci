@@ -159,6 +159,7 @@ pub use cell_journal::CellSparseCurrentCommitKeyV1;
 pub use cell_journal::CellSparseMemReadSetQueryV1;
 pub use cell_journal::CellSparseMemWitnessedReadSetV1;
 pub use cell_journal::CellTemporalMemEncoderV1;
+pub use cell_journal::CellTemporalMemLineageV1;
 pub use cell_journal::CellTemporalMemObservationV1;
 pub use cell_journal::CellTemporalMemSlotV1;
 pub use cell_journal::CellTemporalMemUseV1;

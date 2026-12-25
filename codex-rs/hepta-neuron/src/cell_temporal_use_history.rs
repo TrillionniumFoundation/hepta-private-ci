@@ -67,17 +67,44 @@ fn source_at_admission(
     })
 }
 
+#[path = "cell_temporal_write_history.rs"]
+mod writes;
+pub use writes::CellTemporalMemLineageV1;
+
+#[derive(Default)]
+struct Capture {
+    start: Option<Result<Start, CellExecutionError>>,
+    commit: Option<JournalAnchor>,
+}
+
+struct Start {
+    admission_anchor: JournalAnchor,
+    source: CellTemporalMemObservationV1,
+    admission: CellInferenceAdmissionV1<TemporalTraceConfigV1>,
+    writer: Result<(JournalAnchor, crate::CellMemReceiptV1), CellExecutionError>,
+}
+
 impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
-    /// Replay the whole bounded journal under the original lock. Only a clocked
-    /// admission immediately following the matching idle pair qualifies. Later
-    /// writes, resets or unrelated pending operations cannot change its source.
-    /// A storage or witness discrepancy fences this owner until recovery. No
-    /// file repair, witness advance, model call or credit write is performed.
+    /// Reconstruct one original use with the same checks as the batch reader.
     pub fn witnessed_temporal_mem_use(
         &mut self,
         input: &CellStepInputV1,
         slot: CellTemporalMemSlotV1,
     ) -> Result<CellTemporalMemUseV1, CellExecutionError> {
+        self.witnessed_temporal_mem_uses(&[(input, slot)])?
+            .pop()
+            .map(|lineage| lineage.evidence)
+            .ok_or(CellExecutionError::OperationConflict)
+    }
+
+    /// Replay the full journal once under the owner's lock. Return all distinct
+    /// committed uses in query order at a single witnessed head, or no results.
+    /// At most 64 requests may be joined in one batch to bound retained copies.
+    /// No model call, file repair, witness advance or credit write is performed.
+    pub fn witnessed_temporal_mem_uses(
+        &mut self,
+        queries: &[(&CellStepInputV1, CellTemporalMemSlotV1)],
+    ) -> Result<Vec<CellTemporalMemLineageV1>, CellExecutionError> {
         self.require_healthy()?;
         let ([trace], [memory]) = (self.specs.as_slice(), self.mem_specs.as_slice()) else {
             return Err(CellExecutionError::IncompatibleBundle);
@@ -87,18 +114,36 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
         {
             return Err(CellExecutionError::IncompatibleBundle);
         }
-        if input.scope != trace.scope {
-            return Err(CellExecutionError::ScopeMismatch);
-        }
-        if input.candidates.len() != trace.definition.candidates.len()
-            || input.observation.len() > trace.definition.max_input_bytes
-        {
+        if queries.is_empty() {
             return Err(CellExecutionError::InvalidInput);
+        }
+        if queries.len() > 64 {
+            return Err(CellExecutionError::CapacityExceeded);
+        }
+        let mut requested = std::collections::BTreeMap::new();
+        for (index, (input, _)) in queries.iter().enumerate() {
+            if input.scope != trace.scope {
+                return Err(CellExecutionError::ScopeMismatch);
+            }
+            if input.candidates.len() != trace.definition.candidates.len()
+                || input.observation.len() > trace.definition.max_input_bytes
+            {
+                return Err(CellExecutionError::InvalidInput);
+            }
+            if requested
+                .insert(input.operation_id.as_str(), index)
+                .is_some()
+            {
+                return Err(CellExecutionError::OperationConflict);
+            }
         }
         let head = self.head.ok_or(CellExecutionError::OperationConflict)?;
         let header_digest = Digest32::of_bytes(&self.header);
         let mut idle = None;
-        let mut found = None;
+        let mut captures: Vec<_> = queries.iter().map(|_| Capture::default()).collect();
+        let mut writers = writes::Writers::default();
+        let mut consistent = Ok(());
+        let mut trace_pending = false;
         self.healthy = false;
         let replayed = replay_observed(
             &mut self.file,
@@ -108,14 +153,16 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
             Some(head),
             &self.replay,
             |anchor, owner, mem_owner| {
-                if found.is_some() {
-                    return;
+                if let Ok(receipt) = mem_owner.last_committed(&memory.scope)
+                    && consistent.is_ok()
+                {
+                    consistent = writers.observe(anchor, receipt);
                 }
-                let pending = owner.pending_record_reservations();
+                let pending = owner.pending_record_reservations() != 0;
                 if let Some(predecessor) = idle
-                    && pending != 0
+                    && pending
                     && let Ok(Some(intent)) = owner.pending_inference(&trace.scope)
-                    && intent.operation_id == input.operation_id
+                    && let Some(&index) = requested.get(intent.operation_id.as_str())
                 {
                     let source = source_at_admission(
                         header_digest,
@@ -125,9 +172,22 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
                         owner,
                         mem_owner,
                     );
-                    found = Some((anchor, source, intent));
+                    captures[index].start = Some(source.map(|source| Start {
+                        admission_anchor: anchor,
+                        writer: writers.origin(queries[index].1, &source.memory.partition_snapshot),
+                        source,
+                        admission: intent,
+                    }));
                 }
-                idle = (pending == 0 && mem_owner.reservations() == 0).then_some(anchor);
+                if trace_pending
+                    && !pending
+                    && let Ok(receipt) = owner.last_committed(&trace.scope)
+                    && let Some(&index) = requested.get(receipt.operation_id.as_str())
+                {
+                    captures[index].commit = Some(anchor);
+                }
+                trace_pending = pending;
+                idle = (!pending && mem_owner.reservations() == 0).then_some(anchor);
             },
         )?;
         if !replayed.complete
@@ -141,53 +201,79 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV1> {
         {
             return Err(CellExecutionError::CommitUncertain);
         }
+        consistent?;
         self.healthy = true;
-        let (admission_anchor, source, admission) =
-            found.ok_or(CellExecutionError::OperationConflict)?;
-        let source = source?;
-        if admission.semantic_request_digest
-            != crate::cell_binding::semantic_request_digest(
-                trace.definition.semantic_digest()?,
-                input,
-            )
-            || input.observation
-                != Self::encode_temporal_mem_source(&trace.definition, &source, slot)?
-        {
-            return Err(CellExecutionError::OperationConflict);
-        }
-        let prepared = prepare_from_snapshot(
-            &trace.definition,
-            source.trace.partition_snapshot.clone(),
-            &CellTemporalMemEncoderV1,
-            input.clone(),
-            admission.admitted_at_micros,
-            CellPreparationModeV1::Fresh,
-        )?;
-        let mut expected = admission_for_step(&prepared, admission.admitted_at_micros)?;
-        expected.host_queue_age_micros = None;
-        if expected != admission {
-            return Err(CellExecutionError::OperationConflict);
-        }
-        let receipt = replayed
-            .owner
-            .lookup(
-                &input.scope,
-                &input.operation_id,
-                admission.semantic_request_digest,
-            )?
-            .ok_or(CellExecutionError::InferencePending)?;
-        if receipt.checkpoint_before != source.trace.receipt.checkpoint_after
-            || receipt.operation_digest != admission.model_request.input_digest
-        {
-            return Err(CellExecutionError::CommitConflict);
-        }
-        Ok(CellTemporalMemUseV1 {
-            source,
-            slot,
-            admission_anchor,
-            admission,
-            receipt,
-            observed_at: head,
-        })
+        queries
+            .iter()
+            .zip(captures)
+            .map(|(&(input, slot), capture)| {
+                let Start {
+                    admission_anchor,
+                    source,
+                    admission,
+                    writer,
+                } = capture
+                    .start
+                    .ok_or(CellExecutionError::OperationConflict)??;
+                if admission.semantic_request_digest
+                    != crate::cell_binding::semantic_request_digest(
+                        trace.definition.semantic_digest()?,
+                        input,
+                    )
+                    || input.observation
+                        != Self::encode_temporal_mem_source(&trace.definition, &source, slot)?
+                {
+                    return Err(CellExecutionError::OperationConflict);
+                }
+                let prepared = prepare_from_snapshot(
+                    &trace.definition,
+                    source.trace.partition_snapshot.clone(),
+                    &CellTemporalMemEncoderV1,
+                    input.clone(),
+                    admission.admitted_at_micros,
+                    CellPreparationModeV1::Fresh,
+                )?;
+                let mut expected = admission_for_step(&prepared, admission.admitted_at_micros)?;
+                expected.host_queue_age_micros = None;
+                if expected != admission {
+                    return Err(CellExecutionError::OperationConflict);
+                }
+                let receipt = replayed
+                    .owner
+                    .lookup(
+                        &input.scope,
+                        &input.operation_id,
+                        admission.semantic_request_digest,
+                    )?
+                    .ok_or(CellExecutionError::InferencePending)?;
+                if receipt.checkpoint_before != source.trace.receipt.checkpoint_after
+                    || receipt.operation_digest != admission.model_request.input_digest
+                {
+                    return Err(CellExecutionError::CommitConflict);
+                }
+                let (write_anchor, write) = writer?;
+                let commit_anchor = capture.commit.ok_or(CellExecutionError::CommitConflict)?;
+                if write_anchor.sequence > source.memory.shared_frame_anchor.sequence
+                    || source.memory.shared_frame_anchor.sequence >= admission_anchor.sequence
+                    || admission_anchor.sequence >= commit_anchor.sequence
+                    || commit_anchor.sequence > head.sequence
+                {
+                    return Err(CellExecutionError::CommitConflict);
+                }
+                Ok(CellTemporalMemLineageV1 {
+                    evidence: CellTemporalMemUseV1 {
+                        source,
+                        slot,
+                        admission_anchor,
+                        admission,
+                        receipt,
+                        observed_at: head,
+                    },
+                    write,
+                    write_anchor,
+                    commit_anchor,
+                })
+            })
+            .collect()
     }
 }

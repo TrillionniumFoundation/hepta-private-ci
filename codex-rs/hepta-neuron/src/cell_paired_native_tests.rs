@@ -312,6 +312,18 @@ fn run_phase(phase: u8) {
             );
             assert_eq!(evidence.receipt, end.trace.receipt);
             assert_eq!(Some(evidence.observed_at), head);
+            let lineage = checked(owner.witnessed_temporal_mem_uses(&[(
+                &original_request,
+                CellTemporalMemSlotV1::Latest,
+            )]));
+            assert_eq!(lineage[0].evidence, evidence);
+            assert_eq!(lineage[0].write, readback(&mut owner, "six"));
+            assert_eq!(
+                lineage[0].write_anchor,
+                evidence.source.trace.shared_frame_anchor
+            );
+            assert!(lineage[0].commit_anchor.sequence > evidence.admission_anchor.sequence);
+            assert!(lineage[0].commit_anchor.sequence < evidence.observed_at.sequence);
             let CellStepEntryV1::Replayed(replayed) = checked(enter_cell_step(
                 &binding::bound_spec().definition,
                 &owner,

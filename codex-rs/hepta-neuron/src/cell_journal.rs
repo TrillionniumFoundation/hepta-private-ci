@@ -74,6 +74,7 @@ pub use trace_link::CellTemporalMemSlotV1;
 
 #[path = "cell_temporal_use_history.rs"]
 mod temporal_use_history;
+pub use temporal_use_history::CellTemporalMemLineageV1;
 pub use temporal_use_history::CellTemporalMemUseV1;
 
 #[path = "cell_split_profile.rs"]

@@ -225,3 +225,6 @@ fn a_different_encoder_cannot_be_silently_replaced() {
 
 #[path = "cell_temporal_use_history_tests.rs"]
 mod history;
+
+#[path = "cell_temporal_write_history_tests.rs"]
+mod origins;
