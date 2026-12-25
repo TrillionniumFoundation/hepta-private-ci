@@ -80,6 +80,9 @@ fn payload(value: &crate::CanonicalProviderOutputCaptureBindingV1) -> Vec<u8> {
     crate::canonical_provider_output_capture_payload_v1(value).expect("complete signing material")
 }
 
+#[path = "prompt_runtime_learning_reader_tests.rs"]
+mod learning_reader_tests;
+
 #[tokio::test]
 async fn canonical_output_frame_binds_exact_original_policy_ack_and_each_output_digest() {
     let original = binding().await;
