@@ -7,7 +7,8 @@
 `88949c5131a69ad91c7fb37ee9e672a5a9969905`；七个最终 Rust 源文件清单 SHA256 为
 `b362bc7e41e605285a59675fc09d8add2409b3a6b16be4441ef48230ca5fc89a`。
 两包门禁共 598 项通过，原配置的 12 项跳过；见[原始门禁](results/rust_final_gates.json)。
-参数准入和同步持锁片段已实现，实际 native image owner、Reader 泛化及默认产品接线仍待完成。
+参数准入和同步持锁片段已实现。随后新增的研究用 Python 主 ELF owner 已通过独立门禁；
+Rust ordinary 路径中的 native owner、Reader 泛化及默认产品接线仍待完成。
 
 结论：现有 Worker/receipt 支持向量；具体 Reader、Cell bridge 和 Agentd Stage 仍绑定 scalar 实现。
 本次 affine 参数准入模块不加载 image、不执行模型，也不发放 source/FinalUse 权限。
@@ -74,6 +75,15 @@
 其 `:42` 的 expected SHA 可选；`:44` 读文件校验，`:47` 再按路径加载。
 这两次路径访问不是同一已持有 image 的证明，也没有绑定实际宿主执行镜像。
 它是已有研究 adapter，不能把该行为直接提升为 ordinary source admission 或产品 image attestation。
+
+随后新增的 [pinned_image.py](pinned_image.py) 给三个研究 adapter 提供独立 bootstrap：
+宿主必选的主 ELF/process-image pins → 一次 bounded regular-file snapshot → sealed memfd →
+同一 FD 的 dlopen → 实际导出地址映射的 device/inode/权限/范围核对。
+进程期有界 reservation 防止本模块再次使用已尝试加载的 FD 名；外部旧 FD 名缓存也必须通过实际映射核对。
+该切片[13 项独立进程测试](results/held_image_tests_v2.json)全部通过，
+FIFO 首败、外部 linker 别名和失败 FD 生命周期记录均保留，详见 [HELD_IMAGE_ZH.md](HELD_IMAGE_ZH.md)。
+它实际持有的是主 ELF，不是完整 Python/libc 依赖图；`/proc/self/exe` pin 不提供远程 attestation。
+这个研究工厂还没有嵌入原 Rust source/CURRENT/FinalUse/receipt 调用链，不能替代下面的产品接线。
 
 其他定点核读结果：
 
@@ -196,6 +206,6 @@ ROG 独立检出先运行 scoped `just fix` 和 `just fmt`。原 affine 10 项�
 仍须测试拒绝原子性、源/尾字节保持、加载身份替换、过期拒绝、intent 后故障与不确定结果。
 
 估计：数值/observation 映射约 120–200 行，内部 Reader 接缝泛化约 80–150 行改动。
-这是设计估算，不包含尚未存在的受审 image owner/FFI 边界，也不是已实现或已通过门禁的承诺。
+这是设计估算，不包含 Rust ordinary 调用所需的受审 image owner/FFI 或进程边界，也不是已实现或已通过门禁的承诺。
 完整 native ordinary 链不能以一个未验证 loader/stub 被算作小于 500 行的“已闭合”改动。
 本文件记录已验证的第一切片及剩余接缝；没有自动激活产品路径。

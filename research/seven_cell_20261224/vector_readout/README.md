@@ -219,9 +219,21 @@ python -B research/seven_cell_20261224/vector_readout/test_simplex.py \
 `AgentdCellParameterReaderV1::with_current_material`。
 它们核对原参数 CAS、source encoding、坐标单位、runtime composition 与 CURRENT，
 并在短同步回调前后使用原时钟重核、持续持有原 parameters→artifacts 两个 owner 锁。
-当前已验证切片不加载 native image，也不发放 source/FinalUse；实际 ordinary Reader 接缝与 image owner 仍需接入。
+该 Rust 准入切片不加载 native image，也不发放 source/FinalUse；实际 ordinary Reader 接缝与 image owner 仍需接入。
 
 原七文件版本已通过 scoped fix/fmt、targeted 17 项、agentd 401 项和 worker-host 197 项。
 **两个完整包合计 598 项通过，原配置 12 项跳过**；17 项 target 已包含在 401 中。
 原首轮缺少 `codex` 测试前置二进制的 3 项失败、收集器路径更正和后续完整通过均保存，
 详见[最终门禁](results/rust_final_gates.json)。这不是全 workspace gate 或默认产品激活。
+
+## 已实现的研究主映像 owner
+
+[pinned_image.py](pinned_image.py) 要求独立宿主选择的 ELF 和 process-image 摘要，
+将读出的同一主 ELF 写入带 kernel seals 的 memfd，并核对所选导出的实际映射。
+进程存活期最多保留 8 个加载尝试，不驱逐、不回收已尝试的 FD 路径名；恢复子进程必须重新 bootstrap。
+[13 项独立进程测试](results/held_image_tests_v2.json)全部通过，覆盖三种真实导出、路径替换/删除、
+实际 seals、加载前后失败生命周期、容量及真实外部 linker 旧 FD 别名。
+原 FIFO 阻塞失败与修复前后日志均保留，见[加载说明](HELD_IMAGE_ZH.md)和[独立审阅](HELD_IMAGE_REVIEW_ZH.md)。
+
+这项边界实际绑定主 ELF 字节和导出入口；可信 Python/libc 依赖、原 source admission、参数 CURRENT
+及 FinalUse 仍需各自验证。它没有自动激活原 ordinary Reader，也没有把数值资格转成任务收益。

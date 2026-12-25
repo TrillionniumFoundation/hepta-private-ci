@@ -3,7 +3,6 @@
 Run from any directory: python plot_metro_r4.py
 The three original JSON files are read as bytes and checked unchanged at exit.
 """
-from __future__ import annotations
 
 import argparse
 from datetime import date, datetime, timezone

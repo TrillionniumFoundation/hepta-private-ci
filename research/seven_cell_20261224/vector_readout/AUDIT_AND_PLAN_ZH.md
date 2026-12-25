@@ -115,6 +115,9 @@ NDU 主体仍只有 System/Domain/Agent/Episode；DecisionCell 是所属主体�
 - 新增 HIA simplex 数值核已[真实编译](results/simplex_build_v1.json)，并通过 [11/11 原生测试](results/simplex_tests_v1.stderr.txt)：
   覆盖输入盒上的模型约束、每行 Q24 总质量精确为 `Q`、联合舍入及拒绝时输出不变。
   [执行记录](results/simplex_tests_v1.json)明确未使用真实数据；对应的新 Rust simplex kind 仍在开发，未计入上述 598 项门禁，也未证明任务质量或生产接线。
+- 研究用 [held-image owner](HELD_IMAGE_ZH.md) 已通过 [13 项独立进程门禁](results/held_image_tests_v2.json)：
+  同一主 ELF 快照、kernel seals 和真实导出映射相绑定，路径替换与外部旧 FD 路径缓存不会返回错误 reader。
+  FIFO 首败与修复前后原件保留；该实现仅覆盖可信 Linux 研究进程的主映像，不覆盖完整动态依赖，也未接入 ordinary/FinalUse。
 
 **分支边界：上述实现不是一个累积产品版本。** 定点树核对确认 `546cc151` 不含 `77db76ad`
 的 parameter Reader、next-use、ordinary SequenceCell stage 与 canonical V3 文件；它有自己的普通学习入口和 CJ06。

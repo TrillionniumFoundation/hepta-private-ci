@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.research.held-image-independent-cache-review.v1",
+  "record_type": "manual transcription of actual isolated tool process output",
+  "reviewed_initial_loader_sha256": "1e30810d2c1376fb1eee71acc8661c3fa24b8343b160ce7cbd8f1fc27e91418d",
+  "reviewed_revised_loader_sha256": "18926ab61a5d9f3c0fb6a82bcade0f69868c04d16d929c2bd012afab4faa42f2",
+  "python": "3.12.16",
+  "system": "Linux",
+  "machine": "x86_64",
+  "pointer_bytes": 8,
+  "initial_sealed_probe": {
+    "outcome": "AttributeError: module 'fcntl' has no attribute 'F_ADD_SEALS'",
+    "cdll_attempted": false,
+    "scientific_calls": 0
+  },
+  "cache_probe": {
+    "scope": "isolated ctypes/memfd cache probe, no sealing or scientific calls",
+    "first_image_path": "/tmp/c484-vector/readout.so",
+    "second_image_path": "/tmp/c484-vector/readout_signed.so",
+    "operations": [
+      "memfd_create A; write first image; CDLL('/proc/self/fd/N'); close N",
+      "memfd_create B; write second image; CDLL('/proc/self/fd/N')",
+      "compare handles, backing bytes and available symbol names without invoking exports"
+    ],
+    "exit_code": 0,
+    "same_fd_number": true,
+    "different_image_hashes": true,
+    "fd_b_contains_image_b": true,
+    "same_dlopen_handle": true,
+    "image_b_handle_exports_old_readout": true,
+    "image_b_handle_exports_signed_readout": false,
+    "scientific_calls": 0,
+    "revised_loader_executed_by_this_probe": false
+  },
+  "boundary": "This probes the dynamic linker cache only. It is not a pass receipt for the revised pinned loader or its three readout exports."
+}

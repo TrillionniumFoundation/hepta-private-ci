@@ -1,0 +1,172 @@
+{
+  "schema": "hepta-held-primary-image-tests-v1",
+  "seconds": 2.723210181000468,
+  "tests_run": 13,
+  "passed": 13,
+  "failed": 0,
+  "sources_stable": true,
+  "qualified": true,
+  "sources": [
+    {
+      "file": "pinned_image.py",
+      "bytes": 9386,
+      "sha256": "18926ab61a5d9f3c0fb6a82bcade0f69868c04d16d929c2bd012afab4faa42f2"
+    },
+    {
+      "file": "test_pinned_image.py",
+      "bytes": 22501,
+      "sha256": "653241106092dd5db377fd77e93c963c7fbfd7af2d2005211fdd348b621f8658"
+    },
+    {
+      "file": "adapter.py",
+      "bytes": 5465,
+      "sha256": "9a4c2cec11317df9245d1211aa2d8493fac965ba78abe02c73918795217d219e"
+    },
+    {
+      "file": "signed_adapter.py",
+      "bytes": 2832,
+      "sha256": "a8e1b488ae2996305a3af0a3b01d8412b4f23c6bd0cfc399c596666bcd048a21"
+    },
+    {
+      "file": "simplex_adapter.py",
+      "bytes": 1357,
+      "sha256": "542f193d7b929baf97c085264c30c25bf5a84de8dbfad87fc64fe074dbd535c9"
+    }
+  ],
+  "images": {
+    "readout": {
+      "file": "/tmp/c484-vector/readout.so",
+      "bytes": 23400,
+      "sha256": "0cd05109aa5f86e6d9f06eafa7787146c69262e6b2dd3965b29274a434e0d202"
+    },
+    "readout_signed": {
+      "file": "/tmp/c484-vector/readout_signed.so",
+      "bytes": 23408,
+      "sha256": "6a027739c749d3fef0309a09c9fbd59ef9e06e27361c9e9632ad359070cb40e0"
+    },
+    "readout_simplex": {
+      "file": "/tmp/c484-vector/simplex_native_v1/readout_simplex.so",
+      "bytes": 31816,
+      "sha256": "2c30b1acf9b4bb37366ecad98bd3d11e1ee50a687f25a717c548ec855c56d1c0"
+    }
+  },
+  "process_image_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cases": [
+    {
+      "name": "test_allowed_but_absent_symbol_retains_loaded_owner",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_allowed_but_absent_symbol_retains_loaded_owner (__main__.PinnedImageCases.test_allowed_but_absent_symbol_retains_loaded_owner) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.082s\n\nOK\n",
+      "seconds": 0.24473689400110743
+    },
+    {
+      "name": "test_capacity_rejects_ninth_image_without_eviction_or_reload",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_capacity_rejects_ninth_image_without_eviction_or_reload (__main__.PinnedImageCases.test_capacity_rejects_ninth_image_without_eviction_or_reload) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.140s\n\nOK\n",
+      "seconds": 0.3365546870008984
+    },
+    {
+      "name": "test_dlopen_failure_retains_attempted_fd_and_consumes_capacity",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_dlopen_failure_retains_attempted_fd_and_consumes_capacity (__main__.PinnedImageCases.test_dlopen_failure_retains_attempted_fd_and_consumes_capacity) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.107s\n\nOK\n",
+      "seconds": 0.22235856500083173
+    },
+    {
+      "name": "test_empty_directory_symlink_oversize_and_invalid_elf_reject",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_empty_directory_symlink_oversize_and_invalid_elf_reject (__main__.PinnedImageCases.test_empty_directory_symlink_oversize_and_invalid_elf_reject) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.072s\n\nOK\n",
+      "seconds": 0.19174479899993457
+    },
+    {
+      "name": "test_external_old_fd_dlopen_alias_is_rejected_by_actual_mapping",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_external_old_fd_dlopen_alias_is_rejected_by_actual_mapping (__main__.PinnedImageCases.test_external_old_fd_dlopen_alias_is_rejected_by_actual_mapping) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.028s\n\nOK\n",
+      "seconds": 0.15306812199924025
+    },
+    {
+      "name": "test_failure_before_dlopen_closes_only_new_fd",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_failure_before_dlopen_closes_only_new_fd (__main__.PinnedImageCases.test_failure_before_dlopen_closes_only_new_fd) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.047s\n\nOK\n",
+      "seconds": 0.1767249169988645
+    },
+    {
+      "name": "test_fifo_rejects_without_waiting_for_a_writer",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_fifo_rejects_without_waiting_for_a_writer (__main__.PinnedImageCases.test_fifo_rejects_without_waiting_for_a_writer) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.034s\n\nOK\n",
+      "seconds": 0.17281517199990049
+    },
+    {
+      "name": "test_path_replacement_and_deletion_leave_live_bytes_fixed",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_path_replacement_and_deletion_leave_live_bytes_fixed (__main__.PinnedImageCases.test_path_replacement_and_deletion_leave_live_bytes_fixed) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.061s\n\nOK\n",
+      "seconds": 0.32534823800051527
+    },
+    {
+      "name": "test_repeated_load_reuses_owner_and_gc_keeps_descriptor",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_repeated_load_reuses_owner_and_gc_keeps_descriptor (__main__.PinnedImageCases.test_repeated_load_reuses_owner_and_gc_keeps_descriptor) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.074s\n\nOK\n",
+      "seconds": 0.21667270800026017
+    },
+    {
+      "name": "test_seals_deny_write_shrink_grow_and_new_seals",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_seals_deny_write_shrink_grow_and_new_seals (__main__.PinnedImageCases.test_seals_deny_write_shrink_grow_and_new_seals) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.029s\n\nOK\n",
+      "seconds": 0.17252721400109294
+    },
+    {
+      "name": "test_snapshot_change_is_rejected_before_loading",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_snapshot_change_is_rejected_before_loading (__main__.PinnedImageCases.test_snapshot_change_is_rejected_before_loading) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.034s\n\nOK\n",
+      "seconds": 0.1601509670017549
+    },
+    {
+      "name": "test_three_real_exports_preserve_distinct_numeric_contracts",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_three_real_exports_preserve_distinct_numeric_contracts (__main__.PinnedImageCases.test_three_real_exports_preserve_distinct_numeric_contracts) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.048s\n\nOK\n",
+      "seconds": 0.17205942400141794
+    },
+    {
+      "name": "test_wrong_pins_and_unknown_export_never_allocate_or_dlopen",
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "test_wrong_pins_and_unknown_export_never_allocate_or_dlopen (__main__.PinnedImageCases.test_wrong_pins_and_unknown_export_never_allocate_or_dlopen) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.043s\n\nOK\n",
+      "seconds": 0.17477664900070522
+    }
+  ],
+  "log": {
+    "file": "results/held_image_tests_v2.log",
+    "bytes": 4187,
+    "sha256": "572f3726f06dbff315781dc5b817c206340e2cad445a92c4fa612c186bb6f685"
+  },
+  "raw_task_data_used": false,
+  "kernel_random_suites_rerun": false,
+  "whole_runtime_attested": false,
+  "ordinary_source_or_final_use_granted": false,
+  "scope": "Linux x86-64 research primary-ELF ownership; each case is a fresh process"
+}
