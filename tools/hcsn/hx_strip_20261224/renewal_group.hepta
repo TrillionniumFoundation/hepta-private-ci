@@ -1,0 +1,75 @@
+hia-asm.v1 hepta.hia.program.v6 hcsn_counts
+exports(renewal_count)
+fn renewal_count(m:u64,p:u64,word:u64) -> (u64) effects(trap) entry(entry)
+block entry(m:u64,p:u64,word:u64)
+  k1:u64 = const() {"value":8192}
+  k2:bool = compare.le(m,k1)
+  k3:u64 = const() {"value":1073741824}
+  k4:bool = compare.le(p,k3)
+  k5:bool = bool.and(k2,k4)
+  k6:u64 = const() {"value":2305843009213693951}
+  k7:bool = compare.le(word,k6)
+  k8:bool = bool.and(k5,k7)
+  branch k8 decode(m,p,word) invalid()
+block decode(size:u64,prob:u64,u:u64)
+  expected:u64 = int.mul.checked(size,prob)
+  k9:u64 = const() {"value":536870912}
+  k10:u64 = int.add.checked(expected,k9)
+  k11:u64 = const() {"value":30}
+  center:u64 = int.shr.checked(k10,k11)
+  k12:u64 = const() {"value":0}
+  k13:bool = compare.le(center,k12)
+  branch k13 lower(expected,u) check(size,expected,center,u)
+block lower(left:u64,unit:u64)
+  k14:u64 = const() {"value":2147483648}
+  k15:u64 = int.mul.checked(left,k14)
+  k16:u64 = const() {"value":2305843009213693952}
+  k17:u64 = int.sub.checked(k16,k15)
+  k18:bool = compare.le(k17,unit)
+  branch k18 one() zero()
+block zero()
+  k19:u64 = const() {"value":0}
+  ret(k19)
+block one()
+  k20:u64 = const() {"value":1}
+  ret(k20)
+block check(capacity:u64,target:u64,index:u64,w:u64)
+  k21:u64 = const() {"value":1073741824}
+  base:u64 = int.mul.checked(index,k21)
+  k22:bool = compare.le(capacity,index)
+  branch k22 upper(base,target,index,w) middle(base,target,index,w)
+block upper(full:u64,right:u64,last:u64,dice:u64)
+  k23:u64 = int.sub.checked(full,right)
+  k24:u64 = const() {"value":2147483648}
+  k25:u64 = int.mul.checked(k23,k24)
+  k26:bool = compare.le(k25,dice)
+  branch k26 same(last) less(last)
+block middle(grid:u64,amount:u64,pivot:u64,draw:u64)
+  k27:u64 = const() {"value":536870912}
+  k28:u64 = int.add.checked(amount,k27)
+  residue:u64 = int.sub.checked(k28,grid)
+  k29:u64 = const() {"value":1073741824}
+  k30:u64 = int.sub.checked(k29,residue)
+  k31:u64 = int.mul.checked(k30,k30)
+  k32:u64 = int.mul.checked(residue,residue)
+  k33:u64 = const() {"value":2305843009213693952}
+  cut:u64 = int.sub.checked(k33,k32)
+  k34:bool = compare.le(k31,draw)
+  branch k34 choose(pivot,draw,cut) less(pivot)
+block choose(k:u64,uniform:u64,edge:u64)
+  k35:bool = compare.le(edge,uniform)
+  branch k35 add(k) same(k)
+block less(hi:u64)
+  k36:u64 = const() {"value":1}
+  k37:u64 = int.sub.checked(hi,k36)
+  ret(k37)
+block same(mid:u64)
+  ret(mid)
+block add(lo:u64)
+  k38:u64 = const() {"value":1}
+  k39:u64 = int.add.checked(lo,k38)
+  ret(k39)
+block invalid()
+  k40:u64 = const() {"value":9223372036854775807}
+  ret(k40)
+end
