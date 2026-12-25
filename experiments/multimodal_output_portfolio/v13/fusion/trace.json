@@ -1,0 +1,84 @@
+{
+  "seed": 7820108,
+  "row": 15,
+  "initial": 46,
+  "truth": 48,
+  "ports": [
+    2,
+    0
+  ],
+  "runs": {
+    "free": {
+      "code": 48,
+      "levels": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "packet",
+          1,
+          true
+        ],
+        [
+          "read",
+          48
+        ],
+        [
+          "reset",
+          48
+        ],
+        [
+          "packet",
+          1,
+          true
+        ]
+      ],
+      "committed": null,
+      "output_sha256": "4a8128209317b4dbd2d7c7e2726067e1c48de6acafaa6c39ab3c2976d4593b15",
+      "external_calls": [
+        1,
+        "read",
+        1
+      ]
+    },
+    "locked": {
+      "code": 32,
+      "levels": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "events": [
+        [
+          "packet",
+          1,
+          true
+        ],
+        [
+          "read",
+          48
+        ],
+        [
+          "reset",
+          32
+        ],
+        [
+          "packet",
+          1,
+          true
+        ]
+      ],
+      "committed": 2,
+      "output_sha256": "64f5b63c8bf9e7187a91c6ebcde1b0c6c7b9d05aabf1ed5366ae3a9b20cf3c10",
+      "external_calls": [
+        1,
+        "read",
+        1
+      ]
+    }
+  }
+}

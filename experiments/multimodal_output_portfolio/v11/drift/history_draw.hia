@@ -1,0 +1,69 @@
+hia-asm.v1 hepta.hia.program.v8 history_draw_v1
+exports(history_draw)
+fn history_draw(ticket:i64) -> (i64) effects(trap) entry(entry)
+block entry(ticket:i64)
+  err:i64 = const() {"value":-1}
+  zero:i64 = const() {"value":0}
+  mask:i64 = const() {"value":15}
+  legal:bool = compare.ge(ticket,zero)
+  innovation:i64 = bit.and(ticket,mask)
+  edge35:i64 = const() {"value":262144}
+  leaf35:i64 = const() {"value":560}
+  left35:bool = compare.gt(edge35,ticket)
+  step35:i64 = select(left35,leaf35,err)
+  edge33:i64 = const() {"value":255200}
+  leaf33:i64 = const() {"value":528}
+  left33:bool = compare.gt(edge33,ticket)
+  step33:i64 = select(left33,leaf33,step35)
+  edge27:i64 = const() {"value":213952}
+  leaf27:i64 = const() {"value":432}
+  left27:bool = compare.gt(edge27,ticket)
+  step27:i64 = select(left27,leaf27,step33)
+  edge26:i64 = const() {"value":196608}
+  leaf26:i64 = const() {"value":416}
+  left26:bool = compare.gt(edge26,ticket)
+  step26:i64 = select(left26,leaf26,step27)
+  edge24:i64 = const() {"value":187856}
+  leaf24:i64 = const() {"value":384}
+  left24:bool = compare.gt(edge24,ticket)
+  step24:i64 = select(left24,leaf24,step26)
+  edge22:i64 = const() {"value":135120}
+  leaf22:i64 = const() {"value":352}
+  left22:bool = compare.gt(edge22,ticket)
+  step22:i64 = select(left22,leaf22,step24)
+  edge17:i64 = const() {"value":131072}
+  leaf17:i64 = const() {"value":272}
+  left17:bool = compare.gt(edge17,ticket)
+  step17:i64 = select(left17,leaf17,step22)
+  edge16:i64 = const() {"value":116960}
+  leaf16:i64 = const() {"value":256}
+  left16:bool = compare.gt(edge16,ticket)
+  step16:i64 = select(left16,leaf16,step17)
+  edge14:i64 = const() {"value":107744}
+  leaf14:i64 = const() {"value":224}
+  left14:bool = compare.gt(edge14,ticket)
+  step14:i64 = select(left14,leaf14,step16)
+  edge13:i64 = const() {"value":105264}
+  leaf13:i64 = const() {"value":208}
+  left13:bool = compare.gt(edge13,ticket)
+  step13:i64 = select(left13,leaf13,step14)
+  edge11:i64 = const() {"value":105248}
+  leaf11:i64 = const() {"value":176}
+  left11:bool = compare.gt(edge11,ticket)
+  step11:i64 = select(left11,leaf11,step13)
+  edge8:i64 = const() {"value":65536}
+  leaf8:i64 = const() {"value":128}
+  left8:bool = compare.gt(edge8,ticket)
+  step8:i64 = select(left8,leaf8,step11)
+  edge7:i64 = const() {"value":50144}
+  leaf7:i64 = const() {"value":112}
+  left7:bool = compare.gt(edge7,ticket)
+  step7:i64 = select(left7,leaf7,step8)
+  edge6:i64 = const() {"value":2912}
+  leaf6:i64 = const() {"value":96}
+  left6:bool = compare.gt(edge6,ticket)
+  step6:i64 = select(left6,leaf6,step7)
+  atom:i64 = bit.or(step6,innovation)
+  out:i64 = select(legal,atom,err)
+  ret(out)
+end
