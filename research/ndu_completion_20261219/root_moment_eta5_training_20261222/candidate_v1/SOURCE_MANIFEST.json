@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.root-moment-eta5-training.source-manifest.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "candidate": "root_moment_eta5_training/candidate_v1",
+  "parent_ref": "e0d4ad9ec4526b10e952214d3b83b73d9b6688a5",
+  "files": [
+    {
+      "name": "model.py",
+      "bytes": 10136,
+      "sha256": "0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16",
+      "blob_sha": "6653e8041cc9214523510f2f23d6d7df3e412929",
+      "lines": 193,
+      "full_readback_equal": true
+    },
+    {
+      "name": "train.py",
+      "bytes": 15367,
+      "sha256": "53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808",
+      "blob_sha": "2a953759ed032f5443c8afad7938b97fc77ef81e",
+      "lines": 255,
+      "full_readback_equal": true
+    },
+    {
+      "name": "ROOT_MOMENT_ETA5.patch",
+      "bytes": 8351,
+      "sha256": "295c6c90f117ba329ee0ef6adfa6504699f1637ad587e27bcbe304663bdee134",
+      "blob_sha": "95955a8e0fefb55f674be5028bc95202991ec326",
+      "lines": 145,
+      "full_readback_equal": true
+    },
+    {
+      "name": "test_root_moment_eta5.py",
+      "bytes": 13099,
+      "sha256": "3d172dae9b5972ac357f4fea052b61b1f187a17cbfe61e97e6bbfb8a7ae76b06",
+      "blob_sha": "01a7a620d818ae7bbca9736344cf1b8f1099e592",
+      "lines": 262,
+      "full_readback_equal": true
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "bytes": 7094,
+      "sha256": "8d285995d11b23d0d74e5cc8c60cc8a6735ab5b5b0ec8bd5b564f2b12d66eab1",
+      "blob_sha": "944270a480e14d9763cccc8a27e0f9e3b6c3ab14",
+      "lines": 196,
+      "full_readback_equal": true
+    },
+    {
+      "name": "SEMANTIC_TEST_PLAN.json",
+      "bytes": 5996,
+      "sha256": "f1d0cd2a424888d8e8fedca6fe3ea4d92e81c9d4464da68fd632064d48fbea5b",
+      "blob_sha": "59d829085a6e47a27106053d1c5d77464879d7d5",
+      "lines": 123,
+      "full_readback_equal": true
+    },
+    {
+      "name": "PROTOCOL_ZH.md",
+      "bytes": 6855,
+      "sha256": "225d5cfc573a835c9ec6d70d6dbc628dc8dc9a188a6e6bc5ee1dabdd338aec8b",
+      "blob_sha": "da9b6fee52da6d6429e923d8940a40f3efa48ae7",
+      "lines": 65,
+      "full_readback_equal": true
+    }
+  ],
+  "reused_fixture_modules": [
+    {
+      "name": "common.py",
+      "path": "research/ndu_completion_20261219/joint_low_cost_training_20261221/common.py",
+      "ref": "e0d4ad9ec4526b10e952214d3b83b73d9b6688a5",
+      "blob_sha": "1a8104b54f489ba08e613c5337a436985082496d",
+      "bytes": 7157,
+      "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952",
+      "first_last_full_equal": true,
+      "materialization": "full unchanged original file beside candidate train.py"
+    },
+    {
+      "name": "parent_model.py",
+      "path": "research/ndu_completion_20261219/joint_low_cost_training_20261221/model.py",
+      "ref": "e0d4ad9ec4526b10e952214d3b83b73d9b6688a5",
+      "blob_sha": "c21205677686c71407528d618f92ebadbdf66fae",
+      "bytes": 9383,
+      "sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891",
+      "first_last_full_equal": true,
+      "materialization": "full unchanged original model under this independent import name"
+    }
+  ],
+  "source_status": "frozen_blob_only",
+  "candidate_code_executed": false,
+  "expected_unittest_methods": 8,
+  "expected_actual_results": null,
+  "production_patch": {
+    "hunks": 9,
+    "added": 55,
+    "deleted": 11,
+    "exact_forward": true,
+    "exact_reverse": true
+  },
+  "default_behavior_verified_by_source_comparison": true,
+  "default_behavior_actual_tested": false,
+  "parent_full_readback": [
+    {
+      "name": "model.py",
+      "blob_sha": "c21205677686c71407528d618f92ebadbdf66fae",
+      "sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "train.py",
+      "blob_sha": "b1aa53d03aeb7d6340416d74a99868f0f269b90d",
+      "sha256": "fff8a30aedce78ca020f1da33d51593162fcf1615e4503d01ce5882d8ee105c3",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "common.py",
+      "blob_sha": "1a8104b54f489ba08e613c5337a436985082496d",
+      "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952",
+      "first_last_full_equal": true
+    }
+  ],
+  "new_profile_runtime_or_budget_bound": false,
+  "fixture_sources_complete": true,
+  "actual_dispatch_ready": false
+}
