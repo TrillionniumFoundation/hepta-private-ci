@@ -1,0 +1,176 @@
+{
+  "schema": "hepta.exposed-checkpoint.factor-geometry.v1",
+  "source_sha256": {
+    "latest_adapter.safetensors": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "parent_adapter.safetensors": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73"
+  },
+  "model_forwards": 0,
+  "gradient_steps": 0,
+  "new_candidates": 0,
+  "fresh_evaluation_rows": 0,
+  "operation": "unscaled_B_times_A_in_binary64",
+  "full_model_relative_budget_verified": false,
+  "quality_or_production_admission": false,
+  "layers": {
+    "model.scorer.1": {
+      "latest_A": {
+        "shape": [
+          2,
+          768
+        ],
+        "scalars": 1536,
+        "nonzero": 1536,
+        "frobenius_f64": 0.46668151296783095,
+        "maximum_absolute": 0.03811582922935486
+      },
+      "latest_B": {
+        "shape": [
+          4,
+          2
+        ],
+        "scalars": 8,
+        "nonzero": 8,
+        "frobenius_f64": 0.016919389069491992,
+        "maximum_absolute": 0.007376534398645163
+      },
+      "latest_unscaled_product": {
+        "shape": [
+          4,
+          768
+        ],
+        "scalars": 3072,
+        "nonzero": 3072,
+        "frobenius_f64": 0.006451160664110439,
+        "maximum_absolute": 0.0004224255927286688
+      },
+      "algebraic_rank_upper_bound": 2,
+      "singular_values_f64": [
+        0.006433286756147075,
+        0.0004798910577917805,
+        1.7609770487996722e-18,
+        1.6381681930810886e-19
+      ],
+      "parent_unscaled_product": {
+        "shape": [
+          4,
+          768
+        ],
+        "scalars": 3072,
+        "nonzero": 3072,
+        "frobenius_f64": 0.0007304054243212537,
+        "maximum_absolute": 5.446096788264045e-05
+      },
+      "unscaled_product_difference": {
+        "shape": [
+          4,
+          768
+        ],
+        "scalars": 3072,
+        "nonzero": 3072,
+        "frobenius_f64": 0.006038992989792293,
+        "maximum_absolute": 0.00037004758266832817
+      },
+      "A_changed_f32_words": 1536,
+      "B_changed_f32_words": 8
+    },
+    "model.scorer.3": {
+      "latest_A": {
+        "shape": [
+          1,
+          768
+        ],
+        "scalars": 768,
+        "nonzero": 768,
+        "frobenius_f64": 0.3129663226919341,
+        "maximum_absolute": 0.041795581579208374
+      },
+      "latest_B": {
+        "shape": [
+          1,
+          1
+        ],
+        "scalars": 1,
+        "nonzero": 1,
+        "frobenius_f64": 0.007111467886716127,
+        "maximum_absolute": 0.007111467886716127
+      },
+      "latest_unscaled_product": {
+        "shape": [
+          1,
+          768
+        ],
+        "scalars": 768,
+        "nonzero": 768,
+        "frobenius_f64": 0.002225649953447326,
+        "maximum_absolute": 0.0002972279362071645
+      },
+      "algebraic_rank_upper_bound": 1,
+      "singular_values_f64": [
+        0.002225649953447326
+      ],
+      "parent_unscaled_product": {
+        "shape": [
+          1,
+          768
+        ],
+        "scalars": 768,
+        "nonzero": 768,
+        "frobenius_f64": 0.00029004993107274615,
+        "maximum_absolute": 3.688263247354079e-05
+      },
+      "unscaled_product_difference": {
+        "shape": [
+          1,
+          768
+        ],
+        "scalars": 768,
+        "nonzero": 768,
+        "frobenius_f64": 0.0019524193524842236,
+        "maximum_absolute": 0.0002603453037336237
+      },
+      "A_changed_f32_words": 669,
+      "B_changed_f32_words": 1
+    },
+    "model.act_head.2": {
+      "latest_A": {
+        "shape": [
+          1,
+          64
+        ],
+        "scalars": 64,
+        "nonzero": 64,
+        "frobenius_f64": 0.09753384388265646,
+        "maximum_absolute": 0.029471490532159805
+      },
+      "latest_B": {
+        "shape": [
+          2,
+          1
+        ],
+        "scalars": 2,
+        "nonzero": 2,
+        "frobenius_f64": 0.014113333205028455,
+        "maximum_absolute": 0.00997963361442089
+      },
+      "latest_unscaled_product": {
+        "shape": [
+          2,
+          64
+        ],
+        "scalars": 128,
+        "nonzero": 128,
+        "frobenius_f64": 0.0013765276374831568,
+        "maximum_absolute": 0.000294114677581829
+      },
+      "algebraic_rank_upper_bound": 1,
+      "singular_values_f64": [
+        0.0013765276374831565,
+        1.5442406799755275e-19
+      ],
+      "parent_file_contains_layer": false,
+      "comparison": "No fabricated ACT factors were inserted into the parent file."
+    }
+  },
+  "latest_factor_scalars": 2379,
+  "parent_factor_scalars": 2313
+}

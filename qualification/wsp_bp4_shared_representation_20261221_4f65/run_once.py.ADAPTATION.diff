@@ -1,0 +1,11 @@
+--- factorial/run_once.py
++++ representation/run_once.py
+@@ -78,7 +78,7 @@
+     raw=q.read_bytes();records.append({"path":str(q.relative_to(root)),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()})
+   except BaseException as e:ok=False;read_errors.append({"phase":"output_inventory","path":str(q),"error":repr(e)})
+  result={"scientific_key":KEY,"protocol":pin,"claim":claim,"scientific_completed":ok,
+-  "status":STATUS if ok else "FAILED_OR_INCOMPLETE_FACTORIAL",
++  "status":STATUS if ok else "FAILED_OR_INCOMPLETE_REPRESENTATION",
+   "terminal":terminal,"entry_result_present":entry is not None,"worker_result_present":worker is not None,
+   "worker_counts":worker.get("counts") if worker else None,"durable_prefix":prefix_state(root),"terminal_admission":admission,
+   "input_source_bytes_unchanged":unchanged,"errors":read_errors,"files_before_parent_result":records,

@@ -1,0 +1,29 @@
+--- prior_immutable_source
++++ new_independent_diagnostic
+@@ -15,7 +15,7 @@
+     if CHILD is not None and CHILD.poll() is None:os.killpg(CHILD.pid,signal.SIGKILL);CHILD.wait(timeout=5)
+ need(len(sys.argv)==3,'frozen protocol and SHA')
+ path=Path(sys.argv[1]);raw=path.read_bytes();need(sha(raw)==sys.argv[2],'frozen protocol')
+-p=json.loads(raw);need(p['schema']=='hepta.closed2241-necessary-outer-LP-once.v1','exact diagnostic version')
++p=json.loads(raw);need(p['schema']=='hepta.closed2272-independent-necessary-outer-LP-once.v1','exact diagnostic version')
+ root=Path(p['execution_root']);need(not root.exists(),'unique create-only diagnostic identity')
+ need(p['limits']=={'worker_CPU_seconds_hard':60,'worker_wall_seconds':75,'worker_AS_bytes':536870912,
+   'supervisor_wall_seconds':90,'supervisor_CPU_timer_seconds':10,'minimum_free_bytes':33554432},'unchanged budgets')
+@@ -30,7 +30,7 @@
+ root.mkdir(mode=0o700);(root/'output').mkdir()
+ write(root/'LAUNCH_CLAIM.json',canonical({'protocol_sha256':sha(raw),'maximum_new_LP_calls':1,
+  'maximum_new_Actor_backward_DP_native_weight_candidates_worlds':0,'automatic_scientific_retry':False,
+- 'original_joint_SLSQP_not_called':True,'explicit_new_local_numeric_platform':True}))
++ 'original_joint_SLSQP_not_called':True,'previous_QP_not_recalled':True,'old_conditional_LP_not_reinterpreted':True,'explicit_new_local_numeric_platform':True}))
+ argv=[p['python_executable'],'-I','-B',p['source_pins']['worker']['path'],str(path),sha(raw)]
+ before=resource.getrusage(resource.RUSAGE_CHILDREN);error=None;exit_code=None
+ try:
+@@ -44,7 +44,7 @@
+ finally:
+     signal.alarm(0);signal.setitimer(signal.ITIMER_PROF,0)
+ after=resource.getrusage(resource.RUSAGE_CHILDREN)
+-receipt={'schema':'closed2241-necessary-outer-LP-execution-receipt.v1','protocol_sha256':sha(raw),
++receipt={'schema':'closed2272-independent-necessary-outer-LP-execution-receipt.v1','protocol_sha256':sha(raw),
+  'argv':argv,'pid':CHILD.pid if CHILD is not None else None,'exit_code':exit_code,'error':error,
+  'child_CPU_seconds':after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,
+  'child_maxrss_KiB':after.ru_maxrss,'supervisor_CPU_seconds':time.process_time()-CPU,

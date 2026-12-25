@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.pocket4.readonly-refresh-transport-failure.v1",
+  "recorded_at_UTC": "2026-12-20 16:08:14 UTC",
+  "host": "pocket4",
+  "attempts": [
+    {
+      "tool": "read_multiple_files",
+      "arguments": {
+        "host": "pocket4",
+        "paths": [
+          "/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/control/status.json"
+        ],
+        "max_file_bytes": 16384,
+        "max_response_bytes": 65536
+      },
+      "complete_response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "tool": "binary_read",
+      "arguments": {
+        "host": "pocket4",
+        "path": "/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/control/status.json",
+        "offset": 0,
+        "limit": 16384
+      },
+      "complete_response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "direct SSH original deadline expired; no automatic retry"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "tool": "binary_read",
+      "arguments": {
+        "host": "pocket4",
+        "path": "/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/evaluation/status.json",
+        "offset": 0,
+        "limit": 16384
+      },
+      "complete_response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "direct SSH original deadline expired; no automatic retry"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "tool": "binary_read",
+      "arguments": {
+        "host": "pocket4",
+        "path": "/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/candidates/c216bbf84a164b52050b719f352e5c5e4f4feab18de2015af1cfd1ed00aab286/artifact/adapter.safetensors",
+        "offset": 0,
+        "limit": 16384
+      },
+      "complete_response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "direct SSH original deadline expired; no automatic retry"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    }
+  ],
+  "latest_successful_snapshot_NY": "2026-12-20T07:30:28.064-05:00",
+  "new_complete_current_file_bytes": 0,
+  "new_training_model_weight_or_order": 0,
+  "current_remote_state_from_this_attempt": "UNKNOWN",
+  "failure_is_not_file_absence_or_model_change": true
+}

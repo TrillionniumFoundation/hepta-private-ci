@@ -1,0 +1,58 @@
+--- v1/source/run_conditional_q147.py
++++ v2/source/run_conditional_q147.py
+@@ -101,8 +101,8 @@
+     need(R.shape==(4,49) and R.dtype==np.float64,'R196')
+     need(H.shape==(272,49) and H.dtype==np.float64 and np.isfinite(H).all() and np.all(np.abs(H)<=1) and np.all(H[:,-1]==1),'H272x49')
+     need(masks.shape==(272,6) and masks.dtype==bool,'masks')
+-    need(groups['choices']==payload['choices'] and groups['comparison_constraints']==payload['comparison_constraints']==436,'same fixed comparisons')
+-    need(len(payload['ids'])==len(set(payload['ids']))==272 and len(groups['choices'])==272 and payload['total_constraints']==981,'same981')
++    need(groups['choices']==payload['choices'] and groups['comparison_constraints']==payload['comparison_constraints']==981,'same fixed comparisons')
++    need(len(payload['ids'])==len(set(payload['ids']))==272 and len(groups['choices'])==272 and payload['total_constraints']==1526,'same1526')
+     rb=reader.raw('inputs/models/robust_f32.safetensors');bb=reader.raw(d+'CANDIDATE_FROZEN.safetensors')
+     need(sha(rb)==p['R_sha256'] and sha(bb)==p['BP4_sha256'],'model pins')
+     rn=decode_f32(rb);bn=decode_f32(bb);B=head(bn)
+@@ -129,7 +129,7 @@
+                 cache[key]=(reader.arr(d+'replay/'+key+'.npz'),reader.arr('output/migration/'+key+'.npz'))
+             saved,migration=cache[key];selected_q[j]=saved['q'][local];Ht[j]=migration['target_hidden49'][local]
+         rows.extend((i,w,u) for u in legal if u not in safe)
+-    need(sorted(seen)==list(range(272)) and len(rows)==436,'complete disjoint fixed rows')
++    need(sorted(seen)==list(range(272)) and len(rows)==981,'complete disjoint fixed rows')
+     need(np.isfinite(Ht).all() and np.all(np.abs(Ht)<=1) and np.all(Ht[:,-1]==1),'saved current-platform hidden49')
+     intervals=[tangent_interval(dot(h,B[3])) for h in H]
+     COST['rigorous_fixed_B_tanh_intervals']=len(intervals)
+@@ -149,7 +149,7 @@
+     original_margins=[fr(selected_q[i,w])-fr(selected_q[i,u]) for i,w,u in rows]
+     trust=max(abs(dot_delta(H[g['members'][0]],B[3],R[3])) for g in groups['choices'])
+     need(min(margins)>=SM+RESERVE and min(original_margins)>=SM and norm2(B,R)<=16 and trust<=1,'BP4 feasible unchanged SM plus explicit reserve')
+-    save('output/PRE_SOLVER.json',{'states':272,'groups':272,'score_comparisons':436,'trust_constraints':544,'radius_constraints':1,'total_constraints':981,
++    save('output/PRE_SOLVER.json',{'states':272,'groups':272,'score_comparisons':981,'trust_constraints':544,'radius_constraints':1,'total_constraints':1526,
+         'fixed_B_role':'actual deployed F32 BP4 words lifted exactly to F64; not precast BP4 theta',
+         'stored_H_BP4_min_margin_rigorous_lower_bound':min(margins),'saved_original_Actor_BP4_min_margin':min(original_margins),
+         'original_SM':SM,'solver_numerical_reserve':RESERVE,'deployed_DM':DM,
+@@ -231,7 +231,7 @@
+         'maximum_actual_parameter_rounding_error':max(abs(fr(x)-fr(y)) for x,y in zip(before,after)),
+         'scope':'exact rational stored-word calculations and rigorous tanh intervals; linear F64 dot bound uses gamma100 plus underflow allowance. Current-platform H is pinned prior migration. Deployment explicitly includes the terminal interval-to-saved-Actor difference; full Actor bit-equality is an independent gate.',
+         'rows':checks}
+-    result['all_981_deployment_constraints_pass']=result['all_F32_stored_H_DM_pass'] and result['F32_radius_pass'] and result['all_544_fixed_B_trust_pass']
++    result['all_1526_deployment_constraints_pass']=result['all_F32_stored_H_DM_pass'] and result['F32_radius_pass'] and result['all_544_fixed_B_trust_pass']
+     save('output/ROUNDING_AND_PRIMAL_EXACT.json',result);return Q32,result
+ 
+ def decode_saved_values(obj):
+@@ -290,7 +290,7 @@
+             winner=min(legal,key=lambda k:(-float(q[k]),k));fixed_pass &= winner in safe
+             for u in legal:
+                 if u not in safe:actual.append(fr(q[g['witness']])-fr(q[u]))
+-    need(len(actual)==436,'same actual436 comparisons')
++    need(len(actual)==981,'same actual981 comparisons')
+     for bylaw in sums.values():
+         for s in bylaw.values():
+             for nm in ('BP4','parent','R'):s['mean_root_delta_'+nm]=s.pop('sum_root_delta_'+nm)/s['worlds']
+@@ -329,7 +329,7 @@
+             'fixed_B_sha256':sha(B[3].astype('<f4').tobytes()),'physical_template_sha256':sha(canonical(physical_template(model)))})
+         reader.role='post_freeze_original_Actor_and_exact_finite_graph'
+         quality=full_replay(reader,model,index,payload,p)
+-        geometry=all(cert[k] for k in ('all_original_SM_pass','all_rounding_bounds_DM_pass','all_981_deployment_constraints_pass','continuous_radius_pass','strict_F32_norm_improvement'))
++        geometry=all(cert[k] for k in ('all_original_SM_pass','all_rounding_bounds_DM_pass','all_1526_deployment_constraints_pass','continuous_radius_pass','strict_F32_norm_improvement'))
+         adopted=bool(success and geometry and quality['actual_selected_DM_pass'] and quality['all_161x2_roots_not_worse_than_BP4'] and quality['all_original_parent_R_root_floors_pass'])
+         need(collect(False)==profile,'numeric profile unchanged')
+         report={'status':'COMPLETE_ONE_SOLVE_ONE_FULL_REPLAY','selected':'conditional_Q147' if adopted else 'BP4',

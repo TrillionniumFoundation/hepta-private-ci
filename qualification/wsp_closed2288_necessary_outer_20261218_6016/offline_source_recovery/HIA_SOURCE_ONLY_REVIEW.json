@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.closed2288-necessary-outer.independent-source-review.v1",
+  "reviewer": "hia_runtime_audit",
+  "review_timing": "Source-only static review while reported launch count remains zero. Not a full protocol/input admission; the local filesystem is offline.",
+  "reviewed_sources": [
+    {
+      "blob": "87cb82908b75e0396f753a5d1e592e7d8fd8db25",
+      "bytes": 21037,
+      "sha256": "99b494744d48e39c574408f4380df6191013df37b992e56c44e1504421c4f8ae"
+    },
+    {
+      "blob": "32d579496fbe5dfe61c32a6c703ba760b543271d",
+      "bytes": 4225,
+      "sha256": "83ff2c27bc649a32aaf8228a1a289f38c1ef5feedb971849a688a5598c7810f3"
+    }
+  ],
+  "reviewed_via": "GitHub git blob API; complete UTF-8 text. Independently recomputed SHA256, with empty/abc SHA256 standard vectors for the hashing helper.",
+  "conclusion": "No substantive new mathematical, identity-flow or solver-sequencing blocker found in these two source files. Full frozen protocol, four helper source pins, method and actual input schema readback remain pending in this review.",
+  "findings": [
+    "Reads the new 16-H capture result/protocol/terminal, merge freeze, selector, old-prefix assertions, new2288 NPZ and deterministic preflight identities before compilation. It does not import or rerun the old QP, Actor or old multiplier search.",
+    "Uses all 5760 editable rows and 1822 fixed rows; exact first-argmax strictness is checked for fixed comparisons, while strict editable inequalities are relaxed to weak for a necessary outer domain.",
+    "For editable action count m, gamma100*(Sold+Rabs+sqrt_up(rho2*m*||H||^2)) gives a fixed upper envelope. A*(Q-R)>=A*(BP4-R)-saved_gap-error is the correct necessary inequality, conditional on the inherited original arithmetic contract.",
+    "LP RHS is rounded downward and the enclosing coordinate box upward. Coefficients are original exact binary64 H values, and LP primal/phase-I objective are never used as an impossibility certificate or adopted parameter endpoint.",
+    "Nonnegative exact multipliers are max(0,-inequality_marginal), normalized by their positive maximum; Fraction reconstruction checks weighted_rhs > sqrt_up(rho2*||sum lambda A||^2). LP status and floating dual residual do not authorize the proof.",
+    "One linprog invocation only. New LP technical failures preserve failed/partial artifacts and do not call another solver, produce a candidate checkpoint, or overwrite historical failures/proofs.",
+    "CPU inheritance is sound: supervisor hard70 permits child hard60; worker clears inherited profiling timer, no preexec_fn, own process group is killed on timeout. Parent and child CPU values are not conflated."
+  ],
+  "scope_notes": [
+    "The 90-second supervisor alarm starts after initial source/input hash reads, not at module START. The receipt wall includes those reads. Describe this as the supervised launch/run window unless a separate outer wall bound is provided; no full elapsed 90-second guarantee is established by these two files alone.",
+    "The 8 MiB write gate covers counted worker artifacts. Stdout/stderr and launcher records are separate; a saturated output budget can prevent RESULT/OUTPUT_MANIFEST, but the supervisor still preserves the actual exit/partial file pins. Do not promise a complete worker RESULT on every hard failure.",
+    "Complete protocol bytes, actual declared input pins and the four reused helper texts were not available in this source-only review. This review does not certify all pins or all runtime schema assertions.",
+    "The original binary64 dot-error contract is inherited, not reproved here. No claim of local LP-platform equivalence to the original Actor or BLAS bitwise equality is made."
+  ],
+  "executed": {
+    "source_imports": 0,
+    "solver_calls": 0,
+    "Actor": 0,
+    "value_DP": 0,
+    "Boolean_DP": 0,
+    "native": 0,
+    "fixtures": 0
+  },
+  "original_sources_modified": false
+}

@@ -1,0 +1,206 @@
+{
+  "status": "PASS_TARGETED_SUMMARY_DOMAIN_REVISION",
+  "valid_terminal_fixtures": 1,
+  "malformed_terminal_fixtures": [
+    {
+      "name": "group counter exceeds actual groups",
+      "changes": {
+        "baseline_not_protected_groups": 4
+      },
+      "errors": [
+        "typed category bounds for summary counts"
+      ]
+    },
+    {
+      "name": "root counter exceeds 177",
+      "changes": {
+        "roots_with_common_strict_protected_action": 178
+      },
+      "errors": [
+        "typed category bounds for summary counts"
+      ]
+    },
+    {
+      "name": "action counter exceeds 1062",
+      "changes": {
+        "root_actions_legal": 1063
+      },
+      "errors": [
+        "typed category bounds for summary counts"
+      ]
+    },
+    {
+      "name": "missing legal baseline roots",
+      "changes": {
+        "root_actions_legal": 176
+      },
+      "errors": [
+        "each root has a legal zero-advantage baseline"
+      ]
+    },
+    {
+      "name": "strict actions include a baseline",
+      "changes": {
+        "root_actions_common_strict": 355
+      },
+      "errors": [
+        "each root has a legal zero-advantage baseline"
+      ]
+    },
+    {
+      "name": "protected action subset broken",
+      "changes": {
+        "root_actions_common_strict_and_group_protected": 91
+      },
+      "errors": [
+        "root action subset order"
+      ]
+    },
+    {
+      "name": "empty groups not baseline-excluded subset",
+      "changes": {
+        "empty_protected_groups": 3
+      },
+      "errors": [
+        "empty protected is a baseline-excluded subset",
+        "nonempty member groups empty_protected",
+        "empty protected histogram agreement"
+      ]
+    },
+    {
+      "name": "zero groups with nonzero members",
+      "changes": {
+        "empty_protected_groups": 0
+      },
+      "errors": [
+        "nonempty member groups empty_protected",
+        "empty protected histogram agreement"
+      ]
+    },
+    {
+      "name": "too few group members",
+      "changes": {
+        "baseline_not_protected_member_states": 1
+      },
+      "errors": [
+        "empty protected is a baseline-excluded subset",
+        "nonempty member groups baseline_not_protected"
+      ]
+    },
+    {
+      "name": "members leave no room for other groups",
+      "changes": {
+        "empty_protected_member_states": 76984
+      },
+      "errors": [
+        "empty protected is a baseline-excluded subset",
+        "nonempty member groups empty_protected"
+      ]
+    },
+    {
+      "name": "more positive targets than six per root",
+      "changes": {
+        "roots_with_common_strict_protected_action": 10
+      },
+      "errors": [
+        "root and positive action multiplicities"
+      ]
+    },
+    {
+      "name": "positive roots without enough targets",
+      "changes": {
+        "roots_with_common_strict_protected_action": 81
+      },
+      "errors": [
+        "root and positive action multiplicities"
+      ]
+    },
+    {
+      "name": "summary metric boolean",
+      "changes": {
+        "root_actions_legal": true
+      },
+      "errors": [
+        "typed category bounds for summary counts"
+      ]
+    },
+    {
+      "name": "summary metric float",
+      "changes": {
+        "root_actions_legal": 531.0
+      },
+      "errors": [
+        "typed category bounds for summary counts"
+      ]
+    }
+  ],
+  "fixture_counts_are_synthetic_not_scientific_execution": true,
+  "source_pins": [
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/consume_case.py",
+      "bytes": 3726,
+      "sha256": "de475a5f51654698abab95d84c8ec9318c1846dcbf3b406850fb5dac03e1a13d"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/contract.py",
+      "bytes": 4240,
+      "sha256": "55be5ece7020e2a0f056d45109e5eebb0d562874381689f358693281cdb2063e"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/durability.py",
+      "bytes": 913,
+      "sha256": "f4b390f3a0c7d535732e6cdaff66fac37b5f879c452a941ee47e8c65f1ba7aa6"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/entry.py",
+      "bytes": 2996,
+      "sha256": "754ab7c78e013583db0a87da50dc2be409ea8a4439098f3ca52ebd44ed471f1d"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/export_groups.py",
+      "bytes": 2851,
+      "sha256": "7a29a579a1dacbd11dde7ff306338e8bf1b04af009a317878d4a7d513107405c"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/parent_control.py",
+      "bytes": 3260,
+      "sha256": "ea28b751dbd4c49752faf281d03c484e30d8031419fd832804d0a2ff17620000"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/run_once.py",
+      "bytes": 5594,
+      "sha256": "dd0981600e17557be13173f35c5ce280f53f39144f141f42ac1a686154739171"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/runtime_guard.py",
+      "bytes": 4566,
+      "sha256": "1d6ee5a6dca6d7bd4dfa540658c9167e0910d69b512bbdbe649114bad0cab94a"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/safe_groups.py",
+      "bytes": 3441,
+      "sha256": "8b57bfa5314a081b38d8a371a150c22d2149aef3a6a26ccec18dde09c002893a"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/terminal_contract.py",
+      "bytes": 4671,
+      "sha256": "7e73cdb61257243d3281f75cdfd75e3f893c7f7e5a2bc1292f481ac61b4728aa"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/value_io.py",
+      "bytes": 5656,
+      "sha256": "e3cfba4afe7bc2ccca3e4a9b78aacf64c15ad7cec0117c69fbadd37fa88efaf2"
+    },
+    {
+      "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/worker_once.py",
+      "bytes": 3885,
+      "sha256": "d948411ebb506435f68954d52973c54f38df9088490a0aa61b21f5d1bd94eac6"
+    }
+  ],
+  "actual_saved_H_A_required_rows_decoded": 0,
+  "new_Actor_model_DP_solver_training_native_calls": 0,
+  "parent_control_reexecutions": 0,
+  "old_helper_reexecutions": 0,
+  "CPU_seconds": 0.0021587150000000055,
+  "wall_seconds": 0.002154221998353023
+}

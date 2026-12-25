@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.read-only-peer-review.v1",
+  "reviewer": "/root/hia_runtime_audit",
+  "protocol_sha256": "189db196d416d87d93543533011683e28ee954718335705ba1d6ebe1cf367940",
+  "worker_sha256": "c0e1286466641d742b0f67f300cc1b63d64933a798e98629b70acf4824507137",
+  "launcher_sha256": "0a2a50ae6ce159b3092b72e296f3d7792124bbb097f50f01880d7157d9153eb9",
+  "source_pins_verified": 6,
+  "review_mode": "Read complete worker/protocol/launcher and directly inspect imported read_world, import_law, validate_saved and backup source. Hash and AST checks only; none of those modules imported or executed.",
+  "substantive_blocker_found": false,
+  "findings": [
+    "P and R saved Fraction arrays are substituted into their fixed policy Bellman equations exactly; no new recursive value solve is called.",
+    "For each law separately, L=max(VP,VR). The reference attaining L at the current state has T_reference(L)>=T_reference(V_reference)=L because the imported normalized transition fractions are nonnegative. The code checks this witness for every state and law.",
+    "Single-step advantages use exact normalized raw binary64 mass fractions and edge-specific weighted fees. The importer enforces a finite tick-increasing DAG, legal masks and bounded edges.",
+    "Safe sets are intersected across laws only at the same state. BP4 positive-support traversals are separate per law before union; no union graph is propagated.",
+    "The Q-only pointwise set comprises all legal editable actions and only the first legal maximum among fixed actions0/4/5. Python max over ordered fixed indices preserves legal ties, including equal signed zeros. Exact F32 biases+/-2 can realize these pointwise choices because the fixed terminal scores are in[-1,1]; this is not shared-Q147 or budget feasibility.",
+    "Empty intersections are explicitly scoped to failure of this sufficient pointwise envelope condition, not proof that root-floor repair is impossible. Old BP4 support is not represented as a future-policy closure.",
+    "The original353-file archive manifest, selected17 membership and all inner archive pins bind already exposed inputs. Original D/T fixed terminal/Belief/logit words must equal BP4. No new sample or generalization claim is made.",
+    "The shared single-process launcher installs hardCPU30/AS512MiB, CPU0, FSIZE16MiB and one60s wall alarm before preparation. There is no child hard-limit inheritance problem, new Actor, optimizer, native call, checkpoint write or policy selection. Fatal resource termination may leave only partial receipts and must never be called complete."
+  ],
+  "new_worker_or_controls_executions": 0,
+  "new_graph_or_value_backups": 0,
+  "new_Actor_optimizer_DP_native": 0,
+  "source_mutations": 0,
+  "device_calls_for_this_review": 0,
+  "qualification_scope": "Static implementation review; execution remains subject to root approval."
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.q147.root-source-and-evidence-design-review.v1",
+  "reviewed_at_utc": "2026-12-20T23:31:09Z",
+  "source_pins": [
+    {
+      "path": "/workspace/scratch/601614ff46a5/research_resume21/hia_common/q147_native_sweep_source_preparation_v1/shared_rows.py",
+      "bytes": 10222,
+      "sha256": "c319a8bbf5388ef019442320909c32244d3a3a7cb26ce1f0226ac8bf36532314"
+    },
+    {
+      "path": "/workspace/scratch/601614ff46a5/research_resume21/hia_common/q147_native_sweep_source_preparation_v1/evidence_store.py",
+      "bytes": 10812,
+      "sha256": "850df7c48cb05a80c5c5eb28af73e092e4697f4feae199df0658c18fcc24881a"
+    }
+  ],
+  "review_scope": [
+    "Root read both complete source files and metadata poison diff",
+    "Source-mode decoder retains source A*q>=rhs bytes and full dense A SHA; zero F64 operations",
+    "Native-mode adapter retains original direction and directed box construction",
+    "Metadata failures preserve written-byte accounting and poison that stream against resumption",
+    "AST syntax check only; no imported target module or target execution"
+  ],
+  "scientific_executions": 0,
+  "native_calls": 0,
+  "common_compiler_calls": 0,
+  "training_steps": 0,
+  "multisweep_design": {
+    "path": "/workspace/scratch/601614ff46a5/research_resume21/Hepta_Q147_Lossless_Multisweep_Evidence_Design_20261220_ZH.md",
+    "bytes": 4549,
+    "sha256": "819bb7d8a8cec37d56e057d1948767217f0e8402bfdaa2dd6b5d92ef72c0a368",
+    "implemented": false,
+    "executed": false,
+    "abi_review_correction": "Actual output has scratch147, not a v array; retain every scratch word per output",
+    "per_sweep_compact_output_bytes": 1904296,
+    "eight_sweep_logical_bytes": 20728560,
+    "full_failure_reserve_bytes": 892560,
+    "metadata_budget_bytes": 6684672,
+    "attestation_reserve_bytes": 131072,
+    "all_artifact_bound_bytes": 28436864,
+    "collect_cap_bytes": 33554432,
+    "current_one_sweep_protocol_changed": false
+  },
+  "remaining_gate": "Actual completed common result and complete metadata/input admission; no execution approval implied by this static record"
+}

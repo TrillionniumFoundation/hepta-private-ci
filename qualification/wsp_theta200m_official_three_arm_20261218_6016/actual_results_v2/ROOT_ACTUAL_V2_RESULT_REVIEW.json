@@ -1,0 +1,29 @@
+{
+  "all_original_input_file_sha_unchanged": true,
+  "automatic_retries": 0,
+  "examples_per_arm": 10000,
+  "exit_code": 0,
+  "new_scientific_calls": 0,
+  "original_and_theta_memory_sha_unchanged": true,
+  "output_complete": true,
+  "public_manifest_sha256": "092b06740880afc2a7be0c15d9b2a7c7cbe8645e11a7a70feab5dd8c9d8a9435",
+  "refinement_adam": 500,
+  "refinement_backward": 500,
+  "result_sha256": "0adeaa00a955bc197a054014705199dc7f92db30c4b152070124bac1e74b8978",
+  "reviewer": "root",
+  "schema": "hepta.root-theta-actual-v2-review.v1",
+  "scope": "Complete original RESULT, CONTROL_EXECUTION_RECEIPT and RESULT_SUMMARY read. All17 public contents plus manifest SHA checked; three individual EVALUATION documents equal the entries in RESULT. No new inference, independent per-example recount or endpoint re-evaluation.",
+  "scope_boundaries": [
+    "Net correct-count differences are +1911 versus reconstruction and -2637 versus original; paired transition counts have not yet been independently recomputed. This is not capability improvement over original.",
+    "500 latent backward/Adam steps, not gradient-free refinement or traditional target training.",
+    "One official checkpoint and one fixed seed; no Hepta NDU or trading generalization claim.",
+    "Per-example independent recount and complete endpoint transfer are separate pending work; all historical failures retained."
+  ],
+  "target_examples": 30000,
+  "target_forward_batches": 120,
+  "three_arm_correct": [
+    8512,
+    3964,
+    5875
+  ]
+}

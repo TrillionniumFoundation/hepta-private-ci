@@ -1,0 +1,632 @@
+{
+  "checks": {
+    "belief_metric_checks": 1280,
+    "known_law_candidate_advantage_checks": 1860,
+    "saved_legal_argmax_checks": 289905,
+    "saved_pairwise_state_comparisons": 463848,
+    "saved_state_value_comparisons": 695772
+  },
+  "descriptive_exact_summary_groups": 40,
+  "gate_vs_raw_robust_negative_states": {
+    "independent": 16,
+    "learned": 21
+  },
+  "input_result_sha256": "409882e76318e02aaab035f1e2d327da94d0761c119468728c9af952bafc2006",
+  "known_law_gate_proof_scope": "Two fully known finite DAG laws with exact parent values. Parent continuation advantages are checked by direct one-step substitution into saved values; all-state guarantee is relative to parent, not to raw robust. No unknown-environment/native-runtime guarantee.",
+  "method": "Independent standard-library Fraction arithmetic and NumPy reads of stored arrays; no project module execution",
+  "new_actor_calls": 0,
+  "new_dynamic_programming_value_passes": 0,
+  "new_entropy_calls": 0,
+  "new_solver_calls": 0,
+  "new_training_steps": 0,
+  "new_value_recursions": 0,
+  "new_worlds": 0,
+  "numeric_scope": "Five F32 stored checkpoints evaluated by the original F64 Actor; this audit reads the saved F64 outputs and does not establish native F32 arithmetic equivalence.",
+  "protocol_sha256": "db7675a46b1cded3b1814c135ae63cc7f0bbcb2e84c6818517d2ddde1a9fa319",
+  "review_source_sha256": "3da22a376a2f685f0ce1514e57dc8f02eb7c8c6c38026e683202758475281f7f",
+  "states": 57981,
+  "statistical_scope": "Frozen prospective exploratory128 panel; alpha=0, no inferential qualification or parameter selection. Exact saved values compared; original value recurrence is not rerun.",
+  "status": "PASS",
+  "summary": {
+    "iid": {
+      "arms": {
+        "parent": {
+          "any_law_any_state_regression_worlds": 0,
+          "changed_actions": 0,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "mean_world_brier": 0.217473645619015,
+              "mean_world_logloss": 0.623975922655373,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 0,
+              "zero_roots": 64
+            },
+            "learned": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "mean_world_brier": 0.22096953629086996,
+              "mean_world_logloss": 0.6315555997752977,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 0,
+              "zero_roots": 64
+            }
+          }
+        },
+        "raw_autograd_f32": {
+          "any_law_any_state_regression_worlds": 46,
+          "changed_actions": 869,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 423,
+              "all_state_positive_count": 1362,
+              "maximum": 0.3428838501475857,
+              "mean": 0.005934501859245641,
+              "mean_world_brier": 0.2174186679927262,
+              "mean_world_logloss": 0.6237964773731444,
+              "minimum": -0.26568291456956644,
+              "negative_roots": 10,
+              "positive_roots": 20,
+              "zero_roots": 34
+            },
+            "learned": {
+              "all_state_negative_count": 408,
+              "all_state_positive_count": 1377,
+              "maximum": 0.3496886697142482,
+              "mean": 0.007261457015465069,
+              "mean_world_brier": 0.22098727037151733,
+              "mean_world_logloss": 0.6315610245847545,
+              "minimum": -0.274302091081458,
+              "negative_roots": 10,
+              "positive_roots": 20,
+              "zero_roots": 34
+            }
+          }
+        },
+        "reference_f32": {
+          "any_law_any_state_regression_worlds": 39,
+          "changed_actions": 569,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 414,
+              "all_state_positive_count": 835,
+              "maximum": 0.2067091067944243,
+              "mean": 0.0035350071123638922,
+              "mean_world_brier": 0.2174556604236797,
+              "mean_world_logloss": 0.6239196490268374,
+              "minimum": -0.20804455414066528,
+              "negative_roots": 7,
+              "positive_roots": 14,
+              "zero_roots": 43
+            },
+            "learned": {
+              "all_state_negative_count": 407,
+              "all_state_positive_count": 842,
+              "maximum": 0.23683089310800776,
+              "mean": 0.004346141070473341,
+              "mean_world_brier": 0.22098038943407358,
+              "mean_world_logloss": 0.6315697689410148,
+              "minimum": -0.22317507933792452,
+              "negative_roots": 7,
+              "positive_roots": 14,
+              "zero_roots": 43
+            }
+          }
+        },
+        "robust_duallaw_gate": {
+          "any_law_any_state_regression_worlds": 0,
+          "changed_actions": 408,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 864,
+              "maximum": 0.18237213523465418,
+              "mean": 0.010398732882353724,
+              "mean_world_brier": 0.2174527153196078,
+              "mean_world_logloss": 0.6239125649629738,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 15,
+              "zero_roots": 49
+            },
+            "learned": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 864,
+              "maximum": 0.16727004816811206,
+              "mean": 0.010559169120968666,
+              "mean_world_brier": 0.22097698965796325,
+              "mean_world_logloss": 0.6315618040682672,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 15,
+              "zero_roots": 49
+            }
+          },
+          "overridden_to_parent": 158
+        },
+        "robust_f32": {
+          "any_law_any_state_regression_worlds": 39,
+          "changed_actions": 566,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 368,
+              "all_state_positive_count": 864,
+              "maximum": 0.18237213523465418,
+              "mean": 0.0013714852831034148,
+              "mean_world_brier": 0.2174527153196078,
+              "mean_world_logloss": 0.6239125649629738,
+              "minimum": -0.20804455414066528,
+              "negative_roots": 8,
+              "positive_roots": 13,
+              "zero_roots": 43
+            },
+            "learned": {
+              "all_state_negative_count": 359,
+              "all_state_positive_count": 873,
+              "maximum": 0.16727004816811206,
+              "mean": 0.0011265373287553601,
+              "mean_world_brier": 0.22097698965796325,
+              "mean_world_logloss": 0.6315618040682672,
+              "minimum": -0.22317507933792452,
+              "negative_roots": 8,
+              "positive_roots": 13,
+              "zero_roots": 43
+            }
+          }
+        },
+        "v2_f32": {
+          "any_law_any_state_regression_worlds": 39,
+          "changed_actions": 569,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 368,
+              "all_state_positive_count": 876,
+              "maximum": 0.18237213523465418,
+              "mean": 0.0013714852831034148,
+              "mean_world_brier": 0.21745259019026,
+              "mean_world_logloss": 0.6239122448188577,
+              "minimum": -0.20804455414066528,
+              "negative_roots": 8,
+              "positive_roots": 13,
+              "zero_roots": 43
+            },
+            "learned": {
+              "all_state_negative_count": 359,
+              "all_state_positive_count": 885,
+              "maximum": 0.16727004816811206,
+              "mean": 0.0011265373287553601,
+              "mean_world_brier": 0.22097695409016585,
+              "mean_world_logloss": 0.6315616922702378,
+              "minimum": -0.22317507933792452,
+              "negative_roots": 8,
+              "positive_roots": 13,
+              "zero_roots": 43
+            }
+          }
+        }
+      },
+      "planned_pairwise": {
+        "gate_minus_robust": {
+          "first": "robust_duallaw_gate",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 7,
+              "all_state_positive_count": 370,
+              "any_negative_state_worlds": 3,
+              "maximum": 0.2082666553994619,
+              "mean": 0.00902724759925031,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 8,
+              "zero_roots": 56
+            },
+            "learned": {
+              "all_state_negative_count": 17,
+              "all_state_positive_count": 360,
+              "any_negative_state_worlds": 4,
+              "maximum": 0.2233987423080988,
+              "mean": 0.009432631792213306,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 8,
+              "zero_roots": 56
+            }
+          },
+          "second": "robust_f32"
+        },
+        "robust_minus_raw_autograd": {
+          "first": "robust_f32",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 701,
+              "all_state_positive_count": 191,
+              "any_negative_state_worlds": 57,
+              "maximum": 0.26568291456956644,
+              "mean": -0.0045630165761422255,
+              "minimum": -0.3428838501475857,
+              "negative_roots": 12,
+              "positive_roots": 5,
+              "zero_roots": 47
+            },
+            "learned": {
+              "all_state_negative_count": 706,
+              "all_state_positive_count": 186,
+              "any_negative_state_worlds": 57,
+              "maximum": 0.274302091081458,
+              "mean": -0.006134919686709709,
+              "minimum": -0.3496886697142482,
+              "negative_roots": 12,
+              "positive_roots": 5,
+              "zero_roots": 47
+            }
+          },
+          "second": "raw_autograd_f32"
+        },
+        "robust_minus_reference": {
+          "first": "robust_f32",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 126,
+              "all_state_positive_count": 211,
+              "any_negative_state_worlds": 25,
+              "maximum": 0.09893553272781204,
+              "mean": -0.0021635218292604774,
+              "minimum": -0.2067091067944243,
+              "negative_roots": 6,
+              "positive_roots": 5,
+              "zero_roots": 53
+            },
+            "learned": {
+              "all_state_negative_count": 123,
+              "all_state_positive_count": 214,
+              "any_negative_state_worlds": 26,
+              "maximum": 0.09507941493545562,
+              "mean": -0.003219603741717981,
+              "minimum": -0.23683089310800776,
+              "negative_roots": 6,
+              "positive_roots": 5,
+              "zero_roots": 53
+            }
+          },
+          "second": "reference_f32"
+        },
+        "robust_minus_v2": {
+          "first": "robust_f32",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 12,
+              "all_state_positive_count": 0,
+              "any_negative_state_worlds": 1,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 0,
+              "zero_roots": 64
+            },
+            "learned": {
+              "all_state_negative_count": 12,
+              "all_state_positive_count": 0,
+              "any_negative_state_worlds": 1,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 0,
+              "zero_roots": 64
+            }
+          },
+          "second": "v2_f32"
+        }
+      }
+    },
+    "ood": {
+      "arms": {
+        "parent": {
+          "any_law_any_state_regression_worlds": 0,
+          "changed_actions": 0,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "mean_world_brier": 0.21743774040036257,
+              "mean_world_logloss": 0.6209948509768087,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 0,
+              "zero_roots": 64
+            },
+            "learned": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "mean_world_brier": 0.21992853783788813,
+              "mean_world_logloss": 0.6263449617391629,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 0,
+              "zero_roots": 64
+            }
+          }
+        },
+        "raw_autograd_f32": {
+          "any_law_any_state_regression_worlds": 25,
+          "changed_actions": 691,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 196,
+              "all_state_positive_count": 830,
+              "maximum": 0.5007544033375957,
+              "mean": 0.006648362847288737,
+              "mean_world_brier": 0.2169300105813376,
+              "mean_world_logloss": 0.6197392974185476,
+              "minimum": -0.543771658342348,
+              "negative_roots": 6,
+              "positive_roots": 8,
+              "zero_roots": 50
+            },
+            "learned": {
+              "all_state_negative_count": 199,
+              "all_state_positive_count": 827,
+              "maximum": 0.52799625576011,
+              "mean": 0.006845876870796871,
+              "mean_world_brier": 0.21954159324330064,
+              "mean_world_logloss": 0.6253586103850053,
+              "minimum": -0.582309921688805,
+              "negative_roots": 6,
+              "positive_roots": 8,
+              "zero_roots": 50
+            }
+          }
+        },
+        "reference_f32": {
+          "any_law_any_state_regression_worlds": 31,
+          "changed_actions": 369,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 156,
+              "all_state_positive_count": 447,
+              "maximum": 0.5007544033375957,
+              "mean": 0.020283330913659667,
+              "mean_world_brier": 0.21730914459850875,
+              "mean_world_logloss": 0.6206764299361788,
+              "minimum": -0.08423913290755526,
+              "negative_roots": 1,
+              "positive_roots": 9,
+              "zero_roots": 54
+            },
+            "learned": {
+              "all_state_negative_count": 157,
+              "all_state_positive_count": 446,
+              "maximum": 0.52799625576011,
+              "mean": 0.020581811416047247,
+              "mean_world_brier": 0.21983369135101158,
+              "mean_world_logloss": 0.6261008205036084,
+              "minimum": -0.09583482651168333,
+              "negative_roots": 1,
+              "positive_roots": 9,
+              "zero_roots": 54
+            }
+          }
+        },
+        "robust_duallaw_gate": {
+          "any_law_any_state_regression_worlds": 0,
+          "changed_actions": 263,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 446,
+              "maximum": 0.5007544033375957,
+              "mean": 0.02279483809242577,
+              "mean_world_brier": 0.2173184845573112,
+              "mean_world_logloss": 0.6206912937459811,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 10,
+              "zero_roots": 54
+            },
+            "learned": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 446,
+              "maximum": 0.52799625576011,
+              "mean": 0.023966433951176577,
+              "mean_world_brier": 0.2198407352913283,
+              "mean_world_logloss": 0.6261110862213772,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 10,
+              "zero_roots": 54
+            }
+          },
+          "overridden_to_parent": 101
+        },
+        "robust_f32": {
+          "any_law_any_state_regression_worlds": 31,
+          "changed_actions": 364,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 145,
+              "all_state_positive_count": 452,
+              "maximum": 0.5007544033375957,
+              "mean": 0.017783008379990778,
+              "mean_world_brier": 0.2173184845573112,
+              "mean_world_logloss": 0.6206912937459811,
+              "minimum": -0.21433858732851668,
+              "negative_roots": 3,
+              "positive_roots": 9,
+              "zero_roots": 52
+            },
+            "learned": {
+              "all_state_negative_count": 150,
+              "all_state_positive_count": 447,
+              "maximum": 0.52799625576011,
+              "mean": 0.01889174420342798,
+              "mean_world_brier": 0.2198407352913283,
+              "mean_world_logloss": 0.6261110862213772,
+              "minimum": -0.21621722982710004,
+              "negative_roots": 3,
+              "positive_roots": 9,
+              "zero_roots": 52
+            }
+          }
+        },
+        "v2_f32": {
+          "any_law_any_state_regression_worlds": 31,
+          "changed_actions": 362,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 147,
+              "all_state_positive_count": 446,
+              "maximum": 0.5007544033375957,
+              "mean": 0.01740448438305353,
+              "mean_world_brier": 0.21732084517698433,
+              "mean_world_logloss": 0.6206964020629466,
+              "minimum": -0.21433858732851668,
+              "negative_roots": 3,
+              "positive_roots": 8,
+              "zero_roots": 53
+            },
+            "learned": {
+              "all_state_negative_count": 152,
+              "all_state_positive_count": 441,
+              "maximum": 0.52799625576011,
+              "mean": 0.018077189995715264,
+              "mean_world_brier": 0.21984294286328968,
+              "mean_world_logloss": 0.6261159134686249,
+              "minimum": -0.21621722982710004,
+              "negative_roots": 3,
+              "positive_roots": 8,
+              "zero_roots": 53
+            }
+          }
+        }
+      },
+      "planned_pairwise": {
+        "gate_minus_robust": {
+          "first": "robust_duallaw_gate",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 9,
+              "all_state_positive_count": 147,
+              "any_negative_state_worlds": 3,
+              "maximum": 0.21433858732851668,
+              "mean": 0.005011829712434993,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 3,
+              "zero_roots": 61
+            },
+            "learned": {
+              "all_state_negative_count": 4,
+              "all_state_positive_count": 152,
+              "any_negative_state_worlds": 1,
+              "maximum": 0.21621722982710004,
+              "mean": 0.005074689747748593,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 3,
+              "zero_roots": 61
+            }
+          },
+          "second": "robust_f32"
+        },
+        "robust_minus_raw_autograd": {
+          "first": "robust_f32",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 492,
+              "all_state_positive_count": 152,
+              "any_negative_state_worlds": 51,
+              "maximum": 0.543771658342348,
+              "mean": 0.01113464553270204,
+              "minimum": -0.039999999999999994,
+              "negative_roots": 2,
+              "positive_roots": 7,
+              "zero_roots": 55
+            },
+            "learned": {
+              "all_state_negative_count": 490,
+              "all_state_positive_count": 154,
+              "any_negative_state_worlds": 51,
+              "maximum": 0.582309921688805,
+              "mean": 0.012045867332631112,
+              "minimum": -0.040894166675179026,
+              "negative_roots": 2,
+              "positive_roots": 7,
+              "zero_roots": 55
+            }
+          },
+          "second": "raw_autograd_f32"
+        },
+        "robust_minus_reference": {
+          "first": "robust_f32",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 44,
+              "all_state_positive_count": 65,
+              "any_negative_state_worlds": 16,
+              "maximum": 0.13111681964542668,
+              "mean": -0.0025003225336688896,
+              "minimum": -0.21433858732851668,
+              "negative_roots": 4,
+              "positive_roots": 3,
+              "zero_roots": 57
+            },
+            "learned": {
+              "all_state_negative_count": 44,
+              "all_state_positive_count": 65,
+              "any_negative_state_worlds": 16,
+              "maximum": 0.14954371311815876,
+              "mean": -0.0016900672126192657,
+              "minimum": -0.21621722982710004,
+              "negative_roots": 4,
+              "positive_roots": 3,
+              "zero_roots": 57
+            }
+          },
+          "second": "reference_f32"
+        },
+        "robust_minus_v2": {
+          "first": "robust_f32",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 9,
+              "any_negative_state_worlds": 0,
+              "maximum": 0.02422553580398388,
+              "mean": 0.0003785239969372481,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 1,
+              "zero_roots": 63
+            },
+            "learned": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 9,
+              "any_negative_state_worlds": 0,
+              "maximum": 0.052131469293613925,
+              "mean": 0.0008145542077127176,
+              "minimum": 0.0,
+              "negative_roots": 0,
+              "positive_roots": 1,
+              "zero_roots": 63
+            }
+          },
+          "second": "v2_f32"
+        }
+      }
+    }
+  },
+  "wall_seconds": 6.425649867000175,
+  "worlds": 128
+}

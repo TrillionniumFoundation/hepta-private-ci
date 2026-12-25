@@ -1,0 +1,165 @@
+{
+  "LP_method": "highs-ds",
+  "LP_options": {
+    "disp": false,
+    "dual_feasibility_tolerance": 1e-07,
+    "maxiter": 100000,
+    "parallel": false,
+    "presolve": true,
+    "primal_feasibility_tolerance": 1e-07,
+    "random_seed": 0,
+    "simplex_dual_edge_weight_strategy": "steepest-devex",
+    "threads": 1,
+    "time_limit": 30.0
+  },
+  "LP_success_not_proof": true,
+  "certificate_required_for_infeasibility": true,
+  "counts_and_scope": {
+    "comparisons": 5632,
+    "displacement_dimensions": 147,
+    "fixed_states": 2241,
+    "fixed_terminal_comparisons": 1794,
+    "historical_full196_radius_squared": 16,
+    "maximum_new_LP_calls": 1,
+    "new_Actor_head_native_DP_backward_worlds_entropy_checkpoints": 0,
+    "slack_dimensions": 1,
+    "source_B_Body_fixed": true,
+    "source_labels_fixed": true,
+    "source_prior_SLSQP_failure_unchanged": true,
+    "strict_conditions_relaxed": true,
+    "variables": 148
+  },
+  "execution_root": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_necessary_outer_lp_20261218_v1/execution",
+  "explicit_platform_amendment": "LOCAL approximate LP only; exact rational final check, no original Actor numeric equivalence claim",
+  "failure_result": "UNRESOLVED unless exact separation strictly positive; no automatic retry or budget/tolerance adaptation",
+  "inputs": {
+    "BP4": {
+      "bytes": 17592,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/bp4_pair_fresh128_20261218_v1/actual_originals/inputs/models/matched_bp4_f32.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "R": {
+      "bytes": 17592,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/bp4_pair_fresh128_20261218_v1/actual_originals/inputs/models/robust_f32.safetensors",
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429"
+    },
+    "capture_execution_receipt": {
+      "bytes": 1666,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/fresh128_closed854_hcapture_20261218_v1/critical_originals/EXECUTION_RECEIPT.json",
+      "sha256": "07fe5823bc587888bcaed34c0494d3bcbde54fc8c0c24f94dfcc939eaa0f8cda"
+    },
+    "capture_freeze": {
+      "bytes": 31997,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/fresh128_closed854_hcapture_20261218_v1/critical_originals/output/H_CAPTURE_FROZEN.json",
+      "sha256": "08fffe3e7df96f2503349f04c1afb6ecaf4c856ebcedaad970da81bcb7456e1f"
+    },
+    "capture_result": {
+      "bytes": 2429,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/fresh128_closed854_hcapture_20261218_v1/critical_originals/output/RESULT.json",
+      "sha256": "18c201c9e023a4cc2fcb6dd1fc8a8b273dde027ec010053646026e1bee83dcbe"
+    },
+    "combined2241": {
+      "bytes": 914454,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/fresh128_closed854_hcapture_20261218_v1/critical_originals/output/COMBINED2241_PROTECTED_INPUTS.private.npz",
+      "sha256": "bd79d65fb68943431a7ce1cb37373b4b11e504e5e22a78eba679436e03ca041b"
+    },
+    "joint_failed_execution_receipt": {
+      "bytes": 1570,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_joint_q147_20261218_v1/critical_originals/EXECUTION_RECEIPT.json",
+      "sha256": "0274f62f73f6c7e9c2a0a226f94d0ad6af65e1f739c88594c6a874a2d26f3284"
+    },
+    "joint_failed_iterations": {
+      "bytes": 51753,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_joint_q147_20261218_v1/critical_originals/planning/ITERATIONS.jsonl",
+      "sha256": "400eeca20f015b25ac93c29bf1b90fb20a104c31dfce42be9828803fddbf2090"
+    },
+    "joint_failed_protocol": {
+      "bytes": 12265,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_joint_q147_20261218_v1/PROTOCOL_FROZEN.json",
+      "sha256": "779e39aa0731bc1584ff58dc3b0ba1315658a237367514e6bf9ef38bd822fca5"
+    },
+    "joint_first_objective": {
+      "bytes": 344,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_joint_q147_20261218_v1/critical_originals/planning/SOLVER_FIRST_OBJECTIVE.json",
+      "sha256": "c64ca5a1178d92b2cbf07d241052802136c940a8b7a99ecc251716f60cac589a"
+    },
+    "old_BP4_native_qualification": {
+      "bytes": 3902,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/hia_f64_head_20261218/phase2_public_qualified_v2/output/RESULT.json",
+      "sha256": "7012382ede07d1c3d89c4bd6ded61c6f28d5067988928e613d3bcfbd7a2c1fc5"
+    },
+    "original_numeric_profile": {
+      "bytes": 2530,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_joint_q147_20261218_v1/declarations/original_numeric_profile.json",
+      "sha256": "91eb9712cadea126f5b9446a63fb9a7f1f3d0f60fc6af54e481ea151d0c0df3a"
+    },
+    "preflight_result": {
+      "bytes": 2667,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_constraint_preflight_20261218_v1/output/RESULT.json",
+      "sha256": "e69494e3ad4fa3f1bbf5a7c89778d74abd2b8fe6936ead610af12583fcadd369"
+    },
+    "preflight_row_identities": {
+      "bytes": 20093,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_joint_q147_20261218_v1/declarations/preflight_row_identities.npz",
+      "sha256": "4bde93eb365bbf2c05327705a58979ef9ded6c3d3dd2c0623c7f6e625dd70f3e"
+    }
+  },
+  "limits": {
+    "minimum_free_bytes": 33554432,
+    "supervisor_CPU_timer_seconds": 10,
+    "supervisor_wall_seconds": 90,
+    "worker_AS_bytes": 536870912,
+    "worker_CPU_seconds_hard": 60,
+    "worker_wall_seconds": 75
+  },
+  "method": {
+    "bytes": 4207,
+    "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_necessary_outer_lp_20261218_v1/METHOD_FOR_REVIEW_ZH.md",
+    "sha256": "54d7e575905ad39958ab7a8fafbeb95a38a347544ef34f2f4af92602f9844c8f"
+  },
+  "no_primal_Q_output_or_candidate": true,
+  "numeric_profile": {
+    "bytes": 2953,
+    "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_necessary_outer_lp_20261218_v1/NUMERIC_PROFILE_FROZEN.json",
+    "sha256": "ed27cf3a77f7ca640fe390326b6594fcb8e31749d142b74a95593032a87ffcf1"
+  },
+  "proposal_frozen_before_LP": true,
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "schema": "hepta.closed2241-necessary-outer-LP-once.v1",
+  "single_certificate_rule": "lambda=max(0,-returned inequality marginals); nonfinite zero; malformed vector all zero; divide by unique positive maximum; exact full original ball separator; no other multiplier searches",
+  "source_pins": {
+    "f32_codec": {
+      "bytes": 682,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_necessary_outer_lp_20261218_v1/source/f32_codec.py",
+      "sha256": "08d0c0b2ceb65121bca0e993277c4072901f3f2eb922d2cf6e07b1ef72a71722"
+    },
+    "launcher": {
+      "bytes": 4105,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_necessary_outer_lp_20261218_v1/launch_once.py",
+      "sha256": "6572bab023f893f3ee6cd515e70899d1427cc0762c28b15918406698b70f9a75"
+    },
+    "local_profile": {
+      "bytes": 1491,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_necessary_outer_lp_20261218_v1/source/local_profile.py",
+      "sha256": "2ac448ced093af2a4e9e06ae25a45c90cd6c4aafb73f34584374931cebf430f7"
+    },
+    "tensor_io_source": {
+      "bytes": 5182,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_necessary_outer_lp_20261218_v1/source/tensor_io_source.py",
+      "sha256": "7c56040ade3c9ecff9e5b6163bb9ed0097373672af58e55284252f7aaee2c9d3"
+    },
+    "worker": {
+      "bytes": 14272,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_necessary_outer_lp_20261218_v1/source/worker.py",
+      "sha256": "ea7fb9b62fb93a291aff4e6f4744db5fe9d3955c7491f13107daa9cdfce59e45"
+    }
+  },
+  "thread_environment": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

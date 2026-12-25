@@ -1,0 +1,41 @@
+{
+  "schema": "safe-set-witness-compiler-qualification-v1",
+  "checks": 8,
+  "tie_property_cases": 7290,
+  "records": [
+    {
+      "name": "witness_ties_choose_lowest_safe_ID",
+      "passed": true
+    },
+    {
+      "name": "other_safe_action_is_not_constrained",
+      "passed": true
+    },
+    {
+      "name": "higher_other_safe_action_may_win",
+      "passed": true
+    },
+    {
+      "name": "lower_unsafe_requires_strict_margin",
+      "passed": true
+    },
+    {
+      "name": "no_artificial_safe_terminal_or_STOP_comparison",
+      "passed": true
+    },
+    {
+      "name": "fixed_incompatible_terminal_produces_exact_constant_failure",
+      "passed": true
+    },
+    {
+      "name": "squared_norm_certificate_avoids_sqrt_rounding",
+      "passed": true
+    },
+    {
+      "name": "exhaustive_safe_argmax_tie_property",
+      "passed": true
+    }
+  ],
+  "model_calls": 0,
+  "new_seed_draws": 0
+}

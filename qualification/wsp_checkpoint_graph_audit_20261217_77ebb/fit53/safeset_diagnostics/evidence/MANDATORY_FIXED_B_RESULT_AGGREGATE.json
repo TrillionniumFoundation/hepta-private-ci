@@ -1,0 +1,45 @@
+{
+  "categories": {
+    "continuation_choice_dependent_groups": 1760,
+    "fixed_safe_union_chooses_STOP": 12,
+    "fixed_safe_union_chooses_submit": 347,
+    "fixed_score_only_multiple_groups": 359,
+    "singleton_groups": 6083
+  },
+  "certified_mandatory_subset_ball_feasible": false,
+  "correction": "For S={STOP,SUBMIT0,SUBMIT1}, highest score alone is not strongest fixed-margin witness. The exact common upper bound is max(0,c-m); one STOP or submit witness attains all unsafe-continuation bounds.",
+  "exact_norm_certificate": {
+    "L_exact": "0",
+    "certified_infeasible_within_remaining_ball": false,
+    "g_squared_exact": "0",
+    "lambda_nonnegative": true,
+    "radius_squared_exact": "162164350174745891700408910232696723863889275/11150372599265311570767859136324180752990208",
+    "scope": "Frozen Belief and chosen safe-witness inequalities only; other safe witnesses/head choices are not excluded.",
+    "squared_gap_exact": "0"
+  },
+  "exact_point_constraints": {
+    "constraints": 16099,
+    "minimum_slack_exact": "-1499669172247213591/649037107316853453566312041152512",
+    "passed": false,
+    "failed_count": 61
+  },
+  "exact_point_norm_passed": false,
+  "exact_point_q_squared_norm": "40373153479449153953854345138518406813637429/87112285931760246646623899502532662132736",
+  "lp_cpu_seconds": 0.9709435420000005,
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "new_model_calls": 0,
+  "new_seed_draws": 0,
+  "new_worlds": 0,
+  "phase1_slack": 0.0,
+  "protocol_sha256": "ab20d40286fef200498f78c6316e0aa73c42fb3a946d3935986b9a17601d4ac9",
+  "schema": "fixed-B-mandatory-safe-set-diagnostic-v1",
+  "scope": "Necessary subset of the declared fixed-m safe-witness union under this fixed Belief, not all arbitrarily small true action margins.",
+  "source_sha256": "c9b07e795ce77a99ce5e5e059fbeea49c5739c7448e3329611eb974f55e96c69",
+  "status": 0,
+  "success": true,
+  "test_worlds_read": 0,
+  "total_constraints": 16099,
+  "total_cpu_seconds": 7.943139312,
+  "total_wall_seconds": 7.979970686999877,
+  "variable_constraints": 5519
+}

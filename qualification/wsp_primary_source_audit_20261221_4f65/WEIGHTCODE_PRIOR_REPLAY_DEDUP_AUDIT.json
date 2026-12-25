@@ -1,0 +1,82 @@
+{
+  "current_head_observation": "git ls-remote HEAD returned same commit; TLS verified using already configured platform CA bundle. Initial default-CA attempt failed without reading source or running model.",
+  "current_upstream_head": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "date": "2026-12-21",
+  "existing_evidence_path": "qualification/wsp_weightcode_scan_20261218_6016",
+  "historical_result": {
+    "ablation_forward_calls": 72,
+    "ablation_forward_sequences": 32112,
+    "ablation_wall_seconds": 265.80321877899996,
+    "arms": 9,
+    "base_new_correct": 0,
+    "base_old_correct": 996,
+    "changed_scalars": 257,
+    "full_child_matches_official_hash": true,
+    "full_new_correct": 2563,
+    "full_old_correct": 996,
+    "new_total": 2568,
+    "official_base_child_evaluation_sequences": 7136,
+    "official_edit_forward_calls_static_audit": 10,
+    "official_edit_sequences_static_audit": 15195,
+    "official_program_wall_seconds_reported": 220.6127,
+    "old_total": 1000
+  },
+  "new_candidates": 0,
+  "new_editor_calls": 0,
+  "new_model_calls": 0,
+  "new_scientific_runs": 0,
+  "new_training_updates": 0,
+  "official_constants": {
+    "CHILD_SHA256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+    "INSTANCE_ID": "ncc5c260f",
+    "PROGRAM_SHA256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+    "SESSION_ID": "s9be29c2c302e4daa",
+    "TEST_SHA256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a"
+  },
+  "official_files": {
+    "README": {
+      "git_blob_sha": "a6e3545c7b53ec404ff7015f7015913624c7925a",
+      "sha256": "9c23ce0c3d102e589e9c5cb745c2e6e3e04cafc0e63134ce142c09a3978ab77a",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/README.md"
+    },
+    "scan_entry": {
+      "git_blob_sha": "b46996b919cb6caa85337628f27ee84d0fa53299",
+      "sha256": "a6590ddb909dbe26b414a3321651dfdf247730bf39d5ab48aa39feadeaff11bd",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/examples/scan.py"
+    }
+  },
+  "repository_base": "521b5886a30f86fbc4421a8a25f7c7c1c526a285",
+  "retained_archive": {
+    "bytes": 3394053,
+    "current_check": "Library title/version/size located; archive payload not redownloaded or reverified this turn",
+    "file_id": "file_00000000116c8212903974f0039d4f68",
+    "library_file_id": "libfile_fde3_f-48b8aa35a1cc8191974f059573ee94ef_8da960a3c0b48191a74898256d846263",
+    "name": "weightcode_scan_reproduction_20261218.tar.gz",
+    "sha256": "3352556658ea9d225aedc8ccdcdfa4243057ea8ca9ad61a08283d4697f448979"
+  },
+  "reviewed_historical_files": [
+    {
+      "bytes": 7731,
+      "path": "README.md",
+      "sha256": "8c9f303fdac6ee5472e6666d7404c0bc203a9baa1b7b5317a51990585c8bbd74"
+    },
+    {
+      "bytes": 8034,
+      "path": "RESULT.summary.json",
+      "sha256": "2a7732e6f0a157fe8190da761e8703616ca903203fd80e7f74a491093b2b6256"
+    },
+    {
+      "bytes": 1359,
+      "path": "ablation_plan.json",
+      "sha256": "f1c94b25034d392722176d98521aa5555dd2498eacc810bac8e4f59723b182b1"
+    },
+    {
+      "bytes": 904,
+      "path": "PUBLICATION_PROVENANCE.json",
+      "sha256": "e8784b52aa6b682ac1913f8222ba8d828abf689d4a87360fb36dcf9e54da2d65"
+    }
+  ],
+  "schema": "hepta.weightcode-existing-replay-dedup-audit.v1",
+  "scope": "Independent audit of existing exact fixed-program replay and nine-arm ablations. The historical editor was Claude Opus 5.5. No new GPT search, no full-paper replication, no fresh matched training baseline, no HeptaTrader profitability inference.",
+  "status": "ALREADY_EXECUTED_SAME_CURRENT_UPSTREAM_NO_RERUN"
+}

@@ -1,0 +1,286 @@
+{
+  "NDU_value_OOS_or_deployment_eligible": false,
+  "RESULT_reserved_bytes": 131072,
+  "actual_argmax_and_target_comparisons_separately_counted": true,
+  "all_venues_combined_scientific_executions": 1,
+  "analytic_gradient_evaluations": 1000,
+  "automatic_retry": false,
+  "eta": {
+    "denominator": "2",
+    "numerator": "1"
+  },
+  "execution_requires_separate_root_admission": true,
+  "expected_registered_job_identity_sha256": "8d17b86eaf7cbf14f950c2bef22e6e021b1ce030e79a1dce57b5942e839c2940",
+  "files": {
+    "BASELINE_ACTIONS": {
+      "bytes": 2288,
+      "name": "BASELINE_ACTIONS.uint8",
+      "sha256": "a679c7f078d9222c120924bb0b6456ccbb963a85ab861ae4aa0740c7807b2745"
+    },
+    "BASELINE_MATCHES": {
+      "bytes": 2288,
+      "name": "BASELINE_MATCHES.uint8",
+      "sha256": "9fd8cec519a7d8e7848627fc2ff21a0bd00feacc9bdaad9ca2068b359f65b4e4"
+    },
+    "BASELINE_Q6": {
+      "bytes": 109824,
+      "name": "BASELINE_Q6.f64le",
+      "sha256": "8c41ee120d6dc07b2ac3a6c6f00986e297d2dc17eb25a7aeca5f74db683c37b1"
+    },
+    "BP4": {
+      "bytes": 17592,
+      "name": "BP4.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "H2288": {
+      "bytes": 878592,
+      "name": "CURRENT_H48.f64le",
+      "sha256": "09503668f821fa85c051c132f5f508fdaf5c999c57f40fedc3c0e1d39f634c0f"
+    },
+    "IDENTITIES": {
+      "bytes": 199502,
+      "name": "ROW_IDENTITIES.json",
+      "sha256": "532c35ffc953b190090b15266cda62008c927a29b4ce04ea2cfd5e6e21c7e5f6"
+    },
+    "LABELS": {
+      "bytes": 2288,
+      "name": "LABELS.uint8",
+      "sha256": "99651de4c5bfee28a944a669ff9048cbef7ac222a52db196f4401d8caf93e9c2"
+    },
+    "MASKS": {
+      "bytes": 13728,
+      "name": "MASKS.uint8",
+      "sha256": "b54ee6d1adec130f281fde9e57e68eae3b51150191ffa247b53b71bb927655b1"
+    },
+    "PAIRED_RESULT": {
+      "bytes": 13587,
+      "name": "PAIRED2288_RESULT.json",
+      "sha256": "e8f808cfe34af37bc36e46e8b8d866babca27aa0cb25f80efbcdeaab7396b062"
+    },
+    "R": {
+      "bytes": 17592,
+      "name": "R.safetensors",
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429"
+    },
+    "REFERENCES": {
+      "bytes": 111812,
+      "name": "REFERENCE_ORIGINAL_BYTES.json",
+      "sha256": "455ecb8ab06401e0c3e98c829ae63f5319383439b086fc2bfb5066f6613bcb32"
+    },
+    "SELECTION": {
+      "bytes": 44190,
+      "name": "SELECTION.json",
+      "sha256": "dfa06e21ca570b03e4ef6f58da9c2a72968cd8fe6c53af1dade5e183a882b610"
+    }
+  },
+  "fixed_final_iterate_only": true,
+  "historical_fresh128_is_exposed": true,
+  "historically_observed_dependency_versions": [
+    [
+      3,
+      12,
+      16,
+      "2.3.5"
+    ],
+    [
+      3,
+      13,
+      18,
+      "2.4.6"
+    ]
+  ],
+  "internal_CPU_seconds": 40,
+  "internal_wall_seconds": 55,
+  "legal_training_elements": 9786,
+  "limits": {
+    "AS": [
+      1073741824,
+      1073741824
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      45,
+      46
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "NOFILE": [
+      64,
+      64
+    ],
+    "affinity_count": 1,
+    "nice": 15,
+    "wall_seconds": 60
+  },
+  "loss_evaluations": 1001,
+  "maximum_F32_candidates": 1,
+  "maximum_OOS_calls": 0,
+  "maximum_actual_F32_lift_words": 392,
+  "maximum_actual_row_heads": 4576,
+  "maximum_baseline_actual_row_heads": 2288,
+  "maximum_body_tanh_represent_DP_calls": 0,
+  "maximum_candidate_actual_row_heads": 2288,
+  "maximum_output_file_bytes": 4194304,
+  "maximum_projection_calls": 1000,
+  "maximum_projection_norm_evaluations": 65000,
+  "maximum_projection_preflight_norm_evaluations": 1,
+  "maximum_scientific_output_bytes": 8388608,
+  "maximum_solver_calls": 0,
+  "maximum_stdout_progress_markers": 25,
+  "method": {
+    "bytes": 6651,
+    "name": "METHOD_FOR_REVIEW.md",
+    "sha256": "f026cb8cf2c3ecbedb66c4548ebc23450d6b3d5de88d3812f3fdeceaa3fa4486"
+  },
+  "new_profile_is_observed_and_pinned_before_and_after": true,
+  "normal_route": "ordinary Colab private inputs v1 CPU60; local venue needs separate preexecution amendment",
+  "optimizer": {
+    "batch_states": 2271,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08,
+    "epsilon_outside_sqrt": true,
+    "lr": 0.001,
+    "name": "Adam",
+    "randomness": false,
+    "temperature": 1,
+    "weight_decay": 0
+  },
+  "paired_protocol_sha256": "af2a6664f6fa44b76be78dc282544cb8074c35d09e59e18f73c1ee3444c22a87",
+  "preparation_scientific_executions": 0,
+  "projection_bisection_iterations": 64,
+  "projection_trajectory_exact_domain_qualified": false,
+  "protected_checkpoint_byte_ranges_half_open": [
+    [
+      17384,
+      17576
+    ],
+    [
+      17588,
+      17592
+    ]
+  ],
+  "protocol_source_sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+  "radius_squared": {
+    "denominator": "1",
+    "numerator": "16"
+  },
+  "same50_positions": [
+    77,
+    121,
+    154,
+    310,
+    357,
+    420,
+    434,
+    448,
+    493,
+    506,
+    646,
+    761,
+    796,
+    876,
+    879,
+    909,
+    922,
+    963,
+    1003,
+    1014,
+    1033,
+    1138,
+    1141,
+    1190,
+    1192,
+    1240,
+    1262,
+    1384,
+    1401,
+    1560,
+    1637,
+    1652,
+    1747,
+    2067,
+    2080,
+    2103,
+    2117,
+    2131,
+    2138,
+    2189,
+    2191,
+    2192,
+    2197,
+    2203,
+    2219,
+    2222,
+    2246,
+    2263,
+    2275,
+    2277
+  ],
+  "same_new_platform_two_arm_head_required": true,
+  "schema": "hepta.protected2271-adam-fixed-final.v1",
+  "scientific_key": "wsp601614-protected2271-adam-b49-20261220-v1",
+  "score_belief_is_not_recursive_filter_posterior": true,
+  "selected_comparisons": 7515,
+  "selected_states": 2271,
+  "source_bundle": {
+    "bytes": 64079,
+    "name": "SOURCE_ORIGINALS.json",
+    "sha256": "843efd5f67292c4d5674dc9fb3d236fa6293dcfca97244f0d6bbde0adb8bc5d6"
+  },
+  "source_objects": {
+    "PREVIOUS_CLOUD_DEPENDENCY_INTENT.json": {
+      "bytes": 1178,
+      "sha256": "2b7822868f0686c618f237455bb996b472501bc7384f95737d5e662b5dc76caf"
+    },
+    "PREVIOUS_CLOUD_PROFILE.json": {
+      "bytes": 1910,
+      "sha256": "8ec5ff87e9e506154805dc288ade03e462eeaa1cf10572f9a053ab7e2468c4e3"
+    },
+    "PREVIOUS_LOCAL_PROFILE.json": {
+      "bytes": 2119,
+      "sha256": "aa8ccce358b92d99a721a8ba2626ca82a3ba35c234696864c929df3ed68fe96a"
+    },
+    "exact_numeric.py": {
+      "bytes": 4749,
+      "sha256": "ca39b9bc013a0e3b219627843b01eb56527c04e7905f45ba4c7e2897f69554cd"
+    },
+    "head_numeric_profile.py": {
+      "bytes": 3055,
+      "sha256": "881df5dc9c13cac5dc50812a796dfc31ec24cf48ebb30058418815222a67f11d"
+    },
+    "original_protected_PROTOCOL.json": {
+      "bytes": 5695,
+      "sha256": "e88247d0a9e2d1da6354ff045c7aa4adb80ceaeb901caa94f4f58cef9cd9d021"
+    },
+    "original_protected_b49.py": {
+      "bytes": 29380,
+      "sha256": "9ce70c222c2d57aa526a616b10bbcd1eaab2cc8801e1e3e854b8c8ac60234f33"
+    },
+    "protected_input_validation.py": {
+      "bytes": 5672,
+      "sha256": "c3cc66853e7a39e5993218a6a53d7ed442e4a7024dab5efdcbd2ea4d4a5498f9"
+    },
+    "runtime_guard.py": {
+      "bytes": 4566,
+      "sha256": "1d6ee5a6dca6d7bd4dfa540658c9167e0910d69b512bbdbe649114bad0cab94a"
+    }
+  },
+  "stage_costs_cover_completed_blocks_total_cost_includes_failed_prefix": true,
+  "states": 2288,
+  "status_at_freeze": "SOURCE_ONLY_NO_TRAINING_OR_MODEL_EVALUATION",
+  "stored_R4_eta_exact_gate_required": true,
+  "training_loss_is_unrounded_saved_Q_surrogate": true,
+  "unconstrained_states": 17,
+  "updates": 1000,
+  "worker": {
+    "bytes": 25914,
+    "name": "train_b49_adam.py",
+    "sha256": "923d0484b2de14205d50b8d443edd3f609c42c0a18239e2df8433e931afea669"
+  }
+}

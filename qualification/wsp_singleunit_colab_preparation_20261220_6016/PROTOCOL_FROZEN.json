@@ -1,0 +1,214 @@
+{
+  "schema": "hepta.singleunit-readonly-colab-diagnostic.v1",
+  "scientific_key": "wsp601614-singleunit-necessary-colab-20261220-v1",
+  "created_client_date": "2026-12-20",
+  "status": "PREPARATION_ONLY_ZERO_SCIENTIFIC_EXECUTION",
+  "inputs": {
+    "X85": {
+      "name": "X85.f64le",
+      "bytes": 1555840,
+      "sha256": "68a8ce70ef1aaf8937c26ba4182b24fb57bb50563756d7a3b381458867539abe"
+    },
+    "H_original": {
+      "name": "LP_ORIGINAL_H49.f64le",
+      "bytes": 896896,
+      "sha256": "bc9e5214f9fad32cbc91ea6c729a37f814c7e400e4dc8efbb4871628d8d41ea7"
+    },
+    "H_current": {
+      "name": "CURRENT_H48.f64le",
+      "bytes": 878592,
+      "sha256": "09503668f821fa85c051c132f5f508fdaf5c999c57f40fedc3c0e1d39f634c0f"
+    },
+    "Z_current": {
+      "name": "CURRENT_PREACTIVATION48.f64le",
+      "bytes": 878592,
+      "sha256": "0bd887b67d7e929992ee638644d92d9d898273663ce0655ea68c4ea5a9e83713"
+    },
+    "BP4": {
+      "name": "BP4.safetensors",
+      "bytes": 17592,
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "Q_original": {
+      "name": "LP_BASELINE_Q6.f64le",
+      "bytes": 109824,
+      "sha256": "eb3a9d46c4ee1a0b5f610b4f57d0c00d271c3fa6a6da884ee0a98a5cd2656708"
+    },
+    "masks": {
+      "name": "MASKS.uint8",
+      "bytes": 13728,
+      "sha256": "b54ee6d1adec130f281fde9e57e68eae3b51150191ffa247b53b71bb927655b1"
+    },
+    "labels": {
+      "name": "LABELS.uint8",
+      "bytes": 2288,
+      "sha256": "99651de4c5bfee28a944a669ff9048cbef7ac222a52db196f4401d8caf93e9c2"
+    },
+    "row_identities": {
+      "name": "ROW_IDENTITIES.json",
+      "bytes": 199502,
+      "sha256": "532c35ffc953b190090b15266cda62008c927a29b4ce04ea2cfd5e6e21c7e5f6"
+    },
+    "current_H_result": {
+      "name": "CURRENT_H_RESULT.json",
+      "bytes": 7212,
+      "sha256": "82886290b951f5a30e91729e36b06ea69df89c03b47f6f1582efbd17a4524c58"
+    },
+    "current_H_profile_reference": {
+      "name": "CURRENT_H_PROFILE_REFERENCE.json",
+      "bytes": 2557,
+      "sha256": "931003c20719c30d846a76580abfa6954404ba663f5e3d25d27013a6f9dd1bb9"
+    }
+  },
+  "sources": {
+    "worker": {
+      "name": "worker.py",
+      "bytes": 19118,
+      "sha256": "24073902765936a1e88cb38d17ca307471ceb7917319619463ef86d6d37a112f"
+    },
+    "rigorous_tanh": {
+      "name": "rigorous_tanh.py",
+      "bytes": 4222,
+      "sha256": "8124fd99f8cb1c1a4116c99ab55b65cf7c37bdb0021b1c05e6d7a0cd99863ea1"
+    }
+  },
+  "method": {
+    "name": "METHOD_ZH.md",
+    "bytes": 6027,
+    "sha256": "f21152d6b63428baea6ee272891094408f395fbf72255dc788c63f7d1e86c2ff"
+  },
+  "target_rows": [
+    703,
+    1390,
+    1469,
+    1672,
+    1679,
+    1698,
+    1739,
+    1780,
+    1819,
+    1820,
+    2065,
+    2116,
+    2117,
+    2176,
+    2203,
+    2242,
+    2253,
+    2260,
+    2263,
+    2277,
+    2283
+  ],
+  "row_contract": {
+    "total": 2288,
+    "design161": {
+      "first": 0,
+      "count": 1387
+    },
+    "fresh128": {
+      "first": 1387,
+      "count": 901
+    },
+    "feature_width": 85,
+    "original_hidden_width_with_bias": 49,
+    "current_hidden_width": 48,
+    "action_count": 6,
+    "hidden_bias_exact": 1,
+    "labels_are_existing_metadata": true,
+    "full_row_identity_sha256": "532c35ffc953b190090b15266cda62008c927a29b4ce04ea2cfd5e6e21c7e5f6"
+  },
+  "math_scope": {
+    "feature_columns": 85,
+    "hidden_domain_source_unit_summaries": 288,
+    "exact_alias_rows": 2288,
+    "old_saved_score_argmax_checks": 2288,
+    "target_exact_four_coefficient_forms": 84,
+    "unit_target_pairs": 1008,
+    "rigorous_tanh_endpoint_calls": 2016,
+    "maximum_ordered_action_pair_bounds": 30240,
+    "maximum_endpoint_Taylor_degree": 32,
+    "maximum_endpoint_squarings_from_BP4_L1": 6,
+    "all_legal_actions_retained": true,
+    "independent_per_state_hidden_t": "closed [-1,1]",
+    "shared86D_edit_coupling_enforced": false,
+    "parameter_radius_enforced": false,
+    "not_excluded_is_feasible": false,
+    "exclusion_scope": "ideal real head on current saved H, other47 hidden words fixed; no actual FP impossibility claim",
+    "Belief_L1_exact": "8165863721/1073741824",
+    "NDU_allowed_set_inferred": false
+  },
+  "zero_counts": {
+    "actual_H": 0,
+    "actual_head_forward": 0,
+    "Actor": 0,
+    "represent": 0,
+    "DP": 0,
+    "backward": 0,
+    "optimizer": 0,
+    "new_world": 0,
+    "new_label": 0,
+    "parameter_candidates": 0,
+    "parameter_search": 0,
+    "policy_selection": 0
+  },
+  "route": {
+    "name": "v14-colab-private-inputs-process-v1",
+    "normal_option": "--colab-private-inputs-v1",
+    "input_root_env": "HEPTA_PRIVATE_INPUT_ROOT",
+    "root_only_submission": true,
+    "max_files": 16,
+    "planned_files": 15,
+    "max_file_bytes": 4194304,
+    "max_total_bytes": 8388608,
+    "full_input_data_bytes": 4562623,
+    "ordinary_cwd_outputs": true,
+    "old_v13_decision_is_historical": true
+  },
+  "resources": {
+    "external_wall_seconds": 60,
+    "external_CPU_soft_seconds": 45,
+    "external_CPU_hard_seconds": 46,
+    "address_space_bytes": 1073741824,
+    "file_size_bytes": 4194304,
+    "nofile": 64,
+    "affinity_count": 1,
+    "nice_min": 15,
+    "scope": "single scientific child process, not cgroup or aggregate",
+    "internal_math_CPU_guard_seconds": 39,
+    "internal_math_wall_guard_seconds": 49,
+    "target_CPU_allocation_seconds": 40,
+    "worker_changes_limits": false,
+    "performance_pretest_done": false,
+    "worst_case_finish_time_proved": false,
+    "automatic_retry": false,
+    "failure_or_unknown_local_fallback": false
+  },
+  "output_contract": {
+    "files": [
+      "WSP_READONLY_EXECUTION_CLAIM.json",
+      "WSP_FEATURE_SCALES.json",
+      "WSP_HIDDEN_SATURATION.json",
+      "WSP_EXACT_X_ALIAS.json",
+      "WSP_SINGLE_UNIT_NECESSARY_SCREEN.json.gz",
+      "WSP_READONLY_RESULT.json"
+    ],
+    "max_file_bytes": 4194304,
+    "worker_accounted_total_max_bytes": 8388608,
+    "create_only": true,
+    "preserve_partial_failure": true
+  },
+  "identity_boundaries": {
+    "LP_original_H_replaced": false,
+    "current_runtime_adopted": false,
+    "actual_sigmoid_exp_rounding_certified": false,
+    "current_actual_head_available": false,
+    "current_H_matches_entire_original_LP": false,
+    "historical_H_rerun": false
+  },
+  "execution_arguments": {
+    "exact_argument_count_after_script": 1,
+    "sole_argument": "SHA256 of this exact PROTOCOL_FROZEN.json supplied by root",
+    "input_protocol_name": "PROTOCOL_FROZEN.json"
+  }
+}

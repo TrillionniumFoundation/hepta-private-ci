@@ -1,0 +1,585 @@
+{
+  "status": "COMPLETED_POSTHOC_DESCRIPTIVE_ONLY",
+  "protocol_sha256": "26e9194158d50014b5ca6d8e1f730e717ae0ee59651749c2e3775efe9bcfac08",
+  "source_freeze_commit": "c5e6c09e490833be6d89f8a838e0f83f81d228d8",
+  "execution": {
+    "job_id": "1a287be0c4d-774e-46a5",
+    "request_digest": "10da95a973a124ae1b30f2ce59a4163f2f54cd48ab2ec555dd0b9df30dadb93f",
+    "terminal": "succeeded",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "wall_seconds": 4.8466616198420525,
+    "cpu_max": "100000 100000",
+    "memory_max_bytes": 536870912
+  },
+  "scope": "Previously exposed161 only; fixed endpoints and fixed semantic constraint sets. No new held-out data. Does not revise original acceptance or original independent audit.",
+  "F32_queries": [
+    {
+      "model": "A3",
+      "constraint_set": "BP1",
+      "comparisons": 47,
+      "DM_fixed_witness_pass": true,
+      "DM_violations": 0,
+      "SM_on_stored_F32_scores_diagnostic_pass": false,
+      "SM_violations": 8,
+      "safe_winner_pass": true,
+      "unsafe_winners": [],
+      "other_safe_winners": [],
+      "minimum_margin": {
+        "exact": [
+          "0xffe4dd39e3",
+          "0x40000000000000"
+        ],
+        "value": 0.000061009884033846884
+      },
+      "head_l2_from_R": 0.019647559523632036,
+      "selected_trust": {
+        "exact": [
+          "0x49743c8b5e318fd07b17",
+          "0x4000000000000000000000"
+        ],
+        "value": 0.004483279347797884
+      },
+      "region_pass": true
+    },
+    {
+      "model": "A3",
+      "constraint_set": "BP2",
+      "comparisons": 881,
+      "DM_fixed_witness_pass": false,
+      "DM_violations": 1,
+      "SM_on_stored_F32_scores_diagnostic_pass": false,
+      "SM_violations": 10,
+      "safe_winner_pass": false,
+      "unsafe_winners": [
+        {
+          "action": 1,
+          "global_state": 65081,
+          "safe": [
+            5
+          ]
+        }
+      ],
+      "other_safe_winners": [],
+      "minimum_margin": {
+        "exact": [
+          "-0x3a7ba98cef3",
+          "0x8000000000000"
+        ],
+        "value": -0.001784761226980347
+      },
+      "head_l2_from_R": 0.019647559523632036,
+      "selected_trust": {
+        "exact": [
+          "0x9414b6c6b00f3794b789",
+          "0x8000000000000000000000"
+        ],
+        "value": 0.004519070860056185
+      },
+      "region_pass": true
+    },
+    {
+      "model": "A3",
+      "constraint_set": "BP3",
+      "comparisons": 968,
+      "DM_fixed_witness_pass": false,
+      "DM_violations": 2,
+      "SM_on_stored_F32_scores_diagnostic_pass": false,
+      "SM_violations": 14,
+      "safe_winner_pass": false,
+      "unsafe_winners": [
+        {
+          "action": 1,
+          "global_state": 65081,
+          "safe": [
+            5
+          ]
+        },
+        {
+          "action": 1,
+          "global_state": 66651,
+          "safe": [
+            4
+          ]
+        }
+      ],
+      "other_safe_winners": [],
+      "minimum_margin": {
+        "exact": [
+          "-0x957951d7fed",
+          "0x10000000000000"
+        ],
+        "value": -0.002280790788059095
+      },
+      "head_l2_from_R": 0.019647559523632036,
+      "selected_trust": {
+        "exact": [
+          "0x9414b6c6b00f3794b789",
+          "0x8000000000000000000000"
+        ],
+        "value": 0.004519070860056185
+      },
+      "region_pass": true
+    },
+    {
+      "model": "A3",
+      "constraint_set": "BP4",
+      "comparisons": 981,
+      "DM_fixed_witness_pass": false,
+      "DM_violations": 2,
+      "SM_on_stored_F32_scores_diagnostic_pass": false,
+      "SM_violations": 14,
+      "safe_winner_pass": false,
+      "unsafe_winners": [
+        {
+          "action": 1,
+          "global_state": 65081,
+          "safe": [
+            5
+          ]
+        },
+        {
+          "action": 1,
+          "global_state": 66651,
+          "safe": [
+            4
+          ]
+        }
+      ],
+      "other_safe_winners": [],
+      "minimum_margin": {
+        "exact": [
+          "-0x957951d7fed",
+          "0x10000000000000"
+        ],
+        "value": -0.002280790788059095
+      },
+      "head_l2_from_R": 0.019647559523632036,
+      "selected_trust": {
+        "exact": [
+          "0x9414b6c6b00f3794b789",
+          "0x8000000000000000000000"
+        ],
+        "value": 0.004519070860056185
+      },
+      "region_pass": true
+    },
+    {
+      "model": "BP4",
+      "constraint_set": "A3",
+      "comparisons": 112,
+      "DM_fixed_witness_pass": true,
+      "DM_violations": 0,
+      "SM_on_stored_F32_scores_diagnostic_pass": true,
+      "SM_violations": 0,
+      "safe_winner_pass": true,
+      "unsafe_winners": [],
+      "other_safe_winners": [
+        {
+          "action": 5,
+          "fixed_witness": 1,
+          "global_state": 1264
+        }
+      ],
+      "minimum_margin": {
+        "exact": [
+          "0x80598f067b",
+          "0x20000000000000"
+        ],
+        "value": 0.00006120197231440638
+      },
+      "head_l2_from_R": 0.10302046395488376,
+      "selected_trust": {
+        "exact": [
+          "0x112d44ca04977ce8f249",
+          "0x200000000000000000000"
+        ],
+        "value": 0.03354849782981171
+      },
+      "region_pass": true
+    },
+    {
+      "model": "A3",
+      "constraint_set": "A3",
+      "comparisons": 112,
+      "DM_fixed_witness_pass": true,
+      "DM_violations": 0,
+      "SM_on_stored_F32_scores_diagnostic_pass": false,
+      "SM_violations": 12,
+      "safe_winner_pass": true,
+      "unsafe_winners": [],
+      "other_safe_winners": [],
+      "minimum_margin": {
+        "exact": [
+          "0x3ff88a0b47",
+          "0x10000000000000"
+        ],
+        "value": 0.000061007362732956594
+      },
+      "head_l2_from_R": 0.019647559523632036,
+      "selected_trust": {
+        "exact": [
+          "0x49743c8b5e318fd07b17",
+          "0x4000000000000000000000"
+        ],
+        "value": 0.004483279347797884
+      },
+      "region_pass": true
+    },
+    {
+      "model": "BP4",
+      "constraint_set": "BP4",
+      "comparisons": 981,
+      "DM_fixed_witness_pass": true,
+      "DM_violations": 0,
+      "SM_on_stored_F32_scores_diagnostic_pass": true,
+      "SM_violations": 0,
+      "safe_winner_pass": true,
+      "unsafe_winners": [],
+      "other_safe_winners": [
+        {
+          "action": 5,
+          "fixed_witness": 1,
+          "global_state": 1264
+        }
+      ],
+      "minimum_margin": {
+        "exact": [
+          "0x80598f067b",
+          "0x20000000000000"
+        ],
+        "value": 0.00006120197231440638
+      },
+      "head_l2_from_R": 0.10302046395488376,
+      "selected_trust": {
+        "exact": [
+          "0xa2e7583fa504065005f7d",
+          "0x10000000000000000000000"
+        ],
+        "value": 0.03977140876878683
+      },
+      "region_pass": true
+    }
+  ],
+  "continuous_queries": [
+    {
+      "model": "A3",
+      "constraint_set": "BP4",
+      "comparisons": 981,
+      "numerical_SM_fixed_witness_pass": false,
+      "SM_violations": 2,
+      "safe_winner_pass": false,
+      "unsafe_winners": [
+        {
+          "action": 1,
+          "global_state": 65081,
+          "safe": [
+            5
+          ]
+        },
+        {
+          "action": 1,
+          "global_state": 66651,
+          "safe": [
+            4
+          ]
+        }
+      ],
+      "other_safe_winners": [],
+      "minimum_margin": {
+        "exact": [
+          "-0x255e651ec907",
+          "0x40000000000000"
+        ],
+        "value": -0.0022808063032617176
+      },
+      "head_l2_from_R": 0.019647558840272177,
+      "region_pass": true,
+      "numerical_only": true
+    },
+    {
+      "model": "BP4",
+      "constraint_set": "A3",
+      "comparisons": 112,
+      "numerical_SM_fixed_witness_pass": true,
+      "SM_violations": 0,
+      "safe_winner_pass": true,
+      "unsafe_winners": [],
+      "other_safe_winners": [
+        {
+          "action": 5,
+          "fixed_witness": 1,
+          "global_state": 1264
+        }
+      ],
+      "minimum_margin": {
+        "exact": [
+          "0x8052a9d7ef",
+          "0x20000000000000"
+        ],
+        "value": 0.0000611891289262756
+      },
+      "head_l2_from_R": 0.10302046694414096,
+      "region_pass": true,
+      "numerical_only": true
+    }
+  ],
+  "counts": {
+    "Actor_calls": 0,
+    "backward_calls": 0,
+    "body_representation_calls": 0,
+    "continuous_score_comparisons": 1093,
+    "entropy": 0,
+    "new_head_score_batches": 2,
+    "new_head_score_rows": 302,
+    "new_linear_dot_rows": 1208,
+    "new_policy_value_DP": 0,
+    "new_sigmoid_evaluations": 302,
+    "new_worlds": 0,
+    "optimizer_steps": 0,
+    "saved_score_comparisons": 4082,
+    "solver_calls": 0
+  },
+  "iid45": {
+    "world": "iid_45",
+    "stratum": "DESIGN128",
+    "states": 206,
+    "root_actions": {
+      "A3": 1,
+      "BP4": 1,
+      "P": 1,
+      "R": 1
+    },
+    "laws": {
+      "independent": {
+        "root_values": {
+          "A3": {
+            "exact": [
+              "0x455e856d8098bd28a0557d8750d7",
+              "0x7fffffffffff6380000000000000"
+            ],
+            "value": 0.5419470581702588
+          },
+          "BP4": {
+            "exact": [
+              "0x5133444760d64ec3fd7688d0e11",
+              "0x3fffffffffffbbc0000000000000"
+            ],
+            "value": 0.0792971294942705
+          },
+          "P": {
+            "exact": [
+              "0x5133444760d64ec3fd7688d0e11",
+              "0x3fffffffffffbbc0000000000000"
+            ],
+            "value": 0.0792971294942705
+          },
+          "R": {
+            "exact": [
+              "0x5133444760d64ec3fd7688d0e11",
+              "0x3fffffffffffbbc0000000000000"
+            ],
+            "value": 0.0792971294942705
+          }
+        },
+        "BP4_minus_A3": {
+          "exact": [
+            "-0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+            "0x7ffffffffffedb0000000000a6e480000000000000"
+          ],
+          "value": -0.46264992867598836
+        },
+        "parent_robust_root_floor": {
+          "exact": [
+            "0x5133444760d64ec3fd7688d0e11",
+            "0x3fffffffffffbbc0000000000000"
+          ],
+          "value": 0.0792971294942705
+        },
+        "frontier": [
+          {
+            "state": 23,
+            "tick": 3,
+            "BP4_action": 2,
+            "A3_action": 1,
+            "one_positive_prefix": [
+              0,
+              2,
+              9,
+              23
+            ],
+            "saved_values": {
+              "A3": {
+                "exact": [
+                  "0x495e856d8098b844a0557d8750d7",
+                  "0x7fffffffffff6380000000000000"
+                ],
+                "value": 0.5731970581702588
+              },
+              "BP4": {
+                "exact": [
+                  "0x7133444760d62ca3fd7688d0e11",
+                  "0x3fffffffffffbbc0000000000000"
+                ],
+                "value": 0.1105471294942705
+              },
+              "P": {
+                "exact": [
+                  "0x7133444760d62ca3fd7688d0e11",
+                  "0x3fffffffffffbbc0000000000000"
+                ],
+                "value": 0.1105471294942705
+              },
+              "R": {
+                "exact": [
+                  "0x7133444760d62ca3fd7688d0e11",
+                  "0x3fffffffffffbbc0000000000000"
+                ],
+                "value": 0.1105471294942705
+              }
+            }
+          }
+        ],
+        "shared_prefix_states": 4
+      },
+      "learned": {
+        "root_values": {
+          "A3": {
+            "exact": [
+              "0x453acf0a10456a19e11294413553",
+              "0x8000000000040580000000000000"
+            ],
+            "value": 0.5408572005403814
+          },
+          "BP4": {
+            "exact": [
+              "0x430eaa7031f9517440934022377",
+              "0x400000000000fcc0000000000000"
+            ],
+            "value": 0.06548563298974155
+          },
+          "P": {
+            "exact": [
+              "0x430eaa7031f9517440934022377",
+              "0x400000000000fcc0000000000000"
+            ],
+            "value": 0.06548563298974155
+          },
+          "R": {
+            "exact": [
+              "0x430eaa7031f9517440934022377",
+              "0x400000000000fcc0000000000000"
+            ],
+            "value": 0.06548563298974155
+          }
+        },
+        "BP4_minus_A3": {
+          "exact": [
+            "-0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+            "0x800000000005ff000000000fe1b880000000000000"
+          ],
+          "value": -0.4753715675506399
+        },
+        "parent_robust_root_floor": {
+          "exact": [
+            "0x430eaa7031f9517440934022377",
+            "0x400000000000fcc0000000000000"
+          ],
+          "value": 0.06548563298974155
+        },
+        "frontier": [
+          {
+            "state": 23,
+            "tick": 3,
+            "BP4_action": 2,
+            "A3_action": 1,
+            "one_positive_prefix": [
+              0,
+              2,
+              9,
+              23
+            ],
+            "saved_values": {
+              "A3": {
+                "exact": [
+                  "0x493acf0a10458a45e11294413553",
+                  "0x8000000000040580000000000000"
+                ],
+                "value": 0.5721072005403814
+              },
+              "BP4": {
+                "exact": [
+                  "0x630eaa7031f9cfd440934022377",
+                  "0x400000000000fcc0000000000000"
+                ],
+                "value": 0.09673563298974155
+              },
+              "P": {
+                "exact": [
+                  "0x630eaa7031f9cfd440934022377",
+                  "0x400000000000fcc0000000000000"
+                ],
+                "value": 0.09673563298974155
+              },
+              "R": {
+                "exact": [
+                  "0x630eaa7031f9cfd440934022377",
+                  "0x400000000000fcc0000000000000"
+                ],
+                "value": 0.09673563298974155
+              }
+            }
+          }
+        ],
+        "shared_prefix_states": 4
+      }
+    },
+    "counts": {
+      "entropy": 0,
+      "new_Actor": 0,
+      "new_DP": 0,
+      "new_optimizer": 0,
+      "new_solver": 0,
+      "new_world": 0,
+      "saved_argmax": 824,
+      "shared_prefix_graph_walks": 2
+    }
+  },
+  "lambda": {
+    "objective": "J_lambda=min_law mean_design161(V_model-V_parent)-lambda*||head_model-head_R||^2/2",
+    "switch_lambda": {
+      "exact": [
+        "0x8ffceb8b2f4ae5342ba2dd731c1cfb73a249bf578c65226123ed5cf20a44cb111230a5505baf6ca2d58909d1371888122f9763f8e2211861336d3bc0fa6f3f6a2c86d4e092dfe809cbd4b29398f055db60d612fdf16f4ed068340e7cdba50feb0c372e5a16fa73b7a6ee2bfea1143c593a81d68357f8951a14c1da62a98cc284dd8bd69de1ca999b6d9420af225036bb5938ecbe3691df540fc90cf2584f695a2a25c220206dc2000",
+        "0x6eadd107a8f5aee7a158df56357b168e4b191d00aab87497fcd19eff8e60586f1eca75f66db66d6109ed3df6964a655c6167a0efbb4c452a172b46d29c6e41817c79ac07d03cc4b53be9c2c47daba7cf0fafcc3be40235e6a8f6ddd8cb48da173a7090768f48c36ae6a6f20897e85ecb37383d1a497999ecb13827602f1be01d5d5a02c7a0e68a9e72dd6a77d6fe4f5b132ff4d6c6534af327c9a3dde81be5c0fcb8495fc0a85b0a6f"
+      ],
+      "value": 0.08130946651337662
+    },
+    "meaning": "J_BP4-J_A3=utility_difference-lambda*parameter_cost_difference; no lambda chosen",
+    "chosen": false
+  },
+  "interpretation": [
+    "A3 is not feasible for BP4's final accumulated nonlinear score constraints, so the norm ratio is not a fixed-problem optimizer gap.",
+    "BP4 passes A3's frozen fixed-witness comparisons, yet may select a different safe action; no all-state or A3-value dominance follows.",
+    "The original root gate protects max(parent, initial robust), not the entire improvement supplied by A3.",
+    "Continuous diagnostic uses newly computed saved-H49 NumPy float64 head scores; it is neither zero forward arithmetic nor a certified real-arithmetic sigmoid proof."
+  ],
+  "metadata_note": "The shared score-check helper retains an F32-specific scores.scope string in continuous query objects. For these objects, the explicit outer parameter_role and score_role describe the actual saved precast float64 theta and new NumPy H49-only arithmetic; originals are preserved unchanged.",
+  "source_preparation": {
+    "process_acknowledgement": "MCP timeouts, historical process terminal unknown",
+    "current_artifacts": "12-file transport receipt and critical source/protocol bytes verified before the one analysis launch",
+    "no_science_in_preparation": true
+  },
+  "remote_remaining": [
+    {
+      "path": "cross_constraints/READ_LEDGER.json",
+      "bytes": 115441,
+      "sha256": "156c6f7d311b07fea1b37d13a463ddf61e24e026c7493c709f0534f21b0aaf70"
+    },
+    {
+      "path": "cross_constraints/CONTINUOUS_HEAD_SCORES.private.npz",
+      "bytes": 11974,
+      "sha256": "e7269a38527ef237f98c20dc7943284686ca6e7407239637c27cb63a0a86c832"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "X85_alone_gzip9": {
+    "base64_ascii_bytes": 772804,
+    "compressed_bytes": 579603,
+    "excess_before_overhead": 510660,
+    "over_reported_262144_limit_before_loader_or_json_overhead": true,
+    "sha256": "10e9ab4a701adbcbdcfdbca9ff7c790fa541c986d1bc29c7cd94fe53bc7e9453"
+  },
+  "cloud_profile_contract": {
+    "claim_limit": "finite 2288-input unchanged-BP4 agreement only; neither original-platform identity nor all-parameter equivalence",
+    "cloud_execution_requires_independently_observed_and_frozen_actual_profile": true,
+    "counts": {
+      "Actor": 0,
+      "DP": 0,
+      "backward": 0,
+      "compared_hidden_words": 109824,
+      "head_forward": 0,
+      "hidden_rows": 2288,
+      "new_label": 0,
+      "new_world": 0,
+      "optimizer": 0,
+      "preactivation_rows": 2288,
+      "public43": 0,
+      "represent": 0,
+      "tanh_calls": 2288,
+      "weight_candidate": 0
+    },
+    "existing_local_profile_is_reference_only": true,
+    "hash_only_expected_output_rule": "Retain all actual H48/Z48 and retrieve complete original artifact through ordinary authorized output retrieval before locating differences. No adaptive input selection, profile changes, or rerun.",
+    "input_rule": "all 2288 rows in original order and unchanged complete BP4; no size-based selection or value substitution",
+    "operation": "2288 original per-row F64 GEMV then np.tanh; no batch GEMM; no represent/head/Actor/DP/backward"
+  },
+  "expected_H_byte_extraction_only": true,
+  "limit_was_not_independently_queried_by_this_script": true,
+  "new_H_or_other_model_calls": 0,
+  "original_inputs_checked_against_prepared_protocol": true,
+  "required_raw_data_bytes": {
+    "BP4": 17592,
+    "X85": 1555840,
+    "extracted_H48": 878592,
+    "original_H49": 896896
+  },
+  "schema": "hepta.frozen2288.cloud-input-size-measurement.v1",
+  "standard_inline_limit_reported_by_parent": 262144,
+  "status": "MEASURED_ONLY_NO_MODEL_NO_ROUTE_EXECUTION",
+  "variants": {
+    "complete_expected_H49": {
+      "files": [
+        {
+          "bytes": 896896,
+          "name": "inputs/BASELINE_H49.f64le",
+          "sha256": "bc9e5214f9fad32cbc91ea6c729a37f814c7e400e4dc8efbb4871628d8d41ea7"
+        },
+        {
+          "bytes": 17592,
+          "name": "inputs/BP4.safetensors",
+          "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+        },
+        {
+          "bytes": 1555840,
+          "name": "inputs/X85.f64le",
+          "sha256": "68a8ce70ef1aaf8937c26ba4182b24fb57bb50563756d7a3b381458867539abe"
+        },
+        {
+          "bytes": 1314,
+          "name": "inputs/X85_RESULT.json",
+          "sha256": "97750eb0ec80cda94bace4480f7308067d0add45fcafda3cae058ff1af1b09c6"
+        },
+        {
+          "bytes": 2557,
+          "name": "reference/CURRENT_LOCAL_PROFILE_NOT_CLOUD_GATE.json",
+          "sha256": "931003c20719c30d846a76580abfa6954404ba663f5e3d25d27013a6f9dd1bb9"
+        },
+        {
+          "bytes": 3976,
+          "name": "reference/LOCAL_PROTOCOL_MEASUREMENT_ONLY.json",
+          "sha256": "981326c064fba0adfbc34351ea83c8f2f944e970570392d11c62044b2aaa6e71"
+        },
+        {
+          "bytes": 2830,
+          "name": "reference/METHOD_FOR_REVIEW_ZH.md",
+          "sha256": "48a2a8cce0ce4df299685824d60060e9978af3eecf4a9473b5f7e5deba45a6cb"
+        },
+        {
+          "bytes": 1042,
+          "name": "reference/ORIGINAL_DESIGN_PROFILE.json",
+          "sha256": "5a55ff01bca1d995703902fbb0ae0be28522f8fe635cab4878c93242d1874989"
+        },
+        {
+          "bytes": 2530,
+          "name": "reference/ORIGINAL_FRESH_PROFILE.json",
+          "sha256": "91eb9712cadea126f5b9446a63fb9a7f1f3d0f60fc6af54e481ea151d0c0df3a"
+        },
+        {
+          "bytes": 682,
+          "name": "source/f32_codec.py",
+          "sha256": "08d0c0b2ceb65121bca0e993277c4072901f3f2eb922d2cf6e07b1ef72a71722"
+        },
+        {
+          "bytes": 7993,
+          "name": "source/hidden_readback_once.py",
+          "sha256": "9b61afba394a8379bd9fde18e88ae89cd91df4baa792dab98663a4c3b793bec7"
+        },
+        {
+          "bytes": 3045,
+          "name": "source/numeric_profile.py",
+          "sha256": "481b4533fdc0f77d3cc530aae0a3bcecaf2a4927a00d0afa03e781ef9e2d2571"
+        },
+        {
+          "bytes": 5182,
+          "name": "source/tensor_io_source.py",
+          "sha256": "7c56040ade3c9ecff9e5b6163bb9ed0097373672af58e55284252f7aaee2c9d3"
+        }
+      ],
+      "raw_total_bytes": 2501479,
+      "tar_gzip9": {
+        "base64_ascii_bytes": 1937988,
+        "compressed_bytes": 1453490,
+        "excess_before_overhead": 1675844,
+        "over_reported_262144_limit_before_loader_or_json_overhead": true,
+        "sha256": "4ff657e39e5490c74610662f8719049488a2b223cef3dbd8484bddfd97d41a2f"
+      },
+      "zip9": {
+        "base64_ascii_bytes": 1941676,
+        "compressed_bytes": 1456255,
+        "excess_before_overhead": 1679532,
+        "over_reported_262144_limit_before_loader_or_json_overhead": true,
+        "sha256": "9b65c12a819109ce76b9e88dbcd48eb082b8344f3007fc418afd6731aabcf56a"
+      }
+    },
+    "full_and_domain_expected_H48_SHA": {
+      "files": [
+        {
+          "bytes": 17592,
+          "name": "inputs/BP4.safetensors",
+          "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+        },
+        {
+          "bytes": 1612,
+          "name": "inputs/EXPECTED_H48_FULL_AND_DOMAIN_SHA.json",
+          "sha256": "f0d46e454a20eb70693eb0ac1c267f26e3aafadcecca4eed098f6a89276a5dc2"
+        },
+        {
+          "bytes": 1555840,
+          "name": "inputs/X85.f64le",
+          "sha256": "68a8ce70ef1aaf8937c26ba4182b24fb57bb50563756d7a3b381458867539abe"
+        },
+        {
+          "bytes": 1314,
+          "name": "inputs/X85_RESULT.json",
+          "sha256": "97750eb0ec80cda94bace4480f7308067d0add45fcafda3cae058ff1af1b09c6"
+        },
+        {
+          "bytes": 2557,
+          "name": "reference/CURRENT_LOCAL_PROFILE_NOT_CLOUD_GATE.json",
+          "sha256": "931003c20719c30d846a76580abfa6954404ba663f5e3d25d27013a6f9dd1bb9"
+        },
+        {
+          "bytes": 3976,
+          "name": "reference/LOCAL_PROTOCOL_MEASUREMENT_ONLY.json",
+          "sha256": "981326c064fba0adfbc34351ea83c8f2f944e970570392d11c62044b2aaa6e71"
+        },
+        {
+          "bytes": 2830,
+          "name": "reference/METHOD_FOR_REVIEW_ZH.md",
+          "sha256": "48a2a8cce0ce4df299685824d60060e9978af3eecf4a9473b5f7e5deba45a6cb"
+        },
+        {
+          "bytes": 1042,
+          "name": "reference/ORIGINAL_DESIGN_PROFILE.json",
+          "sha256": "5a55ff01bca1d995703902fbb0ae0be28522f8fe635cab4878c93242d1874989"
+        },
+        {
+          "bytes": 2530,
+          "name": "reference/ORIGINAL_FRESH_PROFILE.json",
+          "sha256": "91eb9712cadea126f5b9446a63fb9a7f1f3d0f60fc6af54e481ea151d0c0df3a"
+        },
+        {
+          "bytes": 682,
+          "name": "source/f32_codec.py",
+          "sha256": "08d0c0b2ceb65121bca0e993277c4072901f3f2eb922d2cf6e07b1ef72a71722"
+        },
+        {
+          "bytes": 7993,
+          "name": "source/hidden_readback_once.py",
+          "sha256": "9b61afba394a8379bd9fde18e88ae89cd91df4baa792dab98663a4c3b793bec7"
+        },
+        {
+          "bytes": 3045,
+          "name": "source/numeric_profile.py",
+          "sha256": "481b4533fdc0f77d3cc530aae0a3bcecaf2a4927a00d0afa03e781ef9e2d2571"
+        },
+        {
+          "bytes": 5182,
+          "name": "source/tensor_io_source.py",
+          "sha256": "7c56040ade3c9ecff9e5b6163bb9ed0097373672af58e55284252f7aaee2c9d3"
+        }
+      ],
+      "raw_total_bytes": 1606195,
+      "tar_gzip9": {
+        "base64_ascii_bytes": 812668,
+        "compressed_bytes": 609499,
+        "excess_before_overhead": 550524,
+        "over_reported_262144_limit_before_loader_or_json_overhead": true,
+        "sha256": "d09431e0000fcb0f6b8df20371aaf47793eda1b423ab5c4051e9ef9c2a556587"
+      },
+      "zip9": {
+        "base64_ascii_bytes": 816212,
+        "compressed_bytes": 612159,
+        "excess_before_overhead": 554068,
+        "over_reported_262144_limit_before_loader_or_json_overhead": true,
+        "sha256": "49445d57d4cb2ceed059a0bbbe626aeca8009cf4a7cf06147df4c7f3fe468622"
+      }
+    }
+  }
+}

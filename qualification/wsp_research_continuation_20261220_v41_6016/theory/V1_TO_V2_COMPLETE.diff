@@ -1,0 +1,129 @@
+--- a/Hepta_Nonlinear_DAG_Secant_And_Native_Acceptance_20261220_ZH.v1.md
++++ b/Hepta_Nonlinear_DAG_Secant_And_Native_Acceptance_20261220_ZH.v2.md
+@@ -2,6 +2,8 @@
+ 
+ 日期：2026-12-20。状态：纯推导与源码静审；没有新模型、DP、聚合器、求解器或 native 执行。接口为待实现、待资格验证的设计，不是当前已安装能力。
+ 
++版本 v2：保留 v1 全文，修正 §9 的 law 范围。共同 OwnTableLaw \(C_0=C_1\) 不推出它等于冻结评价 law F，也不使各臂部署修正自动为零或相消。§2–§8 的割线、残差、调用计数与 owner 源码结论不变。
++
+ ## 1. 相对现有成果新增什么
+ 
+ 通过 Git 取得项目已发布 V39 主报告的完整字节，对全文做关键词检索，并实际展开核对 §8.9、§8.52、§8.60。§8.9 已有单调收缩算子的残差界，§8.52 已有线性固定 law 的 occupancy / 性能差分恒等式，§8.60 已有连续 law、稳健 W 与安全动作合同。该已发布文本未出现 secant / 割线 / 混合后继构造。这个核对限于 pinned V39，不能声称搜索了所有未提交研究文件，也不主张数学优先权。
+@@ -157,7 +159,7 @@
+ 
+ 必须区分三种目标语义：
+ 
+-1. 精确有理 / 实数递归算子：需真正精确输出或声音的区间证明。
++1. 精确有理 / 实数递归算子：需真正精确输出或经证明有效的区间证明。
+ 2. 指定浮点程序的本次保存结果：如果完整算子调用、运算顺序和 profile 相同，所有有限返回字可视为 dyadic 数，按原字证明递推或明确残差。这证明的是该程序语义，不自动证明理想 exp / sigmoid / utility。
+ 3. 理想值与实际浮点值的桥接：若两套算子的误差残差有界，并有各自 Lipschitz 传播界 \(D^0,D^1\)，则理想根改善的下界是保存根差减去 \(D_r^0+D_r^1\)。没有这些界，不把实际单点误差升格为全域证明。
+ 
+@@ -225,8 +227,32 @@
+ 
+ ## 9. 对联合 Q147/B49 编辑规划的具体含义
+ 
+-当前已审完整 Actor / evaluator 的三个 belief 概念不同：递归 mass、策略末层 p_theta、law posterior。固定 core / confusion / body 时，Q147 和 B49 只是最后 W2/b2 的四行；B49 改 p_theta 和两个 terminal 分数，不改 mass、forecast bank、OwnTableLaw。因而在该固定语义下，联合 Q/B 编辑的 law mismatch 项严格为零；不能把头修复称作 filter / First-Passage / Reset 修复。
++当前已审完整 Actor / evaluator 的三个 belief 概念不同：递归 mass、策略末层 p_theta、law posterior。固定 core / confusion / body 及同一 law 生成口径时，Q147 和 B49 只是最后 W2/b2 的四行；B49 改 p_theta 和两个 terminal 分数，不改 mass、forecast bank 或由这些固定参数定义的 OwnTableLaw。因此两臂的 own-law 可以满足 \(C_0=C_1=C\)。这只表示没有由 Q/B 引入的 own-law 参数变更，不能推出 C 与实验共同冻结的父 law F 相同。部署与冻结 F 是否一致，必须独立资格确认。同 F 对照中没有新增 law 参数项；不能据此将部署相对于 F 的修正归零，也不能把头修复称作 filter / First-Passage / Reset 修复。
+ 
++具体地，令 \(V_i^F\) 是第 i 个固定策略在冻结 F 下的价值，\(T_{i,L}\) 是该策略与 law L 的 Bellman / utility 算子。即使 \(C_0=C_1=C\)，仍可能有
++
++\[
++E_i=(T_{i,C}-T_{i,F})V_i^F\ne0.
++\]
++
++E_i 还依赖策略 i 及其基准价值 \(V_i^F\)，所以两臂的修正不必相同，更不必相消。在线性有限 DAG 中，
++
++\[
++V_i^C-V_i^F=N(P_{i,C})E_i,
++\]
++
++从而
++
++\[
++V_1^C-V_0^C
++=(V_1^F-V_0^F)
++ +N(P_{1,C})E_1-N(P_{0,C})E_0.
++\]
++
++共同 C 不等于共同策略转移矩阵：\(P_{1,C}\) 与 \(P_{0,C}\) 也可能不同。非线性情形要分别使用各臂部署比较的相应割线传播，不能假定是同一个 K。只证明 F 下改善时，结果的 scope 就必须留在 F；若要声称 C 下改善，应另行验证完整部署修正、经证明有效的修正界，或 C=F 的确切合同。
++
++一个纯解析的一步例子说明此区别：Call 的 payoff 是事件指示，Put 是其补事件指示。冻结 F 的事件概率为 2/5，共同部署 C 的概率为 9/10。基线选择 Call，候选选择 Put，则 F 下差为 1/5，C 下差为 −4/5；对应 \(E_0=1/2,E_1=-1/2\)。没有任何 Q/B 引入的 law 变更，两臂相对 F 的修正仍然不能抵消。该例不是 Hepta 实际数据或新实验。
++
+ 对固定状态表示 h_s，三个 Q 分数对 Q147 仿射，B logit 对 B49 仿射。理想 sigmoid 下 terminal 分数是相反的 tanh(g_s/2)，实际程序仍须保留原 clip / exp / division 与两条 terminal 的各自运算顺序，不把实数恒等式当作 FP 位同。
+ 
+ 权重到动作的 first-legal argmax 具有离散分支。给定完整动作策略时，固定 law 的根值不随同一动作 cell 内的 Q/B 分数连续变化；其收益取决于实际跨过哪些动作边界。收益分解可以帮助挑选与根有关的变化，而不是奖励大量不可达状态的分类正确率。
+
+--- a/Hepta_NDU_Finite_DAG_Secant_Acceptance_Contract_20261220_SOURCE_ONLY.v1.json
++++ b/Hepta_NDU_Finite_DAG_Secant_Acceptance_Contract_20261220_SOURCE_ONLY.v2.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.ndu.finite-dag-secant.acceptance-contract.source-only.v1",
++  "schema": "hepta.ndu.finite-dag-secant.acceptance-contract.source-only.v2",
+   "date": "2026-12-20",
+   "status": "SOURCE_ONLY_FOR_REVIEW",
+   "implemented": false,
+@@ -12,7 +12,7 @@
+     "runtime_commit": "9b44effdde2fc586e5a385bd6a744210514f47da",
+     "runtime_mcp_blob": "a6e211eb31d573e77c1600609e966a555378163e",
+     "runtime_owner_blob": "946e57b649ee478d0c3ed1fc288d3e9c52856cde",
+-    "proof_document_blob": "9c1c5c8d6835126b00714581dfac862c2d0bcdb0"
++    "proof_document_blob": "edc24f412916d9dcd0166a6a9b057551e19ad70d"
+   },
+   "proposed_logical_entry": "verify_finite_dag_secant_certificate",
+   "existing_gate_unchanged": [
+@@ -37,10 +37,12 @@
+     },
+     "operators": {
+       "operator0_and_operator1": "Fixed control/action vectors and complete F0/F1 identities.",
+-      "law_identity": "External/frozen law and candidate learned-law separately bound.",
++      "law_identity": "Bind the common frozen evaluation law F and each deployment/own-law C0,C1 separately; C0=C1 alone does not imply C=F.",
+       "common_domain": "A finite rectangular value box, or explicit proof that every frozen hybrid point is valid.",
+       "coordinate_order": "Frozen order for each state's successor replacements; never changed after results.",
+-      "numerical_semantics": "Exactly one of RATIONAL_EXACT, QUALIFIED_FP_PROGRAM, IDEAL_INTERVAL."
++      "numerical_semantics": "Exactly one of RATIONAL_EXACT, QUALIFIED_FP_PROGRAM, IDEAL_INTERVAL.",
++      "own_law_parameter_equality": "A head-only C0=C1 certificate means no Q/B-induced own-law parameter change. It is not a zero evaluation/deployment-mismatch certificate.",
++      "deployment_correction": "If claiming deployment value, bind E_i=(T_i,C_i-T_i,F)V_i^F and each arm's appropriate propagation/correction bound, or independently certify C_i=F. Do not assume cancellation from C0=C1."
+     },
+     "saved_values": {
+       "V0_V1": "Complete original byte buffers with shape, encoding, SHA256 and byte count.",
+@@ -59,7 +61,8 @@
+       "mode": "PAIR_DOMINANCE | FIXED_ROOT_GAIN | LIPSCHITZ_BOUND",
+       "thresholds": "Exact, precommitted thresholds and root weights.",
+       "safety": "Independent masks, first-legal ordering, quantization, radius/box and source gates remain mandatory.",
+-      "exposure": "Original cohort/holdout provenance, roots versus states and law grouping retained."
++      "exposure": "Original cohort/holdout provenance, roots versus states and law grouping retained.",
++      "law_scope": "Explicitly FROZEN_F_ONLY or independently qualified DEPLOYMENT_C / LAW_ROBUST_SCOPE. F-only improvement cannot be relabelled deployment improvement."
+     },
+     "resources": {
+       "graph_caps": "Explicit n_max, E_max, H_max, transcript-object and storage bounds.",
+@@ -73,6 +76,7 @@
+     "Read and bind full original artifact, source closure, original execution receipts and frozen objective.",
+     "Validate graph state alignment, complete masks, CSR extents, duplicate rules and strict topological ranks.",
+     "Validate every mixed input, operator identity and output provenance; all hybrid evaluations use F1.",
++    "Resolve the law scope before evaluating quality: common own-law C0=C1 does not set E0/E1 to zero. A deployment claim requires the arm-specific correction proof/bounds or exact C_i=F qualification.",
+     "Decode finite values exactly under the declared numerical semantics.",
+     "Check e0/e1, every secant relation and zero-denominator consistency without floating division.",
+     "Check local Delta = b + K*Delta + e1-e0 exactly or with the separately admitted interval proof.",
+@@ -93,7 +97,7 @@
+       "INCOMPLETE_BUDGET",
+       "UNKNOWN"
+     ],
+-    "exact_scope": "Explicit operator/profile/law/state/root and pair/domain qualification.",
++    "exact_scope": "Explicit operator/profile/state/root/pair qualification, with frozen-F versus deployment-law scope and arm-specific law correction status separate.",
+     "residuals_and_gates": "Full residual summaries plus immutable prior gate outcomes.",
+     "secant_attribution": "Order-dependent finite sensitivity weights; never labelled visitation probabilities for nonlinear operators.",
+     "actual_counts": "Model/Actor/DP/aggregator/native/arithmetic counts and reused evidence counts.",
+@@ -119,5 +123,12 @@
+     "native": 0,
+     "tests": 0
+   },
+-  "branch_updates": 0
++  "branch_updates": 0,
++  "revision": {
++    "previous_contract_blob": "d3dfe8b1e1ce2e2987378da1cebab702a963b6ab",
++    "previous_proof_blob": "9c1c5c8d6835126b00714581dfac862c2d0bcdb0",
++    "previous_versions_preserved": true,
++    "change": "Clarify that unchanged own-law parameters C0=C1 do not imply C=F or zero/cancelling arm-specific deployment corrections.",
++    "unchanged": "Secant algebra, residual identity, resource/call accounting and existing owner/version facts."
++  }
+ }

@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "--user",
+    "show",
+    "hepta-wsp-gamma34-consumer-stdio-20261218-601614-v1.service",
+    "--no-pager",
+    "--property=Id,Type,ExitType,RemainAfterExit,RuntimeMaxUSec,MemoryMax,CPUQuotaPerSecUSec,Nice,KillMode,TimeoutStopUSec,SendSIGKILL,KillSignal,FinalKillSignal,MainPID,ControlGroup,TasksMax"
+  ],
+  "properties": {
+    "CPUQuotaPerSecUSec": "1s",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-wsp-gamma34-consumer-stdio-20261218-601614-v1.service",
+    "ExitType": "main",
+    "FinalKillSignal": "9",
+    "Id": "hepta-wsp-gamma34-consumer-stdio-20261218-601614-v1.service",
+    "KillMode": "control-group",
+    "KillSignal": "15",
+    "MainPID": "3134679",
+    "MemoryMax": "2147483648",
+    "Nice": "15",
+    "RemainAfterExit": "no",
+    "RuntimeMaxUSec": "4min",
+    "SendSIGKILL": "yes",
+    "TasksMax": "64",
+    "TimeoutStopUSec": "5s",
+    "Type": "exec"
+  },
+  "returncode": 0,
+  "self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-wsp-gamma34-consumer-stdio-20261218-601614-v1.service\n",
+  "stderr": "",
+  "stdout": "Type=exec\nExitType=main\nTimeoutStopUSec=5s\nRuntimeMaxUSec=4min\nRemainAfterExit=no\nMainPID=3134679\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-wsp-gamma34-consumer-stdio-20261218-601614-v1.service\nCPUQuotaPerSecUSec=1s\nMemoryMax=2147483648\nTasksMax=64\nNice=15\nKillMode=control-group\nKillSignal=15\nFinalKillSignal=9\nSendSIGKILL=yes\nId=hepta-wsp-gamma34-consumer-stdio-20261218-601614-v1.service\n"
+}

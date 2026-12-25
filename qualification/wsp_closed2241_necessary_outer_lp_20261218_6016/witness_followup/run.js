@@ -1,0 +1,14 @@
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+const source = fs.readFileSync(path.join(__dirname, "derive_slack_bounds.function.js"));
+const raw = fs.readFileSync(path.join(__dirname, "../execution/output/EXACT_SEPARATION_CERTIFICATE.json"));
+const blob = b => crypto.createHash("sha1").update(Buffer.from("blob " + b.length + "\0")).update(b).digest("hex");
+const certSha = crypto.createHash("sha256").update(raw).digest("hex");
+if (blob(source) !== "8508affc737e32d83802e14cd474e8d3105dd3c3") throw Error("source identity");
+if (certSha !== "294735a1bf2261932ff7822d73fe56e7a8d4bf9300c242bdbffb87694eb8a1c8") throw Error("certificate SHA256");
+if (blob(raw) !== "1d713d00006925fbd8fab89ce06ec28418038db0") throw Error("certificate Git identity");
+const derive = new Function(source.toString("utf8"))();
+const result = derive({certificate:JSON.parse(raw.toString("utf8")),certificate_sha256:certSha,certificate_git_blob_sha:blob(raw)});
+process.stdout.write(JSON.stringify(result,null,2)+"\n");

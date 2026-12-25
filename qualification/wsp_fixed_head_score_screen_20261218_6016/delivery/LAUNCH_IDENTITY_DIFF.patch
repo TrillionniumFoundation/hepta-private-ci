@@ -1,0 +1,26 @@
+--- v1/launch_once.py
++++ v2/launch_once.py
+@@ -4,10 +4,10 @@
+ import hashlib,io,json,os,resource,signal,sys,zipfile
+ from pathlib import Path
+ 
+-RUN=Path('/tmp/wsp601614-fixed-head-score-screen-20261218-v1')
+-BUNDLE=Path('/tmp/wsp601614-fixed-head-score-screen-frozen-20261218-v1.private.zip')
+-BUNDLE_SHA='49a8a93efeb0a6aa0f9da8c4d324806b3eb6dda0419a52df7701cccc7b23a29c'
+-PROTOCOL_SHA='79dcd2bed73581505686c390ae636cc166806d6a214d62a263be1ca80dd5cba0'
++RUN=Path('/tmp/wsp601614-fixed-head-score-screen-20261218-v2')
++BUNDLE=Path('/tmp/wsp601614-fixed-head-score-screen-frozen-20261218-v2.private.zip')
++BUNDLE_SHA='b8d7614e93e90baf8ebd20203358557d8a691129a5bff501a2cd9b319df62074'
++PROTOCOL_SHA='d2cd8537bbe49fed3385dbf00905fa7bdc3782840f54d64d923c083117acd5fe'
+ 
+ def need(ok,label):
+     if not ok:raise ValueError(label)
+@@ -30,7 +30,7 @@
+      'pid':os.getpid(),'automatic_retry':False,'single_process_shared_limits':True})
+ code=1;error=None
+ try:
+-    need(BUNDLE.is_file() and not BUNDLE.is_symlink() and BUNDLE.stat().st_size==20189,'exact bounded source archive')
++    need(BUNDLE.is_file() and not BUNDLE.is_symlink() and BUNDLE.stat().st_size==20191,'exact bounded source archive')
+     raw=BUNDLE.read_bytes();need(hashlib.sha256(raw).hexdigest()==BUNDLE_SHA,'source archive SHA')
+     destination=RUN/'source_payload';destination.mkdir(mode=0o700)
+     with zipfile.ZipFile(io.BytesIO(raw)) as z:

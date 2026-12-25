@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.wsp.actual-act-audit-input-pins.v1",
+  "input_source_root": "/workspace/scratch/ef7f2d66edc9/wsp-r22-neuron",
+  "inputs": {
+    "parent_snapshot": {
+      "source_root_relative_path": "private/act_capture/act_snapshot_4.npz",
+      "bytes": 747600,
+      "sha256": "5e33dafd52c752865bfbee8c49cf90da2f6d3f9a9e907a959dfe8f1d03e53ce3",
+      "raw_bytes_published": false
+    },
+    "source_snapshot": {
+      "source_root_relative_path": "private/source_act_capture/source_act_snapshot_4.npz",
+      "bytes": 757949,
+      "sha256": "1b1e62af65cbc5f050278ecd9a624b3e676d89c1314ffd8009e1697b9185b73c",
+      "raw_bytes_published": false
+    },
+    "parent_array_receipt": {
+      "source_root_relative_path": "act_capture/ACTUAL_RESULT.json",
+      "bytes": 9781,
+      "sha256": "4b6cfbbe6d53cb444875c9d0d09e22315a16d45446a9d62e5b542bbc6bb5ee68",
+      "raw_bytes_published": false
+    },
+    "source_array_receipt": {
+      "source_root_relative_path": "private/source_act_capture/ACTUAL_RESULT.json",
+      "bytes": 33743,
+      "sha256": "173d7b63b5f72a1401cd1d1d3954f73202468c27c6e6687991c4232e8b8e0203",
+      "raw_bytes_published": false
+    },
+    "source_public_manifest": {
+      "source_root_relative_path": "publication/qualification/wsp_r22_20261217/source_act_capture/ACTUAL_MANIFEST.json",
+      "bytes": 2209,
+      "sha256": "0b8cc6eb01d1f7202e4ef106f1c3c6ad877a047cbea0cc3b7fe87815c5311cfd",
+      "raw_bytes_published": false
+    },
+    "historical_full_norm_reference": {
+      "source_root_relative_path": "act_reachability/NORM_REFERENCE.json",
+      "bytes": 3146,
+      "sha256": "15c6deef8b330261e7c0267fe94c94c00d23b705b8db7931b0dae30918dd0747",
+      "raw_bytes_published": false
+    },
+    "frozen_inference_lock": {
+      "source_root_relative_path": "publication/qualification/wsp_r22_20261217/act_threshold/INFERENCE_LOCK.json",
+      "bytes": 2176,
+      "sha256": "c723e39bd07423686c3e1ae2b5c0ce03a7decab925839c7bdffcd07c55cb9b81",
+      "raw_bytes_published": false
+    }
+  },
+  "code": {
+    "diagnose_actual_act.py": {
+      "bytes": 18029,
+      "sha256": "7fbba350d65bbed08bffe32e33b798d149924baa3ce91f093c2e2ed73bc1a29f"
+    }
+  },
+  "results": {
+    "actual_act_joint_controllability_results.json": {
+      "bytes": 22962,
+      "sha256": "81abbcf774b953bd50b1f1fcd6f389b65425515d2e5cd6022f28365644f5b848"
+    }
+  },
+  "execution_environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "run_command": [
+    "python",
+    "diagnose_actual_act.py",
+    "<source_root>",
+    "<new_output_path>"
+  ],
+  "publication_scope": "source code, arithmetic summaries and hashes only; original arrays remain private; no raw weight/activation payload copied",
+  "scientific_scope": "four captured old PRICE training states, frozen ACT hidden, declared real effective matrix family, no labels/new holdout/quality/NDU claim",
+  "recommended_github_root": "qualification/wsp_checkpoint_graph_audit_20261217_77ebb/neuron_act_audit",
+  "no_production_or_other_workspace_mutations": true,
+  "earlier_result_versions": "Earlier v3 retained in source workspace; publication replay removes only an annotations future import to match repository guidance. All scientific values are unchanged; exact code and output hashes updated."
+}

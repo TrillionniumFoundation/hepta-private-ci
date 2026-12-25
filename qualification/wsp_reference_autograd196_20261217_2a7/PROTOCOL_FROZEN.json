@@ -1,0 +1,143 @@
+{
+  "attempts": 1,
+  "augmented_lagrangian": "L=0.5||theta-parent||^2 + sum(relu(lambda+rho*c)^2-lambda^2)/(2*rho); lambda initially zero and updated relu(lambda+rho*c) after each 256-step stage; Adam moments persist across stages",
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "comparison_boundaries": [
+    "BP optimizes actual nonlinear score conditions and may have a wider feasible region than v2 conservative QCQP; no fixed-QCQP optimality-gap comparison is claimed.",
+    "The fixed reference values/safe witness describe the same design information, not a v2 parameter teacher.",
+    "All33 worlds are previously exposed design worlds; no new test evaluation.",
+    "No F32 guarantee, deployment, model promotion, or end-to-end trading quality claim.",
+    "A failure of this one optimizer recipe does not establish that gradient methods cannot solve the problem."
+  ],
+  "comparisons": 19943,
+  "constraints": "For each frozen hidden+mask group and each legal unsafe action u, compare fixed safe witness w. Margin=2^-20 if u<w, otherwise 0; any safe action may actually win.",
+  "date_label": "2026-12-17",
+  "eps": 1e-08,
+  "groups": 8202,
+  "head_shape": [
+    4,
+    49
+  ],
+  "initialization": "Same improved reference as v2, one deterministic start. Same charge-column W1 deletion. All core/W1/b1 frozen. No v2 output used for initialization or teacher.",
+  "inner_steps": 256,
+  "input_manifest_sha256": "c046196437c469d3fa552064114b67bc956e11dceee17224a33b325ac66cc412",
+  "learning_rate": 0.001,
+  "logging": {
+    "parameter_snapshots": [
+      0,
+      256,
+      2048
+    ],
+    "selected_endpoint": 2048,
+    "selection_rule": "Only fixed endpoint2048; no value/Actor inspection for selection, no restarts or hyperparameter choices",
+    "trace_every_steps": 64
+  },
+  "network_required": false,
+  "objective": "0.5 * sum((theta-parent_head)^2), with original nonlinear fixed-witness-vs-unsafe score constraints c=m-(q_w-q_u)<=0",
+  "optimizer": "torch.optim.Adam",
+  "parameters": 196,
+  "precision": "binary64; one CPU thread; round-to-nearest; original NumPy Actor at verification",
+  "preflight": {
+    "directional_differences": 6,
+    "error_bound": "1e-7*(1+abs(analytic_derivative))",
+    "fixed_group_indices": [
+      0,
+      1,
+      2,
+      31,
+      127,
+      1023,
+      8191
+    ],
+    "step": 1e-06,
+    "torch_numpy_head_max_abs_error": 2e-12
+  },
+  "purpose": "Compare a real nonlinear neural-head autograd trajectory with reference-value analytic v2 edit on exactly the existing design states. No full-backbone training or unseen generalization claim.",
+  "read_roles": {
+    "boundary": "Frozen source/API role checks and read ledger; not an operating-system sandbox claim.",
+    "evaluation": "Only after full BP checkpoint bytes and endpoint hash freeze; source and input checksum transport binding is permitted before science",
+    "forbidden_in_training": [
+      "evaluation-only v2 checkpoint",
+      "QCQP coefficients C/k",
+      "v2 final parameter teacher",
+      "unseen test/fresh worlds",
+      "new randomness"
+    ],
+    "train": [
+      "train/parent.json.gz",
+      "train/reference.json.gz",
+      "train/representations.npz",
+      "train/groups.json"
+    ]
+  },
+  "region": {
+    "head_radius_from_parent": 4,
+    "max_abs_belief_logit_delta_from_reference": 1,
+    "method": "For each Adam proposal, clip one ray from reference to intersection of head ball and logit trust interval. When alpha<1 multiply alpha by (1-2^-40). Final exact rational region verification."
+  },
+  "resources": {
+    "fallback": "Parent-authorized fixed CPU local/desktop if no supported safe private-data path; record actual runtime. No router access-control changes.",
+    "observed_input_admission": "Installed Colab router v13 has source cap262144 bytes and private-input-manifest unsupported; this run requires6413235 private input bytes. Private model/design data must not be published to public Git or public URL.",
+    "priority": "HeptaRuntime Colab/Kaggle first; parent has successfully run separate80run Colab baseline"
+  },
+  "rho_schedule": [
+    1,
+    10,
+    100,
+    1000,
+    10000,
+    100000,
+    1000000,
+    1000000
+  ],
+  "schema": "hepta-196-autograd-fixed-design-v1",
+  "science_timeout_seconds": 300,
+  "scientific_work_executed_at_freeze": false,
+  "scores": [
+    "0",
+    "linear_Q1",
+    "linear_Q2",
+    "linear_Q3",
+    "1-2/(1+exp(-clip(B,-700,700)))",
+    "2/(1+exp(-clip(B,-700,700)))-1"
+  ],
+  "source_manifest_sha256": "e5e08914244b303c86733ffb15692c0bbf959ac411794452e8b97b908e782394",
+  "states": 13452,
+  "static_review": {
+    "outcome": "AL sign, ray geometry, safe intersection and198/80712 verification budget reviewed; added original Actor fixed-witness audit before freeze; no scientific execution",
+    "reviewer": "neuron_math_experiments"
+  },
+  "status_at_publication": "frozen-before-science",
+  "steps": 2048,
+  "training_timeout_seconds": 180,
+  "verification": {
+    "exact_DP_passes": 198,
+    "exact_DP_state_updates": 80712,
+    "laws": [
+      "independent",
+      "learned"
+    ],
+    "models": [
+      "reference",
+      "v2",
+      "autograd"
+    ],
+    "original_actor_calls": 40356,
+    "raw_failure": "Retain and evaluate finite raw endpoint even if train constraints fail. Gated checkpoint falls back to original reference bytes if shared gate rejects. No hidden repair.",
+    "role_of_reference": "Must reproduce all stored exact reference state values on same platform before interpreting shared acceptance",
+    "separate_fixed_witness_report": "Original Actor q words are tested by exact Fraction for every physical-state legal unsafe comparison using the same 2^-20/0 margins; counts, maximum violation and feasibility flag are reported. Shared value gate permits another safe action to win and is not a certificate of fixed-witness optimization feasibility.",
+    "shared_gate": [
+      "same frozen parameters",
+      "head radius <=4",
+      "Belief logit trust <=1",
+      "head norm <= reference head norm",
+      "actual first-argmax is in exact reference safe intersection",
+      "all 26904 state-law values >= reference"
+    ]
+  },
+  "weight_decay": 0,
+  "worlds": 33
+}

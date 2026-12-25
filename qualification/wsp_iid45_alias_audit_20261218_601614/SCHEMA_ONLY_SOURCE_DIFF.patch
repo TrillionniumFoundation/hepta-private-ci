@@ -1,0 +1,40 @@
+--- v1/source/alias_core.py
++++ v2/source/alias_core.py
+@@ -62,11 +62,11 @@
+                              'safe': sorted(safe), 'legal': legal, 'comparison_pairs': comparisons,
+                              'WAIT_in_safe': 1 in safe, 'READ_in_safe': 2 in safe,
+                              'positive_margin_forbids_WAIT_winner': 1 not in safe})
+-    need(sorted(seen) == ids and count == payload['comparison_constraints'] == 436
+-         and count + 2 * len(payload['choices']) + 1 == payload['total_constraints'] == 981,
+-         'all original436 comparisons and981 constraints')
++    need(sorted(seen) == ids and count == payload['comparison_constraints'] == 981
++         and count + 2 * len(payload['choices']) + 1 == payload['total_constraints'] == 1526,
++         'all original981 comparisons and1526 constraints')
+     return {'original_selected_states': 272, 'original_groups': 272,
+-            'original_score_comparisons': 436, 'original_total_constraints': 981,
++            'original_score_comparisons': 981, 'original_total_constraints': 1526,
+             'matching_groups': matching,
+             'alias_WAIT_forbidden_by_fixed_comparisons': any(g['positive_margin_forbids_WAIT_winner'] for g in matching),
+             'scope': 'Existing fixed-source-H49 witness constraints only, not root-floor feasibility'}
+--- v1/source/run_iid45_alias_audit.py
++++ v2/source/run_iid45_alias_audit.py
+@@ -146,7 +146,7 @@
+     raw = Path(args.protocol).read_bytes()
+     need(sha(raw) == args.protocol_sha256, 'frozen alias protocol')
+     p = json.loads(raw)
+-    need(p['schema'] == 'hepta.iid45.saved-exact-alias.v1', 'alias schema')
++    need(p['schema'] == 'hepta.iid45.saved-exact-alias.v2', 'alias schema')
+     for name, pin in p['source_pins'].items():
+         b = (Path(__file__).resolve().parent/name).read_bytes()
+         need((len(b), sha(b)) == (pin['bytes'], pin['sha256']), 'source identity')
+--- v1/launch_alias.py
++++ v2/launch_alias.py
+@@ -18,7 +18,7 @@
+     raw = Path(bundle_path).read_bytes()
+     if hashlib.sha256(raw).hexdigest() != expected_bundle_sha:
+         raise ValueError("staging bundle identity")
+-    root = Path("/tmp/wsp601614-iid45-alias-20261218-v1")
++    root = Path("/tmp/wsp601614-iid45-alias-20261218-v2")
+     root.mkdir(exist_ok=False)
+     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+         names = archive.namelist()

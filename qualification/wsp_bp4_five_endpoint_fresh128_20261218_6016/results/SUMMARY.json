@@ -1,0 +1,1343 @@
+{
+  "alpha": "0",
+  "claim": "Descriptive fixed-endpoint evaluation. Direct preserves all128 roots relative to BP4 on this panel but has off-root harm; training improves one IID root and harms one OOD root. Neither closes inherited max(P,R) floor failures.",
+  "direct_nonroot_regression_worlds": [
+    {
+      "index": 1,
+      "laws": {
+        "independent": {
+          "maximum_state_delta": 0.0,
+          "minimum_state_delta": -0.012500000000000011,
+          "negative_states": 3,
+          "positive_states": 0,
+          "root_delta": 0.0,
+          "root_delta_exact": [
+            "0x0",
+            "0x1"
+          ]
+        },
+        "learned": {
+          "maximum_state_delta": 0.0,
+          "minimum_state_delta": -0.012500000000000011,
+          "negative_states": 3,
+          "positive_states": 0,
+          "root_delta": 0.0,
+          "root_delta_exact": [
+            "0x0",
+            "0x1"
+          ]
+        }
+      },
+      "split": "iid"
+    },
+    {
+      "index": 27,
+      "laws": {
+        "independent": {
+          "maximum_state_delta": 0.0,
+          "minimum_state_delta": -0.22450052197800766,
+          "negative_states": 2,
+          "positive_states": 0,
+          "root_delta": 0.0,
+          "root_delta_exact": [
+            "0x0",
+            "0x1"
+          ]
+        },
+        "learned": {
+          "maximum_state_delta": 0.0,
+          "minimum_state_delta": -0.2808558780744041,
+          "negative_states": 2,
+          "positive_states": 0,
+          "root_delta": 0.0,
+          "root_delta_exact": [
+            "0x0",
+            "0x1"
+          ]
+        }
+      },
+      "split": "ood"
+    }
+  ],
+  "entropy_calls": 1,
+  "floor_world_sets": {
+    "matched_bp4_f32": [
+      [
+        "iid",
+        0
+      ],
+      [
+        "iid",
+        7
+      ],
+      [
+        "iid",
+        17
+      ],
+      [
+        "iid",
+        25
+      ],
+      [
+        "iid",
+        26
+      ],
+      [
+        "iid",
+        28
+      ],
+      [
+        "iid",
+        32
+      ],
+      [
+        "iid",
+        37
+      ],
+      [
+        "iid",
+        41
+      ],
+      [
+        "iid",
+        43
+      ],
+      [
+        "iid",
+        49
+      ],
+      [
+        "iid",
+        60
+      ],
+      [
+        "iid",
+        63
+      ],
+      [
+        "ood",
+        17
+      ],
+      [
+        "ood",
+        39
+      ],
+      [
+        "ood",
+        51
+      ],
+      [
+        "ood",
+        52
+      ]
+    ],
+    "new_autograd_f32": [
+      [
+        "iid",
+        0
+      ],
+      [
+        "iid",
+        7
+      ],
+      [
+        "iid",
+        17
+      ],
+      [
+        "iid",
+        25
+      ],
+      [
+        "iid",
+        26
+      ],
+      [
+        "iid",
+        28
+      ],
+      [
+        "iid",
+        32
+      ],
+      [
+        "iid",
+        37
+      ],
+      [
+        "iid",
+        41
+      ],
+      [
+        "iid",
+        43
+      ],
+      [
+        "iid",
+        49
+      ],
+      [
+        "iid",
+        60
+      ],
+      [
+        "iid",
+        63
+      ],
+      [
+        "ood",
+        17
+      ],
+      [
+        "ood",
+        39
+      ],
+      [
+        "ood",
+        51
+      ],
+      [
+        "ood",
+        52
+      ]
+    ],
+    "new_direct_f32": [
+      [
+        "iid",
+        0
+      ],
+      [
+        "iid",
+        7
+      ],
+      [
+        "iid",
+        17
+      ],
+      [
+        "iid",
+        25
+      ],
+      [
+        "iid",
+        26
+      ],
+      [
+        "iid",
+        28
+      ],
+      [
+        "iid",
+        32
+      ],
+      [
+        "iid",
+        37
+      ],
+      [
+        "iid",
+        41
+      ],
+      [
+        "iid",
+        43
+      ],
+      [
+        "iid",
+        49
+      ],
+      [
+        "iid",
+        60
+      ],
+      [
+        "iid",
+        63
+      ],
+      [
+        "ood",
+        17
+      ],
+      [
+        "ood",
+        39
+      ],
+      [
+        "ood",
+        51
+      ],
+      [
+        "ood",
+        52
+      ]
+    ]
+  },
+  "frozen_commit": "1971bd373d6ff8a4bcf185910d0e71f7c5d9b4d6",
+  "groups": {
+    "all": {
+      "comparisons": {
+        "BP4_minus_parent": {
+          "independent": {
+            "all_state_negative_count": 507,
+            "all_state_positive_count": 1625,
+            "any_negative_state_worlds": 70,
+            "maximum": 0.34793224293557906,
+            "mean": 0.0064061021838077836,
+            "minimum": -0.30599014790969,
+            "negative_roots": 12,
+            "positive_roots": 21,
+            "zero_roots": 95
+          },
+          "learned": {
+            "all_state_negative_count": 537,
+            "all_state_positive_count": 1595,
+            "any_negative_state_worlds": 70,
+            "maximum": 0.3722816174760141,
+            "mean": 0.007423329188421413,
+            "minimum": -0.31627019220325714,
+            "negative_roots": 14,
+            "positive_roots": 19,
+            "zero_roots": 95
+          }
+        },
+        "BP4_minus_robust": {
+          "independent": {
+            "all_state_negative_count": 487,
+            "all_state_positive_count": 721,
+            "any_negative_state_worlds": 60,
+            "maximum": 0.3478128789815687,
+            "mean": 0.005371222176356545,
+            "minimum": -0.43265811221186645,
+            "negative_roots": 6,
+            "positive_roots": 15,
+            "zero_roots": 107
+          },
+          "learned": {
+            "all_state_negative_count": 512,
+            "all_state_positive_count": 696,
+            "any_negative_state_worlds": 60,
+            "maximum": 0.3647450286599858,
+            "mean": 0.005902334840373559,
+            "minimum": -0.43645318207506245,
+            "negative_roots": 5,
+            "positive_roots": 16,
+            "zero_roots": 107
+          }
+        },
+        "autograd_minus_BP4": {
+          "independent": {
+            "all_state_negative_count": 49,
+            "all_state_positive_count": 53,
+            "any_negative_state_worlds": 13,
+            "maximum": 0.21922765671771716,
+            "mean": 0.0014783410681071653,
+            "minimum": -0.03,
+            "negative_roots": 1,
+            "positive_roots": 1,
+            "zero_roots": 126
+          },
+          "learned": {
+            "all_state_negative_count": 49,
+            "all_state_positive_count": 53,
+            "any_negative_state_worlds": 13,
+            "maximum": 0.2215376343171471,
+            "mean": 0.0014963877681027117,
+            "minimum": -0.03,
+            "negative_roots": 1,
+            "positive_roots": 1,
+            "zero_roots": 126
+          }
+        },
+        "autograd_minus_parent": {
+          "independent": {
+            "all_state_negative_count": 520,
+            "all_state_positive_count": 1645,
+            "any_negative_state_worlds": 73,
+            "maximum": 0.34793224293557906,
+            "mean": 0.007884443251914949,
+            "minimum": -0.30599014790969,
+            "negative_roots": 12,
+            "positive_roots": 21,
+            "zero_roots": 95
+          },
+          "learned": {
+            "all_state_negative_count": 550,
+            "all_state_positive_count": 1615,
+            "any_negative_state_worlds": 73,
+            "maximum": 0.3722816174760141,
+            "mean": 0.008919716956524125,
+            "minimum": -0.31627019220325714,
+            "negative_roots": 14,
+            "positive_roots": 19,
+            "zero_roots": 95
+          }
+        },
+        "autograd_minus_robust": {
+          "independent": {
+            "all_state_negative_count": 466,
+            "all_state_positive_count": 697,
+            "any_negative_state_worlds": 62,
+            "maximum": 0.3478128789815687,
+            "mean": 0.00684956324446371,
+            "minimum": -0.43265811221186645,
+            "negative_roots": 6,
+            "positive_roots": 15,
+            "zero_roots": 107
+          },
+          "learned": {
+            "all_state_negative_count": 491,
+            "all_state_positive_count": 672,
+            "any_negative_state_worlds": 62,
+            "maximum": 0.3647450286599858,
+            "mean": 0.007398722608476271,
+            "minimum": -0.43645318207506245,
+            "negative_roots": 5,
+            "positive_roots": 16,
+            "zero_roots": 107
+          }
+        },
+        "direct_minus_BP4": {
+          "independent": {
+            "all_state_negative_count": 5,
+            "all_state_positive_count": 7,
+            "any_negative_state_worlds": 2,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "minimum": 0.0,
+            "negative_roots": 0,
+            "positive_roots": 0,
+            "zero_roots": 128
+          },
+          "learned": {
+            "all_state_negative_count": 5,
+            "all_state_positive_count": 7,
+            "any_negative_state_worlds": 2,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "minimum": 0.0,
+            "negative_roots": 0,
+            "positive_roots": 0,
+            "zero_roots": 128
+          }
+        },
+        "direct_minus_autograd": {
+          "independent": {
+            "all_state_negative_count": 55,
+            "all_state_positive_count": 53,
+            "any_negative_state_worlds": 16,
+            "maximum": 0.03,
+            "mean": -0.0014783410681071653,
+            "minimum": -0.21922765671771716,
+            "negative_roots": 1,
+            "positive_roots": 1,
+            "zero_roots": 126
+          },
+          "learned": {
+            "all_state_negative_count": 55,
+            "all_state_positive_count": 53,
+            "any_negative_state_worlds": 16,
+            "maximum": 0.03,
+            "mean": -0.0014963877681027117,
+            "minimum": -0.2215376343171471,
+            "negative_roots": 1,
+            "positive_roots": 1,
+            "zero_roots": 126
+          }
+        },
+        "direct_minus_parent": {
+          "independent": {
+            "all_state_negative_count": 505,
+            "all_state_positive_count": 1629,
+            "any_negative_state_worlds": 70,
+            "maximum": 0.34793224293557906,
+            "mean": 0.0064061021838077836,
+            "minimum": -0.30599014790969,
+            "negative_roots": 12,
+            "positive_roots": 21,
+            "zero_roots": 95
+          },
+          "learned": {
+            "all_state_negative_count": 535,
+            "all_state_positive_count": 1599,
+            "any_negative_state_worlds": 70,
+            "maximum": 0.3722816174760141,
+            "mean": 0.007423329188421413,
+            "minimum": -0.31627019220325714,
+            "negative_roots": 14,
+            "positive_roots": 19,
+            "zero_roots": 95
+          }
+        },
+        "direct_minus_robust": {
+          "independent": {
+            "all_state_negative_count": 485,
+            "all_state_positive_count": 725,
+            "any_negative_state_worlds": 60,
+            "maximum": 0.3478128789815687,
+            "mean": 0.005371222176356545,
+            "minimum": -0.43265811221186645,
+            "negative_roots": 6,
+            "positive_roots": 15,
+            "zero_roots": 107
+          },
+          "learned": {
+            "all_state_negative_count": 510,
+            "all_state_positive_count": 700,
+            "any_negative_state_worlds": 60,
+            "maximum": 0.3647450286599858,
+            "mean": 0.005902334840373559,
+            "minimum": -0.43645318207506245,
+            "negative_roots": 5,
+            "positive_roots": 16,
+            "zero_roots": 107
+          }
+        }
+      },
+      "floor": {
+        "matched_bp4_f32": {
+          "below_floor_any_law_worlds": 17,
+          "laws": {
+            "independent": {
+              "maximum": 0.1779876745661185,
+              "mean": -0.007515279487941058,
+              "minimum": -0.43265811221186645,
+              "negative_roots": 15,
+              "positive_roots": 10,
+              "zero_roots": 103
+            },
+            "learned": {
+              "maximum": 0.16396383527495942,
+              "mean": -0.007055806884490054,
+              "minimum": -0.43645318207506245,
+              "negative_roots": 16,
+              "positive_roots": 10,
+              "zero_roots": 102
+            }
+          }
+        },
+        "new_autograd_f32": {
+          "below_floor_any_law_worlds": 17,
+          "laws": {
+            "independent": {
+              "maximum": 0.21922765671771716,
+              "mean": -0.006036938419833892,
+              "minimum": -0.43265811221186645,
+              "negative_roots": 15,
+              "positive_roots": 10,
+              "zero_roots": 103
+            },
+            "learned": {
+              "maximum": 0.2215376343171471,
+              "mean": -0.005559419116387342,
+              "minimum": -0.43645318207506245,
+              "negative_roots": 16,
+              "positive_roots": 10,
+              "zero_roots": 102
+            }
+          }
+        },
+        "new_direct_f32": {
+          "below_floor_any_law_worlds": 17,
+          "laws": {
+            "independent": {
+              "maximum": 0.1779876745661185,
+              "mean": -0.007515279487941058,
+              "minimum": -0.43265811221186645,
+              "negative_roots": 15,
+              "positive_roots": 10,
+              "zero_roots": 103
+            },
+            "learned": {
+              "maximum": 0.16396383527495942,
+              "mean": -0.007055806884490054,
+              "minimum": -0.43645318207506245,
+              "negative_roots": 16,
+              "positive_roots": 10,
+              "zero_roots": 102
+            }
+          }
+        }
+      },
+      "paired_laws_not_independent_samples": true,
+      "worlds": 128
+    },
+    "iid": {
+      "comparisons": {
+        "BP4_minus_parent": {
+          "independent": {
+            "all_state_negative_count": 299,
+            "all_state_positive_count": 1102,
+            "any_negative_state_worlds": 39,
+            "maximum": 0.24241836495746447,
+            "mean": 0.008668232595146909,
+            "minimum": -0.1778479395277265,
+            "negative_roots": 9,
+            "positive_roots": 12,
+            "zero_roots": 43
+          },
+          "learned": {
+            "all_state_negative_count": 321,
+            "all_state_positive_count": 1080,
+            "any_negative_state_worlds": 39,
+            "maximum": 0.2521858409367791,
+            "mean": 0.010070246137529987,
+            "minimum": -0.18218735880273487,
+            "negative_roots": 10,
+            "positive_roots": 11,
+            "zero_roots": 43
+          }
+        },
+        "BP4_minus_robust": {
+          "independent": {
+            "all_state_negative_count": 343,
+            "all_state_positive_count": 528,
+            "any_negative_state_worlds": 38,
+            "maximum": 0.22273503826684998,
+            "mean": 0.003457211105239055,
+            "minimum": -0.43265811221186645,
+            "negative_roots": 6,
+            "positive_roots": 10,
+            "zero_roots": 48
+          },
+          "learned": {
+            "all_state_negative_count": 346,
+            "all_state_positive_count": 525,
+            "any_negative_state_worlds": 38,
+            "maximum": 0.2533269897518632,
+            "mean": 0.004488364095156947,
+            "minimum": -0.43645318207506245,
+            "negative_roots": 4,
+            "positive_roots": 12,
+            "zero_roots": 48
+          }
+        },
+        "autograd_minus_BP4": {
+          "independent": {
+            "all_state_negative_count": 32,
+            "all_state_positive_count": 49,
+            "any_negative_state_worlds": 9,
+            "maximum": 0.21922765671771716,
+            "mean": 0.0034254321362143306,
+            "minimum": 0.0,
+            "negative_roots": 0,
+            "positive_roots": 1,
+            "zero_roots": 63
+          },
+          "learned": {
+            "all_state_negative_count": 32,
+            "all_state_positive_count": 49,
+            "any_negative_state_worlds": 9,
+            "maximum": 0.2215376343171471,
+            "mean": 0.0034615255362054234,
+            "minimum": 0.0,
+            "negative_roots": 0,
+            "positive_roots": 1,
+            "zero_roots": 63
+          }
+        },
+        "autograd_minus_parent": {
+          "independent": {
+            "all_state_negative_count": 310,
+            "all_state_positive_count": 1125,
+            "any_negative_state_worlds": 41,
+            "maximum": 0.24241836495746447,
+            "mean": 0.01209366473136124,
+            "minimum": -0.1778479395277265,
+            "negative_roots": 9,
+            "positive_roots": 13,
+            "zero_roots": 42
+          },
+          "learned": {
+            "all_state_negative_count": 332,
+            "all_state_positive_count": 1103,
+            "any_negative_state_worlds": 41,
+            "maximum": 0.2521858409367791,
+            "mean": 0.01353177167373541,
+            "minimum": -0.18218735880273487,
+            "negative_roots": 10,
+            "positive_roots": 12,
+            "zero_roots": 42
+          }
+        },
+        "autograd_minus_robust": {
+          "independent": {
+            "all_state_negative_count": 324,
+            "all_state_positive_count": 519,
+            "any_negative_state_worlds": 39,
+            "maximum": 0.22273503826684998,
+            "mean": 0.006882643241453385,
+            "minimum": -0.43265811221186645,
+            "negative_roots": 6,
+            "positive_roots": 11,
+            "zero_roots": 47
+          },
+          "learned": {
+            "all_state_negative_count": 327,
+            "all_state_positive_count": 516,
+            "any_negative_state_worlds": 39,
+            "maximum": 0.2533269897518632,
+            "mean": 0.00794988963136237,
+            "minimum": -0.43645318207506245,
+            "negative_roots": 4,
+            "positive_roots": 13,
+            "zero_roots": 47
+          }
+        },
+        "direct_minus_BP4": {
+          "independent": {
+            "all_state_negative_count": 3,
+            "all_state_positive_count": 3,
+            "any_negative_state_worlds": 1,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "minimum": 0.0,
+            "negative_roots": 0,
+            "positive_roots": 0,
+            "zero_roots": 64
+          },
+          "learned": {
+            "all_state_negative_count": 3,
+            "all_state_positive_count": 3,
+            "any_negative_state_worlds": 1,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "minimum": 0.0,
+            "negative_roots": 0,
+            "positive_roots": 0,
+            "zero_roots": 64
+          }
+        },
+        "direct_minus_autograd": {
+          "independent": {
+            "all_state_negative_count": 49,
+            "all_state_positive_count": 32,
+            "any_negative_state_worlds": 13,
+            "maximum": 0.0,
+            "mean": -0.0034254321362143306,
+            "minimum": -0.21922765671771716,
+            "negative_roots": 1,
+            "positive_roots": 0,
+            "zero_roots": 63
+          },
+          "learned": {
+            "all_state_negative_count": 49,
+            "all_state_positive_count": 32,
+            "any_negative_state_worlds": 13,
+            "maximum": 0.0,
+            "mean": -0.0034615255362054234,
+            "minimum": -0.2215376343171471,
+            "negative_roots": 1,
+            "positive_roots": 0,
+            "zero_roots": 63
+          }
+        },
+        "direct_minus_parent": {
+          "independent": {
+            "all_state_negative_count": 299,
+            "all_state_positive_count": 1102,
+            "any_negative_state_worlds": 39,
+            "maximum": 0.24241836495746447,
+            "mean": 0.008668232595146909,
+            "minimum": -0.1778479395277265,
+            "negative_roots": 9,
+            "positive_roots": 12,
+            "zero_roots": 43
+          },
+          "learned": {
+            "all_state_negative_count": 321,
+            "all_state_positive_count": 1080,
+            "any_negative_state_worlds": 39,
+            "maximum": 0.2521858409367791,
+            "mean": 0.010070246137529987,
+            "minimum": -0.18218735880273487,
+            "negative_roots": 10,
+            "positive_roots": 11,
+            "zero_roots": 43
+          }
+        },
+        "direct_minus_robust": {
+          "independent": {
+            "all_state_negative_count": 343,
+            "all_state_positive_count": 528,
+            "any_negative_state_worlds": 38,
+            "maximum": 0.22273503826684998,
+            "mean": 0.003457211105239055,
+            "minimum": -0.43265811221186645,
+            "negative_roots": 6,
+            "positive_roots": 10,
+            "zero_roots": 48
+          },
+          "learned": {
+            "all_state_negative_count": 346,
+            "all_state_positive_count": 525,
+            "any_negative_state_worlds": 38,
+            "maximum": 0.2533269897518632,
+            "mean": 0.004488364095156947,
+            "minimum": -0.43645318207506245,
+            "negative_roots": 4,
+            "positive_roots": 12,
+            "zero_roots": 48
+          }
+        }
+      },
+      "floor": {
+        "matched_bp4_f32": {
+          "below_floor_any_law_worlds": 13,
+          "laws": {
+            "independent": {
+              "maximum": 0.1779876745661185,
+              "mean": -0.006706839452482351,
+              "minimum": -0.43265811221186645,
+              "negative_roots": 12,
+              "positive_roots": 6,
+              "zero_roots": 46
+            },
+            "learned": {
+              "maximum": 0.16396383527495942,
+              "mean": -0.006039875735230226,
+              "minimum": -0.43645318207506245,
+              "negative_roots": 12,
+              "positive_roots": 7,
+              "zero_roots": 45
+            }
+          }
+        },
+        "new_autograd_f32": {
+          "below_floor_any_law_worlds": 13,
+          "laws": {
+            "independent": {
+              "maximum": 0.21922765671771716,
+              "mean": -0.0032814073162680205,
+              "minimum": -0.43265811221186645,
+              "negative_roots": 12,
+              "positive_roots": 7,
+              "zero_roots": 45
+            },
+            "learned": {
+              "maximum": 0.2215376343171471,
+              "mean": -0.0025783501990248024,
+              "minimum": -0.43645318207506245,
+              "negative_roots": 12,
+              "positive_roots": 8,
+              "zero_roots": 44
+            }
+          }
+        },
+        "new_direct_f32": {
+          "below_floor_any_law_worlds": 13,
+          "laws": {
+            "independent": {
+              "maximum": 0.1779876745661185,
+              "mean": -0.006706839452482351,
+              "minimum": -0.43265811221186645,
+              "negative_roots": 12,
+              "positive_roots": 6,
+              "zero_roots": 46
+            },
+            "learned": {
+              "maximum": 0.16396383527495942,
+              "mean": -0.006039875735230226,
+              "minimum": -0.43645318207506245,
+              "negative_roots": 12,
+              "positive_roots": 7,
+              "zero_roots": 45
+            }
+          }
+        }
+      },
+      "paired_laws_not_independent_samples": true,
+      "worlds": 64
+    },
+    "ood": {
+      "comparisons": {
+        "BP4_minus_parent": {
+          "independent": {
+            "all_state_negative_count": 208,
+            "all_state_positive_count": 523,
+            "any_negative_state_worlds": 31,
+            "maximum": 0.34793224293557906,
+            "mean": 0.004143971772468658,
+            "minimum": -0.30599014790969,
+            "negative_roots": 3,
+            "positive_roots": 9,
+            "zero_roots": 52
+          },
+          "learned": {
+            "all_state_negative_count": 216,
+            "all_state_positive_count": 515,
+            "any_negative_state_worlds": 31,
+            "maximum": 0.3722816174760141,
+            "mean": 0.004776412239312839,
+            "minimum": -0.31627019220325714,
+            "negative_roots": 4,
+            "positive_roots": 8,
+            "zero_roots": 52
+          }
+        },
+        "BP4_minus_robust": {
+          "independent": {
+            "all_state_negative_count": 144,
+            "all_state_positive_count": 193,
+            "any_negative_state_worlds": 22,
+            "maximum": 0.3478128789815687,
+            "mean": 0.007285233247474035,
+            "minimum": 0.0,
+            "negative_roots": 0,
+            "positive_roots": 5,
+            "zero_roots": 59
+          },
+          "learned": {
+            "all_state_negative_count": 166,
+            "all_state_positive_count": 171,
+            "any_negative_state_worlds": 22,
+            "maximum": 0.3647450286599858,
+            "mean": 0.007316305585590171,
+            "minimum": -0.0065014711822148135,
+            "negative_roots": 1,
+            "positive_roots": 4,
+            "zero_roots": 59
+          }
+        },
+        "autograd_minus_BP4": {
+          "independent": {
+            "all_state_negative_count": 17,
+            "all_state_positive_count": 4,
+            "any_negative_state_worlds": 4,
+            "maximum": 0.0,
+            "mean": -0.00046875,
+            "minimum": -0.03,
+            "negative_roots": 1,
+            "positive_roots": 0,
+            "zero_roots": 63
+          },
+          "learned": {
+            "all_state_negative_count": 17,
+            "all_state_positive_count": 4,
+            "any_negative_state_worlds": 4,
+            "maximum": 0.0,
+            "mean": -0.00046875,
+            "minimum": -0.03,
+            "negative_roots": 1,
+            "positive_roots": 0,
+            "zero_roots": 63
+          }
+        },
+        "autograd_minus_parent": {
+          "independent": {
+            "all_state_negative_count": 210,
+            "all_state_positive_count": 520,
+            "any_negative_state_worlds": 32,
+            "maximum": 0.34793224293557906,
+            "mean": 0.0036752217724686587,
+            "minimum": -0.30599014790969,
+            "negative_roots": 3,
+            "positive_roots": 8,
+            "zero_roots": 53
+          },
+          "learned": {
+            "all_state_negative_count": 218,
+            "all_state_positive_count": 512,
+            "any_negative_state_worlds": 32,
+            "maximum": 0.3722816174760141,
+            "mean": 0.00430766223931284,
+            "minimum": -0.31627019220325714,
+            "negative_roots": 4,
+            "positive_roots": 7,
+            "zero_roots": 53
+          }
+        },
+        "autograd_minus_robust": {
+          "independent": {
+            "all_state_negative_count": 142,
+            "all_state_positive_count": 178,
+            "any_negative_state_worlds": 23,
+            "maximum": 0.3478128789815687,
+            "mean": 0.006816483247474035,
+            "minimum": 0.0,
+            "negative_roots": 0,
+            "positive_roots": 4,
+            "zero_roots": 60
+          },
+          "learned": {
+            "all_state_negative_count": 164,
+            "all_state_positive_count": 156,
+            "any_negative_state_worlds": 23,
+            "maximum": 0.3647450286599858,
+            "mean": 0.006847555585590172,
+            "minimum": -0.0065014711822148135,
+            "negative_roots": 1,
+            "positive_roots": 3,
+            "zero_roots": 60
+          }
+        },
+        "direct_minus_BP4": {
+          "independent": {
+            "all_state_negative_count": 2,
+            "all_state_positive_count": 4,
+            "any_negative_state_worlds": 1,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "minimum": 0.0,
+            "negative_roots": 0,
+            "positive_roots": 0,
+            "zero_roots": 64
+          },
+          "learned": {
+            "all_state_negative_count": 2,
+            "all_state_positive_count": 4,
+            "any_negative_state_worlds": 1,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "minimum": 0.0,
+            "negative_roots": 0,
+            "positive_roots": 0,
+            "zero_roots": 64
+          }
+        },
+        "direct_minus_autograd": {
+          "independent": {
+            "all_state_negative_count": 6,
+            "all_state_positive_count": 21,
+            "any_negative_state_worlds": 3,
+            "maximum": 0.03,
+            "mean": 0.00046875,
+            "minimum": 0.0,
+            "negative_roots": 0,
+            "positive_roots": 1,
+            "zero_roots": 63
+          },
+          "learned": {
+            "all_state_negative_count": 6,
+            "all_state_positive_count": 21,
+            "any_negative_state_worlds": 3,
+            "maximum": 0.03,
+            "mean": 0.00046875,
+            "minimum": 0.0,
+            "negative_roots": 0,
+            "positive_roots": 1,
+            "zero_roots": 63
+          }
+        },
+        "direct_minus_parent": {
+          "independent": {
+            "all_state_negative_count": 206,
+            "all_state_positive_count": 527,
+            "any_negative_state_worlds": 31,
+            "maximum": 0.34793224293557906,
+            "mean": 0.004143971772468658,
+            "minimum": -0.30599014790969,
+            "negative_roots": 3,
+            "positive_roots": 9,
+            "zero_roots": 52
+          },
+          "learned": {
+            "all_state_negative_count": 214,
+            "all_state_positive_count": 519,
+            "any_negative_state_worlds": 31,
+            "maximum": 0.3722816174760141,
+            "mean": 0.004776412239312839,
+            "minimum": -0.31627019220325714,
+            "negative_roots": 4,
+            "positive_roots": 8,
+            "zero_roots": 52
+          }
+        },
+        "direct_minus_robust": {
+          "independent": {
+            "all_state_negative_count": 142,
+            "all_state_positive_count": 197,
+            "any_negative_state_worlds": 22,
+            "maximum": 0.3478128789815687,
+            "mean": 0.007285233247474035,
+            "minimum": 0.0,
+            "negative_roots": 0,
+            "positive_roots": 5,
+            "zero_roots": 59
+          },
+          "learned": {
+            "all_state_negative_count": 164,
+            "all_state_positive_count": 175,
+            "any_negative_state_worlds": 22,
+            "maximum": 0.3647450286599858,
+            "mean": 0.007316305585590171,
+            "minimum": -0.0065014711822148135,
+            "negative_roots": 1,
+            "positive_roots": 4,
+            "zero_roots": 59
+          }
+        }
+      },
+      "floor": {
+        "matched_bp4_f32": {
+          "below_floor_any_law_worlds": 4,
+          "laws": {
+            "independent": {
+              "maximum": 0.04,
+              "mean": -0.008323719523399765,
+              "minimum": -0.30599014790969,
+              "negative_roots": 3,
+              "positive_roots": 4,
+              "zero_roots": 57
+            },
+            "learned": {
+              "maximum": 0.04,
+              "mean": -0.008071738033749882,
+              "minimum": -0.31627019220325714,
+              "negative_roots": 4,
+              "positive_roots": 3,
+              "zero_roots": 57
+            }
+          }
+        },
+        "new_autograd_f32": {
+          "below_floor_any_law_worlds": 4,
+          "laws": {
+            "independent": {
+              "maximum": 0.04,
+              "mean": -0.008792469523399763,
+              "minimum": -0.30599014790969,
+              "negative_roots": 3,
+              "positive_roots": 3,
+              "zero_roots": 58
+            },
+            "learned": {
+              "maximum": 0.04,
+              "mean": -0.008540488033749882,
+              "minimum": -0.31627019220325714,
+              "negative_roots": 4,
+              "positive_roots": 2,
+              "zero_roots": 58
+            }
+          }
+        },
+        "new_direct_f32": {
+          "below_floor_any_law_worlds": 4,
+          "laws": {
+            "independent": {
+              "maximum": 0.04,
+              "mean": -0.008323719523399765,
+              "minimum": -0.30599014790969,
+              "negative_roots": 3,
+              "positive_roots": 4,
+              "zero_roots": 57
+            },
+            "learned": {
+              "maximum": 0.04,
+              "mean": -0.008071738033749882,
+              "minimum": -0.31627019220325714,
+              "negative_roots": 4,
+              "positive_roots": 3,
+              "zero_roots": 57
+            }
+          }
+        }
+      },
+      "paired_laws_not_independent_samples": true,
+      "worlds": 64
+    }
+  },
+  "new_Actor": 281960,
+  "new_optimization": 0,
+  "new_training": 0,
+  "original_direct_planning_gate": false,
+  "original_gate_rewritten": false,
+  "original_proposal_calls": 128,
+  "original_result_sha256": "92644320a5613975a897ba6803cab08ca4e64ad954871d6b26b9d7a317c97770",
+  "protocol_sha256": "c10cc650012f76e430616e2de360b1eea0c11d52ab9a8ad4141fce657330ddaf",
+  "root_changed_worlds": [
+    {
+      "exact_differences": {
+        "autograd_minus_BP4": {
+          "independent": [
+            "0x31e2efc718309eeb2b2f187d116edbe325fdf71421d6748fb36f8c7a8d98b7f88d3c2308107551883fadd803a1de75a7b59bc297315d280d",
+            "0xe38e38e38e372800000000014ac471c71c71519e40e38e38f7a15082aaaaa934f9b569c71c7b54a04d62aaaa96a788e1d800000000000000"
+          ],
+          "learned": [
+            "0x1368222186aeeab54c89d53721680ae0803cf004d1d1da6be6b2f2ec99212d903db52691135c1e14fda209e3fff4c38584415f3c102df1",
+            "0x5799af8005849978bff7ca2d7176b25db0fb77111dba5afc1982b3c84108e5d94c0bf9781b1c537f3dca1e45b7acebb800000000000000"
+          ]
+        },
+        "direct_minus_BP4": {
+          "independent": [
+            "0x0",
+            "0x1"
+          ],
+          "learned": [
+            "0x0",
+            "0x1"
+          ]
+        },
+        "direct_minus_autograd": {
+          "independent": [
+            "-0x31e2efc718309eeb2b2f187d116edbe325fdf71421d6748fb36f8c7a8d98b7f88d3c2308107551883fadd803a1de75a7b59bc297315d280d",
+            "0xe38e38e38e372800000000014ac471c71c71519e40e38e38f7a15082aaaaa934f9b569c71c7b54a04d62aaaa96a788e1d800000000000000"
+          ],
+          "learned": [
+            "-0x1368222186aeeab54c89d53721680ae0803cf004d1d1da6be6b2f2ec99212d903db52691135c1e14fda209e3fff4c38584415f3c102df1",
+            "0x5799af8005849978bff7ca2d7176b25db0fb77111dba5afc1982b3c84108e5d94c0bf9781b1c537f3dca1e45b7acebb800000000000000"
+          ]
+        }
+      },
+      "index": 10,
+      "per_arm_root_values": {
+        "matched_bp4_f32": {
+          "independent": [
+            "0xb774fedd216c722e706e43013ab3ef778b4c56435a43ba1e6f3c24df3fd7e025004a61c8da58333ec9472b3c920378ce1e2ee5d25e191273",
+            "0x2aaaaaaaaaaa5780000000003e04d55555553f4dac2aaaaaae6e3f187fffffb9eed203d555571fde0e827ffffc3f69aa58800000000000000"
+          ],
+          "learned": [
+            "0xdd08fc4c7783a569a8c354eb6f0b4e0a3308e93ca6f2d98484beb2b4ae94b9616a8ad2fc60b30a94292f00fb49301cc7a39fedc366083",
+            "0x348f694cd01c5c153ffb12e810e0d16b6a307aa3dea303640f4e6bde8d6bbd1bfa6d95ae76aa987f8b79455d07ce270800000000000000"
+          ]
+        },
+        "new_autograd_f32": {
+          "independent": [
+            "0x1f3acb54b9eff5a773a9a94bb8cfd4f6a2c2c08294d137012ad7540db",
+            "0x3fffffffffffc1400000000010b8bffffffffee7e5c00000000000000"
+          ],
+          "learned": [
+            "0x4b94a79be80f441211534a1b103730f3b92f330d651c1ff25d2eec7",
+            "0x9c09c09c09c9649249249271a4857c57c5b81b3cc00000000000000"
+          ]
+        },
+        "new_direct_f32": {
+          "independent": [
+            "0xb774fedd216c722e706e43013ab3ef778b4c56435a43ba1e6f3c24df3fd7e025004a61c8da58333ec9472b3c920378ce1e2ee5d25e191273",
+            "0x2aaaaaaaaaaa5780000000003e04d55555553f4dac2aaaaaae6e3f187fffffb9eed203d555571fde0e827ffffc3f69aa58800000000000000"
+          ],
+          "learned": [
+            "0xdd08fc4c7783a569a8c354eb6f0b4e0a3308e93ca6f2d98484beb2b4ae94b9616a8ad2fc60b30a94292f00fb49301cc7a39fedc366083",
+            "0x348f694cd01c5c153ffb12e810e0d16b6a307aa3dea303640f4e6bde8d6bbd1bfa6d95ae76aa987f8b79455d07ce270800000000000000"
+          ]
+        },
+        "parent": {
+          "independent": [
+            "0xb774fedd216c722e706e43013ab3ef778b4c56435a43ba1e6f3c24df3fd7e025004a61c8da58333ec9472b3c920378ce1e2ee5d25e191273",
+            "0x2aaaaaaaaaaa5780000000003e04d55555553f4dac2aaaaaae6e3f187fffffb9eed203d555571fde0e827ffffc3f69aa58800000000000000"
+          ],
+          "learned": [
+            "0xdd08fc4c7783a569a8c354eb6f0b4e0a3308e93ca6f2d98484beb2b4ae94b9616a8ad2fc60b30a94292f00fb49301cc7a39fedc366083",
+            "0x348f694cd01c5c153ffb12e810e0d16b6a307aa3dea303640f4e6bde8d6bbd1bfa6d95ae76aa987f8b79455d07ce270800000000000000"
+          ]
+        },
+        "robust_f32": {
+          "independent": [
+            "0xb774fedd216c722e706e43013ab3ef778b4c56435a43ba1e6f3c24df3fd7e025004a61c8da58333ec9472b3c920378ce1e2ee5d25e191273",
+            "0x2aaaaaaaaaaa5780000000003e04d55555553f4dac2aaaaaae6e3f187fffffb9eed203d555571fde0e827ffffc3f69aa58800000000000000"
+          ],
+          "learned": [
+            "0xdd08fc4c7783a569a8c354eb6f0b4e0a3308e93ca6f2d98484beb2b4ae94b9616a8ad2fc60b30a94292f00fb49301cc7a39fedc366083",
+            "0x348f694cd01c5c153ffb12e810e0d16b6a307aa3dea303640f4e6bde8d6bbd1bfa6d95ae76aa987f8b79455d07ce270800000000000000"
+          ]
+        }
+      },
+      "signature_sha256": "a61a3ba615db9abab315f079eb966cc82cda24a3d70bec3183bb941b8aa7b59a",
+      "split": "iid"
+    },
+    {
+      "exact_differences": {
+        "autograd_minus_BP4": {
+          "independent": [
+            "-0x3d70a3d70a3d7",
+            "0x80000000000000"
+          ],
+          "learned": [
+            "-0x3d70a3d70a3d7",
+            "0x80000000000000"
+          ]
+        },
+        "direct_minus_BP4": {
+          "independent": [
+            "0x0",
+            "0x1"
+          ],
+          "learned": [
+            "0x0",
+            "0x1"
+          ]
+        },
+        "direct_minus_autograd": {
+          "independent": [
+            "0x3d70a3d70a3d7",
+            "0x80000000000000"
+          ],
+          "learned": [
+            "0x3d70a3d70a3d7",
+            "0x80000000000000"
+          ]
+        }
+      },
+      "index": 56,
+      "per_arm_root_values": {
+        "matched_bp4_f32": {
+          "independent": [
+            "-0x31254fe4a460b",
+            "0x40000000000000"
+          ],
+          "learned": [
+            "-0x23df7759cf2e5",
+            "0x40000000000000"
+          ]
+        },
+        "new_autograd_f32": {
+          "independent": [
+            "-0x9fbb43a052fed",
+            "0x80000000000000"
+          ],
+          "learned": [
+            "-0x852f928aa89a1",
+            "0x80000000000000"
+          ]
+        },
+        "new_direct_f32": {
+          "independent": [
+            "-0x31254fe4a460b",
+            "0x40000000000000"
+          ],
+          "learned": [
+            "-0x23df7759cf2e5",
+            "0x40000000000000"
+          ]
+        },
+        "parent": {
+          "independent": [
+            "-0x9fbb43a052fed",
+            "0x80000000000000"
+          ],
+          "learned": [
+            "-0x852f928aa89a1",
+            "0x80000000000000"
+          ]
+        },
+        "robust_f32": {
+          "independent": [
+            "-0x9fbb43a052fed",
+            "0x80000000000000"
+          ],
+          "learned": [
+            "-0x852f928aa89a1",
+            "0x80000000000000"
+          ]
+        }
+      },
+      "signature_sha256": "65ba4abcaa49adddda7e9393932b7d19d009d32055bcc0834532fe9eb1e87a86",
+      "split": "ood"
+    }
+  ],
+  "same17_inherited_floor_worlds": true,
+  "schema": "BP4-five-fixed-endpoints-new128-readonly-summary-v1",
+  "states": 56392,
+  "unchanged_Brier_and_logloss_for_BP4_D_T": true,
+  "unique_physical_signatures": 128,
+  "value_cost": {
+    "all_action_edges_validated": 122262,
+    "execution_source_and_truth_byte_reads": 12,
+    "fresh_value_passes": 1280,
+    "fresh_value_updates": 563920,
+    "law_graphs_validated": 256,
+    "original_Actor_AST_loads": 1,
+    "original_context_loads": 1,
+    "original_definition_file_reads_by_loader": 7,
+    "truth_NPZ_container_loads": 1
+  }
+}

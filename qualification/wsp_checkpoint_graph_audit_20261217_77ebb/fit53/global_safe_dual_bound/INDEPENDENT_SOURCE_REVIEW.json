@@ -1,0 +1,42 @@
+{
+  "schema": "all-safe-necessary-polyhedron-independent-source-review-v1",
+  "status": "no_blocking_defect_found_in_reviewed_formula_and_source",
+  "reviewer": "neuron_code_audit",
+  "sources": {
+    "METHOD_ZH.md": {
+      "bytes": 2345,
+      "sha256": "7c167185620c1eddcc3b4054839c096d0e920774a69f11e5cb0fefbf5d75ff90"
+    },
+    "derive_global_bound.py": {
+      "bytes": 8776,
+      "sha256": "b2b1c7352b25b2347982d374241707f0820d7299a9282415ca2825467252e68b"
+    },
+    "PROTOCOL_FROZEN.json": {
+      "bytes": 3255,
+      "sha256": "6362d6ed2e7f802719f313eae71761161530fb7a57fe86c84c84c6ff66952c1a"
+    }
+  },
+  "checks_from_source_and_algebra": [
+    "A singleton safe action must weakly dominate every unsafe action in the zero-margin closure.",
+    "If all safe actions have fixed scores, their maximum score must weakly dominate every unsafe score. Retaining a row only when its fixed witness reaches that maximum is necessary for every safe choice.",
+    "Other multi-safe or mixed adjustable-safe rows are discarded; this does not replace an existential safe-witness condition with a stronger chosen-witness claim.",
+    "Original coefficients and RHS are reconstructed from the pinned hidden vector and fixed terminal words; strict-ID margin is removed before the necessary-constraint lower bound.",
+    "All retained multipliers stay nonnegative. On their fixed ray D(t)=t*b-0.5*t*t*||g||^2, the declared t=b/||g||^2 when b>0 and t=0 otherwise maximizes the bound for t>=0.",
+    "If b>0 and ||g||^2=0, the weighted necessary rows contradict the checked feasible candidate; rejecting that situation is correct.",
+    "The exact identity P-D=0.5*||delta-t*g||^2+(t*lambda)^T(Cq-r) has the correct sign.",
+    "The previous full-group closure result is explicitly linked to matching QP, hidden, terminal-forward, group and metadata byte identities; the candidate primal norm is cross-checked."
+  ],
+  "scope": [
+    "The lower bound applies to every fixed-B, fixed-input-layer, frozen-terminal-word exact-linear Q satisfying the full zero-margin closure, hence necessarily to its strict first-max-safe subset.",
+    "The reused candidate upper bound is only a feasible upper bound for that closure problem unless separately establishing the corresponding exact first-max property.",
+    "Square roots and ratios produced through float are approximate displays; the exact Fraction fields carry the mathematical bounds.",
+    "No arbitrary floating circuit, joint Belief/Q or W1 optimization, NDU optimum, fresh quality or production guarantee follows."
+  ],
+  "data_read_scope": "Only these three source/protocol files; no private multiplier/matrix, candidate weight, old test or fresh holdout data were read by this reviewer.",
+  "optimizer_calls": 0,
+  "actor_calls": 0,
+  "numerical_scans_run": 0,
+  "new_entropy_draws": 0,
+  "frozen_sources_modified": false,
+  "numerical_result_claim": false
+}

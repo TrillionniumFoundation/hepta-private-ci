@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.theta200m.single-process-repair-root-review.v2",
+  "approved": true,
+  "scope": "One separate v2 three-arm execution; preserve the failed v1 and all partial costs.",
+  "protocol_sha256": "6a5b5502ec47a4703da41d559fe33761d9a64a12111d44aafaa25a26365bb8a1",
+  "worker_sha256": "0ee79d1a551fdb393e40085d49c5a0eda83ce832196a4d7f6a9c3b93a36545d8",
+  "launcher_sha256": "51d9f06d6201a16aec7f225dc413a841d3b17589941576505b3edcb363a930dd",
+  "source_diff_sha256": "3d167f34ad674dd64ba674c9b6a064141c331eeb8053512185eacc9481032563",
+  "bootstrap_sha256": "66792a0e336665fd1be6b455d14e063d0a0972c134c4e7dd7b444d39b5cd3dc6",
+  "request_template_sha256": "75f505d809a55db3312dfbe2ebc9eba64eb8d32e25f6fed647a11af6724c5db6",
+  "old_approved_worker_sha256": "e578ef3169268f8f52bfdcc35943807cf946618bf70b63a11e8e0717b2fe45f8",
+  "previous_result_sha256": "f2cb3ac323d3a709423389ced034152906d6c01675261d1331d87d9b52e49b3e",
+  "evidence_scope": "The implementation agent fully re-read all six remote files and matched their bytes. Root's separate multi-file read failed with INVALID_ARGUMENT and is retained; Root did not independently retrieve the entire v2 worker. Root reviewed the complete three-replacement delta, complete bootstrap and request template, and all eleven protocol field changes delivered by the implementation agent. The original worker and unchanged launcher had already received full Root and HIA source review.",
+  "approved_delta": "Only DataLoader workers 2 to 0, omit multiprocessing_context when workers=0, and new v2 output/schema/unit identities. All image transforms are fixed; batch256, ordering, three endpoints, final step10, frozen Theta and latent-only Adam stay unchanged.",
+  "counts": "50 encoder, 600 decoder, 500 latent backward and 500 Adam steps, 120 task forwards and 30000 examples. Started/returned counts remain separate. Prior failed v1 had one target construction/copy and zero forwards; include its 9.073440284999998 CPU and 12.767156215384603 worker wall separately in cumulative cost.",
+  "resource_gate": "Keep original 20GiB cgroup, swap0, <=2 CPU, tasks64, 2400s+5s unit bound, per-process CPU1800/1810s, 12GiB allocator and MemAvailable>=24GiB. No quota, system or production configuration changes.",
+  "request_gate": "Write this exact review create-only, fill only its SHA in the frozen request template, retain final request, and launch one key wsp601614-theta200m-ai395-single-process-science-20261218-v2. Bootstrap binds three source files and the original v1 result before creating independent science_control_v2. Never overwrite or restart v1; reconcile any uncertain v2 under its same key.",
+  "new_scientific_calls_in_review": 0
+}

@@ -1,0 +1,22 @@
+--- before/source/launch_probe.py
++++ after/source/launch_probe.py
+@@ -7,7 +7,9 @@
+         f.write((json.dumps(value,sort_keys=True,ensure_ascii=False,indent=2)+'\n').encode());f.flush();os.fsync(f.fileno())
+ def main():
+     start=time.monotonic()
+-    resource.setrlimit(resource.RLIMIT_CPU,(10,15))
++    inherited_cpu_soft,inherited_cpu_hard=resource.getrlimit(resource.RLIMIT_CPU)
++    if inherited_cpu_hard!=resource.RLIM_INFINITY and inherited_cpu_hard<245:
++        raise RuntimeError('INHERITED_CPU_HARD_LIMIT_BELOW_WORKER_BUDGET')
+     parser=argparse.ArgumentParser();parser.add_argument('--bundle',required=True);parser.add_argument('--bundle-sha256',required=True);parser.add_argument('--run-root',required=True);a=parser.parse_args()
+     p=Path(a.bundle);s=p.lstat()
+     if not stat.S_ISREG(s.st_mode) or s.st_nlink!=1 or s.st_size>1024*1024:raise RuntimeError('BUNDLE_REGULAR_SIZE')
+@@ -43,6 +45,8 @@
+     proc=None;timed_out=False;failure=None;code=None
+     try:
+         proc=subprocess.Popen(args,cwd=source,env=env,stdin=subprocess.DEVNULL,stdout=out,stderr=err,start_new_session=True)
++        # Lower only the supervisor after the worker has inherited the original hard limit.
++        resource.setrlimit(resource.RLIMIT_CPU,(10,15))
+         write(root/'CHILD_STARTED.json',{'pid':proc.pid,'protocol_sha256':digest(pb)})
+         try:code=proc.wait(timeout=protocol['budget']['worker_wall_seconds'])
+         except subprocess.TimeoutExpired:

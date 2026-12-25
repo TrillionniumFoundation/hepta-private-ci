@@ -1,0 +1,36 @@
+{
+  "budgets": {
+    "address_space_bytes": 268435456,
+    "backward": 0,
+    "cpu_seconds": 5,
+    "file_size_bytes": 2097152,
+    "maximum_worker_runs": 1,
+    "model_forwards": 0,
+    "new_candidates": 0,
+    "optimizer": 0,
+    "wall_seconds": 15
+  },
+  "inputs": {
+    "geometry": {
+      "bytes": 74726,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_saved_activation_geometry_20261218_v2/output/RESULT.json",
+      "sha256": "b95b471a5f645e9996a424c71d5618db32b42470bba7b58aa16f29ca8a693fe5"
+    },
+    "manifest": {
+      "bytes": 219353,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_historical_independent_audit_20261218/device/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/candidates/c216bbf84a164b52050b719f352e5c5e4f4feab18de2015af1cfd1ed00aab286/artifact/candidate.json",
+      "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+    }
+  },
+  "result_path": "/workspace/scratch/601614ff46a5/research_tmp/pocket4_calibration_alpha_envelope_20261218/RESULT.json",
+  "rules": {
+    "alpha_zero": "exact prior branch is enclosed by same outward component bounds",
+    "argmax": "first legal index; earlier competitors strict; zero slopes checked without division",
+    "floating_contract": "binary64 u=2^-53; conservative eta=2^-1022; original normalization gates covered by tau=2^-16; admitted finite nonnegative outputs only",
+    "method": "exact binary-storage rationals; 84 endpoint inequalities; 14 interval bounds; 14 closed-form ideal oracle vertices",
+    "oracle": "S(alpha)=sum prior + alpha*(1-sum mean), never silently one"
+  },
+  "schema": "hepta.pocket4.calibration-alpha-envelope-protocol.v1",
+  "scope": "Fixed saved prior and mean only. Ideal alpha full nonnegative-intercept interval capped at one; uniform binary64 outer envelope also includes the recorded floating cap. No refitting prior/mean, new prediction, candidate, parameter or profile mutation. Original 32 labels are already exposed; label-conditioned Brier oracle is a lower bound, not a deployable predictor.",
+  "worker_sha256": "9011a39c1fcd86b26f105d535985aba60f67196da09abe8f0b9024a1bec4d6df"
+}

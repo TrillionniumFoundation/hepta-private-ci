@@ -1,0 +1,89 @@
+{
+  "automatic_retry": false,
+  "budgets": {
+    "AS": 268435456,
+    "CPU": [
+      10,
+      11
+    ],
+    "FSIZE": 4194304,
+    "NOFILE": 64,
+    "affinity": [
+      0
+    ],
+    "internal_CPU": 8,
+    "internal_wall": 25,
+    "nice": 15,
+    "wall_mechanism": "default fatal SIGALRM in same fixed process",
+    "wall_seconds": 30
+  },
+  "inputs": [
+    {
+      "bytes": 878592,
+      "path": "/tmp/wsp601614-currenth-head50-preparation-20261220-v1/inputs14/CURRENT_H48.f64le",
+      "role": "H",
+      "sha256": "09503668f821fa85c051c132f5f508fdaf5c999c57f40fedc3c0e1d39f634c0f"
+    },
+    {
+      "bytes": 13728,
+      "path": "/tmp/wsp601614-currenth-head50-preparation-20261220-v1/inputs14/MASKS.uint8",
+      "role": "MASK",
+      "sha256": "b54ee6d1adec130f281fde9e57e68eae3b51150191ffa247b53b71bb927655b1"
+    },
+    {
+      "bytes": 2288,
+      "path": "/tmp/wsp601614-currenth-head50-preparation-20261220-v1/inputs14/LABELS.uint8",
+      "role": "LABEL",
+      "sha256": "99651de4c5bfee28a944a669ff9048cbef7ac222a52db196f4401d8caf93e9c2"
+    },
+    {
+      "bytes": 199502,
+      "path": "/tmp/wsp601614-currenth-head50-preparation-20261220-v1/inputs14/ROW_IDENTITIES.json",
+      "role": "ROW",
+      "sha256": "532c35ffc953b190090b15266cda62008c927a29b4ce04ea2cfd5e6e21c7e5f6"
+    },
+    {
+      "bytes": 23298,
+      "path": "/tmp/wsp601614-jointqb-inner-public-preparation-20261220-v1/worker.py",
+      "role": "JOINT_WORKER",
+      "sha256": "9a3956a3a5f3f43327ff88d85d7c8964797eed8df02e8ff3f2f2cef773e1a778"
+    },
+    {
+      "bytes": 6660,
+      "path": "/tmp/wsp601614-jointqb-inner-public-preparation-20261220-v1/PROTOCOL_FROZEN.json",
+      "role": "JOINT_PROTOCOL",
+      "sha256": "8d5eca2894f7166c4ac20080f1f575ac0d37b4e74d4aedba44ebd20ce82b324d"
+    }
+  ],
+  "launcher": {
+    "bytes": 1269,
+    "path": "/workspace/scratch/601614ff46a5/research_resume21/stoprank_preparation/launcher.py",
+    "role": "launcher",
+    "sha256": "fbed2d1d8f4e425d0a4ada4283615e7a561293212e4881696210e633f2743d56"
+  },
+  "method": {
+    "bytes": 2219,
+    "path": "/workspace/scratch/601614ff46a5/research_resume21/stoprank_preparation/METHOD_ZH.md",
+    "role": "method",
+    "sha256": "99bae002fe9c7a35278e5919971ad4608bf695cd9d344d1699e7d6d2b8980d2f"
+  },
+  "output_root": "/workspace/scratch/601614ff46a5/research_resume21/stoprank_execution_v1",
+  "prime": 65537,
+  "provider_reason": "priority normal Colab staging failed and Kaggle all HTTP_ERROR; distinct exact integer check, no original science retry",
+  "python": {
+    "bytes": 13363368,
+    "requested_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "resolved_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+  },
+  "reference_sources_executed": false,
+  "schema": "hepta.stoprank.frozen-protocol.v1",
+  "scientific_key": "wsp601614-stoprank-exact-20261220-v1",
+  "worker": {
+    "bytes": 8441,
+    "path": "/workspace/scratch/601614ff46a5/research_resume21/stoprank_preparation/stoprank.py",
+    "role": "worker",
+    "sha256": "32b2eed3112e81ec440b6dd7643c25ba970199f128b38689a102148139936bb4"
+  },
+  "worker_sha256": "32b2eed3112e81ec440b6dd7643c25ba970199f128b38689a102148139936bb4"
+}

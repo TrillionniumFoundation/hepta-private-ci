@@ -1,0 +1,210 @@
+{
+  "failure_policy": {
+    "automatic_retry": false,
+    "fixed_rows_continue_after_word_mismatch": true,
+    "full_child_prefix_retained": true,
+    "platform_repair_or_venue_change": false,
+    "profile_or_source_failure_stops_before_actor": true
+  },
+  "frozen_rows": [
+    {
+      "case_id": "old33_08_train_07",
+      "state_index": 23,
+      "states": 319
+    },
+    {
+      "case_id": "old33_10_train_09",
+      "state_index": 4,
+      "states": 311
+    },
+    {
+      "case_id": "exposed128_iid_46",
+      "state_index": 62,
+      "states": 991
+    }
+  ],
+  "inputs": {
+    "bundle": {
+      "bytes": 943781,
+      "path": "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_h_preparation_v1/CAPTURE_INPUTS_FROZEN.private.zip",
+      "sha256": "48433225a9ef4e9177032091dda9c227eca427943179686bc8adbec7da70fbca"
+    },
+    "inventory": [
+      {
+        "bytes": 1460,
+        "name": "ORIGINAL_NUMERIC_PROFILE_BEFORE.json",
+        "sha256": "9342519c31664d5a64f7eb9af74c778a39c2c7a446213116029c353d5ea8d24b"
+      },
+      {
+        "bytes": 5280,
+        "name": "THREE_STATE_SOURCE_MAPPING.private.json",
+        "sha256": "c193985a0b00bf7c4a237b793a10dad0e1daf272b1491f6011bd34bf948a4d9d"
+      },
+      {
+        "bytes": 162019,
+        "name": "models/native_final.json.gz",
+        "sha256": "fcfcab250494f24bdbf63d086aa6b8246ac35e13f4978cfb432eb033feb29348"
+      },
+      {
+        "bytes": 162023,
+        "name": "models/reference_r3.json.gz",
+        "sha256": "90bfccc4a25c7facf56fa960f6cd613ee994602a7ed7cc97b3e9ec8ea80b1aff"
+      },
+      {
+        "bytes": 4445,
+        "name": "original_source/joint_deploy.py",
+        "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+      },
+      {
+        "bytes": 12845,
+        "name": "original_source/joint_task.py",
+        "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+      },
+      {
+        "bytes": 12163,
+        "name": "original_source/legacy_task.py",
+        "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+      },
+      {
+        "bytes": 396400,
+        "name": "saved_forward/exposed128_iid_46/native_final_FORWARD.f64le",
+        "sha256": "d4217693d5d1993564beb5590e9e7c3270d3d51f9dade605bb70f8ce704b1936"
+      },
+      {
+        "bytes": 396400,
+        "name": "saved_forward/exposed128_iid_46/reference_r3_FORWARD.f64le",
+        "sha256": "03fa576054a092d3f70e2f191b21e713f85abb8525cfc39b801d2478fb60979c"
+      },
+      {
+        "bytes": 127600,
+        "name": "saved_forward/old33_08_train_07/native_final_FORWARD.f64le",
+        "sha256": "ad5ae2c681e11d3814fcda51437dd50bd823dfbc8ad3660723aadf9de47ae814"
+      },
+      {
+        "bytes": 127600,
+        "name": "saved_forward/old33_08_train_07/reference_r3_FORWARD.f64le",
+        "sha256": "723ae63c5ed29403ee2116fac878679a5b79e481ca95f201863774123484fc06"
+      },
+      {
+        "bytes": 124400,
+        "name": "saved_forward/old33_10_train_09/native_final_FORWARD.f64le",
+        "sha256": "8f16dacd20d7015b776d0176c0ca87b8f2e98223c1143788588610a8dade17cf"
+      },
+      {
+        "bytes": 124400,
+        "name": "saved_forward/old33_10_train_09/reference_r3_FORWARD.f64le",
+        "sha256": "8f4de697986d8bd62f0e37cbc62acd261cc053cdef69be28f4d6af1b0d5a7ea0"
+      },
+      {
+        "bytes": 34007,
+        "name": "worlds/exposed128_iid_46/INPUTS.json.gz",
+        "sha256": "ffc43fca21f8365c090172257a36569eebbc0400af96036dfbc3dfedd20468b6"
+      },
+      {
+        "bytes": 9972,
+        "name": "worlds/old33_08_train_07/INPUTS.json.gz",
+        "sha256": "f9f118b5931dd7f1e57854c8b02893d08b9fe9657cd6a95c60bc84fc6b67206f"
+      },
+      {
+        "bytes": 12295,
+        "name": "worlds/old33_10_train_09/INPUTS.json.gz",
+        "sha256": "f5310a56eb6c404461c7502a066382e2d4b1f00082e4ada854a0c08dcf2345ea"
+      }
+    ]
+  },
+  "limits": {
+    "DP_calls": 0,
+    "R3_complete_Actor_calls": 3,
+    "absolute_process_cpu_stop_seconds": 4.5,
+    "action_argmax_calls": 0,
+    "actual_parameter_F64_word_bindings": 4520,
+    "captured_H_boundedness_checks": 144,
+    "child_output_bytes": 4194304,
+    "clip_calls": 6,
+    "exp_calls": 6,
+    "file_bytes": 4194304,
+    "hidden_tanh48_calls": 3,
+    "native_complete_Actor_calls": 0,
+    "native_head_only_calls": 3,
+    "new_candidate_checkpoints": 0,
+    "optimizer_calls": 0,
+    "output_F64_word_comparisons": 300,
+    "prior_argmin_calls": 6,
+    "sigmoid_calls": 6,
+    "training_steps": 0,
+    "worker_wall_stop_seconds": 13
+  },
+  "method_pin": {
+    "bytes": 9199,
+    "path": "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_h_preparation_v1/METHOD_SOURCE_ONLY_ZH.md",
+    "sha256": "c69d0f2783eb20ad9eba3a273b140de8e99105d9708aaa245653b2d77856eae6"
+  },
+  "parent_wait4_required": true,
+  "physical_venue": "ai395 original configured ordinary host and original task venv; not a Colab attestation",
+  "provider_attestation": false,
+  "schema": "wsp.fixed177.three-state-h.protocol.v1",
+  "scientific_key": "wsp601614-fixed177-three-state-h-20261220-v1",
+  "scientific_output_root": "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_h_execution_v1/work/scientific",
+  "scientific_process_budget": {
+    "address_space_bytes": 536870912,
+    "affinity_count": 1,
+    "cpu_seconds": [
+      5,
+      6
+    ],
+    "file_bytes": 4194304,
+    "nice": 15,
+    "nofile": 64,
+    "wall_seconds": 15
+  },
+  "semantics": {
+    "Fresh6_read": false,
+    "additional_state447_retained": true,
+    "all_128_previously_exposed": true,
+    "current_cloud_input_cap_reason_for_local_selection": false,
+    "new_all_candidate_FP_bound": false,
+    "new_whole_damage_coverage": false,
+    "numeric_profile_identity_and_finite_word_check_separate": true,
+    "old_H_replaced": false,
+    "original46686_or177_outcome_changed": false,
+    "three_points_necessary_R3_restoration_goal_for_all_future_policies": false,
+    "venue_reason": "original numerical image and saved output provenance, with finite all300-word gate"
+  },
+  "source_pins": {
+    "actual_actor.py": {
+      "bytes": 4011,
+      "path": "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_h_preparation_v1/source/actual_actor.py",
+      "sha256": "ee47ac6bce76127449f5183ec16d3a5a583ed254532f5d79039f91f18a26aca5"
+    },
+    "capture_guard.py": {
+      "bytes": 6298,
+      "path": "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_h_preparation_v1/source/capture_guard.py",
+      "sha256": "ae535d20ec5cb9439b79412e3683365c8c9264385e01ca77652780a8054c30b9"
+    },
+    "capture_observer.py": {
+      "bytes": 3836,
+      "path": "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_h_preparation_v1/source/capture_observer.py",
+      "sha256": "20b5b907e3560183c57c92c654321b606a714989afb170cd85d59519d141feff"
+    },
+    "capture_three.py": {
+      "bytes": 16967,
+      "path": "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_h_preparation_v1/source/capture_three.py",
+      "sha256": "c6dee02f2d99f231361eaca4a76ecf413e71a95b5d1f01421b96b47a004f7434"
+    },
+    "value_io.py": {
+      "bytes": 5655,
+      "path": "/home/qq/.local/share/hepta-research/wsp601614-value177-20261220/three_state_h_preparation_v1/source/value_io.py",
+      "sha256": "c6380b14ae8add2bdc34376206cced13c75e2fd044567e048d8a3b2de2731cdf"
+    }
+  },
+  "upstream_original_input_recovery": {
+    "bytes": 934513,
+    "library_file_id": "libfile_fde3_f-8424e5bab1988191b776a84c98010697_8da960a3c0b48191a74898256d846263",
+    "sha256": "6860ab7b0b29c6df37157cbeed7e30772c8c7979eed42b8a6ef73502b4f78b54"
+  },
+  "upstream_original_results": {
+    "bytes": 14585276,
+    "library_file_id": "libfile_fde3_f-b9618be1c25481918d94bcd48d0fa48c_8da960a3c0b48191a74898256d846263",
+    "sha256": "5ac814cec5b5787d5507f1a370073467d17d72f3633a77bd461c3d8ada0fa291"
+  }
+}

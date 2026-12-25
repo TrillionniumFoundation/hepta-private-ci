@@ -1,0 +1,124 @@
+--- reviewed_common_fallback/run_once.py
++++ native_endpoint/run_once.py
+@@ -1,4 +1,4 @@
+-"""One finite local fallback around the unchanged Q147 compiler entry.
++"""One finite local diagnostic around the reviewed unique native endpoint entry.
+ 
+ Parent: stdlib byte verification, one Popen, process limits, original streams,
+ artifact pins. No scientific/numerical import, retry, cloud SDK, or cloud write.
+@@ -7,7 +7,7 @@
+ from pathlib import Path
+ 
+ HERE=Path(__file__).resolve().parent
+-ENVELOPE_SHA256="48881d370f18cfea951e410e5db45d4cf2872e700e6d3dd349e2229de8c51677"
++ENVELOPE_SHA256="652d75a7ae313097a7a3d097eba9a75657c0c7a727528ea5eae14055fa192f8b"
+ START=time.monotonic()
+ CPU_START=time.process_time()
+ CHILD=None
+@@ -42,8 +42,8 @@
+     root=Path(e["input_root"])
+     need(root.is_dir() and root.resolve()==root and not root.is_symlink(),"original input directory")
+     names={x["name"] for x in e["inputs"]}
+-    need(len(names)==13 and {p.name for p in root.iterdir()}==names,"exact thirteen files")
+-    need(sum(x["bytes"] for x in e["inputs"])==8011250,"original total bytes")
++    need(len(names)==11 and {p.name for p in root.iterdir()}==names,"exact eleven files")
++    need(sum(x["bytes"] for x in e["inputs"])==e["actual_private_input_bytes"]<=8<<20,"frozen bounded total bytes")
+     for item in e["inputs"]:
+         need(Path(item["name"]).name==item["name"],"input leaf")
+         checked(root/item["name"],item,True)
+@@ -64,7 +64,7 @@
+     signal.signal(signal.SIGXCPU,signal.SIG_DFL)
+     signal.signal(signal.SIGALRM,signal.SIG_DFL)
+     signal.alarm(60)  # Child wall bound survives loss of the parent.
+-    os.write(2,encode({"schema":"hepta.local-fallback.pre-exec-resources.v1",
++    os.write(2,encode({"schema":"hepta.local-endpoint.pre-exec-resources.v1",
+         "CPU":[45,46],"AS":[1073741824,1073741824],"FSIZE":[4194304,4194304],
+         "NOFILE":[64,64],"CORE":[0,0],"affinity":[cpu],"nice":15,
+         "scientific_entry_not_yet_execed":True}))
+@@ -74,10 +74,10 @@
+ def main():
+     global CHILD
+     os.umask(0o077);signal.signal(signal.SIGALRM,alarm);signal.alarm(75)
+-    raw=(HERE/"FALLBACK_ENVELOPE_FROZEN.json").read_bytes()
++    raw=(HERE/"LOCAL_ENVELOPE_FROZEN.json").read_bytes()
+     need(sha(raw)==ENVELOPE_SHA256,"frozen envelope")
+     e=json.loads(raw)
+-    need(e["scientific_key"]=="wsp601614-q147-same939b-common-20261220-v1"
++    need(e["scientific_key"]=="wsp601614-q147-native-final-rn32-original46686-20261220-v1"
+          and e["maximum_scientific_child_launches"]==1 and e["automatic_retry"] is False,"one owning key")
+     root=Path(e["execution_root"])
+     need(root.is_absolute() and ".." not in root.parts and not root.exists(),"create-only execution root")
+@@ -85,9 +85,9 @@
+     control.mkdir(mode=0o700);work.mkdir(mode=0o700)
+     write(control/"CLAIM.json",{"scientific_key":e["scientific_key"],"parent_pid":os.getpid(),
+         "envelope_sha256":ENVELOPE_SHA256,"monotonic_ns":time.monotonic_ns(),"automatic_retry":False})
+-    write(control/"FALLBACK_ENVELOPE_FROZEN.json",raw)
++    write(control/"LOCAL_ENVELOPE_FROZEN.json",raw)
+     write(control/"run_once.py",Path(__file__).read_bytes())
+-    result={"schema":"hepta.q147.local-fallback-process-receipt.v1","scientific_key":e["scientific_key"],
++    result={"schema":"hepta.q147.native-endpoint-local-process-receipt.v1","scientific_key":e["scientific_key"],
+         "subprocess_launch_attempts":0,"scientific_child_launches":0,"child_exit_code":None,
+         "child_timed_out":False,"launch_error":None,"input_bytes_unchanged_after":False,
+         "official_Colab_attestation_claimed":False,"cloud_identity_replayed":False,
+@@ -95,15 +95,36 @@
+     code=2;child_wall=None;before=resource.getrusage(resource.RUSAGE_CHILDREN)
+     try:
+         need(sys.executable==e["python"],"selected normal interpreter")
+-        need("numpy" not in sys.modules and "compile_only_worker" not in sys.modules,"parent import isolation")
++        need(all(name not in sys.modules for name in ("numpy","native_endpoint_worker","endpoint_binding",
++            "freeze_native_endpoint","load_shared_problem","exact_shared_final")),"parent import isolation")
+         input_check(e);entry=Path(e["entry"]["path"]);checked(entry,e["entry"])
+-        proof=json.loads(checked(e["cloud_zero_dispatch_review"]["path"],e["cloud_zero_dispatch_review"]))
+-        need(proof["compiler_invocations_via_this_attempt"]==0
+-             and proof["science_wrapper_dispatch_count_in_this_unique_attempt"]==0,"bound cloud zero-dispatch proof")
++        upstream={name:json.loads(checked(item["path"],item))
++                  for name,item in e["upstream_terminal_originals"].items()}
++        process=upstream["NATIVE_PROCESS_RECEIPT.json"]
++        terminal=upstream["NATIVE_EXEC_TOOL_OBSERVATION.json"]["terminal"]
++        retained=upstream["NATIVE_ROOT_FULL_BYTE_REVIEW.json"]
++        post=upstream["NATIVE_POSTCHECK.json"]
++        native=upstream["NATIVE_RESULT.json"]
++        need(process["scientific_key"]==native["scientific_key"]==e["native_scientific_key"]
++             and process["child_exit_code"]==0 and process["child_timed_out"] is False
++             and terminal["exit_code"]==0 and native["execution_completed"] is True
++             and retained["all17_actual_artifact_full_SHA_verified"] is True
++             and retained["all55_original_logical_objects_full_SHA_verified"] is True
++             and post["rounded_F32_candidate_created"] is False
++             and post["projection"]["all_rows_exactly_feasible"] is False,
++             "actual completed native point, retained negative posterior, zero prior F32 candidate")
+         protocol=json.loads((Path(e["input_root"])/"PROTOCOL_FROZEN.json").read_bytes())
+         need(protocol["scientific_key"]==e["scientific_key"]
+              and protocol["all_venues_combined_scientific_executions"]==1
+-             and protocol["maximum_common_compilations"]==1,"original scientific contract")
++             and protocol["maximum_common_compilations"]==0
++             and protocol["maximum_candidates"]==1 and protocol["maximum_RN32_coordinates"]==147
++             and protocol["all_original_constraint_checks_including_radius"]==46686
++             and protocol["resource"]==e["scientific_resource"]
++             and protocol["actual_private_input_bytes"]==e["actual_private_input_bytes"]
++             and protocol["collect_max_bytes"]==12582912
++             and all(protocol[name]==0 for name in ("solver_calls","training_steps","native_target_calls",
++                "native_projection_postcheck_calls","body_H_recomputations","Actor_calls","DP_calls",
++                "witness_selection_calls","new_labels")),"reviewed single-endpoint scientific contract")
+         write(control/"LOCAL_INPUT_ATTESTATION_BEFORE.json",{"schema":"hepta.local-input-byte-attestation.v1",
+             "official_provider_attestation":False,"files":e["inputs"],"entry":e["entry"],
+             "protocol":e["scientific_protocol"],"complete_original_bytes_verified":True})
+@@ -148,7 +169,7 @@
+                 need(stat.S_ISREG(info.st_mode) and info.st_nlink==1 and not path.is_symlink()
+                      and info.st_size<=4<<20,"regular bounded retained artifact")
+                 data=path.read_bytes();need(len(data)==info.st_size,"complete retained file")
+-                total+=len(data);need(total<=33554432,"original 32MiB collection cap")
++                total+=len(data);need(total<=protocol["collect_max_bytes"]==12582912,"reviewed 12MiB collection cap")
+                 artifacts.append({"path":name,"present":True,"bytes":len(data),"sha256":sha(data)})
+             else: artifacts.append({"path":name,"present":False})
+         write(control/"LOCAL_ARTIFACT_MANIFEST.json",{"schema":"hepta.local-retained-artifacts.v1",
+@@ -176,7 +197,9 @@
+             children_resources_after=usage(after),
+             parent_resources_after=usage(resource.getrusage(resource.RUSAGE_SELF)),
+             envelope_sha256=ENVELOPE_SHA256,
+-            supervisory_costs_separate_from_scientific_counts=True)
++            supervisory_costs_separate_from_scientific_counts=True,
++            child_CPU_accounting_method="Popen.wait plus RUSAGE_CHILDREN delta; not explicit wait4",
++            upstream_negative_native_inner_RESULT_modified=False)
+         for name in ("stdout.log","stderr.log"):
+             path=control/name
+             if path.exists():

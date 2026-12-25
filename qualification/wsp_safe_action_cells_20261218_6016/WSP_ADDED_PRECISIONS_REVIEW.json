@@ -1,0 +1,15 @@
+{
+  "findings": [
+    "g=max(y,P) via binary inequalities correctly activates action-only protection independently of reach.",
+    "sum z=g picks exactly one legal shared action. Fixed protected action must be separately forced, as stated.",
+    "Positive-support propagation depends on y_s^law, not g: an unreachable action-only protected point does not spuriously become a value root.",
+    "A value-protected state is explicitly an extra law root; C_K restrictions apply when y=1. Guarded no-good keeps mandatory protection active.",
+    "Tower-property correction and rho2-negative early rejection address prior precision notes."
+  ],
+  "new_science_calls": 0,
+  "reviewer": "wsp_literature",
+  "scope": "Only added proposition2 proof wording, rho2 boundary and reach/protection lines inspected; no new empirical or scientific execution",
+  "status": "ADDED_PRECISIONS_MATHEMATICALLY_CONSISTENT",
+  "subject_bytes": 14920,
+  "subject_sha256": "0042daa3782cb167485af82c0a0dd0b83e5fa297f3c98983c9a6a8e6b7945a78"
+}

@@ -1,0 +1,54 @@
+{
+  "AS_bytes": 1073741824,
+  "CPU_hard_seconds": 180,
+  "FSIZE_bytes": 16777216,
+  "active_set_update_cap": 0,
+  "autograd_endpoint_reads": 0,
+  "compute_route": "Local exact-arithmetic proof on saved data. Latest cloud eligibility is UNKNOWN; 576308-byte frozen input exceeds Colab source-only transfer limit, and no qualified full-input cloud route is available. No dependency on local BLAS numeric output for the proof.",
+  "cpu": 1,
+  "decision": "Require exact KKT, all3423rows+294boxes, direct rational RN32 matching entire previously frozen safetensors SHA. Otherwise reject without retry. Never replace original false planning gate.",
+  "exact_linear_solve_cap": 1,
+  "execution_root": "/workspace/scratch/601614ff46a5/research_tmp/exact_q147_kkt_20261218_v1",
+  "expected_stored_candidate_sha256": "6c97919fcac25af82e61691c05e66ad2fa4dd101cedfcb6c63c0066a51ae9d95",
+  "fixed_support": [
+    966,
+    1732,
+    1909,
+    2658
+  ],
+  "fresh128_reads": 0,
+  "input_pins": {
+    "inputs/CANDIDATE_FROZEN.safetensors": {
+      "bytes": 17592,
+      "sha256": "6c97919fcac25af82e61691c05e66ad2fa4dd101cedfcb6c63c0066a51ae9d95"
+    },
+    "inputs/COMPILED_INNER.json.gz": {
+      "bytes": 339997,
+      "sha256": "5e793151cd5c374d6412bf7c053bdfbcd62e0715c82370106c1f24311eace413"
+    },
+    "inputs/PROTECTED_INPUTS.private.npz": {
+      "bytes": 576308,
+      "sha256": "e175023ff8c0e68077f7dc2409a9430cd4af0951c67bedaf09b516aeab7362c8"
+    },
+    "inputs/SOLVER_OUTPUT.npz": {
+      "bytes": 1571,
+      "sha256": "7416c435d92d51c6f76f5c46749f2fa126a6dbe2a1224da03af7920da5f19c5b"
+    },
+    "inputs/robust_inner.py": {
+      "bytes": 9612,
+      "sha256": "d89c9fc90982a5217c62ac32df98d5ff2d565fbf7cdf39e2e89bd6081124bf61"
+    }
+  },
+  "launcher_sha256": "4c68cf8d78a0037f84b24640109185f01aa216b8366e241659cb17d0abc21ce4",
+  "new_Actor": 0,
+  "new_DP": 0,
+  "new_SLSQP": 0,
+  "new_backward": 0,
+  "new_entropy": 0,
+  "new_worlds": 0,
+  "rational_zero_sign_rule": "store exact zero as +0",
+  "schema": "hepta.exact-Q147-fixed-support-KKT.v1",
+  "support_rule": "all strictly positive original saved SLSQP multipliers; frozen once, no active-set updates",
+  "wall_seconds": 210,
+  "worker_sha256": "68a3e5c4bbca3525b49959f281e4add65fc2017d5acb3edcd9c0456729c39543"
+}

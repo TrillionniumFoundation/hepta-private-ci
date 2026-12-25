@@ -1,0 +1,47 @@
+--- prior_actual_segment_scientific_entry.py
++++ scientific_entry.py
+@@ -14,8 +14,8 @@
+ from io import BytesIO
+ 
+ sys.dont_write_bytecode=True
+-KEY="wsp601614-q147-anchor-segment-rn32-original46686-20261220-v1"
+-PROTOCOL_SHA256="69745e7f5c4f3dd4c81e029877311b386718852a488881ee1630983a67629bcd"
++KEY="wsp601614-q147-onecoord-family-original46686-20261220-v1"
++PROTOCOL_SHA256="8b449cdc15a09c7f48710bb1209e7bd396c090c846a6e616ebe14417fd92e9bc"
+ START_WALL=time.monotonic()
+ 
+ def need(ok,message):
+@@ -101,10 +101,10 @@
+        "final protocol, not this source-only template")
+   names={item["name"] for item in protocol["data_inputs"]}
+   need(len(names)==8,"all eight immutable shared files")
+-  evidence=protocol["endpoint_evidence"]
+-  qualification=protocol["arithmetic_qualification"]
+-  need(evidence["name"]=="SEGMENT_ENDPOINTS.zip"
+-       and qualification["name"]=="RATIONAL_RN32_QUALIFICATION.zip","two separate completed evidence roles")
++  evidence=protocol["baseline_evidence"]
++  qualification=protocol["interval_qualification"]
++  need(evidence["name"]=="ONE_COORDINATE_BASELINE.zip"
++       and qualification["name"]=="RANK_BALL18_QUALIFICATION.zip","two separate completed evidence roles")
+   names.update((evidence["name"],qualification["name"]))
+   names.update(("SOURCE_BUNDLE.zip","PROTOCOL_FROZEN.json"))
+   need({p.name for p in root.iterdir()}==names,"exact twelve normal private inputs")
+@@ -132,14 +132,14 @@
+   for name in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS",
+                "NUMEXPR_NUM_THREADS","VECLIB_MAXIMUM_THREADS","BLIS_NUM_THREADS"):
+    os.environ[name]="1"
+-  active=("anchor_segment_worker","load_shared_problem","exact_shared_final",
+-          "freeze_segment_candidate","segment_binding","segment_plan","rational_f32","exact_f32_round","shared_rows","shared_q147_codec",
++  active=("one_coordinate_worker","load_shared_problem","exact_shared_final",
++          "freeze_coordinate_candidate","coordinate_binding","linear_coordinate_families","f32_coordinate_interval","rational_f32","exact_f32_round","shared_rows","shared_q147_codec",
+           "runtime_guard","numpy")
+   need(all(name not in sys.modules for name in active),"fresh scientific namespace")
+   sys.path.insert(0,str(source.resolve()))
+   stage="worker_import";result["worker_import_started"]=True
+-  worker=importlib.import_module("anchor_segment_worker")
+-  need(Path(worker.__file__).resolve()==(source/"anchor_segment_worker.py").resolve(),
++  worker=importlib.import_module("one_coordinate_worker")
++  need(Path(worker.__file__).resolve()==(source/"one_coordinate_worker.py").resolve(),
+        "only reviewed worker")
+   protocol["_original_sha256"]=PROTOCOL_SHA256
+   stage="scientific_worker"

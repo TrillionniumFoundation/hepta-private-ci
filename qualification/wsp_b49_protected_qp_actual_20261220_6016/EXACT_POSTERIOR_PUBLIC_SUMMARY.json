@@ -1,0 +1,77 @@
+{
+  "candidate_posterior": {
+    "Q147_unchanged": true,
+    "actual_FP_head_or_action_quality_verified": false,
+    "actual_RN32_errors_within_frozen_reserves": true,
+    "actual_head_calls": 0,
+    "all2271_post_round_exact_inner_intervals_passed": false,
+    "candidate": {
+      "bytes": 17592,
+      "path": "CANDIDATE_PROTECTED_QP_B49.safetensors",
+      "sha256": "df2656ed503829433ea5a9bcab3a3b5899194c54ce20dee6618b53cadd98b7c1"
+    },
+    "deployment_eligible": false,
+    "failed_selected_positions": [
+      2117,
+      2203,
+      2263,
+      2277
+    ],
+    "full196_L2_to_original_R_squared": {
+      "denominator": "295147905179352825856",
+      "numerator": "1075650382004391808053"
+    },
+    "ideal_protected2271_R4_eta_feasibility_verified": false,
+    "non_B_all_checkpoint_bytes_unchanged": true,
+    "original_R4_norm_gate_passed": true,
+    "original_eta_half_stored_step_gate_passed": false,
+    "stored_B49_delta_Linf": {
+      "denominator": "67108864",
+      "numerator": "33554433"
+    }
+  },
+  "certificate": {
+    "all_state_target_or_actual_FP_domain_exclusion_admitted": false,
+    "constraint_convention": "A delta <= b; lambda >= 0",
+    "dual_available": true,
+    "dual_construction": "lambda_i=max(0, saved finite solver multiplier_i), exactly once; no new solver",
+    "exact_KKT_for_fixed_reserved_inner_QP_verified": false,
+    "exact_dual_objective_lower_bound": {
+      "denominator": "210624583337114373395836055367340864637790190801098222508621955072",
+      "numerator": "2106629337608766407085890942926017196086079486268644710030175644162011"
+    },
+    "exact_raw_primal_minus_dual": {
+      "denominator": "210624583337114373395836055367340864637790190801098222508621955072",
+      "numerator": "-2106245833386889806942934572421583790405302205380362930636338413967323"
+    },
+    "fixed_reserved_inner_continuous_R4_domain_excluded_by_exact_dual": true,
+    "minimum_exact_slack": {
+      "denominator": "20769187434139310514121985316880384",
+      "numerator": "-4174840335654375057571997448952039"
+    },
+    "most_negative_constraint_index": 4494,
+    "objective": "0.5 ||delta+d0||^2",
+    "raw_full196_to_R_squared": {
+      "denominator": "21267647932558653966460912964485513216",
+      "numerator": "77508779119468215937394604063479130089"
+    },
+    "raw_objective_exact": {
+      "denominator": "42535295865117307932921825928971026432",
+      "numerator": "77448060832167564174248790925781067753"
+    },
+    "raw_vector_exactly_feasible_for_all4640": false,
+    "raw_violation_count": 46,
+    "this_does_not_exclude_all_B49_or_all_stored_F32_candidates": true
+  },
+  "no_new_numerical_evaluation": true,
+  "raw_weights_H_rows_candidate_and_multipliers_remain_private": true,
+  "schema": "hepta.protected2271-qp-private-posterior-public-scalar-summary.v1",
+  "source_certificate": {
+    "bytes": 11297,
+    "sha256": "f8da7f2028f28dad5a4bbdc034a63bc0a424654a98db45bb1645c81f01fded80"
+  },
+  "source_posterior": {
+    "bytes": 6735,
+    "sha256": "a97879a8131a180d5aed2dd8deb3922632b7b89e7b671cbb27eb9f3f50549aa5"
+  }
+}

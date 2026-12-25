@@ -1,0 +1,67 @@
+{
+  "schema": "hepta-colab-registered-stage-route-new-function-qualification-v1",
+  "authorization": "SOURCE_ONLY; await root review of exact READY; no target execution yet",
+  "preparation_directory": "/workspace/scratch/601614ff46a5/research_resume21/colab_control/phase_sink_registered_route_functional_preparation_v1",
+  "execution_directory": "/workspace/scratch/601614ff46a5/research_resume21/colab_control/phase_sink_registered_route_functional_execution_v1",
+  "cases": [
+    "test_01_original_registered_runner_passes_unchanged_observer_guard",
+    "test_02_current_registered_runner_uses_same_strict_readonly_path",
+    "test_03_unregistered_original_runner_is_not_replaced_by_current",
+    "test_04_original_full_closure_change_refuses_before_provider",
+    "test_05_account_binding_mismatch_refuses_before_any_provider",
+    "test_06_registered_but_unreviewed_adapter_abi_is_refused",
+    "test_07_config_change_during_normal_verification_refuses_without_retry"
+  ],
+  "case_count": 7,
+  "old_15_7_6_11_tests_allowed": false,
+  "science_allowed": false,
+  "sdk_or_network_or_real_account_or_registry_allowed": false,
+  "python": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "resolved_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "bytes": 13363368,
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "nlink": 1
+  },
+  "limits": {
+    "child_cpu_soft": 5,
+    "child_cpu_hard": 6,
+    "child_wall_seconds": 15,
+    "child_address_space_bytes": 268435456,
+    "child_core_bytes": 0,
+    "child_file_bytes": 8388608
+  },
+  "child_count": 1,
+  "child_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/workspace/scratch/601614ff46a5/research_resume21/colab_control/phase_sink_registered_route_functional_preparation_v1/child_once.py"
+  ],
+  "entry_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/workspace/scratch/601614ff46a5/research_resume21/colab_control/phase_sink_registered_route_functional_preparation_v1/run_once.py"
+  ],
+  "failure_policy": "preserve original status/streams/available fixture prefix; no automatic retry or budget change",
+  "source_body_changes": false,
+  "native_dispatcher_guards_changed": false,
+  "normal_HOME_and_pwd_preserved": true,
+  "parent_bookkeeping_cost_reported_separately": true,
+  "extra_metadata_reads": [
+    "own /proc/PID/stat",
+    "own /proc/self/fd descriptor targets for exact dir_fd open resolution"
+  ],
+  "fixture_retention": {
+    "files_per_case": 128,
+    "content_bytes_per_case": 4194304,
+    "single_file_bytes": 2097152,
+    "phase": "doCleanups before original cleanup, including available failed-setUp prefix"
+  },
+  "production_installation_or_registry_write": false
+}

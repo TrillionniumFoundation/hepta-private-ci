@@ -1,0 +1,38 @@
+{
+  "disposition": "CPU inheritance blocker fixed before execution; no remaining static blocker in reviewed requested scope; root final frozen manifest still required",
+  "executed_launcher": 0,
+  "executed_model_forward": 0,
+  "files": {
+    "PROTOCOL_DRAFT.json": {
+      "bytes": 13451,
+      "sha256": "0bef777dc4058a36bfd8cdbef51fa4699530684cdce9120433e8e90ca682dfbb"
+    },
+    "source/launch_probe.py": {
+      "bytes": 6031,
+      "sha256": "f60567906ff6ad17d8c6a74d714586e4ad90a48dcc713f52aa3541c155e5ce93"
+    },
+    "source/probe_worker.py": {
+      "bytes": 20793,
+      "sha256": "938782a712094ae666985e5b1247b81392b7dda027095ebefb260170f5777547"
+    }
+  },
+  "limits": [
+    "six complete forwards additionally execute six PRICE final-layer, six ACT final-layer and two cached parent-scorer replays; these are declared counters, not six total primitive forward calls",
+    "same historical observed two inputs do not constitute fresh holdout or model-quality improvement",
+    "under a fatal resource kill only already-fsynced captures/stdout and outer durable status may survive; no guaranteed worker finally receipt"
+  ],
+  "remote_calls_for_review": 0,
+  "repair": "CPU_INHERITANCE_REPAIR_RECEIPT.json",
+  "reviewed_properties": [
+    "full_forward_attempts<=6 and encoder_pre_hook<=6 independently bound complete encoder invocations; completed and encoder counts must both equal 6",
+    "captures are actual pre-hook tensors from the original full parent/historical/current model path; unmerged original final PRICE/ACT layers replay separately and count6 each",
+    "cached parent scorer replay uses historical child actual marker features with parent weights and exact comparison against complete parent forward; two replays counted",
+    "CPU path is original enforce_gpu=False and current installed tokenizer; comparison with historical ROCm is declared fixed atol1e-5/rtol1e-4 rather than bit identity",
+    "worker requires cgroup v2 finite MemoryMax<=8GiB and CPUQuota<=100%, explicitly pins one allowed CPU and all torch threads1 before forward",
+    "each completed endpoint capture is fsynced before later endpoints; phases log counts; fatal CPU/memory kill cannot be called a pass even if final worker RESULT absent",
+    "full logits and captured features must be finite; exact same-CPU last-layer and fixed representation checks are kept separate from cross-backend tolerance",
+    "worker/candidate/base/source full SHA pins retained; no optimizer/backward/candidate creation/broker authorization"
+  ],
+  "reviewer": "hia_runtime_audit",
+  "schema": "hepta.pocket4.independent-static-review.v1"
+}

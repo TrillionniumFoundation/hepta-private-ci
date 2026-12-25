@@ -1,0 +1,34 @@
+--- v1
++++ v2
+@@ -61,8 +61,8 @@
+     return (x>lo or x==lo and r['lower_closed']) and (x<hi or x==hi and r['upper_closed'])
+ 
+ def main():
+-    cpu=time.process_time();wall=time.monotonic();out=HERE/'execution_v1';out.mkdir();pins=[]
+-    save(out/'CLAIM.json',dict(key='wsp4f65-b49-four-cases-independent-saved-audit-20261221-v1',
++    cpu=time.process_time();wall=time.monotonic();out=HERE/'execution_v2';out.mkdir();pins=[]
++    save(out/'CLAIM.json',dict(key='wsp4f65-b49-four-cases-independent-saved-audit-20261221-v2',
+          source_sha256=sha(pathlib.Path(__file__).read_bytes()),automatic_retry=False,Actor_calls=0,DP_calls=0))
+     resource.setrlimit(resource.RLIMIT_CPU,(30,31));resource.setrlimit(resource.RLIMIT_AS,(1<<30,1<<30))
+     result={'review_status':'FAIL'}
+@@ -134,7 +134,9 @@
+         for case,index in sorted(chosen):
+             rec=by[case];orig=original_by[case];report=reports[(case,index)]
+             need(rec['world_input']==orig['world']==report['world_input'],'same world pin')
+-            world=json.loads(member(orig['world']['name']));C['world_JSON_parses']+=1;n=rec['states'];mask=world['masks'][index]
++            world_raw=member(orig['world']['name'])
++            world=json.loads(gzip.decompress(world_raw) if orig['world']['name'].endswith('.gz') else world_raw)
++            C['world_JSON_parses']+=1;n=rec['states'];mask=world['masks'][index]
+             need(n==len(world['states']) and mask==report['mask'] and world['states'][index]==report['state']
+                  and world['public']==report['public'] and 0<=index<n,'world/state identity')
+             need(json.loads(pin(BASE/'four_case_diagnostic_v1'/f'{case}_{index}.json'))==report,'individual original case record')
+@@ -246,7 +248,8 @@
+             full_global_Bellman_table_not_reverified_by_this_local_diagnostic=True,
+             local_safe_sets_are_BP4_reference_and_legal_mask_only_not_N1_R3_required_allowed_contract=True,
+             score_regions_are_relaxations_not_shared_weight_feasibility=True,
+-            quality_rejections_unchanged=True,deployment_admission=False)
++            quality_rejections_unchanged=True,deployment_admission=False,
++            prior_independent_attempt='v1 failed while interpreting the first gzip world member as plain JSON, after 101 file checks and 147 stored B-word decodes but before any H-weight product, Actor or DP. CPU .176837954 seconds; original source, CLAIM, failure and tool receipt preserved. v2 fixes only world-container decoding and review key.')
+     except BaseException:result['error']=traceback.format_exc()
+     finally:
+         result.update(independent_counts=dict(C),independent_CPU_seconds=time.process_time()-cpu,

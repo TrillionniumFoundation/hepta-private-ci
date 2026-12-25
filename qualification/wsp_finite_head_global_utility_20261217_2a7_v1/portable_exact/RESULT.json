@@ -1,0 +1,352 @@
+{
+  "schema": "hepta.shared-head-exact-enumeration.v1",
+  "status": "PASS_EXACT_MATHEMATICAL_ENUMERATION",
+  "counts": {
+    "mathematical_examples": 2,
+    "grid_points": 3362,
+    "real_model_forward": 0,
+    "real_checkpoint_reads": 0,
+    "hepta_worlds_read": 0,
+    "neural_backward": 0,
+    "milp_calls": 0,
+    "rng_calls": 0,
+    "model_writes": 0,
+    "production_admission": 0
+  },
+  "cases": [
+    {
+      "name": "separable",
+      "features": [
+        0,
+        -1,
+        1
+      ],
+      "all_states_margin": "1/20",
+      "total_grid_points": 1681,
+      "feasible_grid_points": 1378,
+      "feasible_policy_count": 6,
+      "global_value": "7/10",
+      "secondary_minimum_l1": "7/20",
+      "baseline_root_value": "1/10",
+      "all_feasible_policies": [
+        {
+          "policy": "000",
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "grid_points": 687,
+          "root_value": "1/10",
+          "minimum_l1": "0/1",
+          "minimum_edit_witness": [
+            "0/1",
+            "-1/5"
+          ],
+          "occupancy": [
+            [
+              "1/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "globally_optimal": false
+        },
+        {
+          "policy": "001",
+          "actions": [
+            0,
+            0,
+            1
+          ],
+          "grid_points": 153,
+          "root_value": "1/10",
+          "minimum_l1": "1/4",
+          "minimum_edit_witness": [
+            "1/10",
+            "-1/20"
+          ],
+          "occupancy": [
+            [
+              "1/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "globally_optimal": false
+        },
+        {
+          "policy": "010",
+          "actions": [
+            0,
+            1,
+            0
+          ],
+          "grid_points": 153,
+          "root_value": "1/10",
+          "minimum_l1": "1/4",
+          "minimum_edit_witness": [
+            "-1/4",
+            "-1/5"
+          ],
+          "occupancy": [
+            [
+              "1/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "globally_optimal": false
+        },
+        {
+          "policy": "101",
+          "actions": [
+            1,
+            0,
+            1
+          ],
+          "grid_points": 132,
+          "root_value": "7/10",
+          "minimum_l1": "7/20",
+          "minimum_edit_witness": [
+            "1/10",
+            "1/20"
+          ],
+          "occupancy": [
+            [
+              "0/1",
+              "1/1"
+            ],
+            [
+              "1/2",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2"
+            ]
+          ],
+          "globally_optimal": true
+        },
+        {
+          "policy": "110",
+          "actions": [
+            1,
+            1,
+            0
+          ],
+          "grid_points": 132,
+          "root_value": "-13/10",
+          "minimum_l1": "7/20",
+          "minimum_edit_witness": [
+            "-1/10",
+            "1/20"
+          ],
+          "occupancy": [
+            [
+              "0/1",
+              "1/1"
+            ],
+            [
+              "0/1",
+              "1/2"
+            ],
+            [
+              "1/2",
+              "0/1"
+            ]
+          ],
+          "globally_optimal": false
+        },
+        {
+          "policy": "111",
+          "actions": [
+            1,
+            1,
+            1
+          ],
+          "grid_points": 121,
+          "root_value": "-3/10",
+          "minimum_l1": "1/4",
+          "minimum_edit_witness": [
+            "0/1",
+            "1/20"
+          ],
+          "occupancy": [
+            [
+              "0/1",
+              "1/1"
+            ],
+            [
+              "0/1",
+              "1/2"
+            ],
+            [
+              "0/1",
+              "1/2"
+            ]
+          ],
+          "globally_optimal": false
+        }
+      ]
+    },
+    {
+      "name": "aliased",
+      "features": [
+        0,
+        0,
+        1
+      ],
+      "all_states_margin": "1/20",
+      "total_grid_points": 1681,
+      "feasible_grid_points": 1468,
+      "feasible_policy_count": 4,
+      "global_value": "1/10",
+      "secondary_minimum_l1": "0/1",
+      "baseline_root_value": "1/10",
+      "all_feasible_policies": [
+        {
+          "policy": "000",
+          "actions": [
+            0,
+            0,
+            0
+          ],
+          "grid_points": 897,
+          "root_value": "1/10",
+          "minimum_l1": "0/1",
+          "minimum_edit_witness": [
+            "0/1",
+            "-1/5"
+          ],
+          "occupancy": [
+            [
+              "1/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "globally_optimal": true
+        },
+        {
+          "policy": "001",
+          "actions": [
+            0,
+            0,
+            1
+          ],
+          "grid_points": 153,
+          "root_value": "1/10",
+          "minimum_l1": "1/4",
+          "minimum_edit_witness": [
+            "1/10",
+            "-1/20"
+          ],
+          "occupancy": [
+            [
+              "1/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ]
+          ],
+          "globally_optimal": false
+        },
+        {
+          "policy": "110",
+          "actions": [
+            1,
+            1,
+            0
+          ],
+          "grid_points": 132,
+          "root_value": "-13/10",
+          "minimum_l1": "7/20",
+          "minimum_edit_witness": [
+            "-1/10",
+            "1/20"
+          ],
+          "occupancy": [
+            [
+              "0/1",
+              "1/1"
+            ],
+            [
+              "0/1",
+              "1/2"
+            ],
+            [
+              "1/2",
+              "0/1"
+            ]
+          ],
+          "globally_optimal": false
+        },
+        {
+          "policy": "111",
+          "actions": [
+            1,
+            1,
+            1
+          ],
+          "grid_points": 286,
+          "root_value": "-3/10",
+          "minimum_l1": "1/4",
+          "minimum_edit_witness": [
+            "0/1",
+            "1/20"
+          ],
+          "occupancy": [
+            [
+              "0/1",
+              "1/1"
+            ],
+            [
+              "0/1",
+              "1/2"
+            ],
+            [
+              "0/1",
+              "1/2"
+            ]
+          ],
+          "globally_optimal": false
+        }
+      ]
+    }
+  ]
+}

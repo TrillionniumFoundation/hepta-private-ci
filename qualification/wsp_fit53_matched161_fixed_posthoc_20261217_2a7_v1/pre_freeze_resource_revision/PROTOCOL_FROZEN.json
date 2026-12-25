@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.matched161.fixed-endpoint-posthoc.v1",
+  "scope": "Already exposed161 fixed endpoints and frozen semantic sets only; no candidate, gate, fitting or sampling changes.",
+  "prior_science_freeze": "05cca2eb0c97b1ba7977b028580f51d25ce5eb7c",
+  "independent_audit_commit": "6f68b433bfa782de724da86d7a5d327bb7d51f90",
+  "source_pins": {
+    "cross_constraints_saved.py": "6de1b339ed484704f651592e85474e2e8e57226dbe352fe6c51a742b6c543a8b",
+    "iid45_saved_explain.py": "d874d467873c4590d3c43316be22ced192819396c19498a2ce87baef37ffb71c",
+    "run_saved_posthoc_once.py": "bb76fbd5347811cca142e7d2ef6b80caf8d4a69707f6fabd3dfa1977c847db14"
+  },
+  "external_identity_files": [
+    {
+      "path": "/tmp/wsp2a7-matched161-complete-snapshot-v1/SCIENTIFIC_OUTPUT_MANIFEST.json",
+      "bytes": 452520,
+      "sha256": "08dfa55d7572556e87145fb3a93a826c857a2729eb6174f171f9b43a6f88c585"
+    },
+    {
+      "path": "/tmp/hepta-reachable-root-repair-2a7-v1/SCIENTIFIC_OUTPUT_MANIFEST.json",
+      "bytes": 456386,
+      "sha256": "83e7f21bf9c537045e6bba9e9c3fe65b25ed3bd9bb2ea049dfaaebe19712690b"
+    },
+    {
+      "path": "/tmp/wsp2a7-matched161-independent-saved-review-v2/REVIEW.json",
+      "bytes": 268058,
+      "sha256": "8b4d3b34d9e3ccce955288b8048c588667283069776480e80cc9618e941b6a6c"
+    }
+  ],
+  "fixed_scripts": [
+    [
+      "cross_constraints_saved.py",
+      "cross_constraints"
+    ],
+    [
+      "iid45_saved_explain.py",
+      "iid45"
+    ]
+  ],
+  "child_timeout_seconds": 45,
+  "outer_limits": {
+    "wall_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15
+  },
+  "python_version": "3.12.3",
+  "numpy_version": "2.3.5",
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "output_root": "/tmp/wsp2a7-matched161-fixed-posthoc-v1/output",
+  "stable_request_id": "wsp2a7-matched161-crossconstraints-iid45-posthoc-v1",
+  "execution": "not started; wait for independent static review and Math desktop handoff",
+  "input_boundaries": {
+    "new_root": "/tmp/wsp2a7-matched161-recovery-v2",
+    "new_reads": [
+      "WORLD_SCOPE.json",
+      "SANITIZED_WORLD_INDEX.json",
+      "inputs/FIXED_HIDDEN49.private.npz",
+      "inputs/models/robust_f32.safetensors",
+      "inputs/eval_only/directA3.safetensors",
+      "output/candidate_04/CANDIDATE_FROZEN.safetensors",
+      "inputs/worlds/*/WORLD.private.json.gz: index-listed161 masks/global mapping",
+      "output/candidate_04/replay/*.npz: index-listed161 saved scores",
+      "output/same_platform_directA3/replay/*.npz: index-listed161 saved scores",
+      "output/candidate_01..04/STATE_CONSTRAINTS.private.json.gz",
+      "output/candidate_04/train/CANDIDATE_HEAD_FROZEN.npz: theta only"
+    ],
+    "old_root": "/tmp/hepta-reachable-root-repair-2a7-v1",
+    "old_reads": [
+      "WORLD_SCOPE.json",
+      "output/root_selected/candidate_03/CANDIDATE_FROZEN.safetensors",
+      "output/root_selected/candidate_03/STATE_CONSTRAINTS.private.json.gz",
+      "output/root_selected/candidate_03/SOLVER_OUTPUT.npz: theta only, no semantic multiplier/C/k reads"
+    ],
+    "iid45_additional_reads": [
+      "inputs/worlds/iid_45/VALUES.private.json.gz",
+      "output/migration/iid_45.npz",
+      "output/candidate_04/replay/iid_45.values.private.json.gz",
+      "output/same_platform_directA3/replay/iid_45.values.private.json.gz"
+    ],
+    "fixed_old_theta": {
+      "path": "output/root_selected/candidate_03/SOLVER_OUTPUT.npz",
+      "bytes": 5740,
+      "sha256": "286198804af4a036d5aa49529d0ee27269151d3f783ad4e40c30f035afe8e581"
+    },
+    "fixed_old_semantics": {
+      "path": "output/root_selected/candidate_03/STATE_CONSTRAINTS.private.json.gz",
+      "bytes": 11736,
+      "sha256": "bb3914098ba7ff1ae309b2a06c191e0e619d8bf1c068ea8785e3ee9864684f65"
+    },
+    "private_weights_and_worlds_not_for_Git": true,
+    "reads_newest_challenge": false
+  },
+  "fixed_queries": {
+    "saved_F32_original_Actor_q": [
+      "A3 -> BP1",
+      "A3 -> BP2",
+      "A3 -> BP3",
+      "A3 -> BP4",
+      "BP4 -> A3",
+      "A3 -> A3 self-control",
+      "BP4 -> BP4 self-control"
+    ],
+    "continuous_H49_only": [
+      "actual saved A3 F64 theta -> BP4",
+      "actual saved BP4 F64 theta -> A3"
+    ],
+    "continuous_missing_policy": "Preserve F32-only results and mark missing; no alternative theta. Any bound digest mismatch fails.",
+    "thresholds": {
+      "DM": "2^-15 final stored-F32/FP64-Actor comparison",
+      "SM": "2^-14 training comparison; on saved F32 q this is only a threshold diagnostic"
+    },
+    "witnesses": "Original fixed witness/unsafe comparisons; safe winner and different safe winner separate",
+    "geometry": "Exact rational head radius4 and selected-H49 Belief trust1 around R",
+    "iid45": "Four saved roots/actions and all shared-positive-support first-divergence frontiers; no new policy or value recurrence",
+    "descriptive_preference": "Two frozen endpoints only. J_lambda=min_law mean161(V_model-V_parent)-lambda*half_squared_head_norm_from_R. No lambda selected."
+  },
+  "accounting": {
+    "new_full_Actor": 0,
+    "new_body_forward": 0,
+    "new_policy_value_DP": 0,
+    "new_solver": 0,
+    "new_optimizer": 0,
+    "new_worlds": 0,
+    "new_entropy": 0,
+    "new_head_score_batches_if_both_theta_available": 2,
+    "new_head_score_rows_if_both_theta_available": 302
+  },
+  "limits": [
+    "Continuous NumPy scores are numerical diagnostics, not real-arithmetic sigmoid certificates or guaranteed PyTorch/source-platform bit identity.",
+    "An F32 final gate pass does not prove continuous problem feasibility or optimizer suboptimality.",
+    "Exposed-design posthoc is separate from the completed main audit and gives no new generalization evidence."
+  ]
+}

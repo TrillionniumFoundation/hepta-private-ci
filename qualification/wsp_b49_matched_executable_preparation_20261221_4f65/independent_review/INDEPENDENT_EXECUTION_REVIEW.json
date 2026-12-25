@@ -1,0 +1,88 @@
+{
+  "both_candidates_rejected": true,
+  "completed_scientific_work": {
+    "argmax_calls": 6864,
+    "candidates": 2,
+    "conic_solves": 1,
+    "direct_iterations": 33,
+    "exact_objective_rows": 6813,
+    "head_matvecs": 6864,
+    "neural_backwards": 1000,
+    "protected_comparisons": 22545,
+    "sigmoids": 6864,
+    "stored_clips": 0,
+    "stored_coordinate_queries": 98,
+    "surrogate_forwards": 1001
+  },
+  "independent_result": {
+    "bytes": 5501,
+    "path": "/workspace/scratch/4f65de059a71/pocket4_audit/b49_matched_protocol_review/postexecution/execution_v1/RESULT.json",
+    "sha256": "eb0fba5f960b4a9a6fbf36fb978d3e7bcd7404b8902f02a82f6eafd414b2f88c"
+  },
+  "independent_results": {
+    "baseline": {
+      "J": 4.033824732572582e-05,
+      "J_exact": "365596604717470998353911264625575286382625991706821/9063274409652170826384911715256125406245199339788959744",
+      "correct2288": 2267,
+      "correct_protected2271": 2267,
+      "correct_same50": 46,
+      "correct_unconstrained_exposed17": 0,
+      "protected_failure_rows": 4,
+      "regressions": 0,
+      "repairs": 0
+    },
+    "bp": {
+      "J": 8.062680220271687e-06,
+      "J_exact": "1197249057809975129609745502475611353553587946036649407/148492687927741166819490393542756358655921345983102316445696",
+      "correct2288": 2222,
+      "correct_protected2271": 2221,
+      "correct_same50": 36,
+      "correct_unconstrained_exposed17": 1,
+      "protected_failure_rows": 50,
+      "regressions": 47,
+      "repairs": 2
+    },
+    "direct": {
+      "J": 6.174582569137102e-06,
+      "J_exact": "229220090630736510470450249193560555631249478459429339/37123171981935291704872598385689089663980336495775579111424",
+      "correct2288": 2218,
+      "correct_protected2271": 2216,
+      "correct_same50": 36,
+      "correct_unconstrained_exposed17": 2,
+      "protected_failure_rows": 55,
+      "regressions": 52,
+      "repairs": 3
+    }
+  },
+  "limitations": [
+    "All 2288 rows were already exposed; the 17 outside optimization support are not an OOS sample.",
+    "No full actor, body, value DP or NDU performance was evaluated.",
+    "Lower interval loss did not preserve actual correctness; neither endpoint is admitted.",
+    "Saved-output dominance and relation checks do not independently rerun the native head.",
+    "One fixed solver/Adam comparison does not establish general optimization superiority or statistical speedup."
+  ],
+  "new_reviewer_head_sigmoid_argmax_solver_training_candidate_calls": 0,
+  "protocol_sha256": "0891d3c0c94882e7e0e81e2e6dca2b7057d20ae507f84ea759d4ea0627f732d2",
+  "review_protocol": {
+    "bytes": 29664,
+    "sha256": "719060dd24d8e7bfe84fce3a0979ba4bff3cf903bad07f30f16a7a84dd396adc"
+  },
+  "review_source": {
+    "bytes": 19810,
+    "sha256": "a994338e9f477cb19d0c5b313912322db48f550b426c4341c02e5718ee5e8864"
+  },
+  "reviewer_CPU_seconds": 0.374732199,
+  "reviewer_wall_seconds": 0.3785541210017982,
+  "reviewer_work_counts": {
+    "exact_stored_objective_rows": 6813,
+    "exact_stored_scalar_products": 333837,
+    "saved_probability_relation_checks": 6864,
+    "saved_protected_comparison_checks": 22545,
+    "saved_winner_dominance_checks": 22746,
+    "stored_coordinates_checked": 98,
+    "stored_neighbor_optimality_checks": 196
+  },
+  "scientific_key": "wsp4f65-b49-matched-interval-20261221-v1",
+  "scope": "PASS_INDEPENDENT_STORED_ENDPOINT_AND_RECORDED_OUTPUT_REVIEW",
+  "status": "PASS"
+}

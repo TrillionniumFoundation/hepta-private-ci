@@ -1,0 +1,387 @@
+--- prior/source/freeze_protocol.py
++++ current/source/freeze_protocol.py
+@@ -32,20 +32,20 @@
+         "PAYLOAD_SIZE_ESTIMATE.json","ALPHA_LEDGER_AUDIT.json","GUARD_QUALIFICATION.json","README.md")
+     declarations={x:sha(ROOT/x) for x in declared}
+     arms=json.loads((ROOT/"ARMS_PREPARED.json").read_bytes());expected=draft["checkpoint_pins"]
+-    if set(arms["arms"])!=set(expected):raise ValueError("fixed four arms")
++    if set(arms["arms"])!=set(expected):raise ValueError("fixed five arms")
+     for name,row in arms["arms"].items():
+         if any(row[k]!=expected[name][k] for k in ("path","sha256","bytes","tensors","words","storage","execution")):
+             raise ValueError("fixed endpoint identity "+name)
+     p={k:draft[k] for k in ("request_id","namespace","arms","sampling","statistical_status","limits",
+         "support_radius","thread_keys","evaluation","pairwise_comparisons","root_floor_reported_arms",
+         "failure_and_reentry","comparison_limits","design_scope","lineage")}
+-    p.update(schema="matched161-fixed-endpoint-prospective128-protocol-v1",status="FROZEN_BEFORE_ENTROPY",
++    p.update(schema="BP4-centered-five-fixed-endpoints-prospective128-protocol-v1",status="FROZEN_BEFORE_ENTROPY",
+         created_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),fixed_root=str(ROOT),fixed_output_relative="run",
+         checkpoint_pins=arms["arms"],design_exposure=arms["design_exposure"],source_pins=source,declaration_pins=declarations,
+         input_manifest_sha256=declarations["INPUT_MANIFEST.json"],arms_prepared_sha256=declarations["ARMS_PREPARED.json"],
+         numeric_profile_sha256=declarations["NUMERIC_PROFILE_FROZEN.json"],data_free_qualification_sha256=declarations["QUALIFICATION.json"],
+         resource=resource,execution=resource["execution_description"],
+-        cost_accounting="All imports/identity/entropy/proposals/complete graphs/four original Actor passes/eight exact values per world/archives counted; zero training, solver or weight edits.",
++        cost_accounting="All imports/identity/entropy/proposals/complete graphs/five original Actor passes/ten exact values per world/archives counted; zero training, solver or weight edits.",
+         fresh_entropy_generated_at_freeze=False,fresh_worlds_generated_at_freeze=0,fresh_actor_calls_at_freeze=0)
+     b=(json.dumps(p,sort_keys=True,indent=2,ensure_ascii=False)+"\n").encode()
+     with (ROOT/"PROTOCOL_FROZEN.json").open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+--- prior/source/prepare_inputs.py
++++ current/source/prepare_inputs.py
+@@ -1,16 +1,20 @@
+ """Copy and bind existing private inputs; no Actor, graph, optimizer or entropy."""
+ from pathlib import Path
+ import argparse,gzip,hashlib,json,os,stat,struct,time
+-OLD_INPUT_SHA="fb92528fe27ec8c0ef0c050f82f3dfbf0d4e5e74ac298479402936963389e876"
+-HISTORY_SHA="bcc0afab09b142642dda3e06bf5fbb7432a920f42ec6162e5fb0c91e3b9baa3a"
+-PRIOR_HISTORY_SHA="f433b8a98a4823459d541348c913f35d53cb593012071e63ef848f26af652bac"
+-APPENDIX_SHA="efe5f5f8341cc6b8f9c3f1f52f1c9b4c985bb6c1250764f89e08b555de280250"
+-BP_OUTPUT_MANIFEST_SHA="08dfa55d7572556e87145fb3a93a826c857a2729eb6174f171f9b43a6f88c585"
++OLD_PROTOCOL_SHA="4b375b2b4bcbb046b8b3e9407de9822dbc69f6c8b5e481115b72f1ffe3cf5cc6"
++OLD_INPUT_SHA="9316e98e81af9076d308bf9b7a38f9ceb43b116fda8aa3629b1e050169893533"
++HISTORY_SHA="0e68393c91278d7478fc3252f04bceba790b624c632baa431f7af1dccbcf61e9"
++PRIOR_HISTORY_SHA="bcc0afab09b142642dda3e06bf5fbb7432a920f42ec6162e5fb0c91e3b9baa3a"
++APPENDIX_SHA="5825ab6c033274173d51c505b97e5f54a47fb2dd55ae65aeb621b72bac0328fe"
++BINARY_SHA="c115304bf7754981f669d6e3efa9f5f42eef7c37a8b6129bc767cd09b8b6eec1"
++AUDIT_REVIEW_SHA="f0e4bd5dfbc9ca9d7cca1ff0c2f51b12ad798ad5592adf1ee8936114e9cb44d3"
++ORIGINAL_PROFILE_SHA="91eb9712cadea126f5b9446a63fb9a7f1f3d0f60fc6af54e481ea151d0c0df3a"
+ MODEL_SOURCES={
+-"parent":("inputs/models/parent.safetensors","f4ffb8bb33d261299accdef21610ab4b09f7e090848664e719a0dc91cad83bfa"),
+-"robust_f32":("inputs/models/robust_f32.safetensors","4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429"),
+-"direct_a3_f32":("inputs/eval_only/directA3.safetensors","932b1783c795956621097a09a788be905522062d5b2371586381810e034eeac2"),
+-"matched_bp4_f32":("output/candidate_04/CANDIDATE_FROZEN.safetensors","1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134")}
++ "parent":("prior","inputs/models/parent.safetensors","f4ffb8bb33d261299accdef21610ab4b09f7e090848664e719a0dc91cad83bfa"),
++ "robust_f32":("prior","inputs/models/robust_f32.safetensors","4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429"),
++ "matched_bp4_f32":("prior","inputs/models/matched_bp4_f32.safetensors","1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"),
++ "new_direct_f32":("audit","direct/imported_planning/CANDIDATE_FROZEN.safetensors","6c97919fcac25af82e61691c05e66ad2fa4dd101cedfcb6c63c0066a51ae9d95"),
++ "new_autograd_f32":("audit","autograd2048/imported_planning/CANDIDATE_FROZEN.safetensors","6641175e1ba2f967709db2db7ca8f0c0ea79f994bbafc133ba20f93d4fc9fefe")}
+ TENSORS=(("w1",(48,85)),("b1",(48,)),("w2",(4,48)),("b2",(4,)))
+ LEDGER=[]
+ def need(ok,label):
+@@ -60,62 +64,58 @@
+     return rows
+ 
+ def main(a):
+-    prior=Path(a.previous_root).resolve(strict=True)
+-    matched=Path(a.matched_root).resolve(strict=True)
+-    out=Path(a.output_root).resolve()
+-    need(prior!=matched and out not in (prior,matched),"independent preparation roots")
+-    need(not out.is_relative_to(prior) and not out.is_relative_to(matched),"never write restored originals")
++    prior=Path(a.previous_root).resolve(strict=True);history_root=Path(a.history_root).resolve(strict=True)
++    audit=Path(a.audit_root).resolve(strict=True);out=Path(a.output_root).resolve()
++    need(out not in (prior,history_root,audit) and not any(out.is_relative_to(p) for p in (prior,history_root,audit)),'isolated preparation root')
+     out.mkdir(parents=True,exist_ok=True)
+-    need(not (out/"inputs").exists(),"new input tree only")
+-    need(not any((out/x).exists() for x in ("run","PROTOCOL_FROZEN.json","INPUT_PREPARATION_INTENT.json","LAUNCH_INTENT.private.json","SCIENTIFIC_RUN_CLAIM.private.json")),"no science or earlier preparation")
+-    obj(out,"INPUT_PREPARATION_INTENT.json",{"status":"INPUT_PREPARATION_ONLY","Actor":0,"worlds":0,"entropy":0,"time_unix":time.time()})
+-    old_raw=raw_read(prior,"INPUT_MANIFEST.json",OLD_INPUT_SHA,"prior complete input identity")
+-    old=json.loads(old_raw);rows=old["files"];need(len(rows)==27,"previous complete input extent")
+-    index={x["path"]:x for x in rows};need(len(index)==len(rows),"unique previous paths")
+-    history=raw_read(prior,"reporting/NEXT_KNOWN_SIGNATURES.private.jsonl",HISTORY_SHA,"existing complete next history")
+-    history_rows=strings(history,3824,"complete3824 unique semantic signatures")
+-    earlier=raw_read(prior,"inputs/known_signatures.jsonl",PRIOR_HISTORY_SHA,"prior3696 history")
+-    earlier_rows=strings(earlier,3696,"prior history extent")
+-    appendix_raw=raw_read(prior,"run/NEW_EXPOSURE_APPENDIX.private.json.gz",APPENDIX_SHA,"latest128 exposed identities")
+-    appendix=json.loads(gzip.decompress(appendix_raw))
+-    need(type(appendix) is list and len(appendix)==128,"latest exposed slots")
+-    new=[x["signature"] for x in appendix]
+-    need(all(type(x) is str for x in new) and len(set(new))==128 and not set(new)&set(earlier_rows),"actual previous challenge unique/disjoint identities")
+-    need(set(history_rows)==set(earlier_rows)|set(new),"exact historical union")
++    need(not (out/'inputs').exists() and not any((out/x).exists() for x in ('run','PROTOCOL_FROZEN.json','LAUNCH_INTENT.private.json','SCIENTIFIC_RUN_CLAIM.private.json')),'new input tree before science')
++    obj(out,'INPUT_PREPARATION_INTENT.json',{'Actor':0,'worlds':0,'entropy':0,'status':'PREPARATION_ONLY','time_unix':time.time()})
++    protocol=raw_read(prior,'PROTOCOL_FROZEN.json',OLD_PROTOCOL_SHA,'original completed challenge protocol')
++    original=json.loads(protocol)
++    old=raw_read(prior,'INPUT_MANIFEST.json',OLD_INPUT_SHA,'original complete input manifest')
++    need(json.loads(protocol)['input_manifest_sha256']==OLD_INPUT_SHA,'original manifest binding')
++    items=json.loads(old)['files'];index={x['path']:x for x in items};need(len(items)==len(index),'unique roles')
++    prior_history=raw_read(prior,'inputs/known_signatures.jsonl',PRIOR_HISTORY_SHA,'prior complete3824',1543594)
++    oldrows=strings(prior_history,3824,'complete previous exposure')
++    appendix=raw_read(prior,'run/NEW_EXPOSURE_APPENDIX.private.json.gz',APPENDIX_SHA,'already exposed128 signatures',2982)
++    exposed=[x['signature'] for x in json.loads(gzip.decompress(appendix))]
++    need(len(exposed)==len(set(exposed))==128 and not set(exposed)&set(oldrows),'old128 unique and disjoint')
++    history=raw_read(history_root,'NEXT_KNOWN3952.private.jsonl',HISTORY_SHA,'complete3952',1595276)
++    history_rows=strings(history,3952,'complete3952 unique semantic strings')
++    need(history_rows[:3824]==oldrows and set(history_rows)==set(oldrows)|set(exposed),'exact complete union')
++    binary=b''.join(hashlib.sha256(x.encode()).digest() for x in history_rows)
++    need(len(binary)==126464 and sha(binary)==BINARY_SHA and len({binary[i:i+32] for i in range(0,len(binary),32)})==3952,'full SHA bijection')
+     records=[];copied=[]
+-    for item in rows:
+-        rel=item["path"]
+-        if not rel.startswith("inputs/") or rel.startswith("inputs/models/") or rel in ("inputs/known_signatures.jsonl","inputs/known_sha256.bin"):continue
+-        need(rel.startswith("inputs/original_sources/") or rel.startswith("inputs/vendor/") or rel=="inputs/parent_template.private.json.gz","only fixed original physics/source dependencies")
+-        b=raw_read(prior,rel,item["sha256"],"unchanged source/physics",item["bytes"])
++    for item in items:
++        rel=item['path']
++        if not rel.startswith('inputs/') or rel.startswith('inputs/models/') or rel in ('inputs/known_signatures.jsonl','inputs/known_sha256.bin'):continue
++        need(rel.startswith(('inputs/original_sources/','inputs/vendor/')) or rel=='inputs/parent_template.private.json.gz','unchanged dependency role')
++        b=raw_read(prior,rel,item['sha256'],'unchanged source and physics',item['bytes'])
+         records.append(write(out,rel,b));copied.append(rel)
+-    need(len(copied)==18,"all original dependency files")
+-    records.append(write(out,"inputs/known_signatures.jsonl",history))
+-    binary=b"".join(hashlib.sha256(x.encode()).digest() for x in history_rows)
+-    need(len(binary)==3824*32 and len({binary[i:i+32] for i in range(0,len(binary),32)})==3824,"full SHA256 bijection")
+-    records.append(write(out,"inputs/known_sha256.bin",binary))
+-    manifest_path=Path(a.matched_output_manifest).resolve(strict=True)
+-    manifest_raw=raw_read(manifest_path.parent,manifest_path.name,BP_OUTPUT_MANIFEST_SHA,"sealed matched161 science manifest")
+-    m=json.loads(manifest_raw);science=m["files"] if isinstance(m,dict) else m
+-    science_index={x["path"]:x for x in science};need(len(science_index)==len(science) and len(science)==2490,"sealed matched161 extent")
+-    identities={}
+-    for name,(rel,pin) in MODEL_SOURCES.items():
+-        need(rel in science_index and science_index[rel]["sha256"]==pin and science_index[rel]["bytes"]==17592,"endpoint in complete sealed science manifest")
+-        b=raw_read(matched,rel,pin,"existing complete frozen endpoint",17592)
+-        identity=inspect_f32(b);records.append(write(out,"inputs/models/"+name+".safetensors",b))
+-        identities[name]={"source_relative_path":rel,"sha256":pin,"bytes":len(b),**identity}
+-    need(len(records)==24,"24 complete scientific input files")
+-    identity={"schema":"matched161-heldout128-input-preparation-v1","status":"PREPARED_NOT_EXECUTED",
+-        "previous_root":str(prior),"matched_root":str(matched),"output_root":str(out),
+-        "previous_input_manifest_sha256":OLD_INPUT_SHA,"matched_output_manifest_sha256":BP_OUTPUT_MANIFEST_SHA,
+-        "complete_history_sha256":HISTORY_SHA,"history_count":3824,"union_check":True,
+-        "full_binary_SHA_mirror_bytes":len(binary),"models":identities,
+-        "files":records,"source_license_files_in_prior_input_manifest":[x["path"] for x in rows if Path(x["path"]).name.lower().startswith(("license","copying"))],
+-        "old_original_files_copied_unchanged":copied,"new_casts":0,"Actor":0,"graphs":0,"DP":0,"solver":0,"training":0,"entropy":0}
+-    obj(out,"INPUT_PREPARATION.private.json",identity)
+-    obj(out,"INPUT_READ_LEDGER.private.json",{"reads":LEDGER,"new_science":False})
+-    print(json.dumps({"status":"PREPARED_NOT_EXECUTED","files":len(records),"bytes":sum(x["bytes"] for x in records),"history":3824,"models":4,"Actor":0,"entropy":0}))
+-if __name__=="__main__":
++    need(len(copied)==18,'complete original dependency closure')
++    records.append(write(out,'inputs/known_signatures.jsonl',history));records.append(write(out,'inputs/known_sha256.bin',binary))
++    review=raw_read(audit,'AUDIT_REVIEW_MANIFEST.json',AUDIT_REVIEW_SHA,'fixed five-arm new endpoint lineage',9666)
++    review_index=json.loads(review)['files'];identities={}
++    for name,(where,rel,pin) in MODEL_SOURCES.items():
++        src=prior if where=='prior' else audit
++        pn=index[rel] if where=='prior' else review_index[rel]
++        need(pn['bytes']==17592 and pn['sha256']==pin,'candidate in prior frozen manifest')
++        b=raw_read(src,rel,pin,'immutable full candidate',17592)
++        ident=inspect_f32(b);records.append(write(out,'inputs/models/'+name+'.safetensors',b))
++        identities[name]={'source_root':str(src),'source_path':rel,'bytes':len(b),'sha256':pin,**ident}
++    need(len(records)==25,'25 complete scientific roles')
++    profile=raw_read(prior,'NUMERIC_PROFILE_FROZEN.json',ORIGINAL_PROFILE_SHA,'required original numeric environment')
++    write(out,'provenance/ORIGINAL_NUMERIC_PROFILE.json',profile)
++    write(out,'provenance/ORIGINAL_CHALLENGE_PROTOCOL.json',protocol)
++    write(out,'provenance/ORIGINAL_INPUT_MANIFEST.json',old)
++    write(out,'provenance/NEW_ENDPOINT_AUDIT_REVIEW_MANIFEST.json',review)
++    obj(out,'INPUT_PREPARATION.private.json',{'schema':'BP4-centered-five-arm-prospective128-input-preparation-v1','status':'PREPARED_NOT_EXECUTED',
++        'files':records,'history_count':3952,'complete_history_sha256':HISTORY_SHA,'full_binary_SHA_mirror_bytes':len(binary),
++        'exact_previous3824_plus_old128_union':True,'models':identities,'old_original_files_copied_unchanged':copied,
++        'new_casts':0,'Actor':0,'graphs':0,'DP':0,'solver':0,'training':0,'entropy':0})
++    obj(out,'INPUT_READ_LEDGER.private.json',{'reads':LEDGER,'new_science':False})
++    print(json.dumps({'status':'PREPARED_NOT_EXECUTED','files':len(records),'bytes':sum(x['bytes'] for x in records),'history':3952,'models':5,'Actor':0,'entropy':0}))
++if __name__=='__main__':
+     ap=argparse.ArgumentParser()
+-    for key in ("previous-root","matched-root","matched-output-manifest","output-root"):ap.add_argument("--"+key,required=True)
++    for key in ('previous-root','history-root','audit-root','output-root'):ap.add_argument('--'+key,required=True)
+     main(ap.parse_args())
+--- prior/source/prepare_metadata.py
++++ current/source/prepare_metadata.py
+@@ -11,10 +11,11 @@
+     hashes={
+         'parent':'f4ffb8bb33d261299accdef21610ab4b09f7e090848664e719a0dc91cad83bfa',
+         'robust_f32':'4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429',
+-        'direct_a3_f32':'932b1783c795956621097a09a788be905522062d5b2371586381810e034eeac2',
+-        'matched_bp4_f32':'1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134'}
++        'matched_bp4_f32':'1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134',
++        'new_direct_f32':'6c97919fcac25af82e61691c05e66ad2fa4dd101cedfcb6c63c0066a51ae9d95',
++        'new_autograd_f32':'6641175e1ba2f967709db2db7ca8f0c0ea79f994bbafc133ba20f93d4fc9fefe'}
+     preparation=r.json.loads((ROOT/'INPUT_PREPARATION.private.json').read_bytes())
+-    if preparation['history_count']!=3824 or preparation['new_casts'] or preparation['Actor'] or preparation['entropy']:
++    if preparation['history_count']!=3952 or preparation['new_casts'] or preparation['Actor'] or preparation['entropy']:
+         raise ValueError('pure preparation only')
+     for item in preparation['files']:
+         b=(ROOT/item['path']).read_bytes()
+@@ -31,24 +32,29 @@
+             'canonical_sha256':r.sha(r.canonical(model)),'tensors':4,'words':4324,
+             'storage':'F32','execution':'unchanged original FP64 Actor'}
+     if r.sha(body)!='1a1feb47e0c83daf9bce1b451c3934702e7e87c84de5e351e15dcf3fb6cec5aa':raise ValueError('same nonnetwork canonical template')
+-    r.save(ROOT/'ARMS_PREPARED.json',{'schema':'matched161-fixed-endpoint-four-arm-identity-v1','arms':arms,
++    r.save(ROOT/'ARMS_PREPARED.json',{'schema':'BP4-centered-five-frozen-endpoints-identity-v1','arms':arms,
+         'nonnetwork_canonical_sha256':r.sha(body),'new_quantization_or_candidate_selection':False,
+-        'design_exposure':{'parent':'Inherited original checkpoint; this stage performs no fit.',
+-            'robust_f32':'Original shared parent plus robust margin repair on old33 only.',
+-            'direct_a3_f32':'Direct-edit A3 from frozen exposed161 scope; unique A3/B3 bytes; no further editing.',
+-            'matched_bp4_f32':'Genuine autograd BP4 from the same exposed161 scope; fixed final endpoint; no further training.'},
+-        'same_design_world_exposure_A3_BP4':True,'identical_training_paths_or_compute':False,'new_Actor_calls':0,'new_worlds':0,'new_entropy':0})
++        'design_exposure':{'parent':'Inherited complete checkpoint; no fit in this stage.',
++            'robust_f32':'Old33 robust margin repair, fixed original baseline.',
++            'matched_bp4_f32':'Previously trained BP4; the common starting point for the new pair.',
++            'new_direct_f32':'One BP4-centered Q147 direct endpoint; original planning gate false and design161 quality true. No gate revision.',
++            'new_autograd_f32':'Matched BP4-centered Q147 step2048 endpoint; original planning and design161 quality true. No new training.'},
++        'same_BP4_start_and_frozen_protected_problem':True,'identical_optimization_procedures_or_compute':False,
++        'new_Actor_calls':0,'new_worlds':0,'new_entropy':0})
+     rows=[r.json.loads(x) for x in (ROOT/'inputs/known_signatures.jsonl').read_bytes().splitlines()]
+     binary=(ROOT/'inputs/known_sha256.bin').read_bytes()
+-    if len(rows)!=3824 or len(set(rows))!=3824 or binary!=b''.join(r.hashlib.sha256(x.encode()).digest() for x in rows):raise ValueError('full history bijection')
++    if len(rows)!=3952 or len(set(rows))!=3952 or binary!=b''.join(r.hashlib.sha256(x.encode()).digest() for x in rows):raise ValueError('full history bijection')
+     records=[]
+     for folder in ('inputs','provenance'):
+         for p in sorted((ROOT/folder).rglob('*')):
+             if p.is_file() and '__pycache__' not in p.parts:
+                 b=p.read_bytes();records.append({'path':str(p.relative_to(ROOT)),'bytes':len(b),'sha256':r.sha(b)})
+-    r.save(ROOT/'INPUT_MANIFEST.json',{'schema':'matched161-fixed-endpoint-challenge-inputs-v1','files':records,
+-        'all_known_signatures':3824,'input_bytes':sum(x['bytes'] for x in records),'private':True})
++    r.save(ROOT/'INPUT_MANIFEST.json',{'schema':'BP4-centered-five-endpoint-challenge-inputs-v1','files':records,
++        'all_known_signatures':3952,'input_bytes':sum(x['bytes'] for x in records),'private':True})
+     profile=r.observe(r.np,r.scipy,r.RoundingGuard())
++    original=(ROOT/'provenance/ORIGINAL_NUMERIC_PROFILE.json').read_bytes()
++    if r.sha(original)!='91eb9712cadea126f5b9446a63fb9a7f1f3d0f60fc6af54e481ea151d0c0df3a' or r.canonical(profile)!=r.canonical(r.json.loads(original)):
++        raise RuntimeError('strict original Actor numeric identity required before entropy')
+     r.save(ROOT/'NUMERIC_PROFILE_FROZEN.json',profile)
+-    print(r.json.dumps({'inputs':len(records),'input_bytes':sum(x['bytes'] for x in records),'arms':4,'history':3824,'Actor':0,'worlds':0,'entropy':0}))
++    print(r.json.dumps({'inputs':len(records),'input_bytes':sum(x['bytes'] for x in records),'arms':5,'history':3952,'Actor':0,'worlds':0,'entropy':0}))
+ if __name__=='__main__':main()
+--- prior/source/proposal_adapter.py
++++ current/source/proposal_adapter.py
+@@ -32,7 +32,7 @@
+ 
+ def sample(np,ctx,domain_protocol,tape,blacklist,draw_one,signature,record,budget,namespace):
+     if type(tape) is not bytes or len(tape)!=2*4096*16:raise ValueError("fixed entropy tape extent")
+-    if type(blacklist) is not frozenset or len(blacklist)!=3824:raise ValueError("fixed blacklist")
++    if type(blacklist) is not frozenset or len(blacklist)!=3952:raise ValueError("fixed blacklist")
+     d={"namespace":namespace,"prior_distances":domain_protocol["prior_distances"]}
+     rows=[];counts={};accepted_unique=set()
+     for split_index,split in enumerate(("iid","ood")):
+--- prior/source/qualify_synthetic.py
++++ current/source/qualify_synthetic.py
+@@ -13,6 +13,8 @@
+     def ok(name,test):
+         if not test:raise AssertionError(name)
+         checks.append({"name":name,"passed":True})
++    ok("five immutable endpoints and fixed evaluation order", r.EXPECTED_ARMS == ["parent","robust_f32","matched_bp4_f32","new_direct_f32","new_autograd_f32"])
++    ok("three primary comparisons fixed before entropy", r.PAIRWISE[:3] == (("direct_minus_autograd","new_direct_f32","new_autograd_f32"),("direct_minus_BP4","new_direct_f32","matched_bp4_f32"),("autograd_minus_BP4","new_autograd_f32","matched_bp4_f32")))
+     arr=r.np.array([0.,-0.,.1,r.np.nextafter(0.,1.),1e308],dtype=float)
+     decoded=json.loads(r.canonical({"posterior":arr,"nested":arr.reshape(1,-1)}))
+     ok("binary64 JSON word roundtrip",r.np.array_equal(r.np.asarray(decoded["posterior"]).view(r.np.uint64),arr.view(r.np.uint64)))
+@@ -28,12 +30,12 @@
+     _,_,evidence=original_single_proposal((ROOT/"inputs/original_sources/run_kaggle_holdout.py").read_bytes())
+     ok("original proposal AST compiles without drawing",evidence["choice_call_count"]==6)
+     fake_np=types.SimpleNamespace(random=types.SimpleNamespace(default_rng=lambda seed:seed))
+-    blacklist=frozenset(["old"]+["excluded_"+str(i) for i in range(3823)])
++    blacklist=frozenset(["old"]+["excluded_"+str(i) for i in range(3951)])
+     domain={"prior_distances":["synthetic"],"train_domain":{},"ood_domain":{}}
+     one=(1).to_bytes(16,"big");block=bytes(16)+one*4095;tape=block+block;logs=[]
+     draw=lambda d,c,dm,rng,split,i:{"label":"old" if rng==0 else "new"}
+     rows,receipt=sample(fake_np,None,domain,tape,blacklist,draw,lambda p:p["label"],logs.append,lambda:None,"SYNTHETIC_NOT_A_WORLD")
+-    ok("fixed3824 rejection and retained duplicates",len(rows)==128 and receipt["unique_new_physical_signatures"]==1 and receipt["duplicates_retained"]==127 and len(logs)==130)
++    ok("fixed3952 rejection and retained duplicates",len(rows)==128 and receipt["unique_new_physical_signatures"]==1 and receipt["duplicates_retained"]==127 and len(logs)==130)
+     ok("domain acceptance order",all(receipt["domains"][s]["accepted"]==64 and receipt["domains"][s]["historical_rejections"]==1 for s in ("iid","ood")) and rows[0]["proposal_slot"]==rows[64]["proposal_slot"]==1)
+     rejected=False
+     try:sample(fake_np,None,domain,bytes(131072),blacklist,draw,lambda p:p["label"],lambda _:None,lambda:None,"SYNTHETIC_NOT_A_WORLD")
+--- prior/source/run_fresh128.py
++++ current/source/run_fresh128.py
+@@ -18,14 +18,18 @@
+ from numeric_profile import RoundingGuard,observe
+ from stats_descriptive import pack_fraction,unpack_fraction,summarize
+ from tensor_io import from_safetensors
+-EXPECTED_ARMS=['parent','robust_f32','direct_a3_f32','matched_bp4_f32']
+-ROOT_FLOOR_ARMS=('direct_a3_f32','matched_bp4_f32')
++EXPECTED_ARMS=['parent','robust_f32','matched_bp4_f32','new_direct_f32','new_autograd_f32']
++ROOT_FLOOR_ARMS=('matched_bp4_f32','new_direct_f32','new_autograd_f32')
+ REPORT_ARMS=EXPECTED_ARMS
+-PAIRWISE=(('bp4_minus_a3','matched_bp4_f32','direct_a3_f32'),
+-          ('a3_minus_parent','direct_a3_f32','parent'),
+-          ('a3_minus_robust','direct_a3_f32','robust_f32'),
+-          ('bp4_minus_parent','matched_bp4_f32','parent'),
+-          ('bp4_minus_robust','matched_bp4_f32','robust_f32'))
++PAIRWISE=(('direct_minus_autograd','new_direct_f32','new_autograd_f32'),
++          ('direct_minus_BP4','new_direct_f32','matched_bp4_f32'),
++          ('autograd_minus_BP4','new_autograd_f32','matched_bp4_f32'),
++          ('direct_minus_parent','new_direct_f32','parent'),
++          ('direct_minus_robust','new_direct_f32','robust_f32'),
++          ('autograd_minus_parent','new_autograd_f32','parent'),
++          ('autograd_minus_robust','new_autograd_f32','robust_f32'),
++          ('BP4_minus_parent','matched_bp4_f32','parent'),
++          ('BP4_minus_robust','matched_bp4_f32','robust_f32'))
+ 
+ def jsonable(x):
+     if isinstance(x,np.ndarray):return x.tolist()
+@@ -141,6 +145,14 @@
+             model=from_safetensors(template,ROOT/m["path"],m["sha256"])
+             if sha(canonical(model))!=m["canonical_sha256"]:raise ValueError("canonical frozen arm identity")
+             models[arm]=model
++        for arm in ("new_direct_f32","new_autograd_f32"):
++            ref=models["matched_bp4_f32"]["network"];candidate=models[arm]["network"]
++            for field in ("w1","b1"):
++                if not np.array_equal(np.asarray(ref[field],np.float64).view(np.uint64),np.asarray(candidate[field],np.float64).view(np.uint64)):
++                    raise ValueError("fixed BP4 body words")
++            for field in ("w2","b2"):
++                if not np.array_equal(np.asarray(ref[field][3],np.float64).view(np.uint64),np.asarray(candidate[field][3],np.float64).view(np.uint64)):
++                    raise ValueError("fixed BP4 Belief words")
+         parent=models["parent"]
+         for model in models.values():
+             if canonical({k:v for k,v in model.items() if k!="network"})!=canonical({k:v for k,v in parent.items() if k!="network"}):raise ValueError("shared physical law required")
+@@ -151,15 +163,15 @@
+         if canonical(observe(np,scipy,guard))!=canonical(profile):raise RuntimeError("numerical images changed during context load")
+         draw_one,signature,proposal_evidence=original_single_proposal(generator_raw)
+         knownrows=[json.loads(x) for x in (ROOT/"inputs/known_signatures.jsonl").read_bytes().splitlines()]
+-        if any(type(x) is not str for x in knownrows) or len(knownrows)!=3824:raise ValueError("complete fixed exposure list")
++        if any(type(x) is not str for x in knownrows) or len(knownrows)!=3952:raise ValueError("complete fixed exposure list")
+         known=frozenset(knownrows)
+-        if len(known)!=3824:raise ValueError("unique fixed exposure count")
++        if len(known)!=3952:raise ValueError("unique fixed exposure count")
+         hashes=(ROOT/"inputs/known_sha256.bin").read_bytes()
+         if hashes!=b"".join(hashlib.sha256(s.encode()).digest() for s in knownrows):raise ValueError("full historical SHA bijection")
+         save(out/"RUN_IDENTITY_BEFORE_ENTROPY.json",{"request_id":protocol["request_id"],"utc":stamp(),
+             "protocol_sha256":sha(pbytes),"input_manifest_sha256":protocol["input_manifest_sha256"],
+             "arms_prepared_sha256":sha((ROOT/"ARMS_PREPARED.json").read_bytes()),"proposal":proposal_evidence,
+-            "known_signatures":3824,"numerical_profile_sha256":sha((out/"NUMERIC_PROFILE_BEFORE_ENTROPY.json").read_bytes()),
++            "known_signatures":3952,"numerical_profile_sha256":sha((out/"NUMERIC_PROFILE_BEFORE_ENTROPY.json").read_bytes()),
+             "source_pins":protocol["source_pins"],"candidate_selection_closed":True})
+         budget();guard.check()
+         # An intent is durable BEFORE the only os.urandom call. This runner
+@@ -220,6 +232,12 @@
+                     common=(mass.copy(),bank.copy());arrays["common_mass"]=mass;arrays["common_bank"]=bank
+                 elif not (np.array_equal(mass.view(np.uint64),common[0].view(np.uint64)) and np.array_equal(bank.view(np.uint64),common[1].view(np.uint64))):
+                     raise ValueError("common physical representation words changed")
++                if arm in ("new_direct_f32","new_autograd_f32"):
++                    for field,actual in (("belief",belief),("logit",logits)):
++                        if not np.array_equal(actual.view(np.uint64),arrays["matched_bp4_f32__"+field].view(np.uint64)):
++                            raise ValueError("fixed BP4 Belief execution words")
++                    if not np.array_equal(q[:,[0,4,5]].view(np.uint64),arrays["matched_bp4_f32__q"][:,[0,4,5]].view(np.uint64)):
++                        raise ValueError("fixed BP4 terminal execution words")
+                 actions=np.where(np.asarray(masks,bool),q,-np.inf).argmax(axis=1).astype(int).tolist()
+                 if arm=="parent":base_actions=actions
+                 arrays[arm+"__q"]=q;arrays[arm+"__belief"]=belief;arrays[arm+"__logit"]=logits;arrays[arm+"__actions"]=np.asarray(actions,dtype=np.uint8)
+@@ -280,7 +298,7 @@
+             if sum(x["bytes"] for x in archives)>protocol["limits"]["all_world_archives_bytes"]:raise RuntimeError("complete archive total cap")
+             if shutil.disk_usage(out).free<protocol["limits"]["minimum_remaining_free_bytes"]:raise RuntimeError("remaining free disk cap")
+             print(json.dumps({"completed_worlds":len(world_reports),"last":tag,"Actor_calls":calls}),flush=True)
+-        if len(world_reports)!=128 or calls!=4*states_total:raise RuntimeError("all worlds and four full Actor passes required")
++        if len(world_reports)!=128 or calls!=5*states_total:raise RuntimeError("all worlds and five full Actor passes required")
+         summary={}
+         for split in ("iid","ood","all"):
+             subset=[w for w in world_reports if split=="all" or w["split"]==split]
+@@ -335,7 +353,7 @@
+         if canonical(observe(np,scipy,guard))!=canonical(profile):raise RuntimeError("numerical profile drift after evaluation")
+         guard.check()
+         save(out/"WORLD_AGGREGATES.private.json",world_reports)
+-        save(out/"RESULT.json",{"schema":"fit53-matched161-endpoints-prospective-challenge128-v1","status":"COMPLETED","request_id":protocol["request_id"],
++        save(out/"RESULT.json",{"schema":"fit53-BP4-centered-five-endpoints-prospective-challenge128-v1","status":"COMPLETED","request_id":protocol["request_id"],
+             "protocol_sha256":sha(pbytes),"source_pins":protocol["source_pins"],"input_manifest_sha256":protocol["input_manifest_sha256"],
+             "samples_per_domain":64,"domains":2,"checkpoint_arms":arms,"reported_arms":REPORT_ARMS,"laws":["independent","learned"],
+             "statistical_status":protocol["statistical_status"],"design_exposure":prep["design_exposure"],
+@@ -346,7 +364,7 @@
+             "world_archives":archives,"all_worlds_and_failures_retained":True,"all_input_pins_unchanged":True,
+             "cpu_seconds":time.process_time()-start_cpu,"wall_seconds_including_import":time.monotonic()-BOOT_WALL,
+             "selection_or_weight_adjustment_on_holdout":False,
+-            "scope":"Prospective exploratory finite synthetic-world challenge. Four previously fixed complete F32 checkpoints execute in the same pinned original FP64 Actor. A3 and BP4 were both developed on the same frozen161 world scope, with different optimization paths, constraint histories and compute budgets. This is a fixed-endpoint paired comparison under equal design-world exposure, not a universal causal ranking of editing versus training. No tests, confidence coverage, candidate selection, weight adjustment, native admission or deployment."})
++            "scope":"Prospective exploratory finite synthetic-world challenge. Five previously fixed complete F32 checkpoints execute in the original pinned FP64 Actor. New direct and new autograd start from the same BP4 and use the same frozen protected closure and mathematical gates, with different optimization procedures. Original direct planning_gate remains false despite passing design161 quality. No tests, confidence coverage, candidate selection, weight adjustment, native admission or deployment."})
+         print(json.dumps({"status":"COMPLETED","worlds":128,"Actor_calls":calls,"new_alpha":"0","native_admission_or_deployment":False}),flush=True)
+     except BaseException as e:
+         partial_capture_error=None
+--- prior/source/supervise_once.py
++++ current/source/supervise_once.py
+@@ -33,7 +33,7 @@
+     receipt=json.loads((ROOT/'FREEZE_GITHUB_RECEIPT.json').read_bytes())
+     if receipt['commit']!=commit or not all(x['ok'] for x in receipt['checks']):raise ValueError('verified remote freeze receipt')
+     save(ROOT/'LAUNCH_INTENT.private.json',{'protocol_sha256':expected,'commit':commit,'supervisor_pid':os.getpid(),
+-        'request_id':p['request_id'],'one_scientific_launch':True,'cross_host_registry_owner':'neuron_math_experiments; single original request on frozen backend','backend':p['resource']['backend']})
++        'request_id':p['request_id'],'one_scientific_launch':True,'cross_host_registry_owner':'neuron_audit; single original request on frozen backend','backend':p['resource']['backend']})
+     env=dict(os.environ)
+     for k in p['thread_keys']:env[k]='1'
+     start=time.monotonic();peak=0;peak_cpu=0;stopped=None;ru0=resource.getrusage(resource.RUSAGE_CHILDREN)
+@@ -53,7 +53,7 @@
+             time.sleep(.1)
+         rc=proc.wait()
+     ru1=resource.getrusage(resource.RUSAGE_CHILDREN)
+-    result={'schema':'matched161-fixed-endpoint-challenge-execution-v1','returncode':rc,'stopped_by_budget':stopped,
++    result={'schema':'BP4-centered-five-endpoint-challenge-execution-v1','returncode':rc,'stopped_by_budget':stopped,
+         'wall_seconds':time.monotonic()-start,'peak_sampled_group_rss_bytes':peak,
+         'maximum_observed_accounted_group_cpu_seconds':peak_cpu,
+         'waited_child_cpu_seconds':(ru1.ru_utime+ru1.ru_stime)-(ru0.ru_utime+ru0.ru_stime),

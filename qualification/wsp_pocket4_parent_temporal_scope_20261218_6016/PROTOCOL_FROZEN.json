@@ -1,0 +1,42 @@
+{
+  "assumptions": [
+    "The parent run used the source bytes and window recorded in its manifest. No measured execution attestation is available.",
+    "The previously audited observed index faithfully binds each anchor and input identity.",
+    "This argument excludes timestamp-bound rows from this specific adapter training job, not upstream pretraining, feature collisions, shared market process, or analyst selection."
+  ],
+  "fixed_parent_candidate_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+  "fixed_sample_count": 62,
+  "inputs": [
+    {
+      "bytes": 15726,
+      "path": "inputs/parent_candidate.json",
+      "sha256": "e95792264cb554d8d091d6d8e6ef65d68b293f8df2a9c29cb418e2251273f904"
+    },
+    {
+      "bytes": 9945,
+      "path": "inputs/train.py",
+      "sha256": "67fa9638278ec899afc7df6547539ffbae1f42df6619d6763362e2c7d5c4a7df"
+    },
+    {
+      "bytes": 6958,
+      "path": "inputs/dataset.py",
+      "sha256": "c5e303be8d4aae6aa62f06fc8c571d6f497e2d46a3cf3a8f9687fea73b2a90b3"
+    },
+    {
+      "bytes": 70409,
+      "path": "inputs/OBSERVED_SAMPLE_INDEX.json",
+      "sha256": "3b9ca6b4b52dd285836f226d1bcc14c85cf37494fc045fb9e19c32ed480d8d0b"
+    }
+  ],
+  "method": "Verify original source hashes against the saved parent candidate, then integer-compare every observed anchor against the training cutoff and the shortest permitted label horizon. Source semantics are reviewed statically, not dynamically inferred.",
+  "new_backward": 0,
+  "new_model_forwards": 0,
+  "new_optimizer": 0,
+  "new_samples": 0,
+  "new_value_DP": 0,
+  "new_weight_edit": 0,
+  "preserve_job_window_eligible_false": true,
+  "purpose": "Conditional source-bound temporal exclusion for the 62 already-exposed observed rows; no data recovery or new generalization claim",
+  "schema": "hepta.pocket-parent-temporal-scope.protocol.v1",
+  "static_source_implication": "Every training-selected row has anchor_ms + horizon_sec*1000 <= training_end_ms; HORIZONS=(300,900). Truncation and minibatch slicing select subsets only."
+}

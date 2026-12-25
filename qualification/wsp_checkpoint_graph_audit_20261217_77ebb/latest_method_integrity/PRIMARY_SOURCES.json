@@ -1,0 +1,141 @@
+{
+  "schema": "primary-method-source-index-v1",
+  "review_date": "2026-12-17",
+  "scope": "Four-method integrity review; official WeightLoop CPU fixture execution; no Fresh128 result access",
+  "paper_sources": [
+    {
+      "id": "P1",
+      "title": "Weight-Space Programming Needs a Standard Library",
+      "version": "2612.22773v1",
+      "version_date": "2026-12-14",
+      "url": "https://arxiv.org/html/2612.22773v1",
+      "refs": [
+        "turn685588329view0",
+        "turn810205991view0"
+      ],
+      "focus": [
+        "static algebra",
+        "metered probes",
+        "five arms",
+        "20 tasks and 222 verified runs"
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "WeightLoop: Weight-Space Programming with Experimental Feedback",
+      "version": "2611.07319v2",
+      "version_date": "2026-11-14",
+      "url": "https://arxiv.org/html/2611.07319v2",
+      "refs": [
+        "turn623436462view0",
+        "turn853656464view1"
+      ],
+      "focus": [
+        "common original checkpoint",
+        "accumulated feedback folds",
+        "native save and reload",
+        "experimental acquisition",
+        "analytic MSE and L-BFGS smooth-MAE"
+      ]
+    },
+    {
+      "id": "P2-repro",
+      "url": "https://github.com/limengran98/WeightLoop/blob/cbd76b57e6ecfc0be0fda3c797146cb06e82f7be/docs/REPRODUCIBILITY.md",
+      "refs": [
+        "turn110505378view1"
+      ],
+      "focus": [
+        "scientific fitting requires original datasets, partitions, preprocessing, backbones and native adapters",
+        "summary replay is not refitting"
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming",
+      "version": "2611.25476v2",
+      "version_date": "2026-11-26",
+      "url": "https://arxiv.org/html/2611.25476v2",
+      "refs": [
+        "turn853656464view0",
+        "turn613846496view0"
+      ],
+      "focus": [
+        "main-protocol admitted operations",
+        "8 external checks",
+        "program rerun rather than delta copying",
+        "retention",
+        "causal mechanism",
+        "successive edits"
+      ]
+    },
+    {
+      "id": "P3-code",
+      "url": "https://github.com/Gen-Verse/WeightCode/tree/297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "refs": [
+        "turn530682532view1",
+        "turn356339038view2"
+      ],
+      "focus": [
+        "SCAN original-program reproduction command",
+        "ImageNet quick path is saved-network evaluation",
+        "application defaults separate from paper"
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights",
+      "version": "Author article, published 2026-11-02; Response to Comments added 2026-11-12",
+      "url": "https://rikiyat.github.io/blog/weight-space-programming/",
+      "refs": [
+        "turn623436462view1",
+        "turn853656464view2"
+      ],
+      "focus": [
+        "concept not one algorithm",
+        "experiment-specific tool and forward restrictions",
+        "Qwen loop edit",
+        "Gemma negative result",
+        "no universal training superiority"
+      ]
+    },
+    {
+      "id": "P4-logs",
+      "url": "https://github.com/RikiyaT/lm_understand-logs/tree/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f",
+      "focus": [
+        "original prompts, responses, code and evaluations"
+      ],
+      "refs": []
+    }
+  ],
+  "repository_heads_observed": [
+    {
+      "name": "wsp",
+      "commit": "ca2afba7a241038b22952af3921e6131fb4e285f",
+      "commit_utc": "2026-12-17T03:22:19Z",
+      "tree": "0367fe72a549700f99904576da41955a9e20a64f",
+      "commit_url": "https://github.com/Exorust/wsp-toolkit/commit/ca2afba7a241038b22952af3921e6131fb4e285f"
+    },
+    {
+      "name": "weightloop",
+      "commit": "cbd76b57e6ecfc0be0fda3c797146cb06e82f7be",
+      "commit_utc": "2026-11-19T02:51:43Z",
+      "tree": "0e6f6603f5e7c72a20ef99901475893199301f83",
+      "commit_url": "https://github.com/limengran98/WeightLoop/commit/cbd76b57e6ecfc0be0fda3c797146cb06e82f7be"
+    },
+    {
+      "name": "weightcode",
+      "commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "commit_utc": "2026-11-21T12:12:45Z",
+      "tree": "554c809685c73b0fad6467cc3ec28968e4b3ca67",
+      "commit_url": "https://github.com/Gen-Verse/WeightCode/commit/297c24db4b63c09a78d3552ac5f90865eaf95c9a"
+    },
+    {
+      "name": "sparks_logs",
+      "commit": "4d09ba6d6a7e891dd8063974dfe81b3d78e3494f",
+      "commit_utc": "2026-10-29T04:47:04Z",
+      "tree": "347cabd93a47525b708210ac5757d3d8779649d6",
+      "commit_url": "https://github.com/RikiyaT/lm_understand-logs/commit/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f"
+    }
+  ],
+  "note": "Repository commit metadata was fetched through the GitHub connector. Article version URLs were read through web retrieval; this is not a byte-level PDF pin."
+}

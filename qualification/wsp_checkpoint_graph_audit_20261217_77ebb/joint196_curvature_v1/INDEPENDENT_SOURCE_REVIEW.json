@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.joint_curvature.independent_source_review.v1",
+  "reviewer": "neuron_code_audit",
+  "status": "PASS_WITH_DECLARED_SCOPE",
+  "protocol_sha256": "fb39898a5cad6bf12744a3436d7f286a9a5c38d24a87427f8b63372501d42d96",
+  "method": "Independent mathematical/source review and byte/hash checks only. No source import, solver, Actor, generation, entropy, or candidate evaluation.",
+  "byte_binding": {
+    "bindings": {
+      "COMPILER_QUALIFICATION.json": "1b4f4ac2a06d45f217db4857452c2e5ba6d093eb991c6b1f1afa74262062530e",
+      "INPUT_MANIFEST.json": "09a0df74d84eda0a966d0a650a9720daade532ce6d2a0d473e929577e2cdd694",
+      "INTERVAL_QUALIFICATION.json": "ca973828d47c412533955cedac11f19bf6dd3577e4cb6976ecc1cc1fbd7e854f",
+      "NUMERIC_PROFILE_FROZEN.json": "cded8d21f8b3a96f3c2735c6eec14e3c03e248b9e1db9bd7838f5991999661fb",
+      "SOURCE_MANIFEST.json": "687245e227ddc1d5a3b488a3f58f2ecc858d408a206b1204f04f025630cda41f"
+    },
+    "file_bindings": {
+      "INPUT_MANIFEST.json": {
+        "bytes": 11345640,
+        "files": 65
+      },
+      "PUBLIC_WHITELIST.json": {
+        "bytes": 85089,
+        "files": 14
+      },
+      "SOURCE_MANIFEST.json": {
+        "bytes": 55958,
+        "files": 8
+      }
+    },
+    "performed": "read and hash only; no imports, optimizer, Actor, world construction, entropy or result inspection",
+    "protocol_sha256": "fb39898a5cad6bf12744a3436d7f286a9a5c38d24a87427f8b63372501d42d96",
+    "scientific_run_claim_exists": false,
+    "status": "PASS",
+    "supervisor_claim_exists": false
+  },
+  "checked_sources": {
+    "rigorous_tanh_py": "8124fd99f8cb1c1a4116c99ab55b65cf7c37bdb0021b1c05e6d7a0cd99863ea1",
+    "compiler_py": "c3aa2f9b40550a090ae0d1b1d05636e82473cab9d7a1367e80918f95cd542c66",
+    "run_design_once_py": "27a89c79fafcf0c25c10ce3c3726ada3ba6bdd545161c9fbacbdb5dd29e346c3",
+    "solver_worker_py": "54db1a9306a50245d632587cfe0231aebbd389f64898edc4624cc50b8431a373",
+    "supervisor_py": "4a11997c3a8818659c384df43e209586cf50bff7bc127c7b0789391d410dfcf6",
+    "proof_md": "9785e3456bcc72debf52d73a75358a9bb88edb499e5c44cf9ab5db7ded963f1c"
+  },
+  "mathematical_findings": [
+    "Positive Taylor terms 0..32, outward integer recurrence, tail from 33 with ratio at most y/34, and outward repeated squaring preserve enclosure of exp(x). Negative z reverses tanh interval endpoints; derivative interval correctly treats a squared interval crossing zero.",
+    "For t(z)=tanh(z/2), sup|t''|=1/(3 sqrt(3)); remainder <=d^2/(6 sqrt(3))<d^2/10. Midpoint uncertainty eps0+rho*eps1 is included. Exact |d|<=rho and clip-free domain are separately checked.",
+    "Every comparison uses beta_w-beta_u and abs(beta) for all uncertainty/curvature, including magnitude two for opposite terminals. Each g is concave quadratic; trust is linear and radius is concave quadratic, so g>=0 defines a convex intersection.",
+    "A safe witness need only dominate legal unsafe actions. Positive margin for lower-id unsafe and weak inequality for higher-id unsafe is sufficient for first-max safety; another safe action may win. No unsafe actions means no score comparisons.",
+    "Exact checking reconstructs rational coefficients and slacks from original binary64 words plus certified transcendental intervals, rather than certifying the rounded proposal C/k arrays.",
+    "For lambda>=0, L=f-sum(lambda*g) has Hessian >=I globally. Thus D=L(x)-||grad L(x)||^2/2 is a valid lower bound, with f(x)-D=sum(lambda*g(x))+||grad L(x)||^2/2. Any positive multiplier subset remains valid; poor multipliers only weaken the bound.",
+    "All chosen witnesses are rechecked against exact parent continuation values under both retained laws, and groups partition the retained 13452 states. The full original F64 Actor safe-membership and exact all-state value replay remain separate post-freeze gates."
+  ],
+  "execution_findings": [
+    "Protocol/source/input/profile/qualification hashes checked before scientific work; create-only supervisor and scientific claims limit the declared local launch path to one attempt.",
+    "Worker makes one minimize call; 180-second parent timeout kills that process, whose native BLAS threads share it. External 300-second supervisor kills the inherited process group, including main and worker.",
+    "Reference infeasibility, worker failure/timeout, solver non-success, exact infeasibility or excessive objective stop before Actor. A candidate is byte-frozen before the sole complete design Actor replay.",
+    "No retry, reseed, witness selection, new held-out data or dynamic budget extension is present in the frozen runner."
+  ],
+  "scope_boundaries": [
+    "Source review is not evidence that solver or Actor execution succeeded. At byte check, both claim files were absent.",
+    "Near-optimality applies only to this fixed-witness, fixed-margin, fixed-trust, conservative QCQP over the retained exact hidden coefficients. It does not prove a globally minimum safe edit, NDU global optimum, generalization, or production quality.",
+    "The W1 charge-column deletion is fixed; its norm is separate from the 196-head radius and objective.",
+    "The source uses analytic objective/constraint derivatives in SLSQP. It avoids neural backpropagation/SGD, but is not a claim of zero gradient arithmetic.",
+    "Local create-only files are not a distributed request ledger or proof against copying/deleting the complete bundle. Supervisor completion/return code alone is not a scientific success claim; inspect scientific RESULT and all gates.",
+    "RAM and output sizes in the protocol are estimates/targets; worker and outer wall-clock limits are enforced. Neither qualifier was rerun by this reviewer."
+  ],
+  "blocking_findings": []
+}
