@@ -1,0 +1,54 @@
+hia-asm.v1 hepta.hia.program.v8 coupled_q24
+exports(coupled_q24)
+fn coupled_q24(first:u64,second:u64,drive:u64,extra:u64,a:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(first:u64,second:u64,drive:u64,extra:u64,a:u64,b:u64)
+  limit:u64 = const() {"value":4294967296}
+  ulo:u64 = const() {"value":2080374784}
+  uhi:u64 = const() {"value":2214592512}
+  dlo:u64 = const() {"value":2013265920}
+  dhi:u64 = const() {"value":2281701376}
+  rho:u64 = const() {"value":896}
+  left:bool = compare.le(first,limit)
+  right:bool = compare.le(second,limit)
+  low:bool = compare.ge(drive,ulo)
+  high:bool = compare.le(drive,uhi)
+  small:bool = compare.ge(extra,dlo)
+  large:bool = compare.le(extra,dhi)
+  x:bool = compare.le(a,rho)
+  y:bool = compare.le(b,rho)
+  states:bool = bool.and(left,right)
+  values:bool = bool.and(low,high)
+  diffs:bool = bool.and(small,large)
+  coeff:bool = bool.and(x,y)
+  old:bool = bool.and(states,values)
+  step:bool = bool.and(diffs,coeff)
+  valid:bool = bool.and(old,step)
+  branch valid weights(first,second,drive,extra,a,b,rho) invalid()
+block weights(one:u64,two:u64,u:u64,d:u64,m:u64,n:u64,max:u64)
+  sum:u64 = int.add.checked(m,n)
+  possible:bool = compare.le(sum,max)
+  branch possible update(one,two,u,d,m,n,sum) invalid()
+block update(p:u64,q:u64,t:u64,v:u64,r:u64,s:u64,total:u64)
+  base:u64 = const() {"value":1024}
+  offset:u64 = const() {"value":2147483648}
+  center:u64 = const() {"value":4398046511104}
+  lo:u64 = const() {"value":0}
+  hi:u64 = const() {"value":1023}
+  w:u64 = int.sub.checked(base,total)
+  h0:u64 = int.mul.checked(r,p)
+  h1:u64 = int.mul.checked(s,q)
+  incoming:u64 = int.mul.checked(w,t)
+  change:u64 = int.mul.checked(base,v)
+  history:u64 = int.add.checked(h0,h1)
+  news:u64 = int.add.checked(change,incoming)
+  numerator:u64 = int.add.checked(history,news)
+  negative:bool = compare.lt(numerator,center)
+  adjust:u64 = select(negative,hi,lo)
+  adjusted:u64 = int.add.checked(numerator,adjust)
+  raw:u64 = int.div.checked(adjusted,base)
+  result:u64 = int.sub.checked(raw,offset)
+  ret(result)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
