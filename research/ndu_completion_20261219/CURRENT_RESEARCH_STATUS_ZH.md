@@ -1,8 +1,28 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V28 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
+用户日期：2026-12-22，America/New_York。本页为 V29 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
 
-## V28 增量：运行库恢复、CRRA 实算、控制证明与新端点执行
+## V29 增量：策略列实际通过、像素失败定位与约束修复
+
+完整策略列v3的40项已实际H0（5返回、35指定拒绝），H 1a2aa8dcefe-d253-2194b，完整/持久/终态及双EOF1002/0；3原件与独立核对已推e1d336248d7b6a47e44798d43da7686448bd537d。旧32与新增8项预期保持，跨枝适应性、可见完整历史和冻结action索引绑定均在本有限资格内通过。[实际记录](complete_policy_column_20261222/actual_v3/README_ZH.md)。这不认证真实decoder、MAC或全反事实producer。
+
+纯内点固定ε诊断已实际H0，H 1a2aa90ca0e-d253-219c8，双EOF5982/0。三个旧first-five点7103/k2、8207/k3、9301/k2均为鲁棒root/quality/MAC通过、pixel失败，四门合取false。根增益保守下界约8.222e-10、1.935e-10、8.030e-10；pixel最坏增量约1.368e-8、3.299e-9、1.177e-8。旧均值接受和14个未运行槽保留。新结果不沿用旧mixed96的MAC失败结论。[完整结论与来源](e96_pure_interior_saved_error_20261222/v1/actual_v1/README_ZH.md)。
+
+Root另用独立BigInt核三组全部1536行：20043精确等式、3072个root顶点端点、15360个MAC前缀全部一致；五项定向篡改全部拒绝。27个原件32506414 B中，目前19件已完整读回发表，其余8件仍保留原闭合结果目录，未冒称Root收齐。原H没有新模型、AD、LP、exp/log或NPZ反序列化。独立复算发表于18175782e1759ecedee9819e2da3b35e6798fb3d。
+
+新[信赖域证明](e96_robust_trust_region_20261222/v1/TRUST_REGION_ZH.md)与[有限恢复接口](e96_robust_trust_region_20261222/v1/FINITE_REPAIR_ZH.md)已发表：逐核原2048行，分开梯度误差、曲率、机器参考桥、q+、保存区间和F64实际位移；保留uniform目标及p/4。连续可行窗口不保证原八槽有一点；未知常数保持unknown。12个反例是纸面证明，不冒充实际试验。
+
+像素独立量化引理给同机器叶值下配对误差≤63/2^52。Root对三个保存的精确支持N/D全部核得N·2^52>63D，因此去掉整数路径量化、使用同机器叶值的精确归一化F64概率，pixel仍失败。[精确核对](e96_robust_trust_region_20261222/v1/ROOT_REVIEW.json)，提交7f94ca3fb0e81fc90150bffeaebd488188c9bfcc。此结论不界机器到光滑参考桥。
+
+后继[九门first-feasible四核](e96_robust_first_feasible_20261222/core_v1/CORE_SCOPE_ZH.md)已独审并发表9eb32f477500a1f93f78ad928e6a725a374a4cba：旧10槽按原位置消费，最多14个首次物理槽；原五门AND固定ε四门全true才接受。完整历史origin、RNG非干扰与父端折叠接线仍在审，尚未派发新模型。
+
+[现有generation owner的被动事件接口](generation_owner_observed_path_20261222/v1/PROTOCOL_ZH.md)源与独审已发表6793e692903ae546cf107d17425d11be7f550fa8；10个hunk +56/−1从固定父源精确重建，一次solver、原成功转移和费用保持。最多66事件、423488B模型序列化；Sealed仍保留八类外部证据缺口。8个Rust用例尚未编译/运行，正在绑定原crate和正常工具链，不能借40项Python资格。
+
+保存160位moment的有限完整策略组合消费者已冻结新源码并进入独审。它解乐观/保守两个物理预算LP，保留原区间，给有限类最优值与所选策略误差上界；原128位点值接口和拒绝门不变。22项新资格尚未实际执行，不记通过。
+
+以下V28及更早章节为当时快照；当前进度以上述V29增量为准。全部四模态训练/推理闭环、真实producer、鲁棒可行性、共享参数收益和泛化仍未整体闭合。持续推导、修复和实际验证，自动推研究分支。
+
+## V28 历史快照：运行库恢复、CRRA 实算、控制证明与新端点执行
 
 固定科学目标与原五门保持。纯内点新模型任务已实际H0：H `1a2aa6f7b4c-d253-2154c`，digest `d5cf86d33ed6ebd058cdf4d0da01006ac7daece261d513e2098adb0e54eca0ea`；完整/持久/终态与双EOF833/0已核。7103/k2、8207/k3、9301/k2首次通过原均值五门；10个真实trial为7次cheap拒绝、3次CE接受，原24槽first-feasible保持。6,756评价、4,303,770,112前向MAC、新reverse0，上游9,216reverse仍计入。Root已完整核18主记录3,275,340 B和两份全库存，父收尾器实际反折叠全部保存轨迹；全部484件1,144,373,506 B留在原ROG目录，未冒称全部已拉回/发表。完整主记录与核查已推7da59fd369aa09750b74cc9e754561fc00cac2d4，[实际结论](e96_reference_projection_20261222/pure_interior_endpoint_20261222/science_actual_v1/README_ZH.md)。固定ε诊断正接续，均值接受不等同鲁棒可行。
 
