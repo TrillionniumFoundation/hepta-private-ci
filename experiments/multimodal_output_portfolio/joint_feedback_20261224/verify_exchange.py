@@ -85,11 +85,30 @@ def verify(stage="dev"):
         small(z["stop"]-2.5)
         require(all(isfinite(v) for v in z.values()) and all(0 <= z["buy_"+a] <= 1.+1.e-10 for a in ASSETS))
         require(0 <= z["production"] <= 15.+1.e-10)
+    margins = read(f"exchange-{stage}-margins.json")
+    sources(margins)
+    require(margins["n"] == n and len(margins["models"]) == 18)
     for k, unit in report["attribution"].items():
         on, off = models[k], models[k+"_off"]
         if "_exchange_" in k:
-            for name in ("cost", "production", *("buy_"+a for a in ASSETS)):
-                small(on[name]-off[name])
+            small(on["cost"]-off["cost"])
+            small(on["production"]-off["production"])
+            for seed in SEEDS:
+                name = f"{k}_{seed}"
+                ledger = margins["models"][name]
+                require(ledger["terminal"] == ledger["daily"] == 0 and ledger["gap"] < 1.e-13)
+                q = ledger["share"]
+                base = fit[name]["schedule"]
+                for t in range(4):
+                    for j, c in enumerate(PRICE):
+                        small(q["off"][t][j]-sum(r[j] for r in base[:t+1])/c)
+                        if t == 3:
+                            small(q["on"][t][j]-q["off"][t][j])
+                    small(sum((q["on"][t][j]-q["off"][t][j])*c for j, c in enumerate(PRICE)))
+            for mode, item in (("on", on), ("off", off)):
+                for j, asset in enumerate(ASSETS):
+                    total = sum(r[j] for i in SEEDS for r in margins["models"][f"{k}_{i}"]["share"][mode])
+                    small(item["buy_"+asset]-total/(4.*len(SEEDS)))
         small(sum(map(sum, unit["contribution"]))-unit["linear"])
         small(unit["linear"]-unit["penalty"]-unit["improvement"])
         small(off["bounded"]-on["bounded"]-unit["improvement"])
