@@ -110,6 +110,7 @@ fn preserves_signed_epoch_and_duration_refusals() {
         .expect("pre-epoch timestamp");
     assert_eq!(before.timestamp(), -1);
     assert_eq!(before.timestamp_millis(), -1);
+    assert_eq!(before.timestamp_nanos_opt(), Some(-1));
     assert_eq!(before.timestamp_subsec_nanos(), 999_999_999);
 
     // Windows SystemTime uses 100ns intervals. Check a negative fractional
@@ -121,6 +122,9 @@ fn preserves_signed_epoch_and_duration_refusals() {
         Timestamp::from_timestamp(/*seconds*/ -1, /*nanoseconds*/ 999_999_900)
             .expect("pre-epoch clock timestamp")
     );
+    assert_eq!(clock_timestamp.timestamp(), -1);
+    assert_eq!(clock_timestamp.timestamp_millis(), -1);
+    assert_eq!(clock_timestamp.timestamp_nanos_opt(), Some(-100));
     assert_eq!(clock_timestamp.to_system_time(), Some(clock_before));
 
     // Always exercise the 1ns SystemTime request too. Compare with the actual
