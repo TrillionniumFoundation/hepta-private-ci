@@ -1,8 +1,39 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V34 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
+用户日期：2026-12-22，America/New_York。本页为 V35 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
 
-## V34 增量：真实 Rust 八例通过、PSD 射线定理与原始外部数据恢复
+## V35 增量：曲率严格缩小四倍，完整 Rust 结果及外部样本实际闭合
+
+[新曲率证明](e96_pixel_psd_majorizer_20261222/sharp_quarter_theory_v1/SHARP_QUARTER_ZH.md) 已发表并独立复核，提交 f7c9e2c9cb3df1624c89f7d25990436dfbd9c2d6。对原固定 hidden-tanh / output-sigmoid 图，直接控制 sigmoid 平方损失的导数，可将旧方向曲率 K 和精确对角 T 都缩小到四分之一；Taylor 项相应为旧 sᵀTs/8。保存的160格整数可显式使用 ceil(q/4)，顶点额外上包小于5/(4·2^160)。原固定 skip、上下文、I/IT 完整质量消去与非负权重条件仍须成立。旧 T、旧实际端点与旧 ray 源没有重标；新 profile 必须显式记录。零斜率且正曲率仍可能强制 alpha=0；delta/B 尚未确定，实际九门继续独立验证。
+
+原 T producer 已实际成功：H 1a2ab769dea-d253-23084、请求摘要 c09b83740e25a940dce3b8d452f5939b1c7098961d5d17ef82730f61eb63205e，exit0、完整持久终态、双EOF6919/0。17件输出共7588420 B；RESULT533139 B/SHA256 8771bfeef52804d0b3ac61d2e0baed621e35d725756be28a9c9e530adb328ba0。前段工作已经完整核收11件JSON；六件gzip尚待Root完整接收和发表，不能称完整17件原件已入Git。16个有限案例、三seed×512输入和512共同顶点的实际数值来自此一次运行；没有新模型/AD/LP。原来源、158运行库和算术上限继续保留。
+
+Rust v5 原始6025693 B RESULT已经完整接收并核全SHA fd2e634383493b093d08a1d05bd1315740102445738d65adc7763eb1db2e2bdd，原件提交16e09e53ce079916997a5bb29e9bf5956d61961f。[完整独审](generation_owner_real_rust_20261222/build_only_v5/actual_success/independent_full_review/REVIEW_ZH.md) 又独立重组12片、复核保存的72源/10453树身份表、两遍1278 owned缓存、五命令和固定8例，提交c3c6ea51d76dc323571f058dcbc8e9869422a43a。8例全通过、179例未选中；未另行重开10453个文件正文。当前关闭“未真实编译/八例未实际运行”，真实物理神经调用、MAC、decoder权威和完整policy-column仍未据此关闭。
+
+九份已知曝光原文件均已取得完整原始身份：digits五NPZ、external两NPZ、current_training与USPS-test原档。digits整档9199020 B/SHA256 fcf44c688d7127e9b4605a51db3761663e6fc169346b2e89103823b06008c11b由一次实际GET恢复，再精确提取五成员；外部原档来自原Library版本。原生跨主机复制均完整核SHA，没有重新生成历史噪声。
+
+[实际曝光索引](continuation_98/exposure_actual/ROOT_REVIEW.json) 已在H 1a2ab8b386f-d253-2328b运行成功，提交0f834994ea918502351bb1e8f85aeac0ef9cee21。8139条记录、8个NPZ/23个NPY、18次完整原数据读；九输入和12件源码首末一致。INDEX1159045 B/SHA256 3b00f123c0e615c806d25c9c8f9cdbe0be699e10d2583b12b2c3d95b44414271已Root完整核收并发表。独立EXPOSURE_ROWS2687833 B的完整接收尚未结束；模型、AD和新噪声调用均为0。精确索引覆盖已声明记录，不推断未知训练史、writer或语义独立。
+
+[实际USPS首512队列](continuation_98/cohort_actual/ROOT_REVIEW.json) 已在H 1a2ab8f33bb-d253-232eb成功，提交7d44908e6a5e2d3f9a88b46f81119927b60cf9cc。完整7291行转换、1866496个Fraction像素、466624次target舍入，再固定取原行[0,512)，IDs4000000..4000511；3072次membership检查、0已知精确重复、0替换、0指标选样。四件原始输出共1397322 B已全部Root完整接收、核SHA并发表，含COHORT.npz795526 B/SHA256 5de3313b036ba3d89f13c2f5a8ed647321ba4be3021a04dffdda1457de63201a。14运行时关键文件、703附加来源及17248安装项保存的首末记录相同；使用原NumPy2.3.5环境，未导入模型。此结果建立固定外部评估输入，不预称外部模型收益成功。
+
+当前外部执行包已形成A–F、独立24项接口资格和153输入→155件完整树的装配源码。后续准确消费上述实际index/cohort/H，仍固定7103/k4、8207/k6、9301/k4，评估新域八指标；Armijo在新域记not_evaluated。源码审阅、独立接线审阅、实际新资格和物理三对执行仍须顺序完成。不得凭数据准备成功推定候选收益，也不在外部结果上再选槽。
+
+### 当前未闭合的主要距离
+
+| 目标 | 已有实际证据 | 后续必须取得的证据 |
+| --- | --- | --- |
+| 保守像素更新 | 原九门三接受、精确分解、实际旧T、四倍更紧理论 | 新profile实际射线/96字回写、机器差分桥或完整实际验收 |
+| 外部转移 | 原始曝光索引、固定首512无已知精确重复 | 同三候选新域实际八指标与完整成本 |
+| Rust运行集成 | 真实crate编译、8例owner测试 | owner记录接真实backend/decoder的完成依据 |
+| HIA执行 | 固定affine窗口16项/12 SMT实际结果 | whole-f0、caller/ISA与完整原子发布 |
+| 全模态训练推理 | 统一连续控制/递归效用/预算模型及有限实验 | 声音/视频等真实codec与完成契约、共享encoder外层训练、同预算优势 |
+| 全仓审计 | 完整结构库存与已列来源的语义审阅 | 剩余源码正文与跨模块行为，不能把blob数量当全量语义完成 |
+
+Colab正常账户绑定仍受AUTH_KEYRING_LOCKED阻断；Kaggle旧执行身份不确定仍待按原身份核对。本轮CPU有界工作使用现有HeptaRuntime的ROG/ai395，不重派未知作业。没有创建续研定时任务，也没有把任务时限或程序计时写作连续研究20小时完成。
+
+以下V34及更早段落保留当时状态；当前进度以V35为准。
+
+## 历史 V34 增量：真实 Rust 八例通过、PSD 射线定理与原始外部数据恢复
 
 Rust v5 实际 H `1a2ab434c79-d253-22c60` 正常退出0、完整持久终态、双EOF；五个命令回执均为0，固定真实 crate 的8项 owner测试全部通过，179项未选中。完整命令回执和测试输出已发表。[已核实际结果](generation_owner_real_rust_20261222/build_only_v5/actual_success/)。当前完整6025693 B RESULT已直接收齐前8片4194304 B，其余仍在收取；新增无损gzip传输H `1a2ab66e172-d253-22f4d` 已实际0，压缩包1399311 B已核原生全SHA，尚待接收解码与完整原SHA复核。没有重跑Cargo或测试；不把这8例扩大成全187例或decoder/物理MAC集成通过。此前v2/v3/v4失败原件均保留。
 
@@ -16,7 +47,7 @@ USPS raw在ROG的一次获取因60秒工作门失败，partial与真实失败均
 
 HIA affine固定复制窗口的第二份独立数学审阅已全文核收并发表。[第二独审](affine_publish_copy_20261222/v1/second_math_review/)。whole-f0、caller/ISA、原子发布、完整四模态训练推理及共享encoder训练优势继续开放。Git全仓结构库存与少量深度语义审阅分开记录；没有声称18326个blob逐个语义审完或所有blocker闭合。
 
-以下V33及更早章节保留各自时点状态；当前进度以上述V34为准。
+以下V33及更早章节保留各自时点状态；当前进度以本文V35为准。
 
 ## V33 增量：九门实际接受、输出平方项归因与新的构建阻断
 
