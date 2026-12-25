@@ -155,3 +155,6 @@ fn rounded_mean(values: &[i64]) -> i64 {
     let increment=if r*2>d || r*2==d && q%2==1 {1_i128} else {0};
     ((q+increment)*total.signum()) as i64
 }
+
+#[path = "native_generation_projection_loop_tests.rs"]
+mod native_loop;
