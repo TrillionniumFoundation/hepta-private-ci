@@ -58,6 +58,23 @@ pub enum MemoryCellStatusV1 {
     Indeterminate,
 }
 
+/// Resource evidence supplied by an accountable host. Pure shadow adapters
+/// cannot measure allocator or resident usage and must report Unavailable.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(
+    tag = "status",
+    rename_all = "snake_case",
+    rename_all_fields = "camelCase",
+    deny_unknown_fields
+)]
+pub enum MemoryCellResourceUsageV1 {
+    Unavailable {},
+    Measured {
+        resident_bytes: u32,
+        transient_bytes: u32,
+    },
+}
+
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct MemoryCellManifestV1 {
@@ -169,12 +186,19 @@ pub struct MemoryCellTickReceiptV1 {
     pub ood_ppm: u32,
     /// Declared resident-state bytes, checked against contract bounds.
     ///
-    /// The shadow adapter emits zero to mean unmeasured, not actual zero usage.
+    /// This legacy declaration is not a measurement; availability is carried
+    /// separately in resource_usage.
     pub resident_bytes: u32,
     /// Declared transient bytes, checked against contract bounds.
     ///
-    /// The shadow adapter emits zero to mean unmeasured, not actual zero usage.
+    /// This legacy declaration is not a measurement; availability is carried
+    /// separately in resource_usage.
     pub transient_bytes: u32,
+    /// Explicit measurement availability. None is a legacy receipt that made
+    /// no availability claim; it is not measured zero or explicit Unavailable.
+    /// Omitting None preserves existing canonical V1 payloads and digests.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub resource_usage: Option<MemoryCellResourceUsageV1>,
 }
 
 impl MemoryCellTickReceiptV1 {
@@ -201,6 +225,26 @@ impl MemoryCellTickReceiptV1 {
                 actual: usize::try_from(self.resident_bytes).unwrap_or(usize::MAX),
                 maximum: usize::try_from(MAX_MEMORY_CELL_STATE_BYTES).unwrap_or(usize::MAX),
             });
+        }
+        if let Some(MemoryCellResourceUsageV1::Measured {
+            resident_bytes,
+            transient_bytes,
+        }) = &self.resource_usage
+        {
+            if *transient_bytes > MAX_MEMORY_CELL_TRANSIENT_BYTES {
+                return Err(HnmfContractError::LimitExceeded {
+                    field: "transientBytes",
+                    actual: usize::try_from(*transient_bytes).unwrap_or(usize::MAX),
+                    maximum: usize::try_from(MAX_MEMORY_CELL_TRANSIENT_BYTES).unwrap_or(usize::MAX),
+                });
+            }
+            if *resident_bytes > MAX_MEMORY_CELL_STATE_BYTES {
+                return Err(HnmfContractError::LimitExceeded {
+                    field: "residentBytes",
+                    actual: usize::try_from(*resident_bytes).unwrap_or(usize::MAX),
+                    maximum: usize::try_from(MAX_MEMORY_CELL_STATE_BYTES).unwrap_or(usize::MAX),
+                });
+            }
         }
         match self.status {
             MemoryCellStatusV1::Selected => {
@@ -277,6 +321,16 @@ impl MemoryCellTickReceiptV1 {
             return Err(HnmfContractError::LimitExceeded {
                 field: "residentBytes",
                 actual: usize::try_from(self.resident_bytes).unwrap_or(usize::MAX),
+                maximum: usize::try_from(manifest.max_state_bytes).unwrap_or(usize::MAX),
+            });
+        }
+        if let Some(MemoryCellResourceUsageV1::Measured { resident_bytes, .. }) =
+            &self.resource_usage
+            && *resident_bytes > manifest.max_state_bytes
+        {
+            return Err(HnmfContractError::LimitExceeded {
+                field: "residentBytes",
+                actual: usize::try_from(*resident_bytes).unwrap_or(usize::MAX),
                 maximum: usize::try_from(manifest.max_state_bytes).unwrap_or(usize::MAX),
             });
         }

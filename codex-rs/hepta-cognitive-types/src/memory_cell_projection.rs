@@ -14,6 +14,7 @@ pub use crate::memory_cell_shadow::MEMORY_CELL_SPLIT_CHILDREN;
 pub use crate::memory_cell_shadow::MEMORY_CELL_SPLIT_SCHEMA_VERSION;
 pub use crate::memory_cell_shadow::MEMORY_CELL_TICK_SCHEMA_VERSION;
 pub use crate::memory_cell_shadow::MemoryCellManifestV1;
+pub use crate::memory_cell_shadow::MemoryCellResourceUsageV1;
 pub use crate::memory_cell_shadow::MemoryCellRoleV1;
 pub use crate::memory_cell_shadow::MemoryCellSplitProposalV1;
 pub use crate::memory_cell_shadow::MemoryCellStatusV1;

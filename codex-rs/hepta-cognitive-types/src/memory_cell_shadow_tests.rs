@@ -4,6 +4,7 @@ use codex_hepta_types::Digest32;
 
 use super::MAX_MEMORY_CELL_STATE_BYTES;
 use super::MemoryCellManifestV1;
+use super::MemoryCellResourceUsageV1;
 use super::MemoryCellRoleV1;
 use super::MemoryCellSplitProposalV1;
 use super::MemoryCellStatusV1;
@@ -96,6 +97,61 @@ fn valid_receipt() -> MemoryCellTickReceiptV1 {
         ood_ppm: 10_000,
         resident_bytes: 4_096,
         transient_bytes: 8_192,
+        resource_usage: None,
+    }
+}
+
+#[test]
+fn resource_availability_is_explicit_and_cannot_hide_reported_values() {
+    let mut receipt = valid_receipt();
+    receipt.resource_usage = Some(MemoryCellResourceUsageV1::Unavailable {});
+    assert!(receipt.validate().is_ok());
+    let encoded = serde_json::to_value(&receipt).expect("encode receipt");
+    assert_eq!(
+        serde_json::from_value::<MemoryCellTickReceiptV1>(encoded.clone()).expect("decode receipt"),
+        receipt,
+    );
+    let mut invented = encoded;
+    invented["resourceUsage"]["residentBytes"] = serde_json::json!(0);
+    assert!(serde_json::from_value::<MemoryCellTickReceiptV1>(invented).is_err());
+
+    let unmeasured = serde_json::to_value(&receipt).expect("encode unavailable usage");
+    receipt.resource_usage = Some(MemoryCellResourceUsageV1::Measured {
+        resident_bytes: 0,
+        transient_bytes: 0,
+    });
+    assert!(receipt.validate().is_ok());
+    assert_ne!(
+        serde_json::to_value(&receipt).expect("encode measured zero"),
+        unmeasured
+    );
+}
+
+#[test]
+fn measured_resource_usage_rejects_both_memory_budget_overflows() {
+    for (field, usage) in [
+        (
+            "residentBytes",
+            MemoryCellResourceUsageV1::Measured {
+                resident_bytes: MAX_MEMORY_CELL_STATE_BYTES + 1,
+                transient_bytes: 0,
+            },
+        ),
+        (
+            "transientBytes",
+            MemoryCellResourceUsageV1::Measured {
+                resident_bytes: 0,
+                transient_bytes: super::MAX_MEMORY_CELL_TRANSIENT_BYTES + 1,
+            },
+        ),
+    ] {
+        let mut receipt = valid_receipt();
+        receipt.resource_usage = Some(usage);
+        assert!(
+            matches!(receipt.validate(), Err(HnmfContractError::LimitExceeded {
+            field: rejected, ..
+        }) if rejected == field)
+        );
     }
 }
 

@@ -6,12 +6,13 @@
 //! invocation, selector, trainer, promotion or topology authority.
 //!
 //! The legacy V1 resource values are declarations, not runtime metering: the
-//! budget is committed into the candidate digest and receipt byte counters stay
-//! at their original unmeasured zero placeholders. This adapter cannot certify
+//! budget is committed into the candidate digest and legacy byte declarations
+//! stay zero. Explicit resource_usage is Unavailable. This adapter cannot certify
 //! physical memory usage or satisfy a host's resource admission policy.
 
 use codex_hepta_cognitive_types::hnmf::ContractDigestV1;
 use codex_hepta_cognitive_types::memory_cell::MemoryCellManifestV1;
+use codex_hepta_cognitive_types::memory_cell::MemoryCellResourceUsageV1;
 use codex_hepta_cognitive_types::memory_cell::MemoryCellRoleV1;
 use codex_hepta_cognitive_types::memory_cell::MemoryCellStatusV1;
 use codex_hepta_cognitive_types::memory_cell::MemoryCellTickInputV1;
@@ -65,8 +66,9 @@ pub struct MemoryCellShadowTickV1 {
 ///
 /// The input work budget is a validated declaration bound into the checkpoint;
 /// this adapter does not debit or enforce it. The returned receipt fields
-/// resident_bytes and transient_bytes are zero to mean unmeasured, not actual
-/// zero usage. These values do not prove runtime resource admission.
+/// resident_bytes and transient_bytes retain the legacy zero declarations;
+/// resource_usage explicitly reports Unavailable, never measured zero. These
+/// values do not prove runtime resource admission.
 pub fn run_memory_cell_tick(
     manifest: &MemoryCellManifestV1,
     input: &MemoryCellTickInputV1,
@@ -186,6 +188,7 @@ pub fn run_memory_cell_tick(
         ood_ppm,
         resident_bytes: 0,
         transient_bytes: 0,
+        resource_usage: Some(MemoryCellResourceUsageV1::Unavailable {}),
     };
     receipt
         .validate_against_manifest_and_input(manifest, input)

@@ -96,6 +96,7 @@ fn valid_receipt() -> MemoryCellTickReceiptV1 {
         ood_ppm: 10_000,
         resident_bytes: 4_096,
         transient_bytes: 8_192,
+        resource_usage: None,
     }
 }
 

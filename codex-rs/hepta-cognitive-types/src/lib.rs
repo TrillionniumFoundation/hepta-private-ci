@@ -45,6 +45,7 @@ pub use memory_cell_projection::MEMORY_CELL_SPLIT_CHILDREN;
 pub use memory_cell_projection::MEMORY_CELL_SPLIT_SCHEMA_VERSION;
 pub use memory_cell_projection::MEMORY_CELL_TICK_SCHEMA_VERSION;
 pub use memory_cell_projection::MemoryCellManifestV1;
+pub use memory_cell_projection::MemoryCellResourceUsageV1;
 pub use memory_cell_projection::MemoryCellRoleV1;
 pub use memory_cell_projection::MemoryCellSplitProposalV1;
 pub use memory_cell_projection::MemoryCellStatusV1;
