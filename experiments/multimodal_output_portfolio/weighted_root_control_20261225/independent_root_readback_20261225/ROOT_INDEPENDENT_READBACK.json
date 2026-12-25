@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.root.independent-weighted-root-readback.v1",
+  "source_commit": "c857bd006a0382c6ea1e16f495ad7d8a2733c91a",
+  "source_manifest_sha256": "94708180c32015a1358dcf739fcb205d631cb43662d8f0608813dc1eb97ae0a8",
+  "qualification_sha256": "4d9c109a0792b07ddb67f1a780c8fa35bea8c5532b3928e02d342041a1d2de29",
+  "retained_arrays_sha256": "f895b11e9c9915d82e3bc5ea9a835fa9a971152d61e1b19bc0058130975f4d0f",
+  "new_source_members_rehashed": 13,
+  "shared_upstream_members_not_rehashed_in_this_review": 64,
+  "original_result_files_rehashed": 4,
+  "retained_array_count": 935,
+  "finite_retained_elements": 142390,
+  "same_anchor_updates": [
+    {
+      "index": 0,
+      "step": 0.001,
+      "exact_F64_words_by_block": {
+        "encoder_w": 320,
+        "encoder_b": 5,
+        "body": 76,
+        "adapter": 48,
+        "driver_raw": 10,
+        "actor_w": 45,
+        "actor_b": 3,
+        "head_w": 336,
+        "head_b": 42
+      }
+    },
+    {
+      "index": 1,
+      "step": 0.01,
+      "exact_F64_words_by_block": {
+        "encoder_w": 320,
+        "encoder_b": 5,
+        "body": 76,
+        "adapter": 48,
+        "driver_raw": 10,
+        "actor_w": 45,
+        "actor_b": 3,
+        "head_w": 336,
+        "head_b": 42
+      }
+    },
+    {
+      "index": 2,
+      "step": 0.1,
+      "exact_F64_words_by_block": {
+        "encoder_w": 320,
+        "encoder_b": 5,
+        "body": 76,
+        "adapter": 48,
+        "driver_raw": 10,
+        "actor_w": 45,
+        "actor_b": 3,
+        "head_w": 336,
+        "head_b": 42
+      }
+    }
+  ],
+  "saved_FD_maximum_recomputed": 1.2396919428503406e-11,
+  "saved_paths_independent_decimal90": {
+    "baseline": {
+      "external_net_ce_decimal90": "0.504115169961132964136301278390877522860964549683505063662546361447612366274406178723787752",
+      "mean_work_decimal90": "24.4722744556332129836442382299636357595105129200265663949970637713392552771698994506574777",
+      "maximum_path_mass_error_decimal90": "1.18615953766900261660648090623762636535255266573997019521472867200502008580E-16",
+      "complete_paths": 42,
+      "external_ce_gain_decimal90": "0E-90"
+    },
+    "candidate_0": {
+      "external_net_ce_decimal90": "0.50411558254525490759628199430657236078662789275143095303298021206758398421575331261930453",
+      "mean_work_decimal90": "24.4717648565117568581729616110561850122474437092478250274961486796392633872203388803448380",
+      "maximum_path_mass_error_decimal90": "7.9234717046287145129561927319938590000587338987821453528523972579094963915E-17",
+      "complete_paths": 42,
+      "external_ce_gain_decimal90": "4.12584121943459980715915694837925663343067925889370433850619971617941347133895516778E-7"
+    },
+    "candidate_1": {
+      "external_net_ce_decimal90": "0.50411929596970663016995192789067008610521631216249526609279847590796005314787407534670697",
+      "mean_work_decimal90": "24.4671781668807049859070600880694650478902433462874715619854574430769393990376561831412280",
+      "maximum_path_mass_error_decimal90": "7.8536831122106217861428780974219901766795406841449817042906271528622262851E-17",
+      "complete_paths": 42,
+      "external_ce_gain_decimal90": "0.000004126008573666033650649499792563244251762478990202430252114460347686873467896622919218"
+    },
+    "candidate_2": {
+      "external_net_ce_decimal90": "0.504156446699376217745019690364117462232194289423689401831546260850317921133263646929595585",
+      "mean_work_decimal90": "24.4212819818501473949790116673744698018657140688162215364735982384057862976329360496691884",
+      "maximum_path_mass_error_decimal90": "1.63959923920813046784195433114206399254197010990462805174373230514725808186E-16",
+      "complete_paths": 42,
+      "external_ce_gain_decimal90": "0.000041276738243253608718411973239939371229739740184338168999899402705554858857468205807833"
+    }
+  },
+  "selected_recomputed": "candidate_2",
+  "runtime_path_ledgers_checked": 42,
+  "billed_failure_ledgers_checked": 2,
+  "model_imports": 0,
+  "new_forwards": 0,
+  "new_gradients": 0,
+  "new_training": 0,
+  "qualification_rerun": false,
+  "scope": "Retained original-byte identity, F64 SGD word reconstruction and Decimal path integration. No recomputation of physical dynamics, new data, new statistical test or global optimum."
+}
