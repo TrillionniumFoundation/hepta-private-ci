@@ -110,6 +110,14 @@ async fn original_prompt_writer_retains_complete_ack_and_output_across_cold_read
     stage_labelled(&fixture, &owner, checkpoint);
     let staged: serde_json::Value = serde_json::from_slice(&fixture.state_bytes()).expect("state");
     assert_eq!(staged["schema"], 6);
+    let schema6_bytes = fixture.state_bytes();
+    drop(owner);
+    let owner = Arc::new(fixture.open());
+    assert_eq!(
+        fixture.state_bytes(),
+        schema6_bytes,
+        "schema 6 cold read is lossless"
+    );
     owner
         .record_dispatch(fixture.dispatch())
         .expect("real dispatch writer");
