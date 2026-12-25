@@ -1,4 +1,4 @@
-"""Admit exactly two artifact child fixtures through their actual process parents."""
+"""Admit both process parents and the ordinary cold worker; delegate only the ignored fault worker."""
 import hashlib
 import json
 from pathlib import Path
@@ -14,6 +14,8 @@ WORKERS = (
     "owner_host::tests::owner_host_process_fault_worker",
     "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_cold_worker",
 )
+DELEGATED_WORKERS = (WORKERS[0],)
+ORDINARY_WORKERS = (WORKERS[1],)
 PARENTS = (
     "owner_host::tests::owner_host_process_kill_reopen_matrix",
     "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_ack_is_rechecked_in_a_fresh_process",
@@ -25,7 +27,7 @@ STAGES = (
 # Updated only after reviewing and executing the exact parent/recorder sources.
 SOURCE_SHA256 = {
     "codex-rs/hepta-learning-artifacts/src/owner_host.rs": "9a1a3db133f94735c4b1435d866fb574c648278b01e27f5675081de1f60a5e8b",
-    "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards_publication_tests.rs": "414e318b68e89f737e772c743632670187dc984de9424fba2ebfcdb0fc5d841d",
+    "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards_publication_tests.rs": "fd05ea0371d7d879a84552689a0e334acd802488a226ac54cb62c0015d0dd622",
     "codex-rs/hepta-learning-artifacts/src/artifact_fixture_evidence.rs": "558d56b7aeceab88c555cd256f9d843030fa0e89dd4b657eefc2ada90be88769",
 }
 FIXTURE_ENV = (
@@ -80,7 +82,7 @@ def inventory_selection(repo, path):
         for name, case in cases.items():
             key = [binary, name]
             require(case.get("kind") == "test", "unexpected artifact inventory entry")
-            if binary == BINARY and name in WORKERS:
+            if binary == BINARY and name in DELEGATED_WORKERS:
                 require(case.get("ignored") is True and case.get("filter-match") ==
                         {"status": "mismatch", "reason": "ignored"},
                         "artifact worker must remain an explicitly ignored child fixture")
@@ -89,16 +91,18 @@ def inventory_selection(repo, path):
                 require(case.get("ignored") is False and case.get("filter-match") ==
                         {"status": "matches"}, "unreviewed ignored or filtered artifact test")
                 selected.append(key)
-    expected = sorted([[BINARY, name] for name in WORKERS])
+    expected = sorted([[BINARY, name] for name in DELEGATED_WORKERS])
     require(sorted(excluded) == expected, "reviewed artifact worker missing or duplicated")
-    require(type(data.get("test-count")) is int and data["test-count"] == len(selected) + len(WORKERS),
+    require(type(data.get("test-count")) is int and data["test-count"] == len(selected) + len(DELEGATED_WORKERS),
             "artifact compiled count differs")
     require(all([BINARY, parent] in selected for parent in PARENTS), "actual artifact process parent missing")
+    require(all([BINARY, worker] in selected for worker in ORDINARY_WORKERS),
+            "ordinary artifact cold worker missing")
     return {
         "schema": SCHEMA, "inventory": str(path), "inventory_sha256": hashlib.sha256(raw).hexdigest(),
         "source_hashes": sources, "compiled_test_count": data["test-count"],
         "selected_test_count": len(selected), "selected_test_ids": sorted(selected),
-        "excluded_fixture_count": len(WORKERS), "excluded_fixture_ids": expected,
+        "excluded_fixture_count": len(DELEGATED_WORKERS), "excluded_fixture_ids": expected,
         "required_parent_ids": [[BINARY, parent] for parent in PARENTS],
         "binary_paths": {binary: suite["binary-path"] for binary, suite in suites.items()},
     }
@@ -164,23 +168,25 @@ def admit_completions(selection):
 def admit_result(selection, cases, skipped):
     require(selection.get("schema") == SCHEMA and selection.get("source_hashes") == SOURCE_SHA256,
             "unbound artifact fixture selection")
-    expected_workers = sorted([[BINARY, worker] for worker in WORKERS])
+    expected_workers = sorted([[BINARY, worker] for worker in DELEGATED_WORKERS])
     require(selection.get("excluded_fixture_ids") == expected_workers
-            and selection.get("excluded_fixture_count") == len(WORKERS), "unexpected artifact exclusion")
+            and selection.get("excluded_fixture_count") == len(DELEGATED_WORKERS), "unexpected artifact exclusion")
     selected = selection.get("selected_test_ids", [])
     require(selection.get("selected_test_count") == len(selected)
-            and selection.get("compiled_test_count") == len(selected) + len(WORKERS),
+            and selection.get("compiled_test_count") == len(selected) + len(DELEGATED_WORKERS),
             "artifact selection counts differ")
     actual = [[case.get("classname"), case.get("name")] for case in cases]
     require(len(actual) == len({tuple(key) for key in actual}) and sorted(actual) == selected,
             "artifact JUnit differs from full compiled ordinary selection")
     require(all([BINARY, parent] in actual for parent in PARENTS), "actual artifact parent result missing")
-    require(skipped and all(int(value) == len(WORKERS) for value in skipped),
-            "artifact nextest exclusion count differs from the two reviewed child helpers")
+    require(all([BINARY, worker] in actual for worker in ORDINARY_WORKERS),
+            "ordinary artifact cold worker result missing")
+    require(skipped and all(int(value) == len(DELEGATED_WORKERS) for value in skipped),
+            "artifact nextest exclusion count differs from the single reviewed ignored fault worker")
     reports = admit_completions(selection)
     return {
         "compiled_test_count": selection["compiled_test_count"], "executed_test_count": len(actual),
-        "ordinary_skipped_tests": 0, "excluded_fixture_count": len(WORKERS),
+        "ordinary_skipped_tests": 0, "excluded_fixture_count": len(DELEGATED_WORKERS),
         "excluded_fixture_ids": expected_workers, "recovery_parent_ids": [[BINARY, parent] for parent in PARENTS],
         "selection_inventory": selection["inventory"], "selection_sha256": selection["inventory_sha256"],
         "fixture_source_hashes": SOURCE_SHA256, "fixture_reports": reports,

@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "hia"))
 import artifact_fixture_policy as policy
+import qualification_artifacts_policy as original_policy
 import crash_fixture_policy as fixtures
 import validate
 
@@ -31,10 +32,10 @@ class ArtifactFixturePolicyTests(unittest.TestCase):
         self.binary.chmod(0o700)
         self.inventory = self.root / "inventory.json"
         cases = {name: {"kind": "test", "ignored": False, "filter-match": {"status": "matches"}}
-                 for name in (*policy.PARENTS, "ordinary_case")}
+                 for name in (*policy.PARENTS, *policy.ORDINARY_WORKERS, "ordinary_case")}
         cases.update({name: {"kind": "test", "ignored": True,
                              "filter-match": {"status": "mismatch", "reason": "ignored"}}
-                      for name in policy.WORKERS})
+                      for name in policy.DELEGATED_WORKERS})
         self.data = {"test-count": len(cases), "rust-suites": {policy.BINARY: {
             "binary-id": policy.BINARY, "package-name": policy.PACKAGE,
             "binary-path": str(self.binary), "status": "listed", "testcases": cases}}}
@@ -67,14 +68,14 @@ class ArtifactFixturePolicyTests(unittest.TestCase):
             path.write_text(json.dumps(self.reports[name]))
 
     def admit(self):
-        return policy.admit_result(self.selection, self.cases, ["2"])
+        return policy.admit_result(self.selection, self.cases, ["1"])
 
     def test_exact_ordinary_selection_and_nine_child_observations(self):
         result = self.admit()
         self.assertEqual(result["ordinary_skipped_tests"], 0)
         self.assertEqual(result["actual_child_processes"], 9)
         self.assertEqual(result["sigkill_recoveries"], 8)
-        self.assertEqual(result["excluded_fixture_count"], 2)
+        self.assertEqual(result["excluded_fixture_count"], 1)
 
     def test_new_ignored_or_filtered_case_is_rejected(self):
         original = copy.deepcopy(self.data)
@@ -104,10 +105,10 @@ class ArtifactFixturePolicyTests(unittest.TestCase):
 
     def test_actual_parent_results_and_precise_exclusions_are_required(self):
         with self.assertRaises(ValueError):
-            policy.admit_result(self.selection, self.cases[:-1], ["2"])
+            policy.admit_result(self.selection, self.cases[:-1], ["1"])
         with self.assertRaises(ValueError):
-            policy.admit_result(self.selection, self.cases + self.cases[:1], ["2"])
-        for skips in ([], ["0"], ["1"], ["3"], ["2", "1"]):
+            policy.admit_result(self.selection, self.cases + self.cases[:1], ["1"])
+        for skips in ([], ["0"], ["2"], ["3"], ["1", "2"]):
             with self.assertRaises(ValueError):
                 policy.admit_result(self.selection, self.cases, skips)
 
@@ -148,7 +149,7 @@ class ArtifactFixturePolicyTests(unittest.TestCase):
     def test_transported_selection_uses_receipts_but_live_inventory_requires_binary(self):
         self.binary.unlink()
         replay = policy.replay_inventory(self.repo, self.inventory, self.selection, self.prefix)
-        self.assertEqual(policy.admit_result(replay, self.cases, ["2"])["actual_child_processes"], 9)
+        self.assertEqual(policy.admit_result(replay, self.cases, ["1"])["actual_child_processes"], 9)
         with self.assertRaises(FileNotFoundError):
             policy.admit_inventory(self.repo, self.inventory, self.prefix)
         self.inventory.write_text(self.inventory.read_text() + "\n")
@@ -173,7 +174,7 @@ class ArtifactFixturePolicyTests(unittest.TestCase):
         command = validate.owner_command(policy.PACKAGE, False, self.root / "nextest.toml")
         self.assertNotIn("--run-ignored", command)
         self.assertIn("--ignore-default-filter", command)
-        self.assertEqual(fixtures.admit_result(self.selection, self.cases, ["2"])["actual_child_processes"], 9)
+        self.assertEqual(fixtures.admit_result(self.selection, self.cases, ["1"])["actual_child_processes"], 9)
 
     def test_matrix_rechecks_transported_children_and_their_recorded_hashes(self):
         import validation_matrix as matrix
@@ -182,7 +183,7 @@ class ArtifactFixturePolicyTests(unittest.TestCase):
         inventory = self.root / "logs" / (name + "-selection.stdout")
         shutil.copyfile(self.inventory, inventory)
         log = self.root / "logs" / (name + ".stderr")
-        log.write_text("3 tests run: 3 passed, 2 skipped\n")
+        log.write_text("4 tests run: 4 passed, 1 skipped\n")
         xml = self.root / "reports" / (name + ".xml")
         suite = ET.Element("testsuite", {"tests": str(len(self.cases)), "failures": "0",
                                         "errors": "0", "skipped": "0"})
@@ -212,6 +213,83 @@ class ArtifactFixturePolicyTests(unittest.TestCase):
             name = mode + "-" + policy.PACKAGE
             self.assertIn(name + "-selection", plan["stages"])
             self.assertEqual(plan["junit"][name], {"package": policy.PACKAGE, "mode": mode})
+
+
+    def full_inventory(self):
+        data = copy.deepcopy(self.data)
+        for suite in data["rust-suites"].values():
+            for case in suite["testcases"].values():
+                case["filter-match"] = {"status": "matches"}
+        return data
+
+    def test_original_custody_and_recorder_select_the_same_complete_inventory(self):
+        data = self.full_inventory()
+        selected = original_policy.admit_inventory(data)
+        self.assertEqual(selected["selected_test_ids"], self.selection["selected_test_ids"])
+        self.assertEqual(selected["delegated_child_ids"], self.selection["excluded_fixture_ids"])
+        self.assertEqual(selected["compiled_test_count"], self.selection["compiled_test_count"])
+        self.assertIn([policy.BINARY, policy.WORKERS[1]], selected["selected_test_ids"])
+        self.assertEqual(selected["child_parent_ids"], [
+            {"child": [policy.BINARY, child], "parent": [policy.BINARY, parent],
+             "source_path": original_policy.SOURCE_PATHS[child],
+             "standalone_child_qualified": False}
+            for child, parent in sorted(zip(policy.WORKERS, policy.PARENTS))
+        ])
+        arguments = original_policy.command_arguments(selected)
+        expression = arguments[arguments.index("-E") + 1]
+        self.assertIn(policy.WORKERS[0], expression)
+        self.assertNotIn(policy.WORKERS[1], expression)
+        result = original_policy.admit_execution(
+            data, selected, self.cases, "4 tests run: 4 passed, 1 skipped\n")
+        self.assertEqual(result["delegated_child_count"], 1)
+        self.assertEqual(len(result["original_parent_protocols"]), 2)
+        self.assertTrue(all(row["original_parent_success_observed"]
+                            and row["worker_executed_by_original_parent_protocol"]
+                            for row in result["original_parent_protocols"]))
+        self.assertFalse(result["whole_product_qualified"])
+
+    def test_ordinary_cold_worker_cannot_be_missing_ignored_or_filtered(self):
+        current = copy.deepcopy(self.data)
+        full = self.full_inventory()
+        worker = policy.WORKERS[1]
+        for mode in ("missing", "ignored", "filtered"):
+            self.data = copy.deepcopy(current)
+            retained = copy.deepcopy(full)
+            for data, unfiltered in ((self.data, False), (retained, True)):
+                cases = data["rust-suites"][policy.BINARY]["testcases"]
+                if mode == "missing":
+                    del cases[worker]
+                    data["test-count"] -= 1
+                elif mode == "ignored":
+                    cases[worker]["ignored"] = True
+                    cases[worker]["filter-match"] = (
+                        {"status": "matches"} if unfiltered else
+                        {"status": "mismatch", "reason": "ignored"})
+                else:
+                    cases[worker]["filter-match"] = {"status": "mismatch", "reason": "expression"}
+            self.write_inventory()
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                policy.admit_inventory(self.repo, self.inventory, self.prefix)
+            with self.subTest(mode=mode, route="original"), self.assertRaises(ValueError):
+                original_policy.admit_inventory(retained)
+
+    def test_original_custody_requires_cold_junit_and_rejects_old_two_skips(self):
+        data = self.full_inventory()
+        selected = original_policy.admit_inventory(data)
+        cold = next(case for case in self.cases if case.get("name") == policy.WORKERS[1])
+        without_cold = [case for case in self.cases if case is not cold]
+        with self.assertRaises(ValueError):
+            original_policy.admit_execution(
+                data, selected, without_cold, "3 tests run: 3 passed, 1 skipped\n")
+        with self.assertRaises(ValueError):
+            original_policy.admit_execution(
+                data, selected, self.cases, "4 tests run: 4 passed, 2 skipped\n")
+        bad_selection = copy.deepcopy(self.selection)
+        bad_selection["selected_test_ids"].remove([policy.BINARY, policy.WORKERS[1]])
+        bad_selection["selected_test_count"] -= 1
+        bad_selection["compiled_test_count"] -= 1
+        with self.assertRaises(ValueError):
+            policy.admit_result(bad_selection, without_cold, ["1"])
 
 if __name__ == "__main__":
     unittest.main()

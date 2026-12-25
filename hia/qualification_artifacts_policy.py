@@ -12,6 +12,10 @@ HELPER_PARENTS = {
     "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_cold_worker":
         "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_ack_is_rechecked_in_a_fresh_process",
 }
+DELEGATED_CHILDREN = ("owner_host::tests::owner_host_process_fault_worker",)
+ORDINARY_WORKERS = (
+    "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_cold_worker",
+)
 SOURCE_PATHS = {
     "owner_host::tests::owner_host_process_fault_worker":
         "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
@@ -46,11 +50,13 @@ def admit_inventory(data):
     require(compiled and len({tuple(x) for x in compiled}) == len(compiled)
             and type(data.get("test-count")) is int and data["test-count"] == len(compiled),
             "compiled identities or total differ")
-    helpers = sorted([PACKAGE, name] for name in HELPER_PARENTS)
+    helpers = sorted([PACKAGE, name] for name in DELEGATED_CHILDREN)
     parents = sorted([PACKAGE, name] for name in HELPER_PARENTS.values())
-    require(sorted(ignored) == helpers, "exact two original ignored child helpers required")
+    require(sorted(ignored) == helpers, "exact original ignored fault worker required")
     selected = [x for x in compiled if x not in helpers]
     require(all(parent in selected for parent in parents), "original subprocess parent missing")
+    require(all([PACKAGE, worker] in selected for worker in ORDINARY_WORKERS),
+            "ordinary cold-process worker missing")
     binaries = sorted({x[0] for x in selected})
     return {"schema": SCHEMA, "package": PACKAGE,
             "compiled_test_ids": compiled, "compiled_test_count": len(compiled),
@@ -94,7 +100,7 @@ def admit_execution(data, selection, cases, log):
     skipped = re.findall(r"(\d+)\s+(?:tests?\s+)?skipped\b", plain)
     expected = selection["reported_test_skip_count"]
     require((bool(skipped) or expected == 0) and all(int(x) == expected for x in skipped),
-            "reported test filtering differs from the two exact delegated workers")
+            "reported test filtering differs from the exact delegated fault worker")
     skipped_binaries = re.findall(r"(\d+)\s+(?:binary|binaries)\s+skipped\b", plain)
     expected_binaries = len(selection["skipped_binary_ids"])
     require((bool(skipped_binaries) or expected_binaries == 0)

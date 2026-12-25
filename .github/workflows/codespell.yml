@@ -21,12 +21,55 @@ jobs:
           persist-credentials: false
       - name: Annotate locations with typos
         uses: codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42 # v1.1.0
+      - name: Admit immutable probability audit
+        id: probability-audit
+        shell: python {0}
+        run: |
+          import hashlib
+          import json
+          import os
+          import stat
+          from pathlib import Path
+
+          audit = Path("research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py")
+          expected = {
+              "bytes": 13487,
+              "sha256": "efc7e9be72639e6fd527773f8b74e61db6d4b87bce653f4b87b2a2c1f21254f6",
+          }
+          for parent in audit.parents:
+              if parent.is_symlink():
+                  raise SystemExit("Immutable probability audit has a symlinked parent")
+          present = os.path.lexists(audit)
+          if present:
+              if not stat.S_ISREG(audit.lstat().st_mode):
+                  raise SystemExit("Immutable probability audit must be a regular file")
+              raw = audit.read_bytes()
+              actual = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+              if actual != expected:
+                  raise SystemExit("Review the probability audit spelling exception after a source change")
+              protocol_path = audit.with_name("ROOT_INDEPENDENT_AUDIT_PROTOCOL.json")
+              if not stat.S_ISREG(protocol_path.lstat().st_mode):
+                  raise SystemExit("Immutable probability audit protocol must be a regular file")
+              protocol = json.loads(protocol_path.read_bytes())
+              if protocol.get("source") != expected:
+                  raise SystemExit("Probability audit protocol does not bind the reviewed source")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("present=" + str(present).lower() + "\n")
       - name: Codespell
         uses: codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579 # v2.2
         with:
           ignore_words_file: .codespellignore
           # Preserve these two exact, hash-bound V6 fixture payloads.
-          skip: ./.git,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704
+          # The admitted probability audit is checked separately below.
+          skip: ./.git,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704,./research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py
+
+      - name: Codespell immutable probability audit
+        if: steps.probability-audit.outputs.present == 'true'
+        uses: codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579 # v2.2
+        with:
+          path: ./research/wsp_continuation_20261225_3b67/two_law_eta1_lp/ROOT_INDEPENDENT_AUDIT.py
+          ignore_words_file: .codespellignore
+          ignore_words_list: nd # codespell:ignore nd
 
       - name: Check for a clean worktree
         if: always() && !cancelled()
