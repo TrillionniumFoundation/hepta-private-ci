@@ -761,3 +761,10 @@ python -c 'import char_job as a; a.run_char("shakespeare_bytes.txt")'
 python char_job.py
 )
 ```
+
+用相同输入重新打包稀疏分布。首条包含逐行因果对照和地址重算。第二条在输出目录保存实际码流与汇总。
+
+```bash
+python check_restart_sparse.py --file "$out/shakespeare_bytes.txt"
+(cd "$out" && python "$src/restart_sparse.py" shakespeare_bytes.txt)
+```

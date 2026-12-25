@@ -41,7 +41,13 @@ def get(buf, pos):
 
 
 def code_len(n):
-    return 1 + (n >= 128).astype(int) + (n >= 16384).astype(int) + (n >= 2097152).astype(int)
+    return (
+        1
+        + (n >= 128).astype(int)
+        + (n >= 16384).astype(int)
+        + (n >= 2097152).astype(int)
+        + (n >= 268435456).astype(int)
+    )
 
 
 def full_rows(stats):
