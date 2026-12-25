@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.qvi.actual-output-confirmation.v1",
+  "frozen_before_confirmation": true,
+  "input_partition": "PCG64 order[1280:1797] from frozen digits_inputs.npz; 517 examples",
+  "selection_gate": "Require an explicit SHA256 of selection.json, selected checkpoint SHA and every dynamic policy SHA. Load frozen validation choice; never select using confirmation.",
+  "candidates": "Evaluate every candidate retained by fit_visible_policy: each fixed exit and each ridge policy, including those not selected on validation.",
+  "execution": "infer_static runs only its chosen prefix; infer_dynamic invokes the actual controller and advances only Continue cohorts. Record actual tick-example count, calls, maximum work, mass error and separate wall time.",
+  "output_artifacts": "For every candidate and example retain an 8x8 grayscale PNG, a sampled UTF-8 digit token, token probabilities, all ten joint reward atoms, decoded pixels and resource ledger.",
+  "pixel_rule": "numpy.rint(255*pixel) to uint8, ties to even; verify actual PNG encode/decode equals those pixels exactly",
+  "primary_metric": "-log(mean_context(sum_token p(token)*exp(-4*complete_net_reward)))/4",
+  "complete_net_reward": "0.5*realized_token_correct + 0.5*(1 - actual_decoded_PNG_MSE_over_64_pixels) - 0.0005*actual_path_work",
+  "sampled_token_seed": "202612257 + frozen candidate index; sampled tokens are examples, exact ten-atom integration supplies the primary score",
+  "primary_within_run_comparison": "validation-selected complete candidate minus validation-selected static exit on the same model and 517 contexts",
+  "descriptive_uncertainty": {
+    "method": "paired context bootstrap of exact conditional moments",
+    "seed": 202612258,
+    "resamples": 2000,
+    "interval": [0.025, 0.975],
+    "scope": "descriptive fixed-benchmark uncertainty; not a uniform critic approximation bound or proof of population superiority"
+  },
+  "timing_scope": "one actual warm-weight batch per candidate plus separately measured PNG serialization/scoring; not a controlled steady-state latency benchmark",
+  "old_benchmark_contact": "The project has previously used this public 1797-example benchmark. A new partition does not erase that history."
+}
