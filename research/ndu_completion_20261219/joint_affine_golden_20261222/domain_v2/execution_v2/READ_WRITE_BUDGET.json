@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.joint-affine-golden.read-write-budget.v2",
+  "source_payloads": 15,
+  "payload_bytes": 198385,
+  "native_files": 17,
+  "native_bytes": 204505,
+  "read": {
+    "normal_named_opens": 38,
+    "formula": "2*(payload_bytes+SOURCE_FREEZE.bytes+SOURCE_MANIFEST.bytes+AUTH_cap65536+model413193)+38 sentinels",
+    "worst_normal_reserved_bytes": 1366506,
+    "prior_worst_normal_reserved_bytes": 1355328,
+    "delta_reserved_bytes": 11178,
+    "cap_opens": 192,
+    "cap_bytes": 33554432,
+    "room_bytes": 32187926,
+    "same_h_epoch_separate": {
+      "file_union": 2048,
+      "opens": 4100,
+      "calls": 16384,
+      "bytes": 2147483648
+    }
+  },
+  "write": {
+    "model_copy_cap": 413193,
+    "golden_cap": 131072,
+    "result_cap": 6291456,
+    "manifest_cap": 65536,
+    "failure_cap": 65536,
+    "maximum_normal": 6901257,
+    "maximum_with_reserved_failure": 6966793,
+    "total_cap": 8388608,
+    "normal_write_attempts": 4,
+    "with_late_failure_attempts": 5,
+    "attempt_cap": 16,
+    "normal_readbacks": 4,
+    "late_failure_readbacks_at_most": 5,
+    "readback_cap": 16,
+    "readback_byte_cap": 8388624,
+    "note": "Original put() reserves full write bytes before create; late failure uses its pre-reserved65536. Existing positive output files are not overwritten."
+  },
+  "deadlines": {
+    "H": 60,
+    "work": 45,
+    "final": 55
+  },
+  "memory_MiB": 512,
+  "CPU_percent": 100,
+  "threads": 1,
+  "source_delta": {
+    "model_bytes": 0,
+    "model_MAC": 0,
+    "head_tanh": 0,
+    "belief_exp": 0,
+    "CTMC_exp": 0,
+    "fixture_calls": 1,
+    "constructed_states": 14,
+    "source_table_keys": 12,
+    "expected_keys": 12,
+    "membership_checks": 12,
+    "note": "Membership/domain fields are new finite bookkeeping; validation CPU is not omitted from actual elapsed/RSS. Original source_MAC total155720 is not hardware totalcost."
+  },
+  "actual": null
+}

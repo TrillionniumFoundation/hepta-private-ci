@@ -1,0 +1,95 @@
+--- execution_v1/run_affine_golden.py
++++ execution_v2/run_affine_golden.py
+@@ -1,4 +1,4 @@
+-"""Generate the fourteen fixed fit11 affine goldens under the inherited Epoch."""
++"""Generate dt075 fit11 goldens and preserve dt100 domain rejection under Epoch."""
+ import argparse
+ import ctypes
+ import hashlib
+@@ -11,7 +11,7 @@
+ import traceback
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1")
+-SOURCE = ROOT / "execution_source_v1"
++SOURCE = ROOT / "execution_source_v2"
+ MODEL = ROOT / "inputs/fit_11/model_affine_markov/model.json"
+ MODEL_PIN = dict(bytes=413193, sha256="18945a192089b98a85570fe0e1337458d73ebc1754684bc3e9b1ea09fd7c245d")
+ OUTPUT, STAGE, OUTPUT_CAP = None, None, None
+@@ -100,13 +100,13 @@
+     parser.add_argument("--authorization", type=Path, required=True)
+     parser.add_argument("--authorization-sha256", required=True)
+     args = parser.parse_args()
+-    STAGE, OUTPUT, OUTPUT_CAP = "fit11_affine_golden", ROOT / "producer_run_v1", 8 << 20
++    STAGE, OUTPUT, OUTPUT_CAP = "fit11_affine_golden_domain_v2", ROOT / "producer_run_v2", 8 << 20
+     need(Path(__file__).resolve() == SOURCE / "run_affine_golden.py", "fixed_source_root")
+-    need(args.authorization == ROOT / "AUTH_affine_golden_v1.json"
++    need(args.authorization == ROOT / "AUTH_affine_golden_v2.json"
+          and args.authorization.stat().st_size <= 65536, "fixed_bounded_AUTH")
+     auth_pin = dict(bytes=args.authorization.stat().st_size, sha256=args.authorization_sha256)
+     auth = json.loads(checked(args.authorization, auth_pin))
+-    need(auth["schema"] == "hepta.joint-affine-golden.authorization.v1"
++    need(auth["schema"] == "hepta.joint-affine-golden.authorization.v2"
+          and auth["stage"] == STAGE and auth["source_root"] == str(SOURCE)
+          and auth["output"] == str(OUTPUT) and auth["source_review_complete"] is True
+          and auth["automatic_retry"] is False and auth["work_seconds"] == 45
+@@ -116,19 +116,19 @@
+          and all(c in "0123456789abcdef" for c in auth["source_publication"]),
+          "actual_Root_stage_authorization")
+     OUTPUT.mkdir(mode=0o700, parents=False, exist_ok=False)
+-    record = dict(schema="hepta.joint-affine-golden.owner-result.v1", source_revision=1,
++    record = dict(schema="hepta.joint-affine-golden.owner-result.v1", source_revision=2,
+         stage=STAGE, output=str(OUTPUT), passed=False, first_error=None, final_errors=[],
+         outputs={}, source_before={}, source_after={}, model_before=None, model_after=None,
+         source_freeze=auth["source_freeze"], source_manifest=auth["source_manifest"],
+         current_epoch=None, producer_progress={}, golden=None, authorization=auth, authorization_pin=auth_pin,
+         runtime_preflight_status="not_started",
+-        scope="Original fit11 affine JSON through original NumPy predict on all14 public fixture rows; no training, Torch forward, new export/CTMC exp, decoder/packet/cohort reads or Rust execution.")
++        scope="Unchanged fit11 bytes:14 original NumPy predictions on rebuilt dt075 fixture; original dt100 rejected by table-key admission before predict. No training, Torch forward, export/CTMC exp, decoder/packet/cohort reads or Rust execution.")
+     sources, epoch, rounding, golden = {}, None, None, None
+     try:
+         freeze_raw = checked(SOURCE / "SOURCE_FREEZE.json", auth["source_freeze"])
+         manifest_raw = checked(SOURCE / "SOURCE_MANIFEST.json", auth["source_manifest"])
+         freeze, manifest = json.loads(freeze_raw), json.loads(manifest_raw)
+-        need(freeze["schema"] == "hepta.joint-affine-golden.execution-freeze.v1"
++        need(freeze["schema"] == "hepta.joint-affine-golden.execution-freeze.v2"
+              and freeze["source_root"] == str(SOURCE), "fixed_execution_freeze")
+         sources = freeze["files"]
+         need(len(sources) == 15 and all(type(n) is str and not Path(n).is_absolute()
+@@ -141,11 +141,14 @@
+         source_raw = {name: checked(SOURCE / name, p) for name, p in sources.items()}
+         record["source_before"] = {name: pin(raw) for name, raw in source_raw.items()}
+         plan = json.loads(source_raw["EXECUTION_PLAN.json"])
+-        need(plan["schema"] == "hepta.joint-affine-golden.execution-plan.v1"
++        need(plan["schema"] == "hepta.joint-affine-golden.execution-plan.v2"
+              and plan["source_root"] == str(SOURCE) and plan["output"] == str(OUTPUT)
+              and auth["profile"] == plan["profile"] and plan["model"]["path"] == str(MODEL)
+              and plan["model"]["pin"] == MODEL_PIN
+-             and plan["expected_work"]["prediction_returns"] == 14,
++             and plan["expected_work"]["prediction_returns"] == 14
++             and plan["expected_work"]["positive_domain_returns"] == 1
++             and plan["expected_work"]["negative_domain_rejections"] == 1
++             and plan["expected_work"]["negative_predict_calls"] == 0,
+              "fixed_affine_source_and_model_plan")
+         record["profile"] = plan
+         current, prior = json.loads(source_raw["CURRENT_PROFILE_1.json"]), json.loads(source_raw["CURRENT_RUNTIME_ROOT_REVIEW.json"])
+@@ -213,6 +216,8 @@
+         put("affine_markov.json", model_raw)
+         put("states_affine.json", golden_raw)
+         record["golden"] = dict(pin=pin(golden_raw), predictions=14, numeric_fields=700,
++                               fixture_profile=golden["fixture_profile"],
++                               negative_domain=golden["negative_domain"],
+                                serialization="original exact() verified every retained F64 bit/type")
+         need(torch.get_num_threads() == 1 and torch.get_num_interop_threads() == 1
+              and torch.are_deterministic_algorithms_enabled() and rounding() == 0, "numeric_settings_after")
+@@ -245,6 +250,11 @@
+         and record["golden"] is not None and record["model_before"] == record["model_after"]
+         and record["model_before"] is not None
+         and record["producer_progress"]["prediction_returns"] == 14
++        and record["producer_progress"]["fixture_calls"] == 2
++        and record["producer_progress"]["positive_domain_returns"] == 1
++        and record["producer_progress"]["negative_domain_rejections"] == 1
++        and record["producer_progress"]["negative_predict_calls"] == 0
++        and record["producer_progress"]["domain_membership_checks"] == 12
+         and set(WRITES["files"]) == {"affine_markov.json", "states_affine.json"}
+         and not IO["cleanup_errors"] and not READBACK["cleanup_errors"] and not WRITES["cleanup_errors"])
+     record.update(passed=success, elapsed_before_RESULT=time.monotonic()-start)
