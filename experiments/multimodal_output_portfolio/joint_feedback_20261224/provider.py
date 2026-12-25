@@ -151,6 +151,7 @@ class Partnership(Mix):
         self.z=market.nodes*4
         self.index=groups[:,None,None]*self.z+market.modes
         self.totals=market.scheduled[market.all]
+        self.dual_checks=[]
         self.prices=market.book.ord
         lots=market.collapse(market.on)
         self.rem=((DEN-np.gcd(lots,DEN))/(DEN*self.prices)).ravel()
@@ -268,10 +269,19 @@ class Partnership(Mix):
             charge=p.b@mu+a.offset@premium+np.maximum(residual,0.).sum()
         else:
             charge=np.maximum(cost,0.).sum()
-        upper=float(q@weight+charge)
-        gap=upper-solution.x[-1]/scale
-        require(-1.e-8<gap<1.e-8,"dual parity")
-        return 0,(w,upper,weight)
+        alternate=float(q@weight+charge)
+        full=alternate
+        if joint:
+            nu=np.maximum(-solution.ineqlin.marginals[len(g)+len(p.A):],0.)/(total*scale)
+            rx=cost[:p.n]+a.H.T@nu-p.A.T@mu
+            rz=cost[p.n:]-nu
+            full=float(q@weight+p.b@mu+a.offset@nu+
+                       np.maximum(rx,0.).sum()+np.maximum(rz,0.).sum())
+        target=float(solution.x[-1]/scale)
+        self.dual_checks.append((alternate-target,full-target))
+        if abs(full-target)>=1.e-8 or alternate<target-1.e-8:
+            raise ArithmeticError(("duality",p.i,joint,alternate,full,target))
+        return 0,(w,min(alternate,full),weight)
 
 
 def candidate(m,words,cap,lots,rates):
@@ -332,7 +342,11 @@ def solve(m,joint,prior,limit=72):
         require(upper>=max(lower,continuous)-1.e-9,"candidate and support")
         if upper-lower<max(2.e-9,.01*upper):
             break
-    prices=dict(steps=step+1,source=method,planes=count,status=status,
+    alt,full=np.asarray(m.dual_checks).T
+    audit=dict(alternate_min=float(alt.min()),alternate_max=float(alt.max()),
+               loose=int((np.abs(alt)>=1.e-8).sum()),dual_gap=float(abs(full).max()))
+    m.dual_checks.clear()
+    prices=dict(steps=step+1,audit=audit,source=method,planes=count,status=status,
                 upper=upper if np.isfinite(upper) else None,lower=lower,continuous=continuous,
                 gap=upper-lower if np.isfinite(upper) else None,
                 witness=dict(words=witness["words"],purchase=witness["purchase"],rates=witness["rates"]))
@@ -372,11 +386,16 @@ def train():
     g=training_groups()
     net,panel,_=initialize(False)
     book=Book(net,panel,Law(panel.tree))
-    reports=[]
-    for i in INDEX:
+    collection={}
+    for i in (*INDEX[5:],*INDEX[:5]):
         q=experiment(book,i,g,frozen)
-        reports.append(q)
-        print(i,[q["choices"][k]["minimum"]for k in NAMES],q["joint"]["gap"],time.monotonic()-t,flush=True)
+        collection[i]=q
+        if os.environ.get("PURCHASE_PARTS"):
+            path=Path(os.environ["PURCHASE_PARTS"])/f"fit-{i}.json"
+            with path.open("x") as part:
+                print(json.dumps(q,allow_nan=False,sort_keys=True,separators=(",",":")),file=part)
+        print(i,q["joint"]["audit"],q["choices"]["joint"]["minimum"],q["joint"]["gap"],time.monotonic()-t,flush=True)
+    reports=[collection[j] for j in INDEX]
     paths=("PROVIDER.md","provider.py","level-training.json","mixture.py","two_pair.py","fluid.py",
            "tree_policy.py","tree_risk.py","MIXTURE_LEVEL.md","tree_safe_eval.py")
     data=dict(reports=reports,codes=codes(panel),dates=panel.tree.width,denominator=DEN,
