@@ -1,0 +1,453 @@
+{
+  "schema": "hepta.conditional-budget.fixed-fixtures.result.v1",
+  "passed": true,
+  "execution_scope": "three synthetic exact-rational cases only; no actual portfolio evaluation",
+  "resource_order": [
+    "moment_eta5",
+    "negative_quality",
+    "pixel",
+    "physical_MAC"
+  ],
+  "fixture_count": 3,
+  "records": [
+    {
+      "name": "F01_same_mu_pasting",
+      "status": "complete",
+      "policies": [
+        {
+          "policy": "LL",
+          "feasible": true,
+          "same_mu_rows": [
+            [
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ],
+            [
+              "-513/2048",
+              "-513/2048"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ]
+          ]
+        },
+        {
+          "policy": "LH",
+          "feasible": true,
+          "same_mu_rows": [
+            [
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ],
+            [
+              "-1/1024",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ]
+          ]
+        },
+        {
+          "policy": "HL",
+          "feasible": true,
+          "same_mu_rows": [
+            [
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-1/1024"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ]
+          ]
+        },
+        {
+          "policy": "HH",
+          "feasible": false,
+          "same_mu_rows": [
+            [
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ],
+            [
+              "511/2048",
+              "511/2048"
+            ],
+            [
+              "0/1",
+              "0/1"
+            ]
+          ]
+        }
+      ],
+      "epsilon": "1/512",
+      "mu": [
+        [
+          "513/1024",
+          "511/1024"
+        ],
+        [
+          "511/1024",
+          "513/1024"
+        ]
+      ],
+      "resource_order": [
+        "moment_eta5",
+        "negative_quality",
+        "pixel",
+        "physical_MAC"
+      ],
+      "exact_policy_count": 4,
+      "feasible_policy_count": 3,
+      "pasted_policy": "HH",
+      "half_complete_policy_mixture_rows": [
+        [
+          "0/1",
+          "0/1"
+        ],
+        [
+          "0/1",
+          "0/1"
+        ],
+        [
+          "-1/2048",
+          "-1/2048"
+        ],
+        [
+          "0/1",
+          "0/1"
+        ]
+      ]
+    },
+    {
+      "name": "F02_conditional_budget",
+      "status": "complete",
+      "policies": [
+        {
+          "policy": [
+            0,
+            0
+          ],
+          "utility": "0/1",
+          "resources": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "2/1"
+          ],
+          "feasible": true
+        },
+        {
+          "policy": [
+            0,
+            1
+          ],
+          "utility": "1/4",
+          "resources": [
+            "1/1",
+            "0/1",
+            "1/2",
+            "5/2"
+          ],
+          "feasible": true
+        },
+        {
+          "policy": [
+            1,
+            0
+          ],
+          "utility": "1/2",
+          "resources": [
+            "1/1",
+            "0/1",
+            "1/2",
+            "5/2"
+          ],
+          "feasible": true
+        },
+        {
+          "policy": [
+            1,
+            1
+          ],
+          "utility": "3/4",
+          "resources": [
+            "1/1",
+            "0/1",
+            "1/1",
+            "3/1"
+          ],
+          "feasible": false
+        }
+      ],
+      "exact_policy_count": 4,
+      "child_budget_state_count": 4,
+      "budget_tuple_count": 4,
+      "feasible_budget_tuples": 3,
+      "root_budget": [
+        "1/1",
+        "0/1",
+        "1/2",
+        "5/2"
+      ],
+      "tuples": [
+        {
+          "budget_indices": [
+            0,
+            0
+          ],
+          "root_bound": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "2/1"
+          ],
+          "feasible": true
+        },
+        {
+          "budget_indices": [
+            0,
+            1
+          ],
+          "root_bound": [
+            "1/1",
+            "0/1",
+            "1/2",
+            "5/2"
+          ],
+          "feasible": true
+        },
+        {
+          "budget_indices": [
+            1,
+            0
+          ],
+          "root_bound": [
+            "1/1",
+            "0/1",
+            "1/2",
+            "5/2"
+          ],
+          "feasible": true
+        },
+        {
+          "budget_indices": [
+            1,
+            1
+          ],
+          "root_bound": [
+            "1/1",
+            "0/1",
+            "1/1",
+            "3/1"
+          ],
+          "feasible": false
+        }
+      ],
+      "brute": {
+        "policy": [
+          1,
+          0
+        ],
+        "utility": "1/2",
+        "resources": [
+          "1/1",
+          "0/1",
+          "1/2",
+          "5/2"
+        ],
+        "feasible": true
+      },
+      "budget_dp": {
+        "policy": [
+          1,
+          0
+        ],
+        "utility": "1/2",
+        "resources": [
+          "1/1",
+          "0/1",
+          "1/2",
+          "5/2"
+        ],
+        "feasible": true
+      },
+      "naive_same_root_budget_value": "0/1",
+      "shared_prefix_MAC": "1/1",
+      "path_MAC_cap": "3/1"
+    },
+    {
+      "name": "F03_grid_and_lottery",
+      "status": "complete",
+      "pure_actions": 2,
+      "exact_value": "1/1",
+      "grids": [
+        {
+          "denominator": "4",
+          "certified_high_cost": "1/2",
+          "best_value": "0/1",
+          "gap": "1/1"
+        },
+        {
+          "denominator": "7",
+          "certified_high_cost": "3/7",
+          "best_value": "0/1",
+          "gap": "1/1"
+        },
+        {
+          "denominator": "10",
+          "certified_high_cost": "2/5",
+          "best_value": "0/1",
+          "gap": "1/1"
+        }
+      ],
+      "strict_slack_value": "1/1",
+      "lottery_point_count": 5,
+      "lotteryRows": [
+        {
+          "high_weight": "0/1",
+          "utility": "0/1",
+          "resources": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "1/1"
+          ],
+          "certificate": [
+            "1/1",
+            "0/1",
+            "0/1",
+            "1/1"
+          ],
+          "feasible": true,
+          "certified": true
+        },
+        {
+          "high_weight": "1/4",
+          "utility": "1/4",
+          "resources": [
+            "1/1",
+            "0/1",
+            "1/12",
+            "1/1"
+          ],
+          "certificate": [
+            "1/1",
+            "0/1",
+            "1/8",
+            "1/1"
+          ],
+          "feasible": true,
+          "certified": true
+        },
+        {
+          "high_weight": "1/2",
+          "utility": "1/2",
+          "resources": [
+            "1/1",
+            "0/1",
+            "1/6",
+            "1/1"
+          ],
+          "certificate": [
+            "1/1",
+            "0/1",
+            "1/4",
+            "1/1"
+          ],
+          "feasible": true,
+          "certified": true
+        },
+        {
+          "high_weight": "3/4",
+          "utility": "3/4",
+          "resources": [
+            "1/1",
+            "0/1",
+            "1/4",
+            "1/1"
+          ],
+          "certificate": [
+            "1/1",
+            "0/1",
+            "3/8",
+            "1/1"
+          ],
+          "feasible": true,
+          "certified": false
+        },
+        {
+          "high_weight": "1/1",
+          "utility": "1/1",
+          "resources": [
+            "1/1",
+            "0/1",
+            "1/3",
+            "1/1"
+          ],
+          "certificate": [
+            "1/1",
+            "0/1",
+            "1/2",
+            "1/1"
+          ],
+          "feasible": false,
+          "certified": false
+        }
+      ],
+      "exact_lottery_value": "3/4",
+      "certified_grid_lottery_value": "1/2",
+      "continuous_lottery_proof": "t/3 <= 1/4 iff t <= 3/4; objective t is increasing."
+    }
+  ],
+  "work": {
+    "integer_math": 4673,
+    "rational": 881,
+    "gcd_steps": 998,
+    "policy_maps": 8,
+    "action_checks": 22,
+    "budget_tuples": 4,
+    "lottery_points": 5,
+    "roundings": 43,
+    "assertions": 42,
+    "path_checks": 4
+  },
+  "caps": {
+    "integer_math": 100000,
+    "rational": 10000,
+    "gcd_steps": 20000,
+    "policy_maps": 32,
+    "action_checks": 128,
+    "budget_tuples": 32,
+    "lottery_points": 16,
+    "roundings": 128,
+    "assertions": 128,
+    "path_checks": 32
+  },
+  "toy_risk_mark": "exp(-5 * 0) = 1; general terminal preference is independently declared",
+  "production_unknowns_resolved": false,
+  "first_error": null
+}
