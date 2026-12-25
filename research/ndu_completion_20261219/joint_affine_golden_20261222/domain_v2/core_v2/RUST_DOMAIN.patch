@@ -1,0 +1,60 @@
+--- joint_affine_golden_core_v1/joint_native_full_tests.rs
++++ core_v2/joint_native_full_tests.rs
+@@ -48,7 +48,8 @@
+ fn affine_fixture(
+     value: &serde_json::Value,
+ ) -> Result<(task::Public, Vec<(task::State, policy::Scores)>), String> {
+-    if value["schema"] != "joint-affine-golden-v1"
++    if value["schema"] != "joint-affine-golden-v2"
++        || value["fixture_profile"] != "fit11_table_domain_dt075_positive_dt100_negative_v2"
+         || value["family"] != "affine_markov"
+         || value["fit"].as_u64() != Some(11)
+         || value["source_model_bytes"].as_u64() != Some(413193)
+@@ -56,6 +57,8 @@
+         || value["source_deploy_sha256"]
+             != "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+         || value["source_fixture_sha256"]
++            != "3b479f1ae1210f722e18c1bf04aaaf72096a4138bdd601286a66ab9edc756483"
++        || value["source_fixture_parent_sha256"]
+             != "d3314a8fd13a1363afc39413ea81d4f01c71ea4a7b2268cdef499777c957958c"
+         || value["source_task_sha256"]
+             != "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+@@ -65,9 +68,25 @@
+     let public: task::Public =
+         serde_json::from_value(value["public"].clone()).map_err(|e| e.to_string())?;
+     public.validate()?;
+-    if public.id != "package-public-fixture" {
+-        return Err("original public fixture".into());
++    if public.id != "package-public-fixture"
++        || public.duration != vec![0.25, 0.5, 0.75, 1.5, 0.5, 0.25]
++        || public.drive != vec![-1, 1, 0, -1, 1, 0]
++    {
++        return Err("fixed dt075 table-domain fixture".into());
+     }
++    let negative: task::Public =
++        serde_json::from_value(value["negative_domain"]["public"].clone()).map_err(|e| e.to_string())?;
++    negative.validate()?;
++    let mut expected_negative = public.clone();
++    expected_negative.duration[2] = 1.0;
++    if negative != expected_negative
++        || value["negative_domain"]["status"] != "expected_rejection"
++        || value["negative_domain"]["stage"] != "table_key_admission_before_predict"
++        || value["negative_domain"]["error"] != "missing_public_transition_context:2:1.0:0"
++        || value["negative_domain"]["prediction_calls"].as_u64() != Some(0)
++    {
++        return Err("preserved original dt100 negative domain".into());
++    }
+     let states = value["states"].as_array().ok_or("states array")?;
+     let predictions = value["predictions"].as_array().ok_or("predictions array")?;
+     if states.len() != 14 || predictions.len() != 14 {
+@@ -133,6 +152,10 @@
+     assert_eq!(model.family, "affine_markov");
+     assert_eq!(model.fit, 11);
+     model.validate(&public).unwrap();
++    let negative: task::Public =
++        serde_json::from_value(golden["negative_domain"]["public"].clone()).unwrap();
++    negative.validate().unwrap();
++    assert_eq!(model.validate(&negative).unwrap_err(), "missing public transition context");
+     let mut compared = 0;
+     for (state, expected) in rows {
+         let actual = model.predict(&public, &state).unwrap();

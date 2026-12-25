@@ -1,0 +1,17 @@
+--- original/joint_inference_package.py
++++ core_v2/joint_inference_package.py
+@@ -64,11 +64,11 @@
+         assert left == right, path
+ 
+ 
+-def fixture_rows():
+-    """Public-only, directly constructed histories; no packet/evaluator or cohort I/O."""
++def fixture_rows(*, third_duration=1.):
++    """Public histories; default retains the original domain-negative duration1.0."""
+     from . import joint_task as task
+     public = dict(schema=task.SCHEMA, id='package-public-fixture', deadline=6, initial_budget=3,
+-        target_tick=6, duration=[.25, .5, 1., 1.5, .5, .25], drive=[-1, 1, 0, -1, 1, 0],
++        target_tick=6, duration=[.25, .5, third_duration, 1.5, .5, .25], drive=[-1, 1, 0, -1, 1, 0],
+         reliability=[.65, .85, .95, .55, .85, .65], read_price=[.03, .12, .01, .18, .03, .12],
+         read_delay=[2, 1, 1, 2, 1, 1], latency_price=.025, repair_price=.03,
+         failure_probability=.08, prior_distance=.375, packets=[f'packet_{i}.json' for i in range(6)],
