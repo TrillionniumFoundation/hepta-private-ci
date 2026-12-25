@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.single-path.request-template.v2",
+  "source_only": true,
+  "stage": "qualification",
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/qualification_v2/pycache",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/qualification_source_v2/run_single_path_checks.py",
+      "--stage",
+      "qualification",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/AUTH_qualification_v2.json",
+      "--authorization-sha256",
+      "<ROOT_ACTUAL_AUTH_SHA256>"
+    ],
+    "timeout_seconds": 300,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-single-path-nonzero-sixteen-qualification-282018167c22-v2"
+  },
+  "source_freeze": {
+    "bytes": 4391,
+    "sha256": "3d7b80cca87f43d50ee118013edbc5ad9e2ce7483c337c24489ed19de274d488"
+  },
+  "source_manifest": {
+    "bytes": 8253,
+    "sha256": "1747369ee6833feffc3880b718ef1f2c6d44e5fceafc910a31daf105cc05f508"
+  },
+  "expected_work": {
+    "cases": 16,
+    "normal": 8,
+    "rejection": 8,
+    "generate_calls": 18,
+    "generate_returned": 10,
+    "generate_rejected": 8,
+    "paid_reference_tree": 1,
+    "total_linear_MAC": 738848,
+    "core_Q52_calls": 29,
+    "core_ratio_division_reservations_each": 185,
+    "original_18_case_reuse": false,
+    "old_selected_12_reuse": false,
+    "feature_export_records": 15,
+    "feature_export_values": 1440,
+    "core_float_export_values": 1625,
+    "reference_observation_exports": 36,
+    "reference_observation_values": 1611,
+    "full_reference_images": 5,
+    "full_reference_actor_features": 9
+  },
+  "expected_outputs": {
+    "root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/qualification_v2",
+    "names": [
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "total_bytes": 8388608,
+    "RESULT_bytes": 6291456,
+    "other_file_bytes": 4194304,
+    "late_failure": "FINALIZATION_FAILED.json",
+    "complete_byte_readback": true
+  },
+  "authorization_template": {
+    "bytes": 2789,
+    "sha256": "32c2ee8115d31ed96abd29fe78fdf121321a291c299b881953eb28a90ab65882"
+  },
+  "prerequisite_actual_qualification": null,
+  "prerequisites": [
+    "Root reviews and publishes the immutable source; create-only materialize exactly36 files under qualification_source_v2 and verify all full pins.",
+    "Root fills actual source_publication/source_review_complete AUTH fields and binds that exact AUTH SHA in this request. Source review does not predeclare current runtime success.",
+    "This H alone performs current18-file preflight, numeric before/after modules/maps/files and only the new nonzero16 cases. Actual checkpoints, old18, old12, LP and capture are not read or rerun.",
+    "Only one run under this new key. Preserve nonzero/partial/late-failure output and actual H terminal/streams; no automatic retry."
+  ],
+  "non_actions": [
+    "real checkpoint comparison",
+    "scientific RNG",
+    "training or reverse",
+    "LP",
+    "old qualification replay",
+    "three-model capture",
+    "decoder or physical total budget certification"
+  ],
+  "actual_H": null
+}
