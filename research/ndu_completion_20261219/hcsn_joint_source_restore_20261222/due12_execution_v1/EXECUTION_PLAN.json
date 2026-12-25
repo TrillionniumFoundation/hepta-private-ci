@@ -1,0 +1,163 @@
+{
+  "schema": "hepta.joint-due-time.execution-plan.v1",
+  "profile": "joint_due12_original_methods_numpy_FullHX_one_read_v1",
+  "source_root": "/home/qian-qi/.cache/ndu-joint-due-time-causality-282018167c22-v1/execution_source_v1",
+  "output": "/home/qian-qi/.cache/ndu-joint-due-time-causality-282018167c22-v1/qualification_run_v2",
+  "original_design": {
+    "bytes": 9399,
+    "sha256": "b2ca60610df51f0674274bfff31d2199bb5d083058dca93843a979dbd5937505"
+  },
+  "source_provenance": {
+    "original_twenty_historical_ref": "36e9ddd099e09688593bccf2c32d1dfabc39ac99",
+    "restored_twenty_ref": "3d05ade59d76d805f6e1c8c389e26346ad52f5fe",
+    "fixture_and_tests_actual_normal_ref": "23bb527445aa3aec98822a33e98204f6bb5c9687",
+    "fixture_origin": "immutable ffe807050e13924b0d97f39e776f4c97dd99cc8b; not asserted present at 36e9ddd",
+    "runtime_parent_ref": "9d23242d21d98cac6b42c5a4b579a368c8133f4e",
+    "runtime_parent_manifest_blob": "30eea5cb4bf750f1813df08fe309a822c8f5cfae"
+  },
+  "current_system": {
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+      "bytes": 2190608,
+      "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa"
+    },
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+      "bytes": 1198376,
+      "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08"
+    }
+  },
+  "current_diagnostic": {
+    "ref": "a8becd69913d46c21fe02929fa9b39a091ab1e8f",
+    "profile": {
+      "bytes": 64682,
+      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+    },
+    "profile_blob": "8c7f4da8adaa96cbeb077fd1829dbabfa06c0f05",
+    "Root_review_blob": "6efb38d4e4a546846a5db52c24c08bea684e71b9"
+  },
+  "loaded_local_modules": {
+    "bootstrap": "bootstrap.py",
+    "recovered_runtime": "recovered_runtime.py",
+    "rescore_runtime": "rescore_runtime.py",
+    "tools.hcsn.digital_joint_20261102.joint_task": "tools/hcsn/digital_joint_20261102/joint_task.py",
+    "tools.hcsn.digital_joint_20261102.joint_deploy": "tools/hcsn/digital_joint_20261102/joint_deploy.py",
+    "tools.hcsn.digital_joint_20261102.joint_inference_package": "tools/hcsn/digital_joint_20261102/joint_inference_package.py",
+    "tools.hcsn.digital_joint_20261102.joint_due_time_causality_tests": "tools/hcsn/digital_joint_20261102/joint_due_time_causality_tests.py",
+    "tools.hcsn.task_value_factorial_20261030.task": "tools/hcsn/task_value_factorial_20261030/task.py",
+    "tools.hcsn.digital_read_before_20261031.task": "tools/hcsn/digital_read_before_20261031/task.py"
+  },
+  "namespace_packages": {
+    "tools": "tools",
+    "tools.hcsn": "tools/hcsn",
+    "tools.hcsn.digital_joint_20261102": "tools/hcsn/digital_joint_20261102",
+    "tools.hcsn.task_value_factorial_20261030": "tools/hcsn/task_value_factorial_20261030",
+    "tools.hcsn.digital_read_before_20261031": "tools/hcsn/digital_read_before_20261031"
+  },
+  "expected_names": [
+    "test_01_request_does_not_complete_or_reveal",
+    "test_02_due_observation_uses_due_reliability",
+    "test_03_request_time_completion_is_rejected",
+    "test_04_premature_completion_is_rejected",
+    "test_05_missing_due_completion_is_rejected",
+    "test_06_failure_keeps_cost_and_requires_repair",
+    "test_07_terminal_cancel_keeps_paid_prefix",
+    "test_08_evaluator_only_accepts_terminal_state",
+    "test_09_history_features_use_observation_boundary",
+    "test_10_deadline_feasibility_uses_completion_time",
+    "test_11_owner_reads_only_due_member",
+    "test_12_owner_missing_due_is_charged_failure"
+  ],
+  "expected_normal_work": {
+    "state_tests": 10,
+    "actual_file_tests": 2,
+    "train_updates": 0,
+    "reverse_calls": 0,
+    "policy_predictions": 0,
+    "policy_export_calls": 0,
+    "ctmc_matrix_exponentials": 0,
+    "fullhx_adapter_initializations": 1,
+    "fullhx_successful_forwards": 1,
+    "fullhx_sequence_length": 32,
+    "fullhx_readouts": 1,
+    "due_file_attempts": 2,
+    "due_file_returns": 1,
+    "due_file_missing_failures": 1,
+    "packet_rng_instances": 1,
+    "packet_rng_requested_integers": 32,
+    "affine_golden_generated": false
+  },
+  "work_scope": {
+    "same_original_test_methods": true,
+    "original_test_main_invoked": false,
+    "reference_model": "the original frozen FullHX NumPy adapter, not a mock",
+    "torch_import": "needed by unchanged Epoch virtual-alias contract; zero Torch model/reverse/update calls",
+    "expected_is_not_observed": true,
+    "partial": "Each test status and decoder setup/read attempts are retained. A failed first setup may make original case12 attempt one further setup; no case or H is replayed.",
+    "no_affine_golden": true
+  },
+  "npz_fixed_expansion": [
+    {
+      "path": "tools/hcsn/next/full_kernel/baseline_table.npz",
+      "pin": {
+        "bytes": 253216,
+        "sha256": "c77e407162061c06a9a34c5822b8751ebb2a71b1a5ff2a584c60e6b6ec63e764"
+      },
+      "members": 16,
+      "uncompressed_member_bytes": 264304,
+      "method": 8
+    },
+    {
+      "path": "tools/hcsn/third/memory/checkpoints/memory_full_mass_seed29.npz",
+      "pin": {
+        "bytes": 27574,
+        "sha256": "4962cd6126dc5e393cf7dbe72bea5519125bfb7971a7e3665a36af908aff5fcb"
+      },
+      "members": 21,
+      "uncompressed_member_bytes": 27556,
+      "method": 8
+    }
+  ],
+  "limits": {
+    "H_seconds": 60,
+    "work_seconds": 45,
+    "final_seconds": 55,
+    "memory_MiB": 512,
+    "CPU_percent": 100,
+    "threads": 1,
+    "named_input_opens": 192,
+    "named_input_reserved_bytes": 33554432,
+    "named_generated_initial_pin_reads": 4,
+    "named_generated_strict_readbacks": 4,
+    "runtime_reserved_bytes": 2147483648,
+    "runtime_calls": 16384,
+    "runtime_opens": 4100,
+    "runtime_file_union": 2048,
+    "runtime_module_cap": 4096,
+    "runtime_reader_shards": 8,
+    "runtime_shard_file_opens": 512,
+    "old_reader_local_opens": 1024,
+    "old_reader_local_calls": 8192,
+    "old_reader_local_bytes": 2147483648,
+    "wrapper_write_attempts": 16,
+    "wrapper_readbacks": 16,
+    "total_output_bytes": 8388608,
+    "business_output_bytes": 262144,
+    "business_file_cap": 65536,
+    "RESULT_cap": 6291456,
+    "CASES_cap": 262144,
+    "MANIFEST_and_late_error_cap": 65536,
+    "late_error_reserved_bytes": 65536
+  },
+  "normal_output_files": [
+    "cases/actual_due_member/packet_0.json",
+    "cases/actual_due_member/packet_1.json",
+    "cases/actual_due_member/public.json",
+    "cases/actual_missing_due/public.json",
+    "CASES.json",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "optional_failure_file": "FINALIZATION_FAILED.json",
+  "runtime_admission": "Historical bytes/provenance only before dispatch. The same H must finish fixed18 preflight and full loaded-file/maps/module before/after snapshots. No package availability or current epoch is prefilled.",
+  "actual_H": null,
+  "actual_result": null
+}
