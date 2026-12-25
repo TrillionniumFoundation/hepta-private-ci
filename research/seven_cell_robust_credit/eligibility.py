@@ -56,7 +56,7 @@ def continuous(train):
 def bounds(m):
     a = m/1024
     bx = 1/(Q*(1-a))
-    be = bx+a*(bx+1/Q)
+    be = bx+a*bx+1/Q
     return bx, be, 8*(bx+be)
 
 

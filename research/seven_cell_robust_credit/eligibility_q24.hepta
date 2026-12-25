@@ -1,0 +1,40 @@
+hia-asm.v1 hepta.hia.program.v8 eligibility_q24
+exports(eligibility_q24)
+fn eligibility_q24(previous:u64,residual:u64,m:u64) -> (u64) effects(trap) entry(entry)
+block entry(previous:u64,residual:u64,m:u64)
+  bound:u64 = const() {"value":268435456}
+  low:u64 = const() {"value":32}
+  high:u64 = const() {"value":992}
+  a:bool = compare.le(previous,bound)
+  b:bool = compare.le(residual,bound)
+  c:bool = compare.ge(m,low)
+  d:bool = compare.le(m,high)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid advance(previous,residual,m) reject()
+block advance(old:u64,diff:u64,weight:u64)
+  scale:u64 = const() {"value":1024}
+  den:u64 = const() {"value":1048576}
+  adjust:u64 = const() {"value":1048575}
+  midpoint:u64 = const() {"value":134217728}
+  zero:u64 = const() {"value":0}
+  rest:u64 = int.sub.checked(scale,weight)
+  prev_weight:u64 = int.mul.checked(weight,scale)
+  teaching:u64 = int.mul.checked(weight,rest)
+  pad:u64 = int.mul.checked(rest,rest)
+  carry:u64 = int.mul.checked(prev_weight,old)
+  change:u64 = int.mul.checked(teaching,diff)
+  offset:u64 = int.mul.checked(pad,midpoint)
+  partial:u64 = int.add.checked(carry,change)
+  value:u64 = int.add.checked(partial,offset)
+  center:u64 = int.mul.checked(den,midpoint)
+  negative:bool = compare.lt(value,center)
+  extra:u64 = select(negative,adjust,zero)
+  rounded:u64 = int.add.checked(value,extra)
+  result:u64 = int.div.checked(rounded,den)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
