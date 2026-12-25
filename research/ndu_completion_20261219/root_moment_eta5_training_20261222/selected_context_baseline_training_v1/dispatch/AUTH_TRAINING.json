@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.selected-context-baseline.training-authorization.v1",
+  "profile": "selected_context_baseline_fixed_1103_n1_n2_600x64_v1",
+  "entry": {
+    "bytes": 16508,
+    "sha256": "b28bed96ad051979d93e014aeb7b5712da0a5b9510a83c4292e785889bd77fd8"
+  },
+  "publication": "cacecd8cf6e2e1a3eecd8e20dfbb62a38daea664",
+  "source_manifest": {
+    "blob": "8735e23e3f495d4b1e48c368df5486bd09702cc3",
+    "bytes": 6910,
+    "sha256": "779c560793f1e809f9e49bfd715bc6203a51084e739b5188b585b8d416deae57"
+  },
+  "work_seconds": 7200,
+  "automatic_retry": false,
+  "fixture": {
+    "source_manifest_sha256": "d119d22409a62f1a8e54fb4f650d65c1738d639c13b900da6f997ab5ba0f64f5",
+    "freeze_sha256": "566f2377a94d6944b5a2944fa6fa3839ccb7097c79ec5b176b88153a33bda274",
+    "tests_passed": 10,
+    "result_path": "/home/qian-qi/.cache/ndu-selected-context-baseline-tests-282018167c22-v1/run_v1/RESULT.json",
+    "result": {
+      "bytes": 733218,
+      "sha256": "74e6b1991734925e03123eceeb71d3d06b1ee3025abc73745bc3c6757cd43a34"
+    },
+    "actual_H": {
+      "job_id": "1a2ac941a61-d253-2548a",
+      "request_digest": "11a08e3c9d855df879ca46a904874d839aac9900d285f943289a4aba786dbbcd",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "publication": "557d471f0457d8681dd3ca246d60c448b6459ec2",
+    "scope": "Root verified the complete actual CV10 RESULT, exact work vector and terminal H."
+  },
+  "runtime": {
+    "preflight_complete": true,
+    "prefix": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "full_profile": {
+      "path": "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/source_v1/RUNTIME.json",
+      "bytes": 9668,
+      "sha256": "dde3f6042758d77479a2da875f3380564de967b1cac6ee95e2e69c4d204c4dec"
+    },
+    "actual_preflight_H": {
+      "job_id": "1a2ac941a61-d253-2548a",
+      "request_digest": "11a08e3c9d855df879ca46a904874d839aac9900d285f943289a4aba786dbbcd",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "primary_files": {
+      "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/lib/python3.14/site-packages/numpy/__init__.py": {
+        "bytes": 25919,
+        "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38"
+      },
+      "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/lib/python3.14/site-packages/torch/__init__.py": {
+        "bytes": 130530,
+        "sha256": "bd4a10ff16357ed78f45aaf4b46ce5b771fdc0e8549402206e324d0eb792c672"
+      }
+    },
+    "scope": "Existing physical epoch, same fourteen critical files before and after the two-fit process; original three primary rereads retained."
+  },
+  "input_directory": "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs",
+  "cohort_path": "/home/qian-qi/.cache/hepta-ndu-state-flag-edit-282018167c22-v1/frozen_v2/inputs/data.npz",
+  "output": "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/train_run_v1",
+  "new_training_actual_H": null,
+  "prerequisites": "Root verified published source, all 17 native source files, complete actual CV10 evidence, and four current original data file pins. This new authorization does not prefill its own training outcome."
+}
