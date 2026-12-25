@@ -1,8 +1,37 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V47 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+用户日期：2026-12-22，America/New_York。本页为 V48 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
 
-## V47 当前增量：可见输入条件化组合的实际唯一最优解
+## V48 当前增量：条件 Q32 实际通过与完整缓存对定位
+
+两状态 Q32 的12个新语义用例全部通过，随后原最优点、all-mean及舍入点三遍共9258条精确行通过，十四坐标凸组合恒等式成立。源码及六个实际输入首末字节相同；没有新LP搜索、行列式、模型、AD、RNG、exp或log。[完整实际结果](seven_fixed_policy_catalog_20261222/conditional12_visibility_v1/q32_actual_v1/RESULT.json)，[Root审阅](seven_fixed_policy_catalog_20261222/conditional12_visibility_v1/q32_actual_v1/ROOT_REVIEW.json)，发表d5b2dcbc。
+
+| 可见状态 | mean600计数 | full_root600计数 | 分母 |
+| --- | ---: | ---: | ---: |
+| state0 | 4294967296 | 0 | 4294967296 |
+| state1 | 3527918890 | 767048406 | 4294967296 |
+
+Q32目标0.1433231845990713，相对原精确有限类最优点的损失为8.049334944896016e-14。512个pixel行均严格负，最大残差−1.994467344279581e-13，索引346/ID446。独立raw MAC最大残差−45.008605294692074，最坏同μ moment比值0.8091329665248297。原最优性与给定Q32权重的可行性分别保留；整数舍入点没有最优性声明。真实抽签、装载、内部law、encoder/decoder及完整费用继续推进。
+
+### Worker v10 实际失败与下一修复的精确范围
+
+v10已真实运行：H 1a2add19e00-d253-27838，exit1、完整持久终态、406/0双EOF，0个命令和0/40案例。原121个来源首末一致，先前crossterm隔离的当前准入和关闭均通过。原缓存第六个固定pair rules_rust pack仍触发exact_two_owned_names_same_regular_inode；宏写入和Cargo均未到达。两份原输出完整保存，252508 B RESULT及119 B manifest。[原失败及Root定位](generation_worker_observed_path_20261222/revision_10/actual_v1/ROOT_REVIEW.json)，发表0d1e29c9。源码索引output_root的build_run_v1文字错误已在审阅中指出；执行源码、协议及实际路径为validation_run_v1。
+
+随后独立只读H 1a2add65f7e-d253-278b6完成三个任务cache的30对/60个已声明名字。全部60名首末相同、没有观察错误；27对元数据合格，剩余3对均为rules_rust的同一41746216 B pack。六名同inode57965159、nlink17；一个原primary完整SHA核同原pin且metadata未变。未知11个别名没有访问或修改。下一修复只处理这六个已知名字，已修crossterm不重复。[全部观察及完整SHA证据](generation_worker_observed_path_20261222/cache_all_pairs_observation_v1/actual_v1/ROOT_REVIEW.json)，发表4cc060db。
+
+### 当前出口
+
+| 出口 | 已有事实与下一步 |
+| --- | --- |
+| 两状态有限策略组合 | 唯一精确最优已证；Q32请求语义和完整保存表可行性已实际通过 |
+| 内部soft law | 三政策逐叶快照及新18用例源码、两阶段Owner接线已冻结，尚未实际执行 |
+| 原worker40 | v10是0/40准入失败；剩余rules_rust三对缓存隔离及后继编译待完成 |
+| Encoder完成接口 | Rust生产与八用例已在分支；新执行包冻结，成功父40槽保持空值 |
+| 充分状态、真实多模态与完整费用 | 继续推导和执行验证，固定训练表结果不外推为全模态完成 |
+
+以下V47及更早是各自时点的历史状态；当前事实以上述V48和相应完整原件为准。
+
+## V47 历史增量：可见输入条件化组合的实际唯一最优解
 
 固定同一 P1078 / C512 / 七个完整策略，真实 x[64] 可见位分组为 P=(303,775)、C=(134,378)。原始 data.py 与准备摘要已由 Root 全文核对；新提取器只解码 x/id，目标和标签不进入 gate。新8个字节用例和4个矩阵构造用例全部通过，随后一次实际12变量求解完成。[输入实际关联](seven_fixed_policy_catalog_20261222/conditional12_visibility_v1/feature_actual_v1/ROOT_REVIEW.json)。
 
