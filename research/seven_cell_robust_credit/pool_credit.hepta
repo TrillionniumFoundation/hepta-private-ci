@@ -1,0 +1,34 @@
+hia-asm.v1 hepta.hia.program.v8 pool_credit
+exports(pool_credit)
+fn pool_credit(own:u64,others:u64,count:u64,weight:u64) -> (u64) effects(trap) entry(entry)
+block entry(own:u64,others:u64,count:u64,weight:u64)
+  high:u64 = const() {"value":131072}
+  limit:u64 = const() {"value":4096}
+  a:bool = compare.le(own,high)
+  b:bool = compare.le(others,high)
+  c:bool = compare.le(count,limit)
+  d:bool = compare.le(weight,limit)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  good:bool = bool.and(ab,cd)
+  branch good score(own,others,count,weight) invalid()
+block score(s:u64,t:u64,m:u64,w:u64)
+  offset:u64 = const() {"value":69632}
+  prior:u64 = const() {"value":8}
+  denominator:u64 = int.add.checked(m,prior)
+  local_score:u64 = int.mul.checked(s,denominator)
+  neighbor_score:u64 = int.mul.checked(t,w)
+  positive:u64 = int.add.checked(local_score,neighbor_score)
+  shift:u64 = int.add.checked(offset,prior)
+  local_cost:u64 = int.mul.checked(offset,denominator)
+  neighbor_cost:u64 = int.mul.checked(shift,w)
+  cost:u64 = int.add.checked(local_cost,neighbor_cost)
+  use:bool = compare.gt(positive,cost)
+  yes:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  decision:u64 = select(use,yes,no)
+  ret(decision)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

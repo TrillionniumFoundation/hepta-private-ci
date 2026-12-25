@@ -1,0 +1,185 @@
+{
+  "actions": 384,
+  "arms": [
+    "never",
+    "always",
+    "parent",
+    "protected",
+    "combined",
+    "local",
+    "by_vote",
+    "pool",
+    "outer"
+  ],
+  "artifact": "9fed7c84c600924710c8b8392bfa29788c2933b47bc87122c61c31ee6b40a5ab",
+  "calls": {
+    "control": 2688,
+    "local_credit": 12288,
+    "perceive": 60352,
+    "pool_credit": 98304,
+    "predict": 122880,
+    "remember": 60352,
+    "verify": 384
+  },
+  "code": "70987dcc82e72595830abc264cab95669fdbc26dd6ed98a9b7ce00ac6aeb904c",
+  "data": {
+    "ISLR/Auto": {
+      "duplicates": 0,
+      "identity": "a15e7fbc8853a9ffd3f6928e57bc1a825a56cfc940c485cfde5f6547800ff797",
+      "inputs": [
+        "mpg",
+        "cylinders",
+        "displacement",
+        "horsepower",
+        "weight",
+        "acceleration",
+        "year"
+      ],
+      "lengths": [
+        137,
+        78,
+        79,
+        98
+      ],
+      "missing": 0,
+      "raw": "0cb5b8651c0af5448a9808f703bfad5a44e6c64e0742347d522d8bc2b92136d2",
+      "target": "origin"
+    },
+    "ISLR/Carseats": {
+      "duplicates": 0,
+      "identity": "c9c5fdb4cbb009aa06e89adcc6b46fde045a80276f4a70f771a1261ee51bdc9d",
+      "inputs": [
+        "CompPrice",
+        "Income",
+        "Advertising",
+        "Population",
+        "Price",
+        "Age",
+        "Education"
+      ],
+      "lengths": [
+        140,
+        80,
+        80,
+        100
+      ],
+      "missing": 0,
+      "raw": "c5f5f08e2837f7df76caaf0f71e90c018ede45215e7826a609c6578b47cd5464",
+      "target": "Sales"
+    },
+    "ISLR/College": {
+      "duplicates": 0,
+      "identity": "832f4a71a6914c26d5d45956ff81ac9d6e41082ef2cbc4752837f0c4b34e946f",
+      "inputs": [
+        "Apps",
+        "Accept",
+        "Enroll",
+        "Top10perc",
+        "Top25perc",
+        "F.Undergrad",
+        "P.Undergrad",
+        "Outstate",
+        "Room.Board",
+        "Books",
+        "Personal",
+        "PhD",
+        "Terminal",
+        "S.F.Ratio",
+        "perc.alumni",
+        "Expend",
+        "Grad.Rate"
+      ],
+      "lengths": [
+        271,
+        156,
+        155,
+        195
+      ],
+      "missing": 0,
+      "raw": "8b99c8015da8c3db26844d904b080e8807cad6c1b5c6e9d10187b312b35b89a6",
+      "target": "Private"
+    },
+    "ISLR/Hitters": {
+      "duplicates": 0,
+      "identity": "9a57cc808305afe6ad11c19745efb45a993fbab554bd335bee910e1e06139cf6",
+      "inputs": [
+        "AtBat",
+        "Hits",
+        "HmRun",
+        "Runs",
+        "RBI",
+        "Walks",
+        "Years",
+        "CAtBat",
+        "CHits",
+        "CHmRun",
+        "CRuns",
+        "CRBI",
+        "CWalks",
+        "PutOuts",
+        "Assists",
+        "Errors"
+      ],
+      "lengths": [
+        112,
+        65,
+        64,
+        81
+      ],
+      "missing": 0,
+      "raw": "fbbe109f430a9983858135405d0a0914758f1fa1eac6aec8b048ac3b1d12b019",
+      "target": "League"
+    },
+    "Stat2Data/Diamonds": {
+      "duplicates": 0,
+      "identity": "7658abec0a9003af2371cefffb88a39da02e1cf9c6e7d9f3619e7ed5222f5fb1",
+      "inputs": [
+        "Carat",
+        "Depth",
+        "PricePerCt"
+      ],
+      "lengths": [
+        122,
+        71,
+        70,
+        88
+      ],
+      "missing": 0,
+      "raw": "e3d626a1de72d211bd76468519cb455ae5f72a613457d4e397d5d3f032de0a6a",
+      "target": "Clarity"
+    },
+    "datasets/airquality": {
+      "duplicates": 0,
+      "identity": "8aadb1f0a62e41a996f1fec520b97bae45573c9b807753ba70d547ad6727454d",
+      "inputs": [
+        "Solar.R",
+        "Wind",
+        "Temp",
+        "Month",
+        "Day"
+      ],
+      "lengths": [
+        38,
+        23,
+        22,
+        28
+      ],
+      "missing": 42,
+      "raw": "65d2c4afd976c169af9bb0bd97e9e78e1e8a185f1b52e2e3153e30f90c7fb5f8",
+      "target": "Ozone"
+    }
+  },
+  "hia": "51307dde495429de9559fd78d8ceb384352855df33d234b0f3e08f5502d94058",
+  "libraries": {
+    "credit": "e7bc52f8f42366f43ca5453ca1e4e7c79cb0f35f6e5f9fab57e743fbc555534b",
+    "read": "8ce390ef93a8f5a1f02c4a18bb1009cbd01fff802070f4f945724cdadc62516d",
+    "roles": "e7b9fd69a17ef665d2f9de1b2e75b5867232d89e083000c11e3855baf9ecf13c"
+  },
+  "policy": "7f99fea32209546b517c9b2c57bd37c65df384069018431c381098bfa25f6863",
+  "tuned": {
+    "0": 182,
+    "2": 15,
+    "8": 70,
+    "32": 117
+  }
+}
