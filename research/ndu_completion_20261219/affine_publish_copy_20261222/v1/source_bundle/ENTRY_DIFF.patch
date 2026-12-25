@@ -1,0 +1,161 @@
+--- parent/source/run_call_capsules.py
++++ source/run_publish_copy.py
+@@ -1,4 +1,4 @@
++"""One bounded copy-window qualification using the original single-process IO."""
+-"""One bounded call-capsule qualification, reusing the retained leaf IO functions."""
+ import argparse
+ import hashlib
+ import importlib.util
+@@ -13,8 +13,8 @@
+ RUN = ROOT/"qualification_run_v1"
+ LEAF = Path("/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02")
+ IO_SHA = "c8bb654afcc58dbaaad5b679800031860b4a8268471beb259a19d720fa8c5792"
++ORDER = ("hia_affine_publish_binding","hia_affine_publish_model",
++         "hia_affine_publish_proof","hia_affine_publish_receipt")
+-ORDER = ("hia_affine_call_binding","hia_affine_call_model","hia_affine_call_evidence",
+-         "hia_affine_call_receipt","hia_affine_call_proof")
+ STARTED = time.monotonic()
+ 
+ 
+@@ -95,12 +95,12 @@
+     parser.add_argument("--selection-sha256",required=True)
+     args = parser.parse_args()
+     RUN.mkdir(parents=False,exist_ok=False,mode=0o700)
++    result = {"schema":"ndu.affine-publish-copy-qualification.v1","passed":False,
+-    result = {"schema":"ndu.affine-call-capsule-qualification.v1","passed":False,
+               "cases":[],"first_error":None,"cleanup_errors":[],
+               "whole_affine_proved":False,"production_adopted":False,
+               "new_Native_calls":0,"new_HIA_compiler_calls":0,"neural_model_calls":0,
+               "new_leaf_solver_calls":0,"requires_actual_H0_and_full_EOF":True}
++    io,freeze,source_before,compiler_before,payload,proof = (None,)*6
+-    io,freeze,source_before,compiler_before,payload,bundle,proof = (None,)*7
+     compiler,build,source_map,inherited,selection = (None,)*5
+     try:
+         require(not any(k.startswith("HEPTA_HIA_") for k in os.environ),"native selection forbidden")
+@@ -155,45 +155,32 @@
+             path = ROOT/"source"/(name+".py")
+             load(name,path,source_map["source/"+name+".py"])
+         tests = load("qualification_cases",ROOT/"source/qualification_cases.py",
++                     source_map["source/qualification_cases.py"],"publish_copy_")
++        checker = modules["hia_affine_publish_proof"]
+-                     source_map["source/qualification_cases.py"],"call_capsule_")
+-        evidence,checker,receipts = (modules[n] for n in (
+-            "hia_affine_call_evidence","hia_affine_call_proof","hia_affine_call_receipt"))
+-        leaf_root = Path(evidence.ROOT)
+-        manifest_raw = io.read(leaf_root/"OUTPUT_MANIFEST.json",6256,evidence.FIXED["OUTPUT_MANIFEST.json"][1])
+-        prior_rows = evidence.leaf_inventory(manifest_raw)
+-        bundle = {name:io.read(leaf_root/name,row["bytes"],row["sha256"])
+-                  for name,row in prior_rows.items()}
+-        q01 = {"name":"Q01_saved_leaf_custody","attempted":True,"passed":False,"status":"incomplete"}
+-        result["cases"].append(q01)
+-        leaf_evidence = evidence.verify_leaf_evidence(bundle,selection["solver_identity"],io.checkpoint)
+-        q01.update(passed=True,status="passed",detail=leaf_evidence)
+         error = None
+         try:
++            proof = checker.validate_publication_copy(payload,
+-            proof = checker.validate_affine_call_capsules(payload,bundle,
+                 expected_solver=selection["solver_identity"],query_directory=RUN/"queries")
+         except BaseException as exc:
+             error = exc
+             if isinstance(exc,checker.SafeCoreRejected):
+                 proof = exc.validation
+         if proof is not None:
++            for i,row in enumerate(proof["obligations"]):
++                passed = (row.get("started") is True and row.get("returned") is True
++                          and row.get("result") == row["expected"])
++                result["cases"].append(dict(name="P"+str(i+1).zfill(2)+"_"+row["name"],
++                    attempted=True,passed=passed,status="passed" if passed else "incomplete",
++                    query_index=i,negative_control=i>=8))
+-            for i,capsule in enumerate(proof["capsules"],2):
+-                rows = [r for r in proof["obligations"] if r["site"] == capsule["id"]]
+-                passed = ([(r["name"],r["expected"]) for r in rows] == list(checker.ARTIFACT_OBLIGATIONS)
+-                          and all(r.get("started") is True and r.get("returned") is True
+-                                  and r.get("result") == r["expected"] for r in rows)
+-                          and capsule["completed"] is True)
+-                result["cases"].append({"name":"Q"+str(i).zfill(2)+"_"+capsule["id"],
+-                    "attempted":True,"passed":passed,"status":"passed" if passed else "incomplete"})
+         if error is not None:
+             raise error
++        require(proof is not None and proof["complete"] is True, "complete conditional copy proof")
+-        require(proof is not None and proof["complete"] is True,"complete conditional proof")
+         read_query = lambda name:io.read(RUN/"queries"/name,1048576)
++        expected_sources = {n+".py":source_before["source/"+n+".py"] for n in checker.NEW_NAMES}
++        result["fixed_template_cases"] = tests.run_remaining(modules,payload,proof,read_query,
++            selection["solver_identity"],expected_sources,result["cases"],io.checkpoint)
++        require(len(result["cases"]) == 16 and all(r["passed"] for r in result["cases"]),
++                "16 finite copy outcomes")
+-        row = {"name":"Q05_saved_query_custody","attempted":True,"passed":False,"status":"incomplete"}
+-        result["cases"].append(row)
+-        row.update(passed=True,status="passed",detail=receipts.check_call_receipt(proof,read_query))
+-        result["negative_query_io"] = tests.run_remaining(modules,payload,bundle,proof,read_query,
+-                                                         RUN/"counterexamples",result["cases"],io.checkpoint)
+-        require(len(result["cases"]) == 18 and all(r["passed"] for r in result["cases"]),"18 finite outcomes")
+         result["passed"] = True
+     except BaseException as exc:
+         result["first_error"] = {"type":type(exc).__name__,"message":str(exc),
+@@ -202,7 +189,7 @@
+         if io is not None:
+             if proof is not None:
+                 try:
++                    io.write_json("PUBLISH_PROOF.json",proof)
+-                    io.write_json("CALL_PROOF.json",proof)
+                 except BaseException as exc:
+                     result["cleanup_errors"].append({"stage":"proof_save","error":repr(exc)})
+             try:
+@@ -212,7 +199,8 @@
+                                 for r in freeze["files"]),"new source changed")
+                     result["source_before_after_equal"] = True
+                 if inherited is not None:
++                    require(all(io.read(p,len(raw)) == raw for p,raw in inherited.items()),
++                            "inherited source changed")
+-                    require(all(io.read(p,len(raw)) == raw for p,raw in inherited.items()),"inherited source changed")
+                     result["inherited_before_after_equal"] = True
+                 if compiler_before is not None:
+                     io.read(args.selection,4096,args.selection_sha256)
+@@ -220,24 +208,21 @@
+                             "compiler source changed")
+                     result["compiler_before_after_equal"] = True
+                 if payload is not None:
++                    require(all(io.read(io.INPUTS[k],len(raw)) == raw for k,raw in payload.items()),
++                            "actual inputs changed")
+-                    require(all(io.read(io.INPUTS[k],len(raw)) == raw for k,raw in payload.items()),"actual inputs changed")
+                     result["input_before_after_equal"] = True
+-                if bundle is not None:
+-                    require(all(io.read(leaf_root/name,len(raw)) == raw for name,raw in bundle.items()),"leaf evidence changed")
+-                    result["leaf_evidence_before_after_equal"] = True
+             except BaseException as exc:
+                 result["cleanup_errors"].append({"stage":"final_identity","error":repr(exc)})
+         if result["cleanup_errors"]:
+             result["passed"] = False
+             if result["first_error"] is None:
+                 result["first_error"] = {"type":"CleanupFailure","detail":result["cleanup_errors"][0]}
++    query_rows = [] if proof is None else list(proof["obligations"])
++    result["new_solver_checks"] = {"planned_max":12,
+-    query_rows = ([] if proof is None else list(proof["obligations"]))
+-    query_rows += [r["query"] for r in result["cases"] if "query" in r]
+-    result["new_solver_checks"] = {"planned_max":19,
+         "started":sum(r.get("started") is True for r in query_rows),
+         "returned":sum(r.get("returned") is True for r in query_rows),
+         "answers":{k:sum(r.get("result") == k for r in query_rows) for k in ("sat","unsat","unknown")}}
++    result["not_run_cases"] = 16-len(result["cases"])
+-    result["not_run_cases"] = 18-len(result["cases"])
+     result["attempted_not_passed"] = sum(not r["passed"] for r in result["cases"])
+     result["tracked_io_before_metadata"] = None if io is None else dict(io.COUNTS)
+     result["bootstrap_read_reservation"] = 19059
+@@ -263,14 +248,10 @@
+     io.write_json("OUTPUT_MANIFEST.json",{"files":rows,"bytes":total,"manifest_excludes_itself":True})
+     final,amount = io.inventory()
+     if result["passed"]:
++        wanted = {"PUBLISH_PROOF.json","RESULT.json","OUTPUT_MANIFEST.json"}
+-        wanted = {"CALL_PROOF.json","RESULT.json","OUTPUT_MANIFEST.json"}
+         for r in proof["obligations"]:
+             wanted.update(("queries/"+r["query_file"],"queries/"+r["query_file"]+".result.json"))
++        require(len(wanted) == 27 and {r["path"] for r in final} == wanted, "complete 27-file inventory")
+-        for r in result["cases"]:
+-            if "query" in r:
+-                name = "counterexamples/"+r["query"]["query_file"]
+-                wanted.update((name,name+".result.json"))
+-        require(len(wanted) == 41 and {r["path"] for r in final} == wanted,"complete 41-file inventory")
+     io.checkpoint()
+     print(json.dumps({"passed":result["passed"],"cases":len(result["cases"]),
+                       "files":len(final),"bytes":amount,"tracked_io_final":dict(io.COUNTS),
