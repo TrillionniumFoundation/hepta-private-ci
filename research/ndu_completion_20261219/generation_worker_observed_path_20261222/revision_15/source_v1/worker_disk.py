@@ -76,3 +76,160 @@ class WorkerDisk:
         require(stamp(st) == stamp(path.lstat()), "stable_owned_symlink")
 
     def scan(self, root, label, deadline, strict, prefix_bytes, active_prefix=0):
+        require(root.resolve(strict=True) == root, "canonical_owned_root")
+        row = {"root": str(root), "strict": strict, "complete": False, "entries": 0,
+               "directories": 0, "bytes": 0, "vanished": 0, "first_error": None,
+               "metadata_sha256": None}
+        self.last["roots"][label] = row
+        digest = sha256()
+        root_before = root.lstat()
+        require(stat.S_ISDIR(root_before.st_mode), "ordinary_owned_root")
+
+        def add_identity(relative, st):
+            encoded = json.dumps([relative, list(stamp(st))],
+                                 ensure_ascii=True, separators=(",", ":")).encode()
+            digest.update(encoded + b"\n")
+
+        def walk_error(exc):
+            if not strict and isinstance(exc, FileNotFoundError):
+                row["vanished"] += 1
+            else:
+                raise exc
+
+        try:
+            for directory, dirs, files in os.walk(root, followlinks=False, onerror=walk_error):
+                check_time(deadline)
+                row["directories"] += 1
+                require(row["directories"] <= 30000, "owned_directory_count")
+                directory = Path(directory)
+                relative_directory = directory.relative_to(root).as_posix()
+                require(len(directory.relative_to(root).parts) <= 64 and
+                        directory.resolve(strict=False) == directory, "owned_depth_and_directory")
+                try:
+                    before = directory.lstat()
+                except FileNotFoundError:
+                    if strict:
+                        raise
+                    row["vanished"] += 1
+                    continue
+                require(stat.S_ISDIR(before.st_mode), "owned_ordinary_directory")
+                add_identity(relative_directory + "/", before)
+                for name in list(dirs):
+                    if (directory / name).is_symlink():
+                        dirs.remove(name)
+                        files.append(name)
+                dirs.sort()
+                for name in sorted(files):
+                    check_time(deadline)
+                    row["entries"] += 1
+                    require(row["entries"] <= 100000, "owned_entry_count")
+                    path = directory / name
+                    try:
+                        st = path.lstat()
+                    except FileNotFoundError:
+                        if strict:
+                            raise
+                        row["vanished"] += 1
+                        continue
+                    relative = path.relative_to(root).as_posix()
+                    require(len(os.fsencode(relative)) <= 4096, "owned_path_bound")
+                    if stat.S_ISLNK(st.st_mode):
+                        self.license_link(path, relative, root, label, st, deadline)
+                    else:
+                        require(stat.S_ISREG(st.st_mode) and st.st_size >= 0 and
+                                path.resolve(strict=False) == path, "owned_regular_only")
+                        if strict:
+                            require(stamp(st) == stamp(path.lstat()), "closed_file_metadata")
+                    add_identity(relative, st)
+                    row["bytes"] += st.st_size
+                    if label in ACTIVE_ROOTS:
+                        require(active_prefix + row["bytes"] <= NEW_ROOT_LIMIT,
+                                "warm_v6_plus_new_v15_12GiB")
+                    total = prefix_bytes + row["bytes"]
+                    self.peak = max(self.peak, total)
+                    require(total <= AGGREGATE_LIMIT, "all_seventeen_roots_20GiB")
+                if strict:
+                    require(stamp(before) == stamp(directory.lstat()), "closed_directory_metadata")
+            if strict:
+                require(stamp(root_before) == stamp(root.lstat()), "closed_root_metadata")
+            row["metadata_sha256"] = digest.hexdigest()
+            if label in RETAINED_ROOTS:
+                identity = {"bytes": row["bytes"], "entries": row["entries"],
+                            "directories": row["directories"],
+                            "metadata_sha256": row["metadata_sha256"]}
+                if label not in self.retained_metadata:
+                    self.retained_metadata[label] = identity
+                if identity != self.retained_metadata[label]:
+                    original = self.retained_metadata[label]
+                    row["retained_identity_delta"] = {
+                        k: identity[k] - original[k] for k in ("bytes", "entries", "directories")}
+                    row["retained_identity_delta"].update(before_sha256=original["metadata_sha256"],
+                        after_sha256=identity["metadata_sha256"], exact_changed_paths=None)
+                require(identity == self.retained_metadata[label], "retained_failed_root_unchanged")
+            row["complete"] = True
+            return row["bytes"]
+        except BaseException as exc:
+            row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+
+    def sample(self, root, deadline=None, strict=False):
+        deadline = self.deadline if deadline is None else deadline
+        require(Path(root) == Path(self.assets) and self.samples_attempted < 600,
+                "same_seventeen_root_meter_sample_cap")
+        self.samples_attempted += 1
+        started = time.monotonic_ns()
+        self.last = {"complete": False, "roots": {}, "old_assets_bytes": None,
+                     "aggregate_bytes": None, "active_build_bytes": None, "first_error": None,
+                     "sample": self.samples_attempted, "started_ns": started,
+                     "completed_ns": None, "finished_ns": None, "wall_ns": None,
+                     "deadline": deadline}
+        try:
+            old = self.base.sample(root, deadline, strict)
+            self.last["old_assets_bytes"] = old
+            total = old
+            for label, retained in RETAINED_ROOTS.items():
+                total += self.scan(retained, label, deadline, True, total)
+            active = 0
+            for label, generated in ACTIVE_ROOTS.items():
+                size = self.scan(generated, label, deadline, strict, total, active)
+                active += size
+                total += size
+            check_time(deadline)
+            completed = time.monotonic_ns()
+            self.last.update(aggregate_bytes=total, active_build_bytes=active,
+                             complete=True, completed_ns=completed)
+            self.samples_completed += 1
+            self.last_completed_ns = completed
+            self.last_completed_source = {"root": str(root), "complete": True,
+                "sample": self.samples_attempted, "started_ns": started,
+                "completed_ns": completed, "aggregate_bytes": total, "active_build_bytes": active,
+                "old_assets_bytes": old, "seventeen_roots": [str(root),
+                    *(str(v) for v in RETAINED_ROOTS.values()),
+                    *(str(v) for v in ACTIVE_ROOTS.values())],
+                "scope": "complete seventeen-root observation, sampled not atomic"}
+            return self.last["aggregate_bytes"]
+        except BaseException as exc:
+            self.last["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+        finally:
+            self.last["finished_ns"] = time.monotonic_ns()
+            self.last["wall_ns"] = self.last["finished_ns"] - started
+            self.sample_wall_ns += self.last["wall_ns"]
+
+    def __call__(self, root):
+        return self.sample(root)
+
+    def report(self):
+        return {"schema": "ndu.worker.aggregate-disk-meter.v15", "sampled_not_atomic": True,
+                "regular_sizes_counted_by_path": True, "old_assets_limit_bytes": 2 * GIB,
+                "active_v6_plus_new_v15_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+                "minimum_free_before_build_bytes": MINIMUM_FREE,
+                "old": self.base.report(), "retained_roots": {k: str(v) for k, v in RETAINED_ROOTS.items()},
+                "active_roots": {k: str(v) for k, v in ACTIVE_ROOTS.items()},
+                "retained_metadata": self.retained_metadata,
+                "peak_sum_bytes": self.peak, "last": self.last,
+                "samples_attempted": self.samples_attempted, "samples_completed": self.samples_completed,
+                "sample_wall_ns": self.sample_wall_ns, "last_completed_ns": self.last_completed_ns,
+                "last_completed_source": self.last_completed_source,
+                "active_license_identities": {k: self.license_identities.get(k) for k in ACTIVE_ROOTS},
+                "retained_license_identities": {k: self.license_identities.get(k) for k in RETAINED_ROOTS}}
