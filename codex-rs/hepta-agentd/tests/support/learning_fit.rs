@@ -424,6 +424,30 @@ async fn trial(
     action: &'static str,
     key: &'static str,
 ) -> TestResult<Capture> {
+    let capture = observed_trial(
+        host,
+        control,
+        server,
+        name,
+        action,
+        observer::ObserverMode::ExactMatch(key),
+    )
+    .await?;
+    assert_eq!(
+        capture.intent.outcome.value,
+        Some(FixedQ32::from_raw(i64::from(action == key) << 32))
+    );
+    Ok(capture)
+}
+
+async fn observed_trial(
+    host: &mut host::DriverHost,
+    control: &mut DurableInferenceControl,
+    server: &wiremock::MockServer,
+    name: &str,
+    action: &'static str,
+    mode: observer::ObserverMode,
+) -> TestResult<Capture> {
     if name != "capture-first" {
         host.admit_action(name, action).await?;
     }
@@ -442,10 +466,7 @@ async fn trial(
         host.original.decision.selected_candidate_id.as_str(),
         action
     );
-    let observer = observer::Observer::new(
-        Arc::clone(&host.signing),
-        observer::ObserverMode::ExactMatch(key),
-    );
+    let observer = observer::Observer::new(Arc::clone(&host.signing), mode);
     let monitor = host.learning(observer, Duration::from_secs(5))?;
     let mut request = host.request();
     request.prompt = format!("Return this qualification action verbatim: {action}");
@@ -457,10 +478,6 @@ async fn trial(
         return Err("missing terminal observation".into());
     };
     assert_eq!(physical.requests().len(), 1);
-    assert_eq!(
-        capture.intent.outcome.value,
-        Some(FixedQ32::from_raw(i64::from(action == key) << 32))
-    );
     Ok(*capture)
 }
 
@@ -730,3 +747,6 @@ mod orders;
 
 #[path = "learning_stream.rs"]
 mod stream;
+
+#[path = "learning_priced.rs"]
+mod priced;

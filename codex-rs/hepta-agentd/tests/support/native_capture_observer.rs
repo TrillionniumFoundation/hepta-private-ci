@@ -23,6 +23,10 @@ pub(super) enum ObserverMode {
     Censored,
     NeverReturns,
     ExactMatch(&'static str),
+    Priced {
+        expected: &'static str,
+        settle: Arc<dyn Fn() -> Result<codex_hepta_types::FixedQ32, String> + Send + Sync>,
+    },
 }
 
 pub(super) struct Observer {
@@ -83,6 +87,19 @@ impl NativeTerminalObserverV1 for Observer {
             if matches!(self.mode, ObserverMode::NeverReturns) {
                 std::future::pending::<()>().await;
             }
+            let priced = if let ObserverMode::Priced { expected, settle } = &self.mode {
+                if output.output.trim() != *expected {
+                    return Err("price observation action mismatch".to_string());
+                }
+                let settle = Arc::clone(settle);
+                Some(
+                    tokio::task::spawn_blocking(move || settle())
+                        .await
+                        .map_err(|error| error.to_string())??,
+                )
+            } else {
+                None
+            };
             let now = owners::now_ms().map_err(|error| error.to_string())?;
             let mut outcome = AuthenticatedOutcomeV1 {
                 record_id: id(&format!("{}.outcome-record", binding.observation.run_id))
@@ -115,6 +132,13 @@ impl NativeTerminalObserverV1 for Observer {
                 outcome.value = Some(codex_hepta_types::FixedQ32::from_raw(
                     i64::from(correct) << 32,
                 ));
+                outcome.watermark.terminality = OutcomeTerminalityV1::Terminal;
+                outcome.watermark.censoring_reason = None;
+            }
+            if let Some(net) = priced {
+                outcome.unit_profile_digest = digest("quarterly-net-relative-to-skip-div-2048-v1");
+                outcome.observed_at = Some(now);
+                outcome.value = Some(net);
                 outcome.watermark.terminality = OutcomeTerminalityV1::Terminal;
                 outcome.watermark.censoring_reason = None;
             }
