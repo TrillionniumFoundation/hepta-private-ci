@@ -34,6 +34,23 @@ main 的 13 个 `.hia` 文件全部位于 research，未见 `.hepta` 后缀。
   保存的历史 gate 为 593 passed、10 skipped；这不是本轮执行结果，也不是断电或新任务泛化证据。
 - 七谱系基座已经记录 43 个 HIA 数值核、50 个新进程恢复核对和真实迟到反馈。
   研究宿主与默认产品仍是两条路径。角色名、内核数量和单测数不能换算成完成率。
+- 元数据增量核对补入此前遗漏的 [robust-credit 候选 `546cc151`](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/546cc15113cb397f4d9748a27e31d845997fd268/research/seven_cell_robust_credit/README.md)。
+  其 [CJ06](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/546cc15113cb397f4d9748a27e31d845997fd268/research/seven_cell_robust_credit/CJ06.md)
+  已将 Temporal 与 MEM 放在同一 journal/witness，验证双未决次序及截断恢复；两项提交仍分开，未证明业务原子发布。
+  [可选普通 Agentd 学习入口](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/546cc15113cb397f4d9748a27e31d845997fd268/research/seven_cell_robust_credit/AGENTD.md)
+  已接来源、拟合、选择、下一任务及两代冷读，采用/保持场景使用受控模型与评分键，默认命令行不自动启用。
+  [21 库/25 导出候选](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/546cc15113cb397f4d9748a27e31d845997fd268/research/seven_cell_robust_credit/CANDIDATE.md)
+  包含 20 个标量库和一个借用缓冲区寄存器；其历史三包 gate 为 959 passed、8 skipped，后续不同切片不可累加。
+  已核对 [candidate_image.py](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/546cc15113cb397f4d9748a27e31d845997fd268/research/seven_cell_robust_credit/candidate_image.py)：唯一 buffer 导出是固定寄存器 `f0`，不是批量矩阵头。
+  因此本轮定位为针对 SITE 范围限制的明确向量 profile 与新域实验，不宣称全仓首次使用 buffer 或批量计算。
+- [native-gate 最新 `3c3ceed`](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3c3ceeda60689fb16cc51c16f2416ef72471b6ed/research/cell_system_audit_20261225/selected_next_use_v1/README_ZH.md)
+  已完成原 ArtifactOwner 选中头的一次普通 Reader 再消费，Q24 得分同为 8,235,710，外层 durable exit 0。
+  它新建消费者参数 owner，不等于恢复旧 CellParameterOwner；该已预测窗口不增加独立泛化样本，physical I/O 成本仍未完整。
+  上述均为新增核读的上游记录，不是本轮重新执行的 Rust gate 或实验。
+- 新 NDU 分支的[自然四模态接口审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/93e79359785803ff055f9bd7e1b972f1cf2ba1dd/experiments/multimodal_output_portfolio/natural_four_modality_audit_20261225/README_ZH.md)
+  定位了旧 16 个 context 的 64 次真实 encoder forward、四路 768 维冻结表征及 head8 anchor。
+  旧一次 stateful 更新的 proxy 增益与实际 codec 退化方向相反；该分支本次只恢复接口/原件身份，未重新训练。
+  因而不能称全仓没有真实多模态前向；默认产品接线、新 profile 迁移与未见数据的品质仍需分别验证。
 
 ## 二、如何选择“干细胞”
 
@@ -65,13 +82,13 @@ main 的 13 个 `.hia` 文件全部位于 research，未见 `.hepta` 后缀。
 
 | 谱系 | 已有研究/工程实现 | 主要剩余缺口 | 下一项 HIA/集成工作与验收 |
 |---|---|---|---|
-| PERC 感知 | Q24 小头、掩码、共享编码研究、vote_encoder；部分序列配置仍仅标量投影 | 真实多模态 stem、完整特征和时间身份进入默认路径 | 批量 feature-window ABI；同输入共享/独立编码逐位核对，再测任务质量和负迁移；本轮 matrix readout 解决共享向量消费的一部分 |
-| MEM 记忆 | MemPair/CJ04、版本信用、durable parameter journal、真实 reader next-use | 参数记忆尚无同路由 exact reader 优势；跨进程断电与迟到信用释放未全部验收 | 检索和写入分开计费；回放/撤销/迟到/重启注入；对比精确键、同成本检索、均匀回放；学习 schema 属后续候选 |
-| PRED 预测 | GRU/BPTT、SSM、Temporal 隐式 Euler、gain_predict、时序研究 | 原头范围/表示限制；跨域和不规则时间的质量 | 先用本轮向量头解除旧盒并核对量化；再加多时域概率输出、显式 dt、校准；对比持久值、岭回归、GRU、SSM |
-| CTRL 调控 | NDU 有限决策、WRITE/HOLD/RESET、view_gate、继续价值核 | 局部改进不保证总效用；路由、通信、等待成本可能反超 | 从真实 MEM/PRED 后果构造继续/停止/询问价值；与同信息阈值和动态规划比较；用完整费用后的动作遗憾验收 |
-| ACT 执行 | 请求身份、结果读回、未决恢复；HIA claim_read 有限计费读取 | 研究模拟读取不等于真实工具效果闭环 | 在原宿主接可撤销任务；提交前后中断，确认重复交付不重复效果、未决可恢复、后果独立可读 |
-| VERIFY 验证 | 转移、来源、冷读、loss 与错误变动检查；本轮全批预校验 | 错误拒绝率、评估污染与相关错误尚需实际流量测试 | 精确数值 checker 与训练评分员分开；正常边界+错误输入共同验收；锁定正式评估版本和相关性处理 |
-| LEARN 学习 | 资格迹、局部训练、权重编辑、候选发布、合成改进器交换 | 112 次迁移选择全保持；改进器第三代并无稳定优势 | 先校准和向量头；MEM/PRED 四种更新组合；再让更新规则/记忆设计成为候选；固定底座交换改进器，计入搜索和验证成本 |
+| PERC 感知 | Q24 小头、掩码、共享编码研究、vote_encoder；旧自然四模态实验有真实冻结 encoder 前向，部分序列配置仍仅标量投影 | 默认产品多模态 stem 接线、完整特征/时间身份及未见数据品质 | 批量 feature-window ABI；同输入共享/独立编码逐位核对，再测任务质量和负迁移；本轮 matrix readout 解决共享向量消费的一部分 |
+| MEM 记忆 | MemPair/CJ04、版本信用、parameter journal/next-use；新候选 CJ06 共享 Temporal/MEM 恢复点及实际写入追溯 | 参数记忆尚无同路由 exact reader 优势；跨故障与跨服务业务原子发布未全部验收 | 复用 CJ06，检索/写入分别计费；回放/撤销/迟到/断电注入；对比精确键、同成本检索、均匀回放 |
+| PRED 预测 | GRU/BPTT、SSM、Temporal、gain_predict；新 moment-ridge 在固定 V2 的真实 Reader 有正改进 | 原头范围/表示限制仍依任务而异；跨域和不规则时间的质量未证 | 本轮向量头与旧盒内 moment-ridge 分开比较；再加多时域概率输出、显式 dt、校准；对比持久值、岭回归、GRU、SSM |
+| CTRL 调控 | NDU 有限决策、WRITE/HOLD/RESET、view_gate；季度购买门槛有预设净分正结果 | 正结果对尾部及价格敏感；计算、通信、等待成本未统一计入 | 从真实 MEM/PRED 后果构造继续/停止/询问价值；与同信息阈值、动态规划及等读取成本扩张比较 |
+| ACT 执行 | 请求身份、未决恢复、计费读取；受控 Agentd 已完成 128 笔物理输出后的真实经济结算 | 受控回显服务不等于可信边界外的真实工具效果与生产发布 | 复用现有任务/结算入口，接可撤销外部任务；提交前后中断，核验重复效果、未决恢复与独立后果 |
+| VERIFY 验证 | 来源、冷读、loss 检查；签名账本保留负效用且拒绝错误动作/结算；本轮全批预校验 | 同一操作者控制的测试密钥/服务不等于独立评价；相关错误仍待测 | 精确 checker 与训练评分员分开；正常边界+错误输入共同验收；锁定正式评价版本和信任边界 |
+| LEARN 学习 | 局部训练/权重编辑；可选 Agentd 两代采用或保持与冷读；季度跨组规则继承 | 既往112次选择全保持，其他受控采用也未证明跨域改进器增强 | 接真实外部回执至下一轮训练；MEM/PRED 四种更新组合；固定底座交换改进器，计入搜索/验证全成本 |
 
 Communication 是所有谱系共有的传输能力；CTRL 合并 Value、Decision、Planner、Router，
 其余分别映射 Representation、MemoryRead、Predictor、ActionProposal、Evaluator、Plasticity。
@@ -91,6 +108,27 @@ learned routing 工作量比强固定路由高约 39.3%。这些是历史记录�
 [SITE 下界](../SITE_THEORY_ZH.md)给出旧49参数头在曝光C区段的平方损失下界约0.09040789，
 而同六通道趋势岭回归诊断值0.036989。信息投影秩与读出范围限制先于优化器。
 因此本轮优先扩大明确数值域并提供真正向量输入，随后用新域检验；曝光C只作开发复算。
+
+### 新增上游候选中的正结果及边界
+
+[moment-ridge 固定 V2](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3c3ceeda60689fb16cc51c16f2416ef72471b6ed/research/cell_system_audit_20261225/moment_reader_validation_v1/REPORT_ZH.md)
+在三个 subject、151 对窗口/302 次普通 Reader 中，六组等权 Brier 从 0.2500023108 降至 0.2471799660，
+改善 0.0028223448，超过原门 1/512；平衡准确率从 0.49562458 升至 0.68170046。
+这是旧表示与 box 内一次研究选择的正结果，不推翻另一个曝光 SITE C 区段的下界，也不等于多代收益。
+
+[M4 Quarterly 全部 24,000 条](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/546cc15113cb397f4d9748a27e31d845997fd268/research/seven_cell_robust_credit/QUARTER.md)
+每方法各预测八个未来位置，共 192,000 次；主继承者误差 68,337,279、购买 142,380、净分 14,831,471。
+它超过九个预设对照，相对初始固定规则 +138,039；相对最强主对照“只学相位强度” +58,862。
+但逐条差值截到 ±512 后为 −52,119，针对性删除最有利 27 条也反向；23,930 种完整定点轨迹不等于独立任务域。
+次要组合净分 16,020,768，相对 B 四选一 +49,438，少买 11,074 次但误差多 659,298；八组四胜四负，
+去掉最有利一组为 −12,929。其固定路径优势要求读取单价 >59.54 点；计算、传输、验证尚未折入任务点数。
+[留一周期修正](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/546cc15113cb397f4d9748a27e31d845997fd268/research/seven_cell_robust_credit/QUARTER_OPTIMISM.md)
+事后增加净分 766,973，不能当独立确认；[月频方案](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/546cc15113cb397f4d9748a27e31d845997fd268/research/seven_cell_robust_credit/MONTH_PLAN.md)
+才预设新频率及两种等读取成本扩张对照，本次核读未见其结果。季度结果不能外推为跨域、全计算成本或 RSI 优势。
+
+[真实 Agentd 结算切片](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/546cc15113cb397f4d9748a27e31d845997fd268/research/seven_cell_robust_credit/QUARTER_HOST.md)
+将 128 笔输出后的经济效用签入账本，34 正/56 零/38 负，合计 +500；动作不符或拒绝结算时不追加。
+历史 Agentd gate 343 passed、6 skipped；模型/评分仍在同一可信测试环境，未用这些回执再训练并独立验收下一代。
 
 ## 五、近期研究转为可检验干预
 
@@ -143,8 +181,9 @@ clip 为1-Lipschitz。输入、参数各一次最近舍入，加最终一次舍�
 
 1. **本轮完成的数值切片：** 真正HIA向量多头、完整预校验、精确oracle、可复现构建、
    scalar/batch/NumPy成本。本轮结果以README中的实际运行记录为准。
-2. **统一执行：** 复用typed-owner与next-use；引入显式role→kernel/state/model ABI/update objective映射。
-   从普通Agentd任务到真实Worker、真实checkpoint再到下一任务，覆盖冷启动和恢复；不再停留于fixture。
+2. **统一生产执行：** 复用typed-owner、next-use及robust-credit已接通的CJ06和可选Agentd学习入口。
+   将显式role→kernel/state/model ABI/update objective映射接入默认安装与真实Worker；在同包同代验证
+   外部任务、独立评价、实际下一次消费及跨服务恢复，不重复实现已有受控普通任务和冷读路径。
 3. **多时间尺度：** 动态核明确dt单位、事件时与可用时；MEM保持依赖至迟到反馈结清；
    兼容原Temporal的宽整数中间值，不能静默缩窄时间范围。
 4. **联合学习：** 保留/仅改MEM/仅改PRED/两者都改分别选择，一次发布完整版本集合。
@@ -152,5 +191,5 @@ clip 为1-Lipschitz。输入、参数各一次最近舍入，加最终一次舍�
 5. **分化与RSI：** 先通过四种组织消融，再把改进器代码与记忆schema作为可回滚候选。
    用新的任务域和新未来段检验多代净收益，既存曝光数据留在开发侧。
 
-当前开放项是产品接线、真实共享多模态stem、跨故障状态恢复、稳定跨域学习净收益、
+当前开放项是默认生产与共享多模态stem接线、跨故障及跨服务业务恢复、稳定跨域学习净收益、
 全成本分裂优势、改进器多代迁移。上述全部闭合之前，不把研究分支标记成生产完成。
