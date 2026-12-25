@@ -80,3 +80,20 @@ cmp "$out/branch_sixth.json" branch_sixth.json
 python -c 'import json,refresh; refresh.audit(json.load(open("branch_seventh.json"))["delta"])' > "$out/branch_seventh.json"
 cmp "$out/branch_seventh.json" branch_seventh.json
 ```
+
+## 第八次复查
+
+2026-12-25 03:43:53 UTC 读取了 5,910 个引用，对应 5,885 个不同尖端。主分支仍为 `c85ff8b89`，本分支 `bb9c50f00` 当时领先 287 个提交。[第八份清单](branch_eighth.json)相对同一基准有 16 项编辑，和上一份编辑集合相比多八项、少五项。四个连续新增引用插在同一索引 2151。复查工具现可拆开同位置的新增和删除，以逆序重建精确顺序。插入以主分支作比较，删除比较到空树。索引差分描述有序的提交列表，不能用来认定分支改名、合并或作者行为。
+
+本次读取、重算指纹并筛查 2,759 个不同的匹配源码对象，共 21,220,683 字节。分项新增分别是 592、12、909、1,249 件，合计含三个重复。下面两棵大树的内容相对主分支计数，已有研究的汇入也包括在内。
+
+- [3f9622129 的共享编码器](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3f962212900842f0f554f0ccd031cfc748da94d3/codex-rs/hepta-neuron/src/hcsn_rollover.rs)所在的变动中，3,363 个路径命中，1,249 件匹配源码新增。只读驱动使用 HXRFL001 表和 HXRHD001 参数。输入为带缺失标记的 Q24 窗口，运动为 8 帧各 12 维，音视频为两路各 12 帧每帧 10 维。两层各 24 单元，通过 4,096 段表和反馈状态更新，输出均值、标准差及末态共 72 维。每次请求重置。若要接收本研究的跨窗时钟，须增加明确的前后状态接口及逐窗一致性测试。[分区记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3f962212900842f0f554f0ccd031cfc748da94d3/codex-rs/hepta-neuron/HCSN_PARAMETER_PARTITION.md)所列 19 项测试针对 10,664 字节 HCSNPD01 手写数字模型的共享部分及 24 个单元重建，属于已有记录。
+- [a9d6327fa 的神经元入口](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a9d6327fa7f6d7a60a984bd3563ee92de5088e7f/codex-rs/hepta-neuron/src/lib.rs)所在的变动中，2,319 个路径命中，909 件匹配源码新增。这里可见 native24、恢复和流式组件，未见上述 rollover 模块导出。[模型加载端](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a9d6327fa7f6d7a60a984bd3563ee92de5088e7f/codex-rs/hepta-agentd/src/hcsn_native24_model.rs)消费已选中的 CURRENT。[混合学习交换格式](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a9d6327fa7f6d7a60a984bd3563ee92de5088e7f/codex-rs/hepta-learning-artifacts/src/hcsn_hybrid.rs)针对全部系数带正则的平方和、双精度大端数值及相应的拟合证据。非线性反解、局部字节写入都需要各自的运算定义和独立复算，不能直接标成该格式。
+
+以下第一条只需仓库文件，核验历次清单的引用数量、散列、比较对象和插入删除。后两条还需能读取清单中的 Git 对象。
+
+```bash
+python check_refresh.py
+python -c 'import json,refresh; refresh.audit(json.load(open("branch_eighth.json"))["delta"])' > "$out/branch_eighth.json"
+cmp "$out/branch_eighth.json" branch_eighth.json
+```

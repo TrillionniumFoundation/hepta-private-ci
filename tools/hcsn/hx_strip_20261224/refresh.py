@@ -18,8 +18,21 @@ def difference(ids):
         raise ValueError("invalid commit list")
     delta = []
     for tag, i, j, k, l in difflib.SequenceMatcher(None, old, ids, autojunk=False).get_opcodes():
-        if tag != "equal":
-            delta.append([i, j, [x.decode() for x in ids[k:l]]])
+        if tag == "equal":
+            continue
+        # Preserve order when several references are inserted at the same gap.
+        # Applying these edits in reverse uses the same original insertion index.
+        for offset, x in enumerate(ids[k:l]):
+            start = min(i + offset, j)
+            end = min(start + 1, j)
+            delta.append([start, end, [x.decode()]])
+        for start in range(i + l - k, j):
+            delta.append([start, start + 1, []])
+    rebuilt = old.copy()
+    for i, j, values in reversed(delta):
+        rebuilt[i:j] = [x.encode() for x in values]
+    if rebuilt != ids:
+        raise ValueError("reference order mismatch")
     return delta
 
 
@@ -52,10 +65,10 @@ def audit(delta, manifest=False):
     rows = []
     selected = set()
     for i, j, vals in delta:
-        assert j - i in (0, 1) and len(vals) == 1
+        assert j - i in (0, 1) and (len(vals) == 1 or j > i and not vals)
         parent = old[i] if j > i else BASE.encode()
         start = paths(parent)
-        end = paths(vals[0])
+        end = paths(vals[0]) if vals else {}
         changed = [
             name for name in sorted(set(start) | set(end)) if start.get(name) != end.get(name)
         ]
@@ -65,7 +78,7 @@ def audit(delta, manifest=False):
         rows.append(
             dict(
                 base=parent.decode(),
-                tip=vals[0],
+                tip=vals[0] if vals else None,
                 files=len(end),
                 changed=len(changed),
                 matched=sum(bool(MATCH.search(name)) for name in changed),
