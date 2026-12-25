@@ -21,7 +21,8 @@ def verify():
     doc, result, base, old = map(read, ("level-freeze", "level-results", "bilateral-stop", "bilateral-results"))
     for d in (doc, result, base, old):
         for k, v in d["sources"].items():
-            check(sha(k) == v, k)
+            path = "historical_bilateral/" + k if d is result and k == "level_eval.py" else k
+            check(sha(path) == v, path)
     check(len(doc["models"]) == 20 and result["models"].keys() == doc["models"].keys() ==
           base["models"].keys() and doc["rows"] == 512 and result["rows"] == 883 and
           result["cells"] == 19445, "scope")

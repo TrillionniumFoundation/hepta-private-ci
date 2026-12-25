@@ -615,7 +615,8 @@ python3 verify_bilateral.py
 ~~~
 python3 test_level.py
 python3 level_fit.py
-python3 level_eval.py
+AV_CACHE=$(realpath "$AV_CACHE") && export AV_CACHE
+( staging=$(mktemp -d) && cp -a ./. "$staging/" && cp historical_bilateral/level_eval.py "$staging/" && cd "$staging" && python3 level_eval.py && cp level-results.json "$OLDPWD/" )
 python3 verify_level.py
 ~~~
 
