@@ -1,0 +1,73 @@
+task,fold,policy,requests,writes,indirect,veto,unreachable,span,retained,correct_at_end,controls,control_flips,test_n,test_before,test_after,test_flips,order
+digits,0,plain,10,4,1,0,5,0,3,3,349,130,360,351,239,121,box write write box indirect box write write box box
+digits,0,weighted,10,4,3,0,3,0,6,6,349,24,360,351,322,34,box write write box write box indirect indirect write indirect
+digits,0,guard,10,3,0,6,1,0,3,4,349,2,360,351,343,9,box write veto veto veto write veto veto write veto
+digits,0,memory,10,5,0,4,1,0,5,6,349,1,360,351,345,10,box write veto write veto write write veto write veto
+digits,1,plain,10,4,2,0,4,0,4,4,349,83,360,349,279,85,write write write box box write box indirect indirect box
+digits,1,weighted,10,8,1,0,1,0,5,5,349,21,360,349,335,18,write write write write write write write write indirect box
+digits,1,guard,10,2,1,6,1,0,3,3,349,2,360,349,351,2,write write veto indirect veto veto veto veto veto box
+digits,1,memory,10,3,1,5,1,0,4,4,349,4,360,349,351,6,write write veto indirect veto write veto veto veto box
+digits,2,plain,10,5,0,0,5,0,3,3,349,113,360,352,239,117,write box write write box write write box box box
+digits,2,weighted,10,7,1,0,2,0,2,2,349,64,360,352,304,52,write write write write write box write box write indirect
+digits,2,guard,10,4,1,4,1,0,5,5,349,5,360,352,344,8,veto write write write write box veto veto veto indirect
+digits,2,memory,10,4,2,3,1,0,6,6,349,3,360,352,344,8,veto write write write write box veto veto indirect indirect
+digits,3,plain,10,3,1,0,6,0,2,2,349,174,360,347,176,182,write write write box box box box box indirect box
+digits,3,weighted,10,7,0,0,3,0,3,3,349,61,360,347,295,61,write write write write write box box write box write
+digits,3,guard,10,3,1,6,0,0,4,4,349,1,360,347,346,3,write write veto indirect veto veto write veto veto veto
+digits,3,memory,10,4,1,5,0,0,5,5,349,6,360,347,343,9,write write veto indirect veto write write veto veto veto
+digits,4,plain,10,1,3,0,6,0,4,4,349,158,360,346,177,180,write box box box box box indirect indirect indirect box
+digits,4,weighted,10,5,1,0,4,0,1,1,349,27,360,346,327,29,write indirect box write box write box write box write
+digits,4,guard,10,2,0,7,1,0,2,2,349,0,360,346,347,4,veto write box veto write veto veto veto veto veto
+digits,4,memory,10,5,2,2,1,0,7,7,349,5,360,346,340,16,veto write box write write write indirect write veto indirect
+digits,5,plain,10,6,3,0,1,0,5,5,349,15,360,344,337,21,write write indirect write write write write indirect indirect box
+digits,5,weighted,10,9,1,0,0,0,4,4,349,12,360,344,335,17,write write indirect write write write write write write write
+digits,5,guard,10,4,1,5,0,0,5,5,349,3,360,344,343,13,write write indirect write veto veto write veto veto veto
+digits,5,memory,10,5,2,3,0,0,7,7,349,4,360,344,340,13,write write indirect write write veto write veto indirect veto
+pen,0,plain,4,3,1,0,0,0,3,3,28,7,256,226,190,57,write write write indirect
+pen,0,weighted,4,3,0,0,1,0,2,2,28,0,256,226,231,9,write write box write
+pen,0,guard,4,1,0,1,2,0,1,1,28,0,256,226,225,5,write veto box box
+pen,0,memory,4,2,0,0,2,0,2,2,28,0,256,226,228,8,write write box box
+pen,1,plain,4,2,1,0,1,0,2,2,28,0,256,230,229,7,box write indirect write
+pen,1,weighted,4,3,0,0,1,0,2,2,28,0,256,230,230,4,box write write write
+pen,1,guard,4,2,0,1,1,0,2,2,28,0,256,230,230,4,box write write veto
+pen,1,memory,4,3,0,0,1,0,3,3,28,0,256,230,231,5,box write write write
+pen,2,plain,1,1,0,0,0,0,1,1,31,2,256,232,229,15,write
+pen,2,weighted,1,1,0,0,0,0,1,1,31,0,256,232,234,4,write
+pen,2,guard,1,1,0,0,0,0,1,1,31,0,256,232,234,4,write
+pen,2,memory,1,1,0,0,0,0,1,1,31,0,256,232,234,4,write
+pen,3,plain,3,3,0,0,0,0,2,2,29,0,256,232,235,5,write write write
+pen,3,weighted,3,2,1,0,0,0,3,3,29,0,256,232,232,0,write write indirect
+pen,3,guard,3,2,1,0,0,0,3,3,29,0,256,232,232,0,write write indirect
+pen,3,memory,3,3,0,0,0,0,3,3,29,0,256,232,233,1,write write write
+pen,4,plain,0,0,0,0,0,0,0,0,32,0,256,238,238,0,
+pen,4,weighted,0,0,0,0,0,0,0,0,32,0,256,238,238,0,
+pen,4,guard,0,0,0,0,0,0,0,0,32,0,256,238,238,0,
+pen,4,memory,0,0,0,0,0,0,0,0,32,0,256,238,238,0,
+pen,5,plain,2,0,0,0,2,0,0,0,30,0,256,229,229,0,box box
+pen,5,weighted,2,0,0,0,2,0,0,0,30,0,256,229,229,0,box box
+pen,5,guard,2,0,0,0,2,0,0,0,30,0,256,229,229,0,box box
+pen,5,memory,2,0,0,0,2,0,0,0,30,0,256,229,229,0,box box
+audio,0,plain,10,3,6,0,1,0,8,8,490,68,500,305,287,152,write write indirect box write indirect indirect indirect indirect indirect
+audio,0,weighted,10,7,2,0,1,0,6,7,490,110,500,305,217,194,write write write write write box write write indirect indirect
+audio,0,guard,10,3,0,7,0,0,3,4,490,9,500,305,285,83,write veto write veto veto veto write veto veto veto
+audio,0,memory,10,3,0,7,0,0,3,3,490,9,500,305,283,76,write veto write veto veto veto veto write veto veto
+audio,1,plain,10,4,1,0,5,0,5,5,490,172,500,450,380,132,box write write box write box box box indirect write
+audio,1,weighted,10,4,0,0,6,0,4,5,490,181,500,450,425,48,box write box box write box box box write write
+audio,1,guard,10,0,0,4,6,0,0,0,490,0,500,450,450,0,box veto box box veto box box box veto veto
+audio,1,memory,10,0,0,4,6,0,0,0,490,0,500,450,450,0,box veto box box veto box box box veto veto
+audio,2,plain,10,7,2,0,1,0,6,6,490,176,500,285,173,275,write write write write indirect write write box indirect write
+audio,2,weighted,10,4,6,0,0,0,8,8,490,149,500,285,273,110,write indirect indirect indirect write indirect write write indirect indirect
+audio,2,guard,10,0,0,10,0,0,0,0,490,0,500,285,285,0,veto veto veto veto veto veto veto veto veto veto
+audio,2,memory,10,0,0,10,0,0,0,0,490,0,500,285,285,0,veto veto veto veto veto veto veto veto veto veto
+audio,3,plain,10,4,4,0,2,0,7,7,490,48,500,270,269,110,write box write write indirect write box indirect indirect indirect
+audio,3,weighted,10,6,3,0,1,0,7,7,490,28,500,270,274,127,write box write write indirect write write write indirect indirect
+audio,3,guard,10,2,1,4,3,0,3,3,490,6,500,270,275,9,write box veto veto write box box veto indirect veto
+audio,3,memory,10,2,1,4,3,0,3,3,490,5,500,270,273,12,write box veto veto write box box veto indirect veto
+audio,4,plain,10,7,0,0,3,0,5,5,490,23,500,472,447,34,write box write box write write write box write write
+audio,4,weighted,10,6,2,0,2,0,7,8,490,44,500,472,434,50,write write indirect box write indirect write box write write
+audio,4,guard,10,3,1,4,2,0,4,4,490,8,500,472,467,10,write veto write box indirect veto veto box veto write
+audio,4,memory,10,3,2,3,2,0,5,5,490,9,500,472,467,12,write veto write box indirect veto veto box write indirect
+audio,5,plain,10,4,0,0,6,0,4,5,490,193,500,443,360,99,box write write box write write box box box box
+audio,5,weighted,10,6,1,0,3,0,7,9,490,201,500,443,406,63,box write write box write write write write box indirect
+audio,5,guard,10,0,0,8,2,0,0,0,490,0,500,443,443,0,box veto veto box veto veto veto veto veto veto
+audio,5,memory,10,0,0,8,2,0,0,0,490,0,500,443,443,0,box veto veto box veto veto veto veto veto veto
