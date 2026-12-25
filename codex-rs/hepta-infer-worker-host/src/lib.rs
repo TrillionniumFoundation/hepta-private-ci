@@ -20,6 +20,11 @@ pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
 
+mod affine_parameter_profile_v1;
+pub use affine_parameter_profile_v1::AffineParameterProfileV1;
+pub use affine_parameter_profile_v1::AffineReadoutKindV1;
+pub use affine_parameter_profile_v1::OwnedAffineParametersV1;
+
 mod mem_direct_arithmetic_v1;
 mod mem_direct_parameter_v1;
 pub use mem_direct_parameter_v1::MemDirectCandidateEncoderV1;

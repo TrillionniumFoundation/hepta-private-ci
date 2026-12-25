@@ -1,0 +1,67 @@
+{
+  "schema": "hepta-rog-terminal-observation-v1",
+  "observed_at_utc": "2026-12-25 15:25:25 UTC",
+  "scope": "Only the five named task-owned ROG jobs below; not an inventory of other users' processes or a release of remote infrastructure.",
+  "jobs": {
+    "metro_r3": {
+      "state": "failed",
+      "exit_code": 3,
+      "timed_out": false,
+      "cancelled": false,
+      "automatic_retry": false,
+      "terminal_publication_confirmed": true,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_at_unix_ms": 1798211563528
+    },
+    "rust_worker_host": {
+      "state": "succeeded",
+      "exit_code": 0,
+      "timed_out": false,
+      "cancelled": false,
+      "automatic_retry": false,
+      "terminal_publication_confirmed": true,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_at_unix_ms": 1798212118137
+    },
+    "rust_agentd": {
+      "state": "succeeded",
+      "exit_code": 0,
+      "timed_out": false,
+      "cancelled": false,
+      "automatic_retry": false,
+      "terminal_publication_confirmed": true,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_at_unix_ms": 1798211835329
+    },
+    "signed_unit": {
+      "state": "succeeded",
+      "exit_code": 0,
+      "timed_out": false,
+      "cancelled": false,
+      "automatic_retry": false,
+      "terminal_publication_confirmed": true,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_at_unix_ms": 1798211921888
+    },
+    "rust_target": {
+      "state": "succeeded",
+      "exit_code": 0,
+      "timed_out": false,
+      "cancelled": false,
+      "automatic_retry": false,
+      "terminal_publication_confirmed": true,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_at_unix_ms": 1798211659219
+    }
+  },
+  "all_named_jobs_terminal": true,
+  "metro_r3_outcome": "data_eligibility_failed",
+  "metro_r3_retry_performed": false,
+  "shared_services_or_configuration_changed": false,
+  "prior_colab_release": "Still unconfirmed after AUTH_KEYRING_LOCKED; see runtime_release.json. These ROG terminal states do not release that Colab runtime."
+}

@@ -1,0 +1,166 @@
+{
+  "schema": "hepta-rust-gate-v2",
+  "stage": "rust_simplex_agentd",
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--locked",
+    "--test-threads",
+    "4"
+  ],
+  "base_commit": "f38fe63c81563e378ca9999506b760b3df6ae3af",
+  "source_manifest": "source_final_simplex.json",
+  "source_manifest_sha256": "dc0b978bdd702d6b8c39fe58bebe54ca7eb257b98c99e8a292ae418eab6d66d4",
+  "before_files": {
+    "codex-rs/hepta-agentd/src/cell_parameter_reader.rs": "8e1cb8f122db3529287de3dacef0abcba3f57d8430e2da5b12ea4966c8a93d94",
+    "codex-rs/hepta-agentd/tests/sequence_parameters.rs": "9d4e4c9e7a80cecdb601d44cc28c624f235b3c6a6ff960b1c62a43c6e3e6a567",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/affine_tests.rs": "3f023de5efd4c512b9959dd40713dbab2b6df4a65cc60a93643c2426c0ab8598",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/material.rs": "72026a010ee97158097af3840f46cf94d60c5a1f2027120cc54bcdc37a9163b4",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/with_current_tests.rs": "778d627d4a4b49f9b622680de48e7cd402dfcd791258dae6fd925554b9d8b5e4",
+    "codex-rs/hepta-infer-worker-host/src/affine_parameter_profile_v1.rs": "4877deee4f824586d5bc9dcff92240fab58b36ea129b2c7c951e1270eaf0045c",
+    "codex-rs/hepta-infer-worker-host/src/lib.rs": "aa32b4d0370f9e8bdaa2db442a88645e4a968922b4b717c5d2641838a5d91420"
+  },
+  "started_utc": "2026-12-25T15:55:32.032325+00:00",
+  "runner": "rog",
+  "toolchain": "1.96.0-x86_64-unknown-linux-gnu",
+  "build_jobs": 4,
+  "test_threads": 4,
+  "profile": "local",
+  "tests_run": true,
+  "expected_test_count": 405,
+  "exit_code": 0,
+  "seconds": 90.89855913002975,
+  "finished_utc": "2026-12-25T15:57:02.930991+00:00",
+  "after_files": {
+    "codex-rs/hepta-agentd/src/cell_parameter_reader.rs": "8e1cb8f122db3529287de3dacef0abcba3f57d8430e2da5b12ea4966c8a93d94",
+    "codex-rs/hepta-agentd/tests/sequence_parameters.rs": "9d4e4c9e7a80cecdb601d44cc28c624f235b3c6a6ff960b1c62a43c6e3e6a567",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/affine_tests.rs": "3f023de5efd4c512b9959dd40713dbab2b6df4a65cc60a93643c2426c0ab8598",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/material.rs": "72026a010ee97158097af3840f46cf94d60c5a1f2027120cc54bcdc37a9163b4",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/with_current_tests.rs": "778d627d4a4b49f9b622680de48e7cd402dfcd791258dae6fd925554b9d8b5e4",
+    "codex-rs/hepta-infer-worker-host/src/affine_parameter_profile_v1.rs": "4877deee4f824586d5bc9dcff92240fab58b36ea129b2c7c951e1270eaf0045c",
+    "codex-rs/hepta-infer-worker-host/src/lib.rs": "aa32b4d0370f9e8bdaa2db442a88645e4a968922b4b717c5d2641838a5d91420"
+  },
+  "source_identity_stable": true,
+  "logs": {
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 96557,
+      "sha256": "57543300fdb20646a7c3e66014e71a17723fa1faf96f860ff296e9f098cfd54d"
+    }
+  },
+  "nextest_summary": "405 tests run: 405 passed, 12 skipped",
+  "junit": {
+    "sha256": "4cb2b41ea852cd923f380c99428fd096cccb0d5f672991733ce4cc71c00491b0",
+    "testcases_recorded": 405,
+    "passed": 405,
+    "failed": 0,
+    "skipped": 0,
+    "affine_cases": [
+      {
+        "name": "affine::affine_exact_cas_pin_and_metadata_changes_affect_selected_identity",
+        "time": "0.015",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "affine::affine_rejects_last_weight_l1_overflow_encoding_coordinates_units_and_shape",
+        "time": "0.006",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "affine::affine_owner_supplies_exact_native_weights_and_preserves_source_identity",
+        "time": "0.362",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "affine::affine_runtime_preserves_legacy_contract_bytes_and_binds_simplex_joint_rounding",
+        "time": "0.006",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "affine::affine_synchronous_material_keeps_original_owners_and_objects",
+        "time": "0.510",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "affine::simplex_admits_single_head_full_shape_equalities_and_zero_probability_heads",
+        "time": "0.010",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "affine::affine_retains_original_owner_and_never_refreshes_to_new_current",
+        "time": "0.993",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "affine::affine_rejects_source_range_encoder_and_selected_runtime_drift",
+        "time": "1.026",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "affine::simplex_rejects_exact_quantized_row_mass_column_and_word_violations",
+        "time": "0.006",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "affine::simplex_owner_keeps_exact_words_head_order_source_and_current_boundary",
+        "time": "0.514",
+        "failed": false,
+        "skipped": false
+      }
+    ],
+    "current_material_cases": [
+      {
+        "name": "material::with_current_tests::busy_original_owner_rejects_without_callback_or_retry",
+        "time": "2.195",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "material::with_current_tests::callback_holds_original_owners_and_returns_owned_material",
+        "time": "1.511",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "material::with_current_tests::callback_panic_keeps_original_guards_and_reader_fail_closed",
+        "time": "1.358",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "material::with_current_tests::changed_original_current_never_invokes_callback",
+        "time": "1.820",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "material::with_current_tests::expiry_or_clock_regression_after_callback_retains_attempt_and_invalidates",
+        "time": "1.674",
+        "failed": false,
+        "skipped": false
+      },
+      {
+        "name": "material::with_current_tests::legacy_single_sample_and_callback_error_remain_distinct",
+        "time": "1.312",
+        "failed": false,
+        "skipped": false
+      }
+    ]
+  },
+  "test_count_matches": true,
+  "qualifies_requested_gate": true
+}

@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.repository.path-inventory.v1",
+  "captured_at_utc": "2026-12-25T13:36:53.991214+00:00",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "expected_main_commit": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+  "fetched_main_commit": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+  "remote_main_commit": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+  "main_matches_expected": true,
+  "path_scan": {
+    "command": [
+      "git",
+      "ls-tree",
+      "-r",
+      "-z",
+      "--name-only",
+      "c85ff8b89a7111f5deb37e0c42434ab78dac2026"
+    ],
+    "tracked_path_entries": 18326,
+    "directory_count_excluding_root": 2468,
+    "top_level_directory_count": 23,
+    "root_file_count": 33,
+    "root_files": [
+      ".bazelignore",
+      ".bazelrc",
+      ".bazelversion",
+      ".codespellignore",
+      ".codespellrc",
+      ".gitattributes",
+      ".gitignore",
+      ".markdownlint-cli2.yaml",
+      ".npmrc",
+      ".prettierignore",
+      ".prettierrc.toml",
+      ".worktreeinclude",
+      "AGENTS.md",
+      "BUILD.bazel",
+      "CALLERS.toml",
+      "CHANGELOG.md",
+      "LICENSE",
+      "MODULE.bazel",
+      "MODULE.bazel.lock",
+      "NOTICE",
+      "README.md",
+      "SECURITY.md",
+      "announcement_tip.toml",
+      "defs.bzl",
+      "flake.lock",
+      "flake.nix",
+      "justfile",
+      "package.json",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "rbe.bzl",
+      "workspace_root_test_launcher.bat.tpl",
+      "workspace_root_test_launcher.sh.tpl"
+    ],
+    "tracked_paths_by_top_level": {
+      "(root files)": 33,
+      ".cargo": 1,
+      ".codex": 18,
+      ".devcontainer": 11,
+      ".g1": 6,
+      ".github": 159,
+      ".vscode": 3,
+      "apps": 93,
+      "bazel": 18,
+      "codex-cli": 7,
+      "codex-rs": 10423,
+      "docs": 244,
+      "evidence": 16,
+      "experiments": 89,
+      "external": 2,
+      "patches": 28,
+      "qa": 31,
+      "qualification": 683,
+      "research": 4943,
+      "scratch": 1,
+      "scripts": 191,
+      "sdk": 118,
+      "third_party": 15,
+      "tools": 1193
+    },
+    "nul_separated_path_listing_sha256": "2bc9a08de4773f7d9570ffc9a543008aedf702a4c8670155394c6fba88bd6d44"
+  },
+  "hia_source_suffix_scan": {
+    "case_insensitive_suffixes": [
+      ".hepta",
+      ".hia",
+      ".hia.json",
+      ".hia.asm",
+      ".hia-asm"
+    ],
+    "counts": {
+      ".hepta": 0,
+      ".hia": 13,
+      ".hia.json": 0,
+      ".hia.asm": 0,
+      ".hia-asm": 0
+    },
+    "total_unique_matches": 13,
+    "paths_by_suffix": {
+      ".hepta": [],
+      ".hia": [
+        "research/hepta-wsp-uniform-affine-native-qualification-20261221-0b80-r1/preparation/contracts/retained_formal_word_template.hia",
+        "research/hepta-wsp-uniform-affine-native-qualification-20261221-0b80-r1/preparation/source/word_transform.hia",
+        "research/hepta-wsp-uniform-affine-support-repair-20261221-0b80-r1/contracts/retained_formal_word_template.hia",
+        "research/hepta-wsp-uniform-affine-support-repair-20261221-0b80-r1/source/word_transform.hia",
+        "research/wsp_hia_actual196_admission_20261221_0b80/extent.hia",
+        "research/wsp_hia_actual196_admission_20261221_0b80/word.hia",
+        "research/wsp_hia_f64_primitives_20261221_0b80/extent.hia",
+        "research/wsp_hia_f64_primitives_20261221_0b80/word.hia",
+        "research/wsp_hia_terminal_risk_selector_20261221_0b80/selector.hia",
+        "research/wsp_risk_hinge_compiler_20261221_0b80/bound.hia",
+        "research/wsp_risk_hinge_compiler_20261221_0b80/odd.hia",
+        "research/wsp_risk_hinge_compiler_20261221_0b80/odd_v2.hia",
+        "research/wsp_risk_hinge_compiler_20261221_0b80/odd_v3.hia"
+      ],
+      ".hia.json": [],
+      ".hia.asm": [],
+      ".hia-asm": []
+    },
+    "limitation": "Filename inventory only; does not establish all embedded or generated HIA programs."
+  },
+  "remote_heads_scan": {
+    "command": [
+      "git",
+      "ls-remote",
+      "--heads",
+      "origin"
+    ],
+    "head_count": 5920,
+    "unique_ref_count": 5920,
+    "complete_stdout_sha256": "cee72b16f0935b8117c9a55867b1e948e892c2e01a49aa754b0c319737de66b2"
+  },
+  "scope": {
+    "fetch_command": [
+      "git",
+      "fetch",
+      "--filter=blob:none",
+      "--no-tags",
+      "origin",
+      "main:refs/remotes/origin/main"
+    ],
+    "all_main_tracked_paths_enumerated": true,
+    "all_remote_heads_enumerated": true,
+    "all_repository_source_lines_reviewed": false,
+    "research_assets_bulk_downloaded_for_this_inventory": false,
+    "limitations": [
+      "Directory counts are derived from tracked paths and exclude the repository root.",
+      "Tracked path entries are not claimed to all be regular files; name-only mode does not classify symlinks or gitlinks.",
+      "The inventory is exhaustive for names at the pinned main commit; it is not a line-by-line audit or an execution result.",
+      "Remote heads are one observed snapshot, not an exhaustive content audit of every branch."
+    ]
+  }
+}

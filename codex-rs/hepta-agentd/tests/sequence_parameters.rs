@@ -27,6 +27,8 @@ use product_fixture::*;
 #[path = "../src/intelligence_evaluation_test_fixture.rs"]
 mod evaluation_fixture;
 use evaluation_fixture::evidence_fixture;
+#[path = "sequence_parameters/affine_tests.rs"]
+mod affine;
 #[path = "sequence_parameters/artifacts.rs"]
 mod artifacts;
 #[allow(dead_code)]

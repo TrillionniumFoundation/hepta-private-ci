@@ -1,0 +1,327 @@
+hia-asm.v1 hepta.hia.program.v9 seven_cell_mem_phase_ring
+fn mem_phase_step(tick:usize,features:usize,period:usize,state:mutbuf,current:readbuf,outputs:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(tick:usize,features:usize,period:usize,state:mutbuf,current:readbuf,outputs:mutbuf)
+  one:usize = const() {"value":1}
+  maxd:usize = const() {"value":64}
+  dlo:bool = compare.ge(features,one)
+  dhi:bool = compare.le(features,maxd)
+  pok:bool = compare.ge(period,one)
+  dok:bool = bool.and(dlo,dhi)
+  ok:bool = bool.and(dok,pok)
+  branch ok sizes(tick,features,period,state,current,outputs) bad_shape()
+block sizes(t0:usize,d0:usize,p0:usize,s0:mutbuf,x0:readbuf,y0:mutbuf)
+  eight0:usize = const() {"value":8}
+  four0:usize = const() {"value":4}
+  two0:usize = const() {"value":2}
+  cap0:usize = const() {"value":168}
+  body0:usize = int.mul.checked(d0,cap0)
+  words0:usize = int.add.checked(body0,eight0)
+  bytes0:usize = int.mul.checked(words0,eight0)
+  input0:usize = int.mul.checked(d0,eight0)
+  yw0:usize = int.mul.checked(d0,two0)
+  yh0:usize = int.add.checked(yw0,four0)
+  yb0:usize = int.mul.checked(yh0,eight0)
+  sl0:usize = buffer.len(s0)
+  xl0:usize = buffer.len(x0)
+  yl0:usize = buffer.len(y0)
+  sok0:bool = compare.eq(sl0,bytes0)
+  xok0:bool = compare.eq(xl0,input0)
+  lenok0:bool = bool.and(sok0,xok0)
+  branch lenok0 capacity(t0,d0,p0,s0,x0,y0,yb0,yl0) bad_shape()
+block capacity(t1:usize,d1:usize,p1:usize,s1:mutbuf,x1:readbuf,y1:mutbuf,need1:usize,have1:usize)
+  enough1:bool = compare.ge(have1,need1)
+  branch enough1 input_check(t1,d1,p1,s1,x1,y1) short_output()
+block input_check(t2:usize,d2:usize,p2:usize,s2:mutbuf,x2:readbuf,y2:mutbuf)
+  valid2:bool = call(x2) {"function":"valid_input"}
+  branch valid2 state_check(t2,d2,p2,s2,x2,y2) bad_input()
+block state_check(t3:usize,d3:usize,p3:usize,s3:mutbuf,x3:readbuf,y3:mutbuf)
+  valid3:bool = call(d3,p3,s3) {"function":"valid_state"}
+  branch valid3 initialized(t3,d3,p3,s3,x3,y3) bad_state()
+block initialized(t4:usize,d4:usize,p4:usize,s4:mutbuf,x4:readbuf,y4:mutbuf)
+  zero4:usize = const() {"value":0}
+  zerow4:u64 = const() {"value":0}
+  magic4:u64 = buffer.load.u64.le(s4,zero4)
+  fresh4:bool = compare.eq(magic4,zerow4)
+  branch fresh4 first(t4,d4,p4,s4,x4,y4) existing(t4,d4,p4,s4,x4,y4)
+block first(tf:usize,df:usize,pf:usize,sf:mutbuf,xf:readbuf,yf:mutbuf)
+  zf:usize = const() {"value":0}
+  gf:u64 = const() {"value":0}
+  rf:u32 = call(tf,df,pf,sf,xf,yf,zf,zf,gf) {"function":"commit_step"}
+  ret(rf)
+block existing(te:usize,de:usize,pe:usize,se:mutbuf,xe:readbuf,ye:mutbuf)
+  at24:usize = const() {"value":24}
+  at32:usize = const() {"value":32}
+  at40:usize = const() {"value":40}
+  at48:usize = const() {"value":48}
+  last:u64 = buffer.load.u64.le(se,at24)
+  cw:u64 = buffer.load.u64.le(se,at32)
+  hw:u64 = buffer.load.u64.le(se,at40)
+  gaps:u64 = buffer.load.u64.le(se,at48)
+  now:u64 = int.cast(te) {"mode":"checked"}
+  count:usize = int.cast(cw) {"mode":"checked"}
+  head:usize = int.cast(hw) {"mode":"checked"}
+  later:bool = compare.gt(now,last)
+  branch later interval(te,de,pe,se,xe,ye,head,count,gaps,now,last) bad_clock()
+block interval(ti:usize,di:usize,pi:usize,si:mutbuf,xi:readbuf,yi:mutbuf,hi:usize,ci:usize,gi:u64,ni:u64,li:u64)
+  dt:u64 = int.sub.checked(ni,li)
+  pw:u64 = int.cast(pi) {"mode":"checked"}
+  continuous:bool = compare.eq(dt,pw)
+  branch continuous extend(ti,di,pi,si,xi,yi,hi,ci,gi) gap(ti,di,pi,si,xi,yi,gi)
+block extend(tt:usize,dd:usize,pp:usize,ss:mutbuf,xx:readbuf,yy:mutbuf,hh:usize,cc:usize,gg:u64)
+  rr:u32 = call(tt,dd,pp,ss,xx,yy,hh,cc,gg) {"function":"commit_step"}
+  ret(rr)
+block gap(tg:usize,dg:usize,pg:usize,sg:mutbuf,xg:readbuf,yg:mutbuf,gg0:u64)
+  maxg:u64 = const() {"value":18446744073709551615}
+  room:bool = compare.lt(gg0,maxg)
+  branch room restart(tg,dg,pg,sg,xg,yg,gg0) gap_overflow()
+block restart(tr:usize,dr:usize,pr:usize,sr:mutbuf,xr:readbuf,yr:mutbuf,gr:u64)
+  zr:usize = const() {"value":0}
+  oneg:u64 = const() {"value":1}
+  newg:u64 = int.add.checked(gr,oneg)
+  rr0:u32 = call(tr,dr,pr,sr,xr,yr,zr,zr,newg) {"function":"commit_step"}
+  ret(rr0)
+block bad_shape()
+  es:u32 = const() {"value":1}
+  ret(es)
+block short_output()
+  eo:u32 = const() {"value":2}
+  ret(eo)
+block bad_state()
+  ev:u32 = const() {"value":3}
+  ret(ev)
+block bad_input()
+  ei:u32 = const() {"value":4}
+  ret(ei)
+block bad_clock()
+  et:u32 = const() {"value":5}
+  ret(et)
+block gap_overflow()
+  eg:u32 = const() {"value":6}
+  ret(eg)
+end
+
+fn valid_input(input:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(input:readbuf)
+  n:usize = buffer.len(input)
+  zero:usize = const() {"value":0}
+  jump loop(input,n,zero)
+block loop(x:readbuf,n0:usize,i:usize)
+  more:bool = compare.lt(i,n0)
+  branch more check(x,n0,i) valid()
+block check(x1:readbuf,n1:usize,i1:usize)
+  word:u64 = buffer.load.u64.le(x1,i1)
+  limit:u64 = const() {"value":33554432}
+  inrange:bool = compare.le(word,limit)
+  width:usize = const() {"value":8}
+  next:usize = int.add.checked(i1,width)
+  branch inrange loop(x1,n1,next) invalid()
+block valid()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn valid_mut_range(state:mutbuf,start:usize,limit:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(state:mutbuf,start:usize,limit:u64)
+  n:usize = buffer.len(state)
+  jump loop(state,start,limit,n)
+block loop(s:mutbuf,i:usize,l:u64,n0:usize)
+  more:bool = compare.lt(i,n0)
+  branch more check(s,i,l,n0) valid()
+block check(s1:mutbuf,i1:usize,l1:u64,n1:usize)
+  word:u64 = buffer.load.u64.le(s1,i1)
+  inrange:bool = compare.le(word,l1)
+  width:usize = const() {"value":8}
+  next:usize = int.add.checked(i1,width)
+  branch inrange loop(s1,next,l1,n1) invalid()
+block valid()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn valid_state(features:usize,period:usize,state:mutbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(features:usize,period:usize,state:mutbuf)
+  zero:usize = const() {"value":0}
+  zw:u64 = const() {"value":0}
+  magic:u64 = buffer.load.u64.le(state,zero)
+  initial:bool = compare.eq(magic,zw)
+  branch initial empty(state) header(features,period,state,magic)
+block empty(se:mutbuf)
+  ze:usize = const() {"value":0}
+  le:u64 = const() {"value":0}
+  result:bool = call(se,ze,le) {"function":"valid_mut_range"}
+  ret(result)
+block header(d:usize,p:usize,s:mutbuf,m:u64)
+  a8:usize = const() {"value":8}
+  a16:usize = const() {"value":16}
+  a32:usize = const() {"value":32}
+  a40:usize = const() {"value":40}
+  a56:usize = const() {"value":56}
+  dw:u64 = buffer.load.u64.le(s,a8)
+  pw:u64 = buffer.load.u64.le(s,a16)
+  count:u64 = buffer.load.u64.le(s,a32)
+  head:u64 = buffer.load.u64.le(s,a40)
+  reserved:u64 = buffer.load.u64.le(s,a56)
+  wanted:u64 = const() {"value":1213026353}
+  dword:u64 = int.cast(d) {"mode":"checked"}
+  pword:u64 = int.cast(p) {"mode":"checked"}
+  zero0:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  cap:u64 = const() {"value":168}
+  bm:bool = compare.eq(m,wanted)
+  bd:bool = compare.eq(dw,dword)
+  bp:bool = compare.eq(pw,pword)
+  bz:bool = compare.eq(reserved,zero0)
+  clo:bool = compare.ge(count,one)
+  chi:bool = compare.le(count,cap)
+  hhi:bool = compare.lt(head,cap)
+  full:bool = compare.eq(count,cap)
+  partial:bool = compare.eq(head,count)
+  ordered:bool = bool.or(full,partial)
+  a:bool = bool.and(bm,bd)
+  b:bool = bool.and(bp,bz)
+  c:bool = bool.and(clo,chi)
+  e:bool = bool.and(hhi,ordered)
+  ab:bool = bool.and(a,b)
+  ce:bool = bool.and(c,e)
+  all:bool = bool.and(ab,ce)
+  branch all values(s) invalid()
+block values(sv:mutbuf)
+  first:usize = const() {"value":64}
+  limit:u64 = const() {"value":33554432}
+  answer:bool = call(sv,first,limit) {"function":"valid_mut_range"}
+  ret(answer)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn next_count(count:usize) -> (usize) effects(trap) entry(entry)
+block entry(count:usize)
+  cap:usize = const() {"value":168}
+  partial:bool = compare.lt(count,cap)
+  branch partial add(count) saturated(cap)
+block add(c:usize)
+  one:usize = const() {"value":1}
+  n:usize = int.add.checked(c,one)
+  ret(n)
+block saturated(n0:usize)
+  ret(n0)
+end
+
+fn commit_step(tick:usize,features:usize,period:usize,state:mutbuf,current:readbuf,outputs:mutbuf,head:usize,count:usize,gaps:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(tick:usize,features:usize,period:usize,state:mutbuf,current:readbuf,outputs:mutbuf,head:usize,count:usize,gaps:u64)
+  zero:usize = const() {"value":0}
+  one:usize = const() {"value":1}
+  cap:usize = const() {"value":168}
+  advanced:usize = int.add.checked(head,one)
+  next:usize = int.rem.checked(advanced,cap)
+  total:usize = call(count) {"function":"next_count"}
+  jump copy(tick,features,period,state,current,outputs,head,total,gaps,next,zero)
+block copy(t:usize,d:usize,p:usize,s:mutbuf,x:readbuf,y:mutbuf,h:usize,c:usize,g:u64,n:usize,i:usize)
+  more:bool = compare.lt(i,d)
+  branch more word(t,d,p,s,x,y,h,c,g,n,i) header(t,d,p,s,y,c,g,n)
+block word(t1:usize,d1:usize,p1:usize,s1:mutbuf,x1:readbuf,y1:mutbuf,h1:usize,c1:usize,g1:u64,n1:usize,i1:usize)
+  eight:usize = const() {"value":8}
+  one1:usize = const() {"value":1}
+  src:usize = int.mul.checked(i1,eight)
+  v:u64 = buffer.load.u64.le(x1,src)
+  base:usize = int.mul.checked(h1,d1)
+  idx:usize = int.add.checked(base,i1)
+  headeridx:usize = int.add.checked(idx,eight)
+  target:usize = int.mul.checked(headeridx,eight)
+  _ = buffer.store.u64.le(s1,target,v)
+  nexti:usize = int.add.checked(i1,one1)
+  jump copy(t1,d1,p1,s1,x1,y1,h1,c1,g1,n1,nexti)
+block header(th:usize,dh:usize,ph:usize,sh:mutbuf,yh:mutbuf,ch:usize,gh:u64,nh:usize)
+  o0:usize = const() {"value":0}
+  o8:usize = const() {"value":8}
+  o16:usize = const() {"value":16}
+  o24:usize = const() {"value":24}
+  o32:usize = const() {"value":32}
+  o40:usize = const() {"value":40}
+  o48:usize = const() {"value":48}
+  o56:usize = const() {"value":56}
+  magic:u64 = const() {"value":1213026353}
+  zero64:u64 = const() {"value":0}
+  dw:u64 = int.cast(dh) {"mode":"checked"}
+  pw:u64 = int.cast(ph) {"mode":"checked"}
+  tw:u64 = int.cast(th) {"mode":"checked"}
+  cw:u64 = int.cast(ch) {"mode":"checked"}
+  nw:u64 = int.cast(nh) {"mode":"checked"}
+  _ = buffer.store.u64.le(sh,o0,magic)
+  _ = buffer.store.u64.le(sh,o8,dw)
+  _ = buffer.store.u64.le(sh,o16,pw)
+  _ = buffer.store.u64.le(sh,o24,tw)
+  _ = buffer.store.u64.le(sh,o32,cw)
+  _ = buffer.store.u64.le(sh,o40,nw)
+  _ = buffer.store.u64.le(sh,o48,gh)
+  _ = buffer.store.u64.le(sh,o56,zero64)
+  done:u32 = call(dh,ch,nh,gh,sh,yh) {"function":"write_outputs"}
+  ret(done)
+end
+
+fn write_outputs(features:usize,count:usize,next:usize,gaps:u64,state:mutbuf,outputs:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(features:usize,count:usize,next:usize,gaps:u64,state:mutbuf,outputs:mutbuf)
+  cap:usize = const() {"value":168}
+  two:usize = const() {"value":2}
+  o0:usize = const() {"value":0}
+  o8:usize = const() {"value":8}
+  o16:usize = const() {"value":16}
+  o24:usize = const() {"value":24}
+  flag:usize = int.div.checked(count,cap)
+  ready:bool = compare.eq(count,cap)
+  rw:u64 = int.cast(flag) {"mode":"checked"}
+  cw:u64 = int.cast(count) {"mode":"checked"}
+  nw:u64 = int.cast(next) {"mode":"checked"}
+  _ = buffer.store.u64.le(outputs,o0,rw)
+  _ = buffer.store.u64.le(outputs,o8,cw)
+  _ = buffer.store.u64.le(outputs,o16,nw)
+  _ = buffer.store.u64.le(outputs,o24,gaps)
+  length:usize = int.mul.checked(features,two)
+  jump loop(features,next,ready,state,outputs,length,o0)
+block loop(d:usize,n:usize,r:bool,s:mutbuf,y:mutbuf,l:usize,i:usize)
+  more:bool = compare.lt(i,l)
+  branch more emit(d,n,r,s,y,l,i) done()
+block emit(d1:usize,n1:usize,r1:bool,s1:mutbuf,y1:mutbuf,l1:usize,i1:usize)
+  value:u64 = call(r1,d1,n1,i1,s1) {"function":"phase_word"}
+  four:usize = const() {"value":4}
+  eight:usize = const() {"value":8}
+  one:usize = const() {"value":1}
+  index:usize = int.add.checked(i1,four)
+  target:usize = int.mul.checked(index,eight)
+  _ = buffer.store.u64.le(y1,target,value)
+  nexti:usize = int.add.checked(i1,one)
+  jump loop(d1,n1,r1,s1,y1,l1,nexti)
+block done()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+
+fn phase_word(ready:bool,features:usize,next:usize,index:usize,state:mutbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(ready:bool,features:usize,next:usize,index:usize,state:mutbuf)
+  branch ready load(features,next,index,state) absent()
+block load(d:usize,n:usize,i:usize,s:mutbuf)
+  five:usize = const() {"value":5}
+  cap:usize = const() {"value":168}
+  eight:usize = const() {"value":8}
+  lag:usize = int.div.checked(i,d)
+  channel:usize = int.rem.checked(i,d)
+  delta:usize = int.mul.checked(lag,five)
+  advanced:usize = int.add.checked(n,delta)
+  slot:usize = int.rem.checked(advanced,cap)
+  base:usize = int.mul.checked(slot,d)
+  word:usize = int.add.checked(base,channel)
+  with_header:usize = int.add.checked(word,eight)
+  at:usize = int.mul.checked(with_header,eight)
+  result:u64 = buffer.load.u64.le(s,at)
+  ret(result)
+block absent()
+  zero_value:u64 = const() {"value":16777216}
+  ret(zero_value)
+end

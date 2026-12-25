@@ -1,0 +1,102 @@
+{
+  "schema": "hepta-metro-r3-preparation-public-summary-v1",
+  "derivative": true,
+  "original_receipt_sha256": "febed2e87d9820114f1d24bea287a3e8ebcb3d9e0c5bedebb09c328ec225e6a6",
+  "release_commit": "b20839fd2259d450143957f0b4c3650efe0312b3",
+  "compiler_commit": "62649f3b05e84ef1309837de52958ca6df8fb923",
+  "manifest_sha256": "4d478a44f1546abff5f0c9cd476b03dcaebaec5f4c34b4770f9224d31a84f422",
+  "dataset_accessed": false,
+  "experiment_started": false,
+  "started_utc": "2026-12-25T15:11:19.760003+00:00",
+  "finished_utc": "2026-12-25T15:11:48.053111+00:00",
+  "steps": [
+    {
+      "name": "code_pin",
+      "exit_code": 0,
+      "seconds": 5.7699313391931355
+    },
+    {
+      "name": "code_sparse_init",
+      "exit_code": 0,
+      "seconds": 0.0013007719535380602
+    },
+    {
+      "name": "code_sparse_set",
+      "exit_code": 0,
+      "seconds": 0.0008722010534256697
+    },
+    {
+      "name": "code_checkout",
+      "exit_code": 0,
+      "seconds": 6.771014569094405
+    },
+    {
+      "name": "compiler_init",
+      "exit_code": 0,
+      "seconds": 0.005260215140879154
+    },
+    {
+      "name": "compiler_remote",
+      "exit_code": 0,
+      "seconds": 0.002054600976407528
+    },
+    {
+      "name": "compiler_fetch",
+      "exit_code": 0,
+      "seconds": 4.930187734076753
+    },
+    {
+      "name": "compiler_sparse_init",
+      "exit_code": 0,
+      "seconds": 0.0014644279144704342
+    },
+    {
+      "name": "compiler_sparse_set",
+      "exit_code": 0,
+      "seconds": 0.000979781849309802
+    },
+    {
+      "name": "compiler_checkout",
+      "exit_code": 0,
+      "seconds": 10.531342865899205
+    },
+    {
+      "name": "build_signed",
+      "exit_code": 0,
+      "seconds": 0.1954935509711504
+    }
+  ],
+  "source_files": {
+    "NEXT_PRED_DATA_HISTORY_ZH.md": "6d14789df30ab4ea477a98118d3e4b67a17ff93ea9ab1795a5ac753ed4a53a1f",
+    "NEXT_PRED_PROTOCOL_ZH.md": "05f6f1604e8f76407c5197a7a41c88c2723318fe493c9ea3084bbb147732737c",
+    "PRED_DEVELOPMENT_R3_ZH.md": "9c0d37403149a97644c97c9aea05763a1ceea89f15e81a1fa44310fa7e44e0cb",
+    "adapter.py": "9a4c2cec11317df9245d1211aa2d8493fac965ba78abe02c73918795217d219e",
+    "build_signed.py": "b10d16240471f4d8d0643ada2439e1ebea60b3164876858a5cc04e4073497cf1",
+    "experiment_metro_r3.py": "3defa3f2177509768a83aa4aefd98263ad8c46072501dad1e7f1a56decf14f52",
+    "metro_analysis.py": "b536af7014de3619253febd929737ae132135429d738793e2c364471b4a8f317",
+    "metro_state.py": "4bfa158ecdd2c8ea3d59015ad0398991101a7b9d36187b62d1ec6f10b9b895d2",
+    "metro_streaming.py": "0bdd082403046deee4633ba4d94dfd0f8849014f105fabbdbb22f1fcf25e0e9e",
+    "readout_signed.hepta": "7b3bbc7917e98ae06197d0ba71521073bf7d2e722a93d3870b660bc8f06dae48",
+    "signed_adapter.py": "a8e1b488ae2996305a3af0a3b01d8412b4f23c6bd0cfc399c596666bcd048a21",
+    "smoke_metro_r3.py": "b50de3b75a36f62dcf9b878318f5fffaa2de069e270d061463c46cec5c1364d6",
+    "test_metro_analysis.py": "4117742644ddf9ff1708ac7aee6e354b76032f248f7b368d5efa668eed179428",
+    "test_metro_state.py": "9cb28b12f3ae3c432cf22d80ad036899fd192a36a46a33b42cc96fdfb0f82976"
+  },
+  "additional_build_dependency": {
+    "build.py": "eea6f6e0fd687ae1f9707645a80f9b585166deaed491497e29eaf1131a4a6c55"
+  },
+  "status": "ready",
+  "native_build": {
+    "compiler_commit": "62649f3b05e84ef1309837de52958ca6df8fb923",
+    "source_sha256": "7b3bbc7917e98ae06197d0ba71521073bf7d2e722a93d3870b660bc8f06dae48",
+    "image_sha256": "ad8c13ed365101254600e78a526f69d0e38f0f9dae8903ac0da346c7edad3974",
+    "image_bytes": 23416,
+    "profile": "signed-affine-q24-v1",
+    "route": "HIA assembly to direct x86 machine code; system ELF linker",
+    "foreign_export": "readout_signed",
+    "output_words": "i64 little-endian Q24",
+    "max_buffer_bytes": 1048576
+  },
+  "native_build_receipt_sha256": "1572c31f9b61bf70681d64bac2b65f2ccf16d723e74926e0c02c3c10df6acde8",
+  "note": "Absolute executor paths and Git command argv omitted from this derived public summary; original remains on executor."
+}

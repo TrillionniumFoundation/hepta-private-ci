@@ -1,0 +1,68 @@
+{
+  "schema": "hepta-rust-gate-v2",
+  "stage": "rust_simplex_worker_host",
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--locked",
+    "--test-threads",
+    "4"
+  ],
+  "base_commit": "f38fe63c81563e378ca9999506b760b3df6ae3af",
+  "source_manifest": "source_final_simplex.json",
+  "source_manifest_sha256": "dc0b978bdd702d6b8c39fe58bebe54ca7eb257b98c99e8a292ae418eab6d66d4",
+  "before_files": {
+    "codex-rs/hepta-agentd/src/cell_parameter_reader.rs": "8e1cb8f122db3529287de3dacef0abcba3f57d8430e2da5b12ea4966c8a93d94",
+    "codex-rs/hepta-agentd/tests/sequence_parameters.rs": "9d4e4c9e7a80cecdb601d44cc28c624f235b3c6a6ff960b1c62a43c6e3e6a567",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/affine_tests.rs": "3f023de5efd4c512b9959dd40713dbab2b6df4a65cc60a93643c2426c0ab8598",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/material.rs": "72026a010ee97158097af3840f46cf94d60c5a1f2027120cc54bcdc37a9163b4",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/with_current_tests.rs": "778d627d4a4b49f9b622680de48e7cd402dfcd791258dae6fd925554b9d8b5e4",
+    "codex-rs/hepta-infer-worker-host/src/affine_parameter_profile_v1.rs": "4877deee4f824586d5bc9dcff92240fab58b36ea129b2c7c951e1270eaf0045c",
+    "codex-rs/hepta-infer-worker-host/src/lib.rs": "aa32b4d0370f9e8bdaa2db442a88645e4a968922b4b717c5d2641838a5d91420"
+  },
+  "started_utc": "2026-12-25T15:57:36.370186+00:00",
+  "runner": "rog",
+  "toolchain": "1.96.0-x86_64-unknown-linux-gnu",
+  "build_jobs": 4,
+  "test_threads": 4,
+  "profile": "local",
+  "tests_run": true,
+  "expected_test_count": 197,
+  "exit_code": 0,
+  "seconds": 58.95340246008709,
+  "finished_utc": "2026-12-25T15:58:35.323674+00:00",
+  "after_files": {
+    "codex-rs/hepta-agentd/src/cell_parameter_reader.rs": "8e1cb8f122db3529287de3dacef0abcba3f57d8430e2da5b12ea4966c8a93d94",
+    "codex-rs/hepta-agentd/tests/sequence_parameters.rs": "9d4e4c9e7a80cecdb601d44cc28c624f235b3c6a6ff960b1c62a43c6e3e6a567",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/affine_tests.rs": "3f023de5efd4c512b9959dd40713dbab2b6df4a65cc60a93643c2426c0ab8598",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/material.rs": "72026a010ee97158097af3840f46cf94d60c5a1f2027120cc54bcdc37a9163b4",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/with_current_tests.rs": "778d627d4a4b49f9b622680de48e7cd402dfcd791258dae6fd925554b9d8b5e4",
+    "codex-rs/hepta-infer-worker-host/src/affine_parameter_profile_v1.rs": "4877deee4f824586d5bc9dcff92240fab58b36ea129b2c7c951e1270eaf0045c",
+    "codex-rs/hepta-infer-worker-host/src/lib.rs": "aa32b4d0370f9e8bdaa2db442a88645e4a968922b4b717c5d2641838a5d91420"
+  },
+  "source_identity_stable": true,
+  "logs": {
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 62440,
+      "sha256": "9410302082dd7fcecd8f723182b8717fde679c8162c934f624ca48e03d31d393"
+    }
+  },
+  "nextest_summary": "197 tests run: 197 passed, 0 skipped",
+  "junit": {
+    "sha256": "f8773d0dddd87fc16f8f1bc766e5760cd435575dab70c9f6b1f24a89f037a25a",
+    "testcases_recorded": 197,
+    "passed": 197,
+    "failed": 0,
+    "skipped": 0,
+    "affine_cases": [],
+    "current_material_cases": []
+  },
+  "test_count_matches": true,
+  "qualifies_requested_gate": true
+}

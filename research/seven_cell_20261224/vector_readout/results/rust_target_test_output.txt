@@ -1,0 +1,39 @@
+sequence_parameters_v3.stderr — selected original nextest output
+Original raw stderr SHA256: aed252b7d93d9c35e2c51c2a974b44494e5526acd1e4f12e637ea26f84256956
+    Finished `test` profile [unoptimized] target(s) in 3m 02s
+ Nextest run ID 0fde9201-6198-4008-a1d0-406539ca7053 with nextest profile: local
+    Starting 10 tests across 1 binary
+        PASS [   0.005s] ( 1/10) codex-hepta-agentd::sequence_parameters affine::affine_exact_cas_pin_and_metadata_changes_affect_selected_identity
+        PASS [   0.007s] ( 2/10) codex-hepta-agentd::sequence_parameters affine::affine_rejects_last_weight_l1_overflow_encoding_coordinates_units_and_shape
+        PASS [   0.330s] ( 3/10) codex-hepta-agentd::sequence_parameters affine::affine_owner_supplies_exact_native_weights_and_preserves_source_identity
+        PASS [   0.947s] ( 4/10) codex-hepta-agentd::sequence_parameters affine::affine_retains_original_owner_and_never_refreshes_to_new_current
+        PASS [   0.984s] ( 5/10) codex-hepta-agentd::sequence_parameters affine::affine_rejects_source_range_encoder_and_selected_runtime_drift
+        PASS [   1.735s] ( 6/10) codex-hepta-agentd::sequence_parameters changed_current_after_dispatch_preserves_ack_and_cold_replay_without_scoring
+        PASS [   1.589s] ( 7/10) codex-hepta-agentd::sequence_parameters changed_current_before_ready_dispatch_keeps_original_attempt_and_cell_files
+        PASS [   1.345s] ( 8/10) codex-hepta-agentd::sequence_parameters owner_identity_composition_actual_weights_and_busy_refresh_are_checked
+        PASS [   1.724s] ( 9/10) codex-hepta-agentd::sequence_parameters pending_original_attempt_survives_current_change_without_reacquisition
+        PASS [   2.106s] (10/10) codex-hepta-agentd::sequence_parameters real_published_head_numbers_change_committed_features_and_agentd_consumption
+     Summary [   3.861s] 10 tests run: 10 passed, 0 skipped
+
+sequence_parameters_combined.stderr — selected original nextest output
+Original raw stderr SHA256: b78134e0f90e1683880b8cd3fcdc7bc35f1ca52225b398798b187116e2e7d080
+    Finished `test` profile [unoptimized] target(s) in 15.95s
+ Nextest run ID ebb60313-8aac-47fc-b0d8-6acff6a156e5 with nextest profile: local
+    Starting 16 tests across 1 binary
+        PASS [   0.005s] ( 1/16) codex-hepta-agentd::sequence_parameters affine::affine_exact_cas_pin_and_metadata_changes_affect_selected_identity
+        PASS [   0.005s] ( 2/16) codex-hepta-agentd::sequence_parameters affine::affine_rejects_last_weight_l1_overflow_encoding_coordinates_units_and_shape
+        PASS [   0.327s] ( 3/16) codex-hepta-agentd::sequence_parameters affine::affine_owner_supplies_exact_native_weights_and_preserves_source_identity
+        PASS [   0.936s] ( 4/16) codex-hepta-agentd::sequence_parameters affine::affine_retains_original_owner_and_never_refreshes_to_new_current
+        PASS [   0.969s] ( 5/16) codex-hepta-agentd::sequence_parameters affine::affine_rejects_source_range_encoder_and_selected_runtime_drift
+        PASS [   1.736s] ( 6/16) codex-hepta-agentd::sequence_parameters changed_current_after_dispatch_preserves_ack_and_cold_replay_without_scoring
+        PASS [   1.583s] ( 7/16) codex-hepta-agentd::sequence_parameters changed_current_before_ready_dispatch_keeps_original_attempt_and_cell_files
+        PASS [   1.418s] ( 8/16) codex-hepta-agentd::sequence_parameters material::with_current_tests::callback_holds_original_owners_and_returns_owned_material
+        PASS [   1.651s] ( 9/16) codex-hepta-agentd::sequence_parameters material::with_current_tests::busy_original_owner_rejects_without_callback_or_retry
+        PASS [   1.302s] (10/16) codex-hepta-agentd::sequence_parameters material::with_current_tests::callback_panic_keeps_original_guards_and_reader_fail_closed
+        PASS [   1.759s] (11/16) codex-hepta-agentd::sequence_parameters material::with_current_tests::changed_original_current_never_invokes_callback
+        PASS [   1.304s] (12/16) codex-hepta-agentd::sequence_parameters material::with_current_tests::legacy_single_sample_and_callback_error_remain_distinct
+        PASS [   1.604s] (13/16) codex-hepta-agentd::sequence_parameters material::with_current_tests::expiry_or_clock_regression_after_callback_retains_attempt_and_invalidates
+        PASS [   1.334s] (14/16) codex-hepta-agentd::sequence_parameters owner_identity_composition_actual_weights_and_busy_refresh_are_checked
+        PASS [   1.689s] (15/16) codex-hepta-agentd::sequence_parameters pending_original_attempt_survives_current_change_without_reacquisition
+        PASS [   2.107s] (16/16) codex-hepta-agentd::sequence_parameters real_published_head_numbers_change_committed_features_and_agentd_consumption
+     Summary [   6.005s] 16 tests run: 16 passed, 0 skipped

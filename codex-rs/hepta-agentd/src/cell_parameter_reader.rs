@@ -200,6 +200,41 @@ impl AgentdCellParameterReaderV1 {
         self.invalidated = false;
         Ok(())
     }
+
+    /// Revalidate and use the original material while both original owners stay
+    /// locked, then revalidate with the original clock before returning a result.
+    /// The callback must finish bounded synchronous work: no await, owner reentry,
+    /// new grant, journal write or deferred computation. Its return type cannot
+    /// borrow the supplied material; copied bytes do not carry use authority.
+    ///
+    /// This is not source admission or FinalUse. A failure after the callback may
+    /// follow actual computation and must not be treated as permission to retry.
+    /// An inner callback Result is preserved; owner failure invalidates this reader.
+    pub fn with_current_material<T>(
+        &mut self,
+        use_material: impl for<'a> FnOnce(&'a CellParameterBundleV1, &'a [u8]) -> T,
+    ) -> Result<T, AgentdCellParameterErrorV1> {
+        if self.invalidated {
+            return Err(AgentdCellParameterErrorV1::Invalidated);
+        }
+        self.invalidated = true;
+        let parameters = self.owners.parameters.try_lock().map_err(lock_error)?;
+        let artifacts = self.owners.artifacts.try_lock().map_err(lock_error)?;
+        self.loaded
+            .revalidate(&parameters, &artifacts, (self.clock)())
+            .map_err(AgentdCellParameterErrorV1::Closure)?;
+        let result = use_material(self.loaded.bundle(), self.loaded.payloads()[2]);
+        let current = self
+            .loaded
+            .revalidate(&parameters, &artifacts, (self.clock)())
+            .map_err(AgentdCellParameterErrorV1::Closure);
+        // Release before an unsuccessful exit drops a caller-owned result.
+        drop(artifacts);
+        drop(parameters);
+        current?;
+        self.invalidated = false;
+        Ok(result)
+    }
 }
 
 fn lock_error<T>(error: TryLockError<T>) -> AgentdCellParameterErrorV1 {

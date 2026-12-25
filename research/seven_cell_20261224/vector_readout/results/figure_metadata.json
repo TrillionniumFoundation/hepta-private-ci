@@ -1,0 +1,145 @@
+{
+  "schema": "hepta-metro-r4-evidence-figure-v1",
+  "created_at_utc": "2026-12-25T15:48:14.989518+00:00",
+  "script": {
+    "file": "plot_metro_r4.py",
+    "bytes": 13360,
+    "sha256": "06a2d54598462a91b9bc282d73bc6b4afebebbc80d9739e9ce324fdea2d621d9"
+  },
+  "inputs": [
+    {
+      "file": "metro_r4_selection.json",
+      "bytes": 13377,
+      "sha256": "932cb1b9513e6e6854e04758cd4768a84b1f27dc080adc620b7f44258f2aab96"
+    },
+    {
+      "file": "metro_r4_final.json",
+      "bytes": 80523,
+      "sha256": "69dc42e1b05f8898266a112f77e07aab60e12b85dc2a25e8590401dac2f11e89"
+    },
+    {
+      "file": "metro_r4_costs.json",
+      "bytes": 138696,
+      "sha256": "bb677957c0a4da3d31d3b4a411f657017f616a2d6c31a7d565472b8eeb2448bc"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "metro_r4_evidence.png",
+      "bytes": 723366,
+      "sha256": "2aa834ab8ed31b50c56d0d095e4c423e7f7d25816a1a2f4313b9695f7fba58ac"
+    },
+    {
+      "file": "metro_r4_evidence.pdf",
+      "bytes": 33003,
+      "sha256": "95d92da44d21bc58ebfcdba52322d439009fb14583eb764d4ad2ea9659bbed77"
+    }
+  ],
+  "matplotlib_version": "3.10.8",
+  "figure_inches": [
+    14,
+    9
+  ],
+  "png_dpi": 300,
+  "method_order_source": "metro_r4_selection.json/tie_order",
+  "method_order": [
+    "persistence",
+    "previous_day",
+    "previous_week",
+    "fit_mean",
+    "s0_n0_p0_c0",
+    "s0_n0_p0_c1",
+    "s0_n0_p1_c0",
+    "s0_n0_p1_c1",
+    "s0_n1_p0_c0",
+    "s0_n1_p0_c1",
+    "s0_n1_p1_c0",
+    "s0_n1_p1_c1",
+    "s1_n0_p0_c0",
+    "s1_n0_p0_c1",
+    "s1_n0_p1_c0",
+    "s1_n0_p1_c1",
+    "s1_n1_p0_c0",
+    "s1_n1_p0_c1",
+    "s1_n1_p1_c0",
+    "s1_n1_p1_c1"
+  ],
+  "nmse": {
+    "selection": [
+      1.0591346476521082,
+      0.25867644411241436,
+      0.117561786442825,
+      0.9642390382344437,
+      0.3565554018794146,
+      0.35579903370055166,
+      0.3567331439948143,
+      0.354579335315569,
+      0.29249550964762155,
+      0.2912464332170353,
+      0.2977939251806341,
+      0.29510948388785,
+      0.2604314158069434,
+      0.2604314158069434,
+      0.2754988322034771,
+      0.27522804164471326,
+      0.25379853578960526,
+      0.2537620785583924,
+      0.2728226906799831,
+      0.2723116451169234
+    ],
+    "final": [
+      1.1097282829219803,
+      0.2615975603423256,
+      0.08978593356453633,
+      0.9935948413229899,
+      0.3064031956908672,
+      0.30636656398505435,
+      0.30373732182570734,
+      0.303414757475299,
+      0.2826251211176571,
+      0.2823848168397464,
+      0.28084274220885574,
+      0.28025865698023883,
+      0.2525808856308248,
+      0.2525808856308248,
+      0.2609601591078203,
+      0.2609601591078203,
+      0.2593121640068892,
+      0.2592799997178568,
+      0.268109829665777,
+      0.2678796581747147
+    ]
+  },
+  "candidate": "s1_n1_p0_c1",
+  "adopted": "previous_week",
+  "prespecified_source_development_positive": false,
+  "cost_ns": {
+    "previous_week": 1132468,
+    "numpy_float64": 71574956,
+    "native_batch": 79235040,
+    "native_scalar": 84024759
+  },
+  "cost_family": "s1_n1_p0",
+  "cost_includes_paired_c_outputs": true,
+  "cost_source": "selected_baseline/median_complete_stream_ns and s1_n1_p0/complete_stream/paths/{backend}/median_ns/complete_stream_ns",
+  "cost_clock_hourly_rows": 7941,
+  "cost_endpoints": 426,
+  "cost_replays_per_path": 5,
+  "cost_scope": "complete selection-stream replay; excludes fitting and data access",
+  "weekly_direction_counts": {
+    "candidate_better": 10,
+    "candidate_worse": 75,
+    "tie": 0
+  },
+  "weekly_blocks": 85,
+  "weekly_source": "metro_r4_final.json/weekly_paired",
+  "weekly_display": "actual ISO week calendar positions; empty weeks blank; no independence claim",
+  "original_json_unchanged": true,
+  "canvas_text_bounds_checked": true,
+  "fit_executed": false,
+  "scoring_executed": false,
+  "selection_executed": false,
+  "timing_executed": false,
+  "raw_dataset_loaded": false,
+  "scope": "Visualization of saved R4 conditional development results only"
+}

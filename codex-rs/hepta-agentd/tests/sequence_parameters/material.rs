@@ -1,4 +1,7 @@
 //! Literal source and independently published parameters for causal integration.
+#[path = "with_current_tests.rs"]
+mod with_current_tests;
+
 use super::*;
 use codex_hepta_infer_core::sequence_feature_v3::*;
 use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;

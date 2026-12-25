@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.runtime.bounded-cloud-executions.v1",
+  "provider": "colab",
+  "requested_resource": "CPU, no accelerator",
+  "shared_kernel_used": false,
+  "entries": [
+    {
+      "role": "readout_v1",
+      "job_id": "b58b53bd-dafd-426e-b0f2-dda4f60472be",
+      "state": "succeeded",
+      "submit_attempts": 1,
+      "code_sha256": "87d7136c591e6919b67ce6e2523bb6be93f38a54a2648b73f7d324db38a76e31",
+      "payload_sha256": "48e56ecd3c2862cbf9974ea752474b503ee01946e2b5fee97a5bf2bdc6df9713",
+      "created_at": 1798205840.5134099,
+      "dispatched_at": 1798205864.4373808,
+      "cloud_execution_stopped": true,
+      "wall_seconds_limit": 120,
+      "cloud_receipt": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "started_at": 1798205870.1088784,
+        "finished_at": 1798205872.6483092,
+        "timed_out": null
+      },
+      "observed_compute_seconds": 2.539430856704712
+    },
+    {
+      "role": "tetouan_v1",
+      "job_id": "603d7d2a-4327-4868-ba84-4dad42056005",
+      "state": "failed",
+      "submit_attempts": 1,
+      "code_sha256": "da55935ec48b0c089bc1410b063d0539281193b697706a7cb264767bfdd73180",
+      "payload_sha256": "e4c6a2b616269620aa7600a7bbd33aab4935e883fe6c94299687529d50d9d306",
+      "created_at": 1798206134.156335,
+      "dispatched_at": 1798206149.1774895,
+      "cloud_execution_stopped": true,
+      "error_code": null,
+      "wall_seconds_limit": 180,
+      "cloud_receipt": {
+        "state": "failed",
+        "exit_code": 0,
+        "reason": "artifact_contract_failed",
+        "started_at": 1798206157.5493531,
+        "finished_at": 1798206161.896843,
+        "timed_out": null
+      },
+      "observed_compute_seconds": 4.347489833831787
+    },
+    {
+      "role": "site_v2",
+      "job_id": "d2b51dcb-7faa-4f42-9771-93e0decad41b",
+      "state": "succeeded",
+      "submit_attempts": 1,
+      "code_sha256": "05adb0270e3c52531d13646b4cf88a36b0442a8e6b6ee5dff6dd9f31d0845008",
+      "payload_sha256": "88a25aaeaf35d93ac082c2ea35bc3ac41fb973c0c2b99056a442048c7526e5a5",
+      "created_at": 1798206300.1069982,
+      "dispatched_at": 1798206349.1444175,
+      "cloud_execution_stopped": true,
+      "error_code": null,
+      "wall_seconds_limit": 180,
+      "cloud_receipt": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "reason": null,
+        "started_at": 1798206357.8953853,
+        "finished_at": 1798206359.8284986,
+        "timed_out": null
+      },
+      "observed_compute_seconds": 1.9331133365631104
+    },
+    {
+      "role": "tetouan_indices_v1",
+      "job_id": "8c955b62-ff9d-44fd-9bdb-22eaf6a4b0bb",
+      "state": "succeeded",
+      "submit_attempts": 1,
+      "code_sha256": "feae94fbe34e16e4c203e420b04843c70f0c883ba28156a6407feb112dc3d478",
+      "payload_sha256": "944b0c103bfe6a246b21bbd34dab8d8ca1b37c2cfb5adb87ad85734bc3933228",
+      "created_at": 1798206497.466829,
+      "dispatched_at": 1798206527.4052527,
+      "cloud_execution_stopped": true,
+      "error_code": null,
+      "wall_seconds_limit": 60,
+      "cloud_receipt": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "reason": null,
+        "started_at": 1798206532.9308143,
+        "finished_at": 1798206534.8538256,
+        "timed_out": null
+      },
+      "observed_compute_seconds": 1.923011302947998
+    }
+  ],
+  "listed_job_wall_seconds_sum": 10.743045330047607,
+  "duration_scope": "Process wall-time windows from cloud receipts, not billing time, runtime allocation duration, or CPU core-seconds."
+}

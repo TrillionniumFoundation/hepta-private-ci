@@ -1,0 +1,16 @@
+{
+  "data_kind": "synthetic only",
+  "observed_errors": 0,
+  "observed_failures": 0,
+  "observed_outcome": "OK",
+  "observed_seconds": 0.234,
+  "observed_tests": 11,
+  "real_metro_data_accessed": false,
+  "source_sha256": {
+    "metro_analysis.py": "b536af7014de3619253febd929737ae132135429d738793e2c364471b4a8f317",
+    "metro_state.py": "4bfa158ecdd2c8ea3d59015ad0398991101a7b9d36187b62d1ec6f10b9b895d2",
+    "test_metro_analysis.py": "4117742644ddf9ff1708ac7aee6e354b76032f248f7b368d5efa668eed179428",
+    "test_metro_state.py": "9cb28b12f3ae3c432cf22d80ad036899fd192a36a46a33b42cc96fdfb0f82976"
+  },
+  "test_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B -m unittest discover -s research/seven_cell_20261224/vector_readout -p 'test_metro_*.py' -v"
+}

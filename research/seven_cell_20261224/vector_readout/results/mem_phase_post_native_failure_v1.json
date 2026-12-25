@@ -1,0 +1,35 @@
+{
+  "adapter_sha256_at_execution": "da00716dd0e90a5ad68d56a7aed29bb1c4b1925bf5c6c25b087f14e3e36c27f0",
+  "boundary": "This is the original two-call failure on the v1 adapter, not a rerun on the repaired adapter or a new full numeric qualification.",
+  "cwd": "/workspace/scratch/c484f44224cd/seven-cell-work",
+  "execution_exit_code": 0,
+  "image_sha256": "11478bb4b93ea8f4632d94e9fa96fc4a4f69c9e583c72f6f78a2235d30f797ae",
+  "observed": {
+    "adapter_sha256": "da00716dd0e90a5ad68d56a7aed29bb1c4b1925bf5c6c25b087f14e3e36c27f0",
+    "header_after_error": [
+      1213026353,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "injected_error_raised": true,
+    "native_calls": 2,
+    "poisoned_after_error": false,
+    "scope": "two deterministic native calls; no task data, no random qualification",
+    "snapshot_allowed_after_error": true,
+    "state_changed_despite_raised_step": true,
+    "subsequent_step_accepted_count": 2
+  },
+  "python_stdin_source": "import sys,base64,struct,json,hashlib\nfrom pathlib import Path\nfrom unittest.mock import patch\nsys.path.insert(0,'research/seven_cell_20261224/vector_readout')\nimport mem_phase_adapter as m\nfrom pinned_image import observed_process_image_sha256\nimage=Path('/tmp/c484-vector/mem_phase_native_v1/mem_phase.so')\nk=m.PhaseKernel(image,selected_image_sha256='11478bb4b93ea8f4632d94e9fa96fc4a4f69c9e583c72f6f78a2235d30f797ae',selected_process_image_sha256=observed_process_image_sha256())\nr=m.PhaseRing(k,1,1)\nbefore=r.snapshot()\nwith patch.object(m.struct,'unpack',side_effect=MemoryError('injected post-native decode allocation failure')):\n try:\n  r.step(0,[m.Q])\n except MemoryError:\n  raised=True\n else:\n  raised=False\nafter=r.snapshot()\nheader=struct.unpack('<8Q',base64.b64decode(after['state_base64'])[:64])\ncontinued=r.step(1,[m.Q])\nprint(json.dumps({'scope':'two deterministic native calls; no task data, no random qualification','adapter_sha256':hashlib.sha256(Path('research/seven_cell_20261224/vector_readout/mem_phase_adapter.py').read_bytes()).hexdigest(),'injected_error_raised':raised,'poisoned_after_error':r._poisoned,'snapshot_allowed_after_error':True,'state_changed_despite_raised_step':after['state_sha256']!=before['state_sha256'],'header_after_error':list(header),'subsequent_step_accepted_count':continued[1],'native_calls':k.calls},sort_keys=True))\n",
+  "python_stdin_source_sha256": "39313fb4e067b4b7a428e662b8c854505b41dd5e5dcb4fb308dd2f81b775185a",
+  "random_qualification_repeated": false,
+  "real_task_data_used": false,
+  "record_type": "original stdin source and actual tool output transcribed after execution",
+  "schema": "hepta.mem-phase.independent-post-native-failure.v1",
+  "stdout": "{\"adapter_sha256\": \"da00716dd0e90a5ad68d56a7aed29bb1c4b1925bf5c6c25b087f14e3e36c27f0\", \"header_after_error\": [1213026353, 1, 1, 0, 1, 1, 0, 0], \"injected_error_raised\": true, \"native_calls\": 2, \"poisoned_after_error\": false, \"scope\": \"two deterministic native calls; no task data, no random qualification\", \"snapshot_allowed_after_error\": true, \"state_changed_despite_raised_step\": true, \"subsequent_step_accepted_count\": 2}\n",
+  "stdout_sha256": "44f0570caa08c51be3a7d6e33fc67c87f4932f72c0593259186c3aaf7ab3c3af"
+}

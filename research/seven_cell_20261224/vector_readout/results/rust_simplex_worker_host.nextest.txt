@@ -1,0 +1,203 @@
+DERIVED LOG EXCERPT: ANSI escape sequences removed; selected nextest case/summary lines.
+Original stderr SHA256: 9410302082dd7fcecd8f723182b8717fde679c8162c934f624ca48e03d31d393
+Original full stderr remains in the task-owned runner archive.
+
+    Starting 197 tests across 7 binaries
+        PASS [   0.011s] (  1/197) codex-hepta-infer-worker-host composition::tests::detached_last_cell_releases_encoder
+        PASS [   0.012s] (  2/197) codex-hepta-infer-worker-host composition::tests::attachment_rejects_memory_overflow_without_mutation
+        PASS [   0.012s] (  3/197) codex-hepta-infer-worker-host composition::tests::encoder_identity_includes_runtime_and_device
+        PASS [   0.012s] (  4/197) codex-hepta-infer-worker-host composition::tests::capacity_is_fail_closed
+        PASS [   0.010s] (  5/197) codex-hepta-infer-worker-host composition::tests::legacy_model_manifest_bridge_preserves_runtime_identity
+        PASS [   0.010s] (  6/197) codex-hepta-infer-worker-host composition::tests::fanout_rejects_cross_device_cell
+        PASS [   0.011s] (  7/197) codex-hepta-infer-worker-host composition::tests::manifest_bridge_binds_base_weights_and_private_head
+        PASS [   0.012s] (  8/197) codex-hepta-infer-worker-host composition::tests::mismatched_shared_bytes_are_rejected
+        PASS [   0.012s] (  9/197) codex-hepta-infer-worker-host composition::tests::shared_encoder_loads_once_and_heads_fan_out
+        PASS [   0.014s] ( 10/197) codex-hepta-infer-worker-host final_use_authorizer::feature_grant_v2::tests::complete_proposal_roundtrips_and_every_field_is_bound
+        PASS [   0.032s] ( 11/197) codex-hepta-infer-worker-host composition::tests::logical_cell_scale_accounts_for_one_encoder_and_each_head
+        PASS [   0.014s] ( 12/197) codex-hepta-infer-worker-host final_use_authorizer::feature_grant_v2::tests::unix_acquisition_leaves_nonce_unclaimed_and_preserves_exact_binding
+        PASS [   0.013s] ( 13/197) codex-hepta-infer-worker-host final_use_authorizer::feature_grant_v2::tests::unsupported_denied_and_old_schema_never_fallback_or_claim
+        PASS [   0.019s] ( 14/197) codex-hepta-infer-worker-host final_use_authorizer::feature_grant_v2::tests::mismatched_grant_or_response_is_rejected_before_claim
+        PASS [   0.013s] ( 15/197) codex-hepta-infer-worker-host final_use_authorizer::tests::connected_issuer_peer_uid_must_match_configured_owner
+        PASS [   0.013s] ( 16/197) codex-hepta-infer-worker-host final_use_authorizer::tests::endpoint_denial_updates_head_and_old_head_cannot_roll_back
+        PASS [   0.012s] ( 17/197) codex-hepta-infer-worker-host final_use_authorizer::tests::linux_issuer_process_pin_checks_each_field
+        PASS [   0.018s] ( 18/197) codex-hepta-infer-worker-host final_use_authorizer::tests::exact_signed_grant_becomes_one_entry_verified_token
+        PASS [   0.018s] ( 19/197) codex-hepta-infer-worker-host final_use_authorizer::tests::forged_grant_never_reaches_effect_entry
+        PASS [   0.012s] ( 20/197) codex-hepta-infer-worker-host final_use_authorizer::tests::linux_production_open_keeps_legacy_config_and_rejects_an_invalid_pin
+        PASS [   0.011s] ( 21/197) codex-hepta-infer-worker-host mem_direct_arithmetic_v1::tests::signed_rounding_projection_and_zero_step_follow_the_declared_update
+        PASS [   0.014s] ( 22/197) codex-hepta-infer-worker-host mem_direct_arithmetic_v1::tests::invalid_parent_grid_step_and_arithmetic_overflow_produce_no_candidate
+        PASS [   0.014s] ( 23/197) codex-hepta-infer-worker-host mem_direct_arithmetic_v1::tests::sequentially_committed_credit_is_accumulated_before_one_parent_projection
+        PASS [   0.011s] ( 24/197) codex-hepta-infer-worker-host mem_direct_parameter_v1::tests::pure_candidate_preserves_complete_parent_and_two_rounding_steps
+        PASS [   0.013s] ( 25/197) codex-hepta-infer-worker-host model_worker::batch::tests::batch_observations_keep_the_loaded_model_residency
+        PASS [   0.013s] ( 26/197) codex-hepta-infer-worker-host model_worker::batch::tests::dispatches_exactly_one_backend_batch_and_returns_ordered_outputs
+        PASS [   0.012s] ( 27/197) codex-hepta-infer-worker-host model_worker::batch::tests::driver_error_after_batch_dispatch_fences_worker_and_releases_slots
+        PASS [   0.013s] ( 28/197) codex-hepta-infer-worker-host model_worker::batch::tests::batch_v1_receipts_are_individually_verified_without_single_backend_calls
+        PASS [   0.011s] ( 29/197) codex-hepta-infer-worker-host model_worker::batch::tests::malformed_driver_results_are_not_published_and_slots_are_released
+        PASS [   0.011s] ( 30/197) codex-hepta-infer-worker-host model_worker::batch::tests::incompatible_encoder_and_cancelled_request_fail_before_dispatch
+        PASS [   0.012s] ( 31/197) codex-hepta-infer-worker-host model_worker::batch::tests::rejects_token_budget_above_loaded_model_and_reservation
+        PASS [   0.013s] ( 32/197) codex-hepta-infer-worker-host model_worker::batch::tests::duplicate_and_payload_drift_fail_before_dispatch
+        PASS [   0.010s] ( 33/197) codex-hepta-infer-worker-host model_worker::batch::tests::whole_batch_output_floor_rejects_before_mutating_slots_or_dispatch
+        PASS [   0.011s] ( 34/197) codex-hepta-infer-worker-host model_worker::batch::tests::reported_multi_cell_cohort_memory_fences_before_publishing_any_row
+        PASS [   0.012s] ( 35/197) codex-hepta-infer-worker-host model_worker::batch::tests::reported_batch_transient_overgrant_fences_every_cell_after_dispatch
+        PASS [   0.012s] ( 36/197) codex-hepta-infer-worker-host model_worker::batch::tests::reordered_identical_head_outputs_are_rejected_as_payload_mismatch
+        PASS [   0.013s] ( 37/197) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::actual_single_projection_forward_feeds_two_independently_weighted_cells
+        PASS [   0.012s] ( 38/197) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::expired_and_overbudget_inputs_cannot_run_the_encoder
+        PASS [   0.012s] ( 39/197) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::frozen_projection_weights_digest_binds_every_numeric_coefficient
+        PASS [   0.016s] ( 40/197) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::altered_original_source_bytes_or_numeric_rows_cannot_reuse_digest
+        PASS [   0.011s] ( 41/197) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::invalid_head_duplicate_and_work_budget_preflight_spend_zero_encoder_forwards
+        PASS [   0.012s] ( 42/197) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::new_preprocessor_or_model_parameters_are_not_interchangeable
+        PASS [   0.012s] ( 43/197) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::masked_source_and_invalid_time_order_fail_before_first_forward
+        PASS [   0.011s] ( 44/197) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::q24_ties_to_even_and_saturation_run_on_real_cpu_arithmetic
+        PASS [   0.012s] ( 45/197) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::temporal_coordinates_are_used_by_reader_and_bound_to_original_source
+        PASS [   0.012s] ( 46/197) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::a_manifest_without_the_actual_head_catalog_is_not_loadable
+        PASS [   0.012s] ( 47/197) codex-hepta-infer-worker-host model_worker::frozen_stem_v4::tests::reversed_source_changes_full_digest_and_causal_reader_prediction
+        PASS [   0.011s] ( 48/197) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::actual_gated_cpu_batch_runs_independent_heads_and_does_not_fabricate_logits
+        PASS [   0.011s] ( 49/197) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::forbids_two_selected_head_revisions_for_one_cell
+        PASS [   0.011s] ( 50/197) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::gated_driver_rejects_insufficient_resident_budget_before_sealing
+        PASS [   0.012s] ( 51/197) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::failed_or_empty_legacy_batch_never_counts_as_completed_physical_work
+        PASS [   0.012s] ( 52/197) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::failed_shared_arc_batch_does_not_increment_successful_physical_count
+        PASS [   0.012s] ( 53/197) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::q24_rounding_is_ties_to_even_in_both_directions
+        PASS [   0.012s] ( 54/197) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::immutable_digest_changes_with_cell_identity_or_learning_proposal
+        PASS [   0.012s] ( 55/197) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::rejects_excess_capacity_and_stale_head_before_returning_output
+        PASS [   0.012s] ( 56/197) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::wrong_cell_head_pair_never_falls_through_to_another_cells_tensor
+        PASS [   0.012s] ( 57/197) codex-hepta-infer-worker-host model_worker::public_q24_tests::archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads
+        PASS [   0.014s] ( 58/197) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::shared_feature_arc_executes_two_distinct_cells_without_vec_materialization
+        PASS [   0.010s] ( 59/197) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::invalid_tensor_model_binding_duplicate_cell_and_work_budget_fail_closed
+        PASS [   0.013s] ( 60/197) codex-hepta-infer-worker-host model_worker::public_q24_tests::trained_linear_four_cell_parity_on_pinned_public_q24
+        PASS [   0.013s] ( 61/197) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::extreme_q24_inputs_saturate_and_receipt_remains_deterministic
+        PASS [   0.011s] ( 62/197) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::patch_and_time_coordinates_change_relational_scores
+        PASS [   0.012s] ( 63/197) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::masked_padding_never_adds_context_or_changes_the_numeric_readout
+        PASS [   0.011s] ( 64/197) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::one_immutable_sequence_feeds_independent_cells_without_reencoding_or_authority
+        PASS [   0.011s] ( 65/197) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::stale_source_cross_principal_and_changed_full_input_are_rejected
+        PASS [   0.011s] ( 66/197) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::reversing_two_facts_changes_a_causal_readout_not_just_its_digest
+        PASS [   0.011s] ( 67/197) codex-hepta-infer-worker-host model_worker::sequence_cpu_v3::tests::same_feature_bytes_with_extended_expiry_cannot_reuse_prior_result_receipt
+        PASS [   0.012s] ( 68/197) codex-hepta-infer-worker-host model_worker::shared_v2::tests::content_sha256_is_deduplicated_only_for_the_same_physical_arc
+        PASS [   0.012s] ( 69/197) codex-hepta-infer-worker-host model_worker::shared_v2::tests::batch_output_memory_floor_counts_each_cell_without_cloning_shared_input
+        PASS [   0.015s] ( 70/197) codex-hepta-infer-worker-host model_worker::shared_v2::tests::all_provenance_and_policy_controls_fail_closed
+        PASS [   0.009s] ( 71/197) codex-hepta-infer-worker-host model_worker::shared_v2::tests::v3_observation_digest_retains_caller_and_cell_identity
+        PASS [   0.012s] ( 72/197) codex-hepta-infer-worker-host model_worker::shared_v2::tests::shared_arc_cohort_memory_fences_without_double_charging_input
+        PASS [   0.012s] ( 73/197) codex-hepta-infer-worker-host model_worker::shared_v2::tests::post_dispatch_shared_transient_overgrant_or_overflow_poison_worker
+        PASS [   0.011s] ( 74/197) codex-hepta-infer-worker-host model_worker::shared_v2::tests::zero_copy_shared_arc_and_cell_binding_are_in_digest
+        PASS [   0.011s] ( 75/197) codex-hepta-infer-worker-host model_worker::tests::bounded_512d_neuron_request_retains_exact_receipt_semantics_after_move
+        PASS [   0.013s] ( 76/197) codex-hepta-infer-worker-host model_worker::shared_v2::tests::v3_payload_binds_each_caller_and_cell_identity
+        PASS [   0.011s] ( 77/197) codex-hepta-infer-worker-host model_worker::tests::failed_post_load_cleanup_poison_worker_instead_of_leaking_authority
+        PASS [   0.011s] ( 78/197) codex-hepta-infer-worker-host model_worker::tests::executes_authenticated_neuron_feature_tuple_from_loaded_manifest
+        PASS [   0.011s] ( 79/197) codex-hepta-infer-worker-host model_worker::tests::failed_unload_poison_worker_until_owner_reconciliation
+        PASS [   0.009s] ( 80/197) codex-hepta-infer-worker-host model_worker::tests::load_passes_aggregate_remaining_budget_and_cleans_up_overreport
+        PASS [   0.012s] ( 81/197) codex-hepta-infer-worker-host model_worker::tests::invalid_provider_observations_fence_without_reusing_the_backend
+        PASS [   0.014s] ( 82/197) codex-hepta-infer-worker-host model_worker::tests::invalid_loaded_handle_is_cleaned_up_without_leaking_model_owner
+        PASS [   0.010s] ( 83/197) codex-hepta-infer-worker-host model_worker::tests::loads_runs_and_unloads_exact_model_tuple
+        PASS [   0.011s] ( 84/197) codex-hepta-infer-worker-host model_worker::tests::lost_driver_terminality_is_indeterminate
+        PASS [   0.009s] ( 85/197) codex-hepta-infer-worker-host model_worker::tests::multi_model_resident_memory_cannot_exceed_total_worker_grant
+        PASS [   0.011s] ( 86/197) codex-hepta-infer-worker-host model_worker::tests::neuron_feature_never_exposes_failed_driver_logits
+        PASS [   0.010s] ( 87/197) codex-hepta-infer-worker-host model_worker::tests::neuron_feature_path_rejects_payload_drift_and_driver_identity_drift
+        PASS [   0.009s] ( 88/197) codex-hepta-infer-worker-host model_worker::tests::neuron_feature_rejects_token_budget_without_backend_dispatch
+        PASS [   0.010s] ( 89/197) codex-hepta-infer-worker-host model_worker::tests::reported_single_feature_memory_fences_after_exceeding_the_grant
+        PASS [   0.011s] ( 90/197) codex-hepta-infer-worker-host model_worker::tests::neuron_feature_worker_projects_exact_inference_control_receipt
+        PASS [   0.011s] ( 91/197) codex-hepta-infer-worker-host model_worker::tests::rejects_changed_tokenizer_model_or_payload_tuple
+        PASS [   0.013s] ( 92/197) codex-hepta-infer-worker-host model_worker::tests::single_feature_budget_accounts_for_other_loaded_models_before_and_after_dispatch
+        PASS [   0.015s] ( 93/197) codex-hepta-infer-worker-host model_worker::tests::single_observations_keep_the_loaded_model_residency
+        PASS [   0.015s] ( 94/197) codex-hepta-infer-worker-host model_worker::tests::unknown_load_fences_but_known_capacity_rejection_allows_retry
+        PASS [   0.010s] ( 95/197) codex-hepta-infer-worker-host model_worker::tests::unknown_single_request_fence_preserves_known_safe_rejections_and_terminals
+        PASS [   0.011s] ( 96/197) codex-hepta-infer-worker-host model_worker::tests::unknown_single_request_fences_later_physical_calls
+        PASS [   0.019s] ( 97/197) codex-hepta-infer-worker-host native_app_server::control::tests::intelligence_handoff_is_committed_to_native_admission_identity
+        PASS [   0.014s] ( 98/197) codex-hepta-infer-worker-host native_app_server::control::tests::pre_dispatch_cancellation_and_connection_failure_release_without_usage_claims
+        PASS [   0.012s] ( 99/197) codex-hepta-infer-worker-host native_app_server::control::tests::reopened_dispatch_and_completed_duplicate_never_connect_to_provider
+        PASS [   0.010s] (100/197) codex-hepta-infer-worker-host native_app_server::control::tests::reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown
+        PASS [   0.011s] (101/197) codex-hepta-infer-worker-host native_app_server::tests::appended_reconciliation_reason_stays_within_durable_utf8_byte_limit
+        PASS [   0.012s] (102/197) codex-hepta-infer-worker-host native_app_server::tests::actual_usage_is_bound_monotonic_and_survives_terminal_failure
+        PASS [   0.012s] (103/197) codex-hepta-infer-worker-host native_app_server::tests::capture_tests::capture_rejects_changed_payload_identity_transport_and_terminal
+        PASS [   0.011s] (104/197) codex-hepta-infer-worker-host native_app_server::tests::cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start
+        PASS [   0.011s] (105/197) codex-hepta-infer-worker-host native_app_server::tests::capture_tests::unsuccessful_settlement_and_capacity_never_publish_a_success_sample
+        PASS [   0.010s] (106/197) codex-hepta-infer-worker-host native_app_server::tests::disconnect_event_lag_cancel_and_deadline_have_explicit_boundary_statuses
+        PASS [   0.010s] (107/197) codex-hepta-infer-worker-host native_app_server::tests::in_progress_is_not_a_terminal_observation
+        PASS [   0.011s] (108/197) codex-hepta-infer-worker-host native_app_server::tests::final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift
+        PASS [   0.011s] (109/197) codex-hepta-infer-worker-host native_app_server::tests::late_completed_cannot_upgrade_cancelled_or_timed_out_boundary
+        PASS [   0.011s] (110/197) codex-hepta-infer-worker-host native_app_server::tests::late_reconciliation_preserves_usage_and_durable_restrictions
+        PASS [   0.011s] (111/197) codex-hepta-infer-worker-host native_app_server::tests::lost_turn_start_ack_reconciles_only_the_exact_in_progress_thread
+        PASS [   0.008s] (112/197) codex-hepta-infer-worker-host native_app_server::tests::native_turn_budget_cannot_be_extended_by_wall_clock_rollback
+        PASS [   0.009s] (113/197) codex-hepta-infer-worker-host native_app_server::tests::output_is_observed_bounded_and_never_predeclares_success
+        PASS [   0.010s] (114/197) codex-hepta-infer-worker-host native_app_server::tests::only_the_bound_turn_can_complete_the_native_request
+        PASS [   0.011s] (115/197) codex-hepta-infer-worker-host native_app_server::tests::owner_loss_stays_denied_after_interrupt_grace_observes_completed
+        PASS [   0.012s] (116/197) codex-hepta-infer-worker-host native_app_server::tests::owner_timeout_and_terminal_first_selection_cannot_authorize_success
+        PASS [   0.012s] (117/197) codex-hepta-infer-worker-host native_app_server::tests::success_requires_both_matching_completion_and_final_ready_owner
+        PASS [   0.013s] (118/197) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::changed_source_or_cancelled_owner_cannot_enter_the_worker_or_reuse_a_receipt
+        PASS [   0.026s] (119/197) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::actual_runtime_or_numeric_mismatch_stays_pending_and_cannot_redispatch_after_reopen
+        PASS [   0.018s] (120/197) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success
+        PASS [   0.017s] (121/197) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::late_result_journal_failure_leaves_reconcile_only_without_repeating_completed_physical_work
+        PASS [   0.017s] (122/197) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation
+        PASS [   0.017s] (123/197) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt
+        PASS [   0.026s] (124/197) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::sequence_integration::existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensitive_values
+        PASS [   0.021s] (125/197) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::sequence_integration::issuer_integration::acquired_grant_runs_reader_once_and_cold_recovery_never_reacquires
+        PASS [   0.020s] (126/197) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::sequence_integration::issuer_integration::preexisting_worker_sees_acquired_revocation_and_never_enters_backend
+        PASS [   0.025s] (127/197) codex-hepta-infer-worker-host neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release
+        PASS [   0.011s] (128/197) codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::every_previously_omitted_request_or_runtime_identity_changes_the_binding
+        PASS [   0.010s] (129/197) codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::inconsistent_request_source_or_selected_runtime_cannot_form_a_complete_plan
+        PASS [   0.009s] (130/197) codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::legacy_plan_and_final_use_binding_keep_their_pre_v2_canonical_bytes
+        PASS [   0.010s] (131/197) codex-hepta-infer-worker-host neuron_microbatch::feature_plan_v2::tests::pre_execution_runtime_identity_matches_a_real_numerical_receipt
+        PASS [   0.009s] (132/197) codex-hepta-infer-worker-host neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric
+        PASS [   0.009s] (133/197) codex-hepta-infer-worker-host neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack
+        PASS [   0.023s] (134/197) codex-hepta-infer-worker-host neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
+        PASS [   0.010s] (135/197) codex-hepta-infer-worker-host neuron_microbatch::tests::reference_worker_executes_exactly_one_batch_and_commits_metrics
+        PASS [   0.009s] (136/197) codex-hepta-infer-worker-host neuron_microbatch::tests::rejects_generation_deadline_and_duplicate_reservations_before_backend
+        PASS [   0.016s] (137/197) codex-hepta-infer-worker-host neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen
+        PASS [   0.009s] (138/197) codex-hepta-infer-worker-host neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline
+        PASS [   0.009s] (139/197) codex-hepta-infer-worker-host neuron_microbatch::tests::snapshot_freeze_rejects_non_q24_features_and_accepts_exact_boundaries
+        PASS [   0.012s] (140/197) codex-hepta-infer-worker-host runtime_codex_attempt::tests::exact_typestate_path_binds_owner_and_terminal_identity
+        PASS [   0.008s] (141/197) codex-hepta-infer-worker-host runtime_codex_attempt::tests::owner_dispatch_drift_is_rejected_before_effect_entry
+        PASS [   0.008s] (142/197) codex-hepta-infer-worker-host runtime_codex_attempt::tests::pre_effect_abort_remains_definitively_unsent
+        PASS [   0.010s] (143/197) codex-hepta-infer-worker-host runtime_codex_attempt::tests::unknown_after_entry_is_quarantined_not_aborted
+        PASS [   0.016s] (144/197) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::forged_binding_revision_and_signature_fail_closed
+        PASS [   0.011s] (145/197) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::new_operation_must_be_distinct_and_one_shot
+        PASS [   0.017s] (146/197) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::nonce_reuse_is_rejected_at_a_later_sequence
+        PASS [   0.547s] (147/197) codex-hepta-infer-worker-host model_worker::gated_cpu::tests::native_64_256_1024_4096_cell_gated_cpu_batches_preserve_isolation
+        PASS [   0.009s] (148/197) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::unknown_fields_and_empty_evidence_are_rejected
+        PASS [   0.017s] (149/197) codex-hepta-infer-worker-host runtime_codex_quarantine::tests::terminal_resolution_is_exactly_bound_and_single_use
+        PASS [   0.009s] (150/197) codex-hepta-infer-worker-host runtime_codex_thread_lifecycle::tests::connection_shutdown_is_a_bounded_cleanup_fallback
+        PASS [   0.009s] (151/197) codex-hepta-infer-worker-host runtime_codex_thread_lifecycle::tests::drop_classifies_unclosed_threads_by_effect_phase
+        PASS [   0.009s] (152/197) codex-hepta-infer-worker-host runtime_codex_thread_lifecycle::tests::explicit_unsubscribe_closes_without_orphan
+        PASS [   0.009s] (153/197) codex-hepta-infer-worker-host runtime_codex_thread_lifecycle::tests::terminal_and_cleanup_transitions_are_exact
+        PASS [   0.011s] (154/197) codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::artifact_bytes_and_semantic_parameters_have_distinct_stable_identities
+        PASS [   0.014s] (155/197) codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::bias_candidate_keeps_every_other_parent_field_and_does_not_mutate_the_loaded_head
+        PASS [   0.010s] (156/197) codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::bias_candidate_rejects_different_parent_bytes_and_invalid_replacement
+        PASS [   0.011s] (157/197) codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::selected_bytes_are_verified_and_loaded_parameters_do_not_reread_the_file
+        PASS [   0.013s] (158/197) codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::exact_byte_limit_is_accepted_and_excess_or_nonregular_files_are_rejected
+        PASS [   0.011s] (159/197) codex-hepta-infer-worker-host sequence_reader_artifact_v1::tests::strict_document_and_existing_numerical_head_validation_reject_invalid_artifacts
+        PASS [   0.595s] (160/197) codex-hepta-infer-worker-host native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone
+        PASS [   6.418s] (161/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::complete_wire_limit_and_actual_attention_budget_are_checked_without_truncation
+        PASS [   6.543s] (162/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::actual_executable_selection_is_stable_and_source_fingerprint_is_not_an_executable_claim
+        PASS [   6.413s] (163/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::expiry_is_rechecked_before_arithmetic_and_host_plan_cannot_extend_it
+        PASS [  10.530s] (164/197) codex-hepta-infer-worker-host neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend
+        PASS [   6.480s] (165/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::actual_loaded_artifact_and_executable_run_numerical_reader_and_recover_both_wals
+        PASS [   6.356s] (166/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::busy_corrupt_wrong_plan_and_wrong_owner_are_rejected_before_acquisition
+        PASS [   6.524s] (167/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::actual_host_executes_once_and_cold_readback_has_no_issuer_or_wal_write
+        PASS [   6.301s] (168/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cancellation_after_actual_request_is_durably_fenced_before_either_execution_wal
+        PASS [   6.128s] (169/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cell_deadline_and_queue_are_checked_after_durable_intents_before_arithmetic
+        PASS [   6.247s] (170/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cancelled_issuer_wait_preserves_unmeasured_pending_and_recovery_has_no_socket
+        PASS [   6.194s] (171/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::cold_pending_recovers_original_two_wal_result_without_reexecution
+        PASS [   6.291s] (172/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::nonassigned_ordinary_owner_is_rejected_before_cell_pending_or_issuer_contact
+        PASS [   6.093s] (173/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::canonical_input_binds_all_fields_and_does_not_replace_admitted_features
+        PASS [   6.382s] (174/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::behavior::real_cell_inputs_change_numeric_output_and_commit_original_bound_receipts
+        PASS [   6.253s] (175/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::existing_control_or_worker_intent_never_acquires_even_with_empty_host_file
+        PASS [   0.010s] (176/197) codex-hepta-infer-worker-host tests::payload_drift_is_rejected
+        PASS [   0.011s] (177/197) codex-hepta-infer-worker-host tests::revoked_lease_is_rejected
+        PASS [   0.010s] (178/197) codex-hepta-infer-worker-host tests::terminal_success_requires_exact_authority_binding
+        PASS [   0.010s] (179/197) codex-hepta-infer-worker-host tests::timeout_never_becomes_success
+        PASS [   0.010s] (180/197) codex-hepta-infer-worker-host tests::token_limit_is_enforced
+        PASS [   0.010s] (181/197) codex-hepta-infer-worker-host tests::unobserved_terminal_state_is_indeterminate
+        PASS [   0.040s] (182/197) codex-hepta-infer-worker-host::final_use_process linux_connected_peer_is_bound_before_and_after_grant_exchange
+        PASS [   0.002s] (183/197) codex-hepta-infer-worker-host::runtime_codex_crash_matrix all_twenty_two_crash_windows_preserve_global_invariants
+        PASS [   0.002s] (184/197) codex-hepta-infer-worker-host::runtime_codex_crash_matrix duplicate_owner_stale_revision_and_semantic_drift_do_not_mutate_state
+        PASS [   0.002s] (185/197) codex-hepta-infer-worker-host::runtime_codex_crash_matrix effect_entry_destroys_abort_authority_and_allows_one_send_only
+        PASS [   0.002s] (186/197) codex-hepta-infer-worker-host::runtime_codex_crash_matrix exact_cross_owner_abort_is_atomic_and_digest_bound
+        PASS [   1.497s] (187/197) codex-hepta-infer-worker-host::sequence_agentd actual_reader_output_is_consumed_and_cold_replay_has_no_second_execution
+        PASS [   1.055s] (188/197) codex-hepta-infer-worker-host::sequence_agentd public_prepare_rejects_mismatched_record_scope_profile_and_expiry_without_dispatch
+        PASS [   6.147s] (189/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::async_host::issuer_failure_and_post_acquire_revocation_leave_sticky_attempt_without_numerical_effect
+        PASS [   1.034s] (190/197) codex-hepta-infer-worker-host::sequence_agentd substituted_source_context_or_definition_is_rejected_before_owner_execution
+        PASS [   0.004s] (191/197) codex-hepta-infer-worker-host::bin/hepta-infer-worker cli::tests::complete_invocation_is_parsed_before_external_io
+        PASS [   0.003s] (192/197) codex-hepta-infer-worker-host::bin/hepta-infer-worker cli::tests::every_partial_intelligence_group_is_rejected_before_external_io
+        PASS [   0.003s] (193/197) codex-hepta-infer-worker-host::bin/hepta-infer-worker cli::tests::independent_context_and_intelligence_cannot_be_combined
+        PASS [   0.003s] (194/197) codex-hepta-infer-worker-host::bin/hepta-infer-worker cli::tests::missing_required_arguments_and_invalid_flags_fail_during_parsing
+        PASS [   1.166s] (195/197) codex-hepta-infer-worker-host::sequence_agentd uncertain_original_attempt_remains_pending_on_cold_consumer_retry
+        PASS [   6.173s] (196/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::integration::changed_host_scope_or_ndu_cannot_reuse_the_original_selection_or_consume_its_grant
+        PASS [   6.202s] (197/197) codex-hepta-infer-worker-host sequence_reader_provider_v1::tests::host_tests::original_mask_coordinates_expiry_and_work_cap_are_bound_to_actual_requests_and_plans
+     Summary [  32.488s] 197 tests run: 197 passed, 0 skipped

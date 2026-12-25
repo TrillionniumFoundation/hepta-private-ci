@@ -1,0 +1,101 @@
+{
+  "adaptive_model_class": {
+    "adaptive_predictions_differ": true,
+    "alpha": "1/2",
+    "explicit_window_points": 2,
+    "scope": "minimal rational EMA example, not the protocol's 24-hour alpha; general proof is in the protocol",
+    "states": [
+      {
+        "current_normalized_feature": "1/8",
+        "older_input_outside_window": "99",
+        "preprediction_mean": "399/4",
+        "preprediction_variance": "1/4",
+        "recent_raw_window": [
+          "100",
+          "100"
+        ],
+        "zero_head_prediction": "399/4"
+      },
+      {
+        "current_normalized_feature": "-1/8",
+        "older_input_outside_window": "101",
+        "preprediction_mean": "401/4",
+        "preprediction_variance": "1/4",
+        "recent_raw_window": [
+          "100",
+          "100"
+        ],
+        "zero_head_prediction": "401/4"
+      }
+    ],
+    "static_design_equal": true
+  },
+  "arithmetic": "Python Fraction and integers",
+  "persistence_boundaries": {
+    "box_counterexample": {
+      "absolute_box_max_endpoint_difference": 16,
+      "mapped_absolute_weight": 12,
+      "residual_endpoint_difference": 24,
+      "residual_weight": 8,
+      "scope": "one-feature family; not a rank claim for the full protocol"
+    },
+    "ideal_unclipped_pair": {
+      "bias_unpenalized": true,
+      "equal": true,
+      "prediction": "37/8"
+    },
+    "q24_even_integer_translation": [
+      {
+        "absolute_q24": -4,
+        "feature_q24": -1,
+        "residual_q24": 0
+      },
+      {
+        "absolute_q24": 4,
+        "feature_q24": 1,
+        "residual_q24": 0
+      }
+    ],
+    "raw_bypass_quantization_counterexample": {
+      "absolute_restored": "838860799/8388608",
+      "bound_2b_over_Q": "1/8388608",
+      "coefficients_within_box": true,
+      "difference": "1/8388608",
+      "input_before_quantization": "1/33554432",
+      "input_clipping": false,
+      "input_q24": 0,
+      "offset": "838860799/8388608",
+      "raw_current": "100",
+      "residual_restored": "100"
+    }
+  },
+  "program_sha256": "60e073893c20993cc01a985996cf7040b8bb029f3c04969667421d2d611d92dc",
+  "protocol_sha256_before_revision": "a1c31b96fded7f76ede5733a7cf32c5ff96299fc2a9a1e446eab07b2435d5c59",
+  "protocol_sha256_reviewed": "05f6f1604e8f76407c5197a7a41c88c2723318fe493c9ea3084bbb147732737c",
+  "ridge_geometry": {
+    "claim": "same unconstrained affine family does not imply same ridge solution",
+    "intercept": "0",
+    "old_slope": "4/9",
+    "positive_row_prediction_old": "1/9",
+    "positive_row_prediction_same_lambda": "1/3",
+    "positive_row_prediction_transported_penalty": "1/9",
+    "raw_features": [
+      "-1/4",
+      "1/4"
+    ],
+    "rescaled_slope_same_lambda": "2/3",
+    "rescaled_slope_transported_penalty": "2/9",
+    "targets": [
+      "-1",
+      "1"
+    ]
+  },
+  "schema": "hepta.pred-protocol-math-review.v1",
+  "scope": "four deterministic synthetic mathematical checks; no real data, training run or final scoring",
+  "verified": true,
+  "weighted_loss_identity": {
+    "claim": "data term identity only; not a model-class or penalty equivalence",
+    "source_unit_data_term": "1/2",
+    "weighted_data_term": "1/2"
+  }
+}

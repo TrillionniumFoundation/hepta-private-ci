@@ -1,0 +1,90 @@
+{
+  "all_16_candidates_and_four_baselines": true,
+  "below_400_stops_before_fit": true,
+  "commands": [
+    {
+      "archive": "synthetic_qualification_revision.zip",
+      "exit_code": 3,
+      "expected": 3,
+      "output": "r3_parent",
+      "revision": 3
+    },
+    {
+      "archive": "synthetic_qualification_revision.zip",
+      "exit_code": 0,
+      "expected": 0,
+      "output": "r4_complete",
+      "revision": 4
+    },
+    {
+      "archive": "synthetic_qualification_revision.zip",
+      "exit_code": 1,
+      "expected": 1,
+      "output": "r4_complete",
+      "revision": 4
+    },
+    {
+      "archive": "synthetic_small.zip",
+      "exit_code": 3,
+      "expected": 3,
+      "output": "small_parent",
+      "revision": 3
+    },
+    {
+      "archive": "synthetic_small.zip",
+      "exit_code": 3,
+      "expected": 3,
+      "output": "small_r4",
+      "revision": 4
+    },
+    {
+      "archive": "synthetic_archive_changed.zip",
+      "exit_code": 1,
+      "expected": 1,
+      "output": "archive_reject",
+      "revision": 4
+    },
+    {
+      "archive": "synthetic_qualification_revision.zip",
+      "exit_code": 1,
+      "expected": 1,
+      "output": "count_reject",
+      "revision": 4
+    },
+    {
+      "archive": "synthetic_qualification_revision.zip",
+      "exit_code": 1,
+      "expected": 1,
+      "output": "parent_reject",
+      "revision": 4
+    },
+    {
+      "archive": "synthetic_qualification_revision.zip",
+      "exit_code": 1,
+      "expected": 1,
+      "output": "source_reject",
+      "revision": 4
+    }
+  ],
+  "final_sha256": "3d354c807d50018db35eb1b0eb2e79f968a4e48c46b36bf7cf7d9703e2638a39",
+  "four_fresh_process_recoveries": true,
+  "original_r3_14_files_unchanged": true,
+  "parent_r3_results_unchanged": true,
+  "r3_qualification_failed_before_fit": true,
+  "r4_complete_counts": {
+    "final": 743,
+    "fit": 438,
+    "selection": 343
+  },
+  "r4_driver_sha256": "4a4f27b30add025ee497f00eff144008ad94127c7b581a9f7e38e3b475cff56b",
+  "r4_manifest_sha256": "9b72e4c96c80fab031ad8e7942843df774cf402450f8675931a542ad6308af1c",
+  "real_data_accessed": false,
+  "real_r4_run_performed": false,
+  "same_output_retry_refused_without_rescore": true,
+  "scored_parent_rejected": true,
+  "seconds": 21.862071126000046,
+  "synthetic_only": true,
+  "wrong_archive_rejected": true,
+  "wrong_parent_counts_rejected": true,
+  "wrong_source_identity_rejected": true
+}

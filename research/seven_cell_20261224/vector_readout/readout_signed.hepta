@@ -1,0 +1,172 @@
+hia-asm.v1 hepta.hia.program.v9 seven_cell_signed_affine_readout
+fn readout_signed(rows:usize,features:usize,heads:usize,weights:readbuf,inputs:readbuf,outputs:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(rows:usize,features:usize,heads:usize,weights:readbuf,inputs:readbuf,outputs:mutbuf)
+  one:usize = const() {"value":1}
+  max_rows:usize = const() {"value":1024}
+  max_features:usize = const() {"value":64}
+  max_heads:usize = const() {"value":16}
+  r_ok:bool = compare.le(rows,max_rows)
+  d_min:bool = compare.ge(features,one)
+  d_max:bool = compare.le(features,max_features)
+  h_min:bool = compare.ge(heads,one)
+  h_max:bool = compare.le(heads,max_heads)
+  d_ok:bool = bool.and(d_min,d_max)
+  h_ok:bool = bool.and(h_min,h_max)
+  dh_ok:bool = bool.and(d_ok,h_ok)
+  shape_ok:bool = bool.and(r_ok,dh_ok)
+  branch shape_ok sizes(rows,features,heads,weights,inputs,outputs) invalid_shape()
+block sizes(r0:usize,d0:usize,h0:usize,w0:readbuf,x0:readbuf,y0:mutbuf)
+  step0:usize = const() {"value":1}
+  width0:usize = const() {"value":8}
+  stride0:usize = int.add.checked(d0,step0)
+  nw0:usize = int.mul.checked(h0,stride0)
+  nx0:usize = int.mul.checked(r0,d0)
+  ny0:usize = int.mul.checked(r0,h0)
+  wb0:usize = int.mul.checked(nw0,width0)
+  xb0:usize = int.mul.checked(nx0,width0)
+  yb0:usize = int.mul.checked(ny0,width0)
+  wl0:usize = buffer.len(w0)
+  xl0:usize = buffer.len(x0)
+  yl0:usize = buffer.len(y0)
+  wok0:bool = compare.eq(wl0,wb0)
+  xok0:bool = compare.eq(xl0,xb0)
+  lengths_ok:bool = bool.and(wok0,xok0)
+  branch lengths_ok capacity(d0,h0,w0,x0,y0,ny0,yb0,yl0) invalid_shape()
+block capacity(d1:usize,h1:usize,w1:readbuf,x1:readbuf,y1:mutbuf,ny1:usize,yb1:usize,yl1:usize)
+  enough:bool = compare.ge(yl1,yb1)
+  branch enough validate_weights(d1,h1,w1,x1,y1,ny1) short_output()
+block validate_weights(d2:usize,h2:usize,w2:readbuf,x2:readbuf,y2:mutbuf,ny2:usize)
+  weight_limit:u64 = const() {"value":268435456}
+  weights_ok:bool = call(w2,weight_limit) {"function":"valid_words"}
+  branch weights_ok validate_inputs(d2,h2,w2,x2,y2,ny2) invalid_weight()
+block validate_inputs(d3:usize,h3:usize,w3:readbuf,x3:readbuf,y3:mutbuf,ny3:usize)
+  input_limit:u64 = const() {"value":33554432}
+  inputs_ok:bool = call(x3,input_limit) {"function":"valid_words"}
+  start:usize = const() {"value":0}
+  branch inputs_ok loop(d3,h3,w3,x3,y3,ny3,start) invalid_input()
+block loop(d4:usize,h4:usize,w4:readbuf,x4:readbuf,y4:mutbuf,ny4:usize,k4:usize)
+  more:bool = compare.lt(k4,ny4)
+  branch more apply(d4,h4,w4,x4,y4,ny4,k4) done()
+block apply(d5:usize,h5:usize,w5:readbuf,x5:readbuf,y5:mutbuf,ny5:usize,k5:usize)
+  row:usize = int.div.checked(k5,h5)
+  head:usize = int.rem.checked(k5,h5)
+  step5:usize = const() {"value":1}
+  width5:usize = const() {"value":8}
+  stride5:usize = int.add.checked(d5,step5)
+  wbase:usize = int.mul.checked(head,stride5)
+  xbase:usize = int.mul.checked(row,d5)
+  score:u64 = call(d5,w5,x5,wbase,xbase) {"function":"predict_signed"}
+  target:usize = int.mul.checked(k5,width5)
+  _ = buffer.store.u64.le(y5,target,score)
+  next:usize = int.add.checked(k5,step5)
+  jump loop(d5,h5,w5,x5,y5,ny5,next)
+block done()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block invalid_shape()
+  shape_status:u32 = const() {"value":1}
+  ret(shape_status)
+block short_output()
+  size_status:u32 = const() {"value":2}
+  ret(size_status)
+block invalid_weight()
+  weight_status:u32 = const() {"value":3}
+  ret(weight_status)
+block invalid_input()
+  input_status:u32 = const() {"value":4}
+  ret(input_status)
+end
+
+fn valid_words(buffer:readbuf,limit:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(buffer:readbuf,limit:u64)
+  length:usize = buffer.len(buffer)
+  start:usize = const() {"value":0}
+  jump loop(buffer,limit,length,start)
+block loop(b0:readbuf,l0:u64,n0:usize,i0:usize)
+  more:bool = compare.lt(i0,n0)
+  branch more check(b0,l0,n0,i0) valid()
+block check(b1:readbuf,l1:u64,n1:usize,i1:usize)
+  word:u64 = buffer.load.u64.le(b1,i1)
+  in_range:bool = compare.le(word,l1)
+  width:usize = const() {"value":8}
+  next:usize = int.add.checked(i1,width)
+  branch in_range loop(b1,l1,n1,next) invalid()
+block valid()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn predict_signed(features:usize,weights:readbuf,inputs:readbuf,wbase:usize,xbase:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(features:usize,weights:readbuf,inputs:readbuf,wbase:usize,xbase:usize)
+  width:usize = const() {"value":8}
+  bias_index:usize = int.add.checked(wbase,features)
+  bias_at:usize = int.mul.checked(bias_index,width)
+  bias_encoded:u64 = buffer.load.u64.le(weights,bias_at)
+  bias_unsigned:i64 = int.cast(bias_encoded) {"mode":"checked"}
+  weight_offset:i64 = const() {"value":134217728}
+  scale:i64 = const() {"value":16777216}
+  bias:i64 = int.sub.checked(bias_unsigned,weight_offset)
+  initial:i64 = int.mul.checked(bias,scale)
+  start:usize = const() {"value":0}
+  jump loop(features,weights,inputs,wbase,xbase,start,initial)
+block loop(d0:usize,w0:readbuf,x0:readbuf,wb0:usize,xb0:usize,i0:usize,s0:i64)
+  more:bool = compare.lt(i0,d0)
+  branch more multiply(d0,w0,x0,wb0,xb0,i0,s0) sign(s0)
+block multiply(d1:usize,w1:readbuf,x1:readbuf,wb1:usize,xb1:usize,i1:usize,s1:i64)
+  width1:usize = const() {"value":8}
+  wi1:usize = int.add.checked(wb1,i1)
+  xi1:usize = int.add.checked(xb1,i1)
+  wa1:usize = int.mul.checked(wi1,width1)
+  xa1:usize = int.mul.checked(xi1,width1)
+  we1:u64 = buffer.load.u64.le(w1,wa1)
+  xe1:u64 = buffer.load.u64.le(x1,xa1)
+  wu1:i64 = int.cast(we1) {"mode":"checked"}
+  xu1:i64 = int.cast(xe1) {"mode":"checked"}
+  wo1:i64 = const() {"value":134217728}
+  xo1:i64 = const() {"value":16777216}
+  wv1:i64 = int.sub.checked(wu1,wo1)
+  xv1:i64 = int.sub.checked(xu1,xo1)
+  product:i64 = int.mul.checked(wv1,xv1)
+  total:i64 = int.add.checked(s1,product)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(i1,one)
+  jump loop(d1,w1,x1,wb1,xb1,next,total)
+block sign(value:i64)
+  zero:i64 = const() {"value":0}
+  negative:bool = compare.lt(value,zero)
+  branch negative absolute(value,negative) round(value,negative)
+block absolute(value0:i64,negative0:bool)
+  zero0:i64 = const() {"value":0}
+  magnitude:i64 = int.sub.checked(zero0,value0)
+  jump round(magnitude,negative0)
+block round(magnitude1:i64,negative1:bool)
+  q:i64 = const() {"value":16777216}
+  half:i64 = const() {"value":8388608}
+  two:i64 = const() {"value":2}
+  one2:i64 = const() {"value":1}
+  quotient:i64 = int.div.checked(magnitude1,q)
+  remainder:i64 = int.rem.checked(magnitude1,q)
+  parity:i64 = int.rem.checked(quotient,two)
+  odd:bool = compare.eq(parity,one2)
+  tie:bool = compare.eq(remainder,half)
+  over:bool = compare.gt(remainder,half)
+  odd_tie:bool = bool.and(tie,odd)
+  round_up:bool = bool.or(over,odd_tie)
+  branch round_up increment(quotient,negative1) restore_sign(quotient,negative1)
+block increment(value2:i64,negative2:bool)
+  step:i64 = const() {"value":1}
+  increased:i64 = int.add.checked(value2,step)
+  jump restore_sign(increased,negative2)
+block restore_sign(value3:i64,negative3:bool)
+  branch negative3 negate(value3) finish(value3)
+block negate(value4:i64)
+  zero4:i64 = const() {"value":0}
+  negated:i64 = int.sub.checked(zero4,value4)
+  jump finish(negated)
+block finish(value5:i64)
+  answer:u64 = int.cast(value5) {"mode":"wrap"}
+  ret(answer)
+end

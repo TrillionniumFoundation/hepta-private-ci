@@ -1,0 +1,62 @@
+{
+  "independent_bias_rounding": {
+    "required": 16777216,
+    "sum": 16777215
+  },
+  "independent_weight_rounding": {
+    "negative_accumulator": -16777216,
+    "rejected": true
+  },
+  "joint_quantization": {
+    "corners_and_interior_rows": 6,
+    "valid": true,
+    "weights": [
+      [
+        2396745,
+        0,
+        5592406
+      ],
+      [
+        -2396745,
+        1525201,
+        5592405
+      ],
+      [
+        0,
+        -1525201,
+        5592405
+      ]
+    ]
+  },
+  "limitations": [
+    "No native atomicity test",
+    "No statistical quality claim",
+    "No HCSN state-space or constrained-training equivalence"
+  ],
+  "q24": 16777216,
+  "q24_sharp_l1": {
+    "bound_attained": true,
+    "heads": 16,
+    "value": "1/2097152"
+  },
+  "q24_sharp_linf": {
+    "bound_attained": true,
+    "heads": 16,
+    "value": "15/268435456"
+  },
+  "reference_preflight": {
+    "late_input_rejected_without_write": true,
+    "late_parameter_rejected_without_write": true,
+    "success_tail_unchanged": true
+  },
+  "schema": "hepta.research.simplex-affine.reference.v1",
+  "scope": "Exact synthetic arithmetic; no native HIA, real data, scoring or training.",
+  "small_lattice": {
+    "accumulator_cases": 153,
+    "candidate_outputs_per_case": 15,
+    "global_l1_l2_optimum_verified": true,
+    "heads": 3,
+    "q": 4
+  },
+  "source_sha256": "9dff0129d61484f9eca599b09cd3b42270ef4de212cdd9462817342c70a1bae0"
+}

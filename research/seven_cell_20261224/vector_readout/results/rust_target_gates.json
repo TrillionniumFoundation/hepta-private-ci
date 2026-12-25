@@ -1,0 +1,114 @@
+{
+  "schema": "hepta-rust-target-gates-v1",
+  "snapshot_utc": "2026-12-25T15:03:00.853737+00:00",
+  "base_commit": "f38fe63c81563e378ca9999506b760b3df6ae3af",
+  "source_manifest": "rust_source_manifest.json",
+  "seven_source_files": {
+    "codex-rs/hepta-agentd/src/cell_parameter_reader.rs": "8e1cb8f122db3529287de3dacef0abcba3f57d8430e2da5b12ea4966c8a93d94",
+    "codex-rs/hepta-agentd/tests/sequence_parameters.rs": "9d4e4c9e7a80cecdb601d44cc28c624f235b3c6a6ff960b1c62a43c6e3e6a567",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/affine_tests.rs": "c783a295c863c3d7dcb51ad90fd58cc191a9c675cdd1d2641f1888ee0357c87d",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/material.rs": "72026a010ee97158097af3840f46cf94d60c5a1f2027120cc54bcdc37a9163b4",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/with_current_tests.rs": "778d627d4a4b49f9b622680de48e7cd402dfcd791258dae6fd925554b9d8b5e4",
+    "codex-rs/hepta-infer-worker-host/src/affine_parameter_profile_v1.rs": "9b170a204e5d97286e0edffd192f18344b6fe7d03ed347376004d0b13890cc06",
+    "codex-rs/hepta-infer-worker-host/src/lib.rs": "aa32b4d0370f9e8bdaa2db442a88645e4a968922b4b717c5d2641838a5d91420"
+  },
+  "source_manifest_sha256": "d75d265bbaa47a46c710272f2a21cab0d3610096bd1bce07a9dbee1d3e7f2f54",
+  "target_gates": {
+    "affine_v3": {
+      "exit_code": 0,
+      "tests_run": 10,
+      "passed": 10,
+      "skipped": 0,
+      "new_affine_cases": 5,
+      "source_identity_stable": true,
+      "corrected_receipt": "rust_affine_target_corrected.json",
+      "original_receipt": "rust_affine_target_original.json",
+      "junit": "rust_affine_target.junit.xml"
+    },
+    "affine_plus_reader_v2": {
+      "exit_code": 0,
+      "tests_run": 16,
+      "passed": 16,
+      "skipped": 0,
+      "new_affine_cases": 5,
+      "new_current_material_cases": 6,
+      "source_identity_stable": true,
+      "receipt": "rust_combined_target.json",
+      "junit": "rust_combined_target.junit.xml"
+    }
+  },
+  "package_gates": {
+    "codex-hepta-agentd": {
+      "status": "PENDING_RETEST_AFTER_CODEX_PREREQUISITE_BUILD",
+      "initial_exit_code": 100,
+      "initial_tests_run": 400,
+      "initial_passed": 397,
+      "initial_failed": 3,
+      "default_skipped": 12,
+      "initial_receipt": "rust_agentd_initial.json",
+      "diagnosis": "rust_agentd_prerequisite_failure.json",
+      "remedy_command": [
+        "cargo",
+        "build",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "--locked"
+      ],
+      "tests_skipped_to_hide_failure": false
+    },
+    "codex-hepta-infer-worker-host": {
+      "status": "NOT_YET_RUN"
+    }
+  },
+  "collector_correction": "The original affine receipt preserved tests_run=false because its collector looked under the private Cargo build target. Actual JUnit was found under the isolated checkout codex-rs/target/nextest/local. Corrected receipt adds the original XML hash and 10 executed passes; it does not rerun tests or replace original bytes.",
+  "execution": {
+    "host_alias": "rog",
+    "rust_toolchain": "1.96.0-x86_64-unknown-linux-gnu",
+    "nextest": "0.9.154",
+    "build_jobs": 4,
+    "test_threads": 4,
+    "per_job_memory_limit_bytes": 12884901888,
+    "private_checkout_and_targets": true,
+    "shared_checkout_or_service_modified": false
+  },
+  "artifacts": {
+    "rust_source_manifest.json": {
+      "sha256": "d75d265bbaa47a46c710272f2a21cab0d3610096bd1bce07a9dbee1d3e7f2f54",
+      "bytes": 1469
+    },
+    "rust_affine_target_original.json": {
+      "sha256": "81476fa37827cdf99f1f76667907f81ce6d7966ae8d6b245f7e42887093654fd",
+      "bytes": 2061
+    },
+    "rust_affine_target_corrected.json": {
+      "sha256": "75d125809a814a7c839b62d20517c88ebd441e9a9544dca7c3f591e8075e3da7",
+      "bytes": 3627
+    },
+    "rust_combined_target.json": {
+      "sha256": "b15c70d919251eca2cd011c52dce43b1fe20ebdc39248ecd804fe9235763a93f",
+      "bytes": 5517
+    },
+    "rust_agentd_initial.json": {
+      "sha256": "8379111a9ac2138dd016daf2580a03c12b4ee769e4e830af4a882693a08726a5",
+      "bytes": 5488
+    },
+    "rust_agentd_prerequisite_failure.json": {
+      "sha256": "04f1109552478a9186a38f407f1cc56f5dd592a52a87e2a6b1d0de9d9e386ed1",
+      "bytes": 1097
+    },
+    "rust_affine_target.junit.xml": {
+      "sha256": "1e62ea5e8128fbd93377838205a2784ec0e13978066fcfb2fffb94f2e0b0c041",
+      "bytes": 2454
+    },
+    "rust_combined_target.junit.xml": {
+      "sha256": "8b2f0fa86f68c3c87dd5da6c95ea3a80a4cbb4278ed4d295fb36a7448dbe259b",
+      "bytes": 3788
+    },
+    "rust_target_test_output.txt": {
+      "sha256": "14b6eb65d4f34cc2b87137f14ffdfbed411b8b5b3a4508b955dcfbd42a8a13be",
+      "bytes": 4749
+    }
+  }
+}

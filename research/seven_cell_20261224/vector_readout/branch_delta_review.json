@@ -1,0 +1,709 @@
+{
+  "schema": "hepta.branch-delta-review.v1",
+  "recorded_at_utc": "2026-12-25T13:51:09.662597+00:00",
+  "inventory": {
+    "file": "audit_inventory.json",
+    "sha256": "000a6a521df33b2deb04104d5c3bb436e1133aba5b23462adc1c1ae94cf1ef09",
+    "captured_at_utc": "2026-12-25T13:36:53.991214+00:00",
+    "heads": 5920
+  },
+  "baseline": {
+    "file": "research/seven_cell_20261224/refs.tsv.gz",
+    "uncompressed_sha256": "f6819cb9f0431023e0cf0ae1d0326c01dee1988bd653e1d84e41e7ea796dda80",
+    "heads": 5894,
+    "strict_deltas": [
+      {
+        "file": "refs_delta.json",
+        "sha256": "a4968569912c183ef31f4e99b910790f679de4cf3d0c05e5b4c6155e00c5130e",
+        "heads": 5903,
+        "all_omitted_revisions_verified": true
+      },
+      {
+        "file": "refs_late_delta.json",
+        "sha256": "6d04ac478fba1a4df710c4b6a1fd84d910122b4ff5b70f7daed8b6af9cd6071e",
+        "heads": 5905,
+        "all_omitted_revisions_verified": true,
+        "inventory_late_count_matches": true,
+        "selected_revision_checks": {
+          "feat/cell-mem-credit-fcf2-20261224": true,
+          "main": true,
+          "research/cell-native-gate-pair-20261221-aaa23": true,
+          "research/seven-cell-numerics-20261213-3f9c": true,
+          "rewrite/hia-integrated97-candidate-758fa3df": true,
+          "rewrite/hia-native": true
+        }
+      },
+      {
+        "file": "refs_1930_delta.json",
+        "sha256": "81df25f8489de1360f373cd68cb3fe198dc83b1458033178062889cb24e9dded",
+        "heads": 5905,
+        "all_omitted_revisions_verified": true
+      },
+      {
+        "file": "refs_2045_delta.json",
+        "sha256": "8b4c4ca0258e03c7f180f8bb0ba9360e658eba60ccc5df84317a27032dafe85d",
+        "heads": 5905,
+        "all_omitted_revisions_verified": true
+      }
+    ],
+    "latest_reconstructed_heads": 5905
+  },
+  "versus_initial": {
+    "added": [
+      {
+        "ref": "codex/wsp-evidence-20261225-7b12",
+        "after": "f414ff100fadc8b06df914f1b66d77802e781825"
+      },
+      {
+        "ref": "cursor/fix-main-required-ci-986f",
+        "after": "60216fbecf4f20ef92623a4d4a968afba2382dce"
+      },
+      {
+        "ref": "cursor/repo-hygiene-cleanup-716b",
+        "after": "a4169f1506351c4677034b3f79947022b2aa4ba8"
+      },
+      {
+        "ref": "cursor/rust-rollup-reconcile-666a",
+        "after": "a9d6327fa7f6d7a60a984bd3563ee92de5088e7f"
+      },
+      {
+        "ref": "cursor/rust-wave1-consolidation-74ef",
+        "after": "3f962212900842f0f554f0ccd031cfc748da94d3"
+      },
+      {
+        "ref": "feat/hia-tokenizer-diagnostics-fcf2-20261224",
+        "after": "9c9603ea36f9b67fdf19d69672e4c5358a9dafa0"
+      },
+      {
+        "ref": "feature/public-diagnostic-artifact-boundary-20261224",
+        "after": "9a6673c4d05cc985df642cba4a23e771b3f77567"
+      },
+      {
+        "ref": "fix/hia-tokenizer-producer-fcf2-20261224",
+        "after": "1991b4a27bbe99abb0cf9c2e0ec925537dcc28fb"
+      },
+      {
+        "ref": "fix/rust-bm25-stable-hash-20261225-dot",
+        "after": "5d6ea7e1fa4254f9120eb42c83c50aefe5650cc0"
+      },
+      {
+        "ref": "fix/rust-buildifier-input-20261225-dot",
+        "after": "d3f0a03cabac4000046659a362a9e70376c64093"
+      },
+      {
+        "ref": "fix/rust-codespell-context-20261225-dot",
+        "after": "af892b423dde4a56867f4fd772fbdf1f7ad847d7"
+      },
+      {
+        "ref": "fix/rust-starlark-map-stable-hash-20261225-dot",
+        "after": "345c17c2880e7d3e611417d29a54afad82acb6b6"
+      },
+      {
+        "ref": "fix/rust-time-test-argument-labels-20261225-dot",
+        "after": "ad3f1d3576f26ec46202a06f3a2b5a3b94c6c0e6"
+      },
+      {
+        "ref": "integration/rust-retained-identical-trees-20261225-357cc",
+        "after": "165d08ebfb5366bdbe3965bca42334f4d510d61a"
+      },
+      {
+        "ref": "research/cell-utility-20261224-e814",
+        "after": "485b2e0027682049ffa49a5a799a30f22d10fb7a"
+      },
+      {
+        "ref": "research/hcsn-erlang-flow-20261224-c85f",
+        "after": "12ef25af15e40b53b44b277e61d799f670127b4a"
+      },
+      {
+        "ref": "research/hcsn-hx-encoder-20261224",
+        "after": "112f915f670bee4b1bb50156531bdcd006b264ee"
+      },
+      {
+        "ref": "research/hcsn-paired-renewal-20261225-bb0f",
+        "after": "59031e4f17081770275c27619b8ca7d8d5ef52ab"
+      },
+      {
+        "ref": "research/ndu-hcsn-factorial-20261224-ab77a",
+        "after": "213144e5208ebff808c12d051bd43e95979a80c1"
+      },
+      {
+        "ref": "research/ndu-output-control-20261225-29c216",
+        "after": "ed3a1975a3664d7414f77d231a0cb25b5c5a0f12"
+      },
+      {
+        "ref": "research/ndu-output-portfolio-20261224-2ba69d",
+        "after": "86eb78a3f915f9f0b400f862d83d2657f458640b"
+      },
+      {
+        "ref": "research/seven-cell-credit-transfer-20261224-083a",
+        "after": "68d5180bbc9602e38489528eb76b3cc565b6a800"
+      },
+      {
+        "ref": "research/seven-cell-robust-credit-f6484b50",
+        "after": "546cc15113cb397f4d9748a27e31d845997fd268"
+      },
+      {
+        "ref": "work/row657-main-merge-candidate-22661",
+        "after": "fe95415629ba2baa82856675a52e8a0ee633c55b"
+      },
+      {
+        "ref": "work/source100-main-merge-candidate-22661",
+        "after": "8366f8693acfcd5392e82d95241af55909fad3cb"
+      },
+      {
+        "ref": "work/source100-repairs-candidate-22661",
+        "after": "17bcadac15f341012a8d158b9c6b68333839bf72"
+      }
+    ],
+    "changed": [
+      {
+        "ref": "feat/cell-mem-credit-fcf2-20261224",
+        "before": "daf747f89c32a3937db88c599522ef5842b191f0",
+        "after": "77db76adc3fde321d5b21cd4d3daac2f619e5225"
+      },
+      {
+        "ref": "fix/rust-consolidation-core-png-fixture-20261212-5757",
+        "before": "d9a88a5dc9cec673bfb8783dbd2ebbecbcc4ae2e",
+        "after": "a82d3856a3b46bd8178d706d83a175b3b2d65225"
+      },
+      {
+        "ref": "fix/rust-consolidation-windows-importer-argument-labels-20261220-5757",
+        "before": "18591630130dea22ca121a7d381b1ce36d2af225",
+        "after": "477940276df023c0a67ca364f919524a609dbdb3"
+      },
+      {
+        "ref": "fix/rust-i18n-config-explicit-borrow-lifetimes-20261214-5757",
+        "before": "c704ce5c87ebe20bbaf814603b7d293f512a759c",
+        "after": "7c18b5290936450b8ea5b94cfcac015659fa6b14"
+      },
+      {
+        "ref": "fix/rust-i18n-parser-boundary-regressions-20261220-5757",
+        "before": "37e24d85dd861bc16b37eaf70d04ee078a1d5e60",
+        "after": "faca5f9265bacc8874aa74ee2eecfdad1cc8ae4a"
+      },
+      {
+        "ref": "fix/rust-image-png-fixed-lossless-filter-20261214-5757",
+        "before": "1a217f0964874f548e97a6b9ca4bfc291c247cea",
+        "after": "dfdde9e73569bdf40b4bf8778478d5535782ec19"
+      },
+      {
+        "ref": "integration/rust-consolidation-ope-original-ratio-ess-20261212-5876",
+        "before": "f0683e8b22e76e40d07c9cae329e9cc1f34f7f03",
+        "after": "23bd90cc91bef5d44ecffff916ec407facc69ccc"
+      },
+      {
+        "ref": "integration/rust-reviewed102-full-ci-22661",
+        "before": "1ba9eb17433eba64c382c85898bcd6255d67443f",
+        "after": "19c9012b82979ce0fca6d518167aa46a247e06aa"
+      },
+      {
+        "ref": "main",
+        "before": "fd736034772fe27e3b7717aca8883909eea30843",
+        "after": "c85ff8b89a7111f5deb37e0c42434ab78dac2026"
+      },
+      {
+        "ref": "research/cell-native-gate-pair-20261221-aaa23",
+        "before": "3a6be922e44081db8c0c28a3970d43838e8f016e",
+        "after": "3c3ceeda60689fb16cc51c16f2416ef72471b6ed"
+      },
+      {
+        "ref": "research/ndu-completion-control-20261219-ec2b",
+        "before": "fd6c6948b069a2c465978be51d0f0cfbb74136f3",
+        "after": "693c36af535b4dbaa6a2e7705b5eebf04da4392b"
+      },
+      {
+        "ref": "rewrite/hia-native",
+        "before": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+        "after": "5eeba506eb6f90df4a8cb1133b2309ee1fd03673"
+      }
+    ],
+    "removed": []
+  },
+  "versus_latest_reconstructed": {
+    "added": [
+      {
+        "ref": "codex/wsp-evidence-20261225-7b12",
+        "after": "f414ff100fadc8b06df914f1b66d77802e781825"
+      },
+      {
+        "ref": "cursor/fix-main-required-ci-986f",
+        "after": "60216fbecf4f20ef92623a4d4a968afba2382dce"
+      },
+      {
+        "ref": "cursor/repo-hygiene-cleanup-716b",
+        "after": "a4169f1506351c4677034b3f79947022b2aa4ba8"
+      },
+      {
+        "ref": "cursor/rust-rollup-reconcile-666a",
+        "after": "a9d6327fa7f6d7a60a984bd3563ee92de5088e7f"
+      },
+      {
+        "ref": "cursor/rust-wave1-consolidation-74ef",
+        "after": "3f962212900842f0f554f0ccd031cfc748da94d3"
+      },
+      {
+        "ref": "fix/rust-bm25-stable-hash-20261225-dot",
+        "after": "5d6ea7e1fa4254f9120eb42c83c50aefe5650cc0"
+      },
+      {
+        "ref": "fix/rust-buildifier-input-20261225-dot",
+        "after": "d3f0a03cabac4000046659a362a9e70376c64093"
+      },
+      {
+        "ref": "fix/rust-codespell-context-20261225-dot",
+        "after": "af892b423dde4a56867f4fd772fbdf1f7ad847d7"
+      },
+      {
+        "ref": "fix/rust-starlark-map-stable-hash-20261225-dot",
+        "after": "345c17c2880e7d3e611417d29a54afad82acb6b6"
+      },
+      {
+        "ref": "fix/rust-time-test-argument-labels-20261225-dot",
+        "after": "ad3f1d3576f26ec46202a06f3a2b5a3b94c6c0e6"
+      },
+      {
+        "ref": "integration/rust-retained-identical-trees-20261225-357cc",
+        "after": "165d08ebfb5366bdbe3965bca42334f4d510d61a"
+      },
+      {
+        "ref": "research/hcsn-erlang-flow-20261224-c85f",
+        "after": "12ef25af15e40b53b44b277e61d799f670127b4a"
+      },
+      {
+        "ref": "research/hcsn-paired-renewal-20261225-bb0f",
+        "after": "59031e4f17081770275c27619b8ca7d8d5ef52ab"
+      },
+      {
+        "ref": "research/ndu-output-control-20261225-29c216",
+        "after": "ed3a1975a3664d7414f77d231a0cb25b5c5a0f12"
+      },
+      {
+        "ref": "research/seven-cell-robust-credit-f6484b50",
+        "after": "546cc15113cb397f4d9748a27e31d845997fd268"
+      }
+    ],
+    "changed": [
+      {
+        "ref": "feat/cell-mem-credit-fcf2-20261224",
+        "before": "0709c7d3d80f1ee1a3a0216b5b5fc2c7a2650089",
+        "after": "77db76adc3fde321d5b21cd4d3daac2f619e5225"
+      },
+      {
+        "ref": "fix/rust-consolidation-core-png-fixture-20261212-5757",
+        "before": "d9a88a5dc9cec673bfb8783dbd2ebbecbcc4ae2e",
+        "after": "a82d3856a3b46bd8178d706d83a175b3b2d65225"
+      },
+      {
+        "ref": "fix/rust-consolidation-windows-importer-argument-labels-20261220-5757",
+        "before": "18591630130dea22ca121a7d381b1ce36d2af225",
+        "after": "477940276df023c0a67ca364f919524a609dbdb3"
+      },
+      {
+        "ref": "fix/rust-i18n-config-explicit-borrow-lifetimes-20261214-5757",
+        "before": "c704ce5c87ebe20bbaf814603b7d293f512a759c",
+        "after": "7c18b5290936450b8ea5b94cfcac015659fa6b14"
+      },
+      {
+        "ref": "fix/rust-i18n-parser-boundary-regressions-20261220-5757",
+        "before": "37e24d85dd861bc16b37eaf70d04ee078a1d5e60",
+        "after": "faca5f9265bacc8874aa74ee2eecfdad1cc8ae4a"
+      },
+      {
+        "ref": "fix/rust-image-png-fixed-lossless-filter-20261214-5757",
+        "before": "1a217f0964874f548e97a6b9ca4bfc291c247cea",
+        "after": "dfdde9e73569bdf40b4bf8778478d5535782ec19"
+      },
+      {
+        "ref": "integration/rust-consolidation-ope-original-ratio-ess-20261212-5876",
+        "before": "f0683e8b22e76e40d07c9cae329e9cc1f34f7f03",
+        "after": "23bd90cc91bef5d44ecffff916ec407facc69ccc"
+      },
+      {
+        "ref": "integration/rust-reviewed102-full-ci-22661",
+        "before": "8366f8693acfcd5392e82d95241af55909fad3cb",
+        "after": "19c9012b82979ce0fca6d518167aa46a247e06aa"
+      },
+      {
+        "ref": "research/cell-native-gate-pair-20261221-aaa23",
+        "before": "7f306261003a8daa5fb63c5041c59c1d090b150f",
+        "after": "3c3ceeda60689fb16cc51c16f2416ef72471b6ed"
+      },
+      {
+        "ref": "research/hcsn-hx-encoder-20261224",
+        "before": "6f9d0924af9e4d2c0f8f737ec138da58cbcfb8b7",
+        "after": "112f915f670bee4b1bb50156531bdcd006b264ee"
+      },
+      {
+        "ref": "research/ndu-completion-control-20261219-ec2b",
+        "before": "442237177b25f117e65b63652b2813cc2d6006b5",
+        "after": "693c36af535b4dbaa6a2e7705b5eebf04da4392b"
+      },
+      {
+        "ref": "research/ndu-hcsn-factorial-20261224-ab77a",
+        "before": "a2ea014de85862648ff8151512228015ea33c1fc",
+        "after": "213144e5208ebff808c12d051bd43e95979a80c1"
+      },
+      {
+        "ref": "research/seven-cell-credit-transfer-20261224-083a",
+        "before": "af406e7d8c3dbb814a1d3beab9a4d4b15213707d",
+        "after": "68d5180bbc9602e38489528eb76b3cc565b6a800"
+      },
+      {
+        "ref": "rewrite/hia-native",
+        "before": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+        "after": "5eeba506eb6f90df4a8cb1133b2309ee1fd03673"
+      },
+      {
+        "ref": "work/row657-main-merge-candidate-22661",
+        "before": "f7813e41dec3ca7b4ee0ea9fd8fa5541e890af80",
+        "after": "fe95415629ba2baa82856675a52e8a0ee633c55b"
+      }
+    ],
+    "removed": []
+  },
+  "delta_counts": {
+    "added": 15,
+    "changed": 15,
+    "removed": 0
+  },
+  "keyword_focus": {
+    "terms": [
+      "cell",
+      "stem",
+      "biomimic",
+      "lineage",
+      "ndu",
+      "memory",
+      "credit"
+    ],
+    "entries": [
+      {
+        "ref": "research/ndu-output-control-20261225-29c216",
+        "after": "ed3a1975a3664d7414f77d231a0cb25b5c5a0f12",
+        "change": "added",
+        "matched_terms": [
+          "ndu"
+        ]
+      },
+      {
+        "ref": "research/seven-cell-robust-credit-f6484b50",
+        "after": "546cc15113cb397f4d9748a27e31d845997fd268",
+        "change": "added",
+        "matched_terms": [
+          "cell",
+          "credit"
+        ]
+      },
+      {
+        "ref": "feat/cell-mem-credit-fcf2-20261224",
+        "before": "0709c7d3d80f1ee1a3a0216b5b5fc2c7a2650089",
+        "after": "77db76adc3fde321d5b21cd4d3daac2f619e5225",
+        "change": "changed",
+        "matched_terms": [
+          "cell",
+          "credit"
+        ]
+      },
+      {
+        "ref": "research/cell-native-gate-pair-20261221-aaa23",
+        "before": "7f306261003a8daa5fb63c5041c59c1d090b150f",
+        "after": "3c3ceeda60689fb16cc51c16f2416ef72471b6ed",
+        "change": "changed",
+        "matched_terms": [
+          "cell"
+        ]
+      },
+      {
+        "ref": "research/ndu-completion-control-20261219-ec2b",
+        "before": "442237177b25f117e65b63652b2813cc2d6006b5",
+        "after": "693c36af535b4dbaa6a2e7705b5eebf04da4392b",
+        "change": "changed",
+        "matched_terms": [
+          "ndu"
+        ]
+      },
+      {
+        "ref": "research/ndu-hcsn-factorial-20261224-ab77a",
+        "before": "a2ea014de85862648ff8151512228015ea33c1fc",
+        "after": "213144e5208ebff808c12d051bd43e95979a80c1",
+        "change": "changed",
+        "matched_terms": [
+          "ndu"
+        ]
+      },
+      {
+        "ref": "research/seven-cell-credit-transfer-20261224-083a",
+        "before": "af406e7d8c3dbb814a1d3beab9a4d4b15213707d",
+        "after": "68d5180bbc9602e38489528eb76b3cc565b6a800",
+        "change": "changed",
+        "matched_terms": [
+          "cell",
+          "credit"
+        ]
+      }
+    ]
+  },
+  "reviewed_four": [
+    {
+      "ref": "research/cell-typed-owner-20261222-aaa23",
+      "reviewed_commit": "f42e3301166abb982cf98653c71f2cee1fd436d9",
+      "baseline_commit": "f42e3301166abb982cf98653c71f2cee1fd436d9",
+      "inventory_commit": "f42e3301166abb982cf98653c71f2cee1fd436d9",
+      "fresh_commit": "f42e3301166abb982cf98653c71f2cee1fd436d9",
+      "still_at_reviewed_revision": true
+    },
+    {
+      "ref": "research/seven-cell-credit-transfer-20261224-083a",
+      "reviewed_commit": "68d5180bbc9602e38489528eb76b3cc565b6a800",
+      "baseline_commit": "af406e7d8c3dbb814a1d3beab9a4d4b15213707d",
+      "inventory_commit": "68d5180bbc9602e38489528eb76b3cc565b6a800",
+      "fresh_commit": "68d5180bbc9602e38489528eb76b3cc565b6a800",
+      "still_at_reviewed_revision": true
+    },
+    {
+      "ref": "research/cell-utility-20261224-e814",
+      "reviewed_commit": "485b2e0027682049ffa49a5a799a30f22d10fb7a",
+      "baseline_commit": "485b2e0027682049ffa49a5a799a30f22d10fb7a",
+      "inventory_commit": "485b2e0027682049ffa49a5a799a30f22d10fb7a",
+      "fresh_commit": "485b2e0027682049ffa49a5a799a30f22d10fb7a",
+      "still_at_reviewed_revision": true
+    },
+    {
+      "ref": "feat/cell-mem-credit-fcf2-20261224",
+      "reviewed_commit": "77db76adc3fde321d5b21cd4d3daac2f619e5225",
+      "baseline_commit": "0709c7d3d80f1ee1a3a0216b5b5fc2c7a2650089",
+      "inventory_commit": "77db76adc3fde321d5b21cd4d3daac2f619e5225",
+      "fresh_commit": "77db76adc3fde321d5b21cd4d3daac2f619e5225",
+      "still_at_reviewed_revision": true
+    }
+  ],
+  "targeted_fresh_check": {
+    "captured_at_utc": "2026-12-25T13:51:09.677084+00:00",
+    "stdout_sha256": "cf9da7ed1f7d66005292327ba513537de2202302a58072bbdea2350e324ae77a",
+    "heads": {
+      "feat/cell-mem-credit-fcf2-20261224": "77db76adc3fde321d5b21cd4d3daac2f619e5225",
+      "research/cell-native-gate-pair-20261221-aaa23": "3c3ceeda60689fb16cc51c16f2416ef72471b6ed",
+      "research/cell-typed-owner-20261222-aaa23": "f42e3301166abb982cf98653c71f2cee1fd436d9",
+      "research/cell-utility-20261224-e814": "485b2e0027682049ffa49a5a799a30f22d10fb7a",
+      "research/hia-vector-readout-c484-20261225": "b62e79e807c3881e4d696bc7cb61e8207cdceb65",
+      "research/ndu-output-control-20261225-29c216": "429ece6c5ab5f81fcd1ef28a3b45a6083ee92693",
+      "research/seven-cell-credit-transfer-20261224-083a": "68d5180bbc9602e38489528eb76b3cc565b6a800",
+      "research/seven-cell-robust-credit-f6484b50": "546cc15113cb397f4d9748a27e31d845997fd268"
+    },
+    "scope": "Four audited refs, three selected candidates and our branch only; not a new full-remote snapshot."
+  },
+  "own_branch_excluded": {
+    "ref": "research/hia-vector-readout-c484-20261225",
+    "fresh_commit": "b62e79e807c3881e4d696bc7cb61e8207cdceb65",
+    "present_in_inventory": false
+  },
+  "scope": {
+    "all_inventory_ref_metadata_compared": true,
+    "all_source_reviewed": false,
+    "bulk_blob_download": false,
+    "tree_fetch_only_for": [
+      "research/seven-cell-robust-credit-f6484b50",
+      "research/cell-native-gate-pair-20261221-aaa23",
+      "research/ndu-output-control-20261225-29c216"
+    ],
+    "methods": "Filtered fetch, name-only paths, no-rename name-only diffs, targeted public report/code reads. Other changed refs remain metadata; names alone cannot exclude relevant work.",
+    "withdrawn_or_private_payload_read": false
+  },
+  "focused_read_sources": [
+    {
+      "commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "path": "research/seven_cell_robust_credit/README.md",
+      "sha256": "2f09ddc270eef882ad778dfac34183a91fc8b23226d7c238cc9546776c06ea02",
+      "bytes": 32031,
+      "coverage": "document read"
+    },
+    {
+      "commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "path": "research/seven_cell_robust_credit/CJ06.md",
+      "sha256": "9182c77a1787dd04dbac8066761e9e04b7ff472998852603dd1c62208673ddee",
+      "bytes": 4113,
+      "coverage": "document read"
+    },
+    {
+      "commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "path": "research/seven_cell_robust_credit/AGENTD.md",
+      "sha256": "4c9759886c55659bb50e401e881c13f34c786fbcdb1b5cc77615a8ced9f3f289",
+      "bytes": 9473,
+      "coverage": "document read"
+    },
+    {
+      "commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "path": "research/seven_cell_robust_credit/CANDIDATE.md",
+      "sha256": "39b5a654196441e891ca1e2347cbd5a607353cc6daf32a415cde0b35e02fbed4",
+      "bytes": 5660,
+      "coverage": "document read"
+    },
+    {
+      "commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "path": "research/seven_cell_robust_credit/candidate_image.py",
+      "sha256": "dc1505347bb9095d52cd22a2839d998fda6de0ace9959eeeaa29b4c50806e38a",
+      "bytes": 5816,
+      "coverage": "targeted code sections, not full branch audit"
+    },
+    {
+      "commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "path": "research/seven_cell_robust_credit/artifact_set.py",
+      "sha256": "bc738f155e146b99c06dad3cbc1154eee40c5a67fe68ba0171a8d66c298ae41b",
+      "bytes": 15182,
+      "coverage": "targeted code sections, not full branch audit"
+    },
+    {
+      "commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "path": "research/seven_cell_robust_credit/register_live.hepta",
+      "sha256": "8799a348102fa48fc83357a78e845160fd89fde08bcf3460edd5200462d88ebc",
+      "bytes": 23231,
+      "coverage": "targeted code sections, not full branch audit"
+    },
+    {
+      "commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "path": "research/seven_cell_robust_credit/BATCH.md",
+      "sha256": "3aa26792dcee255404032cd080f773bed174889048e1a7f3f670db64578d3202",
+      "bytes": 4396,
+      "coverage": "document read"
+    },
+    {
+      "commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "path": "research/seven_cell_robust_credit/QUARTER.md",
+      "sha256": "6405af06a47694d6757f88f903154f77b9376f75303815a3d8c4eea945b5dfde",
+      "bytes": 6989,
+      "coverage": "document read"
+    },
+    {
+      "commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "path": "research/seven_cell_robust_credit/QUARTER_OPTIMISM.md",
+      "sha256": "497130072639e774d7ff57b301dc730c6cf4d8076b303f912409f0a58439e5ba",
+      "bytes": 2519,
+      "coverage": "document read"
+    },
+    {
+      "commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "path": "research/seven_cell_robust_credit/QUARTER_HOST.md",
+      "sha256": "3285b7d4ac7e184df8d7146e8f4d61ddf421d7ff1083d6fbfca38fdd33729237",
+      "bytes": 5467,
+      "coverage": "document read"
+    },
+    {
+      "commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "path": "research/seven_cell_robust_credit/MONTH_PLAN.md",
+      "sha256": "de0ef7c0eb1cc92165f78d8b0339e8f3556221e45e99407dda134396d0bb0ece",
+      "bytes": 4172,
+      "coverage": "document read"
+    },
+    {
+      "commit": "3c3ceeda60689fb16cc51c16f2416ef72471b6ed",
+      "path": "research/cell_system_audit_20261225/cell_architecture_progress_v1/REPORT_ZH.md",
+      "sha256": "96850c24a9eb59c0cd0e2376d918b27cae6a44dcdecd4f6d5aa4ef4bf42831c4",
+      "bytes": 15981,
+      "coverage": "document read"
+    },
+    {
+      "commit": "3c3ceeda60689fb16cc51c16f2416ef72471b6ed",
+      "path": "research/cell_system_audit_20261225/selected_next_use_v1/README_ZH.md",
+      "sha256": "cdd2513f1eeb7421a092b8e08ddaf85495c3c0e0c414d5b241c96181fbbfe2fa",
+      "bytes": 4359,
+      "coverage": "document read"
+    },
+    {
+      "commit": "3c3ceeda60689fb16cc51c16f2416ef72471b6ed",
+      "path": "research/cell_system_audit_20261225/moment_reader_validation_v1/REPORT_ZH.md",
+      "sha256": "04428533cddcb619ffaf15b487f17ebec30f373151f90ce7ab423535321ca0c4",
+      "bytes": 5173,
+      "coverage": "document read"
+    },
+    {
+      "commit": "93e79359785803ff055f9bd7e1b972f1cf2ba1dd",
+      "path": "experiments/multimodal_output_portfolio/natural_four_modality_audit_20261225/README_ZH.md",
+      "sha256": "fbe60cd62d3b585cbdb8b49e40906e48d8a7a773ad046e69b9fb9461fbf071ba",
+      "bytes": 17263,
+      "coverage": "document read"
+    },
+    {
+      "commit": "93e79359785803ff055f9bd7e1b972f1cf2ba1dd",
+      "path": "experiments/multimodal_output_portfolio/direct_restart_20261225/results/qualification_v1/QUALIFICATION_RESULTS_ZH.md",
+      "sha256": "c3fcd9199f781434a65272f2e94fb567875e038fe6cdd23d539794511859dee7",
+      "bytes": 3229,
+      "coverage": "document read"
+    }
+  ],
+  "audit_document_update": {
+    "path": "research/seven_cell_20261224/vector_readout/AUDIT_AND_PLAN_ZH.md",
+    "sha256": "b3ed8baf558cae7c74897311208c7b56810e18bc22a0ad5d84360d89de6871f3"
+  },
+  "findings": [
+    {
+      "ref": "research/seven-cell-robust-credit-f6484b50",
+      "read_commit": "546cc15113cb397f4d9748a27e31d845997fd268",
+      "progress": [
+        "Previously omitted CJ06 shared Temporal/MEM journal and witness, optional ordinary Agentd learning with two-generation cold read.",
+        "21 libraries / 25 exports: 20 scalar modules and one fixed persistent-register buffer f0, extents [68,88,68]; not a matrix readout. Packed scalar ACT batching also predates our work.",
+        "Quarterly 24000 records / 192000 positions per method: primary error 68337279, reads 142380, net 14831471, gain vs initial 138039, gain vs strongest primary control 58862.",
+        "Primary per-series difference clipped to +/-512 becomes -52119. Secondary net 16020768 and gain vs B four-way 49438, with 659298 excess error, 11074 fewer reads, and -12929 after omitting its best group.",
+        "Controlled 128-task Agentd ledger retains 34 positive, 56 zero, 38 negative utility records; sum 500."
+      ],
+      "limits": [
+        "CJ06 commits are separate, not business-atomic publication.",
+        "Controlled services and test keys are not independent production evaluation or default activation.",
+        "Compute/transport/verification not converted into quarterly task points; gains are tail/price-sensitive.",
+        "Posthoc correction is not independent confirmation; monthly equal-read-cost transfer inspected only as protocol.",
+        "Upstream gates were not rerun and overlapping counts must not be summed."
+      ]
+    },
+    {
+      "ref": "research/cell-native-gate-pair-20261221-aaa23",
+      "read_commit": "3c3ceeda60689fb16cc51c16f2416ef72471b6ed",
+      "progress": [
+        "Original selected ArtifactOwner consumed by one fresh ordinary Reader: identical Q24 score 8235710, durable outer exit.",
+        "Fixed V2 151 pairs / 302 Reader calls: Brier 0.25000231079856844 -> 0.24717996602520115."
+      ],
+      "limits": [
+        "Fresh consumer parameter owner does not recover the old CellParameterOwner.",
+        "Reused input is consistency evidence, not a new independent generalization example.",
+        "Physical I/O completeness, native update / independent E owner / production release remain open."
+      ]
+    },
+    {
+      "ref": "research/ndu-output-control-20261225-29c216",
+      "inventory_commit": "ed3a1975a3664d7414f77d231a0cb25b5c5a0f12",
+      "fetched_and_read_commit": "93e79359785803ff055f9bd7e1b972f1cf2ba1dd",
+      "fresh_remote_commit": "429ece6c5ab5f81fcd1ef28a3b45a6083ee92693",
+      "followup_review": {
+        "root_observed_remote_commit": "2da76ba2706f226b9183ca3a16e3c7d138e5cf9d",
+        "fetched_metadata_and_focused_read_commit": "2da76ba2706f226b9183ca3a16e3c7d138e5cf9d",
+        "range_from": "93e79359785803ff055f9bd7e1b972f1cf2ba1dd",
+        "commits_in_range": ["55c3875765", "429ece6c5a", "83cbbcdcac", "ab763cbcc8", "2da76ba270"],
+        "coverage": "Metadata diff plus listed public reports, synthetic qualification summary and sample_token implementation only; no natural media, private targets, parameters or withdrawn originals read. No upstream experiment rerun.",
+        "read_paths": [
+          "experiments/multimodal_output_portfolio/control_qualification_20261225_418/README_ZH.md",
+          "experiments/multimodal_output_portfolio/hepta_initial_state_20261225/INPUT_CONTRACT_REPAIR_ZH.md",
+          "experiments/multimodal_output_portfolio/hepta_all_boundary_control_20261225/native_validation_replay_v1/RESULTS_ZH.md",
+          "experiments/multimodal_output_portfolio/recursive_observable_feedback_20261225/THEORY_ZH.md",
+          "experiments/multimodal_output_portfolio/recursive_observable_feedback_20261225/LOCAL_QUALIFICATION.json",
+          "experiments/multimodal_output_portfolio/audit_20261225_418/LATEST_RESULTS_REVIEW.json",
+          "codex-rs/hepta-neuron/src/hcsn_qvi_output_model.rs"
+        ],
+        "progress": [
+          "1024 original-validation native/NumPy comparisons now include 59 depth-2 paths and 128 refinements; maximum absolute error 1.1546319456101628e-14. Not new holdout or new training.",
+          "Frozen-policy input admission and categorical CDF/zero-probability fallback repaired; upstream 352 Rust passed, 0 skipped retained, not rerun here.",
+          "Actual Colab standard CPU qualification of observable-feedback and moment-calibration validators; training_performed false and no natural benchmark loaded.",
+          "Finite non-entropic preference-state recursion qualified locally: 162 configurations, 2484 independent policies, zero maximum Bellman/enumeration difference; no HCSN execution or model training.",
+          "Latest review of retained historical results records both all8 selections static, selected continuous paths with zero allocator calls, and zero independent confirmation examples. This is historical result review, not new execution."
+        ],
+        "interpretation": "The earlier 93e interface-only scope is no longer an adequate description of the full 2da head: it now adds real numerical verification and source fixes. No new natural-model training or independent confirmation is established by this delta."
+      },
+      "progress": [
+        "Public interface audit locates older 16-context/four-modality bank, 64 real encoder forwards, head8 anchor and one 825228-coordinate stateful update.",
+        "Earlier proxy gain opposed actual codec degradation; the inspected interface audit reran no natural training."
+      ],
+      "limits": [
+        "429ece6 metadata observation is retained as the earlier snapshot; the bounded followup_review separately records focused content reads through 2da76ba, without claiming whole-branch review.",
+        "No private media, targets, parameters or withdrawn evidence read.",
+        "Inspected direct-restart document is qualification, not later completed real-data training results."
+      ]
+    }
+  ]
+}

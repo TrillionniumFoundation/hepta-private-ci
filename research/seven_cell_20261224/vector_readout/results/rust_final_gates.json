@@ -1,0 +1,142 @@
+{
+  "schema": "hepta-rust-final-package-gates-v1",
+  "base_commit": "f38fe63c81563e378ca9999506b760b3df6ae3af",
+  "source_manifest": "rust_final_source_manifest.json",
+  "source_manifest_sha256": "b362bc7e41e605285a59675fc09d8add2409b3a6b16be4441ef48230ca5fc89a",
+  "all_seven_source_hashes_match_parent_worktree": true,
+  "cargo_lock_sha256": "9351a61a3b88f79c769dfa0d399bfc4e7c5327c252142d59d1be2a6e1ae14e59",
+  "toolchain": "1.96.0-x86_64-unknown-linux-gnu",
+  "nextest_version": "0.9.154",
+  "runner": "isolated authorized ROG CPU executor",
+  "cpu_quota_percent": 400,
+  "memory_limit_bytes": 12884901888,
+  "shared_checkouts_targets_tools_services_unchanged": true,
+  "gates": {
+    "target": {
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "sequence_parameters",
+        "--locked",
+        "--test-threads",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 21.34480484481901,
+      "source_identity_stable": true,
+      "qualifies_requested_gate": true,
+      "nextest_summary": "17 tests run: 17 passed, 0 skipped",
+      "junit_recorded_passed": 17,
+      "junit_failed": 0,
+      "junit_sha256": "c345109b44bd2cbef504795dd3692505b82d38c632c5f94860689b3a1a94d1dc"
+    },
+    "agentd": {
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--test-threads",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 89.9970424240455,
+      "source_identity_stable": true,
+      "qualifies_requested_gate": true,
+      "nextest_summary": "401 tests run: 401 passed, 12 skipped",
+      "junit_recorded_passed": 401,
+      "junit_failed": 0,
+      "junit_sha256": "9d55b281be214b3f85d8a81393c8526fd88453aea37563b62084d6d68eefa4ee"
+    },
+    "worker_host": {
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--test-threads",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 54.81884774193168,
+      "source_identity_stable": true,
+      "qualifies_requested_gate": true,
+      "nextest_summary": "197 tests run: 197 passed, 0 skipped",
+      "junit_recorded_passed": 197,
+      "junit_failed": 0,
+      "junit_sha256": "9f8d26555836056673a046042a9379312e44a0935bd6b1dd392757c8a18a3660"
+    }
+  },
+  "skip_accounting": "agentd nextest reports 401 executed and 12 skipped by the existing local profile; its JUnit contains only the 401 executed cases, hence zero skipped JUnit nodes. Worker-host reports 197 executed and zero skipped. No exclusion was added. The 17 target cases are included in the 401 agentd cases, not independent additional coverage.",
+  "prerequisite_failure_retained": "rust_agentd_initial.json retains the first full package result with 397 pass and 3 missing-CARGO_BIN_EXE_codex failures. A real codex-cli prerequisite was built in the same private target; all three cases passed in the final full package.",
+  "previous_failed_cases_now_passed": [
+    {
+      "name": "actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+      "classname": "codex-hepta-agentd::native_terminal_capture_driver",
+      "timestamp": "2026-12-25T10:16:47.412-05:00",
+      "time": "1.225"
+    },
+    {
+      "name": "actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+      "classname": "codex-hepta-agentd::native_terminal_capture_durable_driver",
+      "timestamp": "2026-12-25T10:16:47.686-05:00",
+      "time": "1.235"
+    },
+    {
+      "name": "cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+      "classname": "codex-hepta-agentd::native_terminal_capture_durable_history",
+      "timestamp": "2026-12-25T10:16:48.403-05:00",
+      "time": "1.071"
+    }
+  ],
+  "collector_correction_retained": "rust_affine_target_original.json retains the original tests_run:false field caused by an incorrect JUnit lookup path; rust_affine_target_corrected.json and exact XML preserve the correction without rerunning the original 10 tests.",
+  "clippy_status": "Scoped just fix and just fmt completed before final gates. Clippy emitted warnings; two unrelated auto-fixes were recorded then restored to the exact base in the isolated checkout before tests. No post-test source change.",
+  "scope_limit": "These are two package gates on the pinned seven-file patch, not a full-workspace gate, native-loader integration, or proof of RSI.",
+  "artifacts": {
+    "rust_final_source_manifest.json": {
+      "sha256": "b362bc7e41e605285a59675fc09d8add2409b3a6b16be4441ef48230ca5fc89a",
+      "bytes": 1679
+    },
+    "rust_final_target.json": {
+      "sha256": "a43edf39be2f90a95896623956b7566eabfb105fa04d7d37dac01471cac23cdd",
+      "bytes": 5701
+    },
+    "rust_final_agentd.json": {
+      "sha256": "588a8f7560c87c261faed7bdab07f9224dbe132ef2cb4019959d7739e5e10dfb",
+      "bytes": 5658
+    },
+    "rust_final_worker_host.json": {
+      "sha256": "8e69115a39ac30ff3e622c27e678c2808c927575f81941b4c228f3b7474d12e3",
+      "bytes": 3350
+    },
+    "rust_final_codex_build.json": {
+      "sha256": "4e512fb111eb94592495573d93e46377ce4eb69498c027e0b8db87a8792886c8",
+      "bytes": 438
+    },
+    "rust_final_fix_fmt.json": {
+      "sha256": "bb9a1c78dd514a3e3b8073288971bcaf823446f77de32cf73d3cd6ee89ed2b95",
+      "bytes": 1807
+    },
+    "rust_final_target.junit.xml": {
+      "sha256": "c345109b44bd2cbef504795dd3692505b82d38c632c5f94860689b3a1a94d1dc",
+      "bytes": 3992
+    },
+    "rust_final_agentd.junit.xml": {
+      "sha256": "9d55b281be214b3f85d8a81393c8526fd88453aea37563b62084d6d68eefa4ee",
+      "bytes": 87500
+    },
+    "rust_final_worker_host.junit.xml": {
+      "sha256": "9f8d26555836056673a046042a9379312e44a0935bd6b1dd392757c8a18a3660",
+      "bytes": 44462
+    },
+    "rust_final_test_output.txt": {
+      "sha256": "4dc651666287d1040896cb7e942c0e8da535f0bb47ea413035c87459729f463c",
+      "bytes": 5205
+    }
+  }
+}
