@@ -1,0 +1,75 @@
+{
+  "accounting": "CPU includes independent reference arithmetic; operation counter includes explicit budgeted core operations only. Pre-execution source/protocol reads and outer tool logs are separate from closed data-domain output accounting.",
+  "actual_graph_inputs": 0,
+  "actual_model_inputs": 0,
+  "event": "wsp0b80-global-hinge-action-gate-synthetic-once-v1",
+  "failure": "retain original unique event and partial results; no automatic retry or changed limits",
+  "fixed_axes": {
+    "breakpoint_cases": 540,
+    "deterministic_policy_cases": 480,
+    "global_utility_lower_bound_checks": 1920,
+    "invalid_core_inputs": 8,
+    "performance_identities": 960,
+    "unresolved_eta_rejection": 1,
+    "world_fixtures": 2
+  },
+  "gradient_steps": 0,
+  "model_forwards": 0,
+  "resources": {
+    "AS_bytes": 268435456,
+    "CPU_soft_hard_seconds": [
+      12,
+      13
+    ],
+    "NOFILE": 64,
+    "alarm_seconds": 20,
+    "arithmetic_CPU_seconds": 10,
+    "arithmetic_operation_cap": 2000000,
+    "arithmetic_wall_seconds": 17,
+    "nice_min": 15,
+    "outer_timeout_KILL_seconds": 25,
+    "preoperation_bits": 32770,
+    "rational_bits": 16384,
+    "single_CPU": true,
+    "single_output_max": 2097152,
+    "terminal_reserve": 262144,
+    "total_output_including_lock": 4194304
+  },
+  "schema": "hepta.global-hinge-action-gate-synthetic.v1",
+  "scope": "independent all-breakpoint and finite-path synthetic qualification only",
+  "sources": {
+    "MATHEMATICS_ZH.md": {
+      "bytes": 8222,
+      "sha256": "72abd50079b5e0f3ae8a49fb66a5effd3ad72aacd224870850e1ba3dfb060409"
+    },
+    "common_threshold.py": {
+      "bytes": 564,
+      "sha256": "62818a8121b73f839de14b5c8dc79473534af49d92b6126557e27d2496adee55"
+    },
+    "directed_mixture.py": {
+      "bytes": 7467,
+      "sha256": "a5244e46060a2ea02b8c82493928461a890e805bf268b12415ce6032ade38f3c"
+    },
+    "exact_math.py": {
+      "bytes": 3281,
+      "sha256": "7cfb97e00d4cd84a0ed0ff9c7eef3fe332ad11fd22b6879b055899ad08f149cb"
+    },
+    "loss_core.py": {
+      "bytes": 7397,
+      "sha256": "f8e58c093de995e7c9afb40a900784f9b731b9d59b037d061957b5e65c52af6b"
+    },
+    "prepare_synthetic_protocol.py": {
+      "bytes": 2213,
+      "sha256": "ddd646b881dd7f29808bf164e8bd864ec79f14c49604168d4b84644566f9ed53"
+    },
+    "qualification.py": {
+      "bytes": 9194,
+      "sha256": "3b80650ce80f63da3e427eaa6b8592584841180cd7a0b7c05677cc0cb82941a8"
+    },
+    "run_synthetic_once.py": {
+      "bytes": 5382,
+      "sha256": "a7713ecf1a46d9b1e8262e3f62e8b1389af5efd5dc5df38292ae87b391a0d1f0"
+    }
+  },
+  "status": "DRAFT_NOT_FOR_EXECUTION"
+}

@@ -1,0 +1,205 @@
+{
+  "column_cap": 4096,
+  "confirmation_cases_used": 0,
+  "constraints": [
+    "mean>=parent_mean",
+    "completion>=parent_completion",
+    "calls<=parent_calls",
+    "pooled_loss_CVaR<=parent_pooled_loss_CVaR"
+  ],
+  "development_cases": [
+    "development_000",
+    "development_001"
+  ],
+  "files": {
+    "PREPARATION_RESULT.json": {
+      "bytes": 4295,
+      "sha256": "84b6527c8d21c805a7ff19c2e1f9fab74a30cb40d3efc891a8e0b6d64631c71f"
+    },
+    "QUALIFICATION.json": {
+      "bytes": 8561,
+      "sha256": "480781c02f44feb21b65a93f58dedffbaac228e79851dacb9fc44cec8ab93a12"
+    },
+    "THEORY.md": {
+      "bytes": 3588,
+      "sha256": "9ab2b05f58620a2baeddd58e3dbc76e2c47351c3df69b3c8146f3ca066702a7d"
+    },
+    "constrained.py": {
+      "bytes": 11228,
+      "sha256": "e3493e49e15d43eb63702f7c398e0efdfd65759bc9c3576e1f928d2ea1036776"
+    },
+    "coordinator.py": {
+      "bytes": 2437,
+      "sha256": "8370d40793b753e647cd5698cf535e17f0b87444cdea5b80a874bfa2e08a11a1"
+    },
+    "inputs/development_000/adam_actions.u8": {
+      "bytes": 368,
+      "sha256": "eb77fc47e23aecc987ee21e09ee43b529d56e3b5323ca2db239bce02d2164181"
+    },
+    "inputs/development_000/direct_actions.u8": {
+      "bytes": 368,
+      "sha256": "d505f01dfa9333fb1f3f95891772ed15764e09a3cd3162973cad5069c638dc5a"
+    },
+    "inputs/development_000/e6_actions.bin": {
+      "bytes": 368,
+      "sha256": "05ac8258596d6faa64867a83e7865b4474c7c4cd9b8b03520b33f6171b947e19"
+    },
+    "inputs/development_000/independent_canonical.json.gz": {
+      "bytes": 2236,
+      "sha256": "85d9a2dd4212b13f6de92107e15b6e528435d7e2ff92fb48e09fcb0cd4e4f95f"
+    },
+    "inputs/development_000/learned_canonical.json.gz": {
+      "bytes": 2226,
+      "sha256": "51174f19988b555e5e5ff06bb886b3564466916266f1502f6dbc0ca3a88c6e8c"
+    },
+    "inputs/development_000/world.json.gz": {
+      "bytes": 9385,
+      "sha256": "9fb615df35aefefc6bee1c24ea99f0a823695eb2e123b5fd308f682c26e35260"
+    },
+    "inputs/development_001/adam_actions.u8": {
+      "bytes": 257,
+      "sha256": "1d151c6c98abdd599025611e715c1b9f005f7c6d98bfd6edf38a989fa5a9bf2f"
+    },
+    "inputs/development_001/direct_actions.u8": {
+      "bytes": 257,
+      "sha256": "b85aef0698110273c3f7a14c5de6927a65457290618a7c256c6e3e5154e830c7"
+    },
+    "inputs/development_001/e6_actions.bin": {
+      "bytes": 257,
+      "sha256": "9d9b03059273f552dadf8033b076f5105cf463c8ad6b6112df9d6e47904ff311"
+    },
+    "inputs/development_001/independent_canonical.json.gz": {
+      "bytes": 1127,
+      "sha256": "4de261e16fb67a3306de1c29ed68ff096b518b2b79a8619160a600584e132bd9"
+    },
+    "inputs/development_001/learned_canonical.json.gz": {
+      "bytes": 1096,
+      "sha256": "a54d69f5076f88c761727fa3d843de0cdfb7b7430cff52dbbca1f10f3b732e43"
+    },
+    "inputs/development_001/world.json.gz": {
+      "bytes": 6430,
+      "sha256": "df9359a031d1118c3764c344e403f098c12678266373a44a7cd55457665ce1b5"
+    },
+    "oracle.py": {
+      "bytes": 6129,
+      "sha256": "5a7a28926028ec9805c2e5f3fd32d8242a4c504b6fd086b0ef644d96bbf972fa"
+    },
+    "pinned_value_core.py": {
+      "bytes": 14774,
+      "sha256": "2f0127f8c9207a15047ec1a46fb6ecefcede8eab64f24c9f616bb2d701c0e82f"
+    },
+    "qualify.py": {
+      "bytes": 7953,
+      "sha256": "287c0f59ecc47e175905845e02db5dfcdef8ca2d413d9bc50715ca6f863cd335"
+    },
+    "risk_cap.py": {
+      "bytes": 11127,
+      "sha256": "9407a30c2930c8d07ebe75ff1d2a47cee46cfab7e741fd8d2deebe64f5e0bf83"
+    },
+    "worker.py": {
+      "bytes": 4220,
+      "sha256": "9d6f20088c1ffe5982798d9161ee49c5782ea907398722bfc064861d2b92be4b"
+    }
+  },
+  "jobs": [
+    {
+      "call_cost": "0",
+      "id": "learned_k0_c0",
+      "kappa": "0",
+      "law": "learned"
+    },
+    {
+      "call_cost": "1/100",
+      "id": "learned_k0_c1",
+      "kappa": "0",
+      "law": "learned"
+    },
+    {
+      "call_cost": "0",
+      "id": "learned_k1_c0",
+      "kappa": "1/4",
+      "law": "learned"
+    },
+    {
+      "call_cost": "1/100",
+      "id": "learned_k1_c1",
+      "kappa": "1/4",
+      "law": "learned"
+    },
+    {
+      "call_cost": "0",
+      "id": "learned_k2_c0",
+      "kappa": "1",
+      "law": "learned"
+    },
+    {
+      "call_cost": "1/100",
+      "id": "learned_k2_c1",
+      "kappa": "1",
+      "law": "learned"
+    },
+    {
+      "call_cost": "0",
+      "id": "independent_k0_c0",
+      "kappa": "0",
+      "law": "independent"
+    },
+    {
+      "call_cost": "1/100",
+      "id": "independent_k0_c1",
+      "kappa": "0",
+      "law": "independent"
+    },
+    {
+      "call_cost": "0",
+      "id": "independent_k1_c0",
+      "kappa": "1/4",
+      "law": "independent"
+    },
+    {
+      "call_cost": "1/100",
+      "id": "independent_k1_c1",
+      "kappa": "1/4",
+      "law": "independent"
+    },
+    {
+      "call_cost": "0",
+      "id": "independent_k2_c0",
+      "kappa": "1",
+      "law": "independent"
+    },
+    {
+      "call_cost": "1/100",
+      "id": "independent_k2_c1",
+      "kappa": "1",
+      "law": "independent"
+    }
+  ],
+  "knots": "all terminal loss knots, including kappa=0",
+  "limits": {
+    "CPU_per_child_seconds": 450,
+    "address_space_per_child_bytes": 2147483648,
+    "epoch_wall_seconds": 4200,
+    "parallelism": 2,
+    "per_result_bytes": 8388608,
+    "wall_per_child_seconds": 600
+  },
+  "maximum_phase_iterations_per_knot": 20,
+  "maximum_pricing_iterations_per_knot": 20,
+  "phase_I": "exact t=0 feasibility or exact negative dual upper bound; retain unknown thresholds and their objective bounds",
+  "previous_three_floor_protocol_sha256": "6ae8d21b0f2c37ce72b7185d46d630512c9861724d7e773dde9d69c0936946e2",
+  "runtime": {
+    "numpy": "2.3.5",
+    "python": "3.14.4",
+    "scipy": "1.16.3"
+  },
+  "schema": "hepta.ndu.task-and-risk-constrained-pooled-oracle.v1",
+  "scope": "each transition law separately; no single shared neural policy or heldout claim",
+  "selection": "all original12 coefficients reported; original2development worlds only; no neural selection",
+  "tail": "1/20",
+  "tolerance": "1/1000000000",
+  "world_weights": [
+    "1/2",
+    "1/2"
+  ]
+}

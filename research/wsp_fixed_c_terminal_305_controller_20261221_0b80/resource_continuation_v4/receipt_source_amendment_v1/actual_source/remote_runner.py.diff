@@ -1,0 +1,11 @@
+--- original/remote_runner.py
++++ actual/remote_runner.py
+@@ -39,7 +39,7 @@
+     if (not isinstance(capture, dict)
+             or capture.get("schema") != "hepta-colab-stage-receipts-v1"
+             or capture.get("adapter_source_sha256") !=
+-            "6bad4f2ecaaa054f663d412d3416d1da38ea00e47650a93f67bd2afe509b5dcb"
++            "ec12ada34cd268bc501ff94ebe28d8f49cc50bd624cdb7c723b14ce77447507d"
+             or capture.get("sink_source_sha256") !=
+             "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"):
+         raise ValueError("private_chunk_source_binding_mismatch")

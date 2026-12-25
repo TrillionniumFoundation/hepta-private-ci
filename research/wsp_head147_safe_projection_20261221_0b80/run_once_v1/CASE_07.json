@@ -1,0 +1,99 @@
+{
+  "dual_lower_bound_valid": true,
+  "exact": {
+    "actual_point_norm_squared": "47181955340494703863134834969805/316912650057057350374175801344",
+    "all_rows_checked": 2,
+    "complementarity": "-5764607523034235/81129638414606681695789005144064",
+    "dual_lower_bound": "830767497365572420564879412675215/41538374868278621028243970633760768",
+    "dual_nonnegative": true,
+    "exact_linear_feasible": false,
+    "exact_operations": 53,
+    "gap": "-2951479051793515151/41538374868278621028243970633760768",
+    "gap_identity": true,
+    "maximum_fraction_bits": 116,
+    "minimum_slack": "-1/562949953421312",
+    "objective": "12676506002282248978970758349/633825300114114700748351602688",
+    "radius_reference_norm_squared": "149",
+    "stationarity_cost": "13169/41538374868278621028243970633760768",
+    "violated_indices": [
+      0
+    ],
+    "zero_feasible": true
+  },
+  "feasible_primal_upper_bound_valid": true,
+  "float_close_to_independent_optimum": true,
+  "independent_oracle": {
+    "counts": {
+      "infeasible": 1,
+      "kkt": 1,
+      "negative_dual": 2,
+      "singular": 0,
+      "subsets": 4
+    },
+    "maximum_fraction_bits": 10,
+    "objective": "1/50",
+    "operations": 81,
+    "point": [
+      "-247/25",
+      "179/25"
+    ]
+  },
+  "maximum_coordinate_error": "11/14073748835532800",
+  "name": "oblique",
+  "problem": {
+    "bounds": [
+      -1,
+      -1
+    ],
+    "matrix": [
+      [
+        3,
+        4
+      ],
+      [
+        -4,
+        3
+      ]
+    ],
+    "name": "oblique",
+    "reference": [
+      -10,
+      7
+    ]
+  },
+  "proposal": {
+    "active_indices": [
+      0
+    ],
+    "exact_feasibility_claimed": false,
+    "model_quality_claimed": false,
+    "multipliers": [
+      "0x1.47ae147ae147bp-5"
+    ],
+    "point": [
+      "-0x1.3c28f5c28f5c3p+3",
+      "0x1.ca3d70a3d70a4p+2"
+    ],
+    "status": "FLOAT_TOLERANCE_REACHED",
+    "trace": [
+      {
+        "full": true,
+        "query": 1,
+        "removed": null,
+        "row": 0,
+        "step": "0x1.47ae147ae147bp-5"
+      }
+    ],
+    "work": {
+      "full_steps": 1,
+      "linear_solves": 0,
+      "maximum_active_rows": 1,
+      "partial_steps": 0,
+      "qr_factorizations": 0,
+      "queries": 2,
+      "row_fetches": 1,
+      "singular_value_checks": 0,
+      "updates": 1
+    }
+  }
+}

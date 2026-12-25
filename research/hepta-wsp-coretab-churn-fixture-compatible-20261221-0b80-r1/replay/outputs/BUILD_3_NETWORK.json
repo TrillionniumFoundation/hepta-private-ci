@@ -1,0 +1,147 @@
+{
+  "layers": [
+    {
+      "W": {
+        "bytes": 216,
+        "dtype": "<f8",
+        "file": "BUILD_3_L0_W.f64le",
+        "sha256": "76dccf6cf7b6d8258605567af225b6e2986921cbf986c6fe87883ac6e64a1e6b",
+        "shape": [
+          3,
+          9
+        ]
+      },
+      "b": {
+        "bytes": 24,
+        "dtype": "<f8",
+        "file": "BUILD_3_L0_b.f64le",
+        "sha256": "78a6010adb2675f9eb5917c19bada3bc70a1235824f8794ff8e8aa1c7a7fead8",
+        "shape": [
+          3
+        ]
+      }
+    },
+    {
+      "W": {
+        "bytes": 24,
+        "dtype": "<f8",
+        "file": "BUILD_3_L1_W.f64le",
+        "sha256": "c5c6d34ff21d9155df2b1f13d00946009492b70928a772300b9b16300a351694",
+        "shape": [
+          1,
+          3
+        ]
+      },
+      "b": {
+        "bytes": 8,
+        "dtype": "<f8",
+        "file": "BUILD_3_L1_b.f64le",
+        "sha256": "959a3bccb15c7f1dec242e7f14ddb756a149939fd3b049f842d4fcd39ec8ae73",
+        "shape": [
+          1
+        ]
+      }
+    }
+  ],
+  "pre": [
+    {
+      "clip": [
+        0.0,
+        59.64
+      ],
+      "col": "total_day_charge",
+      "fill": 0.0,
+      "kind": "num"
+    },
+    {
+      "clip": [
+        0.0,
+        30.11
+      ],
+      "col": "total_eve_charge",
+      "fill": 0.0,
+      "kind": "num"
+    },
+    {
+      "clip": [
+        0.0,
+        16.42
+      ],
+      "col": "total_night_charge",
+      "fill": 0.0,
+      "kind": "num"
+    },
+    {
+      "clip": [
+        0.0,
+        5.1
+      ],
+      "col": "total_intl_charge",
+      "fill": 0.0,
+      "kind": "num"
+    },
+    {
+      "clip": [
+        13.0000001,
+        13.1
+      ],
+      "col": "total_intl_minutes",
+      "fill": 0.0,
+      "kind": "num",
+      "scale": 10.000010000009976,
+      "shift": 13.0000001
+    },
+    {
+      "clip": [
+        2.0,
+        3.0
+      ],
+      "col": "total_intl_calls",
+      "fill": 0.0,
+      "kind": "num",
+      "scale": -1.0,
+      "shift": 3.0
+    },
+    {
+      "clip": [
+        3.0,
+        4.0
+      ],
+      "col": "number_customer_service_calls",
+      "fill": 0.0,
+      "kind": "num",
+      "scale": 1.0,
+      "shift": 3.0
+    },
+    {
+      "col": "international_plan",
+      "default": [
+        0.0
+      ],
+      "kind": "cat",
+      "table": {
+        "0": [
+          0.0
+        ],
+        "1": [
+          1.0
+        ]
+      }
+    },
+    {
+      "col": "voice_mail_plan",
+      "default": [
+        0.0
+      ],
+      "kind": "cat",
+      "table": {
+        "0": [
+          0.0
+        ],
+        "1": [
+          1.0
+        ]
+      }
+    }
+  ]
+}

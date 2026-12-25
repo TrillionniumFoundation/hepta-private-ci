@@ -1,0 +1,240 @@
+--- v2/MATHEMATICS_AND_SCOPE_ZH.md
++++ v3/MATHEMATICS_AND_SCOPE_ZH.md
+@@ -36,7 +36,9 @@
+ 
+ 保存每根期望决策次数、各动作次数、原图任务费用、过滤策略路径上回退次数。决策次数是概率加权路径访问数，回退次数是潜在额外父动作查询需求，不是已实际运行这些神经前向。费用既按末端累计f，也按边质量乘费用核验。
+ 
+-运行时价格未注册。仅可给明示假设下的式子，例如共同每模型调用价c_A、额外每次门调用价c_G时，净变化为DeltaMean-c_A DeltaCalls-c_G FilterCalls。完整动作表执行的成本模型不同，必须另列。零收益且增加检查的世界不能被平均正收益掩盖；所有输出保持production_NDU=false。
++运行时价格未注册。令D_f/D_o/D_p分别是过滤/旧臂/父的期望决策数，F_f是过滤路径上的潜在额外父查询数。相对父，明确假设旧臂价c_old、父价c_parent、每次门价c_gate时，净变化为DeltaMean-c_old D_f-c_parent F_f+c_parent D_p-c_gate D_f。相对旧臂则为DeltaMean-c_old(D_f-D_o)-c_parent F_f-c_gate D_f。只有两模型每调用同价c_A时，简写DeltaCalls=D_f+F_f-D_p才给出DeltaMean-c_A DeltaCalls-c_G D_f；这个DeltaCalls已经包括潜在父回退调用。若父结果缓存，或执行完整动作查表，成本模型需另列。零收益且增加检查的世界不能被平均正收益掩盖；所有输出保持production_NDU=false。
++
++成功终末stdout之前，所有输出文件及output/ROOT两个目录均调用fsync；该目录读取许可只在终末同步阶段开放。只声称观察到操作系统同步调用成功，不保证远端存储硬件或临时卷永久保存。
+ 
+ ## 范围、上限与排重
+ 
+--- v2/prepare_protocol.py
++++ v3/prepare_protocol.py
+@@ -63,7 +63,9 @@
+         NOFILE=64,CORE=0,work_CPU_stop=42,work_wall_stop=53,alarm_seconds=60,outer_KILL_seconds=65,
+         H_timeout_seconds=75,H_memory_bytes=640<<20,H_cpu_quota_percent=100,total_output_bytes=64<<20,
+         terminal_reserve_bytes=2<<20,max_writer_artifacts=1460,stdout_stderr_expected_each_under_4096=True,
+-        lock_bytes_included=True,hard_termination_may_prevent_STOPPED_receipt=True)
++        lock_bytes_included=True,hard_termination_may_prevent_STOPPED_receipt=True,
++        directory_fsync_before_success_stdout=[REMOTE+'/filter_once',REMOTE],
++        directory_open_allowed_only_in_terminal_sync_phase=True)
+     protocol=dict(schema='hepta.old196.fixed-joint-filter.protocol.v1',status='DRAFT_AWAITING_FULL_REVIEW',
+         event=EVENT,remote_root=REMOTE,action_root=previous['action_root'],audit_root=AUDIT_REMOTE+'/audit_once',
+         reward_root=previous['reward_root'],risk_root=previous['risk_root'],pmf_root=pmf_root,
+@@ -119,8 +121,8 @@
+         delivery=dict(public='source, fixed protocol, original receipts and aggregate report only',
+             private='per-world PMFs, action arrays and complete inputs retained in private ROG archive',
+             Library_quota_blocked=True,no_new_Library_upload_planned=True))
+-    result=save('PROTOCOL_DRAFT_V2.json',protocol)
+-    receipt=save('PREPARATION_RECEIPT_V2.json',dict(scope='metadata/AST-only preparation, no imported target or fixture execution',
++    result=save('PROTOCOL_DRAFT_V3.json',protocol)
++    receipt=save('PREPARATION_RECEIPT_V3.json',dict(scope='metadata/AST-only preparation, no imported target or fixture execution',
+         protocol=result,sources=sources,metadata_origins=origins,transport_only_attachments=attachments,
+         original_input_accounting=protocol['input_accounting'],actual_payload_reads=0,synthetic_runs=0,
+         filtering_runs=0,policy_distribution_runs=0))
+--- v2/run_once.py
++++ v3/run_once.py
+@@ -1,11 +1,36 @@
+ """One reviewed synthetic qualification, full candidate seal, then fixed own evaluation."""
+ from pathlib import Path
+-import hashlib,json,os,resource,signal,sys,time
++import hashlib,json,os,resource,signal,stat,sys,time
+ 
+ ROOT=Path(__file__).resolve().parent
+ EVENT='wsp0b80-old196-joint-gate-filter-development177-once-v1'
+ CAP=64<<20
+ RESERVE=2<<20
++
++
++def read_source(path,cap,expected=None):
++    if not path.is_absolute() or '..' in path.parts or any(p.is_symlink() for p in (path,*path.parents)):
++        raise ValueError('exact nonsymlink source path')
++    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
++    try:
++        before=os.fstat(fd)
++        if not stat.S_ISREG(before.st_mode) or before.st_nlink!=1 or not 0<=before.st_size<=cap:
++            raise ValueError('regular bounded source extent')
++        if expected is not None and before.st_size!=expected['bytes']:
++            raise ValueError('exact source extent')
++        chunks=[];left=before.st_size
++        while left:
++            chunk=os.read(fd,min(left,65536))
++            if not chunk:raise ValueError('complete source descriptor read')
++            chunks.append(chunk);left-=len(chunk)
++        after=os.fstat(fd);keys=('st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns')
++        if tuple(getattr(before,k) for k in keys)!=tuple(getattr(after,k) for k in keys):
++            raise ValueError('source descriptor changed during read')
++    finally:os.close(fd)
++    raw=b''.join(chunks)
++    if expected is not None and hashlib.sha256(raw).hexdigest()!=expected['sha256']:
++        raise ValueError('complete source byte hash')
++    return raw
+ 
+ 
+ def main(expected):
+@@ -17,17 +42,13 @@
+     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+     if os.getpriority(os.PRIO_PROCESS,0)<15:raise ValueError('nice15 required')
+     signal.alarm(60)
+-    path=ROOT/'PROTOCOL_FROZEN.json'
+-    if path.is_symlink() or path.stat().st_size>128<<10:raise ValueError('bounded frozen protocol')
+-    raw=path.read_bytes()
++    raw=read_source(ROOT/'PROTOCOL_FROZEN.json',128<<10)
+     if hashlib.sha256(raw).hexdigest()!=expected:raise ValueError('exact frozen protocol SHA')
+     protocol=json.loads(raw)
+     if protocol['status']!='FROZEN_REVIEWED_ONCE' or protocol['event']!=EVENT or protocol['remote_root']!=str(ROOT):
+         raise ValueError('exact reviewed event and root')
+     for name,ref in protocol['sources'].items():
+-        source=ROOT/name
+-        if source.is_symlink() or source.stat().st_size!=ref['bytes'] or hashlib.sha256(source.read_bytes()).hexdigest()!=ref['sha256']:
+-            raise ValueError('source byte identity: '+name)
++        read_source(ROOT/name,4<<20,ref)
+     sys.path.insert(0,str(ROOT))
+     # Every dependency loads while the actual-input read whitelist is still empty.
+     from filter_rule import need
+@@ -37,7 +58,7 @@
+     with (ROOT/'ONCE.lock').open('xb') as handle:
+         handle.write(raw);handle.flush();os.fsync(handle.fileno())
+     output=ROOT/'filter_once';output.mkdir(mode=0o700,exist_ok=False)
+-    allowed=set();opened={}
++    allowed=set();opened={};terminal_directory_sync=False
+ 
+     def budget(terminal=False):
+         need(time.process_time()<(45 if terminal else 42) and
+@@ -49,7 +70,9 @@
+             need(isinstance(name,(str,bytes,os.PathLike)),'no arbitrary descriptor open')
+             name=os.path.abspath(os.fsdecode(name))
+             writing=bool(flags&(os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND))
+-            need(name.startswith(str(output)+os.sep) if writing else name in allowed,
++            directory_sync=terminal_directory_sync and name in (str(output),str(ROOT)) and \
++                bool(flags&os.O_DIRECTORY) and not writing
++            need(name.startswith(str(output)+os.sep) if writing else name in allowed or directory_sync,
+                  'phase-specific closed input/output boundary: '+name)
+             need(name in opened or len(opened)<8192,'bounded open accounting')
+             row=opened.setdefault(name,dict(reads=0,writes=0));row['writes' if writing else 'reads']+=1
+@@ -95,11 +118,21 @@
+         result=run(protocol,allowed,writer,budget)
+         result.update(event=EVENT,synthetic_qualification=qualification,
+             CPU_before_result=time.process_time(),wall_before_result=time.monotonic()-wall,
+-            max_RSS_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
++            max_RSS_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
++            open_accounting_scope='snapshot before final metadata writes and two terminal directory fsync opens')
+         writer.json('RESULT.json',result,terminal=True)
+         writer.json('OPEN_ACCOUNTING.json',opened.copy(),terminal=True)
+         writer.json('OUTPUT_MANIFEST.json',writer.rows.copy(),terminal=True)
+         writer.final_extent()
++        terminal_directory_sync=True
++        for directory in (output,ROOT):
++            budget(terminal=True)
++            fd=os.open(directory,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
++            try:
++                need(stat.S_ISDIR(os.fstat(fd).st_mode),'exact terminal directory descriptor')
++                os.fsync(fd)
++            finally:os.close(fd)
++        terminal_directory_sync=False
+     except BaseException as error:
+         frames=[];trace=error.__traceback__
+         while trace is not None and len(frames)<64:
+@@ -110,7 +143,8 @@
+         print(json.dumps(dict(event=EVENT,complete=False,error_type=type(error).__name__)),file=sys.stderr,flush=True)
+         return 1
+     print(json.dumps(dict(event=EVENT,CPU_after_fsync=time.process_time(),wall_after_fsync=time.monotonic()-wall,
+-                         output_bytes_including_lock=writer.total)),flush=True)
++                         output_bytes_including_lock=writer.total,
++                         output_and_ROOT_directory_fsync_completed=True)),flush=True)
+     budget(terminal=True);signal.alarm(0);return 0
+ 
+ 
+--- v2/PROTOCOL_DRAFT.json
++++ v3/PROTOCOL_DRAFT.json
+@@ -233,6 +233,11 @@
+     "H_timeout_seconds": 75,
+     "NOFILE": 64,
+     "alarm_seconds": 60,
++    "directory_fsync_before_success_stdout": [
++      "/home/qian-qi/wsp0b80-old196-joint-gate-filter177-v1/filter_once",
++      "/home/qian-qi/wsp0b80-old196-joint-gate-filter177-v1"
++    ],
++    "directory_open_allowed_only_in_terminal_sync_phase": true,
+     "hard_termination_may_prevent_STOPPED_receipt": true,
+     "lock_bytes_included": true,
+     "max_writer_artifacts": 1460,
+@@ -277,8 +282,8 @@
+   },
+   "sources": {
+     "MATHEMATICS_AND_SCOPE_ZH.md": {
+-      "bytes": 6026,
+-      "sha256": "7778fedd0bc28f705c2280076ea5232ee2d83d41857e8ca703a5563dfe1b2266"
++      "bytes": 6627,
++      "sha256": "76ffee7cae34396141063a41ce12750700c9562f9149423e82746d08772d300b"
+     },
+     "SOURCE_REUSE_AND_NOVELTY_ZH.md": {
+       "bytes": 3404,
+@@ -313,8 +318,8 @@
+       "sha256": "f4cccc83c899265e0a70107156a3323fcd4666e1ebe667ee66db8a8cdb775664"
+     },
+     "prepare_protocol.py": {
+-      "bytes": 10530,
+-      "sha256": "7ee224737616580a1c90a8729cf46a68bfe9732681529f5b108eab5f2c1914c3"
++      "bytes": 10673,
++      "sha256": "03a2a5d49b8cde09b22d688ca05655864fe1e646cc7417639b9f0b7505e3477e"
+     },
+     "qualification.py": {
+       "bytes": 5861,
+@@ -329,8 +334,8 @@
+       "sha256": "4103645fa3f2e0c46e8c96e6b52633a88a5ac4fea5b06c1345862da8d7e1eb2b"
+     },
+     "run_once.py": {
+-      "bytes": 6975,
+-      "sha256": "7f7ca0f97feddd938cecbb35cfcb59ef2c68d4907f9f62b572d0760b79974fd2"
++      "bytes": 8735,
++      "sha256": "8fc820e8bf52174156675150373cac672f22dcd0b59c8d804af68d38c8384598"
+     },
+     "saved_inputs.py": {
+       "bytes": 13642,
+--- v2/PREPARATION_RECEIPT.json
++++ v3/PREPARATION_RECEIPT.json
+@@ -169,14 +169,14 @@
+   },
+   "policy_distribution_runs": 0,
+   "protocol": {
+-    "bytes": 16404,
+-    "sha256": "2545819599e325ac68fb4ea6dad13d989a021b20a449658a9b1cccbb5d672235"
++    "bytes": 16657,
++    "sha256": "0b12b931e7fdaa05ab8db48ce8448bc34865df3b3813ce7803a565c886348ea0"
+   },
+   "scope": "metadata/AST-only preparation, no imported target or fixture execution",
+   "sources": {
+     "MATHEMATICS_AND_SCOPE_ZH.md": {
+-      "bytes": 6026,
+-      "sha256": "7778fedd0bc28f705c2280076ea5232ee2d83d41857e8ca703a5563dfe1b2266"
++      "bytes": 6627,
++      "sha256": "76ffee7cae34396141063a41ce12750700c9562f9149423e82746d08772d300b"
+     },
+     "SOURCE_REUSE_AND_NOVELTY_ZH.md": {
+       "bytes": 3404,
+@@ -211,8 +211,8 @@
+       "sha256": "f4cccc83c899265e0a70107156a3323fcd4666e1ebe667ee66db8a8cdb775664"
+     },
+     "prepare_protocol.py": {
+-      "bytes": 10530,
+-      "sha256": "7ee224737616580a1c90a8729cf46a68bfe9732681529f5b108eab5f2c1914c3"
++      "bytes": 10673,
++      "sha256": "03a2a5d49b8cde09b22d688ca05655864fe1e646cc7417639b9f0b7505e3477e"
+     },
+     "qualification.py": {
+       "bytes": 5861,
+@@ -227,8 +227,8 @@
+       "sha256": "4103645fa3f2e0c46e8c96e6b52633a88a5ac4fea5b06c1345862da8d7e1eb2b"
+     },
+     "run_once.py": {
+-      "bytes": 6975,
+-      "sha256": "7f7ca0f97feddd938cecbb35cfcb59ef2c68d4907f9f62b572d0760b79974fd2"
++      "bytes": 8735,
++      "sha256": "8fc820e8bf52174156675150373cac672f22dcd0b59c8d804af68d38c8384598"
+     },
+     "saved_inputs.py": {
+       "bytes": 13642,

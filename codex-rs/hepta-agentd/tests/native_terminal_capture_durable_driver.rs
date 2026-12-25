@@ -35,6 +35,10 @@ mod response;
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends()
 -> TestResult<()> {
+    tokio::task::LocalSet::new().run_until(run_fixture()).await
+}
+
+async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let first = response::mount_response(&server, "durable-first").await;
     let mut host = host::DriverHost::start(&server.uri()).await?;
