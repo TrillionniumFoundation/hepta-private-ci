@@ -1418,3 +1418,7 @@ mod tests;
 #[cfg(test)]
 #[path = "canonical_codec_tests.rs"]
 mod codec_tests;
+
+#[cfg(all(test, not(any(unix, windows))))]
+#[path = "canonical_platform_tests.rs"]
+mod platform_tests;
