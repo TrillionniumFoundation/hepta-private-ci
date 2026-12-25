@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.shared-TI.budget.v1",
+  "source_only": true,
+  "wall": {
+    "H": 300,
+    "work": 240,
+    "final": 280,
+    "unit": "seconds",
+    "duration_is_not_a_measured_runtime": true
+  },
+  "resources": {
+    "memory_bytes": 2147483648,
+    "cpu_quota_percent": 200
+  },
+  "forward": {
+    "new_checks": 9,
+    "qualification": {
+      "path_calls_started": 9,
+      "path_calls_returned": 7,
+      "counterfactual_calls_started": 5,
+      "counterfactual_calls_returned": 2,
+      "linear_MAC": 115360,
+      "fixture_models": 3,
+      "bias_adds": 128,
+      "deliberate_cache_edits": 1,
+      "old_cases_replayed": 0
+    },
+    "actual": {
+      "path_calls_started": 20,
+      "path_calls_returned": 20,
+      "additional_suffix_calls_started": 40,
+      "additional_suffix_calls_returned": 40,
+      "linear_MAC": 487040,
+      "prefix_each": 9568,
+      "TI_path_each": 14496,
+      "suffix_delta_each": 4928,
+      "original_TI_context_pairs_checked": 200,
+      "complete_columns_per_context": 9,
+      "complete_column_leaves": 320,
+      "new_reward_exp": 40,
+      "score_integer_expression_units_reserved": 6578176,
+      "compare_integer_expression_units_reserved": 487424,
+      "context_column_records": 18,
+      "comparison_records": 18,
+      "nontrivial_comparison_vertices": 34,
+      "parameter_and_buffer_identity_bytes": 719184,
+      "public_copy_bytes": 2048,
+      "public_hash_bytes": 4096,
+      "old_reward_exponentials_recomputed": 0
+    },
+    "total_forward_linear_MAC": 602400,
+    "new_full_tree_calls": 0,
+    "new_training_updates": 0,
+    "new_reverse_calls": 0,
+    "new_random_draws": 0,
+    "new_LP_calls": 0,
+    "new_log_calls": 0
+  },
+  "branch_budget": {
+    "original_linear_budget": 18000,
+    "strict_path_ledger_cap": 14496,
+    "spent_prefix": 9568,
+    "additional_suffix": 4928,
+    "counterfactual_global_charge": "only actual suffix delta; prefix ledger is copied for branch feasibility and not double-charged"
+  },
+  "source_IO": {
+    "payload_files": 35,
+    "payload_bytes": 432525,
+    "native_metadata_files": 2,
+    "native_metadata_bytes": 16331,
+    "native_files": 37,
+    "native_bytes": 448856,
+    "input_files": 15,
+    "input_bytes_once": 14817999,
+    "input_bytes_two_passes_plus_sentinels": 29636028,
+    "normal_named_read_opens": 106,
+    "normal_named_reserved_upper_with_AUTH_at65536": 30664888,
+    "named_cap_opens": 192,
+    "named_cap_bytes": 33554432,
+    "admitted_source_count_max": 64,
+    "admitted_source_bytes_max": 1048576,
+    "total_worst_admitted_named_bytes": 32126530,
+    "named_read_function": "whole exact expected bytes + one sentinel reserved before open/read"
+  },
+  "runtime_IO": {
+    "unchanged": true,
+    "files_max": 2048,
+    "modules_max": 4096,
+    "shards_max": 8,
+    "opens_per_shard": 512,
+    "global_opens_max": 4100,
+    "global_read_calls_max": 16384,
+    "global_bytes_max": 2147483648,
+    "old_reader_local_opens": 1024,
+    "old_reader_local_read_calls": 8192,
+    "old_reader_local_reserved_bytes": 2147483648,
+    "reservation": "Original per-file b+min(2^20,b+1)+1 and ceil(b/2^20)+2 calls; maps and each actual request share original total book; after snapshot reserves remaining upper bound before numeric work",
+    "scope": "This is in addition to named source/input/readback IO. Contents, modules and selected mapped-file sets are compared; raw /proc/maps text is recorded without a false full-text equality claim."
+  },
+  "NPZ": {
+    "same_original_decoder": true,
+    "archives": 8,
+    "member_count_cap": 256,
+    "total_decompressed_bytes_cap": 16777216,
+    "member_bytes_cap": 2097152,
+    "member_elements_cap": 262144,
+    "full_header_dtype_endian_shape_C_or_F_C_copy_CRC_gate": true,
+    "full_P1078_and_C512_data_identity_gate": true,
+    "actual_models_use_two_rows_only": true
+  },
+  "exact_reward": {
+    "new_exp": 40,
+    "score_expression_units_reserved": 6578176,
+    "compare_expression_units_reserved": 487424,
+    "total_expression_units_reserved": 7065600,
+    "per_context_account_cap": 6000000,
+    "exp_grid_bits": 160,
+    "integer_bits_cap": 16384,
+    "previous_1920_exp_replayed": 0,
+    "old_leaf_scores_reused_by_whole_authenticated_artifact": true
+  },
+  "auxiliary": {
+    "actual_prefix_probes": 20,
+    "meta_copy_values_cap": 3080,
+    "meta_exported_values_cap": 22320,
+    "meta_record_units_cap": 245760,
+    "source_context_pair_checks": 200,
+    "model_identity_bytes": 719184,
+    "public_copy_bytes": 2048,
+    "public_hash_bytes": 4096,
+    "scientific_raw_hash_once": 7384383,
+    "scientific_raw_hash_cap": 16777216,
+    "original_keyed_operation_counters_retained": true
+  },
+  "output": {
+    "normal_files": 5,
+    "max_attempts_for_this_fixed_flow_including_late_failure": 6,
+    "original_writer_attempt_cap": 16,
+    "total_written_cap": 33554432,
+    "readback_opens_cap": 16,
+    "readback_reserved_cap": 33554448,
+    "normal_name_caps_plus_late_failure": 12713984,
+    "emergency_reserved": 65536,
+    "names": {
+      "names": [
+        "SHARED_CATALOG_P0.json",
+        "SHARED_CATALOG_P1.json",
+        "STUDY.json",
+        "RESULT.json",
+        "MANIFEST.json"
+      ],
+      "catalog_each_max_bytes": 1048576,
+      "study_max_bytes": 4194304,
+      "result_max_bytes": 6291456,
+      "manifest_max_bytes": 65536,
+      "late_failure": "FINALIZATION_FAILED.json",
+      "late_failure_max_bytes": 65536,
+      "complete_create_only_byte_readback": true
+    },
+    "fully_read_back": true
+  },
+  "failure": {
+    "first_error_preserved": true,
+    "remaining_cases_not_run": true,
+    "partial_forward_costs_and_failed_suffix_records": true,
+    "source_input_after_attempted": true,
+    "late_failure_written_separately": true,
+    "nonzero_H_required_on_incomplete_output": true,
+    "automatic_retry": false
+  },
+  "historical_reuse": {
+    "prior_canonical_linear_MAC": 24178560,
+    "prior_reward_exp": 1920,
+    "new_charged_again": false,
+    "source_and_full_original_result_admission_required": true
+  },
+  "unknown_physical_prices": {
+    "model_loading_and_residency": null,
+    "selection_and_cache_copy": null,
+    "nonlinear_operations": null,
+    "uniform_external_ticket_supply": null,
+    "decoder_and_delivery": null,
+    "total_physical_budget_pass": null
+  },
+  "actual_H": null,
+  "actual_work": null
+}
