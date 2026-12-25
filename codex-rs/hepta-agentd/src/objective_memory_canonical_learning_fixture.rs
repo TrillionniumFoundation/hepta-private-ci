@@ -30,17 +30,27 @@ use super::owner::original;
 use super::owners;
 use super::provider::PolicyProvider;
 
+#[path = "objective_memory_canonical_learning_cold.rs"]
+mod cold;
+pub(super) use cold::ColdLearningFixture;
+
 pub(super) struct LearningFixture {
     pub(super) base: FullFixture,
     pub(super) generation: Arc<GenerationState>,
     pub(super) owners: Arc<LearningOwners>,
     pub(super) handle: SharedTerminalRuntimeHandleV1,
+    artifact_configuration_time: u64,
+    pub(super) append_pause: Option<(Arc<tokio::sync::Notify>, Arc<tokio::sync::Notify>)>,
     cancellation: CancellationToken,
     task: tokio::task::JoinHandle<Result<(), crate::AgentdError>>,
 }
 
 impl LearningFixture {
     pub(super) async fn start(server: &MockServer) -> Result<Self> {
+        Self::start_with_append_pause(server, false).await
+    }
+
+    pub(super) async fn start_with_append_pause(server: &MockServer, pause: bool) -> Result<Self> {
         let resource = Arc::new(GenerationFixture::load()?);
         let generation = Arc::new(GenerationState::new(Arc::clone(&resource), false));
         let observed = Arc::new(Observed::default());
@@ -82,6 +92,7 @@ impl LearningFixture {
             "canonical.output".into(),
             identity.agent_id.clone(),
         )?;
+        let artifact_configuration_time = crate::authbus_ingress::now_ms()?;
         let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
             identity.agent_id.clone(),
             identity.spawn_generation,
@@ -89,7 +100,7 @@ impl LearningFixture {
             Arc::clone(&owners.learning),
             original(owners::artifact_owner(
                 &owners.root.path().join("artifacts"),
-                crate::authbus_ingress::now_ms()?,
+                artifact_configuration_time,
             ))?,
             1,
         )?;
@@ -110,6 +121,7 @@ impl LearningFixture {
         assert!(config.take_shared_terminal_runtime().is_none());
         base.agentd._fixture.config = Some(Arc::new(config));
         generation.bind_actual_host(&base).await?;
+        let append_pause = pause.then(|| runtime.pause_next_retrieval_append_for_test());
         let cancellation = CancellationToken::new();
         let task = tokio::spawn(runtime.run(
             Arc::clone(&base.agentd._fixture.state),
@@ -120,6 +132,8 @@ impl LearningFixture {
             generation,
             owners,
             handle,
+            artifact_configuration_time,
+            append_pause,
             cancellation,
             task,
         })
