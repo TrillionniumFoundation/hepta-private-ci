@@ -1,0 +1,219 @@
+{
+  "schema": "hepta.same-mu.fixed-one-fit-work-plan.v1",
+  "status": "source only; same-mu16 actual closed, this caller/training not run",
+  "fixed": {
+    "seed": 1103,
+    "steps": 600,
+    "batch_size": 64,
+    "P": 1078,
+    "C": 512,
+    "eta": 5,
+    "epsilon": 0.001953125,
+    "dual_initial": "zero",
+    "dual_step": 0.001953125,
+    "dual_nonnegative_L1_cap": 1,
+    "context_seed": 1201103,
+    "leaf_seed": 1401103,
+    "batch_SHA": "a2e6554ac42e14a717424757aa9cdae593bdb6251eb8a1beca990f10a25dab32",
+    "leaf_samples": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "original_eighteen_initial_parameters": true,
+    "theta_learning_rate": 0.0001,
+    "phi_learning_rate": 0.001,
+    "Adam": "original betas/epsilon/zero weight decay/foreach=False/fused=False/amsgrad=False",
+    "proposal": "fixed balanced integer counts, no adaptation",
+    "checkpoint": "one final step600"
+  },
+  "forward": {
+    "selected_contexts": 38400,
+    "selected_MAC_per_context": 32768,
+    "selected_MAC": 1258291200,
+    "full_score_contexts": 2156,
+    "full_MAC_per_context": 646432,
+    "full_MAC": 1393707392,
+    "total_MAC": 2651998592,
+    "selected_exp": 192000,
+    "full_exp": 689920,
+    "total_exp": 881920,
+    "extra_baseline_forward_or_exp": 0,
+    "scope": "Dense linear forward MAC and explicit model moment exp. Backward, Adam, scalar metrics, validation, copying, hashing, IO and wall/CPU have separate ledgers."
+  },
+  "metric_arithmetic": {
+    "selected_scalar_attempted_returned": 87705600,
+    "full_scalar_attempted_returned": 75056928,
+    "selected_per_context": 2284,
+    "full_formula": "34808*b + 320 per batch",
+    "selected_events_and_work": "Original frozen selected_metrics Work saved for each of 600 steps, including failed returned/attempted costs.",
+    "full_events": "34 full_metrics Work rows, preserving partial inner costs rather than inventing completed totals."
+  },
+  "tensor_arithmetic": {
+    "whole_fit_caps": {
+      "scalar_attempted": 21931800,
+      "scalar_returned": 21931800,
+      "validated_elements": 2653238,
+      "index_elements": 39990,
+      "cloned_bytes": 58998784,
+      "sort_elements": 1228800
+    },
+    "constructor": {
+      "validated_elements": 3638,
+      "index_elements": 1590,
+      "cloned_bytes": 16384
+    },
+    "per_step_worst": {
+      "scalar_attempted": 36553,
+      "scalar_returned": 36553,
+      "validated_elements": 4416,
+      "index_elements": 64,
+      "cloned_bytes": 98304,
+      "sort_elements": 2048
+    },
+    "scope": "Original core per-call caps remain unchanged. Caller sums every created Tensor work including a failed step; sort cap assumes all 600 projections need sorting/inward correction. These are registered core counters, not a count of every validation CPU instruction."
+  },
+  "calls": {
+    "selected": 600,
+    "full_metrics": 34,
+    "backward": 600,
+    "Adam": 600,
+    "next_dual": 600,
+    "shape": 602
+  },
+  "draws": {
+    "order": "begin -> context RNG draw -> bind real IDs -> leaf RNG draw -> selected_metrics -> form -> backward -> validated Adam -> next_dual",
+    "precomputed_context_table": false,
+    "recorded_context_table_bytes": 307200,
+    "whole_hash_verified_after_600": "a2e6554ac42e14a717424757aa9cdae593bdb6251eb8a1beca990f10a25dab32",
+    "leaf_words_returned_on_success": 192000,
+    "leaf_randint_API_calls_upper": 3000,
+    "sampler_failure": "Partial internal draw count remains unknown if one sampler API fails; attempted and returned APIs and prior words are retained.",
+    "predictability": "Fixed seed replay is reproducible, not hidden randomness. No data-dependent future batch/leaf choice; begin freezes old lambda/proposal before the actual draw."
+  },
+  "baseline": {
+    "source": "Paid initial full four-column score by actual saved C512 IDs",
+    "two_independent_copies": "Own stopped copy and Contract's stopped copy",
+    "full_hash_calls": 8,
+    "full_hash_bytes": 90976,
+    "hash_roles": [
+      "P1078 IDs",
+      "C512 IDs",
+      "own C512x4 f64 baseline",
+      "Contract C512x4 f64 baseline"
+    ],
+    "phases": [
+      "before",
+      "after"
+    ],
+    "IDs_never_replaced_by_row_numbers": true,
+    "baseline_is_F64_not_physical_certificate": true
+  },
+  "dual": {
+    "file": "same_mu_n1/1103_joint/dual_states.f64le",
+    "layout": "601 records at most, each little-endian float64 [512,4]; original C512 ID order, columns M,-Q,pixel,MAC/18000",
+    "bytes_per_record": 16384,
+    "max_records": 601,
+    "max_bytes": 9846784,
+    "record0": "zero lambda",
+    "later": "Actual returned next_dual after that step's validated Adam",
+    "durability": "Each raw record has exact SHA, offset and byte length in the same-mu journal, then flush+fsync; active/partial write accounting is retained on failure.",
+    "terminal": "dual_terminal.npz also records actual values, C512 IDs and completed_dual_updates; never reuses a failed run."
+  },
+  "source_IO": {
+    "fixed_nineteen_roles_bytes": 552188,
+    "entry_bytes": 17363,
+    "profile_bytes": 14375,
+    "authorization_cap": 65536,
+    "qualification_result_bytes": 677180,
+    "qualification_manifest_bytes": 113,
+    "primary_bytes_per_pass": 7633609,
+    "api_bytes_per_pass": 41325,
+    "named_checks": 62,
+    "named_returned_upper_bytes": 18083289,
+    "named_reserved_upper_bytes": 18083351,
+    "critical_returned": 998606496,
+    "critical_reserved": 998606552,
+    "combined_returned_upper_bytes": 1016689785,
+    "combined_reserved_upper_bytes": 1016689903,
+    "named_read_attempt_cap": 64,
+    "named_byte_reservation_cap": 33554432,
+    "count_formula": "2 admission reads + 2*(19 fixed roles + entry + profile + AUTH + actual qualification RESULT + actual qualification MANIFEST) + 6 primary-runtime reads + 6 API reads = 62",
+    "qualification_whole_originals_twice": true,
+    "API_roles": [
+      "model.py",
+      "selected_metrics.py",
+      "same_mu_contract.py"
+    ],
+    "NPZ_decodes": "Unchanged common.arrays: train and cohort once plus original generator and actor once, four fixed archives. Their ZIP reads/copies are outside this named checked-file ledger.",
+    "output_IO": "Unchanged common.npz/dump/manifest operates on the fixed finite arrays and saved journals. Its writes/readback are not concealed as forward MAC and are not part of the named-input read counter."
+  },
+  "runtime": {
+    "work_seconds": 7200,
+    "final_seconds": 7260,
+    "H_seconds": 7320,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "threads": 2,
+    "interop_threads": 1,
+    "critical_files_per_pass": 14,
+    "critical_passes": 2,
+    "critical_opens": 28,
+    "critical_read_calls": 1002,
+    "critical_reader_cap_bytes": 2147483648,
+    "critical_reader_open_cap": 1024,
+    "critical_reader_read_call_cap": 8192,
+    "scope": "Exact original critical gate including natural metadata; no change of runtime epoch and no claim of whole installed-tree or stdlib attestation."
+  },
+  "outputs": {
+    "same_mu_journal_max_records": 600,
+    "journal_line_cap": 32768,
+    "journal_byte_cap": 19660800,
+    "dual_cap": 9846784,
+    "outer_RESULT_cap": 4194304,
+    "success_files_including_inner_manifest": 20,
+    "per_fit_success_files": 19,
+    "outer_files": [
+      "SAME_MU_TRAINING_RESULT.json"
+    ],
+    "new_arrays": [
+      "context_baseline.npz",
+      "dual_states.f64le",
+      "dual_terminal.npz",
+      "1103_batches.npz"
+    ],
+    "aggregate_output_hard_quota_claimed": false,
+    "scope": "Original finite-array dump/npz/manifest behavior is retained. Explicit caps are the per-step journal, dual raw trajectory and outer result. Do not infer an unimplemented aggregate disk quota.",
+    "actual_sizes": null
+  },
+  "failure": {
+    "first_error_preserved": true,
+    "partial_fit_work_caller_owned": true,
+    "draw_or_update_retry": false,
+    "optimizer_entered_vs_returned_separate": true,
+    "completed_update_vs_fully_saved_step_separate": true,
+    "baseline_and_API_final_checks_after_failure": true,
+    "batch_tail": "Only the actually recorded context prefix is saved; no uninitialized future rows.",
+    "late_cleanup": "Appended without replacing the primary error; a failed save may prevent later writes in that same finalizer, which is retained as failure rather than claimed durable completion.",
+    "deadline": "Checked between original operations; in-flight native operations remain under outer H. Final observations and result serialization have the shared final deadline, not a reset clock.",
+    "preauthorization_failure": "Nonzero before creating fresh output; no manufactured successful RESULT.",
+    "result_success": "Only after fit/cleanup/source/runtime first-last and full H closure; all older failures and costs remain."
+  },
+  "scientific_limits": {
+    "objective": "uniform P1078 M_eta5",
+    "constraints": "same-mu h_epsilon over fixed C512 differences from the copied initial baseline",
+    "no_minibatch_max": true,
+    "probability_and_reward_gradients": true,
+    "proposal_gradient": false,
+    "expected_physical_cost_probability_gradient": true,
+    "soft_dual_cap_proves_hard_feasibility": false,
+    "terminal_full_scores_are_ordinary_F64": true,
+    "certified_CE": "not evaluated",
+    "physical_qplus": "not evaluated",
+    "external": "not read",
+    "performance_improvement": "not assumed",
+    "actual_training_H": null
+  }
+}
