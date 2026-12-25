@@ -1,0 +1,92 @@
+hia-asm.v1 hepta.hia.program.v8 fine_cells
+exports(fine_control,fine_predict)
+fn fine_predict(g:u64,p:u64,c:u64,a:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(g:u64,p:u64,c:u64,a:u64,b:u64)
+  width:u64 = const() {"value":7}
+  mask:u64 = const() {"value":127}
+  cap:u64 = const() {"value":63}
+  high:u64 = const() {"value":2048}
+  zero:u64 = const() {"value":0}
+  four:u64 = const() {"value":64}
+  gn:u64 = bit.and(g,mask)
+  gs:u64 = int.shr.checked(g,width)
+  gmax:u64 = int.mul.checked(gn,high)
+  ga:bool = compare.le(gs,gmax)
+  gb:bool = compare.le(gn,cap)
+  gc:bool = compare.gt(gn,zero)
+  gab:bool = bool.and(ga,gb)
+  gok:bool = bool.and(gab,gc)
+  pn:u64 = bit.and(p,mask)
+  ps:u64 = int.shr.checked(p,width)
+  pmax:u64 = int.mul.checked(pn,high)
+  pa:bool = compare.le(ps,pmax)
+  pb:bool = compare.le(pn,cap)
+  pc:bool = compare.gt(pn,zero)
+  pab:bool = bool.and(pa,pb)
+  pok:bool = bool.and(pab,pc)
+  cn:u64 = bit.and(c,mask)
+  cs:u64 = int.shr.checked(c,width)
+  cmax:u64 = int.mul.checked(cn,high)
+  ca:bool = compare.le(cs,cmax)
+  cb:bool = compare.le(cn,cap)
+  cc:bool = compare.gt(cn,zero)
+  cab:bool = bool.and(ca,cb)
+  cok:bool = bool.and(cab,cc)
+  aok:bool = compare.le(a,four)
+  bok:bool = compare.le(b,four)
+  both:bool = bool.and(aok,bok)
+  gp:bool = bool.and(gok,pok)
+  counts:bool = bool.and(gp,cok)
+  valid:bool = bool.and(counts,both)
+  branch valid apply(g,p,c,a,b) reject()
+block apply(raw_g:u64,raw_p:u64,raw_c:u64,raw_a:u64,raw_b:u64)
+  shift:u64 = const() {"value":7}
+  keep:u64 = const() {"value":127}
+  origin:u64 = const() {"value":137438953472}
+  steps:u64 = const() {"value":64}
+  charge:u64 = const() {"value":69632}
+  x:u64 = bit.and(raw_g,keep)
+  y:u64 = bit.and(raw_p,keep)
+  z:u64 = bit.and(raw_c,keep)
+  first:u64 = int.shr.checked(raw_g,shift)
+  second:u64 = int.shr.checked(raw_p,shift)
+  third:u64 = int.shr.checked(raw_c,shift)
+  xy:u64 = int.mul.checked(x,y)
+  xz:u64 = int.mul.checked(x,z)
+  yz:u64 = int.mul.checked(y,z)
+  all:u64 = int.mul.checked(xy,z)
+  gross:u64 = int.mul.checked(first,yz)
+  phase:u64 = int.mul.checked(second,xz)
+  event:u64 = int.mul.checked(third,xy)
+  base:u64 = int.mul.checked(gross,steps)
+  left:u64 = int.mul.checked(phase,raw_a)
+  right:u64 = int.mul.checked(event,raw_b)
+  sum:u64 = int.add.checked(raw_a,raw_b)
+  sub:u64 = int.mul.checked(sum,gross)
+  offset:u64 = int.mul.checked(charge,all)
+  total:u64 = int.add.checked(left,right)
+  plus:u64 = int.add.checked(total,base)
+  biased:u64 = int.add.checked(origin,plus)
+  minus:u64 = int.add.checked(offset,sub)
+  signal:u64 = int.sub.checked(biased,minus)
+  ret(signal)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn fine_control(signal:u64) -> (u64) effects(trap) entry(entry)
+block entry(signal:u64)
+  bound:u64 = const() {"value":274877906944}
+  valid:bool = compare.le(signal,bound)
+  branch valid apply(signal) reject()
+block apply(raw_signal:u64)
+  bias:u64 = const() {"value":137438953472}
+  buy:u64 = const() {"value":1}
+  skip:u64 = const() {"value":0}
+  positive:bool = compare.gt(raw_signal,bias)
+  decision:u64 = select(positive,buy,skip)
+  ret(decision)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
