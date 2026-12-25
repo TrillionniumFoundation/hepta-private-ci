@@ -1,0 +1,293 @@
+{
+  "schema": "ndu.rust-owned-snapshot-failure-diagnosis.read-identities.v1",
+  "scope": {
+    "candidate_executions": 0,
+    "H_started": 0,
+    "Git_calls": 0,
+    "personal_cache_recursive_searches": 0,
+    "credential_reads": 0,
+    "new_code_authored": false,
+    "root_actual_projection_not_independent_full_RESULT_read": true
+  },
+  "root_actual_projection": {
+    "job_id": "1a2ab243d8b-d253-228ae",
+    "request_digest": "4d45d940a228074a4586cb6fc4463df6f0e9c02d11a2f80c98f68e75965e0018",
+    "exit_code": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_confirmed": true,
+    "stdout_bytes": 413,
+    "stderr_bytes": 0,
+    "result": {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4/build_run_v1/RESULT.json",
+      "bytes": 3653915,
+      "sha256": "589e507fddaded699004b95ed5a55f26ddae5560c63a692c830d295170be6617"
+    },
+    "published_commit": "fb3fac11d788573a81a4dc669ab58d8f65df659c",
+    "root_read_scope": "Root completed whole RESULT; this audit uses Root-provided typed projection and separately reads exact source/manifest/owned fiat.",
+    "first_error": {
+      "type": "FileNotFoundError",
+      "personal_path": "/home/qian-qi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/fiat-crypto-0.3.0.crate"
+    },
+    "cache_first": {
+      "copied_checked": 49,
+      "personal_sources_checked": 48,
+      "owned_pairs": 10,
+      "personal_read_49_returned": false,
+      "personal_read_49_pin": null,
+      "personal_read_49_metadata": null,
+      "historical_drift_count": 28
+    },
+    "cache_final": {
+      "copied_checked": 0,
+      "personal_sources_checked": 0,
+      "owned_pairs": 0,
+      "error": "cache_first_pass_must_be_complete"
+    },
+    "all_five_phases": "not_run",
+    "source_tree_files": 10453,
+    "source_tree_before_after_equal": true,
+    "IO": {
+      "read_bytes": 1951025093,
+      "read_calls": 44323
+    },
+    "IO_before_RESULT": {
+      "read_bytes": 1954678795,
+      "read_calls": 44328
+    },
+    "wall_before_RESULT_ns": 4044405854
+  },
+  "full_text_files": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4/source_v1/owned_cache.py",
+      "bytes": 6327,
+      "sha256": "5a6b906a002c31a0ef68cf8a48eef984dabef7dc1e03a13de7d03adb2e2509d1",
+      "first_version": "66306:36324063:6327:1798167106799753832:1798167106805753836",
+      "last_version": "66306:36324063:6327:1798167106799753832:1798167106805753836",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "retained_prior_v4_full_review"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4/source_v1/build.py",
+      "bytes": 13926,
+      "sha256": "dbb60ab34a4c1abfe90e27b4d7c00db876c44db78eecd071657633c2c3aa0908",
+      "first_version": "66306:36323266:13926:1798167104648372613:1798167104650752482",
+      "last_version": "66306:36323266:13926:1798167104648372613:1798167104650752482",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "retained_prior_v4_full_review"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4/source_v1/prepare_cache.py",
+      "bytes": 7123,
+      "sha256": "93db7e3ef4aaa501d9280a55b1e93a0294f1110f8d3175d9b84a57793192ee1d",
+      "first_version": "66306:36315820:7123:1798167085613552513:1798167085614740182",
+      "last_version": "66306:36315820:7123:1798167085613552513:1798167085614740182",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "retained_prior_v4_full_review"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4/source_v1/build_profile.py",
+      "bytes": 1778,
+      "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e",
+      "first_version": "66306:36316016:1778:1798167087172741212:1798167087173741212",
+      "last_version": "66306:36316016:1778:1798167087172741212:1798167087173741212",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "retained_prior_v4_full_review"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4/source_v1/run_stage.py",
+      "bytes": 3830,
+      "sha256": "2e8a1e6d7cbe817047ff14e96acbb27b1a824d0c4f83576361ead3d73929334d",
+      "first_version": "66306:36327629:3830:1798167103295069852:1798167103303751632",
+      "last_version": "66306:36327629:3830:1798167103295069852:1798167103303751632",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "retained_prior_v4_full_review"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4/source_v1/byte_inputs.py",
+      "bytes": 9455,
+      "sha256": "f943151d8a3f6fa1e14d8248550e060b6aacd95500290e5239c684fe25dacc2d",
+      "first_version": "66306:36322545:9455:1798167101359607602:1798167101369750405",
+      "last_version": "66306:36322545:9455:1798167101359607602:1798167101369750405",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "retained_prior_v4_full_review"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4/source_v1/resume_admission.py",
+      "bytes": 11836,
+      "sha256": "731c76e535af486e84563cfbd89171a113a54219b2de79512d34164eaca519ad",
+      "first_version": "66306:36324105:11836:1798167107887109488:1798167107891754516",
+      "last_version": "66306:36324105:11836:1798167107887109488:1798167107891754516",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "retained_prior_v4_full_review"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4/source_v1/cargo_disk.py",
+      "bytes": 8957,
+      "sha256": "0c42b58ba2c369619dcccf9f3d77616c62b10f0b1ce48e16e798326b9490d2eb",
+      "first_version": "66306:36315588:8957:1798167084044186953:1798167084050739144",
+      "last_version": "66306:36315588:8957:1798167084044186953:1798167084050739144",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "retained_prior_v4_full_review"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4/source_v1/owned_command.py",
+      "bytes": 7994,
+      "sha256": "37e918b99e0f92c78f813115a9936824f50ac8abe7b846b08204fe4bb1e4ec1d",
+      "first_version": "66306:36315097:7994:1798167082394738040:1798167082398387015",
+      "last_version": "66306:36315097:7994:1798167082394738040:1798167082398387015",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "retained_prior_v4_full_review"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v4/source_v1/SOURCE_FREEZE.json",
+      "bytes": 12896,
+      "sha256": "ad65e5bec4ca5f378cb479ac701bf73530361898360118d0dec55f71fa6c020d",
+      "first_version": "66306:36324576:12896:1798167117664066786:1798167117666760546",
+      "last_version": "66306:36324576:12896:1798167117664066786:1798167117666760546",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "retained_prior_v4_full_review"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/checkout_v1/codex-rs/.cargo/config.toml",
+      "bytes": 634,
+      "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+      "first_version": "66306:34527860:634:1798162330670285072:1798162330672136499",
+      "last_version": "66306:34527860:634:1798162330670285072:1798162330672136499",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "this_diagnosis_native_full_read"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/checkout_v1/codex-rs/hepta-ndu/Cargo.toml",
+      "bytes": 470,
+      "sha256": "92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7",
+      "first_version": "66306:35547507:470:1798162337961816747:1798162337961816747",
+      "last_version": "66306:35547507:470:1798162337961816747:1798162337961816747",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "this_diagnosis_native_full_read"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/checkout_v1/codex-rs/Cargo.toml",
+      "bytes": 23519,
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "first_version": "66306:34527866:23519:1798162330693293720:1798162330696136506",
+      "last_version": "66306:34527866:23519:1798162330693293720:1798162330696136506",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "this_diagnosis_native_full_read"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/checkout_v1/codex-rs/hepta-contracts/Cargo.toml",
+      "bytes": 1230,
+      "sha256": "0006076597a8a537fae338d01c01ed7f8171c41eda91c4129d375a80954dbd86",
+      "first_version": "66306:35545309:1230:1798162337237386483:1798162337237386483",
+      "last_version": "66306:35545309:1230:1798162337237386483:1798162337237386483",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "this_diagnosis_native_full_read"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/checkout_v1/codex-rs/hepta-types/Cargo.toml",
+      "bytes": 268,
+      "sha256": "0df592ec8d8b63b9c8e7f9ca9f74feca802ffbd3b71dd0959c4127b4ad3109b0",
+      "first_version": "66306:35548579:268:1798162338424998812:1798162338424998812",
+      "last_version": "66306:35548579:268:1798162338424998812:1798162338424998812",
+      "complete_utf8_before_after": true,
+      "byte_equal": true,
+      "first_source": "this_diagnosis_native_full_read"
+    }
+  ],
+  "full_text_bytes": 110243,
+  "original_cache_manifest": {
+    "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/materialization_v1/CACHE_MANIFEST.json",
+    "bytes": 484325,
+    "sha256": "badd39e6d2199cc539717b8b41a2b90d2b5cbf563a6e81a8003add78a6aa8bb9",
+    "first_version": "66306:33879968:484325:1798162346482636966:1798162346482636966",
+    "last_version": "66306:33879968:484325:1798162346482636966:1798162346482636966",
+    "initial_read": "8 complete pinned-version binary chunks; whole SHA verified",
+    "last_read": "native file_info full-file SHA",
+    "byte_and_version_equal": true
+  },
+  "owned_fiat": {
+    "first": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/execution_assets_v1/cargo_home/registry/cache/index.crates.io-1949cf8c6b5b557f/fiat-crypto-0.3.0.crate",
+      "sha256": "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24",
+      "size": 600542,
+      "version": "66306:33878444:600542:1798162345588141196:1798162345588141196"
+    },
+    "last": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/execution_assets_v1/cargo_home/registry/cache/index.crates.io-1949cf8c6b5b557f/fiat-crypto-0.3.0.crate",
+      "sha256": "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24",
+      "size": 600542,
+      "version": "66306:33878444:600542:1798162345588141196:1798162345588141196"
+    },
+    "original_pin_equal": true,
+    "read_method": "native full-file SHA and metadata; no archive extraction"
+  },
+  "historical_fiat_manifest_row": {
+    "pin": {
+      "bytes": 600542,
+      "sha256": "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
+    },
+    "source": "/home/qian-qi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/fiat-crypto-0.3.0.crate",
+    "source_metadata": [
+      66306,
+      29545553,
+      33152,
+      1000,
+      1000,
+      1,
+      600542,
+      {
+        "exact_integer_decimal": "1798105086415782304"
+      },
+      {
+        "exact_integer_decimal": "1798105086415782304"
+      }
+    ]
+  },
+  "personal_exact_path_probe": {
+    "path": "/home/qian-qi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/fiat-crypto-0.3.0.crate",
+    "response": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "absence_proved_by_this_tool": false,
+    "followup_personal_scan": false
+  },
+  "metadata_large_integer_encoding": "exact_integer_decimal values preserve raw original decimal tokens; no V8 Number coercion",
+  "remaining_configuration_gate_status": "proposed finite owned-path source contract, not actual runtime admission"
+}
