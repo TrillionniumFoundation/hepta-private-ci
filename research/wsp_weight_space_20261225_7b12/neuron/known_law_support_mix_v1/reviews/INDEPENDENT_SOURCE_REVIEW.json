@@ -1,0 +1,96 @@
+{
+  "AST_files": 6,
+  "at_utc": "2026-12-25T19:55:06.086881+00:00",
+  "authorization_scope": "Parent already authorized unique 5/8 CPU-second scalar analysis and delegated this source review. No DP, LP, model, random draw or owner adoption is authorized by this review.",
+  "execution_by_reviewer": {
+    "DP": 0,
+    "LP": 0,
+    "VM": 0,
+    "gradient": 0,
+    "model_forward": 0,
+    "native": 0,
+    "qualification": 0,
+    "random_draw": 0
+  },
+  "findings": [
+    "Exact q=(C-1)/(20*h_global) is the frozen hinge-budget touching ratio when safe hinge is zero. C is the exact saved parent risk. Outside [0,1] refuses; no alternate ratio, eta search or policy optimization is introduced.",
+    "CVaR95 is directly calculated from saved PMFs, then checked against eta=1 by strict/weak tail masses. Shared optimal eta at both component laws certifies common eta throughout their convex mixture. The parent common maximal-loss and tail checks justify constant parent risk; endpoint mean/calls/J inequalities therefore support exactly the fixed-q all-theta claim.",
+    "Two-policy secant lambda=delta_net/delta_hinge and additional dual lambda-5 are correct. The conditional common-line expression equals the fixed candidate value. The source explicitly denies an all-policy Bellman bound and new Bellman dispatch; a secant is not treated as an optimality certificate.",
+    "Complete three 396-byte policy tables and six PMFs are checked against old bundle/Q48/Q32 identities. Saved LP, audit and scalar-dual references, budget and lower-bound identities are checked. The Q32 metric certificate still uses its actual 48-bit random-grid denominator.",
+    "Finite work is two scalar identity groups, three refusals, six saved PMF decodes, six endpoint statistics, one ratio, two mixture statistics, eight old metric hashes and eight saved certificate comparisons. No graph traversal, model, optimizer or runtime parameter file is present.",
+    "Create-only run directory and fsynced intent precede one child. Dispatch remains null/[0,1] before a returned child. Child limits are 5/8 CPU seconds, 1 GiB AS, 4 MiB files, 64 descriptors, one CPU, 10-second alarm and 12-second timeout.",
+    "Phase summaries preserve incomplete work ranges. RESULT save failure marks completed=false before independently saving SUMMARY. Completion requires exit zero and exact RESULT/SUMMARY bytes. Missing final receipts do not authorize replay."
+  ],
+  "freeze": {
+    "bytes": 1875,
+    "sha256": "7e5b8370a5484fdc4ba1612532e738ac74d509c1c54b8a79f14859de35cadd1c"
+  },
+  "input_pins_sha256": "9861bc15891280cdf1c98eadaa6d737b09dcc1b74118a162755adb4ef0d951d2",
+  "limitations": [
+    "Saved-PMF algebra is not new graph/model evaluation or an independent LP feasibility execution.",
+    "Continuous q is not a new RNG implementation or admitted owner parameter. The actual safe control parent is distinct from the E6 budget anchor; relative safe J may change sign across laws.",
+    "Old all-eta bounds are reused. The missing all-policy Bellman pricing equality remains open."
+  ],
+  "method": "Read-only complete source and protocol review; actual SHA/size and AST checks without imports or scientific decoding.",
+  "schema": "wsp-old-support-mix-independent-review-v1",
+  "verdict": "NO_IDENTIFIED_SOURCE_BLOCKER_FOR_FROZEN_ONE_SCALAR_ANALYSIS",
+  "verified_input_bytes": 148431,
+  "verified_input_files": 17,
+  "verified_sources": [
+    {
+      "bytes": 2499,
+      "file": "INPUT_PINS.json",
+      "sha256": "9861bc15891280cdf1c98eadaa6d737b09dcc1b74118a162755adb4ef0d951d2"
+    },
+    {
+      "bytes": 4660,
+      "file": "INPUT_REFERENCES.json",
+      "sha256": "9bf63dee71c20ee0f94a9ef0b0bc41a94995f2f9e201fd84cd35db369c315a82"
+    },
+    {
+      "bytes": 2867,
+      "file": "MATHEMATICS.zh.md",
+      "sha256": "df7ff222c161867e202b5bd5cb6a90407301f6812503c73dcd4bb759be8a41be"
+    },
+    {
+      "bytes": 396,
+      "file": "PREPARATION.json",
+      "sha256": "97b5ee7db8cac714f39e5f9e1323149f6b4c0f2cf10f2ff06f28cb573c8ce258"
+    },
+    {
+      "bytes": 2047,
+      "file": "PROTOCOL.json",
+      "sha256": "1753922bd8be961a8c172d3ba4a229dcc2d1b60a052e77b1707a1c5d4043ea2f"
+    },
+    {
+      "bytes": 10017,
+      "file": "actual.py",
+      "sha256": "054bad0e2a90d9528149aa011b11f1f88471b0cf0c870da9959c1ae49d5a3f94"
+    },
+    {
+      "bytes": 2523,
+      "file": "codec_pmf.py",
+      "sha256": "56fcf7b15924c5bbd6185d8639430a3bc38d740362b49549def2ca09d2911d36"
+    },
+    {
+      "bytes": 3182,
+      "file": "core.py",
+      "sha256": "07010abad481e5e6c3c478a414db9a568ce14786b4796549f865f634e89ea99b"
+    },
+    {
+      "bytes": 3386,
+      "file": "driver.py",
+      "sha256": "b0498bf5a5891ac1d91444f56715007b303cc06ba6e4d7d73a1262d9ce6d78fb"
+    },
+    {
+      "bytes": 1039,
+      "file": "qualification.py",
+      "sha256": "ff2bf0abd82424e52e7a54e1a0ba73dc7c9dd3ef95e1e5b8a4a2b7f820bbe758"
+    },
+    {
+      "bytes": 3438,
+      "file": "run_once.py",
+      "sha256": "00537f91961dc9c8920752330931e201b7a47112893f82b0bb1aad24962c051b"
+    }
+  ]
+}
