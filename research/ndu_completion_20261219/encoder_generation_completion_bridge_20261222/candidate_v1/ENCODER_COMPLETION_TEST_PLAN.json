@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.worker.encoder-completion.test-plan.v1",
+  "source_only": true,
+  "crate": "codex-hepta-infer-worker-host",
+  "target": "generation_execution",
+  "compile_shape": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--test",
+    "generation_execution",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "artifact": "Root must identify the actual test executable from this compile's Cargo JSON; no guessed executable or standalone mirror.",
+  "test_filter": "encoder_completion_tests::",
+  "names": [
+    "encoder_completion_tests::encoder_completion_actual_bytes_seal_once",
+    "encoder_completion_tests::encoder_completion_refinement_and_duplicate_request",
+    "encoder_completion_tests::encoder_completion_cell_and_full_observation_binding",
+    "encoder_completion_tests::encoder_completion_rejects_other_input_before_dispatch",
+    "encoder_completion_tests::encoder_completion_validator_failure_preserves_charge",
+    "encoder_completion_tests::encoder_completion_rejects_task_or_output_substitution",
+    "encoder_completion_tests::encoder_completion_failed_or_unknown_is_not_complete",
+    "encoder_completion_tests::encoder_completion_cancel_and_deadline_keep_original_gates"
+  ],
+  "require_exact_list_before_run": true,
+  "required_tests_run": 8,
+  "required_passes": 8,
+  "required_failures": 0,
+  "required_errors": 0,
+  "required_ignored": 0,
+  "expected_fixture_scope": {
+    "backend": "finite scalar i64 output bytes",
+    "encoder": "SharedEncoderOwner with deterministic test driver",
+    "actual_media_decoder": false,
+    "actual_physical_MAC": false
+  },
+  "static_expected_fixture_calls": {
+    "encoder": 13,
+    "model_driver_run": 8,
+    "model_load": 11,
+    "modeled_begin": 9,
+    "modeled_units_spent": 9,
+    "actual_result": null
+  },
+  "expected_case_model_calls": [
+    1,
+    2,
+    0,
+    0,
+    1,
+    2,
+    2,
+    0
+  ],
+  "evidence_to_preserve": [
+    "full original list stdout/stderr/exit/receipt",
+    "full original run stdout/stderr/exit/receipt",
+    "compile Cargo JSON and original stderr",
+    "before/after sources, exact new files, original macro fix identity",
+    "partial and first_error without resetting original v9 failures"
+  ],
+  "original_40_semantics_unchanged": true,
+  "new_eight_not_counted_as_old_40": true,
+  "owner": "Reuse the existing Root-approved command owner and actual crate/cache. No new owner or target root is authorized by this source plan.",
+  "budget": "No H budget is invented here. Root must bind an explicit reviewed successor budget and actual cache/current-profile preconditions before dispatch; no automatic expansion.",
+  "v9_failure_preserved": true,
+  "v10_actual": null,
+  "dispatch_ready": false
+}

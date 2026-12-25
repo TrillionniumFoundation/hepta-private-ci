@@ -1,0 +1,320 @@
+{
+  "schema": "hepta.worker.encoder-completion.candidate-bindings.v1",
+  "parent_branch": "research/ndu-completion-control-20261219-ec2b",
+  "parent_ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_only": true,
+  "parent_inputs": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "a1b4282c9be9fa272bb0b7a8c0dfbdd723dfe4e4",
+      "bytes": 10142,
+      "sha256": "30294900d659f88cd4f7bc1735ae53698a7ca26ea153c342e37ffac6e185ed68",
+      "lines": 272
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "bytes": 11146,
+      "sha256": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886",
+      "lines": 361
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "c01252bb6afd3b55fc44b592733cb1760938406c",
+      "bytes": 1808,
+      "sha256": "6af7ac11fcf25c3adc1a8d9b1ac374738172ddd19caf73e08e6dcb7bdfb66c8e",
+      "lines": 53
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "da6edd38ddd35b39d2c200909891e573ff19fe88",
+      "bytes": 38855,
+      "sha256": "cf30f9990630233665c5b3f0a26f306c0d3a3783970634b864eb6623a6f90760",
+      "lines": 1058
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/generation_execution.rs",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "15ad5a0b1a0c3f04b03bbf190f4cd1196b015834",
+      "bytes": 17124,
+      "sha256": "eb35d24d1aac294edc260f8cc3f9a2694dfd315d1b415c8a1f42f4d7f8ae1485",
+      "lines": 529
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "4863574793fca8c0d0fae7d333af082a0583e9dd",
+      "bytes": 16918,
+      "sha256": "4f0d1d13014b6ae84594832c51893b1039020086517ef8b951134f91e18279e6",
+      "lines": 452
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "b7b8ec852f1c98b870187de0e4c09a6301fd68fb",
+      "bytes": 9159,
+      "sha256": "059c4690da685d8fd080ca240146ffe47cecec58e4f458bb087b4d424e603390",
+      "lines": 296
+    },
+    {
+      "path": "codex-rs/hepta-types/src/lib.rs",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "388287159b3052df9311f670b6e1cb7db396d5d1",
+      "bytes": 7350,
+      "sha256": "7f880011d6ec539f07143035758a5cca85d0c61ddc158b9da41b0e642ec3d1f8",
+      "lines": 172
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "5dd1c69efc956909c17662932ce08daf973c178c",
+      "bytes": 13353,
+      "sha256": "b3a20bdfa31e21380c29b3061a77c9aa552fa0d4ac8a1f7b5f51f2854d31cc9d",
+      "lines": 432
+    },
+    {
+      "path": "codex-rs/hepta-types/src/digest.rs",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+      "bytes": 4681,
+      "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+      "lines": 163
+    },
+    {
+      "path": "AGENTS.md",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "lines": 322
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "eead3c76995e30630d2584e9ad9084c0053f325d",
+      "bytes": 789,
+      "sha256": "03d7d7494f68ab08b7d023f5ab498488315a465858e728a6fdc205c2bf645f0a",
+      "lines": 19
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_execution.rs",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "0317e270189f838bb8fc942becbc9a78c4b65cca",
+      "bytes": 11080,
+      "sha256": "68a383d8435451ed59bdece6bb945170f300ae2dbcd32e0ad9f93fe092a697bc",
+      "lines": 330
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_completion.rs",
+      "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+      "blob_sha": "1046258e8c2beb9de15554bda516b65133033b02",
+      "bytes": 8757,
+      "sha256": "c15a5f46f18ce9b2f6ae6c0669b2da9eb136d3040486246a189ca0264d4a838f",
+      "lines": 229
+    }
+  ],
+  "candidate_map": [
+    {
+      "target": "codex-rs/hepta-infer-worker-host/src/model_worker_encoder_completion.rs",
+      "operation": "create_only",
+      "parent": {
+        "absent": true,
+        "observation": {
+          "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+          "directory": "codex-rs/hepta-infer-worker-host/src",
+          "entries": 62,
+          "target": "model_worker_encoder_completion.rs",
+          "absent": true
+        }
+      },
+      "candidate": {
+        "name": "model_worker_encoder_completion.rs",
+        "blob_sha": "86c786b48b7c948bf7f5004a961932b3176a9f75",
+        "bytes": 6212,
+        "sha256": "c824cad12f5492939b6df67cdd2aa11b219b4275eae7e60fc7c2ca56f1f3a2e9",
+        "lines": 177,
+        "readback": "full_equal"
+      }
+    },
+    {
+      "target": "codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs",
+      "operation": "literal_patch",
+      "parent": {
+        "path": "codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs",
+        "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+        "blob_sha": "a1b4282c9be9fa272bb0b7a8c0dfbdd723dfe4e4",
+        "bytes": 10142,
+        "sha256": "30294900d659f88cd4f7bc1735ae53698a7ca26ea153c342e37ffac6e185ed68",
+        "lines": 272
+      },
+      "candidate": {
+        "name": "model_worker_generation.encoder_completion_v1.rs",
+        "blob_sha": "11ee56308dacd2dea56841f23431a5c98d0592dc",
+        "bytes": 10384,
+        "sha256": "09e5f8eb97c96e8ba7afd2be200b0583c7c263f72e98c7eecd01fe16e419eb8d",
+        "lines": 278,
+        "readback": "full_equal"
+      }
+    },
+    {
+      "target": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "operation": "literal_patch",
+      "parent": {
+        "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+        "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+        "blob_sha": "da6edd38ddd35b39d2c200909891e573ff19fe88",
+        "bytes": 38855,
+        "sha256": "cf30f9990630233665c5b3f0a26f306c0d3a3783970634b864eb6623a6f90760",
+        "lines": 1058
+      },
+      "candidate": {
+        "name": "model_worker.encoder_completion_v1.rs",
+        "blob_sha": "d92abf6b2d1c074b2c9656a59c11f69fa388f2e7",
+        "bytes": 39001,
+        "sha256": "3f87c5f1a76d2cc5b731eb79e5eca235322ed6d4fc9ca4edf3c44119a43ec31b",
+        "lines": 1061,
+        "readback": "full_equal"
+      }
+    },
+    {
+      "target": "codex-rs/hepta-infer-worker-host/tests/generation_execution/encoder_completion_tests.rs",
+      "operation": "create_only",
+      "parent": {
+        "absent": true,
+        "observation": {
+          "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+          "directory": "codex-rs/hepta-infer-worker-host/tests/generation_execution",
+          "entries": 2,
+          "target": "encoder_completion_tests.rs",
+          "absent": true
+        }
+      },
+      "candidate": {
+        "name": "encoder_completion_tests.rs",
+        "blob_sha": "5068029e7f8ecec5f0ab13e0fe693c75c0f30786",
+        "bytes": 16810,
+        "sha256": "89ed9e0c7709acd85e14ee11eca868051520a50410ff7dbebe20366e58bf047b",
+        "lines": 339,
+        "readback": "full_equal"
+      }
+    },
+    {
+      "target": "codex-rs/hepta-infer-worker-host/tests/generation_execution.rs",
+      "operation": "literal_patch",
+      "parent": {
+        "path": "codex-rs/hepta-infer-worker-host/tests/generation_execution.rs",
+        "ref": "f0705be44b3a02065a56d3e982fc0e02e8dbbb50",
+        "blob_sha": "15ad5a0b1a0c3f04b03bbf190f4cd1196b015834",
+        "bytes": 17124,
+        "sha256": "eb35d24d1aac294edc260f8cc3f9a2694dfd315d1b415c8a1f42f4d7f8ae1485",
+        "lines": 529
+      },
+      "candidate": {
+        "name": "generation_execution.encoder_completion_v1.rs",
+        "blob_sha": "4f320ecb30126460557f16d7a70735150c741135",
+        "bytes": 17216,
+        "sha256": "f85ba07b115eb991c2d3b75e1d4ef22ef10fc83eb3192149748db7c563fdce4a",
+        "lines": 532,
+        "readback": "full_equal"
+      }
+    }
+  ],
+  "no_changes": [
+    "main",
+    "FinalNativeV3",
+    "Cargo.toml",
+    "Cargo.lock",
+    "BUILD.bazel",
+    "GenerationExecutionSessionV1",
+    "GenerationWorkerSessionV1::execute body",
+    "GenerationOutputValidatorV1",
+    "ModelDriver",
+    "ResourceGrant",
+    "audio owner/profile"
+  ],
+  "independently_reconstructed_parent_hunks": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs",
+      "forward": true,
+      "reverse": true,
+      "hunks": 1
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "forward": true,
+      "reverse": true,
+      "hunks": 1
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/generation_execution.rs",
+      "forward": true,
+      "reverse": true,
+      "hunks": 1
+    }
+  ],
+  "new_file_literal_checks": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_encoder_completion.rs",
+      "lines": 177,
+      "whole_literal_equal": true,
+      "normal_parent_absent": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/generation_execution/encoder_completion_tests.rs",
+      "lines": 339,
+      "whole_literal_equal": true,
+      "normal_parent_absent": true
+    }
+  ],
+  "exact_group_delta": {
+    "production": {
+      "added": 186,
+      "deleted": 0
+    },
+    "tests": {
+      "added": 342,
+      "deleted": 0
+    },
+    "each_group_less_than_500_changed_lines": true
+  },
+  "actual_neural_encoder_or_media_decoder_qualification": false,
+  "prior_macro_fix_prerequisite": {
+    "original_target": "codex-rs/hepta-infer-worker-host/tests/generation_execution/observed_path_tests.rs",
+    "original_blob": "981b65254a997dba369b26641b0f36d68831aedc",
+    "macro_index": {
+      "name": "OBSERVED_PATH_MACRO_FIX_BLOB_INDEX.json",
+      "blob_sha": "58081fdae593f225b92dba0ccd91c7936b72bff7",
+      "bytes": 2365,
+      "sha256": "c10f88bd2932e4507cc2c9b8b9460c73aa6af385422f8ffba30f615f4baa9a71",
+      "lines": 68,
+      "readback": "full_equal"
+    },
+    "required_candidate": {
+      "name": "observed_path_tests_macro_fix_v1.rs",
+      "blob_sha": "10b599e67c64c214c29041564e020f4e038c1759",
+      "bytes": 6810,
+      "sha256": "e59078f53ce239d8d9ad4ea12f1fbca636ce3584c3c94ac2685bd9a07fdfea87",
+      "lines": 180,
+      "readback": "full_equal"
+    },
+    "reason": "Current integration target has actual v9 E0659 errors in the unchanged child. The separately frozen explicit import is required before a successful real build can be claimed.",
+    "folded_into_new_eight_case_count": false
+  },
+  "execution": {
+    "H": null,
+    "Cargo": null,
+    "tests": null,
+    "host_write": false,
+    "ref_write": false
+  },
+  "readiness": {
+    "source_reviewable": true,
+    "dispatch_ready": false,
+    "reason": "Root still resolving actual v9 cache/link/retained-root finalization; no package may prefill successful v10 or actual model compatibility."
+  }
+}
