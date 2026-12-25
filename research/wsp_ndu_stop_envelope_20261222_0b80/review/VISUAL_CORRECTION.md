@@ -1,1 +1,0 @@
-Initial six-panel plot had overlapping long y-axis labels. Shortened each to Research utility; the report retains the full definition. Only presentation was rerendered; saved scientific RESULT and all exact regions remain unchanged. Initial render receipt and renderer retained.

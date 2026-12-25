@@ -1,3 +1,0 @@
-# Raw F32 owner qualification artifacts
-
-The v3 archive preserves all three frozen preparation attempts, worker requests/responses, full owner results, databases and original measurements. The v4 archive preserves source and targeted alias, inverse-unknown and numeric-contract-binding qualification. These are parameter-transaction mechanisms, not model-quality gains or production deployment. Full scalar/buffer semantics, timing limitations and responsibility boundaries are documented at hepta-runtime commit 9547839eb1c613d2878ff81e5ae8283b2048b3da, experiments/weight/hia_f32_paged_owner_20261222_a467. See MANIFEST.json for exact identities. No fabricated Pocket numerical contract is supplied.
