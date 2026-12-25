@@ -1,0 +1,197 @@
+--- train.py:fit
++++ selected_train.py:_fit_selected
+@@ -1,12 +1,25 @@
++def _fit_selected(args, seed, arm, data, batches, deadline, work):
++    objective_mode = "root_moment_eta5"
++    require(seed == 1103 and arm == "joint", "Fixed selected 1103 joint fit")
++    require(PLAN["steps"] == 600 and PLAN["batch_size"] == 64 and PLAN["training_inputs"] == 1078,
++            "Original update/context plan")
++    require(isinstance(batches, np.ndarray) and batches.dtype == np.dtype("<i8")
++            and batches.shape == (600, 64) and batches.flags.c_contiguous
++            and bool(((batches >= 0) & (batches < 1078)).all()) and len(data["id"]) == 1078,
++            "Fixed retained batch table")
++    batch_digest = hashlib.sha256(batches.tobytes()).hexdigest()
++    require(batch_digest == BATCH_SHA256, "Same paired full-tree batch bytes")
++    work["observed_batches_sha256"] = batch_digest
++    counts = balanced_counts(64)
++    leaf_generator = torch.Generator(device="cpu").manual_seed(LEAF_SEED)
++    work["leaf_rng_initial_sha256"] = rng_identity(leaf_generator)
++    global_rng_before = torch.random.get_rng_state().clone()
+-def fit(args, seed, arm, data, batches, deadline, *, objective_mode="mean_utility"):
+-    require(objective_mode in ("mean_utility", "root_moment_eta5"), "Unknown training objective mode")
+-    require(objective_mode != "root_moment_eta5" or arm != "static_T",
+-            "root_moment_eta5 requires the stochastic 320-leaf dynamic tree")
+     output = args.output / f"{seed}_{arm}"
+     output.mkdir()
+     model, inventory = initial(args.inputs, seed)
+     model.set_arm(arm)
+     before = parameter_identity(model)
++    require(before == INITIAL_PARAMETERS, "Same actual paired initial parameters")
+     fixed = {name: digest for name, digest in before.items() if not dict(model.named_parameters())[name].requires_grad}
+     buffers = {name: value.detach().clone() for name, value in model.named_buffers()}
+     groups = []
+@@ -23,65 +36,87 @@
+     if objective_mode == "root_moment_eta5":
+         info.update(training_objective="root_moment_eta5", eta=5,
+                     loss_reduction="mean_per_context_joint_moment",
++                    numeric_scope="continuous_F64_surrogate_not_physical_qplus",
++                    gradient_estimator="five_route_full_support_stopped_proposal",
++                    leaf_seed=LEAF_SEED, leaf_count_denominator=DENOMINATOR,
++                    leaf_samples_per_context=list(SAMPLES), proposal="fixed balanced integer counts",
++                    batch_table_sha256=batch_digest, selected_compute_work=work)
+-                    numeric_scope="continuous_F64_surrogate_not_physical_qplus")
+     generator, actor = model.exported()
+     npz(output / "initial_generator.npz", generator); npz(output / "initial_actor.npz", actor)
++    npz(output / "sampling_initial.npz", dict(rng_state=leaf_generator.get_state().numpy().copy(),
++        **{f"counts_{i}": c.numpy().copy() for i, c in enumerate(counts)}))
+     start_wall, start_cpu = time.monotonic(), time.process_time()
++    before_values, info["initial_training"] = full_score(model, data, deadline, "initial", work)
+-    before_values, info["initial_training"] = score_training(model, data, arm == "static_T", deadline,
+-        objective_mode=objective_mode)
+     npz(output / "initial_training.npz", before_values)
+     dump(output / "START.json", info)
++    with (output / "updates.jsonl").open("x", encoding="utf-8") as journal, (output / "attempts.jsonl").open("x", encoding="utf-8") as attempts, (output / "selected_work.jsonl").open("x", encoding="utf-8") as selected_log:
++        try:
++            def attempt(event, step):
++                attempts.write(json.dumps(dict(event=event, seed=seed, arm=arm, step=step)) + "\n")
++                attempts.flush(); os.fsync(attempts.fileno())
++            for step, indices in enumerate(batches, 1):
++                require(time.monotonic() < deadline, "Deadline before optimizer update")
++                wall, cpu = time.monotonic(), time.process_time()
++                attempt("update_started", step)
++                work["phase"] = "selected_update"; work["current_step"] = step
++                optimizer.zero_grad(set_to_none=True)
++                outcome = selected_step(model, tensor_data(data, indices), counts, leaf_generator,
++                                        selected_log, step, work)
++                loss = outcome["loss"]
++                attempt("backward_entered", step); work["backward_attempted"] += 1
++                loss.backward()
++                work["backward_returned"] += 1
++                squared = 0.0
++                for name, parameter in model.named_parameters():
++                    if parameter.requires_grad:
++                        if parameter.grad is None or not bool(torch.isfinite(parameter.grad).all()):
++                            if work["first_error"] is None:
++                                work["first_error"] = dict(type="FloatingPointError",
++                                                          message="Missing or nonfinite gradient: " + name)
++                            npz(output / "failed_gradients.npz", {n: p.grad.detach().cpu().numpy().copy()
++                                for n, p in model.named_parameters() if p.grad is not None})
++                            dump(output / "FAILED_STEP.json", dict(step=step, stage="gradient", parameter=name,
++                                optimizer_entered=False, completed_updates=info["completed_updates"]))
++                            raise FloatingPointError("Missing or nonfinite gradient: " + name)
++                        squared += float(parameter.grad.square().sum())
++                    else:
++                        require(parameter.grad is None, "Frozen parameter acquired a gradient")
++                row = dict(seed=seed, arm=arm, step=step,
++                    batch_indices_sha256=hashlib.sha256(indices.tobytes()).hexdigest(),
++                    before=dict(root_moment_estimate=float(outcome["estimated_moment"].detach().mean()),
++                                full_tree_utility=None, full_tree_quality=None, full_tree_macs=None),
++                    loss_gradient_norm=math.sqrt(squared))
+-    with (output / "updates.jsonl").open("x", encoding="utf-8") as journal, (output / "attempts.jsonl").open("x", encoding="utf-8") as attempts:
+-        def attempt(event, step):
+-            attempts.write(json.dumps(dict(event=event, seed=seed, arm=arm, step=step)) + "\n")
+-            attempts.flush(); os.fsync(attempts.fileno())
+-        for step, indices in enumerate(batches, 1):
+-            require(time.monotonic() < deadline, "Deadline before optimizer update")
+-            wall, cpu = time.monotonic(), time.process_time()
+-            attempt("update_started", step)
+-            optimizer.zero_grad(set_to_none=True)
+-            outcome = model.objective(*tensor_data(data, indices), static=arm == "static_T",
+-                                      objective_mode=objective_mode)
+-            check_outcome(outcome)
+-            loss = _training_loss(outcome, objective_mode)
+-            loss.backward()
+-            squared = 0.0
+-            for name, parameter in model.named_parameters():
+-                if parameter.requires_grad:
+-                    if parameter.grad is None or not bool(torch.isfinite(parameter.grad).all()):
+-                        npz(output / "failed_gradients.npz", {n: p.grad.detach().cpu().numpy().copy()
+-                            for n, p in model.named_parameters() if p.grad is not None})
+-                        dump(output / "FAILED_STEP.json", dict(step=step, stage="gradient", parameter=name,
+-                            optimizer_entered=False, completed_updates=info["completed_updates"]))
+-                        raise FloatingPointError("Missing or nonfinite gradient: " + name)
+-                    squared += float(parameter.grad.square().sum())
+-                else:
+-                    require(parameter.grad is None, "Frozen parameter acquired a gradient")
+-            row = dict(seed=seed, arm=arm, step=step,
+-                batch_indices_sha256=hashlib.sha256(indices.tobytes()).hexdigest(),
+-                before={name: float(outcome[name].detach().mean()) for name in ("utility", "quality", "macs")},
+-                loss_gradient_norm=math.sqrt(squared))
+-            if objective_mode == "root_moment_eta5":
+-                row["before"]["root_moment_eta5"] = float(outcome["root_moment_eta5"].detach().mean())
+                 row["training_loss"] = float(loss.detach())
++                row["loss_scope"] = "sampled moment estimator; not full-tree value"
++                require(math.isfinite(squared), "Gradient norm overflow before optimizer")
++                attempt("optimizer_entered", step); work["optimizer_attempted"] += 1
++                try:
++                    optimizer.step()
++                    work["optimizer_returned"] += 1
++                    require(all(bool(torch.isfinite(p).all()) for p in model.parameters()), "Nonfinite updated parameter")
++                except BaseException as error:
++                    if work["first_error"] is None:
++                        work["first_error"] = dict(type=type(error).__name__, message=str(error)[:1000])
++                    failed_generator, failed_actor = model.exported()
++                    npz(output / "failed_generator.npz", failed_generator); npz(output / "failed_actor.npz", failed_actor)
++                    dump(output / "FAILED_STEP.json", dict(step=step, stage="optimizer_or_parameter_validation",
++                        optimizer_entered=True, completed_updates=info["completed_updates"], failure=traceback.format_exc()))
++                    raise
++                info["completed_updates"] = step; work["completed_updates"] = step
++                row.update(parameter_after=parameter_identity(model), wall_seconds=time.monotonic()-wall,
++                           cpu_seconds=time.process_time()-cpu)
++                journal.write(json.dumps(row, sort_keys=True, allow_nan=False) + "\n")
++                journal.flush(); os.fsync(journal.fileno())
++                attempt("update_completed_and_logged", step)
++        except BaseException as error:
++            observed = dict(type=type(error).__name__, message=str(error)[:1000])
++            if work["first_error"] is None: work["first_error"] = observed
++            elif work["first_error"] != observed: work["cleanup_errors"].append(observed)
++            raise
+-            require(math.isfinite(squared), "Gradient norm overflow before optimizer")
+-            attempt("optimizer_entered", step)
+-            try:
+-                optimizer.step()
+-                require(all(bool(torch.isfinite(p).all()) for p in model.parameters()), "Nonfinite updated parameter")
+-            except BaseException:
+-                failed_generator, failed_actor = model.exported()
+-                npz(output / "failed_generator.npz", failed_generator); npz(output / "failed_actor.npz", failed_actor)
+-                dump(output / "FAILED_STEP.json", dict(step=step, stage="optimizer_or_parameter_validation",
+-                    optimizer_entered=True, completed_updates=info["completed_updates"], failure=traceback.format_exc()))
+-                raise
+-            info["completed_updates"] = step
+-            row.update(parameter_after=parameter_identity(model), wall_seconds=time.monotonic()-wall,
+-                       cpu_seconds=time.process_time()-cpu)
+-            journal.write(json.dumps(row, sort_keys=True, allow_nan=False) + "\n")
+-            journal.flush(); os.fsync(journal.fileno())
+-            attempt("update_completed_and_logged", step)
+     require(info["completed_updates"] == PLAN["steps"], "Incomplete fit")
++    require(hashlib.sha256(batches.tobytes()).hexdigest() == batch_digest, "Batch table unchanged")
++    work["leaf_rng_final_sha256"] = rng_identity(leaf_generator)
++    npz(output / "sampling_final.npz", dict(rng_state=leaf_generator.get_state().numpy().copy()))
+     after = parameter_identity(model)
+     require(all(after[name] == digest for name, digest in fixed.items()), "A frozen parameter changed")
+     require(all(torch.equal(dict(model.named_buffers())[name], value) for name, value in buffers.items()),
+@@ -93,8 +128,22 @@
+         for state_name, value in optimizer.state.get(parameter, {}).items():
+             state[name + "/" + state_name] = value.detach().cpu().numpy().copy() if torch.is_tensor(value) else np.asarray(value)
+     npz(output / "optimizer.npz", state)
++    values, info["final_training"] = full_score(model, data, deadline, "final", work)
++    require(work["sampler_attempted"] == work["sampler_returned"] == 600
++            and work["selected_attempted"] == work["selected_returned"] == 600
++            and work["selected_mac_attempted"] == work["selected_mac_returned"] == 1258291200
++            and work["selected_exp_attempted"] == work["selected_exp_returned"] == 192000
++            and work["backward_attempted"] == work["backward_returned"] == 600
++            and work["optimizer_attempted"] == work["optimizer_returned"] == 600
++            and work["selected_log_records"] == 600, "Complete selected fit operation counts")
++    scores = work["full_score_calls"]
++    require(len(scores) == 34 and all(row["returned"] for row in scores)
++            and sum(row["contexts"] for row in scores) == 2156
++            and sum(row["planned_linear_mac"] for row in scores) == 1393707392
++            and sum(row["planned_moment_exp"] for row in scores) == 689920,
++            "Two complete unchanged full-tree scores")
++    require(torch.equal(torch.random.get_rng_state(), global_rng_before), "Global Torch RNG unchanged")
++    work["numerical_completed"] = True; work["phase"] = "final_output"
+-    values, info["final_training"] = score_training(model, data, arm == "static_T", deadline,
+-        objective_mode=objective_mode)
+     npz(output / "final_training.npz", values)
+     info.update(parameter_after=after, changed_parameters=[name for name in before if before[name] != after[name]],
+         fixed_parameters_unchanged=True, buffers_unchanged=True, wall_seconds=time.monotonic()-start_wall,
