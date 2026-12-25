@@ -1,0 +1,65 @@
+hia-asm.v1 hepta.hia.program.v8 event_step
+exports(event_step)
+fn event_step(x:u64,m:u64,z:u64,w:u64,tau:u64,limit:u64) -> (u64) effects(trap) entry(entry)
+block entry(x:u64,m:u64,z:u64,w:u64,tau:u64,limit:u64)
+  max:u64 = const() {"value":268435456}
+  always:u64 = const() {"value":268435457}
+  zero:u64 = const() {"value":0}
+  ceiling:u64 = const() {"value":15}
+  ax:bool = compare.le(x,max)
+  am:bool = compare.le(m,max)
+  az:bool = compare.le(z,max)
+  aw:bool = compare.le(w,max)
+  at:bool = compare.le(tau,ceiling)
+  pos:bool = compare.gt(tau,zero)
+  al:bool = compare.le(limit,always)
+  active:bool = bool.and(at,pos)
+  a:bool = bool.and(ax,am)
+  b:bool = bool.and(az,aw)
+  c:bool = bool.and(active,al)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,c)
+  branch ok both(x,m,z,w,tau,limit,always) fail()
+block both(now:u64,last:u64,first:u64,second:u64,t:u64,radius:u64,sentinel:u64)
+  above:bool = compare.gt(now,last)
+  hi:u64 = select(above,now,last)
+  lo:u64 = select(above,last,now)
+  gap:u64 = int.sub.checked(hi,lo)
+  large:bool = compare.gt(gap,radius)
+  fixed:bool = compare.eq(radius,sentinel)
+  write:bool = bool.or(large,fixed)
+  latest:u64 = select(write,now,last)
+  one:u64 = const() {"value":1}
+  den:u64 = int.add.checked(t,one)
+  half:u64 = const() {"value":134217728}
+  cut:u64 = int.mul.checked(half,den)
+  u:u64 = int.mul.checked(t,first)
+  v:u64 = int.mul.checked(t,second)
+  n:u64 = int.add.checked(u,latest)
+  p:u64 = int.add.checked(v,first)
+  q:u64 = int.div.checked(n,den)
+  s:u64 = int.div.checked(p,den)
+  nq:u64 = int.mul.checked(q,den)
+  ps:u64 = int.mul.checked(s,den)
+  neg:bool = compare.lt(n,cut)
+  neg2:bool = compare.lt(p,cut)
+  frac:bool = compare.lt(nq,n)
+  frac2:bool = compare.lt(ps,p)
+  up:bool = bool.and(neg,frac)
+  up2:bool = bool.and(neg2,frac2)
+  nil:u64 = const() {"value":0}
+  adjust:u64 = select(up,one,nil)
+  adjust2:u64 = select(up2,one,nil)
+  zz:u64 = int.add.checked(q,adjust)
+  ww:u64 = int.add.checked(s,adjust2)
+  base:u64 = const() {"value":536870912}
+  flag:u64 = const() {"value":288230376151711744}
+  tag:u64 = select(write,flag,nil)
+  offset:u64 = int.mul.checked(ww,base)
+  code:u64 = int.add.checked(offset,zz)
+  packed:u64 = int.add.checked(code,tag)
+  ret(packed)
+block fail()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
