@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.controlled-qvi.resource-execution.v1",
+  "science_source_commit": "f746b1f8ebd576985ffcb6067c7c1da3f47a78a1",
+  "scientific_protocol_modified": false,
+  "host_exclusivity_in_scientific_protocol": false,
+  "preferred_resources_attempted": [
+    "hepta-runtime Colab",
+    "hepta-runtime Kaggle readiness"
+  ],
+  "colab_observed_issue": "New owned create-bind control request timed out; no science submission. Keep original provisioning key and recover status read-only.",
+  "kaggle_observed_issue": "Quota/readiness refresh returned 401 UNAUTHENTICATED; no allocation requested.",
+  "fallback": {
+    "scope": "all 16 models and both segments of each model in one local CPU environment",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "cpu_count": 9,
+    "affinity_count": 9,
+    "maximum_concurrent_models": 2,
+    "thread_variables": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "child_timeout_seconds": 570,
+    "job_limit_seconds": 600,
+    "updates_per_segment": 120,
+    "segments_per_model": 2,
+    "total_models": 16,
+    "cross_host_resume": false
+  },
+  "preserved": [
+    "same training inputs and split",
+    "same teacher bytes",
+    "same three qualification receipts",
+    "same science source hashes",
+    "same optimizer state, parameter box, clipping and full 240 updates",
+    "no validation or confirmation in training dispatch"
+  ],
+  "duplicate_science_prevention": "Do not submit this 16-model cohort remotely while the local cohort owns its execution. Remote provisioning status is tracked independently.",
+  "prior_eight_colab_runs": "Completed and released; their environment and costs remain separately reported.",
+  "interpretation": "Execution resource change only; not evidence of algorithm speedup or interchangeable floating-point trajectories across hosts."
+}
