@@ -101,10 +101,10 @@ def direct(model, train):
 
 
 @torch.no_grad()
-def evaluate(pred, y):
+def evaluate(pred, y, n=6):
     # Compare only the six performances of a single line by the same actor.
     def scores(z):
-        g = z.reshape(-1, 6, 8 * 36)
+        g = z.reshape(-1, n, 8 * 36)
         return F.normalize(g - g.mean(1, keepdim=True), dim=2, eps=1e-9)
 
     s = scores(pred) @ scores(y).transpose(1, 2)
@@ -121,7 +121,7 @@ def evaluate(pred, y):
     )
 
 
-def run(parts, mode, method, seed, by_actor=None):
+def run(parts, mode, method, seed, by_actor=None, intensity=None):
     torch.manual_seed(seed)
     (x, y), (vx, vy), seen, novel = parts
     start = perf_counter()
@@ -175,6 +175,11 @@ def run(parts, mode, method, seed, by_actor=None):
                     log.writerow(
                         [views, mode, seed, index, evaluate(pred[use], y[use])["skill"]]
                     )
+        if intensity is not None:
+            u, v = intensity
+            out.update(
+                {"ieo_" + k: value for k, value in evaluate(model(u), v, 3).items()}
+            )
     return out
 
 
