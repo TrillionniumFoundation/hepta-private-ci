@@ -1,0 +1,117 @@
+// Same module as the complete unchanged original preference source.
+// The public solver determines success/error. Private original update_once is
+// replayed only to project trace values; successful typed receipts and state
+// must agree exactly with the public solver result.
+pub(crate) fn original_raw_frame(input: &[u8]) -> Result<crate::wire::FrameOutput, String> {
+    use crate::wire::{count, nonnegative, require, signed, word, words};
+    require(word(input, 0)? == 1, "preference version differs")?;
+    let dimensions = count(input, 8, MAX_PREFERENCE_DIMENSIONS)?;
+    require(dimensions != 0, "empty preference dimension")?;
+    let eta_raw = i64::try_from(word(input, 16)?).map_err(|_| "eta exceeds signed raw range")?;
+    require((ETA_MIN_RAW..=ETA_MAX_RAW).contains(&eta_raw), "eta outside raw domain")?;
+    let revision = Revision::new(word(input, 24)?).map_err(|e| e.to_string())?;
+    require(input.len() == 32 + dimensions * 16, "preference input extent differs")?;
+    let mut values = Vec::with_capacity(dimensions);
+    let mut target = Vec::with_capacity(dimensions);
+    for index in 0..dimensions {
+        let current = signed(input, 32 + index * 16)?;
+        let desired = signed(input, 40 + index * 16)?;
+        require(
+            (-FixedQ32::ONE.raw()..=FixedQ32::ONE.raw()).contains(&current)
+                && (-FixedQ32::ONE.raw()..=FixedQ32::ONE.raw()).contains(&desired),
+            "preference value outside raw domain",
+        )?;
+        let axis = StableId::new(format!("axis-{index:02}")).map_err(|e| e.to_string())?;
+        values.push(AxisValue { axis: axis.clone(), value: FixedQ32::from_raw(current) });
+        target.push(AxisValue { axis, value: FixedQ32::from_raw(desired) });
+    }
+    let mut initial = PreferenceState::genesis(
+        StableId::new("oracle-preference").map_err(|e| e.to_string())?,
+        SubjectClass::System,
+        values,
+    ).map_err(|e| e.to_string())?;
+    // Construct the supplied revision using the original revision type and
+    // digest function, with real Digest32 and the original genesis predecessor.
+    initial.revision = revision;
+    initial.state_digest = digest_state(
+        &initial.subject_id, initial.subject_class, initial.revision,
+        initial.predecessor_digest, &initial.values,
+    );
+    let eta = FixedQ32::from_raw(eta_raw);
+    let result = solve_preference_target(initial.clone(), target.clone(), eta);
+    let mut witness = format!(
+        "original_function=preference::solve_preference_target\noriginal_result={result:?}\n"
+    ).into_bytes();
+    let n = u64::try_from(dimensions).map_err(|_| "dimension exceeds u64")?;
+    let initial_residual = maximum_residual(&initial.values, &target).map_err(|e| e.to_string())?;
+    let raw = match result {
+        Ok((terminal, termination, receipts)) => {
+            require(
+                usize::try_from(termination.iterations).map_err(|_| "iterations exceed usize")? == receipts.len(),
+                "original termination and receipt counts disagree",
+            )?;
+            let mut state = initial.clone();
+            let mut trace = Vec::new();
+            let mut maximum = initial_residual;
+            let mut projections = 0_u32;
+            for (index, expected) in receipts.iter().enumerate() {
+                let iteration = u32::try_from(index + 1).map_err(|_| "iteration exceeds u32")?;
+                let (next, receipt) = update_once(&state, &target, eta, iteration).map_err(|e| e.to_string())?;
+                require(receipt == *expected, "original public/private receipts disagree")?;
+                maximum = maximum.max(receipt.residual_raw());
+                projections = projections.checked_add(receipt.projection_count())
+                    .ok_or("original projection counter overflow")?;
+                trace.extend_from_slice(&nonnegative(receipt.residual_raw())?.to_le_bytes());
+                trace.extend_from_slice(&u64::from(receipt.projection_count()).to_le_bytes());
+                for value in &next.values { trace.extend_from_slice(&value.value.raw().to_le_bytes()); }
+                state = next;
+            }
+            require(state == terminal, "original public/private terminal states disagree")?;
+            require(
+                termination.disposition == SolveDisposition::Converged
+                    && termination.predecessor_digest == initial.state_digest
+                    && termination.terminal_state_digest == terminal.state_digest
+                    && termination.maximum_residual_raw == maximum
+                    && termination.projection_count == projections
+                    && termination.terminal_residual_raw
+                        == maximum_residual(&terminal.values, &target).map_err(|e| e.to_string())?,
+                "original public/private termination summary disagrees",
+            )?;
+            let mut raw = words(&[
+                1, n, 0, u64::from(termination.iterations), nonnegative(initial_residual)?,
+                nonnegative(termination.terminal_residual_raw)?,
+                nonnegative(termination.maximum_residual_raw)?, u64::from(termination.projection_count),
+            ]);
+            raw.extend_from_slice(&trace);
+            raw
+        }
+        Err(NduError::Arithmetic) => words(&[1, n, 1, 0, 0, 0, 0, 0]),
+        Err(NduError::IterationExhausted { iterations, terminal_residual_raw }) => {
+            require(iterations == MAX_ITERATIONS, "original exhaustion bound differs")?;
+            let mut state = initial;
+            let mut maximum = initial_residual;
+            let mut projections = 0_u32;
+            let mut replayed_receipts = Vec::new();
+            for iteration in 1..=iterations {
+                let (next, receipt) = update_once(&state, &target, eta, iteration).map_err(|e| e.to_string())?;
+                require(receipt.residual_raw() > RESIDUAL_TOLERANCE_RAW, "exhausted original replay converged")?;
+                maximum = maximum.max(receipt.residual_raw());
+                projections = projections.checked_add(receipt.projection_count())
+                    .ok_or("original projection counter overflow")?;
+                state = next;
+                replayed_receipts.push(receipt);
+            }
+            let residual = maximum_residual(&state.values, &target).map_err(|e| e.to_string())?;
+            require(residual == terminal_residual_raw, "original exhaustion residual disagrees")?;
+            witness.extend_from_slice(format!(
+                "original_replay_terminal={state:?}\noriginal_replay_receipts={replayed_receipts:?}\n"
+            ).as_bytes());
+            words(&[
+                1, n, 2, u64::from(iterations), nonnegative(initial_residual)?,
+                nonnegative(terminal_residual_raw)?, nonnegative(maximum)?, u64::from(projections),
+            ])
+        }
+        Err(error) => return Err(format!("unexpected original preference error: {error:?}")),
+    };
+    Ok(crate::wire::FrameOutput { raw, witness })
+}

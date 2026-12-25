@@ -1,0 +1,273 @@
+{
+  "schema": "codex.hia.tabular-statistics-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_tabular_statistics",
+  "source_bytes": 26956,
+  "source_sha256": "52b9d76ac23002d1b066880f12746e6bf59ce401b6e726097eea18d63d5b7484",
+  "scope": "The existing bounded tabular learner's per-cell count, signed i128 raw-value sum, signed i64 minimum and maximum, and ties-to-even mean. All observations are exact FixedQ32 raw values.",
+  "authority": "The existing learner retains sample and grid admission, ordering, evidence ownership, cancellation and operation checkpoints, evidence digests, artifact construction, persistence and selection. The module only transforms caller-owned numerical buffers.",
+  "input": {
+    "exact_bytes": 72,
+    "word_encoding": "Little-endian u64; signed values retain their complete two's-complement representation. The 16-byte sum is one little-endian signed i128.",
+    "fields": [
+      {
+        "offset": 0,
+        "bytes": 8,
+        "name": "protocol",
+        "value": 1
+      },
+      {
+        "offset": 8,
+        "bytes": 8,
+        "name": "operation",
+        "values": {
+          "0": "append one sample",
+          "1": "finalize the mean without changing state"
+        }
+      },
+      {
+        "offset": 16,
+        "bytes": 8,
+        "name": "count",
+        "minimum": 0,
+        "maximum": 1000000
+      },
+      {
+        "offset": 24,
+        "bytes": 16,
+        "name": "sum",
+        "encoding": "signed i128"
+      },
+      {
+        "offset": 40,
+        "bytes": 8,
+        "name": "minimum",
+        "encoding": "signed i64"
+      },
+      {
+        "offset": 48,
+        "bytes": 8,
+        "name": "maximum",
+        "encoding": "signed i64"
+      },
+      {
+        "offset": 56,
+        "bytes": 8,
+        "name": "sample",
+        "encoding": "signed i64; zero when finalizing"
+      },
+      {
+        "offset": 64,
+        "bytes": 8,
+        "name": "reserved",
+        "value": 0
+      }
+    ],
+    "admission": "Append requires count below 1000000; finalize requires a nonempty cell. Empty state has zero sum/minimum/maximum. Nonempty state has minimum <= maximum and a signed sum within count times those bounds. Exact extent, operation and all reserved fields are checked."
+  },
+  "output": {
+    "minimum_bytes": 64,
+    "written_bytes": 64,
+    "fields": [
+      {
+        "offset": 0,
+        "bytes": 8,
+        "name": "protocol",
+        "value": 1
+      },
+      {
+        "offset": 8,
+        "bytes": 8,
+        "name": "count"
+      },
+      {
+        "offset": 16,
+        "bytes": 16,
+        "name": "sum",
+        "encoding": "signed i128"
+      },
+      {
+        "offset": 32,
+        "bytes": 8,
+        "name": "minimum",
+        "encoding": "signed i64"
+      },
+      {
+        "offset": 40,
+        "bytes": 8,
+        "name": "maximum",
+        "encoding": "signed i64"
+      },
+      {
+        "offset": 48,
+        "bytes": 8,
+        "name": "mean",
+        "encoding": "signed i64; zero when appending"
+      },
+      {
+        "offset": 56,
+        "bytes": 8,
+        "name": "reserved",
+        "value": 0
+      }
+    ],
+    "tail": "Bytes beyond the 64-byte result are unchanged."
+  },
+  "workspace": {
+    "minimum_bytes": 64,
+    "ownership": "Invocation-local scratch with no retained state.",
+    "tail": "Bytes beyond the 64-byte workspace are unchanged."
+  },
+  "arithmetic": {
+    "accumulation": "Two's-complement i128 accumulation uses four 32-bit limbs with bounded u64 carries. Full signed i64 samples are sign-extended.",
+    "mean": "Magnitude division over bounded 32-bit limbs computes quotient and remainder. Round to nearest, with an exact half rounded to the even signed integer; retain i64::MIN and i64::MAX exactly.",
+    "bound": "The original controlled learner admits at most 1000000 samples; its compatibility entry retains the smaller 100000-sample bound in the caller.",
+    "admission": "Before rounding or writes, require minimum <= floor(sum/count) and ceil(sum/count) <= maximum. This checks the exact signed sum range using quotient and remainder."
+  },
+  "return_values": {
+    "64": "Complete valid statistics reply.",
+    "4294967294": "Valid request but insufficient output or workspace capacity; no writes.",
+    "4294967295": "Invalid extent, header, operation, state or count; no writes."
+  },
+  "mutation": "Input bytes are unchanged. Refusal precedes output and workspace writes. Successful execution writes only the declared regions.",
+  "typed_host": "Uses fixed stack buffers. Validate the entire reply extent, version, reserved field, count and statistics bounds before updating the accumulator. A finalization reply must preserve all original state fields. Native refusal maps to the existing Arithmetic error; evidence remains untouched.",
+  "source_authority": {
+    "revision": "3240ae3b1ed365970078f0468959c294617d3cce",
+    "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+    "git_blob": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22",
+    "sha256": "096e386bfb85559d91886a1bf7c3ca85166d7d4100661238680cb3077fbfd41c",
+    "fixture": "hia/tests/fixtures/tabular_statistics/learned.rs.txt",
+    "reference": "The original per-cell count/sum/minimum/maximum update block and round_ratio function are extracted verbatim and executed as Rust."
+  },
+  "prior_independent_leaf": {
+    "native_build_job": "1a28a0f7af3-774e-5e44",
+    "native_build_receipt_sha256": "9354be8ef64c6e30dde4999576d55a581f3acc280f8eb309fdc5fc50eeb7bac9",
+    "native_raw_job": "1a28a17535b-774e-5e80",
+    "native_raw_report_sha256": "44819ccd9278697a91b9081a148dd0df829282867cfd58edba90484f3ef79354",
+    "original_cases": 1044589,
+    "native_calls": 1089453,
+    "actual_sequential_updates": 1000000,
+    "malformed_cases": 94,
+    "concurrent_calls": 64,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Historical original numerical differential, before the unrounded sum-admission repair; retained without transferring its result to the changed source.",
+    "source_sha256": "5cb770aa6c746c494ba3f5cc673bfeef946a6b9e62d4ff316f65d079f3c78037",
+    "applies_to_current_source": false
+  },
+  "historical_source_validation_record": {
+    "recorded_in_revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+    "old_contract_sha256": "e9d65af5057aaf27b8ff76538c5c3192542ea8d503844b46a074969ac2a26142",
+    "applies_to_receiving_candidate": false,
+    "independently_reverified_in_this_task": false,
+    "record": {
+      "current_source_native_leaf_build_passed": true,
+      "native_build_job": "1a28a3c4f24-774e-5fb7",
+      "native_build_receipt_sha256": "8bb1282eb6f350012a31d9944f91da3ecdeeb344228a743f5c54f575bb4028d5",
+      "current_source_raw_differential_passed": true,
+      "native_raw_job": "1a28a40c924-774e-5fda",
+      "native_raw_report_sha256": "1d9e038de5619e5ae63e413e72d57e4835cef2381e112dee240370623fbdd744",
+      "original_cases": 1044589,
+      "native_calls": 1090321,
+      "malformed_cases": 528,
+      "concurrent_calls": 64,
+      "native_sample_limit_updates": 1000000,
+      "input_sha256": "c453ca185262fbdc04efc0f5211a9916df73964df4be8bb2d0b131f64543b49a",
+      "original_output_sha256": "ed724e02082d7d238032a4fe8796ea7eb9d7bf16574f272d5a57031bb8baaba6",
+      "native_output_sha256": "ed724e02082d7d238032a4fe8796ea7eb9d7bf16574f272d5a57031bb8baaba6",
+      "real_typed_learner_passed": false,
+      "locked_aggregate_passed": false,
+      "whole_product_qualified": false
+    }
+  },
+  "validation": {
+    "receiving_candidate_execution": "not_executed",
+    "historical_qualification_transferred": false,
+    "typed_consumer_passed": false,
+    "locked_aggregate_passed": false,
+    "whole_product_qualified": false
+  },
+  "integration_parent": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+  "hepta_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "source_selection": {
+    "revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+    "old_hepta_revision": "dc7c2d68440cc030426054e19665b6f20a85290a"
+  },
+  "qualification_sources": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+      "bytes": 20137,
+      "sha256": "91c5dd3a7733aa4c6023d3c05e0f161afbbd0bf3f6528e59de3c1690678af81e"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned_tests.rs",
+      "bytes": 9636,
+      "sha256": "22f67f0c035f615fd9419835bd786e782b6b1495962052803a81b71d2d5d4b8c"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+      "bytes": 9930,
+      "sha256": "d4ad990cf211b5a789b49f397aa51c5e4541046d7ca6add34d58146831343e64"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "bytes": 10248,
+      "sha256": "a6e9545cd816b5ad1fc6592c92a988292639554d89f4a2ff882150987c001956"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "bytes": 6609,
+      "sha256": "ba817b71e97b1bebe98908031c90107c0e12c0cbafc666eb183a929f70e931c6"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/dataset_bound.rs",
+      "bytes": 5509,
+      "sha256": "65787aebb4dd38b059814b014b290afd42544e4619f34b2124bb658a2bd9df13"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+      "bytes": 20988,
+      "sha256": "a4bd77267d9831a6250cd9dd2c2dc3f026f5cb6061e27c0e274536962475f492"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned_statistics_native.rs",
+      "bytes": 5853,
+      "sha256": "ca3959e9e1cf2d8c363f00f7fc6bf136c19d111cbd96dc5ba0c2257490c00180"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned_statistics_native_tests.rs",
+      "bytes": 6993,
+      "sha256": "9455cadd17db51474cfecb65fca673a54f520d9499c5d52538accf96091adaae"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/tabular_statistics.rs",
+      "bytes": 570,
+      "sha256": "38c92eab6f0a1334cba7e747d1f9599ac8c87a64a9599d99ed5782c219967bba"
+    },
+    {
+      "path": "hia/tests/tabular_statistics_original.py",
+      "bytes": 4783,
+      "sha256": "5066ab8a3d1ec2297a4e85067e45d840924ea96bd49d25c4f4c760fe6ea628c0"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_statistics/learned.rs.txt",
+      "bytes": 19055,
+      "sha256": "096e386bfb85559d91886a1bf7c3ca85166d7d4100661238680cb3077fbfd41c"
+    },
+    {
+      "path": "hia/tests/test_tabular_statistics_abi.py",
+      "bytes": 14434,
+      "sha256": "404d4a31393f6a29fd2d39e1d5d90a1d3adf10c9879276bf155d6d196d4b6554"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "bytes": 5128,
+      "sha256": "5eb7176389c41cfee63c6ffc41c8cf2dfe712b31e6a226fc10d3f21110c53fd7"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "bytes": 8500,
+      "sha256": "8af754fef83e1b5f403c154d153ed3cd7fde5575a06aa1210c5bc8aaf7292000"
+    }
+  ]
+}

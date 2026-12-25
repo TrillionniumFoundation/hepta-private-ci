@@ -1,5 +1,7 @@
 # R19 finite content-law study
 
+Restore the frozen evidence using [TRANSPORT.md](TRANSPORT.md) before running the existing archive audits. The external archive is pinned by byte length and SHA256; the original evidence and replay rules below are unchanged.
+
 Run from the repository root with Python 3.12, NumPy and SciPy. The recorded runtime uses Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0. CPU affinity is an execution placement choice; BLAS uses one thread.
 
 The current archive audits do not retrain or open another holdout:

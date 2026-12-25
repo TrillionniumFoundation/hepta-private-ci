@@ -29,6 +29,10 @@ use codex_hepta_types::StableId;
 
 use crate::CognitiveContextItem;
 
+#[cfg(feature = "hia-native")]
+#[path = "cognitive_learned_order_native.rs"]
+mod learned_order_native;
+
 /// The artifact authority, not the model or a caller-supplied receipt,
 /// determines currentness. Implementations must return an opaque view issued
 /// only after signed CURRENT verification and exact snapshot binding.
@@ -165,6 +169,8 @@ pub struct PinnedCognitiveRanker {
     current: Arc<dyn CurrentCognitiveRegistry>,
     cache: Mutex<Option<RevalidatingCandidate>>,
     metrics: CognitiveRankerCountersV1,
+    #[cfg(all(test, feature = "hia-native"))]
+    ordering_test_invoke: Option<learned_order_native::TestOrderingInvoker>,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -231,6 +237,8 @@ impl PinnedCognitiveRanker {
             current,
             cache: Mutex::new(Some(RevalidatingCandidate::new(candidate))),
             metrics: CognitiveRankerCountersV1::default(),
+            #[cfg(all(test, feature = "hia-native"))]
+            ordering_test_invoke: None,
         };
         value.revalidate()?;
         Ok(value)
@@ -427,10 +435,32 @@ impl PinnedCognitiveRanker {
                     }
                 }
             }
-            scored.sort_by(|left, right| right.1.cmp(&left.1).then(left.0.cmp(&right.0)));
-            let original = items.to_vec();
-            for (destination, (source, _)) in scored.into_iter().enumerate() {
-                items[destination] = original[source].clone();
+            #[cfg(not(feature = "hia-native"))]
+            {
+                scored.sort_by(|left, right| right.1.cmp(&left.1).then(left.0.cmp(&right.0)));
+                let original = items.to_vec();
+                for (destination, (source, _)) in scored.into_iter().enumerate() {
+                    items[destination] = original[source].clone();
+                }
+            }
+            #[cfg(feature = "hia-native")]
+            {
+                #[cfg(not(test))]
+                let order = learned_order_native::order(&scored);
+                #[cfg(all(test, feature = "hia-native"))]
+                let order = match &self.ordering_test_invoke {
+                    Some(invoke) => learned_order_native::order_with_test_invoker(&scored, invoke),
+                    None => learned_order_native::order(&scored),
+                };
+                let order = order.inspect_err(|_| {
+                    self.metrics
+                        .ranker_unavailable
+                        .fetch_add(1, Ordering::Relaxed);
+                })?;
+                let original = items.to_vec();
+                for (destination, source) in order.into_iter().enumerate() {
+                    items[destination] = original[source].clone();
+                }
             }
             self.metrics
                 .rankings_applied

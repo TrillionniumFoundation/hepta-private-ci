@@ -239,11 +239,10 @@ pub fn encode_objective_function_v1(
             .ok_or(ObjectiveFunctionV1Error::ProjectionMismatch(
                 "evidence requirement",
             ))?;
-        let raw = (i128::from(source_requirement.minimum_confidence_ppm)
-            * i128::from(FixedQ32::ONE.raw()))
-            / 1_000_000_i128;
-        let expected = i64::try_from(raw)
-            .map_err(|_| ObjectiveFunctionV1Error::ProjectionMismatch("evidence bound"))?;
+        let expected = FixedQ32::from_raw(i64::from(source_requirement.minimum_confidence_ppm))
+            .checked_div_toward_zero(FixedQ32::from_raw(/*raw*/ 1_000_000))
+            .map_err(|_| ObjectiveFunctionV1Error::ProjectionMismatch("evidence bound"))?
+            .raw();
         let terminality = if source_requirement.terminal {
             PredicateTerminality::Terminal
         } else {

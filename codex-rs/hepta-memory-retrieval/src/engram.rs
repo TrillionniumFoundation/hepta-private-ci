@@ -466,31 +466,36 @@ impl EngramResourceReceiptV1 {
     }
 
     pub fn validate(&self) -> Result<(), EngramErrorV1> {
-        if self.settling_steps == 0 || self.settling_steps > MAX_ENGRAM_SETTLING_STEPS {
-            return Err(EngramErrorV1::SettlingStepLimitExceeded);
-        }
-        let candidate_records =
-            usize::try_from(self.candidate_records).map_err(|_| EngramErrorV1::Arithmetic)?;
-        let expanded_nodes =
-            usize::try_from(self.expanded_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
-        let traversed_synapses =
-            usize::try_from(self.traversed_synapses).map_err(|_| EngramErrorV1::Arithmetic)?;
-        let active_nodes =
-            usize::try_from(self.active_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
-        if candidate_records > MAX_GENERATION_BOUND_CANDIDATES {
-            return Err(EngramErrorV1::PolicyBoundExceeded);
-        }
-        if expanded_nodes > MAX_ENGRAM_NODES {
-            return Err(EngramErrorV1::NodeLimitExceeded);
-        }
-        if active_nodes > MAX_ACTIVE_NODES || active_nodes > expanded_nodes {
-            return Err(EngramErrorV1::ActiveNodeLimitExceeded);
-        }
-        let maximum_traversals = MAX_ENGRAM_SYNAPSES
-            .checked_mul(usize::from(self.settling_steps))
-            .ok_or(EngramErrorV1::Arithmetic)?;
-        if traversed_synapses > maximum_traversals {
-            return Err(EngramErrorV1::SynapseLimitExceeded);
+        #[cfg(feature = "hia-native")]
+        resource_budget::validate(self)?;
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if self.settling_steps == 0 || self.settling_steps > MAX_ENGRAM_SETTLING_STEPS {
+                return Err(EngramErrorV1::SettlingStepLimitExceeded);
+            }
+            let candidate_records =
+                usize::try_from(self.candidate_records).map_err(|_| EngramErrorV1::Arithmetic)?;
+            let expanded_nodes =
+                usize::try_from(self.expanded_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
+            let traversed_synapses =
+                usize::try_from(self.traversed_synapses).map_err(|_| EngramErrorV1::Arithmetic)?;
+            let active_nodes =
+                usize::try_from(self.active_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
+            if candidate_records > MAX_GENERATION_BOUND_CANDIDATES {
+                return Err(EngramErrorV1::PolicyBoundExceeded);
+            }
+            if expanded_nodes > MAX_ENGRAM_NODES {
+                return Err(EngramErrorV1::NodeLimitExceeded);
+            }
+            if active_nodes > MAX_ACTIVE_NODES || active_nodes > expanded_nodes {
+                return Err(EngramErrorV1::ActiveNodeLimitExceeded);
+            }
+            let maximum_traversals = MAX_ENGRAM_SYNAPSES
+                .checked_mul(usize::from(self.settling_steps))
+                .ok_or(EngramErrorV1::Arithmetic)?;
+            if traversed_synapses > maximum_traversals {
+                return Err(EngramErrorV1::SynapseLimitExceeded);
+            }
         }
         if self.receipt_digest != self.compute_digest() {
             return Err(EngramErrorV1::DigestMismatch("engram_resource"));
@@ -518,6 +523,16 @@ pub struct EngramRecallReceiptV1 {
 
 impl EngramRecallReceiptV1 {
     pub fn validate(&self) -> Result<(), EngramErrorV1> {
+        self.validate_with_path_comparison(path_compare::before)
+    }
+
+    fn validate_with_path_comparison(
+        &self,
+        mut before: impl FnMut(
+            &EngramActivationPathV1,
+            &EngramActivationPathV1,
+        ) -> Result<bool, EngramErrorV1>,
+    ) -> Result<(), EngramErrorV1> {
         if self.generation_vector_digest.is_zero() {
             return Err(EngramErrorV1::EmptyDigest("engram_generation_vector"));
         }
@@ -604,7 +619,7 @@ impl EngramRecallReceiptV1 {
                 return Err(EngramErrorV1::DuplicateSynapse);
             }
             if let Some(left) = previous_path
-                && !activation_path_before(left, path)
+                && !before(left, path)?
             {
                 return Err(EngramErrorV1::NonCanonical("activation_paths"));
             }
@@ -647,7 +662,7 @@ impl EngramRecallReceiptV1 {
         {
             return Err(EngramErrorV1::NonCanonical("engram_resources"));
         }
-        let expected_coverage = ratio_probability(
+        let expected_coverage = coverage::probability(
             self.selected_support.len(),
             usize::try_from(self.resources.candidate_records)
                 .map_err(|_| EngramErrorV1::Arithmetic)?,
@@ -655,7 +670,7 @@ impl EngramRecallReceiptV1 {
         if self.coverage != expected_coverage {
             return Err(EngramErrorV1::NonCanonical("engram_coverage"));
         }
-        if self.confidence != active_confidence(&self.active_nodes)? {
+        if self.confidence != confidence::probability(&self.active_nodes)? {
             return Err(EngramErrorV1::NonCanonical("engram_confidence"));
         }
         if self.receipt_digest != self.compute_receipt_digest() {
@@ -749,6 +764,28 @@ pub fn settle_engram(
     union: &CandidateUnionV1,
     snapshot: &EngramSnapshotV1,
     policy: &EngramDynamicsPolicyV1,
+) -> Result<EngramRecallReceiptV1, EngramErrorV1> {
+    #[cfg(feature = "hia-native")]
+    {
+        settle_engram_with_path_order(cue, union, snapshot, policy, path_order::order_paths)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        settle_engram_with_path_order(cue, union, snapshot, policy, |last_paths| {
+            let path_key =
+                |&(i, value): &(usize, FixedQ32)| (std::cmp::Reverse(abs_raw(value.raw())), i);
+            last_paths.sort_unstable_by_key(path_key);
+            Ok(())
+        })
+    }
+}
+
+fn settle_engram_with_path_order(
+    cue: &MemoryCueV1,
+    union: &CandidateUnionV1,
+    snapshot: &EngramSnapshotV1,
+    policy: &EngramDynamicsPolicyV1,
+    order_paths: impl FnOnce(&mut [(usize, FixedQ32)]) -> Result<(), EngramErrorV1>,
 ) -> Result<EngramRecallReceiptV1, EngramErrorV1> {
     cue.validate().map_err(EngramErrorV1::Recall)?;
     union.validate().map_err(EngramErrorV1::Recall)?;
@@ -887,12 +924,16 @@ pub fn settle_engram(
             }
         })
         .collect::<Vec<_>>();
+    #[cfg(not(feature = "hia-native"))]
     active_nodes.sort_by(|left, right| {
         right
             .activation
             .cmp(&left.activation)
             .then_with(|| left.node_id.cmp(&right.node_id))
     });
+    #[cfg(feature = "hia-native")]
+    crate::generation_bound::order_admitted_scores(&mut active_nodes, |node| node.activation.raw())
+        .map_err(|_| EngramErrorV1::Arithmetic)?;
 
     // Exactly one contribution per canonical edge. The edge ordinal breaks
     // ties by source, target and relation, without cloning discarded IDs.
@@ -906,7 +947,7 @@ pub fn settle_engram(
         last_paths.select_nth_unstable_by_key(path_limit, path_key);
         last_paths.truncate(path_limit);
     }
-    last_paths.sort_unstable_by_key(path_key);
+    order_paths(&mut last_paths)?;
     let activation_paths = last_paths
         .into_iter()
         .map(|(i, contribution)| {
@@ -951,8 +992,8 @@ pub fn settle_engram(
         .collect::<BTreeSet<_>>()
         .into_iter()
         .collect::<Vec<_>>();
-    let coverage = ratio_probability(selected_support.len(), candidate_scores.len())?;
-    let confidence = active_confidence(&active_nodes)?;
+    let coverage = coverage::probability(selected_support.len(), candidate_scores.len())?;
+    let confidence = confidence::probability(&active_nodes)?;
     let mut resources = EngramResourceReceiptV1 {
         candidate_records: u32::try_from(union.entries.len()).unwrap_or(u32::MAX),
         expanded_nodes: u32::try_from(expanded.len()).unwrap_or(u32::MAX),
@@ -1026,7 +1067,8 @@ pub fn recall_with_engram(
     let admitted_union = build_admitted_union(&union, &admitted).map_err(EngramErrorV1::Recall)?;
     let engram = settle_engram(cue, &admitted_union, engram_snapshot, dynamics_policy)?;
 
-    let (_, mut selections) = select_engram_candidates(&admitted_union, retrieval_policy, &engram);
+    let (_, mut selections) = select_engram_candidates(&admitted_union, retrieval_policy, &engram)
+        .map_err(EngramErrorV1::Recall)?;
     let contradiction_policy = if dynamics_policy.contradiction_forces_abstention {
         EngramContradictionPolicy::ForceAbstention
     } else {
@@ -1120,7 +1162,37 @@ pub(crate) fn select_engram_candidates(
     union: &CandidateUnionV1,
     policy: &RetrievalPolicyV1,
     engram: &EngramRecallReceiptV1,
-) -> (Vec<EngramSupportV1>, Vec<RecallSelectionV1>) {
+) -> Result<(Vec<EngramSupportV1>, Vec<RecallSelectionV1>), RecallErrorV1> {
+    select_engram_candidates_with_order(union, policy, engram, |ranked| {
+        // The validated union and both admission filters preserve descending
+        // weighted score and complete identity/revision order. Retaining these
+        // input positions for equal activation preserves all four original keys.
+        #[cfg(feature = "hia-native")]
+        {
+            crate::generation_bound::order_admitted_scores(ranked, |(_, activation)| {
+                activation.raw()
+            })
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            ranked.sort_by(|(left, left_activation), (right, right_activation)| {
+                right_activation
+                    .cmp(left_activation)
+                    .then_with(|| right.weighted_score.cmp(&left.weighted_score))
+                    .then_with(|| left.record.record_id.cmp(&right.record.record_id))
+                    .then_with(|| left.record.revision.cmp(&right.record.revision))
+            });
+            Ok(())
+        }
+    })
+}
+
+fn select_engram_candidates_with_order<'a>(
+    union: &'a CandidateUnionV1,
+    policy: &RetrievalPolicyV1,
+    engram: &EngramRecallReceiptV1,
+    order: impl FnOnce(&mut [(&'a CandidateUnionEntryV1, FixedQ32)]) -> Result<(), RecallErrorV1>,
+) -> Result<(Vec<EngramSupportV1>, Vec<RecallSelectionV1>), RecallErrorV1> {
     let active_strength = active_support_strength(union, engram);
     let mut eligible_support = union
         .entries
@@ -1137,13 +1209,7 @@ pub(crate) fn select_engram_candidates(
             (entry.weighted_score >= policy.minimum_total_score).then_some((entry, activation))
         })
         .collect::<Vec<_>>();
-    ranked.sort_by(|(left, left_activation), (right, right_activation)| {
-        right_activation
-            .cmp(left_activation)
-            .then_with(|| right.weighted_score.cmp(&left.weighted_score))
-            .then_with(|| left.record.record_id.cmp(&right.record.record_id))
-            .then_with(|| left.record.revision.cmp(&right.record.revision))
-    });
+    order(&mut ranked)?;
     let selections = ranked
         .into_iter()
         .take(usize::try_from(policy.maximum_results).unwrap_or(0))
@@ -1158,7 +1224,7 @@ pub(crate) fn select_engram_candidates(
             contradiction_evidence: entry.contradiction_evidence.clone(),
         })
         .collect();
-    (eligible_support, selections)
+    Ok((eligible_support, selections))
 }
 
 fn empty_receipt(
@@ -1261,6 +1327,57 @@ fn sparse_select(
     activation: &mut [FixedQ32],
     policy: &EngramDynamicsPolicyV1,
 ) -> Result<(), EngramErrorV1> {
+    #[cfg(feature = "hia-native")]
+    {
+        sparse_select_with_orders(
+            nodes,
+            raw,
+            activation,
+            policy,
+            sparse_order::order_ranked,
+            sparse_order::order_ranked,
+        )
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        sparse_select_with(nodes, raw, activation, policy, |ranked| {
+            ranked.sort_unstable();
+            Ok(())
+        })
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn sparse_select_with(
+    nodes: &[EngramNodeV1],
+    raw: &[FixedQ32],
+    activation: &mut [FixedQ32],
+    policy: &EngramDynamicsPolicyV1,
+    order: impl FnOnce(&mut [(std::cmp::Reverse<FixedQ32>, usize)]) -> Result<(), EngramErrorV1>,
+) -> Result<(), EngramErrorV1> {
+    sparse_select_with_orders(
+        nodes,
+        raw,
+        activation,
+        policy,
+        |group| {
+            group.sort_unstable();
+            Ok(())
+        },
+        order,
+    )
+}
+
+fn sparse_select_with_orders(
+    nodes: &[EngramNodeV1],
+    raw: &[FixedQ32],
+    activation: &mut [FixedQ32],
+    policy: &EngramDynamicsPolicyV1,
+    mut order_group: impl FnMut(
+        &mut [(std::cmp::Reverse<FixedQ32>, usize)],
+    ) -> Result<(), EngramErrorV1>,
+    order: impl FnOnce(&mut [(std::cmp::Reverse<FixedQ32>, usize)]) -> Result<(), EngramErrorV1>,
+) -> Result<(), EngramErrorV1> {
     use std::cmp::Reverse;
 
     let mut groups = EngramPopulationV1::ALL.map(|_| Vec::new());
@@ -1279,9 +1396,9 @@ fn sparse_select(
             group.select_nth_unstable(maximum);
             group.truncate(maximum);
         }
-        group.sort_unstable();
+        order_group(&mut group)?;
         for (rank, (Reverse(value), id)) in group.into_iter().enumerate() {
-            let inhibition = scalar_mul(policy.lateral_inhibition, rank)?;
+            let inhibition = rank_inhibition::for_rank(policy.lateral_inhibition, rank)?;
             let inhibited = value
                 .checked_sub(inhibition)
                 .unwrap_or(FixedQ32::ZERO)
@@ -1290,7 +1407,7 @@ fn sparse_select(
             ranked.push((Reverse(inhibited), id));
         }
     }
-    ranked.sort_unstable();
+    order(&mut ranked)?;
     ranked.truncate(usize::try_from(policy.maximum_active_nodes).unwrap_or(usize::MAX));
     activation.fill(FixedQ32::ZERO);
     for (Reverse(value), id) in ranked {
@@ -1332,6 +1449,7 @@ fn active_support_strength(
     values
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn active_confidence(active_nodes: &[ActiveEngramNodeV1]) -> Result<ProbabilityQ32, EngramErrorV1> {
     if active_nodes.is_empty() {
         return Ok(ProbabilityQ32::ZERO);
@@ -1360,6 +1478,7 @@ fn active_confidence(active_nodes: &[ActiveEngramNodeV1]) -> Result<ProbabilityQ
         .map_err(|_| EngramErrorV1::Arithmetic)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn ratio_probability(
     numerator: usize,
     denominator: usize,
@@ -1388,7 +1507,12 @@ fn abs_fixed(value: FixedQ32) -> Result<FixedQ32, EngramErrorV1> {
     if value.raw() == i64::MIN {
         return Err(EngramErrorV1::Arithmetic);
     }
-    Ok(FixedQ32::from_raw(value.raw().abs()))
+    if value >= FixedQ32::ZERO {
+        return Ok(value);
+    }
+    FixedQ32::ZERO
+        .checked_sub(value)
+        .map_err(|_| EngramErrorV1::Arithmetic)
 }
 
 fn scalar_mul(value: FixedQ32, scalar: usize) -> Result<FixedQ32, EngramErrorV1> {
@@ -1404,6 +1528,7 @@ fn abs_raw(value: i64) -> u64 {
     value.unsigned_abs()
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn activation_path_before(left: &EngramActivationPathV1, right: &EngramActivationPathV1) -> bool {
     let left_magnitude = abs_raw(left.contribution.raw());
     let right_magnitude = abs_raw(right.contribution.raw());
@@ -1510,6 +1635,34 @@ const fn relation_code(value: SynapseRelationV1) -> u8 {
     }
 }
 
+#[path = "engram_coverage.rs"]
+mod coverage;
+
+#[path = "engram_confidence.rs"]
+mod confidence;
+
+#[path = "engram_rank_inhibition.rs"]
+mod rank_inhibition;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "engram_sparse_order.rs"]
+mod sparse_order;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "engram_path_order.rs"]
+mod path_order;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "engram_resource_budget.rs"]
+mod resource_budget;
+
 #[cfg(test)]
 #[path = "engram_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "engram_order_tests.rs"]
+mod order_tests;
+
+#[path = "engram_path_compare.rs"]
+mod path_compare;

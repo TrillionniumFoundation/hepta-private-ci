@@ -433,6 +433,10 @@ class LaneDTruthBoundaryTests(unittest.TestCase):
         LANE_D.verify_truth_boundary(self.row, self.mapping)
         real_map = LANE_D.load(LANE_D.MAPS["utility.ndu"])
         LANE_D.verify_truth_boundary(self.row, real_map)
+        # Exercise the declared read-only claim independently of the current
+        # canonical release status; this mutation is local to the test fixture.
+        real_map["claimBoundary"]["requestLocalReadOnlyProductExecutionProved"] = True
+        LANE_D.verify_truth_boundary(self.row, real_map)
         real_map["productCallers"][0]["nativeSymbol"] = "missing_read_only_caller"
         with self.assertRaisesRegex(SystemExit, "missing read-only caller symbol"):
             LANE_D.verify_truth_boundary(self.row, real_map)

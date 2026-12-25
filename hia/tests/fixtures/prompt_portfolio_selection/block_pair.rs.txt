@@ -1,0 +1,7 @@
+fn canonical_factor_pair(left: &StableId, right: &StableId) -> (StableId, StableId) {
+    if left <= right {
+        (left.clone(), right.clone())
+    } else {
+        (right.clone(), left.clone())
+    }
+}

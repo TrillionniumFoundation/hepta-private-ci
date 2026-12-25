@@ -1,0 +1,10 @@
+#![forbid(unsafe_code)]
+// Original modules below are complete exact feea files, default features only.
+mod bounded;
+mod fixed;
+mod identity;
+mod digest;
+pub use bounded::*;
+pub use fixed::*;
+pub use identity::*;
+pub use digest::*;

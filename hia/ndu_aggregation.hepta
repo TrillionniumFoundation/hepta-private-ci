@@ -1,0 +1,294 @@
+hia-asm.v1 hepta.hia.program.v9 codex_ndu_aggregation
+fn f0(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf)
+  entry_valid:bool = call(entry_s) {"function":"valid_frame"}
+  branch entry_valid capacity(entry_s,entry_o,entry_w) invalid()
+block capacity(capacity_s:readbuf,capacity_o:mutbuf,capacity_w:mutbuf)
+  capacity_p8:usize = const() {"value":8}
+  capacity_p16:usize = const() {"value":16}
+  capacity_slots_raw:u64 = buffer.load.u64.le(capacity_s,capacity_p8)
+  capacity_updates_raw:u64 = buffer.load.u64.le(capacity_s,capacity_p16)
+  capacity_slots:usize = int.cast(capacity_slots_raw) {"mode":"checked"}
+  capacity_updates:usize = int.cast(capacity_updates_raw) {"mode":"checked"}
+  capacity_sixteen:usize = const() {"value":16}
+  capacity_header:usize = const() {"value":48}
+  capacity_work:usize = int.mul.checked(capacity_slots,capacity_sixteen)
+  capacity_output:usize = int.add.checked(capacity_work,capacity_header)
+  capacity_olen:usize = buffer.len(capacity_o)
+  capacity_wlen:usize = buffer.len(capacity_w)
+  capacity_ook:bool = compare.ge(capacity_olen,capacity_output)
+  capacity_wok:bool = compare.ge(capacity_wlen,capacity_work)
+  capacity_good:bool = bool.and(capacity_ook,capacity_wok)
+  branch capacity_good execute(capacity_s,capacity_o,capacity_w,capacity_slots,capacity_updates) short()
+block execute(execute_s:readbuf,execute_o:mutbuf,execute_w:mutbuf,execute_slots:usize,execute_updates:usize)
+  _ = call(execute_s,execute_w,execute_slots) {"function":"initialize"}
+  execute_status:u64,execute_applied:u64,execute_failed_slot:u64 = call(execute_s,execute_w,execute_slots,execute_updates) {"function":"run_updates"}
+  execute_bytes:u32 = call(execute_o,execute_w,execute_slots,execute_status,execute_applied,execute_failed_slot) {"function":"finish"}
+  ret(execute_bytes)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn valid_frame(entry_s:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf)
+  entry_len:usize = buffer.len(entry_s)
+  entry_header:usize = const() {"value":32}
+  entry_enough:bool = compare.ge(entry_len,entry_header)
+  branch entry_enough header(entry_s,entry_len) no()
+block header(header_s:readbuf,header_len:usize)
+  header_p0:usize = const() {"value":0}
+  header_p8:usize = const() {"value":8}
+  header_p16:usize = const() {"value":16}
+  header_p24:usize = const() {"value":24}
+  header_version:u64 = buffer.load.u64.le(header_s,header_p0)
+  header_slots:u64 = buffer.load.u64.le(header_s,header_p8)
+  header_updates:u64 = buffer.load.u64.le(header_s,header_p16)
+  header_reserved:u64 = buffer.load.u64.le(header_s,header_p24)
+  header_zero:u64 = const() {"value":0}
+  header_one:u64 = const() {"value":1}
+  header_slot_limit:u64 = const() {"value":80}
+  header_update_limit:u64 = const() {"value":32768}
+  header_version_ok:bool = compare.eq(header_version,header_one)
+  header_slots_ok:bool = compare.le(header_slots,header_slot_limit)
+  header_updates_ok:bool = compare.le(header_updates,header_update_limit)
+  header_reserved_ok:bool = compare.eq(header_reserved,header_zero)
+  header_format_ok:bool = bool.and(header_version_ok,header_reserved_ok)
+  header_counts_ok:bool = bool.and(header_slots_ok,header_updates_ok)
+  header_good:bool = bool.and(header_format_ok,header_counts_ok)
+  branch header_good extent(header_s,header_len,header_slots,header_updates) no()
+block extent(extent_s:readbuf,extent_len:usize,extent_slots_raw:u64,extent_updates_raw:u64)
+  extent_slots:usize = int.cast(extent_slots_raw) {"mode":"checked"}
+  extent_updates:usize = int.cast(extent_updates_raw) {"mode":"checked"}
+  extent_header:usize = const() {"value":32}
+  extent_twentyfour:usize = const() {"value":24}
+  extent_sixteen:usize = const() {"value":16}
+  extent_slot_bytes:usize = int.mul.checked(extent_slots,extent_twentyfour)
+  extent_update_base:usize = int.add.checked(extent_header,extent_slot_bytes)
+  extent_update_bytes:usize = int.mul.checked(extent_updates,extent_sixteen)
+  extent_expected:usize = int.add.checked(extent_update_base,extent_update_bytes)
+  extent_equal:bool = compare.eq(extent_len,extent_expected)
+  extent_zero:usize = const() {"value":0}
+  branch extent_equal slots(extent_s,extent_slots,extent_updates,extent_update_base,extent_zero) no()
+block slots(slots_s:readbuf,slots_n:usize,slots_updates:usize,slots_base:usize,slots_i:usize)
+  slots_more:bool = compare.lt(slots_i,slots_n)
+  branch slots_more slot(slots_s,slots_n,slots_updates,slots_base,slots_i) begin_updates(slots_s,slots_n,slots_updates,slots_base)
+block slot(slot_s:readbuf,slot_n:usize,slot_updates:usize,slot_base:usize,slot_i:usize)
+  slot_header:usize = const() {"value":32}
+  slot_twentyfour:usize = const() {"value":24}
+  slot_eight:usize = const() {"value":8}
+  slot_one_index:usize = const() {"value":1}
+  slot_relative:usize = int.mul.checked(slot_i,slot_twentyfour)
+  slot_offset:usize = int.add.checked(slot_header,slot_relative)
+  slot_flag_offset:usize = int.add.checked(slot_offset,slot_eight)
+  slot_value_offset:usize = int.add.checked(slot_flag_offset,slot_eight)
+  slot_operator:u64 = buffer.load.u64.le(slot_s,slot_offset)
+  slot_present:u64 = buffer.load.u64.le(slot_s,slot_flag_offset)
+  slot_value:u64 = buffer.load.u64.le(slot_s,slot_value_offset)
+  slot_zero:u64 = const() {"value":0}
+  slot_one:u64 = const() {"value":1}
+  slot_four:u64 = const() {"value":4}
+  slot_lower:bool = compare.ge(slot_operator,slot_one)
+  slot_upper:bool = compare.le(slot_operator,slot_four)
+  slot_operator_ok:bool = bool.and(slot_lower,slot_upper)
+  slot_flag_ok:bool = compare.le(slot_present,slot_one)
+  slot_present_one:bool = compare.eq(slot_present,slot_one)
+  slot_value_zero:bool = compare.eq(slot_value,slot_zero)
+  slot_absence_ok:bool = bool.or(slot_present_one,slot_value_zero)
+  slot_state_ok:bool = bool.and(slot_flag_ok,slot_absence_ok)
+  slot_good:bool = bool.and(slot_operator_ok,slot_state_ok)
+  slot_next:usize = int.add.checked(slot_i,slot_one_index)
+  branch slot_good slots(slot_s,slot_n,slot_updates,slot_base,slot_next) no()
+block begin_updates(begin_updates_s:readbuf,begin_updates_n:usize,begin_updates_count:usize,begin_updates_base:usize)
+  begin_updates_zero:usize = const() {"value":0}
+  jump updates(begin_updates_s,begin_updates_n,begin_updates_count,begin_updates_base,begin_updates_zero)
+block updates(updates_s:readbuf,updates_n:usize,updates_count:usize,updates_base:usize,updates_i:usize)
+  updates_more:bool = compare.lt(updates_i,updates_count)
+  branch updates_more update(updates_s,updates_n,updates_count,updates_base,updates_i) yes()
+block update(update_s:readbuf,update_n:usize,update_count:usize,update_base:usize,update_i:usize)
+  update_sixteen:usize = const() {"value":16}
+  update_one:usize = const() {"value":1}
+  update_relative:usize = int.mul.checked(update_i,update_sixteen)
+  update_offset:usize = int.add.checked(update_base,update_relative)
+  update_slot:u64 = buffer.load.u64.le(update_s,update_offset)
+  update_bound:u64 = int.cast(update_n) {"mode":"checked"}
+  update_good:bool = compare.lt(update_slot,update_bound)
+  update_next:usize = int.add.checked(update_i,update_one)
+  branch update_good updates(update_s,update_n,update_count,update_base,update_next) no()
+block yes()
+  yes_value:bool = const() {"value":true}
+  ret(yes_value)
+block no()
+  no_value:bool = const() {"value":false}
+  ret(no_value)
+end
+fn initialize(entry_s:readbuf,entry_w:mutbuf,entry_n:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_w:mutbuf,entry_n:usize)
+  entry_zero:usize = const() {"value":0}
+  jump slots(entry_s,entry_w,entry_n,entry_zero)
+block slots(slots_s:readbuf,slots_w:mutbuf,slots_n:usize,slots_i:usize)
+  slots_more:bool = compare.lt(slots_i,slots_n)
+  branch slots_more slot(slots_s,slots_w,slots_n,slots_i) done()
+block slot(slot_s:readbuf,slot_w:mutbuf,slot_n:usize,slot_i:usize)
+  slot_twentyfour:usize = const() {"value":24}
+  slot_sixteen:usize = const() {"value":16}
+  slot_eight:usize = const() {"value":8}
+  slot_header:usize = const() {"value":40}
+  slot_one:usize = const() {"value":1}
+  slot_input_relative:usize = int.mul.checked(slot_i,slot_twentyfour)
+  slot_input_flag:usize = int.add.checked(slot_header,slot_input_relative)
+  slot_input_value:usize = int.add.checked(slot_input_flag,slot_eight)
+  slot_flag:u64 = buffer.load.u64.le(slot_s,slot_input_flag)
+  slot_value:u64 = buffer.load.u64.le(slot_s,slot_input_value)
+  slot_output_flag:usize = int.mul.checked(slot_i,slot_sixteen)
+  slot_output_value:usize = int.add.checked(slot_output_flag,slot_eight)
+  _ = buffer.store.u64.le(slot_w,slot_output_flag,slot_flag)
+  _ = buffer.store.u64.le(slot_w,slot_output_value,slot_value)
+  slot_next:usize = int.add.checked(slot_i,slot_one)
+  jump slots(slot_s,slot_w,slot_n,slot_next)
+block done()
+  ret()
+end
+fn run_updates(entry_s:readbuf,entry_w:mutbuf,entry_n:usize,entry_count:usize) -> (u64,u64,u64) effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_w:mutbuf,entry_n:usize,entry_count:usize)
+  entry_zero:usize = const() {"value":0}
+  jump updates(entry_s,entry_w,entry_n,entry_count,entry_zero)
+block updates(updates_s:readbuf,updates_w:mutbuf,updates_n:usize,updates_count:usize,updates_i:usize)
+  updates_more:bool = compare.lt(updates_i,updates_count)
+  branch updates_more update(updates_s,updates_w,updates_n,updates_count,updates_i) done(updates_count)
+block update(update_s:readbuf,update_w:mutbuf,update_n:usize,update_count:usize,update_i:usize)
+  update_status:u64,update_slot:u64 = call(update_s,update_w,update_n,update_i) {"function":"update_one"}
+  update_zero:u64 = const() {"value":0}
+  update_good:bool = compare.eq(update_status,update_zero)
+  branch update_good advance(update_s,update_w,update_n,update_count,update_i) failed(update_status,update_i,update_slot)
+block advance(advance_s:readbuf,advance_w:mutbuf,advance_n:usize,advance_count:usize,advance_i:usize)
+  advance_one:usize = const() {"value":1}
+  advance_next:usize = int.add.checked(advance_i,advance_one)
+  jump updates(advance_s,advance_w,advance_n,advance_count,advance_next)
+block failed(failed_status:u64,failed_i:usize,failed_slot:u64)
+  failed_applied:u64 = int.cast(failed_i) {"mode":"checked"}
+  ret(failed_status,failed_applied,failed_slot)
+block done(done_count:usize)
+  done_status:u64 = const() {"value":0}
+  done_slot:u64 = const() {"value":18446744073709551615}
+  done_applied:u64 = int.cast(done_count) {"mode":"checked"}
+  ret(done_status,done_applied,done_slot)
+end
+fn update_one(entry_s:readbuf,entry_w:mutbuf,entry_n:usize,entry_i:usize) -> (u64,u64) effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_w:mutbuf,entry_n:usize,entry_i:usize)
+  entry_twentyfour:usize = const() {"value":24}
+  entry_sixteen:usize = const() {"value":16}
+  entry_eight:usize = const() {"value":8}
+  entry_header:usize = const() {"value":32}
+  entry_slots_bytes:usize = int.mul.checked(entry_n,entry_twentyfour)
+  entry_updates_base:usize = int.add.checked(entry_header,entry_slots_bytes)
+  entry_relative:usize = int.mul.checked(entry_i,entry_sixteen)
+  entry_update_offset:usize = int.add.checked(entry_updates_base,entry_relative)
+  entry_update_value:usize = int.add.checked(entry_update_offset,entry_eight)
+  entry_slot:u64 = buffer.load.u64.le(entry_s,entry_update_offset)
+  entry_incoming:u64 = buffer.load.u64.le(entry_s,entry_update_value)
+  entry_index:usize = int.cast(entry_slot) {"mode":"checked"}
+  entry_flag_offset:usize = int.mul.checked(entry_index,entry_sixteen)
+  entry_value_offset:usize = int.add.checked(entry_flag_offset,entry_eight)
+  entry_flag:u64 = buffer.load.u64.le(entry_w,entry_flag_offset)
+  entry_zero:u64 = const() {"value":0}
+  entry_vacant:bool = compare.eq(entry_flag,entry_zero)
+  branch entry_vacant vacant(entry_w,entry_slot,entry_flag_offset,entry_value_offset,entry_incoming) occupied(entry_s,entry_w,entry_slot,entry_index,entry_value_offset,entry_incoming)
+block vacant(vacant_w:mutbuf,vacant_slot:u64,vacant_flag_offset:usize,vacant_value_offset:usize,vacant_incoming:u64)
+  vacant_one:u64 = const() {"value":1}
+  vacant_zero:u64 = const() {"value":0}
+  _ = buffer.store.u64.le(vacant_w,vacant_flag_offset,vacant_one)
+  _ = buffer.store.u64.le(vacant_w,vacant_value_offset,vacant_incoming)
+  ret(vacant_zero,vacant_slot)
+block occupied(occupied_s:readbuf,occupied_w:mutbuf,occupied_slot:u64,occupied_index:usize,occupied_value_offset:usize,occupied_incoming:u64)
+  occupied_twentyfour:usize = const() {"value":24}
+  occupied_header:usize = const() {"value":32}
+  occupied_relative:usize = int.mul.checked(occupied_index,occupied_twentyfour)
+  occupied_operator_offset:usize = int.add.checked(occupied_header,occupied_relative)
+  occupied_operator:u64 = buffer.load.u64.le(occupied_s,occupied_operator_offset)
+  occupied_current:u64 = buffer.load.u64.le(occupied_w,occupied_value_offset)
+  occupied_one:u64 = const() {"value":1}
+  occupied_sum:bool = compare.eq(occupied_operator,occupied_one)
+  branch occupied_sum sum(occupied_w,occupied_slot,occupied_value_offset,occupied_current,occupied_incoming) choose(occupied_w,occupied_slot,occupied_value_offset,occupied_current,occupied_incoming,occupied_operator)
+block sum(sum_w:mutbuf,sum_slot:u64,sum_offset:usize,sum_current:u64,sum_incoming:u64)
+  sum_value:u64 = int.add.wrap(sum_current,sum_incoming)
+  sum_left:u64 = bit.xor(sum_current,sum_value)
+  sum_right:u64 = bit.xor(sum_incoming,sum_value)
+  sum_both:u64 = bit.and(sum_left,sum_right)
+  sum_sign:u64 = const() {"value":9223372036854775808}
+  sum_overflow_bit:u64 = bit.and(sum_both,sum_sign)
+  sum_zero:u64 = const() {"value":0}
+  sum_good:bool = compare.eq(sum_overflow_bit,sum_zero)
+  branch sum_good store(sum_w,sum_slot,sum_offset,sum_value) arithmetic(sum_slot)
+block choose(choose_w:mutbuf,choose_slot:u64,choose_offset:usize,choose_current:u64,choose_incoming:u64,choose_operator:u64)
+  choose_two:u64 = const() {"value":2}
+  choose_maximum:bool = compare.eq(choose_operator,choose_two)
+  branch choose_maximum maximum(choose_w,choose_slot,choose_offset,choose_current,choose_incoming) choose_minimum(choose_w,choose_slot,choose_offset,choose_current,choose_incoming,choose_operator)
+block maximum(maximum_w:mutbuf,maximum_slot:u64,maximum_offset:usize,maximum_current:u64,maximum_incoming:u64)
+  maximum_a:i64 = int.cast(maximum_current) {"mode":"wrap"}
+  maximum_b:i64 = int.cast(maximum_incoming) {"mode":"wrap"}
+  maximum_keep:bool = compare.ge(maximum_a,maximum_b)
+  maximum_value:u64 = select(maximum_keep,maximum_current,maximum_incoming)
+  jump store(maximum_w,maximum_slot,maximum_offset,maximum_value)
+block choose_minimum(choose_minimum_w:mutbuf,choose_minimum_slot:u64,choose_minimum_offset:usize,choose_minimum_current:u64,choose_minimum_incoming:u64,choose_minimum_operator:u64)
+  choose_minimum_three:u64 = const() {"value":3}
+  choose_minimum_yes:bool = compare.eq(choose_minimum_operator,choose_minimum_three)
+  branch choose_minimum_yes minimum(choose_minimum_w,choose_minimum_slot,choose_minimum_offset,choose_minimum_current,choose_minimum_incoming) equal(choose_minimum_slot,choose_minimum_current,choose_minimum_incoming)
+block minimum(minimum_w:mutbuf,minimum_slot:u64,minimum_offset:usize,minimum_current:u64,minimum_incoming:u64)
+  minimum_a:i64 = int.cast(minimum_current) {"mode":"wrap"}
+  minimum_b:i64 = int.cast(minimum_incoming) {"mode":"wrap"}
+  minimum_keep:bool = compare.le(minimum_a,minimum_b)
+  minimum_value:u64 = select(minimum_keep,minimum_current,minimum_incoming)
+  jump store(minimum_w,minimum_slot,minimum_offset,minimum_value)
+block equal(equal_slot:u64,equal_current:u64,equal_incoming:u64)
+  equal_same:bool = compare.eq(equal_current,equal_incoming)
+  equal_zero:u64 = const() {"value":0}
+  equal_two:u64 = const() {"value":2}
+  equal_status:u64 = select(equal_same,equal_zero,equal_two)
+  ret(equal_status,equal_slot)
+block arithmetic(arithmetic_slot:u64)
+  arithmetic_status:u64 = const() {"value":1}
+  ret(arithmetic_status,arithmetic_slot)
+block store(store_w:mutbuf,store_slot:u64,store_offset:usize,store_value:u64)
+  store_zero:u64 = const() {"value":0}
+  _ = buffer.store.u64.le(store_w,store_offset,store_value)
+  ret(store_zero,store_slot)
+end
+fn finish(entry_o:mutbuf,entry_w:mutbuf,entry_n:usize,entry_status:u64,entry_applied:u64,entry_failed_slot:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_o:mutbuf,entry_w:mutbuf,entry_n:usize,entry_status:u64,entry_applied:u64,entry_failed_slot:u64)
+  entry_p0:usize = const() {"value":0}
+  entry_p8:usize = const() {"value":8}
+  entry_p16:usize = const() {"value":16}
+  entry_p24:usize = const() {"value":24}
+  entry_p32:usize = const() {"value":32}
+  entry_p40:usize = const() {"value":40}
+  entry_header:usize = const() {"value":48}
+  entry_version:u64 = const() {"value":1}
+  entry_zero:u64 = const() {"value":0}
+  entry_slots:u64 = int.cast(entry_n) {"mode":"checked"}
+  _ = buffer.store.u64.le(entry_o,entry_p0,entry_version)
+  _ = buffer.store.u64.le(entry_o,entry_p8,entry_slots)
+  _ = buffer.store.u64.le(entry_o,entry_p16,entry_status)
+  _ = buffer.store.u64.le(entry_o,entry_p24,entry_applied)
+  _ = buffer.store.u64.le(entry_o,entry_p32,entry_failed_slot)
+  _ = buffer.store.u64.le(entry_o,entry_p40,entry_zero)
+  entry_payload:usize = int.mul.checked(entry_n,entry_p16)
+  entry_size:usize = int.add.checked(entry_header,entry_payload)
+  jump words(entry_o,entry_w,entry_payload,entry_size,entry_p0)
+block words(words_o:mutbuf,words_w:mutbuf,words_payload:usize,words_size:usize,words_offset:usize)
+  words_more:bool = compare.lt(words_offset,words_payload)
+  branch words_more word(words_o,words_w,words_payload,words_size,words_offset) done(words_size)
+block word(word_o:mutbuf,word_w:mutbuf,word_payload:usize,word_size:usize,word_offset:usize)
+  word_header:usize = const() {"value":48}
+  word_eight:usize = const() {"value":8}
+  word_value:u64 = buffer.load.u64.le(word_w,word_offset)
+  word_destination:usize = int.add.checked(word_header,word_offset)
+  _ = buffer.store.u64.le(word_o,word_destination,word_value)
+  word_next:usize = int.add.checked(word_offset,word_eight)
+  jump words(word_o,word_w,word_payload,word_size,word_next)
+block done(done_size:usize)
+  done_result:u32 = int.cast(done_size) {"mode":"checked"}
+  ret(done_result)
+end

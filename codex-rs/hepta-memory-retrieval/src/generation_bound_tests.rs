@@ -754,3 +754,338 @@ fn recomputed_public_receipts_bound_nested_evidence_and_policy_omissions() {
         ))
     );
 }
+
+#[test]
+fn fractional_channel_scores_truncate_before_accumulation_and_ordering() {
+    let cue = cue();
+    let mut policy = policy();
+    policy.channel_weights.truncate(2);
+    policy.minimum_total_score = FixedQ32::from_raw(/*raw*/ 2);
+    policy.minimum_distinct_channels = 1;
+    policy.maximum_results = 2;
+    let mut first_lexical = candidate(
+        record(/*number*/ 1),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 2,
+    );
+    first_lexical.normalized_score = FixedQ32::from_raw(/*raw*/ 3);
+    let mut first_entity = candidate(
+        record(/*number*/ 1),
+        RetrievalChannelV1::Entity,
+        /*rank*/ 1,
+    );
+    first_entity.normalized_score = FixedQ32::from_raw(/*raw*/ 3);
+    let mut tied = candidate(
+        record(/*number*/ 2),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 3,
+    );
+    tied.normalized_score = FixedQ32::from_raw(/*raw*/ 5);
+    let mut highest = candidate(
+        record(/*number*/ 3),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 1,
+    );
+    highest.normalized_score = FixedQ32::from_raw(/*raw*/ 7);
+    let candidates = vec![tied, first_entity, highest, first_lexical];
+    let union = build_candidate_union(&cue, &policy, candidates.clone())
+        .unwrap_or_else(|error| panic!("valid fractional union: {error}"));
+    // Each channel truncates independently: floor(3/2) + floor(3/2) = 2.
+    // Nearest-even or truncating the sum instead changes the scores and ordering.
+    assert_eq!(
+        union
+            .entries
+            .iter()
+            .map(|row| (row.record.record_id.as_str(), row.weighted_score.raw()))
+            .collect::<Vec<_>>(),
+        vec![("memory:3", 3), ("memory:1", 2), ("memory:2", 2)]
+    );
+    let packet = recall(&cue, &policy, candidates.clone())
+        .unwrap_or_else(|error| panic!("valid fractional recall: {error}"));
+    assert_eq!(
+        packet
+            .selections
+            .iter()
+            .map(|row| (row.record_id.as_str(), row.weighted_score.raw()))
+            .collect::<Vec<_>>(),
+        vec![("memory:3", 3), ("memory:1", 2)]
+    );
+    assert_eq!(
+        (packet.disposition, packet.omitted_count),
+        (RecallDispositionV1::Recalled, 1)
+    );
+    let mut reversed = candidates;
+    reversed.reverse();
+    assert_eq!(
+        build_candidate_union(&cue, &policy, reversed.clone()),
+        Ok(union)
+    );
+    assert_eq!(recall(&cue, &policy, reversed), Ok(packet));
+}
+
+#[test]
+fn channel_score_clamp_preserves_coverage_and_omitted_input_validation() {
+    let cue = cue();
+    let mut policy = policy();
+    policy.channel_weights.truncate(2);
+    for row in &mut policy.channel_weights {
+        row.weight = FixedQ32::ONE;
+        row.maximum_candidates = 1;
+    }
+    let candidates = vec![
+        candidate(
+            record(/*number*/ 1),
+            RetrievalChannelV1::Lexical,
+            /*rank*/ 1,
+        ),
+        candidate(
+            record(/*number*/ 1),
+            RetrievalChannelV1::Entity,
+            /*rank*/ 1,
+        ),
+    ];
+    let packet = recall(&cue, &policy, candidates.clone())
+        .unwrap_or_else(|error| panic!("clamped score keeps its channel evidence: {error}"));
+    assert_eq!(
+        (
+            packet.disposition,
+            packet.distinct_channels,
+            packet.omitted_count
+        ),
+        (RecallDispositionV1::Recalled, 2, 0)
+    );
+    assert_eq!(
+        packet
+            .selections
+            .iter()
+            .map(|row| (
+                row.record_id.as_str(),
+                row.weighted_score,
+                row.channels.clone()
+            ))
+            .collect::<Vec<_>>(),
+        vec![(
+            "memory:1",
+            FixedQ32::ONE,
+            vec![RetrievalChannelV1::Lexical, RetrievalChannelV1::Entity]
+        )]
+    );
+    let mut invalid = candidate(
+        record(/*number*/ 2),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 2,
+    );
+    invalid.normalized_score = FixedQ32::from_raw(FixedQ32::ONE.raw() + 1);
+    let mut with_omitted = candidates;
+    with_omitted.push(invalid);
+    assert_eq!(
+        recall(&cue, &policy, with_omitted),
+        Err(RecallErrorV1::ScoreOutOfRange("candidate_score"))
+    );
+}
+
+#[test]
+fn generation_union_order_covers_empty_and_full_candidate_ceiling() -> Result<(), RecallErrorV1> {
+    let cue = cue();
+    let mut policy = policy();
+    policy.channel_weights.truncate(1);
+    policy.channel_weights[0].weight = FixedQ32::ONE;
+    policy.channel_weights[0].maximum_candidates = MAX_GENERATION_BOUND_CANDIDATES as u32;
+    policy.minimum_total_score = FixedQ32::ZERO;
+    policy.minimum_distinct_channels = 1;
+    policy.maximum_results = MAX_GENERATION_BOUND_RESULTS as u32;
+    let mut expected = CandidateUnionV1 {
+        cue_digest: cue.digest(),
+        policy_digest: policy.digest(),
+        generation_vector_digest: cue.snapshot_key.vector_digest,
+        entries: Vec::new(),
+        distinct_channels: 0,
+        omitted_by_channel_limits: 0,
+        union_digest: Digest32::ZERO,
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    expected.union_digest = expected.compute_union_digest();
+    assert_eq!(
+        build_candidate_union(&cue, &policy, Vec::new()),
+        Ok(expected.clone())
+    );
+
+    let candidates = (0..MAX_GENERATION_BOUND_CANDIDATES)
+        .map(|index| {
+            let mut record = record(index as u64);
+            record.record_id = id(&format!("memory:{index:03}"));
+            let mut candidate = candidate(record, RetrievalChannelV1::Lexical, (index + 1) as u32);
+            candidate.normalized_score = FixedQ32::from_raw((index % 4) as i64);
+            candidate
+        })
+        .collect::<Vec<_>>();
+    // Four exact raw-score groups, each in complete identity order. This builds
+    // the expected full union without calling the production sorting adapter.
+    for score in (0..4).rev() {
+        for index in (score..MAX_GENERATION_BOUND_CANDIDATES).step_by(4) {
+            let candidate = &candidates[index];
+            expected.entries.push(CandidateUnionEntryV1 {
+                record: candidate.record.clone(),
+                channels: vec![RetrievalChannelV1::Lexical],
+                weighted_score: candidate.normalized_score,
+                maximum_ood: candidate.ood,
+                support_digests: vec![candidate.support_digest],
+                contradiction_evidence: Vec::new(),
+            });
+        }
+    }
+    expected.distinct_channels = 1;
+    expected.union_digest = expected.compute_union_digest();
+    assert_eq!(
+        build_candidate_union(&cue, &policy, candidates.clone()),
+        Ok(expected.clone())
+    );
+    let packet = recall(&cue, &policy, candidates.clone())?;
+    assert_eq!(packet.selections.len(), MAX_GENERATION_BOUND_RESULTS);
+    assert_eq!(
+        packet.omitted_count,
+        (MAX_GENERATION_BOUND_CANDIDATES - MAX_GENERATION_BOUND_RESULTS) as u32
+    );
+    assert_eq!(
+        packet
+            .selections
+            .iter()
+            .map(|selection| (
+                selection.record_id.clone(),
+                selection.record_revision,
+                selection.weighted_score
+            ))
+            .collect::<Vec<_>>(),
+        expected.entries[..MAX_GENERATION_BOUND_RESULTS]
+            .iter()
+            .map(|entry| (
+                entry.record.record_id.clone(),
+                entry.record.revision,
+                entry.weighted_score
+            ))
+            .collect::<Vec<_>>()
+    );
+    let mut reversed = candidates;
+    reversed.reverse();
+    assert_eq!(
+        build_candidate_union(&cue, &policy, reversed.clone()),
+        Ok(expected)
+    );
+    assert_eq!(recall(&cue, &policy, reversed), Ok(packet));
+    Ok(())
+}
+
+#[test]
+fn generation_union_order_keeps_complete_ids_and_revision_ties() -> Result<(), RecallErrorV1> {
+    let cue = cue();
+    let mut policy = policy();
+    policy.channel_weights.truncate(1);
+    policy.channel_weights[0].weight = FixedQ32::ONE;
+    policy.minimum_distinct_channels = 1;
+    let prefix = "x".repeat(127);
+    let keys = [('.', 1), ('.', 2), (':', 1), ('A', 1), ('_', 1)];
+    let mut candidates = Vec::new();
+    let mut entries = Vec::new();
+    for (index, (suffix, revision_number)) in keys.into_iter().enumerate() {
+        let mut record = record(index as u64);
+        record.record_id = id(&format!("{prefix}{suffix}"));
+        record.revision = revision(revision_number);
+        if revision_number > 1 {
+            record.predecessor_digest = Some(digest("previous-revision"));
+        }
+        let candidate = candidate(
+            record,
+            RetrievalChannelV1::Lexical,
+            (keys.len() - index) as u32,
+        );
+        entries.push(CandidateUnionEntryV1 {
+            record: candidate.record.clone(),
+            channels: vec![RetrievalChannelV1::Lexical],
+            weighted_score: FixedQ32::ONE,
+            maximum_ood: candidate.ood,
+            support_digests: vec![candidate.support_digest],
+            contradiction_evidence: Vec::new(),
+        });
+        candidates.push(candidate);
+    }
+    let mut expected = CandidateUnionV1 {
+        cue_digest: cue.digest(),
+        policy_digest: policy.digest(),
+        generation_vector_digest: cue.snapshot_key.vector_digest,
+        entries,
+        distinct_channels: 1,
+        omitted_by_channel_limits: 0,
+        union_digest: Digest32::ZERO,
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    expected.union_digest = expected.compute_union_digest();
+    assert_eq!(
+        build_candidate_union(&cue, &policy, candidates.clone()),
+        Ok(expected.clone())
+    );
+    candidates.reverse();
+    assert_eq!(
+        build_candidate_union(&cue, &policy, candidates),
+        Ok(expected)
+    );
+    Ok(())
+}
+
+#[test]
+fn generation_union_order_preserves_full_input_error_priority() {
+    let cue = cue();
+    let mut policy = policy();
+    policy.channel_weights.truncate(1);
+    policy.channel_weights[0].maximum_candidates = 1;
+    policy.minimum_distinct_channels = 1;
+    let disabled = candidate(
+        record(/*number*/ 1),
+        RetrievalChannelV1::Vector,
+        /*rank*/ 1,
+    );
+    let admitted = candidate(
+        record(/*number*/ 2),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 1,
+    );
+    let mut omitted = candidate(
+        record(/*number*/ 3),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 2,
+    );
+    omitted.normalized_score = FixedQ32::from_raw(FixedQ32::ONE.raw() + 1);
+    omitted.generation_vector_digest = digest("stale-generation");
+    assert_eq!(
+        build_candidate_union(
+            &cue,
+            &policy,
+            vec![disabled.clone(), admitted.clone(), omitted.clone()]
+        ),
+        Err(RecallErrorV1::ScoreOutOfRange("candidate_score"))
+    );
+    omitted.normalized_score = FixedQ32::ONE;
+    assert_eq!(
+        build_candidate_union(
+            &cue,
+            &policy,
+            vec![disabled.clone(), admitted.clone(), omitted.clone()]
+        ),
+        Err(RecallErrorV1::GenerationVectorMismatch(
+            "memory:3".to_string()
+        ))
+    );
+    omitted.generation_vector_digest = cue.snapshot_key.vector_digest;
+    assert_eq!(
+        build_candidate_union(&cue, &policy, vec![disabled, admitted, omitted.clone()]),
+        Err(RecallErrorV1::ChannelNotEnabled(RetrievalChannelV1::Vector))
+    );
+    omitted.normalized_score = FixedQ32::from_raw(/*raw*/ -1);
+    assert_eq!(
+        build_candidate_union(
+            &cue,
+            &policy,
+            vec![omitted; MAX_GENERATION_BOUND_CANDIDATES + 1]
+        ),
+        Err(RecallErrorV1::CandidateLimitExceeded)
+    );
+}

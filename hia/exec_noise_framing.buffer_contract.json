@@ -1,0 +1,90 @@
+{
+  "schema": "codex.hia.exec-noise-framing-buffer-contract.v1",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_exec_noise_framing",
+  "source_sha256": "5b6fd44e956b82bcf311f80222abf434b7a25114a9edbcc3b463c75fe7b25583",
+  "source_bytes": 9608,
+  "original_source": {
+    "path": "codex-rs/exec-server/src/noise_relay/message_framing.rs",
+    "git_blob": "af9fbd49986f0e23da32acf44ecee4ac377f536c",
+    "sha256": "e8393a2f80a778e8952a103d506e993b26cb67985d74defeb6eb03968f2d2e33",
+    "bytes": 4570,
+    "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/289fb1c0a6b8dcbd682759f711e14fb83d82b566/codex-rs/exec-server/src/noise_relay/message_framing.rs",
+    "revision": "289fb1c0a6b8dcbd682759f711e14fb83d82b566"
+  },
+  "original_tests": {
+    "path": "codex-rs/exec-server/src/noise_relay/message_framing_tests.rs",
+    "git_blob": "563e9e3bade2a86d193c9b5e71991e653c51db2a",
+    "sha256": "d2f542c4eaaccfde4a2e92861d004036552a90fbcff68d315e1fddcf4cfc09e0",
+    "bytes": 2256,
+    "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/289fb1c0a6b8dcbd682759f711e14fb83d82b566/codex-rs/exec-server/src/noise_relay/message_framing_tests.rs",
+    "revision": "289fb1c0a6b8dcbd682759f711e14fb83d82b566"
+  },
+  "original_workspace_revision": "289fb1c0a6b8dcbd682759f711e14fb83d82b566",
+  "original_cargo_lock_sha256": "1def7d910f2e6dcf00fb1472fc597466a159806067a1de66eca61687ec40ffb0",
+  "rust_toolchain": "1.96.0",
+  "workspace": {
+    "bytes": 32,
+    "encoding": "little-endian u64",
+    "words": [
+      "protocol=1",
+      "operation",
+      "logical_length",
+      "reserved=0"
+    ],
+    "mutated": false
+  },
+  "source": {
+    "operations_0_1": "empty",
+    "operation_2": "exactly min(logical_length,1048576) bytes; an actual prefix of the caller full Rust buffer",
+    "payload_outside_view": "logical length and descriptors only; never read by HIA"
+  },
+  "operations": {
+    "0": "message_length_prefix",
+    "1": "admit plaintext record before append",
+    "2": "scan complete framed opaque messages"
+  },
+  "reply": {
+    "header_bytes": 48,
+    "words": [
+      "protocol=1",
+      "operation",
+      "status",
+      "consumed_bytes",
+      "descriptor_count",
+      "zero (operation 0 success: bytes40..44 contain wire prefix)"
+    ],
+    "descriptor_bytes": 16,
+    "descriptor_words": [
+      "payload_offset",
+      "payload_length"
+    ],
+    "minimum_capacity": {
+      "0": 48,
+      "1": 48,
+      "2": 64
+    }
+  },
+  "statuses": {
+    "0": "accepted scalar or final complete/incomplete stream tail",
+    "1": "prefix message length outside 1..=67108864",
+    "2": "plaintext record length above61440",
+    "3": "invalid in-stream message length",
+    "4": "reassembly buffer exceeds67108868",
+    "5": "resume same push after positive frame consumption; output batch or borrowed window exhausted"
+  },
+  "refusal": {
+    "invalid": 4294967295,
+    "short_output": 4294967294,
+    "precedence": "workspace/header/source extent validity before capacity",
+    "writes": "none on refusal"
+  },
+  "buffer_effects": {
+    "source": "unchanged",
+    "workspace": "unchanged",
+    "output": "only first returned length bytes modified",
+    "aliasing": "inherited non-overlapping borrowed-slice contract"
+  },
+  "authority_scope": "no crypto/authentication/queue/route/authority changes",
+  "shared_registration": "root owned, not modified by this candidate"
+}

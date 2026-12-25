@@ -45,8 +45,8 @@ use crate::model::ObjectiveSourceEnvelope;
 const MAX_PROFILE_LOCALES: usize = 16;
 const MAX_PROFILE_SOURCES: usize = 32;
 const MAX_SOURCE_TEXT_BYTES: usize = 128;
+#[cfg(any(not(feature = "hia-native"), test))]
 const MICROS_PER_SECOND: u64 = 1_000_000;
-const Q32_ONE_RAW: i128 = 1_i128 << 32;
 const MAX_PROFILE_CONSTRAINTS: usize = 256;
 const MAX_PROFILE_PREDICATES: usize = 128;
 const MAX_PROFILE_ACTIONS: usize = 128;
@@ -481,7 +481,7 @@ pub fn admit_objective_v1(
         return Err(ObjectiveAdmissionError::IntentDigestMismatch);
     }
 
-    let observed_at_unix_micros = parse_utc_micros(&envelope.observed_at)
+    let observed_at_unix_micros = parse_current_utc_micros(&envelope.observed_at)?
         .ok_or(ObjectiveAdmissionError::InvalidTimestamp("observedAt"))?;
     let latest_allowed = context
         .now_unix_micros
@@ -499,7 +499,7 @@ pub fn admit_objective_v1(
     }
     let deadline_unix_micros = match &envelope.deadline {
         Some(deadline) => Some(
-            parse_utc_micros(deadline)
+            parse_current_utc_micros(deadline)?
                 .ok_or(ObjectiveAdmissionError::InvalidTimestamp("deadline"))?,
         ),
         None if profile.deadline_required => return Err(ObjectiveAdmissionError::DeadlineMissing),
@@ -800,15 +800,13 @@ fn adapt_evidence_requirement(
             "minimumConfidencePpm",
         ));
     }
-    let raw = (i128::from(source.minimum_confidence_ppm) * Q32_ONE_RAW) / 1_000_000_i128;
     Ok(SuccessPredicate {
         id: stable_id(&source.requirement_id, "requirementId")?,
         axis: mapping.axis.clone(),
         relation: ConstraintRelation::AtLeast,
-        bound: FixedQ32::from_raw(
-            i64::try_from(raw)
-                .map_err(|_| ObjectiveAdmissionError::ResourceOverflow("minimumConfidencePpm"))?,
-        ),
+        bound: FixedQ32::from_raw(i64::from(source.minimum_confidence_ppm))
+            .checked_div_toward_zero(FixedQ32::from_raw(/*raw*/ 1_000_000))
+            .map_err(|_| ObjectiveAdmissionError::ResourceOverflow("minimumConfidencePpm"))?,
         evidence_source: stable_id(&source.evidence_source_id, "requirement.evidenceSourceId")?,
         terminality: if source.terminal {
             PredicateTerminality::Terminal
@@ -1481,6 +1479,22 @@ fn push_source_constraint(bytes: &mut Vec<u8>, value: &ObjectiveSourceConstraint
     bytes.push(u8::from(value.terminal));
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "objective_timestamp_native.rs"]
+mod timestamp_native;
+
+fn parse_current_utc_micros(value: &str) -> Result<Option<u64>, ObjectiveError> {
+    #[cfg(feature = "hia-native")]
+    {
+        timestamp_native::parse(value)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        Ok(parse_utc_micros(value))
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
 fn parse_utc_micros(value: &str) -> Option<u64> {
     let bytes = value.as_bytes();
     if bytes.len() < 20
@@ -1530,6 +1544,7 @@ fn parse_utc_micros(value: &str) -> Option<u64> {
     seconds.checked_mul(MICROS_PER_SECOND)?.checked_add(micros)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn parse_decimal(bytes: &[u8]) -> Option<u64> {
     if bytes.is_empty() || bytes.iter().any(|byte| !byte.is_ascii_digit()) {
         return None;
@@ -1539,6 +1554,7 @@ fn parse_decimal(bytes: &[u8]) -> Option<u64> {
     })
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn days_in_month(year: i64, month: u32) -> u32 {
     match month {
         1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
@@ -1549,10 +1565,12 @@ fn days_in_month(year: i64, month: u32) -> u32 {
     }
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn is_leap_year(year: i64) -> bool {
     year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn days_from_civil(year: i64, month: u32, day: u32) -> Option<i64> {
     let adjusted_year = year - i64::from(month <= 2);
     let era = adjusted_year.div_euclid(400);
@@ -1655,3 +1673,7 @@ fn push_len(bytes: &mut Vec<u8>, value: usize) {
 #[cfg(test)]
 #[path = "objective_admission_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "objective_timestamp_tests.rs"]
+mod timestamp_tests;

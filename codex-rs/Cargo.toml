@@ -176,6 +176,7 @@ members = [
     "utils/path-utils",
     "utils/plugins",
     "utils/fuzzy-match",
+    "utils/hia-native",
     "utils/stream-parser",
     "utils/template",
     "utils/time",
@@ -341,6 +342,7 @@ codex-utils-cargo-bin = { path = "utils/cargo-bin" }
 codex-utils-cli = { path = "utils/cli" }
 codex-utils-elapsed = { path = "utils/elapsed" }
 codex-utils-fuzzy-match = { path = "utils/fuzzy-match" }
+codex-utils-hia-native = { path = "utils/hia-native" }
 codex-utils-home-dir = { path = "utils/home-dir" }
 codex-utils-image = { path = "utils/image" }
 codex-utils-json-to-toml = { path = "utils/json-to-toml" }
@@ -689,9 +691,6 @@ starlark = { path = "third_party/starlark-0.14.2-blake3-backport" }
 oauth2 = { path = "third_party/oauth2-5.0.0-time" }
 rmcp = { path = "third_party/rmcp-3.9.0-time" }
 zip = { path = "third_party/zip-9.1.3" }
-# Matrix SDK/eyeball-im still require imbl 6.x. Backport the upstream 7.0.2
-# bitmap import and patched chunk dependency without changing their public API.
-imbl = { path = "third_party/imbl-6.1.0" }
 # Matrix SDK exposes anymap2 in its event handler API. Keep that
 # API stable while replacing the unmaintained implementation with anymap3.
 anymap2 = { path = "third_party/anymap2-compat" }

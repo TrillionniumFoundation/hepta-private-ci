@@ -1,0 +1,96 @@
+fn validate_request(request: &CalibratedDecisionRequestV1) -> Result<(), CalibratedError> {
+    validate_candidate_count(request.candidates.len())?;
+    for (name, digest) in [
+        ("objective", request.objective_digest),
+        ("objective class", request.objective_class_digest),
+        ("state", request.state_digest),
+        ("policy", request.policy_digest),
+        ("completeness receipt", request.completeness.receipt_digest),
+        ("generator", request.completeness.generator_digest),
+        ("grammar", request.completeness.grammar_digest),
+        ("hard filter", request.completeness.hard_filter_digest),
+        ("truncation", request.completeness.truncation_digest),
+        ("candidate set", request.completeness.candidate_set_digest),
+        (
+            "candidate order",
+            request.completeness.canonical_order_digest,
+        ),
+        ("calibration artifact", request.calibration.artifact_digest),
+        (
+            "calibration subgroup audit",
+            request.calibration.subgroup_audit_digest,
+        ),
+        ("ood artifact", request.ood.artifact_digest),
+        ("ood detector", request.ood.detector_digest),
+        ("ood support", request.ood.support_digest),
+    ] {
+        if digest.is_zero() {
+            return Err(CalibratedError::EmptyDigest(name));
+        }
+    }
+    if request.completeness.candidate_set_digest
+        != canonical_candidate_set_digest_v1(&request.candidates)?
+    {
+        return Err(CalibratedError::CandidateSetMismatch);
+    }
+    if request.completeness.canonical_order_digest
+        != canonical_candidate_order_digest_v1(&request.candidates)?
+    {
+        return Err(CalibratedError::CandidateOrderDigestMismatch);
+    }
+    if usize::try_from(request.completeness.candidate_count).ok() != Some(request.candidates.len())
+    {
+        return Err(CalibratedError::CandidateCountMismatch);
+    }
+    if request.calibration.policy_digest != request.policy_digest
+        || request.ood.policy_digest != request.policy_digest
+    {
+        return Err(CalibratedError::ArtifactPolicyMismatch);
+    }
+    if request.calibration.objective_class_digest != request.objective_class_digest {
+        return Err(CalibratedError::ArtifactObjectiveMismatch);
+    }
+    if request.calibration.generation != request.policy_generation
+        || request.ood.generation != request.policy_generation
+    {
+        return Err(CalibratedError::ArtifactGenerationMismatch);
+    }
+    if request.calibration.valid_from_sequence > request.calibration.expires_after_sequence
+        || request.ood.valid_from_sequence > request.ood.expires_after_sequence
+    {
+        return Err(CalibratedError::ArtifactWindowInvalid);
+    }
+    if request.sequence < request.calibration.valid_from_sequence
+        || request.sequence > request.calibration.expires_after_sequence
+        || request.sequence < request.ood.valid_from_sequence
+        || request.sequence > request.ood.expires_after_sequence
+    {
+        return Err(CalibratedError::ArtifactExpired);
+    }
+    if request.calibration.measured_ece_ppm > request.maximum_ece_ppm {
+        return Err(CalibratedError::CalibrationQualityInsufficient);
+    }
+    if request.ood.measured_false_acceptance_ppm > request.maximum_ood_false_acceptance_ppm {
+        return Err(CalibratedError::OodQualityInsufficient);
+    }
+
+    let mut previous: Option<&StableId> = None;
+    let mut seen = BTreeSet::new();
+    for candidate in &request.candidates {
+        if let Some(prior) = previous
+            && prior >= &candidate.candidate_id
+        {
+            return Err(CalibratedError::NonCanonicalCandidateOrder);
+        }
+        previous = Some(&candidate.candidate_id);
+        if !seen.insert(candidate.candidate_id.clone()) {
+            return Err(CalibratedError::DuplicateCandidate(
+                candidate.candidate_id.to_string(),
+            ));
+        }
+        if candidate.support_digest.is_zero() {
+            return Err(CalibratedError::EmptyDigest("candidate support"));
+        }
+    }
+    Ok(())
+}

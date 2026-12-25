@@ -1,0 +1,894 @@
+hia-asm.v1 hepta.hia.program.v8 codex_responses_websocket_state
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  size:usize = buffer.len(source)
+  required:usize = const() {"value":192}
+  size_ok:bool = compare.eq(size,required)
+  branch size_ok inspect(source,output) invalid()
+block inspect(inspect_source:readbuf,inspect_output:mutbuf)
+  canonical:bool = call(inspect_source) {"function":"validate"}
+  branch canonical decide(inspect_source,inspect_output) invalid()
+block decide(decide_source:readbuf,decide_output:mutbuf)
+  action:u64,phase:u64,pending:u64 = call(decide_source) {"function":"transition"}
+  sentinel:u64 = const() {"value":18446744073709551615}
+  valid:bool = compare.ne(action,sentinel)
+  branch valid capacity(decide_source,decide_output,action,phase,pending) invalid()
+block capacity(capacity_source:readbuf,capacity_output:mutbuf,capacity_action:u64,capacity_phase:u64,capacity_pending:u64)
+  available:usize = buffer.len(capacity_output)
+  wanted:usize = const() {"value":224}
+  enough:bool = compare.ge(available,wanted)
+  branch enough reply(capacity_source,capacity_output,capacity_action,capacity_phase,capacity_pending) short()
+block reply(reply_source:readbuf,reply_output:mutbuf,reply_action:u64,reply_phase:u64,reply_pending:u64)
+  _ = call(reply_source,reply_output,reply_action,reply_phase,reply_pending) {"function":"write_reply"}
+  success:u32 = const() {"value":224}
+  ret(success)
+block invalid()
+  rejected:u32 = const() {"value":4294967295}
+  ret(rejected)
+block short()
+  insufficient:u32 = const() {"value":4294967294}
+  ret(insufficient)
+end
+fn validate(source:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  at_version:usize = const() {"value":0}
+  version:u64 = call(source,at_version) {"function":"read_word"}
+  at_phase:usize = const() {"value":8}
+  phase:u64 = call(source,at_phase) {"function":"read_word"}
+  at_opcode:usize = const() {"value":16}
+  opcode:u64 = call(source,at_opcode) {"function":"read_word"}
+  at_evidence:usize = const() {"value":24}
+  evidence:u64 = call(source,at_evidence) {"function":"read_word"}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  two:u64 = const() {"value":2}
+  phase_limit:u64 = const() {"value":13}
+  opcode_limit:u64 = const() {"value":26}
+  version_ok:bool = compare.eq(version,one)
+  phase_ok:bool = compare.le(phase,phase_limit)
+  opcode_ok:bool = compare.le(opcode,opcode_limit)
+  input_c0:u64 = const() {"value":0}
+  input_v0:bool = compare.eq(opcode,input_c0)
+  input_c1:u64 = const() {"value":2}
+  input_v1:bool = compare.eq(opcode,input_c1)
+  input_a1:bool = bool.or(input_v0,input_v1)
+  input_c2:u64 = const() {"value":3}
+  input_v2:bool = compare.eq(opcode,input_c2)
+  input_a2:bool = bool.or(input_a1,input_v2)
+  input_c3:u64 = const() {"value":4}
+  input_v3:bool = compare.eq(opcode,input_c3)
+  input_a3:bool = bool.or(input_a2,input_v3)
+  input_c4:u64 = const() {"value":6}
+  input_v4:bool = compare.eq(opcode,input_c4)
+  input_a4:bool = bool.or(input_a3,input_v4)
+  input_c5:u64 = const() {"value":7}
+  input_v5:bool = compare.eq(opcode,input_c5)
+  input_a5:bool = bool.or(input_a4,input_v5)
+  input_c6:u64 = const() {"value":8}
+  input_v6:bool = compare.eq(opcode,input_c6)
+  input_a6:bool = bool.or(input_a5,input_v6)
+  input_c7:u64 = const() {"value":9}
+  input_v7:bool = compare.eq(opcode,input_c7)
+  input_a7:bool = bool.or(input_a6,input_v7)
+  input_c8:u64 = const() {"value":10}
+  input_v8:bool = compare.eq(opcode,input_c8)
+  input_a8:bool = bool.or(input_a7,input_v8)
+  input_c9:u64 = const() {"value":11}
+  input_v9:bool = compare.eq(opcode,input_c9)
+  input_a9:bool = bool.or(input_a8,input_v9)
+  input_c10:u64 = const() {"value":12}
+  input_v10:bool = compare.eq(opcode,input_c10)
+  input_a10:bool = bool.or(input_a9,input_v10)
+  input_c11:u64 = const() {"value":14}
+  input_v11:bool = compare.eq(opcode,input_c11)
+  input_a11:bool = bool.or(input_a10,input_v11)
+  input_c12:u64 = const() {"value":16}
+  input_v12:bool = compare.eq(opcode,input_c12)
+  input_a12:bool = bool.or(input_a11,input_v12)
+  input_c13:u64 = const() {"value":17}
+  input_v13:bool = compare.eq(opcode,input_c13)
+  input_a13:bool = bool.or(input_a12,input_v13)
+  input_c14:u64 = const() {"value":19}
+  input_v14:bool = compare.eq(opcode,input_c14)
+  input_a14:bool = bool.or(input_a13,input_v14)
+  input_c15:u64 = const() {"value":20}
+  input_v15:bool = compare.eq(opcode,input_c15)
+  input_a15:bool = bool.or(input_a14,input_v15)
+  input_c16:u64 = const() {"value":21}
+  input_v16:bool = compare.eq(opcode,input_c16)
+  input_a16:bool = bool.or(input_a15,input_v16)
+  input_c17:u64 = const() {"value":25}
+  input_v17:bool = compare.eq(opcode,input_c17)
+  input_a17:bool = bool.or(input_a16,input_v17)
+  pending_c0:u64 = const() {"value":1}
+  pending_v0:bool = compare.eq(phase,pending_c0)
+  pending_c1:u64 = const() {"value":6}
+  pending_v1:bool = compare.eq(phase,pending_c1)
+  pending_a1:bool = bool.or(pending_v0,pending_v1)
+  pending_c2:u64 = const() {"value":7}
+  pending_v2:bool = compare.eq(phase,pending_c2)
+  pending_a2:bool = bool.or(pending_a1,pending_v2)
+  pending_c3:u64 = const() {"value":8}
+  pending_v3:bool = compare.eq(phase,pending_c3)
+  pending_a3:bool = bool.or(pending_a2,pending_v3)
+  pending_c4:u64 = const() {"value":9}
+  pending_v4:bool = compare.eq(phase,pending_c4)
+  pending_a4:bool = bool.or(pending_a3,pending_v4)
+  input_bit:u64 = select(input_a17,one,zero)
+  pending_bit:u64 = select(pending_a4,two,zero)
+  expected:u64 = bit.or(input_bit,pending_bit)
+  evidence_ok:bool = compare.eq(evidence,expected)
+  reserved_start:usize = const() {"value":160}
+  reserved_end:usize = const() {"value":192}
+  reserved_ok:bool = call(source,reserved_start,reserved_end) {"function":"zero_range"}
+  header1:bool = bool.and(version_ok,phase_ok)
+  header2:bool = bool.and(header1,opcode_ok)
+  header3:bool = bool.and(header2,evidence_ok)
+  header4:bool = bool.and(header3,reserved_ok)
+  wrapped_op:u64 = const() {"value":12}
+  wrapped:bool = compare.eq(opcode,wrapped_op)
+  branch header4 fields(source,wrapped) invalid()
+block fields(fields_source:readbuf,fields_wrapped:bool)
+  branch fields_wrapped wrapped_fields(fields_source) empty_fields(fields_source)
+block empty_fields(empty_source:readbuf)
+  empty_start:usize = const() {"value":32}
+  empty_end:usize = const() {"value":160}
+  empty_ok:bool = call(empty_source,empty_start,empty_end) {"function":"zero_range"}
+  ret(empty_ok)
+block wrapped_fields(wrapped_source:readbuf)
+  at_flags:usize = const() {"value":32}
+  flags:u64 = call(wrapped_source,at_flags) {"function":"read_word"}
+  at_status:usize = const() {"value":40}
+  status:u64 = call(wrapped_source,at_status) {"function":"read_word"}
+  at_kind_len:usize = const() {"value":48}
+  kind_len:u64 = call(wrapped_source,at_kind_len) {"function":"read_word"}
+  at_code_len:usize = const() {"value":56}
+  code_len:u64 = call(wrapped_source,at_code_len) {"function":"read_word"}
+  field_zero:u64 = const() {"value":0}
+  status_bit:u64 = const() {"value":1}
+  error_bit:u64 = const() {"value":2}
+  code_bit:u64 = const() {"value":4}
+  flags_max:u64 = const() {"value":7}
+  status_max:u64 = const() {"value":65535}
+  flags_ok:bool = compare.le(flags,flags_max)
+  status_ok:bool = compare.le(status,status_max)
+  has_status_word:u64 = bit.and(flags,status_bit)
+  has_status:bool = compare.ne(has_status_word,field_zero)
+  status_zero:bool = compare.eq(status,field_zero)
+  absent_status_ok:bool = bool.or(has_status,status_zero)
+  has_error_word:u64 = bit.and(flags,error_bit)
+  has_error:bool = compare.ne(has_error_word,field_zero)
+  has_code_word:u64 = bit.and(flags,code_bit)
+  no_code:bool = compare.eq(has_code_word,field_zero)
+  code_owner_ok:bool = bool.or(no_code,has_error)
+  code_len_zero:bool = compare.eq(code_len,field_zero)
+  code_present:bool = compare.ne(has_code_word,field_zero)
+  absent_code_ok:bool = bool.or(code_present,code_len_zero)
+  kind_start:usize = const() {"value":64}
+  code_start:usize = const() {"value":112}
+  kind_padding:bool = call(wrapped_source,kind_start,kind_len) {"function":"prefix_padding"}
+  code_padding:bool = call(wrapped_source,code_start,code_len) {"function":"prefix_padding"}
+  fields1:bool = bool.and(flags_ok,status_ok)
+  fields2:bool = bool.and(fields1,absent_status_ok)
+  fields3:bool = bool.and(fields2,code_owner_ok)
+  fields4:bool = bool.and(fields3,absent_code_ok)
+  fields5:bool = bool.and(fields4,kind_padding)
+  fields6:bool = bool.and(fields5,code_padding)
+  ret(fields6)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn transition(source:readbuf) -> (u64,u64,u64) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  at_phase:usize = const() {"value":8}
+  phase:u64 = call(source,at_phase) {"function":"read_word"}
+  at_opcode:usize = const() {"value":16}
+  opcode:u64 = call(source,at_opcode) {"function":"read_word"}
+  jump check_0(source,phase,opcode)
+block check_0(check0_source:readbuf,check0_phase:u64,check0_op:u64)
+  check0_p:u64 = const() {"value":0}
+  check0_o:u64 = const() {"value":0}
+  check0_pm:bool = compare.eq(check0_phase,check0_p)
+  check0_om:bool = compare.eq(check0_op,check0_o)
+  check0_matches:bool = bool.and(check0_pm,check0_om)
+  branch check0_matches result_0(check0_source) check_1(check0_source,check0_phase,check0_op)
+block result_0(result0_source:readbuf)
+  result0_action:u64 = const() {"value":0}
+  result0_phase:u64 = const() {"value":1}
+  result0_pending:u64 = const() {"value":1}
+  ret(result0_action,result0_phase,result0_pending)
+block check_1(check1_source:readbuf,check1_phase:u64,check1_op:u64)
+  check1_p:u64 = const() {"value":1}
+  check1_o:u64 = const() {"value":1}
+  check1_pm:bool = compare.eq(check1_phase,check1_p)
+  check1_om:bool = compare.eq(check1_op,check1_o)
+  check1_matches:bool = bool.and(check1_pm,check1_om)
+  branch check1_matches result_1(check1_source) check_2(check1_source,check1_phase,check1_op)
+block result_1(result1_source:readbuf)
+  result1_action:u64 = const() {"value":1}
+  result1_phase:u64 = const() {"value":2}
+  result1_pending:u64 = const() {"value":0}
+  ret(result1_action,result1_phase,result1_pending)
+block check_2(check2_source:readbuf,check2_phase:u64,check2_op:u64)
+  check2_p:u64 = const() {"value":1}
+  check2_o:u64 = const() {"value":2}
+  check2_pm:bool = compare.eq(check2_phase,check2_p)
+  check2_om:bool = compare.eq(check2_op,check2_o)
+  check2_matches:bool = bool.and(check2_pm,check2_om)
+  branch check2_matches result_2(check2_source) check_3(check2_source,check2_phase,check2_op)
+block result_2(result2_source:readbuf)
+  result2_action:u64 = const() {"value":5}
+  result2_phase:u64 = const() {"value":10}
+  result2_pending:u64 = const() {"value":0}
+  ret(result2_action,result2_phase,result2_pending)
+block check_3(check3_source:readbuf,check3_phase:u64,check3_op:u64)
+  check3_p:u64 = const() {"value":2}
+  check3_o:u64 = const() {"value":3}
+  check3_pm:bool = compare.eq(check3_phase,check3_p)
+  check3_om:bool = compare.eq(check3_op,check3_o)
+  check3_matches:bool = bool.and(check3_pm,check3_om)
+  branch check3_matches result_3(check3_source) check_4(check3_source,check3_phase,check3_op)
+block result_3(result3_source:readbuf)
+  result3_action:u64 = const() {"value":2}
+  result3_phase:u64 = const() {"value":3}
+  result3_pending:u64 = const() {"value":0}
+  ret(result3_action,result3_phase,result3_pending)
+block check_4(check4_source:readbuf,check4_phase:u64,check4_op:u64)
+  check4_p:u64 = const() {"value":2}
+  check4_o:u64 = const() {"value":4}
+  check4_pm:bool = compare.eq(check4_phase,check4_p)
+  check4_om:bool = compare.eq(check4_op,check4_o)
+  check4_matches:bool = bool.and(check4_pm,check4_om)
+  branch check4_matches result_4(check4_source) check_5(check4_source,check4_phase,check4_op)
+block result_4(result4_source:readbuf)
+  result4_action:u64 = const() {"value":5}
+  result4_phase:u64 = const() {"value":10}
+  result4_pending:u64 = const() {"value":0}
+  ret(result4_action,result4_phase,result4_pending)
+block check_5(check5_source:readbuf,check5_phase:u64,check5_op:u64)
+  check5_p:u64 = const() {"value":2}
+  check5_o:u64 = const() {"value":5}
+  check5_pm:bool = compare.eq(check5_phase,check5_p)
+  check5_om:bool = compare.eq(check5_op,check5_o)
+  check5_matches:bool = bool.and(check5_pm,check5_om)
+  branch check5_matches result_5(check5_source) check_6(check5_source,check5_phase,check5_op)
+block result_5(result5_source:readbuf)
+  result5_action:u64 = const() {"value":6}
+  result5_phase:u64 = const() {"value":10}
+  result5_pending:u64 = const() {"value":0}
+  ret(result5_action,result5_phase,result5_pending)
+block check_6(check6_source:readbuf,check6_phase:u64,check6_op:u64)
+  check6_p:u64 = const() {"value":2}
+  check6_o:u64 = const() {"value":6}
+  check6_pm:bool = compare.eq(check6_phase,check6_p)
+  check6_om:bool = compare.eq(check6_op,check6_o)
+  check6_matches:bool = bool.and(check6_pm,check6_om)
+  branch check6_matches result_6(check6_source) check_7(check6_source,check6_phase,check6_op)
+block result_6(result6_source:readbuf)
+  result6_action:u64 = const() {"value":5}
+  result6_phase:u64 = const() {"value":10}
+  result6_pending:u64 = const() {"value":0}
+  ret(result6_action,result6_phase,result6_pending)
+block check_7(check7_source:readbuf,check7_phase:u64,check7_op:u64)
+  check7_p:u64 = const() {"value":2}
+  check7_o:u64 = const() {"value":7}
+  check7_pm:bool = compare.eq(check7_phase,check7_p)
+  check7_om:bool = compare.eq(check7_op,check7_o)
+  check7_matches:bool = bool.and(check7_pm,check7_om)
+  branch check7_matches result_7(check7_source) check_8(check7_source,check7_phase,check7_op)
+block result_7(result7_source:readbuf)
+  result7_action:u64 = const() {"value":7}
+  result7_phase:u64 = const() {"value":10}
+  result7_pending:u64 = const() {"value":0}
+  ret(result7_action,result7_phase,result7_pending)
+block check_8(check8_source:readbuf,check8_phase:u64,check8_op:u64)
+  check8_p:u64 = const() {"value":2}
+  check8_o:u64 = const() {"value":8}
+  check8_pm:bool = compare.eq(check8_phase,check8_p)
+  check8_om:bool = compare.eq(check8_op,check8_o)
+  check8_matches:bool = bool.and(check8_pm,check8_om)
+  branch check8_matches result_8(check8_source) check_9(check8_source,check8_phase,check8_op)
+block result_8(result8_source:readbuf)
+  result8_action:u64 = const() {"value":8}
+  result8_phase:u64 = const() {"value":10}
+  result8_pending:u64 = const() {"value":0}
+  ret(result8_action,result8_phase,result8_pending)
+block check_9(check9_source:readbuf,check9_phase:u64,check9_op:u64)
+  check9_p:u64 = const() {"value":2}
+  check9_o:u64 = const() {"value":9}
+  check9_pm:bool = compare.eq(check9_phase,check9_p)
+  check9_om:bool = compare.eq(check9_op,check9_o)
+  check9_matches:bool = bool.and(check9_pm,check9_om)
+  branch check9_matches result_9(check9_source) check_10(check9_source,check9_phase,check9_op)
+block result_9(result9_source:readbuf)
+  result9_action:u64 = const() {"value":1}
+  result9_phase:u64 = const() {"value":2}
+  result9_pending:u64 = const() {"value":0}
+  ret(result9_action,result9_phase,result9_pending)
+block check_10(check10_source:readbuf,check10_phase:u64,check10_op:u64)
+  check10_p:u64 = const() {"value":2}
+  check10_o:u64 = const() {"value":10}
+  check10_pm:bool = compare.eq(check10_phase,check10_p)
+  check10_om:bool = compare.eq(check10_op,check10_o)
+  check10_matches:bool = bool.and(check10_pm,check10_om)
+  branch check10_matches result_10(check10_source) check_11(check10_source,check10_phase,check10_op)
+block result_10(result10_source:readbuf)
+  result10_action:u64 = const() {"value":1}
+  result10_phase:u64 = const() {"value":2}
+  result10_pending:u64 = const() {"value":0}
+  ret(result10_action,result10_phase,result10_pending)
+block check_11(check11_source:readbuf,check11_phase:u64,check11_op:u64)
+  check11_p:u64 = const() {"value":2}
+  check11_o:u64 = const() {"value":11}
+  check11_pm:bool = compare.eq(check11_phase,check11_p)
+  check11_om:bool = compare.eq(check11_op,check11_o)
+  check11_matches:bool = bool.and(check11_pm,check11_om)
+  branch check11_matches result_11(check11_source) check_12(check11_source,check11_phase,check11_op)
+block result_11(result11_source:readbuf)
+  result11_action:u64 = const() {"value":1}
+  result11_phase:u64 = const() {"value":2}
+  result11_pending:u64 = const() {"value":0}
+  ret(result11_action,result11_phase,result11_pending)
+block check_12(check12_source:readbuf,check12_phase:u64,check12_op:u64)
+  check12_p:u64 = const() {"value":3}
+  check12_o:u64 = const() {"value":12}
+  check12_pm:bool = compare.eq(check12_phase,check12_p)
+  check12_om:bool = compare.eq(check12_op,check12_o)
+  check12_matches:bool = bool.and(check12_pm,check12_om)
+  branch check12_matches result_12(check12_source) check_13(check12_source,check12_phase,check12_op)
+block result_12(result12_source:readbuf)
+  result12_action:u64 = call(result12_source) {"function":"wrapped_action"}
+  result12_decode:u64 = const() {"value":3}
+  result12_continue:bool = compare.eq(result12_action,result12_decode)
+  result12_decode_phase:u64 = const() {"value":4}
+  result12_error_phase:u64 = const() {"value":10}
+  result12_phase:u64 = select(result12_continue,result12_decode_phase,result12_error_phase)
+  result12_pending:u64 = const() {"value":0}
+  ret(result12_action,result12_phase,result12_pending)
+block check_13(check13_source:readbuf,check13_phase:u64,check13_op:u64)
+  check13_p:u64 = const() {"value":3}
+  check13_o:u64 = const() {"value":13}
+  check13_pm:bool = compare.eq(check13_phase,check13_p)
+  check13_om:bool = compare.eq(check13_op,check13_o)
+  check13_matches:bool = bool.and(check13_pm,check13_om)
+  branch check13_matches result_13(check13_source) check_14(check13_source,check13_phase,check13_op)
+block result_13(result13_source:readbuf)
+  result13_action:u64 = const() {"value":3}
+  result13_phase:u64 = const() {"value":4}
+  result13_pending:u64 = const() {"value":0}
+  ret(result13_action,result13_phase,result13_pending)
+block check_14(check14_source:readbuf,check14_phase:u64,check14_op:u64)
+  check14_p:u64 = const() {"value":4}
+  check14_o:u64 = const() {"value":14}
+  check14_pm:bool = compare.eq(check14_phase,check14_p)
+  check14_om:bool = compare.eq(check14_op,check14_o)
+  check14_matches:bool = bool.and(check14_pm,check14_om)
+  branch check14_matches result_14(check14_source) check_15(check14_source,check14_phase,check14_op)
+block result_14(result14_source:readbuf)
+  result14_action:u64 = const() {"value":4}
+  result14_phase:u64 = const() {"value":5}
+  result14_pending:u64 = const() {"value":0}
+  ret(result14_action,result14_phase,result14_pending)
+block check_15(check15_source:readbuf,check15_phase:u64,check15_op:u64)
+  check15_p:u64 = const() {"value":4}
+  check15_o:u64 = const() {"value":15}
+  check15_pm:bool = compare.eq(check15_phase,check15_p)
+  check15_om:bool = compare.eq(check15_op,check15_o)
+  check15_matches:bool = bool.and(check15_pm,check15_om)
+  branch check15_matches result_15(check15_source) check_16(check15_source,check15_phase,check15_op)
+block result_15(result15_source:readbuf)
+  result15_action:u64 = const() {"value":1}
+  result15_phase:u64 = const() {"value":2}
+  result15_pending:u64 = const() {"value":0}
+  ret(result15_action,result15_phase,result15_pending)
+block check_16(check16_source:readbuf,check16_phase:u64,check16_op:u64)
+  check16_p:u64 = const() {"value":5}
+  check16_o:u64 = const() {"value":16}
+  check16_pm:bool = compare.eq(check16_phase,check16_p)
+  check16_om:bool = compare.eq(check16_op,check16_o)
+  check16_matches:bool = bool.and(check16_pm,check16_om)
+  branch check16_matches result_16(check16_source) check_17(check16_source,check16_phase,check16_op)
+block result_16(result16_source:readbuf)
+  result16_action:u64 = const() {"value":12}
+  result16_phase:u64 = const() {"value":6}
+  result16_pending:u64 = const() {"value":1}
+  ret(result16_action,result16_phase,result16_pending)
+block check_17(check17_source:readbuf,check17_phase:u64,check17_op:u64)
+  check17_p:u64 = const() {"value":5}
+  check17_o:u64 = const() {"value":17}
+  check17_pm:bool = compare.eq(check17_phase,check17_p)
+  check17_om:bool = compare.eq(check17_op,check17_o)
+  check17_matches:bool = bool.and(check17_pm,check17_om)
+  branch check17_matches result_17(check17_source) check_18(check17_source,check17_phase,check17_op)
+block result_17(result17_source:readbuf)
+  result17_action:u64 = const() {"value":13}
+  result17_phase:u64 = const() {"value":7}
+  result17_pending:u64 = const() {"value":1}
+  ret(result17_action,result17_phase,result17_pending)
+block check_18(check18_source:readbuf,check18_phase:u64,check18_op:u64)
+  check18_p:u64 = const() {"value":5}
+  check18_o:u64 = const() {"value":18}
+  check18_pm:bool = compare.eq(check18_phase,check18_p)
+  check18_om:bool = compare.eq(check18_op,check18_o)
+  check18_matches:bool = bool.and(check18_pm,check18_om)
+  branch check18_matches result_18(check18_source) check_19(check18_source,check18_phase,check18_op)
+block result_18(result18_source:readbuf)
+  result18_action:u64 = const() {"value":1}
+  result18_phase:u64 = const() {"value":2}
+  result18_pending:u64 = const() {"value":0}
+  ret(result18_action,result18_phase,result18_pending)
+block check_19(check19_source:readbuf,check19_phase:u64,check19_op:u64)
+  check19_p:u64 = const() {"value":5}
+  check19_o:u64 = const() {"value":19}
+  check19_pm:bool = compare.eq(check19_phase,check19_p)
+  check19_om:bool = compare.eq(check19_op,check19_o)
+  check19_matches:bool = bool.and(check19_pm,check19_om)
+  branch check19_matches result_19(check19_source) check_20(check19_source,check19_phase,check19_op)
+block result_19(result19_source:readbuf)
+  result19_action:u64 = const() {"value":15}
+  result19_phase:u64 = const() {"value":8}
+  result19_pending:u64 = const() {"value":1}
+  ret(result19_action,result19_phase,result19_pending)
+block check_20(check20_source:readbuf,check20_phase:u64,check20_op:u64)
+  check20_p:u64 = const() {"value":5}
+  check20_o:u64 = const() {"value":20}
+  check20_pm:bool = compare.eq(check20_phase,check20_p)
+  check20_om:bool = compare.eq(check20_op,check20_o)
+  check20_matches:bool = bool.and(check20_pm,check20_om)
+  branch check20_matches result_20(check20_source) check_21(check20_source,check20_phase,check20_op)
+block result_20(result20_source:readbuf)
+  result20_action:u64 = const() {"value":16}
+  result20_phase:u64 = const() {"value":9}
+  result20_pending:u64 = const() {"value":1}
+  ret(result20_action,result20_phase,result20_pending)
+block check_21(check21_source:readbuf,check21_phase:u64,check21_op:u64)
+  check21_p:u64 = const() {"value":5}
+  check21_o:u64 = const() {"value":21}
+  check21_pm:bool = compare.eq(check21_phase,check21_p)
+  check21_om:bool = compare.eq(check21_op,check21_o)
+  check21_matches:bool = bool.and(check21_pm,check21_om)
+  branch check21_matches result_21(check21_source) check_22(check21_source,check21_phase,check21_op)
+block result_21(result21_source:readbuf)
+  result21_action:u64 = const() {"value":5}
+  result21_phase:u64 = const() {"value":10}
+  result21_pending:u64 = const() {"value":0}
+  ret(result21_action,result21_phase,result21_pending)
+block check_22(check22_source:readbuf,check22_phase:u64,check22_op:u64)
+  check22_p:u64 = const() {"value":6}
+  check22_o:u64 = const() {"value":22}
+  check22_pm:bool = compare.eq(check22_phase,check22_p)
+  check22_om:bool = compare.eq(check22_op,check22_o)
+  check22_matches:bool = bool.and(check22_pm,check22_om)
+  branch check22_matches result_22(check22_source) check_23(check22_source,check22_phase,check22_op)
+block result_22(result22_source:readbuf)
+  result22_action:u64 = const() {"value":14}
+  result22_phase:u64 = const() {"value":5}
+  result22_pending:u64 = const() {"value":0}
+  ret(result22_action,result22_phase,result22_pending)
+block check_23(check23_source:readbuf,check23_phase:u64,check23_op:u64)
+  check23_p:u64 = const() {"value":6}
+  check23_o:u64 = const() {"value":23}
+  check23_pm:bool = compare.eq(check23_phase,check23_p)
+  check23_om:bool = compare.eq(check23_op,check23_o)
+  check23_matches:bool = bool.and(check23_pm,check23_om)
+  branch check23_matches result_23(check23_source) check_24(check23_source,check23_phase,check23_op)
+block result_23(result23_source:readbuf)
+  result23_action:u64 = const() {"value":14}
+  result23_phase:u64 = const() {"value":5}
+  result23_pending:u64 = const() {"value":0}
+  ret(result23_action,result23_phase,result23_pending)
+block check_24(check24_source:readbuf,check24_phase:u64,check24_op:u64)
+  check24_p:u64 = const() {"value":7}
+  check24_o:u64 = const() {"value":22}
+  check24_pm:bool = compare.eq(check24_phase,check24_p)
+  check24_om:bool = compare.eq(check24_op,check24_o)
+  check24_matches:bool = bool.and(check24_pm,check24_om)
+  branch check24_matches result_24(check24_source) check_25(check24_source,check24_phase,check24_op)
+block result_24(result24_source:readbuf)
+  result24_action:u64 = const() {"value":14}
+  result24_phase:u64 = const() {"value":5}
+  result24_pending:u64 = const() {"value":0}
+  ret(result24_action,result24_phase,result24_pending)
+block check_25(check25_source:readbuf,check25_phase:u64,check25_op:u64)
+  check25_p:u64 = const() {"value":7}
+  check25_o:u64 = const() {"value":23}
+  check25_pm:bool = compare.eq(check25_phase,check25_p)
+  check25_om:bool = compare.eq(check25_op,check25_o)
+  check25_matches:bool = bool.and(check25_pm,check25_om)
+  branch check25_matches result_25(check25_source) check_26(check25_source,check25_phase,check25_op)
+block result_25(result25_source:readbuf)
+  result25_action:u64 = const() {"value":17}
+  result25_phase:u64 = const() {"value":10}
+  result25_pending:u64 = const() {"value":0}
+  ret(result25_action,result25_phase,result25_pending)
+block check_26(check26_source:readbuf,check26_phase:u64,check26_op:u64)
+  check26_p:u64 = const() {"value":8}
+  check26_o:u64 = const() {"value":22}
+  check26_pm:bool = compare.eq(check26_phase,check26_p)
+  check26_om:bool = compare.eq(check26_op,check26_o)
+  check26_matches:bool = bool.and(check26_pm,check26_om)
+  branch check26_matches result_26(check26_source) check_27(check26_source,check26_phase,check26_op)
+block result_26(result26_source:readbuf)
+  result26_action:u64 = const() {"value":1}
+  result26_phase:u64 = const() {"value":2}
+  result26_pending:u64 = const() {"value":0}
+  ret(result26_action,result26_phase,result26_pending)
+block check_27(check27_source:readbuf,check27_phase:u64,check27_op:u64)
+  check27_p:u64 = const() {"value":8}
+  check27_o:u64 = const() {"value":23}
+  check27_pm:bool = compare.eq(check27_phase,check27_p)
+  check27_om:bool = compare.eq(check27_op,check27_o)
+  check27_matches:bool = bool.and(check27_pm,check27_om)
+  branch check27_matches result_27(check27_source) check_28(check27_source,check27_phase,check27_op)
+block result_27(result27_source:readbuf)
+  result27_action:u64 = const() {"value":1}
+  result27_phase:u64 = const() {"value":2}
+  result27_pending:u64 = const() {"value":0}
+  ret(result27_action,result27_phase,result27_pending)
+block check_28(check28_source:readbuf,check28_phase:u64,check28_op:u64)
+  check28_p:u64 = const() {"value":9}
+  check28_o:u64 = const() {"value":22}
+  check28_pm:bool = compare.eq(check28_phase,check28_p)
+  check28_om:bool = compare.eq(check28_op,check28_o)
+  check28_matches:bool = bool.and(check28_pm,check28_om)
+  branch check28_matches result_28(check28_source) check_29(check28_source,check28_phase,check28_op)
+block result_28(result28_source:readbuf)
+  result28_action:u64 = const() {"value":18}
+  result28_phase:u64 = const() {"value":11}
+  result28_pending:u64 = const() {"value":0}
+  ret(result28_action,result28_phase,result28_pending)
+block check_29(check29_source:readbuf,check29_phase:u64,check29_op:u64)
+  check29_p:u64 = const() {"value":9}
+  check29_o:u64 = const() {"value":23}
+  check29_pm:bool = compare.eq(check29_phase,check29_p)
+  check29_om:bool = compare.eq(check29_op,check29_o)
+  check29_matches:bool = bool.and(check29_pm,check29_om)
+  branch check29_matches result_29(check29_source) check_30(check29_source,check29_phase,check29_op)
+block result_29(result29_source:readbuf)
+  result29_action:u64 = const() {"value":18}
+  result29_phase:u64 = const() {"value":11}
+  result29_pending:u64 = const() {"value":0}
+  ret(result29_action,result29_phase,result29_pending)
+block check_30(check30_source:readbuf,check30_phase:u64,check30_op:u64)
+  check30_p:u64 = const() {"value":10}
+  check30_o:u64 = const() {"value":25}
+  check30_pm:bool = compare.eq(check30_phase,check30_p)
+  check30_om:bool = compare.eq(check30_op,check30_o)
+  check30_matches:bool = bool.and(check30_pm,check30_om)
+  branch check30_matches result_30(check30_source) check_31(check30_source,check30_phase,check30_op)
+block result_30(result30_source:readbuf)
+  result30_action:u64 = const() {"value":20}
+  result30_phase:u64 = const() {"value":13}
+  result30_pending:u64 = const() {"value":0}
+  ret(result30_action,result30_phase,result30_pending)
+block check_31(check31_source:readbuf,check31_phase:u64,check31_op:u64)
+  check31_p:u64 = const() {"value":11}
+  check31_o:u64 = const() {"value":24}
+  check31_pm:bool = compare.eq(check31_phase,check31_p)
+  check31_om:bool = compare.eq(check31_op,check31_o)
+  check31_matches:bool = bool.and(check31_pm,check31_om)
+  branch check31_matches result_31(check31_source) check_32(check31_source,check31_phase,check31_op)
+block result_31(result31_source:readbuf)
+  result31_action:u64 = const() {"value":19}
+  result31_phase:u64 = const() {"value":12}
+  result31_pending:u64 = const() {"value":0}
+  ret(result31_action,result31_phase,result31_pending)
+block check_32(check32_source:readbuf,check32_phase:u64,check32_op:u64)
+  check32_p:u64 = const() {"value":1}
+  check32_o:u64 = const() {"value":26}
+  check32_pm:bool = compare.eq(check32_phase,check32_p)
+  check32_om:bool = compare.eq(check32_op,check32_o)
+  check32_matches:bool = bool.and(check32_pm,check32_om)
+  branch check32_matches result_32(check32_source) check_33(check32_source,check32_phase,check32_op)
+block result_32(result32_source:readbuf)
+  result32_action:u64 = const() {"value":20}
+  result32_phase:u64 = const() {"value":13}
+  result32_pending:u64 = const() {"value":0}
+  ret(result32_action,result32_phase,result32_pending)
+block check_33(check33_source:readbuf,check33_phase:u64,check33_op:u64)
+  check33_p:u64 = const() {"value":2}
+  check33_o:u64 = const() {"value":26}
+  check33_pm:bool = compare.eq(check33_phase,check33_p)
+  check33_om:bool = compare.eq(check33_op,check33_o)
+  check33_matches:bool = bool.and(check33_pm,check33_om)
+  branch check33_matches result_33(check33_source) check_34(check33_source,check33_phase,check33_op)
+block result_33(result33_source:readbuf)
+  result33_action:u64 = const() {"value":20}
+  result33_phase:u64 = const() {"value":13}
+  result33_pending:u64 = const() {"value":0}
+  ret(result33_action,result33_phase,result33_pending)
+block check_34(check34_source:readbuf,check34_phase:u64,check34_op:u64)
+  check34_p:u64 = const() {"value":6}
+  check34_o:u64 = const() {"value":26}
+  check34_pm:bool = compare.eq(check34_phase,check34_p)
+  check34_om:bool = compare.eq(check34_op,check34_o)
+  check34_matches:bool = bool.and(check34_pm,check34_om)
+  branch check34_matches result_34(check34_source) check_35(check34_source,check34_phase,check34_op)
+block result_34(result34_source:readbuf)
+  result34_action:u64 = const() {"value":20}
+  result34_phase:u64 = const() {"value":13}
+  result34_pending:u64 = const() {"value":0}
+  ret(result34_action,result34_phase,result34_pending)
+block check_35(check35_source:readbuf,check35_phase:u64,check35_op:u64)
+  check35_p:u64 = const() {"value":7}
+  check35_o:u64 = const() {"value":26}
+  check35_pm:bool = compare.eq(check35_phase,check35_p)
+  check35_om:bool = compare.eq(check35_op,check35_o)
+  check35_matches:bool = bool.and(check35_pm,check35_om)
+  branch check35_matches result_35(check35_source) check_36(check35_source,check35_phase,check35_op)
+block result_35(result35_source:readbuf)
+  result35_action:u64 = const() {"value":20}
+  result35_phase:u64 = const() {"value":13}
+  result35_pending:u64 = const() {"value":0}
+  ret(result35_action,result35_phase,result35_pending)
+block check_36(check36_source:readbuf,check36_phase:u64,check36_op:u64)
+  check36_p:u64 = const() {"value":8}
+  check36_o:u64 = const() {"value":26}
+  check36_pm:bool = compare.eq(check36_phase,check36_p)
+  check36_om:bool = compare.eq(check36_op,check36_o)
+  check36_matches:bool = bool.and(check36_pm,check36_om)
+  branch check36_matches result_36(check36_source) check_37(check36_source,check36_phase,check36_op)
+block result_36(result36_source:readbuf)
+  result36_action:u64 = const() {"value":20}
+  result36_phase:u64 = const() {"value":13}
+  result36_pending:u64 = const() {"value":0}
+  ret(result36_action,result36_phase,result36_pending)
+block check_37(check37_source:readbuf,check37_phase:u64,check37_op:u64)
+  check37_p:u64 = const() {"value":9}
+  check37_o:u64 = const() {"value":26}
+  check37_pm:bool = compare.eq(check37_phase,check37_p)
+  check37_om:bool = compare.eq(check37_op,check37_o)
+  check37_matches:bool = bool.and(check37_pm,check37_om)
+  branch check37_matches result_37(check37_source) invalid()
+block result_37(result37_source:readbuf)
+  result37_action:u64 = const() {"value":20}
+  result37_phase:u64 = const() {"value":13}
+  result37_pending:u64 = const() {"value":0}
+  ret(result37_action,result37_phase,result37_pending)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  empty:u64 = const() {"value":0}
+  ret(bad,empty,empty)
+end
+fn wrapped_action(source:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  is_error:bool = call(source) {"function":"matches_error"}
+  branch is_error codes(source) passthrough()
+block codes(codes_source:readbuf)
+  codes_at_flags:usize = const() {"value":32}
+  codes_flags:u64 = call(codes_source,codes_at_flags) {"function":"read_word"}
+  codes_mask:u64 = const() {"value":4}
+  codes_value:u64 = bit.and(codes_flags,codes_mask)
+  codes_has:bool = compare.eq(codes_value,codes_mask)
+  branch codes_has limit(codes_source) status(codes_source)
+block limit(limit_source:readbuf)
+  is_limit:bool = call(limit_source) {"function":"matches_limit"}
+  branch is_limit retry_limit() previous(limit_source)
+block previous(previous_source:readbuf)
+  is_previous:bool = call(previous_source) {"function":"matches_previous"}
+  branch is_previous retry_previous() status(previous_source)
+block status(status_source:readbuf)
+  status_at_flags:usize = const() {"value":32}
+  status_flags:u64 = call(status_source,status_at_flags) {"function":"read_word"}
+  status_mask:u64 = const() {"value":1}
+  status_flag:u64 = bit.and(status_flags,status_mask)
+  status_present:bool = compare.eq(status_flag,status_mask)
+  status_position:usize = const() {"value":40}
+  status_value:u64 = call(status_source,status_position) {"function":"read_word"}
+  low:u64 = const() {"value":100}
+  high:u64 = const() {"value":999}
+  success_low:u64 = const() {"value":200}
+  success_high:u64 = const() {"value":299}
+  above_low:bool = compare.ge(status_value,low)
+  below_high:bool = compare.le(status_value,high)
+  below_success:bool = compare.lt(status_value,success_low)
+  above_success:bool = compare.gt(status_value,success_high)
+  non_success:bool = bool.or(below_success,above_success)
+  legal_range:bool = bool.and(above_low,below_high)
+  legal_error:bool = bool.and(legal_range,non_success)
+  http_error:bool = bool.and(status_present,legal_error)
+  branch http_error http() passthrough()
+block retry_limit()
+  limit_action:u64 = const() {"value":9}
+  ret(limit_action)
+block retry_previous()
+  previous_action:u64 = const() {"value":10}
+  ret(previous_action)
+block http()
+  http_action:u64 = const() {"value":11}
+  ret(http_action)
+block passthrough()
+  decode_action:u64 = const() {"value":3}
+  ret(decode_action)
+end
+fn matches_error(source:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  at_full_length:usize = const() {"value":48}
+  full_length:u64 = call(source,at_full_length) {"function":"read_word"}
+  required_length:u64 = const() {"value":5}
+  length_ok:bool = compare.eq(full_length,required_length)
+  at_chunk0:usize = const() {"value":64}
+  chunk0:u64 = call(source,at_chunk0) {"function":"read_word"}
+  wanted0:u64 = const() {"value":491496043109}
+  same0:bool = compare.eq(chunk0,wanted0)
+  all1:bool = bool.and(length_ok,same0)
+  ret(all1)
+end
+fn matches_limit(source:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  at_full_length:usize = const() {"value":56}
+  full_length:u64 = call(source,at_full_length) {"function":"read_word"}
+  required_length:u64 = const() {"value":34}
+  length_ok:bool = compare.eq(full_length,required_length)
+  at_chunk0:usize = const() {"value":112}
+  chunk0:u64 = call(source,at_chunk0) {"function":"read_word"}
+  wanted0:u64 = const() {"value":7308044150667109751}
+  same0:bool = compare.eq(chunk0,wanted0)
+  at_chunk1:usize = const() {"value":120}
+  chunk1:u64 = call(source,at_chunk1) {"function":"read_word"}
+  wanted1:u64 = const() {"value":7162252202996883316}
+  same1:bool = compare.eq(chunk1,wanted1)
+  at_chunk2:usize = const() {"value":128}
+  chunk2:u64 = call(source,at_chunk2) {"function":"read_word"}
+  wanted2:u64 = const() {"value":7883951779819252084}
+  same2:bool = compare.eq(chunk2,wanted2)
+  at_chunk3:usize = const() {"value":136}
+  chunk3:u64 = call(source,at_chunk3) {"function":"read_word"}
+  wanted3:u64 = const() {"value":7521962890977309801}
+  same3:bool = compare.eq(chunk3,wanted3)
+  at_chunk4:usize = const() {"value":144}
+  chunk4:u64 = call(source,at_chunk4) {"function":"read_word"}
+  wanted4:u64 = const() {"value":25701}
+  same4:bool = compare.eq(chunk4,wanted4)
+  all1:bool = bool.and(length_ok,same0)
+  all2:bool = bool.and(all1,same1)
+  all3:bool = bool.and(all2,same2)
+  all4:bool = bool.and(all3,same3)
+  all5:bool = bool.and(all4,same4)
+  ret(all5)
+end
+fn matches_previous(source:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  at_full_length:usize = const() {"value":56}
+  full_length:u64 = call(source,at_full_length) {"function":"read_word"}
+  required_length:u64 = const() {"value":27}
+  length_ok:bool = compare.eq(full_length,required_length)
+  at_chunk0:usize = const() {"value":112}
+  chunk0:u64 = call(source,at_chunk0) {"function":"read_word"}
+  wanted0:u64 = const() {"value":8319678385385468528}
+  same0:bool = compare.eq(chunk0,wanted0)
+  at_chunk1:usize = const() {"value":120}
+  chunk1:u64 = call(source,at_chunk1) {"function":"read_word"}
+  wanted1:u64 = const() {"value":8317708090562933343}
+  same1:bool = compare.eq(chunk1,wanted1)
+  at_chunk2:usize = const() {"value":128}
+  chunk2:u64 = call(source,at_chunk2) {"function":"read_word"}
+  wanted2:u64 = const() {"value":8027208339524837221}
+  same2:bool = compare.eq(chunk2,wanted2)
+  at_chunk3:usize = const() {"value":136}
+  chunk3:u64 = call(source,at_chunk3) {"function":"read_word"}
+  wanted3:u64 = const() {"value":6581877}
+  same3:bool = compare.eq(chunk3,wanted3)
+  all1:bool = bool.and(length_ok,same0)
+  all2:bool = bool.and(all1,same1)
+  all3:bool = bool.and(all2,same2)
+  all4:bool = bool.and(all3,same3)
+  ret(all4)
+end
+fn zero_range(source:readbuf,start:usize,limit:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,start:usize,limit:usize)
+  jump loop(source,start,limit)
+block loop(loop_source:readbuf,position:usize,end:usize)
+  more:bool = compare.lt(position,end)
+  branch more byte(loop_source,position,end) valid()
+block byte(byte_source:readbuf,byte_position:usize,byte_end:usize)
+  value:u8 = buffer.load(byte_source,byte_position)
+  zero:u8 = const() {"value":0}
+  empty:bool = compare.eq(value,zero)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(byte_position,one)
+  branch empty loop(byte_source,next,byte_end) invalid()
+block valid()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn prefix_padding(source:readbuf,start:usize,length:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,start:usize,length:u64)
+  first:usize = const() {"value":0}
+  jump loop(source,start,length,first)
+block loop(loop_source:readbuf,loop_start:usize,loop_length:u64,index:usize)
+  limit:usize = const() {"value":48}
+  more:bool = compare.lt(index,limit)
+  branch more byte(loop_source,loop_start,loop_length,index) valid()
+block byte(byte_source:readbuf,byte_start:usize,byte_length:u64,byte_index:usize)
+  position:usize = int.add.checked(byte_start,byte_index)
+  value:u8 = buffer.load(byte_source,position)
+  zero:u8 = const() {"value":0}
+  empty:bool = compare.eq(value,zero)
+  index_word:u64 = int.cast(byte_index) {"mode":"checked"}
+  within:bool = compare.lt(index_word,byte_length)
+  allowed:bool = bool.or(within,empty)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(byte_index,one)
+  branch allowed loop(byte_source,byte_start,byte_length,next) invalid()
+block valid()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn write_reply(source:readbuf,output:mutbuf,action:u64,phase:u64,pending:u64) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,action:u64,phase:u64,pending:u64)
+  first:usize = const() {"value":0}
+  jump copy(source,output,action,phase,pending,first)
+block copy(copy_source:readbuf,copy_output:mutbuf,copy_action:u64,copy_phase:u64,copy_pending:u64,copy_index:usize)
+  limit:usize = const() {"value":192}
+  more:bool = compare.lt(copy_index,limit)
+  branch more byte(copy_source,copy_output,copy_action,copy_phase,copy_pending,copy_index) suffix(copy_output,copy_action,copy_phase,copy_pending)
+block byte(byte_source:readbuf,byte_output:mutbuf,byte_action:u64,byte_phase:u64,byte_pending:u64,byte_index:usize)
+  octet:u8 = buffer.load(byte_source,byte_index)
+  _ = buffer.store(byte_output,byte_index,octet)
+  one:usize = const() {"value":1}
+  following:usize = int.add.checked(byte_index,one)
+  jump copy(byte_source,byte_output,byte_action,byte_phase,byte_pending,following)
+block suffix(suffix_output:mutbuf,suffix_action:u64,suffix_phase:u64,suffix_pending:u64)
+  at_action:usize = const() {"value":192}
+  at_phase:usize = const() {"value":200}
+  at_pending:usize = const() {"value":208}
+  at_reserved:usize = const() {"value":216}
+  reserved:u64 = const() {"value":0}
+  _ = call(suffix_output,at_action,suffix_action) {"function":"write_word"}
+  _ = call(suffix_output,at_phase,suffix_phase) {"function":"write_word"}
+  _ = call(suffix_output,at_pending,suffix_pending) {"function":"write_word"}
+  _ = call(suffix_output,at_reserved,reserved) {"function":"write_word"}
+  ret()
+end
+fn read_word(b1_source:readbuf,b1_position:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(b1_source:readbuf,b1_position:usize)
+  b1_first:usize = const() {"value":0}
+  b1_initial:u64 = const() {"value":0}
+  jump loop(b1_source,b1_position,b1_first,b1_initial)
+block loop(b2_l_source:readbuf,b2_l_position:usize,b2_l_index:usize,b2_l_value:u64)
+  b2_limit:usize = const() {"value":8}
+  b2_more:bool = compare.lt(b2_l_index,b2_limit)
+  branch b2_more byte(b2_l_source,b2_l_position,b2_l_index,b2_l_value) done(b2_l_value)
+block byte(b3_b_source:readbuf,b3_b_position:usize,b3_b_index:usize,b3_b_value:u64)
+  b3_at:usize = int.add.checked(b3_b_position,b3_b_index)
+  b3_octet:u8 = buffer.load(b3_b_source,b3_at)
+  b3_word:u64 = int.cast(b3_octet) {"mode":"checked"}
+  b3_index_word:u64 = int.cast(b3_b_index) {"mode":"checked"}
+  b3_eight:u64 = const() {"value":8}
+  b3_shift:u64 = int.mul.checked(b3_index_word,b3_eight)
+  b3_shifted:u64 = int.shl.checked(b3_word,b3_shift)
+  b3_combined:u64 = bit.or(b3_b_value,b3_shifted)
+  b3_one:usize = const() {"value":1}
+  b3_next:usize = int.add.checked(b3_b_index,b3_one)
+  jump loop(b3_b_source,b3_b_position,b3_next,b3_combined)
+block done(b4_d_value:u64)
+  ret(b4_d_value)
+end
+fn write_word(b1_output:mutbuf,b1_position:usize,b1_value:u64) -> () effects(write,trap) entry(entry)
+block entry(b1_output:mutbuf,b1_position:usize,b1_value:u64)
+  b1_first:usize = const() {"value":0}
+  jump loop(b1_output,b1_position,b1_value,b1_first)
+block loop(b2_l_output:mutbuf,b2_l_position:usize,b2_l_value:u64,b2_l_index:usize)
+  b2_limit:usize = const() {"value":8}
+  b2_more:bool = compare.lt(b2_l_index,b2_limit)
+  branch b2_more byte(b2_l_output,b2_l_position,b2_l_value,b2_l_index) done()
+block byte(b3_b_output:mutbuf,b3_b_position:usize,b3_b_value:u64,b3_b_index:usize)
+  b3_octet:u8 = int.cast(b3_b_value) {"mode":"wrap"}
+  b3_at:usize = int.add.checked(b3_b_position,b3_b_index)
+  _ = buffer.store(b3_b_output,b3_at,b3_octet)
+  b3_eight:u64 = const() {"value":8}
+  b3_next_value:u64 = int.shr.checked(b3_b_value,b3_eight)
+  b3_one:usize = const() {"value":1}
+  b3_next_index:usize = int.add.checked(b3_b_index,b3_one)
+  jump loop(b3_b_output,b3_b_position,b3_next_value,b3_next_index)
+block done()
+  ret()
+end

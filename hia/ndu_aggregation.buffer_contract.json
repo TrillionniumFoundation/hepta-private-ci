@@ -1,0 +1,261 @@
+{
+  "schema": "codex.hia.ndu-aggregation-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_ndu_aggregation",
+  "source_bytes": 18479,
+  "source_sha256": "787a46bf0ed80d12879da9a3ec5c4ce3adeb4af45bd46d9ff6ce968e4947cfec",
+  "input": {
+    "exact_bytes": "32 + 24 * slots + 16 * updates",
+    "encoding": "little endian u64; signed values encoded as two-complement i64",
+    "header": [
+      "version=1",
+      "slots in 0..=80",
+      "updates in 0..=32768",
+      "reserved=0"
+    ],
+    "slots": "Three u64 per slot: operator (1=checked Sum,2=signed Maximum,3=signed Minimum,4=RequireEqual), present (0 or 1), value. Absent value must be zero.",
+    "updates": "Two u64 per update: valid slot index, signed incoming value.",
+    "maximum_required_bytes": 526240
+  },
+  "output": {
+    "exact_written_bytes": "48 + 16 * slots",
+    "header": [
+      "version=1",
+      "slots",
+      "status",
+      "applied count",
+      "failed slot or u64::MAX",
+      "reserved=0"
+    ],
+    "slots": "Two u64 per slot: present, signed value. Complete accepted prefix state, including on a domain error.",
+    "statuses": {
+      "0": "All updates applied; applied=updates and failed_slot=u64::MAX.",
+      "1": "Signed addition overflows i64; failed update not applied.",
+      "2": "RequireEqual conflict; failed update not applied."
+    },
+    "maximum_required_bytes": 1328,
+    "tail_unchanged": true
+  },
+  "workspace": {
+    "minimum_capacity": "16 * slots",
+    "maximum_required_bytes": 1280,
+    "state": "Complete accepted-prefix [present,value] scratch; invocation-local, no authority.",
+    "tail_unchanged": true
+  },
+  "return_values": {
+    "48 + 16 * slots": "Complete domain reply; status determines success or domain error.",
+    "4294967294": "Valid frame but insufficient output/workspace capacity; no writes.",
+    "4294967295": "Invalid complete frame, including any update or slot; no writes."
+  },
+  "mutation": "Input is immutable. Validate the entire frame before checking capacity and writing. ABI refusals leave both complete destination buffers unchanged. Domain errors return the last accepted state.",
+  "typed_host": "Original envelope/profile/contribution validation, normalization, axis IDs, organ uniqueness, digests and receipts remain typed. Update ordinals retain original first-error order across candidate batching. Bounded chunk resume carries only prior native state; no numerical production fallback or second authority writer.",
+  "historical_original_reference_record": {
+    "source_commit": "ffcbfdfad702537243f8d5b1a10dc6973d16ef3f",
+    "source_tree": "1903b59a499df317532770d28eb6d396183bbff7",
+    "actual_original_source": "verification/baseline-current-ndu-for-root-r1",
+    "files": [
+      {
+        "path": "evaluator.rs",
+        "bytes": 26753,
+        "git_blob": "f87e6d7c139f33e62b3bd57836d3043df64bae36",
+        "sha256": "f6dd21bf5825e4d50cc73a92376ef9f87264fa7abaf71e0092b58768cf0eb462"
+      },
+      {
+        "path": "evaluator_tests.rs",
+        "bytes": 12843,
+        "git_blob": "305bd25fee5ec59e2fd1708e88562d40af40ddb8",
+        "sha256": "cdac3c1b9ce0825d46ef94d8d24d52eb196a2ab9bfa2a490bb66cf2f44193ac5"
+      }
+    ],
+    "sourceObjects_evaluator_matches": true,
+    "legacy_operation_sourceBlob_not_used_as_current_identity": true
+  },
+  "historical_qualification_record": {
+    "recorded_in_revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+    "old_contract_sha256": "46bb92e42f40e177cefc5334c9e3b78bb7e7d63c0445312e431345fb7732d1ca",
+    "applies_to_receiving_candidate": false,
+    "independently_reverified_in_this_task": false,
+    "record": {
+      "candidate_raw_abi_executed": true,
+      "raw_gate_path": "hia/tests/test_ndu_aggregation_abi.py",
+      "typed_full_crate_executed": false,
+      "actual_next_source_and_roles_bound": false,
+      "whole_product_qualified": false
+    }
+  },
+  "original_reference": {
+    "receiving_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+    "retained_sources": [
+      {
+        "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+        "source_path": "codex-rs/hepta-ndu/src/evaluator.rs",
+        "fixture": "hia/tests/fixtures/rewrite_ndu_original/evaluator.rs.txt",
+        "bytes": 26753,
+        "sha256": "f6dd21bf5825e4d50cc73a92376ef9f87264fa7abaf71e0092b58768cf0eb462",
+        "git_blob": "f87e6d7c139f33e62b3bd57836d3043df64bae36"
+      },
+      {
+        "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+        "source_path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+        "fixture": "hia/tests/fixtures/rewrite_ndu_original/evaluator_tests.rs.txt",
+        "bytes": 12843,
+        "sha256": "cdac3c1b9ce0825d46ef94d8d24d52eb196a2ab9bfa2a490bb66cf2f44193ac5",
+        "git_blob": "305bd25fee5ec59e2fd1708e88562d40af40ddb8"
+      }
+    ],
+    "raw_reference_kind": "shared current-candidate original Rust O0/O3 raw and witness bytes",
+    "original_Rust_raw_driver_complete": true,
+    "typed_reference": "Original Rust algorithm retained for default and differential tests; not executed in this source-only task.",
+    "shared_source_driver": "hia/tests/ndu_original_reference.py",
+    "frozen_source_manifest": "hia/tests/fixtures/ndu_original_reference/source-manifest.json",
+    "current_candidate_execution_required": true,
+    "historical_Mac_success_transferred": false,
+    "Python_numeric_expectations": false,
+    "shared_counts": {
+      "Cargo_commands": 2,
+      "Rust_compiler_commands": 4,
+      "original_Rust_processes": 6,
+      "ordinary_aggregation": 758,
+      "ordinary_preference": 396,
+      "whole_sequences": [
+        70000,
+        32769,
+        65537
+      ]
+    },
+    "gate_native_calls_per_selected_symbol": 2704,
+    "raw_full_sequence_gate_integrated": true,
+    "whole_sequence_native_chunks": [
+      3,
+      2,
+      3
+    ]
+  },
+  "qualification": {
+    "source_candidate_only": true,
+    "current_raw_abi_executed": false,
+    "original_Rust_raw_differential_executed": false,
+    "typed_consumer_qualified": false,
+    "locked_aggregate_qualified": false,
+    "whole_product_qualified": false,
+    "historical_qualification_transferred": false
+  },
+  "integration_parent": "3f4167c505d15a06cb6a3a41d52b0ec507c6920c",
+  "hepta_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "source_selection": {
+    "revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+    "old_hepta_revision": "dc7c2d68440cc030426054e19665b6f20a85290a"
+  },
+  "qualification_sources": [
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluator.rs",
+      "bytes": 27766,
+      "sha256": "a58435217aa1c36cd67472b611bf5c240c09a134868b5c55342b1ee3ad149a24"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "bytes": 12843,
+      "sha256": "cdac3c1b9ce0825d46ef94d8d24d52eb196a2ab9bfa2a490bb66cf2f44193ac5"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/aggregation_native.rs",
+      "bytes": 11931,
+      "sha256": "368d84d724c3d103172ade111090f69cf8afb313ed480baaad3c8a05ce4b9e4b"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+      "bytes": 22127,
+      "sha256": "0c5944d1c70e94e3abd6b537a09a5770229cd6ea31c3aef2b6398b3067281309"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/ndu_aggregation.rs",
+      "bytes": 663,
+      "sha256": "c3f822bda5846b90e1aada55b39a1ddf1fe56da37b8fe17a6fab5364c9a8d086"
+    },
+    {
+      "path": "hia/tests/test_ndu_aggregation_abi.py",
+      "bytes": 1508,
+      "sha256": "f5963a359ed6862194076d04392ddddec811876cdac959dd191d6449598e95c2"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/owner.rs",
+      "bytes": 12890,
+      "sha256": "0bdc23a30bce3e600fdc3bac78fe2b68e0814b4a6898fdbedd821eebacbe7d69"
+    },
+    {
+      "path": "hia/tests/fixtures/rewrite_ndu_original/evaluator.rs.txt",
+      "bytes": 26753,
+      "sha256": "f6dd21bf5825e4d50cc73a92376ef9f87264fa7abaf71e0092b58768cf0eb462"
+    },
+    {
+      "path": "hia/tests/fixtures/rewrite_ndu_original/evaluator_tests.rs.txt",
+      "bytes": 12843,
+      "sha256": "cdac3c1b9ce0825d46ef94d8d24d52eb196a2ab9bfa2a490bb66cf2f44193ac5"
+    },
+    {
+      "path": "hia/tests/ndu_original_runtime.py",
+      "bytes": 20639,
+      "sha256": "8c9c9fe6fd85d3e3a7f11f1ad8f733a97de5171965084f761d15e362dbcc1209"
+    },
+    {
+      "path": "hia/tests/ndu_original_archive_inputs.py",
+      "bytes": 13632,
+      "sha256": "107094ff676a7ef8d09d4ee20fba7ce6c459ecfeb9c5294be9ff730b62886551"
+    },
+    {
+      "path": "hia/tests/ndu_original_dependencies.py",
+      "bytes": 24838,
+      "sha256": "cdca39eebd8c0211e9de14584e180d310b0083f209f4314cbae3d39a9507905c"
+    },
+    {
+      "path": "hia/tests/ndu_original_reference.py",
+      "bytes": 12317,
+      "sha256": "d30851bd32f1c685bd8428e92dc26241a6c6b8e7a0863795d366f8a79cca2a25"
+    },
+    {
+      "path": "hia/tests/ndu_original_inputs.py",
+      "bytes": 10109,
+      "sha256": "1d2f436f0649126d85873df3847d9bd8a5af69068fe649bebc6841fd494dc5e8"
+    },
+    {
+      "path": "hia/tests/ndu_aggregation_sequence_reader.py",
+      "bytes": 15691,
+      "sha256": "7e9647e6e7570b1dea782042dfcb7b3411a9d066b21ae1b93021ec7741489ea0"
+    },
+    {
+      "path": "hia/ndu_original_evidence.py",
+      "bytes": 15154,
+      "sha256": "935851347290a4cfd145d83765ce3a2d935613964c734969c58e3758ed01181c"
+    },
+    {
+      "path": "hia/ndu_reference_report.py",
+      "bytes": 24573,
+      "sha256": "96557fcfa18b25c37ae9390a34f822db33a00cf7821dda8babd5e6e222b5d29a"
+    },
+    {
+      "path": "hia/ndu_abi_report.py",
+      "bytes": 21830,
+      "sha256": "6c013b3bb50d12c92327b1dd243213620c2af1fc3ff42a2548592ed9a5c39beb"
+    },
+    {
+      "path": "hia/tests/ndu_abi_worker.py",
+      "bytes": 16286,
+      "sha256": "2a7859eac60ffd6ef8f0695719f6a8be4c7930aae7f6b6cc965ae1ffdae56629"
+    },
+    {
+      "path": "hia/tests/fixtures/ndu_original_reference/source-manifest.json",
+      "bytes": 31862,
+      "sha256": "bcaaa965394c47b4ed9988b58a4b86940716dd5750070abf1d48ba6d2ea66cdb"
+    },
+    {
+      "path": "hia/tests/fixtures/ndu_original_reference/dependency-source-manifest.json",
+      "bytes": 3491,
+      "sha256": "cd3fe06a3fcc2f4dd5cb4c818794af4ab0e8164d26af551073a270952c04c3a4"
+    },
+    {
+      "path": "hia/tests/fixtures/ndu_original_reference/original-source-authority.json",
+      "bytes": 30438,
+      "sha256": "2a8d7590376ae3e87a53752eb35653ed298af8407b5d61d9d2b4c227d9701dfe"
+    }
+  ]
+}

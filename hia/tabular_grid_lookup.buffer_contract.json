@@ -1,0 +1,223 @@
+{
+  "schema": "codex.hia.tabular-grid-lookup-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_tabular_grid_lookup",
+  "compiler_pin": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "source_bytes": 35708,
+  "source_sha256": "759985d4848a71cb45c75065406cedef71103444b0580a9c496034e7be45cf84",
+  "source_index": {
+    "version": 1,
+    "header_bytes": 32,
+    "header": [
+      "version",
+      "sensor_count",
+      "action_count",
+      "cell_count"
+    ],
+    "key_slot_bytes": 144,
+    "key_slot": [
+      "length_u64_le",
+      "reserved_u64",
+      "128_key_bytes"
+    ],
+    "max_sensors": 4096,
+    "max_actions": 128,
+    "max_cells": 262144,
+    "max_index_bytes": 608288,
+    "once_admitted": true,
+    "complete_buffer_unchanged": true,
+    "admission": "The original full validator proves strict sensor/action pair ordering, rectangular coverage, original Q32/evidence constraints and 64 MiB payload bounds before index construction. Each row head and first action row is encoded once; the original cells remain authoritative."
+  },
+  "output_request": {
+    "version": 1,
+    "header_bytes": 160,
+    "header": [
+      "version",
+      "query_count",
+      "sensor_length",
+      "stop_on_error",
+      "128_sensor_bytes"
+    ],
+    "action_slot_bytes": 144,
+    "max_queries_per_call": 512,
+    "max_bytes": 86192,
+    "reply_offset": "160 + 144 * query_count",
+    "request_prefix_unchanged": true,
+    "owner_max_queries": 1024,
+    "owner_max_lookup_calls": 1024,
+    "receiving_owner_queries_per_call": 1,
+    "receiving_owner_route": "Original per-item loop; transport512 cap is not a product budget."
+  },
+  "reply": {
+    "header_bytes": 16,
+    "header": [
+      "version=1",
+      "completed_count"
+    ],
+    "row_bytes": 24,
+    "row": [
+      "input_ordinal",
+      "status",
+      "cell_index"
+    ],
+    "status": {
+      "0": "found, index must identify the original matching sensor/action cell",
+      "1": "unsupported cell, index must be zero",
+      "other": "NativeBoundary error at this ordinal"
+    },
+    "preserves_input_order": true,
+    "first_error_before_later_results": true,
+    "tail_unchanged": true
+  },
+  "workspace": {
+    "required_bytes": 0,
+    "complete_buffer_unchanged": true
+  },
+  "returns": {
+    "4294967294": "insufficient buffer; no output writes",
+    "success": "reply_offset + 16 + 24 * completed_count",
+    "4294967295": "invalid complete envelope; no output writes"
+  },
+  "comparison": "Unsigned byte lexicographic order with original length tiebreak. Bounded full words and masked physical tails never make padding part of a key.",
+  "owner_boundary": "HIA owns both binary searches and the row-major cell index. Rust retains one-time validation, borrowed index construction, authoritative cell/value/evidence verification, CURRENT lifetime, metrics, stable final rank ordering through its existing selected implementation, and the sole writer. Native transport failures never invoke Rust search.",
+  "full_source_or_product_qualification_transferred": false,
+  "performance_qualified": false,
+  "source_selection": {
+    "revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+    "old_hepta_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "old_contract_sha256": "f666cc7e8a5b0a83ec6ea36975d4bee0c8bd309de251b871d9f1b0023ac2f9fd"
+  },
+  "integration_parent": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+  "qualification_sources": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+      "bytes": 9930,
+      "sha256": "d4ad990cf211b5a789b49f397aa51c5e4541046d7ca6add34d58146831343e64"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+      "bytes": 20137,
+      "sha256": "91c5dd3a7733aa4c6023d3c05e0f161afbbd0bf3f6528e59de3c1690678af81e"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "bytes": 10248,
+      "sha256": "a6e9545cd816b5ad1fc6592c92a988292639554d89f4a2ff882150987c001956"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned_tests.rs",
+      "bytes": 9636,
+      "sha256": "22f67f0c035f615fd9419835bd786e782b6b1495962052803a81b71d2d5d4b8c"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native.rs",
+      "bytes": 8279,
+      "sha256": "641dedad67a83be3a4a48c575b07bf64dd5c9c5a981f6902ca7f59f62ba1ff45"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded_grid_lookup_native_tests.rs",
+      "bytes": 10530,
+      "sha256": "4126dada437baddd1e76ddb8817af589b3a2c9d33cb201057e7f5339546d5f02"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+      "bytes": 20988,
+      "sha256": "a4bd77267d9831a6250cd9dd2c2dc3f026f5cb6061e27c0e274536962475f492"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs",
+      "bytes": 37917,
+      "sha256": "137eaa9904577748354c98e9dc2317992e41940d9ca3c7d42505b28f2ff61622"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "bytes": 28979,
+      "sha256": "e7f03c804800cb60dc26a804bd8cfbbc4531a1cec7d34cc062d23e7aceff335a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/tabular_grid_lookup.rs",
+      "bytes": 716,
+      "sha256": "0755c383108f44839fc67c830a185a9075d40ded727921ebc5158ca550f22ccb"
+    },
+    {
+      "path": "hia/tests/test_tabular_grid_lookup_abi.py",
+      "bytes": 25431,
+      "sha256": "59387bcc73db111d013e2db3d839952c7483be1c8a8e608e15bd14085f7b87c0"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/original-reference.json",
+      "bytes": 18629,
+      "sha256": "6e3637d4142c8e727efb28a7b41e23ae305f6aa78e9a8cb03a592fd4ac79fd39"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/scalar_gate.py",
+      "bytes": 14159,
+      "sha256": "ae3b35b5661a8b2f37ace5f93ceec4c472e8d26d9b85ea8b3b5f92913cb1463b"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/raw_gate.py",
+      "bytes": 15250,
+      "sha256": "07d9759049299ffa62c70bd3caac597286d4ba0d3a3f3fabb1010f2c30f86c94"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/tail_gate.py",
+      "bytes": 8521,
+      "sha256": "3548372fe3fa1583169d732b6458de735eedd53d188b8984df6b15f52641e55b"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/original_lookup.rs",
+      "bytes": 3222,
+      "sha256": "71d938e1af35e5457f54a651869355f771da4de0b34d4cd5379cd83fc6ca6c8d"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/original_types.rs",
+      "bytes": 484,
+      "sha256": "fdbeee8dcd4688d2e18ea92a6d1a2b3c443795376f41f8b5aa8c4d58c3fa97a3"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/lookup_common.rs",
+      "bytes": 1397,
+      "sha256": "2f63f1183fa3ecd92a0b9b2a2a7b252add38c6bbdeebd81b5326b4d6bec5bb1f"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/fixture.rs",
+      "bytes": 2401,
+      "sha256": "be8a10f5360cb9d4d236fc316557938b735dcfc88aaddb1f67c68ffb3a412a07"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/original_sources/bounded.rs.txt",
+      "bytes": 3413,
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/original_sources/identity.rs.txt",
+      "bytes": 14230,
+      "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/original_sources/fixed.rs.txt",
+      "bytes": 5451,
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/original_sources/digest.rs.txt",
+      "bytes": 4681,
+      "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/original_sources/learned.rs.txt",
+      "bytes": 19055,
+      "sha256": "096e386bfb85559d91886a1bf7c3ca85166d7d4100661238680cb3077fbfd41c"
+    },
+    {
+      "path": "hia/tests/fixtures/tabular_grid_lookup/original_sources/loaded.rs.txt",
+      "bytes": 9072,
+      "sha256": "0d341e0032e7d659f8727a04b5feef4f21cbd1008e85188054f94d0bcef0b369"
+    }
+  ],
+  "qualification": {
+    "current_candidate": "not_executed",
+    "historical_pass_transferred": false,
+    "raw_original_rust_and_typed_and_product_consumers_are_separate": true
+  }
+}
