@@ -579,3 +579,14 @@ python "$src/nominal_bounds.py" > nominal_bounds.json
 python "$src/check_nominal_flow.py" --save
 )
 ```
+
+半数留存与长时间扰动。较短的重放在标准测试中，`--save` 重做每个 2,048 帧试验。
+
+```bash
+(
+cd "$out"
+python "$src/nominal_difference.py" > nominal_difference.json
+python "$src/check_nominal_stress.py" --save
+python "$src/check_nominal_stress.py"
+)
+```
