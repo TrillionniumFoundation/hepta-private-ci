@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.root.audio-owner-ten-source-review.v1",
+  "user_date": "2026-12-22",
+  "scope": "Whole new runner, six loaded modules including test module, exact predecessor deltas, remaining-budget Rust reader, source freezes, manifests and materialization identities.",
+  "fixture_parent_delta": {
+    "hunks": 8,
+    "adds": 18,
+    "dels": 12,
+    "exact": true
+  },
+  "budget_overlay_deltas": [
+    {
+      "path": "rust/audio_owner_io.rs",
+      "hunks": 2,
+      "adds": 38,
+      "dels": 3,
+      "bytes": 9702,
+      "sha256": "a0518f83a5b71cd08fa3677a33b2e36177e67e04e8a31e3d8de21820002cfe00",
+      "exact": true
+    },
+    {
+      "path": "python/audio_mailbox.py",
+      "hunks": 1,
+      "adds": 5,
+      "dels": 1,
+      "bytes": 5648,
+      "sha256": "08eba37db9a04370ef6d197abf13c607134958d00d04967f0cdf2c6b1a66db4e",
+      "exact": true
+    },
+    {
+      "path": "tests/test_audio_owner_control.py",
+      "hunks": 1,
+      "adds": 18,
+      "dels": 0,
+      "bytes": 8326,
+      "sha256": "ab970c81f451d58e9164682d95b8f512c380d280d98c85e04f99feeb7e4b8a1e",
+      "exact": true
+    },
+    {
+      "path": "runtime/SOURCE_FREEZE.json",
+      "hunks": 1,
+      "adds": 2,
+      "dels": 2,
+      "bytes": 9016,
+      "sha256": "2c7a64877c74a5d78981136d4632fca1095d96e9a2cd72eb043ae898617bd03d",
+      "exact": true
+    }
+  ],
+  "fixed_case_count": 10,
+  "original_nine_bodies_preserved": true,
+  "actual_new_case": "64-byte ordinary owned file; remaining 32 and 64 reject before payload, remaining 65 returns 64 bytes",
+  "scope_limit": "This stdlib execution checks file/control behavior and synthetic projections; it does not launch the model, original Owner, GPU/provider, Rust driver, or claim the model lifecycle has passed.",
+  "read_budget": {
+    "files_per_pass": 10,
+    "source_reads_total": 54,
+    "source_returned_bytes": 15088790,
+    "source_cap_reads": 64,
+    "source_cap_bytes": 20971520,
+    "mailbox_returned_cap": 4194304,
+    "single_business_file_cap": 65536,
+    "partial_bytes_preserved": true
+  },
+  "finite_limits": {
+    "work_seconds": 20,
+    "final_seconds": 27,
+    "H_seconds": 30,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100
+  },
+  "native_files": 9,
+  "native_bytes": 67235,
+  "dispatch_request_exact": true,
+  "no_actual_run_yet": true
+}
