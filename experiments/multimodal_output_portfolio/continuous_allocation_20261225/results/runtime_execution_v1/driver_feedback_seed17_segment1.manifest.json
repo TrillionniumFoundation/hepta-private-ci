@@ -1,0 +1,118 @@
+{
+  "schema": "hepta-continuous-projected-cloud-package-v1",
+  "run": {
+    "id": "feedback_seed17_segment1",
+    "arm": "feedback",
+    "seed": 17,
+    "segment": 1,
+    "resume_checkpoint_sha256": null
+  },
+  "source_commit": "3a04ace24b5454bb671b511b638f5969fd0c62ab",
+  "scientific_source_sha256": {
+    "projected_search.py": "abc1ab239b085bea8bd22829f903046b5e275edc9a4634c253df7b76763e1530",
+    "allocation_study.py": "4cb8bfdf1a5ee76002d83bee82ba8fc22b4650257ab2bfe2866f7b3662d8027b",
+    "train_allocation.py": "7a0a84832c7b058203c8305a8650cd0cf727f9d5031ec79e9436e77e206be363",
+    "verify_projected_search.py": "431151e692acf8fcbf0f276a20410854d8dccdee375d6edefe2ff20c41ca6719",
+    "evaluate_allocation.py": "342781061b259745b66510a25b707a5261389ed196473bc864a20d250da12e91",
+    "SEARCH_PROTOCOL.json": "f586a0d97fd071d020b7e05b5b7df8e6b491a1b8f29c4475d007ccb00ffcbf46",
+    "allocation.py": "e1574d93874372a7c5dfbb4d3864b2636dbeec29d3e892058543a2f36a560d9f",
+    "../hepta_readout_20261225/readout_model.py": "2bf6e1f8ae441e68c5aad99772489fea25f75a41e9d70e69a81d69da9a13fac8",
+    "../hepta_initial_state_20261225/qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+    "../hepta_initial_state_20261225/joint_model.py": "2af94dc4a8845e6a8f2286f9dcb8f8060022b152f9c80f30350eb37361290a7f"
+  },
+  "code_bytes": 140174,
+  "code_sha256": "fb1cbcf0a888188867010480211d879c096f150a26777f85c533c016cebd6316",
+  "gzip_bytes": 102866,
+  "gzip_sha256": "dbdd7a76807e3fa06e3cd2cdff4c51b26bf0006723ae90ed88ed8b0a3aeafb61",
+  "compressed_input_bundle_codec": "xz/lzma2",
+  "compressed_input_bundle_bytes": 97748,
+  "compressed_input_bundle_sha256": "c55cd5aa62891a755d2beba8d420daf0ba85d6e6c30b9955b73f8853bea6737a",
+  "provider_wall_seconds": 600,
+  "child_wall_seconds": 570,
+  "artifact": "continuous_projected_training_bundle.zip",
+  "maximum_artifact_bytes": 33554432,
+  "accepted_step_increment": 60,
+  "maximum_accepted_steps": 240,
+  "early_stop_semantics": "retain explicit zero_projected_step/search_exhausted; never continue a terminated model",
+  "scientific_scripts_executed_by_packager": false,
+  "provider_resources_requested_by_packager": false,
+  "files": [
+    {
+      "path": "sources/hepta_initial_state_20261225/joint_model.py",
+      "bytes": 7751,
+      "sha256": "2af94dc4a8845e6a8f2286f9dcb8f8060022b152f9c80f30350eb37361290a7f"
+    },
+    {
+      "path": "sources/hepta_initial_state_20261225/qvi_batch.py",
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    {
+      "path": "sources/hepta_readout_20261225/readout_model.py",
+      "bytes": 7023,
+      "sha256": "2bf6e1f8ae441e68c5aad99772489fea25f75a41e9d70e69a81d69da9a13fac8"
+    },
+    {
+      "path": "sources/continuous_allocation_20261225/SEARCH_PROTOCOL.json",
+      "bytes": 5923,
+      "sha256": "f586a0d97fd071d020b7e05b5b7df8e6b491a1b8f29c4475d007ccb00ffcbf46"
+    },
+    {
+      "path": "sources/continuous_allocation_20261225/allocation.py",
+      "bytes": 6441,
+      "sha256": "e1574d93874372a7c5dfbb4d3864b2636dbeec29d3e892058543a2f36a560d9f"
+    },
+    {
+      "path": "sources/continuous_allocation_20261225/allocation_study.py",
+      "bytes": 6251,
+      "sha256": "4cb8bfdf1a5ee76002d83bee82ba8fc22b4650257ab2bfe2866f7b3662d8027b"
+    },
+    {
+      "path": "sources/continuous_allocation_20261225/evaluate_allocation.py",
+      "bytes": 10145,
+      "sha256": "342781061b259745b66510a25b707a5261389ed196473bc864a20d250da12e91"
+    },
+    {
+      "path": "sources/continuous_allocation_20261225/projected_search.py",
+      "bytes": 5902,
+      "sha256": "abc1ab239b085bea8bd22829f903046b5e275edc9a4634c253df7b76763e1530"
+    },
+    {
+      "path": "sources/continuous_allocation_20261225/train_allocation.py",
+      "bytes": 9350,
+      "sha256": "7a0a84832c7b058203c8305a8650cd0cf727f9d5031ec79e9436e77e206be363"
+    },
+    {
+      "path": "sources/continuous_allocation_20261225/verify_projected_search.py",
+      "bytes": 11427,
+      "sha256": "431151e692acf8fcbf0f276a20410854d8dccdee375d6edefe2ff20c41ca6719"
+    },
+    {
+      "path": "sources/continuous_allocation_20261225/PROJECTED_STUDY_ZH.md",
+      "bytes": 4831,
+      "sha256": "698b47d00db30ad20be69f93ca8cf3b56ce24422b02852047771805e5eb3e96f"
+    },
+    {
+      "path": "sources/continuous_allocation_20261225/PROJECTED_SOURCE_MANIFEST.json",
+      "bytes": 1144,
+      "sha256": "86878c3f2da1f7623f0df8b8822b1ac32a9e482f7c795d5d9ae304a286f8d511"
+    },
+    {
+      "path": "qualifications/projected.json",
+      "bytes": 12382,
+      "sha256": "c2c4cd8bbd7767ede1ab11a67ca63d497b299c793d7e979a469e3b266fd7d8e0"
+    },
+    {
+      "path": "inputs/digits_inputs.npz",
+      "bytes": 49640,
+      "sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f"
+    },
+    {
+      "path": "inputs/mapped_checkpoint.npz",
+      "bytes": 9916,
+      "sha256": "bf5636ef2b85ee3509c8dfa8956a94005d4a425cd0a5335a843160466efc01cc"
+    }
+  ],
+  "builder_sha256": "7f6b6f3805feea6c6d7352dddae902f507369d8ad502b665e54cddda018ee345",
+  "template_sha256": "1d6ce26574f41b97c866783af6622d7ff7504f422aa55f38655f0b74f0f5de7e"
+}

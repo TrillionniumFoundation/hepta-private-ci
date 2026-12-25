@@ -1,0 +1,160 @@
+{
+  "schema": "hepta-all8-resource-discovery-public-v1",
+  "science_source_commit": "47f47a91152ccacad4de113a776370326c1e2c13",
+  "selected_colab_route": {
+    "readiness": {
+      "allocation_blockers": [],
+      "authorized": true,
+      "can_create": true,
+      "job_profile_supported": true,
+      "resource_profiles": [
+        "legacy-600s-32m-v1",
+        "research-3600s-128m-v1",
+        "public-ml-600s-work1g-art32m-v1",
+        "private-ml-cpu600-as16g-art96m-v1",
+        "private-owned-encoder-cpu1560-as16g-art96m-v1"
+      ],
+      "status": "ready"
+    },
+    "observed_at": "2026-12-25T11:02:13.124127+00:00",
+    "account_authorization": {
+      "credential_storage": "os_keyring",
+      "refresh_token_persistence_verified": true,
+      "sdk_version": "0.1.dev1+gd2d977949",
+      "status": "authorized"
+    },
+    "assignments": {
+      "status": "available",
+      "runtime_count": 0
+    },
+    "consumption": {
+      "assignments_count": 0,
+      "consumption_rate_hourly": 0,
+      "paid_compute_units_balance": 0,
+      "status": "available"
+    },
+    "eligibility": {
+      "runtime_specs": [
+        {
+          "accelerator": "NONE",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "DEFAULT"
+        },
+        {
+          "accelerator": "NONE",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        {
+          "accelerator": "A100",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "T4",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "A100",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "G4",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "H100",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "L4",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "T4",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "V5E1",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "TPU"
+        },
+        {
+          "accelerator": "V6E1",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "TPU"
+        }
+      ],
+      "status": "available"
+    },
+    "subscription": {
+      "status": "available",
+      "tier": "SUBSCRIPTION_TIER_FREE"
+    },
+    "inventory_elapsed_seconds": 10.43585526291281,
+    "allocation_capacity_not_guaranteed_by_eligibility": true
+  },
+  "kaggle": {
+    "readiness": {
+      "ok": true,
+      "result": {
+        "schema": "hepta-kaggle-readiness-v1",
+        "provider": "kaggle",
+        "observed_at": "2026-12-25T11:01:59.784869+00:00",
+        "ready": false,
+        "request_id": null,
+        "request_id_is_correlation_only": true,
+        "authorization_verified": false,
+        "readiness_scope": "authentication_and_targetless_creation_protocol",
+        "creation_protocol": "SaveKernel.targetless-new-title.v1",
+        "inventory_verified": false,
+        "quota_checked": false,
+        "cloud_mutation_performed": false,
+        "allocation_guaranteed": false,
+        "submission_must_recheck": true,
+        "new_notebook_only": true,
+        "existing_notebook_update_supported": false,
+        "error": {
+          "code": "HTTP_ERROR",
+          "message": "Kaggle HTTP request failed.",
+          "details": {
+            "rpc_action": "refresh",
+            "api_error_code": 401,
+            "api_error_status": "UNAUTHENTICATED",
+            "http_status": 401,
+            "remote_effect_unknown": true
+          }
+        }
+      }
+    },
+    "elapsed_seconds": 2.0688530129846185,
+    "science_submissions": 0,
+    "allocation_performed": false
+  },
+  "prior_unknown_route": {
+    "record_absent_at_read_only_observation": true,
+    "old_unknown_request_replayed": false,
+    "returned_assignment_count": 0,
+    "consumption_assignment_count": 1,
+    "discrepancy_resolved": false,
+    "old_scientific_submit_attempts": 0
+  },
+  "private_aliases_emails_endpoints_and_host_paths_excluded": true
+}
