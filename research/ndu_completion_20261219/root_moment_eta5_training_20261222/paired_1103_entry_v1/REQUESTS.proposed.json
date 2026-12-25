@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.root-moment-pair.requests.proposed.v1",
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "prerequisites": [
+    "Publish/review candidate_v1 and this thin entry",
+    "Current pinned CPU runtime preflight, no installation implied",
+    "Eight new candidate tests have actual H0 and full terminal/EOF evidence",
+    "Original 1103 initialization and original 1078/cohort byte pins accessible"
+  ],
+  "qualification": {
+    "host": "rog",
+    "key": "ndu-root-moment-eta5-eight-tests-282018167c22-v1",
+    "executable": null,
+    "argv": [
+      "-B",
+      "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/qualification_source_v1/test_root_moment_eta5.py"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/qualification_source_v1",
+    "materialize_exact_modules": [
+      "test_root_moment_eta5.py (candidate_v1)",
+      "model.py (candidate_v1)",
+      "train.py (candidate_v1)",
+      "common.py (original)",
+      "parent_model.py (exact original model.py)"
+    ],
+    "source_inventory_pin": null,
+    "timeout_seconds": null,
+    "memory_max_bytes": null,
+    "cpu_percent": null,
+    "new_tests_expected": 8,
+    "tests_run": 0,
+    "optimizer_updates_expected": 0,
+    "numeric_checks_expected": "synthetic fixtures only, including AD and finite differences under real Torch; no training data or model checkpoint"
+  },
+  "paired_training": {
+    "host": "rog",
+    "key": "ndu-root-moment-eta5-paired-1103-600x64-282018167c22-v1",
+    "executable": null,
+    "argv": [
+      "-B",
+      "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/source_v1/run_root_moment_pair.py",
+      "--inputs",
+      null,
+      "--cohort",
+      null,
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/AUTH_TRAINING.json",
+      "--authorization-sha256",
+      null
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/source_v1",
+    "output": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1",
+    "timeout_seconds": null,
+    "memory_max_bytes": null,
+    "cpu_percent": null,
+    "allowed_additional_environment": "Root runtime contract must disable user/PYTHONPATH injection; no new provider, installer, dataset builder or network step",
+    "work_seconds": null,
+    "work_seconds_upper_bound": 7200,
+    "Root_authorization_required": true,
+    "actual_H": null
+  },
+  "no_actions_taken": [
+    "No candidate imports or AST parsing",
+    "No tests or training",
+    "No host materialization",
+    "No download or package installation",
+    "No tree/commit/ref modification"
+  ]
+}
