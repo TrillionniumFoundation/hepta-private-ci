@@ -843,3 +843,168 @@ python3 verify_boundary.py
 ~~~
 
 固定批次和权重的对照需要相同的原版价格表、包版本和单线程环境。时长独立计量。verify_boundary.py 的汇总复核只需标准库。
+
+## 41　复核后续工作时先区分两种输入
+
+本节以后的公开核对命令可以在从 Git 解出的本目录运行。下述完整重训、逐条重放和构建命令需要本地授权的原数据、原权重、原安装或对应私有缓存。公开记录只保留汇总、订单、摘要和构建回执。独立解包的核对不会重做所有付费运行。使用同一 Linux CPU 环境，Python 3.12、NumPy 2.3.5、SciPy 1.17、PyTorch 2.9.1 CPU。新重放应在单独副本进行，为以排他创建方式写出的文件留空路径。需要按顺序传播新的训练与计时摘要，不能把另一轮的哈希或云作业回执直接套给新运行。
+
+~~~bash
+set -euo pipefail
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+for check in test_cushion test_cone test_tree_risk test_tree_policy test_tree_safe \
+  verify_tower tower_attribution verify_tree_ledger test_tree_exit verify_tree_exit \
+  verify_paid verify_fluid test_fluid verify_separation test_fluid_interval \
+  test_two_pair verify_word verify_directions verify_anchor verify_offer test_offer \
+  verify_two verify_oracle test_oracle_offers test_mixture verify_mixture \
+  verify_mixture_shift verify_motion verify_provider verify_refine test_optional \
+  verify_optional test_demand verify_demand verify_sense test_tariff verify_tariff \
+  test_blend verify_blend test_ticks verify_ticks test_filtration verify_filtration \
+  verify_splice verify_dispatch
+do
+  python3 "$check.py"
+done
+python3 verify_word_native.py split
+python3 verify_nine.py test
+python3 -c 'import verify_filtered,verify_shield;verify_filtered.verify("test");verify_shield.verify("test")'
+for check in verify_exchange verify_switching verify_boundary verify_cushion
+do
+  python3 "$check.py" test
+done
+~~~
+
+仅用本节的命令核对[九人检验](NINE_ZH.md)已经公开的汇总。原始执行用第 40 节的环境，先运行 cushion_fit.py、cushion_live.py dev "$DEBIT" "$CIRCULATE"、cone_run.py，再依次传入 forecast、filtered、exchange、value、gates、messages、decide 作为 bash nine_test.sh 的唯一参数。该脚本前后都检查 150 个锁定文件。新研究不重新选择这组检验的观察时点或策略。
+
+## 42　固定树、原生计费和提前交付
+
+沿用 GRID_ROOT 和第 39 节依赖，保留生成的 pooled_public.py。所有带名称的大写动态库变量指向对应小写名称的已核验共享库的绝对路径。按前文 HIA 流程和对应的 -build.json 核对 profiles、源、工作负载、成本和机器码。DECISION 对应 decision，重计费的实际执行用 PRORATE 和 QUARTER，原 rebill 未通过的记录保留。tree_cpu.py 是以归档的未派发状态在 CPU 严格复算的入口，输出私有 tree-final.pt。
+
+~~~bash
+python3 tree_pack.py
+python3 tree_cpu.py
+python3 tree_policy.py
+python3 tree_policy_eval.py
+python3 tree_safe.py
+python3 tree_safe_eval.py
+python3 tree_reserve.py
+python3 native_prefix.py "$DECISION"
+python3 tree_ledger.py "$PRORATE" "$DEBIT" "$QUARTER"
+python3 tree_exit.py "$DECISION"
+python3 tree_exit_eval.py
+export PAID_HOME="$(mktemp -d)/export"
+python3 paid_export.py "$PRORATE" "$DEBIT" "$QUARTER"
+python3 paid_inputs.py
+python3 paid_run.py
+python3 paid_score.py
+~~~
+
+## 43　连续、整数和多供应模型
+
+单个比例与独立比例各有自己的定价结果。临时目录只用于中间状态。中断和重启的 31 例使用同一批已登记的问题编号。level_resume.py 读取保留的 level-partial.json，不把早期失败的数值当完整上界。第 28 节另有一个同名早期入口，已按原摘要分开存放。
+
+~~~bash
+python3 fluid_fit.py
+python3 fluid_bound.py
+python3 fluid_eval.py
+python3 fluid_separate.py
+python3 fluid_dual.py
+python3 fluid_enclose.py
+python3 two_pair.py
+python3 two_separate.py
+python3 two_eval.py
+for mode in single split
+do
+  python3 word_bound.py "$mode"
+  python3 word_native.py "$mode" "$SHRINK" "$PRORATE" "$DEBIT" "$QUARTER"
+done
+python3 mixture.py
+python3 mixture_level.py
+python3 mixture_interval.py
+python3 mixture_eval.py
+python3 level_eval.py
+python3 mixture_shift.py
+export PURCHASE_PARTS="$(mktemp -d)"
+export REFINE_PARTS="$(mktemp -d)"
+python3 provider.py
+python3 provider_eval.py "$ALLOT" "$SHRINK" "$PRORATE" "$DEBIT" "$QUARTER"
+python3 provider_refine.py
+python3 level_resume.py
+~~~
+
+## 44　完整编码器、原始提案和两次混合
+
+接第 9 节原始 SOURCE、MODEL、join-freeze.json 和 join-weights1/fixed_update.pt。以单独的私有工作目录 P 作当前目录，放入本目录各脚本及其依赖，勿让本段改动第 9 节的源码副本。仅在该副本应用历史导入差异，核对与原始全参数回放相同的 join_base.py。工作目录须有完整模型梯度和激活的可用空间。四个神经来源按 base、F、B、R 排列。
+
+~~~bash
+cd "$P"
+patch -s --fuzz=0 -o - join_base.py < tower-join.patch > join-tower.py
+echo '12b4a9f29bf140f52c61ba0c0664b38a4b0f65e20ccda7e06c81fd825841b3a9  join-tower.py' | sha256sum --check
+mv join-tower.py join_base.py
+base=("$P" "$SOURCE" "$MODEL")
+python3 tower.py "${base[@]}" "$P/first-src" "$P/tower-first.json"
+python3 tower_batch.py "${base[@]}" "$P/aggregate-src" "$P/tower-gradient.pt" "$P/tower-aggregate.json"
+python3 tower_step.py "${base[@]}" "$P/search-src" "$P/tower-gradient.pt" "$P/tower-aggregate.json" "$P/tower-search-points" "$P/tower-search.json"
+python3 tower_eval.py "${base[@]}" "$P/eval-src" "$P/tower-gradient.pt" "$P/tower-aggregate.json" "$P/tower-search.json" "$P/tower-evaluation.json"
+python3 tower_budget.py "${base[@]}" "$P/budget-src" "$P/tower-gradient.pt" "$P/tower-budget.pt" "$P/tower-budget-gradient.json"
+for phase in training evaluation
+do
+  python3 tower_directions.py "${base[@]}" "$P/dir-$phase" "$phase"
+  python3 anchor_fixed.py "${base[@]}" "$P/anchor-$phase" "$phase"
+  python3 offer_data.py "${base[@]}" "$P/offer-$phase" "$phase"
+  python3 offer.py "$P" "$phase"
+  python3 blend_bank.py "${base[@]}" "$P/blend-$phase" "$phase"
+  python3 blend.py "$P" "$phase"
+  python3 ticks.py "$P" "$phase"
+done
+python3 oracle_offers.py "$P"
+~~~
+
+每个方法先冻结训练输出，再复评。上述循环按依赖排列。原始运行中先对一个方法完成两组，再增加下一个方法。保留的主干梯度、条件状态、价格行和整数残差只存在于私有目录。上游提供的权重、媒体、参与者和逐条标签都未包含在远端目录。
+
+## 45　观测、训练、路由和内容分配
+
+回到第 42 节的独立 GRID 环境。先用 motion_pack.py 在 GRID_ROOT 构建 motion_public.py。原计算在受控 Colab T4 上执行该私有离线程序。保存其 weights.pt 为 GRID_ROOT 下的 motion-weights.pt，结果 results.json 为本目录的 motion-training.json。计算来源另见 motion-compute.json，程序摘要与模型指纹必须匹配。后续 demand 的原云请求未观察到分配，采用 CPU 的四模型分块。以下步骤使用本机 CPU 和当前数据缓存，不会向云端发起作业。
+
+~~~bash
+python3 motion_eval.py
+python3 optional_motion.py
+python3 optional_eval.py
+python3 demand_pack.py
+export DEMAND_PARTS="$(mktemp -d)"
+python3 demand_cpu.py --smoke
+python3 demand_cpu.py
+python3 demand_plans.py
+python3 demand_eval.py
+python3 tariff.py
+python3 tariff_eval.py
+python3 filtration.py
+python3 filtration_eval.py
+python3 splice.py
+python3 splice_eval.py
+~~~
+
+训练后分别冻结 demand-plans、tariff-plans、filtration-orders、splice-orders，再执行自己的复评。续跑仅接受与同一来源及起始参数匹配的中间块。新一轮任何人群调整都不能修改先前封存的采用决定。用于验收的小例、负结果与公共复算见第 41 节。
+
+## 46　HIA 的实际读取和备用提案
+
+按 sense-build.json 和 dispatch-build.json 的记录用相同编译与后端配置，分别以 sense.hia、dispatch.hia 为源。工作负载为 python3 sense.py 和 python3 dispatch.py 的完整输出，目标同 objective.json。对 cost.json 的 expected_invocations 分别使用字符串 1512 与 1536。先检查源码准入，再对发出的共享库检查编码与降低过程。绑定时对实际文件核验。将 SENSE、DISPATCH 指向两件已验证共享库的绝对路径。数据准备和离线评分需要相同 GRID_ROOT 与 CPU 张量环境。受控执行部分只需相应的暂存目录、程序、环境与本地库。
+
+~~~bash
+export SENSE_HOME="$(mktemp -d)"
+python3 sense_prepare.py
+python3 sense_live.py "$SENSE_HOME" "$SENSE" early
+python3 sense_live.py "$SENSE_HOME" "$SENSE" full
+python3 sense_score.py single
+export BATCH_HOME="$(mktemp -d)"
+cp -a "$SENSE_HOME/free" "$BATCH_HOME/"
+python3 sense_batch.py "$BATCH_HOME" "$SENSE" early
+python3 sense_batch.py "$BATCH_HOME" "$SENSE" full
+SENSE_HOME="$BATCH_HOME" python3 sense_score.py batch
+export TABLE_HOME="$(mktemp -d)/pack"
+python3 dispatch_table.py
+python3 dispatch_run.py "$SENSE" "$DISPATCH"
+python3 dispatch_miss.py
+python3 dispatch_cost.py "$SENSE" "$DISPATCH"
+~~~
+
+第一次单行运行的微小差异和缺失行的批量误差都必须保留。dispatch_run.py 是原始的正常命中检验，四组记录中没有请求缺失的备用行。主动移除一行后的修正入口在 dispatch_cost.py 中。对只读归档可用 python3 verify_dispatch.py 核验分支计数和整数端点，不需要原始数据。
