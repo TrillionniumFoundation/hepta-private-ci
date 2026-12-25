@@ -1,0 +1,10 @@
+# Worker v12 最小当前根修复
+v11完整实际RESULT由正常ref c1fc160ab0e8ae2b49674f26cf2574190edb02bc 的三原始base64分片解码拼合，1232451B/SHA08579b7f8a1993da4d0ce187bdcc245106522402b4c8088d1fda70a525a7aa50，全字节核同。MF120B/8bfc95e23680cc7ab9f15fc70d58a9c969e926ef18ad8b9a00b480453428d83c完整读取。
+首错fixed_new_host_runtime_epoch_plan来自HOST_RUNTIME_EPOCH.new_root=-v10而RUN_ROOT=-v11。schema、diagnostic_root与固定六文件名集合相符；authority.host_runtime_epoch与plan.authorization逐字段相符，没有独立authority root字段。admit先执行该门，之后才读六原件、snapshot、warm与宏，所以v11本程序未到宏；不推断全局文件没有变化。
+本后继只更换当前路径、保留失败与加入当前路径一致门。六Python与一个epoch计划共16hunks，+103/−16，逐目标正反零模糊重构；Owner、compiler_epoch、cache_repair_epoch、warm_state、compile_resources及原40/10命令块原字复用。
+新HOST_RUNTIME_EPOCH必须作为新payload，唯一差为new_root=-v12。旧runtime诊断六件与97项全profile准入不改。worker_build另核SOURCE/RUN_ROOT/OUTPUT与freeze三路径，再核实际authority.current_paths四字段；旧计划root不通过原epoch门。
+v11原RESULT/MF在每轮原门下完整读取。新记录仅两文件pin/metadata及紧凑失败事实，每轮上界8192B；原1.23MB RESULT不重复嵌入新结果。原121来源相同、0commands/0cases、cleanup空、epoch plan-only、r2/r3四闭合标志均严格核验，不将历史H1改称通过。
+磁盘增加v11 retained域，完整14根=assets1+retained11+active(v6,v12)2。13个精确旧unit、12个cwd关联根；原unknown/false历史均不改变。原1800/1680/1760/1500s、4GiB/CPU200、20/12GiB、8GiB读、8MiB metadata等帽保持。
+v11显式两文件两轮读取2465142B；外源首末两轮额外2465142B；合计4930284B、8 EOF预约。该数仅本次增量，不冒称总运行IO上界。
+宏仍须本次warm首先核6776B原文件后唯一+34B替换。r2/r3不重做，MODULES仅读，thin4/encoder8不加入。完整40实际成功未发生；源码与运行范围分开。
+作者仅Git只读与不可变blob全文读回、文本差分/JSON/hash核验；H/宿主写入/ref变更/模型/AST/import/Cargo均0。
