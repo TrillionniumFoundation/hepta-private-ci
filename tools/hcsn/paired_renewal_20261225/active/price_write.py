@@ -131,7 +131,14 @@ def run(cache):
             item["seed"],
             item["shots"],
             unchanged,
-            *(r["physical12_safe"]["query"] for r in record["trials"].values()),
+            *(
+                r[
+                    "physical12_safe"
+                    if "physical12_safe" in r
+                    else "conditional12_safe"
+                ]["query"]
+                for r in record["trials"].values()
+            ),
             flush=True,
         )
     assert offset == len(all_t)
