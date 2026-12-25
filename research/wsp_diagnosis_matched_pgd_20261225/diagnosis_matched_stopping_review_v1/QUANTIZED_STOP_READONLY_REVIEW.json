@@ -1,0 +1,30 @@
+{
+  "blocking_findings": [],
+  "checks": [
+    "For the ideal fixed ball map T with contraction q<1, triangle inequality gives (1-q)||D-Dstar|| <= ||D-T(D)|| for every feasible D; the last saved inward-rounded iterate is a valid input to this ideal map.",
+    "eta squared times exact Gram Frobenius norm squared <=1 and N norm squared >=4 R squared Gram norm squared establish the stated contraction prerequisites; a positive dyadic lower bound on Gram norm produces an upper q.",
+    "The outside projection residual formula is Dnorm2+R2-2R<D,u>/sqrt(unorm2). Choosing the upper square-root endpoint for nonnegative inner product and the lower endpoint for negative inner product gives an upper bound with the correct direction.",
+    "The 192-bit integer square-root construction encloses the exact rational square root. A zero lower endpoint needed as denominator is rejected, not silently approximated.",
+    "E1=uR+2^-1074 and E2=u(|W0|+R+E1)+2^-1074 conservatively bound RN64(Dstar) and the following RN64 addition under RNE with gradual underflow and the stated overflow exclusion.",
+    "Strict cell comparison with a Frobenius distance bound proves each editable F32 word. One-sided signed-zero cells correctly avoid accepting negative-zero/positive-zero interchange; infinite neighbors and ties are rejected."
+  ],
+  "limitations": [
+    "Scalar reuse must be tied to the exact same H/T/R/D, positive multiplier and earlier exact bound evidence. These helper functions are not independent validation of arbitrary external scalar dictionaries.",
+    "The result concerns the declared ideal optimum and its two specified F64 roundings followed by F32 rounding; it does not by itself prove a historical hardware floating environment.",
+    "A failed cell proof is inconclusive. Existing scalar loss traces do not contain intermediate D, so they cannot certify an earliest stopping iteration or saved training cost.",
+    "No direct optimum answer, optimizer update, model call, new gradient computation or new qualification was used in this read-only review."
+  ],
+  "new_native_solver_model_optimizer_calls": 0,
+  "schema": "hepta-independent-readonly-review-v1",
+  "source_pins": {
+    "PROOF.md": {
+      "bytes": 2358,
+      "sha256": "cb1d23e16707f9279bc41cc7f64c3f7368f1edaa71cba6d21f8934e74c5cbd25"
+    },
+    "bounds.py": {
+      "bytes": 3027,
+      "sha256": "896ec707ec545e3f239397f3b6b5378a64e336a80840c87d43ff5dc474d92ac8"
+    }
+  },
+  "subject": "projected-residual bound and exact F32 rounding cells for six existing final heads"
+}
