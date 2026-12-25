@@ -1,0 +1,29 @@
+{
+  "schema": "ndu.worker.build.authorization.v2",
+  "source_freeze_sha256": null,
+  "dependency_H": {
+    "job_id": "1a2abd2ccb1-d253-23a86",
+    "request_digest": "2b8b737e545706a24ebaea8ffd28da3b9f0b2c24d902dca4b71ff46c09588ae5",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "dependency_result": {
+    "bytes": 3767560,
+    "sha256": "f67d5e09f3954d63ede5c87b617fcca673fb52f532ae9c01ef9071d36eb663cf"
+  },
+  "dependency_manifest": {
+    "bytes": 378211,
+    "sha256": "d762324f374a96e8388cac45540c7e2ce79ec11e7de7a0d16f657a33139c50c1"
+  },
+  "old_failed_result": {
+    "bytes": 3595166,
+    "sha256": "9713d92e81c4bc94186132f8a41de343962dc4daf0f965e65a8229481efbbcbc"
+  },
+  "instruction": "Only Root fills current source_freeze_sha256, writes a new v2 transport file and binds its whole SHA in the one build request. Historical dependency H stays at its original root. No historical process_group_absent is changed."
+}
