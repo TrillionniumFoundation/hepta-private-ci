@@ -264,3 +264,42 @@ fn quantization_uses_even_ties_and_token_generation_keeps_the_full_law() -> Test
     }
     Ok(())
 }
+
+#[test]
+fn token_sampling_skips_zero_mass_and_uses_half_open_cdf_intervals() -> TestResult {
+    let model =
+        HcsnQviOutputModelV1::from_parameters(parameters(HcsnQviOutputArmV1::FixedInitial))?;
+    let mut output = model.infer_at_exit(&input(), /*depth*/ 0)?;
+    output.token_probabilities = [0.0, 0.25, 0.0, 0.25, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0];
+    let below_one = f64::from_bits(/*v*/ 1.0_f64.to_bits() - 1);
+    let results = [0.0, 0.25, 0.5, below_one].map(|value| output.sample_token(value));
+    assert_eq!(results, [Ok(1), Ok(3), Ok(4), Ok(4)]);
+    output.token_probabilities = [0.0; 10];
+    output.token_probabilities[1] = 0.5;
+    output.token_probabilities[3] = f64::from_bits(/*v*/ 0.5_f64.to_bits() - 2);
+    assert_eq!(output.token_probabilities.iter().sum::<f64>(), below_one);
+    assert_eq!(output.sample_token(below_one), Ok(3));
+    Ok(())
+}
+
+#[test]
+fn token_sampling_rejects_invalid_public_probability_words() -> TestResult {
+    let model =
+        HcsnQviOutputModelV1::from_parameters(parameters(HcsnQviOutputArmV1::FixedInitial))?;
+    let mut output = model.infer_at_exit(&input(), /*depth*/ 0)?;
+    for probabilities in [[0.0; 10], [0.2; 10], [f64::NAN; 10], [f64::INFINITY; 10]] {
+        output.token_probabilities = probabilities;
+        assert_eq!(
+            output.sample_token(/*unit_uniform*/ 0.0),
+            Err(HcsnQviOutputErrorV1::NumericalFailure)
+        );
+    }
+    output.token_probabilities = [0.1; 10];
+    output.token_probabilities[0] = -f64::EPSILON;
+    output.token_probabilities[1] += 0.1 + f64::EPSILON;
+    assert_eq!(
+        output.sample_token(/*unit_uniform*/ 0.0),
+        Err(HcsnQviOutputErrorV1::NumericalFailure)
+    );
+    Ok(())
+}

@@ -13,6 +13,7 @@ import numpy as np
 
 from export_qvi_output_model import export as export_model
 from export_qvi_output_model import f64_words, probe_request, synthetic_observations
+from infer_qvi_policy import load_policy
 
 DEPTHS = (0, 16, 32, 64)
 RIDGES = (0.1, 1.0, 10.0)
@@ -25,9 +26,13 @@ def sha(raw):
 
 
 def export(model_checkpoint, arm, policy_checkpoint):
+    # Python execution and native export admit the same frozen NPZ contract.
+    _, admitted_policy_sha = load_policy(policy_checkpoint, model_checkpoint)
     model_blob, model_manifest = export_model(model_checkpoint, arm)
     model_sha = model_manifest["checkpoint_sha256"]
     policy_sha = sha(Path(policy_checkpoint).read_bytes())
+    if policy_sha != admitted_policy_sha:
+        raise ValueError("policy checkpoint changed after admission")
     with np.load(policy_checkpoint, allow_pickle=False) as data:
         profile = (str(data["schema"].item()), str(data["model_checkpoint_sha256"].item()),
                    tuple(data["depths"].tolist()), float(data["eta"]),

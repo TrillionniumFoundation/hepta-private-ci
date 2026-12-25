@@ -4,6 +4,7 @@ Only chosen Continue cohorts are advanced. No label, missing image pixels,
 counterfactual rewards or precomputed future states enter these functions.
 """
 import hashlib
+import io
 from pathlib import Path
 import time
 
@@ -34,22 +35,62 @@ def load_model(checkpoint, arm):
 
 def load_policy(path, model_checkpoint):
     expected_model = hashlib.sha256(Path(model_checkpoint).read_bytes()).hexdigest()
-    policy_sha = hashlib.sha256(Path(path).read_bytes()).hexdigest()
-    with np.load(path, allow_pickle=False) as data:
-        if (str(data["schema"].item()) != "hepta.visible-moment-policy.v1"
+    policy_bytes = Path(path).read_bytes()
+    policy_sha = hashlib.sha256(policy_bytes).hexdigest()
+    with np.load(io.BytesIO(policy_bytes), allow_pickle=False) as data:
+        required = {"schema", "model_checkpoint_sha256", "depths", "eta", "reward_low",
+                    "reward_high", "ridge", "budget_cap", "maximum_steps"}
+        required.update(f"{field}_d{depth}" for depth in model.DEPTHS for field in
+                        ("center", "scale", "coefficients", "target_policy_id", "action_names"))
+        if set(data.files) != required or len(data.files) != len(required):
+            raise ValueError("policy must contain exactly the frozen fields")
+        for field in ("schema", "model_checkpoint_sha256", "eta", "reward_low", "reward_high",
+                      "ridge", "budget_cap", "maximum_steps"):
+            if data[field].shape != ():
+                raise ValueError("policy metadata must use scalar values")
+        for field, expected in (("budget_cap", 71), ("maximum_steps", 64)):
+            if data[field].dtype.kind not in "iu" or data[field].item() != expected:
+                raise ValueError("policy integer profile differs")
+        for field, expected in (("eta", 4.), ("reward_low", -.0355), ("reward_high", 1.)):
+            value = data[field]
+            if (value.dtype.kind != "f" or value.dtype.itemsize != 8
+                    or np.asarray(value, dtype="<f8").tobytes() != np.asarray(expected, dtype="<f8").tobytes()):
+                raise ValueError("policy F64 profile differs")
+        ridge_value = data["ridge"]
+        if (ridge_value.dtype.kind != "f" or ridge_value.dtype.itemsize != 8
+                or ridge_value.item() not in (.1, 1., 10.)):
+            raise ValueError("unregistered frozen ridge candidate")
+        ridge = float(ridge_value)
+        if (data["schema"].item() != "hepta.visible-moment-policy.v1"
                 or str(data["model_checkpoint_sha256"].item()) != expected_model
-                or not np.array_equal(data["depths"], np.array(model.DEPTHS))
-                or float(data["eta"]) != 4. or float(data["reward_low"]) != -.0355
-                or float(data["reward_high"]) != 1. or int(data["budget_cap"]) != 71):
+                or data["depths"].dtype.kind not in "iu"
+                or not np.array_equal(data["depths"], np.array(model.DEPTHS))):
             raise ValueError("policy profile or model identity mismatch")
         profile = MomentProfile(4., -.0355, 1.)
-        critics = []
-        for depth in model.DEPTHS:
+        critics, child = {}, "terminal-Emit"
+        for depth in reversed(model.DEPTHS):
             names = ("Emit",) if depth == 64 else ("Emit", "Continue")
-            critics.append(VisibleMomentCritic(profile, 64, 71, names,
+            if (data[f"action_names_d{depth}"].shape != (len(names),)
+                    or tuple(data[f"action_names_d{depth}"].tolist()) != names):
+                raise ValueError("action names or order differ from frozen profile")
+            target = data[f"target_policy_id_d{depth}"]
+            expected = f"model:{expected_model};depth:{depth};ridge:{ridge};child:{child}"
+            if target.shape != () or target.item() != expected:
+                raise ValueError("backward target-policy identity chain differs")
+            encoded = expected.encode("utf-8")
+            if not 1 <= len(encoded) <= 512:
+                raise ValueError("target identity length out of bounds")
+            digest = hashlib.sha256(encoded)
+            for field in ("center", "scale", "coefficients"):
+                value = data[f"{field}_d{depth}"]
+                if value.dtype.kind != "f" or value.dtype.itemsize != 8:
+                    raise ValueError("policy parameters must preserve original F64 words")
+                digest.update(np.asarray(value, dtype="<f8", order="C").tobytes(order="C"))
+            critics[depth] = VisibleMomentCritic(profile, 64, 71, names,
                 data[f"center_d{depth}"], data[f"scale_d{depth}"], data[f"coefficients_d{depth}"],
-                str(data[f"target_policy_id_d{depth}"].item())))
-    return critics, policy_sha
+                expected)
+            child = digest.hexdigest()
+    return [critics[depth] for depth in model.DEPTHS], policy_sha
 
 
 def input_features(parameters, observed_images, mean):

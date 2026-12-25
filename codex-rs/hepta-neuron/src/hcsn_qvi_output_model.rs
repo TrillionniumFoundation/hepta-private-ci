@@ -259,9 +259,19 @@ pub struct HcsnQviPairedOutputV1 {
 
 impl HcsnQviPairedOutputV1 {
     /// Caller supplies an independent U[0,1) variate; no hidden RNG or argmax.
+    /// Exact CDF boundaries select the following positive-mass interval. A
+    /// terminal normalization rounding gap selects the last positive token.
     pub fn sample_token(&self, unit_uniform: f64) -> Result<u8, HcsnQviOutputErrorV1> {
         if !unit_uniform.is_finite() || !(0.0..1.0).contains(&unit_uniform) {
             return Err(HcsnQviOutputErrorV1::RandomVariate);
+        }
+        if self
+            .token_probabilities
+            .iter()
+            .any(|p| !p.is_finite() || !(0.0..=1.0).contains(p))
+            || (self.token_probabilities.iter().sum::<f64>() - 1.0).abs() > 16.0 * f64::EPSILON
+        {
+            return Err(HcsnQviOutputErrorV1::NumericalFailure);
         }
         let mut cumulative = 0.0;
         for (i, probability) in self.token_probabilities.iter().enumerate() {
@@ -270,7 +280,11 @@ impl HcsnQviPairedOutputV1 {
                 return Ok(i as u8);
             }
         }
-        Ok(9)
+        self.token_probabilities
+            .iter()
+            .rposition(|probability| *probability > 0.0)
+            .map(|index| index as u8)
+            .ok_or(HcsnQviOutputErrorV1::NumericalFailure)
     }
 }
 

@@ -14,6 +14,7 @@ import zipfile
 import numpy as np
 from PIL import Image
 
+from categorical_sampling import sample_tokens
 import infer_qvi_policy as infer
 import joint_model as model
 from train_qvi_study import load_inputs
@@ -33,7 +34,7 @@ def serialize_and_score(execution, observed, targets, labels, indices, output, s
     decoded = np.empty_like(quantized)
     rng = np.random.default_rng(seed)
     uniforms = rng.uniform(size=len(labels))
-    sampled = np.minimum((uniforms[:, None] > np.cumsum(token_p, axis=1)).sum(1), 9)
+    sampled = sample_tokens(token_p, uniforms)
     png_hashes = []
     with zipfile.ZipFile(output.with_suffix(".outputs.zip"), "x", zipfile.ZIP_DEFLATED) as archive:
         for i, index in enumerate(indices):
@@ -146,7 +147,7 @@ def main():
                "bootstrap_scope": "descriptive resampling of the fixed 517 contexts; benchmark previously used in the project",
                "candidates": results, "confirmation_reselection": False,
                "wall_seconds": time.perf_counter()-start,
-               "source_sha256": {p.name: sha(p) for p in [Path(__file__), Path(infer.__file__), Path(model.__file__), Path(model.q.__file__)]}}
+               "source_sha256": {p.name: sha(p) for p in [Path(__file__), Path(infer.__file__), Path(model.__file__), Path(model.q.__file__), Path(__file__).with_name("categorical_sampling.py")]}}
     (args.output/"confirmation.json").write_text(json.dumps(summary, indent=2, allow_nan=False)+"\n")
     print(json.dumps({k: v for k, v in summary.items() if k != "candidates"}), flush=True)
 
