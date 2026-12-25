@@ -309,3 +309,6 @@ impl<W: AnchorWitnessStore> AgentdCellParameterJournalV1<W> {
     }
 }
 
+#[cfg(test)]
+#[path = "cell_parameter_journal_tests.rs"]
+mod tests;
