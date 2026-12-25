@@ -1,0 +1,68 @@
+--- audit_saved_v2.py
++++ audit_saved_v3.py
+@@ -93,6 +93,38 @@
+ 
+ def canonical(values):
+     return [[str(r), n, str(p)] for (r, n), p in sorted(values.items())]
++
++
++def old_saved_pmf(raw, decoder):
++    # HPTSPM1 is the independently pinned support-safe producer's version.
++    # Its canonical row encoding is the same joint reward/call format.
++    import struct
++    from math import gcd
++    assert len(raw) >= 16
++    magic, count, size = struct.unpack_from('<8sII', raw)
++    assert magic in (b'HPTGPM1\0', b'HPTSPM1\0') and count == 2
++    assert 1 <= size <= 8192 and 16 + size <= len(raw) and raw[16] != 0
++    denominator = int.from_bytes(raw[16:16+size], 'big')
++    position, answer, prior, all_gcd = 16+size, {}, None, denominator
++    for _ in range(count):
++        reward, position = decoder.fraction(raw, position)
++        assert -4 <= reward <= 1
++        assert max(abs(reward.numerator).bit_length(), reward.denominator.bit_length()) <= 128
++        assert position+5 <= len(raw)
++        calls, length = struct.unpack_from('<BI', raw, position)
++        position += 5
++        assert 1 <= calls <= 7 and 1 <= length <= 8192 and position+length <= len(raw)
++        assert raw[position] != 0
++        numerator = int.from_bytes(raw[position:position+length], 'big')
++        position += length
++        assert 0 < numerator <= denominator
++        all_gcd = gcd(all_gcd, numerator)
++        key = (reward, calls)
++        assert prior is None or key > prior
++        prior = key
++        answer[key] = F(numerator, denominator)
++    assert position == len(raw) and all_gcd == 1 and sum(answer.values(), F(0)) == 1
++    return answer
+ 
+ 
+ def audit(study, old_bundle):
+@@ -142,7 +174,7 @@
+             name = law + '_' + label + '.pmf.bin'
+             raw = (old_bundle / name).read_bytes()
+             assert pin(raw) == old_manifest['files'][name]
+-            old_pmfs[(law, label)] = decoder.pmf(raw)
++            old_pmfs[(law, label)] = old_saved_pmf(raw, decoder)
+             old_pins[name] = pin(raw)
+     profiles, catalog = [], []
+     total_checks = 0
+@@ -236,7 +268,7 @@
+         CPU_soft_hard_seconds=[10,12], wall_alarm_seconds=15,
+         original_science_reexecutions_allowed=0,
+         no_model_or_DP_imports=True, no_policy_optimization=True)
+-    save_new(study/'SAVED_AUDIT_V2_INTENT.json', (json.dumps(intent,indent=2)+'\n').encode())
++    save_new(study/'SAVED_AUDIT_V3_INTENT.json', (json.dumps(intent,indent=2)+'\n').encode())
+     start_cpu, start_wall = time.process_time(), time.monotonic()
+     result = dict(passed=False, source_pin=source)
+     try:
+@@ -251,7 +283,7 @@
+         result.update(source_pin=source, audit_CPU_seconds=time.process_time()-start_cpu,
+                       audit_wall_seconds=time.monotonic()-start_wall,
+                       counters_scope='saved artifact validation and exact scalar algebra only')
+-        save_new(study/'INDEPENDENT_SAVED_AUDIT_V2.json',
++        save_new(study/'INDEPENDENT_SAVED_AUDIT_V3.json',
+                  (json.dumps(result,indent=2,sort_keys=True)+'\n').encode())
+     print(json.dumps({k:result[k] for k in ('passed','audit_CPU_seconds','audit_wall_seconds')}))
+     return 0 if result['passed'] else 1

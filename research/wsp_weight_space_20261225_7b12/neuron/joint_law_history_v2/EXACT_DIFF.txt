@@ -1,0 +1,60 @@
+--- v1/code/data.py
++++ v2/code/data.py
+@@ -10,7 +10,12 @@
+         counts['input_files_hash_verified'] += 1
+     program = io.load(folder / 'PROGRAM.private.json', old_protocol['original_program'])
+     assert F(program['eta']) == F(84307385024375687, 72057594037927936)
+-    assert F(program['cost']) == F(1, 100)
++    # PROGRAM.cost is a parameter-group ID; exact research c is fixed by PROTOCOL.
++    assert program['schema'] == 'hepta-factored-value-program-v1'
++    assert type(program['cost']) is int and program['cost'] == 6
++    assert program['groups'][program['cost']] == {
++        'kind': 'cost', 'offset': 6534, 'scalars': 1, 'shape': [1]}
++    assert program['scale'] == 1 << 48
+     assert program['deadline_tick'] == 6 and program['dimensions'] == 33
+     assert program['original_E6_weights_changed'] is False
+     primary = input_contract.primary(folder, old_protocol, counts)
+--- v1/code/driver.py
++++ v2/code/driver.py
+@@ -83,7 +83,7 @@
+         for name, expected in bindings['files'].items():
+             assert digest(root / name) == expected
+         protocol = json.loads((root / 'PROTOCOL.json').read_bytes())
+-        assert protocol['request_id'] == 'wsp25-7b12-joint-law-history-v1'
++        assert protocol['request_id'] == 'wsp25-7b12-joint-law-history-v2'
+         state['source_bindings'] = digest(root / 'SOURCE_BINDINGS.json')
+         state['protocol'] = digest(root / 'PROTOCOL.json')
+         state['environment'] = {'Python': sys.version, 'byteorder': sys.byteorder,
+--- v1/launcher.py.in
++++ v2/launcher.py.in
+@@ -13,7 +13,7 @@
+ 
+ EXPECTED_ARCHIVE = __ARCHIVE_PIN__
+ EXPECTED_MANIFEST_SHA256 = '__MANIFEST_SHA256__'
+-REQUEST_ID = 'wsp25-7b12-joint-law-history-v1'
++REQUEST_ID = 'wsp25-7b12-joint-law-history-v2'
+ 
+ 
+ def encoded(value):
+--- v1/PROTOCOL.json
++++ v2/PROTOCOL.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta-joint-law-history-study-v1",
+-  "request_id": "wsp25-7b12-joint-law-history-v1",
++  "request_id": "wsp25-7b12-joint-law-history-v2",
+   "stage": "FROZEN_BEFORE_SYNTHETIC_AND_ACTUAL_EXECUTION",
+   "data": {
+     "world": "previously exposed development_000 only",
+--- v1/build.py
++++ v2/build.py
+@@ -82,7 +82,8 @@
+     paths = [*sorted((ROOT / 'code').glob('*.py')),
+              *(ROOT / name for name in ('build.py', 'launcher.py.in', 'SOURCE.py', 'MATHEMATICS.zh.md',
+                'PROTOCOL.json', 'INPUT_PINS.json', 'OLD_INPUT_PROTOCOL.json', 'REUSED_SOURCE_PINS.json',
+-               'SOURCE_BINDINGS.json', 'BUILD_RECEIPT.json'))]
++               'SOURCE_BINDINGS.json', 'BUILD_RECEIPT.json', 'REVISION.json', 'EXACT_DIFF.txt',
++               'UNCHANGED_PINS.json', 'V1_COMPLETE_FAILURE_AUDIT.json'))]
+     freeze = {'schema': 'joint-law-history-source-freeze-v1',
+         'files': {path.relative_to(ROOT).as_posix(): pin(path.read_bytes()) for path in paths},
+         'private_input_archive': pin(packed), 'private_files': pins,
