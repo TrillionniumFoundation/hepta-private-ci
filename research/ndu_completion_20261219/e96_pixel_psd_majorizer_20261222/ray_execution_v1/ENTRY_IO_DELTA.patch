@@ -1,0 +1,17 @@
+--- a/pixel_entry_io.py
++++ b/ray_entry_io.py
+@@ -1,4 +1,4 @@
+-"""Small source/metadata helpers around the unchanged bounded Book and writer."""
++"""Bounded ray source/metadata helpers; original Book and exclusive writer retained."""
+ import hashlib
+ import json
+ import os
+@@ -119,7 +119,7 @@
+                  "ordinary_output_file_without_subdirectories")
+             answer[entry.name] = info.st_size
+             total += info.st_size
+-            need(len(answer) <= 32 and total <= 192 << 20, "complete_final_output_32_files_192MiB")
++            need(len(answer) <= 96 and total <= 192 << 20, "complete_final_output_96_files_192MiB")
+     after = root.lstat()
+     need(all(getattr(before, k) == getattr(after, k) for k in
+              ("st_dev", "st_ino", "st_mode", "st_mtime_ns", "st_ctime_ns")),
