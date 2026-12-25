@@ -1,4 +1,4 @@
-//! Current committed MEM observations under the original shared CJ04 owner.
+//! Current committed MEM observations under the shared CJ04 or CJ06 owner.
 
 use super::CellOwnerJournalV1;
 use crate::AnchorWitnessStore;
@@ -16,13 +16,13 @@ use codex_hepta_types::StableId;
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CellMemWitnessedCheckpointV1 {
     pub journal_header_digest: Digest32,
-    /// The shared frame chain includes Sparse and MEM records in other scopes.
+    /// The shared frame chain includes kernel and MEM records in other scopes.
     pub shared_frame_anchor: JournalAnchor,
     pub partition_snapshot: CellMemSnapshotV1,
     pub receipt: CellMemReceiptV1,
 }
 
-impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
+impl<W: AnchorWitnessStore, K: crate::CellKernelV1> CellOwnerJournalV1<W, K> {
     /// Observe exactly the current MEM commit without writing or recovering.
     /// A pending target, old receipt or owner reset without a new commit refuses.
     /// A committed native RESET/HOLD may legitimately have empty registers.
@@ -37,11 +37,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
         request_digest: Digest32,
     ) -> Result<CellMemWitnessedCheckpointV1, CellExecutionError> {
         self.require_healthy()?;
-        if self.header.len() != super::HEADER_BYTES
-            || !self.header.starts_with(super::memory::MAGIC)
-        {
-            return Err(CellExecutionError::JournalCorrupt);
-        }
+        crate::cell_mem_result::result_magic(&self.header)?;
         let index = self.mem_owner.index(scope)?;
         let definition = &self
             .mem_specs

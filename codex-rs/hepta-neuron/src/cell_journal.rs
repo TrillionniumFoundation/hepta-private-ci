@@ -63,6 +63,10 @@ pub use mem_credit::CellMemCreditOwnerV1;
 mod memory;
 pub use memory::CellJournalPartitionV2;
 
+#[path = "cell_temporal_memory.rs"]
+mod temporal_memory;
+pub use temporal_memory::CellTemporalMemObservationV1;
+
 #[path = "cell_split_profile.rs"]
 mod split;
 pub use split::PreparedSparseSplitV1;

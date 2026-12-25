@@ -63,3 +63,23 @@ impl Replay<SparseConfig> {
         }
     }
 }
+
+impl Replay<crate::TemporalTraceConfigV1> {
+    pub(super) fn temporal_memory() -> Self {
+        Self {
+            descriptor: None,
+            initialize: Self::kernel().initialize,
+            apply: |payload, header, specs, mem_specs, owner, memory, state, _, _| {
+                if !header.starts_with(temporal_memory::MAGIC)
+                    || specs.len() != 1
+                    || mem_specs.len() != 1
+                    || state.is_some()
+                    || payload.first() == Some(&split::INSTALL_TAG)
+                {
+                    return Err(CellExecutionError::JournalCorrupt);
+                }
+                super::memory::apply_record(payload, header, specs, mem_specs, owner, memory)
+            },
+        }
+    }
+}

@@ -88,7 +88,9 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             super::Replay::memory(),
         )
     }
+}
 
+impl<W: AnchorWitnessStore, K: crate::CellKernelV1> CellOwnerJournalV1<W, K> {
     pub fn prepare_mem(
         &self,
         input: CellMemStepInputV1,
@@ -98,7 +100,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
     }
 
     /// Persist and witness intent before returning a one-shot native dispatch
-    /// token. Every MEM and Sparse pending record shares the same reservation.
+    /// token. Every MEM and kernel pending record shares the same reservation.
     pub fn admit_mem(
         &mut self,
         prepared: CellMemPreparedV1,
@@ -142,9 +144,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
 
     fn require_mem_result_owner(&self) -> Result<(), CellExecutionError> {
         self.require_healthy()?;
-        if self.header.len() != 40 || !self.header.starts_with(MAGIC) {
-            return Err(CellExecutionError::JournalCorrupt);
-        }
+        crate::cell_mem_result::result_magic(&self.header)?;
         if self
             .witness
             .current()
@@ -248,25 +248,23 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
     }
 }
 
-pub(super) fn apply_record(
+pub(super) fn apply_record<K: crate::CellKernelV1>(
     payload: &[u8],
     header: &[u8],
-    specs: &[CellJournalPartitionV1],
+    specs: &[CellJournalPartitionV1<K>],
     mem_specs: &[CellMemJournalPartitionV1],
-    owner: &mut CellPartitionOwnerV1,
+    owner: &mut CellPartitionOwnerV1<K>,
     memory: &mut CellMemStoreV1,
 ) -> Result<(), CellExecutionError> {
     if payload.first() == Some(&codec::TAG) {
-        if !header.starts_with(MAGIC) {
-            return Err(CellExecutionError::JournalCorrupt);
-        }
+        crate::cell_mem_result::result_magic(header)?;
         codec::apply(payload, mem_specs, memory)
     } else {
         crate::cell_journal_codec::apply_record(payload, specs, owner)
     }
 }
 
-/// Cold recovery and historical scans enforce the same CJ04/CJ05 reservation bound.
+/// Cold recovery and historical scans enforce the same CJ04/CJ05/CJ06 reservation bound.
 pub(super) fn check_replayed_capacity(
     header: &[u8],
     sequence: u64,
@@ -275,7 +273,9 @@ pub(super) fn check_replayed_capacity(
     reservations: usize,
 ) -> Result<(), CellExecutionError> {
     let reserved = reservations as u64;
-    if (header.starts_with(MAGIC) || header.starts_with(super::split::MAGIC))
+    if (header.starts_with(MAGIC)
+        || header.starts_with(super::split::MAGIC)
+        || header.starts_with(super::temporal_memory::MAGIC))
         && (sequence + reserved > max_records as u64
             || length + reserved * (MAX_FRAME_BYTES as u64 + 36) > MAX_JOURNAL_BYTES)
     {

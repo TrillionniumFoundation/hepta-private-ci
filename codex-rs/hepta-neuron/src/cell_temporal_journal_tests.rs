@@ -435,3 +435,6 @@ fn temporal_clock_rollback_or_mismatched_model_binding_rejects_before_encoding_a
 
 #[path = "cell_temporal_mem_tests.rs"]
 mod memory;
+
+#[path = "cell_shared_temporal_tests.rs"]
+mod paired;

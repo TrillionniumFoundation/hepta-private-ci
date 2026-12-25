@@ -12,7 +12,17 @@ use serde::Deserialize;
 use serde::Serialize;
 
 pub const MAX_CELL_MEM_RESULT_BYTES_V1: usize = 16_384;
-const MAGIC: &[u8; 8] = b"HPTAMR01";
+// A legacy result can only name a CJ04 owner. CJ06 has its own result version.
+pub(crate) fn result_magic(header: &[u8]) -> Result<&'static [u8; 8], CellExecutionError> {
+    if header.len() != 40 {
+        return Err(CellExecutionError::JournalCorrupt);
+    }
+    match &header[..8] {
+        b"HPTACJ04" => Ok(b"HPTAMR01"),
+        b"HPTACJ06" => Ok(b"HPTAMR02"),
+        _ => Err(CellExecutionError::JournalCorrupt),
+    }
+}
 const MAX_INPUT_BYTES: usize = 4096;
 const PREFIX_BYTES: usize = 88;
 
@@ -53,8 +63,7 @@ struct Decoded<'a> {
 fn decode(bytes: &[u8]) -> Result<Decoded<'_>, CellExecutionError> {
     if bytes.len() < PREFIX_BYTES + 32
         || bytes.len() > MAX_CELL_MEM_RESULT_BYTES_V1
-        || &bytes[..8] != MAGIC
-        || &bytes[8..16] != b"HPTACJ04"
+        || &bytes[..8] != result_magic(&bytes[8..48])?
     {
         return Err(CellExecutionError::JournalCorrupt);
     }
@@ -121,9 +130,7 @@ impl CellMemResultMaterialV1 {
         index: usize,
         proposal: &CellMemProposalV1,
     ) -> Result<Self, CellExecutionError> {
-        if header.len() != 40 || &header[..8] != b"HPTACJ04" {
-            return Err(CellExecutionError::JournalCorrupt);
-        }
+        let magic = result_magic(header)?;
         let request = &proposal.prepared.input;
         let snapshot = &request.snapshot;
         let (action, value) = match request.action {
@@ -151,7 +158,7 @@ impl CellMemResultMaterialV1 {
         if input.len() > MAX_INPUT_BYTES {
             return Err(CellExecutionError::CapacityExceeded);
         }
-        let mut bytes = MAGIC.to_vec();
+        let mut bytes = magic.to_vec();
         bytes.extend_from_slice(header);
         bytes.extend_from_slice(request.digest().as_array());
         bytes.extend_from_slice(&(input.len() as u32).to_be_bytes());
