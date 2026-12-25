@@ -1,0 +1,222 @@
+{
+  "cases": [
+    {
+      "calls": {
+        "describe": 2,
+        "encode": 2,
+        "helper": 1,
+        "validate": 1
+      },
+      "error": null,
+      "files": [
+        "head_return_prefixes/row_000/RETAINED.json",
+        "head_return_prefixes/row_000/RETURNED.json",
+        "head_return_prefixes/row_000/VALIDATED.json",
+        "head_return_prefixes/row_000/actual.metadata.json",
+        "head_return_prefixes/row_000/actual.words.bin",
+        "head_return_prefixes/row_000/captured_00.metadata.json",
+        "head_return_prefixes/row_000/captured_00.words.bin"
+      ],
+      "name": "valid"
+    },
+    {
+      "calls": {
+        "describe": 2,
+        "encode": 2,
+        "helper": 1,
+        "validate": 1
+      },
+      "error": {
+        "message": "fixed synthetic semantic refusal",
+        "type": "ValueError"
+      },
+      "files": [
+        "head_return_prefixes/row_000/RETAINED.json",
+        "head_return_prefixes/row_000/RETURNED.json",
+        "head_return_prefixes/row_000/VALIDATION_FAILED.json",
+        "head_return_prefixes/row_000/actual.metadata.json",
+        "head_return_prefixes/row_000/actual.words.bin",
+        "head_return_prefixes/row_000/captured_00.metadata.json",
+        "head_return_prefixes/row_000/captured_00.words.bin"
+      ],
+      "name": "nonfinite"
+    },
+    {
+      "calls": {
+        "describe": 2,
+        "encode": 2,
+        "helper": 1,
+        "validate": 1
+      },
+      "error": {
+        "message": "fixed synthetic semantic refusal",
+        "type": "ValueError"
+      },
+      "files": [
+        "head_return_prefixes/row_000/RETAINED.json",
+        "head_return_prefixes/row_000/RETURNED.json",
+        "head_return_prefixes/row_000/VALIDATION_FAILED.json",
+        "head_return_prefixes/row_000/actual.metadata.json",
+        "head_return_prefixes/row_000/actual.words.bin",
+        "head_return_prefixes/row_000/captured_00.metadata.json",
+        "head_return_prefixes/row_000/captured_00.words.bin"
+      ],
+      "name": "wrong_shape"
+    },
+    {
+      "calls": {
+        "describe": 1,
+        "encode": 1,
+        "helper": 1,
+        "validate": 1
+      },
+      "error": {
+        "message": "fixed synthetic semantic refusal",
+        "type": "ValueError"
+      },
+      "files": [
+        "head_return_prefixes/row_000/RETAINED.json",
+        "head_return_prefixes/row_000/RETURNED.json",
+        "head_return_prefixes/row_000/VALIDATION_FAILED.json",
+        "head_return_prefixes/row_000/actual.metadata.json",
+        "head_return_prefixes/row_000/actual.words.bin"
+      ],
+      "name": "missing_capture"
+    },
+    {
+      "calls": {
+        "describe": 3,
+        "encode": 3,
+        "helper": 1,
+        "validate": 1
+      },
+      "error": {
+        "message": "fixed synthetic semantic refusal",
+        "type": "ValueError"
+      },
+      "files": [
+        "head_return_prefixes/row_000/RETAINED.json",
+        "head_return_prefixes/row_000/RETURNED.json",
+        "head_return_prefixes/row_000/VALIDATION_FAILED.json",
+        "head_return_prefixes/row_000/actual.metadata.json",
+        "head_return_prefixes/row_000/actual.words.bin",
+        "head_return_prefixes/row_000/captured_00.metadata.json",
+        "head_return_prefixes/row_000/captured_00.words.bin",
+        "head_return_prefixes/row_000/captured_01.metadata.json",
+        "head_return_prefixes/row_000/captured_01.words.bin"
+      ],
+      "name": "duplicate_capture"
+    },
+    {
+      "calls": {
+        "describe": 4,
+        "encode": 4,
+        "helper": 2,
+        "validate": 2
+      },
+      "error": {
+        "message": "fixed synthetic late parameter refusal",
+        "type": "ValueError"
+      },
+      "files": [
+        "POST_HEAD_PARAMETER_REFUSAL.json",
+        "head_return_prefixes/row_000/RETAINED.json",
+        "head_return_prefixes/row_000/RETURNED.json",
+        "head_return_prefixes/row_000/VALIDATED.json",
+        "head_return_prefixes/row_000/actual.metadata.json",
+        "head_return_prefixes/row_000/actual.words.bin",
+        "head_return_prefixes/row_000/captured_00.metadata.json",
+        "head_return_prefixes/row_000/captured_00.words.bin",
+        "head_return_prefixes/row_001/RETAINED.json",
+        "head_return_prefixes/row_001/RETURNED.json",
+        "head_return_prefixes/row_001/VALIDATED.json",
+        "head_return_prefixes/row_001/actual.metadata.json",
+        "head_return_prefixes/row_001/actual.words.bin",
+        "head_return_prefixes/row_001/captured_00.metadata.json",
+        "head_return_prefixes/row_001/captured_00.words.bin"
+      ],
+      "name": "late_parameter_refusal"
+    },
+    {
+      "calls": {
+        "describe": 2,
+        "encode": 2,
+        "helper": 1,
+        "validate": 0
+      },
+      "error": {
+        "message": "Returned metadata/prefix retained; complete serialization failed",
+        "type": "ReturnRetentionError"
+      },
+      "files": [
+        "head_return_prefixes/row_000/RETAINED.json",
+        "head_return_prefixes/row_000/RETURNED.json",
+        "head_return_prefixes/row_000/actual.metadata.json",
+        "head_return_prefixes/row_000/actual.words.bin",
+        "head_return_prefixes/row_000/captured_00.metadata.json",
+        "head_return_prefixes/row_000/captured_00.serialization_error.json"
+      ],
+      "name": "serialization_failure"
+    },
+    {
+      "calls": {
+        "describe": 2,
+        "encode": 1,
+        "helper": 1,
+        "validate": 0
+      },
+      "error": {
+        "message": "Returned metadata/prefix retained; complete serialization failed",
+        "type": "ReturnRetentionError"
+      },
+      "files": [
+        "head_return_prefixes/row_000/RETAINED.json",
+        "head_return_prefixes/row_000/RETURNED.json",
+        "head_return_prefixes/row_000/actual.metadata.json",
+        "head_return_prefixes/row_000/actual.serialization_error.json",
+        "head_return_prefixes/row_000/captured_00.metadata.json",
+        "head_return_prefixes/row_000/captured_00.words.bin"
+      ],
+      "name": "oversized_return"
+    },
+    {
+      "calls": {
+        "describe": 2,
+        "encode": 2,
+        "helper": 2,
+        "validate": 1
+      },
+      "error": {
+        "message": "[Errno 17] File exists: '/tmp/hepta_retention_qualification_first_29c21622cfa1/qualification/head_cases/create_only_collision/head_return_prefixes/row_000'",
+        "type": "FileExistsError"
+      },
+      "files": [
+        "head_return_prefixes/row_000/RETAINED.json",
+        "head_return_prefixes/row_000/RETURNED.json",
+        "head_return_prefixes/row_000/VALIDATED.json",
+        "head_return_prefixes/row_000/actual.metadata.json",
+        "head_return_prefixes/row_000/actual.words.bin",
+        "head_return_prefixes/row_000/captured_00.metadata.json",
+        "head_return_prefixes/row_000/captured_00.words.bin"
+      ],
+      "name": "create_only_collision"
+    },
+    {
+      "calls": {
+        "describe": 0,
+        "encode": 0,
+        "helper": 1,
+        "validate": 0
+      },
+      "error": {
+        "message": "A fixed row index and captured-return list are required",
+        "type": "ValueError"
+      },
+      "files": [],
+      "name": "invalid_index"
+    }
+  ],
+  "model_calls": 0,
+  "scope": "Synthetic byte callbacks and failure order only; no real tensor adapter execution",
+  "torch_imports": 0
+}
