@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.registry-retirement.root-readonly-review.v1",
+  "user_date": "2026-12-22",
+  "source_blob": "c29c2f2a1fa44a44be628fead2418ce8dc6964fb",
+  "source_pin": {
+    "bytes": 26735,
+    "sha256": "f06dada7c1b155b15c73d25246b33f8313d001fe7052b5ed8ca9ca8cbe3c3e19"
+  },
+  "full_semantic_source_read_lines": 548,
+  "scope": {
+    "old_roots": [
+      "ndu-generation-worker-observed-path-validation-282018167c22-v1",
+      "ndu-generation-worker-observed-path-validation-282018167c22-v5"
+    ],
+    "read_subtrees": [
+      "dependency_run_v1/cargo_home/registry/src",
+      "dependency_run_v1/cargo_home/registry/cache"
+    ],
+    "writes": "Only five create-only report files in a new independent probe_run_v1 directory",
+    "delete_rename_source_write_process_or_network_calls": 0,
+    "current_v6_not_written": true
+  },
+  "evidence_required": {
+    "ordinary_single_link_inputs": true,
+    "archive_member_file_hash_equal_to_source": true,
+    "all_non_archive_source_files_restricted_to_retained_Cargo_generated_raw": true,
+    "archive_and_source_second_full_hash": true,
+    "final_all_registered_metadata": true,
+    "old_root_references_separate_report_blob": "35eb18e296bc4aa3740a1d64b4c0d597ae59278c"
+  },
+  "limits": {
+    "read_and_expansion_bytes": 8589934592,
+    "combined_entries": 150000,
+    "output_bytes": 33554432,
+    "H_seconds": 240,
+    "memory_bytes": 1073741824,
+    "cpu_percent": 100
+  },
+  "claim": "Read-only recoverability probe. No deletion is performed or predeclared successful; a later exact cleanup must use observed identities.",
+  "actual": null
+}

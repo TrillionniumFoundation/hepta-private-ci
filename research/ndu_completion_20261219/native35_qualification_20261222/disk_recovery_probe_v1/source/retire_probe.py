@@ -478,3 +478,71 @@ def main():
         CURRENT = {"phase": "final_registered_metadata"}
         final_metadata()
         source_after, _, source_after_metadata = read_regular(SOURCE, source_metadata, limit=128 * 1024)
+        result["source_after"] = {"pin": source_after, "metadata": source_after_metadata}
+        need(source_after == source_pin, "source_full_bytes_before_after")
+        result["passed"] = True
+        CURRENT = None
+    except BaseException as exc:
+        result["first_error"] = error(exc)
+    result["discovered_packages"] = len(PACKAGES)
+    result["active_package"] = CURRENT
+    for name in ("SOURCE_MEMBERS.jsonl", "CARGO_GENERATED.jsonl", "PACKAGES.jsonl"):
+        if name in LOGS:
+            try:
+                LOGS[name].close()
+            except BaseException as exc:
+                CLEANUP.append({"phase": "close_" + name, **error(exc)})
+    if CLEANUP:
+        result["passed"] = False
+        if result["first_error"] is None:
+            result["first_error"] = {"type": "RuntimeError", "message": "report_cleanup_error"}
+    result["cost_before_result_write"] = dict(COST)
+    result["elapsed_seconds_before_result_write"] = time.monotonic() - START
+    result["report_files_before_result"] = {k: v.identity() for k, v in LOGS.items()}
+    terminal_error = None
+    if output_ready:
+        try:
+            writer = NewLog("RESULT.json")
+            writer.put(result, final=True)
+            writer.close()
+            manifest = NewLog("MANIFEST.json")
+            manifest.put({"schema": "hepta.registry-source-readonly-probe.manifest.v1",
+                          "files": {k: v.identity() for k, v in LOGS.items() if k != "MANIFEST.json"},
+                          "cost_before_manifest_write": dict(COST),
+                          "first_error": result["first_error"], "passed": result["passed"]}, final=True)
+            manifest.close()
+            clock(final=True)
+            need(metadata(OUTPUT.lstat())[:2] == output_metadata[:2] and
+                 OUTPUT.resolve(strict=True) == OUTPUT, "retained_owned_report_directory")
+            os.fsync(OUTPUT_FD)
+            COST["fsync_calls"] += 1
+        except BaseException as exc:
+            terminal_error = error(exc)
+    for name, writer in LOGS.items():
+        if not writer.closed:
+            try:
+                writer.close()
+            except BaseException as exc:
+                CLEANUP.append({"phase": "last_close_" + name, **error(exc)})
+                if terminal_error is None:
+                    terminal_error = error(exc)
+    if OUTPUT_FD is not None:
+        try:
+            os.close(OUTPUT_FD)
+        except BaseException as exc:
+            if terminal_error is None:
+                terminal_error = error(exc)
+        OUTPUT_FD = None
+    completed = result["passed"] and output_ready and terminal_error is None
+    summary = {"passed": completed, "deletion_authorized": False,
+               "verified_packages": result["verified_and_recorded_packages"],
+               "discovered_packages": result["discovered_packages"],
+               "first_error": result["first_error"], "terminal_error": terminal_error,
+               "result": LOGS["RESULT.json"].identity() if "RESULT.json" in LOGS else None,
+               "cost_after_reports": COST}
+    sys.stdout.write(json.dumps(summary, sort_keys=True, allow_nan=False) + "\n")
+    return 0 if completed else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
