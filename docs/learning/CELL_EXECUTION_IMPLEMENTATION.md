@@ -8,7 +8,8 @@ adds a typed cell-to-execution boundary around it.
 
 ## P0 — versioned execution boundary
 
-`codex-hepta-codex-adapter` now owns the following authority-free contracts:
+`codex-hepta-types` owns the following authority-free contracts;
+`codex-hepta-codex-adapter` re-exports them at its existing public boundary:
 
 - `CellExecutionIntentV1` — operation, cell, organ, generation, input and final-payload binding;
 - `ExecutionReceiptV1` — intent/generation/payload-bound observation and recovery posture;
@@ -48,7 +49,8 @@ worker lanes and group-commit metrics.
 
 The current `SharedWorkerPoolV1::drain` only increments
 `groups_drained` and `activations_drained`. The original API names
-`groups_prepared` and `activations_prepared` mirror those same scheduling
+`groups_prepared` / `activations_prepared` and
+`groups_dequeued` / `activations_dequeued` mirror those same scheduling
 counts. It does **not** claim successful
 worker execution, durable metric publication, or a verified external effect.
 `groups_committed` and `activations_committed` remain zero until an
@@ -64,6 +66,15 @@ remote boundary for cross-process, cross-host, external-agent and non-Rust consu
 The adapter must validate the intent, submit the exact final payload digest, and only
 return `RuntimeReceiptV1` after a terminal runtime observation. Runtime tool execution
 cannot mint Codex/model authority.
+
+The shared `execute_native_tool_intent(adapter, now_ms, intent)` entry point
+checks the complete native intent and absolute deadline **before** invoking the
+backend, then checks the returned `RuntimeReceiptV1` against the original
+intent **before** forwarding it. Call sites must use this verified entry point
+rather than trusting raw `NativeExecutionAdapter::execute` results. A structurally
+valid receipt remains untrusted as proof of an actual host effect until an
+independent host/observer and durable writer verify it. This gate does not
+provide a model or Final-use authorization.
 
 ## P4 — topology lifecycle
 
