@@ -1,0 +1,27 @@
+--- a/RECURSIVE_NDU_RELATION_ZH.md
++++ b/RECURSIVE_NDU_RELATION_ZH.md
+@@ -169,6 +169,8 @@
+ \]
+ \(N\) 为必要时的正交真鞅。相容区间上的唯一适定解给 nonlinear flow；优化需比较、可测选择、策略拼接和充分状态。一般 flow 不要求固定 \(\phi\)。
+ 
++以下匹配式仅限连续 Brownian 完整表示：\(N=0\)，或所有连续鞅噪声已并入联合 Brownian，且 \(Z\) 与范数相应扩张。一般正交 \(N\) 还贡献 \(\frac12\phi''d[N]^c\)（以及非强正交时的交叉 bracket）；跳项还贡献 \(\sum[\phi(Y)-\phi(Y_-)-\phi'(Y_-)\Delta Y]\)。这些项未处理前，式(6)不能作为一般合同线性化的充分条件。
++
+ 若要求 \(U=\phi(Y)\) 满足线性 driver \(dU=-(\alpha U+\beta)dt+\phi'(Y)Z^\top dB\)，在 \(\phi\in C^2,\phi'\ne0\) 下 Itô 匹配的必要充分式为
+ \[
+ f=\frac{\alpha\phi(Y)+\beta}{\phi'(Y)}
+--- a/CONTINUATION_CONTRACT.json
++++ b/CONTINUATION_CONTRACT.json
+@@ -52,9 +52,10 @@
+       "conditions": [
+         "N positive and finite",
+         "true-martingale integrability",
+-        "joint representation or required orthogonal term",
+-        "jump convention explicit",
+-        "compatible stopping/reset"
++        "continuous joint Brownian complete representation; N=0 or incorporated into extended Brownian/Z",
++        "jump convention explicit",
++        "compatible stopping/reset",
++        "a remaining general orthogonal martingale requires its bracket and jump terms; the displayed quadratic driver alone does not cover it"
+       ]
+     },
+     {
