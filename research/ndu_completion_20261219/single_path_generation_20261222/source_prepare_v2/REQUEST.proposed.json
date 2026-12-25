@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.single-path.source-prepare-request.v2",
+  "source_only": true,
+  "execution_ready": false,
+  "Root_only_dispatch": true,
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "cwd": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/source_prepare_v2",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/source_prepare_v2/materialize_sources.py",
+      "--source-bytes",
+      "14670",
+      "--source-sha256",
+      "d286640371747ee265a9b5d17d3085f0615603a97e121d400f6b926bb547be32"
+    ],
+    "timeout_seconds": 60,
+    "memory_max_bytes": 134217728,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-single-path-source-prepare-282018167c22-v2"
+  },
+  "inputs": [
+    {
+      "relative": "materialize_sources.py",
+      "path": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/source_prepare_v2/materialize_sources.py",
+      "bytes": 14670,
+      "sha256": "d286640371747ee265a9b5d17d3085f0615603a97e121d400f6b926bb547be32",
+      "blob_sha": "8487874043dd33bb8140e91b3dc4374537289a44"
+    },
+    {
+      "relative": "SOURCE_BUNDLE.json",
+      "path": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/source_prepare_v2/SOURCE_BUNDLE.json",
+      "bytes": 401773,
+      "sha256": "3bb3d5c1e7342daeb8c3fcb11c2368ee60a8935826e15672aa28dd93b68bb28b",
+      "blob_sha": "9794e31074f5b103536733c94779ea603d51a6ea"
+    }
+  ],
+  "interpreter": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "before_after_required": true
+  },
+  "output": {
+    "qualification_source_root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/qualification_source_v2",
+    "source_files": 36,
+    "source_bytes": 360588,
+    "report_root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/source_prepare_result_v2",
+    "normal_reports": [
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "late_failure_report": "FINALIZATION_FAILED.json",
+    "directory_creation": "The entry creates TARGET and OUTPUT with exist_ok=False. Root must not precreate either.",
+    "file_creation": "O_EXCL|O_NOFOLLOW,0600; directories0700",
+    "late_failure_readback": "not_attempted_emergency_write_only; verified=false; Root external read required"
+  },
+  "original_map": {
+    "name": "MATERIALIZATION_MAP.json",
+    "blob_sha": "183effcf8ece734ec2d237882b7ffc64384c2795",
+    "bytes": 13948,
+    "sha256": "2076af71acf07efefbb406ab7e349244685b138df8a8b16584a03472be768fd0",
+    "lines": 1
+  },
+  "original_execution_source_freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "blob_sha": "14e53613e2b4cdfcd0467dfc06d4926f58b6662d",
+    "bytes": 4391,
+    "sha256": "3d7b80cca87f43d50ee118013edbc5ad9e2ce7483c337c24489ed19de274d488",
+    "lines": 1
+  },
+  "original_execution_source_manifest": {
+    "name": "SOURCE_MANIFEST.json",
+    "blob_sha": "cfe42ad1236988ef775e32587dd31d681ed7f220",
+    "bytes": 8253,
+    "sha256": "1747369ee6833feffc3880b718ef1f2c6d44e5fceafc910a31daf105cc05f508",
+    "lines": 1
+  },
+  "parent_script": {
+    "name": "prepare_internal_law_sources.py",
+    "blob_sha": "d47400df0a6cfb9407bf97558e26f600a4b9aaa3",
+    "bytes": 13622,
+    "sha256": "387f6cf03e8000e42da54d31ef28f5d9185da32a0e1cb37856c17f555d7fb467",
+    "lines": 261
+  },
+  "exact_delta": {
+    "name": "FIXED32_TO_FIXED36.patch",
+    "blob_sha": "b9e6ed66fd2a49ed64cc2bf58a1973b40621b90d",
+    "bytes": 11477,
+    "sha256": "f14ea920ba0a138cc2ec64c8fbc7735c5a79ecf0ac7f0d8fa7a11f97bef88c05",
+    "lines": 163
+  },
+  "bounds": {
+    "H_seconds": 60,
+    "work_seconds": 45,
+    "final_seconds": 55,
+    "memory_bytes": 134217728,
+    "cpu_pct": 100,
+    "read_opens": 80,
+    "read_calls": 256,
+    "read_reserved_bytes": 33554432,
+    "max_read_file": 8388608,
+    "write_attempts": 39,
+    "write_calls": 128,
+    "total_write_bytes": 2097152,
+    "normal_write_cap": 1572864,
+    "failure_write_reserve": 524288,
+    "max_source_member_bytes": 65536,
+    "max_report_bytes": 1048576,
+    "max_manifest_bytes": 256,
+    "max_failure_bytes": 524288,
+    "directory_sync_opens": 8,
+    "inventory_entries": 36,
+    "max_runtime_source_bytes": 360588
+  },
+  "preconditions": [
+    "Root creates ROOT and PREP normally, then creates and verifies only the two declared prepare inputs at their fixed paths; canonical ordinary files and directories are required.",
+    "Root confirms TARGET and OUTPUT do not exist; existing names are errors, never deleted or overwritten.",
+    "Use this exact typed request and one stable idempotency key once. Preserve partial files and nonzero outcomes; no automatic re-key, retry, rollback or cleanup.",
+    "The bundle map and 36 candidate texts are bytes only. This stage does not use their Python syntax, JSON contents, functions, model state or runtime imports."
+  ],
+  "acceptance": [
+    "Actual integer zero with complete durable terminal H and both EOFs; a saved passed=true alone cannot override a later nonzero exit.",
+    "RESULT.passed=true, all36 files_before==files_after, exact inventory, both prepare inputs plus Python full SHA and nine-field metadata equal before/after.",
+    "All36 outputs equal the unmodified original map; both normal reports fully read back and OUTPUT/ROOT synced before final deadline.",
+    "Root fully reads actual reports and materialized files before any separate qualification request. No qualification AUTH or qualification output is created by this script."
+  ],
+  "non_actions": [
+    "no candidate parse/import/compile/exec",
+    "no model/AD/LP/RNG/training",
+    "no changes to old v1/v2 frozen candidates",
+    "no H qualification/capture dispatch"
+  ],
+  "actual_H": null
+}
