@@ -1,0 +1,70 @@
+{
+  "schema": "codex.hia.wire-negotiation-buffer-contract.v1",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_wire_negotiation",
+  "source_sha256": "15652f6fdc0226b7f59fb2792ac91e65c64319300007378b7171c54de532fe94",
+  "source_bytes": 11325,
+  "source_authority": {
+    "revision": "6c1b1596dc18b1fb00cf83340175d91fdbf20eb8",
+    "path": "codex-rs/hepta-wire/src/version.rs",
+    "blob": "9c2365c16d1cb2d59d1e3b9cffe63aa8bc77860c",
+    "sha256": "99f97e7d19d251d33a2be43f48b39bf7f0a7fb49d943d9a1277c2c11f5fba4ea",
+    "bytes": 11426,
+    "fixture": "hia/tests/fixtures/wire_negotiation_original.rs.gz"
+  },
+  "request": {
+    "word_encoding": "little-endian u64",
+    "header_words": [
+      "protocol=1",
+      "local_count",
+      "remote_count",
+      "local_capabilities",
+      "remote_capabilities",
+      "required_capabilities"
+    ],
+    "tail": "local versions, then remote versions, one u64 per version",
+    "count_bounds": [
+      1,
+      16
+    ],
+    "version_bounds": [
+      1,
+      65535
+    ],
+    "version_order": "strictly increasing per offer",
+    "length": "48 + 8 * (local_count + remote_count), exactly"
+  },
+  "reply": {
+    "bytes": 32,
+    "words": [
+      "protocol=1",
+      "tag",
+      "a",
+      "b"
+    ],
+    "tags": {
+      "0": "success: a is selected version 1 or 2; b is negotiated capabilities",
+      "1": "no common supported version: a=0, b=0",
+      "2": "missing required capabilities: a=request required bits, b=common capability bits",
+      "3": "unknown required capabilities: a=required bits outside mask 7, b=0"
+    }
+  },
+  "decisions": [
+    "Unknown required bits take precedence over version negotiation.",
+    "Prefer V2 if shared and common capabilities satisfy required bits plus metadata-bound digest.",
+    "V1 cannot satisfy required metadata-bound digest and removes that bit from successful capabilities.",
+    "Unrecognized future versions are ignored, not invented as negotiated versions.",
+    "With a shared supported version, unsatisfied capabilities report missing requirements; otherwise report no common version."
+  ],
+  "refusal": {
+    "invalid_request": 4294967295,
+    "short_output": 4294967294,
+    "precedence": "complete request framing and canonical version validation precede output capacity; domain decisions require a 32-byte reply"
+  },
+  "ownership": {
+    "source": "read only",
+    "output": "only the first 32 bytes on accepted frames; unchanged on refusal",
+    "workspace": "unused and unchanged"
+  },
+  "scope": "Version and capability negotiation only. Hello encoding, frame parsing, stream state, schemas, I/O and authentication remain owned by Rust."
+}

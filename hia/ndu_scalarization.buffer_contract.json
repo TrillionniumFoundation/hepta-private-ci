@@ -1,0 +1,69 @@
+{
+  "schema": "codex.hia.ndu-scalarization-buffer-contract.v1",
+  "source_sha256": "a018b5e68e8329c47955d7b9ad6d971cb8a18d0365b72dd68db9abc281586df9",
+  "source_bytes": 17236,
+  "source_authority": {
+    "revision": "abf7367b744829bf0fc1a052c756e7e2549de821",
+    "path": "codex-rs/hepta-ndu/src/scoring.rs",
+    "git_blob": "f47a251bdfc46bf2294bc18049c73b322f47808c",
+    "sha256": "84b3d8c6ba7daefd67b6676ffebe5234a125c5bdbc38def9e38a7d175202d9a7",
+    "fixture": "hia/tests/fixtures/ndu_pareto/scoring.rs.txt",
+    "manifest": "hia/tests/fixtures/ndu_pareto/original.json"
+  },
+  "arithmetic_profile": "signed-q32-nearest-ties-even-v1",
+  "byte_order": "little",
+  "input": {
+    "header_words": [
+      "protocol=1",
+      "candidate_count in 0..128",
+      "axis_count in 1..8"
+    ],
+    "axis_words": [
+      "direction: 0 maximize, 1 minimize",
+      "weight_present: 0 or 1",
+      "weight_raw signed i64 bits; zero if absent"
+    ],
+    "cell_words": [
+      "value_present: 0 or 1",
+      "value_raw signed i64 bits; zero if absent"
+    ],
+    "cell_order": "candidate first, then declared axis order",
+    "bytes": "24 + 24 * axes + 16 * candidates * axes"
+  },
+  "output": {
+    "header_words": [
+      "protocol=1",
+      "candidate_count",
+      "axis_count",
+      "status",
+      "completed_candidate_count",
+      "error_candidate; candidate_count if absent",
+      "error_axis; axis_count if absent",
+      "unique_winner_index_plus_one; zero otherwise",
+      "winner_count; zero on failure"
+    ],
+    "score_words": "one signed i64 score for each completed candidate; all other slots zero",
+    "bytes": "72 + 8 * candidates",
+    "status": {
+      "0": "success",
+      "1": "missing weight: IncompleteScalarization",
+      "2": "InvalidWeight(error_axis)",
+      "3": "weight sum differs from ONE: IncompleteScalarization",
+      "4": "MissingAxis(error_candidate,error_axis)",
+      "5": "Arithmetic at the first overflowing accumulation",
+      "6": "empty frontier: IncompleteScalarization"
+    }
+  },
+  "ordering": "Canonical ABI validation, capacity, then original weight lookup/range/sum; each candidate and axis in original order; commit a candidate score only after all of its axes. Preserve previous completed scores on a domain error; maximum and tie classification happen after every candidate.",
+  "abi": {
+    "invalid_return": 4294967295,
+    "short_return": 4294967294,
+    "invalid_before_short": true,
+    "source_unchanged": true,
+    "workspace_unchanged": true,
+    "unused_output_unchanged": true,
+    "output_unchanged_on_abi_rejection": true
+  },
+  "bounds": "Validated weight is in [0,2^32]. The magnitude product uses the full original signed value, a 64-bit low limb product and a 64-bit high limb product; its rounded quotient is at most 2^63. Signed accumulation remains checked.",
+  "scope": "Pure scalarization arithmetic and winner/tie decision. The typed owner retains identifier normalization, input-envelope validation, receipts, durable state and all effect authority."
+}

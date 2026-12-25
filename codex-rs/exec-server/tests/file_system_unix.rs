@@ -109,15 +109,6 @@ fn assert_normalized_path_rejected(error: &std::io::Error) {
     }
 }
 
-fn alias_root_candidate() -> Result<Option<PathBuf>> {
-    for root in [Path::new("/tmp").to_path_buf(), std::env::temp_dir()] {
-        if root.is_dir() && root.canonicalize().is_ok_and(|canonical| canonical != root) {
-            return Ok(Some(root));
-        }
-    }
-    Ok(None)
-}
-
 fn create_directory_symlink(target: &Path, alias: &Path) -> Result<()> {
     symlink(target, alias)?;
     Ok(())
@@ -991,9 +982,13 @@ async fn file_system_sandboxed_write_rejects_unwritable_path(
 async fn file_system_sandboxed_write_allows_explicit_alias_roots(
     implementation: FileSystemImplementation,
 ) -> Result<()> {
-    let Some(alias_root) = alias_root_candidate()? else {
-        return Ok(());
-    };
+    let alias_directory = TempDir::new()?;
+    let physical_root = alias_directory.path().canonicalize()?;
+    let real_root = physical_root.join("real");
+    let alias_root = physical_root.join("alias");
+    std::fs::create_dir(&real_root)?;
+    create_directory_symlink(&real_root, &alias_root)?;
+    assert_eq!(alias_root.canonicalize()?, real_root);
 
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;

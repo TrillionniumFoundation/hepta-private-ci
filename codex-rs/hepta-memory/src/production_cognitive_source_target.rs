@@ -215,6 +215,40 @@ impl CognitiveSourceOutboxTarget {
         format!("{}:{}", id.source_id.as_str(), id.revision)
     }
 
+    async fn complete_append(
+        transaction: sqlx::Transaction<'_, sqlx::Sqlite>,
+        appended: Result<SourceRevisionId, CognitiveStoreError>,
+    ) -> ProductionTargetOutcome {
+        let id = match appended {
+            Ok(id) => id,
+            Err(
+                CognitiveStoreError::Invalid(reason)
+                | CognitiveStoreError::AccessDenied(reason)
+                | CognitiveStoreError::Conflict(reason),
+            ) => return ProductionTargetOutcome::Rejected { reason },
+            Err(
+                CognitiveStoreError::Corrupt(reason) | CognitiveStoreError::Unavailable(reason),
+            ) => {
+                return ProductionTargetOutcome::Indeterminate { reason };
+            }
+            Err(error @ CognitiveStoreError::NativeBoundary(_)) => {
+                // Preserve the native integrity failure without committing the
+                // transaction or claiming a deterministic destination result.
+                return ProductionTargetOutcome::Indeterminate {
+                    reason: error.to_string(),
+                };
+            }
+        };
+        if let Err(error) = transaction.commit().await {
+            return ProductionTargetOutcome::Indeterminate {
+                reason: error.to_string(),
+            };
+        }
+        ProductionTargetOutcome::Committed {
+            receipt: Self::receipt(&id),
+        }
+    }
+
     async fn exact_count(
         &self,
         draft: &SourceDraft,
@@ -388,29 +422,11 @@ impl ProductionOutboxTarget for CognitiveSourceOutboxTarget {
                 };
             }
 
-            let id = match self
+            let appended = self
                 .store
                 .append_source_tx(&mut transaction, &self.access, &draft)
-                .await
-            {
-                Ok(id) => id,
-                Err(
-                    CognitiveStoreError::Invalid(reason)
-                    | CognitiveStoreError::AccessDenied(reason)
-                    | CognitiveStoreError::Conflict(reason),
-                ) => return ProductionTargetOutcome::Rejected { reason },
-                Err(
-                    CognitiveStoreError::Corrupt(reason) | CognitiveStoreError::Unavailable(reason),
-                ) => return ProductionTargetOutcome::Indeterminate { reason },
-            };
-            if let Err(error) = transaction.commit().await {
-                return ProductionTargetOutcome::Indeterminate {
-                    reason: error.to_string(),
-                };
-            }
-            ProductionTargetOutcome::Committed {
-                receipt: Self::receipt(&id),
-            }
+                .await;
+            Self::complete_append(transaction, appended).await
         })
     }
 }

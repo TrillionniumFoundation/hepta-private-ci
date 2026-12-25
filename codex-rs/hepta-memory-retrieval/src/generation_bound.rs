@@ -33,6 +33,15 @@ use codex_hepta_types::StableId;
 
 use crate::engram::EngramRecallReceiptV1;
 
+#[cfg(any(feature = "hia-native", test))]
+#[path = "generation_bound_order_native.rs"]
+mod order_native;
+
+#[cfg(feature = "hia-native")]
+pub(crate) use order_native::order_admitted_scores;
+#[cfg(test)]
+pub(crate) use order_native::order_admitted_scores_with;
+
 pub const MAX_GENERATION_BOUND_CANDIDATES: usize = 512;
 pub const MAX_GENERATION_BOUND_RESULTS: usize = 16;
 const CUE_DOMAIN: &[u8] = b"hepta.memory-cue.v1";
@@ -900,6 +909,9 @@ pub fn build_candidate_union(
         .into_values()
         .map(UnionBuilder::finish)
         .collect::<Vec<_>>();
+    #[cfg(feature = "hia-native")]
+    order_native::order(&mut entries)?;
+    #[cfg(not(feature = "hia-native"))]
     entries.sort_by(|left, right| {
         right
             .weighted_score

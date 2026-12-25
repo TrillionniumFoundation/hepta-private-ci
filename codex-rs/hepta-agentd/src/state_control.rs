@@ -88,32 +88,50 @@ impl AgentdState {
                 let mut capabilities = vec![
                     crate::AgentdCapability::new(
                         crate::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2,
-                        1,
-                        0,
+                        /*major*/ 1,
+                        /*minor*/ 0,
                     )
                     .map_err(AgentdError::Protocol)?,
                 ];
+                if self
+                    .production_writer
+                    .get()
+                    .is_some_and(|host| host.production_mutation().is_some())
+                {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            crate::PRODUCTION_WRITER_RECOVERY_CAPABILITY,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
                 if self.automation_effect_host().is_some() {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT,
-                            1,
-                            0,
+                            /*major*/ 1,
+                            /*minor*/ 0,
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
                 }
                 if self.evidence.get().is_some() {
                     capabilities.push(
-                        crate::AgentdCapability::new("kernel.evidence", 1, 0)
-                            .map_err(AgentdError::Protocol)?,
+                        crate::AgentdCapability::new(
+                            "kernel.evidence",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
                     );
                 }
                 capabilities.push(
                     crate::AgentdCapability::new(
                         crate::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY,
-                        1,
-                        0,
+                        /*major*/ 1,
+                        /*minor*/ 0,
                     )
                     .map_err(AgentdError::Protocol)?,
                 );
@@ -127,16 +145,20 @@ impl AgentdState {
                 );
                 if self.objective_runtime.get().is_some() {
                     capabilities.push(
-                        crate::AgentdCapability::new("objective.start", 1, 0)
-                            .map_err(AgentdError::Protocol)?,
+                        crate::AgentdCapability::new(
+                            "objective.start",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
                     );
                 }
                 if self.canonical_intelligence_enabled() {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_CANONICAL_INTELLIGENCE_V1,
-                            1,
-                            0,
+                            /*major*/ 1,
+                            /*minor*/ 0,
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
@@ -179,6 +201,39 @@ impl AgentdState {
                 required_ports_ready,
                 admission_open,
             }),
+            crate::AgentdMethod::ProductionWriterRecoverySnapshot => {
+                if fenced || lifecycle != AgentLifecycle::Running {
+                    return Err(AgentdError::GenerationFenced(
+                        "production recovery snapshot requires the current running generation"
+                            .to_string(),
+                    ));
+                }
+                let host = self.production_writer.get().ok_or_else(|| {
+                    AgentdError::Invalid("no verified production writer is configured".to_string())
+                })?;
+                let snapshot =
+                    crate::production_writer_bootstrap::production_writer_recovery_snapshot_v1(
+                        host,
+                        &self.identity,
+                    )
+                    .await?;
+                // The signed writer lease can still be valid after Supervisor
+                // changes the serving generation during the SQLite await.
+                self.refresh_generation()?;
+                {
+                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                    if runtime.fenced
+                        || runtime.lifecycle != AgentLifecycle::Running
+                        || runtime.current_generation != current_generation
+                    {
+                        return Err(AgentdError::GenerationFenced(
+                            "production recovery snapshot generation changed during capture"
+                                .to_string(),
+                        ));
+                    }
+                }
+                AgentdPayload::ProductionWriterRecoverySnapshot(snapshot)
+            }
             crate::AgentdMethod::Drain => {
                 AgentdPayload::Drain(self.request_drain(automation.as_ref()).await?)
             }
@@ -1055,6 +1110,9 @@ impl AgentdState {
             }
             CognitiveStoreError::Invalid(message) => Err(AgentdError::Invalid(message)),
             CognitiveStoreError::Conflict(message) => Err(AgentdError::Protocol(message)),
+            error @ CognitiveStoreError::NativeBoundary(_) => {
+                Err(AgentdError::CognitiveStore(error))
+            }
         }
     }
 
@@ -1409,3 +1467,7 @@ fn now_seconds() -> Result<i64, AgentdError> {
     i64::try_from(seconds)
         .map_err(|_| AgentdError::Protocol("system clock exceeds i64 seconds".to_string()))
 }
+
+#[cfg(test)]
+#[path = "state_cognitive_boundary_tests.rs"]
+mod cognitive_boundary_tests;

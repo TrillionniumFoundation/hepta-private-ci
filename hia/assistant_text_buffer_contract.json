@@ -1,0 +1,51 @@
+{
+  "schema": "codex.hia.assistant-text-buffer-contract.v1",
+  "module": "assistant_text",
+  "symbol": "codex_hia_assistant_text",
+  "source_path": "hia/assistant_text.hepta",
+  "source_bytes": 13738,
+  "source_sha256": "849d40266d15d7b0c92a6be427b4806f515eff347006d08bacd567845f6171df",
+  "compiler_revision": "0de5657a80f96b138525ac7ee9ce11712a83a10d",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "source_bytes_exact": 64,
+  "source_words": [
+    "version=1",
+    "operation: push=0, finish=1, is_empty=2",
+    "plan_mode: 0 or 1",
+    "phase: begin=0, citation_result=1, plan_result=2, plan_tail=3",
+    "visible byte length",
+    "citation element count",
+    "plan segment count",
+    "reserved=0"
+  ],
+  "result_bytes_exact": 96,
+  "result_words": "The complete original 8-word request, then action, next_phase, boolean value, reserved=0.",
+  "actions": {
+    "1": "citation.push_str(input), next=1",
+    "2": "citation.finish(), next=1",
+    "3": "return citation visible and extracted, next=4",
+    "4": "plan.push_str(citation.visible), including empty input, next=2",
+    "5": "return plan visible/segments and citation extracted, next=4",
+    "6": "plan.finish(), next=3",
+    "7": "append complete tail visible/segments, then return with citation extracted, next=4",
+    "8": "return plan without an empty tail, with citation extracted, next=4",
+    "9": "return is_empty boolean, next=4"
+  },
+  "frame_validation": "Only exact 64-byte, version 1, reserved 0 frames are admitted. Begin observations are zero. Citation results have zero plan segments. Plan results require plan_mode=1 and zero citation count. Tail also requires operation=finish. is_empty requires mode=0 and phase=0; all three counts remain full u64.",
+  "return_success": 96,
+  "return_invalid": 4294967295,
+  "return_short_output": 4294967294,
+  "precedence": "Validate the complete input frame, then output capacity. No writes occur before both checks succeed.",
+  "effects": "Only output[0..96] is written on success. Source, workspace, external guards and the output tail stay unchanged. No pointer is retained.",
+  "sequence": "Every public push/finish starts phase 0; HIA advances 0->1->[2->[3]]->4. No permanent EOF state is introduced. Child parsers retain their own original reset behavior.",
+  "authority": {
+    "path": "hia/tests/assistant_text_oracle_sources.json",
+    "sha256": "5b6f77d08aafde2ffdb6f17a1b4515da87cabeb37bf3a408b2eb6cb92d9c3be6",
+    "revision": "5c07ad6792d73357f3678a27874d0565a479d474"
+  },
+  "corpus": {
+    "path": "hia/tests/assistant_text_oracle_inputs.json",
+    "sha256": "6a163443369a00b77a7b54b0ca607366af380c6e02c57e5a685b3cdc681f7dda"
+  },
+  "native_scope": "Linux x86-64 GNU, opt-in hia-native assistant composition. Rust retains unbounded containers and executes child calls commanded by HIA. No whole Codex or installed CLI closure claim."
+}

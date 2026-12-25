@@ -1,0 +1,104 @@
+{
+  "schema": "codex.hia.cognitive-context-lease.buffer-contract.v1",
+  "module": "cognitive_context_lease",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "limits": {
+    "borrowed_buffer_capacity": 1048576,
+    "private_lease_capacity": 1024,
+    "source_max_bytes": 196768,
+    "output_max_bytes": 204992,
+    "workspace_bytes": 0,
+    "lease_duration_seconds": 1
+  },
+  "source": {
+    "byte_order": "little-endian",
+    "header_bytes": 160,
+    "row_bytes": 192,
+    "operations": {
+      "0": "cleanup and eviction plan before the existing host insert",
+      "1": "final-use lease validation"
+    },
+    "header": {
+      "0": "u64 version=1",
+      "8": "u64 operation",
+      "16": "u64 row count <=1024",
+      "24": "u64 query key intern ID; zero for cleanup",
+      "32": "u64 query wire receipt intern ID; zero for cleanup",
+      "40": "u64 clock nonnegative flag (0 or 1)",
+      "48": "u64 full clock seconds magnitude",
+      "56": "u64 clock nanoseconds <1e9",
+      "64": "u64 query retrieval presence",
+      "72": "32 query retrieval digest bytes",
+      "104": "u64 query ranker presence",
+      "112": "32 query ranker digest bytes",
+      "144": "u64 original capacity=1024",
+      "152": "u64 reserved=0"
+    },
+    "row": {
+      "0": "u64 complete-string key intern ID; strictly ascending nonzero",
+      "8": "u64 complete-string wire receipt intern ID; nonzero",
+      "16": "u64 expiry nonnegative flag",
+      "24": "u64 full expiry seconds magnitude",
+      "32": "u64 expiry nanoseconds <1e9",
+      "40": "32 authenticated receipt digest bytes",
+      "72": "32 request binding digest bytes",
+      "104": "u64 retrieval presence",
+      "112": "32 retrieval digest bytes",
+      "144": "u64 ranker presence",
+      "152": "32 ranker digest bytes",
+      "184": "u64 reserved=0"
+    },
+    "canonical": "Negative zero is rejected. Absent optional digests have zero bytes. Cleanup query identity and optional fields are zero. Every admitted table row is validated before any output write."
+  },
+  "output": {
+    "header_bytes": 32,
+    "header": {
+      "0": "u64 version=1",
+      "8": "u64 domain status",
+      "16": "u64 removal count",
+      "24": "u64 reserved=0"
+    },
+    "echo": "exact source bytes at output offset32",
+    "removals": "ascending zero-based u64 source-row indices after the source echo; cleanup only",
+    "capacity": "cleanup requires 32+source.len()+8*rows; validation requires 32+source.len()",
+    "written": "32+source.len()+8*removal_count",
+    "status": {
+      "0": "success",
+      "1": "unknown process-generation plan",
+      "2": "expired monotonic lease",
+      "3": "wire receipt changed",
+      "4": "retrieval profile changed",
+      "5": "ranker policy changed",
+      "6": "authenticated binding lost"
+    },
+    "abi_errors": {
+      "4294967294": "insufficient output; checked after complete structural validation",
+      "4294967295": "invalid source or nonzero workspace"
+    },
+    "failure_effects": "ABI errors do not change source, output or workspace. Valid semantic rejection returns a fully echoed read-only plan; the typed owner does not mutate."
+  },
+  "time_representation": {
+    "origin": "original ContextPlanningHostV1.started Instant; original sampling point unchanged",
+    "encoding": "sign plus complete Duration seconds and nanoseconds relative to origin",
+    "proof": "A Duration has u64 seconds and a nanosecond remainder below1e9. No lossy conversion or rounding occurs. Comparisons use sign and lexicographic seconds/nanoseconds, reversing magnitude order for negative timestamps. Rust oracle uses independent exact i128 nanoseconds; u64::MAX*1e9+999999999 is below i128::MAX."
+  },
+  "decision_order": {
+    "cleanup": "Retain only expiry>sampled now, then if retained count>=1024 remove the first minimum expiry in original BTreeMap order, before the unchanged host insertion. Even replacement of an existing key follows eviction first.",
+    "validation": "unknown -> expired -> wire receipt -> retrieval optional identity -> ranker optional identity -> nonzero authenticated/request binding -> success",
+    "host_precedence": "Registration nonzero binding digests and plan presence precede mutex acquisition exactly as before. Key/hash derivation, original live authority awaits and owner-cut revalidation remain outside HIA."
+  },
+  "scope": {
+    "authored_from_revision": "cf09b712e1e74e001613b13b876e6a1c0672d9e9",
+    "producer": "locked ef784 current source-producer plus archive and ELF naming selections; new84th module",
+    "no_code_dependency": "Root's separate21-file continuous_time candidate",
+    "owner": "original process-local Mutex/BTreeMap owner; no persistent owner migration",
+    "string_domain": "Complete strings are interned without truncation or a new length limit. BTreeMap lexicographic key order is retained by ascending IDs.",
+    "caller_partial_state": {
+      "original_prefix": "cognitive_context_core::read_with_retrieval_context_and_learning calls optional CognitiveRetrievalLearningSink::append_with_delivery_policy before returning its response/cut to the outer wrapper.",
+      "retained_order": "core owner cut -> optional retrieval journal append -> outer live retrieval/ranker reads, authenticated plan and compatibility checks -> original outer owner-cut revalidation -> registration digest/plan/lock checks -> HIA cleanup plan -> existing map insertion",
+      "refusal_boundary": "A native ABI refusal changes no lease-map rows and authorizes no later insertion. A prior committed retrieval journal prefix remains as originally ordered. No cross-owner atomic rollback is claimed.",
+      "validation_route": "CognitiveContextRevalidate obtains the current retrieval/ranker identities, validates the existing local lease, then performs the unchanged core owner/cut checks; final control generation/readiness fences remain unchanged."
+    }
+  }
+}

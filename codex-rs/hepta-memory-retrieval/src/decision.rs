@@ -242,7 +242,8 @@ pub fn observe_retrieval_assignment(
         let admitted_union = crate::engram::build_admitted_union(&union.union, &admitted)
             .map_err(|error| AssignmentErrorV1::InvalidRecall(error.to_string()))?;
         let (expected_support, expected_selection) =
-            crate::engram::select_engram_candidates(&admitted_union, policy, engram);
+            crate::engram::select_engram_candidates(&admitted_union, policy, engram)
+                .map_err(|error| AssignmentErrorV1::InvalidRecall(error.to_string()))?;
         let disposition_allowed = [
             crate::engram::EngramContradictionPolicy::ForceAbstention,
             crate::engram::EngramContradictionPolicy::DeferToRetrieval,

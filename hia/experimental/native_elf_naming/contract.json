@@ -1,0 +1,45 @@
+{
+  "abi": "three borrowed buffers, u32 result in u64",
+  "architecture": "ELF64 little-endian x86-64 ET_REL",
+  "buffer_ownership": "caller provides valid disjoint borrowed buffers",
+  "capacity": {
+    "input_bytes": 1048576,
+    "output_bytes": 1048576,
+    "workspace_bytes": 0
+  },
+  "elf": "canonical header, section order/fields/offsets, string tables and zero padding; exactly null, local .text, defined global f0 symbols",
+  "entry": "f0",
+  "failure_output": "untouched",
+  "input_mutation": false,
+  "name": {
+    "max_bytes": 127,
+    "min_bytes": 11,
+    "prefix": "codex_hia_",
+    "suffix": "lowercase ASCII letters, decimal digits or underscore"
+  },
+  "other_boundaries": [
+    "FD adapter two-symbol rename",
+    "producer budget .text extraction"
+  ],
+  "output_tail": "untouched",
+  "packet": {
+    "exact_length": true,
+    "header": "four little-endian u64: version, profile, object length, name length",
+    "payload": "name bytes then complete object bytes",
+    "profiles": {
+      "1": "six-section pinned compiler object",
+      "2": "seven-section pinned scalar object; empty .rela.text removed"
+    },
+    "version": 1
+  },
+  "preserved": "all .text bytes and all three symbol entries including value and size",
+  "production_integrated": false,
+  "relocation": "only the scalar profile empty .rela.text is admitted; nonempty or extra relocations reject",
+  "result": {
+    "invalid": 4294967295,
+    "short_output": 4294967294,
+    "success": "used output bytes"
+  },
+  "schema": "codex.hia.experimental-elf-naming-contract.v1",
+  "status": "experimental"
+}

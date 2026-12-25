@@ -47,7 +47,8 @@ fn compiler_composes_into_admitted_v2_transport_without_serializing_authority()
         CONTEXT_COMPILATION_WIRE_SCHEMA_V2
     );
 
-    let decoded = decode_compilation_receipt_wire_v2(&envelope)?;
+    let transported = WireEnvelopeV2::decode(&envelope.encode())?;
+    let decoded = decode_compilation_receipt_wire_v2(&transported)?;
     assert_eq!(decoded.compilation_id, receipt.compilation_id.to_string());
     assert_eq!(decoded.context_digest, receipt.context_digest.to_string());
     assert!(!String::from_utf8_lossy(envelope.payload()).contains("authority"));
@@ -72,7 +73,7 @@ fn context_wire_rejects_unknown_fields_and_duplicate_id_partitions() -> Result<(
         .into_bytes(),
     )?;
     assert!(matches!(
-        decode_compilation_receipt_wire_v2(&invalid),
+        decode_compilation_receipt_wire_v2(&WireEnvelopeV2::decode(&invalid.encode())?),
         Err(ContextWireError::Codec(SchemaCodecError::Rejected(
             "context compilation schema rejected"
         )))
@@ -88,7 +89,7 @@ fn context_wire_rejects_unknown_fields_and_duplicate_id_partitions() -> Result<(
         .into_bytes(),
     )?;
     assert!(matches!(
-        decode_compilation_receipt_wire_v2(&duplicate),
+        decode_compilation_receipt_wire_v2(&WireEnvelopeV2::decode(&duplicate.encode())?),
         Err(ContextWireError::Codec(SchemaCodecError::Rejected(
             "duplicate context id"
         )))
@@ -104,7 +105,7 @@ fn context_wire_rejects_unknown_fields_and_duplicate_id_partitions() -> Result<(
         .into_bytes(),
     )?;
     assert!(matches!(
-        decode_compilation_receipt_wire_v2(&wrong_producer),
+        decode_compilation_receipt_wire_v2(&WireEnvelopeV2::decode(&wrong_producer.encode())?),
         Err(ContextWireError::UnexpectedProducer(_))
     ));
     Ok(())

@@ -18,6 +18,8 @@ use codex_hepta_learning_artifacts::write_registry_snapshot;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 fn hash(value: &str) -> Digest32 {
@@ -640,4 +642,384 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
         .unwrap()
         .unwrap()
         .unwrap();
+}
+
+#[test]
+fn loaded_model_preserves_negative_values_and_original_order_for_ties() {
+    let original = vec![
+        item("negative"),
+        item("tie-first"),
+        item("tie-second"),
+        item("zero"),
+    ];
+    let fixture = fixture(&original, &[-10, 5, 5, 0]);
+    let payload_before = std::fs::read(fixture.directory.path().join("payload")).unwrap();
+    let snapshot_before = std::fs::read(fixture.directory.path().join("snapshot")).unwrap();
+    let mut ranked = original.clone();
+    let observation = fixture
+        .ranker
+        .rank(&owner(), /*generation*/ 1, "lemon", &mut ranked)
+        .unwrap();
+    assert_eq!(
+        observation,
+        CognitiveRankObservation {
+            policy_digest: fixture.ranker.policy_digest,
+            propensity: ProbabilityQ32::ONE,
+            applied: true,
+        }
+    );
+    assert_eq!(
+        ranked,
+        vec![
+            original[1].clone(),
+            original[2].clone(),
+            original[3].clone(),
+            original[0].clone()
+        ]
+    );
+    assert_eq!(
+        fixture.ranker.metrics(),
+        CognitiveRankerMetricsV1 {
+            rankings_applied: 1,
+            ..CognitiveRankerMetricsV1::default()
+        }
+    );
+    assert_eq!(
+        std::fs::read(fixture.directory.path().join("payload")).unwrap(),
+        payload_before
+    );
+    assert_eq!(
+        std::fs::read(fixture.directory.path().join("snapshot")).unwrap(),
+        snapshot_before
+    );
+}
+
+#[cfg(all(test, feature = "hia-native"))]
+#[derive(Clone, Copy)]
+enum MalformedLearnedOrderReply {
+    Duplicate,
+    OutOfRange,
+}
+
+#[cfg(all(test, feature = "hia-native"))]
+impl MalformedLearnedOrderReply {
+    fn expected_error(self) -> &'static str {
+        match self {
+            Self::Duplicate => "native learned ordering returned a duplicate index",
+            Self::OutOfRange => "native learned ordering returned an out-of-range index",
+        }
+    }
+}
+
+#[cfg(all(test, feature = "hia-native"))]
+fn install_malformed_order_reply(
+    fixture: &mut Fixture,
+    malformed: MalformedLearnedOrderReply,
+) -> Arc<AtomicU64> {
+    let calls = Arc::new(AtomicU64::new(/*v*/ 0));
+    let invocation_count = Arc::clone(&calls);
+    let invoke: learned_order_native::TestOrderingInvoker =
+        Arc::new(move |source, output, workspace| {
+            invocation_count.fetch_add(/*val*/ 1, Ordering::Relaxed);
+            // Real fitted predictions must pass through the existing encoder.
+            assert_eq!(source.len(), 32);
+            assert_eq!(&source[0..8], &1_u64.to_le_bytes());
+            assert_eq!(&source[8..16], &2_u64.to_le_bytes());
+            assert_eq!(&source[16..24], &0_i64.to_le_bytes());
+            assert_eq!(&source[24..32], &10_i64.to_le_bytes());
+            assert_eq!(output.len(), 32);
+            assert_eq!(workspace.len(), 16);
+            output.fill(/*value*/ 0);
+            output[0..8].copy_from_slice(&1_u64.to_le_bytes());
+            output[8..16].copy_from_slice(&2_u64.to_le_bytes());
+            // A valid first index would move item two if the caller mutated
+            // before the complete permutation had passed the real decoder.
+            output[16..24].copy_from_slice(&1_u64.to_le_bytes());
+            let second = match malformed {
+                MalformedLearnedOrderReply::Duplicate => 1_u64,
+                MalformedLearnedOrderReply::OutOfRange => 2_u64,
+            };
+            output[24..32].copy_from_slice(&second.to_le_bytes());
+            let written = 32;
+            Ok(written)
+        });
+    Arc::get_mut(&mut fixture.ranker)
+        .unwrap()
+        .ordering_test_invoke = Some(invoke);
+    calls
+}
+
+#[cfg(all(test, feature = "hia-native"))]
+fn assert_order_failure_state(fixture: &Fixture, calls: &AtomicU64, failures: u64) {
+    assert!(fixture.ranker.cache.lock().unwrap().is_none());
+    assert_eq!(calls.load(Ordering::Relaxed), 1);
+    assert_eq!(
+        fixture.ranker.metrics(),
+        CognitiveRankerMetricsV1 {
+            ranker_unavailable: failures,
+            ..CognitiveRankerMetricsV1::default()
+        }
+    );
+}
+
+#[cfg(all(test, feature = "hia-native"))]
+#[test]
+fn malformed_native_order_consumes_cache_without_partial_reorder_or_automatic_reload() {
+    for malformed in [
+        MalformedLearnedOrderReply::Duplicate,
+        MalformedLearnedOrderReply::OutOfRange,
+    ] {
+        let original = vec![item("one"), item("two")];
+        let mut fixture = fixture(&original, &[0, 10]);
+        let payload_before = std::fs::read(fixture.directory.path().join("payload")).unwrap();
+        let snapshot_before = std::fs::read(fixture.directory.path().join("snapshot")).unwrap();
+        let calls = install_malformed_order_reply(&mut fixture, malformed);
+        let mut ranked = original.clone();
+        let error = fixture
+            .ranker
+            .rank(&owner(), /*generation*/ 1, "lemon", &mut ranked)
+            .unwrap_err();
+        assert_eq!(error, malformed.expected_error());
+        assert_eq!(ranked, original);
+        assert_order_failure_state(&fixture, &calls, /*failures*/ 1);
+
+        // Removing the injected reply does not restore the consumed candidate.
+        Arc::get_mut(&mut fixture.ranker)
+            .unwrap()
+            .ordering_test_invoke = None;
+        let error = fixture
+            .ranker
+            .rank(&owner(), /*generation*/ 1, "lemon", &mut ranked)
+            .unwrap_err();
+        assert_eq!(error, "ranker unavailable; explicit reload required");
+        assert_eq!(ranked, original);
+        assert_order_failure_state(&fixture, &calls, /*failures*/ 2);
+        assert_eq!(
+            std::fs::read(fixture.directory.path().join("payload")).unwrap(),
+            payload_before
+        );
+        assert_eq!(
+            std::fs::read(fixture.directory.path().join("snapshot")).unwrap(),
+            snapshot_before
+        );
+    }
+}
+
+#[cfg(all(test, feature = "hia-native"))]
+#[test]
+fn native_order_failure_hook_preserves_identity_input_and_unsupported_precedence() {
+    let original = vec![item("one"), item("two")];
+    let mut fixture = fixture(&original, &[0, 10]);
+    let calls = install_malformed_order_reply(&mut fixture, MalformedLearnedOrderReply::Duplicate);
+    let foreign = AgentId::parse("00000000-0000-4000-8000-000000000120").unwrap();
+    let mut oversized = vec![original[0].clone(); 1025];
+    let oversized_before = oversized.clone();
+    let error = fixture
+        .ranker
+        .rank(&foreign, /*generation*/ 2, "", &mut oversized)
+        .unwrap_err();
+    assert_eq!(error, "ranking host belongs to another agent generation");
+    assert_eq!(oversized, oversized_before);
+    let error = fixture
+        .ranker
+        .rank(&owner(), /*generation*/ 1, "", &mut oversized)
+        .unwrap_err();
+    assert_eq!(error, "ranking candidates exceed cognitive read bound");
+    assert_eq!(oversized, oversized_before);
+
+    let mut ranked = original.clone();
+    let error = fixture
+        .ranker
+        .rank(&owner(), /*generation*/ 1, "", &mut ranked)
+        .unwrap_err();
+    assert_eq!(error, "ranking query outside bounded read profile");
+    let observation = fixture
+        .ranker
+        .rank(&owner(), /*generation*/ 1, "unseen", &mut ranked)
+        .unwrap();
+    assert!(!observation.applied);
+    assert_eq!(ranked, original);
+    assert_eq!(calls.load(Ordering::Relaxed), 0);
+    assert!(fixture.ranker.cache.lock().unwrap().is_some());
+    assert_eq!(
+        fixture.ranker.metrics(),
+        CognitiveRankerMetricsV1 {
+            unsupported_abstentions: 1,
+            identity_rejections: 1,
+            input_rejections: 2,
+            ..CognitiveRankerMetricsV1::default()
+        }
+    );
+}
+
+#[cfg(all(test, feature = "hia-native"))]
+#[tokio::test]
+async fn sqlite_context_native_order_failure_closes_ranker_without_registering_lease() {
+    use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
+    use codex_hepta_cognitive_store::DurableCognitiveStoreError as CognitiveStoreError;
+    use codex_hepta_memory::CognitiveAccess;
+    use codex_hepta_memory::CognitiveScope;
+    use codex_hepta_memory::LedgerSourceKind;
+    use codex_hepta_memory::MemoryDraft;
+    use codex_hepta_memory::MemoryLifecycleState;
+    use codex_hepta_memory::MemoryRevisionDraft;
+    use codex_hepta_memory::MemoryVerification;
+    use codex_hepta_memory::SourceDraft;
+    use codex_hepta_paths::HeptaFleetRoot;
+
+    use crate::cognitive_context::CognitiveContextError;
+    use crate::cognitive_context::ContextPlanningHostV1;
+    use crate::cognitive_context::read_with_retrieval_context_and_learning;
+
+    for malformed in [
+        MalformedLearnedOrderReply::Duplicate,
+        MalformedLearnedOrderReply::OutOfRange,
+    ] {
+        let directory = tempfile::tempdir().unwrap();
+        let fleet = directory.path().join("fleet");
+        std::fs::create_dir(&fleet).unwrap();
+        let fleet = std::fs::canonicalize(&fleet).unwrap();
+        let layout = HeptaFleetRoot::parse(fleet)
+            .unwrap()
+            .layout()
+            .agent(&owner());
+        let store = CognitiveStore::open(&layout).await.unwrap();
+        let access = CognitiveAccess::agent_private(owner());
+        let scope = CognitiveScope::AgentPrivate;
+        let citation = store
+            .append_source(
+                &access,
+                &SourceDraft {
+                    scope: scope.clone(),
+                    kind: LedgerSourceKind::ExplicitMemoryDirective,
+                    event_key: "native-order-failure-source".to_string(),
+                    content: b"verified lemon orchard descriptions".to_vec(),
+                    observed_at_unix_seconds: 100,
+                },
+            )
+            .await
+            .unwrap();
+        for name in ["alpha", "beta"] {
+            store
+                .remember_memory(
+                    &access,
+                    &MemoryDraft {
+                        stable_key: name.to_string(),
+                        revision: MemoryRevisionDraft {
+                            scope: scope.clone(),
+                            content: format!("verified lemon orchard {name}"),
+                            verification: MemoryVerification::Verified,
+                            lifecycle: MemoryLifecycleState::Active,
+                            valid_from_unix_seconds: 100,
+                            valid_to_unix_seconds: None,
+                            citations: vec![citation.clone()],
+                        },
+                    },
+                )
+                .await
+                .unwrap();
+        }
+
+        let baseline_plans = ContextPlanningHostV1::default();
+        let baseline = read_with_retrieval_context_and_learning(
+            &baseline_plans,
+            &store,
+            &owner(),
+            /*body_generation*/ 1,
+            "lemon",
+            /*limit*/ 4,
+            /*ranker*/ None,
+            /*current_retrieval*/ None,
+            /*learning_sink*/ None,
+            /*request_id*/ None,
+        )
+        .await
+        .unwrap();
+        assert_eq!(baseline.items.len(), 2);
+        // Positive control: the observer sees a real successful registration.
+        assert_eq!(baseline_plans.test_registered_lease_count().unwrap(), 1);
+        let mut fixture = fixture(&baseline.items, &[0, 10]);
+        let payload_before = std::fs::read(fixture.directory.path().join("payload")).unwrap();
+        let snapshot_before = std::fs::read(fixture.directory.path().join("snapshot")).unwrap();
+        let calls = install_malformed_order_reply(&mut fixture, malformed);
+        let failed_plans = ContextPlanningHostV1::default();
+        assert_eq!(failed_plans.test_registered_lease_count().unwrap(), 0);
+
+        // The existing Context input check still wins over ranker identity.
+        let invalid = read_with_retrieval_context_and_learning(
+            &failed_plans,
+            &store,
+            &owner(),
+            /*body_generation*/ 2,
+            "",
+            /*limit*/ 1,
+            Some(&fixture.ranker),
+            /*current_retrieval*/ None,
+            /*learning_sink*/ None,
+            /*request_id*/ None,
+        )
+        .await;
+        assert!(matches!(
+            invalid,
+            Err(CognitiveContextError::Store(CognitiveStoreError::Invalid(message)))
+                if message == "context requires a 1..2048 byte query and a 1..4 result limit"
+        ));
+        assert_eq!(calls.load(Ordering::Relaxed), 0);
+        assert_eq!(
+            fixture.ranker.metrics(),
+            CognitiveRankerMetricsV1::default()
+        );
+        assert!(fixture.ranker.cache.lock().unwrap().is_some());
+        assert_eq!(failed_plans.test_registered_lease_count().unwrap(), 0);
+
+        for failures in [1, 2] {
+            let failed = read_with_retrieval_context_and_learning(
+                &failed_plans,
+                &store,
+                &owner(),
+                /*body_generation*/ 1,
+                "lemon",
+                /*limit*/ 1,
+                Some(&fixture.ranker),
+                /*current_retrieval*/ None,
+                /*learning_sink*/ None,
+                /*request_id*/ None,
+            )
+            .await;
+            assert!(matches!(
+                failed,
+                Err(CognitiveContextError::RankerUnavailable)
+            ));
+            assert_order_failure_state(&fixture, &calls, failures);
+            assert_eq!(failed_plans.test_registered_lease_count().unwrap(), 0);
+        }
+
+        // A separate explicit unranked request remains available. The failed
+        // ranked request above returned an error and published no context lease.
+        let after = read_with_retrieval_context_and_learning(
+            &baseline_plans,
+            &store,
+            &owner(),
+            /*body_generation*/ 1,
+            "lemon",
+            /*limit*/ 4,
+            /*ranker*/ None,
+            /*current_retrieval*/ None,
+            /*learning_sink*/ None,
+            /*request_id*/ None,
+        )
+        .await
+        .unwrap();
+        assert_eq!(after.items, baseline.items);
+        assert_eq!(failed_plans.test_registered_lease_count().unwrap(), 0);
+        assert_order_failure_state(&fixture, &calls, /*failures*/ 2);
+        assert_eq!(
+            std::fs::read(fixture.directory.path().join("payload")).unwrap(),
+            payload_before
+        );
+        assert_eq!(
+            std::fs::read(fixture.directory.path().join("snapshot")).unwrap(),
+            snapshot_before
+        );
+    }
 }

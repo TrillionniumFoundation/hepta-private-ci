@@ -1,0 +1,151 @@
+hia-asm.v1 hepta.hia.program.v9 codex_neuron_runtime_config
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  source_len:usize = buffer.len(source)
+  workspace_len:usize = buffer.len(workspace)
+  request_size:usize = const() {"value":96}
+  empty:usize = const() {"value":0}
+  exact:bool = compare.eq(source_len,request_size)
+  no_workspace:bool = compare.eq(workspace_len,empty)
+  shape:bool = bool.and(exact,no_workspace)
+  branch shape header(source,output) invalid()
+block header(hs:readbuf,ho:mutbuf)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  maximum_amp:u64 = const() {"value":4294967295}
+  header_0_at:usize = const() {"value":0}
+  header_0:u64 = buffer.load.u64.le(hs,header_0_at)
+  header_9_at:usize = const() {"value":72}
+  header_9:u64 = buffer.load.u64.le(hs,header_9_at)
+  header_10_at:usize = const() {"value":80}
+  header_10:u64 = buffer.load.u64.le(hs,header_10_at)
+  header_11_at:usize = const() {"value":88}
+  header_11:u64 = buffer.load.u64.le(hs,header_11_at)
+  schema_ok:bool = compare.eq(header_0,one)
+  amp_ok:bool = compare.le(header_9,maximum_amp)
+  reserved_a_ok:bool = compare.eq(header_10,zero)
+  reserved_b_ok:bool = compare.eq(header_11,zero)
+  header_a:bool = bool.and(schema_ok,amp_ok)
+  header_b:bool = bool.and(reserved_a_ok,reserved_b_ok)
+  header_ok:bool = bool.and(header_a,header_b)
+  branch header_ok capacity(hs,ho) invalid()
+block capacity(cs:readbuf,co:mutbuf)
+  output_size:usize = buffer.len(co)
+  reply_size:usize = const() {"value":128}
+  enough:bool = compare.ge(output_size,reply_size)
+  branch enough decision(cs,co) short()
+block decision(ds:readbuf,decision_output:mutbuf)
+  state_width_at:usize = const() {"value":8}
+  state_width:u64 = buffer.load.u64.le(ds,state_width_at)
+  native_width_at:usize = const() {"value":16}
+  native_width:u64 = buffer.load.u64.le(ds,native_width_at)
+  input_features_at:usize = const() {"value":24}
+  input_features:u64 = buffer.load.u64.le(ds,input_features_at)
+  modulators_at:usize = const() {"value":32}
+  modulators:u64 = buffer.load.u64.le(ds,modulators_at)
+  p95_at:usize = const() {"value":40}
+  p95:u64 = buffer.load.u64.le(ds,p95_at)
+  p99_at:usize = const() {"value":48}
+  p99:u64 = buffer.load.u64.le(ds,p99_at)
+  allocation_at:usize = const() {"value":56}
+  allocation:u64 = buffer.load.u64.le(ds,allocation_at)
+  checkpoint_at:usize = const() {"value":64}
+  checkpoint:u64 = buffer.load.u64.le(ds,checkpoint_at)
+  amplification_at:usize = const() {"value":72}
+  amplification:u64 = buffer.load.u64.le(ds,amplification_at)
+  d_zero:u64 = const() {"value":0}
+  d_one:u64 = const() {"value":1}
+  max_features:u64 = const() {"value":512}
+  max_modulators:u64 = const() {"value":8}
+  minimum_amp:u64 = const() {"value":1000000}
+  maximum_amplification:u64 = const() {"value":4000000}
+  width_less:bool = compare.lt(state_width,native_width)
+  width_more:bool = compare.gt(state_width,native_width)
+  width_bad:bool = bool.or(width_less,width_more)
+  features_less:bool = compare.lt(input_features,d_one)
+  features_more:bool = compare.gt(input_features,max_features)
+  features_bad:bool = bool.or(features_less,features_more)
+  modulators_less:bool = compare.lt(modulators,d_one)
+  modulators_more:bool = compare.gt(modulators,max_modulators)
+  modulators_bad:bool = bool.or(modulators_less,modulators_more)
+  p95_bad:bool = compare.eq(p95,d_zero)
+  p99_bad:bool = compare.lt(p99,p95)
+  allocation_bad:bool = compare.eq(allocation,d_zero)
+  checkpoint_bad:bool = compare.eq(checkpoint,d_zero)
+  amplification_less:bool = compare.lt(amplification,minimum_amp)
+  amplification_more:bool = compare.gt(amplification,maximum_amplification)
+  amplification_bad:bool = bool.or(amplification_less,amplification_more)
+  invalid_1:bool = bool.or(width_bad,features_bad)
+  invalid_2:bool = bool.or(invalid_1,modulators_bad)
+  invalid_3:bool = bool.or(invalid_2,p95_bad)
+  invalid_4:bool = bool.or(invalid_3,p99_bad)
+  invalid_5:bool = bool.or(invalid_4,allocation_bad)
+  invalid_6:bool = bool.or(invalid_5,checkpoint_bad)
+  invalid_7:bool = bool.or(invalid_6,amplification_bad)
+  status:u64 = select(invalid_7,d_one,d_zero)
+  result:u32 = call(ds,decision_output,status) {"function":"reply"}
+  ret(result)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn reply(source:readbuf,output:mutbuf,status:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,status:u64)
+  schema:u64 = const() {"value":1}
+  tail_zero:u64 = const() {"value":0}
+  schema_at:usize = const() {"value":0}
+  _ = buffer.store.u64.le(output,schema_at,schema)
+  status_at:usize = const() {"value":8}
+  _ = buffer.store.u64.le(output,status_at,status)
+  source_1:usize = const() {"value":8}
+  echo_1:u64 = buffer.load.u64.le(source,source_1)
+  output_1:usize = const() {"value":16}
+  _ = buffer.store.u64.le(output,output_1,echo_1)
+  source_2:usize = const() {"value":16}
+  echo_2:u64 = buffer.load.u64.le(source,source_2)
+  output_2:usize = const() {"value":24}
+  _ = buffer.store.u64.le(output,output_2,echo_2)
+  source_3:usize = const() {"value":24}
+  echo_3:u64 = buffer.load.u64.le(source,source_3)
+  output_3:usize = const() {"value":32}
+  _ = buffer.store.u64.le(output,output_3,echo_3)
+  source_4:usize = const() {"value":32}
+  echo_4:u64 = buffer.load.u64.le(source,source_4)
+  output_4:usize = const() {"value":40}
+  _ = buffer.store.u64.le(output,output_4,echo_4)
+  source_5:usize = const() {"value":40}
+  echo_5:u64 = buffer.load.u64.le(source,source_5)
+  output_5:usize = const() {"value":48}
+  _ = buffer.store.u64.le(output,output_5,echo_5)
+  source_6:usize = const() {"value":48}
+  echo_6:u64 = buffer.load.u64.le(source,source_6)
+  output_6:usize = const() {"value":56}
+  _ = buffer.store.u64.le(output,output_6,echo_6)
+  source_7:usize = const() {"value":56}
+  echo_7:u64 = buffer.load.u64.le(source,source_7)
+  output_7:usize = const() {"value":64}
+  _ = buffer.store.u64.le(output,output_7,echo_7)
+  source_8:usize = const() {"value":64}
+  echo_8:u64 = buffer.load.u64.le(source,source_8)
+  output_8:usize = const() {"value":72}
+  _ = buffer.store.u64.le(output,output_8,echo_8)
+  source_9:usize = const() {"value":72}
+  echo_9:u64 = buffer.load.u64.le(source,source_9)
+  output_9:usize = const() {"value":80}
+  _ = buffer.store.u64.le(output,output_9,echo_9)
+  tail_11:usize = const() {"value":88}
+  _ = buffer.store.u64.le(output,tail_11,tail_zero)
+  tail_12:usize = const() {"value":96}
+  _ = buffer.store.u64.le(output,tail_12,tail_zero)
+  tail_13:usize = const() {"value":104}
+  _ = buffer.store.u64.le(output,tail_13,tail_zero)
+  tail_14:usize = const() {"value":112}
+  _ = buffer.store.u64.le(output,tail_14,tail_zero)
+  tail_15:usize = const() {"value":120}
+  _ = buffer.store.u64.le(output,tail_15,tail_zero)
+  written:u32 = const() {"value":128}
+  ret(written)
+end

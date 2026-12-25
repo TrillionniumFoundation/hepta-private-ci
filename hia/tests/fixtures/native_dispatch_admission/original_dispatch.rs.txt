@@ -1,0 +1,50 @@
+pub struct NativeDispatch {
+    pub thread_id: String,
+    pub model_provider: String,
+    /// Exact serialized additional context passed to turn/start.
+    pub context_digest: String,
+    /// Digest of the owner-native CognitiveContextSnapshot nested inside the
+    /// additional context. It joins retrieval assignment evidence to this
+    /// durable dispatch without claiming provider acceptance by itself.
+    #[serde(default)]
+    pub owner_context_digest: Option<String>,
+    /// Exact serialized turn/start payload digest. Optional only for replaying
+    /// pre-runtime.codex journal records.
+    #[serde(default)]
+    pub codex_payload_digest: Option<String>,
+    /// Adapter request digest binding durable admission + physical payload.
+    #[serde(default)]
+    pub codex_request_digest: Option<String>,
+    /// Version reported by the App Server initialize handshake.
+    #[serde(default)]
+    pub app_server_version: Option<String>,
+    /// Exact protocol family/version, for example codex.app-server.v2.
+    #[serde(default)]
+    pub protocol_id: Option<String>,
+    #[serde(default)]
+    pub codex_source_admission_digest: Option<String>,
+    #[serde(default)]
+    pub codex_home_digest: Option<String>,
+    #[serde(default)]
+    pub codex_connection_id: Option<u64>,
+    /// Exact App Server session returned by thread/start.
+    #[serde(default)]
+    pub codex_session_id: Option<String>,
+    /// Absolute wall-clock deadline used for final-use and turn/start.
+    #[serde(default)]
+    pub codex_deadline_ms: Option<u64>,
+    /// Exact claim-time authority epoch used by the final-use token.
+    #[serde(default)]
+    pub codex_authority_epoch: Option<u64>,
+    /// Exact claim-time revocation revision used by the final-use token.
+    #[serde(default)]
+    pub codex_revocation_revision: Option<u64>,
+    /// Domain-separated digest of the complete claim-time revocation head,
+    /// including its revoked-grant set.
+    #[serde(default)]
+    pub codex_revocation_head_sha256: Option<String>,
+    /// Digest of the independently signed final-use grant + exact claim-time
+    /// revocation head witness claimed for this dispatch before physical turn/start.
+    #[serde(default)]
+    pub codex_authority_witness_sha256: Option<String>,
+}

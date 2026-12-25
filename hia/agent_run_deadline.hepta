@@ -1,0 +1,184 @@
+hia-asm.v1 hepta.hia.program.v9 codex_agent_run_deadline
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  v0:usize = buffer.len(source)
+  v1:usize = const() {"value":64}
+  v2:bool = compare.eq(v0,v1)
+  v3:usize = buffer.len(workspace)
+  v4:usize = const() {"value":0}
+  v5:bool = compare.eq(v3,v4)
+  v6:bool = bool.and(v2,v5)
+  branch v6 header(source,output) invalid()
+block header(hs:readbuf,ho:mutbuf)
+  v7:usize = const() {"value":0}
+  v8:u64 = buffer.load.u64.le(hs,v7)
+  v9:usize = const() {"value":8}
+  v10:u64 = buffer.load.u64.le(hs,v9)
+  v11:usize = const() {"value":40}
+  v12:u64 = buffer.load.u64.le(hs,v11)
+  v13:usize = const() {"value":48}
+  v14:u64 = buffer.load.u64.le(hs,v13)
+  v15:usize = const() {"value":56}
+  v16:u64 = buffer.load.u64.le(hs,v15)
+  v17:u64 = const() {"value":0}
+  v18:bool = compare.ne(v12,v17)
+  v19:u64 = const() {"value":0}
+  v20:bool = compare.eq(v14,v19)
+  v21:bool = bool.or(v18,v20)
+  v22:u64 = const() {"value":1}
+  v23:bool = compare.eq(v8,v22)
+  v24:u64 = const() {"value":7}
+  v25:bool = compare.le(v10,v24)
+  v26:bool = bool.and(v23,v25)
+  v27:u64 = const() {"value":1}
+  v28:bool = compare.le(v12,v27)
+  v29:bool = bool.and(v28,v21)
+  v30:u64 = const() {"value":0}
+  v31:bool = compare.eq(v16,v30)
+  v32:bool = bool.and(v29,v31)
+  v33:bool = bool.and(v26,v32)
+  branch v33 capacity(hs,ho) invalid()
+block capacity(cs:readbuf,co:mutbuf)
+  v34:usize = buffer.len(co)
+  v35:usize = const() {"value":128}
+  v36:bool = compare.ge(v34,v35)
+  branch v36 evaluate(cs,co) short()
+block evaluate(es:readbuf,eo:mutbuf)
+  _ = call(es,eo) {"function":"decision"}
+  v37:usize = const() {"value":0}
+  jump echo(es,eo,v37)
+block echo(xs:readbuf,xo:mutbuf,at:usize)
+  v38:usize = const() {"value":64}
+  v39:bool = compare.lt(at,v38)
+  branch v39 copy(xs,xo,at) done()
+block copy(bs:readbuf,bo:mutbuf,i:usize)
+  v40:usize = const() {"value":64}
+  v41:usize = int.add.checked(i,v40)
+  v42:u8 = buffer.load(bs,i)
+  _ = buffer.store(bo,v41,v42)
+  v43:usize = const() {"value":1}
+  v44:usize = int.add.checked(i,v43)
+  jump echo(bs,bo,v44)
+block done()
+  v45:u32 = const() {"value":128}
+  ret(v45)
+block invalid()
+  v46:u32 = const() {"value":4294967295}
+  ret(v46)
+block short()
+  v47:u32 = const() {"value":4294967294}
+  ret(v47)
+end
+fn decision(source:readbuf,output:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf)
+  v48:usize = const() {"value":8}
+  v49:u64 = buffer.load.u64.le(source,v48)
+  v50:usize = const() {"value":16}
+  v51:u64 = buffer.load.u64.le(source,v50)
+  v52:usize = const() {"value":24}
+  v53:u64 = buffer.load.u64.le(source,v52)
+  v54:usize = const() {"value":32}
+  v55:u64 = buffer.load.u64.le(source,v54)
+  v56:usize = const() {"value":40}
+  v57:u64 = buffer.load.u64.le(source,v56)
+  v58:usize = const() {"value":48}
+  v59:u64 = buffer.load.u64.le(source,v58)
+  v60:u64 = const() {"value":3}
+  v61:bool = compare.eq(v49,v60)
+  v62:u64 = const() {"value":1}
+  v63:bool = compare.eq(v57,v62)
+  v64:bool = compare.le(v59,v55)
+  v65:bool = bool.and(v63,v64)
+  v66:bool = bool.and(v61,v65)
+  branch v66 ack_expired(output,v51) deadline(output,v49,v51,v53,v55)
+block ack_expired(ao:mutbuf,ar:u64)
+  v67:u64 = const() {"value":7}
+  v68:u64 = const() {"value":0}
+  v69:u64 = const() {"value":1}
+  v70:u64 = const() {"value":0}
+  _ = call(ao,v67,ar,v68,v69,v70) {"function":"advance"}
+  ret()
+block deadline(do:mutbuf,dp:u64,dr:u64,dd:u64,dn:u64)
+  v71:bool = compare.gt(dd,dn)
+  branch v71 unchanged(do,dp,dr) phase(do,dp,dr,dn)
+block phase(po:mutbuf,pp:u64,pr:u64,pn:u64)
+  v72:u64 = const() {"value":1}
+  v73:bool = compare.le(pp,v72)
+  branch v73 before_dispatch(po,pr) after_dispatch(po,pp,pr,pn)
+block before_dispatch(bo:mutbuf,br:u64)
+  v74:u64 = const() {"value":4}
+  v75:u64 = const() {"value":1}
+  v76:u64 = const() {"value":0}
+  v77:u64 = const() {"value":0}
+  _ = call(bo,v74,br,v75,v76,v77) {"function":"advance"}
+  ret()
+block after_dispatch(dispatch_output:mutbuf,fp:u64,fr:u64,when:u64)
+  v78:u64 = const() {"value":2}
+  v79:bool = compare.eq(fp,v78)
+  branch v79 ack_limit(dispatch_output,fr,when) unchanged(dispatch_output,fp,fr)
+block ack_limit(lo:mutbuf,lr:u64,ln:u64)
+  v80:u64 = const() {"value":18446744073709548615}
+  v81:bool = compare.le(ln,v80)
+  branch v81 set_ack(lo,lr,ln) ack_overflow(lo,lr)
+block set_ack(so:mutbuf,sr:u64,sn:u64)
+  v82:u64 = const() {"value":3}
+  v83:u64 = const() {"value":1}
+  v84:u64 = const() {"value":2}
+  v85:u64 = const() {"value":3000}
+  v86:u64 = int.add.checked(sn,v85)
+  _ = call(so,v82,sr,v83,v84,v86) {"function":"advance"}
+  ret()
+block ack_overflow(oo:mutbuf,orr:u64)
+  v87:u64 = const() {"value":2}
+  v88:u64 = const() {"value":3}
+  v89:u64 = const() {"value":1}
+  v90:u64 = const() {"value":0}
+  v91:u64 = const() {"value":0}
+  _ = call(oo,v87,v88,orr,v89,v90,v91) {"function":"emit"}
+  ret()
+block unchanged(uo:mutbuf,up:u64,ur:u64)
+  v92:u64 = const() {"value":0}
+  v93:u64 = const() {"value":0}
+  v94:u64 = const() {"value":0}
+  v95:u64 = const() {"value":0}
+  _ = call(uo,v92,up,ur,v93,v94,v95) {"function":"emit"}
+  ret()
+end
+fn advance(output:mutbuf,phase:u64,revision:u64,reason:u64,mode:u64,ack:u64) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,phase:u64,revision:u64,reason:u64,mode:u64,ack:u64)
+  v96:u64 = const() {"value":18446744073709551615}
+  v97:bool = compare.lt(revision,v96)
+  branch v97 next(output,phase,revision,reason,mode,ack) overflow(output,phase,revision,reason,mode,ack)
+block next(no:mutbuf,np:u64,nr:u64,nc:u64,nm:u64,na:u64)
+  v98:u64 = const() {"value":1}
+  v99:u64 = const() {"value":1}
+  v100:u64 = int.add.checked(nr,v99)
+  _ = call(no,v98,np,v100,nc,nm,na) {"function":"emit"}
+  ret()
+block overflow(vo:mutbuf,vp:u64,vr:u64,vc:u64,vm:u64,va:u64)
+  v101:u64 = const() {"value":2}
+  _ = call(vo,v101,vp,vr,vc,vm,va) {"function":"emit"}
+  ret()
+end
+fn emit(output:mutbuf,status:u64,phase:u64,revision:u64,reason:u64,mode:u64,ack:u64) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,status:u64,phase:u64,revision:u64,reason:u64,mode:u64,ack:u64)
+  v102:u64 = const() {"value":1}
+  v103:u64 = const() {"value":0}
+  v104:usize = const() {"value":0}
+  _ = buffer.store.u64.le(output,v104,v102)
+  v105:usize = const() {"value":8}
+  _ = buffer.store.u64.le(output,v105,status)
+  v106:usize = const() {"value":16}
+  _ = buffer.store.u64.le(output,v106,phase)
+  v107:usize = const() {"value":24}
+  _ = buffer.store.u64.le(output,v107,revision)
+  v108:usize = const() {"value":32}
+  _ = buffer.store.u64.le(output,v108,reason)
+  v109:usize = const() {"value":40}
+  _ = buffer.store.u64.le(output,v109,mode)
+  v110:usize = const() {"value":48}
+  _ = buffer.store.u64.le(output,v110,ack)
+  v111:usize = const() {"value":56}
+  _ = buffer.store.u64.le(output,v111,v103)
+  ret()
+end

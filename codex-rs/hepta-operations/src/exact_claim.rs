@@ -8,7 +8,6 @@ use crate::DispatchClaim;
 use crate::DurableOperationError;
 use crate::DurableOperationState;
 use crate::DurableOperationStore;
-use crate::MAX_DURABLE_OUTBOX_ATTEMPTS;
 use crate::durable_store::ensure_clock_not_behind;
 use crate::durable_store::now_millis;
 use crate::durable_store::validate_lease;
@@ -56,10 +55,7 @@ impl DurableOperationStore {
         let next_eligible: i64 = candidate
             .try_get("next_eligible_at_ms")
             .map_err(unavailable)?;
-        if operation_state != DurableOperationState::Prepared
-            || outbox_state != "queued"
-            || next_eligible > now
-        {
+        if !crate::claim_transition::eligible(operation_state, &outbox_state, next_eligible, now)? {
             tx.commit().await.map_err(unavailable)?;
             return Ok(None);
         }
@@ -73,29 +69,27 @@ impl DurableOperationStore {
                 .try_get::<Vec<u8>, _>("outbox_generation")
                 .map_err(unavailable)?,
         )?;
-        let current_generation = ledger_generation.max(outbox_generation);
-        if owner_generation.get() < current_generation {
-            return Err(DurableOperationError::StaleGeneration);
-        }
+        crate::claim_transition::generation(
+            owner_generation.get(),
+            ledger_generation,
+            outbox_generation,
+        )?;
         let attempts: i64 = candidate.try_get("attempts").map_err(unavailable)?;
         let attempts = u32::try_from(attempts)
             .map_err(|_| DurableOperationError::Corrupt("invalid outbox attempts".to_owned()))?;
-        if attempts >= MAX_DURABLE_OUTBOX_ATTEMPTS {
-            return Err(DurableOperationError::Capacity);
-        }
+        let next_attempts = crate::claim_transition::next_attempt(attempts)?
+            .ok_or(DurableOperationError::Capacity)?;
         let fence: i64 = candidate.try_get("fence").map_err(unavailable)?;
-        let fence = u64::try_from(fence)
-            .map_err(|_| DurableOperationError::Corrupt("invalid outbox fence".to_owned()))?
-            .checked_add(1)
-            .ok_or(DurableOperationError::Capacity)?;
+        let fence = crate::claim_transition::next_counter(
+            u64::try_from(fence)
+                .map_err(|_| DurableOperationError::Corrupt("invalid outbox fence".to_owned()))?,
+        )?;
         let revision: i64 = candidate.try_get("revision").map_err(unavailable)?;
-        let revision = u64::try_from(revision)
-            .map_err(|_| DurableOperationError::Corrupt("invalid operation revision".to_owned()))?
-            .checked_add(1)
-            .ok_or(DurableOperationError::Capacity)?;
-        let lease_until = now
-            .checked_add(i64::try_from(lease_ms).map_err(|_| DurableOperationError::Capacity)?)
-            .ok_or(DurableOperationError::Capacity)?;
+        let revision =
+            crate::claim_transition::next_counter(u64::try_from(revision).map_err(|_| {
+                DurableOperationError::Corrupt("invalid operation revision".to_owned())
+            })?)?;
+        let lease_until = crate::claim_transition::deadline(now, lease_ms)?;
         let destination: String = candidate.try_get("destination").map_err(unavailable)?;
         sqlx::query(
             "UPDATE cross_owner_outbox SET state = 'leased', fence = ?, attempts = ?, worker_id = ?,
@@ -103,7 +97,7 @@ impl DurableOperationStore {
              WHERE destination = ? AND scope_id = ? AND operation_id = ? AND state = 'queued'",
         )
         .bind(to_i64(fence)?)
-        .bind(i64::from(attempts + 1))
+        .bind(i64::from(next_attempts))
         .bind(worker_id.as_str())
         .bind(owner_generation.get().to_be_bytes().to_vec())
         .bind(lease_until)
@@ -137,7 +131,7 @@ impl DurableOperationStore {
             worker_id: worker_id.clone(),
             owner_generation,
             fence,
-            attempts: attempts + 1,
+            attempts: next_attempts,
             expires_at_unix_ms: u64::try_from(lease_until)
                 .map_err(|_| DurableOperationError::Capacity)?,
         }))

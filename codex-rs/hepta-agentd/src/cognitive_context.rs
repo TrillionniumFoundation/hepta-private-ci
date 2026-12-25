@@ -34,6 +34,9 @@ use crate::PinnedCognitiveRanker;
 
 #[path = "cognitive_context_core.rs"]
 mod core;
+#[cfg(feature = "hia-native")]
+#[path = "cognitive_context_lease_native.rs"]
+mod lease_native;
 
 pub(crate) use core::CognitiveContextError;
 
@@ -66,6 +69,16 @@ impl Default for ContextPlanningHostV1 {
             leases: Mutex::default(),
             started: Instant::now(),
         }
+    }
+}
+
+#[cfg(all(test, feature = "hia-native"))]
+impl ContextPlanningHostV1 {
+    pub(crate) fn test_registered_lease_count(&self) -> Result<usize, CognitiveContextError> {
+        self.leases
+            .lock()
+            .map(|leases| leases.len())
+            .map_err(|_| conflict("context plan lease registry lock poisoned"))
     }
 }
 
@@ -406,14 +419,19 @@ fn register_plan_lease(
         .leases
         .lock()
         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
-    leases.retain(|_, value| value.expires_at > now);
-    if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY
-        && let Some(oldest) = leases
-            .iter()
-            .min_by_key(|(_, value)| value.expires_at)
-            .map(|(key, _)| key.clone())
+    #[cfg(feature = "hia-native")]
+    lease_native::cleanup(&mut leases, context_plans.started, now)?;
+    #[cfg(not(feature = "hia-native"))]
     {
-        leases.remove(&oldest);
+        leases.retain(|_, value| value.expires_at > now);
+        if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY
+            && let Some(oldest) = leases
+                .iter()
+                .min_by_key(|(_, value)| value.expires_at)
+                .map(|(key, _)| key.clone())
+        {
+            leases.remove(&oldest);
+        }
     }
     leases.insert(key, lease);
     Ok(())
@@ -446,29 +464,44 @@ fn validate_plan_lease(
         .leases
         .lock()
         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
-    let lease = leases
-        .get(&key)
-        .ok_or_else(|| conflict("context plan is unknown to this Agent generation"))?;
-    if lease.expires_at <= now {
-        return Err(conflict("context plan monotonic lease expired"));
+    #[cfg(feature = "hia-native")]
+    {
+        lease_native::validate(
+            &leases,
+            context_plans.started,
+            now,
+            &key,
+            plan,
+            retrieval_context_digest,
+            ranker_policy_digest,
+        )
     }
-    if lease.wire_receipt_digest != plan.plan_receipt_digest {
-        return Err(conflict("context plan receipt changed before final use"));
+    #[cfg(not(feature = "hia-native"))]
+    {
+        let lease = leases
+            .get(&key)
+            .ok_or_else(|| conflict("context plan is unknown to this Agent generation"))?;
+        if lease.expires_at <= now {
+            return Err(conflict("context plan monotonic lease expired"));
+        }
+        if lease.wire_receipt_digest != plan.plan_receipt_digest {
+            return Err(conflict("context plan receipt changed before final use"));
+        }
+        if lease.retrieval_context_digest != retrieval_context_digest {
+            return Err(conflict(
+                "context retrieval profile changed before final use",
+            ));
+        }
+        if lease.ranker_policy_digest != ranker_policy_digest {
+            return Err(conflict("context ranker policy changed before final use"));
+        }
+        if lease.authenticated_receipt_digest.is_zero() || lease.request_binding_digest.is_zero() {
+            return Err(conflict(
+                "context plan lease lost its authenticated binding",
+            ));
+        }
+        Ok(())
     }
-    if lease.retrieval_context_digest != retrieval_context_digest {
-        return Err(conflict(
-            "context retrieval profile changed before final use",
-        ));
-    }
-    if lease.ranker_policy_digest != ranker_policy_digest {
-        return Err(conflict("context ranker policy changed before final use"));
-    }
-    if lease.authenticated_receipt_digest.is_zero() || lease.request_binding_digest.is_zero() {
-        return Err(conflict(
-            "context plan lease lost its authenticated binding",
-        ));
-    }
-    Ok(())
 }
 
 async fn current_retrieval_digest(
@@ -627,3 +660,7 @@ mod integrity_tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "cognitive_context_lease_tests.rs"]
+mod lease_tests;
