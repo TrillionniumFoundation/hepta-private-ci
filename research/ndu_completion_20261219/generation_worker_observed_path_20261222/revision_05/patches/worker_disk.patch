@@ -1,0 +1,54 @@
+--- a/worker_disk.py
++++ b/worker_disk.py
+@@ -1,4 +1,4 @@
+-"""Account original Cargo assets, retained failed v1/v2/v3, and a distinct owned v4."""
++"""Account original Cargo assets, retained failed v1/v2/v3/v4, and a distinct owned v5."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -16,6 +16,7 @@
+     "retained_failed_v1": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1"),
+     "retained_failed_v2": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"),
+     "retained_failed_v3": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"),
++    "retained_failed_v4": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4"),
+ }
+ COPY_LINK = "checkout_v1/codex-rs/vendor/bubblewrap/LICENSE"
+ COPY_PIN = {"bytes": 7, "sha256": "400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22"}
+@@ -127,11 +128,11 @@
+                             require(stamp(st) == stamp(path.lstat()), "closed_file_metadata")
+                     add_identity(relative, st)
+                     row["bytes"] += st.st_size
+-                    if label == "new_v4":
++                    if label == "new_v5":
+                         require(row["bytes"] <= NEW_ROOT_LIMIT, "new_owned_root_6GiB")
+                     total = prefix_bytes + row["bytes"]
+                     self.peak = max(self.peak, total)
+-                    require(total <= AGGREGATE_LIMIT, "all_five_roots_8GiB")
++                    require(total <= AGGREGATE_LIMIT, "all_six_roots_8GiB")
+                 if strict:
+                     require(stamp(before) == stamp(directory.lstat()), "closed_directory_metadata")
+             if strict:
+@@ -160,7 +161,7 @@
+             total = old
+             for label, retained in RETAINED_ROOTS.items():
+                 total += self.scan(retained, label, deadline, True, total)
+-            new = self.scan(RUN_ROOT, "new_v4", deadline, strict, total)
++            new = self.scan(RUN_ROOT, "new_v5", deadline, strict, total)
+             self.last.update(aggregate_bytes=total + new, complete=True)
+             return self.last["aggregate_bytes"]
+         except BaseException as exc:
+@@ -171,12 +172,12 @@
+         return self.sample(root)
+ 
+     def report(self):
+-        return {"schema": "ndu.worker.aggregate-disk-meter.v4", "sampled_not_atomic": True,
++        return {"schema": "ndu.worker.aggregate-disk-meter.v5", "sampled_not_atomic": True,
+                 "regular_sizes_counted_by_path": True, "old_assets_limit_bytes": 2 * GIB,
+                 "new_root_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+                 "minimum_free_before_build_bytes": MINIMUM_FREE,
+                 "old": self.base.report(), "retained_roots": {k: str(v) for k, v in RETAINED_ROOTS.items()},
+                 "new_root": str(RUN_ROOT), "retained_metadata": self.retained_metadata,
+                 "peak_sum_bytes": self.peak, "last": self.last,
+-                "new_license_identity": self.license_identities.get("new_v4"),
++                "new_license_identity": self.license_identities.get("new_v5"),
+                 "retained_license_identities": {k: self.license_identities.get(k) for k in RETAINED_ROOTS}}
