@@ -300,3 +300,6 @@ async fn native_projection_real_app_server_loop_persists_numerics_and_completes(
     host.shutdown().await;
     Ok(())
 }
+
+#[path = "native_generation_continuation_loop_tests.rs"]
+mod continuation_cases;

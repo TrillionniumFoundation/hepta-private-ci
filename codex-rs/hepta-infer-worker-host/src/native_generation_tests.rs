@@ -498,3 +498,6 @@ async fn real_async_worker_binds_actions_validates_output_and_replays_without_di
     host.shutdown().await;
     Ok(())
 }
+
+#[path = "native_generation_continuation_tests.rs"]
+mod continuation_cases;
