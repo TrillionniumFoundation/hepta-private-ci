@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.general-recursive-ndu.root-revision.v2",
+  "parent_commit": "b7da6c063535931fa9515ba6f323a75bdbc13bc5",
+  "changes": [
+    {
+      "type": "result_field",
+      "old": "enum_check.all_equal_to_dp",
+      "new": "enum_check.maximum_equal_to_dp",
+      "meaning": "Only the maximum of all enumerated complete maps equals DP."
+    },
+    {
+      "type": "C11_assertions",
+      "additions": [
+        "maximum_equal_to_dp is true",
+        "old all_equal_to_dp field absent"
+      ],
+      "new_kernel_calls": 0,
+      "new_kernel_work": 0
+    },
+    {
+      "type": "proof",
+      "meaning": "Uniform strict contraction is sufficient, not necessary; explicit summable product example. Real recursion and Q32 convergence separated. Clarify conditional law translation and comparison-validation terminology."
+    }
+  ],
+  "exact_source_changes": [
+    {
+      "name": "finite_ndu_control_v1.js",
+      "old_sha256": "53bfec0ca66796d0c71402a8ffc26e02891ee7826ed61a96495bfd75eed1237d",
+      "new_sha256": "711ae205a0624bfc2cef2e88dd074e99c2b71d36f1a28d35c7b3af77c6f266aa",
+      "new_bytes": 12904,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "finite_ndu_checks_v1.js",
+      "old_sha256": "238c2c3e7e0a8093e0cf6e80d7b187f3bce8c1d10cbaa24793a07c52cdafbb1f",
+      "new_sha256": "04a79143029135a5709ab75be94fb0b52cd484e7131ac63871c3fcbbfc441683",
+      "new_bytes": 9646,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "FINITE_RECURSIVE_NDU_ZH.md",
+      "old_sha256": "5f2211ceed19745e31cfbbc7bd221fd265d5ee0a861170d4fd6a989dd5039a35",
+      "new_sha256": "686d712ca6e7807c5b8142841ec4cc1fc1d07d75d8019efb73587c6c90eea63b",
+      "new_bytes": 16567,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "unchanged_arithmetic": true,
+  "unchanged_all_algorithms_and_math_parameters": true,
+  "unchanged_20_cases_and_22_API_vector": true,
+  "actual_execution": null
+}
