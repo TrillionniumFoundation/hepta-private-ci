@@ -691,3 +691,16 @@ python3 ewt_fit.py
 python3 ewt_eval.py
 python3 verify_ewt.py
 ~~~
+
+## 33　固定持仓的七种提案
+
+保留第 31、32 节的私有源和模型缓存。独立汇总核验 verify_fallback 仅用 Python 标准库。重新拟合英语混合和实付计量时，从同一套本地来源依次执行。
+
+~~~
+python3 test_fallback.py
+python3 ewt_blend.py
+python3 fallback_offer.py
+python3 fallback_live.py "$DEBIT"
+python3 fallback_eval.py
+python3 verify_fallback.py
+~~~
