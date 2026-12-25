@@ -64,9 +64,20 @@ def write_bytes_once(path, raw):
 
 
 class EpisodeHost:
+    _macro_wire_trace = False
+    macro_policy = None
+
     def __init__(
         self, config, case, profile, output, *, training=False, exploration=()
     ):
+        if profile.get("macro_policy") is not None and not self._macro_wire_trace:
+            raise ValueError("Frozen macro policy requires the explicit MacroEpisodeHost")
+        if self._macro_wire_trace and (
+            "candidate_memory" in profile or "candidate_selector" in profile
+        ):
+            raise ValueError(
+                "Macro and candidate-memory/selector profiles have no combined contract"
+            )
         self.config, self.case, self.profile = config, case, profile
         self.root, self.output = Path(config["material_root"]), Path(output)
         self.output.mkdir(parents=True, exist_ok=False)
@@ -77,6 +88,19 @@ class EpisodeHost:
         self.public.mkdir()
         self.actor_output.mkdir()
         self.training, self.exploration = training, list(exploration)
+        self.macro_policy = profile.get("macro_policy")
+        if self.macro_policy is not None:
+            pin = self.macro_policy
+            if (
+                training
+                or exploration
+                or set(pin) != {"path", "sha256"}
+                or Path(pin["path"]).is_symlink()
+                or file_sha(pin["path"]) != pin["sha256"]
+            ):
+                raise ValueError(
+                    "Invalid frozen macro deployment or exploration override"
+                )
         if case["role"] not in {"train", "development", "retention_validation"}:
             raise PermissionError(
                 "Sealed confirmation has no release in this pilot host"
@@ -134,6 +158,16 @@ class EpisodeHost:
             )
         self.utility_profile_sha256 = canonical_sha(utility_profile(self.control))
         self.control_profile_sha256 = canonical_sha(asdict(self.control))
+        if self.macro_policy:
+            from .macro_actor import verify_host_deployment
+
+            verify_host_deployment(
+                self.macro_policy,
+                config,
+                weights_sha256=profile["model_sha256"],
+                control_sha256=self.control_profile_sha256,
+                utility_sha256=self.utility_profile_sha256,
+            )
         self.deployment_profile = Path(profile["weights"]).with_name(
             "deployment-profile.json"
         )
@@ -285,6 +319,12 @@ class EpisodeHost:
                 or value.get("control_profile_sha256") != self.control_profile_sha256
                 or value.get("memory_mode") != self.control.memory_mode
                 or value.get("content_identity_profile") not in (None, SELECTION_SCHEMA)
+                or value.get("macro_policy_sha256")
+                != (
+                    self.macro_policy["sha256"]
+                    if getattr(self, "macro_policy", None)
+                    else None
+                )
                 or value.get("candidate_memory_profile_sha256")
                 != self.candidate_profile_sha256
                 or value.get("candidate_selector_profile_sha256")
@@ -312,14 +352,14 @@ class EpisodeHost:
             != self.selector_profile_sha256
         ):
             raise ValueError("Unexpected actor message or model mutation")
-        if self.training != (
+        if (self.training or getattr(self, "macro_policy", None) is not None) != (
             "candidate_features" in value and "candidate_metadata" in value
         ):
             raise ValueError(
                 "Deployment/training feature disclosure differs from the locked phase"
             )
         legal = public_actions(self.packet, self.last_public)
-        if self.training:
+        if self.training or getattr(self, "macro_policy", None) is not None:
             if (
                 value.get("legal_actions") != list(legal)
                 or value.get("remaining_seconds")
@@ -450,11 +490,12 @@ class EpisodeHost:
                 self.delivery["text"] = text
             else:
                 self.stopped = True
-        value["action_effect"] = action_effect(
-            name,
-            before,
-            public_content(self.prepared, self.observation, self.delivery),
-        )
+        if not self._macro_wire_trace:
+            value["action_effect"] = action_effect(
+                name,
+                before,
+                public_content(self.prepared, self.observation, self.delivery),
+            )
         self.steps.append(value)
         with self.meter.stage("sync", "persist actual delivery snapshot"):
             self.snapshot()
@@ -502,8 +543,17 @@ class EpisodeHost:
         ]
         if self.training:
             command += ["--training-exploration"]
+        if self._macro_wire_trace:
+            command += ["--macro-wire-trace"]
         if self.deployment_profile.exists():
             command += ["--deployment-profile", str(self.deployment_profile)]
+        if self.macro_policy:
+            command += [
+                "--macro-policy",
+                self.macro_policy["path"],
+                "--expected-macro-policy-sha256",
+                self.macro_policy["sha256"],
+            ]
         if self.candidate_profile is not None:
             command += [
                 "--candidate-memory-profile",
@@ -534,6 +584,7 @@ class EpisodeHost:
                         *self.config["runtime_roots"],
                         self.profile["weights"],
                         self.profile["control_plan"],
+                        *([self.macro_policy["path"]] if self.macro_policy else []),
                         *(
                             [str(self.deployment_profile)]
                             if self.deployment_profile.exists()
@@ -818,6 +869,15 @@ class EpisodeHost:
                 stream.write(
                     json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n"
                 )
+
+
+class MacroEpisodeHost(EpisodeHost):
+    """Explicit original macro wire contract; ordinary hosts retain effect receipts."""
+
+    _macro_wire_trace = True
+    # This entry refuses both candidate-memory and selector profiles at construction.
+    candidate_profile_sha256 = None
+    selector_profile_sha256 = None
 
 
 def main():

@@ -31,6 +31,11 @@ def save_heads(candidate, path):
 
 def load_heads(raw, expected_sha256):
     """Load numeric state only; the pin must come from the frozen trusted record."""
+    return _load_snapshot(_read_snapshot(raw, expected_sha256))
+
+
+def _read_snapshot(raw, expected_sha256):
+    """Load numeric state only; the pin must come from the frozen trusted record."""
     if (
         type(raw) is not bytes
         or not 0 < len(raw) <= 4 * 1024 * 1024
@@ -47,6 +52,10 @@ def load_heads(raw, expected_sha256):
 
     data = json.loads(raw, object_pairs_hook=unique)
     json.dumps(data, allow_nan=False)
+    return data
+
+
+def _load_snapshot(data):
     if not isinstance(data, dict) or set(data) != {
         "receipt",
         "value",
