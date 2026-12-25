@@ -114,6 +114,15 @@ async fn actual_row(connection: &mut SqliteConnection, values: &[&str; 13]) -> S
     row
 }
 
+async fn sqlite_connection() -> SqliteConnection {
+    let pool = codex_state::SqliteConfig::open_durable_evidence_url("sqlite::memory:")
+        .await
+        .expect("SQLite through the shared connection configuration");
+    let connection = pool.acquire().await.expect("SQLite connection").detach();
+    pool.close().await;
+    connection
+}
+
 #[derive(Debug, PartialEq, Eq)]
 struct Failure {
     index: String,
@@ -149,7 +158,7 @@ fn failure(error: Error) -> Failure {
 
 #[tokio::test]
 async fn fixed_columns_preserve_original_values_nulls_and_borrowed_text() {
-    let mut connection = SqliteConnection::connect(":memory:").await.expect("SQLite");
+    let mut connection = sqlite_connection().await;
     let mut extremes = VALUES;
     extremes[0] = "-9223372036854775808";
     extremes[2] = "9223372036854775807";
@@ -167,7 +176,7 @@ async fn fixed_columns_preserve_original_values_nulls_and_borrowed_text() {
 
 #[tokio::test]
 async fn fixed_columns_preserve_type_utf8_and_nested_error_text() {
-    let mut connection = SqliteConnection::connect(":memory:").await.expect("SQLite");
+    let mut connection = sqlite_connection().await;
     for index in 0..NAMES.len() {
         let mut values = VALUES;
         values[index] = "X'80'";
@@ -191,7 +200,7 @@ async fn fixed_columns_preserve_type_utf8_and_nested_error_text() {
 
 #[tokio::test]
 async fn fixed_columns_preserve_first_failure_in_original_getter_order() {
-    let mut connection = SqliteConnection::connect(":memory:").await.expect("SQLite");
+    let mut connection = sqlite_connection().await;
     for first in 0..NAMES.len() {
         for second in first + 1..NAMES.len() {
             let mut values = VALUES;

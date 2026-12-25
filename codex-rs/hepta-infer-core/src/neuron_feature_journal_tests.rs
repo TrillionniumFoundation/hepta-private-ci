@@ -1,7 +1,6 @@
 use super::super::Assignment;
 use super::super::InferenceRequest;
 use super::super::Reservation;
-use super::super::tests::journal_bytes;
 use super::*;
 use crate::NeuronFeatureTerminalStatusV1;
 use crate::verify_neuron_feature_receipt_v1;

@@ -37,7 +37,7 @@ v1在读取/proc/self/maps时错误地把一次合法短读判成未完成，已
 
 ## 归档、边界与下一步
 
-完成输出归档在ROG `/home/qian-qi/wsp0b80-development177-safe-ray-actual-producer-v2/Hepta_Original177_Fixed_Ray_Producer_20261222_0b80.private.zip`：5,013,067字节，SHA256 `7b7b469c64872ab8661ec0a9b0ed247c86f4a035b972ced89c858d906764a779`，741成员、原字节5,743,940。原归档程序逐成员比较原文件并核全部CRC，H `1a29d411921-d253-96d1` durable exit0；另做独立file_info完整SHA核验。归档CPU0.123348983秒、wall0.122557330秒，0新科学工作。它含本事件源、输出及原H收据，35MB既有输入仍由协议指向各自已固定原始产物，不能把此ZIP称作单独完整输入复现包。
+完成输出归档在ROG `/REDACTED_LOCAL_PATH,013,067字节，SHA256 `7b7b469c64872ab8661ec0a9b0ed247c86f4a035b972ced89c858d906764a779`，741成员、原字节5,743,940。原归档程序逐成员比较原文件并核全部CRC，H `1a29d411921-d253-96d1` durable exit0；另做独立file_info完整SHA核验。归档CPU0.123348983秒、wall0.122557330秒，0新科学工作。它含本事件源、输出及原H收据，35MB既有输入仍由协议指向各自已固定原始产物，不能把此ZIP称作单独完整输入复现包。
 
 联合门的一般推导只保证原177混合分布的全局CVaR弱不增，不保证每世界CVaR。这里更强的“各固定own策略相同”来自完整动作逐项相等。所有177已暴露，没有新泛化证据，没有生产NDU或交易PnL改进结论。
 

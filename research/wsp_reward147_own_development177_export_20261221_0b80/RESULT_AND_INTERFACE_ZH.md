@@ -65,7 +65,7 @@
 
 ## 完整输出接口
 
-ROG 根目录：`/home/qian-qi/wsp0b80-head147-reward-only-export-preparation-v1/export_once/`。
+ROG 根目录：`/REDACTED_LOCAL_PATH
 
 | 文件 | 字节 | SHA256 |
 |---|---:|---|

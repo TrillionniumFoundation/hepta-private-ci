@@ -39,7 +39,7 @@ SOURCE_HASHES = {
     "codex-rs/utils/cargo-bin/src/lib.rs":
         "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395",
     "codex-rs/.config/nextest.toml":
-        "64da8a3f6fa229e051d870d03daf8c77bd0d0ccc7956df98f54e82555549b540",
+        "0b5a6725c0ddd80b567a2726dd19f5fdcf4159d8eb2f4445c2c44bd528455473",
     "codex-rs/app-server/tests/suite/v2/turn_start_zsh_fork.rs":
         "148c89c2a4531f3a374bc0cc439090f794187b2856ad86c6f9b3b03d61242408",
     "codex-rs/core/tests/common/lib.rs":

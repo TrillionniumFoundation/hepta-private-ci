@@ -1,6 +1,6 @@
 # Fixed C v3 聚合独立静态审阅
 
-审阅范围：rog:/home/qian-qi/wsp0b80-neuron-fixedc-controller-v3-preparation/draft_review_v3 的三个完整文件，并与既有 v2 gate/controller_bound_entry 源对照。0模块执行，0实际305数据读取，0模型/DP/LP/拟合。
+审阅范围：rog:/REDACTED_LOCAL_PATH 的三个完整文件，并与既有 v2 gate/controller_bound_entry 源对照。0模块执行，0实际305数据读取，0模型/DP/LP/拟合。
 
 源 pins：bounded_aggregate.py 10927 B / 5c696ef9db412f0995930560e71a7869d9ea863596b79035bb4b53dd6f7512b2；aggregate.py 13205 B / c8e889551a424c610fe58441be1daf97bde3579797eb552746260db68133cd24；AGGREGATION_REVISION_V3_ZH.md 8806 B / 7d539220be0d209e717458f8f22ea07f7bf83e8c50e9bc6b6a0279b8194bee23。
 

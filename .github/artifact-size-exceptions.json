@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "path": "hia/tests/fixtures/cognitive_revision_original.tar.gz",
+    "bytes": 737752,
+    "sha256": "ffa7b5e37cf0c985b6dab28e1e45973693a0bf31e4211a285cc9d1dda59fc8c8",
+    "reason": "Immutable original Memory owner and contracts fixture required for offline differential replay. The original oracle independently pins these archive bytes, the complete 169-file manifest, and every original Git blob; preserving the complete original source is necessary to verify the HIA replacement."
+  },
+  {
+    "path": "hia/tests/fixtures/intuition_request_admission/original-request-vectors.jsonl.gz",
+    "bytes": 1091277,
+    "sha256": "31b88db4b6c66f2f304f3d69036839df6ef37e9e39052904e3ff53e21aa294ad",
+    "reason": "Immutable complete 2850-request original vector fixture required for offline ABI differential replay. The original fixture manifest independently pins the gzip bytes and Git blob, and the oracle checks the complete 57593090-byte stream against both original Rust optimization and overflow-check profiles before comparing the HIA symbols."
+  }
+]

@@ -195,11 +195,11 @@
     "packaging_reserve_seconds": 45,
     "artifacts_bytes": 16777216,
     "blas_threads": 1,
-    "route": "task-owned Colab CPU public data profile",
+    "route": "Retain seed 11 from its completed Colab CPU v2 run; execute previously unsubmitted seeds 29,47,71,101 sequentially on task-owned ROG CPU after root review and publication.",
     "body_bp_calls": 0
   },
   "cloud": {
-    "request_id_template": "hcsn-c0011f66-fixedh-history-probe-20261222-s{seed}-v1",
+    "request_id_template": "hcsn-c0011f66-fixedh-history-probe-20261222-s{seed}-v3",
     "artifact_template": "HISTORY_SEED_{seed}.zip"
   },
   "interpretation": [
@@ -211,5 +211,137 @@
     "All bodies are fixed and no BP is performed; this does not establish a replacement for end-to-end representation learning.",
     "Fixed endpoints and descriptive five-seed differences do not establish time-to-quality, energy or large-model superiority.",
     "The raw input40 representation and zero-prior solver are deterministic across seeds; its repeated result is a common baseline, not five independent data replications."
-  ]
+  ],
+  "execution_amendment": {
+    "previous_sealed_commit": "17393c34600d922a62b3bb2b55916eb45b22b9ce",
+    "previous_protocol_sha256": "0a56ba2ec5db516b118ffdd275ea7f838908415cb298a17bb4f2793062e19784",
+    "scope": "Transport request generation only, before the first scientific dispatch or fit; Colab CPU route, algorithm, data, seeds, arms, objective and budgets unchanged.",
+    "retired_request": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1",
+    "reason": "Original execute returned ACCOUNT_OR_REQUEST_BUSY; subsequent same-request inspect returned PLANNED with empty effects/receipts and no adapter job or allocation.",
+    "retired_execute_job": "1a2a0f12912-d253-ef81",
+    "zero_effects_inspection_job": "1a2a0f3de1f-d253-eff3",
+    "zero_effects_inspection_stdout_sha256": "2c590a0ac1ba1791cb7a979438c48ed20aeae13aaa1dc246410827bd5535ba7e",
+    "old_request_will_not_be_executed_again": true,
+    "new_request_policy": "Use a freshly evaluated ready task-owned Colab CPU account; preserve original rejected request and all five new outcomes.",
+    "scientific_runs_before_amendment": 0,
+    "history_outcome_metrics_observed_before_amendment": false,
+    "prior_pilot_all_five_results_available": true,
+    "post_pilot_outcome_scientific_settings_changes": 0
+  },
+  "execution_amendment_v3": {
+    "status": "sealed_by_root_before_remaining_four_fits",
+    "previous_sealed_commit": "be0f7beed3ed515a9b572953a54dc1fd088d0419",
+    "previous_protocol_sha256": "22a73c86e8e721b16b03bc3b158d3ba28e30ddc39618b6c19f93d493b67a8673",
+    "scope": "Transport route and request generation for the four previously unsubmitted seeds only; all scientific settings, source algorithms, selected data, RNGs, feature maps, objectives, solvers and budgets remain identical.",
+    "reason": "Seed 11 completed and passed audit; its original Colab release remains pending. Fresh checks of both other Colab accounts report no ready safe independent CPU slot.",
+    "history_seed11_outcome_observed_before_amendment": true,
+    "scientific_settings_changes_after_seed11_outcome": 0,
+    "seed11_will_not_be_rerun": true,
+    "preserved_seed11": {
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2",
+      "provider": "colab",
+      "account": "qiqian",
+      "frozen_commit": "be0f7beed3ed515a9b572953a54dc1fd088d0419",
+      "protocol_sha256": "22a73c86e8e721b16b03bc3b158d3ba28e30ddc39618b6c19f93d493b67a8673",
+      "bundle_sha256": "3ae956c2cda2b910071db46e8d5adabb172f7562fa0cead1e4de5db89748d578",
+      "artifact": "results/HISTORY_SEED_11.zip",
+      "artifact_sha256": "4f378f1ca308dd728168835b7a867e81c10e147d504d48f112010f2f4674cc17",
+      "audit": "results/AUDIT_AFTER_HISTORY_SEED_11.json",
+      "audit_sha256": "d719d1308c1470c51ed7e060500b7f1f012ec2b55728d6858a1978f84511d808",
+      "status": "completed_and_audited",
+      "resource_release_status": "pending_reconciliation_of_original_owned_key"
+    },
+    "runnable_seeds": [
+      29,
+      47,
+      71,
+      101
+    ],
+    "subsequent_execution": {
+      "provider": "hepta-runtime",
+      "host": "rog",
+      "environment_id": "hcsn-rog-cpu-py3144-np235-sp1163-mp130-20261222-v1",
+      "environment_observation_sha256": "1ee92995b29c46c50cc6ba676b8e90fc98d1eeea42e3de55119af86d03051d75",
+      "order": [
+        29,
+        47,
+        71,
+        101
+      ],
+      "parallel_scientific_jobs": 1,
+      "blas_threads": 1,
+      "resource_wall_seconds": 600,
+      "runner_science_deadline_seconds": 555,
+      "wrapper_child_deadline_seconds": 585,
+      "packaging_reserve_seconds": 45,
+      "artifact_limit_bytes": 16777216,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1073741824,
+      "task_owned_new_directories_only": true,
+      "coordination": "Serialize with the separately proposed phase pilot and other task-owned scientific fitting; do not stop or modify unrelated processes."
+    },
+    "zero_dispatch_evidence_for_remaining_seeds": [
+      {
+        "seed": 29,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s29-v2",
+        "exit_code": 2,
+        "error_code": "REQUEST_NOT_FOUND",
+        "elapsed_seconds": 0.09259953792206943,
+        "stdout_sha256": "264af0fb324c85e3521b5cbd7c150deab501567db7a3393d982fbba0809cd0fd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scientific_dispatches": 0
+      },
+      {
+        "seed": 47,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s47-v2",
+        "exit_code": 2,
+        "error_code": "REQUEST_NOT_FOUND",
+        "elapsed_seconds": 0.1021321970038116,
+        "stdout_sha256": "264af0fb324c85e3521b5cbd7c150deab501567db7a3393d982fbba0809cd0fd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scientific_dispatches": 0
+      },
+      {
+        "seed": 71,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s71-v2",
+        "exit_code": 2,
+        "error_code": "REQUEST_NOT_FOUND",
+        "elapsed_seconds": 0.10465889307670295,
+        "stdout_sha256": "264af0fb324c85e3521b5cbd7c150deab501567db7a3393d982fbba0809cd0fd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scientific_dispatches": 0
+      },
+      {
+        "seed": 101,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s101-v2",
+        "exit_code": 2,
+        "error_code": "REQUEST_NOT_FOUND",
+        "elapsed_seconds": 0.09898057905957103,
+        "stdout_sha256": "264af0fb324c85e3521b5cbd7c150deab501567db7a3393d982fbba0809cd0fd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scientific_dispatches": 0
+      }
+    ],
+    "legacy_cloud_field_compatibility": "The cloud.request_id_template key is retained because the unchanged scientific runner reads it; it is a logical request identity, while actual execution routes are recorded above.",
+    "aggregation": "Keep the five fixed seeds and all outcomes. Numerical outcome aggregation requires per-seed scientific projection and source/data checks across the two protocol identities. Report timing separately for seed11 Colab and the four ROG seeds. Do not pool cross-host timing or infer a training-speed advantage from that pool.",
+    "failure_policy": "Retain original cloud refusals, unresolved release and all ROG partial/failing outcomes. No replacement of seed11, no silent retries or new outcome-based parameter/seed selection.",
+    "evidence_files": [
+      {
+        "path": "evidence/DIRECT_OWNED_RELEASE_RECONCILE_1.json",
+        "bytes": 756,
+        "sha256": "224d21b409e6670415bf35073854998e33b3e7b742102d17a54d192f6997f43a"
+      },
+      {
+        "path": "evidence/OWNED_RELEASE_INVENTORY_1.json",
+        "bytes": 783,
+        "sha256": "fa6a73c2071a84dd13ca40cd314becfdbf9fd9589d21da66bd0eac4dcec2d22a"
+      },
+      {
+        "path": "evidence/OTHER_COLAB_READINESS_1.json",
+        "bytes": 3253,
+        "sha256": "75284464197e913c0166c8e1f784a93097cd17728997a81d677587db3783a4c1"
+      }
+    ],
+    "root_review_client_date": "2026-12-22"
+  }
 }

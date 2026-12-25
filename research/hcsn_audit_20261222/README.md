@@ -1,29 +1,32 @@
-# Hepta Continuous Spiking Network：全仓复核与可执行续研
+# Hepta Continuous Spiking Network：仓库审计与连续自由边界网络研究
 
 日期：2026-12-22，America/New_York。审计基准为 `f3f73e2a24371ddea2d72e50733649bb4c50d298`，tree 为 `c815337cc5bd7f234b145acf101044563babafc5`。本轮在基准之后继续提交实现与证据；基准统计不随新增文件回写。
 
 ## 1. 结论与实际推进
 
-**利用内生自由边界、解析价值场和首达／重置结构构造可反传的神经网络可行，仓库已经具有相关原型。本轮已把固定物理上壁的成本逆解、移动概率网格、不应期和耦合控制器接成完整时序参考，并验证整网反向。** 目前的训练证据尚未显示直接编辑优于 BP，也未形成优于 Transformer 或现代状态空间模型的全模态预训练结果。
+**已经构造出可反传的多层 Continuous Free-Boundary Flow 参考网络：每个相位单元保留位置、恢复状态和实际边界，层间传递连续 margin/Risk，边界按解析时间流演化，完整离散反向已经验证。** 金融自由边界方法提供了可用的建模工具；目前真实任务结果仍未支持 HCSN 优于同宽 reservoir，更未建立全模态大模型或 Transformer 的质量／训练速度优势。
 
-这项研究的关键价值是把“阈值”变成具有控制含义、解析灵敏度和明确作用域的状态接口。解析性能够减少局部求解与求导成本；表示学习、时序信用分配、可达性和整网稳定性仍各自需要解决。
+本轮持续完成了推导、实现、独立复核和预先封存的实验。此前已核实远端提交 [e551400](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/e55140041978c97454b0ba0d66f7b6b833e97850)，包含完整五种子 history/phase 结果、实际反向重放、移动边界单元、可逆消息几何和九组周期轨道记录。之后新增的共享时钟网络与接点收敛包，按各自源码身份和资格记录交付。
 
-| 本轮交付 | 已观察结果 | 入口 |
+| 已完成的研究环节 | 具体证据与作用 | 入口 |
 | --- | --- | --- |
-| 固定物理上壁 `H` 的兼容成本逆解与特征导数 | 9 组数学／数值资格检查通过，含独立原公式与 ODE 对照；交叉审阅发现的消去、实际边界舍入、曲率接口与极端尺度问题均已修复 | [实现与复现](../../tools/hcsn/fixed_upper_cost_20261222/README.md) |
-| 固定 `H` 的耦合边界层 | 新增唯一性／稳定性证明与三单元隐式 VJP 参考；活动区、停止区与接触点检查通过 | [耦合推导与实现](../../tools/hcsn/fixed_upper_cost_20261222/COUPLED_BOUNDARY.md) |
-| 固定 `H` 的移动边界概率单元 | SG／BE、FIFO 不应期、B3 重置和完整 VJP；质量守恒、独立 MFPT／稳态事件率 oracle 与网格／时间细化通过 | [时序推导](../../tools/hcsn/fixed_upper_temporal_20261222/THEORY.md)、[资格记录](../../tools/hcsn/fixed_upper_temporal_20261222/QUALIFICATION.json) |
-| 完整闭环参考 | 72 个 body 参数、45 个输入和 63 个初始状态坐标，共 180 个中心差分；最大缩放梯度误差 `3.44e-11` | [闭环实现](../../tools/hcsn/fixed_upper_closed_loop_20261222/README.md)、[独立审阅](../../tools/hcsn/fixed_upper_closed_loop_20261222/REVIEW.md) |
-| 概率网络稳定性 | 不变紧域、有限时域导数与显式小反馈充分条件已推导；默认参数未通过保守全局充分条件 | [稳定性证明](../../tools/hcsn/fixed_upper_closed_loop_20261222/STABILITY.md) |
-| 五种子真实任务实验 | 协议与全部科学源码已经发布冻结；资源调度和实际结果另行保留，不预填实验结论 | [冻结协议与执行入口](../../tools/hcsn/fixed_upper_pilot_20261222/README.md) |
-| 独立归一化 BP 对照入口 | `just fmt` 成功；Rust 1.95.0 编译原始、归一化、测试三种程序；8 项测试通过，其中 6 项新增 | [实现与构建证据](../../tools/hcsn/reflected_normalized_bp_20261222/README.md) |
-| 固定特征的读出 ridge／RLS | 实际执行后两种解相符；平方目标下降但分类 CE 与准确率退化，负结果完整保留 | [实验、推导与原始结果](../../tools/hcsn/frozen_readout_rls_20261222/README.md) |
-| 固定特征的 CE／Newton 读出 | 4 次更新达到固定驻点要求；fit/dev CE 下降，但 dev 正确数减少 8 个 | [目标一致的跟进实验](../../tools/hcsn/frozen_readout_ce_20261222/README.md) |
-| 完整主树与远端 heads 清单 | 17,829 个文件路径、17,174 个唯一 blob、5,863 个 heads；深读聚焦本任务依赖 | [结构审计](REPOSITORY_REVIEW_ZH.md)、[机器清单](REPOSITORY_INVENTORY.json) |
-| 最新训练／编辑文献与数学适用域 | 核验正式来源与作者代码；区分预训练、局部编辑和固定特征读出拟合 | [训练与对照](TRAINING_AND_COMPARATORS_ZH.md) |
-| 旧断链定位 | 155 个相对链接中 3 个目标缺失，均指向旧 normalized 目录；当前比较 README 已改指本次独立实现 | [审计记录](REPOSITORY_REVIEW.json) |
+| 固定物理上壁的成本逆解 | 兼容成本单调性、形状导数与九组独立数值检查 | [标量算子](../../tools/hcsn/fixed_upper_cost_20261222/README.md) |
+| 概率型时序参考 | SG/BE、移动几何、FIFO 不应期、重置及整网 VJP；质量与稳态事件率检查 | [时序理论](../../tools/hcsn/fixed_upper_temporal_20261222/THEORY.md)、[闭环参考](../../tools/hcsn/fixed_upper_closed_loop_20261222/README.md) |
+| 概率网络五种子任务 | 全部执行、10475 项独立检查与选定真实物理重放；BP 平均准确率54.69%，对应 reservoir 为60.63% | [完整结果](../../tools/hcsn/fixed_upper_pilot_20261222/results/AUDIT_FIVE_SEEDS_FINAL_ROG.json) |
+| 历史表示五种子对照 | 全部执行、5363 项独立检查；HCSN48为81.33%，reservoir48为86.17%，负结果保留 | [混合版本审计](../../tools/hcsn/fixed_upper_history_probe_20261222/results/AUDIT_FIVE_SEEDS_MIXED_V2_V3_FINAL.json) |
+| 相位动力学与阈值行为 | 有界性、Hopf、输入阈值研究；九组固定参数实验中六组周期轨道跨越边界 | [相位理论](../../tools/hcsn/fixed_upper_phase_20261222/THEORY.md)、[周期轨道](../../tools/hcsn/fixed_upper_phase_pulse_20261222/README.md) |
+| 相位网络五种子任务 | 9606 项审计；保存产物诊断与200次forward、160次reverse重放；60次Adam终点未充分优化 | [完整审计](../../tools/hcsn/fixed_upper_phase_pilot_20261222/results/AUDIT_FIVE_PHASE_SEEDS_FINAL_ROG.json)、[重放](../../tools/hcsn/fixed_upper_phase_pilot_20261222/results/PHASE_PHYSICS_REPLAY.json) |
+| 真正移动边界的相位单元 | 三状态、实际b场形变、解析边界流和完整RK4逆链；保留初次接点检查失败及修正依据 | [单元证明与实现](../../tools/hcsn/fixed_upper_moving_phase_20261222/README.md) |
+| 可逆 margin/Risk 几何 | 在边界盒内全局单射，两个接点均非退化；显式逆Jacobian与扰动界 | [几何定理](../../tools/hcsn/fixed_upper_geometry_20261222/THEORY.md) |
+| 共享时钟的多层移动网络 | 上层读取下层步首状态；直接目标边界使每步成本逆解次数为零；全52个坐标、因果性及分块反向检查 | [网络](../../tools/hcsn/fixed_upper_moving_network_20261222/README.md) |
+| 接点处的连续梯度收敛 | C1,1条件下保守界，有限横穿下状态O(h³)、灵敏度O(h²)充分界；保留非单调细化结果 | [接点研究](../../tools/hcsn/fixed_upper_moving_contacts_20261222/THEORY.md)、[根审阅](../../tools/hcsn/fixed_upper_moving_contacts_20261222/ROOT_REVIEW.md) |
+| 局部权重编辑 | 固定读出ridge/RLS与CE/Newton已执行；五种子相位head诊断完成；已知下一margin/Risk的移动隐式控制可反解并做线性编辑 | [读出实验](../../tools/hcsn/frozen_readout_ce_20261222/README.md)、[相位编辑](../../tools/hcsn/fixed_upper_phase_edit_20261222/THEORY.md) |
+| 静态容量与显式权重构造 | 实际有限步单元具有sigmoidal子类；有限锚点可直接构造并编辑，代价与局限单独证明 | [容量与构造](../../tools/hcsn/fixed_upper_capacity_20261222/THEORY.md) |
+| HIA原生边界核 | Q30算子实际机器码执行，28672反馈步与精确整数参考一致；完整浮点场后端仍待接通 | [原生执行](../../tools/hcsn/hia_q30_boundary_20261222/results/QUALIFICATION.json) |
+| 仓库与能力审计 | 17829路径、17174个blob条目、5863 heads的结构清单；语义深读聚焦本任务依赖，HIA能力以实际契约为准 | [仓库覆盖](REPOSITORY_REVIEW_ZH.md)、[HIA刷新](HIA_REFRESH_V3/OBSERVATION.json) |
 
-首批实现提交：[`a1535f1`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a1535f113aea8049e3235af9848b01a7ab51ed64)、[`5d65818`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/5d658182fc331a27af187bde178cf8b519526b89)、[`da672f6`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/da672f63fda2628b231c56b5f31b9d044018c827)。后续审计、RLS 与 HIA、耦合层、CE 实验分别发布于 [`07135ec`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/07135ec9870afe25c07ef4feae23e9a41618f385)、[`3e55820`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3e5582080276697f985a8d139a272de43ffa3e0a)、[`b2de9dd`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b2de9dd4e3987b37acce8831f859a0009c34713e)、[`f723203`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f72320394c0dcda5e2ebb7db84ec74ce03bc9246)。发布均使用预期旧 head 约束，并核对 Git tree 或逐文件 blob 身份；工作区重连后，完整本地 index 与最后实验 tree 再次一致。
+上表的准确率来自同一128行fit／256行已曝光development子集，但各实验的模型、初始化与时钟按各自协议固定。不同实验、机器与计时口径不能合并成速度胜负。完整模型预训练、内部目标发现、长期信用分配、产品接入和原生数值后端仍需要各自的证据。
+
 
 ## 2. 金融原模型提供了什么
 
@@ -196,6 +199,29 @@ $$
 
 当分布收敛到稳态时，正的吸收—重置通量仍可持续存在。因此群体分布稳定与个体持续放电兼容，不需要群体状态形成极限环。当前重复事件轨迹支持续生机制；它没有验证默认闭环的全局收缩。
 
+### 三状态相位单元与共享时钟的移动边界网络
+
+概率律模型之外，现已实现另一条低维相位路线。单元状态为 $(x,v,b)$，给定步内恒定 drive $u$ 和目标边界 $b_*\in[b_{lo},b_{hi}]$，
+
+$$
+\dot x=u-\kappa x-Ac(x;b)-BP(x;b)-v,\qquad
+\dot v=\epsilon(x-\gamma v),\qquad
+b(t)=e^{-\lambda t}b(0)+(1-e^{-\lambda t})b_*.
+$$
+
+边界流是解析的；$x,v$ 使用显式声明的 RK4 离散。每个 RK4 阶段都在该时刻的实际边界计算场与形状导数，反向同时覆盖旧边界和目标边界。Call/Risk 在 $x\le b$ 与 $x\ge H$ 的常数延拓满足 C1 接触，因而无需对二值阶跃使用替代梯度。[移动单元](../../tools/hcsn/fixed_upper_moving_phase_20261222/THEORY.md) 给出了有界性、常目标下 Hopf 结构的保留及离散充分条件；有界轨迹并不等于相邻轨迹或梯度收缩。
+
+实际网络把 $m=x-b$ 与 Risk 成对发送。新 [几何定理](../../tools/hcsn/fixed_upper_geometry_20261222/THEORY.md) 证明：在声明的紧边界盒内，$(x,b)\mapsto(m,P)$ 全局单射，其 Jacobian 行列式 $J=P_b+P_x$ 有正下界。它允许从两个观测恢复位置与实际边界；恢复变量 $v$ 还需要时间导数和已知控制。接点附近的 Call/Risk 则共享二次主项，可能近乎负线性相关；[展开与实测诊断](../../tools/hcsn/fixed_upper_geometry_20261222/FEATURE_GEOMETRY.md) 解释了为什么保留内部双通道力的同时，应另行检验 margin/Risk 通信。
+
+[共享时钟实现](../../tools/hcsn/fixed_upper_moving_network_20261222/README.md) 让所有上层读取下层步首状态，然后各层推进。目标边界直接由盒内 sigmoid 给出，兼容成本作为解析元数据，每个 step/pullback 的成本逆解次数为零。初始化边界盒仍有单独记录的求解成本。两层、每层三个单元、五维输入共有18个动态状态与78个body参数；六维十分类 affine head 再加70个参数。
+
+这个时钟有明确的流水线延迟：$L$层的第$k$个步末状态只可能依赖到第$k-L+1$个输入。因此八个观测、两层网络的最终读出需要第九步，一次零输入收尾使第八个观测能够到达上层；时间与操作账本均计入这一步。历史读出取上层第2至9步，而非遗漏最后一个观测的第1至8步。推导见 [时序因果锥](../../tools/hcsn/fixed_upper_moving_network_20261222/PIPELINE_LATENCY.md)。
+
+现有52坐标完整检查包含全部32个训练参数、8个输入、12个初态坐标；两档差分宽度最大缩放误差为 $2.78\times10^{-10}$、$5.18\times10^{-10}$。同目标的成本／边界参数化前向在三个固定样例中逐位一致，流式前向也逐位一致，分块反向最大差异约 $1.96\times10^{-17}$。这些是小规模正确性证据。
+
+[接点收敛研究](../../tools/hcsn/fixed_upper_moving_contacts_20261222/THEORY.md) 另外处理连续模型与离散灵敏度的差别：一般紧域 C1,1 情形给出保守的状态 $O(h^2)$、灵敏度 $O(h)$ 充分界；有限次横穿接点时可提升为状态 $O(h^3)$、灵敏度 $O(h^2)$。两个固定样例保留所有细化结果，包括一次灵敏度误差暂时增大。保存的 Hermite 插值事件检查不替代真实 ODE 的区间包围证明。
+
+
 ## 6. 已有真实比较与本轮方法学修复
 
 下表来自已保留的原 Colab CPU 三臂运行，本轮未把这些历史计时重标为新测量。完整输入、源码、失败候选、查询成本和独立保存数据审计见 [原比较报告](../../tools/hcsn/reflected_comparison_20261221/RESULTS_REVIEW_ZH.md)。
@@ -220,6 +246,34 @@ $$
 用于非零有限梯度；零梯度不编辑，NaN／Inf 明确拒绝。它统一最大坐标幅度，不统一欧氏范数，也不等于泛化最优步长。原真实梯度文件保留，归一化结果独立记录；科学预检继续使用原始梯度程序。
 
 构建与逻辑资格已经完成。本轮归一化 BP 首次远端科学请求返回超时且没有 job ID，状态恢复单列在 [计算观察](COMPUTE_OBSERVATION.json)；没有把缺失输出解释为确定失败，也没有盲目重放。新增训练质量和同机计时必须等待该请求的确定状态与实际完整产物。
+
+### 完成的三组五种子实验
+
+以下是固定种子11、29、47、71、101的完整结果。每组使用128行fit和256行development；development已经在历史研究中曝光。表中“±”是同一数据划分下的样本标准差，反映初始化变化，不能当作五次独立数据重复。不同组的初始化、特征归一化和时钟按各自预先封存协议固定。
+
+| 实验及方法 | 开发集准确率，均值±样本标准差 | 同组解释 |
+| --- | ---: | --- |
+| 概率网络，冻结body的CE head | 52.11% ± 4.09个百分点 | 只优化70个head坐标 |
+| 概率网络，body+head BP | 54.69% ± 6.63个百分点 | 60次固定Adam更新 |
+| 同组reservoir，CE head | 60.63% ± 2.80个百分点 | BP臂平均仍低5.94个百分点 |
+| 历史探针，HCSN末态6维 | 51.80% ± 4.32个百分点 | 与历史48维共用冻结body |
+| 历史探针，HCSN历史48维 | 81.33% ± 1.01个百分点 | 更完整的历史显著改善读出 |
+| 同组reservoir历史48维 | 86.17% ± 1.22个百分点 | HCSN历史臂平均仍低4.84个百分点 |
+| 同组原始输入40维 | 85.55% | 相同输入与零head先验使五个结果相同 |
+| 固定边界相位网络，冻结body的CE head | 38.44% ± 5.74个百分点 | 初始Call/Risk末态特征 |
+| 固定边界相位网络，body+head BP | 31.72% ± 10.10个百分点 | 固定60次更新尚未到驻点 |
+| 同组reservoir，CE head | 60.94% ± 2.78个百分点 | 现有相位方案未取得质量优势 |
+
+概率组完成10475项保存数据审计，历史组5363项，相位组9606项；另对概率／相位组各重放200次实际forward和160次reverse，零次学习更新。相位重放最大缩放误差 $1.71\times10^{-14}$。入口分别见 [概率结果](../../tools/hcsn/fixed_upper_pilot_20261222/results/AUDIT_FIVE_SEEDS_FINAL_ROG.json)、[历史结果](../../tools/hcsn/fixed_upper_history_probe_20261222/results/AUDIT_FIVE_SEEDS_MIXED_V2_V3_FINAL.json)、[相位结果](../../tools/hcsn/fixed_upper_phase_pilot_20261222/results/AUDIT_FIVE_PHASE_SEEDS_FINAL_ROG.json)。
+
+历史对照说明，压缩到末态六维是当前配置的一项明显瓶颈；它没有证明历史拼接后的模型优于传统表示。48维读出有490个head参数，6维读出有70个；真正对应的对照是相同维度的reservoir历史臂。它们仍使用同一已曝光development，而不是独立test。
+
+相位保存轨迹揭示了进一步问题：五个BP终点的fit停止区占比约27.6%至45.1%；60次更新中有46至56次触发梯度裁剪；终点完整fit正则head梯度无穷范数仍约20.4至58.3。部分设计矩阵降秩，多对非恒定Call/Risk接近负相关。新版 [列诊断](../../tools/hcsn/fixed_upper_phase_pilot_20261222/results/COLUMN_DIAGNOSTIC_ADDENDUM.json) 用精确范围检查常数列，修正了“浮点方差恰为零”会漏掉常数Risk列的问题。原诊断和全部模型结果保持原样。
+
+因此后续分成两个可独立判定的问题：固定已有BP body后重拟合CE head，检验头部未优化的影响；用真正移动边界和margin/Risk，在同一冻结轨迹上比较末态与历史、Call/Risk与margin/Risk。前者协议已在 [e551400](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/e55140041978c97454b0ba0d66f7b6b833e97850) 发布后执行五个拟合，审计单列；后者要先封存包含8+1时钟的新协议，再进行真实数据计算。
+
+原概率组五次科学窗口共844.38秒，完整控制命令窗口1296.85秒已包含这些科学工作，不能相加。历史组seed11在Colab，其余四个transport-v3在ROG，九个科学源文件和两个数据文件逐字节不变；跨机器计时不合并比较。相位组五次均在同一ROG CPU环境，每个科学窗口约6.90至7.49秒。完整资源、失败和产物账本保留在各组目录，局部head求解时间不能代替端到端训练成本。
+
 
 ## 7. 权重编辑能替代 BP 到什么程度
 
@@ -273,6 +327,39 @@ ROME、MEMIT 的官方代码会用 Adam 和 `loss.backward()` 求目标向量；
 
 正则 CE 强凸，因此读出子问题有唯一解；在实数域，梯度范数给出参数误差与目标差上界。从零先验惩罚的 `W0` 单调降低正则目标还能保证 fit CE 不增。但开发集准确率仍下降，不能把 CE 改善写成所有任务指标胜出。此结果支持目标一致的局部优化研究，尚未支持无需梯度的整网预训练或端到端加速。见 [CE 实验与证明](../../tools/hcsn/frozen_readout_ce_20261222/README.md)、[原始结果](../../tools/hcsn/frozen_readout_ce_20261222/RESULTS.json) 和 [独立复核](../../tools/hcsn/frozen_readout_ce_20261222/INDEPENDENT_REVIEW.json)。
 
+### 五种子相位 head 重拟合的结果
+
+在 [e551400](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/e55140041978c97454b0ba0d66f7b6b833e97850) 封存后，五个原 joint body 各进行一次头部重拟合，全部到达原协议规定的驻点。每个问题固定原body、已存六维特征、原fit归一化和原随机head先验，优化相同的正则CE目标；这次没有调用神经元forward或reverse。
+
+| 比较端点 | 开发集正确数，seed 11/29/47/71/101 | 平均准确率 | 平均CE |
+| --- | --- | ---: | ---: |
+| 原joint60 | 63 / 108 / 86 / 47 / 102 | 31.72% | 2.02880 |
+| 固定joint body，重拟合head | 67 / 136 / 90 / 66 / 135 | 38.59% | 2.07152 |
+| 原始body，原冻结CE head | 79 / 103 / 102 / 90 / 118 | 38.44% | 1.71648 |
+
+新head相对原joint平均增加6.875个百分点准确率，五个seed的fit CE均下降。但相对原始body的冻结CE端点，平均准确率只增加0.156个百分点，平均开发集CE增加0.35503。尤其seed47的开发集CE从2.25360增至3.51484。头部未收敛确实解释了部分问题，单独修复它仍未产生稳健泛化收益。
+
+原独立审计保留1908项检查和seed47的一项低精度残差标量比较失败。附加核验逐位复现冻结源的残差，并用80/120位独立协方差HVP验证原来的 $10^{-10}$ 残差门限；七项附加检查通过，没有放宽门限或重新执行科学拟合。完整原错误和对应解决证据见 [组合验证](../../tools/hcsn/fixed_upper_phase_head_refit_20261222/results/COMBINED_VERIFICATION_FIVE_HEAD_REFIT_SEEDS.json)。
+
+头部优化窗口平均约2.886毫秒，只计已给定特征的小矩阵问题；取得这些body的原joint训练、特征计算、来源核对和评估必须分别计入全流程。这个局部速度不能证明从头训练已被权重编辑替代。
+
+### 已知内部目标的边界和驱动编辑
+
+新 [移动隐式单元](../../tools/hcsn/fixed_upper_moving_implicit_edit_20261222/THEORY.md) 采用准确边界松弛端点与隐式Euler相位步。全盒强单调条件保证每一步的唯一根和C1隐式反向；能量估计另外保证有界输入下的状态控制。它是独立定义的离散模型，性能不能直接继承RK4网络结果。
+
+给定旧状态与下一步目标 $(m_*,P_*)$，可逆几何确定 $(x_*,b_*)$。若 $b_*$ 严格位于一步可达边界区间，目标边界logit和所需drive可显式反解；随后对这些已知控制目标作带先验的线性最小二乘编辑，无需神经元BP。16-anchor合成验证的pair误差 $2.62\times10^{-7}$ 低于包含两侧数值残差的界 $9.81\times10^{-7}$。改变旧状态后，忽略漂移的旧界确实失效；完整漂移项重新覆盖误差。相同特征对应矛盾内部目标的不可实现下界也被保留。
+
+这解决的是“已知下一状态，如何实现参数编辑”。从任务标签发现有用内部目标，以及跨深度、跨时间分配信用，仍需独立方法。
+
+### 显式构造一个无梯度的有限锚点网络
+
+[静态容量证明](../../tools/hcsn/fixed_upper_capacity_20261222/THEORY.md) 把实际单元写成 $x_T(u)=a_Tu+r_T(u)$：线性增益非零，非线性余项对drive一致有界。固定边界的归一化Risk因而是连续sigmoid，实际一层网络的线性读出包含经典Cybenko逼近族；容量结论不依赖用一个假设激活函数替换真实动力学。
+
+进一步的 [显式权重构造](../../tools/hcsn/fixed_upper_capacity_20261222/CONSTRUCTIVE.md) 用分离投影对$n$个给定输入排序，构造$n-1$个真实相位单元，并通过目标差分直接写入head。八个合成锚点的全网络输出最大误差为 $2.22\times10^{-16}$；随后改变两个目标，零神经元forward／reverse的代数head编辑保留其余六点，最大变化同量级。
+
+这种有限记忆构造无需梯度或优化迭代，但宽度随锚点数增长，投影间隔小时权重会很大。当前参考还逐对验证分离条件，完整构造成本是 $O(n^2d+nq+n\log n)$，另计有理数位复杂度与物理初始化；后续head编辑为 $O(nq)$。它给出了实际可执行的无BP子类，尚未给出未知样本质量或大模型time-to-quality优势。独立审查发现的一般参数舍入和复杂度说明问题已修复，原证据保留，默认数值数组逐位不变；见 [更正复核](../../tools/hcsn/fixed_upper_capacity_20261222/CORRECTION_REVIEW.json)。
+
+
 ## 8. 与 SNN、Transformer 和多模态 encoder 的比较
 
 | 方向 | 可检验的潜在收益 | 实际需要比较的代价 |
@@ -308,26 +395,49 @@ HIA 最适合承载稳定解析场、融合前向／伴随、批量小矩阵解�
 
 HIA 的性能主张应在同一数值精度与任务质量下比较编译器后端、向量化、批量吞吐、内存和实际设备能耗。用 HIA 包装 Python／Rust 调用的路线与原生算子 lowering 应分别记录。
 
-## 10. 当前仍需闭合的工作
+### 已执行的 HIA 原生 Q30 边界核
 
-| 工作 | 当前状态 | 明确完成条件 |
+本轮进一步把一个明确子算子落到真正原生机器码。令 $S=2^{30}$，归一化实际边界、目标边界和松弛系数用整数 $B,T,A_q\in[0,S]$ 表示，原生 [kernel.hiaasm](../../tools/hcsn/hia_q30_boundary_20261222/kernel.hiaasm) 实现
+
+$$
+B^+=\left\lfloor\frac{(S-A_q)B+A_qT+S/2}{S}\right\rfloor.
+$$
+
+输入先作范围检查；互补系数使最大中间值不超过 $2^{60}+2^{29}<2^{63}$，输出保持在整数盒内。$A_q=0$、$A_q=S$ 和 $B=T$ 的对应更新完全精确。一般单步舍入误差不超过 $1/(2S)$，另有明确的状态、目标和系数量化误差递推。指数系数在核外用有理数Taylor包围预计算，原生核本身没有浮点指数调用。
+
+已执行402个工具用例，其中393个正常返回、9个越盒拒绝；另在七组4096步序列中，把每次原生输出回送下一步，共28672次实际native调用，与Python任意精度整数oracle零差异。最小非零系数案例的累计浮点比较误差约 $1.82\times10^{-6}$，比普通系数大，已完整保留在报告中。见 [执行结果](../../tools/hcsn/hia_q30_boundary_20261222/results/QUALIFICATION.json) 和 [独立审阅](../../tools/hcsn/hia_q30_boundary_20261222/INDEPENDENT_REVIEW.md)。
+
+这个核实现了可部署的整数边界更新，完整HCSN的 $x,v$ 浮点场与反向仍未原生化。整数舍入映射也不是C1训练算子。现有native验证回执中，同实现编码检查通过；独立lowering核验明确返回unsupported，原因是当前Safe Core子集不含所用的 int.mul.checked。没有把有限运行、手工溢出证明或相同实现重编码冒充完整机器正确性证明，也没有修改或采用共享backend/runtime。
+
+
+## 10. 已闭合环节与仍需证据的目标
+
+| 工作 | 当前状态 | 下一项实际判据 |
 | --- | --- | --- |
-| 固定 `H` 标量成本逆解 | 本轮完成实现与限定范围验证 | 已有源、9 组验证与独立复核 |
-| 归一化对照构建 | 本轮完成 | `just fmt`、三种程序编译、8 测试、身份记录 |
-| 原科学执行状态与新增对照 | 请求状态恢复中 | 原请求得到确定状态；训练产物、预检、冻结坐标与候选选择可复算 |
-| 同机 Direct／BP 时间比较 | 未完成本轮重跑 | 同一硬件、编译器、输入和计时范围，保留完整成本 |
-| 固定 `H` 耦合边界层 | 三单元隐式层与概率网络已接通 | 平衡唯一性、实际时序 forward 和 VJP 已通过限定验证 |
-| 固定特征读出子问题 | Ridge／RLS 和 CE／Newton 均已执行并复核 | 完整目标、指标取舍和成本保留；尚无独立测试或整网提速结论 |
-| 固定 `H` 概率网络接入 | 研究参考闭合 | SG／BE、完整几何／重置／FIFO 反向、质量守恒和整网 180 坐标检查已通过 |
-| 全闭环长期稳定性 | 不变域和有限时域可微已证；保守全局充分条件默认不通过 | 区分已证明的充分域、真实局部谱诊断与仍需更紧界的默认／训练后全局性质 |
-| 新 fixed-H 真实拟合 | 五种子／五臂方案及科学源码已冻结 | 实际执行、逐种子产物、独立重算及失败完整保留；不能由梯度资格替代 |
-| QVI／reflected 产品集成 | 研究实现与 PEN 产品路径分离 | 明确模型格式、生产消费路径、状态恢复与实际工具调用闭环 |
-| HIA 原生 HCSN | 已读到 backend，发现具体数值接口缺口 | 资格化 f64／稳定超越函数／批量与伴随接口，再通过原生前向反向及端到端一致性 |
-| 全模态主干优势 | 研究假设 | 匹配现代基线的多种子质量、time-to-quality、显存与实测能耗 |
+| 固定H标量成本逆解与形状导数 | 完成参考实现、证明与独立数值复核 | 在新参数域扩展时重新核对可解条件 |
+| 概率网络时序／FIFO／reset／完整VJP | 研究参考已接通，守恒、稳态率与有限差分已核验 | 产品状态合同与生产加载路径 |
+| 五种子概率任务 | 全部完成并独立审计 | 当前结果低于reservoir，质量差距尚在 |
+| 五种子历史探针 | 全部完成；48维显著优于末态6维 | 历史48维仍低于同维reservoir和raw40 |
+| 五种子相位任务及head诊断 | 原实验、物理重放、独立head重拟合均完成 | head修复未恢复稳定泛化优势，需继续改进表示与训练 |
+| 三状态移动相位单元 | 解析边界流、实际场形变、完整RK4伴随已核验 | 在真实任务中验证当前构造 |
+| margin/Risk几何及共享时钟网络 | 可逆坐标、52坐标反向、因果性和分块一致性完成 | 四种readout的预先固定真实对照 |
+| 接点梯度细化 | 条件性收敛推导、两固定横穿样例、保存路径事件核验完成 | 擦碰／密集接点与更广参数域另行研究 |
+| 已知内部目标的移动隐式编辑 | 唯一根、能量界、完整实现误差预算和合成负对照完成 | 从任务标签发现有用内部目标 |
+| 静态容量与有限锚点显式构造 | 实际算子子类的证明、45次单元及56次全网络合成检查完成 | 压缩、泛化和大规模构造成本 |
+| HIA Q30边界更新 | 真正原生执行与精确整数参考一致 | 独立lowering支持，以及完整浮点场／伴随后端 |
+| 全闭环长期稳定性 | 不变域／有界性与有限时域可微已证；默认全局收缩充分条件不通过 | 更紧的全局条件、训练后长期敏感度与可靠梯度域 |
+| 原归一化Direct/BP请求 | 请求状态尚未恢复为确定终态 | 不盲目重放；获得原请求状态与完整产物 |
+| QVI/reflected产品集成 | 研究参考与PEN生产路径仍分离 | 模型格式、载入、状态恢复和真实工具调用闭环 |
+| 全模态主干与训练优势 | 尚未建立 | 公平现代基线、未曝光独立test、多种子time-to-quality、显存与实测能耗 |
 
-初始资源快照的 6 个候选均未 ready，包含 transport、bootstrap 和 busy 情况；后续真实刷新发现两个 Colab 账号可用，Kaggle 三个候选仍为 HTTP_ERROR，见 [续接记录](COMPUTE_CONTINUATION.json)。新五种子方案采用 task-owned Colab CPU；其中一个账号在实际 plan 时已被现有 runtime 占用，实验按保留的执行记录改路由到可用账号，保持数据、源码、种子与科学预算不变。资源 plan 拒绝和未 dispatch 的 CLI 参数拒绝与实际科学失败分开记录，不触碰其他任务的 runtime。
+Colab/Kaggle始终优先检查。原概率五种子均实际使用task-owned Colab CPU并完成释放；历史seed11的科学结果已归档，但其原Colab释放仍缺少确定回执。该项保留pending，不把科学产物完成写成资源释放完成。其余历史seed按transport-v3转ROG，科学源码与数据身份保持一致。
 
-独立格式检查使用已配置 desktop CPU，数学和梯度资格在当前执行环境完成。`just fmt` 成功不代表覆盖 `tools/hcsn/*.py`：该仓库现有 Python 格式脚本的路径集未包括本目录。没有设置定时续研任务或以固定时长的空跑替代研究。
+最新一次 [只读资源观察](MOVING_FEATURE_COMPUTE_OBSERVATION.json) 仍为六个候选零ready：三个Kaggle候选HTTP_ERROR；两个Colab账号busy；第三个Colab账号已有runtime且要求显式绑定。没有借用其他任务的runtime。新moving实验据此使用已授权ROG fallback，保持科学协议固定，并分别记录物理工作、控制调度和历史成本。旧cleanup只有在出现新runtime/adapter线索时才有意义，未以重复失败调用充当推进。
+
+新增内容使用已配置主机进行限定资格与独立保存数据审计。仓库的just fmt通过仅覆盖该formatter实际列出的路径，其Python路径集未包括tools/hcsn；不把格式命令成功当作这些数学源文件经过自动格式化或验证。GitHub Actions状态以对应commit的真实run回执为准，queued不写成绿色通过。
+
+本次持续推进以实际推导、代码、唯一科学执行、审计和远端提交计量。没有创建定时续研任务，也没有用固定时长空跑代替研究。有限产物没有证明20小时连续在线或全部科研目标闭合，报告据实保留上述剩余目标。
+
 
 ## 11. 复现与证据布局
 
@@ -350,7 +460,7 @@ python tools/hcsn/fixed_upper_temporal_20261222/qualify_temporal.py --output /tm
 python tools/hcsn/fixed_upper_closed_loop_20261222/qualify.py --output /tmp/hcsn-closed-loop-check.json
 ```
 
-新真实任务的协议先发布在 `ccaabb0d4453510bca6dafca8fc5385127727dab`，科学源码、输入与 cloud package 构建入口冻结在 `836edf60ca41ba26eee07a67fb123d554d1c5c44`。时序与闭环实现分别发布在 `0cecfe71c8b0fcc0e387c8681e56bddbe4731a45`、`ccaabb0d4453510bca6dafca8fc5385127727dab`。实际指标以收集后独立审计的结果为准。
+新真实任务的协议先发布在 `ccaabb0d4453510bca6dafca8fc5385127727dab`，科学源码、输入与 cloud package 构建入口冻结在 `836edf60ca41ba26eee07a67fb123d554d1c5c44`。时序与闭环实现分别发布在 `0cecfe71c8b0fcc0e387c8681e56bddbe4731a45`、`ccaabb0d4453510bca6dafca8fc5385127727dab`。实际五种子结果及独立保存数据审计已经完成，见第6、7节所列完整产物。
 
 归一化入口的构建／逻辑测试：
 
@@ -362,4 +472,16 @@ python tools/hcsn/reflected_normalized_bp_20261222/run.py --out /tmp/hcsn-normal
 
 主树与分支清单保留为 `main_tree.json.gz`、`remote_heads.tsv.gz`，属于路径／对象 inventory。研究目录与限定源读审计见 [REPOSITORY_REVIEW_ZH.md](REPOSITORY_REVIEW_ZH.md)；它明确区分当前主树覆盖、历史分支证据、本轮实际执行和未执行部分。
 
-本次工作以可复查的推导、实现、验证和提交计量。20 小时连续研究与所有科研目标闭合并未被这些有限产物证明；不据此宣称已完成全模态训练或获得通用训练加速。
+### 新增参考与保存数据审计
+
+共享时钟移动网络及静态容量的独立资格可在新的输出目录重跑：
+
+```bash
+python tools/hcsn/fixed_upper_moving_network_20261222/qualify.py --out /tmp/hcsn-moving-network-check
+python tools/hcsn/fixed_upper_capacity_20261222/qualify_capacity.py --out /tmp/hcsn-capacity-check
+python tools/hcsn/fixed_upper_capacity_20261222/qualify_constructive.py --out /tmp/hcsn-capacity-check
+```
+
+移动隐式编辑的完整命令与依赖身份见 [README](../../tools/hcsn/fixed_upper_moving_implicit_edit_20261222/README.md)。Q30原生验证必须绑定实际emitted image与ABI，流程见 [HIA核说明](../../tools/hcsn/hia_q30_boundary_20261222/README.md)，不能用Python整数参考代替原生执行。
+
+概率、历史、相位及head-refit目录保存各自冻结protocol、逐种子ZIP、完整候选轨迹和独立auditor。复核保存数据与重新执行科学拟合是不同操作；已完成的科学种子不以同一协议任意重跑。新的研究假设需另行封存，保留全部失败和负结果。

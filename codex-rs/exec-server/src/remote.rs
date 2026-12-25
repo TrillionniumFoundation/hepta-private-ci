@@ -1041,10 +1041,13 @@ mod tests {
             Err(error) => error,
         };
 
-        assert!(matches!(
-            error,
-            ExecServerError::EnvironmentRegistryRequest(error) if error.is_timeout()
-        ));
+        assert!(
+            matches!(
+                &error,
+                ExecServerError::EnvironmentRegistryRequest(error) if error.is_timeout()
+            ),
+            "stalled connect response body should time out: {error:?}"
+        );
     }
 
     #[tokio::test]

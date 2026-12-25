@@ -20,7 +20,7 @@
 fragment 的允许词法路径投影为：
 
 ```
-/home/alex/.local/share/heptatrader/releases/a36fe87cd3cefd638140e1ac4e982e000aec89c4/share/heptatrader/user-systemd/heptatrader-execution.service
+/REDACTED_LOCAL_PATH
 ```
 
 本次没有打开或 stat 此目标，尚不知道其实际文件大小、是否存在或是否为普通文件。输出仅经过白名单词法检查的服务路径及链接 SHA，未做 `realpath`，没有跟随符号链接。六个 drop-in 合计 971 B，连同环境文件共 2133 B；这只是下一次读取的尺寸依据，不是其内容或有效配置语义已经核实。

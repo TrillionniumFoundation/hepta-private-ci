@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.ndu.finite-horizon-proof-review.v1",
+  "status": "review_pass_with_counting_clarification_applied",
+  "reviewed_document_sha256": "36d1ed945c1acb69871d2f0ec6ee66a0dfd6c159a347cce480357eedbc0febdd",
+  "published_document_sha256": "8d5c3b54c5bb75eb11c27880097ebcd95d4a16433df5caaa4a7e274fc1da1558",
+  "review_roles": [
+    "separate derivation author",
+    "parent mathematical review",
+    "independent mathematical reviewer"
+  ],
+  "main_result": "conditional concentration at future-data-dependent continuation; simultaneous action event; separate value and learned-policy nonexpansive inductions",
+  "material_clarification": "K counts all legal cells including known STOP in this document. The 41-context CONTINUE/STOP experiment therefore uses K=82; K=41 is a separate parameter example.",
+  "K82_radius": 0.5680822361600052,
+  "scope": "fixed finite fully covered stage-independent exact tabular model; common positive eta; sufficient Markov state; known deterministic stopping and bounded terminal approximation",
+  "not_validated": [
+    "numerical roundoff bounds",
+    "neural function approximation",
+    "adaptive reuse of current-stage data",
+    "actual natural multimodal training pipeline assumptions",
+    "general NDU driver"
+  ],
+  "scientific_experiment_rerun": false,
+  "reference_recipe": "Python syntax checked; constants recomputed with standard-library arithmetic."
+}

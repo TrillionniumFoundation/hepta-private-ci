@@ -277,12 +277,13 @@ async fn owner_engram_receipt_corruption_keeps_the_original_storage_dispatch() {
         AgentdPayload::CognitiveContext(_)
     ));
     assert!(Arc::ptr_eq(
-        state
+        &state
             .cognitive
             .lock()
             .expect("owner lock")
             .as_ref()
-            .expect("attached"),
+            .expect("attached")
+            .read_store,
         &store
     ));
 

@@ -15,7 +15,6 @@ use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
 use sqlx::Connection;
 use sqlx::SqliteConnection;
-use sqlx::sqlite::SqliteConnectOptions;
 
 use super::*;
 use crate::AgentdIdentity;
@@ -123,12 +122,29 @@ impl Fixture {
     }
 
     async fn connection(&self) -> Result<SqliteConnection, sqlx::Error> {
-        SqliteConnection::connect_with(
-            &SqliteConnectOptions::new()
-                .filename(self.store.path())
-                .create_if_missing(false),
-        )
-        .await
+        let database_path = self
+            .store
+            .path()
+            .to_str()
+            .expect("fixture database path is UTF-8")
+            .bytes()
+            .map(|byte| format!("%{byte:02X}"))
+            .collect::<String>();
+        let database_url = format!("sqlite://{database_path}");
+        assert_eq!(
+            database_url
+                .parse::<sqlx::sqlite::SqliteConnectOptions>()
+                .expect("encoded existing filename")
+                .get_filename(),
+            self.store.path(),
+        );
+        let pool = codex_state::SqliteConfig::open_existing_lazy_durable_evidence_url(
+            &database_url,
+            sqlx::sqlite::SqlitePoolOptions::new().max_connections(/*max*/ 1),
+        )?;
+        let connection = pool.acquire().await?.detach();
+        pool.close().await;
+        Ok(connection)
     }
 }
 
