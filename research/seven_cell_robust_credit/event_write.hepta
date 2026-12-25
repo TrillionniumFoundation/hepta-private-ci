@@ -1,0 +1,25 @@
+hia-asm.v1 hepta.hia.program.v8 event_write
+exports(event_write)
+fn event_write(now:u64,last:u64,radius:u64) -> (u64) effects(trap) entry(entry)
+block entry(now:u64,last:u64,radius:u64)
+  bound:u64 = const() {"value":268435456}
+  a:bool = compare.le(now,bound)
+  b:bool = compare.le(last,bound)
+  c:bool = compare.le(radius,bound)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,c)
+  branch ok choose(now,last,radius) reject()
+block choose(x:u64,y:u64,threshold:u64)
+  up:bool = compare.gt(x,y)
+  hi:u64 = select(up,x,y)
+  lo:u64 = select(up,y,x)
+  gap:u64 = int.sub.checked(hi,lo)
+  write:bool = compare.gt(gap,threshold)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  result:u64 = select(write,one,zero)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
