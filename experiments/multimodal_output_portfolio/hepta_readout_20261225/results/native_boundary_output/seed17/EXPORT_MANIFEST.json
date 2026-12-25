@@ -1,0 +1,189 @@
+{
+  "schema": "hepta.hcsn.qvi.boundary-output-export.v2",
+  "profile": "hepta.hcsn.qvi.output.v2.HCSNO002.f64le.observed-checkerboard-64.encoder-5.reset-deposit.all-boundary-last8.dual-10-32",
+  "readout_profile": "hepta.hcsn.qvi.readout.v2.all-boundary-last8.f64.research",
+  "checkpoint_sha256": "bf5636ef2b85ee3509c8dfa8956a94005d4a425cd0a5335a843160466efc01cc",
+  "source_checkpoint_sha256": "f5a4fc938ee783f855c6e7160eb7489a307a6fe5066ab8c3c131a5a02baafd64",
+  "model_sha256": "38f1e39bc274e1bf7626fb94fc3bba530e48ee4b77cb5343cbd719762207e06b",
+  "model_bytes": 7208,
+  "header_bytes": 80,
+  "f64_words": 891,
+  "f64_word_roundtrip": true,
+  "fields": [
+    {
+      "name": "observed_fit_mean",
+      "shape": [
+        64
+      ],
+      "offset": 80,
+      "bytes": 512,
+      "f64le_sha256": "c9a643894733f58bd1134ef202cda135e818df02ff33688324fa1ff6a4580a02"
+    },
+    {
+      "name": "encoder_w",
+      "shape": [
+        64,
+        5
+      ],
+      "offset": 592,
+      "bytes": 2560,
+      "f64le_sha256": "d16f8cbaa51d66b18d3c8b4854d94b0793ceb57f7b4f3c13b7fd1f9cc39c0c1e"
+    },
+    {
+      "name": "encoder_b",
+      "shape": [
+        5
+      ],
+      "offset": 3152,
+      "bytes": 40,
+      "f64le_sha256": "2231ea92859d0eef1e6388c92508f06276f1480f1b6796b903c0b9d5e448be48"
+    },
+    {
+      "name": "body",
+      "shape": [
+        76
+      ],
+      "offset": 3192,
+      "bytes": 608,
+      "f64le_sha256": "6d8b2afe1555233015b20d7895fd4481b534c8c08ce5d5209f5e11d1c58824d7"
+    },
+    {
+      "name": "adapter",
+      "shape": [
+        8,
+        6
+      ],
+      "offset": 3800,
+      "bytes": 384,
+      "f64le_sha256": "f40bdfbda4afc281cf8e12e985ce90b578f005cd1cdf2e189ab9ce82e74743f7"
+    },
+    {
+      "name": "head_w",
+      "shape": [
+        8,
+        42
+      ],
+      "offset": 4184,
+      "bytes": 2688,
+      "f64le_sha256": "e29293b293ec9e148418f1b9e4a33648b3dbb7c525114af7659c7656aad61fdb"
+    },
+    {
+      "name": "head_b",
+      "shape": [
+        42
+      ],
+      "offset": 6872,
+      "bytes": 336,
+      "f64le_sha256": "9c523b1cd65573a1190235c87b3e0fe35a65f20a6d85ff86f14ce6f5e568e67d"
+    }
+  ],
+  "registered_exits": [
+    0,
+    16,
+    32,
+    64
+  ],
+  "initial_law": "ResetDeposit",
+  "readout": "all eight current normalized boundaries, including depth zero",
+  "legacy_type_alias": false,
+  "legacy_HCSNC001_compatible": false,
+  "tariff": {
+    "unit": "abstract_encoder_tick_head",
+    "price": 0.0005,
+    "static_work": "3 + exit_depth",
+    "comparison": "compare direct transfer at equal external cost; no measured speed claim"
+  },
+  "authority": "deny_all",
+  "trained_effect_claim": null,
+  "synthetic_requests": [
+    {
+      "name": "case00_depth00.hcsni",
+      "bytes": 564,
+      "sha256": "87972aac9c6df0003296cb64998c8855dca8546f01580f789ab1841078c7f0ac"
+    },
+    {
+      "name": "case00_depth16.hcsni",
+      "bytes": 564,
+      "sha256": "b345bfb09bd9b4185913ba55894e7ae5db077d4257e48163d18a904390e652d1"
+    },
+    {
+      "name": "case00_depth32.hcsni",
+      "bytes": 564,
+      "sha256": "45ba9d43e2eedba5f2daf869c7ffc89e74d7ae4487921676ef4b4a36e92f0709"
+    },
+    {
+      "name": "case00_depth64.hcsni",
+      "bytes": 564,
+      "sha256": "67b0e205fbcd724c5164467777e99df5ba05703b8654dcb3dd4c0dde18652566"
+    },
+    {
+      "name": "case01_depth00.hcsni",
+      "bytes": 564,
+      "sha256": "55ffa043b9658fa30d80e3f1a1c947d0c2c15b45b57ae5cf17688f10d3c70efa"
+    },
+    {
+      "name": "case01_depth16.hcsni",
+      "bytes": 564,
+      "sha256": "390e37dfcc52e3e2aa6d46995517671b626f2b6e59ab7f9a6abedbc713e222b1"
+    },
+    {
+      "name": "case01_depth32.hcsni",
+      "bytes": 564,
+      "sha256": "fbf3fbbee77c7a70a6ae739111df895dd4aba795579e4542d45a7ea97ba0c768"
+    },
+    {
+      "name": "case01_depth64.hcsni",
+      "bytes": 564,
+      "sha256": "049209ed906bf32e1a5767e299f09dfa980fd2827dc63b450f7cc47e0c82398f"
+    },
+    {
+      "name": "case02_depth00.hcsni",
+      "bytes": 564,
+      "sha256": "3469c72ea10902f0f67db4f2ace0c29700411f17bcab5d2d257770391097bf75"
+    },
+    {
+      "name": "case02_depth16.hcsni",
+      "bytes": 564,
+      "sha256": "8e0cc9c71dfcdfa49497eaf9ae0130f52af3ae47ed48cd25c95a7500fe93a6a2"
+    },
+    {
+      "name": "case02_depth32.hcsni",
+      "bytes": 564,
+      "sha256": "8184bf6764e31842dee81ce0d4c0c55dd8309f16d089a66d34e389dd5d1dcdba"
+    },
+    {
+      "name": "case02_depth64.hcsni",
+      "bytes": 564,
+      "sha256": "a1770baf5479d20324b074ec7ea661b3941139275a3d32912968f3502c58fda1"
+    },
+    {
+      "name": "case03_depth00.hcsni",
+      "bytes": 564,
+      "sha256": "2da9f3e5215b3f1e6fdc2bc144ebe38086156468f77200c53b7148cc6db3fcaf"
+    },
+    {
+      "name": "case03_depth16.hcsni",
+      "bytes": 564,
+      "sha256": "7eb35ed15eb25457fb5c0f17df08b64d9d4954491588c9bd0803f258aaf5d767"
+    },
+    {
+      "name": "case03_depth32.hcsni",
+      "bytes": 564,
+      "sha256": "f8ad57a4b2a461450a5d110d32c42199a24c732a02c6650d0598751ae28e4340"
+    },
+    {
+      "name": "case03_depth64.hcsni",
+      "bytes": 564,
+      "sha256": "f11b9be9ef6898aa7e6ea00f17a69dfc416fe28598cd6c565c008203716e4cce"
+    }
+  ],
+  "qualification_inputs": "four synthetic observed-only images; no dataset rows or targets",
+  "source_sha256": {
+    "export_boundary_output_model.py": "d3db33091218f4263c9a384f1a11bb18c861d78e3e9c83c5d9d4ddb8efb2f2b6",
+    "readout_model.py": "2bf6e1f8ae441e68c5aad99772489fea25f75a41e9d70e69a81d69da9a13fac8",
+    "export_qvi_output_model.py": "c13883439ce3b643f7d718243b9fb271028dd8ac060d070846eaa0b80eb1c350",
+    "infer_qvi_policy.py": "a16e08f292e37e8df534a6cfe8a79846ff3cd24c70b7209c06417efc51de95b8",
+    "joint_model.py": "2af94dc4a8845e6a8f2286f9dcb8f8060022b152f9c80f30350eb37361290a7f",
+    "qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+  }
+}
