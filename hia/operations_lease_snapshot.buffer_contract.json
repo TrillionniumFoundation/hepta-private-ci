@@ -1,0 +1,98 @@
+{
+  "schema": "codex.hia.operations-lease-snapshot-buffer-contract.v1",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_operations_lease_snapshot",
+  "source_sha256": "f264ae31a4a4642aa506058569dac7b261dcb7593e991fd970c5ca15d52c61d3",
+  "source_bytes": 17278,
+  "source_authority": {
+    "revision": "828fbcd5eb82ad92344db08450e268d4ee9a5e07",
+    "path": "codex-rs/hepta-operations/src/durable_store.rs",
+    "blob": "5d8edacc1ee73e262a37c090af00bba08e934562",
+    "sha256": "1a99c0481f5c7f6657338d5825da4b66fb86c3172a5acba4f7b6a466b6f59403",
+    "bytes": 59139,
+    "fixture": "hia/tests/fixtures/operations_lease_snapshot_original.rs.gz"
+  },
+  "selected_original_functions": {
+    "validate_claim_snapshot": "89af4785aa4fd8ae74374b619abda00edf5864c729ca17a5321efafda2b1b704",
+    "to_u64": "89300d6c95b90c8b58be32a8053039777b158e4f0d0ec5f5f33e660d8027fa05"
+  },
+  "request": {
+    "word_encoding": "little-endian u64; now uses the original i64 two's-complement bits",
+    "header_words": [
+      "schema=1",
+      "operation=1",
+      "now_bits",
+      "status.updated_at_unix_ms",
+      "status.state: queued=0, leased=1, acknowledged=2, indeterminate=3, quarantined=4",
+      "status.fence",
+      "claim.fence",
+      "status.attempts: u32",
+      "claim.attempts: u32",
+      "status.lease_presence: 0 or 1",
+      "status.lease_until_unix_ms: zero if absent",
+      "claim.expires_at_unix_ms",
+      "status.intent.owner_generation: nonzero u64",
+      "claim.intent.owner_generation: nonzero u64",
+      "claim.owner_generation: nonzero u64",
+      "status.worker_presence: 0 or 1",
+      "status.worker_bytes",
+      "claim.worker_bytes",
+      "status.intent_body_bytes",
+      "claim.intent_body_bytes"
+    ],
+    "tail_order": [
+      "status worker bytes",
+      "claim worker bytes",
+      "status intent body",
+      "claim intent body"
+    ],
+    "identity_extent": "present IDs contain 1..128 bytes; absent worker has zero bytes",
+    "intent_body": "u16LE scope length + scope, u16LE operation length + operation, predecessor presence u8, u16LE predecessor length + predecessor, u16LE destination length + destination, 32 raw digest bytes",
+    "intent_body_bounds": "44..553 bytes; absent predecessor has zero length, present predecessor has 1..128 bytes; exact inner extents are checked",
+    "maximum_bytes": 1522,
+    "identity_semantics": "Opaque bytes from already validated StableId owners; no normalized or hashed equality surrogate"
+  },
+  "reply": {
+    "bytes": 32,
+    "words": [
+      "schema=1",
+      "decision",
+      "now_bits echoed exactly",
+      "request_bytes echoed exactly"
+    ],
+    "decisions": {
+      "0": "admitted",
+      "1": "ClockRollback",
+      "2": "StaleLease",
+      "3": "Corrupt: negative integer"
+    }
+  },
+  "decision_order": [
+    "negative now -> Corrupt",
+    "updated_at > nonnegative now -> ClockRollback",
+    "non-Leased state, absent or unequal worker, unequal fence, unequal full intent bytes or generation, unequal claim owner generation, unequal attempts, absent or unequal deadline, or expiry <= now -> StaleLease",
+    "otherwise admitted"
+  ],
+  "refusal": {
+    "invalid_request": 4294967295,
+    "short_output": 4294967294,
+    "precedence": "Canonical header, IDs and intent extents precede output capacity; domain decisions require 32 bytes"
+  },
+  "ownership": {
+    "source": "borrowed read-only; exact typed snapshot serialized without precomputed equality flags",
+    "output": "first 32 bytes only on an admitted protocol request; unchanged on refusal",
+    "workspace": "unused and unchanged"
+  },
+  "consumer": "DurableOperationStore::require_current_lease and final synchronous dispatch boundary within the existing SQLite writer transaction",
+  "scope": "Only the existing pure lease snapshot predicate. SQL transactions, actual clock sampling, capability/nonce validation, issuer owner identity, effect dispatch, persistence and reconciliation remain their existing owners.",
+  "original_dependencies": [
+    {
+      "revision": "828fbcd5eb82ad92344db08450e268d4ee9a5e07",
+      "path": "codex-rs/hepta-operations/src/durable_model.rs",
+      "blob": "e7b2eb76abc79cc3e2a8ee7ae08f84e07b094a94",
+      "sha256": "f26394387243b5578bff328ec41ce4deeaa7a9bdc72e4303a07a9497dc889609",
+      "bytes": 11631,
+      "fixture": "hia/tests/fixtures/operations_lease_model_original.rs.gz"
+    }
+  ]
+}

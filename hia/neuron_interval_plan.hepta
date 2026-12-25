@@ -1,0 +1,227 @@
+hia-asm.v1 hepta.hia.program.v9 codex_neuron_interval_plan
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  source_len:usize = buffer.len(source)
+  workspace_len:usize = buffer.len(workspace)
+  request_size:usize = const() {"value":96}
+  empty:usize = const() {"value":0}
+  exact:bool = compare.eq(source_len,request_size)
+  no_workspace:bool = compare.eq(workspace_len,empty)
+  shape:bool = bool.and(exact,no_workspace)
+  branch shape header(source,output) invalid()
+block header(hs:readbuf,ho:mutbuf)
+  schema_at:usize = const() {"value":0}
+  schema:u64 = buffer.load.u64.le(hs,schema_at)
+  mode_at:usize = const() {"value":8}
+  mode:u64 = buffer.load.u64.le(hs,mode_at)
+  gap_at:usize = const() {"value":40}
+  gap:u64 = buffer.load.u64.le(hs,gap_at)
+  horizon_at:usize = const() {"value":48}
+  horizon:u64 = buffer.load.u64.le(hs,horizon_at)
+  step_at:usize = const() {"value":56}
+  step:u64 = buffer.load.u64.le(hs,step_at)
+  limit_at:usize = const() {"value":64}
+  limit:u64 = buffer.load.u64.le(hs,limit_at)
+  reserved_a_at:usize = const() {"value":72}
+  reserved_a:u64 = buffer.load.u64.le(hs,reserved_a_at)
+  reserved_b_at:usize = const() {"value":80}
+  reserved_b:u64 = buffer.load.u64.le(hs,reserved_b_at)
+  reserved_c_at:usize = const() {"value":88}
+  reserved_c:u64 = buffer.load.u64.le(hs,reserved_c_at)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  schema_ok:bool = compare.eq(schema,one)
+  a_ok:bool = compare.eq(reserved_a,zero)
+  b_ok:bool = compare.eq(reserved_b,zero)
+  c_ok:bool = compare.eq(reserved_c,zero)
+  tail_ab:bool = bool.and(a_ok,b_ok)
+  tail_ok:bool = bool.and(tail_ab,c_ok)
+  args_ok:bool = call(mode,gap,horizon,step,limit) {"function":"valid_profile"}
+  prefix_ok:bool = bool.and(schema_ok,tail_ok)
+  all_ok:bool = bool.and(prefix_ok,args_ok)
+  branch all_ok capacity(hs,ho) invalid()
+block capacity(cs:readbuf,co:mutbuf)
+  capacity_size:usize = buffer.len(co)
+  reply_size:usize = const() {"value":128}
+  enough:bool = compare.ge(capacity_size,reply_size)
+  branch enough evaluate(cs,co) short()
+block evaluate(es:readbuf,eo:mutbuf)
+  result:u32 = call(es,eo) {"function":"calculate"}
+  ret(result)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn valid_profile(mode:u64,gap:u64,horizon:u64,step:u64,limit:u64) -> (bool) effects() entry(entry)
+block entry(mode:u64,gap:u64,horizon:u64,step:u64,limit:u64)
+  zero:u64 = const() {"value":0}
+  two:u64 = const() {"value":2}
+  maximum_delta:u64 = const() {"value":9007199254740991}
+  maximum_steps:u64 = const() {"value":4096}
+  known:bool = compare.le(mode,two)
+  gap_positive:bool = compare.gt(gap,zero)
+  gap_bounded:bool = compare.le(gap,maximum_delta)
+  horizon_positive:bool = compare.gt(horizon,zero)
+  horizon_bounded:bool = compare.le(horizon,maximum_delta)
+  gap_ok:bool = bool.and(gap_positive,gap_bounded)
+  horizon_ok:bool = bool.and(horizon_positive,horizon_bounded)
+  base_ok:bool = bool.and(gap_ok,horizon_ok)
+  value_mode:bool = compare.eq(mode,zero)
+  step_zero:bool = compare.eq(step,zero)
+  limit_zero:bool = compare.eq(limit,zero)
+  value_ok:bool = bool.and(step_zero,limit_zero)
+  step_positive:bool = compare.gt(step,zero)
+  step_bounded:bool = compare.le(step,gap)
+  limit_positive:bool = compare.gt(limit,zero)
+  limit_bounded:bool = compare.le(limit,maximum_steps)
+  step_ok:bool = bool.and(step_positive,step_bounded)
+  limit_ok:bool = bool.and(limit_positive,limit_bounded)
+  sampled_ok:bool = bool.and(step_ok,limit_ok)
+  mode_ok:bool = select(value_mode,value_ok,sampled_ok)
+  fields_ok:bool = bool.and(base_ok,mode_ok)
+  valid:bool = bool.and(known,fields_ok)
+  ret(valid)
+end
+fn calculate(source:readbuf,output:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf)
+  sequence_at:usize = const() {"value":16}
+  sequence:u64 = buffer.load.u64.le(source,sequence_at)
+  maximum:u64 = const() {"value":18446744073709551615}
+  sequence_ok:bool = compare.lt(sequence,maximum)
+  branch sequence_ok interval(source,output) arithmetic_error(source,output)
+block interval(is:readbuf,io:mutbuf)
+  start_at:usize = const() {"value":24}
+  end_at:usize = const() {"value":32}
+  start:u64 = buffer.load.u64.le(is,start_at)
+  end:u64 = buffer.load.u64.le(is,end_at)
+  increasing:bool = compare.gt(end,start)
+  branch increasing gap_check(is,io,start,end) nonincreasing_error(is,io)
+block gap_check(gs:readbuf,go:mutbuf,gstart:u64,gend:u64)
+  elapsed:u64 = int.sub.checked(gend,gstart)
+  gap_at:usize = const() {"value":40}
+  maximum_gap:u64 = buffer.load.u64.le(gs,gap_at)
+  gap_fits:bool = compare.le(elapsed,maximum_gap)
+  branch gap_fits horizon_check(gs,go,gend,elapsed) gap_error(gs,go)
+block horizon_check(hs:readbuf,ho:mutbuf,hend:u64,helapsed:u64)
+  horizon_at:usize = const() {"value":48}
+  forecast:u64 = buffer.load.u64.le(hs,horizon_at)
+  future:u64 = int.add.wrap(hend,forecast)
+  forecast_fits:bool = compare.ge(future,hend)
+  branch forecast_fits method(hs,ho,helapsed) arithmetic_error(hs,ho)
+block method(ms:readbuf,mo:mutbuf,melapsed:u64)
+  mode_at:usize = const() {"value":8}
+  mode:u64 = buffer.load.u64.le(ms,mode_at)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  value_mode:bool = compare.eq(mode,zero)
+  branch value_mode success(ms,mo,melapsed,melapsed,one) sampled(ms,mo,mode,melapsed)
+block sampled(ss:readbuf,so:mutbuf,smode:u64,selapsed:u64)
+  step_at:usize = const() {"value":56}
+  limit_at:usize = const() {"value":64}
+  step:u64 = buffer.load.u64.le(ss,step_at)
+  limit:u64 = buffer.load.u64.le(ss,limit_at)
+  quotient:u64 = int.div.checked(selapsed,step)
+  product:u64 = int.mul.checked(quotient,step)
+  multiple:bool = compare.eq(product,selapsed)
+  grid_mode:u64 = const() {"value":1}
+  grid:bool = compare.eq(smode,grid_mode)
+  branch grid alignment(ss,so,selapsed,step,limit,quotient,multiple) age(ss,so,selapsed,step,limit,quotient,multiple)
+block alignment(asource:readbuf,aoutput:mutbuf,aelapsed:u64,astep:u64,alimit:u64,aquotient:u64,amultiple:bool)
+  branch amultiple grid_budget(asource,aoutput,aelapsed,astep,alimit,aquotient) grid_error(asource,aoutput)
+block grid_budget(bs:readbuf,bo:mutbuf,belapsed:u64,bstep:u64,blimit:u64,bcount:u64)
+  budget_fits:bool = compare.le(bcount,blimit)
+  branch budget_fits success(bs,bo,belapsed,bstep,bcount) budget_error(bs,bo)
+block age(ages:readbuf,ageo:mutbuf,ageelapsed:u64,agestep:u64,agelimit:u64,agequotient:u64,agemultiple:bool)
+  age_one:u64 = const() {"value":1}
+  rounded:u64 = int.add.checked(agequotient,age_one)
+  required:u64 = select(agemultiple,agequotient,rounded)
+  age_fits:bool = compare.le(required,agelimit)
+  branch age_fits success(ages,ageo,ageelapsed,agestep,agelimit) budget_error(ages,ageo)
+block success(xs:readbuf,xo:mutbuf,xelapsed:u64,xstep:u64,xcount:u64)
+  success_status:u64 = const() {"value":0}
+  success_written:u32 = call(xs,xo,success_status,xelapsed,xstep,xcount) {"function":"reply"}
+  ret(success_written)
+block arithmetic_error(arithmetic_source:readbuf,arithmetico:mutbuf)
+  arithmetic_status:u64 = const() {"value":1}
+  arithmetic_zero:u64 = const() {"value":0}
+  arithmetic_written:u32 = call(arithmetic_source,arithmetico,arithmetic_status,arithmetic_zero,arithmetic_zero,arithmetic_zero) {"function":"reply"}
+  ret(arithmetic_written)
+block nonincreasing_error(nonincreasings:readbuf,nonincreasingo:mutbuf)
+  nonincreasing_status:u64 = const() {"value":2}
+  nonincreasing_zero:u64 = const() {"value":0}
+  nonincreasing_written:u32 = call(nonincreasings,nonincreasingo,nonincreasing_status,nonincreasing_zero,nonincreasing_zero,nonincreasing_zero) {"function":"reply"}
+  ret(nonincreasing_written)
+block gap_error(gaps:readbuf,gapo:mutbuf)
+  gap_status:u64 = const() {"value":3}
+  gap_zero:u64 = const() {"value":0}
+  gap_written:u32 = call(gaps,gapo,gap_status,gap_zero,gap_zero,gap_zero) {"function":"reply"}
+  ret(gap_written)
+block grid_error(grids:readbuf,grido:mutbuf)
+  grid_status:u64 = const() {"value":4}
+  grid_zero:u64 = const() {"value":0}
+  grid_written:u32 = call(grids,grido,grid_status,grid_zero,grid_zero,grid_zero) {"function":"reply"}
+  ret(grid_written)
+block budget_error(budgets:readbuf,budgeto:mutbuf)
+  budget_status:u64 = const() {"value":5}
+  budget_zero:u64 = const() {"value":0}
+  budget_written:u32 = call(budgets,budgeto,budget_status,budget_zero,budget_zero,budget_zero) {"function":"reply"}
+  ret(budget_written)
+end
+fn reply(source:readbuf,output:mutbuf,status:u64,elapsed:u64,substep:u64,count:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,status:u64,elapsed:u64,substep:u64,count:u64)
+  schema:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  field_0:usize = const() {"value":0}
+  _ = buffer.store.u64.le(output,field_0,schema)
+  field_1:usize = const() {"value":8}
+  _ = buffer.store.u64.le(output,field_1,status)
+  field_2:usize = const() {"value":16}
+  _ = buffer.store.u64.le(output,field_2,elapsed)
+  field_3:usize = const() {"value":24}
+  _ = buffer.store.u64.le(output,field_3,substep)
+  field_4:usize = const() {"value":32}
+  _ = buffer.store.u64.le(output,field_4,count)
+  source_1:usize = const() {"value":8}
+  echo_1:u64 = buffer.load.u64.le(source,source_1)
+  output_1:usize = const() {"value":40}
+  _ = buffer.store.u64.le(output,output_1,echo_1)
+  source_2:usize = const() {"value":16}
+  echo_2:u64 = buffer.load.u64.le(source,source_2)
+  output_2:usize = const() {"value":48}
+  _ = buffer.store.u64.le(output,output_2,echo_2)
+  source_3:usize = const() {"value":24}
+  echo_3:u64 = buffer.load.u64.le(source,source_3)
+  output_3:usize = const() {"value":56}
+  _ = buffer.store.u64.le(output,output_3,echo_3)
+  source_4:usize = const() {"value":32}
+  echo_4:u64 = buffer.load.u64.le(source,source_4)
+  output_4:usize = const() {"value":64}
+  _ = buffer.store.u64.le(output,output_4,echo_4)
+  source_5:usize = const() {"value":40}
+  echo_5:u64 = buffer.load.u64.le(source,source_5)
+  output_5:usize = const() {"value":72}
+  _ = buffer.store.u64.le(output,output_5,echo_5)
+  source_6:usize = const() {"value":48}
+  echo_6:u64 = buffer.load.u64.le(source,source_6)
+  output_6:usize = const() {"value":80}
+  _ = buffer.store.u64.le(output,output_6,echo_6)
+  source_7:usize = const() {"value":56}
+  echo_7:u64 = buffer.load.u64.le(source,source_7)
+  output_7:usize = const() {"value":88}
+  _ = buffer.store.u64.le(output,output_7,echo_7)
+  source_8:usize = const() {"value":64}
+  echo_8:u64 = buffer.load.u64.le(source,source_8)
+  output_8:usize = const() {"value":96}
+  _ = buffer.store.u64.le(output,output_8,echo_8)
+  tail_13:usize = const() {"value":104}
+  _ = buffer.store.u64.le(output,tail_13,zero)
+  tail_14:usize = const() {"value":112}
+  _ = buffer.store.u64.le(output,tail_14,zero)
+  tail_15:usize = const() {"value":120}
+  _ = buffer.store.u64.le(output,tail_15,zero)
+  written:u32 = const() {"value":128}
+  ret(written)
+end

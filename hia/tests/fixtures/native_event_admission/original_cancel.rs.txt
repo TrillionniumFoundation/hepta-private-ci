@@ -1,0 +1,5 @@
+                if record.state == NativeReservationState::Released
+                    || record.state == NativeReservationState::Reserved
+                {
+                    return Err(Error::InvalidTransition);
+                }

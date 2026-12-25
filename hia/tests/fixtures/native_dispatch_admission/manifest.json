@@ -1,0 +1,73 @@
+{
+  "schema": "codex.hia.native-dispatch-admission-original.v1",
+  "revision": "a33deef4920516731fd06d3256148daf31046211",
+  "tree": "c4818e5b48fd276b2247cc5c36f662e44551a1ff",
+  "sources": {
+    "codex-rs/hepta-infer-core/src/native_control.rs": {
+      "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "mode": "100644",
+      "bytes": 33104,
+      "sha256": "353c77e3b7a62f94bc644fe66b3f4a6b0d2228760e9dc5f5843efdff98657ade",
+      "git_blob": "377e1219b83eb127fa6dbc419d70db753c18a4a2"
+    },
+    "codex-rs/hepta-infer-core/src/durable_control.rs": {
+      "bytes": 30872,
+      "git_blob": "ded28965e4c2420fb7847560858a609df7e8d9dc",
+      "mode": "100644",
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "sha256": "0656908208fe50d3fedebf9040583fc884c58c9fecdad45898efacf866cc927a"
+    }
+  },
+  "blocks": {
+    "predicate": {
+      "path": "hia/tests/fixtures/native_dispatch_admission/original_predicate.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 19818,
+      "byte_end": 24644,
+      "bytes": 4826,
+      "sha256": "bad0a3b842733ba19d324dc551238ee5c8a70ca8871ff2ea975a007d5c71f0c9",
+      "git_blob": "79cc65208a7e4b8b6e2690ed8c6902d2ce1bccdc"
+    },
+    "dispatch": {
+      "path": "hia/tests/fixtures/native_dispatch_admission/original_dispatch.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 3703,
+      "byte_end": 5960,
+      "bytes": 2257,
+      "sha256": "fdd5b7ddae8ec67f45568d84367e812915093e80a7ea3c8a9890d88280b27f8b",
+      "git_blob": "ad987003dea0979f92ed92fc81789d3dc9f80ef1"
+    },
+    "helpers": {
+      "path": "hia/tests/fixtures/native_dispatch_admission/original_helpers.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "byte_start": 23665,
+      "byte_end": 24336,
+      "bytes": 671,
+      "sha256": "9d23a16e2dbcf93b23ad61e95e686d75e307d4d1e6e8c54f07ff62eff58ffb58",
+      "git_blob": "51501a981e034b18546358bc14755826260c7f79"
+    },
+    "error": {
+      "path": "hia/tests/fixtures/native_dispatch_admission/original_error.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "byte_start": 3595,
+      "byte_end": 4013,
+      "bytes": 418,
+      "sha256": "7b8b0284b46831214ebf45e3250a707edbad763c9235def18bee78028ab16628",
+      "git_blob": "9047c02c425eca785f9f98e5f48d3ddaebe6227e"
+    }
+  },
+  "derived_validator": {
+    "path": "hia/tests/fixtures/native_dispatch_admission/original_validator.rs.txt",
+    "bytes": 3837,
+    "sha256": "6662a17f6a32c687348355bdaddd79da24cadf89e390e0fc3fed3f1f173e3b4b",
+    "git_blob": "cd1dcdea7ed5c01e9a49b5e80e0ea098a29470bf",
+    "derivation": "Wrap the exact original predicate in validate(&NativeDispatch); remove exactly twelve leading spaces from each predicate line and append Ok(()). Predicate tokens and error order are unchanged."
+  },
+  "derived_dispatch": {
+    "path": "hia/tests/fixtures/native_dispatch_admission/standalone_dispatch.rs.txt",
+    "bytes": 1949,
+    "sha256": "fae1120a1981154927392be86b0c1afe4d10e8854825896ca3cc171b951bac40",
+    "git_blob": "a63b4988b7a54fa29634f78f38b0ed43d7401920",
+    "derivation": "Remove only the fourteen exact serde(default) attribute lines from the byte-exact NativeDispatch block for standalone rustc. Field names, field types, field order and comments remain unchanged."
+  }
+}
