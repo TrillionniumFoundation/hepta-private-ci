@@ -44,6 +44,10 @@ impl Fixture {
     }
 
     async fn with_profile(profile: crate::intuition_policy_serving::ServingProfile) -> Self {
+        // Keep real control sockets below Darwin's path bound.
+        #[cfg(target_os = "macos")]
+        let temp = tempfile::tempdir_in("/tmp").unwrap();
+        #[cfg(not(target_os = "macos"))]
         let temp = tempfile::tempdir().unwrap();
         let root = temp.path().canonicalize().unwrap();
         std::fs::set_permissions(&root, std::fs::Permissions::from_mode(0o700)).unwrap();

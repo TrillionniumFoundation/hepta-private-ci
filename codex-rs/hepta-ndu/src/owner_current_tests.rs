@@ -441,3 +441,33 @@ fn current_reads_never_downgrade_a_controlled_authority() {
     assert_eq!(must(fixture.authority.frontier()), initial);
     assert_eq!(must(frontier.load("ndu-issuer")), initial);
 }
+
+#[test]
+fn authenticated_feed_updates_the_owner_context_and_scope_without_mutating_other_context() {
+    let (mut fixture, clock) = current_fixture();
+    let mutation = append_mutation("frontier-context");
+    let before_context = fixture.owner.context().clone();
+    let before_binding = must(fixture.owner.final_use_binding(&mutation));
+    let now = clock.0.load(Ordering::SeqCst);
+    let signed_feed = feed(now, /*epoch*/ 1, /*revision*/ 2, &[]);
+
+    must(fixture.owner.apply_read_revocation_update(&signed_feed));
+    let head_digest = Digest32::from_array(must(fixture.authority.revocation_head_sha256()));
+    let mut expected_context = before_context;
+    expected_context.revocation_frontier_digest = head_digest;
+    assert_eq!(fixture.owner.context(), &expected_context);
+    let after_binding = must(fixture.owner.final_use_binding(&mutation));
+    assert_ne!(after_binding.scope_sha256, before_binding.scope_sha256);
+    assert_eq!(after_binding.request_sha256, before_binding.request_sha256);
+    assert_eq!(after_binding.payload_sha256, before_binding.payload_sha256);
+
+    let retained_context = fixture.owner.context().clone();
+    let retained_head = must(fixture.authority.revocation_head());
+    let retained_frontier = must(fixture.authority.frontier());
+    let mut forged = feed(now, /*epoch*/ 1, /*revision*/ 3, &[]);
+    forged.signature[0] ^= 1;
+    assert!(fixture.owner.apply_read_revocation_update(&forged).is_err());
+    assert_eq!(fixture.owner.context(), &retained_context);
+    assert_eq!(must(fixture.authority.revocation_head()), retained_head);
+    assert_eq!(must(fixture.authority.frontier()), retained_frontier);
+}
