@@ -34,6 +34,8 @@
 | `all_eta_readonly_screen/` | 原276项upper逐来源核验，primary仅eta=1存留，secondary仍192项 | 0新LP/DP/PMF；184项数值未解决由已验证Bellman上界排除，未把status当证明 |
 | `diagnosis_record_replay/` | 原629会话统计及4000次配对bootstrap逐字节重放；九模型Astra−Adam区间含0，约束迁移平均略高但repair-only选择0/15接受 | 82个上游文件固定身份，0新模型/BP/编辑；公开历史记录重放与本轮实测区分 |
 
+| `act_full256_anchor/` | 原72×256激活精确满秩72，PRICE保持后40维ACT自由响应；三固定等式anchor均精确实现，独立原坐标验收通过 | 只扩已有head可编辑支持；指定anchor范数巨大且非分类必要预算；0新模型/F32权重/原gate/泛化声明 |
+
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
 组合可能意外向上舍入而超预算。新策略 primary J 优于旧 support_safe，但 secondary J
 更差，完整保留该负面结果。新的求解域尚不能等同于原 159 参数网络。新检查进一步
