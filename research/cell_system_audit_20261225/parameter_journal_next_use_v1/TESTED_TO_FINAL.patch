@@ -1,0 +1,1867 @@
+diff --git a/codex-rs/hepta-agentd/src/cell_parameter_journal.rs b/codex-rs/hepta-agentd/src/cell_parameter_journal.rs
+--- a/codex-rs/hepta-agentd/src/cell_parameter_journal.rs
++++ b/codex-rs/hepta-agentd/src/cell_parameter_journal.rs
+@@ -135,7 +135,10 @@
+             return Err(Error::BootstrapRequiresEmpty);
+         }
+         value.file.0.seek(SeekFrom::Start(0))?;
+-        value.file.0.write_all(&value.header)
++        value
++            .file
++            .0
++            .write_all(&value.header)
+             .and_then(|()| value.file.0.sync_all())
+             .map_err(|_| Error::CommitUncertain)?;
+         value.length = value.header.len() as u64;
+@@ -153,7 +156,8 @@
+         expected: JournalAnchor,
+     ) -> Result<Self, Error> {
+         let mut value = Self::locked(file, witness, config)?;
+-        if expected.sequence == 0 || expected.checkpoint_digest.is_zero()
++        if expected.sequence == 0
++            || expected.checkpoint_digest.is_zero()
+             || value.witness.current().map_err(Error::Witness)? != Some(expected)
+         {
+             return Err(Error::WitnessMismatch);
+@@ -183,7 +187,9 @@
+             if size == 0 || size > codec::MAX_RECORD_BYTES {
+                 return Err(Error::InvalidRecord);
+             }
+-            let end = length.checked_add(size as u64 + 36).ok_or(Error::Capacity)?;
++            let end = length
++                .checked_add(size as u64 + 36)
++                .ok_or(Error::Capacity)?;
+             if end > original_length {
+                 break;
+             }
+@@ -220,9 +226,17 @@
+             return Err(Error::CommitUncertain);
+         }
+         if length != original_length {
+-            value.file.0.set_len(length).map_err(|_| Error::CommitUncertain)?;
+-        }
+-        value.file.0.sync_all().map_err(|_| Error::CommitUncertain)?;
++            value
++                .file
++                .0
++                .set_len(length)
++                .map_err(|_| Error::CommitUncertain)?;
++        }
++        value
++            .file
++            .0
++            .sync_all()
++            .map_err(|_| Error::CommitUncertain)?;
+         value.length = length;
+         value.healthy = true;
+         Ok(value)
+@@ -271,22 +285,35 @@
+         }
+         let payload = codec::encode(&request, &receipt)?;
+         let next = self.next_anchor(&payload)?;
+-        let end = self.length.checked_add(payload.len() as u64 + 36).ok_or(Error::Capacity)?;
++        let end = self
++            .length
++            .checked_add(payload.len() as u64 + 36)
++            .ok_or(Error::Capacity)?;
+         if end > self.config.maximum_journal_bytes
+             || staged.records().len() > self.config.maximum_records
+         {
+             return Err(Error::Capacity);
+         }
+         self.healthy = false;
+-        if self.file.0.seek(SeekFrom::End(0)).map_err(|_| Error::CommitUncertain)? != self.length {
++        if self
++            .file
++            .0
++            .seek(SeekFrom::End(0))
++            .map_err(|_| Error::CommitUncertain)?
++            != self.length
++        {
+             return Err(Error::CommitUncertain);
+         }
+-        self.file.0.write_all(&(payload.len() as u32).to_be_bytes())
++        self.file
++            .0
++            .write_all(&(payload.len() as u32).to_be_bytes())
+             .and_then(|()| self.file.0.write_all(&payload))
+             .and_then(|()| self.file.0.write_all(next.checkpoint_digest.as_array()))
+             .and_then(|()| self.file.0.sync_all())
+             .map_err(|_| Error::CommitUncertain)?;
+-        self.witness.compare_and_swap(self.anchor, next).map_err(|_| Error::CommitUncertain)?;
++        self.witness
++            .compare_and_swap(self.anchor, next)
++            .map_err(|_| Error::CommitUncertain)?;
+         self.owner = staged;
+         self.anchor = Some(next);
+         self.length = end;
+@@ -295,9 +322,14 @@
+     }
+ 
+     fn next_anchor(&self, payload: &[u8]) -> Result<JournalAnchor, Error> {
+-        let sequence = self.anchor.map_or(0, |anchor| anchor.sequence)
+-            .checked_add(/*rhs*/ 1).ok_or(Error::Capacity)?;
+-        let prior = self.anchor.map_or_else(|| Digest32::of_bytes(&self.header), |a| a.checkpoint_digest);
++        let sequence = self
++            .anchor
++            .map_or(0, |anchor| anchor.sequence)
++            .checked_add(/*rhs*/ 1)
++            .ok_or(Error::Capacity)?;
++        let prior = self
++            .anchor
++            .map_or_else(|| Digest32::of_bytes(&self.header), |a| a.checkpoint_digest);
+         let digest = Digest32::of_parts(&[
+             b"hepta.agentd.cell-parameter-journal.frame.v1\0",
+             prior.as_array(),
+@@ -305,7 +337,10 @@
+             &(payload.len() as u64).to_be_bytes(),
+             payload,
+         ]);
+-        Ok(JournalAnchor { sequence, checkpoint_digest: digest })
++        Ok(JournalAnchor {
++            sequence,
++            checkpoint_digest: digest,
++        })
+     }
+ }
+ 
+diff --git a/codex-rs/hepta-agentd/src/cell_parameter_journal_codec.rs b/codex-rs/hepta-agentd/src/cell_parameter_journal_codec.rs
+--- a/codex-rs/hepta-agentd/src/cell_parameter_journal_codec.rs
++++ b/codex-rs/hepta-agentd/src/cell_parameter_journal_codec.rs
+@@ -87,7 +87,13 @@
+ 
+ pub(super) fn decode(
+     bytes: &[u8],
+-) -> Result<(CellParameterBundlePublishRequestV1, CellParameterBundleReceiptV1), Error> {
++) -> Result<
++    (
++        CellParameterBundlePublishRequestV1,
++        CellParameterBundleReceiptV1,
++    ),
++    Error,
++> {
+     if bytes.is_empty() || bytes.len() > MAX_RECORD_BYTES {
+         return Err(Error::InvalidRecord);
+     }
+@@ -152,7 +158,8 @@
+         if bytes.is_empty() || bytes.len() > MAX_ID_BYTES {
+             return Err(Error::Capacity);
+         }
+-        self.0.extend_from_slice(&(bytes.len() as u16).to_be_bytes());
++        self.0
++            .extend_from_slice(&(bytes.len() as u16).to_be_bytes());
+         self.0.extend_from_slice(bytes);
+         Ok(())
+     }
+@@ -213,16 +220,28 @@
+         Ok(self.take(/*size*/ 1)?[0])
+     }
+     fn u64(&mut self) -> Result<u64, Error> {
+-        Ok(u64::from_be_bytes(self.take(/*size*/ 8)?.try_into().map_err(|_| Error::InvalidRecord)?))
++        Ok(u64::from_be_bytes(
++            self.take(/*size*/ 8)?
++                .try_into()
++                .map_err(|_| Error::InvalidRecord)?,
++        ))
+     }
+     fn digest(&mut self) -> Result<Digest32, Error> {
+-        Ok(Digest32::from_array(self.take(/*size*/ 32)?.try_into().map_err(|_| Error::InvalidRecord)?))
++        Ok(Digest32::from_array(
++            self.take(/*size*/ 32)?
++                .try_into()
++                .map_err(|_| Error::InvalidRecord)?,
++        ))
+     }
+     fn generation(&mut self) -> Result<Generation, Error> {
+         Generation::new(self.u64()?).map_err(|_| Error::InvalidRecord)
+     }
+     fn id(&mut self) -> Result<StableId, Error> {
+-        let size = u16::from_be_bytes(self.take(/*size*/ 2)?.try_into().map_err(|_| Error::InvalidRecord)?) as usize;
++        let size = u16::from_be_bytes(
++            self.take(/*size*/ 2)?
++                .try_into()
++                .map_err(|_| Error::InvalidRecord)?,
++        ) as usize;
+         if size == 0 || size > MAX_ID_BYTES {
+             return Err(Error::InvalidRecord);
+         }
+diff --git a/codex-rs/hepta-agentd/src/cell_parameter_journal_fault_tests.rs b/codex-rs/hepta-agentd/src/cell_parameter_journal_fault_tests.rs
+--- a/codex-rs/hepta-agentd/src/cell_parameter_journal_fault_tests.rs
++++ b/codex-rs/hepta-agentd/src/cell_parameter_journal_fault_tests.rs
+@@ -17,7 +17,11 @@
+     fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError> {
+         self.original.current()
+     }
+-    fn compare_and_swap(&mut self, expected: Option<JournalAnchor>, next: JournalAnchor) -> Result<(), WitnessStoreError> {
++    fn compare_and_swap(
++        &mut self,
++        expected: Option<JournalAnchor>,
++        next: JournalAnchor,
++    ) -> Result<(), WitnessStoreError> {
+         if self.fault.load(Ordering::SeqCst) == Fault::BeforeWitness as u8 {
+             return Err(WitnessStoreError::Indeterminate);
+         }
+@@ -33,8 +37,13 @@
+ fn a_first_commit_without_an_actual_witness_is_not_bootstrapped_during_recovery() {
+     let f = Fixture::new();
+     let fault = Arc::new(AtomicU8::new(Fault::BeforeWitness as u8));
+-    let witness = FaultWitness { original: f.witness(), fault };
+-    let mut owner = AgentdCellParameterJournalV1::bootstrap(f.file("journal"), witness, f.config.clone()).expect("new owner");
++    let witness = FaultWitness {
++        original: f.witness(),
++        fault,
++    };
++    let mut owner =
++        AgentdCellParameterJournalV1::bootstrap(f.file("journal"), witness, f.config.clone())
++            .expect("new owner");
+     let first = request(owner.owner().expect("core"), "uncertain-first-operation");
+     assert!(matches!(owner.publish(first), Err(Error::CommitUncertain)));
+     assert!(matches!(owner.current_anchor(), Err(Error::Poisoned)));
+@@ -43,8 +52,14 @@
+     assert_eq!(actual.current().expect("actual independent store"), None);
+     drop(actual);
+     let before = f.bytes();
+-    let unacknowledged = JournalAnchor { sequence: 1, checkpoint_digest: digest("a supplied pin cannot replace the missing witness") };
+-    assert!(matches!(f.recover(unacknowledged), Err(Error::WitnessMismatch)));
++    let unacknowledged = JournalAnchor {
++        sequence: 1,
++        checkpoint_digest: digest("a supplied pin cannot replace the missing witness"),
++    };
++    assert!(matches!(
++        f.recover(unacknowledged),
++        Err(Error::WitnessMismatch)
++    ));
+     assert!(matches!(f.bootstrap(), Err(Error::BootstrapRequiresEmpty)));
+     assert_eq!(f.bytes(), before);
+ }
+@@ -53,14 +68,22 @@
+ fn complete_unwitnessed_successor_is_not_promoted_and_failure_poisons_the_handle() {
+     let f = Fixture::new();
+     let fault = Arc::new(AtomicU8::new(Fault::Clear as u8));
+-    let witness = FaultWitness { original: f.witness(), fault: Arc::clone(&fault) };
+-    let mut owner = AgentdCellParameterJournalV1::bootstrap(f.file("journal"), witness, f.config.clone()).expect("new owner");
++    let witness = FaultWitness {
++        original: f.witness(),
++        fault: Arc::clone(&fault),
++    };
++    let mut owner =
++        AgentdCellParameterJournalV1::bootstrap(f.file("journal"), witness, f.config.clone())
++            .expect("new owner");
+     let first = request(owner.owner().expect("core"), "first-operation");
+     owner.publish(first).expect("first acknowledged");
+     let original = owner.current_anchor().expect("current").expect("published");
+     let second = request(owner.owner().expect("same core"), "pending-operation");
+     fault.store(Fault::BeforeWitness as u8, Ordering::SeqCst);
+-    assert!(matches!(owner.publish(second.clone()), Err(Error::CommitUncertain)));
++    assert!(matches!(
++        owner.publish(second.clone()),
++        Err(Error::CommitUncertain)
++    ));
+     let uncertain = f.bytes();
+     fault.store(Fault::Clear as u8, Ordering::SeqCst);
+     assert!(matches!(owner.publish(second), Err(Error::Poisoned)));
+@@ -76,24 +99,48 @@
+ fn an_acknowledgement_error_after_actual_witness_commit_reopens_only_that_witness() {
+     let f = Fixture::new();
+     let fault = Arc::new(AtomicU8::new(Fault::Clear as u8));
+-    let witness = FaultWitness { original: f.witness(), fault: Arc::clone(&fault) };
+-    let mut owner = AgentdCellParameterJournalV1::bootstrap(f.file("journal"), witness, f.config.clone()).expect("new owner");
++    let witness = FaultWitness {
++        original: f.witness(),
++        fault: Arc::clone(&fault),
++    };
++    let mut owner =
++        AgentdCellParameterJournalV1::bootstrap(f.file("journal"), witness, f.config.clone())
++            .expect("new owner");
+     let first = request(owner.owner().expect("core"), "first-operation");
+     owner.publish(first.clone()).expect("first acknowledged");
+     let second = request(owner.owner().expect("same core"), "second-operation");
+     fault.store(Fault::AfterWitness as u8, Ordering::SeqCst);
+-    assert!(matches!(owner.publish(second.clone()), Err(Error::CommitUncertain)));
++    assert!(matches!(
++        owner.publish(second.clone()),
++        Err(Error::CommitUncertain)
++    ));
+     assert!(matches!(owner.owner(), Err(Error::Poisoned)));
+     let before = f.bytes();
+     drop(owner);
+     let actual_witness = f.witness();
+-    let independently_retained = actual_witness.current().expect("actual witness").expect("acknowledged");
++    let independently_retained = actual_witness
++        .current()
++        .expect("actual witness")
++        .expect("acknowledged");
+     drop(actual_witness);
+-    let mut reopened = f.recover(independently_retained).expect("witness already committed");
+-    assert_eq!(reopened.owner().expect("same original history").records(), &[first.bundle, second.bundle.clone()]);
+-    let replay = reopened.publish(second).expect("original operation receipt");
+-    assert_eq!(replay.disposition, CellParameterBundleAppendDispositionV1::IdempotentReplay);
+-    assert_eq!(reopened.current_anchor().expect("same anchor"), Some(independently_retained));
++    let mut reopened = f
++        .recover(independently_retained)
++        .expect("witness already committed");
++    assert_eq!(
++        reopened.owner().expect("same original history").records(),
++        &[first.bundle, second.bundle.clone()]
++    );
++    let replay = reopened
++        .publish(second)
++        .expect("original operation receipt");
++    assert_eq!(
++        replay.disposition,
++        CellParameterBundleAppendDispositionV1::IdempotentReplay
++    );
++    assert_eq!(
++        reopened.current_anchor().expect("same anchor"),
++        Some(independently_retained)
++    );
+     assert_eq!(f.bytes(), before);
+ }
+ 
+@@ -109,11 +156,15 @@
+     let anchor = owner.current_anchor().expect("current").expect("published");
+     drop(owner);
+     let file = f.file("journal");
+-    file.set_len(first_length).expect("simulate journal rollback");
++    file.set_len(first_length)
++        .expect("simulate journal rollback");
+     file.sync_all().expect("rollback durable");
+     drop(file);
+     let before = f.bytes();
+-    assert!(matches!(f.recover(anchor), Err(Error::AcknowledgedHistoryMissing)));
++    assert!(matches!(
++        f.recover(anchor),
++        Err(Error::AcknowledgedHistoryMissing)
++    ));
+     assert_eq!(f.bytes(), before);
+ }
+ 
+@@ -122,14 +173,19 @@
+     let f = Fixture::new();
+     let mut owner = f.bootstrap().expect("new owner");
+     let mut changed = request(owner.owner().expect("core"), "original-operation");
+-    let receipt = owner.publish(changed.clone()).expect("original publication");
++    let receipt = owner
++        .publish(changed.clone())
++        .expect("original publication");
+     let expected = owner.current_anchor().expect("current").expect("published");
+     drop(owner);
+     changed.operation_id = id("substituted-operation");
+     // This isolated pure-core calculation demonstrates why its existing head
+     // cannot authenticate operation IDs. It is never treated as owner recovery.
+-    let mut unrelated = CellParameterBundleOwnerV1::new(f.config.scope.digest()).expect("pure comparison");
+-    let changed_receipt = unrelated.publish(changed.clone()).expect("locally valid replacement");
++    let mut unrelated =
++        CellParameterBundleOwnerV1::new(f.config.scope.digest()).expect("pure comparison");
++    let changed_receipt = unrelated
++        .publish(changed.clone())
++        .expect("locally valid replacement");
+     assert_eq!(changed_receipt.head_digest, receipt.head_digest);
+     let payload = codec::encode(&changed, &changed_receipt).expect("canonical replacement");
+     let mut bytes = codec::header(&f.config).expect("same original header");
+@@ -147,17 +203,24 @@
+     bytes.extend_from_slice(replacement_anchor.as_array());
+     let mut file = f.file("journal");
+     file.set_len(/*size*/ 0).expect("replace journal only");
+-    file.write_all(&bytes).expect("recomputed valid frame checksum");
++    file.write_all(&bytes)
++        .expect("recomputed valid frame checksum");
+     file.sync_all().expect("changed bytes durable");
+     drop(file);
+     let before = f.bytes();
+-    assert!(matches!(f.recover(expected), Err(Error::AcknowledgedHistoryMissing)));
++    assert!(matches!(
++        f.recover(expected),
++        Err(Error::AcknowledgedHistoryMissing)
++    ));
+     assert_eq!(f.bytes(), before);
+ }
+ 
+ #[test]
+ fn missing_original_journal_or_witness_never_bootstraps_old_history() {
+-    enum Missing { Journal, Witness }
++    enum Missing {
++        Journal,
++        Witness,
++    }
+     for missing in [Missing::Journal, Missing::Witness] {
+         let f = Fixture::new();
+         let mut owner = f.bootstrap().expect("new owner");
+@@ -175,12 +238,16 @@
+             Missing::Witness => {
+                 let mut file = f.file("witness");
+                 file.set_len(/*size*/ 0).expect("lost witness");
+-                file.write_all(&empty_witness).expect("only original empty header");
++                file.write_all(&empty_witness)
++                    .expect("only original empty header");
+                 file.sync_all().expect("durable witness loss");
+             }
+         }
+         let before = f.bytes();
+-        assert!(matches!(f.recover(anchor), Err(Error::AcknowledgedHistoryMissing | Error::WitnessMismatch)));
++        assert!(matches!(
++            f.recover(anchor),
++            Err(Error::AcknowledgedHistoryMissing | Error::WitnessMismatch)
++        ));
+         assert_eq!(f.bytes(), before);
+     }
+ }
+diff --git a/codex-rs/hepta-agentd/src/cell_parameter_journal_test_support.rs b/codex-rs/hepta-agentd/src/cell_parameter_journal_test_support.rs
+--- a/codex-rs/hepta-agentd/src/cell_parameter_journal_test_support.rs
++++ b/codex-rs/hepta-agentd/src/cell_parameter_journal_test_support.rs
+@@ -21,12 +21,19 @@
+     pub(super) fn new() -> Self {
+         let root = tempfile::tempdir().expect("new owner directory");
+         for name in ["journal", "witness"] {
+-            let file = OpenOptions::new().read(true).write(true).create_new(true)
+-                .open(root.path().join(name)).expect("new original file");
++            let file = OpenOptions::new()
++                .read(true)
++                .write(true)
++                .create_new(true)
++                .open(root.path().join(name))
++                .expect("new original file");
+             file.sync_all().expect("durable empty file");
+         }
+         #[cfg(unix)]
+-        File::open(root.path()).expect("parent").sync_all().expect("durable parent");
++        File::open(root.path())
++            .expect("parent")
++            .sync_all()
++            .expect("durable parent");
+         Self {
+             root,
+             config: AgentdCellParameterJournalConfigV1 {
+@@ -43,8 +50,11 @@
+         }
+     }
+     pub(super) fn file(&self, name: &str) -> File {
+-        OpenOptions::new().read(true).write(true)
+-            .open(self.root.path().join(name)).expect("existing original file")
++        OpenOptions::new()
++            .read(true)
++            .write(true)
++            .open(self.root.path().join(name))
++            .expect("existing original file")
+     }
+     pub(super) fn witness(&self) -> FileAnchorWitnessStore {
+         FileAnchorWitnessStore::open(
+@@ -55,16 +65,23 @@
+             },
+             Generation::new(/*value*/ 1).expect("owner witness generation"),
+             self.config.maximum_records,
+-        ).expect("same actual file witness")
++        )
++        .expect("same actual file witness")
+     }
+     pub(super) fn bootstrap(&self) -> Result<Journal, Error> {
+         Journal::bootstrap(self.file("journal"), self.witness(), self.config.clone())
+     }
+     pub(super) fn recover(&self, expected: JournalAnchor) -> Result<Journal, Error> {
+-        Journal::recover(self.file("journal"), self.witness(), self.config.clone(), expected)
++        Journal::recover(
++            self.file("journal"),
++            self.witness(),
++            self.config.clone(),
++            expected,
++        )
+     }
+     pub(super) fn bytes(&self) -> [Vec<u8>; 2] {
+-        ["journal", "witness"].map(|name| std::fs::read(self.root.path().join(name)).expect("original bytes"))
++        ["journal", "witness"]
++            .map(|name| std::fs::read(self.root.path().join(name)).expect("original bytes"))
+     }
+     pub(super) fn append(&self, bytes: &[u8]) {
+         let mut file = self.file("journal");
+@@ -83,7 +100,10 @@
+         encoded_size_bytes: 32,
+     }
+ }
+-pub(super) fn request(owner: &CellParameterBundleOwnerV1, operation: &str) -> CellParameterBundlePublishRequestV1 {
++pub(super) fn request(
++    owner: &CellParameterBundleOwnerV1,
++    operation: &str,
++) -> CellParameterBundlePublishRequestV1 {
+     let n = owner.records().len() as u64 + 1;
+     let base = artifact("base");
+     let adapter = artifact("adapter");
+@@ -107,7 +127,11 @@
+         shared_base: base.clone(),
+         adapter: CellComponentRefV1 {
+             component_id: id("adapter"),
+-            mode: if n == 1 { CellComponentModeV1::Reinitialized } else { CellComponentModeV1::Cloned },
++            mode: if n == 1 {
++                CellComponentModeV1::Reinitialized
++            } else {
++                CellComponentModeV1::Cloned
++            },
+             source_artifact_digest: (n != 1).then_some(adapter.content_digest),
+             compatibility_digest: adapter.compatibility_digest,
+             artifact: adapter.clone(),
+@@ -121,7 +145,11 @@
+         },
+         state_schema_digest: digest("unchanged state schema"),
+         optimizer_lineage_digest: digest("declared host publication fixture"),
+-        artifact_manifest: CellArtifactManifestV1::from_entries(id(&format!("members-{n}")), vec![base, adapter, head]).expect("exact three refs"),
++        artifact_manifest: CellArtifactManifestV1::from_entries(
++            id(&format!("members-{n}")),
++            vec![base, adapter, head],
++        )
++        .expect("exact three refs"),
+         rollback_target: None,
+         bundle_digest: Digest32::ZERO,
+     };
+diff --git a/codex-rs/hepta-agentd/src/cell_parameter_journal_tests.rs b/codex-rs/hepta-agentd/src/cell_parameter_journal_tests.rs
+--- a/codex-rs/hepta-agentd/src/cell_parameter_journal_tests.rs
++++ b/codex-rs/hepta-agentd/src/cell_parameter_journal_tests.rs
+@@ -11,30 +11,53 @@
+     let mut owner = f.bootstrap().expect("explicit new owner");
+     assert_eq!(owner.current_anchor().expect("new frontier"), None);
+     let first = request(owner.owner().expect("original core"), "original-operation");
+-    let receipt = owner.publish(first.clone()).expect("first durable publication");
++    let receipt = owner
++        .publish(first.clone())
++        .expect("first durable publication");
+     let bytes = f.bytes();
+     let replay = CellParameterBundleReceiptV1 {
+         disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
+-        ..receipt.clone()
++        ..receipt
+     };
+     assert_eq!(owner.publish(first.clone()).expect("exact retry"), replay);
+     assert_eq!(f.bytes(), bytes);
+     let mut conflict = first.clone();
+     conflict.expected_head_digest = digest("different original predecessor");
+-    assert!(matches!(owner.publish(conflict), Err(Error::Owner(CellParameterBundleErrorV1::IdentityConflict(_)))));
++    assert!(matches!(
++        owner.publish(conflict),
++        Err(Error::Owner(CellParameterBundleErrorV1::IdentityConflict(
++            _
++        )))
++    ));
+     assert_eq!(f.bytes(), bytes);
+     let second = request(owner.owner().expect("same core"), "actual-successor");
+-    let successor = owner.publish(second.clone()).expect("real second publication");
+-    let anchor = owner.current_anchor().expect("witnessed frontier").expect("published");
+-    let records = vec![first.bundle.clone(), second.bundle.clone()];
++    let successor = owner
++        .publish(second.clone())
++        .expect("real second publication");
++    let anchor = owner
++        .current_anchor()
++        .expect("witnessed frontier")
++        .expect("published");
++    let records = vec![first.bundle.clone(), second.bundle];
+     assert_eq!(owner.owner().expect("same core").records(), records);
+     let retained = f.bytes();
+     drop(owner);
+     let mut reopened = f.recover(anchor).expect("same journal and witness");
+-    assert_eq!(reopened.current_anchor().expect("same frontier"), Some(anchor));
+-    assert_eq!(reopened.owner().expect("replayed core").head_digest(), successor.head_digest);
++    assert_eq!(
++        reopened.current_anchor().expect("same frontier"),
++        Some(anchor)
++    );
++    assert_eq!(
++        reopened.owner().expect("replayed core").head_digest(),
++        successor.head_digest
++    );
+     assert_eq!(reopened.owner().expect("replayed core").records(), records);
+-    assert_eq!(reopened.publish(first).expect("old exact retry after successor"), replay);
++    assert_eq!(
++        reopened
++            .publish(first)
++            .expect("old exact retry after successor"),
++        replay
++    );
+     assert_eq!(f.bytes(), retained);
+ }
+ 
+@@ -50,8 +73,14 @@
+         drop(owner);
+         f.append(&tail);
+         let mut reopened = f.recover(anchor).expect("safe incomplete-tail repair");
+-        assert_eq!(reopened.current_anchor().expect("unchanged frontier"), Some(anchor));
+-        assert_eq!(reopened.owner().expect("same history").records(), &[original.bundle]);
++        assert_eq!(
++            reopened.current_anchor().expect("unchanged frontier"),
++            Some(anchor)
++        );
++        assert_eq!(
++            reopened.owner().expect("same history").records(),
++            &[original.bundle]
++        );
+         assert_eq!(f.bytes(), before);
+     }
+ }
+@@ -67,7 +96,10 @@
+     let before = f.bytes();
+     let mut changed = f.config.clone();
+     changed.scope.run_id = id("another-origin-run");
+-    assert!(matches!(Journal::recover(f.file("journal"), f.witness(), changed, anchor), Err(Error::ScopeMismatch)));
++    assert!(matches!(
++        Journal::recover(f.file("journal"), f.witness(), changed, anchor),
++        Err(Error::ScopeMismatch)
++    ));
+     assert!(matches!(f.bootstrap(), Err(Error::BootstrapRequiresEmpty)));
+     assert_eq!(f.bytes(), before);
+ }
+@@ -84,10 +116,13 @@
+     let before = f.bytes();
+     let third = request(owner.owner().expect("core"), "beyond-bound");
+     assert!(matches!(owner.publish(third), Err(Error::Capacity)));
+-    assert_eq!(owner.publish(first).expect("old exact retry"), CellParameterBundleReceiptV1 {
+-        disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
+-        ..receipt
+-    });
++    assert_eq!(
++        owner.publish(first).expect("old exact retry"),
++        CellParameterBundleReceiptV1 {
++            disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
++            ..receipt
++        }
++    );
+     assert_eq!(f.bytes(), before);
+ }
+ 
+diff --git a/codex-rs/hepta-agentd/src/cell_parameter_next_use.rs b/codex-rs/hepta-agentd/src/cell_parameter_next_use.rs
+--- a/codex-rs/hepta-agentd/src/cell_parameter_next_use.rs
++++ b/codex-rs/hepta-agentd/src/cell_parameter_next_use.rs
+@@ -125,14 +125,24 @@
+         parameters.with_current(&mut |owner| {
+             let artifacts = artifacts_guard.insert(artifacts_owner.try_lock().map_err(lock_error)?);
+             let before = (self.origin.clock)();
+-            self.origin.loaded.revalidate(owner, artifacts, before)
++            self.origin
++                .loaded
++                .revalidate(owner, artifacts, before)
+                 .map_err(AgentdCellParameterErrorV1::Closure)?;
+-            let current = artifacts.current_registry_view(before).map_err(owner_error)?;
++            let current = artifacts
++                .current_registry_view(before)
++                .map_err(owner_error)?;
+             let after = (self.origin.clock)();
+-            self.origin.loaded.revalidate(owner, artifacts, after)
++            self.origin
++                .loaded
++                .revalidate(owner, artifacts, after)
+                 .map_err(AgentdCellParameterErrorV1::Closure)?;
+-            artifacts.revalidate_current_registry_view(&current, after).map_err(owner_error)?;
+-            let selected = self.verifier.verify(&self.signed, &current, after)
++            artifacts
++                .revalidate_current_registry_view(&current, after)
++                .map_err(owner_error)?;
++            let selected = self
++                .verifier
++                .verify(&self.signed, &current, after)
+                 .map_err(AgentdCellParameterErrorV1::Selection)?;
+             selected_digest = Some(selected.selection_digest());
+             Ok(())
+diff --git a/codex-rs/hepta-agentd/src/cell_parameter_read_port.rs b/codex-rs/hepta-agentd/src/cell_parameter_read_port.rs
+--- a/codex-rs/hepta-agentd/src/cell_parameter_read_port.rs
++++ b/codex-rs/hepta-agentd/src/cell_parameter_read_port.rs
+@@ -13,7 +13,9 @@
+     pub trait Sealed {}
+     impl Sealed for std::sync::Mutex<codex_hepta_learning_artifacts::CellParameterBundleOwnerV1> {}
+     impl<W: codex_hepta_neuron::AnchorWitnessStore + Send> Sealed
+-        for std::sync::Mutex<crate::AgentdCellParameterJournalV1<W>> {}
++        for std::sync::Mutex<crate::AgentdCellParameterJournalV1<W>>
++    {
++    }
+ }
+ 
+ /// Sealed to the two existing owner mechanisms. Implementations borrow the
+diff --git a/codex-rs/hepta-agentd/src/cell_parameter_reader.rs b/codex-rs/hepta-agentd/src/cell_parameter_reader.rs
+--- a/codex-rs/hepta-agentd/src/cell_parameter_reader.rs
++++ b/codex-rs/hepta-agentd/src/cell_parameter_reader.rs
+@@ -185,13 +185,16 @@
+             let bundle = owner.current().ok_or(AgentdCellParameterErrorV1::Binding)?;
+             check_selection(bundle, &selected)?;
+             let artifacts = artifacts_guard.insert(artifacts_owner.try_lock().map_err(lock_error)?);
+-            loaded = Some(load_owned_cell_parameter_closure_v1(
+-                owner,
+-                artifacts,
+-                &selected.receipt,
+-                input.take().ok_or(AgentdCellParameterErrorV1::Binding)?,
+-                &mut clock,
+-            ).map_err(AgentdCellParameterErrorV1::Closure)?);
++            loaded = Some(
++                load_owned_cell_parameter_closure_v1(
++                    owner,
++                    artifacts,
++                    &selected.receipt,
++                    input.take().ok_or(AgentdCellParameterErrorV1::Binding)?,
++                    &mut clock,
++                )
++                .map_err(AgentdCellParameterErrorV1::Closure)?,
++            );
+             Ok(())
+         })?;
+         let loaded = loaded.ok_or(AgentdCellParameterErrorV1::Binding)?;
+@@ -238,7 +241,8 @@
+         let mut artifacts_guard = None;
+         parameters.with_current(&mut |owner| {
+             let artifacts = artifacts_guard.insert(artifacts_owner.try_lock().map_err(lock_error)?);
+-            self.loaded.revalidate(owner, artifacts, (self.clock)())
++            self.loaded
++                .revalidate(owner, artifacts, (self.clock)())
+                 .map_err(AgentdCellParameterErrorV1::Closure)
+         })?;
+         self.invalidated = false;
+diff --git a/codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use.rs b/codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use.rs
+--- a/codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use.rs
++++ b/codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use.rs
+@@ -5,10 +5,10 @@
+ mod artifacts;
+ #[path = "mem_credit_native/definition.rs"]
+ mod definition;
++#[path = "durable_parameter_next_use/interleaving.rs"]
++mod interleaving;
+ #[path = "durable_parameter_next_use/support.rs"]
+ mod support;
+-#[path = "durable_parameter_next_use/interleaving.rs"]
+-mod interleaving;
+ 
+ use codex_hepta_agentd::*;
+ use codex_hepta_infer_worker_host::LoadedSequenceHeadV1;
+@@ -41,13 +41,21 @@
+ fn checked<T, E: std::fmt::Debug>(value: std::result::Result<T, E>) -> Result<T> {
+     value.map_err(|error| format!("fixture API rejected: {error:?}").into())
+ }
+-fn id(value: &str) -> StableId { StableId::new(value).expect("fixture ID") }
+-fn generation(value: u64) -> Generation { Generation::new(value).expect("fixture generation") }
+-fn digest(value: &str) -> Digest32 { Digest32::of_bytes(value.as_bytes()) }
++fn id(value: &str) -> StableId {
++    StableId::new(value).expect("fixture ID")
++}
++fn generation(value: u64) -> Generation {
++    Generation::new(value).expect("fixture generation")
++}
++fn digest(value: &str) -> Digest32 {
++    Digest32::of_bytes(value.as_bytes())
++}
+ fn scope(cell: &str) -> CellScopeV1 {
+     CellScopeV1 {
+-        agent_id: id("prospective-durable-agent"), cell_id: id(cell),
+-        run_id: id("prospective-durable-origin-run"), principal_digest: digest("fixture-principal"),
++        agent_id: id("prospective-durable-agent"),
++        cell_id: id(cell),
++        run_id: id("prospective-durable-origin-run"),
++        principal_digest: digest("fixture-principal"),
+     }
+ }
+ mod files {
+@@ -63,21 +71,55 @@
+     f.publish(/*n*/ 1, Q / 2)?;
+     let mut reader = checked(f.reader())?;
+     let origin = checked(f.reader())?;
+-    let before = (origin.scope().clone(), origin.bundle().clone(), origin.selection_receipt().clone(), origin.head_bytes().to_vec());
++    let before = (
++        origin.scope().clone(),
++        origin.bundle().clone(),
++        origin.selection_receipt().clone(),
++        origin.head_bytes().to_vec(),
++    );
+     let mut next = f.next(origin)?;
+     let durable_bytes = f.parameter_bytes()?;
+     checked(reader.require_current())?;
+     checked(next.require_current())?;
+-    assert_eq!((next.origin().scope().clone(), next.origin().bundle().clone(), next.origin().selection_receipt().clone(), next.origin().head_bytes().to_vec()), before);
++    assert_eq!(
++        (
++            next.origin().scope().clone(),
++            next.origin().bundle().clone(),
++            next.origin().selection_receipt().clone(),
++            next.origin().head_bytes().to_vec()
++        ),
++        before
++    );
+     assert_eq!(f.parameter_bytes()?, durable_bytes);
+     f.publish(/*n*/ 2, -Q / 2)?;
+-    assert!(matches!(reader.require_current(), Err(AgentdCellParameterErrorV1::Closure(CellParameterClosureErrorV1::RecordNotCurrent))));
+-    assert!(matches!(next.require_current(), Err(AgentdCellParameterErrorV1::Closure(CellParameterClosureErrorV1::RecordNotCurrent))));
+-    assert!(matches!(reader.require_current(), Err(AgentdCellParameterErrorV1::Invalidated)));
+-    assert!(matches!(next.require_current(), Err(AgentdCellParameterErrorV1::Invalidated)));
++    assert!(matches!(
++        reader.require_current(),
++        Err(AgentdCellParameterErrorV1::Closure(
++            CellParameterClosureErrorV1::RecordNotCurrent
++        ))
++    ));
++    assert!(matches!(
++        next.require_current(),
++        Err(AgentdCellParameterErrorV1::Closure(
++            CellParameterClosureErrorV1::RecordNotCurrent
++        ))
++    ));
++    assert!(matches!(
++        reader.require_current(),
++        Err(AgentdCellParameterErrorV1::Invalidated)
++    ));
++    assert!(matches!(
++        next.require_current(),
++        Err(AgentdCellParameterErrorV1::Invalidated)
++    ));
+     let mut actual = f.parameters.lock().map_err(|_| "same durable mutex")?;
+     assert_eq!(checked(actual.owner())?.records().len(), 2);
+-    assert_eq!(checked(actual.current_anchor())?.expect("actual witness").sequence, 2);
++    assert_eq!(
++        checked(actual.current_anchor())?
++            .expect("actual witness")
++            .sequence,
++        2
++    );
+     Ok(())
+ }
+ 
+@@ -93,12 +135,33 @@
+     let uncertain = f.parameter_bytes()?;
+     assert_ne!(uncertain[0], old[0]);
+     assert_eq!(uncertain[1], old[1]);
+-    assert!(matches!(reader.require_current(), Err(AgentdCellParameterErrorV1::Durable(AgentdCellParameterJournalErrorV1::Poisoned))));
+-    assert!(matches!(next.require_current(), Err(AgentdCellParameterErrorV1::Durable(AgentdCellParameterJournalErrorV1::Poisoned))));
++    assert!(matches!(
++        reader.require_current(),
++        Err(AgentdCellParameterErrorV1::Durable(
++            AgentdCellParameterJournalErrorV1::Poisoned
++        ))
++    ));
++    assert!(matches!(
++        next.require_current(),
++        Err(AgentdCellParameterErrorV1::Durable(
++            AgentdCellParameterJournalErrorV1::Poisoned
++        ))
++    ));
+     f.fault.store(Fault::Clear as u8, Ordering::SeqCst);
+-    assert!(matches!(f.reader(), Err(AgentdCellParameterErrorV1::Durable(AgentdCellParameterJournalErrorV1::Poisoned))));
+-    assert!(matches!(reader.require_current(), Err(AgentdCellParameterErrorV1::Invalidated)));
+-    assert!(matches!(next.require_current(), Err(AgentdCellParameterErrorV1::Invalidated)));
++    assert!(matches!(
++        f.reader(),
++        Err(AgentdCellParameterErrorV1::Durable(
++            AgentdCellParameterJournalErrorV1::Poisoned
++        ))
++    ));
++    assert!(matches!(
++        reader.require_current(),
++        Err(AgentdCellParameterErrorV1::Invalidated)
++    ));
++    assert!(matches!(
++        next.require_current(),
++        Err(AgentdCellParameterErrorV1::Invalidated)
++    ));
+     assert_eq!(f.parameter_bytes()?, uncertain);
+     Ok(())
+ }
+@@ -113,9 +176,19 @@
+         fail_during_original_clock.store(Fault::Read as u8, Ordering::SeqCst);
+         20
+     }));
+-    assert!(matches!(result, Err(AgentdCellParameterErrorV1::Durable(AgentdCellParameterJournalErrorV1::Witness(WitnessStoreError::Indeterminate)))));
++    assert!(matches!(
++        result,
++        Err(AgentdCellParameterErrorV1::Durable(
++            AgentdCellParameterJournalErrorV1::Witness(WitnessStoreError::Indeterminate)
++        ))
++    ));
+     f.fault.store(Fault::Clear as u8, Ordering::SeqCst);
+-    assert!(matches!(f.reader(), Err(AgentdCellParameterErrorV1::Durable(AgentdCellParameterJournalErrorV1::Poisoned))));
++    assert!(matches!(
++        f.reader(),
++        Err(AgentdCellParameterErrorV1::Durable(
++            AgentdCellParameterJournalErrorV1::Poisoned
++        ))
++    ));
+     assert_eq!(f.parameter_bytes()?, before);
+     Ok(())
+ }
+@@ -128,18 +201,28 @@
+     let sampler_armed = Arc::clone(&armed);
+     let fault = Arc::clone(&f.fault);
+     let origin = checked(f.reader_with_clock(Box::new(move || {
+-        if sampler_armed.load(Ordering::SeqCst) { fault.store(Fault::Read as u8, Ordering::SeqCst); }
++        if sampler_armed.load(Ordering::SeqCst) {
++            fault.store(Fault::Read as u8, Ordering::SeqCst);
++        }
+         20
+     })))?;
+     let mut next = f.next(origin)?;
+     let selected = next.selection_digest();
+     let before = f.parameter_bytes()?;
+     armed.store(/*val*/ true, Ordering::SeqCst);
+-    assert!(matches!(next.require_current(), Err(AgentdCellParameterErrorV1::Durable(AgentdCellParameterJournalErrorV1::Witness(WitnessStoreError::Indeterminate)))));
++    assert!(matches!(
++        next.require_current(),
++        Err(AgentdCellParameterErrorV1::Durable(
++            AgentdCellParameterJournalErrorV1::Witness(WitnessStoreError::Indeterminate)
++        ))
++    ));
+     assert_eq!(next.selection_digest(), selected);
+     armed.store(/*val*/ false, Ordering::SeqCst);
+     f.fault.store(Fault::Clear as u8, Ordering::SeqCst);
+-    assert!(matches!(next.require_current(), Err(AgentdCellParameterErrorV1::Invalidated)));
++    assert!(matches!(
++        next.require_current(),
++        Err(AgentdCellParameterErrorV1::Invalidated)
++    ));
+     assert_eq!(f.parameter_bytes()?, before);
+     Ok(())
+ }
+diff --git a/codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/interleaving.rs b/codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/interleaving.rs
+--- a/codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/interleaving.rs
++++ b/codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/interleaving.rs
+@@ -4,7 +4,11 @@
+ use std::sync::TryLockError;
+ 
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+-enum ReadPath { Load, Reader, NextUse }
++enum ReadPath {
++    Load,
++    Reader,
++    NextUse,
++}
+ 
+ enum Consumer {
+     Reader(Box<AgentdCellParameterReaderV1>),
+@@ -20,7 +24,12 @@
+ }
+ 
+ #[derive(Debug, Eq, PartialEq)]
+-enum Attempt { WouldBlock, Published, Rejected, Poisoned }
++enum Attempt {
++    WouldBlock,
++    Published,
++    Rejected,
++    Poisoned,
++}
+ struct PendingPublication {
+     request: Option<LearningArtifactPublishRequestV1>,
+     attempts: Vec<Attempt>,
+@@ -33,10 +42,16 @@
+         f.publish(/*n*/ 1, Q / 2)?;
+         let owner = f.artifact_owner();
+         let prepared = prepare_publication(&f)?;
+-        let old_current = owner.lock().map_err(|_| "artifact mutex")?.registry().snapshot().head_digest;
++        let old_current = owner
++            .lock()
++            .map_err(|_| "artifact mutex")?
++            .registry()
++            .snapshot()
++            .head_digest;
+         let parameter_bytes = f.parameter_bytes()?;
+         let pending = Arc::new(Mutex::new(PendingPublication {
+-            request: Some(prepared), attempts: Vec::new(),
++            request: Some(prepared),
++            attempts: Vec::new(),
+         }));
+         let active = Arc::new(AtomicBool::new(path == ReadPath::Load));
+         let armed = Arc::new(AtomicBool::new(/*v*/ false));
+@@ -47,15 +62,19 @@
+         *f.current_hook.lock().map_err(|_| "current hook mutex")? = Some(Box::new(move || {
+             // The pre-check happens before this Reader's original clock. The
+             // clock arms only the post-check, for one nonblocking lock attempt.
+-            if !armed.swap(/*val*/ false, Ordering::SeqCst) { return; }
++            if !armed.swap(/*val*/ false, Ordering::SeqCst) {
++                return;
++            }
+             let mut pending = hook_pending.lock().expect("pending publication");
+             let attempt = match hook_owner.try_lock() {
+                 Err(TryLockError::WouldBlock) => Attempt::WouldBlock,
+                 Err(TryLockError::Poisoned(_)) => Attempt::Poisoned,
+-                Ok(mut actual) => match actual.publish(pending.request.take().expect("original request")) {
+-                    Ok(_) => Attempt::Published,
+-                    Err(_) => Attempt::Rejected,
+-                },
++                Ok(mut actual) => {
++                    match actual.publish(pending.request.take().expect("original request")) {
++                        Ok(_) => Attempt::Published,
++                        Err(_) => Attempt::Rejected,
++                    }
++                }
+             };
+             pending.attempts.push(attempt);
+         }));
+@@ -78,7 +97,10 @@
+         let request = {
+             let mut pending = pending.lock().map_err(|_| "pending publication")?;
+             assert_eq!(pending.attempts, vec![Attempt::WouldBlock], "{path:?}");
+-            pending.request.take().ok_or("no publication before the read returns")?
++            pending
++                .request
++                .take()
++                .ok_or("no publication before the read returns")?
+         };
+         let mut actual = owner.lock().map_err(|_| "same artifact owner")?;
+         assert_eq!(actual.registry().snapshot().head_digest, old_current);
+@@ -88,8 +110,14 @@
+         assert_ne!(actual.registry().snapshot().head_digest, old_current);
+         drop(actual);
+         assert_eq!(f.parameter_bytes()?, parameter_bytes);
+-        assert!(matches!(consumer.require_current(), Err(AgentdCellParameterErrorV1::Closure(_))));
+-        assert!(matches!(consumer.require_current(), Err(AgentdCellParameterErrorV1::Invalidated)));
++        assert!(matches!(
++            consumer.require_current(),
++            Err(AgentdCellParameterErrorV1::Closure(_))
++        ));
++        assert!(matches!(
++            consumer.require_current(),
++            Err(AgentdCellParameterErrorV1::Invalidated)
++        ));
+     }
+     Ok(())
+ }
+@@ -101,24 +129,37 @@
+     let owner = owner_arc.lock().map_err(|_| "original artifact owner")?;
+     let predecessor = owner.registry().snapshot().head_digest;
+     let admission = checked(admit_manifest_at_withdrawal_head_v3(
+-        owner.withdrawal_registry(), owner.withdrawal_registry().head_digest(), manifest,
++        owner.withdrawal_registry(),
++        owner.withdrawal_registry().head_digest(),
++        manifest,
+         /*now*/ 20,
+     ))?;
+     let operation = id("durable-post-check-publication");
+     let preview = checked(ArtifactPublicationTransactionV1::begin(
+-        operation.clone(), admission.clone(), owner.withdrawal_registry(), owner.registry(),
+-        predecessor, /*now*/ 20,
++        operation.clone(),
++        admission.clone(),
++        owner.withdrawal_registry(),
++        owner.registry(),
++        predecessor,
++        /*now*/ 20,
+     ))?;
+     let mut registry = owner.registry().clone();
+     let manifest = &admission.validated_manifest.manifest;
+     checked(registry.append(ArtifactEvent::Register {
+-        event_id: id(&format!("artifact-publication:{}", preview.intent().intent_digest)),
++        event_id: id(&format!(
++            "artifact-publication:{}",
++            preview.intent().intent_digest
++        )),
+         manifest: ArtifactManifest {
+-            artifact_id: manifest.artifact_id.clone(), kind: manifest.kind,
+-            generation: manifest.generation, predecessor_id: manifest.predecessor_ids.first().cloned(),
+-            content_digest: manifest.bytes_digest, objective_digest: manifest.objective_class_digest,
++            artifact_id: manifest.artifact_id.clone(),
++            kind: manifest.kind,
++            generation: manifest.generation,
++            predecessor_id: manifest.predecessor_ids.first().cloned(),
++            content_digest: manifest.bytes_digest,
++            objective_digest: manifest.objective_class_digest,
+             support_digest: admission.validated_manifest.manifest_digest,
+-            producer_id: manifest.producer_id.clone(), compatibility_digest: manifest.compatibility_digest,
++            producer_id: manifest.producer_id.clone(),
++            compatibility_digest: manifest.compatibility_digest,
+             encoded_size_bytes: manifest.encoded_size_bytes,
+         },
+     }))?;
+@@ -130,17 +171,25 @@
+             .ok_or("missing original withdrawal scope")?,
+         binding: digest("fixture-storage-binding"),
+         witness: RegistryHeadWitnessV1 {
+-            registry_id: id("fixture-artifacts"), generation: generation(/*value*/ 4),
+-            head_digest: registry.snapshot().head_digest, predecessor_head_digest: predecessor,
+-            authority_epoch: 1, signer_id: id("fixture-artifact-authority"),
++            registry_id: id("fixture-artifacts"),
++            generation: generation(/*value*/ 4),
++            head_digest: registry.snapshot().head_digest,
++            predecessor_head_digest: predecessor,
++            authority_epoch: 1,
++            signer_id: id("fixture-artifact-authority"),
+             signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()),
+-            issued_at: 20, expires_at: 1_000,
++            issued_at: 20,
++            expires_at: 1_000,
+         },
+         signature: [0; 64],
+     };
+     current.signature = key.sign(&current.signing_bytes()).to_bytes();
+     Ok(LearningArtifactPublishRequestV1 {
+-        operation_id: operation, admission, payload, signed_current_head: current,
+-        expected_registry_predecessor_head: predecessor, now: 20,
++        operation_id: operation,
++        admission,
++        payload,
++        signed_current_head: current,
++        expected_registry_predecessor_head: predecessor,
++        now: 20,
+     })
+ }
+diff --git a/codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/support.rs b/codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/support.rs
+--- a/codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/support.rs
++++ b/codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/support.rs
+@@ -1,7 +1,11 @@
+ //! New durable owner and real Artifact Owner files; keys and clock are fixtures.
+ use super::*;
+ 
+-pub(super) enum Fault { Clear, Read, Publish }
++pub(super) enum Fault {
++    Clear,
++    Read,
++    Publish,
++}
+ pub(super) type CurrentHook = Arc<Mutex<Option<Box<dyn FnMut() + Send>>>>;
+ pub(super) struct Witness {
+     original: FileAnchorWitnessStore,
+@@ -10,8 +14,11 @@
+ }
+ impl AnchorWitnessStore for Witness {
+     fn current(&self) -> std::result::Result<Option<JournalAnchor>, WitnessStoreError> {
+-        if let Some(hook) = self.current_hook.lock()
+-            .map_err(|_| WitnessStoreError::Indeterminate)?.as_mut()
++        if let Some(hook) = self
++            .current_hook
++            .lock()
++            .map_err(|_| WitnessStoreError::Indeterminate)?
++            .as_mut()
+         {
+             hook();
+         }
+@@ -20,7 +27,11 @@
+         }
+         self.original.current()
+     }
+-    fn compare_and_swap(&mut self, expected: Option<JournalAnchor>, next: JournalAnchor) -> std::result::Result<(), WitnessStoreError> {
++    fn compare_and_swap(
++        &mut self,
++        expected: Option<JournalAnchor>,
++        next: JournalAnchor,
++    ) -> std::result::Result<(), WitnessStoreError> {
+         if self.fault.load(Ordering::SeqCst) == Fault::Publish as u8 {
+             return Err(WitnessStoreError::Indeterminate);
+         }
+@@ -48,66 +59,139 @@
+     pub(super) fn new() -> Result<Self> {
+         let root = tempfile::tempdir()?;
+         let file = |name: &str| -> Result<File> {
+-            Ok(OpenOptions::new().read(true).write(true).create_new(true).open(root.path().join(name))?)
++            Ok(OpenOptions::new()
++                .read(true)
++                .write(true)
++                .create_new(true)
++                .open(root.path().join(name))?)
+         };
+         let origin = scope(CELL);
+         let binding = digest("new durable parameter Reader fixture");
+-        let original = checked(FileAnchorWitnessStore::open(file("witness")?, JournalScope {
+-            scope_digest: origin.digest(), objective_digest: binding,
+-        }, generation(/*value*/ 1), /*max_records*/ 8))?;
++        let original = checked(FileAnchorWitnessStore::open(
++            file("witness")?,
++            JournalScope {
++                scope_digest: origin.digest(),
++                objective_digest: binding,
++            },
++            generation(/*value*/ 1),
++            /*max_records*/ 8,
++        ))?;
+         let fault = Arc::new(AtomicU8::new(Fault::Clear as u8));
+         let current_hook = Arc::new(Mutex::new(None));
+-        let witness = Witness { original, fault: Arc::clone(&fault), current_hook: Arc::clone(&current_hook) };
+-        let owner = checked(AgentdCellParameterJournalV1::bootstrap(file("journal")?, witness,
++        let witness = Witness {
++            original,
++            fault: Arc::clone(&fault),
++            current_hook: Arc::clone(&current_hook),
++        };
++        let owner = checked(AgentdCellParameterJournalV1::bootstrap(
++            file("journal")?,
++            witness,
+             AgentdCellParameterJournalConfigV1 {
+-                scope: origin, owner_binding: binding, maximum_records: 8,
++                scope: origin,
++                owner_binding: binding,
++                maximum_records: 8,
+                 maximum_journal_bytes: 128 * 1024,
+-            }))?;
++            },
++        ))?;
+         let [base, adapter] = definition::external_payloads();
+         let artifacts = artifacts::Artifacts::new(&root.path().join("artifacts"), &base, &adapter)?;
+         File::open(root.path())?.sync_all()?;
+-        Ok(Self { root, parameters: Arc::new(Mutex::new(owner)), fault, current_hook, artifacts, base, adapter, selected: None })
++        Ok(Self {
++            root,
++            parameters: Arc::new(Mutex::new(owner)),
++            fault,
++            current_hook,
++            artifacts,
++            base,
++            adapter,
++            selected: None,
++        })
+     }
+     pub(super) fn publish(&mut self, n: u64, bias: i64) -> Result<()> {
+         let bytes = serde_json::to_vec_pretty(&definition::head(bias))?;
+         let manifests = self.artifacts.publish_head(n, &bytes)?;
+-        let artifact = checked(LoadedSequenceHeadV1::load(self.artifacts.file(&manifests[2])?, Digest32::of_bytes(&bytes)))?;
+-        let manifest = checked(validate_artifact_manifest_v2(manifests[2].clone(), /*now*/ 20))?.manifest_digest;
+-        let mut definition = definition::definition(artifact.head().digest(), n, &self.base, manifest)?;
+-        let mut journal = self.parameters.lock().map_err(|_| "actual durable owner mutex")?;
++        let artifact = checked(LoadedSequenceHeadV1::load(
++            self.artifacts.file(&manifests[2])?,
++            Digest32::of_bytes(&bytes),
++        ))?;
++        let manifest = checked(validate_artifact_manifest_v2(
++            manifests[2].clone(),
++            /*now*/ 20,
++        ))?
++        .manifest_digest;
++        let mut definition =
++            definition::definition(artifact.head().digest(), n, &self.base, manifest)?;
++        let mut journal = self
++            .parameters
++            .lock()
++            .map_err(|_| "actual durable owner mutex")?;
+         let bundle = bundle(checked(journal.owner())?, &definition, &manifests)?;
+         let compatibility = definition::bind(&mut definition, &bundle, &self.base, &self.adapter)?;
+         let predecessor = checked(journal.owner())?.head_digest();
+         let receipt = checked(journal.publish(CellParameterBundlePublishRequestV1 {
+-            operation_id: id(&format!("durable-publish-{n}")), expected_head_digest: predecessor, bundle,
++            operation_id: id(&format!("durable-publish-{n}")),
++            expected_head_digest: predecessor,
++            bundle,
+         }))?;
+-        self.selected = Some(Selected { manifests, definition, compatibility, receipt });
++        self.selected = Some(Selected {
++            manifests,
++            definition,
++            compatibility,
++            receipt,
++        });
+         Ok(())
+     }
+-    pub(super) fn reader(&self) -> std::result::Result<AgentdCellParameterReaderV1, AgentdCellParameterErrorV1> {
++    pub(super) fn reader(
++        &self,
++    ) -> std::result::Result<AgentdCellParameterReaderV1, AgentdCellParameterErrorV1> {
+         self.reader_with_clock(Box::new(|| 20))
+     }
+-    pub(super) fn reader_with_clock(&self, clock: Box<dyn FnMut() -> u64 + Send>) -> std::result::Result<AgentdCellParameterReaderV1, AgentdCellParameterErrorV1> {
+-        let selected = self.selected.as_ref().expect("original acknowledged publication");
++    pub(super) fn reader_with_clock(
++        &self,
++        clock: Box<dyn FnMut() -> u64 + Send>,
++    ) -> std::result::Result<AgentdCellParameterReaderV1, AgentdCellParameterErrorV1> {
++        let selected = self
++            .selected
++            .as_ref()
++            .expect("original acknowledged publication");
+         // Unsizing this Arc keeps the same mutex/journal allocation. The inner
+         // CellParameterBundleOwner is never cloned into another owner handle.
+         let shared = Arc::clone(&self.parameters);
+         let parameters: Arc<dyn AgentdCellParameterReadPortV1> = shared;
+-        AgentdCellParameterReaderV1::load_with_read_owners(AgentdCellParameterReadOwnersV1 {
+-            parameters, artifacts: Arc::clone(&self.artifacts.owner),
+-        }, AgentdCellParameterSelectionV1 {
+-            receipt: selected.receipt.clone(), scope: scope(CELL), definition: selected.definition.clone(),
+-            compatibility: selected.compatibility.clone(), output_schema_digest: selected.compatibility.components.output_schema,
+-        }, self.artifacts.inputs(&selected.manifests).expect("same actual CAS files"), clock)
+-    }
+-    pub(super) fn next(&self, origin: AgentdCellParameterReaderV1) -> Result<AgentdCellParameterNextUseV1> {
++        AgentdCellParameterReaderV1::load_with_read_owners(
++            AgentdCellParameterReadOwnersV1 {
++                parameters,
++                artifacts: Arc::clone(&self.artifacts.owner),
++            },
++            AgentdCellParameterSelectionV1 {
++                receipt: selected.receipt.clone(),
++                scope: scope(CELL),
++                definition: selected.definition.clone(),
++                compatibility: selected.compatibility.clone(),
++                output_schema_digest: selected.compatibility.components.output_schema,
++            },
++            self.artifacts
++                .inputs(&selected.manifests)
++                .expect("same actual CAS files"),
++            clock,
++        )
++    }
++    pub(super) fn next(
++        &self,
++        origin: AgentdCellParameterReaderV1,
++    ) -> Result<AgentdCellParameterNextUseV1> {
+         let mut target = origin.scope().clone();
+         target.run_id = id("durable-reader-target-run");
+         let (verifier, signed) = self.select(&origin, &target)?;
+-        checked(AgentdCellParameterNextUseV1::bind(origin, target, verifier, signed))
++        checked(AgentdCellParameterNextUseV1::bind(
++            origin, target, verifier, signed,
++        ))
+     }
+     pub(super) fn parameter_bytes(&self) -> Result<[Vec<u8>; 2]> {
+-        Ok([std::fs::read(self.root.path().join("journal"))?, std::fs::read(self.root.path().join("witness"))?])
++        Ok([
++            std::fs::read(self.root.path().join("journal"))?,
++            std::fs::read(self.root.path().join("witness"))?,
++        ])
+     }
+     pub(super) fn artifact_owner(&self) -> Arc<Mutex<LearningArtifactOwnerService>> {
+         Arc::clone(&self.artifacts.owner)
+@@ -118,72 +202,140 @@
+         std::io::Read::read_to_end(&mut self.artifacts.file(&manifest)?, &mut payload)?;
+         Ok((manifest, payload))
+     }
+-    fn select(&self, origin: &AgentdCellParameterReaderV1, target: &CellScopeV1) -> Result<(ArtifactSelectionVerifierV1, SignedArtifactSelectionV1)> {
++    fn select(
++        &self,
++        origin: &AgentdCellParameterReaderV1,
++        target: &CellScopeV1,
++    ) -> Result<(ArtifactSelectionVerifierV1, SignedArtifactSelectionV1)> {
+         let trust = artifacts::owner_config(&self.root.path().join("artifacts")).trust;
+         let key = SigningKey::from_bytes(&[31; 32]);
+         let selector = TrustedArtifactSelectorV1 {
+-            selector_id: id("independent-durable-target-selector"), verifying_key: key.verifying_key().to_bytes(),
+-            minimum_authority_epoch: 1, maximum_authority_epoch: 1, valid_from: 1, expires_at: 1_000, revoked_at: None,
++            selector_id: id("independent-durable-target-selector"),
++            verifying_key: key.verifying_key().to_bytes(),
++            minimum_authority_epoch: 1,
++            maximum_authority_epoch: 1,
++            valid_from: 1,
++            expires_at: 1_000,
++            revoked_at: None,
+         };
+-        let verifier = checked(ArtifactSelectionVerifierV1::new(ArtifactSelectionTrustV1 {
+-            registry_id: trust.registry_id.clone(), withdrawal_scope_digest: trust.withdrawal_scope_digest,
+-            minimum_authority_epoch: 1, selectors: vec![selector.clone()],
+-        }, &trust))?;
+-        let owner = self.artifacts.owner.lock().map_err(|_| "original Artifact Owner mutex")?;
++        let verifier = checked(ArtifactSelectionVerifierV1::new(
++            ArtifactSelectionTrustV1 {
++                registry_id: trust.registry_id.clone(),
++                withdrawal_scope_digest: trust.withdrawal_scope_digest,
++                minimum_authority_epoch: 1,
++                selectors: vec![selector.clone()],
++            },
++            &trust,
++        ))?;
++        let owner = self
++            .artifacts
++            .owner
++            .lock()
++            .map_err(|_| "original Artifact Owner mutex")?;
+         let current = checked(owner.current_registry_view(/*now*/ 20))?;
+         let artifact_id = &origin.bundle().head.artifact.artifact_id;
+-        let manifest = current.registry().manifest(artifact_id).ok_or("original current artifact")?;
++        let manifest = current
++            .registry()
++            .manifest(artifact_id)
++            .ok_or("original current artifact")?;
+         let mut signed = SignedArtifactSelectionV1 {
+-            selection_id: checked(AgentdCellParameterNextUseV1::selection_id_for(origin, target))?,
+-            artifact_id: artifact_id.clone(), registry_id: trust.registry_id,
++            selection_id: checked(AgentdCellParameterNextUseV1::selection_id_for(
++                origin, target,
++            ))?,
++            artifact_id: artifact_id.clone(),
++            registry_id: trust.registry_id,
+             withdrawal_scope_digest: trust.withdrawal_scope_digest,
+-            registry_head_digest: current.receipt().head_digest, current_witness_digest: current.witness_digest(),
+-            current_trust_digest: current.trust_digest(), artifact_kind: manifest.kind, artifact_generation: manifest.generation,
+-            predecessor_id: manifest.predecessor_id.clone(), content_digest: manifest.content_digest,
+-            objective_digest: manifest.objective_digest, support_digest: manifest.support_digest,
+-            compatibility_digest: manifest.compatibility_digest, encoded_size_bytes: manifest.encoded_size_bytes,
+-            selector_id: selector.selector_id, selector_credential_digest: digest("explicit target selector fixture"),
+-            signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()), authority_epoch: 1,
+-            issued_at: 20, expires_at: 30, signature: [0; 64],
++            registry_head_digest: current.receipt().head_digest,
++            current_witness_digest: current.witness_digest(),
++            current_trust_digest: current.trust_digest(),
++            artifact_kind: manifest.kind,
++            artifact_generation: manifest.generation,
++            predecessor_id: manifest.predecessor_id.clone(),
++            content_digest: manifest.content_digest,
++            objective_digest: manifest.objective_digest,
++            support_digest: manifest.support_digest,
++            compatibility_digest: manifest.compatibility_digest,
++            encoded_size_bytes: manifest.encoded_size_bytes,
++            selector_id: selector.selector_id,
++            selector_credential_digest: digest("explicit target selector fixture"),
++            signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()),
++            authority_epoch: 1,
++            issued_at: 20,
++            expires_at: 30,
++            signature: [0; 64],
+         };
+         signed.signature = key.sign(&signed.signing_bytes()).to_bytes();
+         Ok((verifier, signed))
+     }
+ }
+ 
+-fn bundle(owner: &CellParameterBundleOwnerV1, definition: &CellDefinitionV1, manifests: &[LearningArtifactManifestV2; 3]) -> Result<CellParameterBundleV1> {
+-    let refs = manifests.iter().map(|manifest| -> Result<_> {
+-        Ok(CasArtifactRefV1 {
+-            artifact_id: manifest.artifact_id.clone(), content_digest: manifest.bytes_digest,
+-            manifest_digest: checked(validate_artifact_manifest_v2(manifest.clone(), /*now*/ 20))?.manifest_digest,
+-            compatibility_digest: manifest.compatibility_digest, encoded_size_bytes: manifest.encoded_size_bytes,
++fn bundle(
++    owner: &CellParameterBundleOwnerV1,
++    definition: &CellDefinitionV1,
++    manifests: &[LearningArtifactManifestV2; 3],
++) -> Result<CellParameterBundleV1> {
++    let refs = manifests
++        .iter()
++        .map(|manifest| -> Result<_> {
++            Ok(CasArtifactRefV1 {
++                artifact_id: manifest.artifact_id.clone(),
++                content_digest: manifest.bytes_digest,
++                manifest_digest: checked(validate_artifact_manifest_v2(
++                    manifest.clone(),
++                    /*now*/ 20,
++                ))?
++                .manifest_digest,
++                compatibility_digest: manifest.compatibility_digest,
++                encoded_size_bytes: manifest.encoded_size_bytes,
++            })
+         })
+-    }).collect::<Result<Vec<_>>>()?;
++        .collect::<Result<Vec<_>>>()?;
+     let n = definition.runtime.generation.get();
+-    if n != owner.records().len() as u64 + 1 { return Err("original durable frontier".into()); }
++    if n != owner.records().len() as u64 + 1 {
++        return Err("original durable frontier".into());
++    }
+     let mut bundle = CellParameterBundleV1 {
+         bundle_id: id(&format!("durable-bundle-{n}")),
+         identity: CellIdentityV1 {
+-            cell_id: definition.cell_id.clone(), child_id: id(&format!("durable-child-{n}")),
+-            generation: generation(n), scope_digest: scope(CELL).digest(), lineage_digest: Digest32::ZERO,
++            cell_id: definition.cell_id.clone(),
++            child_id: id(&format!("durable-child-{n}")),
++            generation: generation(n),
++            scope_digest: scope(CELL).digest(),
++            lineage_digest: Digest32::ZERO,
+         },
+         parent_predecessor: owner.current().map(|parent| CellBundlePredecessorV1 {
+-            bundle_id: parent.bundle_id.clone(), bundle_digest: parent.bundle_digest,
+-            generation: parent.identity.generation, lineage_digest: parent.identity.lineage_digest,
++            bundle_id: parent.bundle_id.clone(),
++            bundle_digest: parent.bundle_digest,
++            generation: parent.identity.generation,
++            lineage_digest: parent.identity.lineage_digest,
+         }),
+         shared_base: refs[0].clone(),
+         adapter: CellComponentRefV1 {
+-            component_id: id("adapter"), artifact: refs[1].clone(),
+-            mode: if n == 1 { CellComponentModeV1::Reinitialized } else { CellComponentModeV1::Cloned },
+-            source_artifact_digest: (n != 1).then_some(refs[1].content_digest), compatibility_digest: refs[1].compatibility_digest,
++            component_id: id("adapter"),
++            artifact: refs[1].clone(),
++            mode: if n == 1 {
++                CellComponentModeV1::Reinitialized
++            } else {
++                CellComponentModeV1::Cloned
++            },
++            source_artifact_digest: (n != 1).then_some(refs[1].content_digest),
++            compatibility_digest: refs[1].compatibility_digest,
+         },
+         head: CellComponentRefV1 {
+-            component_id: id(&format!("head-{n}")), artifact: refs[2].clone(), mode: CellComponentModeV1::Reinitialized,
+-            source_artifact_digest: None, compatibility_digest: refs[2].compatibility_digest,
++            component_id: id(&format!("head-{n}")),
++            artifact: refs[2].clone(),
++            mode: CellComponentModeV1::Reinitialized,
++            source_artifact_digest: None,
++            compatibility_digest: refs[2].compatibility_digest,
+         },
+-        state_schema_digest: definition.state_schema_digest, optimizer_lineage_digest: digest("prospective durable fixture"),
+-        artifact_manifest: checked(CellArtifactManifestV1::from_entries(id(&format!("members-{n}")), refs))?,
+-        rollback_target: None, bundle_digest: Digest32::ZERO,
++        state_schema_digest: definition.state_schema_digest,
++        optimizer_lineage_digest: digest("prospective durable fixture"),
++        artifact_manifest: checked(CellArtifactManifestV1::from_entries(
++            id(&format!("members-{n}")),
++            refs,
++        ))?,
++        rollback_target: None,
++        bundle_digest: Digest32::ZERO,
+     };
+     checked(bundle.seal())?;
+     Ok(bundle)
+diff --git a/codex-rs/hepta-infer-worker-host/tests/parameter_next_use/ordinary.rs b/codex-rs/hepta-infer-worker-host/tests/parameter_next_use/ordinary.rs
+--- a/codex-rs/hepta-infer-worker-host/tests/parameter_next_use/ordinary.rs
++++ b/codex-rs/hepta-infer-worker-host/tests/parameter_next_use/ordinary.rs
+@@ -86,11 +86,16 @@
+     ))?;
+     let reader = checked(CellSequenceReaderV1::bind(
+         &provider,
+-        checked(CellSequenceReadoutV1::new(/*width*/ 5, /*drive_index*/ 0))?,
++        checked(CellSequenceReadoutV1::new(
++            /*width*/ 5, /*drive_index*/ 0,
++        ))?,
+         sequence.identity().base.source_frontier_digest,
+     ))?;
+-    let manifest = checked(validate_artifact_manifest_v2(manifests[2].clone(), /*now*/ 20))?
+-        .manifest_digest;
++    let manifest = checked(validate_artifact_manifest_v2(
++        manifests[2].clone(),
++        /*now*/ 20,
++    ))?
++    .manifest_digest;
+     let mut definition = definition::definition(raw_weights, /*n*/ 1, &base, manifest)?;
+     let actual = reader.runtime();
+     definition.native.model_digest = reader.head_digest();
+@@ -178,16 +183,25 @@
+             &target,
+             &origin.bundle().head.artifact.artifact_id,
+         )?;
+-        let next = checked(AgentdCellParameterNextUseV1::bind(origin, target, verifier, signed))?;
++        let next = checked(AgentdCellParameterNextUseV1::bind(
++            origin, target, verifier, signed,
++        ))?;
+         let prepared = PreparedSequenceParameterCellV1::bind_next_use(
+-            next, sequence, runtime, config, drive_index,
++            next,
++            sequence,
++            runtime,
++            config,
++            drive_index,
+         );
+         if drive_index == 0 {
+             checked(prepared)?;
+         } else {
+             assert!(matches!(prepared, Err(SequenceParameterErrorV1::Binding)));
+         }
+-        let parameters = owners.parameters.lock().map_err(|_| "fixture parameter mutex")?;
++        let parameters = owners
++            .parameters
++            .lock()
++            .map_err(|_| "fixture parameter mutex")?;
+         assert_eq!(parameters.current(), Some(&original));
+         assert_eq!(parameters.records().len(), 1);
+     }
+diff --git a/codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_next_use.rs b/codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_next_use.rs
+--- a/codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_next_use.rs
++++ b/codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_next_use.rs
+@@ -35,7 +35,10 @@
+         let checkpoint = features.checkpoint();
+         assert_eq!(checkpoint.receipt.scope, self.target);
+         assert_eq!(checkpoint.receipt.bundle_digest, self.bundle);
+-        assert_eq!(checkpoint.partition_snapshot.definition_digest, self.definition);
++        assert_eq!(
++            checkpoint.partition_snapshot.definition_digest,
++            self.definition
++        );
+         assert!(!checkpoint.journal_header_digest.is_zero());
+         assert!(!self.selection.is_zero());
+         let scored = self.inner.score_committed(features, request)?;
+@@ -58,16 +61,23 @@
+     let (template, _) = signed::signed_fixture();
+     let parameter_path = directory.path().join("parameter-artifacts");
+     let parameter_owner_path = directory.path().join("parameter-owner");
+-    let mut parameters = owned::OwnedParameters::new(&parameter_path, &parameter_owner_path, &template, expiry)?;
++    let mut parameters =
++        owned::OwnedParameters::new(&parameter_path, &parameter_owner_path, &template, expiry)?;
+     let mut target = parameters.origin_scope.clone();
+     target.run_id = template.request.run_id.clone();
+     assert_ne!(target.run_id, parameters.origin_scope.run_id);
+     // Sign once for this target; cold replay retains these exact selection bytes.
+     let selection = parameters.select(&parameter_path, target.clone())?;
+     let (original_parameter_head, parameter_anchor) = {
+-        let mut owner = parameters.parameters.lock().expect("original durable parameter owner");
++        let mut owner = parameters
++            .parameters
++            .lock()
++            .expect("original durable parameter owner");
+         let head = owner.owner().expect("original current core").head_digest();
+-        let anchor = owner.current_anchor().expect("original witness").expect("acknowledged seed");
++        let anchor = owner
++            .current_anchor()
++            .expect("original witness")
++            .expect("acknowledged seed");
+         (head, anchor)
+     };
+     let parameter_files = parameter_bytes(&parameter_owner_path)?;
+@@ -133,28 +143,29 @@
+             /*drive_index*/ 0,
+         )
+         .expect("actual original-owner Reader composition");
+-        let stage = prepared.into_stage(AgentdSequenceParameterStageOwnersV1 {
+-            run: ordinary.run,
+-            host: ordinary.host,
+-            control: ordinary.control,
+-            context: ordinary.context,
+-            attempt_file: ordinary.attempt_file,
+-            resources: ordinary.resources,
+-            step: ordinary.step,
+-            clock_micros: ordinary.clock_micros,
+-            scorer: Observer {
+-                inner: ordinary.scorer,
+-                target: target.clone(),
+-                bundle: parameters.definition.bundle_digest,
+-                definition: parameters
+-                    .definition
+-                    .semantic_digest()
+-                    .expect("selected full definition"),
+-                selection: selection_digest,
+-                observed: Arc::clone(&observed),
+-            },
+-        })
+-        .expect("actual target population and parameter stage");
++        let stage = prepared
++            .into_stage(AgentdSequenceParameterStageOwnersV1 {
++                run: ordinary.run,
++                host: ordinary.host,
++                control: ordinary.control,
++                context: ordinary.context,
++                attempt_file: ordinary.attempt_file,
++                resources: ordinary.resources,
++                step: ordinary.step,
++                clock_micros: ordinary.clock_micros,
++                scorer: Observer {
++                    inner: ordinary.scorer,
++                    target: target.clone(),
++                    bundle: parameters.definition.bundle_digest,
++                    definition: parameters
++                        .definition
++                        .semantic_digest()
++                        .expect("selected full definition"),
++                    selection: selection_digest,
++                    observed: Arc::clone(&observed),
++                },
++            })
++            .expect("actual target population and parameter stage");
+         let mut cold_listener = Some(listener);
+         let server = if attempt == 0 {
+             let expected_scope = target.digest().into_array();
+@@ -209,7 +220,10 @@
+             .clone();
+         assert_eq!(observation.selection_digest, selection_digest);
+         assert_eq!(
+-            observation.checkpoint.activation_q24().expect("actual activation"),
++            observation
++                .checkpoint
++                .activation_q24()
++                .expect("actual activation"),
+             &[10_485_760, 0, 0, 0, 0]
+         );
+         assert_eq!(
+@@ -262,12 +276,18 @@
+             .completed_execution_count(),
+             1
+         );
+-        let mut journal = parameters.parameters.lock().expect("original durable parameter owner");
++        let mut journal = parameters
++            .parameters
++            .lock()
++            .expect("original durable parameter owner");
+         let owner = journal.owner().expect("same current recovered core");
+         assert_eq!(owner.head_digest(), original_parameter_head);
+         assert_eq!(owner.current(), Some(&parameters.bundle));
+         assert_eq!(owner.records().len(), 1);
+-        assert_eq!(journal.current_anchor().expect("same witness"), Some(parameter_anchor));
++        assert_eq!(
++            journal.current_anchor().expect("same witness"),
++            Some(parameter_anchor)
++        );
+         drop(journal);
+         assert_eq!(parameter_bytes(&parameter_owner_path)?, parameter_files);
+         previous_files = Some(original_bytes(directory.path()));
+@@ -289,5 +309,8 @@
+ }
+ 
+ fn parameter_bytes(path: &std::path::Path) -> issuer::Result<[Vec<u8>; 2]> {
+-    Ok([std::fs::read(path.join("journal"))?, std::fs::read(path.join("witness"))?])
+-}
++    Ok([
++        std::fs::read(path.join("journal"))?,
++        std::fs::read(path.join("witness"))?,
++    ])
++}
+diff --git a/codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_owners.rs b/codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_owners.rs
+--- a/codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_owners.rs
++++ b/codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_owners.rs
+@@ -42,12 +42,14 @@
+ }
+ 
+ impl OwnedParameters {
+-    pub(super) fn new(root: &Path, parameter_root: &Path, value: &Fixture, expiry: u64) -> Result<Self> {
+-        let material = reader::parameter_material(
+-            expiry,
+-            generation(/*value*/ 1),
+-            &id("cell.agentd"),
+-        );
++    pub(super) fn new(
++        root: &Path,
++        parameter_root: &Path,
++        value: &Fixture,
++        expiry: u64,
++    ) -> Result<Self> {
++        let material =
++            reader::parameter_material(expiry, generation(/*value*/ 1), &id("cell.agentd"));
+         let mut artifacts = artifacts::Artifacts::new(root, b"encoder", b"sequence-adapter")?;
+         let manifests = artifacts.publish_head(/*generation*/ 1, &material.head_bytes)?;
+         let artifact = checked(LoadedSequenceHeadV1::load(
+@@ -101,8 +103,12 @@
+         checked(bundle.seal())?;
+         files::create_dir(parameter_root)?;
+         let fresh = |name: &str| -> Result<File> {
+-            Ok(OpenOptions::new().read(true).write(true).create_new(true)
+-                .mode(0o600).open(parameter_root.join(name))?)
++            Ok(OpenOptions::new()
++                .read(true)
++                .write(true)
++                .create_new(true)
++                .mode(0o600)
++                .open(parameter_root.join(name))?)
+         };
+         let parameter_config = AgentdCellParameterJournalConfigV1 {
+             scope: origin_scope.clone(),
+@@ -112,15 +118,25 @@
+         };
+         let witness = parameter_witness(fresh("witness")?, &parameter_config)?;
+         let mut parameter_owner = checked(AgentdCellParameterJournalV1::bootstrap(
+-            fresh("journal")?, witness, parameter_config.clone(),
++            fresh("journal")?,
++            witness,
++            parameter_config.clone(),
+         ))?;
+         let predecessor = checked(parameter_owner.owner())?.head_digest();
+-        let receipt = checked(parameter_owner.publish(CellParameterBundlePublishRequestV1 {
+-            operation_id: bundle.bundle_id.clone(), expected_head_digest: predecessor,
+-            bundle: bundle.clone(),
+-        }))?;
++        let receipt = checked(
++            parameter_owner.publish(CellParameterBundlePublishRequestV1 {
++                operation_id: bundle.bundle_id.clone(),
++                expected_head_digest: predecessor,
++                bundle: bundle.clone(),
++            }),
++        )?;
+         File::open(parameter_root)?.sync_all()?;
+-        File::open(parameter_root.parent().ok_or("parameter directory parent")?)?.sync_all()?;
++        File::open(
++            parameter_root
++                .parent()
++                .ok_or("parameter directory parent")?,
++        )?
++        .sync_all()?;
+         let source = material.sequence.identity();
+         let output_schema = digest("managed-scalar-output-schema");
+         let layout = AgentdSequenceParameterLayoutV1 {
+@@ -205,17 +221,25 @@
+     pub(super) fn reopen_parameters(self, root: &Path, expected: JournalAnchor) -> Result<Self> {
+         let original = Arc::try_unwrap(self.parameters)
+             .map_err(|_| "live Reader prevents original parameter owner close")?;
+-        let mut original = original.into_inner().map_err(|_| "original parameter mutex")?;
++        let mut original = original
++            .into_inner()
++            .map_err(|_| "original parameter mutex")?;
+         if checked(original.current_anchor())? != Some(expected) {
+             return Err("original independently retained parameter witness".into());
+         }
+         drop(original);
+         let existing = |name: &str| -> Result<File> {
+-            Ok(OpenOptions::new().read(true).write(true).open(root.join(name))?)
++            Ok(OpenOptions::new()
++                .read(true)
++                .write(true)
++                .open(root.join(name))?)
+         };
+         let witness = parameter_witness(existing("witness")?, &self.parameter_config)?;
+         let mut recovered = checked(AgentdCellParameterJournalV1::recover(
+-            existing("journal")?, witness, self.parameter_config.clone(), expected,
++            existing("journal")?,
++            witness,
++            self.parameter_config.clone(),
++            expected,
+         ))?;
+         let owner = checked(recovered.owner())?;
+         let replay = checked(owner.replay_receipt(&self.receipt))?;
+@@ -223,12 +247,16 @@
+             disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
+             ..self.receipt.clone()
+         };
+-        if replay != expected_replay || owner.current() != Some(&self.bundle)
++        if replay != expected_replay
++            || owner.current() != Some(&self.bundle)
+             || owner.head_digest() != self.receipt.head_digest
+         {
+             return Err("recovered original parameter receipt and bundle".into());
+         }
+-        Ok(Self { parameters: Arc::new(Mutex::new(recovered)), ..self })
++        Ok(Self {
++            parameters: Arc::new(Mutex::new(recovered)),
++            ..self
++        })
+     }
+ 
+     pub(super) fn provider(&self) -> Result<SequenceReaderProviderV1> {
+@@ -265,7 +293,10 @@
+             },
+             &trust,
+         ))?;
+-        let owner = self.artifacts.owner.lock()
++        let owner = self
++            .artifacts
++            .owner
++            .lock()
+             .map_err(|_| "fixture artifact mutex")?;
+         let current = checked(owner.current_registry_view(/*now*/ 20))?;
+         let manifest = current
+@@ -274,8 +305,7 @@
+             .ok_or("original selected manifest")?;
+         let mut signed = SignedArtifactSelectionV1 {
+             selection_id: checked(AgentdCellParameterNextUseV1::selection_id_for(
+-                &origin,
+-                &target,
++                &origin, &target,
+             ))?,
+             artifact_id: manifest.artifact_id.clone(),
+             registry_id: trust.registry_id,
+@@ -317,18 +347,30 @@
+     }
+ }
+ 
+-fn parameter_witness(file: File, config: &AgentdCellParameterJournalConfigV1) -> Result<FileAnchorWitnessStore> {
+-    checked(FileAnchorWitnessStore::open(file, JournalScope {
+-        scope_digest: config.scope.digest(), objective_digest: config.owner_binding,
+-    }, generation(/*value*/ 1), config.maximum_records))
++fn parameter_witness(
++    file: File,
++    config: &AgentdCellParameterJournalConfigV1,
++) -> Result<FileAnchorWitnessStore> {
++    checked(FileAnchorWitnessStore::open(
++        file,
++        JournalScope {
++            scope_digest: config.scope.digest(),
++            objective_digest: config.owner_binding,
++        },
++        generation(/*value*/ 1),
++        config.maximum_records,
++    ))
+ }
+ 
+ fn reference(manifest: &LearningArtifactManifestV2) -> Result<CasArtifactRefV1> {
+     Ok(CasArtifactRefV1 {
+         artifact_id: manifest.artifact_id.clone(),
+         content_digest: manifest.bytes_digest,
+-        manifest_digest: checked(validate_artifact_manifest_v2(manifest.clone(), /*now*/ 20))?
+-            .manifest_digest,
++        manifest_digest: checked(validate_artifact_manifest_v2(
++            manifest.clone(),
++            /*now*/ 20,
++        ))?
++        .manifest_digest,
+         compatibility_digest: manifest.compatibility_digest,
+         encoded_size_bytes: manifest.encoded_size_bytes,
+     })
+diff --git a/codex-rs/hepta-infer-worker-host/tests/sequence_agentd/support.rs b/codex-rs/hepta-infer-worker-host/tests/sequence_agentd/support.rs
+--- a/codex-rs/hepta-infer-worker-host/tests/sequence_agentd/support.rs
++++ b/codex-rs/hepta-infer-worker-host/tests/sequence_agentd/support.rs
+@@ -151,12 +151,8 @@
+     context: &SequenceReaderPlanContextV1,
+     generation: Generation,
+ ) -> NeuronMetricsGroupCommitWriterV1 {
+-    NeuronMetricsGroupCommitWriterV1::open(
+-        open(path, "metrics"),
+-        context.scope_digest,
+-        generation,
+-    )
+-    .expect("original metrics")
++    NeuronMetricsGroupCommitWriterV1::open(open(path, "metrics"), context.scope_digest, generation)
++        .expect("original metrics")
+ }
+ 
+ pub(super) fn owners(

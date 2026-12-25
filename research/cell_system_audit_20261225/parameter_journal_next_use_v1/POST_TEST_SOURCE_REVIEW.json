@@ -1,0 +1,203 @@
+{
+  "summary": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_parameter_journal.rs",
+      "diff_lines": 126,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_codec.rs",
+      "diff_lines": 59,
+      "token_delta_count": 1,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_fault_tests.rs",
+      "diff_lines": 220,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_test_support.rs",
+      "diff_lines": 104,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_tests.rs",
+      "diff_lines": 112,
+      "token_delta_count": 2,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_parameter_next_use.rs",
+      "diff_lines": 32,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_parameter_read_port.rs",
+      "diff_lines": 13,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_parameter_reader.rs",
+      "diff_lines": 36,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "diff_lines": 0,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/agentd_sequence_cell_v1.rs",
+      "diff_lines": 0,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_parameter_reader_v1.rs",
+      "diff_lines": 0,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
+      "diff_lines": 0,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use.rs",
+      "diff_lines": 198,
+      "token_delta_count": 4,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/interleaving.rs",
+      "diff_lines": 180,
+      "token_delta_count": 2,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/support.rs",
+      "diff_lines": 390,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/mem_credit_native/parameters.rs",
+      "diff_lines": 0,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/parameter_next_use.rs",
+      "diff_lines": 0,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/parameter_next_use/ordinary.rs",
+      "diff_lines": 51,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd.rs",
+      "diff_lines": 0,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_next_use.rs",
+      "diff_lines": 137,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/parameter_owners.rs",
+      "diff_lines": 177,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/support.rs",
+      "diff_lines": 17,
+      "token_delta_count": 0,
+      "token_comparison_is_review_helper_not_semantic_proof": true
+    }
+  ],
+  "token_deltas": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_codec.rs",
+      "deltas": [
+        {
+          "tag": "insert",
+          "before": "< ( CellParameterBundlePublishRequestV1 , CellParameterBundleReceiptV1 ) , Error > { if bytes . is_empty ( )",
+          "after": "< ( CellParameterBundlePublishRequestV1 , CellParameterBundleReceiptV1 ) , Error , > { if bytes . is_empty ( )"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_parameter_journal_tests.rs",
+      "deltas": [
+        {
+          "tag": "delete",
+          "before": "CellParameterBundleAppendDispositionV1 : : IdempotentReplay , . . receipt . clone ( ) } ; assert_eq ! ( owner . publish",
+          "after": "CellParameterBundleAppendDispositionV1 : : IdempotentReplay , . . receipt } ; assert_eq ! ( owner . publish"
+        },
+        {
+          "tag": "delete",
+          "before": ". clone ( ) , second . bundle . clone ( ) ] ; assert_eq ! ( owner . owner",
+          "after": ". clone ( ) , second . bundle ] ; assert_eq ! ( owner . owner"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use.rs",
+      "deltas": [
+        {
+          "tag": "replace",
+          "before": "] mod definition ; # [ path = \"durable_parameter_next_use/support.rs\" ] mod support ; # [ path =",
+          "after": "] mod definition ; # [ path = \"durable_parameter_next_use/interleaving.rs\" ] mod interleaving ; # [ path ="
+        },
+        {
+          "tag": "replace",
+          "before": "; # [ path = \"durable_parameter_next_use/support.rs\" ] mod support ; # [ path = \"durable_parameter_next_use/interleaving.rs\" ] mod",
+          "after": "; # [ path = \"durable_parameter_next_use/interleaving.rs\" ] mod interleaving ; # [ path = \"durable_parameter_next_use/support.rs\" ] mod"
+        },
+        {
+          "tag": "replace",
+          "before": "] mod support ; # [ path = \"durable_parameter_next_use/interleaving.rs\" ] mod interleaving ; use codex_hepta_agentd : :",
+          "after": "] mod interleaving ; # [ path = \"durable_parameter_next_use/support.rs\" ] mod support ; use codex_hepta_agentd : :"
+        },
+        {
+          "tag": "replace",
+          "before": "; # [ path = \"durable_parameter_next_use/interleaving.rs\" ] mod interleaving ; use codex_hepta_agentd : : * ; use",
+          "after": "; # [ path = \"durable_parameter_next_use/support.rs\" ] mod support ; use codex_hepta_agentd : : * ; use"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/durable_parameter_next_use/interleaving.rs",
+      "deltas": [
+        {
+          "tag": "insert",
+          "before": ", Ok ( mut actual ) = > match actual . publish ( pending . request",
+          "after": ", Ok ( mut actual ) = > { match actual . publish ( pending . request"
+        },
+        {
+          "tag": "insert",
+          "before": "_ ) = > Attempt : : Rejected } } ; pending . attempts . push",
+          "after": "_ ) = > Attempt : : Rejected } } } ; pending . attempts . push"
+        }
+      ]
+    }
+  ]
+}
