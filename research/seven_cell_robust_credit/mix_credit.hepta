@@ -1,0 +1,35 @@
+hia-asm.v1 hepta.hia.program.v8 mix_credit
+exports(mix_credit)
+fn mix_credit(weight:u64,mean:u64,target:u64,prediction:u64) -> (u64) effects(trap) entry(entry)
+block entry(weight:u64,mean:u64,target:u64,prediction:u64)
+  min:u64 = const() {"value":1}
+  max:u64 = const() {"value":4294967295}
+  limit:u64 = const() {"value":32768}
+  a:bool = compare.le(weight,max)
+  b:bool = compare.ge(weight,min)
+  c:bool = compare.le(mean,limit)
+  d:bool = compare.le(target,limit)
+  e:bool = compare.le(prediction,limit)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  abc:bool = bool.and(ab,cd)
+  valid:bool = bool.and(abc,e)
+  branch valid revise(weight,mean,target,prediction) invalid()
+block revise(w:u64,m:u64,y:u64,p:u64)
+  base:u64 = const() {"value":2147483648}
+  bias:u64 = const() {"value":2147483647}
+  square:u64 = int.mul.checked(m,m)
+  paired:u64 = int.mul.checked(y,p)
+  sum:u64 = int.add.checked(y,p)
+  cross:u64 = int.mul.checked(m,sum)
+  positive:u64 = int.add.checked(square,paired)
+  padded:u64 = int.add.checked(base,positive)
+  factor:u64 = int.sub.checked(padded,cross)
+  adjusted:u64 = int.mul.checked(w,factor)
+  upper:u64 = int.add.checked(adjusted,bias)
+  result:u64 = int.div.checked(upper,base)
+  ret(result)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
