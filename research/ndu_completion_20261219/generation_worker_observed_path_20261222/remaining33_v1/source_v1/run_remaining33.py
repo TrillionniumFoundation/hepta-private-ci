@@ -348,3 +348,175 @@ def main():
         artifacts = parent["artifacts"]
         need(set(artifacts) == {"test", "lib_test", "libraries", "dependency_directory"} and
              set(artifacts["libraries"]) == set(LIBRARIES), "same_original_four_artifact_records")
+        dependencies = TARGET / "x86_64-unknown-linux-gnu/ci-test/deps"
+        need(artifacts["dependency_directory"] == str(dependencies), "fixed_target_dependencies")
+        for directory in (dependencies, TARGET / "ci-test/deps"):
+            need(directory.resolve(strict=True) == directory and directory.is_dir(),
+                 "fixed_existing_dependency_directories")
+        for name, row in [("test", artifacts["test"]), ("lib_test", artifacts["lib_test"]),
+                          *artifacts["libraries"].items()]:
+            path, cargo = Path(row["path"]), row["compiler_artifact"]
+            pin = row["pin"]
+            need(set(pin) == {"bytes", "sha256"} and type(pin["bytes"]) is int and
+                 0 < pin["bytes"] <= 512 * 1024 ** 2 and
+                 path.parent == dependencies and path.resolve(strict=True) == path and
+                 cargo["reason"] == "compiler-artifact", "fixed_real_artifact_path")
+            if name in LIBRARIES:
+                fixed = LIBRARIES[name]
+                package = TREE / "codex-rs" / fixed["crate"]
+                need(path.name == fixed["file"] and pin == {k: fixed[k] for k in ("bytes", "sha256")} and
+                     cargo["manifest_path"] == str(package / "Cargo.toml") and
+                     cargo["target"]["name"] == name and cargo["target"]["kind"] == ["lib"] and
+                     cargo["target"]["src_path"] == str(package / "src/lib.rs") and
+                     cargo["profile"]["test"] is False and str(path) in cargo["filenames"] and
+                     probe["library_before"][name]["pin"] == pin, "same_original_rlib")
+            else:
+                package = TREE / "codex-rs/hepta-infer-worker-host"
+                lib = name == "lib_test"
+                need(cargo["manifest_path"] == str(package / "Cargo.toml") and
+                     cargo["target"]["name"] == ("codex_hepta_infer_worker_host" if lib else "generation_execution") and
+                     cargo["target"]["kind"] == (["lib"] if lib else ["test"]) and
+                     cargo["target"]["src_path"] == str(package / ("src/lib.rs" if lib else "tests/generation_execution.rs")) and
+                     cargo["profile"]["test"] is True and cargo["executable"] == str(path),
+                     "same_original_test_artifact")
+            actual, _, metadata = bio.read_file(path, WORK, pin["bytes"])
+            result["artifacts_before"][name] = {"path": str(path), "pin": actual, "metadata": metadata}
+            need(actual == pin, "actual_saved_artifact_bytes:" + name)
+        need(artifacts["test"]["path"] != artifacts["lib_test"]["path"], "separate_test_artifacts")
+        result["retained_v16"] = {"result": EXTERNAL[str(OLD_OUTPUT / "RESULT.json")],
+            "passed": False, "passed_cases": 6, "phases": parent["phases"],
+            "compile_receipt_pin": compiled["receipt_pin"]}
+        toolchain = Path(expected_profile["toolchain"])
+        for name in ("commands", "tmp"):
+            (OUTPUT / name).mkdir(mode=0o700)
+        env = {"PATH": str(toolchain / "bin") + ":/usr/bin:/bin", "LANG": "C.UTF-8",
+            "LC_ALL": "C.UTF-8", "TMPDIR": str(OUTPUT / "tmp"), "CARGO_HOME": str(CACHE),
+            "CARGO_TARGET_DIR": str(TARGET), "CARGO_NET_OFFLINE": "true", "CARGO_TERM_COLOR": "never",
+            "CARGO_INCREMENTAL": "0", "RUST_BACKTRACE": "0", "RUSTC": str(toolchain / "bin/rustc"),
+            "RUSTDOC": str(toolchain / "bin/rustdoc"), "CC": "/usr/bin/x86_64-linux-gnu-gcc-13",
+            "AR": "/usr/bin/x86_64-linux-gnu-ar", "CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER":
+            "/usr/bin/x86_64-linux-gnu-gcc-13", "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": str(bio.ROOT / "empty_git_config"), "GIT_TERMINAL_PROMPT": "0",
+            "GIT_NO_LAZY_FETCH": "1"}
+        meter.sample(OUTPUT, WORK, strict=True)
+        result["phases"][phase], phase = "completed", "negative_borrow"
+        result["phases"][phase] = "started"
+        result["negative_cases"] = negative.negative_borrow_checks(toolchain, OLD_SOURCE,
+            TREE, TARGET, OUTPUT, env, artifacts, WORK, meter)
+        result["phases"][phase], phase = "completed", "runtime"
+        result["phases"][phase] = "started"
+        result["runtime_cases"] = checks.runtime_tests(artifacts, TREE, OUTPUT, env, WORK, meter)
+        result["phases"][phase], phase = "completed", "memory"
+        result["phases"][phase] = "started"
+        result["memory_cases"] = checks.memory_tests(artifacts, TREE, OUTPUT, env, WORK, meter)
+        result["phases"][phase], phase = "completed", "audio"
+        result["phases"][phase] = "started"
+        result["audio_cases"] = audio.run_audio_tests(artifacts, TREE, OUTPUT, env, WORK, meter)
+        need([c["name"] for c in checks.OBSERVED] ==
+             ["C02", "C03", "C04", "four_worker_host_paths", "three_worker_memory_tests",
+              "audio_23_list", "audio_23_run"] and all(c["complete"] is True for c in checks.OBSERVED),
+             "seven_original_owner_commands_no_Cargo_or_C01")
+        result["phases"][phase], phase = "completed", None
+        result["passed"] = True
+    except BaseException as exc:
+        result["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+        if phase is not None:
+            result["phases"][phase] = "incomplete"
+    def close_check(name, fn):
+        try:
+            fn()
+        except BaseException as exc:
+            error = {"phase": name, "type": type(exc).__name__, "message": str(exc)}
+            result["cleanup_errors"].append(error)
+            result["first_error"] = result["first_error"] or error
+            result["passed"] = False
+    if bio is not None:
+        if expected_profile is not None:
+            def compiler_after():
+                current = build_profile.snapshot(FINAL)
+                result["compiler_snapshots"]["after"] = put("COMPILER_AFTER.json", current)
+                need(current == expected_profile, "complete_compiler_profile_after")
+            close_check("compiler_after", compiler_after)
+        for path in result["inputs_before"]:
+            def input_after(path=path):
+                raw, metadata = pinned(Path(path), expected_inputs[path], FINAL)
+                result["inputs_after"][path] = {"pin": digest(raw), "metadata": metadata}
+                need(raw == before_raw[path] and result["inputs_after"][path] ==
+                     result["inputs_before"][path], "input_before_after")
+            close_check("input:" + path, input_after)
+        for name, before in result["artifacts_before"].items():
+            def artifact_after(name=name, before=before):
+                pin, _, metadata = bio.read_file(before["path"], FINAL, before["pin"]["bytes"])
+                row = {"path": before["path"], "pin": pin, "metadata": metadata}
+                result["artifacts_after"][name] = row
+                need(row == before, "executed_artifact_before_after")
+            close_check("artifact:" + name, artifact_after)
+        close_check("python_cleanup", lambda: need(not bio.CLEANUP, "no_python_cleanup_error"))
+    if freeze is not None and authority is not None:
+        def source_after():
+            need(sha256(boot_read(SOURCE / "SOURCE_FREEZE.json", deadline=FINAL)).hexdigest() ==
+                 sys.argv[2] and sha256(boot_read(AUTH_PATH, deadline=FINAL)).hexdigest() == sys.argv[4],
+                 "same_freeze_authority_after")
+            for name, pin in freeze["files"].items():
+                boot_read(SOURCE / name, pin, FINAL)
+        close_check("source_after", source_after)
+    result["commands"] = [] if checks is None else checks.OBSERVED
+    result["owned_stdout_read_reservations"] = [] if checks is None else checks.RESERVATIONS
+    result["negative_cases"] = [] if checks is None else checks.BORROW_OBSERVED
+    result["runtime_cases"] = None if checks is None else checks.RUNTIME_OBSERVED
+    result["memory_cases"] = None if checks is None else checks.MEMORY_OBSERVED
+    result["audio_cases"] = None if audio is None else audio.OBSERVED
+    counts = {"negative_borrow": sum(c["passed"] is True for c in result["negative_cases"]),
+        "runtime": 0 if checks is None else len(checks.RUNTIME_OBSERVED["passed_expected_names"]),
+        "memory": 0 if checks is None else len(checks.MEMORY_OBSERVED["passed_expected_names"]),
+        "audio": 0 if audio is None else len(audio.OBSERVED["passed_expected_names"])}
+    result["groups"] = {k: {"expected": n, "observed_passed": counts[k]}
+        for k, n in (("negative_borrow", 3), ("runtime", 4), ("memory", 3), ("audio", 23))}
+    result["passed_cases"] = sum(counts.values())
+    result["passed"] = result["passed"] and result["first_error"] is None and result["passed_cases"] == 33
+    result["actual_owner_attempts"] = len(result["commands"])
+    result["actual_started_count"] = (None if any(c["receipt"] is None for c in result["commands"])
+        else sum(c["receipt"]["started"] is True for c in result["commands"]))
+    result["python_cleanup"] = [] if bio is None else list(bio.CLEANUP)
+    result["IO_before_result"] = None if bio is None else dict(bio.IO)
+    result["bootstrap_IO"], result["disk"] = BOOT, meter.report()
+    result["wall_ns_before_result"] = int((time.monotonic() - START) * 1000000000)
+    pin = put("RESULT.json", result)
+    if bio is not None:
+        need(bio.file_identity(OUTPUT / "RESULT.json", FINAL, 2 * 1024 ** 2) == pin, "whole_result_readback")
+        meter.sample(OUTPUT, FINAL, strict=True)
+        rows, meta = {}, 0
+        def walk_error(exc):
+            raise exc
+        for directory, _, files in os.walk(OUTPUT, followlinks=False, onerror=walk_error):
+            for name in files:
+                path = Path(directory) / name
+                item = bio.file_identity(path, FINAL, 1024 ** 3)
+                rows[path.relative_to(OUTPUT).as_posix()] = item
+                meta += item["bytes"] if name.endswith(".json") else 0
+                need(len(rows) <= 256 and meta <= 8 * 1024 ** 2, "complete_output_inventory_bound")
+        manifest = put("OUTPUT_MANIFEST.json", {"files": rows})
+        need(bio.file_identity(OUTPUT / "OUTPUT_MANIFEST.json", FINAL, 2 * 1024 ** 2) == manifest and
+             meta + manifest["bytes"] <= 8 * 1024 ** 2, "manifest_full_readback_and_cumulative_metadata")
+        meter.sample(OUTPUT, FINAL, strict=True)
+    print(json.dumps({"passed": result["passed"], "passed_cases": result["passed_cases"],
+        "whole40_passed": False, "result": pin, "first_error": result["first_error"]},
+        sort_keys=True), flush=True)
+    return 0 if result["passed"] else 1
+
+
+if __name__ == "__main__":
+    try:
+        code = main()
+    except BaseException as exc:
+        late = {"type": type(exc).__name__, "message": str(exc)}
+        failure = {"passed": False, "output_root_preserved": OUTPUT_CREATED,
+            "first_error": (LAST_RESULT or {}).get("first_error") or late, "late_error": late}
+        if OUTPUT_CREATED:
+            try:
+                put("FINALIZATION_FAILED.json", failure)
+            except BaseException:
+                pass
+        print(json.dumps(failure, sort_keys=True), flush=True)
+        code = 1
+    raise SystemExit(code)
