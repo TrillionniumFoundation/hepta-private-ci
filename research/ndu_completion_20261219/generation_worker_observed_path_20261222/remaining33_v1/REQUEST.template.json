@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.worker-v16.remaining33-request-template.v1",
+  "Root_only_dispatch": true,
+  "not_dispatchable_until_C01_actual_bound": true,
+  "tool": "h_process_start",
+  "arguments": {
+    "host": "ROG",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-worker-v16-remaining33-282018167c22-v1/source_v1/run_remaining33.py",
+      "--source-freeze-sha256",
+      "ea431106c276aad844c705e19c5ca985941c5bdee98a2cd78a57c685cd29bb00",
+      "--authority-sha256",
+      "ROOT_ACTUAL_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-worker-v16-remaining33-282018167c22-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "idempotency_key": "ndu-worker-v16-remaining33-282018167c22-v1",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200
+  },
+  "actual": null
+}

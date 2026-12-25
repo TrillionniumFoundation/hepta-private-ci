@@ -1,0 +1,26 @@
+--- a/borrow_checks_function.py
++++ b/borrow_checks_function.py
+@@ -1,5 +1,11 @@
+-def borrow_checks(toolchain, source, tree, target, output, env, artifacts, deadline, meter):
+-    for ident, name, expected, code in BORROW:
++def negative_borrow_checks(toolchain, source, tree, target, output, env, artifacts, deadline, meter):
++    host_dependencies = target / "ci-test/deps"
++    require(artifacts["dependency_directory"] ==
++            str(target / "x86_64-unknown-linux-gnu/ci-test/deps"), "fixed_target_dependency_directory")
++    check_time(deadline)
++    require(host_dependencies.resolve(strict=True) == host_dependencies and host_dependencies.is_dir(),
++            "canonical_existing_host_dependency_directory")
++    for ident, name, expected, code in BORROW[1:]:
+         case = {"id": ident, "passed": False, "source": str(source / name),
+                 "diagnostics": None, "rmeta": None, "owner_receipt": None}
+         BORROW_OBSERVED.append(case)
+@@ -9,7 +15,8 @@
+         argv = [str(toolchain / "bin/rustc"), "--edition=2024", "--crate-type=lib",
+                 "--emit=metadata", "--error-format=json", "--target", "x86_64-unknown-linux-gnu",
+                 "--crate-name", "worker_borrow_" + ident.lower(), str(source / name),
+-                "-o", str(metadata), "-L", "dependency=" + artifacts["dependency_directory"]]
++                "-o", str(metadata), "-L", "dependency=" + artifacts["dependency_directory"],
++                "-L", "dependency=" + str(host_dependencies)]
+         for crate in sorted(artifacts["libraries"]):
+             argv.extend(["--extern", crate + "=" + artifacts["libraries"][crate]["path"]])
+         streams, receipt = command(argv, tree / "codex-rs", env, output / "commands",
