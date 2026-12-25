@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.root.remaining33-source-review.v1",
+  "full_payload_files": 9,
+  "full_payload_bytes": 56981,
+  "entry_full_lines": 522,
+  "negative_function": {
+    "hunks": 2,
+    "add": 10,
+    "del": 3,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "native_files": 3,
+  "native_bytes": 39068,
+  "static_external_files": 14,
+  "conditional_prior_files": 5,
+  "actual_C01_commit": "bfe2cfbc9a070ce9b1312bb9d4a7a45e8e009227",
+  "actual_C01": {
+    "result": {
+      "bytes": 16384,
+      "sha256": "9b658423a7f2043e8e403f1a51008c921b9536f6f5038525930f1a7f381c04d8"
+    },
+    "authority": {
+      "bytes": 998,
+      "sha256": "2942d991b73f50e33591de99cb1d0784384337745e9b373c8faee76e013268e7"
+    },
+    "H": {
+      "job_id": "1a2af20dcea-d253-29bed",
+      "request_digest": "4021b69197e2fd9d98f9fd981dc231c5b8311ff4330d0c18c79960c3fd78c754",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    }
+  },
+  "unchanged_original_functions": [
+    "worker_checks.command",
+    "worker_checks.runtime_tests",
+    "worker_checks.memory_tests",
+    "audio_qualification.run_audio_tests",
+    "owned_command.run"
+  ],
+  "expected_cases": {
+    "negative_borrow": 3,
+    "runtime": 4,
+    "memory": 3,
+    "audio": 23
+  },
+  "expected_original_processes": 7,
+  "expected_Cargo": 0,
+  "expected_profile_test_replay": 0,
+  "expected_C01_replay": 0,
+  "whole40": false,
+  "actual_remaining33": null
+}

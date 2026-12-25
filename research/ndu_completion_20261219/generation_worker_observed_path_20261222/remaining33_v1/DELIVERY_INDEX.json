@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.worker-v16.remaining33-delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_only": true,
+  "scope": "Three original negative borrow + original runtime4/memory3/audio23, after separately successful C01; zero Cargo.",
+  "root": "/home/qian-qi/.cache/ndu-worker-v16-remaining33-282018167c22-v1",
+  "manifest": {
+    "bytes": 2205,
+    "sha256": "0b98f76191b8c97c9eb97dd9dbbe9c666de78af9236091846088ac4d864ccd11",
+    "blob": "e1272bb6bc0ac09c4ce69f6cd4c0cc2ca14d855a"
+  },
+  "files": [
+    {
+      "name": "source_v1/run_remaining33.py",
+      "bytes": 31750,
+      "sha256": "3fed6be9710afac1b3de6d40141bc54aacf013eafe40746e159564d74cf0caab",
+      "blob": "9cbcdc2b8d642b4764ed43755964aa6d9a70117c"
+    },
+    {
+      "name": "source_v1/negative_borrow.py",
+      "bytes": 2270,
+      "sha256": "4699f8e1b5ce48ee993d64d302543156114528fce895491cdb594f38ad4b99e6",
+      "blob": "6aefec8cca0a3a7f6f582deaac729d857fdb1596"
+    },
+    {
+      "name": "source_v1/SOURCE_FREEZE.json",
+      "bytes": 5048,
+      "sha256": "ea431106c276aad844c705e19c5ca985941c5bdee98a2cd78a57c685cd29bb00",
+      "blob": "471d33d3ef79af2c8cfd035a3f5dcd1fa7a38815"
+    },
+    {
+      "name": "AUTH.template.json",
+      "bytes": 1161,
+      "sha256": "a3f1c04451a115e95426dfd34067b6ecfd6acce087a07e809d4471e0023b4c02",
+      "blob": "df9d9a446f4fa3a16afca43d47eb9bdc26c0aa05"
+    },
+    {
+      "name": "MATERIALIZATION_MAP.json",
+      "bytes": 4869,
+      "sha256": "abdd67c35407c1b1d47af4610e7348a70ee1da506dbf851bbb267234356f873c",
+      "blob": "0f76025ace11a23dd2bf693aee9a21e03ad3c1d2"
+    },
+    {
+      "name": "REQUEST.template.json",
+      "bytes": 913,
+      "sha256": "fce7b725ecce0ef142f7b98641e7dee2199aaec49a738d6064204ebd4be236c9",
+      "blob": "c22df41de8e061cd30c5078dad51061f0219b259"
+    },
+    {
+      "name": "TEST_PLAN.json",
+      "bytes": 6360,
+      "sha256": "6ace1d57fd8d8c91b8a6de366e5327eaa23bc9ee7d89dfee2665d64672ba155f",
+      "blob": "0faced5325a9b2dc0e2e43f303fb4119b902c5be"
+    },
+    {
+      "name": "CONTRACT.json",
+      "bytes": 2871,
+      "sha256": "a57ccde9b0990aacd760cc52e2908acaa60da4687a073813b1f98c83c25f273f",
+      "blob": "c9e5dcf3c0bc43d7e57b1c2c5e68faf81e823a17"
+    },
+    {
+      "name": "NEGATIVE_BORROW_FUNCTION.patch",
+      "bytes": 1739,
+      "sha256": "fdb1bf705267be47fdca76c997a499f7eb79b207a002ce2e6262c86d6748eb15",
+      "blob": "9ed0a1e3a2f3d52d8d7871f6b05b8476eb93a290"
+    }
+  ],
+  "native": {
+    "files": 3,
+    "bytes": 39068,
+    "source_files": 2,
+    "freeze": {
+      "bytes": 5048,
+      "sha256": "ea431106c276aad844c705e19c5ca985941c5bdee98a2cd78a57c685cd29bb00",
+      "blob": "471d33d3ef79af2c8cfd035a3f5dcd1fa7a38815"
+    },
+    "map": {
+      "bytes": 4869,
+      "sha256": "abdd67c35407c1b1d47af4610e7348a70ee1da506dbf851bbb267234356f873c",
+      "blob": "0f76025ace11a23dd2bf693aee9a21e03ad3c1d2"
+    }
+  },
+  "Root_only_conditional_steps": [
+    "Wait for C01 actual closed-success and complete result reception.",
+    "Fill only AUTH approved/C01 result pin/C01 authority pin/C01 closed H projection; all are null until actually available.",
+    "Review the separate finite H600/8GiB/CPU200 contract (all work below retained v16 caps).",
+    "Publish/materialize only the three new source files, approve and hash AUTH; submit request once."
+  ],
+  "normal_test_counts": {
+    "negative_borrow": 3,
+    "runtime": 4,
+    "memory": 3,
+    "audio": 23,
+    "total": 33,
+    "commands": 7
+  },
+  "unchanged_original_functions": [
+    "worker_checks.command",
+    "worker_checks.runtime_tests",
+    "worker_checks.memory_tests",
+    "audio_qualification.run_audio_tests",
+    "owned_command.run"
+  ],
+  "negative_function_delta": {
+    "hunks": 2,
+    "added": 10,
+    "deleted": 3,
+    "exact_forward_reverse": true,
+    "changes": [
+      "fixed host dependency -L and canonical target path gate",
+      "function name and BORROW[1:] (C01 not rerun)"
+    ]
+  },
+  "existing_artifacts": {
+    "v16_result": {
+      "bytes": 4740814,
+      "sha256": "e8c7ec7dd7b4eaa25925ef20bb49185c666533bb4c809aaf38f6641b0bd24348"
+    },
+    "selection": "Exact v16 Cargo artifacts from pinned result; complete before/after hash both rlibs and both original test executables.",
+    "modified": false
+  },
+  "not_claimed": [
+    "v16 full40 pass",
+    "C01 diagnostic pass before Root actual",
+    "remaining33 pass",
+    "Native35 pass",
+    "real CLI/AppServer compatibility",
+    "model generation"
+  ],
+  "actual_C01": null,
+  "actual_remaining33": null,
+  "author_H": 0,
+  "author_host_write": 0,
+  "author_ref_write": 0
+}
