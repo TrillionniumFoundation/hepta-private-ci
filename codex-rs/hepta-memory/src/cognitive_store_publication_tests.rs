@@ -42,7 +42,7 @@ static FAIL_DIRECTORY_SYNC: LazyLock<Mutex<BTreeSet<PathBuf>>> =
 static RECONCILIATION_HOOKS: LazyLock<Mutex<BTreeMap<PathBuf, RenameHook>>> =
     LazyLock::new(|| Mutex::new(BTreeMap::new()));
 
-pub(super) fn before_pointer_rename(root: &Path) {
+pub(in crate::cognitive_store) fn before_pointer_rename(root: &Path) {
     let hook = RENAME_HOOKS.lock().expect("rename hooks").remove(root);
     if let Some(hook) = hook {
         hook.ready.send(()).expect("notify revocation thread");
@@ -52,7 +52,7 @@ pub(super) fn before_pointer_rename(root: &Path) {
     }
 }
 
-pub(super) fn after_pointer_rename(root: &Path) -> Result<(), CognitiveStoreError> {
+pub(in crate::cognitive_store) fn after_pointer_rename(root: &Path) -> Result<(), CognitiveStoreError> {
     if FAIL_DIRECTORY_SYNC
         .lock()
         .expect("sync fault roots")
