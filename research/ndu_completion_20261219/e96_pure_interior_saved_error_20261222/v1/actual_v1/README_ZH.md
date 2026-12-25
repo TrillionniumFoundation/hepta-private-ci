@@ -16,7 +16,7 @@
 
 原 H 1a2aa90ca0e-d253-219c8，request digest bacff72e78475ed371dca25121df56caa4b967873d474c1b2f0ca72085476144：整数退出 0，succeeded、complete/durable/terminal、stdout/stderr 双 EOF 5982/0；无超时、取消或模型调用。原 work/final/H 上限 780/850/900 秒、2 GiB 保持；实际 wall 50.804789621 秒、CPU 47.927268650 秒。
 
-27 个结果原件共 32,506,414 B 全部由该有界父端闭合。当前 Root 已完整读回并提交 16 个主原件及 3 个选中点的完整 ROWS，即 19/27；其余 8 个原件仍保留在原结果目录，不能说已被 Root 全量复制。raw_parts 中的每个分块有独立 SHA、偏移，整文件重构后再次核对原 SHA，base64 只是无损运输。
+27 个结果原件共 32,506,414 B 全部由该有界父端闭合。Root 现已完整读回并提交全部 27/27 原件：16 个主原件以及全部 10 个 ROWS 和完整 PROGRESS。10 个逐输入文件合计 5,120 行；全部原始字节、整件 SHA 与正常分支回读相同，完整映射见 ROOT_COMPLETE_ORIGINALS.json。较早 H projection 与独立复算记录中的 19/27 是当时范围，保留原记录。raw_parts 中的每个分块有独立 SHA、偏移，整文件重构后再次核对原 SHA，base64 只是无损运输。
 
 原任务读了 926,785,228 B（包括其源、运行库和输出回读），没有重读原物理研究全部 1.14 GB 或 227 个未访问成员。0 新 forward、AD、LP、exp/log、NPZ 反序列化。7 个旧 cheap 拒绝的 CE 仍未评估，14 个原未运行槽仍未运行。
 
