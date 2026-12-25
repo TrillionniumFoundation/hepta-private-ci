@@ -687,3 +687,17 @@ async fn reconstruct_owner(journal_case: ProcessJournalCase) -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn fixture_helpers_reject_invalid_identity_and_existing_owner_file() -> Result<()> {
+    assert!(id("").is_err());
+    assert!(generation(0).is_err());
+    let temp = tempfile::tempdir()?;
+    let existing = temp.path().join("already-owned");
+    new_rw(&existing)?;
+    assert!(
+        new_rw(&existing).is_err(),
+        "create_new must reject existing owner files"
+    );
+    Ok(())
+}
