@@ -272,7 +272,9 @@ def codex_rust_crate(
         unit_test_extra_binaries = [],
         extra_binaries = [],
         extra_binaries_non_windows = [],
-        run_tests_with_wine_exec = False):
+        run_tests_with_wine_exec = False,
+        binary_feature_groups = {},
+        integration_binary_overrides = {}):
     """Defines a Rust crate with library, binaries, and tests wired for Bazel + Cargo parity.
 
     The macro mirrors Cargo conventions: it builds a library when `src/` exists,
@@ -317,6 +319,11 @@ def codex_rust_crate(
         lib_data_extra: Extra runtime data for the library target.
         binary_rustc_flags_extra: Mapping from binary names to extra rustc
             flags for those binary targets.
+        binary_feature_groups: Explicit groups of binary names and additional
+            features sharing a private ordinary library variant. Unlike opt-in
+            groups, these binaries remain in the default integration runfiles.
+        integration_binary_overrides: Product binary labels used only by
+            integration runfiles and CARGO_BIN_EXE mappings.
         opt_in_binary_features: Maps a Cargo feature to binaries that require it.
             Each group uses a private feature-enabled library and is excluded
             from the default Bazel build and integration-test runfiles.
@@ -590,6 +597,43 @@ def codex_rust_crate(
             visibility = ["//visibility:private"],
         )
 
+    binary_features = {}
+    binary_library_deps = {}
+    for group_name, group in binary_feature_groups.items():
+        if not lib_srcs or proc_macro:
+            fail("binary_feature_groups requires an ordinary library")
+        if not group["binaries"] or not group["features"]:
+            fail("binary feature groups require binaries and features")
+        features = crate_features + group["features"]
+        library = name + "-" + group_name + "-lib"
+        if group_name in opt_in_binary_features:
+            fail("binary feature group shares an opt-in library name: " + group_name)
+        for binary in group["binaries"]:
+            if binary not in binaries:
+                fail("unknown binary in feature group: " + binary)
+            if binary in binary_features:
+                fail("binary appears in multiple feature groups: " + binary)
+            if binary in opt_in_binaries or binary in binary_library_targets:
+                fail("binary feature group has another explicit library profile: " + binary)
+            binary_features[binary] = features
+            binary_library_deps[binary] = build_deps + [library]
+        rust_library(
+            name = library,
+            crate_name = crate_name,
+            crate_root = crate_root,
+            crate_features = features,
+            aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS),
+            deps = all_crate_deps() + build_deps + deps_extra,
+            compile_data = compile_data,
+            data = lib_data_extra,
+            srcs = lib_srcs,
+            edition = crate_edition,
+            rustc_flags = rustc_flags_extra,
+            rustc_env = rustc_env,
+            rustc_env_files = rustc_env_files,
+            visibility = ["//visibility:private"],
+        )
+
     sanitized_binaries = []
     cargo_env = {}
     cargo_env_runfiles = {}
@@ -600,14 +644,19 @@ def codex_rust_crate(
             for dependency in maybe_deps
         ]
 
-        features, binary_deps, binary_replacements = opt_in_binaries.get(binary, (crate_features, binary_maybe_deps, {}))
+        features, binary_deps, binary_replacements = opt_in_binaries.get(
+            binary,
+            (binary_features.get(binary, crate_features), binary_library_deps.get(binary, binary_maybe_deps), {}),
+        )
         opt_in_tags = ["manual"] if binary in opt_in_binaries else []
+        binary_target = binary + "-bin" if lib_srcs and binary == name else binary
+        integration_binary = integration_binary_overrides.get(binary, ":" + binary_target)
         if not opt_in_tags:
-            sanitized_binaries.append(binary)
-            cargo_env_runfiles[":" + binary] = "CARGO_BIN_EXE_" + binary
-            cargo_env["CARGO_BIN_EXE_" + binary] = "$(rlocationpath :%s)" % binary
+            sanitized_binaries.append(integration_binary_overrides.get(binary, binary_target))
+            cargo_env_runfiles[integration_binary] = "CARGO_BIN_EXE_" + binary
+            cargo_env["CARGO_BIN_EXE_" + binary] = "$(rlocationpath %s)" % integration_binary
         rust_binary(
-            name = binary,
+            name = binary_target,
             crate_name = binary.replace("-", "_"),
             crate_root = main,
             crate_features = features,
@@ -638,8 +687,8 @@ def codex_rust_crate(
         # sharding while Clippy can still discover the underlying test crate.
         rust_test(
             name = binary_unit_test_binary,
-            crate = ":" + binary,
-            crate_features = features if opt_in_tags else crate_features,
+            crate = ":" + binary_target,
+            crate_features = features,
             aliases = crate_aliases(
                 crate_data,
                 RESOLVED_PLATFORMS,
