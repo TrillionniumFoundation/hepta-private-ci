@@ -1,0 +1,32 @@
+hia-asm.v1 hepta.hia.program.v8 held_out
+exports(held_out)
+fn held_out(total:u64,value:u64,count:u64) -> (u64) effects(trap) entry(entry)
+block entry(total:u64,value:u64,count:u64)
+  low:u64 = const() {"value":61440}
+  high:u64 = const() {"value":200704}
+  max_item:u64 = const() {"value":34}
+  limit:u64 = const() {"value":4096}
+  a:bool = compare.ge(total,low)
+  b:bool = compare.le(total,high)
+  c:bool = compare.le(value,max_item)
+  d:bool = compare.le(count,limit)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ok:bool = bool.and(ab,cd)
+  branch ok evaluate(total,value,count) invalid()
+block evaluate(sum:u64,item:u64,n:u64)
+  base:u64 = const() {"value":131072}
+  margin:u64 = const() {"value":17}
+  trial:u64 = int.add.checked(sum,margin)
+  gate:u64 = int.add.checked(base,item)
+  accepted:bool = compare.gt(trial,gate)
+  raw:u64 = int.mul.checked(item,n)
+  credit:u64 = int.add.checked(base,raw)
+  offset:u64 = int.mul.checked(margin,n)
+  delta:u64 = int.sub.checked(credit,offset)
+  result:u64 = select(accepted,delta,base)
+  ret(result)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

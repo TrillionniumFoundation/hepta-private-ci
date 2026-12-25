@@ -1,0 +1,498 @@
+{
+  "b_rows": 57984,
+  "candidate_pairs": 4608,
+  "checks": [
+    6825,
+    7
+  ],
+  "library": "cbe001625bdcace7642533fe43b432cc71a78ae50847c5449086164d9fd0ad02",
+  "overall": {
+    "constant": {
+      "estimates": {
+        "label": {
+          "delete_one": 7293,
+          "gap": 2018,
+          "nonzero": 79,
+          "same_b": 9311
+        },
+        "plain": {
+          "delete_one": 7752,
+          "gap": 4800,
+          "nonzero": 197,
+          "same_b": 12552
+        },
+        "shared": {
+          "delete_one": 7850,
+          "gap": 3748,
+          "nonzero": 141,
+          "same_b": 11598
+        }
+      },
+      "selectors": {
+        "delete_one": {
+          "counts": {
+            "label": 10,
+            "shared": 2
+          },
+          "gain": 8364,
+          "mean_rate": 0.06798914386822037,
+          "signs": [
+            9,
+            0,
+            3
+          ]
+        },
+        "history_c": {
+          "counts": {
+            "plain": 12
+          },
+          "gain": 9796,
+          "mean_rate": 0.10066254713236256,
+          "signs": [
+            10,
+            0,
+            2
+          ]
+        },
+        "same_b": {
+          "counts": {
+            "plain": 12
+          },
+          "gain": 9796,
+          "mean_rate": 0.10066254713236256,
+          "signs": [
+            10,
+            0,
+            2
+          ]
+        }
+      }
+    },
+    "threshold": {
+      "estimates": {
+        "label": {
+          "delete_one": 200,
+          "gap": 2192,
+          "nonzero": 163,
+          "same_b": 2392
+        },
+        "plain": {
+          "delete_one": 296,
+          "gap": 4071,
+          "nonzero": 222,
+          "same_b": 4367
+        },
+        "shared": {
+          "delete_one": 75,
+          "gap": 3308,
+          "nonzero": 189,
+          "same_b": 3383
+        }
+      },
+      "selectors": {
+        "delete_one": {
+          "counts": {
+            "plain": 12
+          },
+          "gain": -965,
+          "mean_rate": -0.006940438478814681,
+          "signs": [
+            4,
+            0,
+            8
+          ]
+        },
+        "history_c": {
+          "counts": {
+            "keep": 3,
+            "label": 9
+          },
+          "gain": -495,
+          "mean_rate": -0.008643497314200423,
+          "signs": [
+            3,
+            4,
+            5
+          ]
+        },
+        "same_b": {
+          "counts": {
+            "plain": 12
+          },
+          "gain": -965,
+          "mean_rate": -0.006940438478814681,
+          "signs": [
+            4,
+            0,
+            8
+          ]
+        }
+      }
+    }
+  },
+  "post_hoc": true,
+  "source": "a49d6bb85bbe540ffd99911fa4cc01eaab6170b88db1405a7696525c4d3016fb",
+  "source_results": {
+    "DAAG/leafshape": {
+      "constant": {
+        "delete_one": [
+          "shared",
+          -337
+        ],
+        "history_c": [
+          "plain",
+          -329
+        ],
+        "same_b": [
+          "plain",
+          -329
+        ]
+      },
+      "threshold": {
+        "delete_one": [
+          "plain",
+          -362
+        ],
+        "history_c": [
+          "label",
+          24
+        ],
+        "same_b": [
+          "plain",
+          -362
+        ]
+      }
+    },
+    "MASS/crabs": {
+      "constant": {
+        "delete_one": [
+          "label",
+          202
+        ],
+        "history_c": [
+          "plain",
+          307
+        ],
+        "same_b": [
+          "plain",
+          307
+        ]
+      },
+      "threshold": {
+        "delete_one": [
+          "plain",
+          86
+        ],
+        "history_c": [
+          "keep",
+          0
+        ],
+        "same_b": [
+          "plain",
+          86
+        ]
+      }
+    },
+    "MASS/fgl": {
+      "constant": {
+        "delete_one": [
+          "label",
+          126
+        ],
+        "history_c": [
+          "plain",
+          446
+        ],
+        "same_b": [
+          "plain",
+          446
+        ]
+      },
+      "threshold": {
+        "delete_one": [
+          "plain",
+          -140
+        ],
+        "history_c": [
+          "label",
+          -93
+        ],
+        "same_b": [
+          "plain",
+          -140
+        ]
+      }
+    },
+    "Stat2Data/Hawks": {
+      "constant": {
+        "delete_one": [
+          "label",
+          59
+        ],
+        "history_c": [
+          "plain",
+          216
+        ],
+        "same_b": [
+          "plain",
+          216
+        ]
+      },
+      "threshold": {
+        "delete_one": [
+          "plain",
+          -5
+        ],
+        "history_c": [
+          "label",
+          -56
+        ],
+        "same_b": [
+          "plain",
+          -5
+        ]
+      }
+    },
+    "banknote_authentication": {
+      "constant": {
+        "delete_one": [
+          "label",
+          5944
+        ],
+        "history_c": [
+          "plain",
+          5979
+        ],
+        "same_b": [
+          "plain",
+          5979
+        ]
+      },
+      "threshold": {
+        "delete_one": [
+          "plain",
+          -16
+        ],
+        "history_c": [
+          "label",
+          -108
+        ],
+        "same_b": [
+          "plain",
+          -16
+        ]
+      }
+    },
+    "dslabs/olive": {
+      "constant": {
+        "delete_one": [
+          "label",
+          1577
+        ],
+        "history_c": [
+          "plain",
+          1952
+        ],
+        "same_b": [
+          "plain",
+          1952
+        ]
+      },
+      "threshold": {
+        "delete_one": [
+          "plain",
+          -235
+        ],
+        "history_c": [
+          "label",
+          -230
+        ],
+        "same_b": [
+          "plain",
+          -235
+        ]
+      }
+    },
+    "ionosphere": {
+      "constant": {
+        "delete_one": [
+          "shared",
+          69
+        ],
+        "history_c": [
+          "plain",
+          114
+        ],
+        "same_b": [
+          "plain",
+          114
+        ]
+      },
+      "threshold": {
+        "delete_one": [
+          "plain",
+          167
+        ],
+        "history_c": [
+          "keep",
+          0
+        ],
+        "same_b": [
+          "plain",
+          167
+        ]
+      }
+    },
+    "modeldata/bivariate_train": {
+      "constant": {
+        "delete_one": [
+          "label",
+          -3
+        ],
+        "history_c": [
+          "plain",
+          -210
+        ],
+        "same_b": [
+          "plain",
+          -210
+        ]
+      },
+      "threshold": {
+        "delete_one": [
+          "plain",
+          -533
+        ],
+        "history_c": [
+          "label",
+          172
+        ],
+        "same_b": [
+          "plain",
+          -533
+        ]
+      }
+    },
+    "openintro/cars04": {
+      "constant": {
+        "delete_one": [
+          "label",
+          408
+        ],
+        "history_c": [
+          "plain",
+          602
+        ],
+        "same_b": [
+          "plain",
+          602
+        ]
+      },
+      "threshold": {
+        "delete_one": [
+          "plain",
+          -7
+        ],
+        "history_c": [
+          "label",
+          47
+        ],
+        "same_b": [
+          "plain",
+          -7
+        ]
+      }
+    },
+    "palmerpenguins/penguins": {
+      "constant": {
+        "delete_one": [
+          "label",
+          -65
+        ],
+        "history_c": [
+          "plain",
+          42
+        ],
+        "same_b": [
+          "plain",
+          42
+        ]
+      },
+      "threshold": {
+        "delete_one": [
+          "plain",
+          -281
+        ],
+        "history_c": [
+          "label",
+          -251
+        ],
+        "same_b": [
+          "plain",
+          -281
+        ]
+      }
+    },
+    "sonar": {
+      "constant": {
+        "delete_one": [
+          "label",
+          286
+        ],
+        "history_c": [
+          "plain",
+          619
+        ],
+        "same_b": [
+          "plain",
+          619
+        ]
+      },
+      "threshold": {
+        "delete_one": [
+          "plain",
+          323
+        ],
+        "history_c": [
+          "keep",
+          0
+        ],
+        "same_b": [
+          "plain",
+          323
+        ]
+      }
+    },
+    "wheat-seeds": {
+      "constant": {
+        "delete_one": [
+          "label",
+          98
+        ],
+        "history_c": [
+          "plain",
+          58
+        ],
+        "same_b": [
+          "plain",
+          58
+        ]
+      },
+      "threshold": {
+        "delete_one": [
+          "plain",
+          38
+        ],
+        "history_c": [
+          "label",
+          0
+        ],
+        "same_b": [
+          "plain",
+          38
+        ]
+      }
+    }
+  },
+  "tasks": 768
+}

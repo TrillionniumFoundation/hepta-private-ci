@@ -17,6 +17,7 @@ from batch_gate import pack
 from bridge import select_orders
 from circuit import Circuit, HERE, digest, encode
 from evaluate import require
+from evaluator import held, qualify as check_deletions
 from paid import neighbors, vote, write
 from shared import FIELD, evidence, terms
 from replay import COMPILER, read, same
@@ -24,10 +25,10 @@ from replay import COMPILER, read, same
 COMPILER_TREE = "5ce608adbd4992fe545ec1558fa1842155e6409b"
 ARITY = {"control": 4, "perceive": 4, "remember": 4, "predict": 3, "verify": 4, "local_credit": 5,
          "read_gate": 4, "temporal_q24": 4, "eligibility_q24": 3, "shared_credit": 5,
-         "read_batch": 4, "online_cdf": 4}
+         "read_batch": 4, "online_cdf": 4, "held_out": 3}
 MODULES = {"roles": "roles", "credit": "local_credit", "read": "read_gate", "temporal": "temporal_q24",
            "eligibility": "eligibility_q24", "read_batch": "read_special", "shared_credit": "shared_credit",
-           "online_cdf": "online_cdf"}
+           "online_cdf": "online_cdf", "held_out": "held_out"}
 # Linux UAPI values on the measured x86-64 host. Some Python distributions
 # omit the named constants. Require all four irreversible seals.
 ADD = getattr(fcntl, "F_ADD_SEALS", 1033)
@@ -40,6 +41,7 @@ def pins():
             "eligibility": read("rounding.json")["eligibility_sha256"],
             "shared_credit": read("shared_lock.json")["kernel"],
             "read_batch": read("batch_special.json")["batch"],
+            "held_out": read("evaluator.json")["library"],
             "online_cdf": "67f094131b16004d945ed7194ec51cc20f86aa658fbc9ff90ac3aa7dc98f6ec9"}
 
 
@@ -195,6 +197,9 @@ def exercise(api, replay):
     queries = json.loads((staged/"queries").read_bytes())
     outputs = json.loads(result.read_bytes())
     check_keys(api, replay, queries)
+    selection_score, loo = 0, 0
+    def deletion(*args):
+        return api.call("held_out", *args)
     for a, b, _, parent, proposal, chosen in data:
         ta = [reconstruct(api, row) for row in a]
         for i, (n,w,l,_,d) in enumerate(a):
@@ -203,6 +208,11 @@ def exercise(api, replay):
             same(api.call("shared_credit", *args), required, "shadow costs")
         tb = [n+(w<<16)+(l<<32)+((w+l)<<48) for n,w,l in b]
         same(api.select(ta, tb), [parent, proposal, chosen], "A/B selection")
+        gap = sum(((proposal>>i & 1)-(parent>>i & 1))*(16*(w-l)-n)
+                  for i, (n,w,l) in enumerate(b))
+        selection_score += max(0, gap)
+        loo += held([row+[0,0] for row in b], parent, proposal, gap, deletion)
+    require(selection_score >= loo, "held-out diagnostic")
     orders = select_orders(api, queries, outputs)
     same(sha256(encode(orders)).hexdigest(), read("circuit.json")["matched"]["order"], "orders")
     for q, row, order in zip(queries, outputs, orders, strict=True):
@@ -215,7 +225,7 @@ def exercise(api, replay):
             left -= value.bit_count()*width
             picks.extend(k+j for j in range(len(parts)) if value>>j & 1)
         same(picks, order[-1], "batch selections")
-    return [len(data), len(orders), sum(len(o[-1]) for o in orders)]
+    return [len(data), len(orders), sum(len(o[-1]) for o in orders)], [selection_score, loo]
 
 
 def probe(folder, replay):
@@ -255,9 +265,11 @@ def probe(folder, replay):
             e = (1 if step >= 0 else -1)*(abs(step)//(1024**2))
             x = (1 if nxt >= 0 else -1)*(abs(nxt)//1024)
             same((observed, actual), (x, e), "dynamic state")
-    result = exercise(api, replay)
+    test_counts = check_deletions(api.ops["held_out"])
+    result, evaluation = exercise(api, replay)
     same(sorted(api.calls), sorted(ARITY), "used")
     return dict(calls=api.calls, cdf_valid=cases, cdf_invalid=5, selections_orders_reads=result,
+                separate_deletion_checks=test_counts, same_b_and_delete_one=evaluation,
                 text_bytes=sum(v["text_bytes"] for v in manifest["artifacts"].values()),
                 elf_bytes=sum(v["elf_bytes"] for v in manifest["artifacts"].values()),
                 sealed=len(api.owned), lock=digest(folder/"manifest.json"))
