@@ -20,6 +20,10 @@ use codex_hepta_neuron::CellExecutionError;
 use codex_hepta_neuron::CellScopeV1;
 use codex_hepta_types::Digest32;
 
+#[path = "cell_parameter_next_use.rs"]
+mod next_use;
+pub use next_use::AgentdCellParameterNextUseV1;
+
 /// Existing host-owned instances, not a request to reconstruct their histories.
 pub struct AgentdCellParameterOwnersV1 {
     pub parameters: Arc<Mutex<CellParameterBundleOwnerV1>>,
@@ -104,6 +108,7 @@ impl AgentdSequenceParameterLayoutV1 {
 #[derive(Debug)]
 pub enum AgentdCellParameterErrorV1 {
     Closure(CellParameterClosureErrorV1),
+    Selection(codex_hepta_learning_artifacts::ArtifactSelectionError),
     Cell(CellExecutionError),
     Compatibility(CellBundleError),
     Binding,

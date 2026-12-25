@@ -47,6 +47,25 @@ impl Chain {
         })
     }
     pub fn publish(&mut self, n: u64, bias: i64) -> Result<MemDirectParameterV1> {
+        let reader = self.publish_reader(n, bias, Box::new(|| 20))?;
+        let bound = checked(MemDirectParameterV1::bind(reader))?;
+        if i64::from(bound.parameters().bias_q24()) != bias {
+            return Err("actual reader bias differs from the original published head".into());
+        }
+        Ok(bound)
+    }
+    pub fn owners(&self) -> AgentdCellParameterOwnersV1 {
+        AgentdCellParameterOwnersV1 {
+            parameters: Arc::clone(&self.parameters),
+            artifacts: Arc::clone(&self.artifacts.owner),
+        }
+    }
+    pub fn publish_reader(
+        &mut self,
+        n: u64,
+        bias: i64,
+        clock: Box<dyn FnMut() -> u64 + Send>,
+    ) -> Result<AgentdCellParameterReaderV1> {
         if n != self.next || n > 2 {
             return Err("single original two-version parameter chain".into());
         }
@@ -63,10 +82,7 @@ impl Chain {
         let (bundle, receipt) = append(&self.parameters, &self.scope, &definition, &manifests)?;
         let compatibility = definition::bind(&mut definition, &bundle, &self.base, &self.adapter)?;
         let reader = checked(AgentdCellParameterReaderV1::load(
-            AgentdCellParameterOwnersV1 {
-                parameters: Arc::clone(&self.parameters),
-                artifacts: Arc::clone(&self.artifacts.owner),
-            },
+            self.owners(),
             AgentdCellParameterSelectionV1 {
                 receipt,
                 scope: self.scope.clone(),
@@ -75,18 +91,16 @@ impl Chain {
                 compatibility,
             },
             self.artifacts.inputs(&manifests)?,
-            Box::new(|| 20),
+            clock,
         ))?;
-        let bound = checked(MemDirectParameterV1::bind(reader))?;
-        if bound.parameters().head_bytes() != source
-            || i64::from(bound.parameters().bias_q24()) != bias
-            || bound.parameters().bundle_digest() != bundle.bundle_digest
-            || bound.parameters().parameter_scope() != &self.scope
+        if reader.head_bytes() != source
+            || reader.bundle().bundle_digest != bundle.bundle_digest
+            || reader.scope() != &self.scope
         {
             return Err("actual reader material differs from the original published head".into());
         }
         self.next += 1;
-        Ok(bound)
+        Ok(reader)
     }
     pub fn current_head(&self) -> Result<Digest32> {
         Ok(self

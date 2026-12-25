@@ -20,7 +20,7 @@ fn artifact_key() -> SigningKey {
     SigningKey::from_bytes(&[29; 32])
 }
 
-fn owner_config(root: &Path) -> LearningArtifactOwnerServiceConfigV1 {
+pub(super) fn owner_config(root: &Path) -> LearningArtifactOwnerServiceConfigV1 {
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(DatasetWithdrawalScopeV1 {
         authority_domain_id: id("fixture-dataset-authority"),
         registry_id: id("fixture-withdrawals"),

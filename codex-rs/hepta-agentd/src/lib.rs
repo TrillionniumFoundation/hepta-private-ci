@@ -65,6 +65,7 @@ mod shared_terminal_runtime;
 mod shared_terminal_source_binding;
 mod state;
 pub use cell_parameter_reader::AgentdCellParameterErrorV1;
+pub use cell_parameter_reader::AgentdCellParameterNextUseV1;
 pub use cell_parameter_reader::AgentdCellParameterOwnersV1;
 pub use cell_parameter_reader::AgentdCellParameterReaderV1;
 pub use cell_parameter_reader::AgentdCellParameterSelectionV1;
