@@ -1,0 +1,133 @@
+hia-asm.v1 hepta.hia.program.v8 quarter_cells
+exports(quarter_buy,quarter_cut,quarter_day,quarter_receipt)
+fn quarter_cut(global:u64,phase:u64,strength:u64) -> (u64) effects(trap) entry(entry)
+block entry(global:u64,phase:u64,strength:u64)
+  zero:u64 = const() {"value":0}
+  mask:u64 = const() {"value":127}
+  shift:u64 = const() {"value":7}
+  max:u64 = const() {"value":44}
+  cap:u64 = const() {"value":2048}
+  tail:u64 = const() {"value":6144}
+  four:u64 = const() {"value":4}
+  inf:u64 = const() {"value":65}
+  n:u64 = bit.and(global,mask)
+  m:u64 = bit.and(phase,mask)
+  u:u64 = int.shr.checked(global,shift)
+  v:u64 = int.shr.checked(phase,shift)
+  limit:u64 = int.mul.checked(m,cap)
+  pop:u64 = int.mul.checked(m,four)
+  extra:u64 = int.mul.checked(m,tail)
+  bound:u64 = int.add.checked(v,extra)
+  a:bool = compare.gt(m,zero)
+  b:bool = compare.eq(n,pop)
+  c:bool = compare.le(n,max)
+  d:bool = compare.le(v,limit)
+  e:bool = compare.ge(u,v)
+  f:bool = compare.le(u,bound)
+  g:bool = compare.le(strength,inf)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  left:bool = bool.and(ab,cd)
+  right:bool = bool.and(ef,g)
+  valid:bool = bool.and(left,right)
+  branch valid apply(n,m,u,v,strength) reject()
+block apply(count:u64,local_count:u64,total:u64,local_sum:u64,prior:u64)
+  one:u64 = const() {"value":1}
+  full:u64 = const() {"value":65}
+  pooled:bool = compare.eq(prior,full)
+  lhs:u64 = int.mul.checked(local_sum,count)
+  rhs:u64 = int.mul.checked(total,prior)
+  raw:u64 = int.add.checked(lhs,rhs)
+  mixed:u64 = int.add.checked(local_count,prior)
+  mass:u64 = int.mul.checked(mixed,count)
+  num:u64 = select(pooled,total,raw)
+  den:u64 = select(pooled,count,mass)
+  top:u64 = int.add.checked(num,den)
+  adjusted:u64 = int.sub.checked(top,one)
+  value:u64 = int.div.checked(adjusted,den)
+  ret(value)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn quarter_buy(cut:u64,index:u64) -> (u64) effects(trap) entry(entry)
+block entry(cut:u64,index:u64)
+  upper:u64 = const() {"value":2048}
+  final:u64 = const() {"value":2049}
+  a:bool = compare.le(cut,upper)
+  b:bool = compare.le(index,final)
+  valid:bool = bool.and(a,b)
+  branch valid apply(cut,index) reject()
+block apply(value:u64,hurdle:u64)
+  yes:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  better:bool = compare.ge(value,hurdle)
+  order:u64 = select(better,yes,no)
+  ret(order)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn quarter_day(global:u64) -> (u64) effects(trap) entry(entry)
+block entry(global:u64)
+  zero:u64 = const() {"value":0}
+  cap:u64 = const() {"value":2048}
+  shift:u64 = const() {"value":7}
+  mask:u64 = const() {"value":127}
+  max:u64 = const() {"value":44}
+  n:u64 = bit.and(global,mask)
+  u:u64 = int.shr.checked(global,shift)
+  limit:u64 = int.mul.checked(n,cap)
+  a:bool = compare.gt(n,zero)
+  b:bool = compare.le(n,max)
+  c:bool = compare.le(u,limit)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid apply(n,u) reject()
+block apply(count:u64,total:u64)
+  factor:u64 = const() {"value":21}
+  threshold:u64 = const() {"value":21752}
+  yes:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  lhs:u64 = int.mul.checked(total,factor)
+  rhs:u64 = int.mul.checked(count,threshold)
+  better:bool = compare.gt(lhs,rhs)
+  order:u64 = select(better,yes,no)
+  ret(order)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn quarter_receipt(old:u64,actual:u64,route:u64,bytes:u64) -> (u64) effects(trap) entry(entry)
+block entry(old:u64,actual:u64,route:u64,bytes:u64)
+  zero:u64 = const() {"value":0}
+  limit:u64 = const() {"value":1024}
+  last:u64 = const() {"value":3}
+  size:u64 = const() {"value":8}
+  charge:bool = compare.eq(route,last)
+  hold:bool = compare.eq(route,zero)
+  needed:u64 = select(charge,size,zero)
+  required:u64 = select(hold,old,actual)
+  a:bool = compare.le(old,limit)
+  b:bool = compare.le(actual,limit)
+  c:bool = compare.le(route,last)
+  d:bool = compare.eq(bytes,needed)
+  e:bool = compare.eq(actual,required)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  abc:bool = bool.and(ab,cd)
+  valid:bool = bool.and(abc,e)
+  branch valid apply(old,actual,bytes) reject()
+block apply(raw_old:u64,loss:u64,received:u64)
+  bias:u64 = const() {"value":1088}
+  unit:u64 = const() {"value":8}
+  fee:u64 = int.mul.checked(received,unit)
+  gross:u64 = int.add.checked(bias,raw_old)
+  cost:u64 = int.add.checked(loss,fee)
+  net:u64 = int.sub.checked(gross,cost)
+  ret(net)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
