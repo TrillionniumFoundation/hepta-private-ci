@@ -1,0 +1,53 @@
+{
+  "new_scientific_execution": false,
+  "original_failure_sha256": "75f9e3908dd377703f28b0b5a8ea5b92b538bc2a6adbb4b9a3f71b7c8c45ac1a",
+  "precheck": {
+    "full_builder_stages": 11,
+    "namespace_checks": 20,
+    "oracle_native_vm_solver_runs": 0,
+    "protocol_format_rejections": 11,
+    "python_request_checks": 55,
+    "remote_calls": 0,
+    "same_actual_js_request_checks": 55,
+    "synthetic_refs_never_submitted": true
+  },
+  "predecessor_commit": "288ea7c4300c188fe3ce6ea927a352d70eb66b76",
+  "predecessor_source_manifest_sha256": "92d22803bcf5bab612f54472bedfa2f08bade8fbc4241bd3172ba68613779824",
+  "preparation": "one explicitly fresh345/14 preparation only after new source publication and authorization; previous paid preparations preserved, no implicit reuse",
+  "request_key_grammar": "ASCII ndu-hia-posterior16-29c21622-20261225-v[1-9][0-9]* with longest stage appended <=192 bytes",
+  "root_cause": "builder used v2 prefix while unchanged executor hard-coded v1; pretool guard correctly rejected",
+  "schema": "hepta-hia-posterior-executor-identity-revision-v3",
+  "service_policy_changes": 0,
+  "single_identity_source": "PROTOCOL.request_identity.prefix and frozen CONTEXT_PROFILE.catalog_sha256",
+  "source_admission": "verified publication plus exact source manifest SHA and every source/prepared member before importing identity helper",
+  "status": "source_only_pending_publication_and_scientific_authorization",
+  "store_identity": "prefix/source_manifest_sha256/stage/index; all originals separate across versions and source changes",
+  "unchanged_guards": [
+    "11-stage exact tool allowlist",
+    "catalog identity equality",
+    "request byte SHA",
+    "publication commit and source SHA",
+    "durable create-only intent",
+    "same-key observe only",
+    "stop on terminal rejection",
+    "no adoption"
+  ],
+  "unchanged_resources": {
+    "max_candidates": 1,
+    "max_memory_bytes": "268435456",
+    "max_model_tokens": 0,
+    "max_native_wall_ms": 30000,
+    "max_total_wall_ms": 600000
+  },
+  "unchanged_science": {
+    "baseline_native": 345,
+    "baseline_vm": 345,
+    "candidate_native": 345,
+    "candidate_vm": 345,
+    "host_rejection_fixtures": 14,
+    "mathematical_profile": "hepta.hia.binary-symmetric-posterior16.v1",
+    "repetitions": 1,
+    "unique_cases": 345,
+    "warmup": 0
+  }
+}

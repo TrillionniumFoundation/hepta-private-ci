@@ -1,0 +1,103 @@
+{
+  "schema": "hepta-hia-posterior-v3-independent-executor-revision-review-v1",
+  "reviewer": "repo_audit",
+  "review_mode": "Read-only source review and reconciliation of already saved offline identity-precheck outputs; no new preparation, oracle, HIA, model, native, VM, solver or precheck execution.",
+  "status": "no_blocking_issue_found_within_narrow_reviewed_scope",
+  "temporal_scope": "Post offline identity precheck, before any v3 scientific preparation or HIA run observed by this reviewer.",
+  "candidate": {
+    "source_manifest_sha256": "a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6",
+    "source_members": 41,
+    "source_directory": "/workspace/scratch/29c21622cfa1/hia_small_core_artifacts/revision_v3/source/experiments/multimodal_output_portfolio/hia_dyadic_posterior_20261225/qualification_v3",
+    "predecessor_manifest_sha256": "92d22803bcf5bab612f54472bedfa2f08bade8fbc4241bd3172ba68613779824",
+    "prior_v2_failure_sha256": "75f9e3908dd377703f28b0b5a8ea5b92b538bc2a6adbb4b9a3f71b7c8c45ac1a"
+  },
+  "coverage": {
+    "all_candidate_member_sha256_and_sizes_verified_in_prior_readback": true,
+    "unchanged_members": 32,
+    "changed_members": [
+      "PROTOCOL.json",
+      "RUN_FIRST_QUALIFICATION.md",
+      "make_request.py",
+      "mcp_execute.mjs"
+    ],
+    "added_members": [
+      "EXECUTOR_IDENTITY_REVISION.json",
+      "EXECUTOR_IDENTITY_REVISION_ZH.md",
+      "PRIOR_V2_PRETOOL_FAILURE.json",
+      "identity_contract.py",
+      "identity_precheck.py"
+    ],
+    "removed_members": [],
+    "fully_read_current_revision": [
+      "identity_contract.py",
+      "identity_precheck.py",
+      "make_request.py",
+      "mcp_execute.mjs",
+      "EXECUTOR_IDENTITY_REVISION.json",
+      "EXECUTOR_IDENTITY_REVISION_ZH.md",
+      "PRIOR_V2_PRETOOL_FAILURE.json"
+    ],
+    "read_exact_v2_to_v3_diff": [
+      "PROTOCOL.json",
+      "RUN_FIRST_QUALIFICATION.md"
+    ],
+    "unchanged_mathematical_core_and_earlier_discovery_evidence_not_reaudited": true
+  },
+  "findings": [
+    {
+      "id": "single_verified_identity",
+      "conclusion": "Builder and actual executor obtain expected tool/key/catalog from identity_contract.expected_identity in the same verified source snapshot. PROTOCOL.request_identity.prefix is the one active version source; CONTEXT_PROFILE fixes catalog.",
+      "source_evidence": "Executor verifies publication/config linkage, original source-manifest SHA and all prepared/source member bytes before importing identity_contract. Python -I admission then returns request plus expected_identity to the actual JavaScript guard."
+    },
+    {
+      "id": "guard_preserved",
+      "conclusion": "Exact 11-stage tool whitelist remains independently fixed in JavaScript. Validated prefix grammar, 192-byte key limit, exact request key/catalog/tool, own-property stage checks, request bytes, source identity and create-only intent still precede the remote call.",
+      "limitation": "These are procedural/content admission checks, not a claim of malicious-host attestation or a new service authorization mechanism."
+    },
+    {
+      "id": "store_isolation",
+      "conclusion": "Returned response keys include prefix/source_manifest_sha256/stage/index. Active pointer is cleared before admission. Observation checks the original raw request and publication/source/stage/prefix, and refuses saved completed/rejected responses. No automatic retry is added.",
+      "limitation": "The namespace distinguishes declared qualification identities and stages; it is not a global allocation or concurrency protocol."
+    },
+    {
+      "id": "failure_preserved_and_previous_review_gap",
+      "conclusion": "V2 builder emitted v2 keys while its inherited executor required v1; the source-stage guard rejected before upload/context. The previous v2 resource-only independent review did not catch this combined builder/executor mismatch. That prior receipt and first failure remain unchanged; this v3 review cannot be backdated as prior approval.",
+      "v2_actual_scope": "V2 preparation had completed and remains separately paid/preserved; source upload/context/import/emit/proof/evaluate were not executed after the pretool refusal."
+    },
+    {
+      "id": "unchanged_science_and_resource_scope",
+      "conclusion": "Mathematical posterior primitive, HIA code, fixed workload, oracle and objective/cost remain unchanged. V3 continues total context wall 600000 ms, native wall 30000 ms, one candidate, 345 unique cases, warmup 0, repetition 1 and 14 host refusals.",
+      "execution_boundary": "Any v3 fresh preparation and HIA qualification still require complete source publication and explicit root authorization. No old proof/evaluation is silently rebound to v3."
+    }
+  ],
+  "saved_offline_precheck_readback": {
+    "executed_by_this_review": false,
+    "directory": "/workspace/scratch/29c21622cfa1/hia_small_core_artifacts/revision_v3/identity_precheck_first_v1",
+    "recorded_exit_code": 0,
+    "recorded_wall_seconds": 0.4029982879983436,
+    "python_request_rows_read": 55,
+    "node_request_rows_read": 55,
+    "node_namespace_rows_read": 20,
+    "invalid_identity_documents_read": 11,
+    "python_and_node_saved_request_outcomes_identical": true,
+    "all_saved_request_acceptances_equal_expected": true,
+    "all_saved_namespace_pass_flags_true": true,
+    "node_stderr_bytes": 0,
+    "guard_text_sha256": "168de20fca36b7b915dce689c72363e76c62a76856fef49ccc3bd9f7747fdb7f",
+    "guard_extracted_from_current_actual_executor_matches_saved_driver_prefix": true,
+    "source_identities_checked_against_current_bytes": {
+      "CONTEXT_PROFILE.json": "7790443ed5dbb9c95477badce290fd9269c83db0e893d10b61ab3ab7bf196576",
+      "PROTOCOL.json": "c01819b4e327d222766950e616845687214046aa897b110646d283d3a82785bb",
+      "identity_contract.py": "b097e465fe655ce8ae7218e823398ddd7af57e78ba62a71150d110a58d040ad0",
+      "make_request.py": "88e7186b98fabec68e0fdd0105e32d429f9e63e19f8ed4c77db625c96774d215",
+      "mcp_execute.mjs": "8cac32d6c8a597e442841719a7d9eef04ec9ac23344cb3ec935ed4bd6817ecf8"
+    },
+    "scope": "Saved synthetic request/guard outcomes only. No oracle truth, actual service admission, native proof, evaluate success, HIA float, full400 or performance conclusion."
+  },
+  "limitations": [
+    "Only the narrow v2-to-v3 identity/executor revision and saved offline precheck were independently reviewed here; 32 unchanged members were identity checked, not all reread.",
+    "The offline tests extract the actual pure JavaScript guard and exercise the real request builder; they do not execute the complete functions.exec service workflow.",
+    "No v3 prepare, 345-case scientific evaluation, HIA tool, model, native execution or solver was invoked by this reviewer.",
+    "A new repeated hash-read attempt after the completed review encountered exec-server transport disconnected; it performed no review write or scientific operation. The completed preceding source/readback evidence is retained."
+  ]
+}
