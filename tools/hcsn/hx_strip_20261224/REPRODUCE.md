@@ -845,3 +845,14 @@ cmp "$out/boundary8.hxb" boundary8.hxb
 python check_restart_compile.py --native --root "$out"
 (cd "$out" && python "$src/restart_select.py" .)
 ```
+
+匹配窗口和独立重置的同权重试验。CPU 参考用原始训练器。GPU 作业额外保留重置分离和滑动注意力。无需重新训练即可用第一条重建六张计数表并对照。
+
+```bash
+python check_restart_context.py --root "$out"
+python restart_context_package.py "$out/context_job.py"
+python restart_decouple_package.py "$out/tempo_job.py"
+(cd "$out" && PYTHONPATH="$out:$PYTHONPATH" python "$src/restart_context_cpu.py" . 409)
+(cd "$out" && python -c 'import tempo_job as a; a.run_context("shakespeare_bytes.txt")')
+(cd "$out" && python tempo_job.py)
+```
