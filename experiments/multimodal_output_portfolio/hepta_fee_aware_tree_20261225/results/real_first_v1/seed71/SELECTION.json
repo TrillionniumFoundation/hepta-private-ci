@@ -1,0 +1,664 @@
+{
+  "calibration_rows": 128,
+  "candidate_order": [
+    "static_Emit",
+    "static_A",
+    "static_B",
+    "static_AA",
+    "static_AB",
+    "static_BA",
+    "static_BB",
+    "risk_advantage_critic",
+    "mean_loss_advantage_critic",
+    "fee_aware_risk_tree",
+    "fee_aware_mean_loss_tree"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "static_Emit",
+      "candidate_index": 0,
+      "cost": {
+        "abstract_work_sum": 384,
+        "controller_examples": 0,
+        "execution_codec_and_retention_seconds": 0.03805825500012361,
+        "generation_seconds": 0.001560394000080123,
+        "initialization_examples": 128,
+        "legacy_actor_examples": 0,
+        "maximum_mass_error": 2.220446049250313e-16,
+        "paired_head_examples": 128,
+        "physical_pngs": 128,
+        "physical_tokens": 128,
+        "qvi_step_calls": 0,
+        "qvi_tick_examples": 0
+      },
+      "execution_arrays_sha256": "a5de6a72c787ac4125424de660e350b84497bad30d89343117ce00b6c39bfa11",
+      "law_file": "static_Emit/law.npz",
+      "law_sha256": "c1424bb4738e72f361410c7624b2d396d7ae1f1052c78ef08ad94f4495068641",
+      "metrics": {
+        "contexts": 128,
+        "maximum_work_on_evaluated_contexts": 3,
+        "mean_conditional_ce_eta4": 0.8827411709715953,
+        "mean_controller_calls": 0.0,
+        "mean_net_reward": 0.8930132274370195,
+        "mean_png_image_mse": 0.023863407825791164,
+        "mean_token_correct_probability": 0.8128898626998304,
+        "mean_work": 3.0,
+        "png_roundtrip_exact": true,
+        "root_ce_eta4": 0.7874608161224124,
+        "root_ce_eta4_common_work4": 0.7869608161224124,
+        "root_quality_ce_eta4": 0.7889608161224124
+      },
+      "origin": {
+        "kind": "retained_prior_execution",
+        "prior_file_manifest_sha256": "45b371c6289597b9c6e98ee94567614cfdb07820ebe091470370e8fecc2045ac",
+        "prior_result_sha256": "9493f1350f02dd581185823a483a6971181de4371f56409c3195cbcc732e233b",
+        "relative_root": "fit/calibration"
+      },
+      "png_archive_sha256": "2aa608b58d49c41e58bad917eb1b8a245a9519e2ce2c2934682c040f58c78520",
+      "route_counts": [
+        128,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "token_archive_sha256": "db46a869db9d67dbb587e28a420ab985482b303c8527afa370355ad6ea7688c3"
+    },
+    {
+      "candidate_id": "static_A",
+      "candidate_index": 1,
+      "cost": {
+        "abstract_work_sum": 2432,
+        "controller_examples": 0,
+        "execution_codec_and_retention_seconds": 0.07147497699997984,
+        "generation_seconds": 0.02377831099965988,
+        "initialization_examples": 128,
+        "legacy_actor_examples": 0,
+        "maximum_mass_error": 9.992007221626409e-16,
+        "paired_head_examples": 128,
+        "physical_pngs": 128,
+        "physical_tokens": 128,
+        "qvi_step_calls": 16,
+        "qvi_tick_examples": 2048
+      },
+      "execution_arrays_sha256": "65abf56b67c3a6a24d8975c8b74ffd17586cf3fda77ff32308771c9c0c85740b",
+      "law_file": "static_A/law.npz",
+      "law_sha256": "cebf8abffcef2009243ef4bd13a6e0cc7d5b99305b1d8b62161ab595bc7e9e60",
+      "metrics": {
+        "contexts": 128,
+        "maximum_work_on_evaluated_contexts": 19,
+        "mean_conditional_ce_eta4": 0.8692801671989068,
+        "mean_controller_calls": 0.0,
+        "mean_net_reward": 0.8823150688497161,
+        "mean_png_image_mse": 0.02461660817053537,
+        "mean_token_correct_probability": 0.8082467458699675,
+        "mean_work": 19.0,
+        "png_roundtrip_exact": true,
+        "root_ce_eta4": 0.7758366982128831,
+        "root_ce_eta4_common_work4": 0.7833366982128832,
+        "root_quality_ce_eta4": 0.7853366982128832
+      },
+      "origin": {
+        "kind": "retained_prior_execution",
+        "prior_file_manifest_sha256": "45b371c6289597b9c6e98ee94567614cfdb07820ebe091470370e8fecc2045ac",
+        "prior_result_sha256": "9493f1350f02dd581185823a483a6971181de4371f56409c3195cbcc732e233b",
+        "relative_root": "fit/calibration"
+      },
+      "png_archive_sha256": "a509cc715e060b7f28dee625c5f4d0796c5810fe6ba4e2d6cc178634159b3da5",
+      "route_counts": [
+        0,
+        128,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "token_archive_sha256": "10e0251aa7d7edfc392b71a3acbdf77e00d306df713fe0d2f1f426c1e805b120"
+    },
+    {
+      "candidate_id": "static_B",
+      "candidate_index": 2,
+      "cost": {
+        "abstract_work_sum": 2432,
+        "controller_examples": 0,
+        "execution_codec_and_retention_seconds": 0.07032140100000106,
+        "generation_seconds": 0.024192979999952513,
+        "initialization_examples": 128,
+        "legacy_actor_examples": 0,
+        "maximum_mass_error": 1.1102230246251565e-15,
+        "paired_head_examples": 128,
+        "physical_pngs": 128,
+        "physical_tokens": 128,
+        "qvi_step_calls": 16,
+        "qvi_tick_examples": 2048
+      },
+      "execution_arrays_sha256": "d41626a8c7f29191ec8e23a69e07a3bfbfc51bbc874c205fe867445783809cdf",
+      "law_file": "static_B/law.npz",
+      "law_sha256": "42ad2494865da067b8a6236e0249162f26e6f1fe63046f4acb0cc44cf3881510",
+      "metrics": {
+        "contexts": 128,
+        "maximum_work_on_evaluated_contexts": 19,
+        "mean_conditional_ce_eta4": 0.869408065022167,
+        "mean_controller_calls": 0.0,
+        "mean_net_reward": 0.8824763520383783,
+        "mean_png_image_mse": 0.024624767545460276,
+        "mean_token_correct_probability": 0.8085774716222166,
+        "mean_work": 19.0,
+        "png_roundtrip_exact": true,
+        "root_ce_eta4": 0.776086224585697,
+        "root_ce_eta4_common_work4": 0.7835862245856969,
+        "root_quality_ce_eta4": 0.7855862245856969
+      },
+      "origin": {
+        "kind": "retained_prior_execution",
+        "prior_file_manifest_sha256": "45b371c6289597b9c6e98ee94567614cfdb07820ebe091470370e8fecc2045ac",
+        "prior_result_sha256": "9493f1350f02dd581185823a483a6971181de4371f56409c3195cbcc732e233b",
+        "relative_root": "fit/calibration"
+      },
+      "png_archive_sha256": "bb61561b660d0916360190cc7be833980d00c848cc87209721905a238b6ffc39",
+      "route_counts": [
+        0,
+        0,
+        128,
+        0,
+        0,
+        0,
+        0
+      ],
+      "token_archive_sha256": "10e0251aa7d7edfc392b71a3acbdf77e00d306df713fe0d2f1f426c1e805b120"
+    },
+    {
+      "candidate_id": "static_AA",
+      "candidate_index": 3,
+      "cost": {
+        "abstract_work_sum": 4480,
+        "controller_examples": 0,
+        "execution_codec_and_retention_seconds": 0.095744509999804,
+        "generation_seconds": 0.04530620199966506,
+        "initialization_examples": 128,
+        "legacy_actor_examples": 0,
+        "maximum_mass_error": 1.5543122344752192e-15,
+        "paired_head_examples": 128,
+        "physical_pngs": 128,
+        "physical_tokens": 128,
+        "qvi_step_calls": 32,
+        "qvi_tick_examples": 4096
+      },
+      "execution_arrays_sha256": "5eb697f6ef3939cd7cf261d18ccefd416f4b4c67235ad476b647e4a2e86c95f4",
+      "law_file": "static_AA/law.npz",
+      "law_sha256": "049888a14b4fe1323f20b4c2b93c754fb4f32285407a467cd63f9669787b3d38",
+      "metrics": {
+        "contexts": 128,
+        "maximum_work_on_evaluated_contexts": 35,
+        "mean_conditional_ce_eta4": 0.8425858846025915,
+        "mean_controller_calls": 0.0,
+        "mean_net_reward": 0.8648032037842783,
+        "mean_png_image_mse": 0.027017334406763623,
+        "mean_token_correct_probability": 0.7916237419753203,
+        "mean_work": 35.0,
+        "png_roundtrip_exact": true,
+        "root_ce_eta4": 0.7552769794149278,
+        "root_ce_eta4_common_work4": 0.7707769794149277,
+        "root_quality_ce_eta4": 0.7727769794149277
+      },
+      "origin": {
+        "kind": "retained_prior_execution",
+        "prior_file_manifest_sha256": "45b371c6289597b9c6e98ee94567614cfdb07820ebe091470370e8fecc2045ac",
+        "prior_result_sha256": "9493f1350f02dd581185823a483a6971181de4371f56409c3195cbcc732e233b",
+        "relative_root": "fit/calibration"
+      },
+      "png_archive_sha256": "d7c3ad24a752b1d99884e2ae2e8469b386ff77a5070407f3a8f2f8942d3cc341",
+      "route_counts": [
+        0,
+        0,
+        0,
+        128,
+        0,
+        0,
+        0
+      ],
+      "token_archive_sha256": "b5b33fc1a947afb2f07c3cb970159d5d8824d5de169b42707533b4e52c296cc9"
+    },
+    {
+      "candidate_id": "static_AB",
+      "candidate_index": 4,
+      "cost": {
+        "abstract_work_sum": 4480,
+        "controller_examples": 0,
+        "execution_codec_and_retention_seconds": 0.09582827199983512,
+        "generation_seconds": 0.04590336000001116,
+        "initialization_examples": 128,
+        "legacy_actor_examples": 0,
+        "maximum_mass_error": 1.5543122344752192e-15,
+        "paired_head_examples": 128,
+        "physical_pngs": 128,
+        "physical_tokens": 128,
+        "qvi_step_calls": 32,
+        "qvi_tick_examples": 4096
+      },
+      "execution_arrays_sha256": "9931e669a1c7be007cfa266eeb1f3195415a394d3a125903b16b65d18fa2013d",
+      "law_file": "static_AB/law.npz",
+      "law_sha256": "6a3818af9616e841962b0761241b76694cec96f0feb7e784d21f080bf730099a",
+      "metrics": {
+        "contexts": 128,
+        "maximum_work_on_evaluated_contexts": 35,
+        "mean_conditional_ce_eta4": 0.8427201356502616,
+        "mean_controller_calls": 0.0,
+        "mean_net_reward": 0.8649980651020718,
+        "mean_png_image_mse": 0.027000130987405682,
+        "mean_token_correct_probability": 0.7919962611915493,
+        "mean_work": 35.0,
+        "png_roundtrip_exact": true,
+        "root_ce_eta4": 0.7555587930979718,
+        "root_ce_eta4_common_work4": 0.7710587930979718,
+        "root_quality_ce_eta4": 0.7730587930979718
+      },
+      "origin": {
+        "kind": "retained_prior_execution",
+        "prior_file_manifest_sha256": "45b371c6289597b9c6e98ee94567614cfdb07820ebe091470370e8fecc2045ac",
+        "prior_result_sha256": "9493f1350f02dd581185823a483a6971181de4371f56409c3195cbcc732e233b",
+        "relative_root": "fit/calibration"
+      },
+      "png_archive_sha256": "6825e06d180deab75acc2d07b10b4c0c0cde9d12583eebec1fbaa6fe74187101",
+      "route_counts": [
+        0,
+        0,
+        0,
+        0,
+        128,
+        0,
+        0
+      ],
+      "token_archive_sha256": "b5b33fc1a947afb2f07c3cb970159d5d8824d5de169b42707533b4e52c296cc9"
+    },
+    {
+      "candidate_id": "static_BA",
+      "candidate_index": 5,
+      "cost": {
+        "abstract_work_sum": 4480,
+        "controller_examples": 0,
+        "execution_codec_and_retention_seconds": 0.09591345800026829,
+        "generation_seconds": 0.04534219500010295,
+        "initialization_examples": 128,
+        "legacy_actor_examples": 0,
+        "maximum_mass_error": 1.7763568394002505e-15,
+        "paired_head_examples": 128,
+        "physical_pngs": 128,
+        "physical_tokens": 128,
+        "qvi_step_calls": 32,
+        "qvi_tick_examples": 4096
+      },
+      "execution_arrays_sha256": "9acc199fa7c4260c348dc7448c0e4c107945187f595b4f57a47b79ed7911d180",
+      "law_file": "static_BA/law.npz",
+      "law_sha256": "9765e801161c4b219d87958c0dc06757bdec2de80c06cdc7184f5f4068698136",
+      "metrics": {
+        "contexts": 128,
+        "maximum_work_on_evaluated_contexts": 35,
+        "mean_conditional_ce_eta4": 0.8426856375140406,
+        "mean_controller_calls": 0.0,
+        "mean_net_reward": 0.8649595277049758,
+        "mean_png_image_mse": 0.0270023926438299,
+        "mean_token_correct_probability": 0.7919214480537812,
+        "mean_work": 35.0,
+        "png_roundtrip_exact": true,
+        "root_ce_eta4": 0.7555049460984832,
+        "root_ce_eta4_common_work4": 0.7710049460984831,
+        "root_quality_ce_eta4": 0.7730049460984831
+      },
+      "origin": {
+        "kind": "retained_prior_execution",
+        "prior_file_manifest_sha256": "45b371c6289597b9c6e98ee94567614cfdb07820ebe091470370e8fecc2045ac",
+        "prior_result_sha256": "9493f1350f02dd581185823a483a6971181de4371f56409c3195cbcc732e233b",
+        "relative_root": "fit/calibration"
+      },
+      "png_archive_sha256": "223f356838a19752c8dfb2a457d5ded332a40f0b16b16a9efb789771d012959e",
+      "route_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        128,
+        0
+      ],
+      "token_archive_sha256": "b5b33fc1a947afb2f07c3cb970159d5d8824d5de169b42707533b4e52c296cc9"
+    },
+    {
+      "candidate_id": "static_BB",
+      "candidate_index": 6,
+      "cost": {
+        "abstract_work_sum": 4480,
+        "controller_examples": 0,
+        "execution_codec_and_retention_seconds": 0.10071188400024766,
+        "generation_seconds": 0.04957311499993011,
+        "initialization_examples": 128,
+        "legacy_actor_examples": 0,
+        "maximum_mass_error": 1.7763568394002505e-15,
+        "paired_head_examples": 128,
+        "physical_pngs": 128,
+        "physical_tokens": 128,
+        "qvi_step_calls": 32,
+        "qvi_tick_examples": 4096
+      },
+      "execution_arrays_sha256": "7da55cd4fd0ba94415ac5495cb0487e66f3e50f14228e2b6ade0815093689ecf",
+      "law_file": "static_BB/law.npz",
+      "law_sha256": "5844ce68c5c17b0bd10b41df433ae020a2952b33d98551c0a4a7190a8649e293",
+      "metrics": {
+        "contexts": 128,
+        "maximum_work_on_evaluated_contexts": 35,
+        "mean_conditional_ce_eta4": 0.8428128949996644,
+        "mean_controller_calls": 0.0,
+        "mean_net_reward": 0.8651517998270812,
+        "mean_png_image_mse": 0.026985889920268045,
+        "mean_token_correct_probability": 0.7922894895744307,
+        "mean_work": 35.0,
+        "png_roundtrip_exact": true,
+        "root_ce_eta4": 0.7557922003642229,
+        "root_ce_eta4_common_work4": 0.771292200364223,
+        "root_quality_ce_eta4": 0.773292200364223
+      },
+      "origin": {
+        "kind": "retained_prior_execution",
+        "prior_file_manifest_sha256": "45b371c6289597b9c6e98ee94567614cfdb07820ebe091470370e8fecc2045ac",
+        "prior_result_sha256": "9493f1350f02dd581185823a483a6971181de4371f56409c3195cbcc732e233b",
+        "relative_root": "fit/calibration"
+      },
+      "png_archive_sha256": "a395b61a1ecaa7dde127912894887b14acfe606bdbe5f8a8cf3b4f4de15d7b9c",
+      "route_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        128
+      ],
+      "token_archive_sha256": "68d0f2393b170be1b1da118a4705e27e811f747b7162f973d6d9cf927dc8ef61"
+    },
+    {
+      "candidate_id": "risk_advantage_critic",
+      "candidate_index": 7,
+      "cost": {
+        "abstract_work_sum": 1200,
+        "controller_examples": 128,
+        "execution_codec_and_retention_seconds": 0.05871851100027925,
+        "generation_seconds": 0.020482212999922922,
+        "initialization_examples": 128,
+        "legacy_actor_examples": 0,
+        "maximum_mass_error": 1.1102230246251565e-15,
+        "paired_head_examples": 128,
+        "physical_pngs": 128,
+        "physical_tokens": 128,
+        "qvi_step_calls": 32,
+        "qvi_tick_examples": 304
+      },
+      "execution_arrays_sha256": "03282c26643f47282e1471553ab68a4905063b8c56501587836b9ce2bed17480",
+      "law_file": "risk_advantage_critic/law.npz",
+      "law_sha256": "cb6db24af834fb917ab6ea432c5bc4505e47214ccb1dbb0549f57fa9417109c8",
+      "metrics": {
+        "contexts": 128,
+        "maximum_work_on_evaluated_contexts": 39,
+        "mean_conditional_ce_eta4": 0.8774631466179628,
+        "mean_controller_calls": 1.0,
+        "mean_net_reward": 0.8889904320231281,
+        "mean_png_image_mse": 0.02404670102281875,
+        "mean_token_correct_probability": 0.8114025650690749,
+        "mean_work": 9.375,
+        "png_roundtrip_exact": true,
+        "root_ce_eta4": 0.7826268099262049,
+        "root_ce_eta4_common_work4": 0.7859050555408996,
+        "root_quality_ce_eta4": 0.7879050555408996
+      },
+      "origin": {
+        "kind": "retained_prior_execution",
+        "prior_file_manifest_sha256": "45b371c6289597b9c6e98ee94567614cfdb07820ebe091470370e8fecc2045ac",
+        "prior_result_sha256": "9493f1350f02dd581185823a483a6971181de4371f56409c3195cbcc732e233b",
+        "relative_root": "fit/calibration"
+      },
+      "png_archive_sha256": "f0c6871dc8c8de5cbe732c4357029196a4423e3dc1e2beb0fbfb038ddc34d446",
+      "route_counts": [
+        110,
+        16,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "token_archive_sha256": "e33ef64dee32f8a86fdd4c7d7bdf22ea6ff2a62b011b8c96df9fc012841428b4"
+    },
+    {
+      "candidate_id": "mean_loss_advantage_critic",
+      "candidate_index": 8,
+      "cost": {
+        "abstract_work_sum": 928,
+        "controller_examples": 128,
+        "execution_codec_and_retention_seconds": 0.04693446600003881,
+        "generation_seconds": 0.010723555999902601,
+        "initialization_examples": 128,
+        "legacy_actor_examples": 0,
+        "maximum_mass_error": 8.881784197001252e-16,
+        "paired_head_examples": 128,
+        "physical_pngs": 128,
+        "physical_tokens": 128,
+        "qvi_step_calls": 16,
+        "qvi_tick_examples": 32
+      },
+      "execution_arrays_sha256": "25ba8c9b075d712a9cb01780d2490ef80903ae63ff95eb977c1896691380a649",
+      "law_file": "mean_loss_advantage_critic/law.npz",
+      "law_sha256": "ed243418dcc48a45cfa3ab8ae4694e8240418115716f7e4c48bd6e37731bc108",
+      "metrics": {
+        "contexts": 128,
+        "maximum_work_on_evaluated_contexts": 23,
+        "mean_conditional_ce_eta4": 0.8803862807259517,
+        "mean_controller_calls": 1.0,
+        "mean_net_reward": 0.8907639187481707,
+        "mean_png_image_mse": 0.02387517815413543,
+        "mean_token_correct_probability": 0.8126530156504769,
+        "mean_work": 7.25,
+        "png_roundtrip_exact": true,
+        "root_ce_eta4": 0.7850800810838889,
+        "root_ce_eta4_common_work4": 0.7867899854998264,
+        "root_quality_ce_eta4": 0.7887899854998264
+      },
+      "origin": {
+        "kind": "retained_prior_execution",
+        "prior_file_manifest_sha256": "45b371c6289597b9c6e98ee94567614cfdb07820ebe091470370e8fecc2045ac",
+        "prior_result_sha256": "9493f1350f02dd581185823a483a6971181de4371f56409c3195cbcc732e233b",
+        "relative_root": "fit/calibration"
+      },
+      "png_archive_sha256": "aa7f24bfe7cf262b3f37ead1faf153fa23a025596a0606def104fc88e8f4885b",
+      "route_counts": [
+        126,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "token_archive_sha256": "8f0dcde4d6fc8cafb085a34cf1f8312cac632e836cb6520415522f4b36d0f7c7"
+    },
+    {
+      "candidate_id": "fee_aware_risk_tree",
+      "candidate_index": 9,
+      "cost": {
+        "abstract_work_sum": 1080,
+        "controller_examples": 248,
+        "execution_codec_and_retention_seconds": 0.359195271000317,
+        "generation_seconds": 0.27302068599965423,
+        "initialization_examples": 128,
+        "legacy_actor_examples": 0,
+        "linear_critic_examples": 0,
+        "maximum_mass_error": 1.4432899320127035e-15,
+        "paired_head_examples": 128,
+        "physical_pngs": 128,
+        "physical_tokens": 128,
+        "qvi_step_calls": 32,
+        "qvi_tick_examples": 448,
+        "tree_tests": 248
+      },
+      "execution_arrays_sha256": "70a374126d78386105b0f7c3423e3ce0afc25f54eeae4c8482625257bee5a82d",
+      "law_file": "fee_aware_risk_tree/law.npz",
+      "law_sha256": "f3294ff89b4ab9d23ce939e565be9931df22f20ba25ef619e7afd1033a88db6b",
+      "metrics": {
+        "contexts": 128,
+        "maximum_work_on_evaluated_contexts": 36,
+        "mean_conditional_ce_eta4": 0.879002302029527,
+        "mean_controller_calls": 1.9375,
+        "mean_net_reward": 0.8900373052451476,
+        "mean_png_image_mse": 0.024304124362099312,
+        "mean_token_correct_probability": 0.8128162348523944,
+        "mean_work": 8.4375,
+        "png_roundtrip_exact": true,
+        "root_ce_eta4": 0.784087146884925
+      },
+      "origin": {
+        "kind": "new_fee_aware_tree_execution"
+      },
+      "png_archive_sha256": "9cc992cff743afbdfb1f8d1e24c1b24c92a42dbf752c589d6f2c1017ee2ac5f3",
+      "route_counts": [
+        108,
+        12,
+        0,
+        8,
+        0,
+        0,
+        0
+      ],
+      "token_archive_sha256": "d1030bd322451774978c5264772bec03147b8b1cfad876de15f91e6d482ea6cf",
+      "tree_depth_counts": [
+        0,
+        8,
+        120,
+        0,
+        0
+      ]
+    },
+    {
+      "candidate_id": "fee_aware_mean_loss_tree",
+      "candidate_index": 10,
+      "cost": {
+        "abstract_work_sum": 681,
+        "controller_examples": 137,
+        "execution_codec_and_retention_seconds": 0.18719835699994292,
+        "generation_seconds": 0.024354936000236194,
+        "initialization_examples": 128,
+        "legacy_actor_examples": 0,
+        "linear_critic_examples": 0,
+        "maximum_mass_error": 1.4432899320127035e-15,
+        "paired_head_examples": 128,
+        "physical_pngs": 128,
+        "physical_tokens": 128,
+        "qvi_step_calls": 32,
+        "qvi_tick_examples": 160,
+        "tree_tests": 137
+      },
+      "execution_arrays_sha256": "9c8ae20303d8195d9db38de76c4975696bea307827524d38cb3efc322ea39fd5",
+      "law_file": "fee_aware_mean_loss_tree/law.npz",
+      "law_sha256": "702b152c22ba9ff48498174b503a8af895c43bbf7c0c3bbb18927fc24d498072",
+      "metrics": {
+        "contexts": 128,
+        "maximum_work_on_evaluated_contexts": 37,
+        "mean_conditional_ce_eta4": 0.8782072076025906,
+        "mean_controller_calls": 1.0703125,
+        "mean_net_reward": 0.8885507459564634,
+        "mean_png_image_mse": 0.02411454860360198,
+        "mean_token_correct_probability": 0.8065363530165287,
+        "mean_work": 5.3203125,
+        "png_roundtrip_exact": true,
+        "root_ce_eta4": 0.7813143162436934
+      },
+      "origin": {
+        "kind": "new_fee_aware_tree_execution"
+      },
+      "png_archive_sha256": "4945e7e7b1189150a0d9d3bbf3342470f2d1c6385e8c679e116dac8ae679e5ee",
+      "route_counts": [
+        123,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "token_archive_sha256": "b09ee0d6e25b1af9dfb35dd5a5e8465feab2899c6fbe59a52232a041cd37738f",
+      "tree_depth_counts": [
+        0,
+        119,
+        9,
+        0,
+        0
+      ]
+    }
+  ],
+  "prior_results_known_when_designing_this_study": true,
+  "run_identity": {
+    "execution_environment": {
+      "cloud_unavailability_receipt_sha256": "27622d1b3bf90a7fe4fa253e5f2974efe58c1a09f668c76f9c11aef43dc9dc27",
+      "runtime_profile": "local_cpu_fallback_v1",
+      "thread_limits": {
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "versions": {
+        "numpy": "2.3.5",
+        "pillow": "13.0.0",
+        "python": "3.12.16"
+      }
+    },
+    "generator_sha256": "ceadbf65e924e1a169020b959b784ee79e3c7ce52309631e22b4b1acc88ce35a",
+    "inputs_sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+    "prior_bank_sha256": "380d0b53531e2094764f5e8850c8338f3748bbcdba86aaf139e1d36a6b3ab7dd",
+    "prior_file_manifest_sha256": "45b371c6289597b9c6e98ee94567614cfdb07820ebe091470370e8fecc2045ac",
+    "prior_result_sha256": "9493f1350f02dd581185823a483a6971181de4371f56409c3195cbcc732e233b",
+    "profile": "hepta.fee-aware-tree.v1",
+    "protocol_sha256": "d8b7e88f219bdbac60ba45382db5ffa6a9995fe9d45f7339a5d2e094bec0504b",
+    "seed": 71,
+    "source_identity": {
+      "risk_source_manifest_sha256": "d744ea7a477ce4c643b85f954e3f60a34e684a65e2c8e319188e91674be69f4e",
+      "tree_source_manifest_sha256": "ab5eb5c8e50dd4d6ca5a3f8c2007cfb929469a39d1854c31b9df0b6276f53a8c",
+      "upstream_source_identity": {
+        "all8_source_manifest_sha256": "ed36700788d7ba1d9cd50acbbdae274f11f65abbe9bc934f545ca0da5a8ef154",
+        "critic_source_manifest_sha256": "d744ea7a477ce4c643b85f954e3f60a34e684a65e2c8e319188e91674be69f4e",
+        "original_scientific_closure": {
+          "../hepta_controlled_training_20261225/controlled_inference.py": "0e1e987b10d03d1823f03e690054135bb985045e87845dcf9c72f6e0cda74e32",
+          "../hepta_controlled_training_20261225/controlled_objective.py": "acaafa3ed111df820f25f35366ea4d32c63bd618fee12825ed5a7695ef0fbf97",
+          "../hepta_controlled_training_20261225/controlled_qvi.py": "d422a03643e7a9c51b66a6fd6e859ca985e8009a2572917872dd18c89beaa980",
+          "../hepta_controlled_training_20261225/controlled_validation.py": "d91e2fc4c80fa8b667af89616e69e10b74f8968cd66d36dc8323e2fe0ee01261",
+          "../hepta_controlled_training_20261225/physics.py": "f5383bedf26d75b5e4b2848be289c97413d1f5ce157c1af829c83f3bbaba0739",
+          "../hepta_controlled_training_20261225/qualification_support.py": "254c859c60345994c166fd051061ca05c2b003a2e411057c9e671222930cf60c",
+          "../hepta_controlled_training_20261225/static_training.py": "8756db0dce370bf2137ba0784547a7d45703fed5cdf0286ae57b059fffaef959",
+          "../hepta_controlled_training_20261225/study_data.py": "7187d99713b9916a592d39a39a12855d8ce76ad960c7130de2ac3e7dfbbebb36",
+          "../hepta_controlled_training_20261225/training_checkpoint.py": "5e2765a2f96cc5e2792094cb99d74133a5ef36108bcb2cded92e370dbc48dc64",
+          "../hepta_initial_state_20261225/qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+          "ALL_BOUNDARY_PROTOCOL.json": "79a699faea6276cb31eff46dd108bb93d4c7f05139962466060afe02b8a6ec6e",
+          "DESIGN_ZH.md": "0a60ce068c1b8bccfad173de02a86d7b79b60432c099953f270acf840418980c",
+          "all_boundary_adjoint.py": "0a6733d99fc1f5122ae08713d8728f437e2fa742b47816dbf822a60a8f988a03",
+          "all_boundary_core.py": "7db7c8dc3c38c92405b73b0ceaad15c4fcbaa352433839e7aeedc37a34aef824",
+          "all_boundary_inference.py": "b6f8e5dee858b14f0a4221dc12181cbec907df381c3a415822ab41690fb5db7d",
+          "all_boundary_static.py": "c64f5bede2a0391c122ff22e781a4d4d2e51f14348278005a7922ac2555e79bf",
+          "all_boundary_study.py": "37f36895c8fe727402398a165672efedd456956824a5d799494805144665d2cc",
+          "all_boundary_validation.py": "074be7314faec0c8995b736ae4bfe1de275cabebf630e0f7b105cc6f0d7fb6e4",
+          "base_dependencies.py": "925ebf10b21af473748fe083bf5f854bfd8ab9bf89dfd7375006ae9c798c3644",
+          "evaluate_all_boundary_study.py": "8df3e41368ac74040dd9461d129b0b75c527cc93097eae064ee0103aecc6ec55",
+          "qualification_checks.py": "e970d2f1f07fc52cdb148208222d45bf8fa8d1cea4ebca489e0c6f5de77d9033",
+          "qualification_execution.py": "f693b6ac373136ff920603311ba1843617c1f7ac01d1f6ae7fc0083111924dff",
+          "qualification_training.py": "190e7db8d37551718ac231055574f68b8d4d7a2d6a28201418afdb18e378b713",
+          "train_all_boundary_study.py": "c9e6d8ca215f107b5ebddbc7ec51a4667cd03dfb8fe33b616325a3d5f618178a",
+          "verify_all_boundary.py": "b093ed648b7969cdb0ac325781bb8500491f4dc83e9502d2343b067acbe6859a"
+        }
+      }
+    }
+  },
+  "schema": "hepta.fee-aware-tree.calibration-selection.v1",
+  "selected_candidate": "static_Emit",
+  "selected_index": 0,
+  "selection_count": 1,
+  "validation_scoring_performed": false
+}
