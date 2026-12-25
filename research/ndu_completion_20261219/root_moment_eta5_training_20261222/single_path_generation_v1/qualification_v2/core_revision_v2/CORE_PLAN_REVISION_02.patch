@@ -1,0 +1,241 @@
+--- v1/CASES_AND_ORACLES.json
++++ v2/CASES_AND_ORACLES.json
+@@ -1,8 +1,8 @@
+ {
+- "schema": "hepta.single-path.fixed-qualification-plan.v1",
++ "schema": "hepta.single-path.fixed-qualification-plan.v2",
+  "source_only": true,
+  "actual_run": null,
+- "fixture": "three original JointLowCost constructors; zero generator/actor weights, image_head.bias[-1,0,1], scale ones, public all zeros; no RNG",
++ "fixture": "Three fixed original constructors with one nonzero power-of-two coefficient per generator output row, six nonzero actor weights, nonzero distinct mean and power-of-two scale; nonconstant dyadic public input. Complete formulas are frozen in single_path_cases.py. Image-head offsets [-1/2,0,1/2]. No RNG.",
+  "registered_names": [
+   "P01_STOP",
+   "P02_T",
+@@ -28,15 +28,17 @@
+    "route": "STOP",
+    "leaf": 0,
+    "token": 0,
+-   "MAC": 6080
++   "MAC": 6080,
++   "initial_token": 0
+   },
+   {
+    "name": "P02_T",
+    "kind": "normal",
+    "route": "T",
+-   "leaf": 19,
+-   "token": 9,
+-   "MAC": 9568
++   "leaf": 100,
++   "token": 0,
++   "MAC": 9568,
++   "initial_token": 9
+   },
+   {
+    "name": "P03_TI",
+@@ -44,15 +46,17 @@
+    "route": "TI",
+    "leaf": 119,
+    "token": 9,
+-   "MAC": 14496
++   "MAC": 14496,
++   "initial_token": 0
+   },
+   {
+    "name": "P04_I",
+    "kind": "normal",
+    "route": "I",
+-   "leaf": 210,
+-   "token": 0,
+-   "MAC": 11296
++   "leaf": 219,
++   "token": 9,
++   "MAC": 11296,
++   "initial_token": 9
+   },
+   {
+    "name": "P05_IT",
+@@ -60,7 +64,8 @@
+    "route": "IT",
+    "leaf": 229,
+    "token": 9,
+-   "MAC": 14496
++   "MAC": 14496,
++   "initial_token": 0
+   },
+   {
+    "name": "P06_root_boundaries_and_whole_model",
+@@ -81,7 +86,11 @@
+    "original_full_tree_calls": 1,
+    "MAC": 646432,
+    "independent_Fraction_nodes": 17,
+-   "node_probability_values": 107
++   "node_probability_values": 107,
++   "actual_image_comparisons": 5,
++   "actor_feature_comparisons": 9,
++   "reference_exports": 36,
++   "reference_export_values": 1611
+   },
+   {
+    "name": "P09_bad_root_counts",
+@@ -146,7 +155,14 @@
+   "core_Q52_calls": 29,
+   "core_ratio_division_reservations_each": 185,
+   "original_18_case_reuse": false,
+-  "old_selected_12_reuse": false
++  "old_selected_12_reuse": false,
++  "feature_export_records": 15,
++  "feature_export_values": 1440,
++  "core_float_export_values": 1625,
++  "reference_observation_exports": 36,
++  "reference_observation_values": 1611,
++  "full_reference_images": 5,
++  "full_reference_actor_features": 9
+  },
+  "no_future_claims": [
+   "actual weights",
+@@ -156,5 +172,16 @@
+   "physical total budget",
+   "general batch/single-path word equality"
+  ],
+- "permitted_future_execution": "fixed new qualification under existing physical epoch only; actual request remains absent until Root binds complete source closure"
++ "permitted_future_execution": "fixed new qualification under existing physical epoch only; actual request remains absent until Root binds complete source closure",
++ "reference_observation": {
++  "source": "the one existing tree/actions result",
++  "image_actual": 320,
++  "image_reference": 320,
++  "actor_feature_reference": 864,
++  "probability_reference": 107,
++  "total": 1611,
++  "raw_value_bytes": 12888,
++  "second_forward": false
++ },
++ "revision_boundary": "The unexecuted zero-weight v1 source is preserved. v2 replaces its fixture and records actor raw features, without using real checkpoints or replaying v1."
+ }
+--- v1/BUDGET_BOUND.json
++++ v2/BUDGET_BOUND.json
+@@ -1,5 +1,5 @@
+ {
+- "schema": "hepta.single-path.fixed-budget.v1",
++ "schema": "hepta.single-path.fixed-budget.v2",
+  "source_only": true,
+  "per_path_caps": {
+   "linear_mac": 14496,
+@@ -14,7 +14,7 @@
+   "gather": 2,
+   "copy": 1024,
+   "predicates": 20000,
+-  "float_export": 26,
++  "float_export": 218,
+   "scalar_flags": 4,
+   "q52_calls": 4,
+   "q52_ratio_reserved": 26,
+@@ -42,12 +42,12 @@
+    "gather": 1,
+    "copy": 592,
+    "predicates": 16042,
+-   "float_export": 13,
++   "float_export": 109,
+    "scalar_flags": 2,
+    "q52_calls": 2,
+    "q52_ratio_reserved": 13,
+    "q52_div_reserved": 13,
+-   "events": 59
++   "events": 60
+   },
+   {
+    "route": "T",
+@@ -63,12 +63,12 @@
+    "gather": 2,
+    "copy": 800,
+    "predicates": 16045,
+-   "float_export": 26,
++   "float_export": 218,
+    "scalar_flags": 4,
+    "q52_calls": 4,
+    "q52_ratio_reserved": 26,
+    "q52_div_reserved": 26,
+-   "events": 85
++   "events": 87
+   },
+   {
+    "route": "TI",
+@@ -84,12 +84,12 @@
+    "gather": 2,
+    "copy": 800,
+    "predicates": 16045,
+-   "float_export": 26,
++   "float_export": 218,
+    "scalar_flags": 4,
+    "q52_calls": 4,
+    "q52_ratio_reserved": 26,
+    "q52_div_reserved": 26,
+-   "events": 90
++   "events": 92
+   },
+   {
+    "route": "I",
+@@ -105,12 +105,12 @@
+    "gather": 2,
+    "copy": 799,
+    "predicates": 16045,
+-   "float_export": 16,
++   "float_export": 208,
+    "scalar_flags": 4,
+    "q52_calls": 3,
+    "q52_ratio_reserved": 16,
+    "q52_div_reserved": 16,
+-   "events": 82
++   "events": 84
+   },
+   {
+    "route": "IT",
+@@ -126,12 +126,12 @@
+    "gather": 2,
+    "copy": 799,
+    "predicates": 16045,
+-   "float_export": 26,
++   "float_export": 218,
+    "scalar_flags": 4,
+    "q52_calls": 4,
+    "q52_ratio_reserved": 26,
+    "q52_div_reserved": 26,
+-   "events": 89
++   "events": 91
+   }
+  ],
+  "qualification": {
+@@ -155,7 +155,16 @@
+   "rng": 0,
+   "new_root_log": 0,
+   "explicit_moment_exp_calls": 0,
+-  "max_serialized_result_bytes": 2097152
++  "max_serialized_result_bytes": 2097152,
++  "feature_export_records": 15,
++  "feature_export_values": 1440,
++  "feature_export_raw_bytes": 11520,
++  "total_core_float_export_values": 1625,
++  "reference_exports": 36,
++  "reference_export_values": 1611,
++  "reference_export_raw_bytes": 12888,
++  "full_reference_actor_features": 9,
++  "full_reference_images": 5
+  },
+  "inherited_outer_for_future_only": {
+   "H_seconds": 300,
+@@ -173,6 +182,14 @@
+   "physical_total": null,
+   "decoder": null,
+   "root_RNG": null,
+-  "actual_qualification_H": null
++  "actual_qualification_H": null,
++  "raw_feature_exports": "96 features per reached actor are reserved by Ledger.call before export; per-path upper bound218; 15 reached actors add1440 values. No forward operation is added.",
++  "reference_observations": "Qualification-only observed_values pre-reserves36 operations/1611 values. It reads the single paid reference and existing selected images; no second tree."
++ },
++ "reference_export_components": {
++  "actual_images": 320,
++  "reference_images": 320,
++  "reference_raw_features": 864,
++  "reference_probabilities": 107
+  }
+ }
