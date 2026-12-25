@@ -1,0 +1,121 @@
+{
+  "actual_selected_candidate": "abstain",
+  "actual_terminal_clock": {
+    "monotonic_ns": 1718696090185337,
+    "process_cpu_ns": 1838211642,
+    "process_peak_rss_bytes": 26243072,
+    "resident_bytes": 26243072,
+    "unix_ms": 1798191974877
+  },
+  "binary_prediction_from_actual_selected_candidate": 0,
+  "checkpoint": {
+    "activation_q24": [
+      8235710,
+      0,
+      0,
+      0,
+      0
+    ],
+    "authority": "DENY_ALL",
+    "bundle_digest": "86ce21066707bdf56184f781e1d93a46bafb2cb06630ce6b21e17ab944f21de7",
+    "checkpoint_after": "99aef9286576ef7edc21ce99d164e86d3e6d7eaf5a5865f5008360454ab90aa0",
+    "checkpoint_before": "0000000000000000000000000000000000000000000000000000000000000000",
+    "confidence_ppm": 969320,
+    "cost": {
+      "checkpoint_bytes": 448,
+      "consumed_input_bytes": 1796,
+      "model_latency_micros": 110,
+      "queue_age_micros": 25017,
+      "resident_bytes": 26234880,
+      "transient_allocation_bytes": 3680,
+      "truncated_input_bytes": 0
+    },
+    "deadline_exceeded": false,
+    "definition_digest": "1a318a13b1969795ea2eeb10c2bbfb65afb5a1d45e4e3c050ccdb203452ab782",
+    "drive_q24": [
+      8235710,
+      0,
+      0,
+      0,
+      0
+    ],
+    "journal_header": "b1efa3bfd6a0d5333b121206ac050461d744a8491b07c968042b6b05ed687bd1",
+    "model_output_digest": "8c977ba2b56aaa830cada26dec381ed4ce7d9c2cebb42d9e2f425bf5a84ba83b",
+    "ood_ppm": 61360,
+    "operation_digest": "7890308b490379b34de1da433fb4761e7dfa524eab32e89df9e285e260a9d0c0",
+    "operation_id": "agentd-cell.3f4d1f7359df4eb33506900b4e52854c1969119db202e3cd793bf9eca232bc85",
+    "partition_revision": 1,
+    "policy": [
+      {
+        "allowed": true,
+        "candidate": "action.read",
+        "probability_ppm": 1000000
+      },
+      {
+        "allowed": true,
+        "candidate": "abstain",
+        "probability_ppm": 0
+      }
+    ],
+    "prediction_q24": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "scope": {
+      "agent": "research.har.agent",
+      "cell": "learn.har.r1",
+      "principal": "95934dbc16d0fadb55a26a9983bbdbaa93d9a1adc823f6d0682688cb768b612b",
+      "run": "cell-fcf2-selected-next-use-20261225-v1.a2.selnu.v1.s0.nu.sn.001.run"
+    },
+    "selected_candidate": "action.read",
+    "semantic_request_digest": "d06f0dccedfa0cf5a989fb74b96e64c413da7beda4045a0f184c574fe8fb3540",
+    "shared_frame_anchor_debug": "JournalAnchor { sequence: 3, checkpoint_digest: Digest32(\"6a9b38f75e3ef58cd776b691845c7533ca2f17096dd816de46e0b3f043b873a3\") }",
+    "source_frontier": "9da8f3bf6cb8bb9a68894defdd8febe72d191628937d7a35ec619b46127ee2a3",
+    "writer_epoch": 1
+  },
+  "context_request_id": "cell-infer:07d159cc5f70f4e72f5e6b4889cb42d641785d7a00a2815b7545ea51fe2712a4",
+  "control_receipt_debug": "NeuronFeatureReceiptV1 { request_digest: Digest32(\"1b8d8a0b5bebe7e0a6be1fe249db01e2aa88e1ec502537cba4e5ff8d2e5d846c\"), runtime_tuple: NeuronModelRuntimeTupleV1 { model_id: StableId(BoundedText(\"research.har.reader\")), model_manifest_digest: Digest32(\"e941055fe1667ab1897e5dec8b128caf193e074de35b2340fcba2c6fec5a8e99\"), weights_digest: Digest32(\"6186e3b63ed1c57e3f45b8ec71d5ea1e4789a08fa89de4843ddb64c1086ea29a\"), tokenizer_digest: Digest32(\"05595a859d35f4264520ac3f38e83754768500e5c9b99812927ea0ea2137a190\"), preprocessor_digest: Digest32(\"700461880b52d4a32dd050fbeab4b639c29d56ee136dbf58a683f438d749c90d\"), quantization_digest: Digest32(\"610c95762ef81dd2634097b55a4013160cab37a452f63de426c5839075f30024\"), runtime_digest: Digest32(\"c863bab898c4147eb2d8fa420c93b2354015a857c28cdb625a18cd8d10c3ea52\"), device_digest: Digest32(\"294ca22f93ffe6898672f30a664b5f950bd1f479ff1213360e1969e169a93ddb\") }, runtime_tuple_digest: Digest32(\"1e42c586dfee8e721cf332abee7374b7ea27d205849e61e7153a0e9294599904\"), encoder_digest: Digest32(\"610c95762ef81dd2634097b55a4013160cab37a452f63de426c5839075f30024\"), head_digest: Digest32(\"4bcf9a2fba40b7f5ce42c7a98384cafe90f2911c037183d2a8f8388e652de70c\"), output_digest: Digest32(\"ecf35ba6c5f76b19ba5f6b71734c996c2332ce1c54f0eee6de00bb7a17ab1e77\"), drive_q24: [8235710, 0, 0, 0, 0], prediction_q24: [0, 0, 0, 0, 0], observed_memory_bytes: 26234880, transient_allocation_bytes: 3680, queue_age_micros: 0, latency_micros: 110, status: Succeeded, receipt_digest: Digest32(\"e4bdd930a8d912bbfb31790703840c1109bb3ac55a677677f6a2e558d0765e44\"), authority: AuthorityPosture { _deny_all: () } }",
+  "head": {
+    "json_bytes": 1151,
+    "json_sha256": "35e507b079dc8cbe9d6900b751569df44a4def1548b6414857cd729a1d968ad7",
+    "logical_cell_id": "learn.har.r1",
+    "numeric_49_i64_le_sha256": "8493e1359ef67201a28dc5520fd9446c0f753d09328e0c7bb63c8e338691f550",
+    "qk24_sha256": "dc86cf6700b1c26e3d39cb280949abfc3df91a7c67af72ef9f229138c8f05ec0",
+    "sequence_head_digest": "6186e3b63ed1c57e3f45b8ec71d5ea1e4789a08fa89de4843ddb64c1086ea29a",
+    "source_encoding_digests": [
+      "610c95762ef81dd2634097b55a4013160cab37a452f63de426c5839075f30024",
+      "05595a859d35f4264520ac3f38e83754768500e5c9b99812927ea0ea2137a190",
+      "643924769365ce67ffa4a427366df67d692e5ced07a93665dbb53748d9508a54",
+      "610c95762ef81dd2634097b55a4013160cab37a452f63de426c5839075f30024",
+      "700461880b52d4a32dd050fbeab4b639c29d56ee136dbf58a683f438d749c90d",
+      "ed06059f15047329bb1efd03e65a61afb0d6e9b742ff8d605d02688d7b405538"
+    ]
+  },
+  "ordinary_reservation_released": false,
+  "post_selection_evaluator_bindings_debug": "[AgentdEvaluationBindingV1 { run_id: StableId(BoundedText(\"cell-fcf2-selected-next-use-20261225-v1.a2.selnu.v1.s0.nu.sn.001.run\")), objective_digest: Digest32(\"b6032f9dcbfac609d084d4708c2b39e46f8e9e45537e76d6691bf4b54fb236f5\"), snapshot_digest: Digest32(\"5172e472d86d67bf849037ef8bdac044ce06f4f2fdeff7a0618a244b298e1280\"), context_receipt_digest: Digest32(\"7700fce5af940607446750a38aa386a626e8bf5f40d0318918aaa08c4dde5ca8\"), candidate_set_digest: Digest32(\"4e36600ec089b2914d00fd818f299e342381892f0a5bda88a73e0b28904892eb\"), selected_candidate_id: StableId(BoundedText(\"abstain\")) }]",
+  "reader_raw_sequence_observation_digest": null,
+  "reader_score_source": "original durable control successful fixed scalar readout drive[0]",
+  "scope": "checked canonical preparation only; no production V3/default deployment",
+  "score_q24": 8235710,
+  "scorer_confidence_q32": 2108341760,
+  "status": "COMPLETE",
+  "window_deadline": {
+    "deadline_micros": 1718705746808,
+    "deadline_unix_ms": 1798191984533,
+    "original_neural_budget_micros": 10000000,
+    "parent_deadline_micros": 1718813573546,
+    "parent_expires_unix_ms": 1798192092360,
+    "prepared_at": {
+      "monotonic_ns": 1718695746808511,
+      "process_cpu_ns": 1557105863,
+      "process_peak_rss_bytes": 24391680,
+      "resident_bytes": 24391680,
+      "unix_ms": 1798191974533
+    },
+    "span_millis": 10000
+  },
+  "window_id": "train:07306"
+}
