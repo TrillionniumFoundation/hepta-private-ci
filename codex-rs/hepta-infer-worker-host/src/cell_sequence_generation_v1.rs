@@ -3,6 +3,7 @@
 //! This adapter creates no owner, grant, model dispatch loop or completion rule.
 
 use codex_hepta_infer_core::NeuronModelRuntimeTupleV1;
+use codex_hepta_infer_core::sequence_feature_v3::FeatureSequenceIdentityV3;
 use codex_hepta_neuron::AnchorWitnessStore;
 use codex_hepta_neuron::CellDecisionReceiptV1;
 use codex_hepta_neuron::CellDefinitionV1;
@@ -37,6 +38,8 @@ pub struct GenerationCellObservationV1 {
     input_bytes: Vec<u8>,
     input_digest: Digest32,
     observation_digest: Digest32,
+    source_identity: FeatureSequenceIdentityV3,
+    source_expires_at_ms: u64,
 }
 
 #[derive(Debug)]
@@ -129,7 +132,10 @@ impl GenerationCellObservationV1 {
         let input_bytes = input.observation.clone();
         let input_digest = Digest32::of_bytes(&input_bytes);
         let observation_digest = observation_digest(&state, &receipt, input_digest);
-        let binding = Self { state, receipt, input_bytes, input_digest, observation_digest };
+        let source_identity = reader.provider.sequence.identity().clone();
+        let source_expires_at_ms = reader.provider.sequence.expires_at_ms();
+        let binding = Self { state, receipt, input_bytes, input_digest, observation_digest,
+            source_identity, source_expires_at_ms };
         binding.require_current(view)?;
         Ok(binding)
     }
@@ -141,7 +147,11 @@ impl GenerationCellObservationV1 {
     pub fn input_digest(&self) -> Digest32 { self.input_digest }
     pub fn observation_digest(&self) -> Digest32 { self.observation_digest }
 
-    fn require_current<W: AnchorWitnessStore>(
+    /// Original admitted sequence identity; not a new source-use grant.
+    pub fn source_identity(&self) -> &FeatureSequenceIdentityV3 { &self.source_identity }
+    pub fn source_expires_at_ms(&self) -> u64 { self.source_expires_at_ms }
+
+    pub(crate) fn require_current<W: AnchorWitnessStore>(
         &self, view: &CellOwnerJournalReadbackV1<W>,
     ) -> Result<(), GenerationCellErrorV1> {
         if view.pending_inference(&self.receipt.scope)?.is_some() {

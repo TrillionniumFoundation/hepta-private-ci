@@ -21,6 +21,9 @@ use std::str::FromStr;
 #[path = "cell_sequence_generation_cases.rs"]
 mod cases;
 
+#[path = "native_generation_binding_tests.rs"]
+mod native_binding;
+
 struct CellFixture {
     host: Host,
     base: SequenceReaderProviderV1,

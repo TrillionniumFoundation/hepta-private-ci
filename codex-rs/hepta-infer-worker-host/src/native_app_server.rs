@@ -93,6 +93,14 @@ pub use generation::NativeGenerationRunOutputV2;
 pub use generation::NativeGenerationStatusV1;
 pub use generation::NativeGenerationStepV1;
 pub use generation::NativeGenerationStepV2;
+pub use generation::NativeGenerationActionEntryV1;
+pub use generation::NativeGenerationBindingFutureV1;
+pub use generation::NativeGenerationFinalUseV1;
+pub use generation::NativeGenerationNduPolicyV1;
+pub use generation::NativeGenerationStepInputsV1;
+pub use generation::NativeGenerationStepProviderV1;
+pub use generation::NativeGenerationStepQueryV1;
+pub use generation::NativeGenerationUseV1;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;
@@ -501,6 +509,7 @@ impl AppServerModelDriver {
         prompt: String,
         context_query: Option<String>,
         intelligence: Option<&NativeIntelligenceRunBinding>,
+        mut step_gate: Option<&mut generation::binding::NativeGenerationStepGateV1<'_>>,
         cancellation: &CancellationToken,
         pending_capture: &mut Option<PendingNativeTurn>,
     ) -> Result<NativeRunOutput> {
@@ -724,6 +733,27 @@ impl AppServerModelDriver {
             control.dispatch_native_with_pre_effect_abort(request_id, expected_dispatch.clone())?;
         verify_persisted_dispatch_binding(control, request_id, &expected_dispatch)?;
 
+        if let Some(gate) = step_gate.as_deref_mut() {
+            let checked: Result<()> = async {
+                let record = control.native_record(request_id)
+                    .ok_or("native final-use record disappeared")?.clone();
+                let budget = remaining_before(adapter_intent.deadline_ms, monotonic_deadline)?
+                    .min(RPC_TIMEOUT);
+                timeout(budget, gate.before_effect(
+                    authority_binding.clone(), record, unix_time_ms()?,
+                )).await.map_err(|_| "native current NDU evaluation exceeded final-use deadline")??;
+                Ok(())
+            }.await;
+            if let Err(error) = checked {
+                let reason: String = format!("native per-step final-use binding denied: {error}")
+                    .chars().take(1024).collect();
+                let stopped = control.abort_native_before_effect(pre_effect_abort, reason);
+                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                stopped?;
+                return Err(error);
+            }
+        }
+
         if let Some(binding) = intelligence {
             let dispatched = match owner
                 .run_mark_dispatched(binding.run_id.clone(), binding.expected_revision)
@@ -837,6 +867,21 @@ impl AppServerModelDriver {
             return Err("cancelled before model dispatch".into());
         }
 
+        if let Some(gate) = step_gate.as_ref() {
+            let checked: Result<()> = (|| {
+                let record = control.native_record(request_id)
+                    .ok_or("native final-use record disappeared before entry")?;
+                gate.require_before_enter(&authority_binding, record, unix_time_ms()?)
+            })();
+            if let Err(error) = checked {
+                let reason: String = format!("native per-step freshness denied at entry: {error}")
+                    .chars().take(1024).collect();
+                let stopped = control.abort_native_before_effect(pre_effect_abort, reason);
+                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                stopped?;
+                return Err(error);
+            }
+        }
         let send_budget = match remaining_before(adapter_intent.deadline_ms, monotonic_deadline) {
             Ok(budget) => budget.min(RPC_TIMEOUT),
             Err(error) => {
