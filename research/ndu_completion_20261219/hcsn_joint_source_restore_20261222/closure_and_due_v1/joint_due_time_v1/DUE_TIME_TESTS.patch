@@ -1,0 +1,423 @@
+diff --git a/tools/hcsn/digital_joint_20261102/joint_inference_package.py b/tools/hcsn/digital_joint_20261102/joint_inference_package.py
+new file mode 100644
+--- /dev/null
++++ b/tools/hcsn/digital_joint_20261102/joint_inference_package.py
+@@ -0,0 +1,141 @@
++"""Lossless NumPy-only deployment packages; frozen training sources stay untouched."""
++import argparse
++from copy import deepcopy
++import gzip
++import hashlib
++import json
++from pathlib import Path
++
++import numpy as np
++
++from .joint_deploy import NumpyPolicy
++
++TOP = ('schema', 'family', 'n_grid', 'public_dimensions', 'head_dimensions', 'coordinates', 'confusion')
++NETWORK = ('w1', 'b1', 'w2', 'b2')
++GRU = tuple(name+'.'+suffix for name in ('initial_hidden', 'recurrent', 'mass_decoder', 'bank1', 'bank2')
++            for suffix in (('weight_ih', 'bias_ih', 'weight_hh', 'bias_hh') if name == 'recurrent' else ('weight', 'bias')))
++
++
++def sha(path):
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def read(path):
++    path = Path(path); raw = path.read_bytes()
++    return json.loads(gzip.decompress(raw) if path.suffix == '.gz' else raw)
++
++
++def write(path, value):
++    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
++    raw = (json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False)+'\n').encode()
++    with path.open('xb') as stream:
++        stream.write(gzip.compress(raw, mtime=0) if path.suffix == '.gz' else raw)
++    return dict(sha256=sha(path), bytes=path.stat().st_size)
++
++
++def project_artifact(artifact):
++    """Symmetric minimal inference view: no float conversion, rounding or retraining."""
++    packed = {key: deepcopy(artifact[key]) for key in TOP}
++    packed['network'] = {key: deepcopy(artifact['network'][key]) for key in NETWORK}
++    if artifact['family'] == 'gru':
++        packed['core'] = dict(weights={key: deepcopy(artifact['core']['weights'][key]) for key in GRU})
++    elif artifact['family'] in ('renewal', 'full_markov', 'affine_markov'):
++        packed['core'] = dict(tables=[{key: deepcopy(row[key]) for key in ('dt', 'drive', 'matrix')}
++                                      for row in artifact['core']['tables']])
++    else:
++        raise ValueError('unknown family')
++    NumpyPolicy(packed)
++    return packed
++
++
++def exact(left, right, path=''):
++    """Check every retained leaf, including IEEE-754 signed zero and integer types."""
++    if type(left) is not type(right):
++        raise AssertionError(('type changed', path))
++    if isinstance(left, dict):
++        assert left.keys() == right.keys(), path
++        for key in left: exact(left[key], right[key], path+'/'+str(key))
++    elif isinstance(left, list):
++        assert len(left) == len(right), path
++        for i, (a, b) in enumerate(zip(left, right)): exact(a, b, path+'/'+str(i))
++    elif isinstance(left, float):
++        assert np.float64(left).tobytes() == np.float64(right).tobytes(), path
++    else:
++        assert left == right, path
++
++
++def fixture_rows():
++    """Public-only, directly constructed histories; no packet/evaluator or cohort I/O."""
++    from . import joint_task as task
++    public = dict(schema=task.SCHEMA, id='package-public-fixture', deadline=6, initial_budget=3,
++        target_tick=6, duration=[.25, .5, 1., 1.5, .5, .25], drive=[-1, 1, 0, -1, 1, 0],
++        reliability=[.65, .85, .95, .55, .85, .65], read_price=[.03, .12, .01, .18, .03, .12],
++        read_delay=[2, 1, 1, 2, 1, 1], latency_price=.025, repair_price=.03,
++        failure_probability=.08, prior_distance=.375, packets=[f'packet_{i}.json' for i in range(6)],
++        packet_sha256=['0'*64]*6)
++    rows = []
++    for bit in (0, 1):
++        state = task.initial(public)
++        for action in (2, 1, 1, 1, 1, 1):
++            rows.append(dict(public=deepcopy(public), state=deepcopy(state)))
++            due = task.due_request(public, state, action)
++            completion = None if due is None else dict(observation_tick=due, observation=bit)
++            state = task.successor(public, state, action, completion)
++        rows.append(dict(public=deepcopy(public), state=deepcopy(state)))
++    return rows
++
++
++def validate_predictions(raw, packed, rows):
++    original, slim = NumpyPolicy(raw), NumpyPolicy(packed)
++    for row in rows:
++        a, b = original.predict(row['public'], row['state']), slim.predict(row['public'], row['state'])
++        exact(a, b)
++    return dict(rows=len(rows), fields=['q', 'belief', 'mass', 'bank', 'logit'], exact=True)
++
++
++def package_file(raw_path, slim_path, sidecar_path, expected_sha256, rows=None):
++    if sha(raw_path) != expected_sha256: raise ValueError('frozen model hash mismatch')
++    raw = read(raw_path); packed = project_artifact(raw)
++    payload = write(slim_path, packed); reread = read(slim_path)
++    exact(packed, reread)
++    validation = validate_predictions(raw, reread, fixture_rows() if rows is None else rows)
++    removed = {key: value for key, value in raw.items() if key not in packed}
++    removed['core'] = {key: value for key, value in raw['core'].items() if key not in packed['core']}
++    removed['network'] = {key: value for key, value in raw['network'].items() if key not in NETWORK}
++    metadata = dict(schema='joint-numpy-package-provenance-v1', original_sha256=expected_sha256,
++        original_bytes=Path(raw_path).stat().st_size, package=payload, validation=validation,
++        package_source_sha256=sha(__file__), deployment_source_sha256=sha(Path(__file__).with_name('joint_deploy.py')),
++        removed_provenance=removed, scope='NumPy deployment only; sidecar excluded from inference parse; no native qualification')
++    sidecar = write(sidecar_path, metadata)
++    return dict(original_sha256=expected_sha256, package=payload, sidecar=sidecar, validation=validation)
++
++
++def derive_all(root, out, published_model_commit):
++    root, out = Path(root), Path(out); frozen = read(root/'MODEL_FREEZE.json')
++    if len(published_model_commit) != 40 or set(published_model_commit)-set('0123456789abcdef'):
++        raise ValueError('published final model commit required')
++    if len(frozen['models']) != 20: raise ValueError('all 20 frozen final models required')
++    repository = Path(__file__).resolve().parents[3]
++    if any(sha(repository/p) != h for p, h in frozen['sources'].items()): raise ValueError('frozen source mutated')
++    if any(sha(root/p) != h for p, h in frozen['models'].items()): raise ValueError('frozen weights mutated')
++    out.mkdir(parents=True, exist_ok=False)
++    models = {}
++    for relative, digest in sorted(frozen['models'].items()):
++        target = out/relative
++        models[relative] = package_file(root/relative, target, target.with_name('provenance.json'), digest)
++    manifest = dict(schema='joint-numpy-package-freeze-v1', published_model_commit=published_model_commit,
++        model_freeze_sha256=sha(root/'MODEL_FREEZE.json'), package_source_sha256=sha(__file__), models=models)
++    write(out/'PACKAGE_FREEZE.json', manifest)
++    return manifest
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--root', required=True); parser.add_argument('--out', required=True)
++    parser.add_argument('--published-model-commit', required=True)
++    args = parser.parse_args()
++    result = derive_all(args.root, args.out, args.published_model_commit)
++    print(json.dumps(dict(models=len(result['models']), out=args.out)))
++
++
++if __name__ == '__main__': main()
+diff --git a/tools/hcsn/digital_joint_20261102/joint_due_time_causality_tests.py b/tools/hcsn/digital_joint_20261102/joint_due_time_causality_tests.py
+new file mode 100644
+--- /dev/null
++++ b/tools/hcsn/digital_joint_20261102/joint_due_time_causality_tests.py
+@@ -0,0 +1,272 @@
++"""Due-boundary checks for the restored joint task; no fitting or policy golden.
++
++Ten tests exercise the real state functions. Two use the original ContentAdapter
++and real packet files. The adapter observer delegates every read unchanged.
++"""
++import argparse
++import copy
++import hashlib
++import json
++from pathlib import Path
++import time
++import traceback
++import unittest
++
++from . import joint_task as task
++from .joint_inference_package import fixture_rows
++
++OUTPUT = None
++ADAPTER = None
++ACTUAL = []
++STARTED = None
++
++
++def public():
++    value = copy.deepcopy(fixture_rows()[0]["public"])
++    value.update(id="joint-due-causal-fixture-v1", duration=[.25] * 6,
++                 reliability=[.625, .875, .75, .75, .75, .75],
++                 read_price=[.125] * 6, read_delay=[2] * 6,
++                 latency_price=.0625, repair_price=.25)
++    return value
++
++
++def first_read(value):
++    return task.successor(value, task.initial(value), 2)
++
++
++class ObservedContent:
++    """An observation wrapper around the original, actual FullHX adapter."""
++    def __init__(self, inner):
++        self.inner = inner
++        self.attempts = []
++
++    def read(self, path):
++        event = {"path": str(path), "returned": False, "error": None}
++        self.attempts.append(event)
++        try:
++            result = self.inner.read(path)
++            event.update(returned=True, result=result)
++            return result
++        except Exception as error:
++            event["error"] = {"type": type(error).__name__, "message": str(error)}
++            raise
++
++
++def actual_context(name):
++    global ADAPTER
++    folder = OUTPUT / name
++    folder.mkdir(mode=0o700)
++    value = public()
++    record = {"case": name, "folder": str(folder), "attempts": [],
++              "owner_receipts": [], "decoder_setup": None,
++              "decoder_setup_attempted": ADAPTER is None, "decoder_setup_error": None}
++    ACTUAL.append(record)
++    try:
++        if ADAPTER is None:
++            ADAPTER = task.ContentAdapter()
++    except Exception as error:
++        record["decoder_setup_error"] = {"type": type(error).__name__, "message": str(error)}
++        raise
++    observer = ObservedContent(ADAPTER)
++    record.update(attempts=observer.attempts, decoder_setup=ADAPTER.setup)
++    return value, folder, observer, record
++
++
++class DueTimeTests(unittest.TestCase):
++    def test_01_request_does_not_complete_or_reveal(self):
++        value = public()
++        state = first_read(value)
++        self.assertEqual(state["tick"], 1)
++        self.assertEqual(state["budget"], 2)
++        self.assertEqual(state["pending"], {"source_tick": 0, "due_tick": 2})
++        self.assertEqual(state["history"], [])
++        self.assertEqual(state["charges"], 9 / 64)
++        self.assertEqual(state["last_symbol"], 0)
++
++    def test_02_due_observation_uses_due_reliability(self):
++        value = public()
++        before = first_read(value)
++        self.assertEqual(task.due_request(value, before, 1), 2)
++        after = task.successor(value, before, 1, {"observation_tick": 2, "observation": 1})
++        self.assertEqual(after["history"], [
++            {"source_tick": 0, "observation_tick": 2, "observation": 1, "reliability": .875}])
++        self.assertIsNone(after["pending"])
++        self.assertEqual(after["charges"], 10 / 64)
++
++    def test_03_request_time_completion_is_rejected(self):
++        value = public()
++        state = first_read(value)
++        before = copy.deepcopy(state)
++        with self.assertRaisesRegex(ValueError, "current-at-due observation time mismatch"):
++            task.successor(value, state, 1, {"observation_tick": 0, "observation": 1})
++        self.assertEqual(state, before)
++
++    def test_04_premature_completion_is_rejected(self):
++        value = public()
++        state = task.initial(value)
++        before = copy.deepcopy(state)
++        with self.assertRaisesRegex(ValueError, "completion must occur exactly at a due boundary"):
++            task.successor(value, state, 2, {"observation_tick": 1, "observation": 0})
++        self.assertEqual(state, before)
++
++    def test_05_missing_due_completion_is_rejected(self):
++        value = public()
++        state = first_read(value)
++        before = copy.deepcopy(state)
++        with self.assertRaisesRegex(ValueError, "completion must occur exactly at a due boundary"):
++            task.successor(value, state, 1)
++        self.assertEqual(state, before)
++
++    def test_06_failure_keeps_cost_and_requires_repair(self):
++        value = public()
++        failed = task.successor(value, first_read(value), 1,
++                                {"observation_tick": 2, "failure": True})
++        self.assertTrue(failed["broken"])
++        self.assertFalse(task.legal(value, failed)[2])
++        self.assertEqual(failed["history"], [])
++        self.assertEqual(failed["budget"], 2)
++        self.assertEqual(failed["charges"], 10 / 64)
++        repaired = task.successor(value, failed, 3)
++        self.assertFalse(repaired["broken"])
++        self.assertEqual(repaired["tick"], 3)
++        self.assertEqual(repaired["charges"], 27 / 64)
++        self.assertTrue(task.legal(value, repaired)[2])
++
++    def test_07_terminal_cancel_keeps_paid_prefix(self):
++        value = public()
++        before = first_read(value)
++        for action, submitted in ((0, None), (4, 0), (5, 1)):
++            with self.subTest(action=action):
++                state = task.successor(value, before, action)
++                self.assertTrue(state["terminal"])
++                self.assertEqual(state["submitted"], submitted)
++                self.assertIsNone(state["pending"])
++                self.assertEqual(state["charges"], 9 / 64)
++                self.assertEqual(state["tick"], 1)
++                self.assertEqual(state["history"], [])
++                self.assertEqual(task.legal(value, state), [False] * 6)
++        self.assertEqual(before["pending"], {"source_tick": 0, "due_tick": 2})
++
++    def test_08_evaluator_only_accepts_terminal_state(self):
++        value = public()
++        state = first_read(value)
++        with self.assertRaisesRegex(ValueError, "terminal state"):
++            task.evaluate_terminal(state, 1)
++        terminal = task.successor(value, state, 5)
++        before = copy.deepcopy(terminal)
++        self.assertEqual(task.evaluate_terminal(terminal, 1)["utility"], 1 - 9 / 64)
++        self.assertEqual(task.evaluate_terminal(terminal, 0)["utility"], -1 - 9 / 64)
++        self.assertEqual(terminal, before)
++
++    def test_09_history_features_use_observation_boundary(self):
++        value = public()
++        state = task.successor(value, first_read(value), 1,
++                               {"observation_tick": 2, "observation": 1})
++        expected = [0.] * 12
++        expected[1], expected[7] = 1., .75
++        self.assertEqual(task.history_features(state).tolist(), expected)
++        self.assertEqual(len(task.public_features(value, state)), 43)
++
++    def test_10_deadline_feasibility_uses_completion_time(self):
++        value = public()
++        state = task.initial(value)
++        for _ in range(5):
++            state = task.successor(value, state, 1)
++        self.assertFalse(task.legal(value, state)[2])
++        value["read_delay"][5] = 1
++        self.assertTrue(task.legal(value, state)[2])
++        self.assertEqual(task.due_request(value, state, 2), 6)
++        after = task.successor(value, state, 2, {"observation_tick": 6, "observation": 0})
++        self.assertEqual(after["charges"], 14 / 64)
++        self.assertEqual(after["history"][0]["source_tick"], 5)
++        self.assertEqual(after["history"][0]["observation_tick"], 6)
++        self.assertFalse(task.legal(value, after)[1])
++        self.assertFalse(task.legal(value, after)[2])
++
++    def test_11_owner_reads_only_due_member(self):
++        value, folder, observer, record = actual_context("actual_due_member")
++        wrong = b"unread request-time packet is deliberately invalid JSON\n"
++        due = (json.dumps(task.packet(1, 991801, 32), sort_keys=True,
++                          separators=(",", ":"), allow_nan=False) + "\n").encode()
++        for index, raw in ((0, wrong), (1, due)):
++            (folder / value["packets"][index]).write_bytes(raw)
++            value["packet_sha256"][index] = hashlib.sha256(raw).hexdigest()
++        task.save(folder / "public.json", value)
++        owner = task.Owner(value, folder, observer)
++        record["owner_receipts"] = owner.receipts
++        first = owner.step(2)
++        self.assertEqual(observer.attempts, [])
++        self.assertIsNone(first["source_opened"])
++        self.assertEqual(owner.state["history"], [])
++        second = owner.step(1)
++        self.assertEqual(len(observer.attempts), 1)
++        self.assertTrue(observer.attempts[0]["returned"])
++        self.assertEqual(Path(observer.attempts[0]["path"]).name, value["packets"][1])
++        self.assertEqual(second["source_opened"], 1)
++        self.assertEqual(second["content"]["payload_sha256"], value["packet_sha256"][1])
++        self.assertEqual(owner.state["history"][0]["observation"],
++                         second["content"]["observation"])
++        self.assertEqual(owner.state["history"][0]["observation_tick"], 2)
++        self.assertEqual(owner.state["history"][0]["reliability"], .875)
++        self.assertEqual(owner.state["charges"], 10 / 64)
++
++    def test_12_owner_missing_due_is_charged_failure(self):
++        value, folder, observer, record = actual_context("actual_missing_due")
++        task.save(folder / "public.json", value)
++        owner = task.Owner(value, folder, observer)
++        record["owner_receipts"] = owner.receipts
++        owner.step(2)
++        self.assertEqual(observer.attempts, [])
++        result = owner.step(1)
++        self.assertEqual(len(observer.attempts), 1)
++        self.assertFalse(observer.attempts[0]["returned"])
++        self.assertEqual(observer.attempts[0]["error"]["type"], "FileNotFoundError")
++        self.assertEqual(result["source_opened"], 1)
++        self.assertEqual(result["completion"], {"failure": True, "observation_tick": 2})
++        self.assertTrue(owner.state["broken"])
++        self.assertEqual(owner.state["charges"], 10 / 64)
++        self.assertEqual(owner.state["history"], [])
++        owner.step(3)
++        self.assertEqual(owner.state["charges"], 27 / 64)
++        self.assertEqual(len(observer.attempts), 1)
++
++
++def main():
++    global OUTPUT, STARTED
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--out", type=Path, required=True)
++    args = parser.parse_args()
++    OUTPUT = args.out.resolve()
++    OUTPUT.mkdir(mode=0o700, parents=False, exist_ok=False)
++    STARTED = time.monotonic()
++    names = unittest.defaultTestLoader.getTestCaseNames(DueTimeTests)
++    result = unittest.TestResult()
++    first_error = None
++    try:
++        for name in names:
++            if time.monotonic() - STARTED > 45:
++                raise TimeoutError("due_time_work_deadline")
++            DueTimeTests(name).run(result)
++            if time.monotonic() - STARTED > 45:
++                raise TimeoutError("due_time_work_deadline")
++        if result.testsRun != 12 or not result.wasSuccessful():
++            first_error = {"type": "TestFailure", "message": "fixed due-time cases failed"}
++    except Exception as error:
++        first_error = {"type": type(error).__name__, "message": str(error),
++                       "traceback": traceback.format_exc()}
++    report = {"schema": "hepta.joint-due-time-causality.v1",
++              "expected_names": names, "testsRun": result.testsRun,
++              "failures": [(str(t), detail) for t, detail in result.failures],
++              "errors": [(str(t), detail) for t, detail in result.errors],
++              "skipped": result.skipped, "first_error": first_error,
++              "actual_reads": ACTUAL,
++              "scope": "10 state tests + 2 real file/FullHX tests; no training or policy golden",
++              "passed": first_error is None and result.testsRun == 12 and result.wasSuccessful(),
++              "wall_before_result": time.monotonic() - STARTED}
++    task.save(OUTPUT / "RESULT.json", report)
++    print(json.dumps(report, sort_keys=True, allow_nan=False), flush=True)
++    raise SystemExit(0 if report["passed"] else 1)
++
++
++if __name__ == "__main__":
++    main()
