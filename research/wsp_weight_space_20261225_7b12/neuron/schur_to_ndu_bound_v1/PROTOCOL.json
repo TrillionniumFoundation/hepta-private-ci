@@ -1,0 +1,184 @@
+{
+  "arm_order": [
+    "parent_f64",
+    "parent_f32_roundtrip",
+    "uncompensated_r1_f64",
+    "uncompensated_r1_f32_roundtrip",
+    "compensated_r1_f64",
+    "compensated_r1_f32_roundtrip",
+    "uncompensated_r4_f64",
+    "uncompensated_r4_f32_roundtrip",
+    "compensated_r4_f64",
+    "compensated_r4_f32_roundtrip",
+    "uncompensated_r8_f64",
+    "uncompensated_r8_f32_roundtrip",
+    "compensated_r8_f64",
+    "compensated_r8_f32_roundtrip"
+  ],
+  "belief_squared_row_factor": "1/16",
+  "energy": "Four exact row quadratic forms; total is their sum.",
+  "execution": {
+    "automatic_retry": false,
+    "require_Library_source_backup_before_dispatch": true,
+    "require_review_before_dispatch": true,
+    "single_attempt": true,
+    "success": "all14 frozen arms plus exact SPD reconstruction and saved artifact hashes; otherwise incomplete."
+  },
+  "input_members": {
+    "CANDIDATES_FROZEN_BEFORE_AUDIT.json": {
+      "bytes": 5009,
+      "sha256": "fdc2ad3dec956c91648c8a1b4da1f3310175fc9942084e67e3cd44ac3b557848"
+    },
+    "SELECTION.json": {
+      "bytes": 107907,
+      "sha256": "f444ea74f47f12e1ce099a6f32789830cc97a4219c11e8a2e6c6acc4ec29e5c3"
+    },
+    "patches/compensated_r1_f32_roundtrip.private.json": {
+      "bytes": 4025,
+      "sha256": "97882e157a851a29c87a59993b55097c51953c87aac4741a42f0644f84a07383"
+    },
+    "patches/compensated_r1_f64.private.json": {
+      "bytes": 4039,
+      "sha256": "c94001a0d2ec3f84f6ebe28e60d638f9a04ed5650dcbe2a3856a1415b55e7311"
+    },
+    "patches/compensated_r4_f32_roundtrip.private.json": {
+      "bytes": 3841,
+      "sha256": "8dfac5076b3bd1eea16638604b2fd05c762d6e124d1be431d28bdbd5b7d48282"
+    },
+    "patches/compensated_r4_f64.private.json": {
+      "bytes": 3833,
+      "sha256": "90505dbf4cd9b27ad67f4725e76e550195544d58b2a128300bd4880048465352"
+    },
+    "patches/compensated_r8_f32_roundtrip.private.json": {
+      "bytes": 3573,
+      "sha256": "d6bf92b73acf31d5423a5881f84ff24f057c60ee47703dc038e7096ad2f4b462"
+    },
+    "patches/compensated_r8_f64.private.json": {
+      "bytes": 3554,
+      "sha256": "1b7808acac4074ab4d93a3c63a761af316f74f82d7ae0f849c5d5f262eafa22d"
+    },
+    "patches/parent_f32_roundtrip.private.json": {
+      "bytes": 4106,
+      "sha256": "8fbbc406b68b72d00e52453056ea4c6f8909d3a1f91ec29e945439e25d1c66a2"
+    },
+    "patches/parent_f64.private.json": {
+      "bytes": 4113,
+      "sha256": "f6d70e35a4cca56572be8c57846e161b5f0a3e59661d698b0bfa09215a40a5f2"
+    },
+    "patches/uncompensated_r1_f32_roundtrip.private.json": {
+      "bytes": 4036,
+      "sha256": "e718c2f18c18c7888ed319a1600eb44a4e90e1fa3e7abe65cc4f7621c2cf9566"
+    },
+    "patches/uncompensated_r1_f64.private.json": {
+      "bytes": 4044,
+      "sha256": "8c3a686ddd594dc3c0834b3de33f88541d68166131ddef1e19ef64e0f162d7a7"
+    },
+    "patches/uncompensated_r4_f32_roundtrip.private.json": {
+      "bytes": 3842,
+      "sha256": "f7aacdc569eac0247627f54a5bd2eb0e78b2aff3caab2a90eb7e00641b012e12"
+    },
+    "patches/uncompensated_r4_f64.private.json": {
+      "bytes": 3849,
+      "sha256": "e20456efab2d71cc8ce3129ea8801d47660143f3477d12ffa0ab79c82d131071"
+    },
+    "patches/uncompensated_r8_f32_roundtrip.private.json": {
+      "bytes": 3574,
+      "sha256": "90956d926933d5c8a0f5de2c2de8b3e78a656492462e75bda6051d8158528e50"
+    },
+    "patches/uncompensated_r8_f64.private.json": {
+      "bytes": 3580,
+      "sha256": "c3d932a4dc517551105353c21ac97f0c4ba9a618b528901621a74947aa826a71"
+    }
+  },
+  "known_not_claimed": [
+    "new behavior improvement",
+    "quality gate adoption",
+    "fresh confirmation",
+    "stochastic FBSDE implementation",
+    "real price optimality"
+  ],
+  "matrix_contract": {
+    "certificate": "Exact LDL of H_saved - fixed_lower*I with all pivots positive,then exact reconstruction.",
+    "dimension": 48,
+    "exact_symmetry_required": true,
+    "failure": "Stop and preserve failure; no new lower,regularization,precision or candidate.",
+    "fixed_lower": "2^-21 * min(diagonal(G_saved))",
+    "head_rows": 4
+  },
+  "new_original_Actor_DP_gradient_world_entropy_native_solver_calls": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "original_model_raw_sha256": "8ce611d55876c97f12f97679decc610c7d2e1c0756fe081f6d3f6bb45101eb49",
+  "parameter_difference": "Exact subtraction of candidate and parent F64 words; no rounded D intermediate.",
+  "qualification": {
+    "Cauchy_feature_rows": 5,
+    "invalid_factor_fixtures": 3,
+    "nonlinear_finite_scalar_comparisons": 75,
+    "positive_factor_fixture": 1,
+    "row_equality_fixtures": 1,
+    "small_MSE_counterexample": 1,
+    "sqrt_fixtures": 5,
+    "synthetic_coupling_risk_J_fixtures": 4,
+    "true_Q_regret_fixture": 1,
+    "uncalibrated_flip_fixture": 1
+  },
+  "reference": "parent_f64",
+  "request_id": "wsp25-7b12-schur-to-ndu-saved-matrix-v1",
+  "resources": {
+    "address_space_bytes": 2147483648,
+    "backend": "local_exact_scalar_audit_no_neural_or_graph_execution",
+    "child_CPU_soft_hard_seconds": [
+      30,
+      35
+    ],
+    "child_wall_seconds": 40,
+    "counts_are_completed_terms_not_hardware_FLOPs": true,
+    "launcher_CPU_soft_hard_seconds": [
+      5,
+      40
+    ],
+    "max_fraction_bits_after_each_completed_scalar_operation": 65536,
+    "max_immutable_artifact_bytes": 12582912,
+    "max_live_summary_bytes": 4194304,
+    "max_logical_json_bytes": 33554432,
+    "max_stored_artifact_bytes": 4194304,
+    "outer_wall_seconds": 50,
+    "single_CPU": true,
+    "stdout_stderr_each_process_file_cap_bytes": 4194304
+  },
+  "saved_matrix_expected": {
+    "LDL_summation_terms": 18424,
+    "energy_summation_terms": 129024,
+    "factor_reconstruction_terms": 19600,
+    "factorizations": 1,
+    "head_energy_records": 14,
+    "positive_pivots": 48,
+    "root_enclosures": 14
+  },
+  "saved_matrix_semantics": "Exact rational interpretation of each saved finite F64 word; not exact recomputation from the unavailable calibration feature matrix.",
+  "schema": "hepta-schur-to-ndu-saved-matrix-protocol-v1",
+  "score_map_squared_row_factors": [
+    "1",
+    "1",
+    "1",
+    "1/4"
+  ],
+  "square_root_upper_grid_bits": 80,
+  "state": "frozen_before_synthetic_or_saved_matrix_algebra",
+  "task": "Exact local-to-global sufficient-bound audit; not a new quality candidate or model evaluation.",
+  "unavailable": [
+    "per-state h/leverage",
+    "per-state gaps",
+    "occupancy coverage",
+    "F64/exp whole-domain error",
+    "parent critic error versus nonlinear NDU Q*",
+    "nonlinear generator Lipschitz constants"
+  ],
+  "uniform_domain": "|h_i|<=1,exact common h,bias,mask; leverage<=48/fixed_lower."
+}
