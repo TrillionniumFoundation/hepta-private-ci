@@ -1,0 +1,80 @@
+{
+  "additional_decoy_control_evaluations": 60,
+  "canonical_bytes_roundtrip": true,
+  "complete_campaign_wall_ns": 2084103333,
+  "digest_tamper_refused": true,
+  "input_weight_fields_proved_unused_on_control": true,
+  "passed": true,
+  "positive_existing_artifacts": 2,
+  "primary_action_logits_compared": 720,
+  "primary_native_evaluations": 120,
+  "results": {
+    "bad_digest": {
+      "child_cpu_seconds": 0.0027670000000000004,
+      "command": [
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/target/release/examples/native_head_readback",
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/codec-readback-01/BAD_DIGEST.json",
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/PROGRAMMED_INPUT.json",
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/codec-readback-01/bad_digest"
+      ],
+      "expected_refusal_observed": true,
+      "returncode": 1,
+      "stderr_sha256": "827610cf7b314e0be39ab7c40344d847a9aea8eaeb4ed83d211f92fdb8f8de6c",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "whole_child_wall_ns": 8626291
+    },
+    "decoy_input_weights": {
+      "all_logits_match": true,
+      "canonical_bytes_roundtrip": true,
+      "child_cpu_seconds": 0.0041600000000000005,
+      "command": [
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/target/release/examples/native_head_readback",
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/programmed/PARENT.json",
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/codec-readback-01/DECOY_INPUT.json",
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/codec-readback-01/decoy_input_weights"
+      ],
+      "readback_sha256": "86d4f497b7ed153e0f464d24169505ccc6b99cc4d155dcbfec2717c03c106925",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ff6ef09164c388546c77c6b39c7b1251118634881cabe561d3d7eadd264c379a",
+      "value_uncertainty_and_nonabstention_verified": true,
+      "whole_child_wall_ns": 23542250
+    },
+    "parent": {
+      "all_logits_match": true,
+      "canonical_bytes_roundtrip": true,
+      "child_cpu_seconds": 0.004937,
+      "command": [
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/target/release/examples/native_head_readback",
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/parent/PARENT.json",
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/PARENT_INPUT.json",
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/codec-readback-01/parent"
+      ],
+      "readback_sha256": "9fdfe851d3d9e2b1be7d03df8fff088eb15acb49687efc6a33d090d54abd4448",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "104c503dd90c8a67dee8bdc53bb436ae186b094310e746f242a264ced5f787cc",
+      "value_uncertainty_and_nonabstention_verified": true,
+      "whole_child_wall_ns": 2020623583
+    },
+    "programmed": {
+      "all_logits_match": true,
+      "canonical_bytes_roundtrip": true,
+      "child_cpu_seconds": 0.004534,
+      "command": [
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/target/release/examples/native_head_readback",
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/programmed/PARENT.json",
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/PROGRAMMED_INPUT.json",
+        "/Users/qianqi/hepta-neuron-typed-readback-7846/codec-readback-01/programmed"
+      ],
+      "readback_sha256": "86d4f497b7ed153e0f464d24169505ccc6b99cc4d155dcbfec2717c03c106925",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ff6ef09164c388546c77c6b39c7b1251118634881cabe561d3d7eadd264c379a",
+      "value_uncertainty_and_nonabstention_verified": true,
+      "whole_child_wall_ns": 24916542
+    }
+  },
+  "scope": "Standalone Rust codec/evaluator qualification; no ModelUpdate, adoption, or native environment rollout",
+  "total_native_evaluations": 180
+}
