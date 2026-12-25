@@ -22,6 +22,7 @@ use anyhow::ensure;
 use app_test_support::MockResponsesConfig;
 use codex_hepta_agentd::AgentContextAttachment;
 use codex_hepta_agentd::AgentRunPhase;
+use codex_hepta_agentd::AgentdIdentity;
 use codex_hepta_agentd::AuthBusObjectiveBody;
 use codex_hepta_agentd::AuthBusObjectiveIngress;
 use codex_hepta_agentd::CheckpointedObjectiveStartOutcome;
@@ -130,7 +131,13 @@ async fn signed_objective_abstain_is_durable_idempotent_and_restart_safe() -> Re
     )?;
     let (control, first_health) = fleet.wait_ready(&agent, 1).await?;
 
-    let first = signed_objective(&agent.agent_id, &key, 1, 1, "run.objective.product.1")?;
+    let first = signed_objective(
+        &fleet.live_identity(&agent)?,
+        &key,
+        1,
+        1,
+        "run.objective.product.1",
+    )?;
     let first_receipt = admitted(control.checkpointed_objective_start(first.clone()).await?)?;
     ensure!(first_receipt.admission.disposition == "explicit_abstain");
     ensure!(!first_receipt.admission.idempotent);
@@ -158,7 +165,7 @@ async fn signed_objective_abstain_is_durable_idempotent_and_restart_safe() -> Re
     ensure!(stale.to_string().contains("agentd rejected request"));
 
     let second = signed_objective(
-        &agent.agent_id,
+        &fleet.live_identity(&agent)?,
         &key,
         second_generation,
         2,
@@ -211,8 +218,13 @@ async fn signed_compiled_objective_executes_once_reaches_terminal_and_does_not_r
         &files.objective_checkpoint_file,
     )?;
     let (control, first_health) = fleet.wait_ready(&agent, 1).await?;
-    let request =
-        signed_compiled_objective(&agent.agent_id, &key, 1, 1, "run.objective.compiled.1")?;
+    let request = signed_compiled_objective(
+        &fleet.live_identity(&agent)?,
+        &key,
+        1,
+        1,
+        "run.objective.compiled.1",
+    )?;
     let receipt = admitted(
         control
             .checkpointed_objective_start(request.clone())
@@ -405,7 +417,7 @@ async fn existing_local_objective_run_start_history_without_external_checkpoint_
     )?;
     let (control, _) = fleet.wait_ready(&agent, 1).await?;
     let request = signed_objective(
-        &agent.agent_id,
+        &fleet.live_identity(&agent)?,
         &key,
         1,
         1,
@@ -787,14 +799,14 @@ fn source_envelope_json_with_legal_actions(legal_action_classes: Value) -> Resul
 }
 
 fn signed_objective(
-    agent_id: &AgentId,
+    identity: &AgentdIdentity,
     key: &SigningKey,
     spawn_generation: u64,
     sequence: u64,
     run_id: &str,
 ) -> Result<AuthBusObjectiveIngress> {
     signed_objective_with_source(
-        agent_id,
+        identity,
         key,
         spawn_generation,
         sequence,
@@ -804,14 +816,14 @@ fn signed_objective(
 }
 
 fn signed_compiled_objective(
-    agent_id: &AgentId,
+    identity: &AgentdIdentity,
     key: &SigningKey,
     spawn_generation: u64,
     sequence: u64,
     run_id: &str,
 ) -> Result<AuthBusObjectiveIngress> {
     signed_objective_with_source(
-        agent_id,
+        identity,
         key,
         spawn_generation,
         sequence,
@@ -821,7 +833,7 @@ fn signed_compiled_objective(
 }
 
 fn signed_objective_with_source(
-    agent_id: &AgentId,
+    identity: &AgentdIdentity,
     key: &SigningKey,
     spawn_generation: u64,
     sequence: u64,
@@ -850,7 +862,7 @@ fn signed_objective_with_source(
             frozen_credit_v1: None,
         },
     };
-    let claims = authbus_objective_claims(agent_id, &request)?;
+    let claims = authbus_objective_claims(identity, &request)?;
     request.signature_hex = hex(&key.sign(&claims.signing_bytes()).to_bytes());
     Ok(request)
 }
@@ -954,7 +966,7 @@ async fn measurement_signed_objective_daemon_round_trip() -> Result<()> {
     for sample in 1..=samples {
         let sequence = u64::try_from(sample)?;
         let request = signed_objective(
-            &agent.agent_id,
+            &fleet.live_identity(&agent)?,
             &key,
             1,
             sequence,
@@ -1037,7 +1049,8 @@ async fn measurement_signed_objective_daemon_round_trip() -> Result<()> {
     for sample in 1..=execution_samples {
         let sequence = u64::try_from(samples.checked_add(sample).context("sequence overflow")?)?;
         let run_id = format!("run.objective.measure.compiled.{sequence}");
-        let request = signed_compiled_objective(&agent.agent_id, &key, 1, sequence, &run_id)?;
+        let request =
+            signed_compiled_objective(&fleet.live_identity(&agent)?, &key, 1, sequence, &run_id)?;
         let native_request_id = format!("objective-product-measure-turn-{sequence}");
         let prompt = "Return the exact phrase objective product e2e.".to_string();
         let started = Instant::now();

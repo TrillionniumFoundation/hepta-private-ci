@@ -61,7 +61,7 @@ async fn delayed_exact_ack_replay_survives_source_age_but_not_revocation() -> Re
     source["intentDigest"] = json!(canonical_objective_intent_digest_v1(&decoded)?.to_string());
     let source = serde_json::to_string(&source)?;
     let request = signed_objective_with_source(
-        &agent.agent_id,
+        &fleet.live_identity(&agent)?,
         &key,
         1,
         1,
@@ -78,7 +78,7 @@ async fn delayed_exact_ack_replay_survives_source_age_but_not_revocation() -> Re
 
     // A new operation with these stale source bytes still must fail admission.
     let fresh_operation = signed_objective_with_source(
-        &agent.agent_id,
+        &fleet.live_identity(&agent)?,
         &key,
         1,
         2,

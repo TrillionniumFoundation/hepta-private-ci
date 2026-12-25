@@ -10,6 +10,7 @@ use codex_app_server_client::RemoteAppServerClient;
 use codex_app_server_client::RemoteAppServerConnectArgs;
 use codex_app_server_client::RemoteAppServerEndpoint;
 use codex_hepta_agentd::AgentdClient;
+use codex_hepta_agentd::AgentdIdentity;
 use codex_hepta_agentd::HealthSnapshot;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentLifecycle;
@@ -354,6 +355,47 @@ impl FleetHarness {
             "owner changed during the stopped fixture checkpoint"
         );
         Ok(())
+    }
+
+    /// Read the running fixture's registered paths and actual leased spawn.
+    /// Lifecycle generations advance on promotion; the spawn generation does not.
+    #[allow(dead_code)]
+    pub(crate) fn live_identity(&self, agent: &AgentFixture) -> Result<AgentdIdentity> {
+        let record = self.registry.load_agent(&agent.agent_id)?;
+        let snapshot = self
+            .supervisor
+            .snapshot(&agent.agent_id)
+            .ok_or_else(|| anyhow::anyhow!("registered fixture has no supervisor snapshot"))?;
+        let spawn_generation = snapshot
+            .spawn_generation
+            .ok_or_else(|| anyhow::anyhow!("registered fixture has no active spawn"))?;
+        ensure!(
+            self.agent_ids.contains(&agent.agent_id)
+                && record.manifest.agent_id == agent.agent_id
+                && record.layout == agent.layout
+                && record.manifest.workspace.as_path() == agent.workspace.as_path()
+                && record.lifecycle.lifecycle == AgentLifecycle::Running
+                && snapshot.active
+                && snapshot.healthy
+                && !snapshot.release_change_pending
+                && spawn_generation > 0
+                && snapshot.runtime_generation == Some(record.lifecycle.generation)
+                && spawn_generation.checked_add(1) == snapshot.runtime_generation,
+            "identity requires this harness's current running spawn"
+        );
+        let layout = record.layout;
+        Ok(AgentdIdentity {
+            agent_id: record.manifest.agent_id,
+            spawn_generation,
+            fleet_root: self.fleet_root.as_path().to_path_buf(),
+            workspace: record.manifest.workspace.as_path().to_path_buf(),
+            resources: record.manifest.resources,
+            home_root: layout.home_root().to_path_buf(),
+            run_root: layout.run_root().to_path_buf(),
+            control_socket: layout.agentd_control_socket().to_path_buf(),
+            app_server_socket: layout.app_server_socket().to_path_buf(),
+            layout,
+        })
     }
 
     pub(crate) fn control_client(
