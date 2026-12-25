@@ -1,6 +1,28 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V48 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+用户日期：2026-12-22，America/New_York。本页为 V49 当前入口；下方 V48 及更早记录保留其当时范围。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660。最近固定库存审计的 main 为 cc50d7e0cabefe53f9da8f02d29b139f72107122；本轮提交保留在研究分支。
+
+## V49 当前进展：实际单路径负例、保存分布闭合与 Worker 后继修复
+
+1. **真实权重比较已完成且发现数值契约断点。** 六组既有权重/训练输入、30 条路径全部执行；结构/token/leaf 30/30 相同，但完整逐字一致仅 8/30。图像 14/30、Actor 特征 18/30、节点概率 9/30、Q52 节点 24/30、Q52 路径概率 25/30、soft mass 16/30。原始 7,776 词比较、全部整数概率、成本和 H 终态保留，H exit 1 属于冻结判据的真实负例。[实际原件与逐路径摘要](root_moment_eta5_training_20261222/single_path_generation_v1/actual_weight_comparison_v1/actual_v1/RESULTS_ZH.md)，提交 a6ad4baf1faf6abfd69644a462a44cc2eb580297。
+2. **保存分布上的 Q52 条件组合已实际闭合。** 新 8 项与 3,234 条既定记录一次完成；conditional moment 0.14332318459907206，对应同一 Q52 基准 0.18028626287855487，constant Q52 为 0.14333698414012824。四种分解下有限门均通过，最坏像素余量约 −1.9944e−13，最坏原线性 MAC 差约 −45.0086。[完整分片与 Root 审阅](internal_soft_law_20261222/saved_execution_v2/actual_v1/RESULTS_ZH.md)，提交 c13dc0cb24714a02e3a8acdffb4e7de24b454bee。
+3. **以上两条共同确定下一步方法修正。** 保存 batch64、B1 reference 和实际单路径有不同的数值语义；观测到的最大 ULP 不是全域误差界。有限表改善不能直接转移成真实生成可行性。须沿实际单路径重建指标与分布，或先证明足以覆盖数值差异的误差预算，再优化保守可行条件；尤其不能忽略上述约 2e−13 余量。本轮真实比较用的两个已知训练输入也不是新 holdout。
+4. **Worker V12 的实际 6 PASS 和失败均完整接收。** 前六个 explicit_profile 用例通过，随后 audio fixture 的宽 json! 宏触发展开深度上限，compile 返回 101，其余 34 项未运行。全部 13 件原件与 manifest 共 8,314,225 B 已无损保存；123 个固定输入身份前后相同，当前树 10,461 文件。[V12 原始记录](generation_worker_observed_path_20261222/revision_12/actual_v1/RESULTS_ZH.md)，提交 057585a687714f6458f57ede9808cd7e4c5a400a。
+5. **音频 fixture 的最小源码修复已推送。** 44 个唯一字段按原顺序拆成 16/13/15 三组；4 hunks、+10/−2，Root 与独立审阅均核对完整逆重构，原测试尾部字节保持相同。源码已冻结，编译实际待后继新一轮完整 40 项/10 命令确认；旧六项不计入新轮。[修复与逐字段等价表](generation_worker_observed_path_20261222/audio_fixture_split_v1/REVIEW_AND_SUCCESSOR_ZH.md)，提交 6214d7188574ca7ff22f8a7aeadbbb23f71aa8c7。
+6. **Encoder 状态理论与 12 个固定精确检查已发表。** 有限受控历史商必须保留合法动作及 reward/next-state 联合核；有界 entropic TV 转移给出状态误差与策略后悔界。累计收益、风险状态和硬预算不能被只保留物理 latent 的编码丢掉。这是明确条件下的理论与有限检查，尚未证明实际四模态 encoder 的充分性。[理论与实际索引](continuous_output_portfolio_20261222/encoder_state_bounds_v1/)，提交 c9a2f7fcfa28f7b161189a3fd22e03574be924dc。
+7. **非零合成单路径资格与真实权重比较分开保留。** 原非零 dyadic 固定 16 项全部通过；它验证该冻结 fixture 的逐字路径语义，不能覆盖本轮真实训练权重的 22 个严格负例。[资格实际](root_moment_eta5_training_20261222/single_path_generation_v1/qualification_v2/actual_v1/)，提交 2159b808fe139587695032f3ac840a26a058d0fb。
+
+### 当前实现与证明的接点
+
+全局 NDU 的统一状态需要同时包含 encoder/生成历史、资源余量、累计收益与风险所需信息。训练损失、续值评估、可行动作选择与实际 completion 必须消费同一目标和当前状态。仓内 context planner、通用 Q32 evaluator、有限 entropic DP、固定 η=5 实验各有不同合同，不能只因都出现 NDU 名称就视作一条已接通的链。
+
+生产集成继续沿原 AppServerModelDriver / Native generation loop 的每步当前输入、Cell readback、完整 session snapshot、动作表与资源观测实施。原 FinalUse、validator、取消、未知终态和不重复 dispatch 语义继续作为实际出口。库级 Cell adapter、SharedEncoder ABI、HIA scalar kernel 分别已有实现与各自证据；它们各自通过不等于普通 CLI 已完成真实四模态生成。
+
+完整递归 NDU driver/受控信息流条件、实际单路径数值契约、完整物理成本、原始四模态 encoder 与 decoder、未曝光泛化数据以及真实 per-step producer 仍是明确未闭合接点。当前没有将有限候选优化写成所有神经权重的全局最优，也没有把源码资格写成实际生成质量通过。
+
+### 历史记录的阅读范围
+
+下方 V48 及更早文字中的“当前”指该版本封存时；其原失败、反例、H 和审阅不删改，最新状态以上述 V49 与后继实际为准。
 
 ## V48 当前增量：条件 Q32 实际通过与完整缓存对定位
 
