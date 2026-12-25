@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.selected-context-baseline.training-request-template.v1",
+  "source_only": true,
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/source_v1/run_cv_training.py",
+      "--inputs",
+      "<ROOT_EXISTING_PINNED_INPUT_DIRECTORY>",
+      "--cohort",
+      "<ROOT_EXISTING_PINNED_COHORT_PATH>",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/AUTH_TRAINING.json",
+      "--authorization-sha256",
+      "<ROOT_ACTUAL_AUTH_SHA256>"
+    ],
+    "timeout_seconds": 7320,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-selected-cv-n1-n2-1103-600x64-282018167c22-v1"
+  },
+  "source_root": "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/train_run_v1",
+  "work_seconds": 7200,
+  "final_seconds": 7260,
+  "prerequisites": [
+    "Exact immutable source review and materialization; no installation or changed library epoch.",
+    "Root obtains actual CV10 terminal/complete/durable/both-EOF success and verifies its full RESULT, source/work/14-critical identities.",
+    "Root fills the AUTH's fixture RESULT pin, eight-field actual H and runtime preflight fields; the source-only profile remains historically null.",
+    "The original three 1103 NPZ inputs and saved 512-row training-prefix cohort must match every fixed pin.",
+    "All request argument placeholders are replaced by concrete strings; no automatic retry or old experiment replay."
+  ],
+  "actual_training_H": null,
+  "actual_results": null,
+  "expected_on_success": {
+    "new_fits": 2,
+    "optimizer_updates": 1200,
+    "backward_calls": 1200,
+    "selected_calls": 1200,
+    "shape_checks": 1204,
+    "per_arm": [
+      {
+        "n": 1,
+        "contexts": 38400,
+        "per_context": 32768,
+        "train_MAC": 1258291200,
+        "score_MAC": 1393707392,
+        "total_MAC": 2651998592,
+        "train_exp": 192000,
+        "score_exp": 689920,
+        "total_exp": 881920,
+        "cv_scalar": 1075200
+      },
+      {
+        "n": 2,
+        "contexts": 38400,
+        "per_context": 59744,
+        "train_MAC": 2294169600,
+        "score_MAC": 1393707392,
+        "total_MAC": 3687876992,
+        "train_exp": 384000,
+        "score_exp": 689920,
+        "total_exp": 1073920,
+        "cv_scalar": 1843200
+      }
+    ],
+    "combined_forward_MAC": 6339875584,
+    "combined_exp": 1955840,
+    "cv_scalar": 2918400,
+    "baseline_hashes": 1208,
+    "baseline_hash_bytes": 683392,
+    "full_score_calls": 68,
+    "full_score_contexts": 4312,
+    "success_files": 34
+  },
+  "gate_scope": "Actual integer-zero H, complete/durable/terminal and both EOF remain necessary. A saved fit or numerical_completed field is not sufficient.",
+  "output_result": "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/train_run_v1/CV_TRAINING_RESULT.json",
+  "output_fits": [
+    "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/train_run_v1/cv_n1/1103_joint",
+    "/home/qian-qi/.cache/ndu-selected-context-baseline-training-282018167c22-v1/train_run_v1/cv_n2/1103_joint"
+  ],
+  "no_implicit_actions": [
+    "external data",
+    "old raw/full/mean reruns",
+    "candidate/seed/checkpoint selection",
+    "new pilot",
+    "proposal adaptation",
+    "physical q+",
+    "certified log/CE",
+    "network",
+    "installation"
+  ],
+  "request_types": "All args are strings; timeout/memory/CPU are integers. This immutable template is not a dispatched request."
+}
