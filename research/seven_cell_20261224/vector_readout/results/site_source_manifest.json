@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.cell-colab-site-execution.v1",
+  "observed_at": "2026-12-25T13:45:57.967125+00:00",
+  "compiler_reference_commit": "62649f3b05e84ef1309837de52958ca6df8fb923",
+  "compiler_subset_sha256": "1a73d59b27e0b9b95a635d468f4e93759eca71d9616938a83abfb6386c4e7f68",
+  "python_version": "3.13.18",
+  "machine": "x86_64",
+  "protocol_sha256": "5b5b3eb463312f446a8e83eccc02decc8cb01b6801d7ac59745998a5f893ebfe",
+  "freeze_commit": "6e0f890608abac7a74484a0598f0bc5306e9438e",
+  "subprocess_timeout_seconds": 150,
+  "scope": "previously exposed SITE development replay; no independent generalization or RSI claim",
+  "compile_ns": 194522554,
+  "build_claims": {
+    "standalone_core_reverified": true,
+    "direct_machine_code": true,
+    "llvm_ir_used": false,
+    "llvm_codegen_used": false,
+    "assembler_used": false,
+    "source_ast_required": false,
+    "rust_reference_required": false,
+    "rust_codegen_used": false,
+    "c_codegen_used": false,
+    "fallback_used": false,
+    "external_linker_used": true,
+    "native_execution_qualified": false,
+    "backend_refinement_proved": false,
+    "whole_language_soundness_proved": false,
+    "self_hosted": false,
+    "foreign_buffer_entrypoints_exposed": true
+  },
+  "native_sha256": "d6d24a02e2f84a716118dcbdc07dbf6d4b71755f5e231e97bc060cd3f3b2b2ab",
+  "source_manifest": [
+    {
+      "path": "readout.hepta",
+      "bytes": 7189,
+      "sha256": "15793b1c52bef6d0e3549762d77f84870635c170da4fc0b58f4e237eddea3f17"
+    },
+    {
+      "path": "adapter.py",
+      "bytes": 5465,
+      "sha256": "9a4c2cec11317df9245d1211aa2d8493fac965ba78abe02c73918795217d219e"
+    },
+    {
+      "path": "experiment_tetouan.py",
+      "bytes": 11031,
+      "sha256": "004255bd27b8385e7a58fff6f00ff5bc5536948880ff4efbad09648adf835ceb"
+    },
+    {
+      "path": "experiment_site.py",
+      "bytes": 9760,
+      "sha256": "2e31ac6dd7e94f06de6b748ec3606c59b4c8b325f5d4435bbad7ff74ecb8f2c5"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "bytes": 8152,
+      "sha256": "5b5b3eb463312f446a8e83eccc02decc8cb01b6801d7ac59745998a5f893ebfe"
+    },
+    {
+      "path": "evidence/site_bound.json",
+      "bytes": 16383,
+      "sha256": "71a82fbcbb11d1fa8ad64cc539b67e27c7bd3948ecbfe1bb17ef36fe22c29d4b"
+    },
+    {
+      "path": "evidence/site_score.json",
+      "bytes": 8060,
+      "sha256": "0b979edb45c602024dbce366e21f1d6f8b51d9c0e288167bdb18846ba1676c72"
+    },
+    {
+      "path": "evidence/site_training.json",
+      "bytes": 14924,
+      "sha256": "7db9a62cbfa5fd4884d6bd9aec2751a3c7b523f7e2f73dc612da8e2a572510af"
+    }
+  ],
+  "experiment_ns": 1373845500,
+  "experiment_exit_code": 0,
+  "status": "completed",
+  "result_present": true
+}

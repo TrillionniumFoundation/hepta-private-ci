@@ -94,4 +94,23 @@ python -B research/seven_cell_20261224/vector_readout/benchmark.py \
 40/20/40时间切分、至少22行purge、训练侧归一化、固定lambda=1和未来预测先冻结后一次评分。
 协议本地下载前冻结为`6e0f890608abac7a74484a0598f0bc5306e9438e`，
 GitHub发布为`7f74a2db29ad5fd7f20ca4c68ca95c89afcf74fa`，文件SHA一致。
-实验结果只在真实执行后加入记录；任何脚本或传输失败都不计作通过。
+完整分析与逐头分数见[真实数据结果](DATA_RESULTS_ZH.md)。
+
+| 实验 | 本次实际结果 | 可支持的结论 |
+|---|---|---|
+| Tetouan新域 | 持久值final NMSE 0.0965623；HIA岭回归0.1551514；选择阶段已选持久值 | 52,308个分数与整数oracle一致，未获得跨域预测优势 |
+| SITE曝光开发集 | 选择集选均值加半变化，C Brier 0.0421282；旧类下界算术复算0.0904079 | 新表示/数值域突破旧限制；不能当作未见数据验证 |
+
+Tetouan科研进程第一次exit0；外层Runtime因声明了正常时不存在的日志产物而failed，
+原失败记录保留，原结果取回后按hash核验，没有重跑final。SITE修正日志创建后首次执行成功。
+SITE 31秒采样抖动与少数长间隔均保留，只复现原行窗口，不宣称固定30秒任务。
+扩大范围、改变特征汇总和偏置盒是联合干预，尚未分离各因素的收益。
+
+[端点索引](results/tetouan_indices.json.gz)是事后只读派生，无重新拟合/评分；
+解压原件SHA为`b1615811c49b29e71715c3e418b1cc4559640e72fa58c41e2760306fe53ed8a0`。
+[协议来源](results/protocol_provenance.json)及[索引元数据](results/tetouan_indices_metadata.json)给出核验信息。
+两种数据集的计时包含一次额外batch/scalar等价调用后再预热，具体差异保留在结果报告。
+
+[分支增量核对](branch_delta_review.json)补入robust-credit、native-gate和NDU多模态候选。
+已有CJ06及受控普通任务接线、局部预测/购买策略正结果，应复用而非重复实现。
+仍需解决默认生产接入、跨服务恢复、完整成本及跨域多代收益；本分支未改变这些默认行为。
