@@ -33,6 +33,7 @@ use super::provider::PolicyProvider;
 #[path = "objective_memory_canonical_learning_cold.rs"]
 mod cold;
 pub(super) use cold::ColdLearningFixture;
+pub(super) use cold::ColdRestartCut;
 
 pub(super) struct LearningFixture {
     pub(super) base: FullFixture,
@@ -114,12 +115,14 @@ impl LearningFixture {
             .ok_or_else(|| anyhow::anyhow!("original Config absent"))?;
         let mut config = Arc::try_unwrap(config)
             .map_err(|_| anyhow::anyhow!("original Config already shared"))?
+            .into_inner()
+            .map_err(|_| anyhow::anyhow!("original Config mutex poisoned"))?
             .with_shared_terminal_runtime(bootstrap)?;
         let runtime = config
             .take_shared_terminal_runtime()
             .ok_or_else(|| anyhow::anyhow!("original runtime owner absent"))?;
         assert!(config.take_shared_terminal_runtime().is_none());
-        base.agentd._fixture.config = Some(Arc::new(config));
+        base.agentd._fixture.config = Some(Arc::new(std::sync::Mutex::new(config)));
         generation.bind_actual_host(&base).await?;
         let append_pause = pause.then(|| runtime.pause_next_retrieval_append_for_test());
         let cancellation = CancellationToken::new();

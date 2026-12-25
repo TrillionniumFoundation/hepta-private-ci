@@ -42,7 +42,7 @@ pub(super) fn original<T>(result: owners::TestResult<T>) -> Result<T> {
 impl LearningOwners {
     pub(super) fn new(
         state: &Arc<AgentdState>,
-        config_slot: &mut Option<Arc<AgentdConfig>>,
+        config_slot: &mut Option<Arc<std::sync::Mutex<AgentdConfig>>>,
         ingress: &AuthBusObjectiveIngress,
         profile_bytes: &[u8],
     ) -> Result<Arc<Self>> {
@@ -87,14 +87,16 @@ impl LearningOwners {
             .take()
             .ok_or_else(|| anyhow::anyhow!("original startup configuration missing"))?;
         let config = Arc::try_unwrap(config)
-            .map_err(|_| anyhow::anyhow!("startup configuration was already shared"))?;
+            .map_err(|_| anyhow::anyhow!("startup configuration was already shared"))?
+            .into_inner()
+            .map_err(|_| anyhow::anyhow!("startup Config mutex poisoned"))?;
         assert_eq!(config.identity().agent_id, state.identity().agent_id);
         assert_eq!(
             config.identity().spawn_generation,
             state.identity().spawn_generation
         );
         let config = config.with_intuition_policy_host(Arc::clone(&host))?;
-        *config_slot = Some(Arc::new(config));
+        *config_slot = Some(Arc::new(std::sync::Mutex::new(config)));
         anyhow::ensure!(
             state.intuition_policy.set(Arc::clone(&host)).is_ok(),
             "one actual product host"

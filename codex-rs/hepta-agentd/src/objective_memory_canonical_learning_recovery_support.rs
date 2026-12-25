@@ -110,6 +110,13 @@ pub(super) async fn pending(
     Ok((prepared, signed, retained))
 }
 
+pub(super) fn ledger_bytes(path: &std::path::Path) -> Result<[Vec<u8>; 2]> {
+    Ok([
+        std::fs::read(path.join("ledger"))?,
+        std::fs::read(path.join("witness"))?,
+    ])
+}
+
 pub(super) async fn phase_a(fixture: &LearningFixture, output: &PhysicalOutput) -> Result<()> {
     let source = fixture.grant_original_memory().await?;
     assert!(observer::prepare(fixture, &source, output).await.is_err());
