@@ -1,0 +1,60 @@
+{
+  "blocking_findings": [],
+  "checked": [
+    {
+      "assessment": "For each fixed endpoint loss atom eta, the hinge risk is affine in root lottery t. The union of endpoint atoms includes an optimal finite-distribution threshold even at t=0/1. Therefore minimum of these lines equals loss-CVaR95.",
+      "claim": "finite CVaR envelope"
+    },
+    {
+      "assessment": "Core intersects two affine mean lower bounds, two calls upper bounds, and one selected CVaR line per law with [0,1]. Enumerating all threshold pairs gives the union of complete closed feasible intervals, including disconnected sets and equality boundaries.",
+      "claim": "complete shared-law feasible set"
+    },
+    {
+      "assessment": "CVaR is concave in this distribution-mixture parameter, so learned J is convex. A maximum on each feasible interval occurs at an endpoint; ceil/floor integer endpoints yield the complete finite Q48 family optimum. Lexicographic negative t implements smallest-t ties.",
+      "claim": "continuous and integer-grid optimum"
+    },
+    {
+      "assessment": "One root draw chooses an entire frozen policy; tensor interpolation and per-state randomization are excluded. k<=2^48 is exactly integer-representable in F64. The parent k=0 restores support-safe only. No RNG or episode was executed in this reviewed stage.",
+      "claim": "policy and physical parameter scope"
+    },
+    {
+      "assessment": "Pinned six PMF bytes, canonical Fraction codec, positive normalized two-atom masses and calls1..7 are checked. Driver preserves optimization/count intent and final persistence failure leaves completed false. Source review does not certify original PMF generation or reported execution counts.",
+      "claim": "input and failure scope"
+    }
+  ],
+  "limitations": [
+    "Both laws are exposed robust-design inputs, not fresh confirmation.",
+    "Strict J gates are additional adoption checks; the declared optimization itself covers three hard budgets and learned J.",
+    "The exact near-boundary optimum is not automatically accepted by the existing Q32.32 NDU quality kernel. Q48 state-value arithmetic is a distinct ABI.",
+    "A real adoption must bind both full policies, decoder/control semantics, parameter, law/evidence and one independent root-randomness source; no such production adoption is established."
+  ],
+  "new_native_model_DP_gradient_world_random_episode_calls": 0,
+  "review_kind": "independent mathematical and source reading; no optimizer or PMF computation rerun",
+  "schema": "hepta.root-mixture.independent-readonly-review.v1",
+  "sources": {
+    "MATHEMATICS.zh.md": {
+      "bytes": 3502,
+      "sha256": "922176966806eae2720959f7658ecc7b7e8e4ef9e5538e3cd2dbcd6925c98eb0"
+    },
+    "PROTOCOL.json": {
+      "bytes": 4065,
+      "sha256": "c730630f00c89c03a3fc2a0044b5c6dacfc70f9cc4f596e89019e1228f3306d2"
+    },
+    "codec.py": {
+      "bytes": 2523,
+      "sha256": "56fcf7b15924c5bbd6185d8639430a3bc38d740362b49549def2ca09d2911d36"
+    },
+    "core.py": {
+      "bytes": 5035,
+      "sha256": "c93d0a6aa386cfaf678c700ca172eae435bed259def8be74c4cc2cf858d93f92"
+    },
+    "driver.py": {
+      "bytes": 3811,
+      "sha256": "984c35f9853798b805d71689f426bf4e84de6786b03907bdd5eb295046047156"
+    },
+    "evaluate.py": {
+      "bytes": 4167,
+      "sha256": "1cfd18fc5ae787090c77173bc2434d3f4aca338cbbdaae27f880d18052479674"
+    }
+  }
+}
