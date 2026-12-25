@@ -490,3 +490,6 @@ async fn actual_provider_delivery_does_not_turn_cold_objective_recovery_into_tas
         PromptRuntimeTerminalOutcomeV1::Delivered
     );
 }
+
+#[path = "prompt_runtime_completed_recovery_tests.rs"]
+mod completed_output;
