@@ -99,6 +99,7 @@ async fn main() -> Result<()> {
         context_query,
         context_delivery: _,
         final_use_authority_config,
+        observed_turn_output: _,
         intelligence,
         timeout_ms,
     } = options;
@@ -248,6 +249,12 @@ fn parse_native_arguments(
             != codex_hepta_infer_worker_host::native_app_server::NativeContextDelivery::Attach
     {
         return Err("signed execution does not support explicit context withholding".into());
+    }
+    // This entrypoint does not attach an observation owner or export writer.
+    if let native_cli::Invocation::Run(options) = &invocation
+        && options.observed_turn_output.is_some()
+    {
+        return Err("signed execution does not support observed turn export".into());
     }
     Ok(invocation)
 }

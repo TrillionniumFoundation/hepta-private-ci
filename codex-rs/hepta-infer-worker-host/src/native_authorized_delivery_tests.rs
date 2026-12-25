@@ -68,3 +68,49 @@ fn signed_entry_rejects_withhold_before_authority_documents_or_stdin() -> Result
     );
     Ok(())
 }
+
+#[test]
+fn signed_entry_rejects_observed_turn_export_before_authority_documents_or_stdin() -> Result<()> {
+    let (journal, output) = if cfg!(windows) {
+        (r"C:\journal", r"C:\observed-turn.json")
+    } else {
+        ("/journal", "/observed-turn.json")
+    };
+    let arguments: Vec<String> = [
+        "--profile",
+        "native-app-server",
+        "--agentd-socket",
+        "/agent.sock",
+        "--agent-id",
+        "agent-1",
+        "--generation",
+        "7",
+        "--model",
+        "model-1",
+        "--journal",
+        journal,
+        "--request-id",
+        "request-1",
+        "--maximum-in-flight",
+        "2",
+        "--final-use-authority-config",
+        "/never-opened-authority.json",
+        "--observed-turn-output",
+        output,
+    ]
+    .into_iter()
+    .map(str::to_string)
+    .collect();
+    let native_cli::Invocation::Run(options) = native_cli::parse(arguments.clone())? else {
+        return Err("native parser did not accept the explicit export option".into());
+    };
+    assert_eq!(options.observed_turn_output, Some(PathBuf::from(output)));
+    assert_eq!(
+        parse_native_arguments(arguments)
+            .err()
+            .ok_or("Observed turn export was not rejected")?
+            .to_string(),
+        "signed execution does not support observed turn export"
+    );
+    Ok(())
+}
