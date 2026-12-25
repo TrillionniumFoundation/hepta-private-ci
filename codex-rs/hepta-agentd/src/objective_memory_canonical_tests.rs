@@ -294,7 +294,38 @@ impl FullFixture {
         ) -> Arc<dyn AgentdIntelligenceInvocationProviderV1>,
         generation_model: Option<(&str, &str)>,
     ) -> Result<Self> {
-        let agentd = InputFixture::start_with_config(wrap, generation_model.is_some()).await;
+        Self::start_original_with_setup(
+            server,
+            observed,
+            wrap,
+            generation_model,
+            crate::intuition_policy_serving::ServingProfile::Development,
+            |_, _, _| {},
+        )
+        .await
+    }
+
+    async fn start_original_with_setup(
+        server: &MockServer,
+        observed: Arc<Observed>,
+        wrap: impl FnOnce(
+            Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        ) -> Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        generation_model: Option<(&str, &str)>,
+        profile: crate::intuition_policy_serving::ServingProfile,
+        setup: impl FnOnce(
+            &Arc<AgentdState>,
+            &mut Option<Arc<std::sync::Mutex<crate::AgentdConfig>>>,
+            &crate::AuthBusObjectiveIngress,
+        ),
+    ) -> Result<Self> {
+        let agentd = InputFixture::start_with_profile_and_setup(
+            wrap,
+            generation_model.is_some(),
+            profile,
+            setup,
+        )
+        .await;
         assert!(
             observed
                 .owner

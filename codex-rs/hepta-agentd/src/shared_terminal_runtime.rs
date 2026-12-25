@@ -523,6 +523,30 @@ impl SharedTerminalRuntimeOwnerV1 {
                     .await?;
                 Reply::Candidate(Box::new(candidate))
             }
+            Request::TrainSupportedBound {
+                policy_id,
+                dataset,
+                profile,
+                source_bindings,
+            } => {
+                let source = self.replay.read_source(&policy_id).await?;
+                let candidate = learning.with_writer(|writer| {
+                    Self::require_admission(state, cancellation)
+                        .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
+                    AgentdSharedReplayHostV1::fit_supported_bound_from_source(
+                        source,
+                        writer,
+                        &dataset,
+                        profile,
+                        source_bindings,
+                        clock.now()?,
+                    )
+                })??;
+                self.replay
+                    .revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
+                    .await?;
+                Reply::Candidate(Box::new(candidate))
+            }
             Request::Publish { candidate, request } => Reply::Publication(Box::new(
                 self.replay
                     .publish_with_ledger_check(

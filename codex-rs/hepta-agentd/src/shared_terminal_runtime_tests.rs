@@ -376,7 +376,7 @@ async fn native_config_rejects_a_different_writer_with_identical_trust() {
 }
 
 #[path = "shared_terminal_runtime_training_tests.rs"]
-mod training;
+pub(crate) mod training;
 
 #[path = "shared_terminal_runtime_historical_tests.rs"]
 mod historical;

@@ -26,7 +26,7 @@ use crate::SharedTerminalRuntimeHandleV1;
 use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 
 #[path = "native_terminal_owners_test_support.rs"]
-mod owners;
+pub(crate) mod owners;
 pub(crate) use owners::WitnessMode;
 pub(crate) use owners::artifact_owner_config;
 pub(crate) use owners::digest;

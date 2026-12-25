@@ -115,14 +115,36 @@ impl InputFixture {
         ) -> Arc<dyn AgentdIntelligenceInvocationProviderV1>,
         retain_original_config: bool,
     ) -> Self {
-        let fixture = if retain_original_config {
-            Fixture::with_profile_and_config(ServingProfile::Development, true).await
+        Self::start_with_profile_and_setup(
+            wrap,
+            retain_original_config,
+            ServingProfile::Development,
+            |_, _, _| {},
+        )
+        .await
+    }
+
+    async fn start_with_profile_and_setup(
+        wrap: impl FnOnce(
+            Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        ) -> Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        retain_original_config: bool,
+        profile: ServingProfile,
+        setup: impl FnOnce(
+            &Arc<AgentdState>,
+            &mut Option<Arc<std::sync::Mutex<crate::AgentdConfig>>>,
+            &AuthBusObjectiveIngress,
+        ),
+    ) -> Self {
+        let mut fixture = if retain_original_config {
+            Fixture::with_profile_and_config(profile, true).await
         } else {
-            Fixture::with_profile(ServingProfile::Development).await
+            Fixture::with_profile(profile).await
         };
         let mut request = request(&fixture, /*sequence*/ 1, &["read"]);
         request.body.authority_epoch = 11;
         sign_request(&fixture, &mut request);
+        setup(&fixture.state, &mut fixture.config, &request);
         let (authority, runner, provider) =
             crate::intelligence_product::memory_request_invocation_fixture(
                 fixture.state.identity(),

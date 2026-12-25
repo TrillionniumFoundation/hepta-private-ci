@@ -392,7 +392,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
 
 // Independent fixture head authority computes the declared genesis projection.
 // The real service must verify this request against its own durable registry.
-pub(super) fn publication_request(
+pub(crate) fn publication_request(
     candidate: &SharedTerminalCandidateV1,
     now: u64,
 ) -> artifacts::LearningArtifactPublishRequestV1 {

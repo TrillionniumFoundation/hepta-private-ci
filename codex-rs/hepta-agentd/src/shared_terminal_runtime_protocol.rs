@@ -130,6 +130,14 @@ pub enum SharedTerminalRuntimeRequestV1 {
         profile: TerminalCellProfileV1,
         source_bindings: Vec<SignedDecisionReplayBindingV1>,
     },
+    /// Fit only explicitly supported cells while retaining the complete Decision
+    /// grammar and every actual Outcome. Unobserved actions receive no cell.
+    TrainSupportedBound {
+        policy_id: Sha256Digest,
+        dataset: Box<DatasetSnapshotReceiptV3>,
+        profile: codex_hepta_bellman_operator::TerminalSupportedCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+    },
     Publish {
         candidate: Box<SharedTerminalCandidateV1>,
         request: Box<LearningArtifactPublishRequestV1>,
@@ -333,6 +341,9 @@ impl SharedTerminalRuntimeHandleV1 {
         if let SharedTerminalRuntimeRequestV1::TrainBound {
             source_bindings, ..
         }
+        | SharedTerminalRuntimeRequestV1::TrainSupportedBound {
+            source_bindings, ..
+        }
         | SharedTerminalRuntimeRequestV1::TrainRetrievalBound {
             source_bindings, ..
         }
@@ -345,8 +356,8 @@ impl SharedTerminalRuntimeHandleV1 {
                 "source relation count",
             ));
         }
-        if let SharedTerminalRuntimeRequestV1::TrainRetrievalSupportedBound { profile, .. } =
-            &request
+        if let SharedTerminalRuntimeRequestV1::TrainRetrievalSupportedBound { profile, .. }
+        | SharedTerminalRuntimeRequestV1::TrainSupportedBound { profile, .. } = &request
         {
             profile
                 .validate_bounds()
