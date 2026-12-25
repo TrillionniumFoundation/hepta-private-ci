@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.selected-leaf.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "logical_candidate_directory": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/selected_leaf_v1",
+  "status": "SOURCE_ONLY_ALL_BLOBS_FULL_READ_BACK; no host materialization, imports, AST, tests, models, reverse, H or refs",
+  "manifest": {
+    "blob_sha": "134ed585c32d83cb0e36cb42cdcf01f0f816f69a",
+    "bytes": 2261,
+    "sha256": "21361c14c87234cb248778b7af09964855bdab6269a2a5f0dd7e66556ab8d573"
+  },
+  "files": [
+    {
+      "name": "selected_leaf.py",
+      "bytes": 12257,
+      "sha256": "f5ae582854ba388e21178a9452c4854bd7a7c8c1239eb28a86187b00f45359af",
+      "blob_sha": "eb63b9900ea5cb03bd6f0fe54a62936b62f29936",
+      "lines": 236
+    },
+    {
+      "name": "test_selected_leaf.py",
+      "bytes": 21542,
+      "sha256": "81705b7d5b6298899c125b1678b0089368797e8517eca68ddbcbeea980b5ca85",
+      "blob_sha": "392391824f3ca74e55c879c14aaeabe2c272402e",
+      "lines": 409
+    },
+    {
+      "name": "PROTOCOL_ZH.md",
+      "bytes": 8937,
+      "sha256": "3af8e3b47a5d5b79c62517d1ec2c02b3813b7c1b8925fb4b54422cfcff871ffc",
+      "blob_sha": "874b2ed67a49e9d7805e890631a332fa5d0e7aa5",
+      "lines": 84
+    },
+    {
+      "name": "model.py",
+      "bytes": 10136,
+      "sha256": "0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16",
+      "blob_sha": "6653e8041cc9214523510f2f23d6d7df3e412929",
+      "lines": 193
+    },
+    {
+      "name": "reference_model.py",
+      "bytes": 10136,
+      "sha256": "0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16",
+      "blob_sha": "6653e8041cc9214523510f2f23d6d7df3e412929",
+      "lines": 193
+    },
+    {
+      "name": "THEORY_ZH.md",
+      "bytes": 21978,
+      "sha256": "75fd8bcb0db99e6225ae8b0719a3688e557a25341b934925c34f25e6edc97caa",
+      "blob_sha": "2c5d729d2aa29b87043ce856804a1600a5f3724b",
+      "lines": 265
+    },
+    {
+      "name": "CASE_PLAN.json",
+      "bytes": 4350,
+      "sha256": "860136576ea4b6b0adbede4e7b98c42bf02b1855c578198c3700b8fc30a04cfc",
+      "blob_sha": "8407241f7422bd0da9aa449ab71e87215938c6e0",
+      "lines": 115
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "bytes": 3635,
+      "sha256": "698dc79aada87e5bdae766bb98373cb9244cdbebbe1efe96787160e65fa3345e",
+      "blob_sha": "197bcae796874a9e9ba380a10fb14406b5aee3f1",
+      "lines": 86
+    },
+    {
+      "name": "SOURCE_MANIFEST.json",
+      "bytes": 2261,
+      "sha256": "21361c14c87234cb248778b7af09964855bdab6269a2a5f0dd7e66556ab8d573",
+      "blob_sha": "134ed585c32d83cb0e36cb42cdcf01f0f816f69a",
+      "lines": 69
+    }
+  ],
+  "source_and_manifest_files_excluding_this_index": 9,
+  "source_and_manifest_bytes_excluding_this_index": 95232,
+  "publication_groups": [
+    {
+      "group": 1,
+      "purpose": "Unchanged complete model and independent reference alias",
+      "files": [
+        "model.py",
+        "reference_model.py"
+      ],
+      "added_lines": 386
+    },
+    {
+      "group": 2,
+      "purpose": "Full unchanged sampling theory and implementation protocol",
+      "files": [
+        "THEORY_ZH.md",
+        "PROTOCOL_ZH.md"
+      ],
+      "added_lines": 349
+    },
+    {
+      "group": 3,
+      "purpose": "Selected dependency evaluator and exact source bindings",
+      "files": [
+        "selected_leaf.py",
+        "SOURCE_BINDINGS.json"
+      ],
+      "added_lines": 322
+    },
+    {
+      "group": 4,
+      "purpose": "Twelve finite synthetic tests including exhaustive weighted-gradient oracle",
+      "files": [
+        "test_selected_leaf.py"
+      ],
+      "added_lines": 409
+    },
+    {
+      "group": 5,
+      "purpose": "Case expectations and immutable inventory",
+      "files": [
+        "CASE_PLAN.json",
+        "SOURCE_MANIFEST.json",
+        "DELIVERY_INDEX.json"
+      ],
+      "added_lines": 354
+    }
+  ],
+  "line_count_scope": "All files are additions at the proposed fresh prefix. These are actual newline counts, not a claim that Git commits have occurred. Root must verify normal-ref Git statistics; each planned group has at most499 additions and zero deletions.",
+  "test_entry": {
+    "script": "test_selected_leaf.py",
+    "must_be_adjacent": [
+      "model.py",
+      "reference_model.py",
+      "selected_leaf.py"
+    ],
+    "runtime_epoch": "Root explicitly binds approved CPU float64 Torch; no default system-interpreter substitution",
+    "actual_H": null,
+    "actual_test_results": null,
+    "source_only_plan": "CASE_PLAN.json"
+  },
+  "unchanged": {
+    "model_source": true,
+    "common_source": true,
+    "train_source": true,
+    "ongoing_600_step_experiments": true,
+    "theory_full_text": true
+  },
+  "new_interface": {
+    "route_samples": "five routes,1..100 each",
+    "contexts": "1..64",
+    "whole_tree_evaluated": false,
+    "proposal_counts": "full support >=ceil(2^20/(8N)); actual q=count/2^20; denominator stopped",
+    "linear_work": "25 operator records; pre-reserved MAC limit and first error retained",
+    "normal_one_per_route_forward_MAC": "32768 per context"
+  },
+  "qualification_scope": "12 finite synthetic tests;23 selected API attempts(10complete+13specified failures),3private importance units,8complete-tree/default references,14reverse calls. All unexecuted.",
+  "normal_forward_budget": {
+    "selected_attempted_mac": 13907008,
+    "selected_returned_mac": 13902912,
+    "reference_returned_mac": 10342912,
+    "combined_attempted_mac": 24249920,
+    "selected_and_unit_moment_exp": 2050,
+    "reference_moment_exp": 3200
+  },
+  "physical_or_training_claims": {
+    "new_training": false,
+    "new_checkpoint": false,
+    "new_physical_qplus": false,
+    "new_AD_execution": false,
+    "actual_speedup": false,
+    "whole_parameter_domain_gradient_equivalence": false
+  }
+}
