@@ -37,7 +37,8 @@ CLOCK = time.perf_counter
 
 
 def panel(path):
-    info = json.loads(Path(__file__).with_name("spikes.json").read_text())
+    manifest = "clock.json" if Path(path).name == "mass.npz" else "spikes.json"
+    info = json.loads(Path(__file__).with_name(manifest).read_text())
     with np.load(path, allow_pickle=False) as archive:
         d = dict(archive)
     for part in ("train", "test"):
