@@ -1003,7 +1003,6 @@ fn validate_neuron_feature_output(
 /// Row reports include outputs and distinct scratch buffers, so subtract only
 /// the output floor before adding scratch across the cohort. These reports are
 /// not measured process RSS.
-#[cfg(test)]
 fn neuron_batch_memory_fits_grant<'a>(
     observations: impl IntoIterator<Item = &'a DriverNeuronFeatureObservation>,
     admission_floor: u64,
