@@ -247,6 +247,7 @@ def codex_rust_crate(
         integration_test_dependency_replacements_by_test = {},
         integration_test_use_unit_test_dependencies = False,
         integration_test_extra_srcs = {},
+        integration_test_features = {},
         integration_test_extra_binaries = {},
         integration_test_library_targets = {},
         integration_test_args = [],
@@ -334,6 +335,8 @@ def codex_rust_crate(
             product library and binary dependencies remain unchanged.
         integration_test_extra_srcs: Source labels keyed by `tests/*.rs` paths,
             including shared test support imported with `#[path]`.
+        integration_test_features: Mapping from `tests/*.rs` paths to additional
+            harness features. Feature-enabled library variants must be explicit.
         integration_test_extra_binaries: Binary labels keyed by integration-test filename stem.
             Only that test receives their runtime data and CARGO_BIN_EXE_* mappings.
         integration_test_library_targets: Own-library variants keyed by generated
@@ -721,6 +724,9 @@ def codex_rust_crate(
         integration_test_kwargs["args"] = integration_test_args
 
     integration_tests = native.glob(["tests/*.rs"], allow_empty = True)
+    for test in integration_test_features.keys():
+        if test not in integration_tests:
+            fail("integration-test profile has no source: {}".format(test))
     integration_test_names = [_integration_test_target_name(name, test) for test in integration_tests]
     for test_name in integration_test_dependency_replacements:
         if test_name not in integration_test_names:
@@ -748,6 +754,7 @@ def codex_rust_crate(
 
     for test in integration_tests:
         extra_test_srcs = integration_test_extra_srcs.get(test, [])
+        test_features = crate_features + integration_test_features.get(test, [])
         test_file_stem = test.removeprefix("tests/").removesuffix(".rs")
         extra_test_binaries = integration_test_extra_binaries.get(test_file_stem, [])
         extra_test_cargo_env = {}
@@ -836,7 +843,7 @@ def codex_rust_crate(
             rust_test(
                 name = integration_test_binary,
                 crate_name = test_crate_name,
-                crate_features = crate_features,
+                crate_features = test_features,
                 crate_root = test,
                 srcs = [test] + extra_test_srcs,
                 data = native.glob(["tests/**"], allow_empty = True) + selected_test_binaries + integration_test_data_extra,
@@ -878,7 +885,7 @@ def codex_rust_crate(
             rust_test(
                 name = test_name,
                 crate_name = test_crate_name,
-                crate_features = crate_features,
+                crate_features = test_features,
                 crate_root = test,
                 srcs = [test] + extra_test_srcs,
                 data = native.glob(["tests/**"], allow_empty = True) + selected_test_binaries + integration_test_data_extra,
@@ -954,7 +961,7 @@ def codex_rust_crate(
         rust_test(
             name = windows_cross_test_binary,
             crate_name = test_crate_name,
-            crate_features = crate_features,
+            crate_features = test_features,
             crate_root = test,
             srcs = [test] + extra_test_srcs,
             data = native.glob(["tests/**"], allow_empty = True) + selected_test_binaries + integration_test_data_extra,
