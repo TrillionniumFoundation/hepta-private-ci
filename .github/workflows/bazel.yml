@@ -30,7 +30,7 @@ jobs:
     # Preserve every test deadline and target.
     # Cold Linux LLVM/V8 builds also exceeded three hours in the private repository.
     # Preserve every target and test deadline while allowing the job to finish.
-    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && (matrix.os == 'macos-15-intel' || matrix.os == 'ubuntu-24.04') && 360 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && (matrix.os == 'macos-15-intel' || matrix.os == 'ubuntu-24.04') && 360 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 240 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -249,9 +249,9 @@ jobs:
     # Split the native Windows Bazel test leg across separate Windows hosts.
     # Build actions and host-loaded proc macros use the same MSVC ABI as the
     # test binaries, avoiding cross-ABI native archive linkage.
-    # Shard 2 was still compiling at its 60-minute cutoff.
-    # Keep shard 1 at 60 minutes and preserve every test deadline and target.
-    timeout-minutes: ${{ (matrix.shard == 2 || matrix.shard == 3 || matrix.shard == 4) && 90 || 60 }}
+    # Cold Windows builds can exceed an hour before reaching all selected tests.
+    # Keep the same target partitions and per-test deadlines for all four shards.
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:

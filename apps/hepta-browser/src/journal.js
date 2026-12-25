@@ -192,6 +192,36 @@ async function closePreserving(handle, primaryError) {
   }
 }
 
+async function readStableBoundedJournal(handle, before) {
+  const size = Number(before.size);
+  const chunks = [];
+  let total = 0;
+  // Probe at most one byte beyond the observed size. A growing file must
+  // not turn the initial capacity check into an unbounded read.
+  while (total <= size) {
+    const length = Math.min(64 * 1024, size - total + 1);
+    const chunk = Buffer.allocUnsafe(length);
+    const { bytesRead } = await handle.read(chunk, 0, length, total);
+    if (bytesRead === 0) break;
+    total += bytesRead;
+    if (total > size) {
+      throw new TypeError("browser journal changed during bounded reading");
+    }
+    chunks.push(chunk.subarray(0, bytesRead));
+  }
+  if (total !== size) {
+    throw new TypeError("browser journal changed during bounded reading");
+  }
+  const after = await handle.stat({ bigint: true });
+  const identityFields = [
+    "dev", "ino", "mode", "nlink", "uid", "gid", "size", "mtimeNs", "ctimeNs",
+  ];
+  if (identityFields.some((field) => before[field] !== after[field])) {
+    throw new TypeError("browser journal changed during bounded reading");
+  }
+  return Buffer.concat(chunks, size).toString("utf8");
+}
+
 async function syncDirectory(path) {
   const noFollow = constants.O_NOFOLLOW ?? 0;
   const directory = constants.O_DIRECTORY ?? 0;
@@ -325,14 +355,14 @@ export class FileBrowserOperationJournal {
     let error = null;
     try {
       await validateCanonicalParent(this.#path);
-      const info = await handle.stat();
-      if (!info.isFile() || info.size > MAX_FILE_BYTES) {
+      const info = await handle.stat({ bigint: true });
+      if (!info.isFile() || info.size > BigInt(MAX_FILE_BYTES)) {
         throw new TypeError("browser journal is not a bounded regular file");
       }
-      if (process.platform !== "win32" && (info.mode & 0o077) !== 0) {
+      if (process.platform !== "win32" && (info.mode & 0o077n) !== 0n) {
         throw new TypeError("browser journal permissions are too broad");
       }
-      bytes = await handle.readFile({ encoding: "utf8" });
+      bytes = await readStableBoundedJournal(handle, info);
     } catch (caught) {
       error = caught;
     }
