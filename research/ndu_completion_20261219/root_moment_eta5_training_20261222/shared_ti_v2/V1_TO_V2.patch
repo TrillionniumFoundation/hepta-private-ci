@@ -1,0 +1,22 @@
+--- a/shared_ti_cases.py
++++ b/shared_ti_cases.py
+@@ -166,1 +166,1 @@
+-        for phase, key in (("attempted", "attempted_linear_mac"), ("returned", "returned_linear_mac")):
++        for phase, cost_field in (("attempted", "attempted_linear_mac"), ("returned", "returned_linear_mac")):
+@@ -176,1 +176,1 @@
+-            record[key] = totals["linear_mac"]
++            record[cost_field] = totals["linear_mac"]
+--- a/run_shared_ti.py
++++ b/run_shared_ti.py
+@@ -15,1 +15,1 @@
+-SOURCE = ROOT / "shared_ti_source_v1"
++SOURCE = ROOT / "shared_ti_source_v2"
+@@ -140,1 +140,1 @@
+-    STAGE, OUTPUT, OUTPUT_CAP = args.stage, ROOT / "shared_ti_pilot_v1", 32 << 20
++    STAGE, OUTPUT, OUTPUT_CAP = args.stage, ROOT / "shared_ti_pilot_v2", 32 << 20
+@@ -142,1 +142,1 @@
+-    need(args.authorization == ROOT / "AUTH_shared_ti_v1.json"
++    need(args.authorization == ROOT / "AUTH_shared_ti_v2.json"
+@@ -157,1 +157,1 @@
+-    record = dict(schema="hepta.shared-TI.owner-result.v1", source_revision=1,
++    record = dict(schema="hepta.shared-TI.owner-result.v1", source_revision=2,

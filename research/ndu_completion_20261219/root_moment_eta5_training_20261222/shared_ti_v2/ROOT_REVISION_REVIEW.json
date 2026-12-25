@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.shared-TI.Root-revision-review.v2",
+  "parent_failed_H": "1a2af4068ae-d253-29e21",
+  "parent_actual_commit": "de1865bea57bc1065931985d7619ca55932629f8",
+  "parent_RESULT": {
+    "bytes": 3676176,
+    "sha256": "e3ebea6837962735a99c703cbe1510763af530aca388d7625e2cf773beafddac"
+  },
+  "fix": "Rename run_cases finally-loop local key to cost_field; Python function-local binding previously hid imported model.key.",
+  "exact_patch": [
+    {
+      "old": "a/shared_ti_cases.py",
+      "next": "b/shared_ti_cases.py",
+      "hunks": 2,
+      "adds": 2,
+      "dels": 2
+    },
+    {
+      "old": "a/run_shared_ti.py",
+      "next": "b/run_shared_ti.py",
+      "hunks": 4,
+      "adds": 4,
+      "dels": 4
+    }
+  ],
+  "exact_forward_and_reverse": true,
+  "new_source_root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/shared_ti_source_v2",
+  "new_output_root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/shared_ti_pilot_v2",
+  "entry_changes": "Only new source/output/AUTH locations and source_revision 2.",
+  "scientific_selection_and_costs_unchanged": true,
+  "prior_failure_preserved": true,
+  "execution_complete": false
+}
