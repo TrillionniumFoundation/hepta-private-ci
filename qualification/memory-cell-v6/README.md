@@ -4,6 +4,17 @@ V6 提供可运行的类型化记忆实验和本地 CLI：写入自己的事件�
 
 完整原始证据的解包、离线复算、源码身份和补充核验见 [DELIVERY.md](DELIVERY.md)。它们可以在不重新训练模型的情况下审查本轮结论。
 
+已有完整归档时，可直接从本地文件校验恢复：
+
+```sh
+python qualification/memory-cell-v6/tools/evidence_archive.py unpack \
+  --index qualification/memory-cell-v6/evidence/ARCHIVE.json \
+  --archive /path/to/v6-evidence.tar.xz \
+  --output work/memory-v6-evidence
+```
+
+省略 `--archive` 时仍读取索引中的分片。显式指定的文件必须通过原索引的长度、摘要和逐文件校验，失败时不会改用分片。目标目录必须不存在；全部校验完成后才一次性发布结果，失败会清理临时恢复内容，已有目标保持不动。不支持排他原子发布的文件系统会报错，不能自动降为覆盖操作。
+
 **生产 organ／TaskFlow 尚未接通这些 cell。** 当前实现包含 Python qualification、Rust 类型与检索验证边界，以及调用现有 context compiler 的 qualification bridge。接入真实 cognitive owner、产品权限、运行生命周期和 provider delivery 仍需生产适配。具体已完成与待接线项见 [native/INTEGRATION.md](native/INTEGRATION.md)，native 复现入口见 [native/README.md](native/README.md)。
 
 ## 1. 环境与已固定版本的 encoder

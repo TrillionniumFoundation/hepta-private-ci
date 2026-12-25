@@ -113,6 +113,9 @@ jobs:
         shell: bash
         run: python -m unittest discover -s .github/scripts -p 'test_run_bazel*.py'
 
+      - name: Test evidence archive recovery on the native host
+        run: python -B -m unittest discover -s qualification/memory-cell-v6/tools -p test_evidence_archive.py -v
+
       - uses: ./.github/actions/setup-ci
 
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
