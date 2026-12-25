@@ -1,0 +1,51 @@
+{
+  "review_type": "Independent read-only mathematical and scope review, sections1-7",
+  "source": {
+    "path": "/workspace/scratch/29c21622cfa1/controlled_input_disclosure/THEORY_ZH.md",
+    "bytes": 16313,
+    "sha256": "1a0e0cc020ae340b6d62f1ef9c56f75c07535e676bedb63fa696bfbd2bbf8f67"
+  },
+  "status": "PASS_with_explicit_finite_and_information_contracts",
+  "checked": [
+    "Finite history Bellman minimizes the complete conditional exponential moment, charges each new cost once, reserves legal stopping on every possible child and stops at the finite horizon.",
+    "For finite common output menu, equality of expected pointwise minima and minimum expected moment is equivalent to a common optimizer on every positive-probability event; fixed additional fee threshold has the stated strict direction.",
+    "Same-input example has global moments1/4+3e^-4/4, e^-7/2, and(e^-31/8+e^-27/8)/2. Adaptive cost g=1/32 is positive on both types; maximum differential path cost5/32 is retained.",
+    "Exact algebra gives adaptive/all ratio(e^-3/8+e^1/8)/2<72/77<1, and all-read moment<1/4<stop moment. No numeric evaluation was used.",
+    "TV expectation bound uses the full target/trajectory/output/random-fee joint law and range(U-L), with TV equal to half L1 in the finite case.",
+    "Sequential maximal coupling gives1-(1-epsilon0) product(1-epsilont) under common policy/randomness and all epsilon in[0,1]; a first disagreement accounts for unsupported later histories.",
+    "Candidate upper moment below exp(-eta*delta) times baseline lower moment implies the requested strict true-law CE comparison. It does not manufacture valid statistical or numerical error bounds.",
+    "Finite deterministic constrained optimum exists only if the class is nonempty; randomized existence additionally requires compact finite simplex products, closed feasibility and continuous NDU including null-event extension.",
+    "Adding optional computation preserves the old NDU supremum only when complete time/state/reward/preference laws of the embedded old policies stay unchanged. Generic non-entropic node subdivision invariance is not assumed."
+  ],
+  "resolved_before_this_final_review": [
+    {
+      "initial_source_sha256": "732094fb4d210a768896300d2ac4800b8e56a3ae11834ecae62b025a420827b8",
+      "clarification": "Explicit0<=epsilon<=1 and clipping larger TV upper bounds to1 before the product bound"
+    },
+    {
+      "clarification": "The same policy must terminate legally under the union of possible true/approximate histories, including nominal-zero but true-positive branches"
+    },
+    {
+      "clarification": "History compression generally requires sufficient conditional information about(X,Y), not beta(Y) alone; existing full-history formula is unchanged"
+    }
+  ],
+  "primary_sources_checked": [
+    {
+      "url": "https://www.auai.org/uai2012/papers/123.pdf",
+      "reference": "Hay, Russell, Tolpin, Shimony, UAI2012, Selecting Computations: Theory and Applications",
+      "scope": "Introduction separates metalevel computation choice and object-level action; section2 explicitly discusses adding time or past total cost to the state for budget/deadline constraints."
+    },
+    {
+      "url": "https://proceedings.mlr.press/r10/hay12a.html",
+      "scope": "Author/title/2012 conference bibliographic attribution verified; this review does not import its empirical results."
+    }
+  ],
+  "limits": [
+    "No scientific code imported or executed",
+    "No new arrays, model, experiments or qualification",
+    "No claim of actual same-input media benefit or a measured controller tariff",
+    "The ideal output/Bellman menus are not free implementations",
+    "The finite existence argument is neither a universal Hepta representation theorem nor a neural global-optimality guarantee",
+    "Nominal or learned laws need separate calibration and shared-policy admissibility before applying the robust gate"
+  ]
+}
