@@ -293,21 +293,27 @@ impl AnchoredPlasticityWriterV1 {
         })
     }
 
-    pub const fn state(&self) -> PlasticityWriterStateV1 {
-        self.state
+    /// Cached writer health, including sticky integrity failures discovered by
+    /// registry reads. This observation does not authenticate current file bytes.
+    pub fn state(&self) -> PlasticityWriterStateV1 {
+        if self.registry.is_poisoned() {
+            PlasticityWriterStateV1::Poisoned
+        } else {
+            self.state
+        }
     }
 
     pub fn current_anchor(
         &self,
     ) -> Result<Option<DurableRegistryAnchorV1>, DurableProposalRegistryError> {
-        if self.state != PlasticityWriterStateV1::Healthy {
+        if self.state() != PlasticityWriterStateV1::Healthy {
             return Err(DurableProposalRegistryError::Poisoned);
         }
         self.registry.current_anchor()
     }
 
     pub fn record_count(&self) -> Result<usize, DurableProposalRegistryError> {
-        if self.state != PlasticityWriterStateV1::Healthy {
+        if self.state() != PlasticityWriterStateV1::Healthy {
             return Err(DurableProposalRegistryError::Poisoned);
         }
         self.registry.record_count()
@@ -669,41 +675,305 @@ pub fn propose_authenticated_parameter_plasticity_v1(
     anchor_committer: &mut impl PlasticityAnchorCommitterV1,
     now: u64,
 ) -> Result<ParameterPlasticityProductReceiptV1, ParameterPlasticityProductErrorV1> {
+    propose_authenticated_parameter_plasticity_with_final_time_v1(
+        request,
+        verifier,
+        writer,
+        anchor_committer,
+        now,
+        || Ok(now),
+    )
+}
+
+/// Authenticate and prepare the proposal, then obtain host-controlled final
+/// verification time after registry integrity/preflight work, immediately before
+/// changing writer state or appending.
+/// The callback must fail closed if host admission is no longer valid.
+pub fn propose_authenticated_parameter_plasticity_with_final_time_v1(
+    request: ParameterPlasticityProductRequestV1,
+    verifier: &LearningEvidenceVerifierV1,
+    writer: &mut AnchoredPlasticityWriterV1,
+    anchor_committer: &mut impl PlasticityAnchorCommitterV1,
+    now: u64,
+    final_time: impl FnOnce() -> Result<u64, ParameterPlasticityProductErrorV1>,
+) -> Result<ParameterPlasticityProductReceiptV1, ParameterPlasticityProductErrorV1> {
     use ParameterPlasticityProductErrorV1 as E;
 
-    if writer.state != PlasticityWriterStateV1::Healthy {
+    if writer.state() != PlasticityWriterStateV1::Healthy {
         return Err(E::Registry(DurableProposalRegistryError::Poisoned));
     }
-    let expected_registry_predecessor = request.expected_registry_predecessor;
-    let generated_generator_digest = request.generated.generator_digest;
-    let ParameterPlasticityProductBindingV1 {
-        proposal,
+    verify_generated_parameter_candidates_v3(
+        request.generator_profile.clone(),
+        &request.generated,
+    )?;
+    verify_generator_coverage_receipt_v1(
+        &request.generator_profile,
+        &request.generated,
+        &request.coverage,
+    )?;
+    validate_admission_binding(&request)?;
+    if request.evaluations.len() > request.generated.candidates.len() {
+        return Err(E::Binding("candidate evaluation limit"));
+    }
+    let mut temporal_evidence = vec![
+        request.generator_attestation.clone(),
+        request.admission_attestation.clone(),
+        request.coverage_attestation.clone(),
+    ];
+    temporal_evidence.extend(request.no_change_attestation.iter().cloned());
+    for evaluation in &request.evaluations {
+        temporal_evidence.extend([
+            evaluation.evidence.generator_plan.clone(),
+            evaluation.evidence.evaluator_bundle.clone(),
+        ]);
+    }
+
+    let generator_payload = parameter_generator_signing_payload_v3(&request.generated);
+    let generator = verifier
+        .verify(
+            LearningEvidenceRoleV1::Generator,
+            &request.generator_attestation,
+            &generator_payload,
+            now,
+        )
+        .map_err(E::GeneratorEvidence)?;
+    let admission_payload = plasticity_admission_signing_payload_v1(&request.admission);
+    let observer = verifier
+        .verify(
+            LearningEvidenceRoleV1::Observer,
+            &request.admission_attestation,
+            &admission_payload,
+            now,
+        )
+        .map_err(E::AdmissionEvidence)?;
+    verify_signed_role_separation(&generator, &observer, now).map_err(E::AdmissionEvidence)?;
+    let coverage_payload = generator_coverage_signing_payload_v1(&request.coverage);
+    let coverage_observer = verifier
+        .verify(
+            LearningEvidenceRoleV1::Observer,
+            &request.coverage_attestation,
+            &coverage_payload,
+            now,
+        )
+        .map_err(E::CoverageEvidence)?;
+    verify_signed_role_separation(&generator, &coverage_observer, now)
+        .map_err(E::CoverageEvidence)?;
+    if coverage_observer.principal() != observer.principal() {
+        return Err(E::Binding("coverage observer identity"));
+    }
+
+    if request.generator_attestation.objective_digest != request.admission.objective_digest
+        || request.admission_attestation.objective_digest != request.admission.objective_digest
+        || request.coverage_attestation.objective_digest != request.admission.objective_digest
+    {
+        return Err(E::Binding("objective trust context"));
+    }
+
+    let update_candidates = request
+        .generated
+        .candidates
+        .iter()
+        .filter(|candidate| candidate.kind == ParameterCandidateKindV2::Update)
+        .collect::<Vec<_>>();
+    let disposition = match request.coverage.terminal {
+        GeneratorCoverageTerminalV1::UpdateCandidates if !update_candidates.is_empty() => {
+            ParameterPlasticityDispositionV1::UpdateCandidates
+        }
+        GeneratorCoverageTerminalV1::NoAdmissibleUpdate if update_candidates.is_empty() => {
+            ParameterPlasticityDispositionV1::NoAdmissibleUpdate
+        }
+        GeneratorCoverageTerminalV1::ZeroEligibleSignals if update_candidates.is_empty() => {
+            ParameterPlasticityDispositionV1::ZeroEligibleSignals
+        }
+        GeneratorCoverageTerminalV1::PolicyDisabledUpdates if update_candidates.is_empty() => {
+            ParameterPlasticityDispositionV1::PolicyDisabledUpdates
+        }
+        _ => return Err(E::Binding("generator coverage terminal")),
+    };
+
+    let mut evaluations = BTreeMap::new();
+    for evaluation in request.evaluations {
+        let key = evaluation.bundle.candidate_id.clone();
+        if evaluations.insert(key.clone(), evaluation).is_some() {
+            return Err(E::DuplicateEvaluation(key.to_string()));
+        }
+    }
+
+    let mut evaluator_id: Option<StableId> = None;
+    let mut evaluation_binding = b"hepta.intelligence.plasticity-evaluations.v1\0".to_vec();
+
+    if disposition.requires_no_change_attestation() {
+        if let Some(unexpected) = evaluations.keys().next() {
+            return Err(E::UnexpectedEvaluation(unexpected.to_string()));
+        }
+        let attestation = request
+            .no_change_attestation
+            .as_ref()
+            .ok_or(E::MissingNoChangeAttestation)?;
+        let payload = no_change_disposition_signing_payload_v1(
+            &request.generated,
+            &request.admission,
+            disposition,
+        )?;
+        let evaluator = verifier
+            .verify(
+                LearningEvidenceRoleV1::Evaluator,
+                attestation,
+                &payload,
+                now,
+            )
+            .map_err(|error| E::Evaluation(SignedEvaluationError::Evidence(error)))?;
+        verify_signed_independent_roles_v1(&observer, &evaluator, now)
+            .map_err(|error| E::Evaluation(SignedEvaluationError::Evidence(error)))?;
+        verify_signed_independent_roles_v1(&coverage_observer, &evaluator, now)
+            .map_err(|error| E::Evaluation(SignedEvaluationError::Evidence(error)))?;
+        verify_signed_independent_roles_v1(&generator, &evaluator, now)
+            .map_err(|error| E::Evaluation(SignedEvaluationError::Evidence(error)))?;
+        if attestation.objective_digest != request.admission.objective_digest {
+            return Err(E::Binding("no-change evaluation trust context"));
+        }
+        evaluator_id = Some(evaluator.principal().principal_id.clone());
+        evaluation_binding.extend_from_slice(&payload);
+        evaluation_binding.extend_from_slice(attestation_digest(attestation).as_array());
+        evaluation_binding.extend_from_slice(verifier.trust_digest().as_array());
+    } else if request.no_change_attestation.is_some() {
+        return Err(E::UnexpectedNoChangeAttestation);
+    }
+
+    for candidate in update_candidates {
+        let candidate_id = candidate.candidate_id.clone();
+        let CandidateEvaluationAdmissionV1 {
+            bundle,
+            metric_roles,
+            evidence,
+        } = evaluations
+            .remove(&candidate_id)
+            .ok_or_else(|| E::MissingEvaluation(candidate_id.to_string()))?;
+        if bundle.candidate_id != candidate_id
+            || bundle.baseline_id != request.admission.baseline_id
+            || bundle.objective_digest != request.admission.objective_digest
+            || bundle.dataset_digest != request.admission.dataset_digest
+            || &bundle.generator != generator.principal()
+        {
+            return Err(E::Binding("candidate evaluation lineage"));
+        }
+        let this_evaluator = bundle.evaluator.principal_id.clone();
+        if evaluator_id
+            .as_ref()
+            .is_some_and(|existing| existing != &this_evaluator)
+        {
+            return Err(E::EvaluatorMismatch);
+        }
+        evaluator_id.get_or_insert(this_evaluator);
+
+        let evaluator_payload = evaluation_signing_payload_v2(&bundle, &metric_roles)
+            .map_err(|error| E::Evaluation(error.into()))?;
+        let evaluator = verifier
+            .verify(
+                LearningEvidenceRoleV1::Evaluator,
+                &evidence.evaluator_bundle,
+                &evaluator_payload,
+                now,
+            )
+            .map_err(|error| E::Evaluation(SignedEvaluationError::Evidence(error)))?;
+        if evaluator.principal() != &bundle.evaluator {
+            return Err(E::Evaluation(SignedEvaluationError::IdentityBinding));
+        }
+        verify_signed_independent_roles_v1(&observer, &evaluator, now)
+            .map_err(|error| E::Evaluation(SignedEvaluationError::Evidence(error)))?;
+        verify_signed_independent_roles_v1(&coverage_observer, &evaluator, now)
+            .map_err(|error| E::Evaluation(SignedEvaluationError::Evidence(error)))?;
+
+        let decision =
+            decide_with_signed_evidence_v2(bundle, metric_roles, &evidence, verifier, now)
+                .map_err(E::Evaluation)?;
+        if decision.decision.disposition
+            != IndependentEvaluationDispositionV1::EligibleForIndependentSelection
+        {
+            return Err(E::Ineligible(decision.decision.disposition));
+        }
+        push_id(&mut evaluation_binding, &candidate_id);
+        evaluation_binding.extend_from_slice(decision.decision.evidence_digest.as_array());
+        evaluation_binding.extend_from_slice(decision.authentication_digest.as_array());
+        evaluation_binding.extend_from_slice(decision.trust_digest.as_array());
+    }
+    if let Some(unexpected) = evaluations.keys().next() {
+        return Err(E::UnexpectedEvaluation(unexpected.to_string()));
+    }
+    let evaluator_id = evaluator_id.ok_or(E::NoUpdateCandidate)?;
+    let candidate_evaluation_digest = Digest32::of_bytes(&evaluation_binding);
+    let generator_authentication_digest = attestation_digest(&request.generator_attestation);
+    let admission_authentication_digest = attestation_digest(&request.admission_attestation);
+    let coverage_authentication_digest = attestation_digest(&request.coverage_attestation);
+    let mut governed_evaluation = b"hepta.intelligence.plasticity-governed-admission.v1\0".to_vec();
+    governed_evaluation.push(disposition.tag());
+    for digest in [
+        candidate_evaluation_digest,
         generator_authentication_digest,
         admission_authentication_digest,
         coverage_authentication_digest,
-        coverage_digest,
-        evaluation_digest,
-        disposition,
-    } = validate_authenticated_parameter_plasticity_v1(request, verifier, now)?;
+        request.coverage.coverage_digest,
+        request.admission.owner_evidence_set_digest,
+        request.generated.generator_digest,
+        verifier.trust_digest(),
+    ] {
+        governed_evaluation.extend_from_slice(digest.as_array());
+    }
+    let evaluation_digest = Digest32::of_bytes(&governed_evaluation);
 
-    writer.state = PlasticityWriterStateV1::AppendPendingAnchor;
-    let registry = match writer
-        .registry
-        .append_v2(expected_registry_predecessor, proposal.clone())
-    {
+    let proposal = propose_v2(ParameterProposalRequestV2 {
+        proposal_id: request.proposal_id,
+        proposer_id: generator.principal().principal_id.clone(),
+        evaluator_id,
+        selected_artifact_digest: request.generated.selected_artifact_digest,
+        window: request.generated.window.clone(),
+        baseline_generation: request.admission.baseline_generation,
+        candidate_generation: request.admission.candidate_generation,
+        dataset_digest: request.admission.dataset_digest,
+        update_rule_digest: request.admission.update_rule_digest,
+        modulator_digest: request.admission.modulator_digest,
+        modulator_broadcast_digest: request.admission.modulator_broadcast_digest,
+        eligibility_digest: request.admission.eligibility_digest,
+        evaluation_digest,
+        rollback_predecessor_digest: request.admission.selected_artifact_digest,
+        norm_layers: request.generated.norm_layers.clone(),
+        candidates: request.generated.candidates.clone(),
+    })?;
+
+    let writer_state = &mut writer.state;
+    let registry = match writer.registry.append_v2_with_final_admission(
+        request.expected_registry_predecessor,
+        proposal.clone(),
+        || {
+            let final_now = final_time()?;
+            if final_now < now {
+                return Err(E::Binding("final verification clock regressed"));
+            }
+            for evidence in &temporal_evidence {
+                verifier
+                    .revalidate_authenticated_evidence_time(evidence, final_now)
+                    .map_err(|error| E::Evaluation(SignedEvaluationError::Evidence(error)))?;
+            }
+            *writer_state = PlasticityWriterStateV1::AppendPendingAnchor;
+            Ok(())
+        },
+    ) {
         Ok(receipt) => receipt,
         Err(error) => {
             writer.state = if matches!(
                 error,
-                DurableProposalRegistryError::Indeterminate
-                    | DurableProposalRegistryError::Poisoned
-                    | DurableProposalRegistryError::Io(_)
+                E::Registry(
+                    DurableProposalRegistryError::Corrupt
+                        | DurableProposalRegistryError::Indeterminate
+                        | DurableProposalRegistryError::Poisoned
+                        | DurableProposalRegistryError::Io(_)
+                )
             ) {
                 PlasticityWriterStateV1::Poisoned
             } else {
                 PlasticityWriterStateV1::Healthy
             };
-            return Err(E::Registry(error));
+            return Err(error);
         }
     };
     let committed_registry_anchor = match writer.registry.current_anchor() {
@@ -733,11 +1003,11 @@ pub fn propose_authenticated_parameter_plasticity_v1(
         proposal.proposal_digest,
         registry.frame_digest,
         committed_registry_anchor.frame_digest,
-        generated_generator_digest,
+        request.generated.generator_digest,
         generator_authentication_digest,
         admission_authentication_digest,
         coverage_authentication_digest,
-        coverage_digest,
+        request.coverage.coverage_digest,
         evaluation_digest,
     ] {
         composition.extend_from_slice(digest.as_array());
@@ -748,7 +1018,7 @@ pub fn propose_authenticated_parameter_plasticity_v1(
         generator_authentication_digest,
         admission_authentication_digest,
         coverage_authentication_digest,
-        coverage_digest,
+        coverage_digest: request.coverage.coverage_digest,
         evaluation_digest,
         disposition,
         committed_registry_anchor,
