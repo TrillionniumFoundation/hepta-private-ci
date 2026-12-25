@@ -331,3 +331,182 @@
     "RESULT.json": {
       "bytes": 4646628,
       "sha256": "becf7456bdf0662195f190bc7e46a23a954cf795fb53f0562a5d95b153dd17a2"
+    },
+    "OUTPUT_MANIFEST.json": {
+      "bytes": 1736,
+      "sha256": "18e6148e7df9ff9eadc6689255b57da9143ee5ae7c69af1febef447d36e43208"
+    },
+    "PATCHED_TREE_MANIFEST.json": {
+      "bytes": 1782434,
+      "sha256": "a404b0ba10577b3eca486eacc680e5f185dc7a447d0d1397e7372505badcdea3"
+    }
+  },
+  "fixture_write_calls": 0,
+  "installed_fixture_read_only": true,
+  "actual_v13_H": {
+    "job_id": "1a2ae7d222e-d253-28ba2",
+    "request_digest": "f968c372ce1de7c99baf1d40ee9ce4c6103877af1e11df4ac7fcda7a43b02f88",
+    "exit_code": -15,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "timed_out": false,
+    "cancelled": true
+  },
+  "actual_v13_observed_files": {
+    "AUDIO_FIXTURE_BEFORE.rs": {
+      "bytes": 18372,
+      "sha256": "fd26e6539faaa7ff23116e4a585a62021750a373ab500e0623a9b6683c486644"
+    },
+    "commands/compile_real_worker_host.argv.json": {
+      "bytes": 550,
+      "sha256": "f16c221eea9d631a1f0869c5bf0acb8b4ded6c15600f05167e5bc53fd6c64c24"
+    },
+    "commands/compile_real_worker_host.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/compile_real_worker_host.stdin.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/six_explicit_profile_tests.argv.json": {
+      "bytes": 551,
+      "sha256": "e7b80691280a6edd1100c67bacd44b5445f19ad3a616605089c4b022253ad441"
+    },
+    "commands/six_explicit_profile_tests.receipt.json": {
+      "bytes": 17314,
+      "sha256": "41427626f5c8197383763c3ada8a15ab0dc40b8dcb7360de0897c027d931910a"
+    },
+    "commands/six_explicit_profile_tests.stderr.bin": {
+      "bytes": 796,
+      "sha256": "22352b6835a1fe988e398c0c85aa44f457fb0591b787e545ff4a53fa4090e65b"
+    },
+    "commands/six_explicit_profile_tests.stdin.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/six_explicit_profile_tests.stdout.bin": {
+      "bytes": 680,
+      "sha256": "795f87ab54ebe9cd9d3c3617ef80a2437e66a2d49735a0236f2f1b1edb7ad0ca"
+    },
+    "PATCHED_TREE_MANIFEST.json": {
+      "bytes": 1782434,
+      "sha256": "9722fa942810e83d1297474ab2b87359d876594a6129d2d63c793f6472bd4b48"
+    },
+    "commands/compile_real_worker_host.stdout.bin": {
+      "bytes": 1566811,
+      "sha256": "0990ebde3572dd87a8605fcc34001ccd29c2ca84d25828fa3fde51e149fb890e"
+    }
+  },
+  "actual_v13_absent": [
+    "RESULT.json",
+    "OUTPUT_MANIFEST.json",
+    "commands/compile_real_worker_host.receipt.json"
+  ],
+  "original_case_names_filters_and_order_unchanged": true,
+  "only_live_build_parameter_change": {
+    "old_jobs": 2,
+    "new_jobs": 1,
+    "commands": [
+      "six_explicit_profile_tests",
+      "compile_real_worker_host"
+    ],
+    "historical_v13_v14_jobs": 2
+  },
+  "actual_v14_H": {
+    "job_id": "1a2aeb55947-d253-29212",
+    "request_digest": "c9ee7a47842ded3519533807aea6c70b8997de89a4771d15bf8c8c9587a508cc",
+    "exit_code": -15,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "timed_out": false,
+    "cancelled": true
+  },
+  "actual_v14_observed_files": {
+    "PATCHED_TREE_MANIFEST.json": {
+      "bytes": 1782434,
+      "sha256": "9722fa942810e83d1297474ab2b87359d876594a6129d2d63c793f6472bd4b48"
+    },
+    "commands/compile_real_worker_host.argv.json": {
+      "bytes": 550,
+      "sha256": "f16c221eea9d631a1f0869c5bf0acb8b4ded6c15600f05167e5bc53fd6c64c24"
+    },
+    "commands/compile_real_worker_host.stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/compile_real_worker_host.stdin.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/compile_real_worker_host.stdout.bin": {
+      "bytes": 1566811,
+      "sha256": "4d5ae2e1f094dd463a19a41e6e1a1c652bde07bf99d68b15aa2bad21ce0686af"
+    },
+    "commands/six_explicit_profile_tests.argv.json": {
+      "bytes": 551,
+      "sha256": "e7b80691280a6edd1100c67bacd44b5445f19ad3a616605089c4b022253ad441"
+    },
+    "commands/six_explicit_profile_tests.receipt.json": {
+      "bytes": 18188,
+      "sha256": "ccc5a314060064ccd88e71df5bcb46b1ea474cf6d99f2595b9a6fdf90f1c6f34"
+    },
+    "commands/six_explicit_profile_tests.stderr.bin": {
+      "bytes": 796,
+      "sha256": "c357a229f4cf6cc841239cca3d421a61e155198fbf14268a9084f008ac1a9016"
+    },
+    "commands/six_explicit_profile_tests.stdin.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/six_explicit_profile_tests.stdout.bin": {
+      "bytes": 680,
+      "sha256": "795f87ab54ebe9cd9d3c3617ef80a2437e66a2d49735a0236f2f1b1edb7ad0ca"
+    }
+  },
+  "actual_v14_absent": [
+    "RESULT.json",
+    "OUTPUT_MANIFEST.json",
+    "commands/compile_real_worker_host.receipt.json"
+  ],
+  "actual_v14_published_cause": {
+    "publication": "96f08eb8e41982e34d567b293fdb1e94cecf1549",
+    "unit": "hepta-runtime-job-1a2aeb55947-d253-29212.service",
+    "invocation": "eeb7cdaa0d754e69a48503c5587fa489",
+    "unit_result": "oom-kill",
+    "memory_peak_bytes": 4294967296,
+    "memory_swap_peak_bytes": 0,
+    "journal": {
+      "blob": "4de806f105bfc962edb6d3f80a5f2964e822ae30",
+      "bytes": 7552,
+      "sha256": "00d06692d02b7aa8509afba9c78462d6dec27516eb19edef51c380d05ec7db9b",
+      "records": 5
+    },
+    "exact_signal_sender_directly_observed": false
+  },
+  "actual_v14_publication": "96f08eb8e41982e34d567b293fdb1e94cecf1549",
+  "evidence_read_delta": {
+    "scope": "v14 ten observed raw files; all v13 and earlier reads remain unchanged; no raw output embedding",
+    "outer_source_identity_passes": 2,
+    "outer_source_identity_files_per_pass": 10,
+    "outer_source_identity_bytes": 6740020,
+    "compact_oom_passes": 2,
+    "compact_oom_files_per_pass": 10,
+    "compact_oom_bytes": 6740020,
+    "total_new_fullfile_returned_bytes": 13480040,
+    "new_complete_file_EOF_reservations": 40,
+    "normal_full_chunk_read_block_calls": 76,
+    "short_reads_still_charged_to_original_call_cap": true,
+    "charged_to_original_caps": true,
+    "compact_summaries_limit_bytes_each": 16384,
+    "full_raw_files_not_embedded_in_RESULT": true,
+    "no_added_whole_tree_pass": true,
+    "additional_source_and_authority_bytes_reported_in_final_map": true
+  }
+}
