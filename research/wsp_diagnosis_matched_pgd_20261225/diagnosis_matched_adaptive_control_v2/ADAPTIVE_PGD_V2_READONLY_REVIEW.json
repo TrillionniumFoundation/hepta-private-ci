@@ -1,0 +1,67 @@
+{
+  "checked": [
+    "The reused exact G/N produces the same row-restricted gradient and objective C+(D dot g-D dot N)/2 as the original H/T quadratic.",
+    "Any positive dyadic lambda gives the valid residual-corrected FW upper bound; lambda need not equal the optimal multiplier.",
+    "The original exact projected-residual contraction and strict F32 rounding-cell bounds receive the same frozen R and downward step; g2>0 and ball conditions are checked.",
+    "Initialization and all update/projection/progress statements retain the original fixed-1024 prefix; the changed termination decision occurs only after a completed scheduled checkpoint.",
+    "Each check receives a copy of D, persists it before proof, and verifies that it does not mutate the original iterate. The first strict cell proof is the sole early final candidate.",
+    "The v2 directory fsync chain closes the newly-created nested directory window before the proof. Earlier INPUT_BRIDGES persistence records case entries at result-root level.",
+    "The returned final D and serialized head are checked against the last persisted proof. Bias, encoder and noneditable tensors remain byte identical.",
+    "All six final candidates are sealed before any prior final-state or cached quality read. Complete four-tensor equality is required for old aggregate reuse; a mismatch remains quality unknown.",
+    "validate_inputs reads only the original checkpoint/H/T bridge and constructs exact sufficient statistics. The old fit_case/direct-reference routine is not invoked by this path."
+  ],
+  "conclusion": "No mathematical or non-oracle stopping blocker identified; the fixed one-attempt protocol can proceed under its stated environment.",
+  "limitations": [
+    "Normal non-optimized Python is required because mathematical guards use assert. The authorized launcher must not use -O.",
+    "The soft-CPU handler remains enabled during the final cleanup, with one second until the hard cap. A repeated signal can interrupt cleanup; already durable prefix states remain evidence and missing final receipts must remain incomplete.",
+    "The strict cell certificate concerns quantization of the unique continuous ball optimum, not global discrete F32 optimization or task quality.",
+    "The schedule was designed after exposure to older traces and final results. It is prospective for this run, not an independent model-quality experiment.",
+    "Cached predictions are earlier retained measurements after complete-model byte identity, not new forward executions."
+  ],
+  "new_qualification_optimizer_gradient_solver_model_or_reference_array_calls": 0,
+  "only_common_program_difference_vs_unexecuted_v1": "checkpoint_check.py: import os and fsync arm/checks/case directories before proof",
+  "reviewed": {
+    "DIRECTORY_DURABILITY_DIFF.txt": {
+      "bytes": 825,
+      "sha256": "be1d66caace7b420ad0b746f0b53a4a8a1d6d389e67c7add5b5864216af0c026"
+    },
+    "PROTOCOL.json": {
+      "bytes": 7351,
+      "sha256": "f8a0a57e681ce5d7742217680cc293e7e8a407916a03d08ecd2d92373e320409"
+    },
+    "adaptive_driver.py": {
+      "bytes": 4091,
+      "sha256": "ebf885f3c9250817d5d128927e5bca32100dad63ae13be62f96a711737e3b735"
+    },
+    "adaptive_fit.py": {
+      "bytes": 6521,
+      "sha256": "8d1cb114aec2f25e12b34124517fdd6775ac3619119f0a4dde0dbb6435d8b86c"
+    },
+    "checkpoint_check.py": {
+      "bytes": 2555,
+      "sha256": "a32cfd2e93e26f3c28759f6c66b74051bbf90c817d7311890cf9d816c2a31a17"
+    },
+    "postseal_cache.py": {
+      "bytes": 3243,
+      "sha256": "7dd525cbd6c4b77c33a183bccf521d46fc825d1de3f1c520b71993d1464b0b03"
+    },
+    "qualification.py": {
+      "bytes": 2469,
+      "sha256": "c2ed480907ad9613495979f4d9d9b074e51a544171186e3bba0a35b1ffc23516"
+    },
+    "run_once.py": {
+      "bytes": 7440,
+      "sha256": "e9c44dd0232c9c1c50d90c66251eec80c5cc7a29029caa2a700f107fb1e363b7"
+    },
+    "stop_rule.py": {
+      "bytes": 2544,
+      "sha256": "29ecc571b570487d560eb062fa87c73cf065394e79940f41aeddae003dbb22d2"
+    }
+  },
+  "schema": "hepta-adaptive-PGD-v2-readonly-review-v1",
+  "source_freeze": {
+    "bytes": 6452,
+    "sha256": "8a5b762b5e607dd90816d56d571eabf414d1ee6056cbd99f4f4371b6549857e5"
+  },
+  "verified_frozen_program_and_dependency_files": 26
+}

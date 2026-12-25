@@ -1,0 +1,86 @@
+{
+  "append_only": true,
+  "result_SHA256": "6ca0d034b2bc5a44b2690f178ac26886a4f538ad33f73e40d9dff6d51e780338",
+  "executed_fit_source_SHA256": "8d1cb114aec2f25e12b34124517fdd6775ac3619119f0a4dde0dbb6435d8b86c",
+  "entries": [
+    {
+      "case": "MNIST_7_1001",
+      "domain": "full",
+      "field": "projection_inside_count",
+      "reported": 992,
+      "correct_derived_count": 0,
+      "actual_updates": 32,
+      "outside_count": 32,
+      "maximum_steps": 1024,
+      "cause": "Frozen reporter used maximum steps minus outside, not actual updates minus outside.",
+      "frozen_source_or_result_modified": false,
+      "scientific_state_effect": false
+    },
+    {
+      "case": "MNIST_7_1001",
+      "domain": "row",
+      "field": "projection_inside_count",
+      "reported": 992,
+      "correct_derived_count": 0,
+      "actual_updates": 32,
+      "outside_count": 32,
+      "maximum_steps": 1024,
+      "cause": "Frozen reporter used maximum steps minus outside, not actual updates minus outside.",
+      "frozen_source_or_result_modified": false,
+      "scientific_state_effect": false
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "domain": "full",
+      "field": "projection_inside_count",
+      "reported": 992,
+      "correct_derived_count": 0,
+      "actual_updates": 32,
+      "outside_count": 32,
+      "maximum_steps": 1024,
+      "cause": "Frozen reporter used maximum steps minus outside, not actual updates minus outside.",
+      "frozen_source_or_result_modified": false,
+      "scientific_state_effect": false
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "domain": "row",
+      "field": "projection_inside_count",
+      "reported": 992,
+      "correct_derived_count": 0,
+      "actual_updates": 32,
+      "outside_count": 32,
+      "maximum_steps": 1024,
+      "cause": "Frozen reporter used maximum steps minus outside, not actual updates minus outside.",
+      "frozen_source_or_result_modified": false,
+      "scientific_state_effect": false
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "domain": "full",
+      "field": "projection_inside_count",
+      "reported": 992,
+      "correct_derived_count": 0,
+      "actual_updates": 32,
+      "outside_count": 32,
+      "maximum_steps": 1024,
+      "cause": "Frozen reporter used maximum steps minus outside, not actual updates minus outside.",
+      "frozen_source_or_result_modified": false,
+      "scientific_state_effect": false
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "domain": "row",
+      "field": "projection_inside_count",
+      "reported": 992,
+      "correct_derived_count": 0,
+      "actual_updates": 32,
+      "outside_count": 32,
+      "maximum_steps": 1024,
+      "cause": "Frozen reporter used maximum steps minus outside, not actual updates minus outside.",
+      "frozen_source_or_result_modified": false,
+      "scientific_state_effect": false
+    }
+  ],
+  "statement": "The erroneous value 992 is derived from the cap1024. Actual32-outside32=0 for each arm. It is a reporting error and did not participate in updates, proofs, or candidate selection."
+}
