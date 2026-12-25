@@ -152,6 +152,15 @@ impl HcsnQviAllBoundaryControlModelV2 {
     pub fn output_model(&self) -> &HcsnQviBoundaryOutputModelV2 { &self.output }
 }
 
+#[path = "hcsn_qvi_all_boundary_execution.rs"]
+mod execution;
+pub use execution::HcsnQviAllBoundaryActionV2;
+pub use execution::HcsnQviAllBoundaryDecisionV2;
+pub use execution::HcsnQviAllBoundaryExecutionKindV2;
+pub use execution::HcsnQviAllBoundaryExecutionV2;
+pub use execution::HcsnQviAllBoundaryRouteV2;
+pub use execution::HcsnQviAllBoundarySelectionV2;
+
 #[cfg(test)]
 #[path = "hcsn_qvi_all_boundary_control_tests.rs"]
 mod tests;
