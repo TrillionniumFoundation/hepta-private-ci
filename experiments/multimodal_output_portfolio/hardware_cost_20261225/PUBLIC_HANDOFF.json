@@ -1,0 +1,109 @@
+{
+  "boundary": {
+    "A": "unchanged whole Rust API plus separate result drop",
+    "B_internal_phase_observer": "not implemented; remains explicit blocker",
+    "C": "same-host batch-one Python whole model plus actual PNG/token codecs",
+    "HIA_calls": 0,
+    "NDU_quality_evaluations": 0,
+    "confirmation_rows": 0,
+    "cost_unit_changes": 0,
+    "encoder_carry_actor_head_isolated_times": false
+  },
+  "build": [
+    "cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "--release",
+    "-p",
+    "codex-hepta-neuron",
+    "--example",
+    "hcsn_qvi_cost_api"
+  ],
+  "execution_not_started": {
+    "cost_codec_calls": 0,
+    "cost_model_calls": 0,
+    "cost_timing_runs": 0,
+    "old350_72_1024_repeats": 0,
+    "rust_cost_builds": 0,
+    "rust_cost_tests": 0
+  },
+  "failure_policy": "first failed child terminal; original stdout/stderr/rows/current mismatch words retained; no retry/shortening/threshold change",
+  "first_qualification_model_calls": 5632,
+  "formal_measurement_model_calls": 112640,
+  "independent_review": {
+    "bytes": 6613,
+    "sha256": "be05e16883bb1d961fe852cf08273899358f7a33eb8ac19932e6c0b1eed9e9cc"
+  },
+  "input_manifest_sha256": "1e3379f3d5cc435445c3961c97034d0e40c8dd507040f09e6b8bcbbb9dbb941e",
+  "input_members_including_manifest": 1358,
+  "input_payload_members": 1357,
+  "input_raw_bytes": 2989041,
+  "measurement_cli_delta": {
+    "additional_arguments": [
+      "--qualification",
+      "ORIGINAL_COMPLETE_QUALIFICATION_DIRECTORY"
+    ],
+    "output": "NEW_MEASUREMENT_DIRECTORY",
+    "phase": "measure"
+  },
+  "measurement_model_calls_including_warmup": 123904,
+  "python_png_encode_decode_and_token_calls_including_qualification": 70656,
+  "qualification_cli": [
+    "python3",
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/run_cost_harness.py",
+    "--phase",
+    "qualify",
+    "--package",
+    "INPUT_PACKAGE",
+    "--manifest-sha256",
+    "1e3379f3d5cc435445c3961c97034d0e40c8dd507040f09e6b8bcbbb9dbb941e",
+    "--source-manifest",
+    "experiments/multimodal_output_portfolio/hardware_cost_20261225/SOURCE_MANIFEST.json",
+    "--publication",
+    "PUBLISHED_SOURCE_RECEIPT.json",
+    "--binary",
+    "QUALIFIED_RELEASE_BINARY",
+    "--build-receipt",
+    "FIRST_BUILD_RECEIPT.json",
+    "--output",
+    "NEW_QUALIFICATION_DIRECTORY"
+  ],
+  "required_before_execution": [
+    "root published full source and publication receipt",
+    "all source/input/dependency identities verified",
+    "exact frozen hardware/software environment admitted",
+    "2 new admission tests passed and release binary built",
+    "no concurrent own build/qualification/timing task"
+  ],
+  "resource": {
+    "absolute_cleanup_reservation": false,
+    "child_wait_cap_seconds": 570,
+    "cpu_affinity": [
+      0
+    ],
+    "kind": "authorized existing native CPU host; not Colab",
+    "loop_cap_seconds_after_loading": 565,
+    "nice": 15,
+    "parallel_measurement_children": 1,
+    "threads": 1
+  },
+  "schema": "hepta.cost.source-handoff.v2",
+  "scoped_test": [
+    "just",
+    "test",
+    "--locked",
+    "--offline",
+    "-p",
+    "codex-hepta-neuron",
+    "--example",
+    "hcsn_qvi_cost_api",
+    "-E",
+    "test(cost_harness_)"
+  ],
+  "source_bytes_including_manifest": 381342,
+  "source_manifest_sha256": "e27baf82367230b80bdb3d4a24027bb45919c7d360539eb1c3d0bae513742d4d",
+  "source_member_count_including_manifest": 19,
+  "status": "root full publication required before first build or execution",
+  "warmup_model_calls": 11264
+}
