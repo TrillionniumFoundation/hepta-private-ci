@@ -1,0 +1,59 @@
+{
+  "base": "e7aa5502a70eda167e88e6d197ac27033c44e13d",
+  "candidate": "3e79e9dd37354ae2c94c3fa1cf5fe694df437a22",
+  "before": {
+    "codex-rs/hepta-agentd/tests/support/learning_continuation.rs": "31cc9f380f39a5be91c4260a7dadb622bbc14ab0e16e9017804a87aa3d2b8eb7",
+    "codex-rs/hepta-agentd/tests/support/learning_fit.rs": "6863f6242208ffc7e805aea3f1ccb9792371d4c1dd3f5453615e610a8d7c95fa",
+    "codex-rs/hepta-agentd/tests/support/learning_restart.rs": "ed2c730922eb078669ce142e0d6e9722a6c7f005a3ab067cfc0944b4e1c9222f"
+  },
+  "after": {
+    "codex-rs/hepta-agentd/tests/support/learning_continuation.rs": "85b6ffa205658646281a21fece750dd539f3f7437f0bbb64754fc1bc2e2d99e8",
+    "codex-rs/hepta-agentd/tests/support/learning_fit.rs": "4a48bf35a09b675ad3488f61ef99626f40e94be86f9b764ab259bfaa5a7983a5",
+    "codex-rs/hepta-agentd/tests/support/learning_restart.rs": "335bcdc8b752e6c624ede6adb77c56c18c0489900574dde060b17d3b42b0049c"
+  },
+  "fix_code": 0,
+  "format_code": 0,
+  "fix_unchanged": true,
+  "manual_warnings_cleared": false,
+  "pre_format_test": {
+    "authority": false,
+    "available": 20,
+    "calls": {
+      "evaluate": 10,
+      "evaluate_accept": 5,
+      "evaluate_retain": 5,
+      "evaluate_ties": 3,
+      "predict": 18,
+      "predict_accept": 15,
+      "predict_retain": 3,
+      "predict_ties": 0,
+      "recover": 5,
+      "recover_accept": 4,
+      "recover_retain": 1,
+      "recover_ties": 0
+    },
+    "code": "0918eae60cf62a4c6e1148ad6ebdd4a89bc239c79dcfa8aa927a4cf55d584d3b",
+    "fixture": true,
+    "loaded": 16,
+    "package": "c79bcc35c1e3ac912f3f981e76ef4fe3b33e11dfc619d5358e08e0e0ae01d641",
+    "used": [
+      "verify",
+      "lineage_pick"
+    ],
+    "command": "just test -p codex-hepta-agentd --locked",
+    "cases_s": {
+      "learning_runtime_no_update": 1.251,
+      "learning_runtime_qualified": 1.29,
+      "learning_fit::adopt_after_retention": 2.748,
+      "learning_fit::owner_fit_distribution_change_retains_parent": 2.758,
+      "learning_fit::owner_fit_qualified_then_use": 2.895,
+      "learning_fit::adopt_two_successive_generations": 3.581,
+      "learning_fit::retain_on_equal_budget_mixed_probes": 3.567
+    },
+    "passed": 334,
+    "skipped": 6,
+    "test_seconds": 21.906,
+    "total_seconds": 32.589,
+    "log_sha256": "7669c02d4b97772d4050b29fd0aa293620aa4315e06cc31aa8f2087173755177"
+  }
+}
