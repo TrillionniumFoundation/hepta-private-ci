@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.golden-rust2.failed-preparation.root-review.v1",
+  "user_date": "2026-12-22",
+  "source_commit": "e6a9b546896dc6fe73f46fcfc69cd805bdcb617a",
+  "authority_commit": "8adca9685eaab487dbf82d3ca0859da4921f2d62",
+  "actual": {
+    "passed": false,
+    "passed_cases": 0,
+    "first_error": {
+      "message": "ordinary_tar_type_prefix",
+      "type": "RuntimeError"
+    },
+    "phases": {
+      "admission": "completed",
+      "prepare": "incomplete",
+      "rust": "not_run"
+    },
+    "commands": [],
+    "preparation": {
+      "archives": [
+        {
+          "complete": false,
+          "compressed": {
+            "bytes": 159110,
+            "sha256": "945b02c564591df1baba49748247825b6dffc0f3d81735e28cd6f4d4841bfbc1"
+          },
+          "files": 87,
+          "inflated_bytes": 962560,
+          "inflated_sha256": "30b1ffc6f6af55c33d527d3ac0a1234b71924342ca5f1ae65288893f26536e89",
+          "members": 98,
+          "name": "original_workspace",
+          "payload_bytes": 740302
+        }
+      ],
+      "cargo_config": null,
+      "directories_created": 5,
+      "inflated_bytes": 962560,
+      "payload_bytes": 740302,
+      "prepared": false,
+      "regular_members": 87,
+      "tar_members": 98,
+      "vendor_before": null,
+      "vendor_packages": [],
+      "workspace_after": null,
+      "workspace_before": null,
+      "writes": []
+    },
+    "cleanup_errors": [],
+    "wall_ns_before_RESULT": 1619044036
+  },
+  "closure": {
+    "inputs": true,
+    "compiler": true,
+    "input_count": 43
+  },
+  "diagnosis": {
+    "original_workspace_total_files": 91,
+    "accepted_before_failure": 87,
+    "remaining_expected_paths": [
+      "justfile",
+      "scripts/format.py",
+      "scripts/run-nextest.py",
+      "scripts/just-shell.py"
+    ],
+    "cause": "Original archived workspace contains top-level justfile and scripts. A crate-specific codex-rs prefix check incorrectly rejected those already-pinned original members before any materialization.",
+    "no_Cargo_or_Rust_prediction": true,
+    "old_workspace_or_v6_writes": false
+  },
+  "successor_required": "Use exact whole-tar pin plus full91 member equality for original workspace; preserve strict per-crate prefixes and safe path/type/member bounds. Separate source/output/authority versions, no replay."
+}
