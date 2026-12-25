@@ -235,6 +235,14 @@ impl<D: ModelDriver> InferenceWorker<D> {
         self.grant.authority_epoch
     }
 
+    /// Exact loaded-model identity check before a signed batch nonce is claimed.
+    pub(crate) fn model_matches_digest(&self, model_id: &str, digest: Digest32) -> bool {
+        !self.poisoned
+            && self.models.get(model_id).is_some_and(|loaded| {
+                Digest32::from_str(&loaded.manifest.model_digest).ok() == Some(digest)
+            })
+    }
+
     pub fn load_model(
         &mut self,
         now_ms: u64,
@@ -1031,15 +1039,13 @@ fn neuron_batch_memory_fits_grant<'a>(
         .is_some_and(|total| total <= maximum_bytes)
 }
 
-// Keep experimental physical batch dispatch private until signed Final-use
-// authorization and an independently owned model artifact loader are wired.
-#[cfg(test)]
+// The generic backend trait supports the signed native batch owner. Raw
+// execution methods stay crate-private; no concrete model driver is installed.
+// Research CPU drivers below remain test-only.
 #[path = "model_worker_batch.rs"]
 mod batch;
-#[cfg(test)]
-pub(crate) use batch::NeuronFeatureBatchDriver;
-#[cfg(test)]
-pub(crate) use batch::NeuronFeatureBatchItemObservationV2;
+pub use batch::NeuronFeatureBatchDriver;
+pub use batch::NeuronFeatureBatchItemObservationV2;
 
 // Private research-only adapter; cannot bypass the canonical production owner.
 #[path = "model_worker_stem_shadow.rs"]

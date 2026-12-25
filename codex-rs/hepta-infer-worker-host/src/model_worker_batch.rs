@@ -1,11 +1,8 @@
-//! Research-only batch-admission seam for the existing loaded Neuron model.
-//! External crates cannot invoke this new batch path until an independent,
-//! exact-binding signed Final-use owner is part of the execution API.
-//!
-//! This module NEVER fakes backend batching by repeatedly calling the V1
-//! single-request driver. A backend must implement one batch invocation; absent
-//! that implementation, the API is not available. Outputs remain non-authorizing
-//! worker observations subject to inference-control receipt verification.
+//! Checked native batch execution behind the independently signed batch owner.
+//! Raw execution remains crate-private. Implementing the public backend trait
+//! supplies computation, never authorization or a concrete model installation.
+//! A batch invokes that backend exactly once, with no serial fallback. Every
+//! output remains subject to the Current resource and typed-receipt checks.
 
 use std::collections::BTreeSet;
 
@@ -34,11 +31,10 @@ pub struct NeuronFeatureBatchItemObservationV2 {
     pub feature: DriverNeuronFeatureObservation,
 }
 
-/// A research-only, crate-private backend seam. It is intentionally not
-/// a public execution capability until an independently signed final-use
-/// admission API is present. Never implement by looping over V1 requests.
-/// A physical backend implements one batch forward over compatible requests.
-pub(crate) trait NeuronFeatureBatchDriver: ModelDriver + NeuronFeatureDriver {
+/// Backend interface consumed by the independently signed native batch owner.
+/// Implementors perform one physical batch forward, never a loop over V1 calls.
+/// Possession of this trait does not expose the worker's private dispatch API.
+pub trait NeuronFeatureBatchDriver: ModelDriver + NeuronFeatureDriver {
     fn run_neuron_features_batch(
         &mut self,
         handle: &DriverModelHandle,

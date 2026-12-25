@@ -514,6 +514,79 @@ impl Store {
         Ok(())
     }
 
+    pub(super) fn append_claims(
+        &self,
+        authority_epoch: u64,
+        nonces: &[[u8; 32]],
+    ) -> Result<(), FinalUseError> {
+        if authority_epoch == 0
+            || nonces.is_empty()
+            || nonces.len() > 256
+            || nonces.contains(&[0; 32])
+            || nonces.iter().copied().collect::<BTreeSet<_>>().len() != nonces.len()
+        {
+            return Err(FinalUseError::InvalidTrust);
+        }
+        let added_bytes = nonces
+            .len()
+            .checked_mul(CLAIM_FRAME_BYTES)
+            .and_then(|n| u64::try_from(n).ok())
+            .ok_or(FinalUseError::InvalidTrust)?;
+        let mut frames = Vec::with_capacity(
+            usize::try_from(added_bytes).map_err(|_| FinalUseError::InvalidTrust)?,
+        );
+        for nonce in nonces {
+            frames.extend_from_slice(&authority_epoch.to_be_bytes());
+            frames.extend_from_slice(nonce);
+        }
+        #[cfg(unix)]
+        let mut claims = self.claims.lock().map_err(|_| FinalUseError::Unavailable)?;
+        #[cfg(unix)]
+        let mut journal = claims.take().ok_or(FinalUseError::Unavailable)?;
+        #[cfg(unix)]
+        journal.revalidate(&self.root)?;
+        #[cfg(unix)]
+        let file = &mut journal.file;
+        #[cfg(not(unix))]
+        let mut file = open_private(&self.root, "authority.claims", Access::Write)?;
+        #[cfg(unix)]
+        if file
+            .seek(SeekFrom::End(0))
+            .map_err(|_| FinalUseError::Unavailable)?
+            != journal.durable_length
+        {
+            return Err(FinalUseError::Unavailable);
+        }
+        #[cfg(not(unix))]
+        let next = {
+            let expected = self.claim_journal_bytes.load(Ordering::Relaxed);
+            let observed = file
+                .seek(SeekFrom::End(0))
+                .map_err(|_| FinalUseError::Unavailable)?;
+            if observed != expected {
+                return Err(FinalUseError::InvalidTrust);
+            }
+            expected
+                .checked_add(added_bytes)
+                .ok_or(FinalUseError::InvalidTrust)?
+        };
+        file.write_all(&frames)
+            .and_then(|()| file.sync_all())
+            .map_err(|_| FinalUseError::Unavailable)?;
+        #[cfg(unix)]
+        {
+            journal.durable_length = journal
+                .durable_length
+                .checked_add(added_bytes)
+                .ok_or(FinalUseError::Unavailable)?;
+            journal.revalidate(&self.root)?;
+            *claims = Some(journal);
+        }
+        #[cfg(not(unix))]
+        self.claim_journal_bytes.store(next, Ordering::Relaxed);
+        Ok(())
+    }
+
     fn persist_snapshot(&self, head: &FinalUseRevocations) -> Result<(), FinalUseError> {
         let stored = StoredV3 {
             schema: match self.trust {

@@ -57,6 +57,13 @@ pub enum BatchWorkerErrorV1 {
     InvalidRequest,
     DeadlineExpired,
     MetricsUnavailable,
+    /// The queue accepted this identity but its original Admission record failed.
+    AdmissionTelemetryIndeterminate,
+    /// An entered physical effect lacks durable terminal Evidence. Reconcile
+    /// the consumed identity; this error never authorizes a replay.
+    TerminalTelemetryIndeterminate,
+    /// A live route or deadline changed after the native effect was entered.
+    StaleAfterEffect,
     ScopeFenced,
     InvalidBinding,
     Duplicate,
@@ -819,6 +826,10 @@ impl<D: ModelDriver + NeuronFeatureDriver> ProductionNeuronMicrobatchWorkerV1<D>
         })
     }
 }
+
+#[path = "native_batched_neuron.rs"]
+mod native;
+pub use native::NativeProductionNeuronMicrobatchWorkerV1;
 
 #[cfg(test)]
 #[path = "batched_neuron_tests.rs"]

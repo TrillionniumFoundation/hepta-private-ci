@@ -668,6 +668,51 @@ impl FinalUseAuthority {
         Ok(result)
     }
 
+    /// Enter one native effect only after every independently claimed member
+    /// passes the Current exact-owner, binding, head, control and time checks.
+    /// The original active-effect fence spans the whole backend call and unwinds
+    /// on panic. No nonce is refunded if admission or the backend later fails.
+    pub fn with_verified_effect_batch<T>(
+        &self,
+        claims: Vec<(VerifiedUseToken, FinalUseBinding)>,
+        consumer: impl FnOnce() -> T,
+    ) -> Result<T, FinalUseError> {
+        if claims.is_empty() || claims.len() > 256 {
+            return Err(FinalUseError::InvalidGrant);
+        }
+        let state = self
+            .0
+            .state
+            .lock()
+            .map_err(|_| FinalUseError::Unavailable)?;
+        let state = self.0.ensure_current_effect_state(state)?;
+        for (token, expected) in &claims {
+            if !Arc::ptr_eq(&self.0, &token.owner) || &token.grant.binding != expected {
+                return Err(FinalUseError::BindingMismatch);
+            }
+            token.validate_entry(&state.head, self.now_unix_ms()?)?;
+        }
+        // The final member's owner I/O must not leave an earlier member with
+        // a stale time check. Use one fresh sample for the pure checks on all.
+        let entered_at = self.now_unix_ms()?;
+        for (token, _) in &claims {
+            self.0.validate_grant_live(
+                &token.grant,
+                token.control.as_ref(),
+                &state.head,
+                entered_at,
+            )?;
+        }
+        self.0.active_dispatches.fetch_add(1, Ordering::AcqRel);
+        drop(state);
+        let guard = ActiveDispatchGuard {
+            owner: Arc::clone(&self.0),
+        };
+        let result = consumer();
+        drop(guard);
+        Ok(result)
+    }
+
     /// Read this owner's already configured protected clock. This observation
     /// grants no use and neither constructs nor replaces a trust source.
     pub fn observe_authority_time_unix_ms(&self) -> Result<u64, FinalUseError> {
@@ -888,6 +933,15 @@ pub fn claim_final_use(
 ) -> Result<VerifiedUseToken, FinalUseError> {
     let _boundary = HEPTA_PRIVILEGED_BOUNDARY_FINAL_USE_CLAIM;
     authority.claim(signed, expected)
+}
+
+/// Closed-world B4 group admission for one authorized native backend call.
+pub fn claim_final_use_batch(
+    authority: &FinalUseAuthority,
+    entries: &[(&SignedFinalUseGrant, &FinalUseBinding)],
+) -> Result<Vec<VerifiedUseToken>, FinalUseError> {
+    let _boundary = HEPTA_PRIVILEGED_BOUNDARY_FINAL_USE_CLAIM;
+    authority.claim_batch(entries)
 }
 
 /// Closed-world B4 entrypoint for the final synchronous effect boundary.

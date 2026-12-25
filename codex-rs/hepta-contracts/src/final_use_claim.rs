@@ -189,4 +189,109 @@ impl FinalUseAuthority {
             control,
         })
     }
+
+    /// Claim one bounded group before a single native effect. Every member is
+    /// checked by the Current profile verifier and live owner before any nonce
+    /// is consumed. Mandatory-control owners refuse grant-only batching.
+    pub fn claim_batch(
+        &self,
+        entries: &[(&SignedFinalUseGrant, &FinalUseBinding)],
+    ) -> Result<Vec<VerifiedUseToken>, FinalUseError> {
+        if self.0.control_profile.is_some() {
+            return Err(FinalUseError::ControlRequired);
+        }
+        if entries.is_empty() || entries.len() > 256 {
+            return Err(FinalUseError::CapacityExceeded);
+        }
+        let mut inputs = Vec::with_capacity(entries.len());
+        let mut distinct_nonces = BTreeSet::new();
+        for (signed, expected) in entries.iter().copied() {
+            inputs.push(self.verify_exact_grant(signed, expected)?);
+            if !distinct_nonces.insert(signed.grant.nonce) {
+                return Err(FinalUseError::AlreadyClaimed);
+            }
+        }
+
+        let state = self
+            .0
+            .state
+            .lock()
+            .map_err(|_| FinalUseError::Unavailable)?;
+        let mut state = self.0.ensure_live_state(state)?;
+        let now = self.now_unix_ms()?;
+        for (signed, _) in entries.iter().copied() {
+            self.0
+                .validate_grant_live(&signed.grant, None, &state.head, now)?;
+            if state.used_nonces.contains(&signed.grant.nonce) {
+                return Err(FinalUseError::AlreadyClaimed);
+            }
+        }
+        if state
+            .used_nonces
+            .len()
+            .checked_add(distinct_nonces.len())
+            .is_none_or(|count| count > MAX_CLAIMS)
+        {
+            return Err(FinalUseError::CapacityExceeded);
+        }
+        let expected_frontier = self
+            .0
+            .frontier_store
+            .as_ref()
+            .map(|_| self.0.frontier_for_state(&state));
+        let nonce_list = distinct_nonces.into_iter().collect::<Vec<_>>();
+        state.used_nonces.extend(nonce_list.iter().copied());
+        if let (Some(frontier_store), Some(expected_frontier)) =
+            (&self.0.frontier_store, expected_frontier)
+            && let Err(error) = frontier_store.compare_and_set(
+                &self.0.signer_id,
+                &expected_frontier,
+                &self.0.frontier_for_state(&state),
+            )
+        {
+            state.failed = true;
+            return Err(map_trust_error(error));
+        }
+        if self
+            .0
+            .store
+            .append_claims(state.head.authority_epoch, &nonce_list)
+            .is_err()
+        {
+            state.failed = true;
+            return Err(FinalUseError::Unavailable);
+        }
+        // A durable burn is never refunded when a member expires during I/O.
+        let committed_at = self.now_unix_ms()?;
+        for (signed, _) in entries.iter().copied() {
+            self.0
+                .validate_grant_live(&signed.grant, None, &state.head, committed_at)?;
+        }
+
+        let claimed_head = state.head.clone();
+        let claimed_head_bytes =
+            serde_json::to_vec(&claimed_head).map_err(|_| FinalUseError::InvalidTrust)?;
+        let mut head_witness = b"hepta.kernel.authority.revocation-head.v1\0".to_vec();
+        head_witness.extend_from_slice(&claimed_head_bytes);
+        let claimed_head_sha256: [u8; 32] = Sha256::digest(&head_witness).into();
+        Ok(entries
+            .iter()
+            .copied()
+            .zip(inputs)
+            .map(|((signed, _), input)| {
+                let mut witness = b"hepta.kernel.authority.final-use-witness.v2\0".to_vec();
+                witness.extend_from_slice(&input);
+                witness.extend_from_slice(&signed.signature);
+                witness.extend_from_slice(&claimed_head_bytes);
+                VerifiedUseToken {
+                    owner: Arc::clone(&self.0),
+                    grant: signed.grant.clone(),
+                    claimed_head: claimed_head.clone(),
+                    claimed_head_sha256,
+                    witness_sha256: Sha256::digest(&witness).into(),
+                    control: None,
+                }
+            })
+            .collect())
+    }
 }
