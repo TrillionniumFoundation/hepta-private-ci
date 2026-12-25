@@ -1,0 +1,28 @@
+{
+  "schema": "hepta-hia-full400-code-independent-static-review-v1",
+  "status": "no_blocking_defect_found_in_reviewed_scope",
+  "reviewed_source_manifest_sha256": "9d41e644e3d59f91777abde050b90276221fc4979f2673f5caa42974a2c12427",
+  "execution_files_hash_checked": 14,
+  "input_files_hash_checked": 138,
+  "elf_loaded_by_this_review": false,
+  "scientific_modules_imported_by_this_review": false,
+  "physical_model_executions_by_this_review": 0,
+  "source_files_modified_by_this_review": false,
+  "reviewed_files": ["native_lazy_runtime.py", "native_binding.py", "verify_full400.py", "launch.py", "bundle_identity.py", "case_table.py", "inputs/floor_actor_contract.py", "inputs/reference/weighted_floor_constrained_recovery_v2_20261225/execution_checks.py", "PROTOCOL.json", "PLAN_ZH.md"],
+  "findings": {
+    "model_and_policy": "Fixed complete selected model and original exact policy IDs; precise visible full400 key admission precedes the real native call; no hidden sign or target enters the actor input.",
+    "paid_work": "Init is charged before prepare/initial_state; controller before key/ELF; selected kernel before evaluation; every tick before q.step; terminal heads before readout. Native aggregate quote is only reconciled after completed action and never charged twice.",
+    "probability": "Each consumed nonterminal bucket contributes 1/16; forced leaf bucket contributes no random mass. Innovation probability is recomputed on the selected actual branch and remains separate from actor probability.",
+    "enumeration": "86 consumed-prefix traces per context: 14 depth0, 56 depth1, 16 depth2; 172 runs, 348 real-ELF calls and 2816 q.step calls are internally consistent planned counts, not yet observed results.",
+    "terminal": "Actual native-chosen path produces original terminal heads; offline target law and risk calculation occur outside the runtime profiler scope. Exact state/output byte checks and per-operation counters test against the retained N1 reference.",
+    "rejections": "Ten preflight cases and one paid unknown visible input are explicitly qualified; unknown input charges init plus controller and refuses before any ELF call.",
+    "native_binding": "Pinned ELF bytes are copied to a sealed memfd and called through declared u8/u32 ctypes signature; scalar oracle validates the returned word, with no Python fallback.",
+    "retention": "New output directory, bounded one-shot child, preserved stdout/stderr/status/partial arrays, and source checks before/after; no silent scientific retry."
+  },
+  "limits": [
+    "This is a static code and identity review, not an execution pass or approval from the parent agent.",
+    "The integer actor is constant exact14/1/1 on the admitted nonterminal states; this does not lower full400 floating dynamics or a state-dependent neural actor into HIA.",
+    "The two contexts are known synthetic contexts; the qualification enumerates support and assumes conditional uniform buckets, without RNG certification or new generalization evidence.",
+    "Ordinary Linux loader/FFI/process and NumPy assumptions remain outside the previously qualified HIA integer artifact."
+  ]
+}

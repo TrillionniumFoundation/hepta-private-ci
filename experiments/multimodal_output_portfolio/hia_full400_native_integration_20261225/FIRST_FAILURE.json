@@ -1,0 +1,198 @@
+{
+  "schema": "hepta.hia.full400.first-failure.v1",
+  "source_manifest_sha256": "9d41e644e3d59f91777abde050b90276221fc4979f2673f5caa42974a2c12427",
+  "qualification_sha256": "7b0ce21a1c08c0ae0ca9eea715201c6c38af1b842cfc307d4ee954ece016d5a1",
+  "terminal_sha256": "253733c5fdf81e9b8aee77720633d187101a843dccac0f7609e71103041e5676",
+  "status": "failed",
+  "exit_code": 1,
+  "exception": "AttributeError",
+  "reason": "module 'fcntl' has no attribute 'F_SEAL_WRITE'",
+  "physical_paths_completed": 0,
+  "native_function_calls": 0,
+  "qvi_step_calls": 0,
+  "scientific_modules_imported_and_parameter_identities_checked": true,
+  "native_library_loaded": false,
+  "failure_phase": "constructing the seal bitmask, after copying bytes to owned memfd and before fcntl seal calls or ctypes.CDLL; exception handler closes this fd",
+  "automatic_retry": false,
+  "fcntl_module_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lib-dynload/fcntl.cpython-312-x86_64-linux-gnu.so",
+  "fcntl_module_sha256": "2cd3c1d47c0435adff01889690a45905cf526b0f05a50700fc6002a7c7dd2f0f",
+  "missing_exports": [
+    "F_ADD_SEALS",
+    "F_GET_SEALS",
+    "F_SEAL_SEAL",
+    "F_SEAL_SHRINK",
+    "F_SEAL_GROW",
+    "F_SEAL_WRITE"
+  ],
+  "headers": {
+    "/usr/include/linux/fcntl.h": {
+      "sha256": "0d7d57e2b9f9ede1461d1f63f687bed72c710a9e3fbe03e4cd4191829b77e269",
+      "bytes": 5766,
+      "matching_lines": [
+        {
+          "line": 8,
+          "text": "#define F_SETLEASE\t(F_LINUX_SPECIFIC_BASE + 0)"
+        },
+        {
+          "line": 9,
+          "text": "#define F_GETLEASE\t(F_LINUX_SPECIFIC_BASE + 1)"
+        },
+        {
+          "line": 15,
+          "text": "#define F_NOTIFY\t(F_LINUX_SPECIFIC_BASE + 2)"
+        },
+        {
+          "line": 17,
+          "text": "#define F_DUPFD_QUERY\t(F_LINUX_SPECIFIC_BASE + 3)"
+        },
+        {
+          "line": 20,
+          "text": "#define F_CREATED_QUERY\t(F_LINUX_SPECIFIC_BASE + 4)"
+        },
+        {
+          "line": 26,
+          "text": "#define F_CANCELLK\t(F_LINUX_SPECIFIC_BASE + 5)"
+        },
+        {
+          "line": 29,
+          "text": "#define F_DUPFD_CLOEXEC\t(F_LINUX_SPECIFIC_BASE + 6)"
+        },
+        {
+          "line": 34,
+          "text": "#define F_SETPIPE_SZ\t(F_LINUX_SPECIFIC_BASE + 7)"
+        },
+        {
+          "line": 35,
+          "text": "#define F_GETPIPE_SZ\t(F_LINUX_SPECIFIC_BASE + 8)"
+        },
+        {
+          "line": 40,
+          "text": "#define F_ADD_SEALS\t(F_LINUX_SPECIFIC_BASE + 9)"
+        },
+        {
+          "line": 41,
+          "text": "#define F_GET_SEALS\t(F_LINUX_SPECIFIC_BASE + 10)"
+        },
+        {
+          "line": 46,
+          "text": "#define F_SEAL_SEAL\t0x0001\t/* prevent further seals from being set */"
+        },
+        {
+          "line": 47,
+          "text": "#define F_SEAL_SHRINK\t0x0002\t/* prevent file from shrinking */"
+        },
+        {
+          "line": 48,
+          "text": "#define F_SEAL_GROW\t0x0004\t/* prevent file from growing */"
+        },
+        {
+          "line": 49,
+          "text": "#define F_SEAL_WRITE\t0x0008\t/* prevent writes */"
+        },
+        {
+          "line": 50,
+          "text": "#define F_SEAL_FUTURE_WRITE\t0x0010  /* prevent future writes while mapped */"
+        },
+        {
+          "line": 51,
+          "text": "#define F_SEAL_EXEC\t0x0020  /* prevent chmod modifying exec bits */"
+        },
+        {
+          "line": 59,
+          "text": "#define F_GET_RW_HINT\t\t(F_LINUX_SPECIFIC_BASE + 11)"
+        },
+        {
+          "line": 60,
+          "text": "#define F_SET_RW_HINT\t\t(F_LINUX_SPECIFIC_BASE + 12)"
+        },
+        {
+          "line": 61,
+          "text": "#define F_GET_FILE_RW_HINT\t(F_LINUX_SPECIFIC_BASE + 13)"
+        },
+        {
+          "line": 62,
+          "text": "#define F_SET_FILE_RW_HINT\t(F_LINUX_SPECIFIC_BASE + 14)"
+        }
+      ]
+    },
+    "/usr/include/asm-generic/fcntl.h": {
+      "sha256": "0908276bc4c3da9314d4986bd07c19f9ce8f403f602d40a8be0599249db95515",
+      "bytes": 5594,
+      "matching_lines": [
+        {
+          "line": 192,
+          "text": "#define F_LINUX_SPECIFIC_BASE\t1024"
+        }
+      ]
+    },
+    "/usr/include/x86_64-linux-gnu/bits/fcntl-linux.h": {
+      "sha256": "ee8d1185514a759f3e9bc14bb0cf8c479e4072374328510f76c1af08d407ae10",
+      "bytes": 14599,
+      "matching_lines": [
+        {
+          "line": 205,
+          "text": "# define F_ADD_SEALS\t1033\t/* Add seals to file.  */"
+        },
+        {
+          "line": 206,
+          "text": "# define F_GET_SEALS\t1034\t/* Get seals for file.  */"
+        },
+        {
+          "line": 283,
+          "text": "# define F_SEAL_SEAL\t0x0001\t/* Prevent further seals from being set.  */"
+        },
+        {
+          "line": 284,
+          "text": "# define F_SEAL_SHRINK\t0x0002\t/* Prevent file from shrinking.  */"
+        },
+        {
+          "line": 285,
+          "text": "# define F_SEAL_GROW\t0x0004\t/* Prevent file from growing.  */"
+        },
+        {
+          "line": 286,
+          "text": "# define F_SEAL_WRITE\t0x0008\t/* Prevent writes.  */"
+        },
+        {
+          "line": 287,
+          "text": "# define F_SEAL_FUTURE_WRITE\t0x0010\t/* Prevent future writes while"
+        },
+        {
+          "line": 289,
+          "text": "# define F_SEAL_EXEC\t0x0020\t/* Prevent chmod modifying exec bits. */"
+        }
+      ]
+    }
+  },
+  "proposed_new_revision": "Use the target Linux UAPI constants 1033/1034 and bits1/2/4/8 with the ordinary existing fcntl.fcntl interface; retain observed-seals validation and actual sealed ELF bytes. No change or retry performed by this diagnosis.",
+  "run_files": {
+    "REQUEST.json": {
+      "bytes": 1834,
+      "sha256": "c37797e087c7df7e6573b6fa8c4936f6a117b738c07f27431254fb1e231eb660"
+    },
+    "STARTED.json": {
+      "bytes": 126,
+      "sha256": "924566b7a3cab887ad5c3d15510a24efc18e54604df24d2ee6340494dd2c6297"
+    },
+    "STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "STDOUT.txt": {
+      "bytes": 159,
+      "sha256": "f8bc9ba4b58bcaa80bb3a73ebc0c68a6344e7738faa0e3f697afaf97fab813da"
+    },
+    "TERMINAL.json": {
+      "bytes": 1206,
+      "sha256": "253733c5fdf81e9b8aee77720633d187101a843dccac0f7609e71103041e5676"
+    },
+    "result/QUALIFICATION.json": {
+      "bytes": 2641,
+      "sha256": "7b0ce21a1c08c0ae0ca9eea715201c6c38af1b842cfc307d4ee954ece016d5a1"
+    },
+    "result/RESULT_MANIFEST.json": {
+      "bytes": 134,
+      "sha256": "c1338d37c74b7bc2ca31dd7d4275384696bdcac4858fd3368bb51b38506c1c90"
+    }
+  }
+}
