@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.same-mu.saved-endpoint-oracles.v1",
+  "source_only": true,
+  "actual": null,
+  "tests": [
+    "test_01_reordered_real_ID_mapping_and_favorable_signs",
+    "test_02_same_mu_is_not_difference_of_two_worst_values",
+    "test_03_primary_population_does_not_replace_constraints",
+    "test_04_negative_quality_column_has_cost_sign",
+    "test_05_actual_RNE_normalization_collision_keeps_raw_MAC",
+    "test_06_smallest_positive_F64_and_exact_ratio",
+    "test_07_reordered_final_ID_table_is_rejected_before_values",
+    "test_08_changed_baseline_copy_is_rejected_before_values",
+    "test_09_nonfinite_moment_word_is_a_preserved_failure",
+    "test_10_checkpoint_exception_is_not_an_expected_numeric_return"
+  ],
+  "expected_calls": 10,
+  "expected_completed": 6,
+  "expected_rejected": 4,
+  "registered_candidate_totals": {
+    "input_bytes": 2256,
+    "id_decodes": 60,
+    "word_decodes": 112,
+    "fraction_attempted": 697,
+    "fraction_returned": 696,
+    "comparisons": 39,
+    "integer_attempted": 78,
+    "integer_returned": 78,
+    "encoded_values": 189
+  },
+  "normal_full_call": {
+    "input_bytes": 128064,
+    "id_decodes": 3180,
+    "word_decodes": 10780,
+    "fraction_attempted": 37534,
+    "fraction_returned": 37534,
+    "comparisons": 4601,
+    "integer_attempted": 9202,
+    "integer_returned": 9202,
+    "encoded_values": 5647
+  },
+  "oracles_scope": "Fixed exact hand-derived values; neither the candidate nor cases were executed",
+  "extra_model_AD_exp_log_LP": 0
+}
