@@ -653,12 +653,18 @@ impl AgentdState {
     /// compatibility is possible only under an explicit development profile.
     pub(crate) async fn start_canonical_intelligence(
         &self,
-        record: &RunStartRecordV1,
+        published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
     {
+        let record = published.record();
         // This check precedes every early return, including an entirely absent
         // canonical composition. The inner serving gate alone cannot guard it.
         self.require_intuition_host_configuration()?;
+        if published.identity() != self.identity() {
+            return Err(AgentdError::Invalid(
+                "published RunStart belongs to another Agentd host".to_string(),
+            ));
+        }
         let (Some(runner), Some(provider)) = (
             self.intelligence_product.get(),
             self.intelligence_invocation.get(),
@@ -677,7 +683,7 @@ impl AgentdState {
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)?;
-        let invocation = provider.build(&self.identity, record)?;
+        let invocation = provider.build(published)?;
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,
