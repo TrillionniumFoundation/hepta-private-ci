@@ -3,6 +3,27 @@ use pretty_assertions::assert_eq;
 use tempfile::tempdir;
 
 #[test]
+fn parses_fluent_configuration_and_defaults() {
+    let directory = tempdir().expect("temporary directory");
+    let path = directory.path().join("i18n.toml");
+    std::fs::write(
+        &path,
+        "fallback_language = \"en-US\"\n[fluent]\nassets_dir = \"i18n\"\n",
+    )
+    .expect("configuration");
+
+    let config = I18nConfig::from_file(&path).expect("parse fluent configuration");
+
+    assert_eq!(config.fallback_language.to_string(), "en-US");
+    assert_eq!(config.subcrates, Vec::<PathBuf>::new());
+    assert_eq!(
+        config.fluent.expect("fluent").assets_dir,
+        PathBuf::from("i18n")
+    );
+    assert!(config.gettext.is_none());
+}
+
+#[test]
 fn maintained_parser_retains_fluent_and_gettext_configuration() {
     let config: I18nConfig = toml::from_str(
         r#"
@@ -218,6 +239,7 @@ fn malformed_configuration_preserves_source_path_in_error() {
         "fallback_language = 'en'\nfallback_language = 'fr'\n",
         "[fluent]\nassets_dir = 'locales'\n",
         "fallback_language = 'en-US'\nsubcrates = 7\n",
+        "fallback_language = \"not_a_language\"\n",
     ] {
         std::fs::write(&path, contents).expect("write invalid configuration");
 
