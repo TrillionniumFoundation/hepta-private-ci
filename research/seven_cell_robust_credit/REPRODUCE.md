@@ -67,16 +67,17 @@ python3 -B "$lab/replay.py" "$work/Hepta" "$work/Datasets" "$work/complete" \
 
 跳过项含由父测试显式调度的子进程入口、特定配置、本机性能测量和需要真实提供方的测试。不能把跳过计作通过。包测试在对应版本执行 `just fix -p` 和 `just fmt` 之前完成。首次格式化后只带回指定路径，未带回不相关文件。最终 86 份 Rust 变更文件在两台机器的格式化前后都重建摘要，最后两处差异为换行、缩进或尾逗号，见 [qualified.json](qualified.json)。保留上游较大枚举与未使用成员警告。未用格式化结果替换历史测试的二进制身份。
 
-在有原始基线对象的仓库中，可按相对路径排序重算最终 Rust 源码集合的 SHA-256。命令假定检出的候选为本次提交。
+在有原始基线对象的仓库中，可按相对路径排序重算最终 Rust 源码集合的 SHA-256。原始测试固定在 2399047。后续 Agentd 变更另有独立的源码清单。
 
 ```sh
 python3 -B - <<'PY'
 import hashlib, json, pathlib, subprocess
 from pathlib import Path
 record = json.loads(Path("research/seven_cell_robust_credit/qualified.json").read_text())
+target = "2399047e1810b88adcb018b7ec5642539c46a1c2"
 paths = subprocess.check_output(
-    ["git","diff","--name-only",record["base"],"HEAD","--","codex-rs"],text=True).splitlines()
-files = {p: pathlib.Path(p).read_text() for p in paths}
+    ["git","diff","--name-only",record["base"],target,"--","codex-rs"],text=True).splitlines()
+files = {p: subprocess.check_output(["git","show",target+":"+p]).decode() for p in paths}
 raw = json.dumps(files, sort_keys=True).encode()
 assert len(files) == record["validation"]["files"]
 assert hashlib.sha256(raw).hexdigest() == record["validation"]["source_map_sha256"]
