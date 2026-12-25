@@ -8,6 +8,7 @@
 | `ndu_budget_lp/` | 276 阈值三预算占用流、精确策略验证与上界 | 固定 396 节点来源世界 |
 | `root_coin_math/` | 9 概率表示、16 格点组合、K/K+1 精确边界 | 固定根混合和续行策略 |
 | `continuation159_fixed_decoder/` | 正概率终端状态给出固定解码冲突 | 原 159 continuation 合同无法实现指定新目标 |
+| `pythia_same_support/` | 六任务同支持 257 参数：直接编辑 0/6，BP 1/6 | 独立机制对照；非论文原表或普遍能力结果 |
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
 组合可能意外向上舍入而超预算。新策略 primary J 优于旧 support_safe，但 secondary J
