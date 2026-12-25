@@ -17,6 +17,69 @@ import run_bazel_with_buildbuddy
 
 
 class RunBazelWithBuildBuddyTest(unittest.TestCase):
+
+    def test_native_windows_msvc_registers_abi_qualified_exec_platform(self) -> None:
+        args = [
+            "build",
+            "--config=ci-windows",
+            "--platforms=//:windows_x86_64_msvc",
+            "--",
+            "//codex-rs/cli:codex",
+        ]
+
+        result = run_bazel_with_buildbuddy.bazel_args_without_remote_execution(
+            args, {"RUNNER_OS": "Windows"}
+        )
+
+        self.assertIn("--host_platform=//:local_windows_msvc", result)
+        self.assertIn(
+            "--extra_execution_platforms=//:windows_x86_64_msvc", result
+        )
+        self.assertIn(
+            "--extra_toolchains=//:local_windows_msvc_cc_toolchain", result
+        )
+
+    def test_native_windows_msvc_preserves_explicit_host_platform(self) -> None:
+        args = [
+            "build",
+            "--config=ci-windows",
+            "--host_platform=//:caller_host",
+            "--platforms=//:windows_x86_64_msvc",
+            "--",
+            "//codex-rs/cli:codex",
+        ]
+
+        result = run_bazel_with_buildbuddy.bazel_args_without_remote_execution(
+            args, {"RUNNER_OS": "Windows"}
+        )
+
+        self.assertIn("--host_platform=//:caller_host", result)
+        self.assertNotIn("--host_platform=//:local_windows_msvc", result)
+
+    def test_native_windows_gnullvm_does_not_force_msvc_exec_platform(self) -> None:
+        args = [
+            "build",
+            "--config=ci-windows",
+            "--host_platform=//:local_windows",
+            "--platforms=//:windows_x86_64_gnullvm",
+            "--",
+            "//codex-rs/cli:codex",
+        ]
+
+        result = run_bazel_with_buildbuddy.bazel_args_without_remote_execution(
+            args, {"RUNNER_OS": "Windows"}
+        )
+
+        self.assertNotIn(
+            "--extra_execution_platforms=//:windows_x86_64_msvc", result
+        )
+        self.assertNotIn("--host_platform=//:local_windows_msvc", result)
+
+    def test_buildbuddy_wrapper_is_executable_on_posix(self) -> None:
+        if os.name == "nt":
+            self.skipTest("POSIX executable mode is not represented by Windows ACLs")
+        script = Path(run_bazel_with_buildbuddy.__file__)
+        self.assertTrue(os.access(script, os.X_OK), f"{script} must be executable")
     def test_raw_target_patterns_still_reject_embedded_and_trailing_line_breaks(
         self,
     ) -> None:

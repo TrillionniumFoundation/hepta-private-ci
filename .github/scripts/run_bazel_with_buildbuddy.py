@@ -296,6 +296,22 @@ def bazel_args_without_remote_execution(
             if not option_contains_value(prefix, option, value):
                 injected_args.append(f"{option}={value}")
 
+    if requested_native_windows_msvc and not requested_windows_cross:
+        # The native MSVC target needs the MSVC host platform as well as an
+        # ABI-qualified execution-platform candidate. The ci-windows config
+        # otherwise supplies the gnullvm host platform by default.
+        if not any(
+            arg == "--host_platform" or arg.startswith("--host_platform=")
+            for arg in prefix
+        ):
+            injected_args.append("--host_platform=//:local_windows_msvc")
+        if not option_contains_value(
+            prefix, "--extra_execution_platforms", LOCAL_WINDOWS_MSVC_EXEC_PLATFORM
+        ):
+            injected_args.append(
+                f"--extra_execution_platforms={LOCAL_WINDOWS_MSVC_EXEC_PLATFORM}"
+            )
+
     if requested_windows_cross or requested_native_windows_msvc:
         # Keep native archives on the same ABI as the Rust action that links
         # them. Without this bounded override, globally registered hermetic
