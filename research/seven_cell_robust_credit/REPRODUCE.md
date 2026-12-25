@@ -1,6 +1,6 @@
 # 构建、数据和复核范围
 
-[总报告](README.md) · [实验与上限](STUDIES.md) · [源版本和执行摘要](qualified.json)
+[总报告](README.md) · [实验与上限](STUDIES.md) · [源版本和执行摘要](qualified.json) · [整体复算脚本与输入](SUITE.md)
 
 ## 1　环境与输入
 
