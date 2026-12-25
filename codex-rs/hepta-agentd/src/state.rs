@@ -30,6 +30,13 @@ use crate::RuntimeComposition;
 #[path = "state_control.rs"]
 mod control;
 
+#[path = "state_provider_output_facts.rs"]
+mod provider_output_facts;
+pub use provider_output_facts::CanonicalProviderOutputFactsV1;
+#[path = "state_provider_output.rs"]
+mod provider_output;
+pub(crate) use provider_output::CurrentCanonicalProviderOutputV1;
+
 #[path = "objective_initial_memory.rs"]
 mod initial_memory;
 #[path = "state_memory_request.rs"]

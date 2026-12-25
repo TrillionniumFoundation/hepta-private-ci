@@ -40,6 +40,10 @@ pub use protocol::SharedTerminalRuntimeRequestV1;
 mod native_capture;
 pub use native_capture::*;
 
+#[path = "canonical_provider_output_capture.rs"]
+mod canonical_capture;
+pub use canonical_capture::*;
+
 #[path = "shared_terminal_retrieval_runtime.rs"]
 mod retrieval_runtime;
 
@@ -229,7 +233,8 @@ impl SharedTerminalRuntimeOwnerV1 {
                                     SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
                                 })
                             }
-                            SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+                            SharedTerminalRuntimeReplyV1::CanonicalProviderOutputPrepared(_)
+                            | SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
                             | SharedTerminalRuntimeReplyV1::NativeRetrievalTerminalPrepared(_)
                             | SharedTerminalRuntimeReplyV1::Snapshot(_)
                             | SharedTerminalRuntimeReplyV1::Dataset(_)
@@ -283,6 +288,26 @@ impl SharedTerminalRuntimeOwnerV1 {
             Self::revalidate_candidate_from_owners(&learning, state, cancellation, candidate, clock)
         };
         Ok(match request {
+            Request::PrepareCanonicalProviderOutput {
+                policy_id,
+                run_id,
+                host_attempt_id,
+                decision,
+            } => Reply::CanonicalProviderOutputPrepared(Box::new(
+                self.prepare_canonical_provider_output(
+                    policy_id,
+                    run_id,
+                    host_attempt_id,
+                    *decision,
+                    state,
+                    cancellation,
+                )
+                .await?,
+            )),
+            Request::CommitCanonicalProviderOutput { prepared, signed } => Reply::Append(Box::new(
+                self.commit_canonical_provider_output(*prepared, *signed, state, cancellation)
+                    .await?,
+            )),
             Request::PrepareNativeRetrievalTerminal {
                 policy_id,
                 observation,

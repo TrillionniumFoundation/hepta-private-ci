@@ -39,6 +39,18 @@ use crate::SignedDecisionReplayBindingV1;
 /// Native typed values, not a public wire protocol. Signatures and open files
 /// must be supplied by the already authorized owner composition.
 pub enum SharedTerminalRuntimeRequestV1 {
+    /// Observe already delivered output; this performs no provider request.
+    PrepareCanonicalProviderOutput {
+        policy_id: Sha256Digest,
+        run_id: StableId,
+        host_attempt_id: String,
+        decision: Box<super::CanonicalProviderOutputDecisionV1>,
+    },
+    /// The original single writer appends only the independent Observer's label.
+    CommitCanonicalProviderOutput {
+        prepared: Box<super::PreparedCanonicalProviderOutputCaptureV1>,
+        signed: Box<super::SignedCanonicalProviderOutputOutcomeV1>,
+    },
     PrepareNativeRetrievalTerminal {
         policy_id: Sha256Digest,
         observation: Box<super::NativeTerminalObservationV1>,
@@ -146,6 +158,7 @@ pub enum SharedTerminalRuntimeRequestV1 {
 }
 
 pub enum SharedTerminalRuntimeReplyV1 {
+    CanonicalProviderOutputPrepared(Box<super::PreparedCanonicalProviderOutputCaptureV1>),
     NativeRetrievalTerminalPrepared(Box<super::PreparedNativeRetrievalTerminalCaptureV2>),
     NativeTerminalPrepared(Box<super::PreparedNativeTerminalCaptureV1>),
     Snapshot(Box<LedgerSnapshot>),
@@ -256,6 +269,20 @@ impl SharedTerminalRuntimeHandleV1 {
         &self,
         request: SharedTerminalRuntimeRequestV1,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        if let SharedTerminalRuntimeRequestV1::PrepareCanonicalProviderOutput {
+            host_attempt_id,
+            decision,
+            ..
+        } = &request
+            && (host_attempt_id.trim().is_empty()
+                || host_attempt_id.len() > 256
+                || host_attempt_id.as_bytes().contains(&0)
+                || !(1..=128).contains(&decision.decision.candidate_ids.len()))
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "canonical output request bounds",
+            ));
+        }
         if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {
             observation,
             decision,
