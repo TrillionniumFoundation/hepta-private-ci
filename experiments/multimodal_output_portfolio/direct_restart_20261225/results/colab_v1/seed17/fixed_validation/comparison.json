@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.direct-restart.validation.v1",
+  "identity": {
+    "profile": "hepta.direct.explicit-zero-adam-restart240.v1",
+    "seed": 17,
+    "source": {
+      "manifest_sha256": "b56e64c5ced46f47d1f6bfade008cedb052308fc9f311c454950fe49ebae965f",
+      "dependencies": {
+        "qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+        "joint_model.py": "2af94dc4a8845e6a8f2286f9dcb8f8060022b152f9c80f30350eb37361290a7f",
+        "train_qvi_study.py": "6c540f5389a846497da026f9639238354eb66573094314be04f1fae8cf4bfb16",
+        "verify_joint_model.py": "fb3345ead1beaaf4e9b3e8591728fa61f0a848786b3acea6ea9ca4a3592aef2e"
+      }
+    },
+    "inputs_sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+    "original": {
+      "checkpoint": "f5a4fc938ee783f855c6e7160eb7489a307a6fe5066ab8c3c131a5a02baafd64",
+      "summary": "329832e42e14811cf104972b036458a6be4587303e769ff722d6114bd839c81c"
+    },
+    "hyperparameters": {
+      "steps": 240,
+      "learning_rate": 0.01,
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "epsilon": 1e-08,
+      "gradient_norm_cap": 5.0,
+      "parameter_box": [
+        -16.0,
+        16.0
+      ]
+    },
+    "optimizer_initialization": "explicit_zero_first_and_second_moments",
+    "original_optimizer_continuation": false,
+    "original_updates": 240,
+    "new_updates": 240
+  },
+  "candidates": [
+    {
+      "candidate_id": "original240",
+      "metrics": {
+        "root_ce_eta4": 0.7338116352483003,
+        "root_quality_ce_eta4": 0.7358116352483003,
+        "mean_correct_probability": 0.7309627297221777,
+        "mean_image_mse": 0.027673543312603674,
+        "mean_work": 4.0,
+        "sampled_correct_fraction": 0.73046875,
+        "physical_pngs": 256,
+        "physical_tokens": 256,
+        "model_forward_examples": 256,
+        "qvi_tick_examples": 0,
+        "legacy_moment_max_abs": 0.0,
+        "execution_and_codec_seconds": 0.16835868099951767
+      },
+      "law_sha256": "5a5e70bc3c371da0031148b4426d3dea7887952023eccb00ade346a55219912a",
+      "payload_archive_sha256": "d784f972e296290406be1e983794099aa5fd135f777c612ed4625bc8b9602e62",
+      "model_checkpoint_sha256": "f5a4fc938ee783f855c6e7160eb7489a307a6fe5066ab8c3c131a5a02baafd64"
+    },
+    {
+      "candidate_id": "explicit_restart240",
+      "metrics": {
+        "root_ce_eta4": 0.7896906076483192,
+        "root_quality_ce_eta4": 0.7916906076483192,
+        "mean_correct_probability": 0.8157201278772703,
+        "mean_image_mse": 0.023451769948693156,
+        "mean_work": 4.0,
+        "sampled_correct_fraction": 0.81640625,
+        "physical_pngs": 256,
+        "physical_tokens": 256,
+        "model_forward_examples": 256,
+        "qvi_tick_examples": 0,
+        "legacy_moment_max_abs": 0.0,
+        "execution_and_codec_seconds": 0.18084571500003221
+      },
+      "law_sha256": "8caf4f2f8a8711a24ef2a9d830843d9825789b338008bef70f37ab2d0329025c",
+      "payload_archive_sha256": "b041375509a176cc51f486f50f4bc66ff5172340881857725ed8361401436867",
+      "model_checkpoint_sha256": "21c82322877db800e53d9941e0215231bc1e50fe5d341313cab43d36ecd19291"
+    }
+  ],
+  "restart_minus_original_ce": 0.055878972400018934,
+  "original_cost_once": {
+    "original_checkpoint_sha256": "f5a4fc938ee783f855c6e7160eb7489a307a6fe5066ab8c3c131a5a02baafd64",
+    "original_summary_sha256": "329832e42e14811cf104972b036458a6be4587303e769ff722d6114bd839c81c",
+    "updates": 240,
+    "training_forward_examples": 122880,
+    "optimizer_seconds": 1.0009815259995776,
+    "original_total_wall_seconds": 5.175663370000166,
+    "original_training_qvi_tick_examples": 0,
+    "counted_once_per_seed": true
+  },
+  "new_optimizer_seconds": 1.118908544000078,
+  "total_lineage_optimizer_seconds": 2.1198900699996557,
+  "total_lineage_updates": 480,
+  "training_summary_sha256": "17b7e623fa014abe7de10bb2810018886f4e3b7c1f4447142810ec5fd413afd0",
+  "selection_performed": false,
+  "previous_study_choices_unchanged": true,
+  "validation_rows": 256,
+  "physical_pngs": 512,
+  "physical_tokens": 512,
+  "model_forward_examples": 512,
+  "confirmation_forward_examples": 0,
+  "confirmation_metrics_computed": false,
+  "development_validation_reused": true,
+  "fresh_generalization_claim": false,
+  "wall_seconds": 0.40036004000012326,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "affinity_count": 2,
+    "thread_variables": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "Pillow": "13.0.0"
+}
