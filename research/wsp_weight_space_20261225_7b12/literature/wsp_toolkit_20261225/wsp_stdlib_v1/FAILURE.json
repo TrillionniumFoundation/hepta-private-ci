@@ -1,0 +1,19 @@
+{
+  "schema": "hepta-wsp-stdlib-qualification-failure-v1",
+  "observed_exit_code": 1,
+  "observed_tool_wall_seconds": 0.098314866,
+  "process_CPU_seconds": null,
+  "phase": "after source pin checks and module imports, before any primitive qualification",
+  "error": "AssertionError: network-only parameter count was incorrectly assumed to be the full model parameter count",
+  "declared_model_parameter_count": 4332,
+  "observed_network_parameter_count": 4324,
+  "observed_core_raw_parameter_count": 8,
+  "new_model_forwards": 0,
+  "new_gradient_steps": 0,
+  "new_DP_calls": 0,
+  "scientific_static_primitive_calls": 0,
+  "actual_checkpoint_modified": false,
+  "original_frozen_files_modified": false,
+  "success_claimed": false,
+  "next_revision": "Keep the full declared parameter domain: 4324 network parameters plus 8 explicit core.raw parameters; freeze a new revision before execution."
+}

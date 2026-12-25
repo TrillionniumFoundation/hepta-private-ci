@@ -1,0 +1,581 @@
+{
+  "all_expected_strict_results": true,
+  "budget_logic_must_be_explicit": true,
+  "cases": [
+    {
+      "delta_archive_sha256": "564d178144929206a69a0263e121b35d7ed60cbb23729eeaabe0474e6d32ccb6",
+      "expected_matches": true,
+      "expected_strict_admissible": false,
+      "name": "rank_and_l0_fail",
+      "strict": {
+        "admissible": false,
+        "base_squared_norm_exact": {
+          "denominator": "680564733841876926926749214863536422912",
+          "numerator": "39413218910101913358861489264485842580877"
+        },
+        "budget_logic": "all_requested",
+        "checks": {
+          "l0": false,
+          "rank": false
+        },
+        "delta_squared_norm_exact": {
+          "denominator": "4294967296",
+          "numerator": "1"
+        },
+        "errors": [
+          "rank_l0_budget"
+        ],
+        "exact_ranks": {
+          "w1": 1
+        },
+        "execution_authorized_by_this_gate": false,
+        "l0_fraction_exact": {
+          "denominator": "4332",
+          "numerator": "1"
+        },
+        "nnz": 1,
+        "norm_ok": true,
+        "quality_verified": false,
+        "status": "rejected",
+        "total_base_params": 4332
+      },
+      "vendor": {
+        "l0_fraction": 0.00023084,
+        "max_rank": 1,
+        "n_tensors": 1,
+        "ok": true,
+        "tensors": [
+          {
+            "dtype": "float32",
+            "frobenius_norm": 1.5e-05,
+            "name": "w1",
+            "nnz": 1,
+            "nonfinite": false,
+            "rank": 1,
+            "rel_norm_to_base": 2e-06,
+            "shape": [
+              48,
+              85
+            ]
+          }
+        ],
+        "tensors_truncated": false,
+        "total_nnz": 1,
+        "warnings": [
+          "exceeds_both_l0_and_rank_budget"
+        ],
+        "within_l0_budget": false,
+        "within_rank_budget": false
+      }
+    },
+    {
+      "delta_archive_sha256": "564d178144929206a69a0263e121b35d7ed60cbb23729eeaabe0474e6d32ccb6",
+      "expected_matches": true,
+      "expected_strict_admissible": false,
+      "name": "l0_fail_rank_pass_all",
+      "strict": {
+        "admissible": false,
+        "base_squared_norm_exact": {
+          "denominator": "680564733841876926926749214863536422912",
+          "numerator": "39413218910101913358861489264485842580877"
+        },
+        "budget_logic": "all_requested",
+        "checks": {
+          "l0": false,
+          "rank": true
+        },
+        "delta_squared_norm_exact": {
+          "denominator": "4294967296",
+          "numerator": "1"
+        },
+        "errors": [
+          "rank_l0_budget"
+        ],
+        "exact_ranks": {
+          "w1": 1
+        },
+        "execution_authorized_by_this_gate": false,
+        "l0_fraction_exact": {
+          "denominator": "4332",
+          "numerator": "1"
+        },
+        "nnz": 1,
+        "norm_ok": true,
+        "quality_verified": false,
+        "status": "rejected",
+        "total_base_params": 4332
+      },
+      "vendor": {
+        "l0_fraction": 0.00023084,
+        "max_rank": 1,
+        "n_tensors": 1,
+        "ok": true,
+        "tensors": [
+          {
+            "dtype": "float32",
+            "frobenius_norm": 1.5e-05,
+            "name": "w1",
+            "nnz": 1,
+            "nonfinite": false,
+            "rank": 1,
+            "rel_norm_to_base": 2e-06,
+            "shape": [
+              48,
+              85
+            ]
+          }
+        ],
+        "tensors_truncated": false,
+        "total_nnz": 1,
+        "warnings": [],
+        "within_l0_budget": false,
+        "within_rank_budget": true
+      }
+    },
+    {
+      "delta_archive_sha256": "564d178144929206a69a0263e121b35d7ed60cbb23729eeaabe0474e6d32ccb6",
+      "expected_matches": true,
+      "expected_strict_admissible": true,
+      "name": "l0_fail_rank_pass_any",
+      "strict": {
+        "admissible": true,
+        "base_squared_norm_exact": {
+          "denominator": "680564733841876926926749214863536422912",
+          "numerator": "39413218910101913358861489264485842580877"
+        },
+        "budget_logic": "any_requested",
+        "checks": {
+          "l0": false,
+          "rank": true
+        },
+        "delta_squared_norm_exact": {
+          "denominator": "4294967296",
+          "numerator": "1"
+        },
+        "errors": [],
+        "exact_ranks": {
+          "w1": 1
+        },
+        "execution_authorized_by_this_gate": false,
+        "l0_fraction_exact": {
+          "denominator": "4332",
+          "numerator": "1"
+        },
+        "nnz": 1,
+        "norm_ok": true,
+        "quality_verified": false,
+        "status": "passed",
+        "total_base_params": 4332
+      },
+      "vendor": {
+        "l0_fraction": 0.00023084,
+        "max_rank": 1,
+        "n_tensors": 1,
+        "ok": true,
+        "tensors": [
+          {
+            "dtype": "float32",
+            "frobenius_norm": 1.5e-05,
+            "name": "w1",
+            "nnz": 1,
+            "nonfinite": false,
+            "rank": 1,
+            "rel_norm_to_base": 2e-06,
+            "shape": [
+              48,
+              85
+            ]
+          }
+        ],
+        "tensors_truncated": false,
+        "total_nnz": 1,
+        "warnings": [],
+        "within_l0_budget": false,
+        "within_rank_budget": true
+      }
+    },
+    {
+      "delta_archive_sha256": "564d178144929206a69a0263e121b35d7ed60cbb23729eeaabe0474e6d32ccb6",
+      "expected_matches": true,
+      "expected_strict_admissible": true,
+      "name": "exact_budget_boundary",
+      "strict": {
+        "admissible": true,
+        "base_squared_norm_exact": {
+          "denominator": "680564733841876926926749214863536422912",
+          "numerator": "39413218910101913358861489264485842580877"
+        },
+        "budget_logic": "all_requested",
+        "checks": {
+          "l0": true,
+          "rank": true
+        },
+        "delta_squared_norm_exact": {
+          "denominator": "4294967296",
+          "numerator": "1"
+        },
+        "errors": [],
+        "exact_ranks": {
+          "w1": 1
+        },
+        "execution_authorized_by_this_gate": false,
+        "l0_fraction_exact": {
+          "denominator": "4332",
+          "numerator": "1"
+        },
+        "nnz": 1,
+        "norm_ok": true,
+        "quality_verified": false,
+        "status": "passed",
+        "total_base_params": 4332
+      },
+      "vendor": {
+        "l0_fraction": 0.00023084,
+        "max_rank": 1,
+        "n_tensors": 1,
+        "ok": true,
+        "tensors": [
+          {
+            "dtype": "float32",
+            "frobenius_norm": 1.5e-05,
+            "name": "w1",
+            "nnz": 1,
+            "nonfinite": false,
+            "rank": 1,
+            "rel_norm_to_base": 2e-06,
+            "shape": [
+              48,
+              85
+            ]
+          }
+        ],
+        "tensors_truncated": false,
+        "total_nnz": 1,
+        "warnings": [],
+        "within_l0_budget": true,
+        "within_rank_budget": true
+      }
+    },
+    {
+      "delta_archive_sha256": "564d178144929206a69a0263e121b35d7ed60cbb23729eeaabe0474e6d32ccb6",
+      "expected_matches": true,
+      "expected_strict_admissible": false,
+      "name": "zero_norm_budget_fail",
+      "strict": {
+        "admissible": false,
+        "base_squared_norm_exact": {
+          "denominator": "680564733841876926926749214863536422912",
+          "numerator": "39413218910101913358861489264485842580877"
+        },
+        "budget_logic": "all_requested",
+        "checks": {
+          "l0": true,
+          "rank": true
+        },
+        "delta_squared_norm_exact": {
+          "denominator": "4294967296",
+          "numerator": "1"
+        },
+        "errors": [
+          "relative_norm_budget"
+        ],
+        "exact_ranks": {
+          "w1": 1
+        },
+        "execution_authorized_by_this_gate": false,
+        "l0_fraction_exact": {
+          "denominator": "4332",
+          "numerator": "1"
+        },
+        "nnz": 1,
+        "norm_ok": false,
+        "quality_verified": false,
+        "status": "rejected",
+        "total_base_params": 4332
+      },
+      "vendor": {
+        "l0_fraction": 0.00023084,
+        "max_rank": 1,
+        "n_tensors": 1,
+        "ok": true,
+        "tensors": [
+          {
+            "dtype": "float32",
+            "frobenius_norm": 1.5e-05,
+            "name": "w1",
+            "nnz": 1,
+            "nonfinite": false,
+            "rank": 1,
+            "rel_norm_to_base": 2e-06,
+            "shape": [
+              48,
+              85
+            ]
+          }
+        ],
+        "tensors_truncated": false,
+        "total_nnz": 1,
+        "warnings": [],
+        "within_l0_budget": true,
+        "within_rank_budget": true
+      }
+    },
+    {
+      "delta_archive_sha256": "a9e3ece937f19dbde66777ed7291b5ad0df651b4c389a1585ab20173267b59cb",
+      "expected_matches": true,
+      "expected_strict_admissible": false,
+      "name": "zero_delta",
+      "strict": {
+        "admissible": false,
+        "base_squared_norm_exact": {
+          "denominator": "680564733841876926926749214863536422912",
+          "numerator": "39413218910101913358861489264485842580877"
+        },
+        "budget_logic": "all_requested",
+        "checks": {
+          "l0": true,
+          "rank": true
+        },
+        "delta_squared_norm_exact": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "errors": [
+          "zero_delta"
+        ],
+        "exact_ranks": {
+          "w1": 0
+        },
+        "execution_authorized_by_this_gate": false,
+        "l0_fraction_exact": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "nnz": 0,
+        "norm_ok": true,
+        "quality_verified": false,
+        "status": "rejected",
+        "total_base_params": 4332
+      },
+      "vendor": {
+        "l0_fraction": 0.0,
+        "max_rank": 0,
+        "n_tensors": 1,
+        "ok": false,
+        "tensors": [
+          {
+            "dtype": "float32",
+            "frobenius_norm": 0.0,
+            "name": "w1",
+            "nnz": 0,
+            "nonfinite": false,
+            "rank": null,
+            "rel_norm_to_base": 0.0,
+            "shape": [
+              48,
+              85
+            ]
+          }
+        ],
+        "tensors_truncated": false,
+        "total_nnz": 0,
+        "warnings": [
+          "zero_delta"
+        ],
+        "within_l0_budget": true,
+        "within_rank_budget": true
+      }
+    },
+    {
+      "delta_archive_sha256": "e027b5bced18742752e34a52187f584b5c4952a737f33b57b0c66cd0d5899d56",
+      "expected_matches": true,
+      "expected_strict_admissible": false,
+      "name": "nonfinite",
+      "strict": {
+        "admissible": false,
+        "errors": [
+          "nonfinite:w1"
+        ],
+        "status": "rejected"
+      },
+      "vendor": {
+        "l0_fraction": 0.00046168,
+        "max_rank": 0,
+        "n_tensors": 1,
+        "ok": false,
+        "tensors": [
+          {
+            "dtype": "float32",
+            "frobenius_norm": {
+              "nonfinite": "nan"
+            },
+            "name": "w1",
+            "nnz": 2,
+            "nonfinite": true,
+            "rank": null,
+            "rel_norm_to_base": {
+              "nonfinite": "nan"
+            },
+            "shape": [
+              48,
+              85
+            ]
+          }
+        ],
+        "tensors_truncated": false,
+        "total_nnz": 2,
+        "warnings": [
+          "nan_or_inf_detected"
+        ],
+        "within_l0_budget": true,
+        "within_rank_budget": true
+      }
+    },
+    {
+      "delta_archive_sha256": "837f429cfd2cf5c353ba8c665d13aa993faf3e1cdc3b9328f9c09ca2ca5aec3f",
+      "expected_matches": true,
+      "expected_strict_admissible": false,
+      "name": "wrong_shape",
+      "strict": {
+        "admissible": false,
+        "errors": [
+          "shape_mismatch:w1"
+        ],
+        "status": "rejected"
+      },
+      "vendor": {
+        "l0_fraction": 0.00023084,
+        "max_rank": 1,
+        "n_tensors": 1,
+        "ok": false,
+        "tensors": [
+          {
+            "dtype": "float32",
+            "frobenius_norm": 1.5e-05,
+            "name": "w1",
+            "nnz": 1,
+            "nonfinite": false,
+            "rank": 1,
+            "rel_norm_to_base": 2e-06,
+            "shape": [
+              1,
+              85
+            ]
+          }
+        ],
+        "tensors_truncated": false,
+        "total_nnz": 1,
+        "warnings": [
+          "shape_mismatch:w1:[1, 85]!=[48, 85]"
+        ],
+        "within_l0_budget": true,
+        "within_rank_budget": true
+      }
+    },
+    {
+      "delta_archive_sha256": "9e862459d96cbc919d6e5ecf631d5b844983c3e1c032dfa14e3230320c48ddf9",
+      "expected_matches": true,
+      "expected_strict_admissible": false,
+      "name": "unknown_key",
+      "strict": {
+        "admissible": false,
+        "errors": [
+          "unknown_key:absent"
+        ],
+        "status": "rejected"
+      },
+      "vendor": {
+        "l0_fraction": 0.00023084,
+        "max_rank": 1,
+        "n_tensors": 1,
+        "ok": false,
+        "tensors": [
+          {
+            "dtype": "float32",
+            "frobenius_norm": 1.0,
+            "name": "absent",
+            "nnz": 1,
+            "nonfinite": false,
+            "rank": 1,
+            "rel_norm_to_base": null,
+            "shape": [
+              1,
+              1
+            ]
+          }
+        ],
+        "tensors_truncated": false,
+        "total_nnz": 1,
+        "warnings": [
+          "unknown_key:absent"
+        ],
+        "within_l0_budget": true,
+        "within_rank_budget": true
+      }
+    },
+    {
+      "expected_matches": true,
+      "expected_strict_admissible": false,
+      "name": "F32_numerical_rank_vs_exact_rank",
+      "strict": {
+        "admissible": false,
+        "base_squared_norm_exact": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "budget_logic": "all_requested",
+        "checks": {
+          "l0": true,
+          "rank": false
+        },
+        "delta_squared_norm_exact": {
+          "denominator": "1152921504606846976",
+          "numerator": "1152921504606846977"
+        },
+        "errors": [
+          "rank_l0_budget"
+        ],
+        "exact_ranks": {
+          "w": 2
+        },
+        "execution_authorized_by_this_gate": false,
+        "l0_fraction_exact": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "nnz": 2,
+        "norm_ok": true,
+        "quality_verified": false,
+        "status": "rejected",
+        "total_base_params": 4
+      },
+      "vendor": {
+        "l0_fraction": 0.5,
+        "max_rank": 1,
+        "n_tensors": 1,
+        "ok": true,
+        "tensors": [
+          {
+            "dtype": "float32",
+            "frobenius_norm": 1.0,
+            "name": "w",
+            "nnz": 2,
+            "nonfinite": false,
+            "rank": 1,
+            "rel_norm_to_base": 0.707107,
+            "shape": [
+              2,
+              2
+            ]
+          }
+        ],
+        "tensors_truncated": false,
+        "total_nnz": 2,
+        "warnings": [],
+        "within_l0_budget": true,
+        "within_rank_budget": true
+      }
+    }
+  ],
+  "stored_rank_definition": "exact dyadic algebraic rank; SVD numerical rank remains a separate diagnostic"
+}

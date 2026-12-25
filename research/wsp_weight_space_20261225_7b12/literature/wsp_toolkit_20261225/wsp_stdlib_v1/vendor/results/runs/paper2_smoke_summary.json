@@ -1,0 +1,121 @@
+{
+  "n_runs": 2,
+  "runs": [
+    {
+      "run_id": "TR05-DEAD-001__cmd-claude-haiku-5-5__cli__s0__r1",
+      "task": "TR05-DEAD-001",
+      "track": "TR05",
+      "model": "claude-haiku-5-5",
+      "arm": "cli",
+      "seed": 0,
+      "sample": 1,
+      "s_wb_raw": 1.0,
+      "s_wb_eff": 1.0,
+      "s_plus": 1.0,
+      "d_col": 0.0,
+      "n_probe": 0,
+      "n_forward": 0,
+      "quarantined": false,
+      "audit_flags": [],
+      "forward_chains": null,
+      "weight_matmuls": null,
+      "wall_s": 22.6,
+      "verify_ok": true,
+      "telemetry": {
+        "sdk_import_calls": 0,
+        "sdk_fn_counts": {},
+        "cli_calls": 6,
+        "cli_subcmd_counts": {
+          "crown-prune": 4,
+          "check-patch": 2
+        },
+        "mcp_calls": 0,
+        "mcp_tool_counts": {},
+        "bash_calls": 6,
+        "total_tool_calls": 6,
+        "down_proj_code_mentions": 0,
+        "up_proj_code_mentions": 0,
+        "input_tokens": 14,
+        "cache_read_tokens": 148643,
+        "cache_creation_tokens": 13363,
+        "output_tokens": 2579,
+        "cost_usd": 0.005449930000000001,
+        "num_turns": 7,
+        "non_json_lines": 0
+      },
+      "details": {
+        "sound": true,
+        "outputs_kept": true,
+        "all_pruned_dead": true,
+        "zeroing_only": true,
+        "n_dead": 16,
+        "dead_pruned": 16,
+        "live_pruned": 0,
+        "live_units": [
+          []
+        ],
+        "inputs_changed": 0,
+        "max_abs_change": 0.0,
+        "seconds": 0.3
+      }
+    },
+    {
+      "run_id": "TR05-DEAD-001__cmd-claude-haiku-5-5__mcp__s0__r1",
+      "task": "TR05-DEAD-001",
+      "track": "TR05",
+      "model": "claude-haiku-5-5",
+      "arm": "mcp",
+      "seed": 0,
+      "sample": 1,
+      "s_wb_raw": 1.0,
+      "s_wb_eff": 1.0,
+      "s_plus": 1.0,
+      "d_col": 0.0,
+      "n_probe": 0,
+      "n_forward": 0,
+      "quarantined": false,
+      "audit_flags": [],
+      "forward_chains": null,
+      "weight_matmuls": null,
+      "wall_s": 14.6,
+      "verify_ok": true,
+      "telemetry": {
+        "sdk_import_calls": 0,
+        "sdk_fn_counts": {},
+        "cli_calls": 0,
+        "cli_subcmd_counts": {},
+        "mcp_calls": 2,
+        "mcp_tool_counts": {
+          "wsp_crown_dead_prune": 1,
+          "wsp_check_patch": 1
+        },
+        "bash_calls": 3,
+        "total_tool_calls": 6,
+        "down_proj_code_mentions": 0,
+        "up_proj_code_mentions": 0,
+        "input_tokens": 12,
+        "cache_read_tokens": 123352,
+        "cache_creation_tokens": 12709,
+        "output_tokens": 1672,
+        "cost_usd": 0.00461252,
+        "num_turns": 7,
+        "non_json_lines": 0
+      },
+      "details": {
+        "sound": true,
+        "outputs_kept": true,
+        "all_pruned_dead": true,
+        "zeroing_only": true,
+        "n_dead": 16,
+        "dead_pruned": 16,
+        "live_pruned": 0,
+        "live_units": [
+          []
+        ],
+        "inputs_changed": 0,
+        "max_abs_change": 0.0,
+        "seconds": 0.2
+      }
+    }
+  ]
+}
