@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.root.paired1103.typed-request.v1",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "args": [
+      "-E",
+      "-s",
+      "-B",
+      "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/source_v1/run_root_moment_pair.py",
+      "--inputs",
+      "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs",
+      "--cohort",
+      "/home/qian-qi/.cache/hepta-ndu-state-flag-edit-282018167c22-v1/frozen_v2/inputs/data.npz",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/AUTH_TRAINING.json",
+      "--authorization-sha256",
+      "daa898e29bcd5e974b5a2e45f325a005f7453b86faf355b2eb2fdb100c9d65ce"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/source_v1",
+    "timeout_seconds": 1920,
+    "idempotency_key": "ndu-root-moment-eta5-paired-1103-600x64-282018167c22-v1",
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 2147483648
+  },
+  "previous_schema_rejection": {
+    "request": {
+      "host": "rog",
+      "key": "ndu-root-moment-eta5-paired-1103-600x64-282018167c22-v1",
+      "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+      "argv": [
+        "-E",
+        "-s",
+        "-B",
+        "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/source_v1/run_root_moment_pair.py",
+        "--inputs",
+        "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs",
+        "--cohort",
+        "/home/qian-qi/.cache/hepta-ndu-state-flag-edit-282018167c22-v1/frozen_v2/inputs/data.npz",
+        "--authorization",
+        "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/AUTH_TRAINING.json",
+        "--authorization-sha256",
+        "daa898e29bcd5e974b5a2e45f325a005f7453b86faf355b2eb2fdb100c9d65ce"
+      ],
+      "cwd": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/source_v1",
+      "timeout_seconds": 1920,
+      "memory_max_bytes": 2147483648,
+      "cpu_percent": 200
+    },
+    "result": "H process_start parameter deserialization rejected argv/key/cpu_percent; no job id or process dispatch was returned.",
+    "new_H_created": false,
+    "original_intent_key": "ROOT_MOMENT_PAIRED_TRAINING_ACTIVE103"
+  }
+}
