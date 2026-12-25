@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.canonical-reward.request-template.v1",
+  "source_only": true,
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "stage": "fold",
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_reward_fold_v1/pycache",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_reward_source_v1/run_reward_law.py",
+      "--stage",
+      "fold",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/AUTH_canonical_reward_fold_v1.json",
+      "--authorization-sha256",
+      "<ROOT_ACTUAL_AUTH_SHA256>"
+    ],
+    "timeout_seconds": 300,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-canonical-reward-fold-282018167c22-v1"
+  },
+  "source_freeze": {
+    "bytes": 2839,
+    "sha256": "b5eb71310ebc9109bf4f0e84ae5255ddf9144666203b06ae3c89922096e74607"
+  },
+  "source_manifest": {
+    "bytes": 4891,
+    "sha256": "e194582d320e503e813cdf7b67c151824a93bc5b874054a924916960ae098191"
+  },
+  "authorization_template": {
+    "blob_sha": "7a5bfc3e35dd712d68ed78fbbdef1e8ebe3c9fc6",
+    "bytes": 4158,
+    "sha256": "ad58d54f6afffee799a820de5f45ea64bda5ab773951f5dfb7de8edd167a8002"
+  },
+  "fixed_plan": {
+    "blob_sha": "e9b23bd82cbc06a83e1bb4cfd6fc7f32c4ffa29f",
+    "bytes": 9909,
+    "sha256": "f9de62bc1c896125027d7b13548aa8f417d6367826e342bdd3d864793180bcb4"
+  },
+  "expected_work": {
+    "groups": 6,
+    "positive_leaves": 1920,
+    "reward_moment_exp": 1920,
+    "interval_counts": {
+      "ratio_calls": 1920,
+      "exp_interval_calls": 1920,
+      "integer_divide_calls": 94080,
+      "interval_multiply_calls": 111360,
+      "interval_add_calls": 94080,
+      "exp_nonconstant_terms": 92160,
+      "exp_squarings": 19200
+    },
+    "score_integer_expression_reservations": 23470080,
+    "comparison_calls": 2,
+    "comparison_context_pairs": 4,
+    "comparison_vertices": 4,
+    "comparison_integer_expression_reservations": 57344,
+    "all_integer_expression_reservations": 23527424,
+    "target_f64_copy_bytes": 3072,
+    "target_row_hash_bytes": 3616,
+    "target_hex_exports": 128,
+    "data_archive_hash_bytes": 312165,
+    "decoded_archives": 2,
+    "decoded_members": 8,
+    "decoded_numeric_payload_bytes": 1246560,
+    "decoded_NPY_bytes_source_upper": 1326656,
+    "new_network_forwards": 0,
+    "new_reverse_calls": 0,
+    "new_training_updates": 0,
+    "new_log": 0,
+    "new_LP": 0,
+    "new_RNG": 0
+  },
+  "expected_inputs": {
+    "count": 12,
+    "paths": {
+      "train": "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/train.npz",
+      "cohort": "/home/qian-qi/.cache/hepta-ndu-state-flag-edit-282018167c22-v1/frozen_v2/inputs/data.npz",
+      "LAW_initial_baseline_P0.json": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1/LAW_initial_baseline_P0.json",
+      "LAW_initial_baseline_P1.json": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1/LAW_initial_baseline_P1.json",
+      "LAW_mean600_P0.json": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1/LAW_mean600_P0.json",
+      "LAW_mean600_P1.json": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1/LAW_mean600_P1.json",
+      "LAW_full_root600_P0.json": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1/LAW_full_root600_P0.json",
+      "LAW_full_root600_P1.json": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1/LAW_full_root600_P1.json",
+      "canonical.result": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1/RESULT.json",
+      "canonical.manifest": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1/MANIFEST.json",
+      "qualification.result": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_reward_qualification_v1/RESULT.json",
+      "qualification.manifest": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_reward_qualification_v1/MANIFEST.json"
+    },
+    "fixed_original_input_bytes": 11357356,
+    "future_qualification_RESULT_max": 6291456,
+    "future_qualification_MANIFEST_max": 65536
+  },
+  "expected_outputs": {
+    "root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_reward_fold_v1",
+    "names": [
+      "REWARD_RESULT.json",
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "late_failure": "FINALIZATION_FAILED.json",
+    "write_bytes": 33554432,
+    "readback_bytes": 33554448,
+    "REWARD_RESULT_cap": 16777216,
+    "RESULT_cap": 6291456,
+    "metadata_cap": 65536,
+    "all_full_bytes_readback": true,
+    "unfavorable_scientific_outcome_is_not_execution_failure": true
+  },
+  "prerequisites": [
+    "Root has wholly accepted the original canonical6 RESULT and exact original9-file manifest; fixed pins are already in the plan.",
+    "Root first completes the separate new12 request and fully reads its RESULT/MANIFEST/terminal. Fill only its actual H fields and exact two pins into the fold AUTH.",
+    "Root fills source review/publication and both prior-result review booleans; no future result or target value may be prefilled.",
+    "Fold once over the fixed6 existing laws and original two target/label rows. The new12 qualification is consumed, never rerun.",
+    "Keep every negative or unresolved comparison. This stage's successful completion does not certify physical pricing, fullP1078/C512, oldTorch reward rounding or old8/30."
+  ],
+  "actual_H": null,
+  "actual_result": null
+}

@@ -1,0 +1,182 @@
+{
+  "schema": "hepta.canonical-reward.request-template.v1",
+  "source_only": true,
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "stage": "qualification",
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_reward_qualification_v1/pycache",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_reward_source_v1/run_reward_law.py",
+      "--stage",
+      "qualification",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/AUTH_canonical_reward_qualification_v1.json",
+      "--authorization-sha256",
+      "<ROOT_ACTUAL_AUTH_SHA256>"
+    ],
+    "timeout_seconds": 300,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-canonical-reward-qualification-282018167c22-v1"
+  },
+  "source_freeze": {
+    "bytes": 2839,
+    "sha256": "b5eb71310ebc9109bf4f0e84ae5255ddf9144666203b06ae3c89922096e74607"
+  },
+  "source_manifest": {
+    "bytes": 4891,
+    "sha256": "e194582d320e503e813cdf7b67c151824a93bc5b874054a924916960ae098191"
+  },
+  "authorization_template": {
+    "blob_sha": "80af685647d47a07cc7cddcf6d5bd8daeb73cbe5",
+    "bytes": 1762,
+    "sha256": "9a30aba407c8417845c4edac417063d744bb11b26ede6eb8350494a760bd8e84"
+  },
+  "fixed_plan": {
+    "blob_sha": "e9b23bd82cbc06a83e1bb4cfd6fc7f32c4ffa29f",
+    "bytes": 9909,
+    "sha256": "f9de62bc1c896125027d7b13548aa8f417d6367826e342bdd3d864793180bcb4"
+  },
+  "expected_work": {
+    "expected_cases": 12,
+    "returns": 7,
+    "expected_rejections": 5,
+    "case_table": [
+      {
+        "name": "R01_uniform_quarter_and_fee",
+        "outcome": "return",
+        "reward_exp": 1,
+        "error": null
+      },
+      {
+        "name": "R02_target_weight_normalizer",
+        "outcome": "return",
+        "reward_exp": 1,
+        "error": null
+      },
+      {
+        "name": "R03_wrong_token",
+        "outcome": "return",
+        "reward_exp": 1,
+        "error": null
+      },
+      {
+        "name": "R04_TI_cost_and_token",
+        "outcome": "return",
+        "reward_exp": 1,
+        "error": null
+      },
+      {
+        "name": "R05_two_leaf_physical_expectation",
+        "outcome": "return",
+        "reward_exp": 2,
+        "error": null
+      },
+      {
+        "name": "R06_same_input_comparison",
+        "outcome": "return",
+        "reward_exp": 0,
+        "error": null
+      },
+      {
+        "name": "R07_shared_mu_vertex_counterexample",
+        "outcome": "return",
+        "reward_exp": 0,
+        "error": null
+      },
+      {
+        "name": "R08_wrong_mass",
+        "outcome": "expected_rejection",
+        "reward_exp": 0,
+        "error": "reward_leaf_mass"
+      },
+      {
+        "name": "R09_zero_support_image",
+        "outcome": "expected_rejection",
+        "reward_exp": 0,
+        "error": "zero_mass_has_no_output"
+      },
+      {
+        "name": "R10_unbound_route_cost",
+        "outcome": "expected_rejection",
+        "reward_exp": 0,
+        "error": "observed_path_operation_counts"
+      },
+      {
+        "name": "R11_wrong_label_binding",
+        "outcome": "expected_rejection",
+        "reward_exp": 0,
+        "error": "reward_target_label_words"
+      },
+      {
+        "name": "R12_preoperation_budget",
+        "outcome": "expected_rejection",
+        "reward_exp": 0,
+        "error": "reward_work_cap"
+      }
+    ],
+    "score_calls": 9,
+    "normal_score_calls": 5,
+    "failed_score_calls": 4,
+    "comparison_calls": 2,
+    "budget_only_refusals": 1,
+    "reward_exp": 6,
+    "score_expression_reservations": 2145792,
+    "comparison_expression_reservations": 45056,
+    "total_expression_reservations": 2190848,
+    "word_decodes_reserved": 960,
+    "pixel_terms_reserved": 384,
+    "input_hash_bytes_reserved": 4680,
+    "fixture_overhead": {
+      "groups": 9,
+      "leaf_slots": 2880,
+      "prefix_nodes": 21,
+      "synthetic_call_records": 10,
+      "json_hashes": 9,
+      "target_hashes": 9,
+      "label_hashes": 9,
+      "deep_context_copies": 4,
+      "fixture_json_bytes_each_upper": 262144,
+      "copy_source_bytes_each_upper": 1048576,
+      "source": "bounded predeclared fixtures, not actual model calls or self-authenticating law proof"
+    },
+    "actual_H": null,
+    "actual_result": null
+  },
+  "expected_inputs": {
+    "count": 0,
+    "paths": {}
+  },
+  "expected_outputs": {
+    "root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_reward_qualification_v1",
+    "names": [
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "late_failure": "FINALIZATION_FAILED.json",
+    "write_bytes": 33554432,
+    "readback_bytes": 33554448,
+    "REWARD_RESULT_cap": 16777216,
+    "RESULT_cap": 6291456,
+    "metadata_cap": 65536,
+    "all_full_bytes_readback": true,
+    "unfavorable_scientific_outcome_is_not_execution_failure": true
+  },
+  "prerequisites": [
+    "Root reviews and publishes this exact source, then create-only materializes the25 fixed native files.",
+    "Root fills source_publication/source_review_complete in the independent qualification AUTH and pins the exact AUTH in this request.",
+    "Run only the new12 fixed arithmetic cases once. No actual data or law is read; no old16/18/capture/3234/model qualification is replayed.",
+    "On failure preserve the full partial work and request; no automatic retry or substitution."
+  ],
+  "actual_H": null,
+  "actual_result": null
+}
