@@ -1,0 +1,889 @@
+{
+  "batch": "E",
+  "calls": [
+    11589,
+    1847,
+    34802,
+    0,
+    5456
+  ],
+  "candidates": {
+    "0": "291655044087611501361646768673329063546691699157112018515477385835595498474845938315692608479825337370417433032388384249678591171559233364741837/77783305191021302806002463502659971338203521267451117051464255088358143016482070158411569658691811620326573592578217103986084389879534220676000",
+    "1": "291655044087611501361646768673329063546691699157112018515477385835595498474845938315692608479825337370417433032388384249678591171559233364741837/77783305191021302806002463502659971338203521267451117051464255088358143016482070158411569658691811620326573592578217103986084389879534220676000",
+    "2": "291655044087611501361646768673329063546691699157112018515477385835595498474845938315692608479825337370417433032388384249678591171559233364741837/77783305191021302806002463502659971338203521267451117051464255088358143016482070158411569658691811620326573592578217103986084389879534220676000"
+  },
+  "code": {
+    "OFFSPRING_PLAN.md": "d4858a2e495df8e3514940f12c14e5ceca91a39c98dd0cdb8d0bd489650dcdf0",
+    "offspring_base.json": "b5154a48c03d4a02455e4f1dd2e365fc7cc115054f50ac16fbd9d00293d4edb6",
+    "offspring_core.py": "4de502b59086c5b2383b6e559eaf6ddc91eec0b2f5a7a0a6410839d9407f83d9",
+    "offspring_fit.py": "dbd6964d46fab1b4de796c994cd136d23a5920560ed3f590cec08739ac597830",
+    "offspring_inputs.json": "f37ab7cefd54e959c259b73c9700e3e8e759920a165e4ae7e083dc9d8aac3540",
+    "offspring_kernel.json": "66e51a8573b5ff4ac9149ae2ed580269dd11adac2d39dfb1d5e3a4fc41f7a7a9",
+    "offspring_masks.json": "00b9e957db6e8d7dcc2ca67bc0e55b8b75b4dc2c4f2bb9d51be1aa92367a64f8",
+    "offspring_rules.py": "5b942fdce195e63eef679c84d5cae4d5aa249db0844c7005fc79685653904265",
+    "offspring_score.py": "f4dbb6c15445f51237652d0ad4d2fc9cfd7e848c29ada842c4a79c12b39e20dc",
+    "offspring_step.hepta": "6a965dad063763e0ecd993f188d16a349e8e567f86cdb3d8b9969ea615cca6af",
+    "reactive_credit.py": "e849a85602c24765e6298da171ee22d63f804d07dfbaad2f8654da776901f787",
+    "write_adjoint.py": "1744126f2166602ec0de0a6ecd3540f6088a02540c2880faa28cba568f8d31d7"
+  },
+  "comparisons": {
+    "direct": {
+      "losses": 6,
+      "mean": 1.0625299227599339,
+      "met": false,
+      "required": false,
+      "ties": 0,
+      "wins": 0,
+      "worst": 3.4675033644436155
+    },
+    "early": {
+      "actions_changed": 2,
+      "losses": 1,
+      "masks_changed": 3,
+      "mean": 0.1638103376929116,
+      "met": false,
+      "predictions_changed": 2,
+      "required": true,
+      "ties": 4,
+      "wins": 1,
+      "worst": 0.9844763816025655
+    },
+    "event": {
+      "actions_changed": 3,
+      "losses": 2,
+      "masks_changed": 3,
+      "mean": 0.16967639693687644,
+      "met": false,
+      "predictions_changed": 3,
+      "required": true,
+      "ties": 3,
+      "wins": 1,
+      "worst": 0.9844763816025655
+    },
+    "every": {
+      "losses": 4,
+      "mean": 0.15793518817727453,
+      "met": false,
+      "required": false,
+      "ties": 0,
+      "wins": 2,
+      "worst": 0.8398322111951009
+    },
+    "fixed": {
+      "actions_changed": 3,
+      "losses": 1,
+      "masks_changed": 4,
+      "mean": 0.08658126959712481,
+      "met": false,
+      "predictions_changed": 3,
+      "required": true,
+      "ties": 3,
+      "wins": 2,
+      "worst": 0.9845647161245159
+    },
+    "frozen": {
+      "actions_changed": 0,
+      "losses": 0,
+      "masks_changed": 0,
+      "mean": 0.0,
+      "met": false,
+      "predictions_changed": 0,
+      "required": false,
+      "ties": 6,
+      "wins": 0,
+      "worst": 0.0
+    },
+    "grid": {
+      "actions_changed": 3,
+      "losses": 1,
+      "masks_changed": 3,
+      "mean": -0.35345376790068955,
+      "met": false,
+      "predictions_changed": 3,
+      "required": false,
+      "ties": 3,
+      "wins": 2,
+      "worst": 0.0039106272401088025
+    },
+    "periodic": {
+      "losses": 3,
+      "mean": 0.2992115187935256,
+      "met": false,
+      "required": false,
+      "ties": 0,
+      "wins": 3,
+      "worst": 1.028896528045297
+    },
+    "reset": {
+      "actions_changed": 0,
+      "losses": 0,
+      "masks_changed": 0,
+      "mean": 0.0,
+      "met": false,
+      "predictions_changed": 0,
+      "required": false,
+      "ties": 6,
+      "wins": 0,
+      "worst": 0.0
+    }
+  },
+  "current": 1,
+  "feedback": {
+    "AirPassengers": {
+      "actions": "d9c19385e8c3eace46ffbc4dd2d8686ba841241c8407c641d857b6f240a5c1a1",
+      "fallback": 0,
+      "feedback": "a496a20d98ac2d9be0a90aca69e5c4901d18f2edfee534e168307daae47fc1fb",
+      "first_agree": 28,
+      "helpful": 12,
+      "observations": 38,
+      "votes": [
+        [
+          3,
+          -1,
+          -1
+        ],
+        [
+          17,
+          -11,
+          -1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          16,
+          -2,
+          -2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "CO2Germany": {
+      "actions": "914dc030564bd8c9a1a2772badb9063ffb0d779e1a0b39e3c975bf4f79500628",
+      "fallback": 0,
+      "feedback": "46783524c54bf7c9562a66cb5d10aa1739ed711ca0a4eeab55d261971800e8f6",
+      "first_agree": 4,
+      "helpful": 6,
+      "observations": 10,
+      "votes": [
+        [
+          3,
+          3,
+          -3
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          -1,
+          -3
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "CRSPmon": {
+      "actions": "3205c1e3e2764987f66fcb4c19efa8bf2c41f957ecd5596346567f32afb131b8",
+      "fallback": 63,
+      "feedback": "3c212c175c885d86fb80b6e9989b898cf3472673515de407fcec2e8b573e24f8",
+      "first_agree": 57,
+      "helpful": 58,
+      "observations": 80,
+      "votes": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          5,
+          -3,
+          3
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          9,
+          7
+        ],
+        [
+          50,
+          30,
+          24
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "Irates": {
+      "actions": "408977ef54553ddff9e01f73fbff067d1f37311fd361f8d0b4bed1dd9d05b71e",
+      "fallback": 0,
+      "feedback": "b5c48d31100e648a6130ee722c5eb1cf1727c5dd5910a944c5fe0e973ba634f7",
+      "first_agree": 52,
+      "helpful": 66,
+      "observations": 135,
+      "votes": [
+        [
+          15,
+          -5,
+          -9
+        ],
+        [
+          66,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          1,
+          -9
+        ],
+        [
+          43,
+          1,
+          -1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "drinks": {
+      "actions": "78543c278ed709c38ac37bea812827e9746ef025a7ee969b353f22b8153adce2",
+      "fallback": 127,
+      "feedback": "0e459f4bc77ed81ee020096ba4e0df1601c035ee5d08d9c5f4f4123f4059ed5f",
+      "first_agree": 30,
+      "helpful": 40,
+      "observations": 60,
+      "votes": [
+        [
+          14,
+          12,
+          0
+        ],
+        [
+          6,
+          6,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          4,
+          -2
+        ],
+        [
+          24,
+          -2,
+          -8
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "faithful": {
+      "actions": "7969f2d1793e5c9c4ebfbc84069f97e76ab3bc5a10555fe23443d85656a92275",
+      "fallback": 0,
+      "feedback": "cc2b00e0d35b138aa42e78d1a81d756a345dd910508fa42a639cb1876e6fb19b",
+      "first_agree": 1,
+      "helpful": 1,
+      "observations": 2,
+      "votes": [
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "lock": "6bdc441a5784be6816e3cdd809d905a1166669cbfe1e88b9f1668da1e68dbc2c",
+  "next": 1,
+  "passed": false,
+  "positions": 535,
+  "sources": {
+    "AirPassengers": {
+      "actual_calls": [
+        858,
+        143,
+        4000,
+        0,
+        715
+      ],
+      "clipped": 0,
+      "families": {
+        "direct": {
+          "bill": "16734111781049420873/6084609411509193200",
+          "calls": 0,
+          "loss": "16734111781049420873/6084609411509193200",
+          "prediction": "42cbe2534237a856ee56ec9437f16b13c075e31f3eb887250cc9475f5c419617"
+        },
+        "event": {
+          "actions": "d9c19385e8c3eace46ffbc4dd2d8686ba841241c8407c641d857b6f240a5c1a1",
+          "bill": "376173164415647589699/60846094115091932000",
+          "calls": 196,
+          "frames": "7610bbf9498ab3ce92411c6899b7ce34c7ff98b6d4a39bdf09e39bcd60be973e",
+          "loss": "74936487021965567473/12169218823018386400",
+          "prediction": "19aebac23fcbc8dbe539f49a9933529bfdec8850554b06ec12cbfb2d355e40c0",
+          "writes": 38
+        },
+        "every": {
+          "actions": "9f86ddae0e4473289530dde1c8912e9c8304a072bea2616c718b6b2f2524f2ef",
+          "bill": "37485251459958051463/6084609411509193200",
+          "calls": 200,
+          "frames": "a87a32078fe28bab4ecd9e10e70dda6907cdfbb7d443ac1ec20d62d031fff167",
+          "loss": "37333136224670321633/6084609411509193200",
+          "prediction": "c6d7548cb02a90f1e8e4bec1b1be71190295e2505dd37cdebf0d924bf3c5936d",
+          "writes": 40
+        },
+        "periodic": {
+          "actions": "0df4c49bc53c2d8dfaf473a4203f1de2ce2439e5fa2dbed9fe75dd43f91e42e9",
+          "bill": "1715874015693983071/330685294103760500",
+          "calls": 146,
+          "frames": "d98b806f1716ac02cde94fadcd32f570f27149d80d0cb0ae31ee1dea29a15b93",
+          "loss": "2735742414522543107/529096470566016800",
+          "prediction": "a98d02aba298e333fbb0173e9b53d9a769a813c7b41dafd0307bf5849412fb2a",
+          "writes": 13
+        }
+      },
+      "masks": {
+        "0": {
+          "actions": "d9c19385e8c3eace46ffbc4dd2d8686ba841241c8407c641d857b6f240a5c1a1",
+          "bill": "376173164415647589699/60846094115091932000",
+          "calls": 196,
+          "frames": "7610bbf9498ab3ce92411c6899b7ce34c7ff98b6d4a39bdf09e39bcd60be973e",
+          "loss": "74936487021965567473/12169218823018386400",
+          "prediction": "19aebac23fcbc8dbe539f49a9933529bfdec8850554b06ec12cbfb2d355e40c0",
+          "writes": 38
+        },
+        "16": {
+          "actions": "f71a04c89f3f605988cd9d993f76de67ec885bf35d595704b9af6eff7d93a6de",
+          "bill": "18904360373736382743/3042304705754596600",
+          "calls": 190,
+          "frames": "94e750f2410f016a0977bed0947b1174dc4726ef39bee451765a0b63c4dba9f4",
+          "loss": "15065684509579768859/2433843764603677280",
+          "prediction": "513de2bfd538f805942694d2c6e1426d378babb7bc698d7c5b950f7937ae94a3",
+          "writes": 35
+        },
+        "17": {
+          "actions": "3ea2fec3605062231789efd25f1be92c861f8472a6f2aa86002e6b71c3d6b5bc",
+          "bill": "189162576933914178637/30423047057545966000",
+          "calls": 186,
+          "frames": "69a086e8c42d04463b98425665d5cce27718251948a916cbc8dbb12afe3d280d",
+          "loss": "75382096435930493971/12169218823018386400",
+          "prediction": "59e74ba60102244d5b93478d688e4036befe0c38c7e6a94bd8d96b20cf23d4a2",
+          "writes": 33
+        },
+        "221": {
+          "actions": "3ea2fec3605062231789efd25f1be92c861f8472a6f2aa86002e6b71c3d6b5bc",
+          "bill": "189162576933914178637/30423047057545966000",
+          "calls": 186,
+          "frames": "69a086e8c42d04463b98425665d5cce27718251948a916cbc8dbb12afe3d280d",
+          "loss": "75382096435930493971/12169218823018386400",
+          "prediction": "59e74ba60102244d5b93478d688e4036befe0c38c7e6a94bd8d96b20cf23d4a2",
+          "writes": 33
+        },
+        "85": {
+          "actions": "3ea2fec3605062231789efd25f1be92c861f8472a6f2aa86002e6b71c3d6b5bc",
+          "bill": "189162576933914178637/30423047057545966000",
+          "calls": 186,
+          "frames": "69a086e8c42d04463b98425665d5cce27718251948a916cbc8dbb12afe3d280d",
+          "loss": "75382096435930493971/12169218823018386400",
+          "prediction": "59e74ba60102244d5b93478d688e4036befe0c38c7e6a94bd8d96b20cf23d4a2",
+          "writes": 33
+        }
+      },
+      "positions": 40
+    },
+    "CO2Germany": {
+      "actual_calls": [
+        1652,
+        236,
+        3644,
+        0,
+        708
+      ],
+      "clipped": 0,
+      "families": {
+        "direct": {
+          "bill": "642657958240231031550581/435873007133571081678700",
+          "calls": 68,
+          "loss": "51238287456365054091375/34869840570685686534296",
+          "prediction": "cfd08d8f81555be345f7597de744c1fc3c2f51796017c6c417d6b374bf8e636a"
+        },
+        "event": {
+          "actions": "914dc030564bd8c9a1a2772badb9063ffb0d779e1a0b39e3c975bf4f79500628",
+          "bill": "7950390930581894341567/5890175772075284887550",
+          "calls": 224,
+          "frames": "23cc2d4527c45e66672ad7c1e624ada0a2e854b81f876cfe7a6cb597cd3a0f07",
+          "loss": "314135050832261468325/235607030883011395502",
+          "prediction": "55ab491e93fd97e6b9f7223ddb27a4e886e270839b534289a206dfdae13e03cd",
+          "writes": 10
+        },
+        "every": {
+          "actions": "91e3cc95e9f629f6dd48755fb1f28960f008efc57201d8b4b20ea85f255cdffe",
+          "bill": "130275083676580490636831/87174601426714216335740",
+          "calls": 340,
+          "frames": "47b21f2d3a3573fc6165a98c40f732a174f4d8832226a16a123bab98e93ffbec",
+          "loss": "51238287456365054091375/34869840570685686534296",
+          "prediction": "cfd08d8f81555be345f7597de744c1fc3c2f51796017c6c417d6b374bf8e636a",
+          "writes": 68
+        },
+        "periodic": {
+          "actions": "e94d1557a9e36ab0cfb26d8b3cbb1949d3471e9cb3d2097d58aef0d85de844d9",
+          "bill": "165254461974333464794036/108968251783392770419675",
+          "calls": 232,
+          "frames": "bf352a41d7ece12b21c33a506f84ebbfe89f73b9bfcb5c8f27fe9c06b716d527",
+          "loss": "26143294687496329393665/17434920285342843267148",
+          "prediction": "22983018b26fae0a7bb89f6d22b8bcb82ed167fda6eaadd288c59051e419bbba",
+          "writes": 14
+        }
+      },
+      "masks": {
+        "0": {
+          "actions": "914dc030564bd8c9a1a2772badb9063ffb0d779e1a0b39e3c975bf4f79500628",
+          "bill": "7950390930581894341567/5890175772075284887550",
+          "calls": 224,
+          "frames": "23cc2d4527c45e66672ad7c1e624ada0a2e854b81f876cfe7a6cb597cd3a0f07",
+          "loss": "314135050832261468325/235607030883011395502",
+          "prediction": "55ab491e93fd97e6b9f7223ddb27a4e886e270839b534289a206dfdae13e03cd",
+          "writes": 10
+        },
+        "170": {
+          "actions": "914dc030564bd8c9a1a2772badb9063ffb0d779e1a0b39e3c975bf4f79500628",
+          "bill": "1176580852458687859943791/871746014267142163357400",
+          "calls": 224,
+          "frames": "76bebec009cabfb7a6147fef220a90c10e94dc37f6af7f15b912b1dc25a3933c",
+          "loss": "46488907312477397207775/34869840570685686534296",
+          "prediction": "8b3e9887725d170869518994cb269bd23d97265691888be468bd74e289c1462d",
+          "writes": 10
+        },
+        "5": {
+          "actions": "65f8e6f2256236414009e3771d1233bdbd4a68979df6a2132664a8e0a5a12926",
+          "bill": "239396614062152337421781/102558354619663783924400",
+          "calls": 214,
+          "frames": "cedd5af75e4ea2f8513a0aca9d694870d254223be3e837d17c572f9c6fb1c314",
+          "loss": "40423080791958296739705/17434920285342843267148",
+          "prediction": "ceada03d35cbbd4912b75f848b4cfd2ae1b0c9c3496cc06e3346e8dcb434ef1e",
+          "writes": 5
+        }
+      },
+      "positions": 68
+    },
+    "CRSPmon": {
+      "actual_calls": [
+        2154,
+        359,
+        6241,
+        0,
+        718
+      ],
+      "clipped": 0,
+      "families": {
+        "direct": {
+          "bill": "7940644377100388732601413428783416748046875/23208994936786981198539926104514448234638894",
+          "calls": 0,
+          "loss": "7940644377100388732601413428783416748046875/23208994936786981198539926104514448234638894",
+          "prediction": "a2adae134f39f7e57462118b7083818922bb5bc7b6b45de5e7ac50b86567b3f4"
+        },
+        "event": {
+          "actions": "3205c1e3e2764987f66fcb4c19efa8bf2c41f957ecd5596346567f32afb131b8",
+          "bill": "848450725022134397355153180699827971174276721/2320899493678698119853992610451444823463889400",
+          "calls": 472,
+          "frames": "f98e1c0fd7fc303bf8eb166b6832f0e9facce8a38d55963fcaabc3555c200dcb",
+          "loss": "3978920797943281238561562895774841308593750/11604497468393490599269963052257224117319447",
+          "prediction": "a2411b533071194b695685152d32a80b7937c362d29b92afd05f92f0e06aa29a",
+          "writes": 80
+        },
+        "every": {
+          "actions": "102d54f1457d70ff4b20ef5d2e658c115b819aba9236334da944c51d1410a775",
+          "bill": "167689814628848225751622573282703085933725697/464179898735739623970798522090288964692777880",
+          "calls": 520,
+          "frames": "ce5e30437743ac8c88af1e31c35a59aa86f62f7611ec54c9c663c437f61bbd4b",
+          "loss": "15608531716045473515235261023044586181640625/46417989873573962397079852209028896469277788",
+          "prediction": "d506e20d92a20d5c1768dda60ec4f7b0bb1e436e9c313d14c0cbd0cf2f7e5ff2",
+          "writes": 104
+        },
+        "periodic": {
+          "actions": "6d02fd47a62b472ff1ff6974d7fbf63eb16a74bdef7c0d295378ffade72c1b1c",
+          "bill": "432147635527084145262756934754817335197529519/1160449746839349059926996305225722411731944700",
+          "calls": 416,
+          "frames": "9ccd191d905f8ccbaa1f1bb0a147e426fb31d7ea050b21066db714d9b51a57dd",
+          "loss": "16357545623611886562568680346012115478515625/46417989873573962397079852209028896469277788",
+          "prediction": "8a64cd6cfe324be4b0052afcbc378ccc61098b0ea206a834f42ddeaeba0c358e",
+          "writes": 52
+        }
+      },
+      "masks": {
+        "0": {
+          "actions": "3205c1e3e2764987f66fcb4c19efa8bf2c41f957ecd5596346567f32afb131b8",
+          "bill": "848450725022134397355153180699827971174276721/2320899493678698119853992610451444823463889400",
+          "calls": 472,
+          "frames": "f98e1c0fd7fc303bf8eb166b6832f0e9facce8a38d55963fcaabc3555c200dcb",
+          "loss": "3978920797943281238561562895774841308593750/11604497468393490599269963052257224117319447",
+          "prediction": "a2411b533071194b695685152d32a80b7937c362d29b92afd05f92f0e06aa29a",
+          "writes": 80
+        },
+        "80": {
+          "actions": "80e500342dcd34fa206055c8949a2635386194535fdcdc5ae4e1f5977a92eb52",
+          "bill": "1909916429769148949482333993709690397917572671/4641798987357396239707985220902889646927778800",
+          "calls": 436,
+          "frames": "46a8f121a08650d52b42e12219f1efa22b7486ab025bedfb08da28c4c1a3151d",
+          "loss": "9063085908824633026134583055973052978515625/23208994936786981198539926104514448234638894",
+          "prediction": "ce949f84c64448826e07df95e1122122cdcdc0093ba973bd4d7661c23563249b",
+          "writes": 62
+        }
+      },
+      "positions": 104
+    },
+    "Irates": {
+      "actual_calls": [
+        3180,
+        530,
+        12411,
+        0,
+        2120
+      ],
+      "clipped": 0,
+      "families": {
+        "direct": {
+          "bill": "27536617248277553645356/2640634832006250891295",
+          "calls": 0,
+          "loss": "27536617248277553645356/2640634832006250891295",
+          "prediction": "6f0895c6885d9f818aef8fa2a3ca603e836cda35b50643efbe7026b1d094f1af"
+        },
+        "event": {
+          "actions": "408977ef54553ddff9e01f73fbff067d1f37311fd361f8d0b4bed1dd9d05b71e",
+          "bill": "28748619031509875823154337/2746260225286500926946800",
+          "calls": 738,
+          "frames": "92c83e58e80e95b01ba48b40ee9ba516c20f88cbf8b591538269a6bad6702506",
+          "loss": "27580441744848578895412/2640634832006250891295",
+          "prediction": "5e439c0b035fbb984ae79eac70d12ce4807e35bd5aa2e4febfdd2aba8a9169bf",
+          "writes": 135
+        },
+        "every": {
+          "actions": "75a427a56e7644d7241f4fa49857509d84a66dfea001d16e4c6718eb3d3d78c1",
+          "bill": "44228241125623447895543/4225015731210001426072",
+          "calls": 780,
+          "frames": "a34878a68e3b5e8d77147dc22b02f5f400deb4cbfe665002c6f8b43b45bd3828",
+          "loss": "27576634832714498662432/2640634832006250891295",
+          "prediction": "3e70c3edeecdccbed63f5953ea7203bcecf1d9625c69b877c5824d2ec291f6f5",
+          "writes": 156
+        },
+        "periodic": {
+          "actions": "e2a45110811ed304330012f06241bf22b1d04e8273f1a43ba2b0f0c4e4d8b929",
+          "bill": "278784930555604952396679/26406348320062508912950",
+          "calls": 624,
+          "frames": "31d897b1dd77b37f3149f753ff6b97cb8809a366f4673edd452fdf3250239e36",
+          "loss": "27825680358920370221842/2640634832006250891295",
+          "prediction": "b797debb2f9c903024fd316e3a185fa7c94714907a2c05b4cb3c93e1a309ccde",
+          "writes": 78
+        }
+      },
+      "masks": {
+        "0": {
+          "actions": "408977ef54553ddff9e01f73fbff067d1f37311fd361f8d0b4bed1dd9d05b71e",
+          "bill": "28748619031509875823154337/2746260225286500926946800",
+          "calls": 738,
+          "frames": "92c83e58e80e95b01ba48b40ee9ba516c20f88cbf8b591538269a6bad6702506",
+          "loss": "27580441744848578895412/2640634832006250891295",
+          "prediction": "5e439c0b035fbb984ae79eac70d12ce4807e35bd5aa2e4febfdd2aba8a9169bf",
+          "writes": 135
+        },
+        "5": {
+          "actions": "51ec9a6cca2ed0691449e00d3726a89b6bc73fe9d6e914b97b1b272db4c9fad0",
+          "bill": "14371857448523041012571921/1373130112643250463473400",
+          "calls": 708,
+          "frames": "a8b5af724ee6dbe7d875d67f53911d93ab3a05be2e673507612fc640fd5fe7d4",
+          "loss": "27578265302894937023182/2640634832006250891295",
+          "prediction": "a4b0d49616a757eed3b4996b29f13b94fa203ff27f42e0645800c98a4851a1a6",
+          "writes": 120
+        },
+        "85": {
+          "actions": "b6d29c1980ddf8020fee23e6f263873269d3fd04800316fe8db4973470ef4cff",
+          "bill": "14374074168597211867307083/1373130112643250463473400",
+          "calls": 684,
+          "frames": "af9ad04c45b44ed504f78ef98a4800f06092152eeec26d85a915646598e82d77",
+          "loss": "27584559483677578090666/2640634832006250891295",
+          "prediction": "df60df7814b680c1ed0bbff2d92c87bdd1ce9efe5cefc782330156ae9f713c7f",
+          "writes": 108
+        },
+        "93": {
+          "actions": "b6d29c1980ddf8020fee23e6f263873269d3fd04800316fe8db4973470ef4cff",
+          "bill": "14374074168597211867307083/1373130112643250463473400",
+          "calls": 684,
+          "frames": "af9ad04c45b44ed504f78ef98a4800f06092152eeec26d85a915646598e82d77",
+          "loss": "27584559483677578090666/2640634832006250891295",
+          "prediction": "df60df7814b680c1ed0bbff2d92c87bdd1ce9efe5cefc782330156ae9f713c7f",
+          "writes": 108
+        }
+      },
+      "positions": 156
+    },
+    "drinks": {
+      "actual_calls": [
+        1848,
+        308,
+        5486,
+        0,
+        924
+      ],
+      "clipped": 0,
+      "families": {
+        "direct": {
+          "bill": "39815133059199378175393/54981928032214684648668",
+          "calls": 0,
+          "loss": "39815133059199378175393/54981928032214684648668",
+          "prediction": "6083cc9ce6ff444a8e75e2e22a54dbcb93fb11d86fc875ada6d5260e654a20d7"
+        },
+        "event": {
+          "actions": "78543c278ed709c38ac37bea812827e9746ef025a7ee969b353f22b8153adce2",
+          "bill": "14376854933536820778682897/5498192803221468464866800",
+          "calls": 387,
+          "frames": "5b0c05042c3f9ae33e88345f534b6c48645a35fc9ff65d9f4f4a1538255effce",
+          "loss": "570292622926086969808207/219927712128858738594672",
+          "prediction": "6a24e8ca795e598722ad096e5dfb5927e1c8f6e2ead425ba368a0f7fb359f4a9",
+          "writes": 60
+        },
+        "every": {
+          "actions": "7b9c8f673c7605c0b66a493dc13f1436cb2d13a30dacfc1649fab535964030b9",
+          "bill": "2905254510814029820538909/1099638560644293692973360",
+          "calls": 445,
+          "frames": "06dc79b52365850902cf4995f801121432788b756d056dc82f4a850464513d9f",
+          "loss": "575552709359584495642915/219927712128858738594672",
+          "prediction": "6785302782e9ef4c2e35dc147e3dba8202f0a4f7a3106e566da4b57d40310eeb",
+          "writes": 89
+        },
+        "periodic": {
+          "actions": "71be0ffef21c27feaf12f87388c74355cc9c005d572d556c3d1f94ae674f0932",
+          "bill": "1813930218950071416229049/687274100402683558108350",
+          "calls": 357,
+          "frames": "479d1f2791bc4076bc0280ef28da0a3306677e2936fc5ed445fbbbac9d2dd9ef",
+          "loss": "288023380166000118459617/109963856064429369297336",
+          "prediction": "947db0c521d3db365aad965d818a7253cea4ae63403eda9a850610e7ecac92e8",
+          "writes": 45
+        }
+      },
+      "masks": {
+        "0": {
+          "actions": "78543c278ed709c38ac37bea812827e9746ef025a7ee969b353f22b8153adce2",
+          "bill": "14376854933536820778682897/5498192803221468464866800",
+          "calls": 387,
+          "frames": "5b0c05042c3f9ae33e88345f534b6c48645a35fc9ff65d9f4f4a1538255effce",
+          "loss": "570292622926086969808207/219927712128858738594672",
+          "prediction": "6a24e8ca795e598722ad096e5dfb5927e1c8f6e2ead425ba368a0f7fb359f4a9",
+          "writes": 60
+        },
+        "161": {
+          "actions": "2b0b1371ba2be9bbfa9d56792e76ea9633ae33eb3c5ebc5455949940da389b50",
+          "bill": "5161236536151021096940529/1099638560644293692973360",
+          "calls": 295,
+          "frames": "2d2ba7eda34d387cf52df04b63ba2a7e37fa2ed85bcb3a54f71ed905c9c7c060",
+          "loss": "1028602437843798976248475/219927712128858738594672",
+          "prediction": "9ee2f188c931deb6e5a7695cd6ed4aff213ad534c8722eb65cb9f44af79869f3",
+          "writes": 14
+        },
+        "170": {
+          "actions": "2ae9adbddb033462b9d88272e3fe9b28457753cb33b95d4a854e6cb56b87633a",
+          "bill": "1057816403262013614938386/343637050201341779054175",
+          "calls": 321,
+          "frames": "bbdc99f562e4dfe9486e1d111bd1e7099b71477ed38564114f33658861816dc0",
+          "loss": "336518192987850995682281/109963856064429369297336",
+          "prediction": "ca899dfa41c887f6116c5d2c779b0d9f7f653f6004b274b3e87a2901592316ae",
+          "writes": 27
+        }
+      },
+      "positions": 89
+    },
+    "faithful": {
+      "actual_calls": [
+        1897,
+        271,
+        3020,
+        0,
+        271
+      ],
+      "clipped": 0,
+      "families": {
+        "direct": {
+          "bill": "3098729218813754774807/7682324937553487201400",
+          "calls": 78,
+          "loss": "15301587970629936694/38411624687767436007",
+          "prediction": "596feb270d00f921f1663d880cd7f4aa97b879794d8c34109bfae3160af78c3d"
+        },
+        "event": {
+          "actions": "7969f2d1793e5c9c4ebfbc84069f97e76ab3bc5a10555fe23443d85656a92275",
+          "bill": "49797420065754400410011/99870224188195333618200",
+          "calls": 238,
+          "frames": "de80b07075cf4a8019a6b4d9acd433b5ec206980abe1837634dc6bb2c228449d",
+          "loss": "18566830366592163634/38411624687767436007",
+          "prediction": "36c73aa194552f4b28bba7e16f1f176420e34aecd7485d1f5d362840c75ca139",
+          "writes": 2
+        },
+        "every": {
+          "actions": "9ad1e71ea2b079af4a1909b9f3bce272a5d581923d1702afcab5827272bccc39",
+          "bill": "650475143512964903767/1536464987510697440280",
+          "calls": 390,
+          "frames": "91f696de2a7c5c21696ca3beb740d7e90215e2c4e17a9ac6c1292ebc10c17b3e",
+          "loss": "15301587970629936694/38411624687767436007",
+          "prediction": "596feb270d00f921f1663d880cd7f4aa97b879794d8c34109bfae3160af78c3d",
+          "writes": 78
+        },
+        "periodic": {
+          "actions": "267a050205e666c464f96854659705c64681c136df1669ed3bcef5612038ea66",
+          "bill": "821337623115320088707/1920581234388371800350",
+          "calls": 312,
+          "frames": "11dfab86a10e0fd434a5bda0c839e057910e760fc588338b4503dced59d7f110",
+          "loss": "15658519968551053054/38411624687767436007",
+          "prediction": "addcf75350acf2582b4a475e027adb74cfe742bac63a8556044d84fe07726546",
+          "writes": 39
+        }
+      },
+      "masks": {
+        "0": {
+          "actions": "7969f2d1793e5c9c4ebfbc84069f97e76ab3bc5a10555fe23443d85656a92275",
+          "bill": "49797420065754400410011/99870224188195333618200",
+          "calls": 238,
+          "frames": "de80b07075cf4a8019a6b4d9acd433b5ec206980abe1837634dc6bb2c228449d",
+          "loss": "18566830366592163634/38411624687767436007",
+          "prediction": "36c73aa194552f4b28bba7e16f1f176420e34aecd7485d1f5d362840c75ca139",
+          "writes": 2
+        }
+      },
+      "positions": 78
+    }
+  }
+}
