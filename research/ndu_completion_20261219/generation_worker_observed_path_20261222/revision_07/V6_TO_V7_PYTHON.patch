@@ -1,0 +1,340 @@
+--- a/source_v1/byte_inputs.py
++++ b/source_v1/byte_inputs.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/source_v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/source_v1")
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
+@@ -168,7 +168,10 @@
+     require(root.resolve(strict=True) == root and root.is_dir(), "canonical_tree_root")
+     actual = {}
+     total = 0
+-    for directory, dirs, files in os.walk(root, followlinks=False):
++    def walk_error(exc):
++        raise exc
++
++    for directory, dirs, files in os.walk(root, followlinks=False, onerror=walk_error):
+         check_time(deadline)
+         for name in list(dirs):
+             path = Path(directory) / name
+--- a/source_v1/worker_inputs.py
++++ b/source_v1/worker_inputs.py
+@@ -1,4 +1,4 @@
+-"""Fixed actual built parent, literal overlay, and a separately closed dependency copy."""
++"""Fixed original inputs; v7 reads the canonical v6 checkout/cache without copying."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -9,10 +9,11 @@
+                          check_time, stamp, close_one)
+ 
+ BASE_TREE = ROOT / "checkout_v1"
+-RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6")
+-TREE = RUN_ROOT / "checkout_v1"
++RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7")
++WARM_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6")
++TREE = WARM_ROOT / "checkout_v1"
+ OUTPUT = RUN_ROOT / "validation_run_v1"
+-DEPS = RUN_ROOT / "dependency_run_v1"
++DEPS = WARM_ROOT / "dependency_run_v1"
+ CACHE = DEPS / "cargo_home"
+ PRIOR = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v5/build_run_v1/RESULT.json")
+ PRIOR_PIN = {"bytes": 6025693, "sha256": "fd2e634383493b093d08a1d05bd1315740102445738d65adc7763eb1db2e2bdd"}
+--- a/source_v1/worker_proc_observation.py
++++ b/source_v1/worker_proc_observation.py
+@@ -1,4 +1,4 @@
+-"""Exact-unit samples plus explicitly incomplete cwd diagnostics; fixed-copy gates remain mandatory."""
++"""Exact-unit samples plus explicitly incomplete cwd diagnostics; fixed-source and protected-evidence gates remain mandatory."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -13,11 +13,13 @@
+          "hepta-runtime-job-1a2ac34f445-d253-24746.service",
+          "hepta-runtime-job-1a2ac571375-d253-24c04.service",
+          "hepta-runtime-job-1a2ac7d69b3-d253-25131.service",
+-         "hepta-runtime-job-1a2ac9afafe-d253-255a5.service")
++         "hepta-runtime-job-1a2ac9afafe-d253-255a5.service",
++         "hepta-runtime-job-1a2acd38444-d253-25d05.service")
+ ROOTS = (OLD_ROOT, Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4"),
+-         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5"))
++         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5"),
++         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6"))
+ UID = 1000
+ PID_CAP, ENTRY_CAP = 4096, 8192
+ CGROUP_CAP, CWD_CAP = 16384, 8192
+@@ -93,8 +95,8 @@
+ 
+ 
+ def observe(label, deadline):
+-    require(label in ("before_copy", "before_compile") and
+-            label == ("before_copy" if len(OBSERVATIONS) == 0 else "before_compile") and
++    require(label in ("before_warm", "before_compile") and
++            label == ("before_warm" if len(OBSERVATIONS) == 0 else "before_compile") and
+             len(OBSERVATIONS) < 2, "two_ordered_current_observations")
+     row = {"label": label, "complete": False, "sampled_not_atomic": True,
+            "historical_process_group_absent": False, "exact_units": list(UNITS),
+--- a/source_v1/worker_disk.py
++++ b/source_v1/worker_disk.py
+@@ -1,4 +1,4 @@
+-"""Seven complete roots; explicit v6 limits and completion-clock sample custody."""
++"""Eight complete roots; canonical v6 generated state plus new v7 evidence share 12 GiB."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -7,7 +7,7 @@
+ import time
+ from byte_inputs import require, check_time, stamp, read_file
+ from cargo_disk import CargoDisk
+-from worker_inputs import RUN_ROOT
++from worker_inputs import RUN_ROOT, WARM_ROOT
+ 
+ GIB = 1024 ** 3
+ AGGREGATE_LIMIT = 20 * GIB
+@@ -20,6 +20,7 @@
+     "retained_failed_v4": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4"),
+     "retained_failed_v5": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5"),
+ }
++ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_v7": RUN_ROOT}
+ COPY_LINK = "checkout_v1/codex-rs/vendor/bubblewrap/LICENSE"
+ COPY_PIN = {"bytes": 7, "sha256": "400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22"}
+ NEW_LINK = "dependency_run_v1/cargo_home/git/checkouts/nucleo-425d994cd74b3654/4253de9/matcher/LICENSE"
+@@ -31,7 +32,7 @@
+     minimum_free = MINIMUM_FREE
+ 
+     def __init__(self, old_link, old_target, deadline):
+-        roots = [*RETAINED_ROOTS.values(), RUN_ROOT]
++        roots = [*RETAINED_ROOTS.values(), *ACTIVE_ROOTS.values()]
+         require(all(a != b and not a.is_relative_to(b) and not b.is_relative_to(a)
+                     for i, a in enumerate(roots) for b in roots[i + 1:]),
+                 "distinct_preserved_and_new_roots")
+@@ -65,7 +66,7 @@
+                     "owned_nucleo_link_and_target_unchanged")
+         require(stamp(st) == stamp(path.lstat()), "stable_owned_symlink")
+ 
+-    def scan(self, root, label, deadline, strict, prefix_bytes):
++    def scan(self, root, label, deadline, strict, prefix_bytes, active_prefix=0):
+         require(root.resolve(strict=True) == root, "canonical_owned_root")
+         row = {"root": str(root), "strict": strict, "complete": False, "entries": 0,
+                "directories": 0, "bytes": 0, "vanished": 0, "first_error": None,
+@@ -132,11 +133,12 @@
+                             require(stamp(st) == stamp(path.lstat()), "closed_file_metadata")
+                     add_identity(relative, st)
+                     row["bytes"] += st.st_size
+-                    if label == "new_v6":
+-                        require(row["bytes"] <= NEW_ROOT_LIMIT, "new_owned_root_12GiB")
++                    if label in ACTIVE_ROOTS:
++                        require(active_prefix + row["bytes"] <= NEW_ROOT_LIMIT,
++                                "warm_v6_plus_new_v7_12GiB")
+                     total = prefix_bytes + row["bytes"]
+                     self.peak = max(self.peak, total)
+-                    require(total <= AGGREGATE_LIMIT, "all_seven_roots_20GiB")
++                    require(total <= AGGREGATE_LIMIT, "all_eight_roots_20GiB")
+                 if strict:
+                     require(stamp(before) == stamp(directory.lstat()), "closed_directory_metadata")
+             if strict:
+@@ -148,6 +150,12 @@
+                             "metadata_sha256": row["metadata_sha256"]}
+                 if label not in self.retained_metadata:
+                     self.retained_metadata[label] = identity
++                if identity != self.retained_metadata[label]:
++                    original = self.retained_metadata[label]
++                    row["retained_identity_delta"] = {
++                        k: identity[k] - original[k] for k in ("bytes", "entries", "directories")}
++                    row["retained_identity_delta"].update(before_sha256=original["metadata_sha256"],
++                        after_sha256=identity["metadata_sha256"], exact_changed_paths=None)
+                 require(identity == self.retained_metadata[label], "retained_failed_root_unchanged")
+             row["complete"] = True
+             return row["bytes"]
+@@ -158,11 +166,11 @@
+     def sample(self, root, deadline=None, strict=False):
+         deadline = self.deadline if deadline is None else deadline
+         require(Path(root) == Path(self.assets) and self.samples_attempted < 600,
+-                "same_seven_root_meter_sample_cap")
++                "same_eight_root_meter_sample_cap")
+         self.samples_attempted += 1
+         started = time.monotonic_ns()
+         self.last = {"complete": False, "roots": {}, "old_assets_bytes": None,
+-                     "aggregate_bytes": None, "first_error": None,
++                     "aggregate_bytes": None, "active_build_bytes": None, "first_error": None,
+                      "sample": self.samples_attempted, "started_ns": started,
+                      "completed_ns": None, "finished_ns": None, "wall_ns": None,
+                      "deadline": deadline}
+@@ -172,18 +180,24 @@
+             total = old
+             for label, retained in RETAINED_ROOTS.items():
+                 total += self.scan(retained, label, deadline, True, total)
+-            new = self.scan(RUN_ROOT, "new_v6", deadline, strict, total)
++            active = 0
++            for label, generated in ACTIVE_ROOTS.items():
++                size = self.scan(generated, label, deadline, strict, total, active)
++                active += size
++                total += size
+             check_time(deadline)
+             completed = time.monotonic_ns()
+-            self.last.update(aggregate_bytes=total + new, complete=True, completed_ns=completed)
++            self.last.update(aggregate_bytes=total, active_build_bytes=active,
++                             complete=True, completed_ns=completed)
+             self.samples_completed += 1
+             self.last_completed_ns = completed
+             self.last_completed_source = {"root": str(root), "complete": True,
+                 "sample": self.samples_attempted, "started_ns": started,
+-                "completed_ns": completed, "aggregate_bytes": total + new,
+-                "old_assets_bytes": old, "seven_roots": [str(root),
+-                    *(str(v) for v in RETAINED_ROOTS.values()), str(RUN_ROOT)],
+-                "scope": "complete seven-root observation, sampled not atomic"}
++                "completed_ns": completed, "aggregate_bytes": total, "active_build_bytes": active,
++                "old_assets_bytes": old, "eight_roots": [str(root),
++                    *(str(v) for v in RETAINED_ROOTS.values()),
++                    *(str(v) for v in ACTIVE_ROOTS.values())],
++                "scope": "complete eight-root observation, sampled not atomic"}
+             return self.last["aggregate_bytes"]
+         except BaseException as exc:
+             self.last["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+@@ -197,15 +211,16 @@
+         return self.sample(root)
+ 
+     def report(self):
+-        return {"schema": "ndu.worker.aggregate-disk-meter.v6", "sampled_not_atomic": True,
++        return {"schema": "ndu.worker.aggregate-disk-meter.v7", "sampled_not_atomic": True,
+                 "regular_sizes_counted_by_path": True, "old_assets_limit_bytes": 2 * GIB,
+-                "new_root_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
++                "active_v6_plus_new_v7_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+                 "minimum_free_before_build_bytes": MINIMUM_FREE,
+                 "old": self.base.report(), "retained_roots": {k: str(v) for k, v in RETAINED_ROOTS.items()},
+-                "new_root": str(RUN_ROOT), "retained_metadata": self.retained_metadata,
++                "active_roots": {k: str(v) for k, v in ACTIVE_ROOTS.items()},
++                "retained_metadata": self.retained_metadata,
+                 "peak_sum_bytes": self.peak, "last": self.last,
+                 "samples_attempted": self.samples_attempted, "samples_completed": self.samples_completed,
+                 "sample_wall_ns": self.sample_wall_ns, "last_completed_ns": self.last_completed_ns,
+                 "last_completed_source": self.last_completed_source,
+-                "new_license_identity": self.license_identities.get("new_v6"),
++                "active_license_identities": {k: self.license_identities.get(k) for k in ACTIVE_ROOTS},
+                 "retained_license_identities": {k: self.license_identities.get(k) for k in RETAINED_ROOTS}}
+--- a/source_v1/worker_build.py
++++ b/source_v1/worker_build.py
+@@ -1,4 +1,4 @@
+-"""One real shared worker-host build: original17 plus audio23, complete retained failures."""
++"""Warm canonical v6 build: original17 plus audio23; separate v7 evidence and unchanged sources."""
+ from pathlib import Path
+ from hashlib import sha256
+ import json
+@@ -18,11 +18,15 @@
+ from worker_disk import WorkerDisk, NEW_ROOT_LIMIT
+ import worker_cache_reuse
+ import worker_proc_observation
++import warm_state
+ 
+ 
+ def inventory(deadline):
+     rows, total, metadata_bytes = {}, 0, 0
+-    for directory, dirs, files in os.walk(inputs.OUTPUT, followlinks=False):
++    def walk_error(exc):
++        raise exc
++
++    for directory, dirs, files in os.walk(inputs.OUTPUT, followlinks=False, onerror=walk_error):
+         require(not any((Path(directory) / n).is_symlink() for n in dirs), "no_output_dir_link")
+         for name in sorted(files):
+             check_time(deadline)
+@@ -83,12 +87,14 @@
+ def main(binding, start, freeze_sha, auth_sha):
+     deadline, final_deadline = start + 1680, start + 1760
+     inputs.OUTPUT.mkdir(mode=0o700)
+-    result = {"schema": "ndu.worker.joint-original17-audio23.v6", "passed": False,
++    result = {"schema": "ndu.worker.joint-original17-audio23.warm.v7", "passed": False,
+         "first_error": None, "cleanup_errors": [], "source_freeze_sha256": freeze_sha,
+         "bootstrap_IO": binding["_bootstrap_IO"], "passed_cases": 0,
+-        "phases": {k: "not_run" for k in ("admission", "copy", "profile", "compile", "borrow", "runtime", "memory", "audio")},
++        "phases": {k: "not_run" for k in ("admission", "warm", "profile", "compile", "borrow", "runtime", "memory", "audio")},
+         "physical_MAC": False, "physical_decoder_completion": False, "complete_policy_law": False,
+-        "neural_backend_calls": 0, "prior_ndu_eight_tests_are_worker_host_qualification": False}
++        "neural_backend_calls": 0, "prior_ndu_eight_tests_are_worker_host_qualification": False,
++        "warm_parent_root": str(inputs.WARM_ROOT), "new_source_tree_copies": 0,
++        "new_cache_copies": 0, "new_GETs": 0, "past_six_not_counted_as_current": True}
+     before = prior = compiler = old_cache = cache = expected = artifacts = auth_pin = meter = None
+     phase = None
+     try:
+@@ -101,7 +107,7 @@
+         auth_pin = file_identity(authority_path, deadline, 1024 ** 2)
+         require(auth_pin["sha256"] == auth_sha, "actual_authority_bytes")
+         authority = pinned_json(authority_path, auth_pin, deadline)
+-        require(authority["schema"] == "ndu.worker.build.authorization.v6" and
++        require(authority["schema"] == "ndu.worker.build.authorization.v7" and
+                 authority["source_freeze_sha256"] == freeze_sha, "current_source_authority")
+         inputs.INPUTS["retained_v2_failure_before"] = inputs.retained_v2_failure(authority, deadline)
+         inputs.INPUTS["retained_v3_failure_before"] = inputs.retained_v3_failure(authority, deadline)
+@@ -114,25 +120,26 @@
+         old_auth = json.loads(raw_file(SOURCE / "ORIGINAL_BUILD_AUTH.json", deadline))
+         link = json.loads(old_auth["inspection_stdout_utf8"])["links"][0]["metadata_before"]
+         meter = WorkerDisk(link, prior["lineage"]["license_target_metadata"], deadline)
+-        worker_proc_observation.observe("before_copy", deadline)
++        worker_proc_observation.observe("before_warm", deadline)
+         meter.sample(meter.assets, deadline, strict=True)
+-        reserve = (384 + 128 + 8) * 1024 ** 2
++        reserve = 8 * 1024 ** 2
+         require(reserve <= meter.aggregate_limit - meter.last["aggregate_bytes"] and
+-                reserve <= NEW_ROOT_LIMIT - meter.last["roots"]["new_v6"]["bytes"],
+-                "bounded_cache_tree_metadata_disk_reservation")
++                reserve <= NEW_ROOT_LIMIT - meter.last["active_build_bytes"],
++                "bounded_new_metadata_disk_reservation")
+         require(shutil.disk_usage(inputs.RUN_ROOT).free >= meter.minimum_free,
+                 "twelve_GiB_free_before_build")
+-        cache = inputs.dependent_cache(authority, deadline)
+-        inputs.cache_snapshot(cache, deadline)
+-        meter.sample(meter.assets, deadline, strict=True)
+         require(file_identity(ROOT / "empty_git_config", deadline) ==
+                 {"bytes": 0, "sha256": sha256(b"").hexdigest()}, "original_empty_git_config")
+-        result["phases"][phase], phase = "completed", "copy"
++        result["phases"][phase], phase = "completed", "warm"
+         result["phases"][phase] = "started"
+-        expected = inputs.copy_parent(prior, deadline)
++        cache, expected = warm_state.admit(authority, deadline)
++        inputs.cache_snapshot(cache, deadline)
++        meter.sample(meter.assets, deadline, strict=True)
+         result["phases"][phase], phase = "completed", None
+-        logs, target, temp = inputs.OUTPUT / "commands", inputs.RUN_ROOT / "target_v1", inputs.OUTPUT / "tmp"
+-        for path in (logs, target, temp):
++        logs, target, temp = inputs.OUTPUT / "commands", warm_state.ACTIVE_TARGET, inputs.OUTPUT / "tmp"
++        require(target.resolve(strict=True) == target and target.is_dir(),
++                "same_existing_canonical_target_no_copy")
++        for path in (logs, temp):
+             path.mkdir(mode=0o700)
+         toolchain = Path(compiler["toolchain"])
+         env = {"PATH": str(toolchain / "bin") + ":/usr/bin:/bin", "LANG": "C.UTF-8",
+@@ -244,8 +251,8 @@
+         close_check("cache_reuse_manifest", lambda: require(
+             file_identity(inputs.DEPS / "CACHE_MANIFEST.json", final_deadline) ==
+             inputs.INPUTS["cache_reuse_manifest_pin"], "cache_reuse_manifest_after"))
+-    if "dependency_reuse" in inputs.INPUTS:
+-        close_check("original_dependency_inputs", lambda: worker_cache_reuse.source_after(final_deadline))
++    if warm_state.STATE["before_complete"]:
++        close_check("warm_original_source_evidence", lambda: warm_state.after(final_deadline))
+     if auth_pin is not None:
+         close_check("authority", lambda: require(file_identity(authority_path, final_deadline) == auth_pin, "authority_after"))
+     if artifacts is not None:
+--- a/source_v1/run_stage.py
++++ b/source_v1/run_stage.py
+@@ -9,7 +9,7 @@
+ import sys
+ import types
+ 
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/source_v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/source_v1")
+ OWNED = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3/preparation_v1/owned_command.py")
+ BOOT = {"read_calls": 0, "returned_bytes": 0}
+ OWNED_PIN = {"bytes": 7723, "sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391"}
+@@ -85,7 +85,7 @@
+     load_exact("owned_command", SOURCE / "owned_command.py", content["owned_command.py"])
+     for name in ("prepare_cache", "build_profile", "cargo_disk", "owned_cache", "worker_inputs",
+                  "worker_disk", "worker_checks", "audio_qualification", "worker_cache_reuse",
+-                 "worker_proc_observation", "worker_build"):
++                 "worker_proc_observation", "warm_state", "worker_build"):
+         load_exact(name, SOURCE / (name + ".py"), content[name + ".py"])
+     binding["_bootstrap_IO"] = dict(BOOT)
+     return sys.modules["worker_build"].main(binding, START, sys.argv[1], sys.argv[3])
