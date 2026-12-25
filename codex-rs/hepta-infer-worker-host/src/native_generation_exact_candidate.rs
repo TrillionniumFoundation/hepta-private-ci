@@ -26,6 +26,7 @@ use super::NativeBoundaryStatus;
 use super::NativeGenerationActionV1;
 use super::NativeGenerationAdmissionV1;
 use super::NativeGenerationCompletionModeV2;
+use super::NativeGenerationContinuationV1;
 use super::NativeGenerationProfileV2;
 use super::NativeGenerationStatusV1;
 use super::NativeRunOutput;
@@ -79,7 +80,7 @@ impl AppServerModelDriver {
         profile: NativeGenerationProfileV2,
         cancellation: &CancellationToken,
     ) -> Result<NativeGenerationRunOutputV2> {
-        self.run_generation_exact_inner(durable, admission, task, profile, None, cancellation).await
+        self.run_generation_exact_inner(durable, admission, task, profile, None, None, cancellation).await
     }
 
     /// Current per-step NDU admission for the same native Refine/local Emit loop.
@@ -102,7 +103,32 @@ impl AppServerModelDriver {
             policy, provider, timeout: self.config.timeout.min(super::super::RPC_TIMEOUT),
         };
         self.run_generation_exact_inner(
-            durable, admission, task, profile, Some(binding), cancellation,
+            durable, admission, task, profile, Some(binding), None, cancellation,
+        ).await
+    }
+
+    /// Complete finite g/c supplied before the first Refine. Emit retains V2's
+    /// exact observed-candidate semantics and never invokes another decoder.
+    pub async fn run_generation_exact_candidate_with_continuation(
+        &self,
+        durable: &mut DurableInferenceControl,
+        admission: NativeGenerationAdmissionV1,
+        task: String,
+        profile: NativeGenerationProfileV2,
+        continuation: NativeGenerationContinuationV1,
+        policy: &NativeGenerationNduPolicyV1,
+        provider: Option<&mut dyn NativeGenerationStepProviderV1>,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeGenerationRunOutputV2> {
+        let provider = provider.ok_or("native per-step provider is unavailable")?;
+        if policy.native_profile() != profile.digest() {
+            return Err("native per-step policy names a different exact-candidate profile".into());
+        }
+        let binding = NativeGenerationBindingSessionV1 {
+            policy, provider, timeout: self.config.timeout.min(super::super::RPC_TIMEOUT),
+        };
+        self.run_generation_exact_inner(
+            durable, admission, task, profile, Some(binding), Some(continuation), cancellation,
         ).await
     }
 
@@ -113,6 +139,7 @@ impl AppServerModelDriver {
         task: String,
         profile: NativeGenerationProfileV2,
         mut binding: Option<NativeGenerationBindingSessionV1<'_>>,
+        continuation: Option<NativeGenerationContinuationV1>,
         cancellation: &CancellationToken,
     ) -> Result<NativeGenerationRunOutputV2> {
         if task.is_empty()
@@ -138,7 +165,16 @@ impl AppServerModelDriver {
             initial_state: profile.initial_state(),
             initial_observation_digest: Digest32::of_bytes(task.as_bytes()),
         };
-        let mut control = GenerationExecutionSessionV1::new(config, profile.model())?;
+        let (mut control, continuation) = match continuation {
+            None => (GenerationExecutionSessionV1::new(config, profile.model())?, None),
+            Some(input) => {
+                if binding.is_none() {
+                    return Err("Native continuation requires the current-input provider".into());
+                }
+                let (session, receipt) = input.start(config, &profile)?;
+                (session, Some(receipt))
+            }
+        };
         let namespace = Digest32::of_bytes(admission.request.request_id.as_bytes());
         let mut steps = Vec::new();
         let mut previous = String::new();
@@ -157,7 +193,7 @@ impl AppServerModelDriver {
                 Some(NativeGenerationStepQueryV1::new(
                     &self.config, &profile, admission.request.maximum_in_flight,
                     decision, request_id.clone(), &task, &previous, prompt.as_deref(),
-                )?)
+                )?.with_continuation(continuation)?)
             } else { None };
             control.begin(decision.before)?;
             let mut step = NativeGenerationStepV2 {

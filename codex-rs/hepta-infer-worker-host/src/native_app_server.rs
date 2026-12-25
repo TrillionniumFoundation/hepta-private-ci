@@ -86,6 +86,7 @@ pub use control::NativeIntelligenceRunBinding;
 pub use generation::NativeGenerationActionV1;
 pub use generation::NativeGenerationAdmissionV1;
 pub use generation::NativeGenerationCompletionModeV2;
+pub use generation::NativeGenerationContinuationV1;
 pub use generation::NativeGenerationProfileV1;
 pub use generation::NativeGenerationProfileV2;
 pub use generation::NativeGenerationRunOutputV1;

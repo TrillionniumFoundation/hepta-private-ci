@@ -24,6 +24,10 @@ pub use profile::NativeGenerationCompletionModeV2;
 pub use profile::NativeGenerationProfileV1;
 pub use profile::NativeGenerationProfileV2;
 
+#[path = "native_generation_continuation.rs"]
+mod continuation;
+pub use continuation::NativeGenerationContinuationV1;
+
 #[path = "native_generation_binding.rs"]
 pub(super) mod binding;
 pub use binding::NativeGenerationActionEntryV1;
@@ -112,7 +116,7 @@ impl AppServerModelDriver {
         profile: NativeGenerationProfileV1,
         cancellation: &CancellationToken,
     ) -> Result<NativeGenerationRunOutputV1> {
-        self.run_generation_inner(durable, admission, task, profile, None, cancellation).await
+        self.run_generation_inner(durable, admission, task, profile, None, None, cancellation).await
     }
 
     /// The existing loop with an explicit current-input producer. The default
@@ -135,7 +139,34 @@ impl AppServerModelDriver {
             policy, provider, timeout: self.config.timeout.min(super::RPC_TIMEOUT),
         };
         self.run_generation_inner(
-            durable, admission, task, profile, Some(binding), cancellation,
+            durable, admission, task, profile, Some(binding), None, cancellation,
+        ).await
+    }
+
+    /// Explicit complete-payoff opt-in. The same original session owns every
+    /// action; the current-input provider still revalidates each actual effect.
+    /// A missing provider, incomplete table or mismatched scope rejects before
+    /// any modeled action charge or Native dispatch.
+    pub async fn run_generation_with_continuation(
+        &self,
+        durable: &mut DurableInferenceControl,
+        admission: NativeGenerationAdmissionV1,
+        task: String,
+        profile: NativeGenerationProfileV1,
+        continuation: NativeGenerationContinuationV1,
+        policy: &NativeGenerationNduPolicyV1,
+        provider: Option<&mut dyn NativeGenerationStepProviderV1>,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeGenerationRunOutputV1> {
+        let provider = provider.ok_or("native per-step provider is unavailable")?;
+        if policy.native_profile() != profile.digest() {
+            return Err("native per-step policy names a different profile".into());
+        }
+        let binding = binding::NativeGenerationBindingSessionV1 {
+            policy, provider, timeout: self.config.timeout.min(super::RPC_TIMEOUT),
+        };
+        self.run_generation_inner(
+            durable, admission, task, profile, Some(binding), Some(continuation), cancellation,
         ).await
     }
 
@@ -146,6 +177,7 @@ impl AppServerModelDriver {
         task: String,
         profile: NativeGenerationProfileV1,
         mut binding: Option<binding::NativeGenerationBindingSessionV1<'_>>,
+        continuation: Option<NativeGenerationContinuationV1>,
         cancellation: &CancellationToken,
     ) -> Result<NativeGenerationRunOutputV1> {
         if task.is_empty()
@@ -169,7 +201,16 @@ impl AppServerModelDriver {
             initial_state: profile.initial_state(),
             initial_observation_digest: Digest32::of_bytes(task.as_bytes()),
         };
-        let mut control = GenerationExecutionSessionV1::new(config, profile.model())?;
+        let (mut control, continuation) = match continuation {
+            None => (GenerationExecutionSessionV1::new(config, profile.model())?, None),
+            Some(input) => {
+                if binding.is_none() {
+                    return Err("Native continuation requires the current-input provider".into());
+                }
+                let (session, receipt) = input.start(config, &profile)?;
+                (session, Some(receipt))
+            }
+        };
         let namespace = Digest32::of_bytes(admission.request.request_id.as_bytes());
         let mut steps = Vec::new();
         let mut previous = String::new();
@@ -181,7 +222,7 @@ impl AppServerModelDriver {
                 Some(NativeGenerationStepQueryV1::new(
                     &self.config, &profile, admission.request.maximum_in_flight,
                     decision, request_id.clone(), &task, &previous, Some(&prompt),
-                )?)
+                )?.with_continuation(continuation)?)
             } else { None };
             control.begin(decision.before)?;
             let mut step = NativeGenerationStepV1 {

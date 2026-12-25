@@ -5,6 +5,7 @@ use codex_hepta_contracts::FinalUseBinding;
 use codex_hepta_infer_core::durable_control::native::NativeReservationState;
 use codex_hepta_infer_core::durable_control::native::NativeRunRecord;
 use codex_hepta_ndu::GenerationActionV1;
+use codex_hepta_ndu::GenerationContinuationReceiptV1;
 use codex_hepta_ndu::GenerationExecutionDecisionV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -36,6 +37,8 @@ pub struct NativeGenerationStepQueryV1 {
     catalog: Vec<NativeGenerationActionEntryV1>,
     encoder_input: Vec<u8>,
     encoder_input_digest: Digest32,
+    task_digest: Digest32,
+    continuation: Option<GenerationContinuationReceiptV1>,
 }
 
 impl NativeGenerationStepQueryV1 {
@@ -91,7 +94,43 @@ impl NativeGenerationStepQueryV1 {
             maximum_in_flight, profile_digest: profile.digest(), decision, request_id,
             prompt: prompt.map(str::to_owned), previous: previous.to_owned(),
             catalog, encoder_input, encoder_input_digest,
+            task_digest: Digest32::of_bytes(task.as_bytes()), continuation: None,
         })
+    }
+
+    /// Only the original Native loop attaches the receipt from its own session.
+    /// None returns the original query bytes and digest without reserialization.
+    pub(crate) fn with_continuation(
+        mut self, receipt: Option<GenerationContinuationReceiptV1>,
+    ) -> Result<Self> {
+        let Some(receipt) = receipt else { return Ok(self); };
+        let initial = receipt.initial();
+        let scope = receipt.scope();
+        if self.continuation.is_some()
+            || initial.session_id != self.decision.before.session_id
+            || scope.physical_profile_digest != self.profile_digest
+            || scope.task_digest != self.task_digest
+            || scope.observation_digest != self.task_digest
+            || initial.observation_digest != scope.observation_digest
+            || receipt.admitted_model_digest().is_zero()
+        {
+            return Err("Native continuation receipt belongs to another initial problem".into());
+        }
+        let original: serde_json::Value = serde_json::from_slice(&self.encoder_input)?;
+        self.encoder_input = serde_json::to_vec(&(
+            "hepta.native-generation.cell-continuation-input.v1", original,
+            super::super::continuation::receipt_binding(receipt),
+        ))?;
+        if self.encoder_input.len() > 128 * 1024 {
+            return Err("Native complete continuation query exceeds its fixed byte cap".into());
+        }
+        self.encoder_input_digest = Digest32::of_bytes(&self.encoder_input);
+        self.continuation = Some(receipt);
+        Ok(self)
+    }
+
+    pub fn continuation(&self) -> Option<GenerationContinuationReceiptV1> {
+        self.continuation
     }
 
     pub fn principal_id(&self) -> &StableId { &self.principal_id }
