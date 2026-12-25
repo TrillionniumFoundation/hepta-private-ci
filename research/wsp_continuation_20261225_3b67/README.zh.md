@@ -2,6 +2,8 @@
 
 本目录保存本轮新完成的工作；已有 B49、159 参数、SCAN 与 HeptaTrader 实验各自保留原来源。
 
+当前共同控制结论已更新：低η严格反证及独立8814列复核通过，原两law全阈值最小共同收益在[0,U11]内，U11约1.66×10^-14；同一规范历史信息下的策略类扩展有完整文字证明。下表保留各阶段当时结论，最新结果见var_tail_farkas、law_observation_scope及完整报告第14节。
+
 | 目录 | 本轮结果 | 适用范围 |
 | --- | --- | --- |
 | `looped_replay/` | Colab 官方 LoopedWSP 权重、循环消融、独立 BFS | 已写权重的机制复现 |
@@ -40,7 +42,10 @@
 | `diagnosis_numerical/` | 九来源八臂实际编辑/BP；独立737指标、72菜单及36万官方correctness标记逐字一致 | 局部damped均值略低于Adam、测试门9/9对8/9；已曝光基准复现，原NPZ容器身份缺失仍open |
 | `rn_f32_primitives/` | 481固定F32原语案例，962 Core与962 native全四观察一致；q1失败与独立保存数据审计保留 | 整数HIA加/乘/固定dot64；未证明Torch BLAS、ACT2或完整编译器等价 |
 | `law_observation_scope/` | tick2原记录反例澄清432项是势平衡，不是相同转移概率 | 0新图/PMF/model；微小终端势残差不是轨迹TV上界 |
-| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至真实九源与RN-F32阶段 | 当前实施与历史阶段明确区分；生产数据、ACT2原生评价与新holdout仍推进 |
+| `var_tail_farkas/` | 低184阈值点严格反证；独立两矩阵／六向量／8814列复核通过，全阈值共同上界收至正U11 | 中心、primary筛选及世界构造仍继承；0新模型／PMF／策略 |
+| `law_observation_scope/COMMON_HISTORY_SCOPE_PROOF.zh.md` | 同一规范历史下x/z占用映射，条件扩展共同历史策略上界 | 保持转移、终端条件核、预算与信息；不扩展L11恢复或实际市场 |
+| `research_contract/` | 六模块与实际Laya接口、159解析梯度和fit-only成本澄清 | 旧源码和回执只读核对；无新拟合或生产语义等价 |
+| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至全阈值反证和历史策略证明 | 当前实施与历史阶段明确区分；生产数据、ACT2原生评价与新holdout仍推进 |
 
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
