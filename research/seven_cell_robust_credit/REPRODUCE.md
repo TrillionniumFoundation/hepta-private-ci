@@ -83,6 +83,8 @@ assert hashlib.sha256(raw).hexdigest() == record["validation"]["source_map_sha25
 PY
 ```
 
+[联合构建和加载](ARTIFACTS.md)从这里的 complete 目录取得查询、计数和 Rust 输出。八个研究模块另行一次性重建，两个独立进程加载，并执行四项文件与一致性检查。
+
 ## 3　HIA 时间核为何可以只用无符号 64 位指令
 
 记 $H=8\cdot2^{24}$。接口使用带偏移量的 $x+H,y+H$，两个时间参数以微秒计。$1\le\tau\le86\,400\,000\,000$，$1\le\Delta t\le2^{64}-1$。Rust 的真实两次正时钟差至多 $2^{64}-2$。首步直接取驱动，后续只核对单个坐标的数值转移
