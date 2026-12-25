@@ -80,9 +80,16 @@ def main():
     same(json.loads(python(work, "labels.py", "report", second, second_pin)),
          read("label_scores.json"), "all follow-up panels")
     subprocess.run([sys.executable, "-B", "-m", "unittest", "-v", "test_credit",
-                    "test_labels", "test_paid"], cwd=HERE, check=True,
+                    "test_labels", "test_paid", "test_swap"], cwd=HERE, check=True,
                    env={**os.environ, "COUNTS": str(counts), "CREDIT_LIBRARY": str(credit),
                         "LEDGER": str(masks), "READ_LIBRARY": str(gate)})
+    swap_path = work/"transfer.lock"
+    locked = json.loads(python(work, "swap.py", "freeze", csv, temporal, swap_path))
+    same(locked, read("swap_lock.json"), "temporal updater selection")
+    swapped = json.loads(python(work, "swap.py", "report", csv, temporal, swap_path, locked["pin"]))
+    same(swapped, read("swap_scores.json"), "all crossed temporal forecasts")
+    same(json.loads(python(work, "capacity.py", csv)), read("capacity.json"), "family limits")
+    print("temporal transfers, oracle switch counts and mixture bounds match", flush=True)
     ledger = second/"actions.json"
     measured = json.loads(python(work, "paid.py", "run", csv, ledger, gate, live))
     for entry in measured["arms"].values():
