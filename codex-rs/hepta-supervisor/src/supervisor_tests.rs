@@ -2362,3 +2362,6 @@ fn finish_release_drain(
     control.set_exit(agent_id);
     assert_eq!(supervisor.tick(now), TickReport::default());
 }
+
+#[path = "supervisor_signed_grant_tests.rs"]
+mod signed_grant;
