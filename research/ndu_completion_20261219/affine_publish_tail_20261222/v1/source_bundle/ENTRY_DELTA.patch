@@ -1,0 +1,142 @@
+--- a/source/run_publish_copy.py
++++ b/source/run_publish_tail.py
+@@ -1,4 +1,4 @@
+-"""One bounded copy-window qualification using the original single-process IO."""
++"""One bounded publish-tail qualification using the original single-process IO."""
+ import argparse
+ import hashlib
+ import importlib.util
+@@ -13,8 +13,11 @@
+ RUN = ROOT/"qualification_run_v1"
+ LEAF = Path("/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02")
+ IO_SHA = "c8bb654afcc58dbaaad5b679800031860b4a8268471beb259a19d720fa8c5792"
+-ORDER = ("hia_affine_publish_binding","hia_affine_publish_model",
+-         "hia_affine_publish_proof","hia_affine_publish_receipt")
++ORDER = ("hia_affine_publish_tail_binding","hia_affine_publish_tail_model",
++         "hia_affine_publish_tail_goals","hia_affine_publish_tail_evidence",
++         "hia_affine_publish_tail_proof","hia_affine_publish_tail_receipt")
++EXTRA_ORDER = ("hia_affine_buffer_binding","hia_affine_publish_binding",
++               "hia_affine_publish_model","hia_affine_publish_proof")
+ STARTED = time.monotonic()
+ 
+ 
+@@ -95,11 +98,12 @@
+     parser.add_argument("--selection-sha256",required=True)
+     args = parser.parse_args()
+     RUN.mkdir(parents=False,exist_ok=False,mode=0o700)
+-    result = {"schema":"ndu.affine-publish-copy-qualification.v1","passed":False,
++    result = {"schema":"ndu.affine-publish-tail-qualification.v1","passed":False,
+               "cases":[],"first_error":None,"cleanup_errors":[],
+               "whole_affine_proved":False,"production_adopted":False,
+               "new_Native_calls":0,"new_HIA_compiler_calls":0,"neural_model_calls":0,
+-              "new_leaf_solver_calls":0,"requires_actual_H0_and_full_EOF":True}
++              "new_leaf_solver_calls":0,"old_buffer_solver_checks_reexecuted":0,
++              "requires_actual_H0_and_full_EOF":True}
+     io,freeze,source_before,compiler_before,payload,proof = (None,)*6
+     compiler,build,source_map,inherited,selection = (None,)*5
+     try:
+@@ -119,9 +123,10 @@
+         source_before = {k:hashlib.sha256(v).hexdigest() for k,v in source_map.items()}
+         bindings = json.loads(source_map["SOURCE_BINDINGS.json"])
+         inherited = {}
+-        require(len(bindings["inherited_source_files"]) == 7,"fixed inherited IO/checker count")
++        require(len(bindings["inherited_source_files"]) == 11,"fixed inherited IO/checker count")
+         for row in bindings["inherited_source_files"]:
+-            require(row["path"].startswith(str(LEAF)+"/source/"),"inherited source root")
++            require(any(row["path"].startswith(p) for p in bindings["inherited_allowed_roots"]),
++                    "inherited fixed source root")
+             inherited[row["path"]] = io.read(row["path"],row["bytes"],row["sha256"])
+         selection = json.loads(io.read(args.selection,4096,args.selection_sha256))
+         require(set(selection) == {"hepta_root","z3_site","solver_identity"},"selection shape")
+@@ -151,16 +156,27 @@
+         for name in io.ORDER:
+             path = LEAF/"source"/(name+".py")
+             load(name,path,inherited[str(path)])
++        for name in EXTRA_ORDER:
++            path = Path(bindings["extension_module_paths"][name])
++            require(str(path) in inherited,"retained extension source membership")
++            load(name,path,inherited[str(path)])
+         for name in ORDER:
+             path = ROOT/"source"/(name+".py")
+             load(name,path,source_map["source/"+name+".py"])
+         tests = load("qualification_cases",ROOT/"source/qualification_cases.py",
+-                     source_map["source/qualification_cases.py"],"publish_copy_")
+-        checker = modules["hia_affine_publish_proof"]
++                     source_map["source/qualification_cases.py"],"publish_tail_")
++        checker = modules["hia_affine_publish_tail_proof"]
+         error = None
+         try:
+-            proof = checker.validate_publication_copy(payload,
+-                expected_solver=selection["solver_identity"],query_directory=RUN/"queries")
++            retained_root = json.loads(source_map["BUFFER_EVIDENCE_PLAN.json"])["original_root"]
++            def read_retained(root,name,cap):
++                require(root == retained_root,"fixed retained evidence root")
++                require(type(cap) is int and cap >= 1,"retained reservation includes sentinel")
++                return io.read(Path(root)/name,cap-1)
++            proof = checker.validate_publication_tail(payload,
++                expected_solver=selection["solver_identity"],
++                evidence_plan=source_map["BUFFER_EVIDENCE_PLAN.json"],read_original=read_retained,
++                query_directory=RUN/"queries")
+         except BaseException as exc:
+             error = exc
+             if isinstance(exc,checker.SafeCoreRejected):
+@@ -169,18 +185,18 @@
+             for i,row in enumerate(proof["obligations"]):
+                 passed = (row.get("started") is True and row.get("returned") is True
+                           and row.get("result") == row["expected"])
+-                result["cases"].append(dict(name="P"+str(i+1).zfill(2)+"_"+row["name"],
++                result["cases"].append(dict(name="T"+str(i+1).zfill(2)+"_"+row["name"],
+                     attempted=True,passed=passed,status="passed" if passed else "incomplete",
+-                    query_index=i,negative_control=i>=8))
++                    query_index=i,negative_control=i>=6))
+         if error is not None:
+             raise error
+-        require(proof is not None and proof["complete"] is True, "complete conditional copy proof")
++        require(proof is not None and proof["complete"] is True, "complete conditional tail proof")
+         read_query = lambda name:io.read(RUN/"queries"/name,1048576)
+         expected_sources = {n+".py":source_before["source/"+n+".py"] for n in checker.NEW_NAMES}
+         result["fixed_template_cases"] = tests.run_remaining(modules,payload,proof,read_query,
+             selection["solver_identity"],expected_sources,result["cases"],io.checkpoint)
+-        require(len(result["cases"]) == 16 and all(r["passed"] for r in result["cases"]),
+-                "16 finite copy outcomes")
++        require(len(result["cases"]) == 13 and all(r["passed"] for r in result["cases"]),
++                "13 finite tail outcomes")
+         result["passed"] = True
+     except BaseException as exc:
+         result["first_error"] = {"type":type(exc).__name__,"message":str(exc),
+@@ -189,7 +205,7 @@
+         if io is not None:
+             if proof is not None:
+                 try:
+-                    io.write_json("PUBLISH_PROOF.json",proof)
++                    io.write_json("PUBLISH_TAIL_PROOF.json",proof)
+                 except BaseException as exc:
+                     result["cleanup_errors"].append({"stage":"proof_save","error":repr(exc)})
+             try:
+@@ -218,11 +234,11 @@
+             if result["first_error"] is None:
+                 result["first_error"] = {"type":"CleanupFailure","detail":result["cleanup_errors"][0]}
+     query_rows = [] if proof is None else list(proof["obligations"])
+-    result["new_solver_checks"] = {"planned_max":12,
++    result["new_solver_checks"] = {"planned_max":9,
+         "started":sum(r.get("started") is True for r in query_rows),
+         "returned":sum(r.get("returned") is True for r in query_rows),
+         "answers":{k:sum(r.get("result") == k for r in query_rows) for k in ("sat","unsat","unknown")}}
+-    result["not_run_cases"] = 16-len(result["cases"])
++    result["not_run_cases"] = 13-len(result["cases"])
+     result["attempted_not_passed"] = sum(not r["passed"] for r in result["cases"])
+     result["tracked_io_before_metadata"] = None if io is None else dict(io.COUNTS)
+     result["bootstrap_read_reservation"] = 19059
+@@ -248,10 +264,10 @@
+     io.write_json("OUTPUT_MANIFEST.json",{"files":rows,"bytes":total,"manifest_excludes_itself":True})
+     final,amount = io.inventory()
+     if result["passed"]:
+-        wanted = {"PUBLISH_PROOF.json","RESULT.json","OUTPUT_MANIFEST.json"}
++        wanted = {"PUBLISH_TAIL_PROOF.json","RESULT.json","OUTPUT_MANIFEST.json"}
+         for r in proof["obligations"]:
+             wanted.update(("queries/"+r["query_file"],"queries/"+r["query_file"]+".result.json"))
+-        require(len(wanted) == 27 and {r["path"] for r in final} == wanted, "complete 27-file inventory")
++        require(len(wanted) == 21 and {r["path"] for r in final} == wanted, "complete 21-file inventory")
+     io.checkpoint()
+     print(json.dumps({"passed":result["passed"],"cases":len(result["cases"]),
+                       "files":len(final),"bytes":amount,"tracked_io_final":dict(io.COUNTS),
