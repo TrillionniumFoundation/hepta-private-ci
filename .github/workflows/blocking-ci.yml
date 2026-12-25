@@ -53,6 +53,7 @@ jobs:
           set -euo pipefail
           python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
+          python3 scripts/hepta-ndu-source-policy.py
           python3 .github/scripts/test_hepta_blocking_ci_fanin.py
           python3 .github/scripts/test_hepta_runner_disk.py
           python3 -m unittest discover -s qa/hepta-p0-p7-readiness -p 'test_*.py' -v
