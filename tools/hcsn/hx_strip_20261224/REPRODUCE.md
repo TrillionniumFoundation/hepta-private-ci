@@ -873,3 +873,12 @@ python check_renewal.py --full
 (cd "$out" && python "$src/renewal_exact.py")
 (cd "$out" && python -c 'import json,renewal_job as r;print(json.dumps(r.run("cpu",16384),allow_nan=False,separators=(",",":")))' > renewal_cpu.json)
 ```
+
+复验有限群体的方差校正。第一条核对全部理论预测与存档，最后一条在与原记录相同的样本量上重新模拟。
+
+```bash
+python check_renewal_correction.py --full
+(cd "$out" && python "$src/renewal_panel.py" && python "$src/renewal_predict.py")
+python renewal_package.py "$out/fluct_job.py"
+(cd "$out" && python -c 'import torch,json,fluct_job as f;torch.set_num_threads(2);print(json.dumps(f.run("cpu",samples=49152),allow_nan=False,separators=(",",":")))' > fluct_cpu.json)
+```
