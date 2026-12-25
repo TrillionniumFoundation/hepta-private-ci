@@ -14,6 +14,12 @@ use super::validate_identity;
 
 pub(super) const JOURNAL_PREFIX: &str = "native-v1|";
 
+#[path = "native_ndu_evidence.rs"]
+mod ndu_evidence;
+pub use ndu_evidence::NativeNduFinalUseEvidenceV1;
+pub use ndu_evidence::MAX_NATIVE_NDU_EVIDENCE_BYTES_V1;
+pub use ndu_evidence::native_ndu_record_digest_v1;
+
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct NativeRequest {
@@ -218,12 +224,14 @@ pub struct NativeRunRecord {
 #[derive(Clone, Debug, Default)]
 pub(super) struct NativeJournal {
     maximum_in_flight: Option<usize>,
+    ndu_final_use: BTreeMap<String, NativeNduFinalUseEvidenceV1>,
     pub(super) records: BTreeMap<String, NativeRunRecord>,
 }
 
 #[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 enum Event {
+    NduFinalUseEvidence { evidence: NativeNduFinalUseEvidenceV1 },
     Reserve {
         request: NativeRequest,
         maximum_in_flight: usize,
@@ -524,6 +532,9 @@ impl NativeJournal {
     }
 
     fn apply(&mut self, event: Event) -> Result<(), Error> {
+        if let Event::NduFinalUseEvidence { evidence } = event {
+            return self.apply_ndu_final_use(evidence);
+        }
         if let Event::Reserve {
             request,
             maximum_in_flight,
@@ -575,7 +586,7 @@ impl NativeJournal {
             return Ok(());
         }
         let id = match &event {
-            Event::Reserve { .. } => return Err(Error::InvalidTransition),
+            Event::NduFinalUseEvidence { .. } | Event::Reserve { .. } => return Err(Error::InvalidTransition),
             Event::Dispatch { request_id, .. }
             | Event::Started { request_id, .. }
             | Event::RejectBeforeStart { request_id, .. }
@@ -586,7 +597,7 @@ impl NativeJournal {
         };
         let record = self.records.get_mut(id).ok_or(Error::RequestNotFound)?;
         match event {
-            Event::Reserve { .. } => return Err(Error::InvalidTransition),
+            Event::NduFinalUseEvidence { .. } | Event::Reserve { .. } => return Err(Error::InvalidTransition),
             Event::Dispatch { dispatch, .. } => {
                 if record.state != NativeReservationState::Reserved {
                     return Err(Error::InvalidTransition);
