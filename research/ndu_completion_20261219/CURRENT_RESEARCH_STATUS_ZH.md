@@ -1,8 +1,38 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V38 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+用户日期：2026-12-22，America/New_York。本页为 V39 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
 
-## V38 增量：实际曲率收益与配对误差桥
+## V39 当前增量：根矩配对训练、正常接线与真实剩余项
+
+固定1103原初始化、1201103同批次表、同Adam；mean_utility与root_moment_eta5各600×64，实际H 1a2ac306ec3-d253-24698 exit0，完整持久终态和双EOF，共1200次更新。原结果、两fit清单与六固定模型导出已全文核收并发表0985267e。[原始训练](root_moment_eta5_training_20261222/paired_1103_actual_v1/ROOT_REVIEW.json)。
+
+统一评分H 1a2ac378f93-d253-2479f exit0，完整8原件包括六评分NPZ已核收并发表5073f02d。实际51批、3234context、1034880显式根矩exp、3root log、0新反向/更新。[实际评分](root_moment_eta5_training_20261222/paired_1103_comparison_actual_v1/RESULT.json)。
+
+| 固定端点 | 根CE eta=5 | 平均quality | 平均utility | 平均路径MAC |
+| --- | ---: | ---: | ---: | ---: |
+| 初始化 | 0.3426418684 | 0.8180171960 | 0.7818236625 | 7238.706693 |
+| mean600 | 0.3882551203 | 0.8467374993 | 0.8107638566 | 7194.728537 |
+| moment600 | 0.3901538258 | 0.8445594697 | 0.8086335714 | 7185.179666 |
+
+本例根矩目标相对均值目标的根CE高0.0018987054939838544，但平均quality和utility较低。结果属于1078原训练输入、普通F64连续概率代理；不能扩为外部域、物理q+或160bit区间。原八项实际资格已全通过，包含两条梯度、费用概率导数与旧默认值/梯度精确回归。两fit总elapsed约27.84秒，不称20小时研究已完成。
+
+正常worker缺失的owner类型、方法、模块与导出已由e456ba49、b2487fd2补齐，五完整文件与v5实际来源同字节。[独立源审](generation_owner_normal_ref_integration_20261222/independent_review_v1/REVIEW_ZH.md)核34件；新正常全workspace编译仍未由此证明。普通run漏计其他resident的问题已推b10fb1a5（+119/−1），[三项回归/六场景](worker_ordinary_total_memory_20261222/candidate_v1/TEST_PLAN.json)待实际运行，保持selected-memory返回语义。
+
+[worker v2实际失败](generation_worker_observed_path_20261222/revision_02_actual/ROOT_REVIEW.json)H 1a2ac34f445-d253-24746 exit1，完整终态双EOF。首错/proc/2433/cwd PermissionError；admission未完成，copy/Cargo/全部14案例均未启动。原2,387,061B结果完整发表220ce93a，source首末相等、cleanup为空。原代码已筛UID1000；后继保留精确unit和不可读cwd的unknown，不提权，不把未知当不存在。原v1磁盘失败保持。
+
+old与sharp_quarter各三固定物理端点H均exit0，日志六端点原五门和同mu四门均true；old完整RESULT及六parent原件已接收，sharp完整RESULT与六summary仍待完整核收后发表科学结论。各profile实际3102前向、1986174720注册Linear MAC、0新reverse；尚无外部域或production采用结论。
+
+外部三固定候选的[后验CE](usps_external_fixed_pairs_20261222/posthoc_ce_actual_v1/ROOT_EXACT_REPLAY.json)另行发表eb85404e，均匀差约−4.3712e−10、−1.8967e−10、−5.5151e−10；原廉价门CE=null历史不改。后继moment分解H0，三summary/九inline oracle已接收，完整RESULT与1536vertex仍待Root逐项核收。
+
+[采样推导](root_moment_eta5_training_20261222/cost_aware_sampling_v1/COST_AWARE_ROOT_MOMENT_SAMPLING_ZH.md)与精确BigInt反例已发表509ce863：保留概率/奖励梯度，proposal分母stop-gradient，按已付随机成本停止再平均可能有偏。五路各一叶的依赖闭包计划32768前向Linear MAC/context，相对完整树646432；不是实际提速。新的selected-leaf代码及12项测试源码已交付，尚未运行；没有先全树求值再声称节省。
+
+[全模态接线审计](omni_runtime_wiring_refresh_20261222/e167_v1/AUDIT_ZH.md)列出Q24共享特征、Dream完整状态、audio→text动作、图像/音频decoder、视频frames/PTS、真实费用与完整law的具体接点；35个版本化对象的有限语义范围不等于全仓审计。HIA201B/40指令窗口及12SMT结果不代表全神经后端。正在沿既有run_audio_text/validator做确切artifact绑定，driver和资源接线仍开放。
+
+[continuation103](continuation_103/ROOT_RECOVERY_INDEX_103.json)在ec8ca57a保存当前实际状态。继续真实worker后继、selected-leaf资格与固定对照、外部/物理同预算评价、完整媒体执行和剩余全仓语义审计。没有定时续研任务，也未声明全部blocker或20小时要求已完成。
+
+## 以下为历史记录；当前判断以上节及对应实际原件为准
+
+## 历史 V38 增量：实际曲率收益与配对误差桥
 
 [old/sharp实际比较](e96_pixel_psd_majorizer_20261222/ray_comparison_actual_v1/README_ZH.md)已完成：两H均实际0、完整持久终态及双EOF，原件分别发表于0f3a2f58c11c7e617a74aef9ab34e89be8f3a3c0和84983c505aceec2243c3e7d3de85a7f682d5fa74。每profile三正射线、全部24槽/2304实际字通过原2048参考行及512名义PSD行；没有未运行槽。精确alpha从443/1048576、59/524288、51/131072升至887/524288、475/1048576、817/524288；20位网格后倍率约4.0045、4.0254、4.0049。Root精确确认新cap≤4旧cap，略大于4的显示倍率是分别向下网格的结果。
 
