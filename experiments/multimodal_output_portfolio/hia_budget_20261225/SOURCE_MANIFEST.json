@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.qvi.hia-budget.freeze.v1",
+  "cases": 480,
+  "categories": {
+    "all_feasible_current_ledgers": 308,
+    "budget_outside_profile": 14,
+    "extreme_remaining_mismatch": 4,
+    "invalid_action": 3,
+    "invalid_stage": 6,
+    "missing_terminal_reserve": 9,
+    "wrong_remaining_ledger": 136
+  },
+  "native_execution_performed": false,
+  "files": {
+    "qvi_budget.hia": {
+      "sha256": "175ca6ba98eeb5d2717519becc4841ad6a8298a531c6f0941be6a73549298dac",
+      "bytes": 3181
+    },
+    "freeze_workload.py": {
+      "sha256": "321d3bfcd2cc4475c1b9b8395836b20d1d731e22796804e18044070eb0eb40f3",
+      "bytes": 4463
+    },
+    "workload.json": {
+      "sha256": "2b7e7ff3274f9d68ca0c22101efd6b20caac819033e493b7b9dfbfa3df8f0187",
+      "bytes": 53952
+    },
+    "objective.json": {
+      "sha256": "1b75b9ae5873fe05ab3392b53e0e0fd71d219885379b86789a1802b52c4a3788",
+      "bytes": 223
+    },
+    "cost_policy.json": {
+      "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f",
+      "bytes": 188
+    },
+    "reference_vectors.json": {
+      "sha256": "5f06f66153eb304dc6793b6bd5f846dccc91d7c6ec66b3c06b23c412fad183a3",
+      "bytes": 43189
+    }
+  },
+  "profile": "encoder1; ticks16/16/32; controller1 per decision; final heads2; cap71",
+  "outcome_encoding": "continue=remaining; emit=128+remaining; reject=UINT32_MAX",
+  "state_authority": "pure transition only; caller owns immutable initial budget and ledger",
+  "finite_cases_are_universal_proof": false
+}
