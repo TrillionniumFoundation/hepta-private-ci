@@ -65,3 +65,59 @@ def main():
     rows = plan["files"]
     check(len(rows) == 64 and sum(x["bytes"] for x in rows) == 2037903,
           "fixed complete materialization set")
+    check(plan["target_root"] == str(DEST) and plan["create_only"] and plan["no_links"],
+          "fixed destination and create-only source plan")
+    check(len({x["relative"] for x in rows}) == 64, "unique names")
+    check(DEST.resolve(strict=True) == DEST, "canonical prepared source directory")
+    first = {}
+    for row in rows:
+        name = row["relative"]
+        check(Path(name).name == name and row["destination"] == str(DEST / name),
+              "one flat exact source destination")
+        wanted = {"bytes": row["bytes"], "sha256": row["sha256"]}
+        if row["source_kind"] == "unchanged_v15_payload":
+            origin = OLD / name
+            check(row["reuse_native_source"] == str(origin), "fixed original source")
+            content, prior = read(origin, wanted)
+            write(DEST / name, content)
+            CREATED.append(name)
+            check(identity(origin.lstat()) == prior, "original still unchanged")
+        else:
+            check(row["source_kind"] == "new_immutable_blob", "known source kind")
+            _, first[name] = read(DEST / name, wanted)
+        DONE.append(name)
+    check(len(CREATED) == 53 and len(first) == 11, "fixed old/new split")
+    actual = {}
+    for row in rows:
+        path = DEST / row["relative"]
+        wanted = {"bytes": row["bytes"], "sha256": row["sha256"]}
+        _, observed = read(path, wanted)
+        if row["relative"] in first:
+            check(observed == first[row["relative"]], "new supplied input unchanged")
+        actual[row["relative"]] = wanted
+    check({p.name for p in DEST.iterdir()} == set(actual), "exact final source directory")
+    record = {"schema": "hepta.root.worker-v16.source-preparation.v1",
+        "passed": True, "files": actual, "files_count": 64, "bytes": 2037903,
+        "created_by_this_process": CREATED, "existing_new_inputs": sorted(first),
+        "IO_before_receipt": dict(IO), "compiler_calls": 0, "model_calls": 0,
+        "old_tree_writes": 0, "seconds_before_receipt": time.monotonic() - START}
+    content = (json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n").encode()
+    write(TRANS / "PREPARED.json", content)
+    pin = {"bytes": len(content), "sha256": hashlib.sha256(content).hexdigest()}
+    read(TRANS / "PREPARED.json", pin)
+    print(json.dumps({"passed": True, "files": 64, "bytes": 2037903,
+                     "receipt": pin, "IO": IO, "created": len(CREATED)}), flush=True)
+if __name__ == "__main__":
+    try:
+        main()
+    except BaseException as exc:
+        failure = {"schema": "hepta.root.worker-v16.source-preparation.failure.v1",
+            "passed": False, "error": {"type": type(exc).__name__, "message": str(exc)},
+            "completed_names": DONE, "created_names": CREATED, "IO": IO}
+        raw = (json.dumps(failure, sort_keys=True) + "\n").encode()
+        try:
+            write(TRANS / "PREPARATION_FAILED.json", raw)
+        except BaseException as later:
+            failure["record_error"] = {"type": type(later).__name__, "message": str(later)}
+        print(json.dumps(failure, sort_keys=True), flush=True)
+        raise
