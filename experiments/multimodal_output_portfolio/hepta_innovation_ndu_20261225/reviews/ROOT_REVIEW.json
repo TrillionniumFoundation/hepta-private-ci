@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.innovation-ndu.root-source-review.v1",
+  "source_manifest_sha256": "85564470abd8597232e4ef5f7cae4dd1a06f1ffd57855138290eb20834b876f4",
+  "reviewed_sources": {
+    "PROTOCOL.json": {
+      "bytes": 5113,
+      "sha256": "dd491c562c76fdfb746712b40ec89e425f0a4b0e77f7e28e68cff99e58f41803"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 12749,
+      "sha256": "20ffcc18cba74a76f8f6fdc8cf37689e923afbe6ac80c9b46ef6734273815281"
+    },
+    "innovation_adjoint.py": {
+      "bytes": 5440,
+      "sha256": "de4d8490d33200f05d8a0c094fe533cf1e1209a392c8de55f132818d1ab61b82"
+    },
+    "innovation_core.py": {
+      "bytes": 4905,
+      "sha256": "e20be55e40eb9a17f6353d05ccf357797323bd561f6f86a323372194aefafc7d"
+    },
+    "innovation_dependencies.py": {
+      "bytes": 3053,
+      "sha256": "7810fb54c58d222850147527b90afbe01893e68a1870d5ddf49c5f3d0919fb49"
+    },
+    "innovation_driver.py": {
+      "bytes": 3896,
+      "sha256": "243c92f4ca7cd2827d9528cbf2a92cf6a6e875fdfaa44d1157a6fce62c433d94"
+    },
+    "innovation_objective.py": {
+      "bytes": 7819,
+      "sha256": "f4c506331643cc0ca13c2402488b32c3a61c46898dcf9d73f9e9d303e13afb96"
+    },
+    "qualification_gradients.py": {
+      "bytes": 11250,
+      "sha256": "51ecfae4dfd71e4a4dcdd3f0f13e58150452baafb83d2313d3ad35140ae20d39"
+    },
+    "qualification_math.py": {
+      "bytes": 5639,
+      "sha256": "64b36e023eeefca32362ee8bdd983706d31749906cb82fe27fe5245f9f79d3fe"
+    },
+    "verify_innovation_ndu.py": {
+      "bytes": 3696,
+      "sha256": "0dc8a0996495851d62b0e8c295b828edebc3fe8071feb23a82a68c701e3e1d64"
+    }
+  },
+  "reviewed_reference": [
+    "qualified all8 full400 physics, initial pullback and terminal law",
+    "finite CE kernel and 73-leaf prior recursive implementation"
+  ],
+  "status": "passed_after_information_vocabulary_correction",
+  "blocking_findings_remaining": [],
+  "corrected_finding": "The actor actually reads unchanged encoded5, not signed held driver. Theory and protocol now agree with code; all eight Python files unchanged. No private innovation label enters actor features.",
+  "checks": [
+    "implicit monotonicity and contraction apply to continuation values at fixed current state",
+    "costs lie outside the implicit step at the declared current edge, including forced-final actor fee",
+    "floor policy derivative, coefficient-state derivative and all20 shared physical carry edges retained",
+    "token and image head derivatives use recursive terminal credit, visible input channel uses its nonunit credit sum",
+    "full-state sibling equality and same-tree objective guard agree with restricted actor information",
+    "146 comparisons comprise98 local and36 full-root plus12 negative-direction comparisons",
+    "public goal is explicit qualification information; unknown-target conditional law remains open"
+  ],
+  "mathematical_scope": "Finite public-goal model and real implicit derivatives; no global training optimum or complete IEEE proof",
+  "qualification_executions_during_review": 0,
+  "codespell_exit": 0,
+  "prior_manifest_preserved": "f41aa3e6b2fb193ee0fbc4e73a6a13052072ae91335acd12af5cadeaa416d1c7"
+}
