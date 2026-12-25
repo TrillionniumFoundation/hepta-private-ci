@@ -1,0 +1,224 @@
+--- v1/build.py
++++ v2/build.py
+@@ -3,6 +3,7 @@
+ import hashlib
+ import io
+ import json
++import sys
+ from pathlib import Path
+ import zipfile
+ 
+@@ -20,13 +21,29 @@
+ def main():
+     for name in ('SOURCE.py', 'SOURCE_BINDINGS.json', 'JOINT_LAW_INPUTS.private.zip', 'BUILD_RECEIPT.json', 'SOURCE_FREEZE.json'):
+         assert not (ROOT / name).exists(), 'build is single-use'
++    closure = json.loads((ROOT / 'DEPENDENCY_CLOSURE.json').read_bytes())
++    local = {path.stem: path for path in (ROOT / 'code').glob('*.py')}
++    assert set(local) == set(closure['modules'])
++    for name, path in sorted(local.items()):
++        raw = path.read_bytes()
++        assert pin(raw) == closure['modules'][name]['pin']
++        dependencies = set()
++        for node in ast.walk(ast.parse(raw)):
++            if isinstance(node, ast.Import):
++                dependencies.update(item.name.split('.')[0] for item in node.names)
++            elif isinstance(node, ast.ImportFrom):
++                assert node.level == 0
++                if node.module:
++                    dependencies.add(node.module.split('.')[0])
++        assert all(name in local or name in sys.stdlib_module_names for name in dependencies)
++        assert sorted(name for name in dependencies if name in local) == closure['modules'][name]['local_imports']
+     payload = {}
+     for path in sorted((ROOT / 'code').glob('*.py')):
+         raw = path.read_bytes()
+         ast.parse(raw)
+         assert b'__future__' not in raw
+         payload[path.relative_to(ROOT).as_posix()] = raw
+-    for name in ('PROTOCOL.json', 'INPUT_PINS.json', 'OLD_INPUT_PROTOCOL.json', 'REUSED_SOURCE_PINS.json', 'REUSE_NODE066_PROVENANCE.json'):
++    for name in ('PROTOCOL.json', 'INPUT_PINS.json', 'OLD_INPUT_PROTOCOL.json', 'REUSED_SOURCE_PINS.json', 'REUSE_NODE066_PROVENANCE.json', 'DEPENDENCY_CLOSURE.json'):
+         raw = (ROOT / name).read_bytes()
+         json.loads(raw)
+         payload[name] = raw
+@@ -90,7 +107,9 @@
+                'SOURCE_BINDINGS.json', 'BUILD_RECEIPT.json', 'REUSE_NODE066_PROVENANCE.json',
+                'CAPACITY_SOURCE_DIFF_DRAFT.json', 'RUNTIME_DESIGN_READONLY_REVIEW.json',
+                'STRUCTURE_SOURCE_FREEZE.json', 'STRUCTURE_RESULT.json', 'inspect_structure.py',
+-               'DESIGN_DRAFT.json', 'MATHEMATICS_DRAFT.zh.md'))]
++               'DESIGN_DRAFT.json', 'MATHEMATICS_DRAFT.zh.md', 'DEPENDENCY_CLOSURE.json',
++               'REVISION.json', 'EXACT_DIFF.txt', 'PREVIOUS_SOURCE_FREEZE.json',
++               'PREFLIGHT_DEPENDENCY_BLOCKER.json'))]
+     freeze = {'schema': 'joint-law-full-horizon-source-freeze-v1',
+         'files': {path.relative_to(ROOT).as_posix(): pin(path.read_bytes()) for path in paths},
+         'private_input_archive': pin(packed), 'private_files': pins,
+--- v1/PROTOCOL.json
++++ v2/PROTOCOL.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta-joint-law-full-horizon-study-v1",
+-  "request_id": "wsp25-7b12-joint-law-full-horizon-v1",
++  "request_id": "wsp25-7b12-joint-law-full-horizon-v2",
+   "stage": "FROZEN_BEFORE_SYNTHETIC_AND_ACTUAL_EXECUTION",
+   "data": {
+     "world": "previously exposed development_000 only",
+--- v1/launcher.py.in
++++ v2/launcher.py.in
+@@ -13,7 +13,7 @@
+ 
+ EXPECTED_ARCHIVE = __ARCHIVE_PIN__
+ EXPECTED_MANIFEST_SHA256 = '__MANIFEST_SHA256__'
+-REQUEST_ID = 'wsp25-7b12-joint-law-full-horizon-v1'
++REQUEST_ID = 'wsp25-7b12-joint-law-full-horizon-v2'
+ 
+ 
+ def encoded(value):
+--- v1/code/driver.py
++++ v2/code/driver.py
+@@ -68,7 +68,7 @@
+         for name,expected in bindings['files'].items():
+             assert pin((root/name).read_bytes())==expected
+         protocol=json.loads((root/'PROTOCOL.json').read_bytes())
+-        assert protocol['request_id']=='wsp25-7b12-joint-law-full-horizon-v1'
++        assert protocol['request_id']=='wsp25-7b12-joint-law-full-horizon-v2'
+         state['source_bindings']=pin((root/'SOURCE_BINDINGS.json').read_bytes())
+         state['protocol']=pin((root/'PROTOCOL.json').read_bytes())
+         state['environment']={'Python':sys.version,'byteorder':sys.byteorder,
+--- /dev/null
++++ v2/code/evidence.py
+@@ -0,0 +1,137 @@
++"""Complete bounded exact evidence for the fixed real global-eta experiment."""
++from fractions import Fraction as F
++import hashlib
++from math import lcm
++import os
++from pathlib import Path
++import struct
++import io_tools as io
++import quantize
++
++SERIAL=0
++MAX_FILE=4*1024**2
++
++
++def atomic(name,value,binary=False):
++    global SERIAL
++    SERIAL+=1
++    raw=value if binary else io.encoded(value)
++    assert len(raw)<=MAX_FILE
++    if name in ('SUMMARY.json','RESULT.json','CLOSURE_LAYOUT.private.json','POLICIES.private.json'):
++        assert len(raw)<=1024**2
++    destination=Path(name)
++    temporary=destination.with_name(destination.name+'.tmp.'+str(SERIAL))
++    with temporary.open('xb') as stream:
++        stream.write(raw);stream.flush();os.fsync(stream.fileno())
++    os.replace(temporary,destination)
++    descriptor=os.open('.',os.O_RDONLY)
++    try:os.fsync(descriptor)
++    finally:os.close(descriptor)
++    return dict(file=name,**io.pin(raw))
++
++
++def checked(value):
++    assert type(value) is F
++    assert abs(value.numerator).bit_length()<=65536 and value.denominator.bit_length()<=65536
++    return value
++
++
++def record(value):
++    value=checked(value)
++    return dict(sha256=hashlib.sha256(quantize.fraction_binary(value)).hexdigest(),
++        Q48=quantize.interval(value),display=float(value))
++
++
++def slots(prefix,rows,parts,rows_per_part,width):
++    assert 0<=len(rows)<=parts*rows_per_part
++    answer=[]
++    for part in range(parts):
++        first=part*rows_per_part;subset=rows[first:first+rows_per_part]
++        raw=bytearray(struct.pack('<8sIII',b'HPTGEV1\0',first,len(subset),width))
++        for row in subset:
++            assert len(row)==width
++            if prefix=='ETA':
++                assert abs(row[0].numerator).bit_length()<=128 and row[0].denominator.bit_length()<=128
++            for value in row:raw.extend(quantize.fraction_binary(checked(value)))
++        name=prefix+'_PART'+str(part)+'.private.bin'
++        answer.append(dict(first_row=first,rows=len(subset),width=width,
++            **atomic(name,bytes(raw),binary=True)))
++    return answer
++
++
++def closure(nodes):
++    scalars=[];layout=[]
++    for node in nodes:
++        positive=len(scalars)
++        scalars.append((node['positive'] if node['reachable'] else F(0),))
++        edges={}
++        for action,rows in sorted(node['edges'].items()):
++            edges[str(action)]=[]
++            for probability,child in rows:
++                edges[str(action)].append(dict(probability_index=len(scalars),child=child))
++                scalars.append((probability,))
++        layout.append(dict(state=node['state'],fee=str(node['fee']),tick=node['tick'],
++            reachable=node['reachable'],legal=node['legal'],positive_index=positive,edges=edges))
++    assert len(nodes)==396 and len(scalars)<=833
++    parts=slots('CLOSURE',scalars,4,209,1)
++    output=dict(schema='hepta-context-probability-closure-v1',nodes=layout,parts=parts,
++        scalar_count=len(scalars),undefined_probability_rule='unreachable positive stored as zero with reachable=false',
++        fraction_encoding='sign-u8,numlen-u32BE,denlen-u32BE,minimal BE magnitudes; zero one zero byte',
++        all_parts_required=True)
++    assert len(io.encoded(output))<=1024**2
++    return atomic('CLOSURE_LAYOUT.private.json',output)
++
++
++def policy(actions):
++    assert len(actions)==396 and all(type(x) is int and 0<=x<=5 for x in actions)
++    raw=bytes(actions)
++    return dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),hex=raw.hex())
++
++
++def pmf(name,values):
++    assert 1<=len(values)<=54 and sum(values.values(),F(0))==1
++    denominator=1
++    for probability in values.values():
++        assert 0<checked(probability)<=1
++        denominator=lcm(denominator,probability.denominator)
++        assert denominator.bit_length()<=65536
++    body=denominator.to_bytes((denominator.bit_length()+7)//8,'big')
++    raw=bytearray(struct.pack('<8sII',b'HPTGPM1\0',len(values),len(body))+body)
++    for (reward,calls),probability in sorted(values.items()):
++        assert abs(reward.numerator).bit_length()<=128 and reward.denominator.bit_length()<=128
++        assert type(calls) is int and 1<=calls<=7
++        numerator=probability.numerator*(denominator//probability.denominator)
++        encoded=numerator.to_bytes(max(1,(numerator.bit_length()+7)//8),'big')
++        assert len(encoded)<=8192
++        raw.extend(quantize.fraction_binary(reward))
++        raw.extend(struct.pack('<BI',calls,len(encoded)));raw.extend(encoded)
++    assert len(raw)<=54*(8192+46)+8192+16
++    return dict(atoms=len(values),common_probability_denominator_bits=denominator.bit_length(),
++        **atomic(name+'.private.bin',bytes(raw),binary=True))
++
++
++def independent_closure(circuit,world,counts):
++    """Evaluation-only archived conditional F64-word law, exactly normalized."""
++    law=world['raw_laws']['independent'];nodes=[];correction=F(0)
++    for index,(state,fee) in enumerate(circuit.ordered):
++        original=circuit.nodes[(state,fee)]
++        positive=F(float(law['posterior'][state]));assert 0<=positive<=1
++        edges={}
++        for action in original['branches']:
++            raw=law['edges'][state][action-1]
++            probabilities=[F(float(row[0])) for row in raw]
++            total=sum(probabilities,F(0));assert total>0 and all(x>=0 for x in probabilities)
++            correction=max(correction,abs(total-1))
++            rows=[]
++            for probability,entry in zip(probabilities,raw):
++                _,child,cost=entry
++                successor=circuit.ids[(child,fee+F(float(cost)))]
++                assert successor>index
++                rows.append((checked(probability/total),successor))
++                counts['independent_archived_edges_loaded']+=1
++            assert sum(x for x,_ in rows)==1
++            edges[action]=tuple(rows)
++        nodes.append(dict(state=state,fee=fee,tick=original['tick'],reachable=True,
++            positive=positive,edges=edges,legal=tuple(sorted({0,4,5}|set(edges)))))
++        counts['independent_archived_nodes_loaded']+=1
++    return nodes,correction

@@ -1,0 +1,64 @@
+{
+  "blocking_mathematical_issue_identified": false,
+  "checks": [
+    {
+      "conclusion": "With strictly increasing slopes and strictly increasing exact adjacent intersections, for x in [c_i,c_(i+1)], every higher-slope adjacent difference is (m_(k+1)-m_k)(x-c_(k+1))<=0. Summing proves line_i dominates every higher line; reversing the telescoping sum proves dominance over lower lines. Singleton hull is the exact boundary case.",
+      "name": "canonical_hull_sufficiency"
+    },
+    {
+      "conclusion": "For nonnegative p0,p1 and both positive, t=theta*p0/(theta*p0+(1-theta)*p1) is strictly increasing and inverse theta=t*p1/(p0*(1-t)+t*p1) is exact. If only one p is zero, transformed internal child cuts lie only at an endpoint. Both-zero branches contribute identically zero without defining a posterior.",
+      "name": "posterior_cut_inverse"
+    },
+    {
+      "conclusion": "Independently transform ALL child internal cuts, merge endpoints0/1 plus ALL claimed action cuts, and compare exact function values at every merged endpoint. Both functions are affine within each resulting cell, so endpoint equality suffices on the full closed interval. Evaluating the unnormalized branch max avoids endpoint zero-mass division.",
+      "name": "continuation_full_interval_equality"
+    },
+    {
+      "conclusion": "Membership of each retained global coefficient pair in the union of legal action pairs proves global<=max(action). For each input line of slope m, global-line is convex; bisect the increasing global slopes. The minimum is at the corresponding slope-crossing cut, at0 if m is below every slope, or at1 if above every slope. An exact equal-slope plateau may use either adjacent endpoint. A nonnegative minimum proves the reverse inequality for that input line over ALL theta.",
+      "name": "global_envelope_dominance"
+    },
+    {
+      "conclusion": "Exact terminal coefficients plus all legal-action Bellman identities at descending ticks establish all saved values. Policy must still compare every legal action with strict-greater/least-index tie; a retained alpha provenance label is not a substitute. The zero-mixture counterfactual completion remains the separately declared theta0 policy.",
+      "name": "DAG_induction_and_policy_ties"
+    },
+    {
+      "conclusion": "At most3 children with128 lines yield <=383 transformed cut points. Merging a128-line claimed action adds<=127 internal cuts, total<=510, below proposed513. Global plus2 continuation heads yield<=383 root cuts; adjacent midpoints plus fixed1/2 yield<=766 query points, below proposed769. These are cardinality bounds, not CPU or retained-byte guarantees.",
+      "name": "cut_and_query_bounds"
+    },
+    {
+      "conclusion": "Terminal U_eta already uses net physical payoff; each decision adds its own -c once. Child values already contain their own decision costs. The two archived conditional-law graph components are not asserted to be two independent33-state physical kernels. The certificate is for the frozen single-world finite graph and fixed eta, not pooled-CVaR/budget optimum or fresh quality.",
+      "name": "cost_and_law_scope"
+    }
+  ],
+  "execution_counts": {
+    "new_Actor": 0,
+    "new_DP": 0,
+    "new_PMF": 0,
+    "new_VM": 0,
+    "new_native": 0,
+    "new_probability_arithmetic": 0,
+    "qualification_reruns": 0,
+    "solver": 0
+  },
+  "implementation_requirements": [
+    "Exact Fraction comparison and canonical slope/intersection checks must run before relying on any hull cut list.",
+    "The reused node66/depth2 cache must bind all legal action heads AND its value head plus complete input/fee/eta/cost/deadline/source/result identities; retaining only a value head cannot supply executable tie behavior.",
+    "The full verifier must independently enumerate all legal actions and branches from the frozen graph, not from compiler-produced vectors/cut lists.",
+    "The equal-slope and endpoint bisect cases must be explicit; equality at global/child cut samples alone without input-line dominance is insufficient.",
+    "All396 nodes must have complete declared output; resource or evidence-cap failure must preserve partial intent and refuse completion.",
+    "The4M/2M arithmetic-result caps bound counted outputs only if instrumentation covers every claimed operation; wall/CPU and serialization caps remain separate."
+  ],
+  "review_is_not_future_executable_qualification": true,
+  "schema": "hepta-joint-law-full-horizon-local-certificate-readonly-review-v1",
+  "scope": "exact mathematical design only; no executable certificate implementation reviewed or qualified",
+  "source_files": {
+    "DESIGN_DRAFT.json": {
+      "bytes": 2604,
+      "sha256": "458a0876a1590dd7a1656e26c20567f8bf2a4c29fe917ffa77c61f22b0a9872a"
+    },
+    "MATHEMATICS_DRAFT.zh.md": {
+      "bytes": 6889,
+      "sha256": "b0e1a53b46d0bf631fe5c35c9a8e97da3e459c3767f361c2d371e71df5662800"
+    }
+  }
+}
