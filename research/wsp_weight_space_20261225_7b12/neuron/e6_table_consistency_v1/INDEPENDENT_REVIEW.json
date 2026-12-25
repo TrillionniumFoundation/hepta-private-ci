@@ -1,0 +1,39 @@
+{
+  "schema": "e6-table-exponential-source-readonly-review-v1",
+  "at_utc": "2026-12-25T17:38:47.739932+00:00",
+  "source_freeze_sha256": "10267c5abe887a26caa6f41f0ff34119eba8ad8f07bcb457de840c78bb700988",
+  "files": [
+    {
+      "file": "MATHEMATICS.zh.md",
+      "bytes": 3381,
+      "sha256": "c93af7a3ce7dd142999bfe965bbadb7d0f6845944ebe6781e74f6978f007b946"
+    },
+    {
+      "file": "interval_core.py",
+      "bytes": 4227,
+      "sha256": "598e8b5c0d56a12e6520714c51249f5f282652eeef7d4d5e930a161cb13b4ed0"
+    }
+  ],
+  "status": "NO_IDENTIFIED_MATHEMATICAL_BLOCKER",
+  "findings": [
+    "For an exact Metzler Q, nu=max(0,max(-Qii)) gives nonnegative Q+nu I without modifying Q. exp(dt Q)=(exp(-tau nu)*exp(tau*(Q+nu I)))**(2**s) is exact.",
+    "The nonnegative matrix tail is bounded entrywise by its infinity norm tail. Starting at K+1=41, the subsequent scalar ratios are <=r/(K+2), giving the stated geometric bound for r<=1/2.",
+    "Taylor recurrence uses integer exact dot sums divided by SCALE*k with directed rounding. Using B_hi encloses every retained actual-B term; adding the true-B tail bound remains valid and does not need a tail bound for B_hi.",
+    "Inverse exp(lambda) bounds correctly invert the positive truncated-sum/tail interval, then dyadic floor/ceil; lambda=0 remains exact.",
+    "Every multiplication/squaring is monotone on nonnegative endpoints, so interval propagation remains a rigorous enclosure even though raw Q row sums need not be zero.",
+    "The row-mass cap is an execution-domain rejection, not evidence of table inconsistency. Output discrepancy must be computed against the original saved F64 words before any normalization.",
+    "Even/odd Taylor truncations 80/81 for exp(-x), x>=0, give the stated upper/lower scalar reference; this review did not execute the separate qualification."
+  ],
+  "scope": [
+    "Reviewed the two requested files and Python syntax only. No matrix exponential, interval product, qualification, solver, model, world or DP was executed.",
+    "No assertion about original raw-parameter-to-generator construction or renewal-kernel equivalence.",
+    "The generic helper functions rely on caller-provided well-shaped nonnegative integer matrices; the reviewed exponential entry point constructs that domain."
+  ],
+  "new_science_counts": {
+    "matrix_exponentials": 0,
+    "qualifications": 0,
+    "Actor_forwards": 0,
+    "DP": 0,
+    "solver_checks": 0
+  }
+}
