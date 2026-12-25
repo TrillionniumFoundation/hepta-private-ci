@@ -28,13 +28,16 @@
 | `act_variable_factor_bound/` | 扩至全部有限64A+2B仍排除旧预算目标；必要层预算约183倍才能可能修复任一原raw错误 | 必要非充分；额外精确层门与原gate交集、有限IEEE条件；0候选/BP |
 | `two_law_terminal_structure/` | 437边中432势等式精确成立、5个终端汇合精确失败；独立重构及终端缺陷上下界设计 | 不改两种law、不把微小残差置零、不声称共同策略不可能；本阶段仅诊断；后续运行见two_law_eta1_lp |
 | `pocket4_status/` | 12:44纽约只读刷新：RUNNING=0，当前段281失败/0quote，内存与窗口均不足 | 非原子三文件快照；未修改服务、权重或broker |
-
 | `act64_unbounded_response/` | 固定64坐标与非零反对称B、PRICE原理想响应保持时，三个全目标均有精确Farkas反证；原坐标独立重构通过 | 无半径限制仍不可满足全部目标；不推广至256维，不排除部分改善；PRICE漂移必要界限于ACT logit-gap |
 | `two_law_eta1_lp/` | 原两law的U11/L11两次LP完成；全1469列对偶复核，固定eta=(1,1)共同gain在[0,1.656e-14] | 反投影候选恰为根SUBMIT_0、实际gain=0；微小概率残差保留；不是全eta结果 |
 | `all_eta_readonly_screen/` | 原276项upper逐来源核验，primary仅eta=1存留，secondary仍192项 | 0新LP/DP/PMF；184项数值未解决由已验证Bellman上界排除，未把status当证明 |
 | `diagnosis_record_replay/` | 原629会话统计及4000次配对bootstrap逐字节重放；九模型Astra−Adam区间含0，约束迁移平均略高但repair-only选择0/15接受 | 82个上游文件固定身份，0新模型/BP/编辑；公开历史记录重放与本轮实测区分 |
-
 | `act_full256_anchor/` | 原72×256激活精确满秩72，PRICE保持后40维ACT自由响应；三固定等式anchor均精确实现，独立原坐标验收通过 | 只扩已有head可编辑支持；指定anchor范数巨大且非分类必要预算；0新模型/F32权重/原gate/泛化声明 |
+| `secondary_eta_partial/` 与 `transport_dual_family/` | 唯一67点partial保留失败；独立精确首点证明同一transport上界族全域仍为P，无需重复扫描 | 0新LP/DP/模型；真实共同增益仍0，实际最优仅在原[0,P]区间；不把(1,1)上界泛化 |
+| `act_full256_price_bound/` 与 `act_full256_unprotected_bound/` | 一次精确 PRICE 消元及原256坐标独立审计；撤去PRICE等式后，原raw错误必要L仍约45.9%、v2约27.7%–32.9%，原0.5%预算逐行排除全部错误 | 理想实数层预算必要界；240旧界复核+240无PRICE新界，0候选/QP/BP/模型，原部署门保持 |
+| `f32_semantic_rollback/` 与 `f32_semantic_independent_audit/` | 实际 Rust 返回载荷接入 Torch head；固定负对照因 PRICE 保持失败拒绝，inverse 恢复完整 9,988 B 和 72 条 logits/v2；574 原始 payload 独立审计通过 | 2 owned 调用、3 released/0 active，另计编译准入；无质量提升或原生浮点 head 声明 |
+| `pocket4_status/REFRESH_20261225_1506_NY.json` | 15:06 纽约时间新只读快照：RUNNING 0，QUOTE 0，内存压力和窗口不适配继续阻塞 | 3 个研究服务 active 不等于训练正在运行；不触发 broker 或改变 guard |
+
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
 组合可能意外向上舍入而超预算。新策略 primary J 优于旧 support_safe，但 secondary J
