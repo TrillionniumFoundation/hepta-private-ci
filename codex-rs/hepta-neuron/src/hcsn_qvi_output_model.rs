@@ -211,7 +211,7 @@ impl HcsnQviOutputModelV1 {
     }
 
     /// Execute exactly the registered prefix, then both output heads once.
-    /// The returned tariff is 1 encoder + depth ticks + 2 heads, not MACs.
+    /// The tariff is 1 encoder/initialization + depth ticks + 2 heads, not MACs.
     pub fn infer_at_exit(
         &self,
         input: &HcsnQviObservedImageV1,
@@ -220,118 +220,11 @@ impl HcsnQviOutputModelV1 {
         if !HCSN_QVI_OUTPUT_EXITS_V1.contains(&depth) {
             return Err(HcsnQviOutputErrorV1::Exit);
         }
-        if input.source_digest.is_zero()
-            || input.pixels.iter().enumerate().any(|(i, v)| {
-                !v.is_finite() || !(0.0..=1.0).contains(v) || (!visible(i) && *v != 0.0)
-            })
-        {
-            return Err(HcsnQviOutputErrorV1::Input);
-        }
-        let mut input_bytes = b"hepta.hcsn.qvi.observed-checkerboard.v1".to_vec();
-        for value in input.pixels {
-            input_bytes.extend_from_slice(&value.to_le_bytes());
-        }
-        let encoded = std::array::from_fn(|j| {
-            let sum = input
-                .pixels
-                .iter()
-                .enumerate()
-                .map(|(i, value)| {
-                    (value - self.parameters.observed_fit_mean[i])
-                        * self.parameters.encoder_weights[i][j]
-                })
-                .sum::<f64>();
-            (sum + self.parameters.encoder_bias[j]).tanh()
-        });
-        let initial = self.initial.encode(
-            &self.model,
-            &HcsnQviInitialInputV1 {
-                source_digest: input.source_digest,
-                features: encoded,
-            },
-        )?;
-        let mut state = initial.state().clone();
-        let mut readout_sum = [0.0; 4];
-        let mut event_count = [0.0; 8];
-        let mut maximum_mass_error = (0..8)
-            .map(|i| (state.mass(i) - 1.0).abs())
-            .fold(/*init*/ 0.0_f64, f64::max);
-        for _ in 0..depth {
-            let tick = self.model.step(&state, encoded)?;
-            state = tick.state;
-            for (i, total) in readout_sum.iter_mut().enumerate() {
-                *total += 2.0 * (state.boundary[4 + i] - qvi::LOW) / qvi::SPAN - 1.0;
-            }
-            for (i, total) in event_count.iter_mut().enumerate() {
-                *total += tick.events[i];
-                maximum_mass_error = maximum_mass_error.max((state.mass(i) - 1.0).abs());
-            }
-        }
-        let features = std::array::from_fn(|i| {
-            if i < 4 && depth > 0 {
-                readout_sum[i] / depth as f64
-            } else {
-                2.0 * (state.boundary[4 + i % 4] - qvi::LOW) / qvi::SPAN - 1.0
-            }
-        });
-        let logits: [f64; 42] = std::array::from_fn(|j| {
-            features
-                .iter()
-                .enumerate()
-                .map(|(i, f)| f * self.parameters.head_weights[i][j])
-                .sum::<f64>()
-                + self.parameters.head_bias[j]
-        });
-        if logits.iter().any(|v| !v.is_finite()) {
-            return Err(HcsnQviOutputErrorV1::NumericalFailure);
-        }
-        let maximum = logits[..10]
-            .iter()
-            .copied()
-            .fold(f64::NEG_INFINITY, f64::max);
-        let mut token_probabilities: [f64; 10] =
-            std::array::from_fn(|i| (logits[i] - maximum).exp());
-        let total = token_probabilities.iter().sum::<f64>();
-        for probability in &mut token_probabilities {
-            *probability /= total;
-        }
-        let mut image = input.pixels;
-        let mut missing = 0;
-        for (i, value) in image.iter_mut().enumerate() {
-            if !visible(i) {
-                let logit = logits[10 + missing];
-                let e = (-logit.abs()).exp();
-                *value = if logit >= 0.0 {
-                    1.0 / (1.0 + e)
-                } else {
-                    e / (1.0 + e)
-                };
-                missing += 1;
-            }
-        }
-        let image_u8 = image.map(|v| (v * 255.0).round_ties_even() as u8);
-        Ok(HcsnQviPairedOutputV1 {
-            model_digest: self.digest,
-            checkpoint_digest: self.parameters.checkpoint_digest,
-            source_digest: input.source_digest,
-            input_digest: Digest32::of_bytes(&input_bytes),
-            initial_identity: initial.identity().clone(),
-            encoded,
-            state,
-            readout_sum,
-            features,
-            logits,
-            token_probabilities,
-            image,
-            image_u8,
-            exit_depth: depth,
-            executed_ticks: depth,
-            charged_units: 3 + depth,
-            event_count,
-            maximum_mass_error,
-            authority: AuthorityPosture::DENY_ALL,
-        })
+        let mut cursor: OutputCursor<'_> = self.start_cursor(input)?;
+        cursor.advance_to(depth)?;
+        cursor.finish(/*controller_calls*/ 0)
     }
+
 }
 
 fn visible(index: usize) -> bool {
@@ -385,3 +278,7 @@ impl HcsnQviPairedOutputV1 {
 #[cfg(test)]
 #[path = "hcsn_qvi_output_model_tests.rs"]
 mod tests;
+
+#[path = "hcsn_qvi_output_execution.rs"]
+mod execution;
+pub(crate) use execution::OutputCursor;
