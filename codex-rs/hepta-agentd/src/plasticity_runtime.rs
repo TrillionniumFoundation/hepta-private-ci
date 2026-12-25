@@ -40,8 +40,8 @@ use crate::AgentdTopologyHostErrorV1;
 use crate::AgentdTopologyWriterV1;
 use crate::PlasticityOwnerEvidencePolicyV1;
 use crate::PlasticityOwnerEvidenceResolverV1;
-use crate::propose_agentd_plasticity_v1;
-use crate::propose_agentd_topology_plasticity_v1;
+use crate::plasticity_host::propose_agentd_plasticity_with_clock_v1;
+use crate::topology_plasticity_host::propose_agentd_topology_plasticity_with_clock_v1;
 
 const MAX_PLASTICITY_RUNTIME_QUEUE: usize = 64;
 const MAX_PLASTICITY_RUNTIME_BYTES: usize = 256 * 1024 * 1024;

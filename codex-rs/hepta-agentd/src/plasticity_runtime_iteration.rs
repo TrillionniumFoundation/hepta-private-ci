@@ -74,7 +74,8 @@ fn iteration_error(error: SelfIterationRuntimeErrorV1) -> PlasticityRuntimeCallE
 }
 
 /// Typed commands share the original execution guard and blocking lifetime.
-/// Ordinary product implementations below invoke exactly their original bodies.
+/// Ordinary and self-iteration products retain their existing domains and use
+/// a final owner-clock/lifecycle admission immediately before durable append.
 pub(super) trait RuntimeOperationV1: Send + 'static {
     type Receipt: Send + 'static;
 
@@ -138,13 +139,58 @@ impl RuntimeRecheckV1<'_> {
         }
         Ok(now)
     }
+
+    fn final_admission<'a>(
+        &'a self,
+        prepared_at: u64,
+        retained: &mut Option<crate::state::PlasticityFinalAdmissionGuardV1<'a>>,
+    ) -> Result<u64, PlasticityRuntimeCallErrorV1> {
+        // Keep Current's seconds, both original absolute deadlines and response
+        // cancellation checks. Clock callbacks run before the state mutex.
+        let now = self.before_product(prepared_at)?;
+        let generation = self
+            .state
+            .identity()
+            .spawn_generation
+            .checked_add(1)
+            .ok_or_else(|| {
+                PlasticityRuntimeCallErrorV1::Lifecycle(AgentdError::GenerationFenced(
+                    "plasticity owner generation overflow".to_string(),
+                ))
+            })?;
+        let guard = self
+            .state
+            .plasticity_final_admission_guard(generation)
+            .map_err(PlasticityRuntimeCallErrorV1::Lifecycle)?;
+        if (self.response_is_closed)() || self.cancellation.is_cancelled() {
+            self.metrics
+                .cancelled_before_start
+                .fetch_add(1, Ordering::Relaxed);
+            return Err(PlasticityRuntimeCallErrorV1::Closed);
+        }
+        // The generation refresh may perform I/O after the wall-clock sample.
+        // Retain the original monotonic deadline without calling a clock or
+        // another AgentdState method under the runtime mutex.
+        if Instant::now() >= self.deadline {
+            self.metrics
+                .deadline_rejected
+                .fetch_add(1, Ordering::Relaxed);
+            return Err(PlasticityRuntimeCallErrorV1::DeadlineExceeded);
+        }
+        *retained = Some(guard);
+        Ok(now)
+    }
 }
 
 fn parameter_product(
     request: ParameterPlasticityProductRequestV1,
     stores: &mut PlasticityRuntimeStoresV1,
     now: u64,
-) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
+    recheck: &RuntimeRecheckV1<'_>,
+) -> (
+    Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1>,
+    Option<PlasticityRuntimeCallErrorV1>,
+) {
     let PlasticityRuntimeStoresV1 {
         artifacts,
         ledger,
@@ -155,26 +201,48 @@ fn parameter_product(
         parameter_anchor_store,
         ..
     } = stores;
-    propose_agentd_plasticity_v1(
-        request,
-        AgentdPlasticityOwnersV1 {
-            artifacts,
-            ledger,
-            owner_evidence_resolver: owner_evidence_resolver.as_ref(),
-            owner_evidence_policy,
-        },
-        verifier,
-        parameter_writer,
-        parameter_anchor_store,
-        now,
-    )
+    let mut retained = None;
+    let mut rejected = None;
+    let result = {
+        let mut final_clock = || match recheck.final_admission(now, &mut retained) {
+            Ok(now) => Ok(now),
+            Err(error) => {
+                rejected = Some(error);
+                Err(AgentdError::GenerationFenced(
+                    "plasticity runtime rejected final admission".to_string(),
+                ))
+            }
+        };
+        propose_agentd_plasticity_with_clock_v1(
+            request,
+            AgentdPlasticityOwnersV1 {
+                artifacts,
+                ledger,
+                owner_evidence_resolver: owner_evidence_resolver.as_ref(),
+                owner_evidence_policy,
+            },
+            verifier,
+            parameter_writer,
+            parameter_anchor_store,
+            now,
+            &mut final_clock,
+        )
+    };
+    // The same guard covered registry append and the external anchor commit.
+    // Self-iteration's separate terminal journal retains its existing protocol.
+    drop(retained);
+    (result, rejected)
 }
 
 fn topology_product(
     request: TopologyPlasticityProductRequestV1,
     stores: &mut PlasticityRuntimeStoresV1,
     now: u64,
-) -> Result<TopologyPlasticityProductReceiptV1, AgentdTopologyHostErrorV1> {
+    recheck: &RuntimeRecheckV1<'_>,
+) -> (
+    Result<TopologyPlasticityProductReceiptV1, AgentdTopologyHostErrorV1>,
+    Option<PlasticityRuntimeCallErrorV1>,
+) {
     let PlasticityRuntimeStoresV1 {
         artifacts,
         ledger,
@@ -183,15 +251,33 @@ fn topology_product(
         topology_anchor_store,
         ..
     } = stores;
-    propose_agentd_topology_plasticity_v1(
-        request,
-        artifacts,
-        ledger,
-        verifier,
-        topology_writer,
-        topology_anchor_store,
-        now,
-    )
+    let mut retained = None;
+    let mut rejected = None;
+    let result = {
+        let mut final_clock = || match recheck.final_admission(now, &mut retained) {
+            Ok(now) => Ok(now),
+            Err(error) => {
+                rejected = Some(error);
+                Err(AgentdError::GenerationFenced(
+                    "plasticity runtime rejected final admission".to_string(),
+                ))
+            }
+        };
+        propose_agentd_topology_plasticity_with_clock_v1(
+            request,
+            artifacts,
+            ledger,
+            verifier,
+            topology_writer,
+            topology_anchor_store,
+            now,
+            &mut final_clock,
+        )
+    };
+    // The same guard covered registry append and the external anchor commit.
+    // Self-iteration's separate terminal journal retains its existing protocol.
+    drop(retained);
+    (result, rejected)
 }
 
 impl RuntimeOperationV1 for ParameterPlasticityProductRequestV1 {
@@ -201,9 +287,13 @@ impl RuntimeOperationV1 for ParameterPlasticityProductRequestV1 {
         self,
         stores: &mut PlasticityRuntimeStoresV1,
         now: u64,
-        _recheck: RuntimeRecheckV1<'_>,
+        recheck: RuntimeRecheckV1<'_>,
     ) -> Result<Self::Receipt, PlasticityRuntimeCallErrorV1> {
-        parameter_product(self, stores, now).map_err(PlasticityRuntimeCallErrorV1::Parameter)
+        let (product, rejected) = parameter_product(self, stores, now, &recheck);
+        if let Some(error) = rejected {
+            return Err(error);
+        }
+        product.map_err(PlasticityRuntimeCallErrorV1::Parameter)
     }
 }
 
@@ -214,9 +304,13 @@ impl RuntimeOperationV1 for TopologyPlasticityProductRequestV1 {
         self,
         stores: &mut PlasticityRuntimeStoresV1,
         now: u64,
-        _recheck: RuntimeRecheckV1<'_>,
+        recheck: RuntimeRecheckV1<'_>,
     ) -> Result<Self::Receipt, PlasticityRuntimeCallErrorV1> {
-        topology_product(self, stores, now).map_err(PlasticityRuntimeCallErrorV1::Topology)
+        let (product, rejected) = topology_product(self, stores, now, &recheck);
+        if let Some(error) = rejected {
+            return Err(error);
+        }
+        product.map_err(PlasticityRuntimeCallErrorV1::Topology)
     }
 }
 
@@ -259,11 +353,13 @@ impl RuntimeOperationV1 for SelfIterationParameterSubmissionV1 {
         })?;
 
         // From this call onward an Err can follow a physical registry write.
-        let product = parameter_product(self.request.clone(), stores, now).map_err(|error| {
-            iteration_error(SelfIterationRuntimeErrorV1::ParameterProductOutcomeUnknown(
-                error,
-            ))
-        })?;
+        let product = parameter_product(self.request.clone(), stores, now, &recheck)
+            .0
+            .map_err(|error| {
+                iteration_error(SelfIterationRuntimeErrorV1::ParameterProductOutcomeUnknown(
+                    error,
+                ))
+            })?;
         let terminal =
             finalize_self_iteration_parameter_receipt_v1(&self, &product, &stores.verifier, now)
                 .map_err(|error| {
@@ -313,11 +409,13 @@ impl RuntimeOperationV1 for SelfIterationTopologySubmissionV1 {
 
         // The original product validates all three signed roles before append.
         // All additional envelope, identity and budget fields were checked above.
-        let product = topology_product(self.request.clone(), stores, now).map_err(|error| {
-            iteration_error(SelfIterationRuntimeErrorV1::TopologyProductOutcomeUnknown(
-                error,
-            ))
-        })?;
+        let product = topology_product(self.request.clone(), stores, now, &recheck)
+            .0
+            .map_err(|error| {
+                iteration_error(SelfIterationRuntimeErrorV1::TopologyProductOutcomeUnknown(
+                    error,
+                ))
+            })?;
         let terminal =
             finalize_self_iteration_topology_receipt_v1(&self, &product).map_err(|error| {
                 iteration_error(SelfIterationRuntimeErrorV1::FinalizationOutcomeUnknown(

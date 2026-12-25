@@ -386,12 +386,13 @@ async fn coordinator_uses_native_proposal_owner_and_reconciles_lost_ack() {
         topology_anchor,
     ));
     let state = daemon.state();
-    let owner = ok(
+    let mut owner = ok(
         crate::plasticity_source16d_v1::runtime::compose_plasticity_runtime_v1(
             &state,
             Some(bootstrap),
         ),
     );
+    owner.as_mut().expect("plasticity owner").clock = Box::new(|| Ok(50));
     let cancellation = CancellationToken::new();
     let task = crate::plasticity_source16d_v1::runtime::spawn_plasticity_runtime_v1(
         Arc::clone(&state),

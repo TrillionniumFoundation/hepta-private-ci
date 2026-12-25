@@ -1,5 +1,6 @@
 use std::sync::Arc;
 use std::sync::Mutex;
+use std::sync::MutexGuard;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
@@ -65,7 +66,13 @@ mod generation_read;
 mod intelligence_observability;
 #[path = "state_neuron_generation.rs"]
 pub(crate) mod neuron_generation;
+#[path = "state_plasticity.rs"]
+mod plasticity;
 pub(crate) use current_objective::CurrentObjectiveReadV1;
+
+pub(crate) struct PlasticityFinalAdmissionGuardV1<'a> {
+    _runtime: MutexGuard<'a, RuntimeState>,
+}
 
 pub(crate) struct AgentdState {
     #[cfg(target_os = "linux")]
@@ -769,7 +776,8 @@ impl AgentdState {
 
     pub(crate) fn mark_app_server_ready(&self) -> Result<(), AgentdError> {
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
-        if runtime.drain_requested {
+        // A late probe cannot reopen a locally drained or fenced owner.
+        if runtime.drain_requested || runtime.fenced {
             return Ok(());
         }
         if !runtime.app_server_ready {
@@ -956,6 +964,7 @@ impl AgentdState {
         let runtime = self.runtime.lock().map_err(poisoned_state)?;
         Ok(runtime.lifecycle == AgentLifecycle::Running
             && runtime.app_server_ready
+            && !runtime.drain_requested
             && !runtime.fenced)
     }
 
