@@ -1,0 +1,130 @@
+{
+  "schema": "hepta.mem.exact-loss.abi.v1",
+  "status": "STATIC_CANDIDATE_NOT_EXECUTED",
+  "profile": "mem.direct-quarter.accepted-prefix-loss.v1",
+  "module": "mem_direct_quarter_exact_loss_v1",
+  "symbol": "f0",
+  "signature": "(readbuf,mutbuf,mutbuf)->u32",
+  "frame_bytes": 192,
+  "success_status": 192,
+  "reject_status": 0,
+  "word_encoding": "little-endian u64; words 3,4,5 and output14 interpreted as signed i64 two's complement",
+  "input_magic": "HPMCLI01",
+  "output_magic": "HPMCLO01",
+  "version": 1,
+  "words": [
+    {
+      "word": 0,
+      "value": "magic"
+    },
+    {
+      "word": 1,
+      "value": 1
+    },
+    {
+      "word": 2,
+      "value": "N in [1,256]"
+    },
+    {
+      "word": 3,
+      "value": "k in [-16777216,16777216], k % 4 == 0"
+    },
+    {
+      "word": 4,
+      "value": "k_next in same grid4 domain"
+    },
+    {
+      "word": 5,
+      "value": "S signed, -N*4194304 <= S <= N*4194304"
+    },
+    {
+      "words": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "value": "nonzero 32-byte context, native echoes; host establishes provenance"
+    },
+    {
+      "words": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "value": "nonzero 32-byte frame SHA256; native only echoes, host verifies"
+    },
+    {
+      "word": 14,
+      "input": 0,
+      "output": "signed delta numerator, unit 2^-48, no rounding"
+    },
+    {
+      "word": 15,
+      "input": 0,
+      "output": "0 equal / 1 decreased / 2 increased"
+    },
+    {
+      "words": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "value": 0
+    }
+  ],
+  "frame_binding": {
+    "domain_utf8_with_final_nul": "hepta.mem.direct-quarter.exact-loss.frame.v1\\0",
+    "zero_byte_range": [
+      80,
+      112
+    ],
+    "hash": "SHA256(domain || zeroed full 192-byte input)",
+    "native_verifies_hash": false
+  },
+  "buffers": {
+    "input_bytes": 192,
+    "output_capacity_minimum": 192,
+    "workspace_logical_bytes": 0,
+    "redzone_each_side_bytes": 16,
+    "input_fill_hex": "d3",
+    "output_before_fill_hex": "a5",
+    "workspace_fill_hex": "c7",
+    "reject_output_writes": 0
+  },
+  "arithmetic": {
+    "formula": "(k_next/4-k/4)*(N*(k_next/4+k/4)-2*S)",
+    "native": "checked signed64 after branch guards",
+    "rust_reference": "checked i128 then checked i64",
+    "exact_delta_abs_max": 18014398509481984,
+    "independent_product_abs_upper_decimal": "36028797018963968"
+  },
+  "qualification_scope": {
+    "native_total": 14,
+    "legal": 8,
+    "reject": 6,
+    "host_refusal_cases": 0,
+    "old_kernels": 0,
+    "real_owner_prefix_calls": 0,
+    "reader": 0,
+    "official_data": 0
+  },
+  "limits": {
+    "current_owner_global_history_guard": 256,
+    "actual_continuous_accepted_upper_with_one_write": 254,
+    "more_writes_or_resets_reduce_reachable_prefix": true,
+    "n256_is_numeric_conservative_domain_not_owner_reachability": true
+  },
+  "source_only": {
+    "python_candidate_imports": 0,
+    "assembler_runs": 0,
+    "compiler_f0_calls": 0,
+    "application_f0_calls": 0
+  }
+}

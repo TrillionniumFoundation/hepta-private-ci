@@ -1,0 +1,76 @@
+{
+  "status": "READY_FOR_PARENT_INTEGRATION",
+  "base_commit": "f0a6bed3a22f72d8d12ca9b5ccf98bed40cf116f",
+  "parent_planned_integration_commit": "c560a21b87a55ca109e3434bca9becc8941dca8c",
+  "worktree": "/home/alex/work/cell-fcf2-matrix20-20261223",
+  "source_root": "/home/alex/work/cell-fcf2-matrix20-delivery-20261223/source",
+  "files": {
+    "codex-rs/Cargo.toml": {
+      "size": 23062,
+      "sha256": "bb8a532c18ad73331fd2bb55eac7806bc5be934ba0d53f5ce840a179ef7cbc3c",
+      "base_sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "base_git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "final_git_blob": "66912556b7efb710cfb752bfce9817150126c8a9",
+      "tested_sha256": "bb8a532c18ad73331fd2bb55eac7806bc5be934ba0d53f5ce840a179ef7cbc3c"
+    },
+    "codex-rs/Cargo.lock": {
+      "size": 421398,
+      "sha256": "957e772c84051ba0e663f0f7ea2947e65d5cbe93ef280de85db5f397a64dab1b",
+      "base_sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+      "base_git_blob": "f6e76802cbc4c30923a7324a28086d9860588155",
+      "final_git_blob": "20cf76c493077fed7e9254ad4ad25ba4ad0c4641",
+      "tested_sha256": "957e772c84051ba0e663f0f7ea2947e65d5cbe93ef280de85db5f397a64dab1b"
+    },
+    "codex-rs/hepta-matrix-sdk/src/sdk_implementation.rs": {
+      "size": 31971,
+      "sha256": "e06248d8a65fe9a3bd94923071780552a737ab87f01d47034977c343a82e64db",
+      "base_sha256": "58ae49e5287ea55505b563e1ba69348c7b9404ac983efa12122ca91d004747a0",
+      "base_git_blob": "593d226fac775fd1a09e42a199bc4be185b6a2cc",
+      "final_git_blob": "7d2e744ddd550f43406cbe891927fb3b820ca123",
+      "tested_sha256": "af6068a6428f6c424265c1da2a9eeec74b039f9ad976c82b1af6e37109f794f0"
+    },
+    "MODULE.bazel.lock": {
+      "size": 1755145,
+      "sha256": "9f1c1cdb21c7961e290c63ef17a4297eb17925583f824878a86b38cc46a1947a",
+      "base_sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29",
+      "base_git_blob": "f936f3864e540dd8e6b80fe80274bfd77b31a08a",
+      "final_git_blob": "95e85c38dd1393e0ecf18969af077f4c574a2a15",
+      "tested_sha256": "9f1c1cdb21c7961e290c63ef17a4297eb17925583f824878a86b38cc46a1947a"
+    }
+  },
+  "patch": {
+    "size": 542875,
+    "sha256": "cec550b7053d9206daef0fa0a40eecfbf5a105b3faa4804fec14f1cdcfe1c787"
+  },
+  "checks": {
+    "cargo_deny_0_19_0_all_features_exit_code": 0,
+    "actual_just_bazel_lock_update_exit_code": 0,
+    "just_test_exit_code": 0,
+    "tests": 134,
+    "passed": 134,
+    "skipped": 0,
+    "just_fix_exit_code": 0,
+    "just_fmt_exit_code": 0,
+    "diff_check_exit_code": 0,
+    "exact_four_tracked_paths": true,
+    "clippy_extra_baseline_edit_preserved_then_restored": true,
+    "only_final_sdk_changes_are_two_whitespace_layout_edits": true,
+    "no_test_rerun_after_fix_or_fmt": true
+  },
+  "history": {
+    "rust_test_v1": "exit 101: baseline docs/modules/MODULES.json absent in sparse checkout; raw failure retained",
+    "rust_test_v2": "exit 101: baseline apps/hepta-ui-shared/chat_transport.rs absent in sparse checkout; raw failure retained",
+    "rust_test_v3": "PASS after materializing exact baseline blobs, without changing candidate sources",
+    "cargo_patch_cleanup": "offline failure and later package-list wrapper assertion failure retained; actual online Cargo resolution succeeded",
+    "bazel_retired_query": "query into existing ignored legacy vendor paths failed and retained; generated active hub alias query succeeded"
+  },
+  "limits": [
+    "Selected repository SDK wrapper/daemon tests only; no real Synapse E2E run",
+    "Bazel dependency lock and generated aliases qualified; no Bazel compile performed",
+    "No production database migration or rollout performed",
+    "No security advisory exemptions or lint threshold changes",
+    "Old vendor implementation, migration and provenance sources remain unchanged",
+    "Parent must verify integration onto its newer commit; this worktree remains based on f0a6bed"
+  ],
+  "heavy_rust_released": true
+}

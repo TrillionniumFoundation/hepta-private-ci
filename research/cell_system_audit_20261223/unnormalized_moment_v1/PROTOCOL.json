@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.unnormalized-moment.protocol.v1",
+  "status": "fixed_before_exact_qualification",
+  "purpose": "Equivalent mass-weighted finite MEM values without per-visible-branch conditional moment normalization",
+  "references": "Seven immutable files pinned in REFERENCE_PINS.json; original moment_future_v1 and finite_future_v1 remain unchanged",
+  "root_api": "Validated normalized MomentBelief plus an exact Fraction root_mass in [0,1]",
+  "internal_state": "Seven unnormalized TagMoments per hidden tag; branch mass is never divided out",
+  "recurrence": "Rbar(mu,m,a) includes total_mass*cost*calls/5; future=sum_visible min_a Qbar(mu_visible,m_after,payload_visible,a), without another probability multiplier",
+  "information": "Hidden sources are merged by the same visible observation/payload pair before the minimum; current posterior already includes the current observation",
+  "assumptions": [
+    "The finite passive kernel ignores ideal Memory and actual MEM actions",
+    "First/latest validity is paired and invalid values are zero",
+    "Loss is the original separable numeric square plus validity error",
+    "Only h=0/1/2 future stages beyond the current stage are supported"
+  ],
+  "tie_order": ["HOLD", "WRITE", "RESET"],
+  "positive_masses": ["1", "1/2", "1/17", "1/1152921504606846976"],
+  "baseline_plan": {
+    "fixtures_from": "moment_future_v1.qualify_moment.fixtures",
+    "fixtures": ["conditional_presence", "correlated", "anticorrelated", "three_point", "tag_association_a", "tag_association_b"],
+    "horizons": [0, 1, 2],
+    "extra_cost_discount_pairs_on_first_fixture_at_h2": [["0", "1"], ["41943/4194304", "0"], ["41943/4194304", "1/2"], ["1/10", "1"]],
+    "reference_cases": 22,
+    "scaled_cases": 88,
+    "scaled_root_cost_comparisons": 264,
+    "check": "Recompute both frozen references once per baseline, match the pinned prior qualification, then compare each new three-cost vector to root_mass times those exact values and require identical positive-mass selection"
+  },
+  "rare_visible_fixture": {
+    "payload_scale": 2,
+    "epsilon": "1/1208925819614629174706176",
+    "edges": [
+      {"source": 0, "target": 0, "event": "HOLD", "payload": 0, "observation": 0, "probability": "1-epsilon"},
+      {"source": 0, "target": 0, "event": "WRITE", "payload": 2, "observation": 1, "probability": "epsilon/2"},
+      {"source": 0, "target": 0, "event": "RESET", "payload": 2, "observation": 1, "probability": "epsilon/2"}
+    ],
+    "belief": [
+      {"tag": 0, "first": 0, "latest": 0, "valid": false, "probability": "1/3"},
+      {"tag": 0, "first": -2, "latest": 1, "valid": true, "probability": "2/3"}
+    ],
+    "actual": {"first": 1, "latest": -1, "valid": true},
+    "current_payload": 1,
+    "root_mass": "1/17",
+    "cost": "41943/4194304",
+    "discount": "1",
+    "horizons": [0, 1, 2],
+    "check": "Three new exact cases compare both full-belief and conditional-moment references; the rare visible branch merges distinct WRITE/RESET events, and has original mass root_mass*epsilon"
+  },
+  "zero_mass_plan": {
+    "fixture": "conditional_presence",
+    "horizons": [0, 1, 2],
+    "cost": "1/10",
+    "discount": "1",
+    "expected": "All three costs zero, HOLD by tie order, one root decision node, no future edges; this is a formal zero measure, not a production posterior"
+  },
+  "rejections": ["mass_float", "mass_negative", "mass_above_one", "mass_input_bit_bound", "model_type", "belief_type", "scale_contract", "missing_tag_kernel", "horizon", "payload", "actual_memory_bound", "discount", "cost", "node_budget", "work_budget", "computed_bits_budget", "node_budget_input", "boolean_horizon"],
+  "planned_totals": {"value_cases": 94, "root_cost_checks": 282, "positive_scaled_cases": 88, "rare_cases": 3, "zero_mass_cases": 3, "rejections": 18, "full_reference_calls": 25, "conditional_reference_calls": 25},
+  "limits": {"hidden_tags": 8, "model_edges": 64, "future_steps": 2, "decision_nodes": 100000, "work_units": 1000000, "checked_scalar_bits": 4096},
+  "accounting": "Work units add root scalar scaling terms to the prior decision/edge/loss counters. Equivalent reference normalization sites count seven scalars per predicted visible/tag row; they are not measured CPU divide instructions. Fixed scale divisions, Fraction reduction and validated input moment hull operations remain.",
+  "budget_semantics": "No action is returned on rejection. Positive homogeneity and action parity apply when the relevant computations succeed; representations need not reject at identical budget boundaries.",
+  "timing_scope": "Functional wall/CPU and logical state/counter measurements only; no speedup, total RAM or hard wall bound is inferred",
+  "training_reads": 0,
+  "D_reads": 0,
+  "new_D_runs": 0,
+  "scientific_E_runs": 0,
+  "native_calls": 0,
+  "production_commits": 0
+}

@@ -1,0 +1,22 @@
+2026-12-24T08:49:41.6027273Z   ref: 0344d651807de6ec41f0d91bec474e8bea93b807
+2026-12-24T08:49:46.8421364Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 0344d651807de6ec41f0d91bec474e8bea93b807
+2026-12-24T08:49:54.8167823Z  * branch              0344d651807de6ec41f0d91bec474e8bea93b807 -> FETCH_HEAD
+2026-12-24T08:49:54.8227033Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --verify --quiet 0344d651807de6ec41f0d91bec474e8bea93b807^{object}
+2026-12-24T08:49:54.8629720Z 0344d651807de6ec41f0d91bec474e8bea93b807
+2026-12-24T08:49:54.9589110Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 0344d651807de6ec41f0d91bec474e8bea93b807
+2026-12-24T08:50:01.3018207Z Note: switching to '0344d651807de6ec41f0d91bec474e8bea93b807'.
+2026-12-24T08:50:01.3024726Z HEAD is now at 0344d651 test(hepta): reuse locked fixture handles and close owners before snapshots
+2026-12-24T08:50:01.4275000Z 0344d651807de6ec41f0d91bec474e8bea93b807
+2026-12-24T08:50:29.6538815Z   EXPECTED_SHA: 0344d651807de6ec41f0d91bec474e8bea93b807
+2026-12-24T08:50:36.4758311Z ##[group]Run just test --locked --target x86_64-pc-windows-msvc --lib -p codex-hepta-control-plane scope_lane_wal --test-threads 1 --retries 0 --no-tests fail
+2026-12-24T08:50:36.4759468Z just test --locked --target x86_64-pc-windows-msvc --lib -p codex-hepta-control-plane scope_lane_wal --test-threads 1 --retries 0 --no-tests fail
+2026-12-24T08:58:44.6360700Z  Nextest run ID 3ee880f5-c971-4dfa-ab0e-d20cb854ae89 with nextest profile: local
+2026-12-24T08:58:44.6487647Z     Starting 7 tests across 1 binary (189 tests skipped)
+2026-12-24T08:58:44.6488882Z         PASS [   0.010s] codex-hepta-control-plane scope_lane_wal::tests::export_reopen_roundtrip_and_bad_frame_rejection
+2026-12-24T08:58:44.6626418Z         PASS [   0.013s] codex-hepta-control-plane scope_lane_wal::tests::file_wal_repairs_incomplete_length_before_new_commits
+2026-12-24T08:58:44.6762377Z         PASS [   0.013s] codex-hepta-control-plane scope_lane_wal::tests::file_wal_syncs_frames_and_repairs_torn_tail
+2026-12-24T08:58:44.7231041Z         PASS [   0.047s] codex-hepta-control-plane scope_lane_wal::tests::incremental_scope_lanes_replay_many_distinct_committed_frames
+2026-12-24T08:58:44.7352243Z         PASS [   0.012s] codex-hepta-control-plane scope_lane_wal::tests::poisoned_scope_writer_cannot_acknowledge_even_an_old_duplicate
+2026-12-24T08:58:44.7450768Z         PASS [   0.010s] codex-hepta-control-plane scope_lane_wal::tests::scope_lanes_are_independent_and_fenced
+2026-12-24T08:58:44.7584947Z         PASS [   0.013s] codex-hepta-control-plane scope_lane_wal::tests::torn_tail_recovery_can_append_again_without_overwriting_predecessor
+2026-12-24T08:58:44.7587246Z      Summary [   0.123s] 7 tests run: 7 passed, 189 skipped

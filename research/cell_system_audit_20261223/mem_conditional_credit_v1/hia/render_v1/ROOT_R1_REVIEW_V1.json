@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.mem.direct-quarter.root-render-review.v1",
+  "status": "PASS_TEXT_RENDER_AND_TYPECHECK_ONLY",
+  "go_commit": "f88efd7a1cf19bd83f685c0fc610fa517155d718",
+  "h_job": "1a2a6e7ef0f-d253-19547",
+  "request_digest": "5662fcb597da755ff6ca561473ae2d65a4dc437a322fd66780bd88a43eee8049",
+  "terminal": {
+    "at_unix_ms": 1798096548636,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a6e7ef0f-d253-19547",
+    "launch_nonce": "fa09cb70f6589a534a429040d89f6689",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 75,
+        "stored": 75
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_files_compared": 23,
+  "compiler_guard_entries": 254,
+  "generated_hia_full_source_reviewed": true,
+  "prepared_body_unchanged": true,
+  "instructions": 238,
+  "blocks": 9,
+  "compiler_calls": [
+    0,
+    0
+  ],
+  "application_calls": 0,
+  "measured_scope": "63,770,629 ns coordinator through result construction; not full h wall or product speed",
+  "observed_resources": {
+    "status": "PASS",
+    "stage": "render",
+    "source_manifest_sha256": "25326d9b008939fc615848ed321fe169b742fe6d87c823da6bd82beda255c51e",
+    "result": {
+      "stage": "render",
+      "generated_core_modules": 1,
+      "compiler_f0_calls": 0,
+      "raw_sha256": "8c49366597deba1353e5199f325a081e2bd7d7c3a98f9fc0b50d5024b4d064e8",
+      "prepared_sha256": "f90bda06e2956520699ba27b90486bd5b0e8a96c495cb754094c522b1fada0d8",
+      "program_sha256": "63a91f2c3ccc03de14f008190b11100180b68ac2acfa5d762cb0b97cb5e405ec",
+      "function_counters": [
+        {
+          "ssa": 238,
+          "instructions": 238,
+          "blocks": 9
+        }
+      ]
+    },
+    "compiler_f0_call_interval": [
+      0,
+      0
+    ],
+    "application_f0_calls": 0,
+    "wall_ns_through_report": 63770629,
+    "coordinator_cpu_ns": 56614097,
+    "children_cpu_seconds": 0.001638,
+    "coordinator_peak_rss_bytes": 30216192,
+    "child_max_individual_peak_rss_bytes": 30175232,
+    "rss_scope": "separate process peaks, not a simultaneous tree peak"
+  },
+  "read_observation": "First all-five UTF-8 read failed because program.json is 79,758 bytes above h small-file cap. No execution was repeated. Four small originals were read in full; program.json was transferred using immutable-version chunks and whole-file SHA.",
+  "next": "Freeze and review one actual Colab compiler/link invocation; native application qualification remains pending."
+}

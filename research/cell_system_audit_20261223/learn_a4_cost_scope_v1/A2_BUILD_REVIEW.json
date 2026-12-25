@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.learn.har.a4-prior-a2-build-review.v1",
+  "status": "READ_ONLY_TIMING_SCOPE_REVIEW_NOT_FORMAL_ADMISSION",
+  "original_command": {
+    "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223/BUILD_V9.command.json",
+    "bytes": 640,
+    "sha256": "452b87f207855688516be47ec457977c68e6a0388f1ddb79e66b969746c4e714"
+  },
+  "original_begin": {
+    "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223/BUILD_V9.BEGIN.json",
+    "sha256": "b32e179bc08c997c15748316674fdad498ce758440187dffafca184ed2f00eb8",
+    "bytes": 1107
+  },
+  "original_result": {
+    "path": "/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223/BUILD_RESULT_V9.json",
+    "bytes": 10693,
+    "sha256": "ff0525ff4ed8df60f36614f633084dd873527eff6b7a9bbff07c10568b8556fe"
+  },
+  "actual_runner": {
+    "path": "/home/alex/work/cell-fcf2-learn-a2-runners-v9-20261223/common_v9.py",
+    "bytes": 10262,
+    "sha256": "881b803d28743f7ccb97cb47124629e2bc38300365af54a946ef7614eee87a58"
+  },
+  "timing": {
+    "elapsed_ns": 392507515240,
+    "source_field": "BUILD_V9.command.json.elapsed_ns",
+    "clock": "time.monotonic_ns() difference in common_v9.run",
+    "coverage": "Cargo subprocess construction, synchronous wait and original stdout/stderr file handles; start occurs after BEGIN retention and ends before command.json retention",
+    "complete_for_declared_cargo_subprocess": true,
+    "complete_for_entire_build_wrapper": false,
+    "synthetic_absolute_clock_origin_not_claimed": true
+  },
+  "resources": {
+    "child_cpu_seconds_original_decimal": "390.15618",
+    "cpu_coverage": "WORKER_ONLY",
+    "children_peak_rss_kib_not_additive": 2773836,
+    "rss_basis": "MAX_OF_PROCESS_PEAKS",
+    "physical_bytes_written": null,
+    "cgroup_peak_bytes": null
+  },
+  "outer": {
+    "job": "1a2a5616a3a-d253-16d14",
+    "status": "succeeded",
+    "exit_code": 0,
+    "started_unix_ms": 1798070954970,
+    "terminal_unix_ms": 1798071348288,
+    "observed_unix_span_ms": 393318,
+    "clock_correction_bound_known": false,
+    "full_monotonic_outer_duration": null,
+    "systemd_after_job_observation": "LoadState=not-found; monotonic start/end returned 0 and resources not set, not a zero-cost observation"
+  },
+  "scope": {
+    "new_reader_calls": 0,
+    "new_native_calls": 0,
+    "new_training": 0,
+    "engineering_checks_and_retention_outside_inner_duration": "kept in original whole wrapper/job receipts; not silently included in the exact Cargo duration",
+    "prior_shared_projection": "must explicitly define measured subprocess scope versus outer engineering before root admission; no unknown interval converted to zero"
+  }
+}

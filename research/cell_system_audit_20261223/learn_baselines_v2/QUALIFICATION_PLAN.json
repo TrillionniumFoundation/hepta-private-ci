@@ -1,0 +1,192 @@
+{
+  "schema": "hepta.learn.baselines.synthetic-plan.v1",
+  "status": "PLAN_ONLY_NO_PACKAGE_EXECUTION",
+  "shape": {
+    "tokens": 16,
+    "features": 12,
+    "plastic_parameters": 25,
+    "reverse_batch": 16,
+    "bvls_training_rows": 256
+  },
+  "reverse_ad_cases": [
+    {
+      "id": "bias_balanced",
+      "phi": "24 zeros + 1",
+      "targets": "8 zeros then 8 ones",
+      "theta": "24 zeros + Q/2",
+      "parent": "same",
+      "expected": "all gradients zero; unchanged Q24"
+    },
+    {
+      "id": "bias_all_one",
+      "phi": "24 zeros + 1",
+      "targets": "16 ones",
+      "theta": "24 zeros + Q/2",
+      "parent": "same",
+      "expected": "bias gradient -1/2; bias after=3Q/4"
+    },
+    {
+      "id": "bias_all_zero",
+      "phi": "24 zeros + 1",
+      "targets": "16 zeros",
+      "theta": "24 zeros + Q/2",
+      "parent": "same",
+      "expected": "bias gradient +1/2; bias after=Q/4"
+    },
+    {
+      "id": "signed_all_coordinates_dyadic",
+      "phi": "phi[i][j]=(-1)^(i+j)/128 for j<24; bias1",
+      "targets": "i mod 2",
+      "theta": "(-1)^j Q/64 for j<24; Q/2 bias",
+      "parent": "24 zeros + Q/2",
+      "expected": "independent exact Fraction derivative; every coordinate retained"
+    },
+    {
+      "id": "rational_non_dyadic",
+      "phi": "phi[i][j]=(-1)^(i+j)/(257+j) for j<24; bias1",
+      "targets": "1 iff (3*i+1) mod 7 <3",
+      "theta": "(-1)^j Q/64 for j<24; Q/2 bias",
+      "parent": "24 zeros + Q/2",
+      "expected": "one exact-rational to binary64 conversion; no phi_hat path"
+    },
+    {
+      "id": "regularizer_grid_tiny",
+      "phi": "24 zeros + 1",
+      "targets": "8 zeros then 8 ones",
+      "theta": "coordinate0=1 LSB; other23 zeros; Q/2 bias",
+      "parent": "24 zeros + Q/2",
+      "expected": "g0=1/(1024Q); Q24 value remains1"
+    },
+    {
+      "id": "box_projection",
+      "phi": "coordinate0=1/128; other23 zeros; bias1",
+      "targets": "16 ones",
+      "theta": "coordinate0=Q; other23 zeros; 3Q/4 bias",
+      "parent": "same",
+      "expected": "outward raw update; final coordinate0 and bias clipped to same upper bounds"
+    },
+    {
+      "id": "fixed_parent_differs",
+      "phi": "24 zeros + 1",
+      "targets": "8 zeros then 8 ones",
+      "theta": "24 values Q/32 + Q/2 bias",
+      "parent": "24 values -Q/16 + Q/2 bias",
+      "expected": "all first24 gradients lambda*(3/32), not zero; fixed original parent"
+    }
+  ],
+  "bvls_cases": [
+    {
+      "id": "bias_balanced",
+      "phi": "24 zeros + 1",
+      "targets": "128 zeros then 128 ones",
+      "parent": "24 zeros + Q/2",
+      "expected": "Q24 24 zeros + Q/2"
+    },
+    {
+      "id": "bias_all_one",
+      "phi": "24 zeros + 1",
+      "targets": "256 ones",
+      "parent": "24 zeros + Q/2",
+      "expected": "Q24 24 zeros + 3Q/4"
+    },
+    {
+      "id": "bias_all_zero",
+      "phi": "24 zeros + 1",
+      "targets": "256 zeros",
+      "parent": "24 zeros + Q/2",
+      "expected": "Q24 24 zeros + Q/4"
+    },
+    {
+      "id": "two_coordinate_active_box",
+      "phi": "s=(-1)^i; coordinates0 and12=s/128; other22 zeros; bias1",
+      "targets": "(1+s)/2",
+      "parent": "24 zeros + Q/2",
+      "expected": "coordinates0 and12 both Q; other22 zero; bias Q/2; exact KKT signs"
+    },
+    {
+      "id": "full_rank_walsh",
+      "phi": "for i=0..255,j=0..23: (-1)^popcount(i & (j+1))/256; bias1",
+      "targets": "1 iff (17*i+5) mod29 <13",
+      "parent": "24 zeros + Q/2",
+      "expected": "full25-column rank with regularizer; independent Fraction KKT of retained binary64 raw x and converted Phi; one grid projection"
+    }
+  ],
+  "numerical_gate_cases": [
+    {
+      "id": "solver_status_zero",
+      "expected": "FAILED_NO_CANDIDATE"
+    },
+    {
+      "id": "solver_success_false",
+      "expected": "FAILED_NO_CANDIDATE"
+    },
+    {
+      "id": "raw_x_nan",
+      "expected": "FAILED_NO_CANDIDATE"
+    },
+    {
+      "id": "raw_x_inf",
+      "expected": "FAILED_NO_CANDIDATE"
+    },
+    {
+      "id": "primal_violation_1e_minus6",
+      "expected": "FAILED_NO_CANDIDATE"
+    },
+    {
+      "id": "interior_bad_kkt_bias_quarter_on_balanced",
+      "expected": "FAILED_NO_CANDIDATE"
+    },
+    {
+      "id": "status_boolean",
+      "expected": "FAILED_NO_CANDIDATE"
+    },
+    {
+      "id": "iteration_count_526",
+      "expected": "FAILED_NO_CANDIDATE"
+    },
+    {
+      "id": "small_raw_primal_tolerance",
+      "expected": "NUMERIC_CANDIDATE_ONLY; negative bound minus5e-13 raw value, zero feature at that coordinate, parent bound; retain nonzero raw violation and only then project"
+    }
+  ],
+  "input_refusals": [
+    "reverse_15_rows",
+    "reverse_24_coordinates",
+    "reverse_float_instead_of_Fraction",
+    "reverse_feature_out_of_bound",
+    "reverse_theta_boolean",
+    "reverse_parent_wrong_width",
+    "reverse_target_boolean",
+    "reverse_reader_score_out_of_range",
+    "bvls_255_rows",
+    "bvls_nan_float_feature",
+    "bvls_nonbinary_target",
+    "bvls_parent_out_of_box"
+  ],
+  "planned_counts": {
+    "actual_autograd_grad_calls": 8,
+    "actual_scipy_bvls_calls": 5,
+    "pure_numerical_gate_cases": 9,
+    "input_refusals": 12,
+    "total_named_cases": 34,
+    "hia_f0": 0,
+    "reader": 0,
+    "uci_records": 0,
+    "task_training": 0
+  },
+  "oracle": {
+    "reverse": "Separate qualification-only Fraction derivative of the fixed affine objective, never imported by reverse_mode.py. Compare finite gradients within absolute2^-40; retain float64 hex and exact rational values. Candidate projection checked from returned raw binary64, plus analytic endpoint cases.",
+    "bvls": "Actual solver success plus its raw outputs; independent scalar Fraction recomputation at the retained binary64 Phi/x; report exact projected-gradient norm and compare floating discrepancy <=2^-40. This is numerical qualification, not a strict global optimum proof. Analytic bias/two-coordinate cases also require exact Q24 candidates."
+  },
+  "package_import_gate": "Explicit root source/lock/runner GO before any import. No executable qualifier exists in this draft; its implementation and fixed runner require another review.",
+  "costs": "All 13 package numerical calls and all host reference/check work retained. No Reader/HIA calls; these artificial inputs do not count as HAR training. Existing 15 core tests are not rerun or counted here.",
+  "failure_policy": "First unexpected failure retained; no automatic retry, no extra case or solver setting. Numerical rejected candidate stays rejected. Original dependency metadata-lock V1 failure remains.",
+  "scientific_execution": "Still requires A1 106/52, final R1 source, data admission, complete seven-arm train/select/next-use/E harness, native dependency profile and new scientific GO.",
+  "synthetic_reader_score_definition": "For every reverse case, the literal Fraction fixture generates score_i=RNE(sum_j phi_ij * theta_q24_j). These are artificial input numbers, never actual Reader outputs; this qualification makes zero Reader calls.",
+  "numerical_gate_fixture": "Use256 bias-only rows,128 zeros/128 ones,parent24 zeros+biasQ/2. For small_raw_primal_tolerance set parent coordinate0=-Q,raw coordinate0=-1.0-5e-13,others=parent/Q. Other cases change only their named field from a valid analytic solution.",
+  "scientific_r1_publication_reference": {
+    "commit": "555b6055d7ff17abf1e503821dd95f9839213511",
+    "tree": "ca426884ddc476d3f5e091b69c0751b9f1121537",
+    "meaning": "Parent reports actual published R1. Future scientific harness must pin this or later explicitly reviewed compatible source; A1 original Reader stays797."
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "after_release_clock_ns": [
+    0,
+    0,
+    0,
+    2
+  ],
+  "after_result_clock_ns": [
+    0,
+    0,
+    2
+  ],
+  "candidate_abi": {
+    "consumer_core_statuses": [
+      96,
+      4294967295
+    ],
+    "core_buffer_bytes": [
+      432,
+      96,
+      0
+    ],
+    "foreign_buffer_exports": [
+      [
+        "f0",
+        512
+      ]
+    ],
+    "native_return": "full u64 packed ABI status checked by public runner; only then Core u32",
+    "not_exported": [
+      "f4",
+      "f5",
+      "f6"
+    ],
+    "scalar_exports": [
+      "f1",
+      "f2",
+      "f3"
+    ],
+    "zero_mass": "formal HOLD and zero values; action None"
+  },
+  "candidate_source_root": "/home/qian-qi/hepta-cell-fcf2-h0-hia-consumer-20261223-v1/installation/source",
+  "candidate_venv_root": "/home/qian-qi/hepta-cell-fcf2-h0-hia-consumer-20261223-v1/installation/venv",
+  "catalog_sha256": "ecbaecaa9cf622ce7a0c3513a8da9861998176f55c9c45a6bb82b7ff9c22cf29",
+  "claims": {
+    "Cell_commits": 0,
+    "RSI": false,
+    "actual_MEM_calls": 0,
+    "default_scalar_deployed": false,
+    "independent_machine_refinement": false,
+    "new_D": 0,
+    "new_E": 0,
+    "new_training": 0,
+    "numerical_oracle_calls": 0,
+    "optimization_benefit": false,
+    "production_admission": false,
+    "scorer_receipts": 0,
+    "self_hosted": false
+  },
+  "context_budget": {
+    "max_candidates": 4,
+    "max_memory_bytes": "1073741824",
+    "max_model_tokens": 0,
+    "max_native_wall_ms": 60000,
+    "max_total_wall_ms": 600000
+  },
+  "cost_policy": {
+    "expected_invocations": "12",
+    "external_costs": {
+      "discovery_wall_ns": null,
+      "model_tokens": null,
+      "model_wall_ns": null
+    },
+    "external_costs_complete": false,
+    "schema": "hepta.hia.agent.cost-policy.v1"
+  },
+  "evidence_semantics": {
+    "batch": "actual VM/native full-three-buffer hashes, expected raw bytes retained; batch API does not publish raw per-case buffers",
+    "durability": "adapter stores source/function/arguments and lifecycle state in memory; RecordedService persists actual request/reply before/after; no automatic crash recovery",
+    "expired_observation": "action None even in exception observation; original full output words/numerators/buffers retained",
+    "faults": "copies of genuine retained responses; no executor or artifact issuer is simulated",
+    "identity": "host-side fixed-source correctness, not an independent production attestation boundary",
+    "lease": "complete three immutable invocation-buffer artifacts plus request/response and host state"
+  },
+  "failure": {
+    "automatic_retry": false,
+    "cancellation": "preserve original error and state; no success or budget-exhaustion reinterpretation",
+    "counting": "only actual complete reports/replies; unknown total stays unknown; never fill plan counts into partial failure",
+    "unknown_acquire": "retain the original recorded request; do not acquire again",
+    "unknown_invoke": "retain original lease and call record; no automatic release or redispatch",
+    "unknown_release": "retain original release record; do not retry release"
+  },
+  "fixed_runner_caps": {
+    "VM_call_frames": 256,
+    "VM_heap_bytes": 16777216,
+    "VM_step_limit": 10000000,
+    "automatic_budget_relaxation": false,
+    "native_memory_bytes": 1073741824,
+    "native_wall_ms": 60000
+  },
+  "host_api_rejections": [
+    "observed_default_scalar_profile",
+    "host_nonbytes",
+    "host_length_431",
+    "host_length_433",
+    "before_acquire_expired",
+    "foreign_thread",
+    "foreign_pid",
+    "configured_generation_changed",
+    "released_lease",
+    "modified_lease_generation",
+    "wrapper_extent_513",
+    "snapshot_unknown_pointer",
+    "unexported_f4"
+  ],
+  "host_delivery_window_ns": 120000000000,
+  "lifecycle_limits": [
+    "public lease has no TTL",
+    "no public keyed invocation/readback recovery",
+    "host deadline is a delivery-currentness check; not a shorter runner timeout",
+    "context total budget is not lease expiry",
+    "worker qualification is sequential; no general concurrent-use claim"
+  ],
+  "objective": {
+    "allow_unchanged": true,
+    "metric": "artifact_bytes",
+    "min_improvement_ratio": 0,
+    "require_net_benefit": false,
+    "required_claims": [
+      "core_admission",
+      "behavior_equivalence",
+      "encoding_check"
+    ],
+    "schema": "hepta.hia.agent.objective.v1"
+  },
+  "outer_process_timeout_seconds": 3600,
+  "planned_counts": {
+    "API_admission_refusals": 5,
+    "Core_verify_requests": 2,
+    "acquire_slot_calls": 15,
+    "adopted_task_slots": 1,
+    "candidate_imports": 1,
+    "cold_reopen": 1,
+    "contexts": 1,
+    "emit_requests": 2,
+    "encoding_reemission_requests": 2,
+    "evaluate_requests": 1,
+    "evaluation_VM_cases": 40,
+    "evaluation_native_calls": 40,
+    "host_API_refusals": 13,
+    "lease_f0_calls": 13,
+    "normal_observations": 11,
+    "post_release_expiry_refusals": 1,
+    "post_result_expiry_refusals": 1,
+    "public_invoke_lease_attempts": 18,
+    "release_slot_calls": 15,
+    "retained_response_diagnostics": 12,
+    "total_observed_f0_calls": 53
+  },
+  "representative_order": [
+    "h0_action0",
+    "h1_action0",
+    "gamma0_h2",
+    "h2_action0",
+    "h0_action2",
+    "h1_action2",
+    "h2_action2",
+    "h0_action1",
+    "h1_action1",
+    "h2_action1",
+    "hidden_tag_a",
+    "hidden_tag_b",
+    "unreduced_anchor",
+    "unreduced_pair",
+    "maximum_h2",
+    "zero_h2",
+    "core_schema",
+    "core_horizon",
+    "core_max_word",
+    "core_gamma0_kernel"
+  ],
+  "representative_source": {
+    "file": "REPRESENTATIVES_V1.json",
+    "new_oracle_calls": 0,
+    "old_FRAMES": {
+      "bytes": 1858025,
+      "sha256": "1148bba350f61d84525cce407ac51077e7488f7f6d128201904bb5500521ccee"
+    },
+    "old_TRACE": {
+      "bytes": 7524456,
+      "sha256": "d1aa9e639d194ce14850fea9770001504cb256a07e8373035db0bb8a8d04a863"
+    },
+    "old_native_qualification_calls": 1531,
+    "reuse": "only when both newly emitted object and ELF exactly match the prior qualified bytes",
+    "sha256": "31655ef266794cfc2449d1d2cac189aeee7b4d2ac8f881363c5f50b0f1b84cf4"
+  },
+  "retained_response_faults": [
+    "unconfirmed_termination",
+    "packed_abi_rejection",
+    "unstripped_packed_status",
+    "generation_changed",
+    "missing_output_artifact",
+    "output_digest_changed",
+    "output_h_changed",
+    "output_qrg_changed",
+    "denominator_changed",
+    "zero_mass_positive_value",
+    "action_tie_changed",
+    "output_extent_changed"
+  ],
+  "schema": "hepta.cell.moment-horizon-hia-consumer.protocol.v1",
+  "serial_lease_roles": [
+    "h1_action0",
+    "h1_action1",
+    "h2_action2",
+    "zero_h2",
+    "maximum_h2",
+    "gamma0_h2",
+    "core_schema",
+    "core_gamma0_kernel",
+    "h2_action1",
+    "core_schema"
+  ],
+  "slot": "fcf2-moment-horizon-v1",
+  "source_revision": "V2_STATIC_DEADLINE_AMENDMENT_BEFORE_FIRST_EXECUTION",
+  "special_leases": [
+    {
+      "mode": "construct own consumer in joined worker thread",
+      "role": "h2_action0"
+    },
+    {
+      "mode": "real native return followed by injected host expiry; retain complete buffers, confirm release, exception action None",
+      "role": "h2_action1"
+    },
+    {
+      "mode": "real native return, confirmed release, then injected host expiry; exception action None",
+      "role": "h2_action1"
+    }
+  ],
+  "status": "FROZEN_BEFORE_FIRST_EXECUTION",
+  "task_root": "/home/qian-qi/hepta-cell-fcf2-h12-hia-consumer-20261223-v1",
+  "workload": {
+    "Core_rejects": 4,
+    "arms": [
+      "baseline",
+      "candidate"
+    ],
+    "both_arms_run_Core_VM": true,
+    "cases": 20,
+    "legal": 16,
+    "order": "old_order ascending, unchanged",
+    "repetitions": 1,
+    "warmup_iterations": 0
+  }
+}

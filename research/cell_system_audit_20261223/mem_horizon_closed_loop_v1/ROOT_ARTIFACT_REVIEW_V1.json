@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.cell.mem-horizon.root-artifact-review.v1",
+  "status": "PASS",
+  "original_archive_sha256": "9219b656c268c8419ac245f1977dc5ec7efd4e7742a12f6a54f75fe2052c6d51",
+  "original_members": 2051,
+  "finalization_archive_sha256": "ca45c93ed37c9c774d59de6abaa7e7a7d343482db88faf0f47a4081134c0d572",
+  "finalization_members": 207,
+  "final_source_files": 29,
+  "source_guard_entries": 483,
+  "episodes": [
+    {
+      "name": "positive",
+      "H12": 3,
+      "MEM_raw": 13,
+      "MEM_parent_confirmed": 13,
+      "committed_stages": 3,
+      "pending": false,
+      "cold_receipts": 4
+    },
+    {
+      "name": "stale_owner",
+      "H12": 1,
+      "MEM_raw": 2,
+      "MEM_parent_confirmed": 2,
+      "committed_stages": 0,
+      "pending": false,
+      "cold_receipts": 1
+    },
+    {
+      "name": "corrupt_mem",
+      "H12": 1,
+      "MEM_raw": 3,
+      "MEM_parent_confirmed": 3,
+      "committed_stages": 0,
+      "pending": true,
+      "cold_receipts": 1
+    },
+    {
+      "name": "timeout_mem",
+      "H12": 1,
+      "MEM_raw": 3,
+      "MEM_parent_confirmed": 2,
+      "committed_stages": 0,
+      "pending": true,
+      "cold_receipts": 1
+    },
+    {
+      "name": "timeout_planner",
+      "H12": 1,
+      "MEM_raw": 2,
+      "MEM_parent_confirmed": 2,
+      "committed_stages": 0,
+      "pending": false,
+      "cold_receipts": 1
+    },
+    {
+      "name": "expire_after_commit",
+      "H12": 1,
+      "MEM_raw": 7,
+      "MEM_parent_confirmed": 7,
+      "committed_stages": 1,
+      "pending": false,
+      "cold_receipts": 2
+    }
+  ],
+  "actual_original_native_calls": 40,
+  "actual_original_Core_VM_calls": 2,
+  "new_native_VM_Rust_or_scientific_runs_by_this_checker": 0,
+  "warnings_retained": [
+    {
+      "kind": "new example clippy expect_used",
+      "location": "protocol.rs qualified line 156",
+      "gate": "complete 96-byte frame checked before fixed word decoding",
+      "disposition": "retained as warned; not claimed warning-free; root explicitly requested preserving this final snapshot"
+    },
+    {
+      "kind": "existing clippy large_enum_variant",
+      "location": "hepta-neuron/src/cell_mem_journal.rs:25",
+      "disposition": "baseline unchanged"
+    }
+  ],
+  "scope": "existing original bytes and literal accounting; no policy advantage or RSI inference"
+}

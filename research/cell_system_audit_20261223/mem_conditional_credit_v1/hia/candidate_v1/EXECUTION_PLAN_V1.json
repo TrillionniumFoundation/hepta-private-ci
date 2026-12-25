@@ -1,0 +1,173 @@
+{
+  "schema": "hepta.mem.direct-quarter.execution-plan.v1",
+  "status": "STATIC_PLAN_NOT_DISPATCHABLE",
+  "reason": "No render, actual new object/library, current cloud availability, final private-input package or execution GO exists.",
+  "candidate_root": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/candidate-v1",
+  "fixed_requests": {
+    "build": "cell-fcf2-mem-direct-quarter-build-v1",
+    "application": "cell-fcf2-mem-direct-quarter-33x6-v1"
+  },
+  "preference": {
+    "provider": "colab",
+    "account": "qiqian",
+    "cli": "/home/qian-qi/.local/bin/hepta-compute",
+    "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+    "private_inputs_profile": "colab-private-inputs-cpu600-v1",
+    "inherited_profile_wall_seconds": 600,
+    "prior_profile_is_not_current_readiness": true,
+    "automatic_account_or_provider_switch": false
+  },
+  "stages": [
+    {
+      "id": "R0",
+      "kind": "root source review",
+      "maximum_new_f0": 0,
+      "requirements": [
+        "complete source/ABI/finite roster",
+        "exact old compiler254 and B3 pins",
+        "root separate render GO"
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "one text generation and host Core assembly",
+      "maximum_new_f0": 0,
+      "command_template": [
+        "PYTHON",
+        "-I",
+        "-S",
+        "-B",
+        "source/build_direct.py",
+        "--stage",
+        "render",
+        "--source-manifest",
+        "SOURCE_MANIFEST_V1.json",
+        "--source-manifest-sha256",
+        "FROZEN_SHA",
+        "--compiler-root",
+        "PINNED_COMPILER_ROOT",
+        "--bootstrap",
+        "PINNED_B3_IMAGE",
+        "--recovery-receipt",
+        "PINNED_RECOVERY",
+        "--output",
+        "NEW_RENDER_DIRECTORY"
+      ],
+      "outputs": [
+        "direct_quarter.hepta",
+        "prepared.hepta",
+        "program.json",
+        "BUILD_RESULT.json"
+      ],
+      "must_freeze_actual_outputs_before_build": true
+    },
+    {
+      "id": "B0",
+      "kind": "current cloud admission and transport freeze",
+      "maximum_new_f0": 0,
+      "requirements": [
+        "original account/profile/readiness receipt",
+        "actual Python/ld/readelf/objdump and inherited resource identities",
+        "complete source + compiler254+B3 + render three input packages",
+        "no stale __pycache__ or undeclared extracted members",
+        "cloud wrapper exact source reviewed",
+        "new root build GO"
+      ],
+      "private_input_max_each_bytes": 4194304,
+      "private_input_max_total_bytes": 8388608,
+      "wrapper_source_limit_bytes": 262144
+    },
+    {
+      "id": "B1",
+      "kind": "one Colab B3 build",
+      "maximum_compiler_calls": 1,
+      "maximum_application_calls": 0,
+      "overall_profile_seconds": 600,
+      "wrapper_seconds": 300,
+      "b3_command_seconds": 20,
+      "linker_command_seconds": 30,
+      "child_limits": {
+        "CPU_seconds": 10,
+        "AS_bytes": 268435456,
+        "STACK_bytes": 8388608,
+        "FSIZE_bytes": 1048576,
+        "NOFILE": 32,
+        "CORE_bytes": 0,
+        "rule": "only retain or lower inherited soft/hard bounds"
+      },
+      "source_code": "source/build_direct.py",
+      "compiler_transport": "source/b3_transport.py",
+      "on_failure": "retain complete partial/UNKNOWN and stop; never retry the same or changed input without new review"
+    },
+    {
+      "id": "B2",
+      "kind": "artifact-only actual object/ELF review",
+      "maximum_new_f0": 0,
+      "required": [
+        "u32 application vs u64 compiler return boundary",
+        "actual DT_NEEDED",
+        "entry/frame/callee-save/stack alignment/buffer ABI",
+        "actual text hash and source/build receipt binding",
+        "new root ELF admission"
+      ]
+    },
+    {
+      "id": "Q0",
+      "kind": "new application GO",
+      "maximum_new_f0": 0,
+      "required": [
+        "fresh exact library/bytes/build result",
+        "exact source manifest and Python identity",
+        "separate fixed unique output directory",
+        "reviewed cloud wrapper/inputs and root application GO"
+      ]
+    },
+    {
+      "id": "Q1",
+      "kind": "one fixed application child and retained check",
+      "source_code": "source/run_direct_qualification.py",
+      "expected_native_calls": 33,
+      "expected_host_refusals": 6,
+      "old_MEM_calls": 0,
+      "old_trace_calls": 0,
+      "Reader_calls": 0,
+      "inner_seconds": 30,
+      "checker_seconds": 30,
+      "wrapper_seconds": 120,
+      "profile_seconds": 600,
+      "retained_logical_limit_bytes": 8388608,
+      "expected_success": 10,
+      "expected_Core_refusals": 23,
+      "required_terminal": "provider result and original h authoritative exit0, no timeout/cancel; wrapper result alone is insufficient"
+    },
+    {
+      "id": "I0",
+      "kind": "future joint Rust/owner integration",
+      "currently_authorized": false,
+      "requirements": [
+        "root head adapter and architecture companion-owner source freeze",
+        "no CJ03/CJ04 old-byte change",
+        "actual forward→MEM→READ→trace origin consume",
+        "combined new Cargo and native plan separately reviewed"
+      ],
+      "not_counted_in_33x6": true
+    }
+  ],
+  "no_new_task_data": true,
+  "no_training": true,
+  "no_parameter_adoption": true,
+  "no_old_qualification_rerun": true,
+  "immutable_originals": [
+    "draft-a unchanged",
+    "old MEM/trace and existing formal runs unchanged"
+  ],
+  "pending_exact_inputs": {
+    "render_result": null,
+    "private_input_manifest": null,
+    "cloud_wrapper": null,
+    "current_profile_observation": null,
+    "new_library": null,
+    "actual_frame_review": null,
+    "application_GO": null
+  }
+}

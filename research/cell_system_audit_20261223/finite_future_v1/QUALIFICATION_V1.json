@@ -1,0 +1,277 @@
+{
+  "status": "PASS",
+  "schema": "hepta.finite-future.qualification.v1",
+  "sources": {
+    "finite_future.py": {
+      "bytes": 9256,
+      "sha256": "4ccfb2d27bdc598f668f8b8e34ed3b2d1a8ea62f8f11acec097189e4ad6837fb"
+    },
+    "qualify_future.py": {
+      "bytes": 9797,
+      "sha256": "d4d0c6358043827cf6367974b050aa82a180e84e1c1f8560fabf3fe0eaea3530"
+    },
+    "PROTOCOL.json": {
+      "bytes": 1852,
+      "sha256": "489545226fca86bb85c83d82d00582b0bb16e512863408148a1a34c8ce7f133c"
+    }
+  },
+  "training_reads": 0,
+  "D_reads": 0,
+  "new_D_runs": 0,
+  "scientific_E_runs": 0,
+  "native_calls": 0,
+  "cases": [
+    {
+      "case": "no_information",
+      "future_steps": 0,
+      "action": 2,
+      "exact_costs": [
+        "54525951/262144000",
+        "27787263/131072000",
+        "26738687/131072000"
+      ],
+      "latent_paths": 2,
+      "policy_trees": 3,
+      "visible_history_nodes": 0,
+      "counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_terms": 6,
+        "peak_live_posterior_atoms": 2,
+        "peak_scalar_bits": 28,
+        "peak_support": 2,
+        "peak_visible_branches": 0,
+        "work_units": 7
+      },
+      "wall_seconds": 0.0006901709966768976,
+      "cpu_seconds": 0.0006861039999999929,
+      "planning_python_traced_peak_bytes": 3895
+    },
+    {
+      "case": "no_information",
+      "future_steps": 1,
+      "action": 2,
+      "exact_costs": [
+        "4320133/10485760",
+        "1090519/2621440",
+        "105906173/262144000"
+      ],
+      "latent_paths": 2,
+      "policy_trees": 9,
+      "visible_history_nodes": 1,
+      "counters": {
+        "decision_nodes": 4,
+        "latent_edge_visits": 2,
+        "loss_terms": 24,
+        "peak_live_posterior_atoms": 4,
+        "peak_scalar_bits": 29,
+        "peak_support": 2,
+        "peak_visible_branches": 1,
+        "work_units": 30
+      },
+      "wall_seconds": 0.0007397580011456739,
+      "cpu_seconds": 0.0007394919999999944,
+      "planning_python_traced_peak_bytes": 5808
+    },
+    {
+      "case": "no_information",
+      "future_steps": 2,
+      "action": 2,
+      "exact_costs": [
+        "40108031/65536000",
+        "161480699/262144000",
+        "39583743/65536000"
+      ],
+      "latent_paths": 2,
+      "policy_trees": 27,
+      "visible_history_nodes": 2,
+      "counters": {
+        "decision_nodes": 13,
+        "latent_edge_visits": 8,
+        "loss_terms": 78,
+        "peak_live_posterior_atoms": 6,
+        "peak_scalar_bits": 29,
+        "peak_support": 2,
+        "peak_visible_branches": 1,
+        "work_units": 99
+      },
+      "wall_seconds": 0.00274568500026362,
+      "cpu_seconds": 0.0027380679999999963,
+      "planning_python_traced_peak_bytes": 8336
+    },
+    {
+      "case": "information",
+      "future_steps": 0,
+      "action": 2,
+      "exact_costs": [
+        "54525951/262144000",
+        "27787263/131072000",
+        "26738687/131072000"
+      ],
+      "latent_paths": 2,
+      "policy_trees": 3,
+      "visible_history_nodes": 0,
+      "counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_terms": 6,
+        "peak_live_posterior_atoms": 2,
+        "peak_scalar_bits": 28,
+        "peak_support": 2,
+        "peak_visible_branches": 0,
+        "work_units": 7
+      },
+      "wall_seconds": 0.000332764997438062,
+      "cpu_seconds": 0.0003323009999999932,
+      "planning_python_traced_peak_bytes": 3088
+    },
+    {
+      "case": "information",
+      "future_steps": 1,
+      "action": 0,
+      "exact_costs": [
+        "224437197/1048576000",
+        "228631497/1048576000",
+        "105906173/262144000"
+      ],
+      "latent_paths": 2,
+      "policy_trees": 27,
+      "visible_history_nodes": 2,
+      "counters": {
+        "decision_nodes": 7,
+        "latent_edge_visits": 2,
+        "loss_terms": 24,
+        "peak_live_posterior_atoms": 4,
+        "peak_scalar_bits": 30,
+        "peak_support": 2,
+        "peak_visible_branches": 2,
+        "work_units": 33
+      },
+      "wall_seconds": 0.001172796000901144,
+      "cpu_seconds": 0.0011734469999999941,
+      "planning_python_traced_peak_bytes": 5272
+    },
+    {
+      "case": "information",
+      "future_steps": 2,
+      "action": 0,
+      "exact_costs": [
+        "228631497/1048576000",
+        "232825797/1048576000",
+        "39583743/65536000"
+      ],
+      "latent_paths": 2,
+      "policy_trees": 243,
+      "visible_history_nodes": 4,
+      "counters": {
+        "decision_nodes": 25,
+        "latent_edge_visits": 8,
+        "loss_terms": 78,
+        "peak_live_posterior_atoms": 5,
+        "peak_scalar_bits": 30,
+        "peak_support": 2,
+        "peak_visible_branches": 2,
+        "work_units": 111
+      },
+      "wall_seconds": 0.003514772000926314,
+      "cpu_seconds": 0.0035051860000000074,
+      "planning_python_traced_peak_bytes": 6536
+    },
+    {
+      "case": "shared_hidden_mode",
+      "future_steps": 0,
+      "action": 2,
+      "exact_costs": [
+        "4236247/10485760",
+        "427819/1048576",
+        "1090519/5242880"
+      ],
+      "latent_paths": 2,
+      "policy_trees": 3,
+      "visible_history_nodes": 0,
+      "counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_terms": 6,
+        "peak_live_posterior_atoms": 2,
+        "peak_scalar_bits": 24,
+        "peak_support": 2,
+        "peak_visible_branches": 0,
+        "work_units": 7
+      },
+      "wall_seconds": 0.00023285100178327411,
+      "cpu_seconds": 0.00023184200000000987,
+      "planning_python_traced_peak_bytes": 2912
+    },
+    {
+      "case": "shared_hidden_mode",
+      "future_steps": 1,
+      "action": 2,
+      "exact_costs": [
+        "20300431/31457280",
+        "40726691/62914560",
+        "2801795/6291456"
+      ],
+      "latent_paths": 6,
+      "policy_trees": 27,
+      "visible_history_nodes": 2,
+      "counters": {
+        "decision_nodes": 7,
+        "latent_edge_visits": 6,
+        "loss_terms": 60,
+        "peak_live_posterior_atoms": 8,
+        "peak_scalar_bits": 26,
+        "peak_support": 3,
+        "peak_visible_branches": 2,
+        "work_units": 73
+      },
+      "wall_seconds": 0.0011681210016831756,
+      "cpu_seconds": 0.0011611229999999861,
+      "planning_python_traced_peak_bytes": 5968
+    },
+    {
+      "case": "shared_hidden_mode",
+      "future_steps": 2,
+      "action": 2,
+      "exact_costs": [
+        "1414529/1572864",
+        "113539807/125829120",
+        "5499781/7864320"
+      ],
+      "latent_paths": 18,
+      "policy_trees": 2187,
+      "visible_history_nodes": 6,
+      "counters": {
+        "decision_nodes": 43,
+        "latent_edge_visits": 60,
+        "loss_terms": 465,
+        "peak_live_posterior_atoms": 16,
+        "peak_scalar_bits": 28,
+        "peak_support": 4,
+        "peak_visible_branches": 2,
+        "work_units": 568
+      },
+      "wall_seconds": 0.008880289999069646,
+      "cpu_seconds": 0.008881540999999993,
+      "planning_python_traced_peak_bytes": 10816
+    }
+  ],
+  "exact_cost_comparisons": 27,
+  "policy_trees_enumerated": 2529,
+  "latent_paths_enumerated": 38,
+  "rejected_cases": [
+    "non_normalized_model",
+    "non_normalized_belief",
+    "float_probability",
+    "missing_target_kernel",
+    "invalid_memory",
+    "horizon",
+    "payload_bound",
+    "discount",
+    "node_budget",
+    "work_budget"
+  ],
+  "input_mutations": 0,
+  "resource_scope": "Logical posterior atoms and exact scalar bits; traced Python allocations exclude input objects allocated before tracing and are not total RSS or a native codec.",
+  "elapsed_seconds": 0.852720290000434
+}

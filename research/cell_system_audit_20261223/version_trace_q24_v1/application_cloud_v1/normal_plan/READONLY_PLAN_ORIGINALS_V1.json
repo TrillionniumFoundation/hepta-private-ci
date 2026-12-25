@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.version_trace_q24.readonly_application_plan_originals.v1",
+  "scope": "Complete raw UTF-8 bytes of exactly two readonly task command records; source preparation and normal plan only.",
+  "files": [
+    {
+      "eof": true,
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a66e6eae-d253-18582/request.json",
+      "sha256": "f945e5d6d0f67bf9dc1c51642af93ade053f9f28b7928f4ea7176ca45df80992",
+      "size": 1154,
+      "text": "{\"allow_detached_fallback\": true, \"allow_job_network\": true, \"args\": [\"-B\", \"/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/application-cloud-v1/prepare_normal_plan_v1.py\", \"--scope-go\", \"/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/application-cloud-v1/ROOT_QUALIFICATION_SCOPE_GO_V1.json\", \"--scope-go-sha256\", \"c0f90f93ab234341f90bcd8eec990ff334e8820a149f2b14585b5450e1fe384d\"], \"cpu_quota_percent\": 100, \"cwd\": \"/home/qian-qi\", \"default_cwd\": \"/home/qian-qi\", \"env\": {\"PYTHONDONTWRITEBYTECODE\": \"1\", \"PYTHONOPTIMIZE\": \"0\"}, \"executable\": \"/usr/bin/python3\", \"execution_mode\": \"operator\", \"job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a66e6eae-d253-18582\", \"job_id\": \"1a2a66e6eae-d253-18582\", \"launch_nonce\": \"821349cd964c05f6089ae129f40c9986\", \"memory_max_bytes\": 268435456, \"nice\": 15, \"platform\": \"linux\", \"request_digest\": \"15544cc2b2b3949920ec66a5dd88a7fd677113ad7b00c7f093ac930cc9e55ef2\", \"request_fingerprint\": \"15544cc2b2b3949920ec66a5dd88a7fd677113ad7b00c7f093ac930cc9e55ef2\", \"terminal_publication_protocol\": 1, \"timeout_seconds\": 120, \"unit\": \"hepta-runtime-job-1a2a66e6eae-d253-18582\"}",
+      "version": "66306:46938162:1154:1798088585489815738:1798088585489815738"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a66e6eae-d253-18582/started.json",
+      "sha256": "4facd5d595dc85a188fa7a5be08d25161ab3724c242a2943a9133e4afbbf8186",
+      "size": 333,
+      "text": "{\"at_unix_ms\": 1798088585552, \"invocation_id\": \"569539a0942e4c3fbef9c2e4c536ec54\", \"job_id\": \"1a2a66e6eae-d253-18582\", \"launch_nonce\": \"821349cd964c05f6089ae129f40c9986\", \"supervisor_identity\": {\"kind\": \"proc_start_ticks\", \"value\": \"bbdfab8d-1977-47aa-825b-bd46958f1f60:161530672\"}, \"supervisor_pid\": 1862501, \"supervisor_uid\": 1000}",
+      "version": "66306:46938167:333:1798088585557984274:1798088585557984274"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a66e6eae-d253-18582/exit.json",
+      "sha256": "ba09249645c553783e6610fbb46ef47d5275b87ac7b86ff0881101efa5328164",
+      "size": 499,
+      "text": "{\"at_unix_ms\": 1798088585626, \"cancelled\": false, \"exit_code\": 0, \"job_id\": \"1a2a66e6eae-d253-18582\", \"launch_nonce\": \"821349cd964c05f6089ae129f40c9986\", \"log_bytes\": {\"stderr\": {\"seen\": 0, \"stored\": 0}, \"stdout\": {\"seen\": 768, \"stored\": 768}}, \"log_errors\": {\"stderr\": null, \"stdout\": null}, \"log_synced\": {\"stderr\": true, \"stdout\": true}, \"log_truncated\": {\"stderr\": false, \"stdout\": false}, \"output_complete\": true, \"output_durable\": true, \"terminal_publication_protocol\": 1, \"timed_out\": false}\n",
+      "version": "66306:46938171:499:1798088585626582192:1798088585626582192"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a66e6eae-d253-18582/stdout.log",
+      "sha256": "675683f12485137acbe27f2b526dd111e3dbeff766af81377b2ee405cd0e10af",
+      "size": 768,
+      "text": "{\"result\": {\"path\": \"/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/application-cloud-v1/PLAN_INPUTS_VERIFIED_V1.json\", \"bytes\": 2028, \"sha256\": \"76a3aed8b987e42773e995c3776ad9e323fa511e935df765886c5634ef519161\"}, \"manifest\": {\"path\": \"/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/application-cloud-v1/PRIVATE_INPUT_MANIFEST_V1.json\", \"bytes\": 832, \"sha256\": \"4b56d7a61556a20f4345ebe927df0e8c31d5faf8fc3e4ce21696a18aa737cfa1\"}, \"request\": {\"path\": \"/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/application-cloud-v1/READONLY_PLAN_REQUEST_V1.json\", \"bytes\": 1618, \"sha256\": \"020dd2995f3bbcd227ccc9430bf6476d7e5c4e859458b07f37ad74a7f43af872\"}, \"actual_private_input_bytes\": 121792, \"new_allocation\": 0, \"new_application_f0\": 0}\n",
+      "version": "66306:46938168:768:1798088585592702661:1798088585592702661"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a66e6eae-d253-18582/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "text": "",
+      "version": "66306:46938169:0:1798088585558502801:1798088585558502801"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a66ebf61-d253-1858b/request.json",
+      "sha256": "7e44d6de6bde95b28c00e1697308d7d96aa081cba269c7e4cad80a4ed3ccf703",
+      "size": 1912,
+      "text": "{\"allow_detached_fallback\": true, \"allow_job_network\": true, \"args\": [\"plan\", \"--provider\", \"colab\", \"--account\", \"qiqian\", \"--accelerator\", \"cpu\", \"--timeout\", \"600\", \"--json\", \"--request-id\", \"fcf2-version-trace-cloud-qualification-v1-20261223\", \"--source\", \"/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/application-cloud-v1/CLOUD_QUALIFICATION_V1.py\", \"--private-input-manifest\", \"/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/application-cloud-v1/PRIVATE_INPUT_MANIFEST_V1.json\", \"--colab-resource-profile\", \"private-ml-cpu600-as16g-art96m-v1\", \"--colab-private-inputs-cpu600-v1\", \"--artifact\", \"VERSION_TRACE_QUAL_RAW.part000\", \"--artifact\", \"VERSION_TRACE_QUAL_RAW.part001\", \"--artifact\", \"VERSION_TRACE_QUAL_RAW.part002\", \"--artifact\", \"VERSION_TRACE_QUAL_RAW.part003\", \"--artifact\", \"VERSION_TRACE_QUAL_RAW.part004\", \"--artifact\", \"VERSION_TRACE_QUAL_RAW.part005\", \"--artifact\", \"VERSION_TRACE_QUAL_RAW.part006\", \"--artifact\", \"VERSION_TRACE_QUAL_RAW.part007\", \"--artifact\", \"VERSION_TRACE_QUAL_ARCHIVE.json\", \"--artifact\", \"VERSION_TRACE_QUAL_RESULT.json\", \"--artifact\", \"VERSION_TRACE_QUAL_TERMINAL.json\"], \"cpu_quota_percent\": 100, \"cwd\": \"/home/qian-qi\", \"default_cwd\": \"/home/qian-qi\", \"env\": {\"PYTHONDONTWRITEBYTECODE\": \"1\", \"PYTHONOPTIMIZE\": \"0\"}, \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\", \"execution_mode\": \"operator\", \"job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a66ebf61-d253-1858b\", \"job_id\": \"1a2a66ebf61-d253-1858b\", \"launch_nonce\": \"271ba06bbbb25f7d14ec87421957b001\", \"memory_max_bytes\": 268435456, \"nice\": 15, \"platform\": \"linux\", \"request_digest\": \"40fc94cd5362ffd37cc77f68150f3f05449161922eef6f4b9effc6050566886e\", \"request_fingerprint\": \"40fc94cd5362ffd37cc77f68150f3f05449161922eef6f4b9effc6050566886e\", \"terminal_publication_protocol\": 1, \"timeout_seconds\": 120, \"unit\": \"hepta-runtime-job-1a2a66ebf61-d253-1858b\"}",
+      "version": "66306:46950719:1912:1798088606131463205:1798088606131463205"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a66ebf61-d253-1858b/started.json",
+      "sha256": "afbfb844d8b879156a97dd22911ed3ed7f63997008b5597bbf337ff73c382d07",
+      "size": 333,
+      "text": "{\"at_unix_ms\": 1798088606191, \"invocation_id\": \"f8264da1c2c945758adf600856f2e068\", \"job_id\": \"1a2a66ebf61-d253-1858b\", \"launch_nonce\": \"271ba06bbbb25f7d14ec87421957b001\", \"supervisor_identity\": {\"kind\": \"proc_start_ticks\", \"value\": \"bbdfab8d-1977-47aa-825b-bd46958f1f60:161532735\"}, \"supervisor_pid\": 1862663, \"supervisor_uid\": 1000}",
+      "version": "66306:46950724:333:1798088606194093135:1798088606194093135"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a66ebf61-d253-1858b/exit.json",
+      "sha256": "e2f382378a830b11ba21367a7f9bd33a2b5328c0f08577d351a6929fb533005a",
+      "size": 501,
+      "text": "{\"at_unix_ms\": 1798088619995, \"cancelled\": false, \"exit_code\": 0, \"job_id\": \"1a2a66ebf61-d253-1858b\", \"launch_nonce\": \"271ba06bbbb25f7d14ec87421957b001\", \"log_bytes\": {\"stderr\": {\"seen\": 0, \"stored\": 0}, \"stdout\": {\"seen\": 3933, \"stored\": 3933}}, \"log_errors\": {\"stderr\": null, \"stdout\": null}, \"log_synced\": {\"stderr\": true, \"stdout\": true}, \"log_truncated\": {\"stderr\": false, \"stdout\": false}, \"output_complete\": true, \"output_durable\": true, \"terminal_publication_protocol\": 1, \"timed_out\": false}\n",
+      "version": "66306:46950746:501:1798088619995437777:1798088619995437777"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a66ebf61-d253-1858b/stdout.log",
+      "sha256": "2357851376b5d8100560e8983d62fa2ca00dd57632f995886bfa9a07214da5cf",
+      "size": 3933,
+      "text": "{\"ok\":true,\"result\":{\"account\":\"qiqian\",\"account_identity_sha256\":\"ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01\",\"created_at\":\"2026-12-24T05:03:39.932709+00:00\",\"digest\":\"1bd267a4d5daa3100271d40de5008447fedfc2cd4d48e4718206838cba822b07\",\"effects\":{},\"evaluation\":{\"automatic_account_rotation\":false,\"candidates\":[{\"account\":\"qiqian\",\"account_identity_sha256\":\"ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01\",\"active_runtime_count\":0,\"allocation_blockers\":[],\"authenticated\":true,\"blockers\":[],\"completed_at\":\"2026-12-24T05:03:39.913495+00:00\",\"observed_at\":\"2026-12-24T05:03:26.299785+00:00\",\"profile_binding_ready\":true,\"provider\":\"colab\",\"ready\":true,\"resource\":{\"accelerator\":\"cpu\",\"eligibility_evidence\":\"public_runtime_specs_eligible_true\",\"eligible\":true}}],\"elapsed_seconds\":13.615,\"observed_at\":\"2026-12-24T05:03:39.913759+00:00\",\"quota_is_allocation_guarantee\":false,\"schema\":\"hepta-compute-evaluation-v1\"},\"events\":[{\"at\":\"2026-12-24T05:03:39.932718+00:00\",\"event\":\"planned\"}],\"execution_configuration\":{\"network\":\"provider_default\",\"visibility\":\"authenticated_account_runtime\"},\"intent\":{\"accelerator\":\"cpu\",\"artifacts\":[\"VERSION_TRACE_QUAL_ARCHIVE.json\",\"VERSION_TRACE_QUAL_RAW.part000\",\"VERSION_TRACE_QUAL_RAW.part001\",\"VERSION_TRACE_QUAL_RAW.part002\",\"VERSION_TRACE_QUAL_RAW.part003\",\"VERSION_TRACE_QUAL_RAW.part004\",\"VERSION_TRACE_QUAL_RAW.part005\",\"VERSION_TRACE_QUAL_RAW.part006\",\"VERSION_TRACE_QUAL_RAW.part007\",\"VERSION_TRACE_QUAL_RESULT.json\",\"VERSION_TRACE_QUAL_TERMINAL.json\",\"hepta-input-attestation.json\",\"hepta-process-resources.json\"],\"colab_private_input_protocol\":{\"archive\":{\"bytes\":123024,\"sha256\":\"5a4f278d34aad4ba7435b7a6f30b0c1a9d060b7cdfc90914611fd3f9c3f93f5a\"},\"process_profile\":{\"address_space_bytes\":17179869184,\"affinity_count\":1,\"aggregate_memory_or_CPU_quota_claimed\":false,\"cgroup_enforced\":false,\"core_bytes\":0,\"cpu_hard_seconds\":560,\"cpu_soft_seconds\":550,\"file_bytes\":4194304,\"name\":\"private-cpu-process-600-as16g-v1\",\"nice\":15,\"nofile\":64,\"scope\":\"scientific-child-process\",\"wall_seconds\":600},\"protocol_sha256\":\"1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9\",\"schema\":\"hepta-colab-private-inputs-cpu600-v1\"},\"colab_resource_contract\":{\"limits\":{\"max_artifact_bytes\":100663296,\"max_output_bytes\":8388608,\"max_wall_seconds\":600,\"max_work_file_bytes\":4194304},\"name\":\"private-ml-cpu600-as16g-art96m-v1\",\"schema\":\"hepta-colab-resource-private-v1\",\"sha256\":\"5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625\"},\"colab_resource_profile\":\"private-ml-cpu600-as16g-art96m-v1\",\"kaggle_internet\":false,\"kaggle_private\":true,\"private_input_files\":[{\"bytes\":120102,\"name\":\"APPLICATION_INPUT_V1.tar.gz\",\"sha256\":\"89aa90e0d1ffaa6385507aad3cdcc0df44279db46520c20953b27f80e287634d\"},{\"bytes\":1690,\"name\":\"ROOT_QUALIFICATION_SCOPE_GO_V1.json\",\"sha256\":\"c0f90f93ab234341f90bcd8eec990ff334e8820a149f2b14585b5450e1fe384d\"}],\"private_input_manifest_sha256\":\"4b56d7a61556a20f4345ebe927df0e8c31d5faf8fc3e4ce21696a18aa737cfa1\",\"private_input_total_bytes\":121792,\"requested_account\":\"qiqian\",\"requested_provider\":\"colab\",\"source_sha256\":\"af7a24915627e82420bfe9f241b81624b17b44ee3b28b995fbe9f67cb0d20ebf\",\"timeout\":600},\"lease_until\":1798089519.9327173,\"private_input_manifest\":\"/home/qian-qi/.local/state/hepta-compute/jobs/cfd84eca7afc9db95cf703154150ccdf9f710e53f920d5c0a37e840004fb2bd3/private-input-manifest.json\",\"provider\":\"colab\",\"provider_request_id\":\"hc-cfd84eca7afc9db95cf703154150ccdf9f710e53\",\"provision_key\":\"hc-cfd84eca7afc9db95cf703154150ccdf9f710e53\",\"receipts\":{},\"request_id\":\"fcf2-version-trace-cloud-qualification-v1-20261223\",\"router_version\":\"0.1.11-private-owned-encoder-v1+adoption-v1\",\"schema\":\"hepta-compute-job-v1\",\"source\":\"/home/qian-qi/.local/state/hepta-compute/jobs/cfd84eca7afc9db95cf703154150ccdf9f710e53f920d5c0a37e840004fb2bd3/source.py\",\"state\":\"PLANNED\",\"updated_at\":\"2026-12-24T05:03:39.932714+00:00\"}}\n",
+      "version": "66306:46950725:3933:1798088619945437867:1798088619945437867"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a66ebf61-d253-1858b/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "text": "",
+      "version": "66306:46950726:0:1798088606195463086:1798088606195463086"
+    }
+  ],
+  "new_allocation": 0,
+  "new_compiler_f0": 0,
+  "new_application_f0": 0
+}

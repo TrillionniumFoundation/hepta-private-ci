@@ -1,0 +1,52 @@
+{
+  "schema": "hepta-matched-training-cloud-v1",
+  "payload_sha256": "6f9ef411ad5b698c50c14983364924822525208ebe13078eb25a61410420a2ec",
+  "request_id": "cell-fcf2-matched-training-20261223-v1",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "requested_device": "cpu",
+  "steps": [
+    {
+      "index": 0,
+      "entry": "research/cell_system_audit_20261223/matched_training_v1/prepare.py",
+      "args": [
+        "fit",
+        "--train",
+        "T_data.npz",
+        "--output",
+        "science_results/fit"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.2653149319999102
+    },
+    {
+      "index": 1,
+      "entry": "research/cell_system_audit_20261223/matched_training_v1/run_pair.py",
+      "args": [
+        "--fitted",
+        "science_results/fit",
+        "--output",
+        "science_results/development"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 24.65662574199996
+    }
+  ],
+  "missing_science_artifacts": [],
+  "compute_succeeded": true,
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3"
+  },
+  "child_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "elapsed_seconds": 24.95811366199996,
+  "child_cpu_seconds": 24.234185999999998,
+  "child_maxrss_kib_linux": 65008
+}

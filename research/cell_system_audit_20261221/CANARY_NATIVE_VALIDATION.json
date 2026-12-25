@@ -1,0 +1,198 @@
+{
+  "schema": "hepta.canary.native-validation.v1",
+  "date": "2026-12-21",
+  "status": "ORIGINAL_HEAD_SCOPED_CI_STEP_PASSED_AND_FORMATTED_HEAD_BYTES_VERIFIED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "pr": 8779,
+  "original_head": "020701128df50632221f2c81f5c5ea9ece806256",
+  "formatted_head": "f20712c54d9dc81a284d08dc4714d8e6e7784704",
+  "formatted_head_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f20712c54d9dc81a284d08dc4714d8e6e7784704",
+  "evidence_scope": "The original head's successful architecture step contains the real targeted Rust test command. The new head is a formatting-only change and its two source blobs match the checked formatter output. This does not claim a completed or passing full CI run for either head.",
+  "original_head_native_ci": {
+    "workflow_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/020701128df50632221f2c81f5c5ea9ece806256/.github/workflows/hepta-architecture-convergence.yml",
+    "workflow_git_blob": "6164b484aea89ecaf735da406907b7fc43ab43fc",
+    "scoped_command": [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-plasticity",
+      "--lib"
+    ],
+    "wrapper_minimum_tests": 1,
+    "steps": [
+      {
+        "job_id": 157253200087,
+        "variant": "source-head",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50939930111/job/157253200087",
+        "check_run_head_sha": "020701128df50632221f2c81f5c5ea9ece806256",
+        "step": {
+          "name": "Module lifecycle generations and migration rollback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        "full_job_status_at_check": "in_progress",
+        "full_job_success_claimed": false
+      },
+      {
+        "job_id": 157253200758,
+        "variant": "base-merge",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50939930111/job/157253200758",
+        "check_run_head_sha": "020701128df50632221f2c81f5c5ea9ece806256",
+        "step": {
+          "name": "Module lifecycle generations and migration rollback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        "full_job_status_at_check": "in_progress",
+        "full_job_success_claimed": false
+      }
+    ],
+    "individual_test_names_and_count_from_full_logs_verified": false
+  },
+  "pocket4": {
+    "independent_root": "/home/alex/hepta-cell-audit-aaa23-canary-v1",
+    "full_repository_clone_succeeded": true,
+    "exact_original_commit_checkout_succeeded": true,
+    "clean_checkout_before_format": true,
+    "existing_user_checkouts_modified": false,
+    "training_processes_modified": false,
+    "tls_or_permissions_relaxed": false,
+    "stub_workspace_used": false,
+    "native_tests_run_locally": false,
+    "local_native_test_reason": "Existing targeted CI step passed; subsequent parent instruction prioritized exact formatting and avoided redundant compilation. cargo-nextest was absent from the available PATH, so a local just test pass is not claimed.",
+    "cargo_nextest_preflight_exit_code": 101,
+    "cargo_nextest_preflight_error": "error: no such command: `nextest`",
+    "just_fix_or_clippy_run_locally": false,
+    "source_clone_job": "1a29b537646-d253-6f49",
+    "exact_checkout_job": "1a29b55156d-d253-6f7a",
+    "exact_checkout_readback": "One transient SSH read error was reconciled against the same original job; terminal status succeeded, exit 0, output complete. No relaunch.",
+    "rustfmt_job": "1a29b560005-d253-6f9d",
+    "repository_just_fmt_job": "1a29b57ad50-d253-6fc9",
+    "rust_toolchain": "1.96.0",
+    "rustfmt_version": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)",
+    "direct_check_exit_codes": [
+      1,
+      0,
+      0
+    ],
+    "direct_check_order": [
+      "before-check",
+      "format",
+      "after-check"
+    ],
+    "repository_just_fmt": {
+      "source_commit": "020701128df50632221f2c81f5c5ea9ece806256",
+      "parent_commit": "95db28a351a65fe6b274d38c3eac8ad2213c71f8",
+      "repository": "/home/alex/hepta-cell-audit-aaa23-canary-v1/source",
+      "scope": [
+        "codex-rs/hepta-plasticity/src/topology_canary.rs",
+        "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs"
+      ],
+      "commands": [
+        {
+          "label": "just-fmt",
+          "command": [
+            "just",
+            "fmt",
+            "--base",
+            "95db28a351a65fe6b274d38c3eac8ad2213c71f8"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "label": "just-fmt-check",
+          "command": [
+            "just",
+            "fmt",
+            "--check",
+            "--base",
+            "95db28a351a65fe6b274d38c3eac8ad2213c71f8"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "label": "diff-check",
+          "command": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "started_unix": 1797902546.7240303,
+      "changed_files": [
+        "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs"
+      ],
+      "files": [
+        {
+          "path": "codex-rs/hepta-plasticity/src/topology_canary.rs",
+          "sha256": "11576c189b98ab2ff0b4de3555d53990d49665c95bb96c78bad9d813344a90a3"
+        },
+        {
+          "path": "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs",
+          "sha256": "b09f464158de74ecb86820de7596ce624f931afed4e700659afbcac7dc73c171"
+        }
+      ],
+      "matches_exact_formatter_files": true,
+      "completed_unix": 1797902548.4634116,
+      "status": "PASS_REPOSITORY_JUST_FMT"
+    },
+    "tests_rerun_after_format": false
+  },
+  "patch": {
+    "path": "CANARY_RUSTFMT.patch",
+    "sha256": "4df0ad34be25de261bdda8b96ef27b9ab5669af4e0235366d43d9e3fbc15f177",
+    "bytes": 5164,
+    "files": [
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_canary.rs",
+        "before_sha256": "11576c189b98ab2ff0b4de3555d53990d49665c95bb96c78bad9d813344a90a3",
+        "after_sha256": "11576c189b98ab2ff0b4de3555d53990d49665c95bb96c78bad9d813344a90a3",
+        "changed": false
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs",
+        "before_sha256": "f00ee22b7c5b4f7a05acc40f958cf6d7b4f2212afb48faaa5938f3b6f58476ef",
+        "after_sha256": "b09f464158de74ecb86820de7596ce624f931afed4e700659afbcac7dc73c171",
+        "changed": true
+      }
+    ],
+    "remote_formatted_head_git_blobs": [
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_canary.rs",
+        "git_blob": "96fd988b6c786875855c41187a01f185d63dc99b",
+        "after_sha256": "11576c189b98ab2ff0b4de3555d53990d49665c95bb96c78bad9d813344a90a3"
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs",
+        "git_blob": "1825460da933d3cb4493e9441a6f507696e023ee",
+        "after_sha256": "b09f464158de74ecb86820de7596ce624f931afed4e700659afbcac7dc73c171"
+      }
+    ],
+    "applied_and_pushed_by": "root agent",
+    "this_agent_modified_frozen_native_gate_pair_sources": false
+  },
+  "files": {
+    "formatter": "CANARY_FORMAT_RESULT.json",
+    "workspace_formatter": "CANARY_REPOSITORY_FORMAT_RESULT.json",
+    "source_acquisition": "CANARY_SOURCE_ACQUISITION.json",
+    "exact_checkout": "CANARY_EXACT_CHECKOUT.json",
+    "notes": "CANARY_NATIVE_VALIDATION_ZH.md"
+  },
+  "limitations": [
+    "Full CI completion and the new formatted head's native test result are not claimed.",
+    "The 71 pre-existing Python audit tests are a separate validation object, not the native canary test result.",
+    "The stable compiler's imports_granularity warning was retained; it is the warning explicitly permitted by the pinned repository rustfmt configuration.",
+    "No complete local dependency-cache qualification or cargo-nextest installation was performed."
+  ]
+}

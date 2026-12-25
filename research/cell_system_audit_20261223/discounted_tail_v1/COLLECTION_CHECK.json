@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.discounted-tail.collection-check.v1",
+  "status": "PASS",
+  "archive_bytes": 211397,
+  "archive_sha256": "e72700cdbef342b0d863cf62f02a9487e19dc86efd7deb7c9e9b51c7c11fda79",
+  "archive_members": 28,
+  "frozen_scientific_sources": 6,
+  "frozen_references": 8,
+  "raw_records": 2752,
+  "raw_counts": {
+    "oracle": 48,
+    "prefix": 2160,
+    "epsilon": 432,
+    "zero": 36,
+    "storage": 12,
+    "boundary": 1,
+    "telescope": 48,
+    "rejection": 15
+  },
+  "status_counts": {
+    "unresolved": 1960,
+    "exact_action": 558,
+    "epsilon_action": 87,
+    "formal_zero": 36
+  },
+  "status_by_discount": {
+    "0": {
+      "unresolved": 108,
+      "exact_action": 540,
+      "formal_zero": 9
+    },
+    "1/2": {
+      "unresolved": 556,
+      "exact_action": 18,
+      "epsilon_action": 87,
+      "formal_zero": 9
+    },
+    "9/10": {
+      "unresolved": 648,
+      "formal_zero": 9
+    },
+    "99/100": {
+      "unresolved": 648,
+      "formal_zero": 9
+    }
+  },
+  "cost_containments": 7815,
+  "read_only_comparisons": {
+    "prefix": 1728,
+    "mass": 1440,
+    "horizon": 288
+  },
+  "actual_actions": 645,
+  "exact_actions": 558,
+  "epsilon_actions": 87,
+  "positive_actual_regret_actions": 0,
+  "maximum_saved_actual_regret": "0",
+  "maximum_saved_normalized_interval_width": "140",
+  "largest_saved_regret_example": null,
+  "scientific_executions": 0,
+  "planner_imports": 0,
+  "native_calls": 0,
+  "limits": "Rechecks retained bytes/algebra. Does not repeat planner/oracle evaluation or establish real-task model validity."
+}

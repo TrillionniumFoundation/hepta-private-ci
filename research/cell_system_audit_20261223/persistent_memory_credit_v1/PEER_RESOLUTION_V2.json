@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.research.persistent-memory-credit-peer-resolution.v1",
+  "original_blob": "d6f34b9368e2798e46a12160b0036d8f430eaa39",
+  "reviewer": "/root/neuroscience",
+  "review_scope": "Static mathematical and architectural review only; no numerical or scientific execution",
+  "required_corrections": [
+    {
+      "topic": "Writing input can depend on the same version",
+      "resolution": "Section1 now explicitly conditions x0 independent/fixed, otherwise includes DxW Dtheta x0 even for conditional-version credit."
+    },
+    {
+      "topic": "Parameter-dependent loss weights",
+      "resolution": "Section6 requires fixed/exogenous weights, complete direct/indirect per-loss credit and interchange/dominated convergence conditions; additional |loss| norm(Dweight) term and exact counterexample retained."
+    }
+  ],
+  "additional_corrections": [
+    "Ancestor parameter adoption remains a descendant dependency after memory reset.",
+    "q=0 convention and q=1 non-decay extension stated.",
+    "Asynchronous memory difference bound includes actually readable old snapshots and in-flight versions."
+  ],
+  "functional_integration_claimed": false,
+  "new_model_native_or_data_calls": 0
+}

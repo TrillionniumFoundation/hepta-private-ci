@@ -1,0 +1,130 @@
+[
+  {
+    "argv": [
+      "/usr/bin/git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-default-sandbox-v1-20261223",
+    "returncode": 0,
+    "stdout": " M codex-rs/v8-poc/Cargo.toml\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "worktree",
+      "add",
+      "--detach",
+      "--no-checkout",
+      "/home/alex/work/cell-fcf2-v8-smoke-feature-v1-20261223",
+      "d4ea41d2a699c53ae3bae08c78a309ea083b944b"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-default-sandbox-v1-20261223",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "Preparing worktree (detached HEAD d4ea41d2)\n"
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "sparse-checkout",
+      "set",
+      "--cone",
+      ".cargo",
+      ".config",
+      "codex-rs",
+      "scripts",
+      "third_party",
+      ".github",
+      "apps/hepta-ui-shared",
+      "docs/modules"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-smoke-feature-v1-20261223",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "checkout",
+      "--detach",
+      "d4ea41d2a699c53ae3bae08c78a309ea083b944b"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-smoke-feature-v1-20261223",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "HEAD is now at d4ea41d2 fix(v8-poc): enable the sandbox wrapper feature by default\n"
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-smoke-feature-v1-20261223",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-smoke-feature-v1-20261223",
+    "returncode": 0,
+    "stdout": "d4ea41d2a699c53ae3bae08c78a309ea083b944b\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-smoke-feature-v1-20261223",
+    "returncode": 0,
+    "stdout": "7edc15c6397386f3b57264165611a2ed5cee6fbd\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "diff",
+      "--",
+      ".github/workflows/v8-canary.yml"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-smoke-feature-v1-20261223",
+    "returncode": 0,
+    "stdout": "diff --git a/.github/workflows/v8-canary.yml b/.github/workflows/v8-canary.yml\nindex f6d15a95..6c260df1 100644\n--- a/.github/workflows/v8-canary.yml\n+++ b/.github/workflows/v8-canary.yml\n@@ -315,7 +315,7 @@ jobs:\n             exit 1\n           fi\n \n-          cargo_args=(test -p codex-v8-poc)\n+          cargo_args=(test -p codex-v8-poc --no-default-features)\n           if [[ \"${SANDBOX}\" == \"true\" ]]; then\n             cargo_args+=(--features sandbox)\n           fi\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "diff",
+      "--name-only"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-smoke-feature-v1-20261223",
+    "returncode": 0,
+    "stdout": ".github/workflows/v8-canary.yml\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-default-sandbox-v1-20261223",
+    "returncode": 0,
+    "stdout": " M codex-rs/v8-poc/Cargo.toml\n",
+    "stderr": ""
+  }
+]

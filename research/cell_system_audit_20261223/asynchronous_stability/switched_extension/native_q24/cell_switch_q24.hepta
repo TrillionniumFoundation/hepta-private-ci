@@ -1,0 +1,77 @@
+hia-asm.v1 hepta.hia.program.v9 cell_switch_q24
+fn f0(v0:readbuf,v1:mutbuf,v2:mutbuf) -> (u32) effects(read,write,trap) entry(b0)
+block b0(v0:readbuf,v1:mutbuf,v2:mutbuf)
+  v3:usize = buffer.len(v0)
+  v4:u64 = int.cast(v3) {"mode":"wrap"}
+  v5:u64 = const() {"value":24}
+  v6:bool = compare.eq(v4,v5)
+  v7:usize = buffer.len(v1)
+  v8:u64 = int.cast(v7) {"mode":"wrap"}
+  v9:u64 = const() {"value":16}
+  v10:bool = compare.eq(v8,v9)
+  v11:usize = buffer.len(v2)
+  v12:u64 = int.cast(v11) {"mode":"wrap"}
+  v13:u64 = const() {"value":0}
+  v14:bool = compare.eq(v12,v13)
+  v15:bool = bool.and(v6,v10)
+  v16:bool = bool.and(v15,v14)
+  branch v16 b1(v0,v1,v2) b99()
+block b1(v17:readbuf,v18:mutbuf,v19:mutbuf)
+  v20:u64 = const() {"value":0}
+  v21:usize = int.cast(v20) {"mode":"wrap"}
+  v22:u64 = buffer.load.u64.le(v17,v21)
+  v23:u64 = const() {"value":8}
+  v24:usize = int.cast(v23) {"mode":"wrap"}
+  v25:u64 = buffer.load.u64.le(v17,v24)
+  v26:u64 = const() {"value":16}
+  v27:usize = int.cast(v26) {"mode":"wrap"}
+  v28:u64 = buffer.load.u64.le(v17,v27)
+  v29:u64 = const() {"value":1}
+  v30:bool = compare.ge(v22,v29)
+  v31:u64 = const() {"value":2}
+  v32:bool = compare.le(v22,v31)
+  v33:u64 = const() {"value":16777216}
+  v34:bool = compare.le(v25,v33)
+  v35:u64 = const() {"value":16777216}
+  v36:bool = compare.le(v28,v35)
+  v37:bool = bool.and(v30,v32)
+  v38:bool = bool.and(v37,v34)
+  v39:bool = bool.and(v38,v36)
+  branch v39 b2(v18,v22,v25,v28) b99()
+block b2(v40:mutbuf,v41:u64,v42:u64,v43:u64)
+  v44:u64 = const() {"value":1}
+  v45:u64 = int.shr.checked(v42,v44)
+  v46:u64 = const() {"value":1}
+  v47:u64 = int.shr.checked(v43,v46)
+  v48:u64 = const() {"value":2}
+  v49:u64 = int.mul.checked(v43,v48)
+  v50:u64 = int.add.checked(v45,v49)
+  v51:u64 = const() {"value":2}
+  v52:u64 = int.mul.checked(v42,v51)
+  v53:u64 = int.add.checked(v47,v52)
+  v54:u64 = const() {"value":16777216}
+  v55:bool = compare.le(v50,v54)
+  v56:u64 = const() {"value":16777216}
+  v57:u64 = select(v55,v50,v56)
+  v58:u64 = const() {"value":16777216}
+  v59:bool = compare.le(v53,v58)
+  v60:u64 = const() {"value":16777216}
+  v61:u64 = select(v59,v53,v60)
+  v62:u64 = const() {"value":1}
+  v63:bool = compare.eq(v41,v62)
+  v64:u64 = select(v63,v57,v45)
+  v65:u64 = select(v63,v47,v61)
+  v66:u64 = const() {"value":0}
+  v67:usize = int.cast(v66) {"mode":"wrap"}
+  _ = buffer.store.u64.le(v40,v67,v64)
+  v68:u64 = const() {"value":8}
+  v69:usize = int.cast(v68) {"mode":"wrap"}
+  _ = buffer.store.u64.le(v40,v69,v65)
+  v70:u64 = const() {"value":16}
+  v71:u32 = int.cast(v70) {"mode":"wrap"}
+  ret(v71)
+block b99()
+  v72:u64 = const() {"value":4294967295}
+  v73:u32 = int.cast(v72) {"mode":"wrap"}
+  ret(v73)
+end

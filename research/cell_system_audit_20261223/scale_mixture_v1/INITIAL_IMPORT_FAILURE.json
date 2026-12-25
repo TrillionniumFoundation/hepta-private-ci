@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "qualify_scale.py",
+    "--output",
+    "qualification/RESULT_v1.json"
+  ],
+  "exit_code": 1,
+  "phase": "module import before qualification/output setup",
+  "error": "ImportError: cannot import name 'hypotheses' from 'qualify' (bounded_uniform_v1/qualify.py)",
+  "source_sha256": "82d81d36cc0397ad73fbc34d81cc8141e5e10c7816d58527fc69bc6eb98fb3c1",
+  "training_reads": 0,
+  "development_runs": 0,
+  "scientific_E_runs": 0,
+  "repair": "Load the existing matched-training analytic path oracle by its explicit file path; model and posterior arithmetic are unchanged."
+}

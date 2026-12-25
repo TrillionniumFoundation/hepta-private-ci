@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.mem.direct-quarter.abi.v1",
+  "module": "mem_direct_bias_quarter_q24_v1",
+  "abi_name": "hepta.hia.mem-direct-bias-quarter.q24.v1",
+  "entry": "f0",
+  "platform": "Linux x86_64 SysV little endian",
+  "signature": "(readbuf, mutbuf, mutbuf) -> u32",
+  "input_bytes": 128,
+  "output_minimum_bytes": 128,
+  "workspace_bytes": 0,
+  "Q": 16777216,
+  "theta": {
+    "signed": "i64",
+    "minimum": -16777216,
+    "maximum": 16777216,
+    "grid": 4
+  },
+  "result": {
+    "signed": "i64",
+    "rule": "exact theta / 4",
+    "minimum": -4194304,
+    "maximum": 4194304
+  },
+  "fields": [
+    {
+      "offset": 0,
+      "bytes": 8,
+      "input": "HPMDWI01",
+      "output": "HPMDWO01"
+    },
+    {
+      "offset": 8,
+      "bytes": 8,
+      "input": 1,
+      "output": "echo"
+    },
+    {
+      "offset": 16,
+      "bytes": 8,
+      "input": "signed theta_q24",
+      "output": "echo"
+    },
+    {
+      "offset": 24,
+      "bytes": 8,
+      "input": 0,
+      "output": "signed value_q24 = theta_q24 / 4"
+    },
+    {
+      "offset": 32,
+      "bytes": 32,
+      "input": "nonzero owner-bound context digest",
+      "output": "echo"
+    },
+    {
+      "offset": 64,
+      "bytes": 32,
+      "input": "nonzero full-frame binding digest",
+      "output": "echo"
+    },
+    {
+      "offset": 96,
+      "bytes": 32,
+      "input": "all zero reserved",
+      "output": "echo"
+    }
+  ],
+  "statuses": {
+    "success": 128,
+    "invalid_frame": 4294967295,
+    "short_output": 4294967294,
+    "invalid_parameter": 4294967293
+  },
+  "validation_order": [
+    "input/workspace shape",
+    "output capacity",
+    "magic/version/context/binding nonzero/reserved",
+    "theta signed range",
+    "theta grid",
+    "preload all values and exact division",
+    "16 output stores"
+  ],
+  "rejection_contract": "All output capacity bytes remain unchanged; source and workspace including guards remain unchanged.",
+  "host_contract": [
+    "actual pointer bounds/disjointness",
+    "full-frame binding recomputation",
+    "selected library identity separate from frame",
+    "trusted original source context",
+    "complete raw failed or successful buffers retained before semantic validation"
+  ],
+  "binding": {
+    "algorithm": "SHA-256 integrity binding, not source authentication",
+    "domain": "hepta.mem.direct-quarter.frame.v1\\0",
+    "bytes": "128 input bytes with [64,96) zero"
+  },
+  "safe_adapter_output_capacity": 128,
+  "raw_qualification_output_capacities": [
+    0,
+    127,
+    128,
+    160
+  ],
+  "inherited_formats_unchanged": [
+    "CJ03",
+    "CJ04",
+    "HPTAMR01",
+    "old persistent MEM ABI",
+    "old version_trace_q24 ABI"
+  ]
+}

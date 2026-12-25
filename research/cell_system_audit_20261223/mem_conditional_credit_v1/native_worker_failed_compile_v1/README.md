@@ -1,0 +1,7 @@
+# Worker首次完整门：编译失败原件
+
+原job `1a2a7dfbf99-d253-1baf7`，digest `f05c2373c4f34846a5c1e985ae24d5bb426edd0e8bccfd6b9d72eaca82d2de55`，actual exit101，未超时、未取消。403,739 ms 为原主管started→terminal实时时间跨度，非CPU计时。Cargo JSON与完整stderr分别为1,255,002 B/`040a6ed3413c0438543e9049f7562ca903dfbbe01f01d68443a3c3126010f7e4`和27,375 B/`43b2bf12b04e325d3fc6ea3bf1515c529955b8af8795bcebc8ded48a5d2ea0c8`，全部在原job与after/runtime目录保全；本目录只先发布控制原件和收档结果，完整大流留待纵向链完整包。
+
+两个确定错误均来自新增集成fixture：artifacts.rs:187的MutexGuard借用类型E0308；episode.rs:181调用pub(crate) decode导致E0624。另有File和CellMemCreditParameterSourceV1两个未使用import警告。没有Nextest UUID/JUnit，测试尚未开始，新21-f0链没有执行。不能用Cargo缓存中的其他产物替代本次新测试ELF资格。
+
+原收档job `1a2a7eaae99-d253-1bd1e` 实际0，COLLECTION_RESULT为COMPLETE但original_status为ORIGINAL_FAILURE_OR_CANCEL，original_exit101；源frontier `85d2d6be3575165abd9c990c8086d41889ca4ef4cfc7659b63394137c2172657` 前后相同。此次失败和所花成本保留，后续最小修复必须具有新源身份和新普通完整门。

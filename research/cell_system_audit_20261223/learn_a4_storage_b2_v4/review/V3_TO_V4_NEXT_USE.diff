@@ -1,0 +1,11 @@
+--- V3/source/selection_coordinator.py
++++ V4/source/selection_coordinator.py
+@@ -60,7 +60,7 @@
+             gate,_=session.host(f"g{generation}.numeric-gate",generation,"publication",numeric_gate)
+             if gate["status"]=="NUMERIC_ADMISSIBLE":
+                 # Predeclared legal next-use, never a held-out utility estimate.
+-                probe=curator.rows("T2")[0]
++                probe=curator.rows("V"+str(generation))[0]
+                 selected=session.a2(generation=generation,stage="next_use",ordinal=1,
+                     checkpoint_slot="selected_next_use",windows=[probe],head=source(candidate_rows[-1]),
+                     expected_head_sha=candidate["candidate"]["sha256"],profile_pin=profile_pin,chain=chain)

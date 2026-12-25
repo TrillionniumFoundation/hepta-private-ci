@@ -1,0 +1,334 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_journal_tests.rs b/codex-rs/hepta-neuron/src/cell_journal_tests.rs
+index cdeebf6..c918fd0 100644
+--- a/codex-rs/hepta-neuron/src/cell_journal_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal_tests.rs
+@@ -26,6 +26,8 @@ mod queue_cost;
+ mod readback;
+ #[path = "cell_representation_journal_tests.rs"]
+ mod representation;
++#[path = "cell_journal_transition_tests.rs"]
++mod transition;
+ 
+ static NEXT: AtomicU64 = AtomicU64::new(0);
+ 
+diff --git a/codex-rs/hepta-neuron/src/cell_journal_transition_tests.rs b/codex-rs/hepta-neuron/src/cell_journal_transition_tests.rs
+new file mode 100644
+index 0000000..22d66a3
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_journal_transition_tests.rs
+@@ -0,0 +1,92 @@
++use super::*;
++use pretty_assertions::assert_eq;
++
++fn rejects_before_append(change: impl FnOnce(&mut CellStateProposalV1)) {
++    let fixture = Fixture::new();
++    let mut journal = fixture.open();
++    let mut proposed = proposal(&mut journal, input("run1"));
++    let before = (
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++        checked(journal.snapshot(&scope("run1"))),
++    );
++    change(&mut proposed);
++    let committed = commit_cell_step(&mut journal, proposed, /*now_micros*/ 13);
++    let after = (
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++        checked(journal.snapshot(&scope("run1"))),
++    );
++    drop(journal);
++    let reopened = CellOwnerJournalV1::open(
++        fixture.file("journal"),
++        fixture.witness(),
++        specs(),
++        /*max_records*/ 64,
++    );
++    let cold = reopened.as_ref().map(|owner| {
++        checked(owner.snapshot(&scope("run1")))
++            .checkpoint
++            .map(|checkpoint| checkpoint.digest())
++    });
++    assert!(
++        committed.is_err(),
++        "invalid proposal was acknowledged: receipt={:?}, live={:?}, cold={cold:?}, journal_changed={}",
++        committed.as_ref().map(|receipt| receipt.checkpoint_after),
++        after.2.checkpoint.as_ref().map(SparseCheckpoint::digest),
++        after.0 != before.0,
++    );
++    assert_eq!(after, before);
++    let reopened = checked(reopened);
++    assert!(checked(reopened.pending_inference(&scope("run1"))).is_some());
++    assert_eq!(checked(reopened.snapshot(&scope("run1"))).revision, 0);
++}
++
++#[test]
++fn incorrect_checkpoint_after_cannot_poison_acknowledged_history() {
++    rejects_before_append(|proposal| proposal.receipt.checkpoint_after = d("wrong-after"));
++}
++
++#[test]
++fn incorrect_checkpoint_before_cannot_poison_acknowledged_history() {
++    rejects_before_append(|proposal| proposal.receipt.checkpoint_before = d("wrong-before"));
++}
++
++#[test]
++fn substituted_checkpoint_cannot_change_after_cold_recovery() {
++    rejects_before_append(|proposal| {
++        let mut changed_tick = proposal.tick.clone();
++        changed_tick.drive_q24[0] += 1;
++        let (changed, _) = checked(sparse_tick(
++            &definition().native,
++            &changed_tick,
++            proposal.snapshot.checkpoint.as_ref(),
++        ));
++        proposal.checkpoint = changed;
++    });
++}
++
++#[test]
++fn incorrect_checkpoint_size_cannot_poison_acknowledged_history() {
++    rejects_before_append(|proposal| proposal.receipt.cost.checkpoint_bytes += 1);
++}
++
++#[test]
++fn changed_tick_scope_cannot_poison_acknowledged_history() {
++    rejects_before_append(|proposal| proposal.tick.scope_digest = d("wrong-tick-scope"));
++}
++
++#[test]
++fn changed_receipt_scope_cannot_change_after_cold_recovery() {
++    rejects_before_append(|proposal| proposal.receipt.scope = scope("run2"));
++}
++
++#[test]
++fn out_of_range_confidence_cannot_poison_acknowledged_history() {
++    rejects_before_append(|proposal| proposal.receipt.confidence_ppm = 1_000_001);
++}
++
++#[test]
++fn out_of_range_ood_cannot_poison_acknowledged_history() {
++    rejects_before_append(|proposal| proposal.receipt.ood_ppm = 1_000_001);
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_journal.rs b/codex-rs/hepta-neuron/src/cell_journal.rs
+index 279897d..0d43c09 100644
+--- a/codex-rs/hepta-neuron/src/cell_journal.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal.rs
+@@ -22,6 +22,7 @@ use crate::cell_journal_codec::encode_commit;
+ use crate::cell_journal_codec::encode_host_queue_age;
+ use crate::cell_journal_codec::encode_reset;
+ use crate::cell_journal_codec::validate_admission_model;
++use crate::cell_journal_codec::validate_commit;
+ use crate::cell_owner::CellPartitionOwnerV1;
+ use crate::cell_types::*;
+ use crate::journal_lock::LockedFile;
+@@ -439,6 +440,18 @@ impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {
+             return Ok(receipt);
+         }
+         let proposal = proposal.settle_at(now_micros)?;
++        let checkpoint = validate_commit(
++            &self.specs[index],
++            &proposal.snapshot,
++            &proposal.tick,
++            &proposal.receipt,
++            proposal.deadline_micros,
++            proposal.decided_at_micros,
++            now_micros,
++        )?;
++        if checkpoint != proposal.checkpoint {
++            return Err(CellExecutionError::InvalidInput);
++        }
+         let payload = encode_commit(index, &proposal, now_micros);
+         self.persist(payload)?;
+         // Exclusive mutable ownership preserves the validated CAS while file
+diff --git a/codex-rs/hepta-neuron/src/cell_journal_codec.rs b/codex-rs/hepta-neuron/src/cell_journal_codec.rs
+index ea797a9..532c2ab 100644
+--- a/codex-rs/hepta-neuron/src/cell_journal_codec.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal_codec.rs
+@@ -13,7 +13,10 @@ use crate::SparseTick;
+ use crate::cell_journal::CellJournalPartitionV1;
+ use crate::cell_owner::CellPartitionOwnerV1;
+ use crate::cell_types::*;
+-use crate::sparse_tick;
++
++#[path = "cell_journal_transition.rs"]
++mod transition;
++pub(crate) use transition::validate_commit;
+ 
+ pub(crate) const MAX_FRAME_BYTES: usize = 131_072;
+ 
+@@ -306,53 +309,6 @@ pub(crate) fn apply_record(
+         truncated_input_bytes: read.usize()?,
+     };
+     read.finish()?;
+-    let (checkpoint, _) = sparse_tick(&spec.definition.native, &tick, snapshot.checkpoint.as_ref())
+-        .map_err(|_| CellExecutionError::JournalCorrupt)?;
+-    if deadline_micros <= tick.monotonic_micros
+-        || decided_at_micros < tick.monotonic_micros
+-        || committed_at_micros < decided_at_micros
+-        || deadline_exceeded != (committed_at_micros >= deadline_micros)
+-        || tick.monotonic_micros == 0
+-        || tick.scope_digest != spec.scope.digest()
+-        || tick.body_digest != spec.definition.bundle_digest
+-        || tick.input_digest != operation_digest
+-        || semantic_request_digest.is_zero()
+-        || bundle_digest != spec.definition.bundle_digest
+-        || source_frontier != snapshot.source_frontier
+-        || checkpoint_before
+-            != snapshot
+-                .checkpoint
+-                .as_ref()
+-                .map_or(Digest32::ZERO, SparseCheckpoint::digest)
+-        || checkpoint_after != checkpoint.digest()
+-        || model_output_digest.is_zero()
+-        || cost.checkpoint_bytes != checkpoint.bounded_encoded_bytes() as u64
+-        || cost
+-            .consumed_input_bytes
+-            .checked_add(cost.truncated_input_bytes)
+-            .is_none_or(|total| total > spec.definition.max_input_bytes)
+-        || policy.len() != spec.definition.candidates.len()
+-        || policy
+-            .iter()
+-            .zip(&spec.definition.candidates)
+-            .any(|(p, c)| {
+-                p.candidate_id != c.candidate_id
+-                    || (c.kind == CellCandidateKindV1::Abstain && !p.allowed)
+-                    || (!p.allowed && p.probability_ppm != 0)
+-            })
+-        || policy
+-            .iter()
+-            .filter(|p| p.probability_ppm == 1_000_000 && p.candidate_id == selected_candidate)
+-            .count()
+-            != 1
+-        || policy
+-            .iter()
+-            .map(|p| u64::from(p.probability_ppm))
+-            .sum::<u64>()
+-            != 1_000_000
+-    {
+-        return Err(CellExecutionError::JournalCorrupt);
+-    }
+     let abstain_candidate = spec
+         .definition
+         .candidates
+@@ -361,9 +317,6 @@ pub(crate) fn apply_record(
+         .ok_or(CellExecutionError::JournalCorrupt)?
+         .candidate_id
+         .clone();
+-    if deadline_exceeded && selected_candidate != abstain_candidate {
+-        return Err(CellExecutionError::JournalCorrupt);
+-    }
+     let receipt = CellDecisionReceiptV1 {
+         operation_id,
+         operation_digest,
+@@ -386,6 +339,16 @@ pub(crate) fn apply_record(
+         cost,
+         authority: AuthorityPosture::DENY_ALL,
+     };
++    let checkpoint = validate_commit(
++        spec,
++        &snapshot,
++        &tick,
++        &receipt,
++        deadline_micros,
++        decided_at_micros,
++        committed_at_micros,
++    )
++    .map_err(|_| CellExecutionError::JournalCorrupt)?;
+     owner.commit(
+         CellStateProposalV1 {
+             snapshot,
+diff --git a/codex-rs/hepta-neuron/src/cell_journal_transition.rs b/codex-rs/hepta-neuron/src/cell_journal_transition.rs
+new file mode 100644
+index 0000000..b873873
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_journal_transition.rs
+@@ -0,0 +1,89 @@
++//! The same pure transition checks guard durable append and cold replay.
++
++use codex_hepta_types::Digest32;
++
++use crate::SparseCheckpoint;
++use crate::SparseTick;
++use crate::cell_journal::CellJournalPartitionV1;
++use crate::cell_types::*;
++use crate::sparse_tick;
++
++/// Recompute bounded sparse state without executing a model. The live owner
++/// must compare the returned checkpoint with the proposed state before append;
++/// replay uses it directly because V1 records store the original sparse tick.
++pub(crate) fn validate_commit(
++    spec: &CellJournalPartitionV1,
++    snapshot: &CellOwnerSnapshotV1,
++    tick: &SparseTick,
++    receipt: &CellDecisionReceiptV1,
++    deadline_micros: u64,
++    decided_at_micros: u64,
++    committed_at_micros: u64,
++) -> Result<SparseCheckpoint, CellExecutionError> {
++    let (checkpoint, _) = sparse_tick(&spec.definition.native, tick, snapshot.checkpoint.as_ref())
++        .map_err(|_| CellExecutionError::InvalidInput)?;
++    if deadline_micros <= tick.monotonic_micros
++        || decided_at_micros < tick.monotonic_micros
++        || committed_at_micros < decided_at_micros
++        || receipt.deadline_exceeded != (committed_at_micros >= deadline_micros)
++        || tick.monotonic_micros == 0
++        || tick.scope_digest != spec.scope.digest()
++        || tick.body_digest != spec.definition.bundle_digest
++        || tick.input_digest != receipt.operation_digest
++        || receipt.scope != spec.scope
++        || receipt.semantic_request_digest.is_zero()
++        || receipt.bundle_digest != spec.definition.bundle_digest
++        || receipt.source_frontier != snapshot.source_frontier
++        || receipt.checkpoint_before
++            != snapshot
++                .checkpoint
++                .as_ref()
++                .map_or(Digest32::ZERO, SparseCheckpoint::digest)
++        || receipt.checkpoint_after != checkpoint.digest()
++        || receipt.model_output_digest.is_zero()
++        || receipt.confidence_ppm > 1_000_000
++        || receipt.ood_ppm > 1_000_000
++        || receipt.cost.checkpoint_bytes != checkpoint.bounded_encoded_bytes() as u64
++        || receipt
++            .cost
++            .consumed_input_bytes
++            .checked_add(receipt.cost.truncated_input_bytes)
++            .is_none_or(|total| total > spec.definition.max_input_bytes)
++        || receipt.policy.len() != spec.definition.candidates.len()
++        || receipt
++            .policy
++            .iter()
++            .zip(&spec.definition.candidates)
++            .any(|(p, c)| {
++                p.candidate_id != c.candidate_id
++                    || (c.kind == CellCandidateKindV1::Abstain && !p.allowed)
++                    || (!p.allowed && p.probability_ppm != 0)
++            })
++        || receipt
++            .policy
++            .iter()
++            .filter(|p| {
++                p.probability_ppm == 1_000_000 && p.candidate_id == receipt.selected_candidate
++            })
++            .count()
++            != 1
++        || receipt
++            .policy
++            .iter()
++            .map(|p| u64::from(p.probability_ppm))
++            .sum::<u64>()
++            != 1_000_000
++    {
++        return Err(CellExecutionError::InvalidInput);
++    }
++    let abstain_candidate = spec
++        .definition
++        .candidates
++        .iter()
++        .find(|c| c.kind == CellCandidateKindV1::Abstain)
++        .ok_or(CellExecutionError::InvalidInput)?;
++    if receipt.deadline_exceeded && receipt.selected_candidate != abstain_candidate.candidate_id {
++        return Err(CellExecutionError::InvalidInput);
++    }
++    Ok(checkpoint)
++}

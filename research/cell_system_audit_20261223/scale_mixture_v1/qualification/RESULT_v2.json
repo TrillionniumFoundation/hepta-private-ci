@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "training_reads": 0,
+  "development_runs": 0,
+  "scientific_E_runs": 0,
+  "independent_latent_paths": 432,
+  "comparison_count": 126,
+  "maximum_absolute_difference": 3.552713678800501e-15,
+  "rejected_cases": [
+    "uniform/overflow",
+    "uniform/wrong_core",
+    "uniform/misaligned_step",
+    "uniform/invalid_posterior",
+    "gaussian/overflow",
+    "gaussian/wrong_core",
+    "gaussian/misaligned_step",
+    "gaussian/invalid_posterior",
+    "duplicate",
+    "nonpositive",
+    "not_simplex",
+    "zero_prior"
+  ],
+  "log_loss_checks": [
+    {
+      "core": "uniform",
+      "prefixes": 12,
+      "log_loss_excess_over_best": 1.096668578125012,
+      "bound": 1.0986122886681098,
+      "state_array_bytes_for_toy": 1464
+    },
+    {
+      "core": "gaussian",
+      "prefixes": 12,
+      "log_loss_excess_over_best": 1.0969188912984862,
+      "bound": 1.0986122886681098,
+      "state_array_bytes_for_toy": 1464
+    }
+  ],
+  "scope": "Exact two-step analytic latent paths for the finite-bin surrogate, flattening equivalence, causal mixture algebra and state admission; not a 512-step true posterior guarantee.",
+  "elapsed_seconds": 0.15222311099932995,
+  "sources": {
+    "check_scale.py": {
+      "bytes": 9968,
+      "sha256": "aaea10e005e58a5323c219ead7be1c8d4b96163cf7d49a22b8d249407e13234e"
+    },
+    "qualify_scale.py": {
+      "bytes": 7021,
+      "sha256": "88ad6311ef1d286819175fae262d50cd4f962de36125ae00de71689887dff491"
+    },
+    "run_scale.py": {
+      "bytes": 11756,
+      "sha256": "0837c978b269dddf3f40e25d41b2a42399567118ebbbcd791a4dff14f1f09f31"
+    },
+    "scale_filter.py": {
+      "bytes": 5320,
+      "sha256": "397a07222a21d5ea3139f1e3a4b5a50512a4f67d70887153f780d553f1195f54"
+    }
+  }
+}

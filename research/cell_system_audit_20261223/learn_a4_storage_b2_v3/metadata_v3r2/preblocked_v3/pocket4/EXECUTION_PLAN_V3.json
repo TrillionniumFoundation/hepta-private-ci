@@ -1,0 +1,64 @@
+{
+  "artificial_profile_relabelled": false,
+  "case_ids": [
+    "capacity_context_actual_train",
+    "capacity_context_actual_owned",
+    "capacity_context_wrong_q_pin",
+    "capacity_context_wrong_binary",
+    "capacity_context_wrong_source"
+  ],
+  "cumulative_outer_reservation_seconds": 180,
+  "inner_ns": 60000000000,
+  "inputs": {
+    "bytes": 18971,
+    "path": "/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/METADATA_INPUTS_V3.json",
+    "sha256": "fea9360e690e1843db739b432eaf57c3902c16a580d2627c45da840898cd684f"
+  },
+  "limits": "two separate actual fees; total120s reservation is not a single60s claim; final instrumentation write not self-timed",
+  "logical_output_bytes": 8388608,
+  "new_Reader_calls": 0,
+  "new_native_calls": 0,
+  "official_feature_label_payload_reads": 0,
+  "old_qualifications_reexecuted": false,
+  "request": {
+    "args": [
+      "-B",
+      "/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/run_pocket_capacity5.py",
+      "--scope-go-sha256",
+      "ROOT_ACTUAL_SCOPE_GO_SHA256"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONOPTIMIZE": "0"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "pocket4",
+    "idempotency_key": "cell-fcf2-b2-v3-eight-metadata-pocket-capacity5-20261223-v1",
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 90
+  },
+  "run_second_only_after_first_authoritative_success": true,
+  "runtime_manifest": {
+    "bytes": 2591,
+    "path": "/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/STAGE_RUNTIME_MANIFEST_V3.json",
+    "sha256": "1629bfa4ad8c7ce753e2c722df471a84f6989c3c3f50ced475c9e5d0037a9839"
+  },
+  "schema": "hepta.research.b2-identity-stage-execution-plan.v3",
+  "scope_cumulative_inner_reservation_ns": 120000000000,
+  "scope_id": "fcf2-b2-v3-eight-metadata-20261223",
+  "stage": "pocket_capacity5",
+  "stage_order": [
+    "rog_profile3",
+    "pocket_capacity5"
+  ],
+  "state": "FROZEN_AWAITING_SHARED_ROOT_SCOPE_GO",
+  "success_requires": [
+    "original h authoritative succeeded/exit0/durable/complete/no cancel/no timeout/no retry",
+    "RESULT PASS exact local case order/count",
+    "TERMINAL PASS same original sixty-second deadline",
+    "OBSERVED PASS and no AFTER_OBSERVED_DEADLINE_FAIL.json"
+  ]
+}

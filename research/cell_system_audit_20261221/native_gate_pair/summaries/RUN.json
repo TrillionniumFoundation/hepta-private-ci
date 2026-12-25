@@ -1,0 +1,52 @@
+{
+  "children": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/aaa23a80c279/hepta-private-ci/research/cell_system_audit_20261221/native_gate_pair/run.py",
+        "--source-root",
+        "/workspace/scratch/aaa23a80c279/seven-source",
+        "--output",
+        "/workspace/scratch/aaa23a80c279/native-gate-pair-run-v1",
+        "--phase",
+        "warm"
+      ],
+      "exit_code": 0,
+      "phase": "warm"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/aaa23a80c279/hepta-private-ci/research/cell_system_audit_20261221/native_gate_pair/run.py",
+        "--source-root",
+        "/workspace/scratch/aaa23a80c279/seven-source",
+        "--output",
+        "/workspace/scratch/aaa23a80c279/native-gate-pair-run-v1",
+        "--phase",
+        "cold"
+      ],
+      "exit_code": 0,
+      "phase": "cold"
+    }
+  ],
+  "cold_replays": 12,
+  "cpu_ns": 86358684364,
+  "head_calls": 3072,
+  "head_native_ns": 156498687,
+  "log_ns": 318690588282,
+  "maxrss_kib": 34408,
+  "mem_calls": 15233,
+  "mem_native_ns": 764042332,
+  "new_fits": 0,
+  "new_hia_builds": 0,
+  "new_scientific_seeds": 0,
+  "owner_macros": 6144,
+  "owner_roundtrip_ns": 313065088694,
+  "owner_work_units": 36610,
+  "source_commit": "cbae9bf26407225452148539dc1cacf6b4ceea1c",
+  "source_freeze_sha256": "ee35199b63e8ac6efa62d07682ccf28817cbc1f9fd46596bc162d9e01bb97cb0",
+  "sql_inspection_ns": 21642333079,
+  "status": "COMPLETED_PENDING_INDEPENDENT_VERIFICATION",
+  "total_native_calls": 18305,
+  "wall_ns": 481409812812
+}

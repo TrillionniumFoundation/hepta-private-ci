@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.v8-smoke-feature.v1",
+  "status": "PASS",
+  "rows": [
+    {
+      "variant": "release",
+      "SANDBOX": "false",
+      "returncode": 0,
+      "timed_out": false,
+      "status": "PASS",
+      "elapsed_ns": 34969259308,
+      "children_cpu_seconds": 35.500992000000004,
+      "children_peak_rss_kib_not_additive": 403876,
+      "actual_six_test_summary_count": 1,
+      "source_after": {
+        "head": "d4ea41d2a699c53ae3bae08c78a309ea083b944b",
+        "prepared_files_unchanged": 11,
+        "extra_toolchain_guard": true,
+        "both_original_artifact_pairs_unchanged": true
+      },
+      "command": [
+        "/usr/bin/bash",
+        "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/ACTUAL_WORKFLOW_SMOKE.sh"
+      ],
+      "archive_origin": "Published official same-version archive, not produced by this local execution"
+    },
+    {
+      "variant": "sandbox",
+      "SANDBOX": "true",
+      "returncode": 0,
+      "timed_out": false,
+      "status": "PASS",
+      "elapsed_ns": 34870161997,
+      "children_cpu_seconds": 35.58990000000001,
+      "children_peak_rss_kib_not_additive": 403876,
+      "actual_six_test_summary_count": 1,
+      "source_after": {
+        "head": "d4ea41d2a699c53ae3bae08c78a309ea083b944b",
+        "prepared_files_unchanged": 11,
+        "extra_toolchain_guard": true,
+        "both_original_artifact_pairs_unchanged": true
+      },
+      "command": [
+        "/usr/bin/bash",
+        "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/ACTUAL_WORKFLOW_SMOKE.sh"
+      ],
+      "archive_origin": "Published official same-version archive, not produced by this local execution"
+    }
+  ],
+  "error": null,
+  "source_after": {
+    "head": "d4ea41d2a699c53ae3bae08c78a309ea083b944b",
+    "prepared_files_unchanged": 11,
+    "extra_toolchain_guard": true,
+    "both_original_artifact_pairs_unchanged": true
+  },
+  "whole_elapsed_ns": 71634694271,
+  "test_cases_added": 0,
+  "scope": "Exact patched workflow run block, x86_64 Linux release and sandbox official pairs; other platforms and Bazel source build not executed",
+  "new_source_builds": 0,
+  "automatic_retries": 0
+}

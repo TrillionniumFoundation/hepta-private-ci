@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.artifact-only-execution.v1",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/pack_cancelled_full_incremental_v11.py"
+    ],
+    "cwd": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1",
+    "idempotency_key": "fcf2-cj04-v9-v11-cancelled-incremental-artifact-pack-20261223",
+    "timeout_seconds": 180,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 5
+  },
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/pack_cancelled_full_incremental_v11.py"
+      ],
+      "created_unix_ms": 1798079432136,
+      "cwd": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1",
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2a5e2c5c8-d253-177a0",
+      "idempotency_key": "fcf2-cj04-v9-v11-cancelled-incremental-artifact-pack-20261223",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5e2c5c8-d253-177a0",
+      "request_digest": "ea29a42db3cf4162a0d5f03aeafbdba2737b6d6103d49f0183d3cefd720c40ff",
+      "request_fingerprint": 16873197995117462000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2a5e2c5c8-d253-177a0"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2a5e2c5c8-d253-177a0"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal": {
+    "at_unix_ms": 1798079433071,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a5e2c5c8-d253-177a0",
+    "launch_nonce": "800d989112bae8f1a25db9f1ea55b940",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 720,
+        "stored": 720
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "streams": {
+    "audit_recorded": true,
+    "job_id": "1a2a5e2c5c8-d253-177a0",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b2261726368697665223a207b226279746573223a203536323838382c20226769745f626c6f62223a202234333739613537656664613532623763323562356164393833666462363834333438393362393262222c202270617468223a20222f686f6d652f7169616e2d71692f68657074612d63656c6c2d666366322d636a30342d73657175656e63652d32303236313232332d76312f43414e43454c4c45445f46554c4c5f494e4352454d454e54414c5f5631312f434a30345f56395f5631315f43414e43454c4c45445f494e4352454d454e54414c2e7461722e677a222c2022736861323536223a202263313865363562323664613534363861646566386535303232376463646662646233333463666165303963386166303866636136353839373939643632633263227d2c2022617263686976655f6d656d62657273223a203134302c20226c6f676963616c5f66696c65735f726561645f616e645f7265636865636b6564223a203236382c20226d616e6966657374223a207b226279746573223a203135393931392c20226769745f626c6f62223a202263653734616462356233346464633861623831626566363063346234353463343066633033326338222c2022736861323536223a202262636266383737633935346465383262313736653463303135303264333533306437313566306661393237646665396263343361663861663932326261656436227d2c20226e65775f636172676f223a20302c20226e65775f6e6174697665223a20302c20226e65775f756e697175655f7061796c6f616473223a203133382c20226f6c645f617263686976655f6d656d626572735f726561645f616e645f7665726966696564223a2039392c20227061727473223a20322c20227265757365645f6f6c645f6d656d6265725f7265666572656e636573223a2036372c2022737461747573223a2022504153535f41525449464143545f4f4e4c59227d0a",
+      "eof": true,
+      "next_offset": 720,
+      "offset": 0,
+      "size": 720,
+      "text": "{\"archive\": {\"bytes\": 562888, \"git_blob\": \"4379a57efda52b7c25b5ad983fdb68434893b92b\", \"path\": \"/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/CANCELLED_FULL_INCREMENTAL_V11/CJ04_V9_V11_CANCELLED_INCREMENTAL.tar.gz\", \"sha256\": \"c18e65b26da5468adef8e50227dcdfbdb334cfae09c8af08fca6589799d62c2c\"}, \"archive_members\": 140, \"logical_files_read_and_rechecked\": 268, \"manifest\": {\"bytes\": 159919, \"git_blob\": \"ce74adb5b34ddc8ab81bef60c4b454c40fc032c8\", \"sha256\": \"bcbf877c954de82b176e4c01502d3530d715f0fa927dfe9bc43af8af922baed6\"}, \"new_cargo\": 0, \"new_native\": 0, \"new_unique_payloads\": 138, \"old_archive_members_read_and_verified\": 99, \"parts\": 2, \"reused_old_member_references\": 67, \"status\": \"PASS_ARTIFACT_ONLY\"}\n"
+    }
+  },
+  "packer_source": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/pack_cancelled_full_incremental_v11.py",
+    "bytes": 13988,
+    "sha256": "0954cf2c47fcdaefc861520c48f607a2ce5bd4a38681c83365bb5cc8d928a410"
+  },
+  "artifact_result": {
+    "archive": {
+      "bytes": 562888,
+      "git_blob": "4379a57efda52b7c25b5ad983fdb68434893b92b",
+      "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/CANCELLED_FULL_INCREMENTAL_V11/CJ04_V9_V11_CANCELLED_INCREMENTAL.tar.gz",
+      "sha256": "c18e65b26da5468adef8e50227dcdfbdb334cfae09c8af08fca6589799d62c2c"
+    },
+    "archive_members": 140,
+    "logical_files_read_and_rechecked": 268,
+    "manifest": {
+      "bytes": 159919,
+      "git_blob": "ce74adb5b34ddc8ab81bef60c4b454c40fc032c8",
+      "sha256": "bcbf877c954de82b176e4c01502d3530d715f0fa927dfe9bc43af8af922baed6"
+    },
+    "new_cargo": 0,
+    "new_native": 0,
+    "new_unique_payloads": 138,
+    "old_archive_members_read_and_verified": 99,
+    "parts": 2,
+    "reused_old_member_references": 67,
+    "status": "PASS_ARTIFACT_ONLY"
+  },
+  "does_not_claim_test_pass": true
+}

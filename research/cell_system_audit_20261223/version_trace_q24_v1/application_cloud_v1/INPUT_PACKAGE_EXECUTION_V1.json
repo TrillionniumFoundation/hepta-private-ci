@@ -1,0 +1,59 @@
+{
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/cloud-build-v2/prepare_application_input_v1.py"
+    ],
+    "cwd": "/home/qian-qi",
+    "env": {
+      "PYTHONOPTIMIZE": "0",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "fcf2-version-trace-application-input-pack-v1-20261223",
+    "timeout_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/cloud-build-v2/prepare_application_input_v1.py\"\n    ],\n    \"created_unix_ms\": 1798087882560,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\",\n      \"PYTHONOPTIMIZE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2a663b740-d253-18454\",\n    \"idempotency_key\": \"fcf2-version-trace-application-input-pack-v1-20261223\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a663b740-d253-18454\",\n    \"request_digest\": \"470ff2d40b59506dc738e195bbd655004fbddbb33f2592b6527ca663c7c369aa\",\n    \"request_fingerprint\": 5120578293880934509,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a663b740-d253-18454\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a663b740-d253-18454\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798087883222,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a663b740-d253-18454\",\n  \"launch_nonce\": \"77e9fb29b45a0f3b094710732d3d3429\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 806,\n      \"stored\": 806\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "output": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a663b740-d253-18454\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22737461747573223a2022504153535f41525449464143545f4f4e4c59222c202261726368697665223a207b2270617468223a20222f686f6d652f7169616e2d71692f68657074612d63656c6c2d666366322d76657273696f6e2d74726163652d7132342d32303236313232332d76312f6170706c69636174696f6e2d7072657061726174696f6e2d76312f4150504c49434154494f4e5f494e5055545f56312e7461722e677a222c20226279746573223a203132303130322c2022736861323536223a202238396161393065306431666661613633383535303761616433636463633064663434323739646234363532306332303935336232376638306532383736333464222c20226769745f626c6f625f73686131223a202236386532343037366332303631376338373331623565626537623161616634333736343539626661227d2c2022636f6e74656e745f6d616e6966657374223a207b2270617468223a20222f686f6d652f7169616e2d71692f68657074612d63656c6c2d666366322d76657273696f6e2d74726163652d7132342d32303236313232332d76312f6170706c69636174696f6e2d7072657061726174696f6e2d76312f494e5055545f434f4e54454e545f4d414e49464553545f56312e6a736f6e222c20226279746573223a2031313032392c2022736861323536223a202233653162653664353261653331633636663937373339643239393636313232333162396138393835313030333264346133653738613831333736343536323031227d2c2022617263686976655f6d656d62657273223a2033362c2022657870616e6465645f6c6f676963616c5f6279746573223a203439393633372c2022636f706965645f6f726967696e616c73223a2033352c2022616c6c5f6f726967696e5f62797465735f756e6368616e676564223a20747275652c20226e65775f636f6d70696c65725f6630223a20302c20226e65775f6170706c69636174696f6e5f6630223a20302c20226e65775f6e756d65726963616c5f6361736573223a20302c20226170706c69636174696f6e5f657865637574696f6e5f617574686f72697a6564223a2066616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 806,\n    \"offset\": 0,\n    \"size\": 806,\n    \"text\": \"{\\\"status\\\": \\\"PASS_ARTIFACT_ONLY\\\", \\\"archive\\\": {\\\"path\\\": \\\"/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/application-preparation-v1/APPLICATION_INPUT_V1.tar.gz\\\", \\\"bytes\\\": 120102, \\\"sha256\\\": \\\"89aa90e0d1ffaa6385507aad3cdcc0df44279db46520c20953b27f80e287634d\\\", \\\"git_blob_sha1\\\": \\\"68e24076c20617c8731b5ebe7b1aaf4376459bfa\\\"}, \\\"content_manifest\\\": {\\\"path\\\": \\\"/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/application-preparation-v1/INPUT_CONTENT_MANIFEST_V1.json\\\", \\\"bytes\\\": 11029, \\\"sha256\\\": \\\"3e1be6d52ae31c66f97739d2996612231b9a898510032d4a3e78a81376456201\\\"}, \\\"archive_members\\\": 36, \\\"expanded_logical_bytes\\\": 499637, \\\"copied_originals\\\": 35, \\\"all_origin_bytes_unchanged\\\": true, \\\"new_compiler_f0\\\": 0, \\\"new_application_f0\\\": 0, \\\"new_numerical_cases\\\": 0, \\\"application_execution_authorized\\\": false}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "new_compiler_f0": 0,
+  "new_application_f0": 0,
+  "new_numerical_cases": 0
+}

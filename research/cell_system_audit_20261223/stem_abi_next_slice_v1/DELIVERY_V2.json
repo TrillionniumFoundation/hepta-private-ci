@@ -1,0 +1,75 @@
+{
+  "status": "STATIC_DESIGN_AND_SOURCE_IDENTITY_SEALED",
+  "source_count": 45,
+  "files": [
+    {
+      "path": "STEM_ABI_NEXT_SLICE_ZH.md",
+      "bytes": 19869,
+      "sha256": "516c65f2178d7328206ba75e700696a8deecfd564e74fd42e550538695cd983c"
+    },
+    {
+      "path": "CJ04_SEQUENCE_SLICE_ZH.md",
+      "bytes": 12172,
+      "sha256": "528edeb97596104e1eca5799d73f339a9f6ea25a6dfa18ab74f5dd98cb043a1f"
+    },
+    {
+      "path": "INPUT_SNAPSHOTS_V1.json",
+      "bytes": 571012,
+      "sha256": "4a08c9a0bca633239e3f56a5317a6d8fdcee6a8d808c3c901b3228e7a9f1a7d1"
+    },
+    {
+      "path": "DISCOVERY_READS_V1.json",
+      "bytes": 26340,
+      "sha256": "1d9664beab86015a6c61661cba6a7366b85f55c6586910f24150f12e3e3d7860"
+    },
+    {
+      "path": "SOURCE_PINS_V1.json",
+      "bytes": 51248,
+      "sha256": "e220a989c8dec112b8bd5aaab19197b3c97213c3221766c3ebb739a119ff5985"
+    },
+    {
+      "path": "CALL_PATHS_V1.json",
+      "bytes": 5288,
+      "sha256": "a5036d980748dfb1d12a26a064c2b40b207bd37a8e990a4fba1eaecc53ba4aec"
+    },
+    {
+      "path": "seal_static_design_v1.py",
+      "bytes": 4392,
+      "sha256": "2b9c9406d379d154c6e7183106d917f9b6c45a4afc687acd2f009978b42413b2"
+    },
+    {
+      "path": "CALL_PATHS_V2.json",
+      "bytes": 5701,
+      "sha256": "8fb8e20f39d5b5cf6b4a79b22fefa0eaf64b6259525f2d4cc8789185d26a5d91"
+    },
+    {
+      "path": "EXECUTION_RECEIPTS_V1.json",
+      "bytes": 8209,
+      "sha256": "e29e4b0fbb5a6dc72e0061fc67520f71fef9cbea909cda71449c05f19baa9f0c"
+    }
+  ],
+  "code_base": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+  "cj05_release": "47067a56e3dfdb2196e694e8fbbd7bf5037cd43c",
+  "cli_qualified_head": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+  "new_scientific_executions": 0,
+  "new_native_calls": 0,
+  "new_rust_tests": 0,
+  "product_sources_modified": false,
+  "repository_pushed": false,
+  "qualification_claim": "None. This helper checks retained text identities and writes provenance only.",
+  "supersedes_delivery": "DELIVERY_V1.json",
+  "preferred_call_map": "CALL_PATHS_V2.json",
+  "mapping_correction": {
+    "path": "CALL_PATHS_V1.json",
+    "sha256": "a5036d980748dfb1d12a26a064c2b40b207bd37a8e990a4fba1eaecc53ba4aec",
+    "reason": "V1 used prefix matching and also listed commit_mem_readback under commit_mem. V2 requires an exact Rust function identifier; no reviewed source, main design or qualification changed.",
+    "removed": [
+      {
+        "source_id": "S27",
+        "method": "commit_mem",
+        "line": 186,
+        "text": "pub fn commit_mem_readback("
+      }
+    ]
+  }
+}

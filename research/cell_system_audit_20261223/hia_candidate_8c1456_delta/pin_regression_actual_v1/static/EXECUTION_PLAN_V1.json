@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.tokenizer-pin-nine-regression-plan.v1",
+  "status": "STATIC_NOT_EXECUTED",
+  "base": "8c1456bad6b6169c68591fece26f2da111d82b06",
+  "prepared": {
+    "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-preparation-once-v1/PREPARED.json",
+    "bytes": 871,
+    "sha256": "266368c7ae465e43b34b4d2e9f90b9f71cfa3d0bbbd40561a87f5be7298e50f9"
+  },
+  "source_manifest": {
+    "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-preparation-once-v1/SOURCE_MANIFEST.json",
+    "bytes": 6331,
+    "sha256": "16992bd73a91ed684d508ca8c3b1948da15294c45a7c76110a201cfc8935dfeb"
+  },
+  "preparation_original_h": "1a2a7a6652c-d253-1b080",
+  "preparation_terminal": {
+    "exit_code": 0,
+    "at_unix_ms": 1798109032607,
+    "launch_nonce": "96d081a9ded6bbb47271d34f488758aa"
+  },
+  "runner": {
+    "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-regression-static-v1/run_nine_before_after_v1.py",
+    "bytes": 9774,
+    "sha256": "320378f9ca31eb74c2fa7af90ebb073303efc5e116a0104fd8667567edaec838"
+  },
+  "request": {
+    "host": "pocket4",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-B",
+      "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-regression-static-v1/run_nine_before_after_v1.py",
+      "--go",
+      "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-regression-static-v1/ROOT_EXECUTION_GO_V1.json",
+      "--go-sha256",
+      "ROOT_ACTUAL_GO_SHA256"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHON_COLORS": "0",
+      "NO_COLOR": "1"
+    },
+    "idempotency_key": "cell-fcf2-hia-tokenizer-pin-nine-before-after-20261224-v1",
+    "timeout_seconds": 90,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "internal_deadline_seconds": 60,
+  "child_timeout_seconds": 30,
+  "case_roster": [
+    "test_complete_postflight_rejects_content_replacement_metadata_and_population_changes",
+    "test_duplicate_json_and_nonfinite_json_are_rejected",
+    "test_encoder_and_exact_minilm_assets_cannot_mint_generation_identity",
+    "test_exact_selection_and_whole_manifest_are_retained",
+    "test_missing_manifest_and_missing_model_assets_fail_before_engine_load",
+    "test_physical_input_pins_reject_changes_and_aliases_but_allow_own_read",
+    "test_profile_types_and_asset_inventory_are_exact",
+    "test_provider_model_revision_and_counting_profile_are_not_aliases",
+    "test_rust_producer_pin_matches_complete_repository_source"
+  ],
+  "before": {
+    "source": "Five-file exact independent fixture; same current producer/helper/pins and proposed nine-test script, original8c14 Rust producer pin",
+    "expected_exit": 1,
+    "expected_passes": 8,
+    "expected_failures": 1,
+    "sole_failed_test": "test_rust_producer_pin_matches_complete_repository_source",
+    "exact_original_sha_in_failure": "c9d49344342b614e4d3afa3cd28cffa36dcd3e4c535586f40185c47c2d402a77",
+    "exact_current_sha_in_failure": "05f3b47a061bf94cb0c60a26a442150a14ac9dab6364292e0c81903dfe8a6677",
+    "not_baseline_suite_pass": true
+  },
+  "after": {
+    "source": "Actual prepared isolated candidate checkout",
+    "expected_exit": 0,
+    "expected_passes": 9,
+    "expected_failures": 0
+  },
+  "retained": [
+    "Actual prepared/manifest/GO bytes",
+    "Five before fixture files and pins",
+    "Each original BEGIN/argv/process return/stdout/stderr",
+    "All nine actual verbose statuses per run",
+    "Source guards before/after",
+    "Final RESULT, independent late deadline OBSERVED and authoritative h exit0"
+  ],
+  "scope": {
+    "python_unittest_processes": 2,
+    "total_test_invocations": 18,
+    "distinct_tests": 9,
+    "cargo": 0,
+    "rust_tests": 0,
+    "tokenizer_engine_calls": 0,
+    "model_calls": 0,
+    "official_model_assets": 0
+  },
+  "failure_policy": "Stop first unexpected status/timeout/drift. Preserve original expected before FAIL; no retries or test-source edits. Positive after is not run if before deviates. Outer h0 and OBSERVED PASS required in addition to RESULT.",
+  "fixture_scope": "Original unittest per-case TemporaryDirectory objects follow their original cleanup; wrapper retains all full source and process records, not nonexistent private per-case files.",
+  "rust_gate": "Separate later root dispatch; freshly built example required, no reuse of old ELF."
+}

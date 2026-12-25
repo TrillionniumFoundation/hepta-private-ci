@@ -1,0 +1,55 @@
+{
+  "automatic_retries": 0,
+  "candidate_files_unchanged": 18,
+  "exact_paths": [
+    "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+    "codex-rs/hepta-agentd/src/objective_runtime.rs"
+  ],
+  "fmt_authorized": false,
+  "original_fix_result_sha256": "180ef7b90b48cbb38c48dcae6c09abdc2426e137f09f859aa578b14a9f7ac15a",
+  "product_head": "555b6055d7ff17abf1e503821dd95f9839213511",
+  "reason": "Original inner scoped fix returned zero, but changed two existing files outside the research example. Root read the complete diff and exact parent/post identities. Restore only these two exact published parent bytes; keep original failure and all post-fix evidence.",
+  "restoration_script_sha256": "3d9f9779840b5e4ac871b34bfaffddbe0d36c44a721ae3ad1e43afd43c7e571e",
+  "root_original_fix_terminal": {
+    "at_unix_ms": 1798085452223,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2a63af001-d253-17fda",
+    "launch_nonce": "e140c82034b769e83afde9c60ff30d4d",
+    "log_bytes": {
+      "stderr": {
+        "seen": 592,
+        "stored": 592
+      },
+      "stdout": {
+        "seen": 582,
+        "stored": 582
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "scope_review_sha256": "fa8657f78aa64d470e3270d655438d2dbfe085909324985226a7dca3cea50e1b",
+  "source_manifest_sha256": "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1",
+  "stage": "restore_two_baseline_files",
+  "status": "GO",
+  "tests_builds_models_authorized": 0
+}

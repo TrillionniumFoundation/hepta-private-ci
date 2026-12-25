@@ -1,0 +1,96 @@
+{
+  "schema": "current-head-cli-publication-outer-v2",
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-c",
+        "python3 -B delivery/package_without_elf_v2.py"
+      ],
+      "created_unix_ms": 1798049098116,
+      "cwd": "/home/qian-qi/hepta-cell-fcf2-current-cli-20261223-v1",
+      "env_keys": [],
+      "executable": "/bin/sh",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2a413e984-d253-14c8a",
+      "idempotency_key": "fcf2-current-cli-publication-subset-v2",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a413e984-d253-14c8a",
+      "request_digest": "7d2a2d94561dbe2a7f33636a08df7e597cf83e960059675a6b10432f06504f0a",
+      "request_fingerprint": 9019071318886040000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2a413e984-d253-14c8a"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2a413e984-d253-14c8a"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1798049100278,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a413e984-d253-14c8a",
+    "launch_nonce": "fdd783999a2397844038e285e20f4e93",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1052,
+        "stored": 1052
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "output": {
+    "audit_recorded": true,
+    "job_id": "1a2a413e984-d253-14c8a",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b22737461747573223a2022504153535f5041434b4147494e475f4f4e4c59222c202261726368697665223a207b2270617468223a20222f686f6d652f7169616e2d71692f68657074612d63656c6c2d666366322d63757272656e742d636c692d32303236313232332d76312f64656c69766572792f43555252454e545f484541445f434c495f5055424c49434154494f4e5f574954484f55545f454c465f56322e7461722e677a222c20226279746573223a20383438363539382c2022736861323536223a202264643732356435646635373432363330663634336131323237666437323162336436346332313933356362366336623863376135396464326531313430666363227d2c20226d656d62657273223a203231332c20227375627365745f6d616e6966657374223a207b2270617468223a20222f686f6d652f7169616e2d71692f68657074612d63656c6c2d666366322d63757272656e742d636c692d32303236313232332d76312f64656c69766572792f5055424c49434154494f4e5f5355425345545f56322e6a736f6e222c20226279746573223a2036333238342c2022736861323536223a202235623539623661633037313332346235643738386165356334343163653934663431336263626233653531363065353232616561633837333731663034306437227d2c20226578636c756465645f656c66223a207b226279746573223a20313237383532303434302c20226d656d626572223a202264656c69766572792f62696e2f636f646578222c202270617468223a20222f686f6d652f7169616e2d71692f68657074612d63656c6c2d666366322d63757272656e742d636c692d32303236313232332d76312f64656c69766572792f62696e2f636f646578222c2022736861323536223a202233373363353432383537636234656135643762333734333439666337643164613261646130383732306131303666656332336565336133306332316335336161227d2c20226f726967696e616c5f61726368697665223a207b226279746573223a203333383938323238332c202270617468223a20222f686f6d652f7169616e2d71692f68657074612d63656c6c2d666366322d63757272656e742d636c692d32303236313232332d76312f64656c69766572792f43555252454e545f484541445f434c495f45564944454e43455f56322e7461722e677a222c2022736861323536223a202230333162653737333236363364363632323362353164366534636132313330363432613333633238363734303631666333656665393062386633323665623765227d2c2022636f6d6d616e645f72656365697074735f7665726966696564223a2032392c20226e65775f6275696c6473223a20302c20226e65775f7465737473223a20302c20226e65775f6e61746976655f63616c6c73223a20307d0a",
+      "eof": true,
+      "next_offset": 1052,
+      "offset": 0,
+      "size": 1052,
+      "text": "{\"status\": \"PASS_PACKAGING_ONLY\", \"archive\": {\"path\": \"/home/qian-qi/hepta-cell-fcf2-current-cli-20261223-v1/delivery/CURRENT_HEAD_CLI_PUBLICATION_WITHOUT_ELF_V2.tar.gz\", \"bytes\": 8486598, \"sha256\": \"dd725d5df5742630f643a1227fd721b3d64c21935cb6c6b8c7a59dd2e1140fcc\"}, \"members\": 213, \"subset_manifest\": {\"path\": \"/home/qian-qi/hepta-cell-fcf2-current-cli-20261223-v1/delivery/PUBLICATION_SUBSET_V2.json\", \"bytes\": 63284, \"sha256\": \"5b59b6ac071324b5d788ae5c441ce94f413bcbb3e5160e522aeac87371f040d7\"}, \"excluded_elf\": {\"bytes\": 1278520440, \"member\": \"delivery/bin/codex\", \"path\": \"/home/qian-qi/hepta-cell-fcf2-current-cli-20261223-v1/delivery/bin/codex\", \"sha256\": \"373c542857cb4ea5d7b374349fc7d1da2ada08720a106fec23ee3a30c21c53aa\"}, \"original_archive\": {\"bytes\": 338982283, \"path\": \"/home/qian-qi/hepta-cell-fcf2-current-cli-20261223-v1/delivery/CURRENT_HEAD_CLI_EVIDENCE_V2.tar.gz\", \"sha256\": \"031be7732663d66223b51d6e4ca2130642a33c28674061fc3efe90b8f326eb7e\"}, \"command_receipts_verified\": 29, \"new_builds\": 0, \"new_tests\": 0, \"new_native_calls\": 0}\n"
+    }
+  },
+  "new_builds": 0,
+  "new_tests": 0,
+  "new_native_calls": 0
+}
