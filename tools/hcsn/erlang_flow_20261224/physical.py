@@ -23,6 +23,12 @@ class Physical(nn.Module):
             raise ValueError("positive widths and at least one layer required")
         self.clock = nn.Parameter(torch.full((len(self.layers),), -0.8))
 
+    def send(self, i, b, margin):
+        return 6 * (b - 0.375)
+
+    def observe(self, input_frame, state):
+        return state[-1][0]
+
     def rhs(self, input_frame, state):
         out = []
         u = input_frame
@@ -41,7 +47,7 @@ class Physical(nn.Module):
                     )
                 )
             )
-            u = 6 * (b - 0.375)
+            u = self.send(i, b, margin)
         return out
 
     def forward(self, x, dt, state=None, steps=4):
@@ -76,7 +82,7 @@ class Physical(nn.Module):
                     v + d * (p + 2 * q + 2 * r + s) / 6
                     for v, p, q, r, s in zip(state, k1, k2, k3, k4, strict=True)
                 ]
-            trace.append(state[-1][0])
+            trace.append(self.observe(u, state))
         return torch.stack(trace), state
 
 
