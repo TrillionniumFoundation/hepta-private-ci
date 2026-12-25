@@ -1,0 +1,44 @@
+hia-asm.v1 hepta.hia.program.v8 lineage_edge
+exports(lineage_edge)
+fn lineage_edge(parent:u64,child:u64,left:u64,right:u64,minimum:u64) -> (u64) effects(trap) entry(entry)
+block entry(parent:u64,child:u64,left:u64,right:u64,minimum:u64)
+  endid:u64 = const() {"value":15}
+  bound:u64 = const() {"value":4096}
+  a:bool = compare.le(parent,endid)
+  b:bool = compare.le(child,endid)
+  c:bool = compare.le(left,bound)
+  d:bool = compare.le(right,bound)
+  e:bool = compare.le(minimum,bound)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  abc:bool = bool.and(ab,cd)
+  valid:bool = bool.and(abc,e)
+  branch valid test(parent,child,left,right,minimum) invalid()
+block test(x:u64,y:u64,m:u64,n:u64,k:u64)
+  no:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  l:bool = compare.ge(m,k)
+  r:bool = compare.ge(n,k)
+  enough:bool = bool.and(l,r)
+  bit:u64 = int.shl.checked(one,y)
+  result:u64 = select(enough,bit,no)
+  shared:u64 = bit.and(x,y)
+  twice:u64 = int.add.checked(shared,shared)
+  sum:u64 = int.add.checked(x,y)
+  xor:u64 = int.sub.checked(sum,twice)
+  keep:bool = compare.eq(xor,no)
+  branch keep stable(result) mutation(xor,result)
+block stable(value:u64)
+  ret(value)
+block mutation(delta:u64,candidate:u64)
+  zero:u64 = const() {"value":0}
+  unit:u64 = const() {"value":1}
+  prev:u64 = int.sub.checked(delta,unit)
+  rest:u64 = bit.and(delta,prev)
+  adjacent:bool = compare.eq(rest,zero)
+  out:u64 = select(adjacent,candidate,zero)
+  ret(out)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
