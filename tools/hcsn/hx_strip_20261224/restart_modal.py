@@ -9,7 +9,7 @@ from time import process_time as cpu
 import numpy as np
 import torch
 from torch import nn
-from cross_view import examples, SEEDS
+from quality import SEEDS
 from av_boundary import AVBoundaryMemory
 import restart_native as boundary
 import roll_native as control
@@ -53,6 +53,8 @@ def pair(x, task):
 
 
 def load(folder):
+    from cross_view import examples
+
     a, g, s, _ = examples()
     assert g.bincount().tolist() == [168, 24, 114, 37]
     group = g.repeat_interleave(6)

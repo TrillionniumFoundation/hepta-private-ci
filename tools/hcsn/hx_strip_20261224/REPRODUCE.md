@@ -728,3 +728,14 @@ python restart_device_package.py "$out/pool_job.py"
 (cd "$out" && python -c 'import pool_job; pool_job.measure(True)')
 (cd "$out" && python pool_job.py)
 ```
+
+四模态共享权重。在上文准备 CREMA-D 及 RAVDESS，并生成 `chart_device.py`、`smooth_device.py` 后执行。`public_rav` 目录放在输出目录中。复算时保持程序本身和标准化数据都在原目录，验证摘要的脚本从当前目录读取本批记录。
+
+```bash
+(
+cd "$src"
+for i in {0..4};do python restart_modal.py "$out" "$i";done
+cd "$out"
+python "$src/check_restart_modal.py" --replay "$out"
+)
+```
