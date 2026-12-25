@@ -626,5 +626,6 @@ for split in official fold; do
   done
 done
 python "$src/check_nominal_edit.py"
+python "$src/check_nominal_pilot.py"
 )
 ```
