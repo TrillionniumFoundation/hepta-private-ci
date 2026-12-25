@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.e96.nominal-PSD-ray.profile-oracles.v1",
+  "source_only": true,
+  "original_core_oracles": {
+    "manifest": {
+      "bytes": 1377,
+      "sha256": "8e57ea22f1dfaf36f2a92c58bc85db5a8afa6dd345b23990002aa4774dd75632"
+    },
+    "cases": 24,
+    "returns": 14,
+    "rejections": 10,
+    "works": 28,
+    "unchanged": true
+  },
+  "additional": [
+    {
+      "name": "Q01_paper_ceil_quarter",
+      "inputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        15
+      ],
+      "expected": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        4
+      ],
+      "old_table_object_identity": true,
+      "expected_state": "returned"
+    },
+    {
+      "name": "Q02_2221bit_input",
+      "input": "1 << 2220",
+      "expected_error": "quarter_input_nonnegative_2220_bits",
+      "expected_state": "expected_rejection"
+    }
+  ],
+  "total": {
+    "cases": 26,
+    "returns": 15,
+    "rejections": 11,
+    "works": 30
+  },
+  "whole_sharp_table_loop_not_executed_by_these_two_cases": true,
+  "T16_previous_oracles_repeated": false,
+  "actual_result": null
+}
