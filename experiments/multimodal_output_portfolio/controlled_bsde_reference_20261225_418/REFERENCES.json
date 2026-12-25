@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.controlled-bsde-b.primary-references.v1",
+  "references": [
+    {
+      "id": 1,
+      "authors": [
+        "E. Pardoux",
+        "S. Peng"
+      ],
+      "year": 1990,
+      "title": "Adapted solution of a backward stochastic differential equation",
+      "journal": "Systems & Control Letters 14(1), 55–61",
+      "doi": "10.1016/0167-6911(90)90082-6",
+      "url": "https://www.sciencedirect.com/science/article/pii/0167691190900826",
+      "verified": "Publisher metadata and abstract. Direct full-text open failed; the Lipschitz existence statement was additionally checked in reference 2, Theorem 2.1.",
+      "use": "Foundational Lipschitz result; profile-specific truncation and barriers are proved in THEORY_ZH.md."
+    },
+    {
+      "id": 2,
+      "authors": [
+        "N. El Karoui",
+        "S. Peng",
+        "M. C. Quenez"
+      ],
+      "year": 1997,
+      "title": "Backward Stochastic Differential Equations in Finance",
+      "journal": "Mathematical Finance 7(1), 1–71",
+      "doi": "10.1111/1467-9965.00022",
+      "publisher_url": "https://onlinelibrary.wiley.com/doi/10.1111/1467-9965.00022",
+      "full_article_copy": "https://idengyf.github.io/teaching/KPQ.pdf",
+      "verified": "Original article PDF, printed pp.18–23: Theorem 2.1, fixed-point proof, Proposition 2.2 and Theorem 2.2; p.29 flow discussion. Publisher confirms January 1997 issue.",
+      "use": "Checked scalar comparison, Lipschitz hypotheses, positive adjoint representation and flow. No theorem is automatically applied to the original HCSN."
+    },
+    {
+      "id": 3,
+      "authors": [
+        "D. Duffie",
+        "L. G. Epstein"
+      ],
+      "year": 1992,
+      "title": "Stochastic Differential Utility",
+      "journal": "Econometrica 60(2), 353–394",
+      "url": "https://www.darrellduffie.com/uploads/1/4/8/0/148007615/duffieepstein1992.pdf",
+      "verified": "Author-hosted full paper checked in the preceding frozen continuum audit.",
+      "use": "Continuous recursive utility background, not identification of this particular B-family or the existing 400-state model's limit."
+    }
+  ],
+  "repository_comparison": {
+    "commit": "4a442581aef7491b2b109190e9d64bb1effd195b",
+    "local_read": "recovery/concurrent_stage189/CONTINUUM_THEORY_ZH.md",
+    "status": "Read completely before freeze. Generic B-family monotonicity, nonexpansion, residual and conditional viscosity arguments already exist in this concurrent repository contribution.",
+    "scope": "This package includes those generic elementary arguments for a self-contained contract, not as an exclusive new result. Its additional targets are explicit observation-measure construction, fixed-control stopped cubic BSDE well-posedness, exact Bayes binary chain and its O(h^2) local estimate, and the first numerical qualification of this specified model."
+  },
+  "evidence_limits": "No proof of the general degenerate budget-boundary comparison principle or convergence of existing HCSN is claimed."
+}

@@ -1,0 +1,202 @@
+{
+  "schema": "hepta.controlled-bsde-b.qualification.v1",
+  "profile": "hepta.reference.controlled-bsde-b.v1",
+  "status_before_execution": "predeclared; first scientific execution requires frozen source and independent static review",
+  "upstream_separation": {
+    "continuum_audit_commit": "f7ce7811323d3bdbda9a6b543797e54e430558c8",
+    "family": "B only; new continuous reference, not original 400-state or h=1 profile",
+    "read_natural_data": false,
+    "execute_original_models": false
+  },
+  "hypotheses": {
+    "hidden_target": [
+      0,
+      1
+    ],
+    "observed_channel": "P(epsilon=sign | Theta=i,state,a)=(1+sign*sqrt(h)*h_i(a))/2",
+    "common_innovation": true,
+    "signal_bound": "2",
+    "prior_zero_coordinates_remain_zero": true,
+    "r_range": [
+      "2/25",
+      "3/25"
+    ],
+    "kappa_range": [
+      "3/100",
+      "1/20"
+    ],
+    "amplitude_range": [
+      "2/25",
+      "3/25"
+    ],
+    "running_rate_abs_bound": "1/50",
+    "monotonicity": "12*A_max^2*h<1",
+    "observation_step": "h*H^2<=1/4",
+    "budget_last_partial_step": "forbid continuation; Emit remains feasible",
+    "stop_floor": false
+  },
+  "parameters": {
+    "h": "1/16",
+    "steps": 3,
+    "T": "3/16",
+    "eta": "2",
+    "price": "1/100",
+    "emit_resource": "1/10",
+    "emit_utility_fee": "1/1000",
+    "mode_cost_units": [
+      1,
+      2
+    ],
+    "signals": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "-2",
+        "2"
+      ]
+    ],
+    "initial_preference": "1/5",
+    "budget_units": [
+      "3",
+      "6"
+    ],
+    "initial_conditions": [
+      {
+        "id": "balanced",
+        "beta": "1/2",
+        "x": "0"
+      },
+      {
+        "id": "moderate",
+        "beta": "1/3",
+        "x": "-2/5"
+      },
+      {
+        "id": "zero_prior",
+        "beta": "0",
+        "x": "-2"
+      }
+    ]
+  },
+  "finite_control": {
+    "case_order": "initial_conditions then budget_units",
+    "cases": 6,
+    "policy_count_by_budget": {
+      "3": 41,
+      "6": 723
+    },
+    "total_root_policy_records_per_decimal_precision": 2292,
+    "policy_order": "Emit, mode 0 Cartesian minus/plus child policy order, mode 1 Cartesian minus/plus child policy order",
+    "unused_action_subtrees": "not part of a reduced contingent policy; full visible-history policy behavior is covered",
+    "tie_rule": "first in declared recursive enumeration order",
+    "primary": "binary64 Bellman and safeguarded Newton",
+    "independent": "two Decimal precisions, independently recomputed physics and exact target-history Bayesian masses; exhaustive policy recursion with fixed-count root bisection",
+    "decimal_precisions": [
+      100,
+      140
+    ],
+    "decimal_bisection_steps": "4*precision+16",
+    "decimal_cross_tolerance": "1e-75",
+    "decimal_root_residual_tolerance": "1e-80",
+    "f64_physics_and_terminal_tolerance": 1e-12,
+    "f64_implicit_residual_tolerance": 1e-12,
+    "f64_root_value_tolerance": 1e-12,
+    "f64_selected_policy_regret_tolerance": "1e-12",
+    "expect_at_least_one_continuation": true
+  },
+  "local_consistency": {
+    "initial": {
+      "t": "1/10",
+      "x": "1/5",
+      "preference": "-3/10",
+      "beta": "1/3",
+      "budget": "2/5"
+    },
+    "h_powers_of_four": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "actions": [
+      0,
+      1
+    ],
+    "tests": 18,
+    "phi": "2/5+t/10+x/10+P/20+7*beta/100+C/50+x^2/50+P^2/100+3*beta^2/100+x*beta/200+P*beta/250+x*P/500+x^4/1000",
+    "normalized_local_error_bound": "10",
+    "normalized_z_error_bound": "10",
+    "normalized_mean_error_bound": "10",
+    "exact_bayes_and_moments_tolerance": "1e-90",
+    "cross_precision_tolerance": "1e-75",
+    "claim": "one-step smooth-test consistency only, not a continuous obstacle convergence rate"
+  },
+  "residual_probe": {
+    "perturbation": "W(node)=V(node)+(-1)^number_of_plus_observations*(steps_left+1)/10000",
+    "check": "all-node Bellman residual sup by depth; original optimal and greedy-policy values versus sum residual bound",
+    "f64_tolerance": 1e-12
+  },
+  "negative_controls": {
+    "missing_Z_normalization": {
+      "h": "1/64",
+      "m": "2/5",
+      "Z": "7/10",
+      "pplus": "1/2",
+      "r": "1/10",
+      "kappa": "1/25",
+      "amplitude": "1/10",
+      "q": "-1/100",
+      "minimum_generator_gap": "1e-3"
+    },
+    "frozen_prior_after_signal": {
+      "h": "1/16",
+      "prior": "1/2",
+      "action": 1,
+      "sign": 1,
+      "minimum_posterior_gap": "1/5"
+    },
+    "double_running_charge": {
+      "h": "1/16",
+      "action": 1,
+      "minimum_value_gap": "1e-4"
+    }
+  },
+  "rejection_cases": [
+    "zero_h",
+    "p_zero",
+    "p_one",
+    "negative_r",
+    "negative_kappa",
+    "negative_amplitude",
+    "nonfinite_child",
+    "monotonicity_violation",
+    "negative_prior",
+    "prior_above_one",
+    "unknown_action",
+    "invalid_observation",
+    "budget_overdraw",
+    "negative_budget"
+  ],
+  "rejection_count": 14,
+  "boundary_probe": "budget_units=1/2, steps_left=3 must force Emit without transitions",
+  "numerical_evidence": "ordinary F64 and Decimal computations; no outward-rounded interval coverage; mathematical theorems are proved separately",
+  "failure_policy": "one first execution after source freeze; retain all processed candidate rows, failure details, and result files; do not alter protocol or thresholds under the same identity",
+  "output_files": [
+    "PRIMARY_BELLMAN.json",
+    "DECIMAL_100.json",
+    "DECIMAL_140.json",
+    "ALL_POLICIES_100.csv.gz",
+    "ALL_POLICIES_140.csv.gz",
+    "LOCAL_100.json",
+    "LOCAL_140.json",
+    "QUALIFICATION.json",
+    "RESULT_MANIFEST.json"
+  ]
+}
