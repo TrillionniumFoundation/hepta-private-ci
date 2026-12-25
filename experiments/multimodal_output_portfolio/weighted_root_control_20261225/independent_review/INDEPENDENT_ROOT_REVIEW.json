@@ -1,0 +1,119 @@
+{
+  "reviewer": "math_research",
+  "passed": true,
+  "profile": "hepta.qvi.weighted-visible-control.v1.h1.eta4.floor1_16.cap40",
+  "source_manifest_sha256": "94708180c32015a1358dcf739fcb205d631cb43662d8f0608813dc1eb97ae0a8",
+  "qualification_sha256": "4d9c109a0792b07ddb67f1a780c8fa35bea8c5532b3928e02d342041a1d2de29",
+  "result_manifest_sha256": "2eae58d4e6f4b0a1a8dbf7e8468c89b2de3648efb2a188402d6db6ca86e5f2dc",
+  "checked_execution_files": 13,
+  "checked_reference_files": 64,
+  "checked_result_files": 4,
+  "source_and_results_rehashed_independently": true,
+  "full_physics_or_finite_difference_qualification_rerun_by_reviewer": false,
+  "independent_decimal90_exported_path_checks": {
+    "baseline": {
+      "decimal90_external_net_ce": "0.50411516996113297496616456213669355844048951091629092373573826488076719926864636939461123",
+      "stated_binary64_ce": 0.504115169961133,
+      "absolute_difference": 6.115886930616544e-17,
+      "complete_path_count": 42,
+      "maximum_path_work": 40,
+      "decimal90_gain_vs_baseline": "0E-89"
+    },
+    "candidate_0": {
+      "decimal90_external_net_ce": "0.504115582545254918425925761274086865038412534396641840764479793742077027609175263712886432",
+      "stated_binary64_ce": 0.5041155825452549,
+      "absolute_difference": 1.512425772439947e-17,
+      "complete_path_count": 42,
+      "maximum_path_work": 40,
+      "decimal90_gain_vs_baseline": "4.12584121943459761199137393306597923023480350917028741528861309828340528894318275202E-7"
+    },
+    "candidate_1": {
+      "decimal90_external_net_ce": "0.50411929596970664099761989874307618284710658065621558828614270921452732433699869436909755",
+      "stated_binary64_ce": 0.5041192959697067,
+      "absolute_difference": 8.562575175218742e-17,
+      "complete_path_count": 42,
+      "maximum_path_work": 40,
+      "decimal90_gain_vs_baseline": "0.00000412600857366603145533660638262440661706973992466455040444433376012506835232497448632"
+    },
+    "candidate_2": {
+      "decimal90_external_net_ce": "0.50415644669937622855291540406716092805983398842505661830160315881758247914691541911831799",
+      "stated_binary64_ce": 0.5041564466993762,
+      "absolute_difference": 2.4629167296440127e-17,
+      "complete_path_count": 42,
+      "maximum_path_work": 40,
+      "decimal90_gain_vs_baseline": "0.00004127673824325358675084193046736961934447750876569456586489393681527987826904972370676"
+    }
+  },
+  "retained_same_anchor_raw_sgd_checks": [
+    {
+      "index": 0,
+      "raw_step": 0.001,
+      "maximum_absolute_difference_by_block": {
+        "encoder_w": 0.0,
+        "encoder_b": 0.0,
+        "body": 0.0,
+        "adapter": 0.0,
+        "driver_raw": 0.0,
+        "actor_w": 0.0,
+        "actor_b": 0.0,
+        "head_w": 0.0,
+        "head_b": 0.0
+      }
+    },
+    {
+      "index": 1,
+      "raw_step": 0.01,
+      "maximum_absolute_difference_by_block": {
+        "encoder_w": 0.0,
+        "encoder_b": 0.0,
+        "body": 0.0,
+        "adapter": 0.0,
+        "driver_raw": 0.0,
+        "actor_w": 0.0,
+        "actor_b": 0.0,
+        "head_w": 0.0,
+        "head_b": 0.0
+      }
+    },
+    {
+      "index": 2,
+      "raw_step": 0.1,
+      "maximum_absolute_difference_by_block": {
+        "encoder_w": 0.0,
+        "encoder_b": 0.0,
+        "body": 0.0,
+        "adapter": 0.0,
+        "driver_raw": 0.0,
+        "actor_w": 0.0,
+        "actor_b": 0.0,
+        "head_w": 0.0,
+        "head_b": 0.0
+      }
+    }
+  ],
+  "selected_candidate_recomputed": "candidate_2",
+  "reported_qualification": {
+    "gradient_comparisons": 48,
+    "maximum_scaled_gradient_error": 1.2396919428503406e-11,
+    "negative_controls": 7,
+    "lazy_executions": 42,
+    "lazy_maximum_state_or_head_error": 1.5265566588595902e-16,
+    "admission_rejections": 19,
+    "billed_failed_attempts": 2
+  },
+  "source_review_findings": [
+    "Conditional weighted implicit backups occur within each action before the floor-policy entropic action mixture and the final context CE.",
+    "Current refinement fees, terminal fees, and initialization fees are charged at their declared separate locations; no flat total-cost subtraction is duplicated inside the recursive NDU.",
+    "The complete loss VJP includes actor score and actor input, endogenous preference input, fixed innovation-law input, child state carry, initial active deposition, encoder and original terminal law/copy input chains.",
+    "The original nine model blocks alone are proposed for optimization. Target-law and executed innovation-law parameters remain fixed; input derivatives are retained.",
+    "Lazy runtime samples the actor before evaluating only the selected innovation kernel and physical branch. Encoding and head computation are charged before attempted work, including observed overflow failures.",
+    "Physical flat CE is a distinct external task constraint/diagnostic. The accepted proposal is still selected by recursive NDU among the predeclared eligible candidates."
+  ],
+  "limits": [
+    "The independent Decimal calculation conditions on exported binary64 terminal CE values and log path masses; it does not recompute the entire physical dynamics in real arithmetic.",
+    "Neither Decimal precision nor the 1e-10 selection margin is an outward-rounded machine-coverage guarantee.",
+    "The qualification uses two public synthetic contexts and an explicitly executed synthetic innovation law. It is not a natural-media, holdout-population, or learned external-feedback result.",
+    "A correct full-root derivative and local improving proposals do not prove a shared-neural-parameter global optimum.",
+    "The floor Bellman theorem optimizes only the fixed-model full-visible-state policy closure; it does not solve the separate complete-policy external CE constraint."
+  ]
+}
