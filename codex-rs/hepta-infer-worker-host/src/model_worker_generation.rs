@@ -150,6 +150,13 @@ impl GenerationWorkerSessionV1 {
         self.control.completion()
     }
 
+    /// Borrows this session's owner records without recording or executing work.
+    /// Modeled units and caller completion are not physical MAC, decoder, or
+    /// complete-policy evidence.
+    pub fn observed_path(&self) -> codex_hepta_ndu::GenerationOwnerObservedPathV1<'_> {
+        self.control.observed_path()
+    }
+
     pub fn plan(&self) -> Result<GenerationExecutionDecisionV1, GenerationWorkerErrorV1> {
         Ok(self.control.plan(self.control.snapshot())?)
     }
