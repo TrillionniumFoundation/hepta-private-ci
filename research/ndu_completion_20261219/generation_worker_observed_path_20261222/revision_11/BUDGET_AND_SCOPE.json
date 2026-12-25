@@ -1,0 +1,106 @@
+{
+  "schema": "ndu.worker.v11.budget-and-scope.v1",
+  "code_delta": {
+    "files": 8,
+    "hunks": 21,
+    "added": 207,
+    "removed": 21,
+    "total_changed": 228,
+    "helper_total_lines": 382,
+    "existing_helper_lines": 207,
+    "existing_worker_inputs_file_lines": 580,
+    "worker_inputs_only_one_changed_line": true
+  },
+  "fixed_evidence_read_passes": {
+    "v9": {
+      "files": 13,
+      "bytes": 4319214,
+      "passes": 2,
+      "total": 8638428
+    },
+    "isolation": {
+      "files": 7,
+      "bytes": 104806,
+      "passes": 2,
+      "total": 209612
+    },
+    "total": 9639104,
+    "v10_and_observation": {
+      "files": 4,
+      "bytes": 284802,
+      "passes": 2,
+      "total": 569604
+    },
+    "rules_isolation": {
+      "files": 7,
+      "bytes": 110730,
+      "passes": 2,
+      "total": 221460
+    },
+    "total_reads": 62,
+    "new_returned_bytes": 791064,
+    "new_reads": 22
+  },
+  "macro_write": {
+    "backup": 6776,
+    "temporary": 6810,
+    "total": 13586,
+    "replace_additional_bytes": 0,
+    "resource_bytes_written": 0,
+    "whole_tree_bytes": 110391927,
+    "readback_and_manifest_charged": true
+  },
+  "metadata_structure_estimate": {
+    "v9_actual_bytes": 2428670,
+    "closure_shape_increment": 2065401,
+    "subtotal": 4494071,
+    "tree_manifest_expected_bytes": 1782434,
+    "not_actual_v10_output": true,
+    "not_complete_upper_bound": true,
+    "current_v11_size_upper_bound": null,
+    "historical_only": true
+  },
+  "estimate_is_not_future_success_or_complete_upper_bound": true,
+  "actual_cumulative_gate": 8388608,
+  "numeric_limits": {
+    "H_seconds": 1800,
+    "work_seconds": 1680,
+    "final_seconds": 1760,
+    "shared_Cargo_seconds": 1500,
+    "memory_bytes": 4294967296,
+    "cpu_percent": 200,
+    "read_cap_bytes": 8589934592,
+    "read_cap_calls": 200000,
+    "write_cap_bytes": 1073741824,
+    "metadata_cap_bytes": 8388608,
+    "output_cap_bytes": 1073741824,
+    "output_file_cap": 256,
+    "aggregate_disk_bytes": 21474836480,
+    "active_disk_bytes": 12884901888,
+    "minimum_free_bytes": 12884901888,
+    "scan_attempts": 600
+  },
+  "bootstrap": {
+    "files": 64,
+    "returned_bytes": 1939248,
+    "per_read_extra_byte_reservation": true,
+    "summed_request_upper": 1939312,
+    "cap_bytes": 4194304,
+    "cap_calls": 64
+  },
+  "historical_failed_metadata_preserved": true,
+  "Cargo_may_add_local_links": true,
+  "six_known_names_observed_first_last": "r2 six and r3 six, independent two passes",
+  "full_cache_gates_remain_required": true,
+  "original40_case_block_same": true,
+  "new_encoder8_and_thin4_excluded": true,
+  "source_only": true,
+  "author_H": 0,
+  "author_host": 0,
+  "author_refs": 0,
+  "initial_retained_metadata_is_current_v11": true,
+  "complete_disk_roots": 13,
+  "retained_repair_roots": 1,
+  "future_actual_H": null,
+  "future_actual_cases": null
+}
