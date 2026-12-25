@@ -24,7 +24,7 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def build(assembler, tmp):
+def build(assembler, tmp, filename="classify.hepta", generate=make):
     src = Path(assembler).resolve()
     if (
         subprocess.check_output(
@@ -51,8 +51,8 @@ def build(assembler, tmp):
     from hepta.hia_agent_assembly import assemble_program
     from hepta.hia_program_native import emit_program_machine
 
-    raw = Path("classify.hepta").read_bytes()
-    if raw != make().encode():
+    raw = Path(filename).read_bytes()
+    if raw != generate().encode():
         raise ValueError("generated program differs")
     prog = assemble_program(raw)
     obj = emit_program_machine(prog, foreign_buffer_exports=(("classify", 1 << 20),))
@@ -145,11 +145,11 @@ def reference(X, M):
     return result
 
 
-def invoke(f, X, M):
+def invoke(f, X, M, total=TOTAL):
     assert (
         X.flags.c_contiguous and M.flags.c_contiguous and X.dtype == M.dtype == np.int64
     )
-    Y = np.empty((len(X), TOTAL), dtype=X.dtype)
+    Y = np.empty((len(X), total), dtype=X.dtype)
     pred = np.empty(len(X), dtype=np.int64)
     x, m, y = X.ctypes.data, M.ctypes.data, Y.ctypes.data
     sx, sy = X.strides[0], Y.strides[0]
@@ -158,8 +158,8 @@ def invoke(f, X, M):
     return Y, pred
 
 
-def guards(f, x, m):
-    y = np.full((TOTAL,), 47, dtype=np.int64)
+def guards(f, x, m, total=TOTAL):
+    y = np.full((total,), 47, dtype=np.int64)
     args = [x.ctypes.data, x.nbytes, m.ctypes.data, m.nbytes, y.ctypes.data, y.nbytes]
     for j in [1, 3, 5]:
         wrong = args.copy()
