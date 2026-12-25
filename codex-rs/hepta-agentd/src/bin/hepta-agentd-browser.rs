@@ -1,22 +1,27 @@
 //! Explicit Agentd-owned product caller for `browser.servo`.
 //!
-//! This one-shot host deliberately has no Browser listener. It opens the real
+//! This host deliberately has no Browser listener. Its default one-shot mode
+//! opens the real
 //! persistent final-use authority, verifies the selected Browser service and
 //! Servo worker artifacts, starts the private Browser child, performs one
 //! bounded module-port call, and reports its original result. Normal process
 //! exit then waits for the original service child and reader to settle. Unknown
 //! exit may retain this host indefinitely; that cleanup wait does not extend a
-//! business call's budget or establish success. Daemon activation can reuse the
-//! same port once a live revocation owner is composed; it must not invent a
-//! permissive default authority.
+//! business call's budget or establish success. Explicit --stream mode retains
+//! that same port across bounded calls and requires a trusted live revocation
+//! feed. A port error ends the stream without replacing the original child.
 
 use std::collections::BTreeSet;
+use std::io::BufReader;
+use std::io::BufWriter;
 use std::io::Read;
 use std::io::Write;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
 use codex_hepta_agentd::BrowserFinalUseInvocation;
+#[cfg(any(unix, windows))]
+use codex_hepta_agentd::BrowserRevocationFeed;
 use codex_hepta_agentd::BrowserServoCall;
 use codex_hepta_agentd::BrowserServoMethod;
 use codex_hepta_agentd::BrowserServoPort;
@@ -28,6 +33,9 @@ use codex_hepta_contracts::FinalUseRevocations;
 use codex_hepta_contracts::SignedFinalUseGrant;
 use serde::Deserialize;
 use serde_json::Value;
+
+#[path = "../browser_servo_product_stream.rs"]
+mod product_stream;
 
 const MAX_HOST_CONFIG_BYTES: u64 = 65_536;
 const MAX_CALL_BYTES: u64 = 65_536;
@@ -41,6 +49,7 @@ struct HostConfig {
     authority_epoch: u64,
     revocation_revision: u64,
     revoked_grant_ids: BTreeSet<String>,
+    revocation_feed_path: Option<PathBuf>,
     node_path: PathBuf,
     service_path: PathBuf,
     service_sha256: String,
@@ -106,17 +115,33 @@ fn main() -> ExitCode {
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = std::env::args_os().skip(1);
-    let config_path = args
-        .next()
-        .ok_or("usage: hepta-agentd-browser HOST_CONFIG.json < CALL.json")?;
+    let usage = "usage: hepta-agentd-browser [--stream] HOST_CONFIG.json";
+    let first = args.next().ok_or(usage)?;
+    let stream = first == "--stream";
+    let config_path = if stream {
+        args.next().ok_or(usage)?
+    } else {
+        first
+    };
     if args.next().is_some() {
-        return Err("usage: hepta-agentd-browser HOST_CONFIG.json < CALL.json".into());
+        return Err(usage.into());
     }
     let config: HostConfig = serde_json::from_slice(&bounded_file(
         PathBuf::from(config_path),
         MAX_HOST_CONFIG_BYTES,
     )?)?;
-    let call: HostCall = serde_json::from_slice(&bounded_stdin(MAX_CALL_BYTES)?)?;
+    if stream && config.revocation_feed_path.is_none() {
+        return Err("--stream requires revocation_feed_path in the trusted host config".into());
+    }
+    #[cfg(not(any(unix, windows)))]
+    if config.revocation_feed_path.is_some() {
+        return Err("live Browser revocation feeds require Unix or Windows".into());
+    }
+    let single_call: Option<HostCall> = if stream {
+        None
+    } else {
+        Some(serde_json::from_slice(&bounded_stdin(MAX_CALL_BYTES)?)?)
+    };
 
     let authority = FinalUseAuthority::open_state_dir(
         &config.authority_state_dir,
@@ -128,6 +153,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             revoked_grant_ids: config.revoked_grant_ids,
         },
     )?;
+    #[cfg(any(unix, windows))]
+    let feed = config
+        .revocation_feed_path
+        .map(|path| BrowserRevocationFeed::start(authority.clone(), path))
+        .transpose()?;
     let process = BrowserServoProcessConfig {
         node_path: config.node_path,
         service_path: config.service_path,
@@ -141,6 +171,30 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     };
     let transport = ChildBrowserTransport::spawn(&process)?;
     let port = BrowserServoPort::new(authority, transport);
+    if stream {
+        let mut input = BufReader::new(std::io::stdin().lock());
+        let mut output = BufWriter::new(std::io::stdout().lock());
+        product_stream::run(&mut input, &mut output, |call| {
+            let request =
+                request_for(call).map_err(product_stream::CallFailure::before_dispatch)?;
+            #[cfg(any(unix, windows))]
+            refresh_for(&request, feed.as_ref())
+                .map_err(product_stream::CallFailure::before_dispatch)?;
+            port.call(request)
+                .map_err(product_stream::CallFailure::after_dispatch)
+        })?;
+        return Ok(());
+    }
+    let request = request_for(single_call.ok_or("missing single Browser call")?)?;
+    #[cfg(any(unix, windows))]
+    refresh_for(&request, feed.as_ref())?;
+    let result = port.call(request)?;
+    serde_json::to_writer(std::io::stdout(), &result)?;
+    println!();
+    Ok(())
+}
+
+fn request_for(call: HostCall) -> Result<BrowserServoCall, Box<dyn std::error::Error>> {
     let module_method = call.method.module_method();
     let request = if matches!(module_method, BrowserServoMethod::NavigateOrAct) {
         let signed_grant = call
@@ -162,9 +216,19 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         }
         BrowserServoCall::read(module_method, call.input)?
     };
-    let result = port.call(request)?;
-    serde_json::to_writer(std::io::stdout(), &result)?;
-    println!();
+    Ok(request)
+}
+
+#[cfg(any(unix, windows))]
+fn refresh_for(
+    request: &BrowserServoCall,
+    feed: Option<&BrowserRevocationFeed>,
+) -> Result<(), Box<dyn std::error::Error>> {
+    if matches!(request.method, BrowserServoMethod::NavigateOrAct) {
+        if let Some(feed) = feed {
+            feed.refresh_now()?;
+        }
+    }
     Ok(())
 }
 

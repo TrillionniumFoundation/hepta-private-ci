@@ -1,0 +1,4115 @@
+{
+  "backward_steps": 0,
+  "bootstrap_csv_comparison": {
+    "actual": {
+      "bytes": 89231,
+      "sha256": "2dd6487ad3f194833ae9bfc0fbbed23253b6e10ef065a0ba8aaf028c66bed96a"
+    },
+    "actual_rows": 721,
+    "all_fields_agree_within_fixed_tolerance": true,
+    "byte_identical": true,
+    "expected": {
+      "bytes": 89231,
+      "sha256": "2dd6487ad3f194833ae9bfc0fbbed23253b6e10ef065a0ba8aaf028c66bed96a"
+    },
+    "expected_rows": 721,
+    "max_numeric_absolute_difference": {
+      "approximate": 0.0,
+      "denominator": 1,
+      "numerator": 0
+    },
+    "numeric_mismatches_above_1e_minus_9": [],
+    "structural_mismatches": []
+  },
+  "checkpoint_deserializations": 0,
+  "child_cpu_seconds": 0.8009869999999999,
+  "child_max_rss_kib": 69404,
+  "complete": true,
+  "coordinator_cpu_seconds_before_result_write": 0.270420526,
+  "freeze": {
+    "bytes": 719,
+    "sha256": "1a48303d554cd35b7f9714f4399a4aa18637a57d4e538a3c2514fed30262cb4f"
+  },
+  "input_identity_after_unchanged": true,
+  "input_manifest": {
+    "bytes": 19821,
+    "sha256": "a2444070fc9789b4543dbb94231c5ba1331bab11c5a428dc4170bc53e5cf77f4"
+  },
+  "inventory": {
+    "candidate_test_flag_mismatches": [],
+    "groups": {
+      "architecture": {
+        "CNN 8-16 channels": {
+          "accepted": 35,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.3817907622619048,
+            "denominator": 8400000000,
+            "numerator": 3207042403
+          },
+          "gain_observed_count": 84,
+          "heldout_recorded_false": 25,
+          "heldout_recorded_true": 33,
+          "heldout_unknown": 26,
+          "rows": 84,
+          "source_sha256_count": 8
+        },
+        "MLP 784-256-128-10": {
+          "accepted": 34,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.7076993223611111,
+            "denominator": 7200000000,
+            "numerator": 5095435121
+          },
+          "gain_observed_count": 72,
+          "heldout_recorded_false": 24,
+          "heldout_recorded_true": 29,
+          "heldout_unknown": 19,
+          "rows": 72,
+          "source_sha256_count": 6
+        },
+        "MLP 784-32-10": {
+          "accepted": 78,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 1.0070751649260041,
+            "denominator": 47300000000,
+            "numerator": 47634655301
+          },
+          "gain_observed_count": 473,
+          "heldout_recorded_false": 227,
+          "heldout_recorded_true": 71,
+          "heldout_unknown": 175,
+          "rows": 473,
+          "source_sha256_count": 33
+        }
+      },
+      "dataset": {
+        "Fashion-MNIST": {
+          "accepted": 64,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 1.0202662721893492,
+            "denominator": 6760,
+            "numerator": 6897
+          },
+          "gain_observed_count": 338,
+          "heldout_recorded_false": 198,
+          "heldout_recorded_true": 53,
+          "heldout_unknown": 87,
+          "rows": 338,
+          "source_sha256_count": 26
+        },
+        "MNIST": {
+          "accepted": 83,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.7371866950171821,
+            "denominator": 1164000000,
+            "numerator": 858085313
+          },
+          "gain_observed_count": 291,
+          "heldout_recorded_false": 78,
+          "heldout_recorded_true": 80,
+          "heldout_unknown": 133,
+          "rows": 291,
+          "source_sha256_count": 21
+        }
+      },
+      "deficiency": {
+        "Healthy control": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 48,
+          "heldout_recorded_false": 20,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 28,
+          "rows": 48,
+          "source_sha256_count": 6
+        },
+        "Output bias reduced by 3": {
+          "accepted": 39,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.33506692,
+            "denominator": 25000000,
+            "numerator": 8376673
+          },
+          "gain_observed_count": 136,
+          "heldout_recorded_false": 65,
+          "heldout_recorded_true": 37,
+          "heldout_unknown": 34,
+          "rows": 136,
+          "source_sha256_count": 11
+        },
+        "Output rows and biases swapped": {
+          "accepted": 16,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 6.305036266739131,
+            "denominator": 4600000000,
+            "numerator": 29003166827
+          },
+          "gain_observed_count": 46,
+          "heldout_recorded_false": 17,
+          "heldout_recorded_true": 16,
+          "heldout_unknown": 13,
+          "rows": 46,
+          "source_sha256_count": 4
+        },
+        "Target excluded from rotation augmentation": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 24,
+          "heldout_recorded_false": 17,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 7,
+          "rows": 24,
+          "source_sha256_count": 4
+        },
+        "Target undersampled to 1%": {
+          "accepted": 57,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.7128129212027492,
+            "denominator": 29100000000,
+            "numerator": 20742856007
+          },
+          "gain_observed_count": 291,
+          "heldout_recorded_false": 126,
+          "heldout_recorded_true": 49,
+          "heldout_unknown": 116,
+          "rows": 291,
+          "source_sha256_count": 14
+        },
+        "Target undersampled to 10%": {
+          "accepted": 35,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.19454760464285714,
+            "denominator": 2800000000,
+            "numerator": 544733293
+          },
+          "gain_observed_count": 84,
+          "heldout_recorded_false": 31,
+          "heldout_recorded_true": 31,
+          "heldout_unknown": 22,
+          "rows": 84,
+          "source_sha256_count": 8
+        }
+      },
+      "editable_parameters": {
+        "all weights and biases": {
+          "accepted": 123,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 1.2417774634059946,
+            "denominator": 36700000000,
+            "numerator": 45573232907
+          },
+          "gain_observed_count": 367,
+          "heldout_recorded_false": 155,
+          "heldout_recorded_true": 111,
+          "heldout_unknown": 101,
+          "rows": 367,
+          "source_sha256_count": 31
+        },
+        "weights only; all biases frozen": {
+          "accepted": 24,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.39556869916030535,
+            "denominator": 13100000000,
+            "numerator": 5181949959
+          },
+          "gain_observed_count": 262,
+          "heldout_recorded_false": 121,
+          "heldout_recorded_true": 22,
+          "heldout_unknown": 119,
+          "rows": 262,
+          "source_sha256_count": 19
+        }
+      },
+      "editor": {
+        "astra": {
+          "accepted": 83,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 2.8394096144537815,
+            "denominator": 2975000000,
+            "numerator": 8447243603
+          },
+          "gain_observed_count": 119,
+          "heldout_recorded_false": 44,
+          "heldout_recorded_true": 74,
+          "heldout_unknown": 1,
+          "rows": 119,
+          "source_sha256_count": 43
+        },
+        "gemma12": {
+          "accepted": 4,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.07313559322033898,
+            "denominator": 11800,
+            "numerator": 863
+          },
+          "gain_observed_count": 118,
+          "heldout_recorded_false": 52,
+          "heldout_recorded_true": 2,
+          "heldout_unknown": 64,
+          "rows": 118,
+          "source_sha256_count": 35
+        },
+        "gemma12_json": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 21,
+          "heldout_recorded_false": 21,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 0,
+          "rows": 21,
+          "source_sha256_count": 15
+        },
+        "gemma12_original": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 21,
+          "heldout_recorded_false": 0,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 21,
+          "rows": 21,
+          "source_sha256_count": 15
+        },
+        "gemma31": {
+          "accepted": 47,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 1.480906167122302,
+            "denominator": 13900000000,
+            "numerator": 20584595723
+          },
+          "gain_observed_count": 139,
+          "heldout_recorded_false": 86,
+          "heldout_recorded_true": 46,
+          "heldout_unknown": 7,
+          "rows": 139,
+          "source_sha256_count": 47
+        },
+        "qwen": {
+          "accepted": 13,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.03320202322274882,
+            "denominator": 2110000000,
+            "numerator": 70056269
+          },
+          "gain_observed_count": 211,
+          "heldout_recorded_false": 73,
+          "heldout_recorded_true": 11,
+          "heldout_unknown": 127,
+          "rows": 211,
+          "source_sha256_count": 45
+        }
+      },
+      "labeled_repair_available": {
+        "False": {
+          "accepted": 4,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.05706943431578947,
+            "denominator": 4750000000,
+            "numerator": 271079813
+          },
+          "gain_observed_count": 95,
+          "heldout_recorded_false": 70,
+          "heldout_recorded_true": 4,
+          "heldout_unknown": 21,
+          "rows": 95,
+          "source_sha256_count": 17
+        },
+        "True": {
+          "accepted": 143,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 1.037359048670412,
+            "denominator": 53400000000,
+            "numerator": 55394973199
+          },
+          "gain_observed_count": 534,
+          "heldout_recorded_false": 206,
+          "heldout_recorded_true": 129,
+          "heldout_unknown": 199,
+          "rows": 534,
+          "source_sha256_count": 44
+        }
+      },
+      "model": {
+        "Qwen/Qwen3-VL-8B-Instruct": {
+          "accepted": 13,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.03320202322274882,
+            "denominator": 2110000000,
+            "numerator": 70056269
+          },
+          "gain_observed_count": 211,
+          "heldout_recorded_false": 73,
+          "heldout_recorded_true": 11,
+          "heldout_unknown": 127,
+          "rows": 211,
+          "source_sha256_count": 45
+        },
+        "google/gemma-4-12B-it-qat-q4_0-gguf": {
+          "accepted": 4,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0539375,
+            "denominator": 16000,
+            "numerator": 863
+          },
+          "gain_observed_count": 160,
+          "heldout_recorded_false": 73,
+          "heldout_recorded_true": 2,
+          "heldout_unknown": 85,
+          "rows": 160,
+          "source_sha256_count": 45
+        },
+        "google/gemma-4-31B-it": {
+          "accepted": 47,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 1.480906167122302,
+            "denominator": 13900000000,
+            "numerator": 20584595723
+          },
+          "gain_observed_count": 139,
+          "heldout_recorded_false": 86,
+          "heldout_recorded_true": 46,
+          "heldout_unknown": 7,
+          "rows": 139,
+          "source_sha256_count": 47
+        },
+        "gpt-6-astra": {
+          "accepted": 83,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 2.8394096144537815,
+            "denominator": 2975000000,
+            "numerator": 8447243603
+          },
+          "gain_observed_count": 119,
+          "heldout_recorded_false": 44,
+          "heldout_recorded_true": 74,
+          "heldout_unknown": 1,
+          "rows": 119,
+          "source_sha256_count": 43
+        }
+      },
+      "prompt_disclosure": {
+        "blind": {
+          "accepted": 33,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.757472983375,
+            "denominator": 8000000000,
+            "numerator": 6059783867
+          },
+          "gain_observed_count": 80,
+          "heldout_recorded_false": 23,
+          "heldout_recorded_true": 29,
+          "heldout_unknown": 28,
+          "rows": 80,
+          "source_sha256_count": 18
+        },
+        "cause_known": {
+          "accepted": 47,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 1.080303646125,
+            "denominator": 8000000000,
+            "numerator": 8642429169
+          },
+          "gain_observed_count": 80,
+          "heldout_recorded_false": 21,
+          "heldout_recorded_true": 43,
+          "heldout_unknown": 16,
+          "rows": 80,
+          "source_sha256_count": 18
+        },
+        "dataset_known": {
+          "accepted": 67,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.8792093771641791,
+            "denominator": 6700000000,
+            "numerator": 5890702827
+          },
+          "gain_observed_count": 469,
+          "heldout_recorded_false": 232,
+          "heldout_recorded_true": 61,
+          "heldout_unknown": 176,
+          "rows": 469,
+          "source_sha256_count": 47
+        }
+      },
+      "status": {
+        "abstained": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 171,
+          "heldout_recorded_false": 171,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 0,
+          "rows": 171,
+          "source_sha256_count": 34
+        },
+        "budget_exhausted": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 36,
+          "heldout_recorded_false": 0,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 36,
+          "rows": 36,
+          "source_sha256_count": 23
+        },
+        "context_exhaustion": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 67,
+          "heldout_recorded_false": 0,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 67,
+          "rows": 67,
+          "source_sha256_count": 32
+        },
+        "execution_failure": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 2,
+          "heldout_recorded_false": 0,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 2,
+          "rows": 2,
+          "source_sha256_count": 2
+        },
+        "invalid_submission": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 20,
+          "heldout_recorded_false": 0,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 20,
+          "rows": 20,
+          "source_sha256_count": 12
+        },
+        "protocol_violation": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 95,
+          "heldout_recorded_false": 0,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 95,
+          "rows": 95,
+          "source_sha256_count": 41
+        },
+        "valid_not_improved": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 91,
+          "heldout_recorded_false": 91,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 0,
+          "rows": 91,
+          "source_sha256_count": 27
+        },
+        "valid_repair": {
+          "accepted": 147,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 3.805247130952381,
+            "denominator": 84000000,
+            "numerator": 319640759
+          },
+          "gain_observed_count": 147,
+          "heldout_recorded_false": 14,
+          "heldout_recorded_true": 133,
+          "heldout_unknown": 0,
+          "rows": 147,
+          "source_sha256_count": 33
+        }
+      },
+      "study": {
+        "core_evidence": {
+          "accepted": 6,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 6.013333333333334,
+            "denominator": 75,
+            "numerator": 451
+          },
+          "gain_observed_count": 18,
+          "heldout_recorded_false": 12,
+          "heldout_recorded_true": 6,
+          "heldout_unknown": 0,
+          "rows": 18,
+          "source_sha256_count": 6
+        },
+        "core_original": {
+          "accepted": 14,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 1.3247619047619048,
+            "denominator": 1050,
+            "numerator": 1391
+          },
+          "gain_observed_count": 105,
+          "heldout_recorded_false": 55,
+          "heldout_recorded_true": 13,
+          "heldout_unknown": 37,
+          "rows": 105,
+          "source_sha256_count": 15
+        },
+        "core_severity": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 12,
+          "heldout_recorded_false": 12,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 0,
+          "rows": 12,
+          "source_sha256_count": 3
+        },
+        "gemma12_campaign": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 58,
+          "heldout_recorded_false": 3,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 55,
+          "rows": 58,
+          "source_sha256_count": 21
+        },
+        "guided": {
+          "accepted": 1,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 1.4330045,
+            "denominator": 2000000,
+            "numerator": 2866009
+          },
+          "gain_observed_count": 3,
+          "heldout_recorded_false": 2,
+          "heldout_recorded_true": 1,
+          "heldout_unknown": 0,
+          "rows": 3,
+          "source_sha256_count": 3
+        },
+        "historical": {
+          "accepted": 64,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 2.3463070011538463,
+            "denominator": 2600000000,
+            "numerator": 6100398203
+          },
+          "gain_observed_count": 78,
+          "heldout_recorded_false": 14,
+          "heldout_recorded_true": 63,
+          "heldout_unknown": 1,
+          "rows": 78,
+          "source_sha256_count": 10
+        },
+        "historical_additional": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 5,
+          "heldout_recorded_false": 0,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 5,
+          "rows": 5,
+          "source_sha256_count": 2
+        },
+        "infrastructure_attempt": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 1,
+          "heldout_recorded_false": 0,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 1,
+          "rows": 1,
+          "source_sha256_count": 1
+        },
+        "interface": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 60,
+          "heldout_recorded_false": 25,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 35,
+          "rows": 60,
+          "source_sha256_count": 9
+        },
+        "legacy_editor_coverage": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 6,
+          "heldout_recorded_false": 6,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 0,
+          "rows": 6,
+          "source_sha256_count": 2
+        },
+        "legacy_guided": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 9,
+          "heldout_recorded_false": 7,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 2,
+          "rows": 9,
+          "source_sha256_count": 3
+        },
+        "legacy_historical": {
+          "accepted": 44,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.761796875,
+            "denominator": 12800,
+            "numerator": 9751
+          },
+          "gain_observed_count": 128,
+          "heldout_recorded_false": 71,
+          "heldout_recorded_true": 34,
+          "heldout_unknown": 23,
+          "rows": 128,
+          "source_sha256_count": 9
+        },
+        "legacy_interface": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 48,
+          "heldout_recorded_false": 24,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 24,
+          "rows": 48,
+          "source_sha256_count": 9
+        },
+        "legacy_rotation": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 12,
+          "heldout_recorded_false": 11,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 1,
+          "rows": 12,
+          "source_sha256_count": 2
+        },
+        "prospective": {
+          "accepted": 8,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.90811424,
+            "denominator": 3125000,
+            "numerator": 2837857
+          },
+          "gain_observed_count": 24,
+          "heldout_recorded_false": 16,
+          "heldout_recorded_true": 8,
+          "heldout_unknown": 0,
+          "rows": 24,
+          "source_sha256_count": 9
+        },
+        "qwen_campaign": {
+          "accepted": 10,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0933728775862069,
+            "denominator": 580000000,
+            "numerator": 54156269
+          },
+          "gain_observed_count": 58,
+          "heldout_recorded_false": 14,
+          "heldout_recorded_true": 8,
+          "heldout_unknown": 36,
+          "rows": 58,
+          "source_sha256_count": 21
+        },
+        "rotation": {
+          "accepted": 0,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.0,
+            "denominator": 1,
+            "numerator": 0
+          },
+          "gain_observed_count": 4,
+          "heldout_recorded_false": 4,
+          "heldout_recorded_true": 0,
+          "heldout_unknown": 0,
+          "rows": 4,
+          "source_sha256_count": 2
+        }
+      },
+      "validation_feedback_visible": {
+        "False": {
+          "accepted": 20,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.5941150768646865,
+            "denominator": 30300000000,
+            "numerator": 18001686829
+          },
+          "gain_observed_count": 303,
+          "heldout_recorded_false": 175,
+          "heldout_recorded_true": 19,
+          "heldout_unknown": 109,
+          "rows": 303,
+          "source_sha256_count": 34
+        },
+        "True": {
+          "accepted": 127,
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 1.163663987607362,
+            "denominator": 8150000000,
+            "numerator": 9483861499
+          },
+          "gain_observed_count": 326,
+          "heldout_recorded_false": 101,
+          "heldout_recorded_true": 114,
+          "heldout_unknown": 111,
+          "rows": 326,
+          "source_sha256_count": 32
+        }
+      }
+    },
+    "known_candidate_test_flag_checks": 409,
+    "matched": {
+      "comparisons": [
+        {
+          "accepted": 53,
+          "archived_gain_difference_pp": {
+            "approximate": -7.407407407407408e-18,
+            "denominator": 135000000000000000,
+            "numerator": -1
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 2.0189729425925926,
+            "denominator": 540000000,
+            "numerator": 1090245389
+          },
+          "gain_observed_count": 54,
+          "heldout_recorded_false": 8,
+          "heldout_recorded_true": 45,
+          "heldout_unknown": 1,
+          "method": "astra",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 54,
+          "sample": "all 18",
+          "source_sha256_count": 18
+        },
+        {
+          "accepted": 2,
+          "archived_gain_difference_pp": {
+            "approximate": -3.703703703703704e-19,
+            "denominator": 2700000000000000000,
+            "numerator": -1
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.03462962962962963,
+            "denominator": 5400,
+            "numerator": 187
+          },
+          "gain_observed_count": 54,
+          "heldout_recorded_false": 22,
+          "heldout_recorded_true": 2,
+          "heldout_unknown": 30,
+          "method": "gemma12",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 54,
+          "sample": "all 18",
+          "source_sha256_count": 18
+        },
+        {
+          "accepted": 33,
+          "archived_gain_difference_pp": {
+            "approximate": 6.666666666666667e-17,
+            "denominator": 15000000000000000,
+            "numerator": 1
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.7128650616666666,
+            "denominator": 600000000,
+            "numerator": 427719037
+          },
+          "gain_observed_count": 54,
+          "heldout_recorded_false": 21,
+          "heldout_recorded_true": 32,
+          "heldout_unknown": 1,
+          "method": "gemma31",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 54,
+          "sample": "all 18",
+          "source_sha256_count": 18
+        },
+        {
+          "accepted": 12,
+          "archived_gain_difference_pp": {
+            "approximate": 7.407407407407408e-19,
+            "denominator": 1350000000000000000,
+            "numerator": 1
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.08560565074074074,
+            "denominator": 2700000000,
+            "numerator": 231135257
+          },
+          "gain_observed_count": 54,
+          "heldout_recorded_false": 14,
+          "heldout_recorded_true": 10,
+          "heldout_unknown": 30,
+          "method": "qwen",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 54,
+          "sample": "all 18",
+          "source_sha256_count": 18
+        },
+        {
+          "accepted": 12,
+          "archived_gain_difference_pp": {
+            "approximate": 1.1055555555555556e-17,
+            "denominator": 18000000000000000000,
+            "numerator": 199
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 1.2171374582691614,
+            "denominator": 18000000000000000000,
+            "numerator": 21908474248844905399
+          },
+          "gain_observed_count": 18,
+          "heldout_recorded_false": 9,
+          "heldout_recorded_true": 9,
+          "heldout_unknown": 0,
+          "method": "scalar_bias",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 18,
+          "sample": "all 18",
+          "source_sha256_count": 18
+        },
+        {
+          "accepted": 35,
+          "archived_gain_difference_pp": {
+            "approximate": 2.2222222222222224e-16,
+            "denominator": 4500000000000000,
+            "numerator": 1
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 2.384497347222222,
+            "denominator": 72000000,
+            "numerator": 171683809
+          },
+          "gain_observed_count": 36,
+          "heldout_recorded_false": 7,
+          "heldout_recorded_true": 28,
+          "heldout_unknown": 1,
+          "method": "astra",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 36,
+          "sample": "undersampled 12",
+          "source_sha256_count": 12
+        },
+        {
+          "accepted": 1,
+          "archived_gain_difference_pp": {
+            "approximate": -1e-18,
+            "denominator": 1000000000000000000,
+            "numerator": -1
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.015,
+            "denominator": 200,
+            "numerator": 3
+          },
+          "gain_observed_count": 36,
+          "heldout_recorded_false": 14,
+          "heldout_recorded_true": 1,
+          "heldout_unknown": 21,
+          "method": "gemma12",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 36,
+          "sample": "undersampled 12",
+          "source_sha256_count": 12
+        },
+        {
+          "accepted": 22,
+          "archived_gain_difference_pp": {
+            "approximate": -1.2222222222222222e-16,
+            "denominator": 90000000000000000,
+            "numerator": -11
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.7181444752777778,
+            "denominator": 3600000000,
+            "numerator": 2585320111
+          },
+          "gain_observed_count": 36,
+          "heldout_recorded_false": 15,
+          "heldout_recorded_true": 21,
+          "heldout_unknown": 0,
+          "method": "gemma31",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 36,
+          "sample": "undersampled 12",
+          "source_sha256_count": 12
+        },
+        {
+          "accepted": 8,
+          "archived_gain_difference_pp": {
+            "approximate": -1.1111111111111111e-18,
+            "denominator": 900000000000000000,
+            "numerator": -1
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.08477730888888889,
+            "denominator": 450000000,
+            "numerator": 38149789
+          },
+          "gain_observed_count": 36,
+          "heldout_recorded_false": 8,
+          "heldout_recorded_true": 7,
+          "heldout_unknown": 21,
+          "method": "qwen",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 36,
+          "sample": "undersampled 12",
+          "source_sha256_count": 12
+        },
+        {
+          "accepted": 12,
+          "archived_gain_difference_pp": {
+            "approximate": 2.1916666666666666e-17,
+            "denominator": 12000000000000000000,
+            "numerator": 263
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.6046171076929697,
+            "denominator": 12000000000000000000,
+            "numerator": 7255405292315636663
+          },
+          "gain_observed_count": 12,
+          "heldout_recorded_false": 2,
+          "heldout_recorded_true": 10,
+          "heldout_unknown": 0,
+          "method": "adam_bias",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 12,
+          "sample": "undersampled 12",
+          "source_sha256_count": 12
+        },
+        {
+          "accepted": 5,
+          "archived_gain_difference_pp": {
+            "approximate": -3.55e-17,
+            "denominator": 2000000000000000000,
+            "numerator": -71
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.300781684151311,
+            "denominator": 2000000000000000000,
+            "numerator": 601563368302622069
+          },
+          "gain_observed_count": 12,
+          "heldout_recorded_false": 10,
+          "heldout_recorded_true": 2,
+          "heldout_unknown": 0,
+          "method": "adam_last_layer",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 12,
+          "sample": "undersampled 12",
+          "source_sha256_count": 12
+        },
+        {
+          "accepted": 7,
+          "archived_gain_difference_pp": {
+            "approximate": 2.1333333333333334e-17,
+            "denominator": 46875000000000000,
+            "numerator": 1
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 0.28411560270298813,
+            "denominator": 750000000000000000,
+            "numerator": 213086702027241091
+          },
+          "gain_observed_count": 12,
+          "heldout_recorded_false": 5,
+          "heldout_recorded_true": 7,
+          "heldout_unknown": 0,
+          "method": "peer_norm",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 12,
+          "sample": "undersampled 12",
+          "source_sha256_count": 12
+        },
+        {
+          "accepted": 8,
+          "archived_gain_difference_pp": {
+            "approximate": 1.1683333333333334e-16,
+            "denominator": 6000000000000000000,
+            "numerator": 701
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 1.9671698556491257,
+            "denominator": 6000000000000000000,
+            "numerator": 11803019133894754901
+          },
+          "gain_observed_count": 12,
+          "heldout_recorded_false": 7,
+          "heldout_recorded_true": 5,
+          "heldout_unknown": 0,
+          "method": "row_scale",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 12,
+          "sample": "undersampled 12",
+          "source_sha256_count": 12
+        },
+        {
+          "accepted": 9,
+          "archived_gain_difference_pp": {
+            "approximate": 1.3891666666666667e-16,
+            "denominator": 12000000000000000000,
+            "numerator": 1667
+          },
+          "gain_mean_of_observed_published_decimals": {
+            "approximate": 1.6987120381492162,
+            "denominator": 12000000000000000000,
+            "numerator": 20384544457790593667
+          },
+          "gain_observed_count": 12,
+          "heldout_recorded_false": 5,
+          "heldout_recorded_true": 7,
+          "heldout_unknown": 0,
+          "method": "scalar_bias",
+          "rounded_record_agreement_1e_minus_6_pp": true,
+          "rows": 12,
+          "sample": "undersampled 12",
+          "source_sha256_count": 12
+        }
+      ],
+      "sessions": 216,
+      "sessions_per_source": 12,
+      "sources": 18,
+      "unit": "shared source checkpoint; sessions are not independent trained networks"
+    },
+    "overall": {
+      "accepted": 147,
+      "gain_mean_of_observed_published_decimals": {
+        "approximate": 0.8893025886327504,
+        "denominator": 2516000000,
+        "numerator": 2237485313
+      },
+      "gain_observed_count": 629,
+      "heldout_recorded_false": 276,
+      "heldout_recorded_true": 133,
+      "heldout_unknown": 220,
+      "rows": 629,
+      "source_sha256_count": 47
+    },
+    "parameters": {
+      "accepted_final_by_category": {
+        "hidden only": 1,
+        "output biases only": 81,
+        "output weights and biases": 37,
+        "output weights only": 28
+      },
+      "accepted_final_rows": 147,
+      "candidate_rows": 1020,
+      "changed_evaluated_by_category": {
+        "hidden and output": 4,
+        "hidden only": 6,
+        "output biases only": 240,
+        "output weights and biases": 203,
+        "output weights only": 128
+      },
+      "changed_evaluated_distinct_source_candidate_pairs": 579,
+      "changed_evaluated_rows": 581,
+      "evaluated_rows_marked_repeated_in_session": 9,
+      "output_only_accepted_final_rows": 146,
+      "output_only_changed_evaluated_rows": 571
+    }
+  },
+  "max_rss_kib": 34376,
+  "model_runs": 0,
+  "new_editor_sessions": 0,
+  "new_edits": 0,
+  "new_holdout_observations": 0,
+  "operation_counts": {
+    "original_entry_points_run": 2,
+    "released_boolean_examples_read": 20000,
+    "released_checkpoint_method_columns": 45
+  },
+  "original_bootstrap": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-I",
+      "-c",
+      "import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_module('submission_analysis.uncertainty',run_name='__main__')",
+      "/tmp/hepta-wsp-3b67-diagnosis-records/upstream"
+    ],
+    "child_system_seconds": 0.046189999999999995,
+    "child_user_seconds": 0.656768,
+    "name": "original_bootstrap",
+    "returncode": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false,
+    "wall_seconds": 0.7350298929995915
+  },
+  "original_reproduce": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-I",
+      "-S",
+      "/tmp/hepta-wsp-3b67-diagnosis-records/upstream/scripts/reproduce.py",
+      "--out",
+      "/tmp/hepta-wsp-3b67-diagnosis-records/results_q1/original_tables"
+    ],
+    "child_system_seconds": 0.019984000000000002,
+    "child_user_seconds": 0.076656,
+    "name": "original_reproduce",
+    "returncode": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 138,
+      "sha256": "31525ac03bc953ce245677092bbf90f4c59deb2ffa51593b780bd2d48b2c9b25"
+    },
+    "timed_out": false,
+    "wall_seconds": 0.11609132000012323
+  },
+  "original_totals": {
+    "accepted": 147,
+    "evaluated_changes": 581,
+    "heldout": 133,
+    "output_only_accepted": 146,
+    "output_only_evaluations": 571,
+    "sessions": 629
+  },
+  "posthoc": true,
+  "prediction_point_analysis_file": {
+    "bytes": 575668,
+    "sha256": "8990d1c0b44c97ff632f3217dc1a2653613a45fc9f40f31184a3bfe8d55e3a05"
+  },
+  "protocol": {
+    "bytes": 4664,
+    "sha256": "3135ba6a5e4627d00f7250f49c7aaf82cd34c2703d2afd65bbe3104678dc95d1"
+  },
+  "runtime": {
+    "cpu_affinity": [
+      0
+    ],
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "schema": "hepta.diagnosis-record-replay.v1",
+  "seed_csv_comparison": {
+    "actual": {
+      "bytes": 3922,
+      "sha256": "b1df9244d27cffab1e52eff537e371c97834659ee20ef6f7b168a83ba349500e"
+    },
+    "actual_rows": 21,
+    "all_fields_agree_within_fixed_tolerance": true,
+    "byte_identical": true,
+    "expected": {
+      "bytes": 3922,
+      "sha256": "b1df9244d27cffab1e52eff537e371c97834659ee20ef6f7b168a83ba349500e"
+    },
+    "expected_rows": 21,
+    "max_numeric_absolute_difference": {
+      "approximate": 0.0,
+      "denominator": 1,
+      "numerator": 0
+    },
+    "numeric_mismatches_above_1e_minus_9": [],
+    "structural_mismatches": []
+  },
+  "source": {
+    "bytes": 27720,
+    "sha256": "5debd40c75c533503aaab21d888b4007f7c04541e7e7b5bc72ffae92f1742e27"
+  },
+  "transfer": {
+    "dependence_note": "15 source cases share dataset/seed initialization groups; descriptive paired differences are not 15 independent replications",
+    "inferential_test": null,
+    "rows": 225,
+    "scope": "published transfer outcomes only; no fresh checkpoints trained in this replay",
+    "seeds": [
+      "4004",
+      "5005",
+      "6006"
+    ],
+    "sources": 15,
+    "summaries": [
+      {
+        "accepted": 11,
+        "by_target": [
+          {
+            "accepted": 1,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.04999999999999999,
+              "denominator": 100000000000000000,
+              "numerator": 4999999999999999
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 2,
+            "heldout_recorded_true": 1,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 1,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.013333333333333641,
+              "denominator": 750000000000000000,
+              "numerator": 10000000000000231
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 2,
+            "heldout_recorded_true": 1,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 3,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.930000000000001,
+              "denominator": 1500000000000000,
+              "numerator": 7395000000000001
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 1,
+            "heldout_recorded_true": 2,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.617592905031083,
+              "denominator": 15000000000000000,
+              "numerator": 69263893575466243
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 5.188840863561991,
+              "denominator": 1000000000000000,
+              "numerator": 5188840863561991
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 2.9599534203852818,
+          "denominator": 7500000000000000000,
+          "numerator": 22199650652889612247
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 5,
+        "heldout_recorded_true": 10,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 2.199999999999991,
+          "denominator": 1000000000000000,
+          "numerator": 2199999999999991
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 0.9678136797334446,
+          "denominator": 75000000000000000,
+          "numerator": 72586025980008343
+        },
+        "method": "adam_single_row",
+        "rows": 15,
+        "selection": "validation",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 9,
+        "by_target": [
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 3,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.070000000000001,
+              "denominator": 1000000000000000,
+              "numerator": 4070000000000001
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 1,
+            "heldout_recorded_true": 2,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.157949184368785,
+              "denominator": 10000000000000000,
+              "numerator": 41579491843687849
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.427032085806977,
+              "denominator": 750000000000000,
+              "numerator": 3320274064355233
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 2.5309962540351525,
+          "denominator": 150000000000000000,
+          "numerator": 379649438105272897
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 7,
+        "heldout_recorded_true": 8,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 2.0999999999999908,
+          "denominator": 2500000000000000,
+          "numerator": 5249999999999977
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 5.151739993986363e-05,
+          "denominator": 3750000000000000000000,
+          "numerator": 193190249774488621
+        },
+        "method": "analytical_local",
+        "rows": 15,
+        "selection": "gate1",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 9,
+        "by_target": [
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 3,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.070000000000001,
+              "denominator": 1000000000000000,
+              "numerator": 4070000000000001
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 1,
+            "heldout_recorded_true": 2,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.157949184368785,
+              "denominator": 10000000000000000,
+              "numerator": 41579491843687849
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.427032085806977,
+              "denominator": 750000000000000,
+              "numerator": 3320274064355233
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 2.5309962540351525,
+          "denominator": 150000000000000000,
+          "numerator": 379649438105272897
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 7,
+        "heldout_recorded_true": 8,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 2.0999999999999908,
+          "denominator": 2500000000000000,
+          "numerator": 5249999999999977
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 5.151739993986363e-05,
+          "denominator": 3750000000000000000000,
+          "numerator": 193190249774488621
+        },
+        "method": "analytical_local",
+        "rows": 15,
+        "selection": "gate2",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 11,
+        "by_target": [
+          {
+            "accepted": 1,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.55,
+              "denominator": 20,
+              "numerator": 11
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 2,
+            "heldout_recorded_true": 1,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 1,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.05333333333333325,
+              "denominator": 4000000000000000,
+              "numerator": 213333333333333
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 2,
+            "heldout_recorded_true": 1,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 3,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 5.410000000000001,
+              "denominator": 1200000000000000,
+              "numerator": 6492000000000001
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.157949184368785,
+              "denominator": 10000000000000000,
+              "numerator": 41579491843687849
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.427032085806977,
+              "denominator": 750000000000000,
+              "numerator": 3320274064355233
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 2.9196629207018194,
+          "denominator": 300000000000000000,
+          "numerator": 875898876210545779
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 7,
+        "heldout_recorded_true": 8,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 2.300000000000002,
+          "denominator": 500000000000000,
+          "numerator": 1150000000000001
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 5.151739993986363e-05,
+          "denominator": 3750000000000000000000,
+          "numerator": 193190249774488621
+        },
+        "method": "analytical_local",
+        "rows": 15,
+        "selection": "validation",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 11,
+        "by_target": [
+          {
+            "accepted": 2,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.5366666666666665,
+              "denominator": 7500000000000000,
+              "numerator": 4024999999999999
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 1,
+            "heldout_recorded_true": 2,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 3,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.843333333333334,
+              "denominator": 500000000000000,
+              "numerator": 2421666666666667
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 1,
+            "heldout_recorded_true": 2,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.157949184368785,
+              "denominator": 10000000000000000,
+              "numerator": 41579491843687849
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.427032085806977,
+              "denominator": 750000000000000,
+              "numerator": 3320274064355233
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 2.7929962540351525,
+          "denominator": 150000000000000000,
+          "numerator": 418949438105272883
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 5,
+        "heldout_recorded_true": 10,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 2.0999999999999908,
+          "denominator": 2500000000000000,
+          "numerator": 5249999999999977
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 0.00012347133318447353,
+          "denominator": 150000000000000000000,
+          "numerator": 18520699977671029
+        },
+        "method": "analytical_local_damped",
+        "rows": 15,
+        "selection": "gate1",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 11,
+        "by_target": [
+          {
+            "accepted": 2,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.5366666666666665,
+              "denominator": 7500000000000000,
+              "numerator": 4024999999999999
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 1,
+            "heldout_recorded_true": 2,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 3,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.843333333333334,
+              "denominator": 500000000000000,
+              "numerator": 2421666666666667
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 1,
+            "heldout_recorded_true": 2,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.157949184368785,
+              "denominator": 10000000000000000,
+              "numerator": 41579491843687849
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.427032085806977,
+              "denominator": 750000000000000,
+              "numerator": 3320274064355233
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 2.7929962540351525,
+          "denominator": 150000000000000000,
+          "numerator": 418949438105272883
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 5,
+        "heldout_recorded_true": 10,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 2.0999999999999908,
+          "denominator": 2500000000000000,
+          "numerator": 5249999999999977
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 0.00012347133318447353,
+          "denominator": 150000000000000000000,
+          "numerator": 18520699977671029
+        },
+        "method": "analytical_local_damped",
+        "rows": 15,
+        "selection": "gate2",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 13,
+        "by_target": [
+          {
+            "accepted": 3,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.9466666666666665,
+              "denominator": 5000000000000000,
+              "numerator": 4733333333333333
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 1,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.05333333333333325,
+              "denominator": 4000000000000000,
+              "numerator": 213333333333333
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 2,
+            "heldout_recorded_true": 1,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 3,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 5.410000000000001,
+              "denominator": 1200000000000000,
+              "numerator": 6492000000000001
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.157949184368785,
+              "denominator": 10000000000000000,
+              "numerator": 41579491843687849
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.427032085806977,
+              "denominator": 750000000000000,
+              "numerator": 3320274064355233
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 2.9989962540351525,
+          "denominator": 12000000000000000,
+          "numerator": 35987955048421831
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 5,
+        "heldout_recorded_true": 10,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 2.300000000000002,
+          "denominator": 500000000000000,
+          "numerator": 1150000000000001
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 0.00012347133318447353,
+          "denominator": 150000000000000000000,
+          "numerator": 18520699977671029
+        },
+        "method": "analytical_local_damped",
+        "rows": 15,
+        "selection": "validation",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 6,
+        "by_target": [
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.1235460731691775,
+              "denominator": 400000000000000,
+              "numerator": 1649418429267671
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.189919346855786,
+              "denominator": 15000000000000000,
+              "numerator": 62848790202836779
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 1.6626930840049925,
+          "denominator": 150000000000000000,
+          "numerator": 249403962600748883
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 9,
+        "heldout_recorded_true": 6,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 0.9689922480620172,
+          "denominator": 2500000000000000,
+          "numerator": 2422480620155043
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 0.0035506929336406754,
+          "denominator": 75000000000000000000,
+          "numerator": 266301970023050663
+        },
+        "method": "analytical_original",
+        "rows": 15,
+        "selection": "gate1",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 6,
+        "by_target": [
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.1235460731691775,
+              "denominator": 400000000000000,
+              "numerator": 1649418429267671
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.189919346855786,
+              "denominator": 15000000000000000,
+              "numerator": 62848790202836779
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 1.6626930840049925,
+          "denominator": 150000000000000000,
+          "numerator": 249403962600748883
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 9,
+        "heldout_recorded_true": 6,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 0.9689922480620172,
+          "denominator": 2500000000000000,
+          "numerator": 2422480620155043
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 0.0035506929336406754,
+          "denominator": 75000000000000000000,
+          "numerator": 266301970023050663
+        },
+        "method": "analytical_original",
+        "rows": 15,
+        "selection": "gate2",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 7,
+        "by_target": [
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 1,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 1.023333333333334,
+              "denominator": 1200000000000000,
+              "numerator": 1228000000000001
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.1235460731691775,
+              "denominator": 400000000000000,
+              "numerator": 1649418429267671
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.189919346855786,
+              "denominator": 15000000000000000,
+              "numerator": 62848790202836779
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 1.8673597506716595,
+          "denominator": 37500000000000000,
+          "numerator": 70025990650187227
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 9,
+        "heldout_recorded_true": 6,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 2.8000000000000025,
+          "denominator": 400000000000000,
+          "numerator": 1120000000000001
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 0.0035506929336406754,
+          "denominator": 75000000000000000000,
+          "numerator": 266301970023050663
+        },
+        "method": "analytical_original",
+        "rows": 15,
+        "selection": "validation",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 7,
+        "by_target": [
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 1,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.2233333333333334,
+              "denominator": 5000000000000000,
+              "numerator": 1116666666666667
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 2,
+            "heldout_recorded_true": 1,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 1.2458487453709395,
+              "denominator": 30000000000000000,
+              "numerator": 37375462361128187
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 1.0635538261997406,
+              "denominator": 10000000000000000,
+              "numerator": 10635538261997407
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 0.5065471809808028,
+          "denominator": 15000000000000000,
+          "numerator": 7598207714712041
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 8,
+        "heldout_recorded_true": 7,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 0.33632286995515237,
+          "denominator": 100000000000000000,
+          "numerator": 33632286995515237
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 0.00019567373310565018,
+          "denominator": 1500000000000000000000,
+          "numerator": 293510599658475257
+        },
+        "method": "peer_norm",
+        "rows": 15,
+        "selection": "validation",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 0,
+        "by_target": [
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 0,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 0,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 15,
+        "heldout_recorded_true": 0,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 0.020263197199892603,
+          "denominator": 7500000000000000000,
+          "numerator": 151973978999194513
+        },
+        "method": "qp_damped",
+        "rows": 15,
+        "selection": "gate1",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 0,
+        "by_target": [
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 0,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 0,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 15,
+        "heldout_recorded_true": 0,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 0.020263197199892603,
+          "denominator": 7500000000000000000,
+          "numerator": 151973978999194513
+        },
+        "method": "qp_damped",
+        "rows": 15,
+        "selection": "gate2",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 14,
+        "by_target": [
+          {
+            "accepted": 3,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 1.2233333333333332,
+              "denominator": 75000000000000000,
+              "numerator": 91749999999999989
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 1,
+            "heldout_recorded_true": 2,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 2,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.04666666666666689,
+              "denominator": 75000000000000000,
+              "numerator": 3500000000000017
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 1,
+            "heldout_recorded_true": 2,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 3,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.846666666666668,
+              "denominator": 400000000000000,
+              "numerator": 1938666666666667
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.475790013892282,
+              "denominator": 500000000000000,
+              "numerator": 2237895006946141
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.891501595094929,
+              "denominator": 1000000000000000,
+              "numerator": 4891501595094929
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 3.096791655130776,
+          "denominator": 250000000000000000,
+          "numerator": 774197913782693929
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 2,
+        "heldout_recorded_true": 13,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 2.100000000000002,
+          "denominator": 500000000000000,
+          "numerator": 1050000000000001
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 0.020263197199892603,
+          "denominator": 7500000000000000000,
+          "numerator": 151973978999194513
+        },
+        "method": "qp_damped",
+        "rows": 15,
+        "selection": "validation",
+        "source_sha256_count": 15
+      },
+      {
+        "accepted": 11,
+        "by_target": [
+          {
+            "accepted": 2,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.8733333333333334,
+              "denominator": 30000000000000000,
+              "numerator": 26200000000000001
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 1,
+            "heldout_recorded_true": 2,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "2"
+          },
+          {
+            "accepted": 0,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 3,
+            "heldout_recorded_true": 0,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "6"
+          },
+          {
+            "accepted": 3,
+            "dataset": "Fashion-MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.5566666666666675,
+              "denominator": 30000000000000000,
+              "numerator": 136700000000000023
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "9"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 3.780162075121947,
+              "denominator": 625000000000000,
+              "numerator": 2362601296951217
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 1,
+            "heldout_recorded_true": 2,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "3"
+          },
+          {
+            "accepted": 3,
+            "dataset": "MNIST",
+            "gain_mean_of_observed_published_decimals": {
+              "approximate": 4.845472349766029,
+              "denominator": 2000000000000000,
+              "numerator": 9690944699532057
+            },
+            "gain_observed_count": 3,
+            "heldout_recorded_false": 0,
+            "heldout_recorded_true": 3,
+            "heldout_unknown": 0,
+            "rows": 3,
+            "source_sha256_count": 3,
+            "target": "7"
+          }
+        ],
+        "gain_mean_of_observed_published_decimals": {
+          "approximate": 2.8111268849775954,
+          "denominator": 10000000000000000,
+          "numerator": 28111268849775953
+        },
+        "gain_observed_count": 15,
+        "heldout_recorded_false": 5,
+        "heldout_recorded_true": 10,
+        "heldout_unknown": 0,
+        "max_recorded_class_loss_pp": {
+          "approximate": 3.2511210762331877,
+          "denominator": 10000000000000000,
+          "numerator": 32511210762331877
+        },
+        "mean_recorded_generation_seconds": {
+          "approximate": 0.0001191037332318956,
+          "denominator": 300000000000000000000,
+          "numerator": 35731119969568681
+        },
+        "method": "row_scale",
+        "rows": 15,
+        "selection": "validation",
+        "source_sha256_count": 15
+      }
+    ],
+    "validation_paired_comparisons": [
+      {
+        "dataset_seed_cluster_means": [
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.25999999999999984,
+              "denominator": 6000000000000000,
+              "numerator": 1559999999999999
+            },
+            "n_targets": 3,
+            "seed": "4004"
+          },
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.21666666666666692,
+              "denominator": 12000000000000000,
+              "numerator": 2600000000000003
+            },
+            "n_targets": 3,
+            "seed": "5005"
+          },
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.543333333333333,
+              "denominator": 1500000000000000000,
+              "numerator": 814999999999999553
+            },
+            "n_targets": 3,
+            "seed": "6006"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": -1.462543861216108,
+              "denominator": 10000000000000000,
+              "numerator": -14625438612161079
+            },
+            "n_targets": 2,
+            "seed": "4004"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": -0.42507808101675376,
+              "denominator": 800000000000000,
+              "numerator": -340062464813403
+            },
+            "n_targets": 2,
+            "seed": "5005"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.0554431946068942,
+              "denominator": 5000000000000000,
+              "numerator": 277215973034471
+            },
+            "n_targets": 2,
+            "seed": "6006"
+          }
+        ],
+        "losses_below_minus_1e_minus_6_pp": 6,
+        "mean_paired_gain_difference_pp": {
+          "approximate": -0.04029049968346237,
+          "denominator": 625000000000000000,
+          "numerator": -25181562302163981
+        },
+        "method": "analytical_local",
+        "n_sources": 15,
+        "paired_rows": [
+          {
+            "case": "fashion_6_5005",
+            "difference_pp": {
+              "approximate": 0.15999999999999975,
+              "denominator": 4000000000000000,
+              "numerator": 639999999999999
+            }
+          },
+          {
+            "case": "fashion_2_6006",
+            "difference_pp": {
+              "approximate": 1.5,
+              "denominator": 100000000000000000,
+              "numerator": 150000000000000003
+            }
+          },
+          {
+            "case": "fashion_6_4004",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "fashion_6_6006",
+            "difference_pp": {
+              "approximate": -0.040000000000000924,
+              "denominator": 250000000000000000,
+              "numerator": -10000000000000231
+            }
+          },
+          {
+            "case": "mnist_3_5005",
+            "difference_pp": {
+              "approximate": -0.165845456806242,
+              "denominator": 500000000000000,
+              "numerator": -82922728403121
+            }
+          },
+          {
+            "case": "mnist_3_6006",
+            "difference_pp": {
+              "approximate": 0.9324781559750454,
+              "denominator": 5000000000000000,
+              "numerator": 4662390779875227
+            }
+          },
+          {
+            "case": "fashion_2_4004",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "mnist_7_5005",
+            "difference_pp": {
+              "approximate": -0.6843107052272654,
+              "denominator": 2000000000000000,
+              "numerator": -1368621410454531
+            }
+          },
+          {
+            "case": "fashion_2_5005",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "mnist_7_4004",
+            "difference_pp": {
+              "approximate": -0.7795238612765185,
+              "denominator": 2000000000000000,
+              "numerator": -1559047722553037
+            }
+          },
+          {
+            "case": "fashion_9_5005",
+            "difference_pp": {
+              "approximate": 0.490000000000001,
+              "denominator": 1000000000000000,
+              "numerator": 490000000000001
+            }
+          },
+          {
+            "case": "fashion_9_6006",
+            "difference_pp": {
+              "approximate": 0.17,
+              "denominator": 100,
+              "numerator": 17
+            }
+          },
+          {
+            "case": "mnist_3_4004",
+            "difference_pp": {
+              "approximate": -2.145563861155697,
+              "denominator": 10000000000000000,
+              "numerator": -21455638611556973
+            }
+          },
+          {
+            "case": "fashion_9_4004",
+            "difference_pp": {
+              "approximate": 0.7799999999999995,
+              "denominator": 2000000000000000,
+              "numerator": 1559999999999999
+            }
+          },
+          {
+            "case": "mnist_7_6006",
+            "difference_pp": {
+              "approximate": -0.821591766761257,
+              "denominator": 1000000000000000,
+              "numerator": -821591766761257
+            }
+          }
+        ],
+        "reference": "adam_single_row",
+        "ties_within_1e_minus_6_pp": 3,
+        "wins_above_1e_minus_6_pp": 6
+      },
+      {
+        "dataset_seed_cluster_means": [
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.5733333333333331,
+              "denominator": 10000000000000000,
+              "numerator": 5733333333333331
+            },
+            "n_targets": 3,
+            "seed": "4004"
+          },
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.30000000000000027,
+              "denominator": 4000000000000000,
+              "numerator": 1200000000000001
+            },
+            "n_targets": 3,
+            "seed": "5005"
+          },
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.543333333333333,
+              "denominator": 1500000000000000000,
+              "numerator": 814999999999999553
+            },
+            "n_targets": 3,
+            "seed": "6006"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": -1.462543861216108,
+              "denominator": 10000000000000000,
+              "numerator": -14625438612161079
+            },
+            "n_targets": 2,
+            "seed": "4004"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": -0.42507808101675376,
+              "denominator": 800000000000000,
+              "numerator": -340062464813403
+            },
+            "n_targets": 2,
+            "seed": "5005"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.0554431946068942,
+              "denominator": 5000000000000000,
+              "numerator": 277215973034471
+            },
+            "n_targets": 2,
+            "seed": "6006"
+          }
+        ],
+        "losses_below_minus_1e_minus_6_pp": 6,
+        "mean_paired_gain_difference_pp": {
+          "approximate": 0.03904283364987095,
+          "denominator": 9765625000000000,
+          "numerator": 381277672362021
+        },
+        "method": "analytical_local_damped",
+        "n_sources": 15,
+        "paired_rows": [
+          {
+            "case": "fashion_6_5005",
+            "difference_pp": {
+              "approximate": 0.15999999999999975,
+              "denominator": 4000000000000000,
+              "numerator": 639999999999999
+            }
+          },
+          {
+            "case": "fashion_2_6006",
+            "difference_pp": {
+              "approximate": 1.5,
+              "denominator": 100000000000000000,
+              "numerator": 150000000000000003
+            }
+          },
+          {
+            "case": "fashion_6_4004",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "fashion_6_6006",
+            "difference_pp": {
+              "approximate": -0.040000000000000924,
+              "denominator": 250000000000000000,
+              "numerator": -10000000000000231
+            }
+          },
+          {
+            "case": "mnist_3_5005",
+            "difference_pp": {
+              "approximate": -0.165845456806242,
+              "denominator": 500000000000000,
+              "numerator": -82922728403121
+            }
+          },
+          {
+            "case": "mnist_3_6006",
+            "difference_pp": {
+              "approximate": 0.9324781559750454,
+              "denominator": 5000000000000000,
+              "numerator": 4662390779875227
+            }
+          },
+          {
+            "case": "fashion_2_4004",
+            "difference_pp": {
+              "approximate": 0.9399999999999998,
+              "denominator": 5000000000000000,
+              "numerator": 4699999999999999
+            }
+          },
+          {
+            "case": "mnist_7_5005",
+            "difference_pp": {
+              "approximate": -0.6843107052272654,
+              "denominator": 2000000000000000,
+              "numerator": -1368621410454531
+            }
+          },
+          {
+            "case": "fashion_2_5005",
+            "difference_pp": {
+              "approximate": 0.25,
+              "denominator": 4,
+              "numerator": 1
+            }
+          },
+          {
+            "case": "mnist_7_4004",
+            "difference_pp": {
+              "approximate": -0.7795238612765185,
+              "denominator": 2000000000000000,
+              "numerator": -1559047722553037
+            }
+          },
+          {
+            "case": "fashion_9_5005",
+            "difference_pp": {
+              "approximate": 0.490000000000001,
+              "denominator": 1000000000000000,
+              "numerator": 490000000000001
+            }
+          },
+          {
+            "case": "fashion_9_6006",
+            "difference_pp": {
+              "approximate": 0.17,
+              "denominator": 100,
+              "numerator": 17
+            }
+          },
+          {
+            "case": "mnist_3_4004",
+            "difference_pp": {
+              "approximate": -2.145563861155697,
+              "denominator": 10000000000000000,
+              "numerator": -21455638611556973
+            }
+          },
+          {
+            "case": "fashion_9_4004",
+            "difference_pp": {
+              "approximate": 0.7799999999999995,
+              "denominator": 2000000000000000,
+              "numerator": 1559999999999999
+            }
+          },
+          {
+            "case": "mnist_7_6006",
+            "difference_pp": {
+              "approximate": -0.821591766761257,
+              "denominator": 1000000000000000,
+              "numerator": -821591766761257
+            }
+          }
+        ],
+        "reference": "adam_single_row",
+        "ties_within_1e_minus_6_pp": 1,
+        "wins_above_1e_minus_6_pp": 8
+      },
+      {
+        "dataset_seed_cluster_means": [
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": -1.65,
+              "denominator": 20,
+              "numerator": -33
+            },
+            "n_targets": 3,
+            "seed": "4004"
+          },
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": -0.6166666666666661,
+              "denominator": 6000000000000000,
+              "numerator": -3699999999999997
+            },
+            "n_targets": 3,
+            "seed": "5005"
+          },
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": -1.703333333333334,
+              "denominator": 1500000000000000000,
+              "numerator": -2555000000000000947
+            },
+            "n_targets": 3,
+            "seed": "6006"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": -1.6476746155278432,
+              "denominator": 4000000000000000,
+              "numerator": -6590698462111373
+            },
+            "n_targets": 2,
+            "seed": "4004"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": -0.5920695092193816,
+              "denominator": 1250000000000000,
+              "numerator": -740086886524227
+            },
+            "n_targets": 2,
+            "seed": "5005"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.0002916018950582,
+              "denominator": 5000000000000000,
+              "numerator": 1458009475291
+            },
+            "n_targets": 2,
+            "seed": "6006"
+          }
+        ],
+        "losses_below_minus_1e_minus_6_pp": 10,
+        "mean_paired_gain_difference_pp": {
+          "approximate": -1.0925936697136223,
+          "denominator": 7500000000000000000,
+          "numerator": -8194452522852166847
+        },
+        "method": "analytical_original",
+        "n_sources": 15,
+        "paired_rows": [
+          {
+            "case": "fashion_6_5005",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "fashion_2_6006",
+            "difference_pp": {
+              "approximate": -0.14999999999999997,
+              "denominator": 100000000000000000,
+              "numerator": -14999999999999997
+            }
+          },
+          {
+            "case": "fashion_6_4004",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "fashion_6_6006",
+            "difference_pp": {
+              "approximate": -0.040000000000000924,
+              "denominator": 250000000000000000,
+              "numerator": -10000000000000231
+            }
+          },
+          {
+            "case": "mnist_3_5005",
+            "difference_pp": {
+              "approximate": -0.110500936537637,
+              "denominator": 1000000000000000,
+              "numerator": -110500936537637
+            }
+          },
+          {
+            "case": "mnist_3_6006",
+            "difference_pp": {
+              "approximate": 0.9334273533432214,
+              "denominator": 5000000000000000,
+              "numerator": 4667136766716107
+            }
+          },
+          {
+            "case": "fashion_2_4004",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "mnist_7_5005",
+            "difference_pp": {
+              "approximate": -1.0736380819011262,
+              "denominator": 5000000000000000,
+              "numerator": -5368190409505631
+            }
+          },
+          {
+            "case": "fashion_2_5005",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "mnist_7_4004",
+            "difference_pp": {
+              "approximate": -0.990282318664386,
+              "denominator": 500000000000000,
+              "numerator": -495141159332193
+            }
+          },
+          {
+            "case": "fashion_9_5005",
+            "difference_pp": {
+              "approximate": -1.8499999999999985,
+              "denominator": 2000000000000000,
+              "numerator": -3699999999999997
+            }
+          },
+          {
+            "case": "fashion_9_6006",
+            "difference_pp": {
+              "approximate": -4.920000000000001,
+              "denominator": 1000000000000000,
+              "numerator": -4920000000000001
+            }
+          },
+          {
+            "case": "mnist_3_4004",
+            "difference_pp": {
+              "approximate": -2.3050669123913003,
+              "denominator": 2000000000000000,
+              "numerator": -4610133824782601
+            }
+          },
+          {
+            "case": "fashion_9_4004",
+            "difference_pp": {
+              "approximate": -4.95,
+              "denominator": 20,
+              "numerator": -99
+            }
+          },
+          {
+            "case": "mnist_7_6006",
+            "difference_pp": {
+              "approximate": -0.932844149553105,
+              "denominator": 200000000000000,
+              "numerator": -186568829910621
+            }
+          }
+        ],
+        "reference": "adam_single_row",
+        "ties_within_1e_minus_6_pp": 4,
+        "wins_above_1e_minus_6_pp": 1
+      },
+      {
+        "dataset_seed_cluster_means": [
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": -1.65,
+              "denominator": 20,
+              "numerator": -33
+            },
+            "n_targets": 3,
+            "seed": "4004"
+          },
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": -1.416666666666667,
+              "denominator": 3750000000000000,
+              "numerator": -5312500000000001
+            },
+            "n_targets": 3,
+            "seed": "5005"
+          },
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": -1.703333333333334,
+              "denominator": 1500000000000000000,
+              "numerator": -2555000000000000947
+            },
+            "n_targets": 3,
+            "seed": "6006"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": -5.161833172643075,
+              "denominator": 2000000000000000,
+              "numerator": -10323666345286149
+            },
+            "n_targets": 2,
+            "seed": "4004"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": -2.9239982593415177,
+              "denominator": 1250000000000000,
+              "numerator": -3654997824176897
+            },
+            "n_targets": 2,
+            "seed": "5005"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": -3.1597153635489983,
+              "denominator": 10000000000000000,
+              "numerator": -31597153635489983
+            },
+            "n_targets": 2,
+            "seed": "6006"
+          }
+        ],
+        "losses_below_minus_1e_minus_6_pp": 11,
+        "mean_paired_gain_difference_pp": {
+          "approximate": -2.453406239404479,
+          "denominator": 2500000000000000000,
+          "numerator": -6133515598511197249
+        },
+        "method": "peer_norm",
+        "n_sources": 15,
+        "paired_rows": [
+          {
+            "case": "fashion_6_5005",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "fashion_2_6006",
+            "difference_pp": {
+              "approximate": -0.14999999999999997,
+              "denominator": 100000000000000000,
+              "numerator": -14999999999999997
+            }
+          },
+          {
+            "case": "fashion_6_4004",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "fashion_6_6006",
+            "difference_pp": {
+              "approximate": -0.040000000000000924,
+              "denominator": 250000000000000000,
+              "numerator": -10000000000000231
+            }
+          },
+          {
+            "case": "mnist_3_5005",
+            "difference_pp": {
+              "approximate": -2.805536681427441,
+              "denominator": 1000000000000000,
+              "numerator": -2805536681427441
+            }
+          },
+          {
+            "case": "mnist_3_6006",
+            "difference_pp": {
+              "approximate": -2.064699900170413,
+              "denominator": 156250000000000,
+              "numerator": -322609359401627
+            }
+          },
+          {
+            "case": "fashion_2_4004",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "mnist_7_5005",
+            "difference_pp": {
+              "approximate": -3.042459837255594,
+              "denominator": 5000000000000000,
+              "numerator": -15212299186277971
+            }
+          },
+          {
+            "case": "fashion_2_5005",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "mnist_7_4004",
+            "difference_pp": {
+              "approximate": -5.078670447903573,
+              "denominator": 10000000000000000,
+              "numerator": -50786704479035729
+            }
+          },
+          {
+            "case": "fashion_9_5005",
+            "difference_pp": {
+              "approximate": -4.250000000000001,
+              "denominator": 1250000000000000,
+              "numerator": -5312500000000001
+            }
+          },
+          {
+            "case": "fashion_9_6006",
+            "difference_pp": {
+              "approximate": -4.920000000000001,
+              "denominator": 1000000000000000,
+              "numerator": -4920000000000001
+            }
+          },
+          {
+            "case": "mnist_3_4004",
+            "difference_pp": {
+              "approximate": -5.2449958973825765,
+              "denominator": 10000000000000000,
+              "numerator": -52449958973825761
+            }
+          },
+          {
+            "case": "fashion_9_4004",
+            "difference_pp": {
+              "approximate": -4.95,
+              "denominator": 20,
+              "numerator": -99
+            }
+          },
+          {
+            "case": "mnist_7_6006",
+            "difference_pp": {
+              "approximate": -4.254730826927584,
+              "denominator": 5000000000000000,
+              "numerator": -21273654134637919
+            }
+          }
+        ],
+        "reference": "adam_single_row",
+        "ties_within_1e_minus_6_pp": 4,
+        "wins_above_1e_minus_6_pp": 0
+      },
+      {
+        "dataset_seed_cluster_means": [
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.08666666666666661,
+              "denominator": 50000000000000000,
+              "numerator": 4333333333333331
+            },
+            "n_targets": 3,
+            "seed": "4004"
+          },
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.14000000000000018,
+              "denominator": 37500000000000000,
+              "numerator": 5250000000000007
+            },
+            "n_targets": 3,
+            "seed": "5005"
+          },
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.8966666666666665,
+              "denominator": 1500000000000000000,
+              "numerator": 1344999999999999713
+            },
+            "n_targets": 3,
+            "seed": "6006"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": -0.958519697274016,
+              "denominator": 31250000000000,
+              "numerator": -29953740539813
+            },
+            "n_targets": 2,
+            "seed": "4004"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": -0.0568345638324385,
+              "denominator": 2000000000000000,
+              "numerator": -113669127664877
+            },
+            "n_targets": 2,
+            "seed": "5005"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.3566410216976602,
+              "denominator": 5000000000000000,
+              "numerator": 1783205108488301
+            },
+            "n_targets": 2,
+            "seed": "6006"
+          }
+        ],
+        "losses_below_minus_1e_minus_6_pp": 6,
+        "mean_paired_gain_difference_pp": {
+          "approximate": 0.1368382347454941,
+          "denominator": 7500000000000000000,
+          "numerator": 1026286760591205623
+        },
+        "method": "qp_damped",
+        "n_sources": 15,
+        "paired_rows": [
+          {
+            "case": "fashion_6_5005",
+            "difference_pp": {
+              "approximate": 0.02999999999999996,
+              "denominator": 25000000000000000,
+              "numerator": 749999999999999
+            }
+          },
+          {
+            "case": "fashion_2_6006",
+            "difference_pp": {
+              "approximate": 2.6799999999999997,
+              "denominator": 100000000000000000,
+              "numerator": 267999999999999963
+            }
+          },
+          {
+            "case": "fashion_6_4004",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "fashion_6_6006",
+            "difference_pp": {
+              "approximate": 0.0699999999999998,
+              "denominator": 250000000000000000,
+              "numerator": 17499999999999949
+            }
+          },
+          {
+            "case": "mnist_3_5005",
+            "difference_pp": {
+              "approximate": -0.204678577935201,
+              "denominator": 1000000000000000,
+              "numerator": -204678577935201
+            }
+          },
+          {
+            "case": "mnist_3_6006",
+            "difference_pp": {
+              "approximate": 1.4296817036319285,
+              "denominator": 2500000000000000,
+              "numerator": 3574204259079821
+            }
+          },
+          {
+            "case": "fashion_2_4004",
+            "difference_pp": {
+              "approximate": 0.24999999999999986,
+              "denominator": 50000000000000000,
+              "numerator": 12499999999999993
+            }
+          },
+          {
+            "case": "mnist_7_5005",
+            "difference_pp": {
+              "approximate": 0.091009450270324,
+              "denominator": 250000000000000,
+              "numerator": 22752362567581
+            }
+          },
+          {
+            "case": "fashion_2_5005",
+            "difference_pp": {
+              "approximate": 0.5900000000000001,
+              "denominator": 10000000000000000,
+              "numerator": 5900000000000001
+            }
+          },
+          {
+            "case": "mnist_7_4004",
+            "difference_pp": {
+              "approximate": -0.266627595434902,
+              "denominator": 500000000000000,
+              "numerator": -133313797717451
+            }
+          },
+          {
+            "case": "fashion_9_5005",
+            "difference_pp": {
+              "approximate": -0.1999999999999995,
+              "denominator": 2000000000000000,
+              "numerator": -399999999999999
+            }
+          },
+          {
+            "case": "fashion_9_6006",
+            "difference_pp": {
+              "approximate": -0.06,
+              "denominator": 50,
+              "numerator": -3
+            }
+          },
+          {
+            "case": "mnist_3_4004",
+            "difference_pp": {
+              "approximate": -1.65041179911313,
+              "denominator": 100000000000000,
+              "numerator": -165041179911313
+            }
+          },
+          {
+            "case": "fashion_9_4004",
+            "difference_pp": {
+              "approximate": 0.01,
+              "denominator": 100,
+              "numerator": 1
+            }
+          },
+          {
+            "case": "mnist_7_6006",
+            "difference_pp": {
+              "approximate": -0.716399660236608,
+              "denominator": 15625000000000,
+              "numerator": -11193744691197
+            }
+          }
+        ],
+        "reference": "adam_single_row",
+        "ties_within_1e_minus_6_pp": 1,
+        "wins_above_1e_minus_6_pp": 8
+      },
+      {
+        "dataset_seed_cluster_means": [
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": -0.4100000000000001,
+              "denominator": 15000000000000000,
+              "numerator": -6150000000000001
+            },
+            "n_targets": 3,
+            "seed": "4004"
+          },
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.7033333333333334,
+              "denominator": 5000000000000000,
+              "numerator": 3516666666666667
+            },
+            "n_targets": 3,
+            "seed": "5005"
+          },
+          {
+            "dataset": "Fashion-MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.14333333333333317,
+              "denominator": 1500000000000000000,
+              "numerator": 214999999999999753
+            },
+            "n_targets": 3,
+            "seed": "6006"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": -1.4788078031370282,
+              "denominator": 5000000000000000,
+              "numerator": -7394039015685141
+            },
+            "n_targets": 2,
+            "seed": "4004"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": 0.046291695872201,
+              "denominator": 1000000000000000,
+              "numerator": 46291695872201
+            },
+            "n_targets": 2,
+            "seed": "5005"
+          },
+          {
+            "dataset": "MNIST",
+            "mean_difference_pp": {
+              "approximate": -0.33868290829282005,
+              "denominator": 20000000000000000,
+              "numerator": -6773658165856401
+            },
+            "n_targets": 2,
+            "seed": "6006"
+          }
+        ],
+        "losses_below_minus_1e_minus_6_pp": 7,
+        "mean_paired_gain_difference_pp": {
+          "approximate": -0.14882653540768634,
+          "denominator": 7500000000000000000,
+          "numerator": -1116199015557647497
+        },
+        "method": "row_scale",
+        "n_sources": 15,
+        "paired_rows": [
+          {
+            "case": "fashion_6_5005",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "fashion_2_6006",
+            "difference_pp": {
+              "approximate": 0.4599999999999999,
+              "denominator": 100000000000000000,
+              "numerator": 45999999999999993
+            }
+          },
+          {
+            "case": "fashion_6_4004",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "fashion_6_6006",
+            "difference_pp": {
+              "approximate": -0.040000000000000924,
+              "denominator": 250000000000000000,
+              "numerator": -10000000000000231
+            }
+          },
+          {
+            "case": "mnist_3_5005",
+            "difference_pp": {
+              "approximate": 0.236925424811772,
+              "denominator": 250000000000000,
+              "numerator": 59231356202943
+            }
+          },
+          {
+            "case": "mnist_3_6006",
+            "difference_pp": {
+              "approximate": -0.2707946541887906,
+              "denominator": 5000000000000000,
+              "numerator": -1353973270943953
+            }
+          },
+          {
+            "case": "fashion_2_4004",
+            "difference_pp": {
+              "approximate": 0.0,
+              "denominator": 1,
+              "numerator": 0
+            }
+          },
+          {
+            "case": "mnist_7_5005",
+            "difference_pp": {
+              "approximate": -0.14434203306737,
+              "denominator": 100000000000000,
+              "numerator": -14434203306737
+            }
+          },
+          {
+            "case": "fashion_2_5005",
+            "difference_pp": {
+              "approximate": 2.0100000000000002,
+              "denominator": 5000000000000000,
+              "numerator": 10050000000000001
+            }
+          },
+          {
+            "case": "mnist_7_4004",
+            "difference_pp": {
+              "approximate": -0.479192345923668,
+              "denominator": 250000000000000,
+              "numerator": -119798086480917
+            }
+          },
+          {
+            "case": "fashion_9_5005",
+            "difference_pp": {
+              "approximate": 0.1,
+              "denominator": 10,
+              "numerator": 1
+            }
+          },
+          {
+            "case": "fashion_9_6006",
+            "difference_pp": {
+              "approximate": 0.0100000000000005,
+              "denominator": 2000000000000000,
+              "numerator": 20000000000001
+            }
+          },
+          {
+            "case": "mnist_3_4004",
+            "difference_pp": {
+              "approximate": -2.478423260350388,
+              "denominator": 2500000000000000,
+              "numerator": -6196058150875971
+            }
+          },
+          {
+            "case": "fashion_9_4004",
+            "difference_pp": {
+              "approximate": -1.2300000000000002,
+              "denominator": 5000000000000000,
+              "numerator": -6150000000000001
+            }
+          },
+          {
+            "case": "mnist_7_6006",
+            "difference_pp": {
+              "approximate": -0.4065711623968495,
+              "denominator": 2000000000000000,
+              "numerator": -813142324793699
+            }
+          }
+        ],
+        "reference": "adam_single_row",
+        "ties_within_1e_minus_6_pp": 3,
+        "wins_above_1e_minus_6_pp": 5
+      }
+    ]
+  },
+  "wall_seconds_before_result_write": 1.1124996739999915
+}
