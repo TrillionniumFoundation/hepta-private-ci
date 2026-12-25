@@ -1,0 +1,165 @@
+{
+  "schema": "hepta.root.worker-v5-actual-review.v1",
+  "user_date": "2026-12-22",
+  "source_publication": "d4c13ceedd12d69332ae59d925b7e5d0c63b3d07",
+  "actual_H": {
+    "job_id": "1a2ac9afafe-d253-255a5",
+    "status": {
+      "at_unix_ms": 1798192733225,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2ac9afafe-d253-255a5",
+      "launch_nonce": "d345237ecd1665e4f9b121880d23794c",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 424,
+          "stored": 424
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "cwd": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5",
+      "timeout_seconds": 600,
+      "memory_max_bytes": 4294967296,
+      "cpu_quota_percent": 200,
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5/source_v1/run_stage.py",
+        "64ab0bdc91db301295c0dd7aca8d32dae95ea2258f71ba9bb1e91e91749ccee9",
+        "build",
+        "070ece8ebf82e8722559f783849214bce74e94de1bfc9343c1ca39f346ceeafa"
+      ],
+      "idempotency_key": "ndu-worker-profile-six-observed-eight-memory-three-282018167c22-v5"
+    },
+    "full_stdout_bytes": 424,
+    "full_stderr_bytes": 0,
+    "both_EOF": true
+  },
+  "result": {
+    "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5/validation_run_v1/RESULT.json",
+    "bytes": 3984772,
+    "sha256": "9381775a103b30c8576080abdb1646613ebff1d05c15458927676a5bb8533703",
+    "passed": false,
+    "framework_passed_cases": 6,
+    "profile_expected_and_actual_names": [
+      "evaluator::tests::explicit_profile_invalid_weights_reject_in_every_candidate_branch",
+      "evaluator::tests::explicit_profile_root_objective_uses_an_absolute_resource_ceiling",
+      "evaluator::tests::explicit_profile_scalarization_allows_a_nondominated_tradeoff",
+      "evaluator::tests::explicit_profile_valid_weights_preserve_single_candidate_recommendations",
+      "owner::tests::explicit_profile_owner_accepts_valid_single_axis_weights",
+      "owner::tests::explicit_profile_owner_rejects_invalid_weights_before_store_creation"
+    ],
+    "phases": {
+      "admission": "completed",
+      "borrow": "not_run",
+      "compile": "incomplete",
+      "copy": "completed",
+      "memory": "not_run",
+      "profile": "completed",
+      "runtime": "not_run"
+    },
+    "first_error": {
+      "message": "owned_command_failed:compile_real_worker_host",
+      "type": "RuntimeError"
+    },
+    "cleanup_errors": [],
+    "python_cleanup": [],
+    "source_before_after_entries": 76,
+    "all_source_before_after_equal": true
+  },
+  "compile": {
+    "returncode": -9,
+    "first_error": {
+      "message": "absolute_deadline",
+      "type": "RuntimeError"
+    },
+    "elapsed_ns": 394752672390,
+    "wait_returned": true,
+    "waitpid_ECHILD": true,
+    "process_group_absent": false,
+    "both_streams_full_EOF": {
+      "stderr": true,
+      "stdout": true
+    },
+    "stdout_original_bytes": 1185172,
+    "stdout_original_sha256": "731e5a8aa2e2c5cfc3d384add787a01db7d25d72000bf36ab1779e4b3bef2e3e",
+    "jsonl_rows": 1075,
+    "record_counts": {
+      "compiler-artifact": 942,
+      "build-script-executed": 89,
+      "compiler-message": 44
+    },
+    "compiler_error_records": 0,
+    "compiler_warning_records": 44,
+    "build_finished_record": false,
+    "scope": "No compiler error was emitted in these complete retained streams. Compilation did not finish; this does not qualify the worker code or pending tests."
+  },
+  "disk": {
+    "aggregate_last_and_peak_bytes": 8407155551,
+    "old_limit_bytes": 8589934592,
+    "new_v5_last_bytes": 4767639654,
+    "aggregate_sampled_not_atomic": true,
+    "retained_root_bytes": {
+      "new_v5": 4767639654,
+      "retained_failed_v1": 1658074926,
+      "retained_failed_v2": 3905205,
+      "retained_failed_v3": 827394431,
+      "retained_failed_v4": 827400674
+    },
+    "compile_failed_during_scan": 40,
+    "final_old_meter_sample": 41,
+    "full_scan_duration_not_recorded": true,
+    "root_analysis": "The v5 cadence records time before a full disk scan and uses that pre-scan time as the next interval base. A scan lasting at least the one-second interval can cause immediate repeated scans, with pipe draining only between scans. A successor must measure the interval from scan completion and pass the command deadline into scanning; source correction and actual qualification remain separate."
+  },
+  "original_read_scope": {
+    "native_outputs_including_manifest": 14,
+    "whole_originals_read_by_Root": 12,
+    "command_originals_all_complete": true,
+    "result_all_8_parts_complete": true,
+    "compile_stdout_all_3_parts_complete": true,
+    "native_only_not_full_Root_read": [
+      "PATCHED_TREE_MANIFEST.json",
+      "tmp/ccWODbeU.s"
+    ],
+    "native_originals_preserved": true
+  },
+  "remaining": {
+    "real_worker_compile": true,
+    "borrow_and_observed_runtime_eight": true,
+    "memory_three": true,
+    "current_old_unit_observation_required_before_successor": true,
+    "full_17_not_passed": true
+  },
+  "actual_elapsed_scope": {
+    "wall_ns_before_result": 555630395933,
+    "not_a_20_hour_run": true
+  }
+}
