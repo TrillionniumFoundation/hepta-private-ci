@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.hia.floor-actor-cap40.independent-contract-review.v1",
+  "reviewer": "/root/math_research",
+  "scope": "Read-only arithmetic and frozen contract review; no HIA execution by the reviewer.",
+  "checked_files": ["CONTRACT.json", "floor_actor_contract.py", "floor_actor_cap40.hia"],
+  "findings": [
+    "c>h is equivalent to B>=3+18h within the declared budget classes.",
+    "Exactly 96 valid and 160 invalid u8 codes; 48 terminal and 48 nonterminal.",
+    "Nonterminal Emit/A/B counts are 42/3/3.",
+    "Emit words 1024/1312/1600 and refinement budget fields 48/336 are correct; bitfields do not overlap.",
+    "The exact 14/1/1 actor and finite-logit neural actor are different deployment profiles.",
+    "Conditional uniformity belongs to the caller contract; arithmetic checks do not prove randomness or physical-model execution."
+  ],
+  "contract_errors_found": false
+}

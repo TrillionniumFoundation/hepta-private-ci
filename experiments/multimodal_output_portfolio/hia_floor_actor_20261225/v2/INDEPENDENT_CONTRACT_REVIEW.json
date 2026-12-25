@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.hia.floor-actor-cap40.independent-contract-review.v2",
+  "reviewer": "/root/math_research",
+  "scope": "Read-only v2 source/contract difference review; no model execution or test rerun.",
+  "findings": [
+    "The 96 legal codes retain the same policy, budgets and output fields as v1.",
+    "All 160 invalid codes return UINT32_MAX.",
+    "The consumer explicitly rejects the sentinel before reference_word or field decoding.",
+    "BudgetSession does not update charges, remaining budget or calls before that rejection.",
+    "The workload expects returned sentinel for invalid codes; effects() and select(valid,answer,invalid) have no remaining trap."
+  ],
+  "omitted_rejections_found": false,
+  "scope_limits": ["Prescribed constant policy", "Caller supplies conditional uniform randomness", "No 400-dimensional physical model execution"]
+}
