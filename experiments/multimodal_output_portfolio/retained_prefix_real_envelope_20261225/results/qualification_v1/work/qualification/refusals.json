@@ -1,0 +1,260 @@
+[
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 0,
+    "message": "Nonfinite binary64 words are outside the real profile",
+    "name": "nonfinite_word"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 1,
+    "message": "An unsigned binary64 word is required",
+    "name": "negative_unsigned_word"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 2,
+    "message": "NPY shape, dtype or layout differs from the frozen contract",
+    "name": "wrong_dtype"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 3,
+    "message": "NPY payload length mismatch",
+    "name": "truncated_npy"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 4,
+    "message": "NPZ member identities must be unique and bounded",
+    "name": "duplicate_npz"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 5,
+    "message": "Encoded input is outside its declared bounded range",
+    "name": "encoded_range"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 6,
+    "message": "Observed checkerboard input contract violated",
+    "name": "unobserved_input_injection"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 7,
+    "message": "Completion targets must agree on every observed pixel",
+    "name": "visible_target_mismatch"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 8,
+    "message": "A positive normalized joint target law is required",
+    "name": "negative_probability"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 9,
+    "message": "A positive normalized joint target law is required",
+    "name": "probability_not_normalized"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 10,
+    "message": "Frozen weight matrix shape mismatch",
+    "name": "wrong_weight_shape"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 11,
+    "message": "Frozen bias layout mismatch",
+    "name": "weight_outside_box"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 12,
+    "message": "Reversed interval endpoints",
+    "name": "reversed_interval"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [
+      {
+        "attempted": {
+          "div": 1
+        },
+        "bit_limit": 16384,
+        "completed": {},
+        "maximum_returned_rational_bits": 0,
+        "operation_limit": 2000000,
+        "precision_bits": 96,
+        "total_attempted": 1,
+        "transcendental_limit": 16000,
+        "transcendentals": 0
+      }
+    ],
+    "exception": "ValueError",
+    "index": 13,
+    "message": "Divisor interval contains zero",
+    "name": "division_crossing_zero"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [
+      {
+        "attempted": {},
+        "bit_limit": 16384,
+        "completed": {},
+        "maximum_returned_rational_bits": 0,
+        "operation_limit": 2000000,
+        "precision_bits": 96,
+        "total_attempted": 0,
+        "transcendental_limit": 16000,
+        "transcendentals": 0
+      }
+    ],
+    "exception": "ValueError",
+    "index": 14,
+    "message": "Log requires a strictly positive real argument",
+    "name": "log_zero"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [
+      {
+        "attempted": {},
+        "bit_limit": 16384,
+        "completed": {},
+        "maximum_returned_rational_bits": 0,
+        "operation_limit": 2000000,
+        "precision_bits": 96,
+        "total_attempted": 0,
+        "transcendental_limit": 16000,
+        "transcendentals": 0
+      }
+    ],
+    "exception": "ArithmeticLimit",
+    "index": 15,
+    "message": "Exp argument exceeds the frozen real-domain limit",
+    "name": "exp_outside_domain"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ArithmeticLimit",
+    "index": 16,
+    "message": "Exact rational exceeds the fixed bit limit",
+    "name": "rational_bit_limit"
+  },
+  {
+    "counter_injected": true,
+    "engine_stats_at_refusal": [
+      {
+        "attempted": {
+          "add": 1
+        },
+        "bit_limit": 16384,
+        "completed": {},
+        "maximum_returned_rational_bits": 0,
+        "operation_limit": 2000000,
+        "precision_bits": 96,
+        "total_attempted": 2000001,
+        "transcendental_limit": 16000,
+        "transcendentals": 0
+      }
+    ],
+    "exception": "ArithmeticLimit",
+    "index": 17,
+    "message": "Fixed arithmetic operation quota exhausted",
+    "name": "operation_quota_injected"
+  },
+  {
+    "counter_injected": true,
+    "engine_stats_at_refusal": [
+      {
+        "attempted": {
+          "exp_point": 1
+        },
+        "bit_limit": 16384,
+        "completed": {},
+        "maximum_returned_rational_bits": 0,
+        "operation_limit": 2000000,
+        "precision_bits": 96,
+        "total_attempted": 1,
+        "transcendental_limit": 16000,
+        "transcendentals": 16001
+      }
+    ],
+    "exception": "ArithmeticLimit",
+    "index": 18,
+    "message": "Fixed transcendental quota exhausted",
+    "name": "transcendental_quota_injected"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 19,
+    "message": "Probability intervals do not intersect the simplex",
+    "name": "infeasible_probability_box"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 20,
+    "message": "A complete bounded-simplex layout is required",
+    "name": "simplex_width_limit"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 21,
+    "message": "The complete declared cohort is required before interval work",
+    "name": "wrong_cohort_count"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 22,
+    "message": "NPY shape, dtype or layout differs from the frozen contract",
+    "name": "fortran_array"
+  },
+  {
+    "counter_injected": false,
+    "engine_stats_at_refusal": [],
+    "exception": "ValueError",
+    "index": 23,
+    "message": "NPZ member exceeds fixed uncompressed bound",
+    "name": "npz_member_limit"
+  }
+]

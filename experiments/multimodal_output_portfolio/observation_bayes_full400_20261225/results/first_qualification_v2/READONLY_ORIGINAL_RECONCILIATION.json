@@ -1,0 +1,149 @@
+{
+  "all_local_and_zip_members_match": true,
+  "archive": {
+    "bytes": 26378131,
+    "cap_bytes": 33554432,
+    "path": "/tmp/hepta_observation400_29c21622cfa1/execution_first_v2.original.zip",
+    "sha256": "ea5e07a15d6eac4aadd2a4d0a75283bd9b49387f07b75218e9530d3fe679bcb1",
+    "within_cap": true
+  },
+  "complete_forward_graphs": 37,
+  "contexts_per_graph": 2,
+  "counts": {
+    "completed": {
+      "channel_law": 37,
+      "encoder": 37,
+      "head": 74,
+      "implicit": 76,
+      "implicit_reverse": 12,
+      "initial_reverse": 7,
+      "initial_state": 37,
+      "prior_law": 37,
+      "qvi_reverse": 21,
+      "qvi_step": 1776,
+      "terminal": 78,
+      "terminal_reverse": 16
+    },
+    "entered": {
+      "channel_law": 37,
+      "encoder": 37,
+      "head": 74,
+      "implicit": 76,
+      "implicit_reverse": 12,
+      "initial_reverse": 7,
+      "initial_state": 37,
+      "prior_law": 37,
+      "qvi_reverse": 21,
+      "qvi_step": 1776,
+      "terminal": 78,
+      "terminal_reverse": 16
+    }
+  },
+  "execution": {
+    "deadline_scope": "admission/wait accounting; parent I/O and scheduling are not hard real time",
+    "elapsed_before_archive": 5.43059243800235,
+    "failure": null,
+    "observed_child_poll": 0,
+    "outcome": "RETURNED",
+    "retry_count": 0,
+    "returncode": 0,
+    "returned_monotonic": 21980.972528702,
+    "started_monotonic": 21975.638882746
+  },
+  "fd_comparisons": 36,
+  "kind": "read_only_original_reconciliation",
+  "maximum_scaled_error": 4.57037076573622e-11,
+  "maximum_scaled_error_by_objective": {
+    "external_ce": 3.14140326165141e-11,
+    "ndu": 4.57037076573622e-11
+  },
+  "new_model_or_kernel_calls": 0,
+  "new_scientific_calls": 0,
+  "omissions": [
+    {
+      "largest_recorded_direction_error": 3.6431459570892806e-05,
+      "max_gradient_difference": 4.092791188009206e-05,
+      "omission": "omit_event"
+    },
+    {
+      "largest_recorded_direction_error": 3.518566560278304e-05,
+      "max_gradient_difference": 3.8888613610066564e-05,
+      "omission": "omit_belief"
+    },
+    {
+      "largest_recorded_direction_error": 1.2458072096387367e-06,
+      "max_gradient_difference": 2.098430535510962e-06,
+      "omission": "omit_channel_state"
+    },
+    {
+      "largest_recorded_direction_error": 0.0007498081710202487,
+      "max_gradient_difference": 0.0005209591692388348,
+      "omission": "omit_child_carry"
+    },
+    {
+      "largest_recorded_direction_error": 5.546945864005979e-07,
+      "max_gradient_difference": 5.031019025875019e-07,
+      "omission": "omit_belief_drive"
+    }
+  ],
+  "outer_manifest_files": 4501,
+  "outer_manifest_sha256": "e81615ac7822c153e23ab98e2a7468ba1345caa62078ed28536737168bf93ebf",
+  "physical_tick_examples": 3552,
+  "process": {
+    "failure_type": null,
+    "status": "PASSED",
+    "usage": [
+      4.547738,
+      0.424066,
+      31544,
+      0,
+      0,
+      0,
+      11702,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      50
+    ],
+    "wall_seconds": 4.869029891997343
+  },
+  "published_commit": "42d4bcf2d86c7a6f4be0397cadf8d78051297750",
+  "refusals": 16,
+  "retained_payload_bytes": 32083163,
+  "reverse_tick_examples": 672,
+  "scope": "Read retained bytes, source/result identities, counts and recorded metrics only; no scientific re-execution and no independently rerun finite differences.",
+  "semantics": {
+    "cancellation": {
+      "belief_norm": 0.0006357674737929302,
+      "channel_total_max_abs": 8.239936510889834e-18,
+      "event_norm": 0.000635767473792929
+    },
+    "complete_joint_error": 5.551115123125783e-17,
+    "costs": {
+      "codec_executed": false,
+      "direct_emit": 3,
+      "enumerated_graph_per_context": 55,
+      "max_mass_error": 1.3322676295501878e-15,
+      "native_executed": false,
+      "nodes": 3,
+      "parent16_then_emit_without_query": 19,
+      "realized_target_sampled": false,
+      "single_realized_path": 37,
+      "stored_state_coordinates": 400
+    },
+    "score_target_perturbation_preserved_graph": true
+  },
+  "source_manifest": "15f4a0e36d1e4a6bbcb37347dc45bc3ff505316bb2a82e765140e5a936e9c24d",
+  "storage_only_cases": 3,
+  "values": {
+    "external_ce": 0.4980482225795244,
+    "ndu": 0.4529730409828608
+  },
+  "zip_crc_valid": true,
+  "zip_members": 4502
+}

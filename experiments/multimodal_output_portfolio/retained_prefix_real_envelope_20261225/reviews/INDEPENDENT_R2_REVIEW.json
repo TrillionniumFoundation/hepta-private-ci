@@ -1,0 +1,165 @@
+{
+  "all_final_members_sha_verified": 21,
+  "candidate_imports": 0,
+  "changed_members": [
+    "envelope.py",
+    "supervise.py"
+  ],
+  "final_manifest": {
+    "bytes": 3223,
+    "sha256": "c74853e07ef81941009391e3593c814d0f63256608da045ef711169c7e094b98"
+  },
+  "minimal_diff": {
+    "bytes": 5230,
+    "sha256": "d6d1e76818e7297e8cc1caa08968fdfc1d420d27b2e8849924571b20d922e39f"
+  },
+  "mode": "read-only source review; no candidate imports or numerical execution",
+  "model_calls": 0,
+  "numerical_executions": 0,
+  "original_findings": [
+    {
+      "finding": "Exact pooled moments can acquire denominators of several hundred bits; passing them directly into the display-only logarithm series can breach the finite Fraction resource gate before presenting an otherwise valid exact comparison. For x=1+2^-288, y=(x-1)/(x+1)=1/(2^289+1), and an unreduced y^57 denominator exceeds 16384 bits. This is a representation/resource issue, not an invalid strict-bound proof.",
+      "id": "DISPLAY_FRACTION_GROWTH",
+      "repair": "The exact cohort moments, threshold and strict gap are journaled first. Only display inputs are outward projected onto the existing 96-bit grid before interval logarithms. Original exact Fraction exclusion comparisons remain unchanged.",
+      "status": "closed by exact source repair, no numerical run by reviewer"
+    },
+    {
+      "finding": "The previous qualification admission checked successful result and source-name fields but did not bind the complete source bytes contained in its original archive.",
+      "id": "QUALIFIED_SOURCE_CLOSURE",
+      "repair": "The supervisor now rejects duplicate archive names, binds the archived source manifest byte-for-byte to the current manifest and expected SHA, requires the exact source member set, and verifies every source member against both archive inventory and current source records before allowing fit input admission.",
+      "status": "closed by exact source repair, no input archive opened by reviewer"
+    }
+  ],
+  "original_manifest": {
+    "bytes": 3223,
+    "sha256": "d5f4b6e5f4e502f5dec096988d97fbf28eb470951fa84ae75c77f912ba8c0e11"
+  },
+  "other_members_identity_only": [
+    "SOURCE_ABI_METADATA.json",
+    "WORK_ORDER_ZH.md"
+  ],
+  "private_archive_reads": 0,
+  "review_scope_limit": "The two remaining source members were identity-checked, not independently semantically reviewed; no compiled/backend/float-rounding general proof or malicious-host authentication is claimed.",
+  "reviewer": "repo_audit",
+  "schema": "hepta.independent-source-review.real-tail.r2.v1",
+  "selection_or_evaluation_reads": 0,
+  "semantically_read_members": [
+    "word_io.py",
+    "retention.py",
+    "run_envelope.py",
+    "supervise.py",
+    "PROTOCOL.json",
+    "INPUT_BINDING.json",
+    "interval_core.py",
+    "real_functions.py",
+    "geometry.py",
+    "terminal_envelope.py",
+    "envelope.py",
+    "model_contract.py",
+    "simplex_lp.py",
+    "THEORY_ZH.md",
+    "qualification_arithmetic.py",
+    "qualification_policy.py",
+    "qualification_semantics.py",
+    "qualification_refusals.py",
+    "oracle_arithmetic.py"
+  ],
+  "source_findings": [
+    "No remaining blocking defect was found within the explicitly read source scope after the two repairs. This is not a numerical pass, a machine enclosure, or a claim about global model performance.",
+    "The real interval construction retains same-target joint terminal coefficients and simplex constraints. Root/depth-one stopping relaxations minimize over declared probability endpoints; cumulative path costs 4/22/40 are charged once. Direct Emit uses 3. Exact pooled moments, not average conditional CE, determine the strict comparison.",
+    "Input handling hashes and preserves the complete original archive before decoding selected phase-manifest and NPZ entries. This reads whole-archive bytes; only the fixed fit16 arrays are decoded for mathematical work. The reviewer did not open that archive, decode fit arrays, or access selection/evaluation.",
+    "The r2 qualification-to-fit guard checks complete archived source and exact actual environment. It is an identity/admission contract and does not authenticate an untrusted host.",
+    "The 120/600-second wait budgets begin at child launch and the 110/560-second cooperative checks occur at journal boundaries. These are not hard real-time guarantees for parent file I/O or scheduling. Timeout retains raw logs and explicit termination state without retry.",
+    "The 120 MiB retained-work and 128 MiB transport gates preserve oversized originals and report failure; no shrinking, rerunning or synthetic success is authorized.",
+    "Engine counters describe registered interval/series operations. Standalone Fraction/oracle work and low-level bigint operations are not a measured FLOP total. Whole-process CPU/wall measurements are separate.",
+    "The fixed arithmetic/semantic/refusal source specifies 78 synthetic cases. Refusal counter injection does not claim to execute millions of interval operations. These remain planned coverage in this review."
+  ],
+  "source_identity": "fde61478997c97a5c9ac04a5ded539805ca2ce37 published by root before this formal receipt; no first-run approval is retrospectively claimed",
+  "source_members": {
+    "INPUT_BINDING.json": {
+      "bytes": 2253,
+      "sha256": "4d435ddb91abaef7c815642c496c7af6f6699c0b0590654441d30142712ec3b7"
+    },
+    "PROTOCOL.json": {
+      "bytes": 5496,
+      "sha256": "a7ad9fe13d6a0c745acafc24b65d8a36b2d860a1e4e06fe637535bfb9fb841ab"
+    },
+    "SOURCE_ABI_METADATA.json": {
+      "bytes": 1257,
+      "sha256": "3f141cb6cf6c67d97c53f08d5cec77852f9b739e2ce1018d6395144c64fcde16"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 8956,
+      "sha256": "2fa51ae9e810c3277de7dc6fe441ee5f0519cb3de0d77e82c40583d851026440"
+    },
+    "WORK_ORDER_ZH.md": {
+      "bytes": 3818,
+      "sha256": "3bbb452f8682e91881f764ddce7d884e65e900907c3dc4a5a83cd22b51f4df9c"
+    },
+    "envelope.py": {
+      "bytes": 4608,
+      "sha256": "2a7d0b56e2ff8d9a2cfbf0ae5de6869902a9b164136b10aed780240c58b3ba97"
+    },
+    "geometry.py": {
+      "bytes": 3167,
+      "sha256": "ccc4eabacdf10097b276de3b2999629d2c49d1064ac4e518a302b510af9ecb0e"
+    },
+    "interval_core.py": {
+      "bytes": 4513,
+      "sha256": "bcc0ee8f585230d374fc40ad06565c8fa81897e41ff4a86e6f3e7649d3b4b5d5"
+    },
+    "model_contract.py": {
+      "bytes": 1503,
+      "sha256": "56ebcae5c718e89b74624f963f0edd1d6923637e464c5b16f8b57126d81eeae1"
+    },
+    "oracle_arithmetic.py": {
+      "bytes": 2086,
+      "sha256": "5df843695d41dc5a8d188411bc30652f864f113c7d6c4d4d10a9801d5accb8f7"
+    },
+    "qualification_arithmetic.py": {
+      "bytes": 3549,
+      "sha256": "d8b3b2621dff9a8871dfb3a708ab4516a5af709d2817c1e896ddba39385a3244"
+    },
+    "qualification_policy.py": {
+      "bytes": 2834,
+      "sha256": "acd5671ab4bc0f148a72e3c6056f8198f1fbce7385528ddb39d47d0c93700323"
+    },
+    "qualification_refusals.py": {
+      "bytes": 4720,
+      "sha256": "650a6ee61b4587e7bcb834f4ff27cba45ba212326c86bacfca257d66c253ccb1"
+    },
+    "qualification_semantics.py": {
+      "bytes": 3098,
+      "sha256": "63b28d0d852958957dfc79efbda0ca89328fff9c85a6e1d562968181136794a2"
+    },
+    "real_functions.py": {
+      "bytes": 4395,
+      "sha256": "04ee688bd695a7d7c9125a81706efc979a02a5bc5227b6bdacd9cbf752b8c176"
+    },
+    "retention.py": {
+      "bytes": 2915,
+      "sha256": "e1d3cb7fe76ddeb60bac91a82fa09613686d18b50c48be2fb1c7a89fe171fc13"
+    },
+    "run_envelope.py": {
+      "bytes": 4582,
+      "sha256": "f48dd53f4c7ac727590bb99d52fcd5bb9e0cad94cf2f8d10a30864f2c33f98c2"
+    },
+    "simplex_lp.py": {
+      "bytes": 1333,
+      "sha256": "a49b3edbe1d1f97422ff9d258670c95f451f384a27cc0d317b23fe21cad17e6a"
+    },
+    "supervise.py": {
+      "bytes": 13452,
+      "sha256": "d78ce320efd289fcb001a94212e8a61ecf83c8794446be2969147dc3acd5925b"
+    },
+    "terminal_envelope.py": {
+      "bytes": 3514,
+      "sha256": "fe409b621fc4a0f8384efcabfb77605118ceb02330647bda209b8dd08b70d506"
+    },
+    "word_io.py": {
+      "bytes": 8335,
+      "sha256": "9a439a0c651483283958dbd1113aed7c69968e3faf286b4ef98727a525d08eaa"
+    }
+  },
+  "unchanged_members": 19
+}

@@ -1,0 +1,173 @@
+{
+  "findings": [
+    {
+      "current_order": "reserve_return and durable before_call precede entered increment; completed increments after return; encode complete registered result and write/fsync/readback it before returned event or caller diagnostic quota checks.",
+      "original_issue": "Returned-call quota event could fail after paid operator return but before saving returned arrays.",
+      "scope_limit": "Reservation is accounting admission, not an OS allocation or proof that serialization/filesystem/native limits cannot fail.",
+      "status": "closed_in_declared_finite_layout"
+    },
+    {
+      "detail": "Unsupported serialization or write failures record computation_completed and explicit bytes_retained status; completed is not treated as retained. Entered/completed preserve operation exceptions and do not refund calls.",
+      "status": "correct",
+      "topic": "Failure accounting"
+    },
+    {
+      "detail": "Numeric arrays retain dtype/shape and raw NPZ values; Python float fields retain little-endian binary64 words in the typed tree; dataclass fields recursively retained without pickle or executable reconstruction. Claims limited to finite registered two-context layouts.",
+      "status": "correct",
+      "topic": "Registered return representation"
+    },
+    {
+      "detail": "Fixtures explicitly inject quota before operation, quota after a retained return, and write failure after completion; their rows are journaled before success assertions. They call no physical model operation.",
+      "status": "correct",
+      "topic": "Three pure storage fixtures"
+    }
+  ],
+  "limitations": [
+    "This review did not rerun the three mocks, 37 graphs, derivative checks, or any prior qualification.",
+    "Peer first-run success was reported before this review completed; the full numerical originals were not independently replayed by this reviewer.",
+    "The full actual executor and all numerical qualification logic are outside this narrow addendum.",
+    "No universal byte-retention guarantee is claimed after OS or serialization failure; later derived diagnostics may be absent."
+  ],
+  "member_identity": {
+    "PROTOCOL.json": {
+      "bytes": 5913,
+      "sha256": "179e25ef856f0c75f699acde5783ea5af8bf5b20afdb7322c2e8f5d35c5027d8"
+    },
+    "REPRODUCE.md": {
+      "bytes": 5810,
+      "sha256": "5ed4727725507dec2479c1cfcea18f8caf1a0e802e529a54baa380cae493884b"
+    },
+    "SOURCE_PROVENANCE.json": {
+      "bytes": 2218,
+      "sha256": "2215a10f0e6c21fd62a097b7ae8b3c4dbdad5d5430ef1e92c2ad4bcd983acb64"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 10231,
+      "sha256": "53c158aca45c6ac3418e79d9db7da8f3fb3cd58ec3d5a26856155b5dd799ddaa"
+    },
+    "observation_adjoint.py": {
+      "bytes": 7311,
+      "sha256": "1631b5c9b6d4e4d7901414b2186d226644495cdfe3c56cb1c5c9e276b5857494"
+    },
+    "observation_bayes.py": {
+      "bytes": 5359,
+      "sha256": "39cd6684514301d31384e56888f8bb058badfb4c5cf4f0f1b5909929c5280f7b"
+    },
+    "observation_contracts.py": {
+      "bytes": 4188,
+      "sha256": "5f91847f7433aedab644d3bb636aa3e5c341dc63ec22134e88657c34db003581"
+    },
+    "observation_dependencies.py": {
+      "bytes": 1544,
+      "sha256": "7ac92db6b128696bb3000e95f5e39bdb67167430a69c382a7b124b0b4ad587cd"
+    },
+    "observation_graph.py": {
+      "bytes": 7490,
+      "sha256": "6838ca42c5269cc7026eae8fbe4ab2fa92f3a126218c2f8d584cafdda4761326"
+    },
+    "observation_identity.py": {
+      "bytes": 2183,
+      "sha256": "98e44265fa0aef71ea0535289bf19c357043b0be66bb3b02114f809a8c55e096"
+    },
+    "observation_ledger.py": {
+      "bytes": 2075,
+      "sha256": "88b6a3ec18dba385e3e8022bdde936131e4281974d54dc5bd585882cf68f2ef6"
+    },
+    "observation_objective.py": {
+      "bytes": 5147,
+      "sha256": "37dbacac032ef1645b145b89d03f6a759c5195300d435eddc5f4cb39fe862118"
+    },
+    "observation_qualification_contracts.py": {
+      "bytes": 4644,
+      "sha256": "88a0ac215ef4d7b5c96ae64143083d2a75a22f01ba19774f9183d6ead67a8976"
+    },
+    "observation_qualification_math.py": {
+      "bytes": 4825,
+      "sha256": "a151efe40dd53b7f5cb038b3cdf0e816e9e29bb91ebff7a04537c9182ac2eee9"
+    },
+    "observation_qualification_semantics.py": {
+      "bytes": 6024,
+      "sha256": "9f75b692a656db23ebb65f10035bb568d53549f539fb2be99a18fc718c8e229f"
+    },
+    "observation_retention_qualification.py": {
+      "bytes": 3829,
+      "sha256": "3b5bcc1c99b66f023e4d65233f323eadcd7244c6e126fb0f4422ef0d11611b16"
+    },
+    "observation_store.py": {
+      "bytes": 7283,
+      "sha256": "8684f5de9f19b18cc0e35e6c9d877ba792456567efe6cb74a1b5c71758599659"
+    },
+    "observation_terminal.py": {
+      "bytes": 4150,
+      "sha256": "c263865ef76061040b46b5c23853119b545d0eb7c221391e8c80a1a5e0180702"
+    },
+    "qualification_fixture.py": {
+      "bytes": 2587,
+      "sha256": "b1bb5b8d764797322f4fc2f1c9eaa8550372fabce64b04f77762914b49ea0ab0"
+    },
+    "run_observation_qualification.py": {
+      "bytes": 5429,
+      "sha256": "565237fa752283c319369b67953959a0af3f94bac94b5fe19f902d612c278be3"
+    },
+    "upstream/joint_numerics.py": {
+      "bytes": 2555,
+      "sha256": "f8b8dcf71d8284e4d591fbbb58b1d2ab39143da2fb783e0e327592a99c4dc209"
+    },
+    "upstream/joint_types.py": {
+      "bytes": 5180,
+      "sha256": "bc00613ed1fee93d9131ef974be986bd3473ea346f734a803b932b70b80928cb"
+    },
+    "upstream/qvi_batch.py": {
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    "upstream/weighted_implicit_feedback.py": {
+      "bytes": 16665,
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+    }
+  },
+  "new_scientific_executions": 0,
+  "new_scientific_imports": 0,
+  "prior_review": {
+    "path": "/tmp/hepta_theory_29c21622cfa1/reviews/observation_full400_v1/REVIEW_INITIAL.json",
+    "sha256": "9306801bd17363589715a9afb0828e9354298cda1fd5062fb904b2cc81ce54ad"
+  },
+  "read_targets": [
+    "observation_ledger.py",
+    "observation_store.py",
+    "observation_retention_qualification.py",
+    "run_observation_qualification.py",
+    "MINIMAL_V2.patch",
+    "PROTOCOL.json retention changes",
+    "REPRODUCE.md retention changes"
+  ],
+  "remaining_blocker_within_review_scope": null,
+  "review_time_utc": "2026-12-25T19:42:33.254909+00:00",
+  "reviewer": "ndu_theory",
+  "scope": "Post-publication and post-first-execution narrow source review; not retroactive pre-run peer approval",
+  "source_manifest_sha256": "15f4a0e36d1e4a6bbcb37347dc45bc3ff505316bb2a82e765140e5a936e9c24d",
+  "source_members_verified": 24,
+  "source_root": "/tmp/hepta_observation400_29c21622cfa1/revision_v2/source/experiments/multimodal_output_portfolio/observation_bayes_full400_20261225",
+  "unchanged_previously_reviewed_math": {
+    "observation_adjoint.py": {
+      "bytes": 7311,
+      "sha256": "1631b5c9b6d4e4d7901414b2186d226644495cdfe3c56cb1c5c9e276b5857494"
+    },
+    "observation_bayes.py": {
+      "bytes": 5359,
+      "sha256": "39cd6684514301d31384e56888f8bb058badfb4c5cf4f0f1b5909929c5280f7b"
+    },
+    "observation_graph.py": {
+      "bytes": 7490,
+      "sha256": "6838ca42c5269cc7026eae8fbe4ab2fa92f3a126218c2f8d584cafdda4761326"
+    },
+    "observation_objective.py": {
+      "bytes": 5147,
+      "sha256": "37dbacac032ef1645b145b89d03f6a759c5195300d435eddc5f4cb39fe862118"
+    },
+    "observation_terminal.py": {
+      "bytes": 4150,
+      "sha256": "c263865ef76061040b46b5c23853119b545d0eb7c221391e8c80a1a5e0180702"
+    }
+  }
+}
