@@ -672,9 +672,7 @@ fn persist_session(path: &std::path::Path, session: &MatrixSession) -> Result<()
             .sync_all()
             .map_err(|_| MatrixSdkError::Initialization)?;
         drop(output);
-        std::fs::rename(&temporary, path).map_err(|_| MatrixSdkError::Initialization)?;
-        std::fs::File::open(parent)
-            .and_then(|directory| directory.sync_all())
+        codex_utils_path::publish_synced_file(&temporary, path)
             .map_err(|_| MatrixSdkError::Initialization)?;
         Ok(())
     })();
@@ -744,6 +742,10 @@ fn system_time_ms() -> Result<u64, MatrixSdkError> {
         .as_millis();
     u64::try_from(millis).map_err(|_| MatrixSdkError::Sync)
 }
+
+#[cfg(test)]
+#[path = "sdk_session_publication_tests.rs"]
+mod session_publication_tests;
 
 #[cfg(test)]
 mod tests {
