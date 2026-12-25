@@ -571,3 +571,143 @@ fn candidate_support_digest_binds_organ_and_contribution_semantics() {
 
     assert_ne!(first_support, second_support);
 }
+
+fn explicit_profile_weights(values: &[(&str, FixedQ32)]) -> ScalarizationProfile {
+    ScalarizationProfile {
+        profile_id: id("explicit-profile-test-v1"),
+        weights: values
+            .iter()
+            .map(|(axis, value)| AxisValue { axis: id(axis), value: *value })
+            .collect(),
+    }
+}
+
+#[test]
+fn explicit_profile_invalid_weights_reject_in_every_candidate_branch() {
+    let invalid = [
+        (vec![], NduError::IncompleteScalarization),
+        (vec![("success", FixedQ32::ONE)], NduError::IncompleteScalarization),
+        (vec![("foreign", FixedQ32::ONE), ("latency", FixedQ32::ZERO)],
+            NduError::IncompleteScalarization),
+        (vec![("success", FixedQ32::ONE), ("latency", FixedQ32::from_raw(-1))],
+            NduError::InvalidWeight("latency".to_owned())),
+        (vec![("success", FixedQ32::ZERO),
+              ("latency", FixedQ32::from_raw(FixedQ32::ONE.raw() + 1))],
+            NduError::InvalidWeight("latency".to_owned())),
+        (vec![("success", FixedQ32::ONE), ("latency", FixedQ32::ONE)],
+            NduError::IncompleteScalarization),
+        (vec![("success", FixedQ32::ZERO), ("latency", FixedQ32::ZERO)],
+            NduError::IncompleteScalarization),
+        (vec![("success", FixedQ32::ONE), ("success", FixedQ32::ZERO)],
+            NduError::DuplicateAxis("success".to_owned())),
+    ];
+    let branches = [
+        vec![contribution("abstain", 0, 0)],
+        vec![contribution("abstain", 0, 0), contribution("unique", 1, 0)],
+        vec![contribution("abstain", 0, 0),
+             contribution("fast", 1, 1), contribution("accurate", 2, 2)],
+    ];
+    for contributions in branches {
+        for (weights, expected) in &invalid {
+            let profile = profile();
+            let policy = must(legacy_evaluation_policy(&profile));
+            let error = must_err(evaluate_candidates_with_policy(
+                set(contributions.clone()), profile,
+                Some(explicit_profile_weights(weights)), policy,
+            ));
+            assert_eq!(&error, expected);
+        }
+    }
+}
+
+#[test]
+fn explicit_profile_valid_weights_preserve_single_candidate_recommendations() {
+    let weights = explicit_profile_weights(&[
+        ("success", FixedQ32::ONE), ("latency", FixedQ32::ZERO),
+    ]);
+    for contributions in [
+        vec![contribution("abstain", 0, 0)],
+        vec![contribution("abstain", 0, 0), contribution("unique", 1, 0)],
+    ] {
+        let profile = profile();
+        let policy = must(legacy_evaluation_policy(&profile));
+        let old = must(evaluate_candidates_with_policy(
+            set(contributions.clone()), profile.clone(), None, policy.clone(),
+        ));
+        let new = must(evaluate_candidates_with_policy(
+            set(contributions), profile, Some(weights.clone()), policy,
+        ));
+        assert_eq!(new.base.disposition, old.base.disposition);
+        assert_eq!(new.base.advisory_recommendation, old.base.advisory_recommendation);
+        assert_eq!(new.base.evaluated_candidates, old.base.evaluated_candidates);
+        assert_eq!(new.base.pareto_frontier, old.base.pareto_frontier);
+        assert_eq!(new.base.scalarization_profile_digest,
+            Some(must(canonical_scalarization_digest(&weights))));
+    }
+}
+
+#[test]
+fn explicit_profile_scalarization_allows_a_nondominated_tradeoff() {
+    let profile = profile();
+    let policy = must(legacy_evaluation_policy(&profile));
+    let half = FixedQ32::from_raw(1_i64 << 31);
+    let receipt = must(evaluate_candidates_with_policy(
+        set(vec![contribution("abstain", 0, 0),
+                 contribution("baseline", 4, 4), contribution("tradeoff", 3, 1)]),
+        profile, Some(explicit_profile_weights(&[("success", half), ("latency", half)])),
+        policy,
+    ));
+    // Success falls 4 -> 3, while the declared scalar score rises 0 -> 1.
+    assert_eq!(receipt.base.advisory_recommendation, Some(id("tradeoff")));
+    assert_eq!(receipt.base.disposition, EvaluationDisposition::ScalarizedRecommendation);
+    assert!(receipt.base.rejected_candidates.is_empty());
+}
+
+fn explicit_root_profile(cap: i64) -> UtilityProfile {
+    let mut value = profile();
+    value.profile_id = id("root-objective-absolute-cost-test-v1");
+    value.axis_registry_digest = Digest32::of_bytes(
+        b"root-value:max;physical-expected-MAC:nonnegative");
+    value.normalization_manifest_digest = Digest32::of_bytes(
+        b"synthetic-exact-integer-Q32;no-interval-conversion");
+    value.dimensions = vec![(id("root-value"), AxisDirection::Maximize)];
+    value.risk_ceilings.clear();
+    value.resource_ceilings = vec![AxisLimit {
+        axis: id("physical-expected-MAC"), maximum: q32(cap),
+    }];
+    value
+}
+
+fn explicit_root_row(name: &str, root_value: i64, macs: i64) -> UtilityContribution {
+    let mut value = contribution(name, 0, 0);
+    value.utility = vec![AxisValue { axis: id("root-value"), value: q32(root_value) }];
+    value.uncertainty = vec![AxisValue { axis: id("root-value"), value: FixedQ32::ZERO }];
+    value.risk.clear();
+    value.resource = vec![AxisValue { axis: id("physical-expected-MAC"), value: q32(macs) }];
+    value
+}
+
+#[test]
+fn explicit_profile_root_objective_uses_an_absolute_resource_ceiling() {
+    let contributions = vec![
+        explicit_root_row("abstain", 0, 0),
+        explicit_root_row("baseline", 3, 4),
+        explicit_root_row("tradeoff", 4, 6),
+    ];
+    for (cap, winner, rejected) in [(10, "tradeoff", 0), (5, "baseline", 1)] {
+        let profile = explicit_root_profile(cap);
+        let mut policy = must(legacy_evaluation_policy(&profile));
+        // One complete root value, not a sum of conditional CEs or per-organ scores.
+        policy.policy_id = id("single-root-require-equal-test-v1");
+        policy.utility_rules[0].operator = AggregationOperator::RequireEqual;
+        let receipt = must(evaluate_candidates_with_policy(
+            set(contributions.clone()), profile, None, policy,
+        ));
+        assert_eq!(receipt.base.advisory_recommendation, Some(id(winner)));
+        assert_eq!(receipt.base.rejected_candidates.len(), rejected);
+        if rejected == 1 {
+            assert_eq!(receipt.base.rejected_candidates[0].reasons,
+                vec![crate::CandidateRejectionReason::ResourceCeilingExceeded]);
+        }
+    }
+}

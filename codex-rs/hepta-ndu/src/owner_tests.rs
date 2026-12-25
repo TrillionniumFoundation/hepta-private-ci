@@ -296,3 +296,52 @@ fn live_revocation_frontier_blocks_previously_signed_write() {
         ))
     ));
 }
+
+#[test]
+fn explicit_profile_owner_rejects_invalid_weights_before_store_creation() {
+    let fixture = fixture();
+    let parent = must(tempfile::tempdir());
+    let cases = [
+        (vec![], crate::NduError::IncompleteScalarization),
+        (vec![AxisValue { axis: id("foreign"), value: FixedQ32::ONE }],
+            crate::NduError::IncompleteScalarization),
+        (vec![AxisValue { axis: id("success"), value: FixedQ32::from_raw(-1) }],
+            crate::NduError::InvalidWeight("success".to_owned())),
+        (vec![AxisValue { axis: id("success"), value: FixedQ32::ZERO }],
+            crate::NduError::IncompleteScalarization),
+    ];
+    for (index, (weights, expected)) in cases.into_iter().enumerate() {
+        let root = parent.path().join(format!("invalid-{index}"));
+        let mut supplied = policy();
+        supplied.scalarization = Some(crate::ScalarizationProfile {
+            profile_id: id("invalid-owner-weights-v1"), weights,
+        });
+        let result = NduAuthenticatedOwnerV1::open(
+            &root, fixture.authority.clone(), fixture.owner.context().clone(), supplied,
+        );
+        match result {
+            Err(NduOwnerError::Ndu(actual)) => assert_eq!(actual, expected),
+            Err(error) => panic!("wrong admission error: {error:?}"),
+            Ok(_) => panic!("invalid scalarization admitted"),
+        }
+        assert!(!root.exists());
+    }
+}
+
+#[test]
+fn explicit_profile_owner_accepts_valid_single_axis_weights() {
+    let fixture = fixture();
+    let parent = must(tempfile::tempdir());
+    let mut supplied = policy();
+    supplied.scalarization = Some(crate::ScalarizationProfile {
+        profile_id: id("valid-owner-weights-v1"),
+        weights: vec![AxisValue { axis: id("success"), value: FixedQ32::ONE }],
+    });
+    let owner = must(NduAuthenticatedOwnerV1::open(
+        parent.path().join("valid"), fixture.authority.clone(),
+        fixture.owner.context().clone(), supplied,
+    ));
+    let receipt = must(owner.evaluate(contributions()));
+    assert_eq!(receipt.base.advisory_recommendation, Some(id("work")));
+    assert!(receipt.base.scalarization_profile_digest.is_some());
+}
