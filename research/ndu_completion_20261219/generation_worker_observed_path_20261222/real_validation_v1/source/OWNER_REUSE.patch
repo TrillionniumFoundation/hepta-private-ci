@@ -1,0 +1,57 @@
+--- a/byte_inputs.py
++++ b/byte_inputs.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1/source_v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v5/source_v1")
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
+--- a/run_stage.py
++++ b/run_stage.py
+@@ -1,4 +1,4 @@
++"""Fixed dependency-copy or real worker-host validation; no automatic second stage."""
+-"""One build-only successor; the successful v2 materialization is never replayed."""
+ import time
+ START = time.monotonic()
+ from hashlib import sha256
+@@ -9,7 +9,7 @@
+ import sys
+ import types
+ 
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1/source_v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v5/source_v1")
+ OWNED = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3/preparation_v1/owned_command.py")
+ BOOT = {"read_calls": 0, "returned_bytes": 0}
+ OWNED_PIN = {"bytes": 7723, "sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391"}
+@@ -62,8 +62,10 @@
+ 
+ 
+ def main():
++    if len(sys.argv) not in (3, 4) or sys.argv[2] not in ("dependencies", "build") or \
++            (sys.argv[2] == "build" and len(sys.argv) != 4) or \
++            (sys.argv[2] == "dependencies" and len(sys.argv) != 3):
++        raise RuntimeError("expected freeze_sha dependencies OR freeze_sha build actual_auth_sha")
+-    if len(sys.argv) != 4 or sys.argv[2] != "build":
+-        raise RuntimeError("expected freeze_sha build actual_auth_sha")
+     raw = boot_read(SOURCE / "SOURCE_FREEZE.json", 1048576)
+     if sha256(raw).hexdigest() != sys.argv[1]:
+         raise RuntimeError("execution_source_freeze")
+@@ -83,10 +85,13 @@
+         raise RuntimeError("original_owned_command_pin")
+     load_exact("byte_inputs", SOURCE / "byte_inputs.py", content["byte_inputs.py"])
+     load_exact("owned_command", SOURCE / "owned_command.py", content["owned_command.py"])
++    for name in ("prepare_cache", "build_profile", "cargo_disk", "owned_cache", "worker_inputs",
++                 "worker_disk", "worker_checks", "worker_dependencies", "worker_build"):
+-    for name in ("prepare_cache", "build_profile", "cargo_disk", "owned_cache", "resume_admission", "build"):
+         load_exact(name, SOURCE / (name + ".py"), content[name + ".py"])
+     binding["_bootstrap_IO"] = dict(BOOT)
++    if sys.argv[2] == "dependencies":
++        return sys.modules["worker_dependencies"].main(binding, START, sys.argv[1])
++    return sys.modules["worker_build"].main(binding, START, sys.argv[1], sys.argv[3])
+-    return sys.modules["build"].main(binding, START, sys.argv[1], sys.argv[3])
+ 
+ 
+ if __name__ == "__main__":
