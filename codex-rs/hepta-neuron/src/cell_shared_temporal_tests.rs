@@ -446,3 +446,6 @@ fn each_mem_commit_prefix_recovers_only_at_a_witnessed_boundary() {
 #[cfg(unix)]
 #[path = "cell_paired_native_tests.rs"]
 mod native;
+
+#[path = "cell_mem_trace_link_tests.rs"]
+mod binding;

@@ -67,6 +67,11 @@ pub use memory::CellJournalPartitionV2;
 mod temporal_memory;
 pub use temporal_memory::CellTemporalMemObservationV1;
 
+#[path = "cell_mem_trace_link.rs"]
+mod trace_link;
+pub use trace_link::CellTemporalMemEncoderV1;
+pub use trace_link::CellTemporalMemSlotV1;
+
 #[path = "cell_split_profile.rs"]
 mod split;
 pub use split::PreparedSparseSplitV1;

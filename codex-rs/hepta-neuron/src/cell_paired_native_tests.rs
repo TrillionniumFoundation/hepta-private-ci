@@ -133,7 +133,7 @@ fn open_owner(port: &Port) -> Journal {
     checked(Journal::open_temporal_memory(
         file("state"),
         witness,
-        trace_spec(),
+        binding::bound_spec(),
         mem,
         /*max_records*/ 64,
     ))
@@ -196,16 +196,12 @@ fn run_phase(phase: u8) {
     let mut port = Port::open(phase);
     let mut owner = open_owner(&port);
     let mut model = RecordedModel::default();
-    let encoder = TraceEncoder(Cell::new(/*value*/ 0));
     let q = 1_i32 << 24;
-    let mut run = |owner: &mut Journal, name: &str, time, value| {
-        let result = trace_step(owner, &encoder, &mut model, request(name, time, value));
-        assert_eq!(result.authority, AuthorityPosture::DENY_ALL);
-        persist(name, result.semantic_request_digest.as_array());
-    };
     match phase {
         0 => {
-            run(&mut owner, "first-trace", 10, 4);
+            let result = binding::initialize(&mut owner, &mut model);
+            assert_eq!(result.authority, AuthorityPosture::DENY_ALL);
+            persist("first-trace", result.semantic_request_digest.as_array());
             operation(&mut owner, &mut port, CellMemActionV1::Write(6 * q), "six");
         }
         1 => {
@@ -220,12 +216,32 @@ fn run_phase(phase: u8) {
             )
             .trace_q24();
             let latest = checked(values(&first)[1].ok_or("latest"));
-            let input = checked(u8::try_from(latest / q));
+            let slot = CellTemporalMemSlotV1::Latest;
+            let mut input = request("next-trace", /*time*/ 20, /*observation*/ 0);
+            input.observation = checked(owner.temporal_mem_observation(&seen, slot));
+            persist("next-observation", &input.observation);
             let projected = [
                 port.step(old[0], i64::from(latest)),
                 port.step(old[1], old[0]),
             ];
-            run(&mut owner, "next-trace", 20, input);
+            let mut clock = 19;
+            let inferred = checked(owner.infer_temporal_mem_with_clock(
+                &seen,
+                slot,
+                input,
+                &mut model,
+                || {
+                    clock += 1;
+                    clock
+                },
+            ));
+            let proposed = checked(decide_cell(inferred, /*now_micros*/ 23));
+            let result = checked(commit_cell_step(
+                &mut owner, proposed, /*now_micros*/ 24,
+            ));
+            assert_eq!(model.features, vec![vec![i64::from(latest), old[0]]]);
+            assert_eq!(result.authority, AuthorityPosture::DENY_ALL);
+            persist("next-trace", result.semantic_request_digest.as_array());
             assert_eq!(
                 owner.require_temporal_mem_current(&seen),
                 Err(CellExecutionError::CommitConflict)
@@ -272,6 +288,19 @@ fn run_phase(phase: u8) {
             let end = observe(&owner, "next-trace", &last);
             assert_eq!(values(&last), [Some(-8 * q), Some(-8 * q)]);
             assert_eq!(last.after.revision, 6);
+            let mut original_request =
+                request("next-trace", /*time*/ 20, /*observation*/ 0);
+            original_request.observation = checked(std::fs::read("next-observation"));
+            let CellStepEntryV1::Replayed(replayed) = checked(enter_cell_step(
+                &binding::bound_spec().definition,
+                &owner,
+                &CellTemporalMemEncoderV1,
+                original_request,
+                /*now_micros*/ 25,
+            )) else {
+                panic!("old read should still be bound to its original receipt");
+            };
+            assert_eq!(*replayed, end.trace.receipt);
             let original = readback(&mut owner, "six");
             assert_eq!(values(&original), [Some(6 * q), Some(6 * q)]);
             checked(owner.require_temporal_mem_current(&end));
