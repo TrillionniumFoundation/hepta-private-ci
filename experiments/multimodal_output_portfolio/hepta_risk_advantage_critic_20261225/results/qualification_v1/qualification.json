@@ -1,0 +1,299 @@
+{
+  "benchmark_forward_examples": 0,
+  "checks": {
+    "complete_law": {
+      "absolute_tolerance": 5e-15,
+      "contexts": 3,
+      "maximum_errors": {
+        "complete_mean_loss": 1.1102230246251565e-16,
+        "complete_moment": 5.551115123125783e-17,
+        "paired_mean_loss": 1.6653345369377348e-16,
+        "paired_risk": 5.551115123125783e-17
+      },
+      "routes": 7,
+      "token_atoms": 210,
+      "zero_probability_tokens_included": true
+    },
+    "complete_synthetic_pipeline": {
+      "benchmark_rows": 0,
+      "counterfactual_cost": {
+        "backpropagation_calls": 0,
+        "counterfactual_actor_examples": 3584,
+        "counterfactual_contexts": 512,
+        "counterfactual_head_examples": 3584,
+        "counterfactual_initialization_examples": 512,
+        "counterfactual_paths": 7,
+        "counterfactual_physical_pngs": 3584,
+        "counterfactual_qvi_tick_examples": 49152,
+        "counterfactual_seconds": 1.7769119239997053,
+        "linear_solves": 2
+      },
+      "generator_words_unchanged": true,
+      "physical_payloads": {
+        "png": 1197,
+        "utf8": 1197
+      },
+      "selected": "static_Emit",
+      "selection_sha256": "bd735e4662433bccbdd433248526a2434b6964bf501ef33818dd4613db58bf21",
+      "synthetic_calibration_rows": 128,
+      "synthetic_fit_rows": 384,
+      "synthetic_validation_rows": 5,
+      "validation_candidates": 9
+    },
+    "contracts": {
+      "all_four_model_arrays_exact": true,
+      "prephysical_refusals": 7,
+      "refusals": [
+        "hidden_target_pixels",
+        "upper_token_uniform",
+        "nonfinite_token_uniform",
+        "unknown_kind",
+        "f32_coefficients",
+        "zero_scale",
+        "nonfinite_coefficients",
+        "target_extent",
+        "target_range",
+        "unknown_target_kind",
+        "nonfinite_moment",
+        "zero_moment",
+        "unnormalized_law",
+        "invalid_reward",
+        "checkpoint_digest",
+        "checkpoint_binding"
+      ],
+      "serialization_sha256": "2e495023a50853875d9d25e145e2a3c9707a16028bcb85de3baaf591ea560e35",
+      "synthetic_only": true
+    },
+    "finite_regret": {
+      "ce_regret": 0.010822870419575636,
+      "ce_regret_upper": 0.11028306946512251,
+      "common_fee_error": 0.0,
+      "contexts": 13,
+      "maximum_moment_regret": 0.05222376352927227,
+      "overflow_fixture_error": 0.0,
+      "population_calibration_established": false
+    },
+    "physical": {
+      "actual_old_actor_calls": 0,
+      "benchmark_rows": 0,
+      "fixed_routes": [
+        {
+          "maximum_error": 0.0,
+          "observed_calls": {
+            "head_calls": 1,
+            "head_examples": 3,
+            "initialization_calls": 1,
+            "initialization_examples": 3,
+            "step_calls": 0,
+            "tick_examples": 0
+          },
+          "route": []
+        },
+        {
+          "maximum_error": 0.0,
+          "observed_calls": {
+            "head_calls": 1,
+            "head_examples": 3,
+            "initialization_calls": 1,
+            "initialization_examples": 3,
+            "step_calls": 16,
+            "tick_examples": 48
+          },
+          "route": [
+            1
+          ]
+        },
+        {
+          "maximum_error": 0.0,
+          "observed_calls": {
+            "head_calls": 1,
+            "head_examples": 3,
+            "initialization_calls": 1,
+            "initialization_examples": 3,
+            "step_calls": 16,
+            "tick_examples": 48
+          },
+          "route": [
+            2
+          ]
+        },
+        {
+          "maximum_error": 0.0,
+          "observed_calls": {
+            "head_calls": 1,
+            "head_examples": 3,
+            "initialization_calls": 1,
+            "initialization_examples": 3,
+            "step_calls": 32,
+            "tick_examples": 96
+          },
+          "route": [
+            1,
+            1
+          ]
+        },
+        {
+          "maximum_error": 0.0,
+          "observed_calls": {
+            "head_calls": 1,
+            "head_examples": 3,
+            "initialization_calls": 1,
+            "initialization_examples": 3,
+            "step_calls": 32,
+            "tick_examples": 96
+          },
+          "route": [
+            1,
+            2
+          ]
+        },
+        {
+          "maximum_error": 0.0,
+          "observed_calls": {
+            "head_calls": 1,
+            "head_examples": 3,
+            "initialization_calls": 1,
+            "initialization_examples": 3,
+            "step_calls": 32,
+            "tick_examples": 96
+          },
+          "route": [
+            2,
+            1
+          ]
+        },
+        {
+          "maximum_error": 0.0,
+          "observed_calls": {
+            "head_calls": 1,
+            "head_examples": 3,
+            "initialization_calls": 1,
+            "initialization_examples": 3,
+            "step_calls": 32,
+            "tick_examples": 96
+          },
+          "route": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mixed_maximum_state_error": 0.0,
+      "mixed_observed_calls": {
+        "head_calls": 1,
+        "head_examples": 3,
+        "initialization_calls": 1,
+        "initialization_examples": 3,
+        "step_calls": 32,
+        "tick_examples": 48
+      },
+      "mixed_route_indices": [
+        0,
+        1,
+        6
+      ]
+    },
+    "ridge": [
+      {
+        "coefficient_error": 1.9949319973733282e-16,
+        "fit": {
+          "coefficient_words": 96,
+          "constant_coordinates": [
+            13,
+            14
+          ],
+          "fit_rows": 24,
+          "kind": "risk",
+          "linear_solves": 1,
+          "linear_system_dimension": 15,
+          "maximum_intercept_gradient": 9.25185853854297e-18,
+          "maximum_normal_equation_residual": 5.782411586589357e-18,
+          "mean_squared_error": 0.0018976112898063124,
+          "normalization_words": 30,
+          "objective": 0.0019508671720087892,
+          "population_calibration_proven": false,
+          "ridge": 0.01,
+          "right_hand_sides": 6
+        },
+        "kind": "risk",
+        "maximum_joint_gradient": 1.5178830414797062e-17
+      },
+      {
+        "coefficient_error": 7.667477763817487e-16,
+        "fit": {
+          "coefficient_words": 96,
+          "constant_coordinates": [
+            13,
+            14
+          ],
+          "fit_rows": 24,
+          "kind": "mean_loss",
+          "linear_solves": 1,
+          "linear_system_dimension": 15,
+          "maximum_intercept_gradient": 4.915049848600954e-18,
+          "maximum_normal_equation_residual": 6.938893903907228e-18,
+          "mean_squared_error": 0.002949269228629096,
+          "normalization_words": 30,
+          "objective": 0.002989667321867468,
+          "population_calibration_proven": false,
+          "ridge": 0.01,
+          "right_hand_sides": 6
+        },
+        "kind": "mean_loss",
+        "maximum_joint_gradient": 1.702197410802242e-17
+      }
+    ],
+    "risk_mean_opposite_order": {
+      "emit_ce": 0.5965,
+      "emit_mean_net": 0.5965,
+      "mean_route": 1,
+      "risk_route": 0,
+      "risky_ce": 0.27903107643263597,
+      "risky_mean_net": 0.6885
+    }
+  },
+  "elapsed_seconds": 2.7869220019997556,
+  "environment": {
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "python": "3.12.16"
+  },
+  "generator_parameter_updates": 0,
+  "passed": true,
+  "population_calibration_proven": false,
+  "real_candidate_selection": false,
+  "real_dataset_reads": 0,
+  "schema": "hepta.risk-advantage.qualification.v1",
+  "source_identity": {
+    "all8_source_manifest_sha256": "ed36700788d7ba1d9cd50acbbdae274f11f65abbe9bc934f545ca0da5a8ef154",
+    "critic_source_manifest_sha256": "d744ea7a477ce4c643b85f954e3f60a34e684a65e2c8e319188e91674be69f4e",
+    "original_scientific_closure": {
+      "../hepta_controlled_training_20261225/controlled_inference.py": "0e1e987b10d03d1823f03e690054135bb985045e87845dcf9c72f6e0cda74e32",
+      "../hepta_controlled_training_20261225/controlled_objective.py": "acaafa3ed111df820f25f35366ea4d32c63bd618fee12825ed5a7695ef0fbf97",
+      "../hepta_controlled_training_20261225/controlled_qvi.py": "d422a03643e7a9c51b66a6fd6e859ca985e8009a2572917872dd18c89beaa980",
+      "../hepta_controlled_training_20261225/controlled_validation.py": "d91e2fc4c80fa8b667af89616e69e10b74f8968cd66d36dc8323e2fe0ee01261",
+      "../hepta_controlled_training_20261225/physics.py": "f5383bedf26d75b5e4b2848be289c97413d1f5ce157c1af829c83f3bbaba0739",
+      "../hepta_controlled_training_20261225/qualification_support.py": "254c859c60345994c166fd051061ca05c2b003a2e411057c9e671222930cf60c",
+      "../hepta_controlled_training_20261225/static_training.py": "8756db0dce370bf2137ba0784547a7d45703fed5cdf0286ae57b059fffaef959",
+      "../hepta_controlled_training_20261225/study_data.py": "7187d99713b9916a592d39a39a12855d8ce76ad960c7130de2ac3e7dfbbebb36",
+      "../hepta_controlled_training_20261225/training_checkpoint.py": "5e2765a2f96cc5e2792094cb99d74133a5ef36108bcb2cded92e370dbc48dc64",
+      "../hepta_initial_state_20261225/qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+      "ALL_BOUNDARY_PROTOCOL.json": "79a699faea6276cb31eff46dd108bb93d4c7f05139962466060afe02b8a6ec6e",
+      "DESIGN_ZH.md": "0a60ce068c1b8bccfad173de02a86d7b79b60432c099953f270acf840418980c",
+      "all_boundary_adjoint.py": "0a6733d99fc1f5122ae08713d8728f437e2fa742b47816dbf822a60a8f988a03",
+      "all_boundary_core.py": "7db7c8dc3c38c92405b73b0ceaad15c4fcbaa352433839e7aeedc37a34aef824",
+      "all_boundary_inference.py": "b6f8e5dee858b14f0a4221dc12181cbec907df381c3a415822ab41690fb5db7d",
+      "all_boundary_static.py": "c64f5bede2a0391c122ff22e781a4d4d2e51f14348278005a7922ac2555e79bf",
+      "all_boundary_study.py": "37f36895c8fe727402398a165672efedd456956824a5d799494805144665d2cc",
+      "all_boundary_validation.py": "074be7314faec0c8995b736ae4bfe1de275cabebf630e0f7b105cc6f0d7fb6e4",
+      "base_dependencies.py": "925ebf10b21af473748fe083bf5f854bfd8ab9bf89dfd7375006ae9c798c3644",
+      "evaluate_all_boundary_study.py": "8df3e41368ac74040dd9461d129b0b75c527cc93097eae064ee0103aecc6ec55",
+      "qualification_checks.py": "e970d2f1f07fc52cdb148208222d45bf8fa8d1cea4ebca489e0c6f5de77d9033",
+      "qualification_execution.py": "f693b6ac373136ff920603311ba1843617c1f7ac01d1f6ae7fc0083111924dff",
+      "qualification_training.py": "190e7db8d37551718ac231055574f68b8d4d7a2d6a28201418afdb18e378b713",
+      "train_all_boundary_study.py": "c9e6d8ca215f107b5ebddbc7ec51a4667cd03dfb8fe33b616325a3d5f618178a",
+      "verify_all_boundary.py": "b093ed648b7969cdb0ac325781bb8500491f4dc83e9502d2343b067acbe6859a"
+    }
+  },
+  "synthetic_linear_fits": 6
+}
