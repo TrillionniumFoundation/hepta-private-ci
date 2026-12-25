@@ -1,0 +1,458 @@
+{
+  "candidate": {
+    "classes": {
+      "elsewhere": 13,
+      "src": 4015,
+      "test_like": 2674
+    },
+    "commit": "2399047e1810b88adcb018b7ec5642539c46a1c2",
+    "files": 6702,
+    "inventory_sha256": "600c3f67e36c2d6b53a841a9ab7d506f39526cdb7cf44207f30238ce38c069b2",
+    "markers": {
+      "AgentdLearningOwnerV1": {
+        "agentd_src": 2,
+        "by_file_type": {
+          "src": 2,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/learning_owner.rs",
+          "codex-rs/hepta-agentd/src/lib.rs"
+        ]
+      },
+      "AgentdLearningPlasticityProducerV1": {
+        "agentd_src": 2,
+        "by_file_type": {
+          "src": 2
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+          "codex-rs/hepta-agentd/src/state.rs"
+        ]
+      },
+      "AgentdNeuronOwner": {
+        "agentd_src": 2,
+        "by_file_type": {
+          "src": 2,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/lib.rs",
+          "codex-rs/hepta-agentd/src/neuron_runtime.rs"
+        ]
+      },
+      "CellJournalPartitionV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 10,
+          "test_like": 8
+        },
+        "src_paths": [
+          "codex-rs/hepta-neuron/src/cell_journal.rs",
+          "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+          "codex-rs/hepta-neuron/src/cell_journal_profile.rs",
+          "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+          "codex-rs/hepta-neuron/src/cell_journal_transition.rs",
+          "codex-rs/hepta-neuron/src/cell_mem_journal.rs",
+          "codex-rs/hepta-neuron/src/cell_population.rs",
+          "codex-rs/hepta-neuron/src/cell_split_install.rs",
+          "codex-rs/hepta-neuron/src/cell_split_profile.rs",
+          "codex-rs/hepta-neuron/src/lib.rs"
+        ]
+      },
+      "CellKernelV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 12
+        },
+        "src_paths": [
+          "codex-rs/hepta-neuron/src/cell.rs",
+          "codex-rs/hepta-neuron/src/cell_binding.rs",
+          "codex-rs/hepta-neuron/src/cell_inference.rs",
+          "codex-rs/hepta-neuron/src/cell_journal.rs",
+          "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+          "codex-rs/hepta-neuron/src/cell_journal_profile.rs",
+          "codex-rs/hepta-neuron/src/cell_journal_transition.rs",
+          "codex-rs/hepta-neuron/src/cell_kernel.rs",
+          "codex-rs/hepta-neuron/src/cell_owner.rs",
+          "codex-rs/hepta-neuron/src/cell_types.rs",
+          "codex-rs/hepta-neuron/src/lib.rs",
+          "codex-rs/hepta-neuron/src/temporal_trace.rs"
+        ]
+      },
+      "CellMemCreditOwnerV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 6,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-neuron/src/cell_journal.rs",
+          "codex-rs/hepta-neuron/src/cell_mem_credit_consume.rs",
+          "codex-rs/hepta-neuron/src/cell_mem_credit_evaluation_owner.rs",
+          "codex-rs/hepta-neuron/src/cell_mem_credit_execute.rs",
+          "codex-rs/hepta-neuron/src/cell_mem_credit_owner.rs",
+          "codex-rs/hepta-neuron/src/lib.rs"
+        ]
+      },
+      "CellRoleV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 9,
+          "test_like": 5
+        },
+        "src_paths": [
+          "codex-rs/hepta-types/src/cell_role.rs",
+          "codex-rs/hepta-types/src/cell_role_gates.rs",
+          "codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs",
+          "codex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs",
+          "codex-rs/hepta-types/src/cell_role_metric_policy.rs",
+          "codex-rs/hepta-types/src/cell_role_split_admission.rs",
+          "codex-rs/hepta-types/src/cell_role_split_metrics.rs",
+          "codex-rs/hepta-types/src/cell_split_proposal.rs",
+          "codex-rs/hepta-types/src/lib.rs"
+        ]
+      },
+      "CellSparseMemWitnessedReadSetV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 5
+        },
+        "src_paths": [
+          "codex-rs/hepta-neuron/src/cell_composite_binding.rs",
+          "codex-rs/hepta-neuron/src/cell_composite_types.rs",
+          "codex-rs/hepta-neuron/src/cell_journal.rs",
+          "codex-rs/hepta-neuron/src/cell_journal_composite.rs",
+          "codex-rs/hepta-neuron/src/lib.rs"
+        ]
+      },
+      "CellSplitExecutionPortsV1": {
+        "agentd_src": 1,
+        "by_file_type": {
+          "src": 1,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/cell_split_owner.rs"
+        ]
+      },
+      "CellStateSplitPlanV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 7,
+          "test_like": 7
+        },
+        "src_paths": [
+          "codex-rs/hepta-neuron/src/cell_split.rs",
+          "codex-rs/hepta-neuron/src/cell_split_profile.rs",
+          "codex-rs/hepta-neuron/src/lib.rs",
+          "codex-rs/hepta-neuron/src/population_v2.rs",
+          "codex-rs/hepta-neuron/src/sparse.rs",
+          "codex-rs/hepta-types/src/cell_split.rs",
+          "codex-rs/hepta-types/src/lib.rs"
+        ]
+      },
+      "CellVersionTracePortV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 4,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-neuron/src/cell_mem_credit_consume.rs",
+          "codex-rs/hepta-neuron/src/cell_mem_credit_execute.rs",
+          "codex-rs/hepta-neuron/src/cell_version_trace.rs",
+          "codex-rs/hepta-neuron/src/lib.rs"
+        ]
+      },
+      "LearningIterationCoordinatorV1": {
+        "agentd_src": 1,
+        "by_file_type": {
+          "src": 4,
+          "test_like": 6
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/learning_owner.rs",
+          "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+          "codex-rs/hepta-learning-artifacts/src/learning_iteration_scope.rs",
+          "codex-rs/hepta-learning-artifacts/src/lib.rs"
+        ]
+      },
+      "MultimodalStemRequestV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 2,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-neuron/src/lib.rs",
+          "codex-rs/hepta-neuron/src/multimodal_stem.rs"
+        ]
+      },
+      "SharedEncoderOwnerV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 3,
+          "test_like": 4
+        },
+        "src_paths": [
+          "codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs",
+          "codex-rs/hepta-neuron/src/lib.rs",
+          "codex-rs/hepta-neuron/src/shared_encoder.rs"
+        ]
+      },
+      "TemporalTraceConfigV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 2,
+          "test_like": 2
+        },
+        "src_paths": [
+          "codex-rs/hepta-neuron/src/lib.rs",
+          "codex-rs/hepta-neuron/src/temporal_trace.rs"
+        ]
+      },
+      "compose_plasticity_runtime_v1": {
+        "agentd_src": 2,
+        "by_file_type": {
+          "src": 2,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+          "codex-rs/hepta-agentd/src/runtime.rs"
+        ]
+      },
+      "load_plasticity_process_bootstrap_v1": {
+        "agentd_src": 3,
+        "by_file_type": {
+          "src": 3
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/lib.rs",
+          "codex-rs/hepta-agentd/src/main.rs",
+          "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs"
+        ]
+      },
+      "submit_parameter_plasticity_v1": {
+        "agentd_src": 1,
+        "by_file_type": {
+          "src": 1,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/state.rs"
+        ]
+      },
+      "submit_topology_plasticity_v1": {
+        "agentd_src": 1,
+        "by_file_type": {
+          "src": 1,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/state.rs"
+        ]
+      }
+    },
+    "tree": "c941678f364c00522af083462b65191432d5c383"
+  },
+  "main": {
+    "classes": {
+      "elsewhere": 13,
+      "src": 3971,
+      "test_like": 2649
+    },
+    "commit": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+    "files": 6633,
+    "inventory_sha256": "bb7cb051e1282ad7d3ad9131d33ada187cc7e945b84597202642acebbe2d9686",
+    "markers": {
+      "AgentdLearningOwnerV1": {
+        "agentd_src": 0,
+        "by_file_type": {},
+        "src_paths": []
+      },
+      "AgentdLearningPlasticityProducerV1": {
+        "agentd_src": 2,
+        "by_file_type": {
+          "src": 2
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+          "codex-rs/hepta-agentd/src/state.rs"
+        ]
+      },
+      "AgentdNeuronOwner": {
+        "agentd_src": 2,
+        "by_file_type": {
+          "src": 2,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/lib.rs",
+          "codex-rs/hepta-agentd/src/neuron_runtime.rs"
+        ]
+      },
+      "CellJournalPartitionV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 5,
+          "test_like": 4
+        },
+        "src_paths": [
+          "codex-rs/hepta-neuron/src/cell_journal.rs",
+          "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+          "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+          "codex-rs/hepta-neuron/src/cell_population.rs",
+          "codex-rs/hepta-neuron/src/lib.rs"
+        ]
+      },
+      "CellKernelV1": {
+        "agentd_src": 0,
+        "by_file_type": {},
+        "src_paths": []
+      },
+      "CellMemCreditOwnerV1": {
+        "agentd_src": 0,
+        "by_file_type": {},
+        "src_paths": []
+      },
+      "CellRoleV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 9,
+          "test_like": 5
+        },
+        "src_paths": [
+          "codex-rs/hepta-types/src/cell_role.rs",
+          "codex-rs/hepta-types/src/cell_role_gates.rs",
+          "codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs",
+          "codex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs",
+          "codex-rs/hepta-types/src/cell_role_metric_policy.rs",
+          "codex-rs/hepta-types/src/cell_role_split_admission.rs",
+          "codex-rs/hepta-types/src/cell_role_split_metrics.rs",
+          "codex-rs/hepta-types/src/cell_split_proposal.rs",
+          "codex-rs/hepta-types/src/lib.rs"
+        ]
+      },
+      "CellSparseMemWitnessedReadSetV1": {
+        "agentd_src": 0,
+        "by_file_type": {},
+        "src_paths": []
+      },
+      "CellSplitExecutionPortsV1": {
+        "agentd_src": 1,
+        "by_file_type": {
+          "src": 1,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/cell_split_owner.rs"
+        ]
+      },
+      "CellStateSplitPlanV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 6,
+          "test_like": 5
+        },
+        "src_paths": [
+          "codex-rs/hepta-neuron/src/cell_split.rs",
+          "codex-rs/hepta-neuron/src/lib.rs",
+          "codex-rs/hepta-neuron/src/population_v2.rs",
+          "codex-rs/hepta-neuron/src/sparse.rs",
+          "codex-rs/hepta-types/src/cell_split.rs",
+          "codex-rs/hepta-types/src/lib.rs"
+        ]
+      },
+      "CellVersionTracePortV1": {
+        "agentd_src": 0,
+        "by_file_type": {},
+        "src_paths": []
+      },
+      "LearningIterationCoordinatorV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 3,
+          "test_like": 5
+        },
+        "src_paths": [
+          "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+          "codex-rs/hepta-learning-artifacts/src/learning_iteration_scope.rs",
+          "codex-rs/hepta-learning-artifacts/src/lib.rs"
+        ]
+      },
+      "MultimodalStemRequestV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 2,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-neuron/src/lib.rs",
+          "codex-rs/hepta-neuron/src/multimodal_stem.rs"
+        ]
+      },
+      "SharedEncoderOwnerV1": {
+        "agentd_src": 0,
+        "by_file_type": {
+          "src": 3,
+          "test_like": 4
+        },
+        "src_paths": [
+          "codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs",
+          "codex-rs/hepta-neuron/src/lib.rs",
+          "codex-rs/hepta-neuron/src/shared_encoder.rs"
+        ]
+      },
+      "TemporalTraceConfigV1": {
+        "agentd_src": 0,
+        "by_file_type": {},
+        "src_paths": []
+      },
+      "compose_plasticity_runtime_v1": {
+        "agentd_src": 2,
+        "by_file_type": {
+          "src": 2,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+          "codex-rs/hepta-agentd/src/runtime.rs"
+        ]
+      },
+      "load_plasticity_process_bootstrap_v1": {
+        "agentd_src": 3,
+        "by_file_type": {
+          "src": 3
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/lib.rs",
+          "codex-rs/hepta-agentd/src/main.rs",
+          "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs"
+        ]
+      },
+      "submit_parameter_plasticity_v1": {
+        "agentd_src": 1,
+        "by_file_type": {
+          "src": 1,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/state.rs"
+        ]
+      },
+      "submit_topology_plasticity_v1": {
+        "agentd_src": 1,
+        "by_file_type": {
+          "src": 1,
+          "test_like": 1
+        },
+        "src_paths": [
+          "codex-rs/hepta-agentd/src/state.rs"
+        ]
+      }
+    },
+    "tree": "0cf15ef38da5904b6c2c99cb7488fc75324a4201"
+  }
+}
