@@ -1,0 +1,161 @@
+{
+  "schema": "ndu.root-moment-eta5.independent-read-identities.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "read_scope": "12 complete immutable files, including index, eight candidate files, common, original model alias and original train; no candidate execution",
+  "files": [
+    {
+      "name": "DELIVERY_INDEX.json",
+      "blob": "291e79dcc2475fab17c18a216e82d9843c92a8a4",
+      "bytes": 4861,
+      "sha256": "a40d08c8590aaef5dba27b3037d64675fbb6aefcccb4031faac9ebbcc3945498",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "model.py",
+      "blob": "6653e8041cc9214523510f2f23d6d7df3e412929",
+      "bytes": 10136,
+      "sha256": "0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "train.py",
+      "blob": "2a953759ed032f5443c8afad7938b97fc77ef81e",
+      "bytes": 15367,
+      "sha256": "53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "ROOT_MOMENT_ETA5.patch",
+      "blob": "95955a8e0fefb55f674be5028bc95202991ec326",
+      "bytes": 8351,
+      "sha256": "295c6c90f117ba329ee0ef6adfa6504699f1637ad587e27bcbe304663bdee134",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "test_root_moment_eta5.py",
+      "blob": "01a7a620d818ae7bbca9736344cf1b8f1099e592",
+      "bytes": 13099,
+      "sha256": "3d172dae9b5972ac357f4fea052b61b1f187a17cbfe61e97e6bbfb8a7ae76b06",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "blob": "944270a480e14d9763cccc8a27e0f9e3b6c3ab14",
+      "bytes": 7094,
+      "sha256": "8d285995d11b23d0d74e5cc8c60cc8a6735ab5b5b0ec8bd5b564f2b12d66eab1",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "SEMANTIC_TEST_PLAN.json",
+      "blob": "59d829085a6e47a27106053d1c5d77464879d7d5",
+      "bytes": 5996,
+      "sha256": "f1d0cd2a424888d8e8fedca6fe3ea4d92e81c9d4464da68fd632064d48fbea5b",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "PROTOCOL_ZH.md",
+      "blob": "da9b6fee52da6d6429e923d8940a40f3efa48ae7",
+      "bytes": 6855,
+      "sha256": "225d5cfc573a835c9ec6d70d6dbc628dc8dc9a188a6e6bc5ee1dabdd338aec8b",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "SOURCE_MANIFEST.json",
+      "blob": "92371e106cfcd22c29ae8dee2fd49ac772ea265f",
+      "bytes": 4341,
+      "sha256": "f633f6fabe5f8f67e6d477a0023b608d878f87a72105277c18eee276cf454cd6",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "common.py",
+      "blob": "1a8104b54f489ba08e613c5337a436985082496d",
+      "bytes": 7157,
+      "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "parent_model.py",
+      "blob": "c21205677686c71407528d618f92ebadbdf66fae",
+      "bytes": 9383,
+      "sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "parent_train.py",
+      "blob": "b1aa53d03aeb7d6340416d74a99868f0f269b90d",
+      "bytes": 13593,
+      "sha256": "fff8a30aedce78ca020f1da33d51593162fcf1615e4503d01ce5882d8ee105c3",
+      "first_last_full_equal": true
+    }
+  ],
+  "file_count": 12,
+  "total_bytes": 106233,
+  "byte_checks": {
+    "schema": "ndu.root-moment-eta5.independent-literal-checks.v1",
+    "production": [
+      {
+        "name": "model.py",
+        "parent": {
+          "bytes": 9383,
+          "sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891"
+        },
+        "candidate": {
+          "bytes": 10136,
+          "sha256": "0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16"
+        },
+        "hunks": 3,
+        "added": 18,
+        "deleted": 4,
+        "exact_forward": true,
+        "exact_reverse": true
+      },
+      {
+        "name": "train.py",
+        "parent": {
+          "bytes": 13593,
+          "sha256": "fff8a30aedce78ca020f1da33d51593162fcf1615e4503d01ce5882d8ee105c3"
+        },
+        "candidate": {
+          "bytes": 15367,
+          "sha256": "53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808"
+        },
+        "hunks": 6,
+        "added": 37,
+        "deleted": 7,
+        "exact_forward": true,
+        "exact_reverse": true
+      }
+    ],
+    "unchanged_regions": {
+      "model_before_new_helper_identical": true,
+      "model_class_before_objective_identical": true,
+      "static_body_identical": true,
+      "exported_identical": true,
+      "main_identical": true,
+      "original_checks_prefix_identical": true,
+      "FEE_literal_unchanged": true
+    },
+    "test_methods": [
+      "test_two_leaf_mean_increases_root_ce_decreases",
+      "test_probability_parameter_gradient_and_difference",
+      "test_reward_parameter_gradient_and_difference",
+      "test_fixed_cost_contributes_through_probability_gradient",
+      "test_sample_count_weighted_batches_equal_full_moment",
+      "test_default_model_values_and_gradients_match_parent",
+      "test_root_mode_one_tree_and_independent_leaf_oracle",
+      "test_explicit_mode_and_moment_admission"
+    ],
+    "source_only": true,
+    "AST": false,
+    "imports": false,
+    "numerical_execution": false,
+    "H": false
+  },
+  "source_only": true,
+  "AST": false,
+  "imports": false,
+  "Torch_or_numpy_execution": false,
+  "H": false,
+  "host_writes": false,
+  "Git_ref_writes": false
+}
