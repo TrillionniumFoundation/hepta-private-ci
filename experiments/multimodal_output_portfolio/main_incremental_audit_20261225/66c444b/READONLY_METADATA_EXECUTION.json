@@ -1,0 +1,155 @@
+{
+  "create": {
+    "read": {
+      "audit_recorded": true,
+      "job_id": "1a2af58dc22-d253-2a04a",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b2263726561746564223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d6d61696e2d3636633434342d61756469742d32396332313632322d3230323631323235222c202273636f7065223a2022726561642d6f6e6c792047697420736f757263652061756469743b206e6f20736369656e7469666963206d6f64756c6520696d706f7274206f7220657865637574696f6e227d0a",
+        "eof": true,
+        "next_offset": 155,
+        "offset": 0,
+        "size": 155,
+        "text": "{\"created\": \"/home/qian-qi/work/ndu-main-66c444-audit-29c21622-20261225\", \"scope\": \"read-only Git source audit; no scientific module import or execution\"}\n"
+      }
+    },
+    "start": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-I",
+          "-S",
+          "-c",
+          "from pathlib import Path\nimport json\np=Path(\"/home/qian-qi/work/ndu-main-66c444-audit-29c21622-20261225\")\np.mkdir(mode=0o700)\nprint(json.dumps({'created':str(p),'scope':'read-only Git source audit; no scientific module import or execution'}))\n"
+        ],
+        "created_unix_ms": 1798238166050,
+        "cwd": "/home/qian-qi/work",
+        "env_keys": [],
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a2af58dc22-d253-2a04a",
+        "idempotency_key": "ndu-main66-source-audit-create-29c21622-20261225-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2af58dc22-d253-2a04a",
+        "request_digest": "afafac223c770b48de6faf56240304f223efbe08f4845388f38cc77766ed4256",
+        "request_fingerprint": 12659526340605053000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2af58dc22-d253-2a04a"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a2af58dc22-d253-2a04a"
+      },
+      "local_record_pending": false,
+      "reused": false
+    }
+  },
+  "public_metadata": {
+    "read": {
+      "audit_recorded": true,
+      "job_id": "1a2af5bbeb5-d253-2a08d",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b22657874726173223a20372c202266696c6573223a2033322c20226d61696e5f7061746873223a2032352c2022715f7265636f7264735f636865636b6564223a2031382c2022726f6f745f726573756c745f736861323536223a202234373331656664646263383537313635363938333634633662376562623363343039336265306131643762353232613138326436343761393337353432333039222c2022736369656e63655f63616c6c73223a20302c2022737461747573223a2022736f757263655f616e645f7075626c69635f7363616c61725f61756469745f636f6d706c657465227d0a",
+        "eof": true,
+        "next_offset": 233,
+        "offset": 0,
+        "size": 233,
+        "text": "{\"extras\": 7, \"files\": 32, \"main_paths\": 25, \"q_records_checked\": 18, \"root_result_sha256\": \"4731efddbc857165698364c6b7ebb3c4093be0a1d7b522a182d647a937542309\", \"science_calls\": 0, \"status\": \"source_and_public_scalar_audit_complete\"}\n"
+      }
+    },
+    "source_sha256": "bfd21a2cdf3ba78bfe31a9bb35e528b11ca22c578966f5efa6f2fb61f9394de5",
+    "start": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-I",
+          "-S",
+          "/home/qian-qi/work/ndu-main-66c444-audit-29c21622-20261225/READ_PUBLIC_METADATA.py"
+        ],
+        "created_unix_ms": 1798238355125,
+        "cwd": "/home/qian-qi/work/ndu-main-66c444-audit-29c21622-20261225",
+        "env_keys": [],
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a2af5bbeb5-d253-2a08d",
+        "idempotency_key": "ndu-main66-public-readback-29c21622-20261225-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2af5bbeb5-d253-2a08d",
+        "request_digest": "69f8e54b58efbc736bf1e37960d6603c7d078ea2f57172ddec47b82fd7637e7c",
+        "request_fingerprint": 7636105279984090000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2af5bbeb5-d253-2a08d"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a2af5bbeb5-d253-2a08d"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "status": {
+      "at_unix_ms": 1798238360062,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2af5bbeb5-d253-2a08d",
+      "launch_nonce": "74c6d8ceee62a6c7f5f1ca6fd31840cb",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 233,
+          "stored": 233
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "schema": "hepta.main66.readonly-metadata-control.v1",
+  "scientific_execution": false
+}
