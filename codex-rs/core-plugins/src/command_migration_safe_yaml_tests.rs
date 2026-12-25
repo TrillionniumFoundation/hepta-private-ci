@@ -39,3 +39,13 @@ fn command_frontmatter_preserves_shared_yaml_tag_key_and_alias_compatibility() {
         Ok(Some("bounded-helper".to_string()))
     );
 }
+
+#[test]
+fn command_frontmatter_rejects_application_tag_hidden_by_alias() {
+    let raw = "hidden: &tagged !secret shadow\ndescription: *tagged";
+    assert_eq!(
+        parse_command_description(raw),
+        Err(InvalidCommandFrontmatter),
+        "{raw}"
+    );
+}

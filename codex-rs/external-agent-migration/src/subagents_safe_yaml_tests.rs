@@ -61,3 +61,10 @@ fn safe_yaml_string_keys_keep_trim_and_scalar_semantics() -> io::Result<()> {
     );
     Ok(())
 }
+
+#[test]
+fn subagent_metadata_rejects_application_tag_hidden_by_alias() {
+    let raw = "---\nname: reviewer\nhidden: &tagged !secret hidden\ndescription: *tagged\n---\nReview carefully.\n";
+    let document = parse_document_content(raw);
+    assert!(agent_metadata(&document).is_none(), "{raw}");
+}
