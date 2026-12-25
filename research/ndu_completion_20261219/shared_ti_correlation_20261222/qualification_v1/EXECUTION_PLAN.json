@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.shared-ti.correlation-execution-plan.v1",
+  "status": "source_only_not_executed",
+  "parent_index": {
+    "blob": "fdb33a21effae02d9b1139d936ee1fa5a78c2398",
+    "bytes": 2406,
+    "sha256": "356b8a7ed8b3ad14e4986b6e49577933c353ff988c7269423d897b2d35156334"
+  },
+  "runtime": {
+    "executable": "/usr/bin/python3.14",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "scope": "CPU stdlib interpreter identity and candidate module paths are reported; no 703-member runtime/library qualification claim.",
+    "module_loading": "Compile/execute already SHA-verified source bytes in two explicit modules; test import resolves the registered verified core. No candidate filesystem import reread."
+  },
+  "fixed_inputs": [
+    {
+      "name": "run_correlation.py",
+      "blob": "84676949931f25cd065a8d3e2c514f037ea76335",
+      "bytes": 14395,
+      "sha256": "8dcd464ddff67319764d14fd559bbd8d7589b3f56f4553da59de8a3e79f48f6a",
+      "path": "/home/qian-qi/.cache/ndu-shared-ti-correlation-282018167c22-v1/source_v1/run_correlation.py"
+    },
+    {
+      "name": "correlated_shared_ti.py",
+      "blob": "70b8fc546bdf0bc8dec152070f9e120fa2c83c8b",
+      "bytes": 5837,
+      "sha256": "c2fc10bcb716e806eaea54372bb529380cbfc00e0c0ae95bc9caf2775d07dbc3",
+      "path": "/home/qian-qi/.cache/ndu-shared-ti-correlation-282018167c22-v1/source_v1/correlated_shared_ti.py"
+    },
+    {
+      "name": "test_correlated_shared_ti.py",
+      "blob": "011a8db0588b20fc311dc1c2bdfdad5b3ff3c778",
+      "bytes": 3164,
+      "sha256": "7cd5210b7f9c5472af3e3edd112b3a876064397ca622b03b2446e02366f022a6",
+      "path": "/home/qian-qi/.cache/ndu-shared-ti-correlation-282018167c22-v1/source_v1/test_correlated_shared_ti.py"
+    },
+    {
+      "name": "STUDY.json",
+      "path": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/shared_ti_pilot_v2/STUDY.json",
+      "bytes": 2297708,
+      "sha256": "3c06c5eee9a548eea1db38c5e50125b08404c9e894ae89e21b740c5415cdc1a8",
+      "normal_ref": "54d62c5ea30401c4866f2b94a6f96ed4f5685018",
+      "repo_prefix": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/shared_ti_v2/actual_v2/",
+      "transport": "OUTPUT_TRANSPORT.json; five exact original parts"
+    }
+  ],
+  "qualification": {
+    "count": 8,
+    "inventory": [
+      "test_correlated_shared_ti.CorrelationTests.test_01_same_arguments_are_correlated_despite_interval_width",
+      "test_correlated_shared_ti.CorrelationTests.test_02_overlapping_enclosures_do_not_identify_arguments",
+      "test_correlated_shared_ti.CorrelationTests.test_03_equal_average_argument_is_not_atomwise_equality",
+      "test_correlated_shared_ti.CorrelationTests.test_04_changed_law_is_not_correlated_by_this_gate",
+      "test_correlated_shared_ti.CorrelationTests.test_05_changed_context_or_fee_scope_is_rejected",
+      "test_correlated_shared_ti.CorrelationTests.test_06_duplicate_or_partial_atoms_are_rejected",
+      "test_correlated_shared_ti.CorrelationTests.test_07_wrong_token_quality_zero_does_not_freeze_pixel",
+      "test_correlated_shared_ti.CorrelationTests.test_08_rare_factor_and_same_mu_support_are_exact"
+    ],
+    "inventory_requirement": "loadTestsFromModule actual ordered IDs and count must exactly match; actual start IDs recorded independently",
+    "counts": "Real unittest testsRun/failures/errors/skipped/expectedFailures/unexpectedSuccesses, full traceback strings and verbosity=2 logs; no skip or expected-failure substitutes.",
+    "local_negative_cases": "Specified ValueError assertions within tests 05/06 remain test-body assertions.",
+    "old_tests_replayed": 0
+  },
+  "analysis": {
+    "entry": "correlated_shared_ti.analyze_fixed_study",
+    "attempts_max": 1,
+    "admission": "Only after all exact eight tests pass with zero skipped/expected/unexpected outcomes.",
+    "raw_input_once_per_analysis": true,
+    "filesystem_reads": "STUDY read before execution and fully read again for after-pin verification; normal two actual file reads.",
+    "scope": "Two saved exposed training contexts P[0]/ID1059/label0 and P[1]/ID205/label2. Correlated moment equality relies on the already reviewed common-atom/reward producer theorem. The analysis does not independently rescan old leaf counts.",
+    "retained_flags": {
+      "direct_old_count_sum_recomputed": false,
+      "modified_original_outputs": false,
+      "full_domain_or_physical_certificate": null
+    },
+    "new_model_calls": 0,
+    "new_exp_calls": 0,
+    "new_log_calls": 0,
+    "training_updates": 0,
+    "network_requests": 0,
+    "new_subprocesses": 0
+  },
+  "limits": {
+    "host_seconds": 60,
+    "cooperative_work_seconds": 45,
+    "cooperative_final_seconds": 55,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "application_read_bytes": 8388608,
+    "read_opens": 12,
+    "read_calls": 256,
+    "normal_read_opens": 8,
+    "normal_read_calls": 86,
+    "normal_application_read_bytes": 4642208,
+    "chunk_bytes": 65536,
+    "captured_stdout_bytes": 1048576,
+    "captured_stderr_bytes": 1048576,
+    "all_output_write_bytes": 4194304,
+    "normal_regular_output_files": 5
+  },
+  "read_accounting": "Explicit application payload reads only. CPython/stdlib loader I/O is not claimed to be a measured full runtime closure. Chunk reservations are checked before reads; actual returned byte counts retained.",
+  "output": {
+    "create_only": "/home/qian-qi/.cache/ndu-shared-ti-correlation-282018167c22-v1/run_v1",
+    "files": [
+      "stdout.txt",
+      "stderr.txt",
+      "ANALYSIS.json",
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "capture": "Entire captured candidate stdout/stderr up to explicit caps. Overflow is failure and retains the available prefix; never a truncated-success log.",
+    "result": "Actual test inventory/counters, analysis attempts/completion, all input before/after full SHA+metadata, interpreter/module paths, first error and all later errors, actual reader bytes/calls/opens and output prefix identities.",
+    "durability": "Each output file fsync plus directory fsync. Root performs independent full output reception/readback. Final write/fsync/deadline errors produce H exit 1 and full transport diagnostics; never overwrite earlier outputs."
+  },
+  "failure": "First observed execution error remains first. After fixed arguments and root admission, attempt four final full input snapshots within final/read caps; earlier argument/runtime/root rejection records no invented input reads. Incomplete inventory, failed tests, input drift, stream overflow or deadline rejects the run; analysis remains not_run if tests do not pass. External H termination may leave incomplete/no result and is not success. No automatic retry/replay of existing output.",
+  "unexecuted_boundaries": [
+    "No Python, AST, tests, model or analysis executed by author",
+    "No host files/H/ref changes",
+    "No general-domain, physical-cost, holdout or training claim"
+  ],
+  "actual": null
+}
