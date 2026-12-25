@@ -60,6 +60,8 @@ def main():
     pins, meter = read("locks.json"), read("meter.json")
     credit = build(compiler, work, "local_credit.hepta", "credit", pins["first"]["library_sha256"])
     gate = build(compiler, work, "read_gate.hepta", "read", meter["library"])
+    circuit = read("circuit.json")
+    build(compiler, work, "roles.hepta", "roles", circuit["libraries"]["roles"])
     trace = read("trace.json")
     temporal = build(compiler, work, "temporal_q24.hepta", "temporal", trace["library"])
     same(json.loads(python(work, "check_trace.py", temporal)), trace, "temporal kernel")
@@ -80,9 +82,10 @@ def main():
     same(json.loads(python(work, "labels.py", "report", second, second_pin)),
          read("label_scores.json"), "all follow-up panels")
     subprocess.run([sys.executable, "-B", "-m", "unittest", "-v", "test_credit",
-                    "test_labels", "test_paid", "test_swap"], cwd=HERE, check=True,
+                    "test_labels", "test_paid", "test_swap", "test_roles"], cwd=HERE, check=True,
                    env={**os.environ, "COUNTS": str(counts), "CREDIT_LIBRARY": str(credit),
-                        "LEDGER": str(masks), "READ_LIBRARY": str(gate)})
+                        "LEDGER": str(masks), "READ_LIBRARY": str(gate),
+                        "ROLE_LIBRARIES": str(work)})
     swap_path = work/"transfer.lock"
     locked = json.loads(python(work, "swap.py", "freeze", csv, temporal, swap_path))
     same(locked, read("swap_lock.json"), "temporal updater selection")
@@ -97,8 +100,16 @@ def main():
     for result in (measured, meter):
         result.pop("timing")
     same(measured, meter, "meter, requests, deliveries and predictions")
+    role_run = json.loads(python(work, "circuit.py", "run", csv, work, live, ledger, work/"roles"))
+    same(role_run, circuit, "seven-role HIA decisions, reads and predictions")
+    print("native role circuit matches", flush=True)
+    staged = work/"native-input"
+    projected = json.loads(python(work, "bridge.py", "project", csv, work, live/"visible.npz", staged))
+    same(projected, read("bridge_lock.json"), "native A/B counts and queries")
     proj = work/"projection.json"
     python(work, "population.py", "export", second, proj)
+    same(proj.read_bytes(), (staged/"projection.json").read_bytes(), "native vs reference inputs")
+    proj = staged/"projection.json"
     expected = read("handoff.json")
     same(digest(proj), expected["population"]["input_sha256"], "native input")
     print("second panels, actual reads and population inputs match", flush=True)
@@ -118,7 +129,15 @@ def main():
     for result in (used, expected["consumption"]):
         result.pop("seconds")
     same(used, expected["consumption"], "native readback")
-    print("all population transitions and readback match")
+    order, delivered, pred = work/"order", work/"delivery", work/"prediction"
+    fresh = json.loads(python(work, "bridge.py", "serve", work, staged/"queries", out/"results.json", order))
+    same(fresh["calls"], {"read_gate": 27520}, "C read calls")
+    python(work, "paid.py", "provide", live/"features.bin", order, delivered)
+    python(work, "paid.py", "predict", live/"visible.npz", order, delivered, pred)
+    python(work, "paid.py", "score", live/"answers.npz", pred, "label")
+    for src, key in ((order, "order"), (delivered, "delivered"), (pred, "prediction")):
+        same(digest(src), circuit["matched"][key], "HIA to population to HIA "+key)
+    print("all population transitions and HIA consumption match")
 
 
 if __name__ == "__main__":

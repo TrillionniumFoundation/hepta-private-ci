@@ -1,0 +1,105 @@
+{
+  "base": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
+  "chained": {
+    "n_panels": 8,
+    "returned_sha256": "a77b1796dd1b5656420dff88fc32af0b6f169507c5ec0e91a150a2c959326cdb",
+    "totals": [
+      25481,
+      8522,
+      399174,
+      4253971,
+      27520
+    ],
+    "verified": {
+      "delivery": "2f8b9f4833bd477da0d015d1d238ce36615783d1977b313466dba283e58f327b",
+      "orders": "595889ef3014a1e8c5b1b9d3b226236ed4df302bbe568045b4a37b8ab0be88ba",
+      "prediction": "0fe3ba9923313d7bcf55ed8f400d36e42665be088bc1b951d3c9f7d925b742d5"
+    }
+  },
+  "objects": {
+    "credit": {
+      "exports": [
+        "local_credit"
+      ],
+      "implementation_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "input_sha256": "8a67a607873e62ec5a1aa1a5ed2093753a68242a47da6026d67d99ac8cd6a78d",
+      "machine_text_sha256": "279ee84cff8de7c56819436a90fbf06cfb57516ce5a5ad26b1b4831387970caa",
+      "object_sha256": "9e24ea16162990dffd0be4b7b4da2cd4a7a27ed5761b691bfc66c4e32c5a1a05"
+    },
+    "read": {
+      "exports": [
+        "read_gate"
+      ],
+      "implementation_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "input_sha256": "0b12b477cce8c3108816b1b73b9993dcd87367f19e97e9172eed184b4583bfaf",
+      "machine_text_sha256": "e745b4293d82bcdb8f6ae3b50d5989550c1d01701eebe2f32389180f65ac185e",
+      "object_sha256": "8463d7221d154d459d6d9ae17a4e63fd673fc3051522328e02fb63c57e419efc"
+    },
+    "roles": {
+      "exports": [
+        "control",
+        "perceive",
+        "predict",
+        "remember",
+        "verify"
+      ],
+      "implementation_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "input_sha256": "18dfcc7830da1024545788a49bad1d6b671beb48a1b41b710b8b964ed1e30bb9",
+      "machine_text_sha256": "4430f1d2834044922dc4cc42ec715a62d93de30ed4b52340ece2d11361ff407d",
+      "object_sha256": "066ab19b425ef92074e3db950316651765725a44013f45f7a3437340557399bf"
+    },
+    "temporal": {
+      "exports": [
+        "temporal_q24"
+      ],
+      "implementation_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "input_sha256": "8709c7e7fcdd585403ff5f6fb542eb115d1340ebd7611a311d8d2367f87cb2a1",
+      "machine_text_sha256": "8da0e3bd9c7a1be8a65b48fb874415f31c40f1c085d9c301e0e6bd3217a7da39",
+      "object_sha256": "1cbbb34f6b16d33804697ba2c64ec4772ddcb59c7171a4223c7e79276bf18b2a"
+    }
+  },
+  "population": {
+    "adopted": 76,
+    "calls": 24644,
+    "changed": 498,
+    "executable_sha256": "4a978c8ae12de701264b955c36c1c9606fdd5809b72c8c0b576e75386c2b107d",
+    "groups": 2879,
+    "input_sha256": "86ce70f2053114f412940bd7f4291a6be117ebf6ad72a991156cbf4ed0274a38",
+    "journal_bytes": 2246742,
+    "reads": 8522,
+    "results_sha256": "a77b1796dd1b5656420dff88fc32af0b6f169507c5ec0e91a150a2c959326cdb",
+    "rows": 27520,
+    "seconds": 30.37121,
+    "tasks": 256
+  },
+  "rust_tip": "2399047e1810b88adcb018b7ec5642539c46a1c2",
+  "upstream": {
+    "handoff": "68d5180bbc9602e38489528eb76b3cc565b6a800",
+    "mem": "0709c7d3d80f1ee1a3a0216b5b5fc2c7a2650089",
+    "typed": "f42e3301166abb982cf98653c71f2cee1fd436d9"
+  },
+  "validation": {
+    "after_format_zlib9": "055ed86d9964110c3ee0d41a09ee0f35241828c13fe148d9d18f8843896fe657",
+    "before_format_zlib9": "04f722a3cbad4beb555ae44af13dce62c240ba301888a4dcd96cd4f47f153faa",
+    "binaries": 31,
+    "caveat": "Tests ran before scoped clippy and formatting. Only layout and trailing commas changed. Host logs are not public. No release or default service claim.",
+    "changes_after_test": [
+      "cell_journal_transition.rs",
+      "cell_temporal_mem_tests.rs"
+    ],
+    "elapsed_test_seconds": 21.622,
+    "failed": 0,
+    "files": 86,
+    "log_sha256": "206b1114ac51cbec56447b693bd25b3010949c02e7284c3b9c5683f3967b0a1d",
+    "pass": {
+      "agentd": 327,
+      "learning_artifacts": 190,
+      "neuron": 414
+    },
+    "passed": 931,
+    "runner": "just test -p codex-hepta-neuron -p codex-hepta-learning-artifacts -p codex-hepta-agentd --locked",
+    "skipped": 8,
+    "source_map_sha256": "a9eb55f9ab5f5d4f8079073861fe8f4d73645492d62e888d2c38b14c54e2485e",
+    "target": "Linux x86_64, rustc 1.96.0"
+  }
+}
