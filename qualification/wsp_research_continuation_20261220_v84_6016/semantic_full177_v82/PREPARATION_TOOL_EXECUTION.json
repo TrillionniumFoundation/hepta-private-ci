@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "20s",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "/workspace/scratch/601614ff46a5/neuron_full_tap_execution_v82/freeze_source.py"
+  ],
+  "observed_tool_result": {
+    "chunk_id": "5d5ffe",
+    "exit_code": 0,
+    "original_token_count": 74,
+    "output": "{\"prepared\": true, \"source_files\": 9, \"runtime_files\": 130, \"runtime_bytes\": 29859358, \"result\": {\"path\": \"/workspace/scratch/601614ff46a5/neuron_full_tap_execution_v82/SOURCE_PREPARATION_RESULT.json\", \"bytes\": 1563, \"sha256\": \"654cc33284467964ab436908b21719ce3fadb7269ff8b243273077177f340392\"}}\n",
+    "wall_time_seconds": 0.822954683
+  },
+  "scope": "one source/runtime preparation; no science"
+}

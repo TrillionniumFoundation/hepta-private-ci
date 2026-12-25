@@ -1,0 +1,58 @@
+{
+  "audit": {
+    "checks": 297,
+    "exit": 0,
+    "initial_input_identity_hash_bytes": 9706632,
+    "own_cpu_seconds": 0.261747694,
+    "peak_rss_KiB": 33636,
+    "result": {
+      "bytes": 104774,
+      "sha256": "1855c44c0606908825630b1054a533da1e64f64ec417753d8cf9187d08947769"
+    },
+    "wall_seconds": 0.26751845999388024
+  },
+  "export": {
+    "archive_bytes": 913603,
+    "archive_member_readback_bytes_including_testzip": 9039900,
+    "archive_readback_equal": true,
+    "archive_sha256": "55ec1b96d9524be058fc7085ed5b14a5e86153cf5d58f9f9b46161363531778b",
+    "cloud_calls": 0,
+    "cost_snapshot_before_stdout_write": true,
+    "final_archive_sha256_read_bytes": 913603,
+    "member_count": 5,
+    "original_bytes": 4507642,
+    "original_files": 3,
+    "own_cpu_seconds_before_receipt": 0.06863240799999999,
+    "peak_rss_KiB": 41868,
+    "schema": "wsp-H3-collected-archive-export-receipt-v1",
+    "scientific_calls": 0,
+    "source_bytes_unchanged": true,
+    "source_read_bytes_first_and_after": 9015284,
+    "wall_seconds_through_fsync": 0.09598720306530595
+  },
+  "extract": {
+    "exit": 0,
+    "receipt": {
+      "bytes": 5310,
+      "sha256": "155a8469da8e85a3d37cdeb385d14648b18199c19e7f4fef3d630695b49c56c2"
+    }
+  },
+  "postwrite_readback_scope": "Extractor hashes the validated stream after fsync. The subsequent auditor independently rereads the original inner ZIP, archive manifest, all 30 science files and both logs before scientific acceptance.",
+  "schema": "H3-after-only-public-proof-v1",
+  "source_freeze_relation": "after H3 launch, before any H3 quality artifact read; not execution preregistration",
+  "source_pins": {
+    "audit_saved_H3.py": {
+      "bytes": 54817,
+      "sha256": "f91927c0f62bd8af501250669741a81bbfcee710f29b3beee5f3e1bf29f39e53"
+    },
+    "export_collected_H3_once.py": {
+      "bytes": 6163,
+      "sha256": "08bf59b5a67867bba08ede547e7aab2384859dcb3aad566d0156fec84669ddb6"
+    },
+    "verify_and_extract_H3_once.py": {
+      "bytes": 10277,
+      "sha256": "dc130b7d7c965d850de72c3761c4e512ae4248cd5cb9a6a7e53852e66a5821d2"
+    }
+  },
+  "target_editor_tokenizer_or_training_calls": 0
+}

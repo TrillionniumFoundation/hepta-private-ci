@@ -1,0 +1,109 @@
+--- source/edit_worker.before_source_only
++++ source/edit_worker.current_source_only
+@@ -121,15 +121,35 @@
+     if not gate["accepted"]:
+         report["status"]="ONE_CANDIDATE_REJECTED_BY_ACTUAL_TRAINING_GATE"
+         return report
+-    # The sole test forward is strictly after fixed candidate and full training gate.
++    # Both fixed local test forwards are after candidate freeze and the full training gate.
+     budget();observe()
+     Xt=np.frombuffer(raw["test_X"],dtype="<f8").reshape(2172,10)
+     yt=np.frombuffer(raw["test_y"],dtype="<i8")
+-    old_pred=np.frombuffer(raw["baseline_test_predictions"],dtype="<i8")
+-    need(np.isfinite(Xt).all() and np.isin(yt,[0,1]).all() and np.isin(old_pred,[0,1]).all(),
++    historical_pred=np.frombuffer(raw["baseline_test_predictions"],dtype="<i8")
++    need(np.isfinite(Xt).all() and np.isin(yt,[0,1]).all() and np.isin(historical_pred,[0,1]).all(),
+          "fixed complete test arrays")
+     count["test_input_F64_words_decoded"]=21720;count["test_labels_decoded"]=2172
+     count["saved_baseline_test_prediction_words_decoded"]=2172
++    need(binder.model_words(base)==raw["baseline_parameters"],"A still exact before local test")
++    count["baseline_test_forward_intents"]=1
++    e.event("BASELINE_LOCAL_TEST_FORWARD_ENTER",rows=2172)
++    local_baseline_logits=base.forward(Xt)
++    count["baseline_test_forward_returns"]=1;count["logical_forward_rows"]+=2172
++    need(local_baseline_logits.shape==(2172,2) and np.isfinite(local_baseline_logits).all(),
++         "complete finite local baseline test logits")
++    old_pred=local_baseline_logits.argmax(axis=1)
++    local_raw=local_baseline_logits.astype("<f8",copy=False).tobytes()
++    e.put("LOCAL_BASELINE_TEST_LOGITS.f64le",local_raw)
++    e.put("LOCAL_BASELINE_TEST_PREDICTIONS.i64le",old_pred.astype("<i8").tobytes())
++    old_words=np.frombuffer(raw["baseline_test_logits"],dtype="<u8")
++    new_words=np.frombuffer(local_raw,dtype="<u8")
++    historical_check={"all_logit_bytes_identical":local_raw==raw["baseline_test_logits"],
++        "different_logit_word_indices":np.flatnonzero(old_words!=new_words).tolist(),
++        "different_prediction_indices":np.flatnonzero(old_pred!=historical_pred).tolist(),
++        "source":"original ROG A is historical only; paired baseline is this local A"}
++    e.json("HISTORICAL_ROG_VS_LOCAL_A_TEST.json",historical_check)
++    e.event("BASELINE_LOCAL_TEST_FORWARD_RETURN",rows=2172)
++    budget();observe()
+     count["candidate_test_forward_intents"]=1
+     e.event("CANDIDATE_TEST_FORWARD_ENTER",rows=2172)
+     logits=loaded.forward(Xt)
+@@ -138,12 +158,14 @@
+     pred=logits.argmax(axis=1)
+     e.put("CANDIDATE_TEST_LOGITS.f64le",logits.astype("<f8",copy=False).tobytes())
+     e.put("CANDIDATE_TEST_PREDICTIONS.i64le",pred.astype("<i8").tobytes())
+-    confusion=[[0,0],[0,0]];rows=[];gains=[];regressions=[]
++    confusion=[[0,0],[0,0]];base_confusion=[[0,0],[0,0]];rows=[];gains=[];regressions=[]
+     for j in range(2172):
+         truth,old,new=int(yt[j]),int(old_pred[j]),int(pred[j])
+         confusion[truth][new]+=1
++        base_confusion[truth][old]+=1
+         row={"test_index":j,"original_row_id":ids["test_row_ids"][j],
+-             "label":truth,"saved_baseline_prediction":old,"candidate_prediction":new,
++             "label":truth,"local_baseline_prediction":old,"candidate_prediction":new,
++             "historical_ROG_baseline_prediction":int(historical_pred[j]),
+              "baseline_correct":old==truth,"candidate_correct":new==truth}
+         rows.append(row)
+         if old==truth and new!=truth:regressions.append(j)
+@@ -155,8 +177,12 @@
+     test={"accuracy":correct/2172,"balanced_accuracy":balanced,"correct":correct,"n_test":2172,
+           "confusion":confusion,"regression_indices":regressions,"gain_indices":gains,
+           "all_paired_rows_saved":True,"test_used_for_selection":False,
+-          "baseline_reference":"original saved ROG A predictions; no extra local baseline test forward",
+-          "runtime_comparison_is_not_a_new_same_image_baseline_evaluation":True}
++          "baseline_reference":"new complete local A test, same runtime and fixed test rows",
++          "local_baseline_confusion":base_confusion,
++          "local_baseline_accuracy":sum(base_confusion[k][k] for k in (0,1))/2172,
++          "local_baseline_balanced_accuracy":sum(base_confusion[k][k]/sum(base_confusion[k]) for k in (0,1))/2,
++          "local_baseline_test_used_for_selection":False,
++          "historical_ROG_comparison":historical_check}
+     e.json("TEST_PAIRED_REPORT.json",test)
+     e.event("CANDIDATE_TEST_FORWARD_RETURN",rows=2172,correct=correct)
+     report.update(status="ONE_EDIT_ACCEPTED_TRAIN32_TEST_REPORTED",test_performed=True,test_report=test)
+@@ -169,6 +195,7 @@
+     p=json.loads(pr)
+     count={k:0 for k in ("baseline_train_forward_intents","baseline_train_forward_returns",
+        "candidate_train_forward_intents","candidate_train_forward_returns",
++       "baseline_test_forward_intents","baseline_test_forward_returns",
+        "candidate_test_forward_intents","candidate_test_forward_returns","logical_forward_rows",
+        "propose_call_intents","propose_call_returns","solver_calls","solver_returns",
+        "rn32_calls","rn32_returns","RN32_values_returned","exact_LP_residual_rows",
+@@ -197,6 +224,12 @@
+         runtime.read_bound(p["design"])
+         e.json("RUNTIME_BEFORE.json",loaded())
+         allowed={item["path"] for item in p["closure"].values()}|{str(pp)}
++        current_maps=os.path.realpath("/proc/self/maps")
++        need(current_maps=="/proc/%d/maps"%os.getpid(),"current PID maps alias only")
++        allowed.add(current_maps)
++        e.json("PROC_MAPS_CALLER_BINDING.json",{"literal":"/proc/self/maps",
++            "resolved_current_process":current_maps,"whole_proc_directory_allowed":False,
++            "runtime_source_changed":False})
+         file_denied=runtime.install_audit(allowed,Path(p["scientific_output"]),inventory["files"])
+         def budget():
+             need(time.process_time()-c0<=p["limits"]["cooperative_cpu_seconds"],"cooperative CPU budget")
+@@ -213,10 +246,13 @@
+         need(not denied and not file_denied,"zero process/network/file audit denials")
+         need(count["baseline_train_forward_returns"]==1 and count["solver_calls"]<=1 and
+              count["rn32_calls"]<=1 and count["candidate_train_forward_returns"]<=1 and
+-             count["candidate_test_forward_returns"]<=1 and count["logical_forward_rows"]<=2236,
++             count["baseline_test_forward_returns"]<=1 and count["candidate_test_forward_returns"]<=1
++             and count["logical_forward_rows"]<=4408,
+              "fixed total scientific call bounds")
+         need(not count["candidate_test_forward_returns"] or result["candidate_accepted"],
+              "test only after actual training gate")
++        need(count["baseline_test_forward_returns"]==count["candidate_test_forward_returns"],
++             "complete paired local test if any")
+         result["execution_completed"]=True
+         result["fenv_snapshots"]=snapshots
+     except BaseException as exc:

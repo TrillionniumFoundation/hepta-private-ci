@@ -1,0 +1,113 @@
+{
+  "schema": "hepta-wsp-toolkit-linear-valid-input-qualification-v1",
+  "source_commit": "ca2afba7a241038b22952af3921e6131fb4e285f",
+  "source_sha256": "ca539f5996a9178e2b9dcadfe06fc0506427c4000a601cfecbd0e27508ed5716",
+  "cases": [
+    {
+      "name": "full_rank_background",
+      "input": {
+        "edit": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "target": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "background": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "null_frac": 0.35,
+        "ridge": 0.01
+      },
+      "returned_delta_f32": [
+        [
+          0.9950248599052429,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "author_precast_diagnostics": {
+        "edit_rel_err": 0.7071155322721643,
+        "bg_mean_output_norm": 0.4975124328605728,
+        "delta_frobenius_norm": 0.9950248657211456
+      },
+      "stored_f32_diagnostics": {
+        "edit_relative_error": 0.7071155322926241,
+        "background_mean_output_norm": 0.49751242995262146
+      },
+      "observation": "Full rank background requires delta=0 for exact preservation; returned nonzero soft patch has positive background drift."
+    },
+    {
+      "name": "exact_background_null_direction",
+      "input": {
+        "edit": [
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "target": [
+          [
+            1.0
+          ]
+        ],
+        "background": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "null_frac": 0.5,
+        "ridge": 0.01
+      },
+      "returned_delta_f32": [
+        [
+          0.9950248599052429,
+          0.0
+        ]
+      ],
+      "author_precast_diagnostics": {
+        "edit_rel_err": 0.004975134278854432,
+        "bg_mean_output_norm": 0.0,
+        "delta_frobenius_norm": 0.9950248657211456
+      },
+      "stored_f32_diagnostics": {
+        "edit_relative_error": 0.00497514009475708,
+        "background_mean_output_norm": 0.0
+      },
+      "observation": "True null direction preserves the background, while positive ridge leaves nonzero edit residual."
+    }
+  ],
+  "cases_passed": 2,
+  "numpy_version": "2.3.5",
+  "wall_ns": 102427853,
+  "cpu_ns": 99749713,
+  "model_checkpoints": 0,
+  "model_forwards": 0,
+  "training_steps": 0,
+  "cloud_calls": 0,
+  "scope": "two finite contract fixtures, not full WeightBench or Hepta performance reproduction"
+}

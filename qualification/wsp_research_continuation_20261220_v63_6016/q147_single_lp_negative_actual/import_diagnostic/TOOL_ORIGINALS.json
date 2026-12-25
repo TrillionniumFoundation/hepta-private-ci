@@ -1,0 +1,26 @@
+{
+  "request": {
+    "cmd": "env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S -B /tmp/wsp601614-q147-normal-import-diagnostic-20261221-v1/diagnose_imports_once.py",
+    "workdir": "/",
+    "shell": "/bin/bash",
+    "login": false,
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3500
+  },
+  "initial": {
+    "chunk_id": "08f289",
+    "wall_time_seconds": 1.000788085,
+    "session_id": 76911,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal": {
+    "chunk_id": "30f168",
+    "wall_time_seconds": 0.000021542,
+    "exit_code": 0,
+    "original_token_count": 230,
+    "output": "{\"CPU_ns\": 1281483515, \"completed\": true, \"denied_events\": [], \"different_files\": 0, \"distinct_observed_files\": 1199, \"errors\": [], \"evidence\": {\"bytes\": 813240, \"path\": \"/tmp/wsp601614-q147-normal-import-diagnostic-20261221-v1/COMPLETE_LOADED_ORIGINS.json\", \"sha256\": \"065e4072a41aa1777daa4de3d640454e00a7f1fcfee3caab3fd1a494c1828aa0\"}, \"explicit_RNG_calls\": 0, \"explicit_model_inputs\": 0, \"forward_calls\": 0, \"import_sequence_started\": [\"numpy\", \"scipy\", \"scipy.linalg\", \"scipy.sparse\", \"scipy.optimize.linprog import only\", \"scipy.optimize._linprog_highs import only\", \"threadpoolctl\"], \"key\": \"wsp601614-q147-normal-import-origin-20261221-v1\", \"loaded_modules\": 688, \"new_missing_files\": 16, \"no_install_or_allow_arbitrary_production_paths\": true, \"normal_library_import_initialization_cost_included\": true, \"posteriors\": 0, \"preprocessing_calls\": 0, \"solver_calls\": 0, \"training_calls\": 0, \"wall_ns\": 1287244089}\n"
+  },
+  "authorization": "root explicitly permitted one normal import-origin diagnostic, at most 5 CPU seconds and 10 wall seconds; no model data or solver"
+}
+

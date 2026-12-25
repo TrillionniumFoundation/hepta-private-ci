@@ -1,0 +1,85 @@
+--- causal_v3/run_once.py
++++ dominance8/run_once.py
+@@ -1,7 +1,7 @@
+ """Bounded one-child supervisor for the saved278 exact residual scan."""
+ import hashlib,json,os,resource,signal,stat,subprocess,sys,time,traceback,zipfile
+ from pathlib import Path
+-KEY="wsp601614-saved278-local-advantage-20261220-v1"
++KEY="wsp601614-saved278-restoration-dominance8-20261220-v1"
+ MIB=1048576
+ def need(ok,why):
+     if not ok:raise ValueError(why)
+@@ -56,7 +56,7 @@
+ def interrupt(signum,frame):raise TimeoutError("parent resource signal "+str(signum))
+ def child_limits():
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+-    resource.setrlimit(resource.RLIMIT_CPU,(7,8))
++    resource.setrlimit(resource.RLIMIT_CPU,(3,4))
+     resource.setrlimit(resource.RLIMIT_AS,(256*MIB,256*MIB))
+     resource.setrlimit(resource.RLIMIT_FSIZE,(MIB,MIB))
+     resource.setrlimit(resource.RLIMIT_NOFILE,(64,64))
+@@ -80,14 +80,14 @@
+     envelope_path=Path(sys.argv[1]);env_raw=envelope_path.read_bytes()
+     need(len(env_raw)<=MIB and pin(env_raw)["sha256"]==sys.argv[2],"frozen envelope")
+     env=json.loads(env_raw)
+-    need(env["scientific_key"]==KEY and env["schema"]=="saved278-local-envelope-v3",
++    need(env["scientific_key"]==KEY and env["schema"]=="saved278-restoration-dominance-envelope-v1",
+          "fixed scientific problem and supervisor schema")
+     need(sys.version_info[:3]==(3,12,16) and sys.byteorder=="little","fixed Python")
+     need(env["limits"]=={"parent_cpu_soft":8,"parent_cpu_hard":10,
+         "parent_wall_seconds":60,"parent_AS_bytes":536870912,
+-        "child_cpu_soft":7,"child_cpu_hard":8,"child_wall_seconds":15,
++        "child_cpu_soft":3,"child_cpu_hard":4,"child_wall_seconds":15,
+         "child_AS_bytes":268435456,"child_FSIZE_bytes":1048576,"child_NOFILE":64,
+-        "worker_alarm_seconds":10,"raw_bytes":16777216,"archive_bytes":25165824,
++        "worker_alarm_seconds":5,"raw_bytes":16777216,"archive_bytes":25165824,
+         "affinity":[0],"nice":15},"literal non-escalating resource envelope")
+     need(0 in os.sched_getaffinity(0),"required available CPU0")
+     start_wall,start_cpu=time.monotonic_ns(),time.process_time_ns()
+@@ -110,7 +110,7 @@
+     launch_attempts=0;timeout=False;unknown=False;result=None;ending=False;archive=None
+     claim_payload={"scientific_key":KEY,"envelope_sha256":sys.argv[2],
+         "claim_semantics":"one launch maximum; failed or unknown claim is never reused",
+-        "attempt_id":env["attempt_id"],"prior_zero_child_receipt":env["prior_attempt"]["process_receipt"],
++        "source_stage":env["prior_stage"]["scientific_key"],
+         "source_only_until_this_claim":True}
+     create(claim,encoded(claim_payload),MIB)
+     root.mkdir(mode=0o700);work=root/"work";work.mkdir(mode=0o700)
+@@ -120,26 +120,6 @@
+     create(control/"ENVELOPE_FROZEN.json",env_raw,MIB)
+     create(control/"CLAIM_ORIGINAL.json",encoded(claim_payload),MIB)
+     try:
+-        prior=env["prior_attempt"]
+-        prior_receipt=json.loads(read_pin(prior["process_receipt"],MIB))
+-        need(prior_receipt["scientific_key"]==KEY
+-             and prior_receipt["child_launch_attempts"]==0
+-             and prior_receipt["child_pid"] is None
+-             and prior_receipt["child_returncode"] is None
+-             and prior_receipt["child_wait4"] is None
+-             and prior_receipt["unknown_launch_outcome"] is False
+-             and prior_receipt["scientific_completed"] is False
+-             and prior_receipt["raw_output_bytes"]==0
+-             and prior_receipt["errors"][0]["stage"]=="preflight_or_launch_or_wait"
+-             and prior_receipt["errors"][0]["message"]=="owned bounded regular source",
+-             "original V2 is an observed zero-child preflight failure")
+-        need(pin(read_pin(prior["output_archive"],MIB))==prior_receipt["output_archive"],
+-             "whole original failed archive bound")
+-        prior_claim=json.loads(read_pin(prior["claim"],MIB))
+-        need(prior_claim["scientific_key"]==KEY
+-             and prior_claim["envelope_sha256"]==prior["envelope_sha256"]
+-             and env["attempt_id"]=="causal278-platform-interpreter-v3",
+-             "explicit new attempt; original V2 claim retained")
+         read_interpreter(env["interpreter"]);read_pin(env["runner"])
+         need(str(Path(sys.executable).resolve())==env["interpreter"]["path"],
+              "actual interpreter origin")
+@@ -232,8 +212,8 @@
+     scientifically_complete=(returncode==0 and not timeout and not unknown
+         and type(result) is dict and result.get("key")==KEY
+         and result.get("science_completed") is True and result.get("passed") is True)
+-    receipt={"schema":"saved278-local-process-v3","scientific_key":KEY,
+-        "attempt_id":env["attempt_id"],"prior_attempt_preserved":env["prior_attempt"],
++    receipt={"schema":"saved278-restoration-dominance-process-v1","scientific_key":KEY,
++        "prior_completed_stage":env["prior_stage"],
+         "physical_venue":"current-session normal local executor",
+         "provider_attestation":False,"child_launch_attempts":launch_attempts,
+         "child_pid":None if proc is None else proc.pid,"child_returncode":returncode,

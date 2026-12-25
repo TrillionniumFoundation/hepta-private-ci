@@ -1,0 +1,116 @@
+--- cloud/entry.py
++++ executor/entry.py
+@@ -1,4 +1,4 @@
+-"""SOURCE_ONLY finite synthetic entry; actual metadata producer unbound."""
++"""Finite synthetic executor entry; new actual metadata, no Colab equivalence."""
+ from __future__ import annotations
+ import hashlib
+ import json
+@@ -10,8 +10,8 @@
+ import traceback
+ import types
+ sys.dont_write_bytecode = True
+-KEY = "wsp601614-corewsp-adam-qual13-colab-20261221-v1"
+-PROTOCOL_SHA256 = "UNBOUND_METADATA_PRODUCER"
++KEY = "wsp601614-corewsp-adam-qual13-executor-20261221-v1"
++PROTOCOL_SHA256 = "9dd0f9e0ba0b9f64eeb51a0039931eda4ee4f603c76a2fd6038b7e3a771304b6"
+ ORDER = ("functional_runtime", "scalar_reference13", "adam_dense_control",
+          "qualify_thirteen", "control_artifacts")
+ SOURCE_CPU_STAGE_SECONDS, SOURCE_WALL_STAGE_SECONDS = 5.0, 15.0
+@@ -73,39 +73,39 @@
+             "message": str(exc)[:2000], "traceback": traceback.format_exc()[-8000:]}
+ 
+ def validate_metadata_producer(provenance):
+-    # Exact originals and root-reviewed handoff are pinned by the new protocol.
+-    # This consumes retained producer evidence; no live provider query occurs.
+-    metadata = json.loads(provenance["PCG64_DEPENDENCIES.json"])
+-    receipt = json.loads(provenance["METADATA_ENTRY_RESULT.json"])
+-    handoff = json.loads(provenance["QUALIFIED_METADATA_HANDOFF.json"])
+-    need(metadata["key"] == receipt["key"] == handoff["key"]
+-         == "wsp601614-corewsp-pcg64-metadata-20261221-v1", "metadata producer key")
++    metadata = json.loads(provenance["EXECUTOR_DEPENDENCIES.json"])
++    tool = json.loads(provenance["METADATA_EXEC_TOOL_ORIGINAL.json"])
++    claim = json.loads(provenance["METADATA_CLAIM.json"])
++    request = json.loads(provenance["METADATA_REQUEST.json"])
++    key = "wsp601614-corewsp-executor-metadata-20261221-v1"
++    need(metadata["schema"] == "corewsp-executor-dependency-observation-v1"
++         and metadata["key"] == claim["key"] == request["key"] == key,
++         "exact completed local metadata identity")
+     need(metadata["metadata_completed"] is True and not metadata["errors"]
+-         and not metadata["scientific_modules_observed"], "successful metadata body")
+-    mp = {"bytes": len(provenance["PCG64_DEPENDENCIES.json"]),
+-          "sha256": digest(provenance["PCG64_DEPENDENCIES.json"])}
+-    need(receipt["result"] == mp and receipt["entry_completed"] is True
+-         and receipt["metadata_completed"] is True and receipt["exit_code"] == 0,
+-         "producer entry/result binding")
+-    need(handoff["schema"] == "corewsp-pcg64-qualified-handoff-v1"
+-         and handoff["root_reviewed"] is True
+-         and handoff["normal_collection_complete"] is True
+-         and handoff["normal_provider_terminal_success"] is True
+-         and handoff["official_input_attestation_valid"] is True
+-         and handoff["official_resource_attestation_valid"] is True,
+-         "complete root-reviewed producer evidence required")
+-    need(handoff["metadata_result"] == mp and handoff["metadata_source_sha256"]
+-         == "dc078898c49325451ff539d88eee4aa70b6522670d7652504d0c2fd46c655b93",
+-         "actual producer source/result")
+-    required = handoff["retained_originals"]
+-    need(required and "hepta-input-attestation.json" in required
+-         and "hepta-process-resources.json" in required, "actual official originals")
+-    for name, pin in required.items():
+-        need(name in provenance and len(provenance[name]) == pin["bytes"]
+-             and digest(provenance[name]) == pin["sha256"],
+-             "complete upstream retained original " + name)
+-    need(metadata["training_calls"] == metadata["RNG_draw_calls"]
+-         == metadata["scientific_package_imports"] == 0, "metadata-only upstream")
++         and not metadata["scientific_modules_before"]
++         and not metadata["scientific_modules_after"], "successful no-import metadata")
++    need(all(metadata[k] == 0 for k in ("scientific_imports", "RNG_initializations",
++         "RNG_draws", "training_calls", "model_calls", "real_fixture_reads",
++         "package_installations", "network_calls")), "metadata-only upstream scope")
++    src = provenance["METADATA_SOURCE.py"]
++    need(len(src) == metadata["source"]["bytes"] == request["source"]["bytes"]
++         and digest(src) == metadata["source"]["sha256"] == request["source"]["sha256"],
++         "actual metadata producer source bytes")
++    tr = tool["tool_response"]
++    need(tr["exit_code"] == 0 and not tr.get("session_id"), "actual local terminal response")
++    output = json.loads(tr["output"])
++    need(output["key"] == key and output["metadata_completed"] is True
++         and not output["errors"], "actual complete metadata stdout")
++    need(output["result"]["bytes"] == len(provenance["EXECUTOR_DEPENDENCIES.json"])
++         and output["result"]["sha256"] == digest(provenance["EXECUTOR_DEPENDENCIES.json"]),
++         "producer terminal binds complete metadata")
++    py = request["python"]
++    need(metadata["python"]["path"] == py["resolved_path"]
++         and metadata["python"]["bytes"] == py["bytes"]
++         and metadata["python"]["sha256"] == py["sha256"], "actual same local interpreter")
++    need(metadata["numpy_version"] == "2.3.5"
++         and metadata["package_versions"]["threadpoolctl"]["version"] == "3.6.0",
++         "new actual dependency versions")
+     return metadata
+ 
+ def main():
+@@ -144,7 +144,7 @@
+         sink = modules["control_artifacts"].Artifacts(work / "scientific", None)
+         sink.event("entry_intent", key=KEY, real_fixture_reads=0, target_calls_completed=0)
+         stage = "runtime_pre_import"
+-        private = Path(os.environ["HEPTA_PRIVATE_INPUT_ROOT"]).resolve(strict=True)
++        private = Path(os.environ["HEPTA_FUNCTIONAL13_INPUT_ROOT"]).resolve(strict=True)
+         context = modules["functional_runtime"].before_import(
+             metadata, work, private, checkpoint, denied)
+         stage = "import_verified_dependencies"
+@@ -214,11 +214,12 @@
+                "modules_loaded": list(modules),
+                "entry_cpu_seconds_before_final_receipt": time.process_time()-cpu0,
+                "entry_wall_seconds_before_final_receipt": time.monotonic()-wall0,
+-               "ordinary_provider_process_limit_CPU": [45, 46],
+-               "ordinary_provider_wall_limit_seconds": 60,
++               "local_child_process_limit_CPU": [5, 6],
++               "local_child_wall_limit_seconds": 15,
+                "cooperative_entry_stage_limits": {"CPU": 5.0, "wall": 15.0},
+                "entry_is_independent_watchdog": False,
+-               "normal_provider_terminal_and_input_resource_attestations_required": True,
++               "independent_local_parent_wait4_and_complete_archive_required": True,
++               "old_Colab_image_equality_claim": False,
+                "no_automatic_retry": True, "real_control_training_admitted": False}
+     pin = write_json(work / "ENTRY_RESULT.json", outcome)
+     print(json.dumps({"key": KEY, "scientific_completed": passed,

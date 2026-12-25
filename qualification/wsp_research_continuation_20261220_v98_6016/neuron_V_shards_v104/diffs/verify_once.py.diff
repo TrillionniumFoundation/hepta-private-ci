@@ -1,0 +1,220 @@
+--- original/verify_once.py
++++ V104/verify_once.py
+@@ -3,6 +3,8 @@
+ import json
+ import math
+ import struct
++import zlib
++from verification_scope import scope
+ from fractions import Fraction as F
+ from shared import (need, pin, canonical, bounded, frac, dependency, FrameSink,
+                     read_frames, MODELS, LAWS, DOMAINS, MAX_WORLD_STATES, MAX_LAW_STATES)
+@@ -20,7 +22,7 @@
+     def op(self, code, a, b):
+         n = self.counts['exact_basic_operations']+1
+         self.counts['exact_basic_operations'] = n
+-        need(n <= 5000000, 'fixed exact operation cap; no continuation')
++        need(n <= self.counts['limits']['exact_basic_operations'], 'fixed share of original operation cap')
+         if n % 256 == 0:
+             self.budget('exact_fraction_operations', n)
+         a, b = bounded(a), bounded(b)
+@@ -47,7 +49,7 @@
+ 
+ def prepare(_np, cfg, inputs, outputs, budget, parent_sources, counts):
+     g, e = dependency(inputs, cfg, 'G'), dependency(inputs, cfg, 'E')
+-    need(g['scientific_result']['worlds'] == e['scientific_result']['worlds'] == 64
++    need(g['scientific_result']['worlds'] == 64
+          and g['scientific_result']['three_model_pins'] == cfg['model_pins']
+          and e['scientific_result']['three_model_pins'] == cfg['model_pins'], 'same frozen endpoints')
+     need(e['upstream']['G']['result'] == cfg['upstream']['G']['result'], 'E evaluated this exact G')
+@@ -59,13 +61,17 @@
+     publics = json.loads(inputs.read('G_publics'))
+     need(publics['schema'] == 'fixed-known5520-postselection-publics-v1'
+          and len(publics['worlds']) == 64 and publics['history'] == cfg['history_pin'], 'complete original public list')
+-    counts.update(exact_basic_operations=0, maximum_rational_bits=0, law_states=0,
++    partition, shard = scope(cfg, inputs, g, e)
++    counts.update(expected_worlds=len(shard['world_indices']), expected_law_states=shard['law_states'],
++        limits=dict(cfg['shard_verification_limits']), G_frames_verified=0,
++        exact_basic_operations=0, maximum_rational_bits=0, law_states=0,
+         normalized_edges=0, backward_row_visits=0, forward_row_visits=0, combined_row_visits=0,
+         forward_cost_mass_contributions=0, created_state_cost_buckets=0, terminal_contributions=0,
+         policy_DP_calls=0, policy_PMF_calls=0, combined_attribution_calls=0,
+         completed_worlds=0, decoded_projection_words=0, new_draws=0, Actor_calls=0,
+         new_parameters=0, model_training=0, optimizer_calls=0)
+-    return {'G': g, 'E': e, 'publics': publics['worlds'], 'q': Arithmetic(counts, budget)}
++    return {'G': g, 'E': e, 'publics': publics['worlds'], 'q': Arithmetic(counts, budget),
++            'partition': partition, 'shard': shard, 'selected': set(shard['world_indices'])}
+ 
+ 
+ def normal_law(raw, states, masks, q, counts):
+@@ -92,7 +98,7 @@
+                      and i < child < n and states[child]['tick'] == state['tick']+1, 'same finite DAG')
+                 rows.append((probability, child, fee))
+                 counts['normalized_edges'] += 1
+-                need(counts['normalized_edges'] <= 9*MAX_LAW_STATES, 'fixed raw edge cap')
++                need(counts['normalized_edges'] <= 9*counts['expected_law_states'], 'fixed raw edge cap')
+             if rows:
+                 total = q.total(x[0] for x in rows)
+                 need(total > 0, 'positive row probability mass')
+@@ -126,11 +132,11 @@
+     n = len(actions)
+     values, calls = [ZERO]*n, [ZERO]*n
+     counts['policy_DP_calls'] += 1
+-    need(counts['policy_DP_calls'] <= 384, 'three policies times128 graphs')
++    need(counts['policy_DP_calls'] <= 6*counts['expected_worlds'], 'three policies times128 graphs')
+     for i in reversed(range(n)):
+         if i % 128 == 0: budget('fixed_policy_backward', counts['backward_row_visits'])
+         counts['backward_row_visits'] += 1
+-        need(counts['backward_row_visits'] <= 3*MAX_LAW_STATES, 'complete backward row cap')
++        need(counts['backward_row_visits'] <= 3*counts['expected_law_states'], 'complete backward row cap')
+         values[i] = action_value(law, i, actions[i], values, q)
+         calls[i] = action_value(law, i, actions[i], calls, q, calls=True)
+         need(FractionRange(values[i]) and 1 <= calls[i] <= 7, 'policy continuation range')
+@@ -150,11 +156,11 @@
+     continuation_occupation = pending = broken = due = failures = ZERO
+     action_occupation = [ZERO]*6
+     counts['policy_PMF_calls'] += 1
+-    need(counts['policy_PMF_calls'] <= 384, 'fixed complete PMF call cap')
++    need(counts['policy_PMF_calls'] <= 6*counts['expected_worlds'], 'fixed complete PMF call cap')
+     for i, state in enumerate(states):
+         if i % 64 == 0: budget('complete_path_forward', counts['forward_row_visits'])
+         counts['forward_row_visits'] += 1
+-        need(counts['forward_row_visits'] <= 3*MAX_LAW_STATES, 'forward row cap')
++        need(counts['forward_row_visits'] <= 3*counts['expected_law_states'], 'forward row cap')
+         occupation = q.total(flows[i].values())
+         occupancy[i] = occupation
+         need(0 <= occupation <= 1, 'DAG state visited at most once')
+@@ -191,18 +197,18 @@
+                     pmf[value] = q.add(pmf.get(value, ZERO), weight)
+                     expected_reward = q.add(expected_reward, q.mul(weight, reward))
+                     counts['terminal_contributions'] += 1
+-                    need(len(pmf) <= 10000 and counts['terminal_contributions'] <= 2000000,
++                    need(len(pmf) <= 10000 and counts['terminal_contributions'] <= counts['limits']['terminal_contributions'],
+                          'full terminal PMF cap; no atom pruning')
+             else:
+                 for probability, child, fee in law['edges'][i][action-1]:
+                     if probability == 0: continue
+                     weight, child_cost = q.mul(mass, probability), q.add(cost, fee)
+                     counts['forward_cost_mass_contributions'] += 1
+-                    need(counts['forward_cost_mass_contributions'] <= 2000000, 'fixed full path contribution cap')
++                    need(counts['forward_cost_mass_contributions'] <= counts['limits']['forward_cost_mass_contributions'], 'fixed full path contribution cap')
+                     if child_cost not in flows[child]:
+                         local_buckets += 1
+                         counts['created_state_cost_buckets'] += 1
+-                        need(local_buckets <= 10000 and counts['created_state_cost_buckets'] <= 2000000,
++                        need(local_buckets <= 10000 and counts['created_state_cost_buckets'] <= counts['limits']['created_state_cost_buckets'],
+                              'per-world-policy and overall exact path bucket caps')
+                     flows[child][child_cost] = q.add(flows[child].get(child_cost, ZERO), weight)
+                     expected_fees = q.add(expected_fees, q.mul(weight, fee))
+@@ -231,7 +237,7 @@
+     """One common row pass: two exact PDI identities and first-disagreement flows."""
+     n = len(actions['rn32'])
+     counts['combined_attribution_calls'] += 1
+-    need(counts['combined_attribution_calls'] <= 128, 'one combined pass per original law')
++    need(counts['combined_attribution_calls'] <= 2*counts['expected_worlds'], 'one combined pass per original law')
+     prehit = {b: [ZERO]*n for b in ('e6', 'adam')}
+     accum = {b: {'first_hit': ZERO, 'mean_PDI': ZERO, 'calls_PDI': ZERO,
+                  'all_state_action_differences': 0, 'positive_candidate_occupation_differences': 0,
+@@ -241,7 +247,7 @@
+     for i in range(n):
+         if i % 64 == 0: budget('two_comparisons_same_row', counts['combined_row_visits'])
+         counts['combined_row_visits'] += 1
+-        need(counts['combined_row_visits'] <= MAX_LAW_STATES, 'one combined row visit cap')
++        need(counts['combined_row_visits'] <= counts['expected_law_states'], 'one combined row visit cap')
+         action = actions['rn32'][i]
+         for base, item in accum.items():
+             old = outcomes[base]
+@@ -295,6 +301,8 @@
+ 
+ 
+ def run(_np, cfg, prepared, inputs, outputs, budget, counts, profiles):
++    need(profiles['numerical_contract'] == prepared['G']['numerical_contract']
++         == prepared['E']['numerical_contract'], 'same actually observed G/E/V numerical contract')
+     q = prepared['q']
+     evidence = FrameSink(outputs, 'VERIFICATION', 8, 3 << 20)
+     worlds = []
+@@ -305,6 +313,11 @@
+         for wi, (name, graph_raw) in enumerate(graphs):
+             budget('begin_fixed_world_verification', wi)
+             need(wi < 64 and name == 'world/%02d' % wi, 'full graph order')
++            axis = prepared['partition']['world_rows'][wi]
++            need(pin(graph_raw) == axis['frame'], 'all64 original G frame bytes')
++            counts['G_frames_verified'] += 1
++            if wi not in prepared['selected']:
++                continue
+             graph, public_row = json.loads(graph_raw), prepared['publics'][wi]
+             states, masks, public = graph['states'], graph['masks'], graph['public']
+             n = len(states)
+@@ -319,8 +332,12 @@
+                  'complete saved legal masks')
+             keys = [(s['tick'], canonical(s)) for s in states]
+             need(keys == sorted(keys) and len({x[1] for x in keys}) == n, 'complete sorted unique state axis')
++            need(n == axis['states']
++                 and pin(canonical(states))['sha256'] == axis['state_axis_sha256']
++                 and pin(canonical(masks))['sha256'] == axis['mask_axis_sha256'],
++                 'same selected whole-world state and mask axes')
+             counts['law_states'] += 2*n
+-            need(counts['law_states'] <= MAX_LAW_STATES, 'same frozen law-state cap')
++            need(counts['law_states'] <= counts['expected_law_states'], 'same fixed shard extent')
+             graph_sha = hashlib.sha256(graph_raw).digest()
+             world_rows, retained = {}, {}
+             for law_name in LAWS:
+@@ -356,28 +373,44 @@
+             evidence.json('world/%02d' % wi, {'world': wi, 'domain': graph['domain'],
+                 'domain_index': graph['domain_index'], 'signature': graph['signature'],
+                 'graph_sha256': graph_sha.hex(), 'states': n, 'law_results': retained})
+-            worlds.append(world_rows)
++            worlds.append({'world': wi, 'domain': graph['domain'],
++                'domain_index': graph['domain_index'], 'signature': graph['signature'],
++                'graph_sha256': graph_sha.hex(),
++                'law_results': {law: {model: {key: retained[law]['models'][model][key]
++                    for key in ('pmf', 'mean', 'calls', 'cvar_loss95')}
++                    for model in MODELS} for law in LAWS}})
+             counts['completed_worlds'] += 1
+         need(next(projections, None) is None, 'no missing or extra model projection frame')
+-        need(counts['completed_worlds'] == 64
+-             and counts['law_states'] == prepared['G']['scientific_result']['law_states']
++        need(counts['G_frames_verified'] == 64
++             and counts['completed_worlds'] == counts['expected_worlds']
++             and [w['world'] for w in worlds] == prepared['shard']['world_indices']
++             and counts['law_states'] == counts['expected_law_states']
+              and counts['law_states'] == prepared['E']['scientific_result']['law_states'], 'full same cohort extent')
+         need(counts['backward_row_visits'] == counts['forward_row_visits'] == 3*counts['law_states']
+              and counts['combined_row_visits'] == counts['law_states']
+              and counts['decoded_projection_words'] == 6*counts['law_states'], 'complete seven row passes')
+-        statistics, pools = summarize(worlds, q)
+-        for (population, law, model), pmf in sorted(pools.items()):
+-            evidence.json('pooled/%s/%s/%s' % (population, law, model),
+-                          {'definition': population, 'law': law, 'model': model,
+-                           'complete_PMF': [[exact(y), exact(p)] for y, p in sorted(pmf.items())]})
+         _index, receipt = evidence.finish()
+-        stats = outputs.json('WORLD_LEVEL_STATISTICS.json', statistics, 2 << 20)
+-        budget('V_complete_evidence_readback', 64)
+-        return {'completed': True, 'worlds': 64, 'law_states': counts['law_states'],
++        root_metrics = canonical({'schema': 'fresh64-V-shard-root-metrics-v1',
++            'shard_id': cfg['shard_id'], 'world_indices': prepared['shard']['world_indices'],
++            'world_partition_canonical_sha256': cfg['world_partition_canonical_sha256'],
++            'models_and_laws': [list(MODELS), list(LAWS)],
++            'world_rows_in_original_order': worlds,
++            'per_shard_confirmation_or_summary_computed': False,
++            'retained_world_frame_schema_unchanged': True})
++        need(len(root_metrics) <= 16 << 20, 'bounded duplicate root-only exact records')
++        compressed = zlib.compress(root_metrics, 9)
++        root_ref = outputs.put('SHARD_ROOT_METRICS.json.zlib', compressed, 4 << 20)
++        budget('V_shard_complete_evidence_readback', counts['completed_worlds'])
++        return {'completed': True, 'worlds': counts['completed_worlds'],
++                'law_states': counts['law_states'], 'shard_id': cfg['shard_id'],
++                'world_indices': prepared['shard']['world_indices'],
++                'world_partition_canonical_sha256': cfg['world_partition_canonical_sha256'],
+                 'models_and_laws': [list(MODELS), list(LAWS)], 'verification_index': receipt,
+-                'world_level_statistics': stats, 'new_Actor_or_optimizer_or_entropy_calls': 0,
+-                'finite_cohort_all_eight_joint_comparisons_pass': statistics['finite_cohort_all_eight_joint_comparisons_pass'],
+-                'population_all_eight_joint_comparisons_proved': statistics['population_all_eight_joint_comparisons_proved'],
++                'root_metrics_compressed': root_ref, 'root_metrics_uncompressed': pin(root_metrics),
++                'new_Actor_or_optimizer_or_entropy_calls': 0,
++                'global_world_count': 64, 'global_law_states': 55398,
++                'complete_cohort_confirmation': False,
++                'original_28_events_only_in_one_later_complete64_summary': True,
+                 'pooled_CVaR_bound_predeclared_vacuous_at_n32': True,
+                 'fixed_endpoint_not_selected_from_this_quality': True,
+                 'full_payoff_uses_exact_sums_of_saved_F64_edge_fees': True,

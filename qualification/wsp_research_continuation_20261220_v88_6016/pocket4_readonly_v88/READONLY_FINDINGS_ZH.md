@@ -1,0 +1,15 @@
+# Pocket4 实际复核：内存压力暂停，候选权重未变
+
+本轮重新通过HeptaRuntime读取两个完整原始状态文件，并用file_info重新计算当前adapter完整SHA。control原时间为1797931981731，evaluation为1797931982856，admission为1797931981513；保留设备时间，不把它们写成用户日历日期。本报告用户日历采用2026-12-20 America/New_York。三次分别读取不构成跨文件原子快照。
+
+队列仍为114完成、2失败、0运行、0已准入，等待NEW_TRAINING_RESOURCE_PREFLIGHT。当前阻塞是HOST_FULL_MEMORY_PSI_PRESSURE：full-memory PSI的avg10为0.22、avg60为0.25；MemAvailable为12,821,000,192 B，已高于既有8,589,934,592 B最低可用量。因此本次不能继续沿用V86的“可用内存低于8 GiB”解释。状态文件明确没有建立具体工作负载与压力之间的因果关系，本次不据进程内存排名判定原因或停止其他任务。
+
+当前adapter仍为9,988 B，SHA256 `94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0`，与V86及更早快照一致。候选8fe51f35…仍登记NO_FORWARD_TRIAL、future_observations为0。评价汇总记录1005 observed、3431 censored、71 REJECTED，不能把其他历史计划的拒绝计数算成此候选的前瞻失败。自动交易、canonical agentd owner connected及promotion均为false。
+
+训练机制也再次核对：每个job从配置父模型起步，job间重置optimizer，epoch间保持；114个完成job并非114次累计权重更新。price为4个epoch、最多32个唯一样本和64步，固定最终预算端点；辅助ACT为独立ACT-only AdamW，最多20对、40行、80步，不更新encoder或price参数。重复展示不算新的独立样本。
+
+本轮未触发数据刷新、模型加载、前向、训练、参数写入、服务变更或broker请求。原件分别24,883与2,893 B，公共摘要保留完整SHA，私人状态文件继续单独保留。后续计算优先使用HeptaRuntime云资源；本机实验针对冻结副本与有界科学问题，当前Pocket4生产收益缺口仍需新的真实前瞻证据。
+
+结构化来源：[PUBLIC_SUMMARY.json](PUBLIC_SUMMARY.json)。
+
+范围补充：以上NO_FORWARD_TRIAL与future_observations=0仅指本次读到的controller登记。主分支另报告已封存的WATCH226 evaluation-only cohort，本次没有读取其逐行原件，不能从旧登记推断整个项目完全没有后续观察。参见[固定a464d36b复核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a464d36b5caf5d6e3ac2f9697a2e714301f60ac4/research/wsp_pocket4_currentness_20261222_0b80/CURRENTNESS_RESULT_ZH.md)。该说明不是本轮重新执行WATCH226。

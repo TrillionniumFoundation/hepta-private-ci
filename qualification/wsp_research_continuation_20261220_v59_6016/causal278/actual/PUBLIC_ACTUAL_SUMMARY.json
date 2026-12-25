@@ -1,0 +1,141 @@
+{
+  "all177_or_NDU_qualification": false,
+  "attempt_id": "causal278-platform-interpreter-v3",
+  "child_launch_attempts": 1,
+  "child_returncode": 0,
+  "costs": {
+    "child_process_CPU_snapshot_ns": 151972985,
+    "child_scan_CPU_ns": 65748457,
+    "child_wait4_CPU_seconds": 0.162758,
+    "child_wait4_rusage": {
+      "ru_inblock": 0,
+      "ru_majflt": 0,
+      "ru_maxrss": 17996,
+      "ru_minflt": 5444,
+      "ru_nivcsw": 45,
+      "ru_nvcsw": 54,
+      "ru_oublock": 368,
+      "ru_stime": 0.08492,
+      "ru_utime": 0.07783799999999999
+    },
+    "child_wall_ns_before_final_write": 104513555,
+    "nested_snapshot_costs_not_additive": true,
+    "parent_cpu_increment_ns_after_archive": 124046644
+  },
+  "counts": {
+    "all_action_edges_validated": 578,
+    "completed_core_continuation_rows": 450,
+    "completed_core_mass_additions": 578,
+    "completed_core_mass_divisions": 578,
+    "completed_core_stored_word_decodes": 5050,
+    "law_graphs_validated": 2,
+    "local_residual_rows": 556,
+    "new_Actor_forward_training_or_DP_calls": 0,
+    "new_state_policy_plans_written": 1,
+    "normalization_calls_completed": 2,
+    "normalization_calls_started": 2,
+    "rational_accumulations": 306,
+    "rational_products": 306,
+    "rational_subtractions": 556,
+    "saved_delta_values_decoded": 556,
+    "selected_policy_edges": 306,
+    "unchanged_action_zero_checks": 532
+  },
+  "key": "wsp601614-saved278-local-advantage-20261220-v1",
+  "laws": {
+    "independent": {
+      "negative_advantage_states": [
+        11,
+        14,
+        17,
+        20
+      ],
+      "negative_delta_states": [
+        1,
+        3,
+        5,
+        6,
+        8,
+        11,
+        14,
+        17,
+        20
+      ],
+      "normalization_completed_edges": 289,
+      "positive_advantage_states": [
+        30,
+        43,
+        59,
+        73,
+        101,
+        114,
+        150,
+        153
+      ],
+      "unchanged_action_nonzero_advantage": []
+    },
+    "learned": {
+      "negative_advantage_states": [
+        11,
+        14,
+        17,
+        20
+      ],
+      "negative_delta_states": [
+        1,
+        3,
+        5,
+        6,
+        8,
+        11,
+        14,
+        17,
+        20
+      ],
+      "normalization_completed_edges": 289,
+      "positive_advantage_states": [
+        30,
+        43,
+        59,
+        73,
+        101,
+        114,
+        150,
+        153
+      ],
+      "unchanged_action_nonzero_advantage": []
+    }
+  },
+  "neural_parameter_realization": false,
+  "original_values_not_recomputed": true,
+  "overall_passed": true,
+  "prior_V2_failure": {
+    "child_launch_attempts": 0,
+    "child_pid": null,
+    "child_returncode": null,
+    "old_claim_preserved": true,
+    "overall_passed": false,
+    "parent_cpu_increment_ns_after_archive": 16525285,
+    "raw_output_bytes": 0,
+    "reason": "task owner predicate incorrectly applied to fully pinned platform interpreter; V3 isolated the interpreter identity predicate",
+    "unknown_launch_outcome": false
+  },
+  "restored_negative_union": [
+    11,
+    14,
+    17,
+    20
+  ],
+  "schema": "saved278-public-actual-v1",
+  "scope": "one saved278 world, two original normalized laws, reference_r3 delta column",
+  "state_policy_plan": {
+    "bytes": 278,
+    "global_NDU_or_all177_claim": false,
+    "neural_weight_realization_or_new_value_DP": false,
+    "remaining_rows_keep_nonnegative_local_forcing_each_law": true,
+    "sha256": "c6edf7055a137ac07414cd067bcc33c8739d44f76ac4a058d7368f4ea858d43b",
+    "sufficient_nonregression_conditional_on_pinned_prior_exact_values_and_fixed_common_laws": true
+  },
+  "timeout": false,
+  "unknown_launch_outcome": false
+}

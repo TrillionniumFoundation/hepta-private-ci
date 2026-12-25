@@ -1,0 +1,65 @@
+--- canonical_core_v5/hia_provider.rs
++++ proof_contract_v6/hia_provider.rs
+@@ -23,6 +23,9 @@
+ 
+ #[path = "hia_legacy_evaluation_owner_v1.rs"]
+ pub(crate) mod legacy_evaluation_owner_v1;
++
++#[path = "hia_legacy_proof_selection_v6.rs"]
++mod legacy_proof_selection_v6;
+ 
+ const SELFHOST_SCALAR_SHARED_DELIVERY: &str = "selfhost-scalar-shared-v1";
+ const SELFHOST_SCALAR_SHARED_EXECUTION: &str = "selfhost-scalar-shared-execution-v1";
+@@ -304,6 +307,11 @@
+         bail!("legacy61325 build cannot select a terminal release profile");
+     }
+     let Some(profile) = &config.hia_worker else { return Ok(()); };
++    validate_legacy_61325_worker_fields(profile)
++}
++
++/// Complete admitted legacy field set; every future selected Option is refused.
++fn validate_legacy_61325_worker_fields(profile: &HiaWorkerProfile) -> Result<()> {
+     let value = serde_json::to_value(profile)?;
+     let fields = value.as_object().context("legacy HIA profile must be an object")?;
+     const LEGACY_FIELDS: &[&str] = &[
+@@ -311,7 +319,8 @@
+         "artifact_roots", "worker_sha256", "backend_sha256", "catalog_sha256",
+         "timeout_seconds", "memory_max_bytes",
+     ];
+-    if fields.keys().any(|field| !LEGACY_FIELDS.contains(&field.as_str())) {
++    if fields.len() != LEGACY_FIELDS.len()
++        || fields.keys().any(|field| !LEGACY_FIELDS.contains(&field.as_str())) {
+         bail!("legacy61325 build refuses profile fields outside the installed legacy worker ABI");
+     }
+     Ok(())
+@@ -1113,6 +1122,7 @@
+ 	}
+ 	validate_typed_request_scope(tool, &arguments, &profile)?;
+ 	validate_complete_pipeline_request_scope(tool, &arguments, &profile)?;
++	legacy_proof_selection_v6::validate_request_scope(tool, &arguments, &profile)?;
+ 	if tool == "hia_artifact" {
+ 		normalize_capture_path(&mut arguments, workdir, &profile, config)?;
+ 	}
+@@ -1964,11 +1974,9 @@
+ 			if check["checker"]["installation"] != installation {
+ 				bail!("HIA proof checker differs from the admitted installation");
+ 			}
+-			if check["checker"]["native_selection_sha256"].as_str()
+-				!= Some(native_selection_sha256.as_str())
+-			{
+-				bail!("HIA proof native selection differs from the admitted installation");
+-			}
++			legacy_proof_selection_v6::validate_selection(
++				profile, arguments, check, &native_selection_sha256,
++			)?;
+ 		}
+ 	}
+ 	if matches!(tool, "hia_evaluate" | "hia_adopt") {
+@@ -2067,6 +2075,7 @@
+ 	if stdout.len() > MAX_WORKER_BYTES {
+ 		bail!("HIA worker report exceeds its retention bound");
+ 	}
++	legacy_proof_selection_v6::validate_envelope(&prepared.profile, stdout)?;
+ 	let report: WorkerReport =
+ 		serde_json::from_slice(stdout).context("HIA worker omitted a complete typed report")?;
+ 	let request = &prepared.worker;

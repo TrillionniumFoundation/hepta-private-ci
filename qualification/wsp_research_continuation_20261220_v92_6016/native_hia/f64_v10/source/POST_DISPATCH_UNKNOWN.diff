@@ -1,0 +1,55 @@
+--- frozen-reuse-v2/candidate/whole_f64_joint_owner_v1.py
++++ postdispatch-revision03/candidate/whole_f64_joint_owner_v1.py
+@@ -39,6 +39,15 @@
+     # rejection. RuntimeError follows the preserved _unknown/cost-owner path.
+     if not ok:
+         raise RuntimeError(message)
++
++
++def after_dispatch(function, *args, **kwargs):
++    # Once the cost owner has persisted the page intent, a backend/evidence
++    # exception is not the kernel's confirmed returned status. Preserve unknown.
++    try:
++        return function(*args, **kwargs)
++    except OwnerRejected as exc:
++        raise RuntimeError('post-dispatch backend or evidence outcome is unconfirmed') from exc
+ 
+ 
+ def initial_binding(scope):
+@@ -110,7 +119,7 @@
+         self._plan(edits, WORDS)
+         values = list(struct.unpack('<147Q', before))
+         raw = pack(values, values, edits)
+-        result = self.backend.invoke(lease, TARGET, [
++        result = after_dispatch(self.backend.invoke, lease, TARGET, [
+             {'bytes_hex': raw.hex()}, {'byte_length': len(before), 'fill_byte': 165}])
+         actual_need(result.get('termination_confirmed') is True, 'native termination unconfirmed')
+         actual_need(wire(result.get('artifact')) == wire(lease['artifact'])
+@@ -121,7 +130,7 @@
+                 and wire([x.get('argument') for x in buffers]) == wire([0, 1])
+                 and [x.get('kind') for x in buffers] == ['readbuf', 'mutbuf'],
+                 'actual complete input/output snapshots required')
+-        actual_input, output = [self.read(x['artifact']) for x in buffers]
++        actual_input, output = [after_dispatch(self.read, x['artifact']) for x in buffers]
+         actual_need(actual_input == raw and len(output) == len(before), 'captured input or output extent differs')
+         status = result.get('values')
+         actual_need(result.get('status') == 'returned' and type(status) is list and len(status) == 1
+@@ -167,15 +176,15 @@
+         try:
+             before = self.read(expected['artifact'])
+             candidate, pages, gate = self._apply(mode, lease, before, edits)
+-            artifact = self.backend.put(candidate, 'wsp-f64-joint-complete-candidate', {
++            artifact = after_dispatch(self.backend.put, candidate, 'wsp-f64-joint-complete-candidate', {
+                 'parent': expected['artifact'], 'code_lease': lease, 'request_key': key,
+                 'container_contract_id': digest(wire(self.scope)),
+                 'write_set_sha256': self.scope['write_set_sha256'], 'original_center_gate': gate,
+                 'producer_evidence_sha256': self.scope['producer_evidence_sha256']})
+-            require(self.read(artifact) == candidate, 'E_WSP_F64_NATIVE', 'retained full candidate differs')
++            actual_need(after_dispatch(self.read, artifact) == candidate, 'retained full candidate differs')
+             head = {**expected, 'epoch': expected['epoch'] + 1, 'state': 'quality_pending',
+                     'pending_stage': key, 'candidate_artifact': artifact}
+-            return self._finish(key, expected, {'status': 'staged', 'parent': expected,
++            return after_dispatch(self._finish, key, expected, {'status': 'staged', 'parent': expected,
+                 'code_lease': lease, 'mode': mode, 'edits': edits, 'pages': pages,
+                 'candidate_artifact': artifact, 'original_center_gate': gate,
+                 'active_parent_unchanged': True, 'full_model_composition_verified': True,

@@ -1,0 +1,11 @@
+--- V3/weight_artifact_f64_gzip_tests.rs
++++ V4/weight_artifact_f64_gzip_tests.rs
+@@ -602,7 +602,7 @@
+ }
+ 
+ async fn real24_gate_cases(c:&Real24GateContext)->Result<Value>{
+-	let directional=super::super::super::weight_saved_rawmass_value_gate::qualify_directional_residual_counts()?;
++	let directional=super::rawmass_value::qualify_directional_residual_counts()?;
+ 	real24_gate_write(&c.root.join("00_DIRECTIONAL_COUNT_GATE.json"),&directional).await?;
+ 	let mut records=Vec::new();let mut calls=0u64;
+ 	let(known,state,contract)=real24_gate_arm(c,"known-loss",false).await?;

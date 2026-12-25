@@ -1,0 +1,156 @@
+{
+  "schema": "wsp-v92-original-result-public-projection-v1",
+  "original": {
+    "bytes": 27437,
+    "sha256": "6607110bbf714987fd85b20c8e0aa851a0f612ecd1a45c9a1c69825c13494c36"
+  },
+  "is_complete_original_file": false,
+  "selected_original_fields": {
+    "schema": "wsp-rn32-margin-actual-end-to-end-v1",
+    "completed": true,
+    "eligible": true,
+    "classification": "DEVELOPMENT_QUALITY_PASSED",
+    "scope": "same original177; Q147 RN32 storage, original F64 Actor arithmetic",
+    "actual_gate": {
+      "BAD_counts": {
+        "independent": 0,
+        "learned": 0
+      },
+      "all76984_hidden48_word_arrays_match": true,
+      "all_candidate_actions_match_cached": true,
+      "all_parent_actions_match_original": true,
+      "maximum_absolute_legal_cached_score_delta": 0.0,
+      "parent_center_norm_squared_exact": "365263818819906486113/2361183241434822606848",
+      "passed": true,
+      "root_action": 5,
+      "root_margin": 4.775528293865516e-06,
+      "within_radius": true
+    },
+    "quality_by_law": {
+      "independent": true,
+      "learned": true
+    },
+    "counts": {
+      "actual_BAD_classifications": 153968,
+      "actual_full_Actor_predict_calls": 153968,
+      "extra_original_hidden_calls": 76984,
+      "extra_original_represent_calls": 76984,
+      "new_complete_PMFs": 354,
+      "original_PMFs_validated": 2478,
+      "original_law_parses": 354
+    },
+    "comparison_display": {
+      "independent": {
+        "C_own": {
+          "calls": 4.938968524277294,
+          "mean": 0.3338560180885938,
+          "pooled_CVaR95_loss": 1.236694257487819
+        },
+        "adam_anchor_occupancy_r0.0001_lr0.001_s1000_a0.25": {
+          "calls": 4.466786760484709,
+          "mean": 0.2199272368515394,
+          "pooled_CVaR95_loss": 1.217587579134982
+        },
+        "direct_anchor_occupancy_r0.0001_a0.25": {
+          "calls": 4.45412612093238,
+          "mean": 0.21993379221057105,
+          "pooled_CVaR95_loss": 1.2140631172933003
+        },
+        "e6": {
+          "calls": 4.435783277694688,
+          "mean": 0.2124574114937304,
+          "pooled_CVaR95_loss": 1.2170004343768308
+        },
+        "r3": {
+          "calls": 4.447294238069526,
+          "mean": 0.18755165054413944,
+          "pooled_CVaR95_loss": 1.2195045155375317
+        },
+        "target012_q147_RN32_read_f64": {
+          "calls": 4.3171890277542,
+          "mean": 0.20707769169008594,
+          "pooled_CVaR95_loss": 1.2315275681592983
+        },
+        "target012_quantization_guard_RN32": {
+          "calls": 4.386482976873102,
+          "mean": 0.21858568991274205,
+          "pooled_CVaR95_loss": 1.214117528472731
+        },
+        "target_012": {
+          "calls": 4.386482976873102,
+          "mean": 0.21858568991274205,
+          "pooled_CVaR95_loss": 1.214117528472731
+        }
+      },
+      "learned": {
+        "C_own": {
+          "calls": 4.939371151797687,
+          "mean": 0.32063766234283764,
+          "pooled_CVaR95_loss": 1.238492453218723
+        },
+        "adam_anchor_occupancy_r0.0001_lr0.001_s1000_a0.25": {
+          "calls": 4.466825034720702,
+          "mean": 0.21177038263097203,
+          "pooled_CVaR95_loss": 1.218183938307196
+        },
+        "direct_anchor_occupancy_r0.0001_a0.25": {
+          "calls": 4.454097955522597,
+          "mean": 0.21166535794908853,
+          "pooled_CVaR95_loss": 1.2147438058639461
+        },
+        "e6": {
+          "calls": 4.435873961072483,
+          "mean": 0.2041383001362646,
+          "pooled_CVaR95_loss": 1.2177112185495282
+        },
+        "r3": {
+          "calls": 4.4471947332378505,
+          "mean": 0.1789582308829301,
+          "pooled_CVaR95_loss": 1.2201535161669528
+        },
+        "target012_q147_RN32_read_f64": {
+          "calls": 4.31702732212688,
+          "mean": 0.19831033994003894,
+          "pooled_CVaR95_loss": 1.2331614441999872
+        },
+        "target012_quantization_guard_RN32": {
+          "calls": 4.386549431811058,
+          "mean": 0.21030883625271665,
+          "pooled_CVaR95_loss": 1.2147730915209463
+        },
+        "target_012": {
+          "calls": 4.386549431811058,
+          "mean": 0.21030883625271665,
+          "pooled_CVaR95_loss": 1.2147730915209463
+        }
+      }
+    },
+    "candidate_model_binding": {
+      "bytes": 162020,
+      "file": "checkpoints/RN32_read_F64_model.json.gz",
+      "sha256": "a7e7a611a340de372884e12b6225774e0a253b557130bdf9ec590e14fb5173ec"
+    },
+    "solve_result_binding": {
+      "bytes": 18443,
+      "sha256": "54347f7bba436dd07616dd7c5b786dfc31c32d32a7b315fb1e5593e2c1401e04"
+    },
+    "whole_process_CPU_seconds": 11.957870556,
+    "CPU_seconds": 11.921404429999999,
+    "wall_seconds": 11.933386977994815,
+    "peak_rss_kib": 109468,
+    "io_counts": {
+      "input_bytes_hashed": 47242629,
+      "input_read_calls": 930
+    },
+    "new_worlds": 0,
+    "neural_gradient_steps": 0,
+    "solver_calls": 0,
+    "confirmation_worlds_read": 0,
+    "independent_confirmation": false,
+    "information_matched_Adam_comparison": false,
+    "production_adoption": false,
+    "production_writes": 0,
+    "all_observed_inputs_unchanged": true
+  },
+  "excluded": "private input path ledger, state-comparison identifiers, complete checkpoints and raw state/weight arrays"
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "wsp-v92-original-result-public-projection-v1",
+  "original": {
+    "bytes": 18443,
+    "sha256": "54347f7bba436dd07616dd7c5b786dfc31c32d32a7b315fb1e5593e2c1401e04"
+  },
+  "is_complete_original_file": false,
+  "selected_original_fields": {
+    "schema": "wsp-rn32-margin-single-target-v1",
+    "completed": true,
+    "eligible": true,
+    "classification": "PENDING_ACTUAL_ACTOR_PMF",
+    "termination_reason": "complete_guarded_affine_screen_passed",
+    "parent_center": "original E6 Q147",
+    "storage": "RN32 read by unchanged F64 Actor",
+    "target": "target_012",
+    "counts": {
+      "SLSQP_calls": 12,
+      "SLSQP_iterations": 24,
+      "affine_screen_rows": 923808,
+      "cached_BAD_classifications": 153968,
+      "cached_F64_head_rows": 76984,
+      "integer_nearest_even_checks": 147,
+      "new_safety_cuts": 312
+    },
+    "constant_safety_comparisons": 111346,
+    "safety_comparisons": 181290,
+    "constraints_never_deleted": true,
+    "guarded_scan_passed": true,
+    "minimum_norm_optimality_proved": false,
+    "endpoint": {
+      "BAD_counts": {
+        "independent": 0,
+        "learned": 0
+      },
+      "Q147_F32": {
+        "bytes": 588,
+        "file": "checkpoints/Q147.f32le",
+        "sha256": "acd72453e3058188c5c96996ac053be1f9727376d8bfd2bc31d018b16888dfa9"
+      },
+      "Q147_lifted_F64": {
+        "bytes": 1176,
+        "file": "checkpoints/Q147.f64le",
+        "sha256": "ef45ca96080de3d8016fb6a7c044d7929b1ee013d2173759d13ed2b92056631e"
+      },
+      "RN32_read_F64_model": {
+        "bytes": 162020,
+        "file": "checkpoints/RN32_read_F64_model.json.gz",
+        "sha256": "a7e7a611a340de372884e12b6225774e0a253b557130bdf9ec590e14fb5173ec"
+      },
+      "actual_parent_center_norm_squared_exact": "365263818819906486113/2361183241434822606848",
+      "cached_actions": {
+        "bytes": 76984,
+        "file": "CACHED_ACTIONS.u8",
+        "sha256": "f8398adeee5c51670065a982cf769939df4954ce5272cf34e53b37e65e3952df"
+      },
+      "cached_scores": {
+        "bytes": 3695232,
+        "file": "CACHED_SCORES.f64le",
+        "sha256": "5c9b2f2f5ad86696c9a7fd82618b914383035788b2b16c47be2c874c9e699367"
+      },
+      "full_canonical_inverse_equals_parent": true,
+      "parent_original": {
+        "bytes": 172222,
+        "file": "checkpoints/E6.original.json.gz",
+        "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+      },
+      "protected_fields_unchanged": true,
+      "radius_squared_exact": "501547100544088579179142412049/1267650600228229401496703205376",
+      "raw_F64_model": {
+        "bytes": 162019,
+        "file": "checkpoints/raw_F64_model.json.gz",
+        "sha256": "a685f42428a86d7dab8af27db94e55e838fbe9889cc1b438ada3a278dabd4b95"
+      },
+      "raw_delta_norm_squared_exact": "210560251722283535866823881950274449871/1361129467683753853853498429727072845824",
+      "root_action": 5,
+      "root_margin": 4.775528293865516e-06,
+      "word_records": {
+        "bytes": 20766,
+        "file": "RN32_WORDS.json",
+        "sha256": "9430e1cbaf2e5f35318f5dcd9640e2667cf1a52eeb991b5340b1e205d8f0a2be"
+      }
+    },
+    "solver_CPU_seconds": 0.09882438700000001,
+    "solver_wall_seconds": 0.10202918504364789,
+    "whole_process_CPU_seconds": 0.587303738,
+    "CPU_seconds": 0.563374012,
+    "wall_seconds": 0.6135493048932403,
+    "peak_rss_kib": 150392,
+    "io_counts": {
+      "input_bytes_hashed": 37840737,
+      "input_read_calls": 194
+    },
+    "new_worlds": 0,
+    "neural_gradient_steps": 0,
+    "confirmation_worlds_read": 0,
+    "production_writes": 0,
+    "all_observed_inputs_unchanged": true
+  },
+  "excluded": "private input path ledger, state-comparison identifiers, complete checkpoints and raw state/weight arrays"
+}

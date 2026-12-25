@@ -1,0 +1,42 @@
+--- prior/entry.py
++++ current_pre/entry.py
+@@ -15,10 +15,9 @@
+ import types
+ sys.dont_write_bytecode = True
+ ORDER = ("paired_runtime", "provenance_binding", "adam_dense_control",
+-         "control_artifacts", "paired_case_driver")
++         "control_artifacts", "exact_fields", "paired_case_driver")
+ OFFICIAL = ("__init__", "network", "contract", "rounds")
+-KEYS = ("wsp601614-corewsp-paired-recovery-churn-20261221-v1",
+-        "wsp601614-corewsp-paired-recovery-blood-20261221-v1")
++KEYS = ("wsp601614-corewsp-currentpre-credit-20261221-v1",)
+ 
+ def need(ok, message):
+     if not ok:
+@@ -92,7 +91,7 @@
+          "complete frozen protocol")
+     protocol = json.loads(protocol_raw)
+     key = protocol["key"]
+-    need(key in KEYS and protocol["schema"] == "corewsp-paired-recovery-reproduction-v1"
++    need(key in KEYS and protocol["schema"] == "corewsp-credit-currentpre-paired-v1"
+          and protocol["ready_for_science"] is True
+          and protocol["root_execution_admission_required"] is True,
+          "frozen finite case request")
+@@ -175,7 +174,7 @@
+         body_intent = True
+         result = modules["paired_case_driver"].run_case(
+             np,modules["corewsp.rounds"],modules["corewsp.network"],
+-            modules["adam_dense_control"],binding,sink,profile_gate)
++            modules["adam_dense_control"],modules["exact_fields"],binding,sink,profile_gate)
+         body_returned = True
+         sink.json("RESULT.json",result)
+         stage = "runtime_after"
+@@ -236,6 +235,8 @@
+         "kernel_seccomp_installed":False,"normal_Arrow_in_process_threads_allowed":True,
+         "new_synthetic_qualification_calls":0,"Fresh6_read":False,
+         "paper_exact_reproduction":False,"old_Colab_image_parity_claimed":False,
++        "original_historical_pre_qualification_not_claimed":True,
++        "new_current_pre_question":True,
+         "no_automatic_retry_or_secondary_venue":True}
+     record = write_json(work/"ENTRY_RESULT.json",outcome)
+     print(json.dumps({"key":key,"scientific_completed":passed,"entry_result":record},

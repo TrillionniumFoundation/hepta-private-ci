@@ -1,0 +1,14 @@
+--- revision01/zero_c_saved_rows.py
++++ revision02/zero_c_saved_rows.py
+@@ -443,6 +443,11 @@
+     for item in produced:
+         read_pinned({"path": str(out/item["name"]), "bytes": item["bytes"],
+                      "sha256": item["sha256"]})
++    try:
++        budget()
++    except BaseException as exc:
++        completed = False
++        error = {"type": type(exc).__name__, "message": str(exc)[:500]}
+     result = {
+         "schema": "fkeep-zero-C-after-only-result-v90", "completed": completed,
+         "error": error, "process": identity, "counts": counts, "zero_C_counts": totals,

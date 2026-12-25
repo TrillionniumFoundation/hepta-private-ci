@@ -1,0 +1,39 @@
+{
+  "decision": "EXACT_CREATE_ONLY_SOURCE_STAGE_THEN_EXACT_EXECUTE_ONCE",
+  "execute_request": {
+    "bytes": 684,
+    "sha256": "2156e8b371bf29e47d438237a5931287e89858d648eee2cc67842c01495b8afd"
+  },
+  "fresh_quality_admitted": false,
+  "manifest": {
+    "bytes": 6181,
+    "sha256": "aa92407954b20214f41888daecd7de1a41e14e2eb4dae42330f836942bc14fbc"
+  },
+  "manifest_files_verified": 18,
+  "model_or_training_calls": 0,
+  "planned_code_admission_VM_cases": 2,
+  "planned_code_admission_native_calls": 2,
+  "planned_parameter_native_calls": 2,
+  "prior_metadata_review_error": {
+    "correction": "Read exact structured request keys and verified stdin bytes equal frozen source",
+    "effects": 0,
+    "error": "KeyError stdin_text; actual structured field stdin"
+  },
+  "production_applied": false,
+  "required_before_execute": "authoritative stage success, whole byte readback and all 58 declared pin matches",
+  "reviewed": [
+    "full fixed protocol",
+    "complete runner change from V9 and unaffected lifecycle controls",
+    "create-only stager with exact ZIP literal independently verified",
+    "postdispatch unknown handling previously fully reviewed",
+    "host actual 10/10 once; not rerun"
+  ],
+  "schema": "hepta.wsp.root-native-f64-lifecycle-review.v1",
+  "stage_request": {
+    "bytes": 772715,
+    "sha256": "4277ab7c81334f55a03837cd9f0fee702acaef8cc2bf02f2207dfbddb963336a"
+  },
+  "unknown_policy": "observe original authority and identities; no replay, owner transfer or lease revocation",
+  "zip_and_ready_members_verified": 58,
+  "zip_crc_and_embedded_stdin_identity_verified": true
+}

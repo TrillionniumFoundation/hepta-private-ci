@@ -1,0 +1,229 @@
+{
+  "original": {
+    "bytes": 8195,
+    "sha256": "e913c4d23fdf19e329927fa11ddfd6919c493d4103f4532028fb896314ad2eb3"
+  },
+  "projection_not_original_bytes": true,
+  "schema": "public-evidence-projection-v1",
+  "value": {
+    "admission_workload": {
+      "bytes": 49608,
+      "sha256": "d0d7889634eb7bd0a01aefd9aa8be491f9d5088aad3de85ef7905a4079ad03ca"
+    },
+    "campaign": "wsp601614-whole-container-v9-native-v1",
+    "claims": {
+      "HIA_native_page_kernel": true,
+      "existing_source_or_owner_mutation": false,
+      "formal_MCP_full_cohort_endpoint_qualification": false,
+      "new_model_or_training_calls": 0,
+      "production_adoption": false,
+      "quality_qualified": false,
+      "whole_owner_and_cost_are_Python": true
+    },
+    "compiler_commit": "329f2fa161091262ae6f24bff91256a66047e4f5",
+    "compiler_root": "$PINNED_COMPILER_ROOT",
+    "container_scope": {
+      "behavior_policy": "not_qualified",
+      "candidate_sha256": "d13f61703f6af88312a105deddfde56c802376fa4ff02e3f7b2366a8704ae8ae",
+      "container_bytes": 16364,
+      "effective_parent_policy": "not_evaluated_by_this_owner",
+      "execution_scope": "isolated_immutable_artifact",
+      "header_sha256": "6b18214bced91f9a5d4b00ab150f061699302853dc2ef0ca082c0d4f44ab01a0",
+      "inverse_request_key": "d76f960e7eddf048f70cb4473f3ab232cd65f59fb72fc6cd2f19dab0a70d5762",
+      "non_target_sha256": "b0179659d249d8c3d620bb69bb468fb1341bb4065e8da550649ed0c4dd49374f",
+      "parent_sha256": "4b519b1bd8c4939810ddf75eab341f0b9c61fcd990d5723762143db22599b306",
+      "planning_evidence_sha256": "062f500ae0ac68b3f62e008e198b456c97f23f7d8a594ea92e1a833c2d4302cd",
+      "production_applied": false,
+      "schema": "hepta.wsp.safetensors-full-cohort.v1",
+      "shape": [
+        4,
+        768
+      ],
+      "source_plan_sha256": "c20260d41d890715c936f9c686f33ee8e431bc46c9048b03e2add6803ffcb51f",
+      "stage_request_key": "a32bd8fe00a54e04014b6e918c4dea49447f56115f35b8fd0d0aabe70fede11e",
+      "storage_factor_policy": "exact_f32_storage_only",
+      "storage_radius_f64_le": "0000000000005040",
+      "target_end": 13224,
+      "target_start": 936,
+      "tensor_name": "model.scorer.1.A",
+      "word_count": 3072,
+      "write_set_sha256": "ed94be1e5ffcd5d01016637c9e3dcca78d2519cca7669e31698109500494b13f"
+    },
+    "cost_scope": {
+      "normal_admission_VM_cases_planned": 2,
+      "normal_admission_native_calls_planned": 2,
+      "normal_code_lease_acquire": 1,
+      "normal_code_lease_release_after_known_inverse": 1,
+      "outer_parent_CPU_limit_not_claimed_as_aggregate_child_CPU_limit": true,
+      "parameter_cost_contract_does_not_include_prior_admission": true,
+      "parameter_pages": 6
+    },
+    "external_sources": [
+      {
+        "bytes": 30785,
+        "path": "$PINNED_COMPILER_ROOT/hepta/hia_agent_contract.py",
+        "sha256": "ad9f7f2fbec25b7dbf38e0d32fd858951ae23b5c3dee46a3746822af735a725f"
+      },
+      {
+        "bytes": 23367,
+        "path": "$PINNED_COMPILER_ROOT/tools/hia_agent_native_qualification.py",
+        "sha256": "8662766865f7efbd97801bdf7037c3c253d7db4d0c80e640322737822bd159ce"
+      },
+      {
+        "bytes": 3941,
+        "mode": "0o644",
+        "path": "/usr/lib/python3/dist-packages/jsonschema/__init__.py",
+        "sha256": "2e43f0b1cc92949f654cea7b641d4cee343c99b1bbf9b606e35881c1b67ea3db",
+        "uid": 0
+      }
+    ],
+    "failure_policy": "retain original namespace, intent, effects and cost; no retry, new key, owner transfer, or automatic lease revocation on unknown",
+    "files": {
+      "candidate/bounded_backend.py": {
+        "bytes": 10113,
+        "sha256": "039c95dec2d31efb15717ea105a648d9f2c09b1dcb6145d1a5ab60e02c4c254a"
+      },
+      "candidate/cost_owner.py": {
+        "bytes": 23282,
+        "sha256": "93a12387e9faeecce6c6d5ad6103064cf9b9cfafa807524fa7238bedfdfa7380"
+      },
+      "candidate/f32_page.hepta": {
+        "bytes": 15842,
+        "sha256": "566da7a3cd5362001e1e1d0bf5518a28bdade4b35489c97b6d9204a4a2caf49d"
+      },
+      "candidate/f32_page.py": {
+        "bytes": 2358,
+        "sha256": "cc45110412e06358388fd82c5de55dc6fdd1481043bc22ca7d08398571c9e69f"
+      },
+      "candidate/leased_backend.py": {
+        "bytes": 5828,
+        "sha256": "e024ac533997b710980238cebb40100cfa9d5291b4e4f9c9bef54773901eaa32"
+      },
+      "candidate/owner_metadata_v2.py": {
+        "bytes": 14379,
+        "sha256": "a3e2b78fdcef090039de60c96b6a7e4b0005f871be2adb7b1f7b66139f0f0962"
+      },
+      "candidate/paged_owner.py": {
+        "bytes": 14606,
+        "sha256": "a1b9365e8e17bc9af6145a043555275b0fc7d843986015c567f78dee691a4c88"
+      },
+      "candidate/safetensors_scope_v1.py": {
+        "bytes": 11005,
+        "sha256": "3646fafe73ed8d678d4aaf4d61bac15580abc389a8e68a2e93cb6d8b99763064"
+      },
+      "candidate/whole_container_owner_v1.py": {
+        "bytes": 15521,
+        "sha256": "2a4f3b252d18d837382ad21ea1f6b1eb30a62a69a96cf7bd380570a06dc51b66"
+      },
+      "candidate/word_patch.py": {
+        "bytes": 2111,
+        "sha256": "6e08bb380f9a80b3be473ba3c8069eb3b270394e5c1afef182f5de45cc82d62a"
+      },
+      "inputs/ANALYTIC_RANK4.safetensors": {
+        "bytes": 16364,
+        "sha256": "d13f61703f6af88312a105deddfde56c802376fa4ff02e3f7b2366a8704ae8ae"
+      },
+      "inputs/BASELINE_RANK4.safetensors": {
+        "bytes": 16364,
+        "sha256": "4b519b1bd8c4939810ddf75eab341f0b9c61fcd990d5723762143db22599b306"
+      },
+      "inputs/EDIT_TRIPLES.json": {
+        "bytes": 73812,
+        "sha256": "4d9966c89a392715b561a6a5c6cabb9a07f81acab6507cdbf6b14aec9ae2052b"
+      },
+      "inputs/UNQUALIFIED_DECISION.json": {
+        "bytes": 619,
+        "sha256": "e6d7661effa411dd5bd407908cc2e8b30cfdab79007a9d581b668eccccc8e237"
+      },
+      "whole_lifecycle_once_v1.py": {
+        "bytes": 16877,
+        "sha256": "3b6695ca58f0b559a2a06e5f35e8ed6169326149487e50f9fdc4e93de0a76665"
+      }
+    },
+    "git": {
+      "bytes": 4551864,
+      "mode": "0o755",
+      "path": "/usr/bin/git",
+      "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7",
+      "uid": 0
+    },
+    "hia_budget": {
+      "max_candidates": 1,
+      "max_memory_bytes": "536870912",
+      "max_model_tokens": 0,
+      "max_native_wall_ms": 500,
+      "max_total_wall_ms": 30000
+    },
+    "hia_call_caps": {
+      "hia_adopt": 1,
+      "hia_artifact": 4,
+      "hia_candidate": 1,
+      "hia_context": 1,
+      "hia_describe": 1,
+      "hia_emit": 1,
+      "hia_evaluate": 1,
+      "hia_read": 32,
+      "hia_verify": 2
+    },
+    "installation": {
+      "backend_sha256": "3169c6de033d124fd2fbdbe3f7d0db82ac223a8e886483001636dbe16c0b828e",
+      "catalog_sha256": "28673df88e8a1af7403b68c200f6c39df3f63bc9b3b491e349db07326395be2f",
+      "worker_sha256": "dbc6ba2d8e0723f5cc6e5a827bf875dde17688988125a778d56afbc7c761e08e"
+    },
+    "jsonschema_version": "4.19.2",
+    "lineage": {
+      "V80_candidate": {
+        "bytes": 16364,
+        "sha256": "d13f61703f6af88312a105deddfde56c802376fa4ff02e3f7b2366a8704ae8ae"
+      },
+      "V80_planning_result": {
+        "bytes": 7772,
+        "sha256": "062f500ae0ac68b3f62e008e198b456c97f23f7d8a594ea92e1a833c2d4302cd"
+      },
+      "V84_exact_original_patch_request": {
+        "bytes": 215315,
+        "sha256": "c20260d41d890715c936f9c686f33ee8e431bc46c9048b03e2add6803ffcb51f"
+      },
+      "V8_actual_result": {
+        "bytes": 7069,
+        "sha256": "3cc5f85b10a4711b1986a9127170de5c1e922ce2e717ed710932f6d00b84bf29"
+      },
+      "host_12_tests_result": {
+        "bytes": 7067,
+        "sha256": "9885c6ef44d28a79542e9a079798211f203fc4c03fc8e4ee52cbdcbdeafb6108"
+      }
+    },
+    "outer_process": {
+      "cpu_affinity_count": 1,
+      "cpu_hard_seconds": 70,
+      "cpu_quota_percent": 100,
+      "cpu_soft_seconds": 65,
+      "host": "rog",
+      "memory_max_bytes": 2147483648,
+      "nice": 15,
+      "per_file_max_bytes": 67108864,
+      "wall_seconds": 120
+    },
+    "parameter_cost_contract": {
+      "cleanup_reserve_ms": 5000,
+      "host_cleanup_cpu_ms": 10,
+      "max_host_cpu_ms": 5000,
+      "max_native_calls": 6,
+      "max_pages": 6,
+      "max_total_cpu_ms": 15000,
+      "max_total_wall_ms": 20000,
+      "per_page_wall_ms": 500,
+      "schema": "hepta.wsp.transaction-cost-contract.v2"
+    },
+    "python": {
+      "bytes": 7477160,
+      "mode": "0o755",
+      "path": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "uid": 0
+    },
+    "remote_root": "$V9_REMOTE_ROOT",
+    "schema": "hepta.wsp.whole-container-native-lifecycle.v1",
+    "target_slot": "wsp601614/whole-container-v9/native-buffer"
+  }
+}

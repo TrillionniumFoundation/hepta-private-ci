@@ -1,0 +1,220 @@
+--- executed_v7
++++ proposed_v8
+@@ -89,14 +89,28 @@
+   "effective_parent_budget_evaluated": false,
+   "files": [
+     {
+-      "bytes": 35503,
+-      "path": "continue_owned_one_word_v7.py",
+-      "sha256": "5dbe1774b553c23ca39c49062b1e6899b10fc5f88aadbafb0af10c7831745abc"
++      "bytes": 43825,
++      "path": "continue_owned_one_word_v8.py",
++      "sha256": "ddf3558741a38b5205871b5e13adb8c131f5d4d5e369a52f623728156bb781c3"
+     }
+   ],
++  "first_call_attempts": {
++    "completed_hia_reobserve": 10,
++    "hia_artifact": 4,
++    "hia_candidate": 1,
++    "hia_context": 1,
++    "hia_emit": 1,
++    "hia_evaluate_owned": 1,
++    "hia_read_page": 1,
++    "hia_verify": 2,
++    "original_job_read": 2,
++    "original_job_status": 1,
++    "original_job_wait": 11,
++    "worker_namespace_start": 1
++  },
+   "full_3072_join_qualified": false,
+   "gradient_steps": 0,
+-  "hia_read_contract": "Only synchronous completed replies are admitted. Accepted, unknown or rejected replies stop without process_wait, repeated hia_read, or parameter mutation.",
++  "hia_read_contract": "Reuse the pinned original receipt body. Never reissue the accepted measurements page read. Join only its original job through at most four 30-second process_wait calls and four 16-KiB process_read pages. A previously unrequested cost/cursor page may be requested once; accepted replies bind its sole read job. Read worker reports must match the complete closed field set, canonical request, exact profile and installation, then the complete issued artifact SHA. No completed-domain reobserve or process_start is permitted.",
+   "historical_export_sha256_refused": "54c2d8e8d0d84e98e46b0a1ca93c6943fd6d67e8f82d2cadeb690882e1dd447d",
+   "install_or_active_pointer_changes": 0,
+   "inverse": "one new immutable full baseline artifact, no live pointer and no new HIA evaluation",
+@@ -110,21 +124,21 @@
+       "hia_context": 0,
+       "hia_emit": 0,
+       "hia_evaluate_owned": 0,
+-      "hia_read_page": 47,
++      "hia_read_page": 45,
+       "hia_verify": 0,
+       "native_inspect": 1,
+       "native_patch": 1,
+       "native_restore": 1,
+       "native_status": 2,
+-      "original_job_read": 0,
++      "original_job_read": 6,
+       "original_job_status": 0,
+-      "original_job_wait": 0,
++      "original_job_wait": 225,
+       "worker_namespace_start": 0
+     },
+     "controller_cpu_quota_percent": 200,
+     "controller_memory_max_bytes": 1073741824,
+     "controller_nice": 15,
+-    "cooperative_seconds": 1100,
++    "cooperative_seconds": 1090,
+     "normal_worker_nice": 0,
+     "normal_worker_process_cpu_quota_percent": 100,
+     "normal_worker_process_memory_max_bytes": 1073741824,
+@@ -137,7 +151,7 @@
+   "new_evaluation_calls": 0,
+   "new_worker_namespace_calls": 0,
+   "old_controller_owner_copied": false,
+-  "original_active_wall_seconds": 51.78895648289472,
++  "original_active_wall_seconds": 57.30670391302556,
+   "original_call_attempts": {
+     "completed_hia_reobserve": 10,
+     "hia_artifact": 4,
+@@ -145,7 +159,7 @@
+     "hia_context": 1,
+     "hia_emit": 1,
+     "hia_evaluate_owned": 1,
+-    "hia_read_page": 1,
++    "hia_read_page": 3,
+     "hia_verify": 2,
+     "original_job_read": 2,
+     "original_job_status": 1,
+@@ -255,8 +269,41 @@
+     "process_status": 1,
+     "process_wait": 11
+   },
+-  "output_root": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/continue_join_v7",
++  "output_root": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/continue_join_v8",
+   "owner_authentication": "native retained intent/consumed-entry/binding original job; not caller SHA",
++  "pending_read_operations": {
++    "MEASUREMENTS_PAGE_0": {
++      "accepted_reply": {
++        "contract_version": "hepta.hia.agent-native.v1",
++        "operation": {
++          "host": "x230",
++          "job_id": "1a29d8b3940-fcd7-1",
++          "report_artifact": null,
++          "request_sha256": "f273e55e4cbc3e30967564fbd7131cf05b969eb20eb110c40b5bae0ed44c1bb3"
++        },
++        "request_id": "hia_f273e55e4cbc3e30967564fbd7131cf05b969eb20eb110c40b5bae0ed44c1bb3",
++        "status": "accepted"
++      },
++      "intent": {
++        "arguments": {
++          "artifact": {
++            "id": "a-feef28df36e54381afbb8fe6a0331c70",
++            "sha256": "f0d75b3a63df92ac1466f38069087aea7cb4ff1eea36cea5c2853ca065bec322",
++            "uri": "hia://artifacts/f5a612b0853642e9a8cee63b7623c236"
++          },
++          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
++          "max_bytes": 65536
++        },
++        "automatic_retry": false,
++        "phase": "before_send",
++        "protocol_sha256": "42cfc56b2f7297fdc72b9d36a16c5010fc4604761d69b63290fd8b1c6dce2c82",
++        "tool": "hia_read"
++      }
++    }
++  },
++  "previous_continuation_controller_job_id": "1a29d8b2579-d253-9ded",
++  "previous_continuation_result_sha256": "b70c19ff2755bd08f0a4492caec8b13c74cc177f66cf6bef8e717224d6fde6bb",
++  "previous_continuation_root": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/continue_join_v7",
+   "prior_lifecycle_result": {
+     "bytes": 1303,
+     "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_canonical_v5/RESULT.json",
+@@ -265,6 +312,12 @@
+   "production_eligible": false,
+   "quality_decision": "UNQUALIFIED_PARTIAL_EDIT",
+   "quality_qualified": false,
++  "read_report_binding": {
++    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
++    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
++    "profile_sha256": "7ca283a589707c441518c3fe6303ded6e8b319dd276a58e3f0ec05379eee50cb",
++    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
++  },
+   "readonly_history": [
+     {
+       "bytes": 10321,
+@@ -485,10 +538,69 @@
+       "bytes": 869589,
+       "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/MCP_TRANSCRIPT.jsonl",
+       "sha256": "dca5557d4dbcc572a530b3c45f58cb0510ca27118e40242863f462e899092eb4"
++    },
++    {
++      "bytes": 21315,
++      "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/continue_join_v7/CONTINUATION_PROTOCOL.json",
++      "sha256": "42cfc56b2f7297fdc72b9d36a16c5010fc4604761d69b63290fd8b1c6dce2c82"
++    },
++    {
++      "bytes": 35503,
++      "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/continue_join_v7/continue_owned_one_word_v7.py",
++      "sha256": "5dbe1774b553c23ca39c49062b1e6899b10fc5f88aadbafb0af10c7831745abc"
++    },
++    {
++      "bytes": 338,
++      "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/continue_join_v7/STAGE_INDEX.json",
++      "sha256": "23be9480621db48086daa99c5ea6cc967f0a4dcdda66a65d8705e23076b3037a"
++    },
++    {
++      "bytes": 1593,
++      "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/continue_join_v7/RESULT.json",
++      "sha256": "b70c19ff2755bd08f0a4492caec8b13c74cc177f66cf6bef8e717224d6fde6bb"
++    },
++    {
++      "bytes": 455,
++      "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/continue_join_v7/MEASUREMENTS_PAGE_0_INTENT.json",
++      "sha256": "5a6ec709fea27dd7087953c4e20b1ba73f55565791f382d3a729034f395bfd30"
++    },
++    {
++      "bytes": 318,
++      "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/continue_join_v7/MEASUREMENTS_PAGE_0_REPLY.json",
++      "sha256": "7035c1410bf8cd7fd2e8683a9e23752d3a4056fbe61c4b5ea75d0da61b45bcfd"
++    },
++    {
++      "bytes": 2142,
++      "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/continue_join_v7/evidence/EVALUATION_RECEIPT.json",
++      "sha256": "9dd4768020cdecb61c665e11b59b44b8da58f5e6d7c253d32c39c380d5a388c6"
++    },
++    {
++      "bytes": 781333,
++      "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/continue_join_v7/MCP_STDOUT.jsonl",
++      "sha256": "acabfb7a562a4fbdc0052d59ac8a923aa4f15ed25708cd8e2eecef57207c83f1"
++    },
++    {
++      "bytes": 782691,
++      "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/continue_join_v7/MCP_TRANSCRIPT.jsonl",
++      "sha256": "f56351910444f63f66f1fd4e3a6c2e23622abbce23efe521c4e5b9547aa2acac"
+     }
+   ],
+   "remote_root": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6",
+   "restore_request_id": "59c9dd4155a1ecbf6cf1dc2a6de036a5a916dbabfacd42fbe03ef26a096804e6",
++  "retained_issued_documents": {
++    "EVALUATION_RECEIPT": {
++      "pin": {
++        "bytes": 2142,
++        "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/hia_owned_one_word_wsp601614_v86_proof_contract_v6/continue_join_v7/evidence/EVALUATION_RECEIPT.json",
++        "sha256": "9dd4768020cdecb61c665e11b59b44b8da58f5e6d7c253d32c39c380d5a388c6"
++      },
++      "reference": {
++        "id": "a-d9307980a74b4811a973252dfdd8c730",
++        "sha256": "9dd4768020cdecb61c665e11b59b44b8da58f5e6d7c253d32c39c380d5a388c6",
++        "uri": "hia://artifacts/57588e15ff13468494a4b4a1ad9fcad2"
++      }
++    }
++  },
+   "runtime": {
+     "bytes": 123507216,
+     "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_hia_owned_wsp601614_v86_proof_contract_v6/qualified-build/hepta-runtime",
+@@ -497,12 +609,12 @@
+   "runtime_build_profile": "legacy61325-owned-v1",
+   "runtime_launches": 1,
+   "same_new_controller_and_authority_for_evaluate_and_join": true,
+-  "schema": "hepta.owned-hia-one-word.retained-continuation.v7",
++  "schema": "hepta.owned-hia-one-word.retained-async-continuation.v8",
+   "scientific_evaluation": "NO_SCIENTIFIC_EVALUATION",
+   "scientific_solver_calls": 0,
+   "selected_release_lease": false,
+   "source_of_replacement": "one exact already selected V80 analytic F32 word, no new optimization",
+-  "source_revision": "retained_owner_continuation_v7",
++  "source_revision": "retained_original_async_read_join_v8",
+   "startup": "normal same-config controller-lock reacquisition; no lock removal or owner migration",
+   "state": "FROZEN_NOT_EXECUTED",
+   "unknown_policy": "stop; no replay of evaluation, parameter patch or inverse; retain original and continuation records",

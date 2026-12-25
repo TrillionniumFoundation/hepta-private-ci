@@ -1,0 +1,34 @@
+--- retained/weight_artifact.rs
++++ candidate/weight_artifact.rs
+@@ -24,6 +24,12 @@
+ 
+ #[path = "weight_artifact_cohort3072_v1.rs"]
+ pub mod cohort3072_v1;
++
++#[path = "weight_hia_measurements_v1.rs"]
++pub(crate) mod hia_measurements_v1;
++
++#[path = "weight_artifact_hia_cohort_v1.rs"]
++pub mod hia_cohort_v1;
+ 
+ const MAX_MODEL_BYTES: u64 = 2 * 1024 * 1024 * 1024;
+ const MAX_STORE_BYTES: u64 = 8 * 1024 * 1024 * 1024;
+@@ -354,6 +360,9 @@
+ 	if cohort3072_v1::valid_id(id) {
+ 		return cohort3072_v1::open_pinned(id, state).await;
+ 	}
++	if hia_cohort_v1::valid_id(id) {
++		return hia_cohort_v1::open_pinned(id, state).await;
++	}
+ 	let root = state.join("weight-artifacts-v1");
+ 	verify_private_directory(&root).await?;
+ 	let manifest = read_manifest_metadata(&root, id).await?;
+@@ -389,7 +398,7 @@
+ 			.file_name()
+ 			.into_string()
+ 			.map_err(|_| anyhow!("invalid artifact filename"))?;
+-		if name.starts_with(".pending-") || cohort::valid_id(&name) || cohort3072_v1::valid_id(&name) {
++		if name.starts_with(".pending-") || cohort::valid_id(&name) || cohort3072_v1::valid_id(&name) || hia_cohort_v1::valid_id(&name) {
+ 			continue;
+ 		}
+ 		let saved = read_manifest_metadata(root, &name).await?;

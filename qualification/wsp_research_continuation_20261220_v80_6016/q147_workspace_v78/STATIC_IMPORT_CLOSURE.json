@@ -1,0 +1,177 @@
+{
+  "identified_lazy_dependencies": [
+    {
+      "actual_runtime_pin": {
+        "bytes": 34564,
+        "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/encodings/cp437.py",
+        "sha256": "5c2a5015cd36cf7f561269f33dec4c323093d3d88b0673969accdabdcb9ce2cb"
+      },
+      "module": "encodings.cp437",
+      "reason": "all247 fixed ZIP central filenames have UTF8 flag clear",
+      "registration": "codecs.lookup(cp437)"
+    }
+  ],
+  "module_order": [
+    "tap_exact",
+    "observable_taps",
+    "bind_support_taps",
+    "support_tap_response",
+    "run_support_taps",
+    "evidence_packets",
+    "private_inputs",
+    "semantic_runtime",
+    "semantic_entry"
+  ],
+  "modules": [
+    {
+      "bytes": 3701,
+      "imports": [
+        "fractions"
+      ],
+      "module": "tap_exact",
+      "path": "/tmp/q147-semantic-workspace-v78-601614/science/source/tap_exact.py",
+      "sha256": "e311008110c8710e2c8913a572049cf355551000f9062b06d9881d148e2a3815"
+    },
+    {
+      "bytes": 5316,
+      "imports": [
+        "json",
+        "struct",
+        "tap_exact"
+      ],
+      "module": "observable_taps",
+      "path": "/tmp/q147-semantic-workspace-v78-601614/science/source/observable_taps.py",
+      "sha256": "9c880e34b24d8f04c496592a363248ba627d7b6906e78cca43e50b1ba07a3fb5"
+    },
+    {
+      "bytes": 18399,
+      "imports": [
+        "hashlib",
+        "json",
+        "observable_taps",
+        "os",
+        "stat",
+        "struct",
+        "tap_exact",
+        "zlib"
+      ],
+      "module": "bind_support_taps",
+      "path": "/tmp/q147-semantic-workspace-v78-601614/science/source/bind_support_taps.py",
+      "sha256": "8aa5212d6ef2ee2a1d0d287be72f099994366ec34d101c1716864343ee9b90b9"
+    },
+    {
+      "bytes": 11110,
+      "imports": [
+        "observable_taps",
+        "tap_exact"
+      ],
+      "module": "support_tap_response",
+      "path": "/tmp/q147-semantic-workspace-v78-601614/science/source/support_tap_response.py",
+      "sha256": "6dcef194f48eca3663db4d959ca5a341d86ee7cf87be34070d2d67586aaf9684"
+    },
+    {
+      "bytes": 5689,
+      "imports": [
+        "bind_support_taps",
+        "observable_taps",
+        "support_tap_response",
+        "tap_exact"
+      ],
+      "module": "run_support_taps",
+      "path": "/tmp/q147-semantic-workspace-v78-601614/science/source/run_support_taps.py",
+      "sha256": "11b11390d8323e8d111ffe53a91455bf7da49b5de285f7ca50a60211c06c1f9a"
+    },
+    {
+      "bytes": 12901,
+      "imports": [
+        "hashlib",
+        "json",
+        "os",
+        "stat",
+        "struct"
+      ],
+      "module": "evidence_packets",
+      "path": "/tmp/q147-semantic-workspace-v78-601614/science/source/evidence_packets.py",
+      "sha256": "1bd7f131b3e1bc67b63f3a570afa7eab9eaf62714f359e5aeade5ccab4ee67c4"
+    },
+    {
+      "bytes": 8864,
+      "imports": [
+        "copy",
+        "hashlib",
+        "io",
+        "json",
+        "os",
+        "pathlib",
+        "stat",
+        "zipfile"
+      ],
+      "module": "private_inputs",
+      "path": "/tmp/q147-semantic-workspace-v78-601614/science/source/private_inputs.py",
+      "sha256": "0bea2c337814cd55236aaab66def614d3d7b95c23ef483bcf4e5ec1ae0a9821b"
+    },
+    {
+      "bytes": 13654,
+      "imports": [
+        "ctypes",
+        "hashlib",
+        "json",
+        "os",
+        "resource",
+        "signal",
+        "stat",
+        "struct",
+        "sys",
+        "time"
+      ],
+      "module": "semantic_runtime",
+      "path": "/tmp/q147-semantic-workspace-v78-601614/science/source/semantic_runtime.py",
+      "sha256": "1d2661ccaff99f99840617bd06acc46b601b62acbd664842139aa41b98549574"
+    },
+    {
+      "bytes": 9489,
+      "imports": [
+        "evidence_packets",
+        "hashlib",
+        "json",
+        "os",
+        "private_inputs",
+        "run_support_taps",
+        "semantic_runtime",
+        "signal",
+        "stat",
+        "sys",
+        "time"
+      ],
+      "module": "semantic_entry",
+      "path": "/tmp/q147-semantic-workspace-v78-601614/science/source/semantic_entry.py",
+      "sha256": "87b56847f960c990ff50d55a9d03dd6e8cf50cca57538eec826fbb1617696bab"
+    }
+  ],
+  "no_general_all_lazy_paths_claim": true,
+  "reused_actual_metadata_profile_sha256": "933356820a517a9c532b27a1a504f4a7a2ed3b55dd369a388fdfeaf788e7e4a0",
+  "schema": "q147-local-explicit-and-known-lazy-import-closure-v78",
+  "scientific_functions_called": 0,
+  "stdlib_explicit_preloads": [
+    "codecs",
+    "copy",
+    "ctypes",
+    "encodings",
+    "fractions",
+    "gzip",
+    "hashlib",
+    "io",
+    "json",
+    "os",
+    "pathlib",
+    "resource",
+    "signal",
+    "stat",
+    "struct",
+    "sys",
+    "time",
+    "types",
+    "zipfile",
+    "zlib"
+  ]
+}

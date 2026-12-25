@@ -1,0 +1,96 @@
+--- v1/five_arm_join_core.py
++++ v2/five_arm_join_core.py
+@@ -147,7 +147,8 @@
+     need(set(returns) == set(MODELS) and all(len(x) == n for x in returns.values()),
+          'complete five-arm word axis')
+     counts = {'protected_rows': 0, 'changed_actions': defaultdict(int),
+-              'joint_novel_action_rows': 0, 'joint_cancellation_rows': 0}
++              'joint_novel_action_rows': 0, 'joint_returns_to_parent_after_any_single_change_rows': 0,
++              'joint_returns_to_parent_after_both_single_changes_rows': 0}
+     table = defaultdict(int)
+     for i in range(n):
+         p, q, b, qb = (returns[m][i] for m in ('e6', 'rn32', 'b', 'qb'))
+@@ -162,8 +163,10 @@
+         for name, action in zip(('rn32', 'b', 'qb'), actions[1:]):
+             counts['changed_actions'][name] += action != actions[0]
+         counts['joint_novel_action_rows'] += actions[3] not in actions[:3]
+-        counts['joint_cancellation_rows'] += (actions[3] == actions[0]
++        counts['joint_returns_to_parent_after_any_single_change_rows'] += (actions[3] == actions[0]
+                                             and (actions[1] != actions[0] or actions[2] != actions[0]))
++        counts['joint_returns_to_parent_after_both_single_changes_rows'] += (
++            actions[3] == actions[0] and actions[1] != actions[0] and actions[2] != actions[0])
+         counts['protected_rows'] += 1
+     counts['changed_actions'] = dict(counts['changed_actions'])
+     counts['all_four_action_contingencies'] = [dict(actions=list(key), states=value)
+@@ -449,7 +452,8 @@
+                                   'call_cost_coefficient': exact(-dc)},
+         'NDU_parameter_domain': 'kappa>=0 and call_cost>=0',
+         'finite_cohort_joint_noninferiority': noninferior,
+-        'finite_cohort_strict_gain': noninferior and (dm > 0 or dr < 0 or dc < 0),
++        'finite_cohort_Pareto_at_least_one_strict': noninferior and (dm > 0 or dr < 0 or dc < 0),
++        'finite_cohort_NDU_strict_for_every_nonnegative_price': noninferior and dm > 0,
+         'world_mean_counts': {'better': sum(d['mean'] > 0 for _, d in rows),
+             'equal': sum(d['mean'] == 0 for _, d in rows), 'worse': sum(d['mean'] < 0 for _, d in rows)},
+         'all_mean_regression_worlds': adverse_worlds('mean', True),
+@@ -498,7 +502,7 @@
+                 'complete_pooled_atom_counts': {m: len(p) for m, p in distributions.items()},
+                 'eight_predeclared_contrasts': contrasts, 'factorial_interaction': interaction,
+                 'risk_is_CVaR_of_full_world_mixture': True}
+-    return {'schema': 'saved-five-arm-fresh64-descriptive-join-v1', 'groups': result,
++    return {'schema': 'saved-five-arm-fresh64-descriptive-join-v2', 'groups': result,
+             'worlds': 64, 'worlds_per_domain': 32, 'new_descriptive_contrasts': 48,
+             'original_28_confidence_events_reused_or_expanded': False,
+             'new_Actor_optimizer_sampler_or_policy_DP_calls': 0,
+--- v1/qualify_join_core.py
++++ v2/qualify_join_core.py
+@@ -1,4 +1,4 @@
+-"""Eight hand-solvable saved-data fixtures; zero model or research-data calls."""
++"""Ten hand-solvable saved-data fixtures; zero model or research-data calls."""
+ from fractions import Fraction as F
+ import copy
+ import hashlib
+@@ -109,6 +109,32 @@
+         self.assertFalse(out['original_28_confidence_events_reused_or_expanded'])
+ 
+ 
++    def test_09_any_single_reversal_is_distinct_from_both_single_reversals(self):
++        parent = [0., 1., 0., 0., .75, -.75, .875] + [0.] * 43
++        q_head, b_head, joint = parent.copy(), parent.copy(), parent.copy()
++        q_head[1] = .5
++        b_head[4:7] = [.25, -.25, .625]
++        joint[1] = .5
++        joint[4:7] = [.25, -.25, .625]
++        rows = {'e6': parent, 'rn32': q_head, 'adam': parent, 'b': b_head, 'qb': joint}
++        data = {name: [c.F50.pack(*row)] for name, row in rows.items()}
++        out = c.verify_factorial_words(data, [[True, True, False, False, True, True]])
++        self.assertEqual(out['all_four_action_contingencies'], [{'actions': [1, 4, 1, 1], 'states': 1}])
++        self.assertEqual(out['joint_returns_to_parent_after_any_single_change_rows'], 1)
++        self.assertEqual(out['joint_returns_to_parent_after_both_single_changes_rows'], 0)
++
++    def test_10_strict_pareto_need_not_be_strict_ndu_at_zero_prices(self):
++        old = {'mean': F(1), 'cvar_loss95': F(-1), 'calls': F(2)}
++        new = dict(old, calls=F(1))
++        out = c.compare(new, old, [(0, new, old)], arithmetic())
++        self.assertTrue(out['finite_cohort_joint_noninferiority'])
++        self.assertTrue(out['finite_cohort_Pareto_at_least_one_strict'])
++        self.assertFalse(out['finite_cohort_NDU_strict_for_every_nonnegative_price'])
++        self.assertEqual(c.unpack_exact(out['NDU_affine_difference']['constant_mean']), 0)
++        self.assertEqual(c.unpack_exact(out['NDU_affine_difference']['kappa_coefficient']), 0)
++        self.assertEqual(c.unpack_exact(out['NDU_affine_difference']['call_cost_coefficient']), 1)
++
++
+ def main():
+     if len(sys.argv) != 2:
+         return 2
+@@ -118,9 +144,9 @@
+     wall, cpu = time.monotonic(), time.process_time()
+     stream = io.StringIO()
+     result = unittest.TextTestRunner(stream=stream, verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Cases))
+-    record = {'schema': 'five-arm-join-hand-solved-qualification-v1', 'tests': result.testsRun,
++    record = {'schema': 'five-arm-join-hand-solved-qualification-v2', 'tests': result.testsRun,
+         'failures': len(result.failures), 'errors': len(result.errors),
+-        'passed': result.wasSuccessful() and result.testsRun == 8,
++        'passed': result.wasSuccessful() and result.testsRun == 10,
+         'source_bytes': len(source), 'source_sha256': hashlib.sha256(source).hexdigest(),
+         'source_unchanged': Path(c.__file__).read_bytes() == source,
+         'CPU_seconds': time.process_time() - cpu, 'wall_seconds_before_persistence': time.monotonic() - wall,

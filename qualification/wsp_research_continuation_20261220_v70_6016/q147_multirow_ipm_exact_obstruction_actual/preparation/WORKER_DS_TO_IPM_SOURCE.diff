@@ -1,0 +1,27 @@
+--- /workspace/scratch/601614ff46a5/neuron_q147_multiline_obstruction_proposal_v1/run_multirow.py
++++ /home/agent/wsp601614-q147-multirow-ipm-preparation-20261221-v1/run_multirow.py
+@@ -2,10 +2,10 @@
+ import hashlib,json,os,resource,signal,stat,sys,time,traceback,types
+ from collections import defaultdict
+ from pathlib import Path
+-KEY="wsp601614-q147-multirow-farkas-20261221-v1"
++KEY="wsp601614-q147-multirow-ipm-farkas-20261221-v1"
+ MIB=1048576
+ ORDER=("obstruction_codec","opposed_rows","bind_saved_lp","single_lp","bind_multirow",
+-       "dual_proposer","exact_support","verify_farkas")
++       "baseline_ds_identity","dual_proposer","exact_support","verify_farkas")
+ PHASE_CPU={"runtime_before_inputs":6,"bind_original_rows_and_identity":6,
+  "dual_input_assembly":6,"sole_dual_solver":21,"sole_return_retention":3,
+  "one_exact_support_refinement":10,"independent_original_byte_verification":7}
+@@ -154,9 +154,10 @@
+         def context(origin,gid,value):
+             return put("contexts","GROUP_"+str(origin)+"_"+str(gid).zfill(5)+".json",
+                        pages.encoded(value),MIB//2)
++        expected_DS=modules["baseline_ds_identity"].bind_completed_ds(data,metadata,counts)
+         saved,origins=modules["bind_multirow"].bind(data,manifest,poll,counts,context,metadata)
+         selected,selection=modules["dual_proposer"].solve_once(
+-            np,linprog,saved,array_bytes,metadata,poll,phase,counts)
++            np,linprog,saved,expected_DS,array_bytes,metadata,poll,phase,counts)
+         finish_phase(True)
+         report={"status":"UNRESOLVED_NO_ELIGIBLE_SOLE_FLOAT_SUPPORT",
+                 "selection":selection,"new_numerical_dual_is_not_saved_old_marginals":True,

@@ -1,0 +1,467 @@
+{
+  "schema": "corewsp-training-control-source-only-proposal-v2",
+  "status": "SOURCE_ONLY_NOT_EXECUTABLE",
+  "actual_new_training_steps": 0,
+  "actual_new_model_builds": 0,
+  "root_execution_admission": null,
+  "exact_paper_trainer_reproduction": false,
+  "fresh6_access_permitted": false,
+  "method": {
+    "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/METHOD_SUPPLEMENTAL_CONTROL_FOR_REVIEW_ZH.md",
+    "bytes": 9594,
+    "sha256": "8aabaa564345db1c146b394d5d3073dccf8c9b951ff914d3b52a646687dce247"
+  },
+  "reproducibility_audit": {
+    "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/REPRODUCIBILITY_AUDIT_ZH.md",
+    "bytes": 5970,
+    "sha256": "61c1130c87e5806a684743680f093881b72903f3848efda454112a26d42cb23a"
+  },
+  "source_modules": [
+    {
+      "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v2/source/adam_dense_control.py",
+      "bytes": 9430,
+      "sha256": "9549ffef6a10df7679ef9456f28978998470136c9cbb5f3321c14dc99ce498b7"
+    },
+    {
+      "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v2/source/control_artifacts.py",
+      "bytes": 13559,
+      "sha256": "7904cd56b2dbb7742d45bb8980e67ead7daae88cc63a73a90e4af08e69864b3e"
+    },
+    {
+      "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v2/source/paired_case_driver.py",
+      "bytes": 18662,
+      "sha256": "84879a8413258950548bd96a6d968d952ffb9175ee4eb3927b57b18fdff3a16a"
+    }
+  ],
+  "original_inputs_and_producer": {
+    "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/INPUT_AND_PRODUCER_PINS.json",
+    "bytes": 18921,
+    "sha256": "ff3271e475833f3d1376f00913c145a4500a6c272447424b0914afd11f64d355"
+  },
+  "producer_complete_library": "libfile_fde3_f-1ff7afc01a148191b24f8bdd89edab35_8da960a3c0b48191a74898256d846263",
+  "upstream_is_observed_success_not_new_trial_authorization": true,
+  "cases": [
+    {
+      "scientific_key": "wsp601614-corewsp-adam-paired-churn-20261221-v1",
+      "binding_template": {
+        "schema": "corewsp-paired-control-bound-case-v1",
+        "ready_for_science": false,
+        "synthetic_qualification_passed": false,
+        "case_ordinal": 0,
+        "case_id": "churn",
+        "case_name": "churn_split4",
+        "rows": 3333,
+        "task_dir": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn",
+        "program_path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/program.py",
+        "reference_fold_models": [
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/reference_fold_0.npz",
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/reference_fold_1.npz",
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/reference_fold_2.npz",
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/reference_fold_3.npz",
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/reference_fold_4.npz"
+        ],
+        "source_and_input_byte_gate_pending_new_entry": true
+      },
+      "data_and_program": [
+        {
+          "role": "inputs/churn/X.parquet",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/X.parquet",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/churn_split4/X.parquet",
+          "bytes": 110473,
+          "sha256": "db71d2b7b00db89c8d8fa8f0d529e816a2705721289d0e84a052ef27e0891416"
+        },
+        {
+          "role": "inputs/churn/y.npy",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/y.npy",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/churn_split4/y.npy",
+          "bytes": 3461,
+          "sha256": "b1229972fc3bddde411b77a625b2c2a0f85fc73c2faf28eb5bdbb6a4549eb7df"
+        },
+        {
+          "role": "inputs/churn/folds.npy",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/folds.npy",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/churn_split4/folds.npy",
+          "bytes": 3461,
+          "sha256": "66533908896f909aa3a4acf894d5e7b8164367a48a54e4ed8a01d6e3d5825e77"
+        },
+        {
+          "role": "inputs/churn/meta.json",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/meta.json",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/churn_split4/meta.json",
+          "bytes": 955,
+          "sha256": "1f7700660b8b1bb353bcb6792a52334126c3f2a3b7c2730e672da5eef9d384f5"
+        },
+        {
+          "role": "inputs/churn/program.py",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/program.py",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/churn_split4/program.py",
+          "bytes": 4933,
+          "sha256": "11d49bf0cc01a89698ab106535f13552cd4ee9aafc7074b6950be6abdc3b8bdf"
+        }
+      ],
+      "reference_models": [
+        {
+          "role": "inputs/churn/reference_fold_0.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/reference_fold_0.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/churn/models/fold_0.npz",
+          "bytes": 1387,
+          "sha256": "34ae88156ce27bfba0bac23ec72e07fb0f5948c9843ada43aaa0b6e4db7ba5ac"
+        },
+        {
+          "role": "inputs/churn/reference_fold_1.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/reference_fold_1.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/churn/models/fold_1.npz",
+          "bytes": 1386,
+          "sha256": "f037a2699ec6ce883e986c5d4805657fca4c07d66bf72c884bb1086cdc54b029"
+        },
+        {
+          "role": "inputs/churn/reference_fold_2.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/reference_fold_2.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/churn/models/fold_2.npz",
+          "bytes": 1390,
+          "sha256": "8ef079df1b12749be5f81f4273feb040d0948afddd12f969d95f069e2200b90a"
+        },
+        {
+          "role": "inputs/churn/reference_fold_3.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/reference_fold_3.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/churn/models/fold_3.npz",
+          "bytes": 1381,
+          "sha256": "55d604528d91f7c64c8af6504858ee48332ea39fa7add7c7870fd1c8ff1a3195"
+        },
+        {
+          "role": "inputs/churn/reference_fold_4.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/churn/reference_fold_4.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/churn/models/fold_4.npz",
+          "bytes": 1387,
+          "sha256": "801dd19b412b9e9bc3c51e819bf7183279f513d90f36c3e39c0b99580f755cc1"
+        }
+      ]
+    },
+    {
+      "scientific_key": "wsp601614-corewsp-adam-paired-credit-20261221-v1",
+      "binding_template": {
+        "schema": "corewsp-paired-control-bound-case-v1",
+        "ready_for_science": false,
+        "synthetic_qualification_passed": false,
+        "case_ordinal": 1,
+        "case_id": "credit_g",
+        "case_name": "credit-g_split4",
+        "rows": 667,
+        "task_dir": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g",
+        "program_path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/program.py",
+        "reference_fold_models": [
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/reference_fold_0.npz",
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/reference_fold_1.npz",
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/reference_fold_2.npz",
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/reference_fold_3.npz",
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/reference_fold_4.npz"
+        ],
+        "source_and_input_byte_gate_pending_new_entry": true
+      },
+      "data_and_program": [
+        {
+          "role": "inputs/credit_g/X.parquet",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/X.parquet",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/paper_programs/credit-g_split4/X.parquet",
+          "bytes": 21669,
+          "sha256": "90e044b113dfc644da8f9a410c45110285ad0a823cfb5a557c864492b4db600f"
+        },
+        {
+          "role": "inputs/credit_g/y.npy",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/y.npy",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/paper_programs/credit-g_split4/y.npy",
+          "bytes": 795,
+          "sha256": "db0eec88b5ab632fb28b56595a102f7edc764fc47d0d9c8bf638f2bbd6d18820"
+        },
+        {
+          "role": "inputs/credit_g/folds.npy",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/folds.npy",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/paper_programs/credit-g_split4/folds.npy",
+          "bytes": 795,
+          "sha256": "35289905abe2520e9ade3353ccc830e4d7b43a03278d28088967c46d1f505d64"
+        },
+        {
+          "role": "inputs/credit_g/meta.json",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/meta.json",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/paper_programs/credit-g_split4/meta.json",
+          "bytes": 988,
+          "sha256": "32e104ffcd03cf0ec02233bf1d3362892fa51f9d380981e0ac5cf9ef8bd92281"
+        },
+        {
+          "role": "inputs/credit_g/program.py",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/program.py",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/paper_programs/credit-g_split4/program.py",
+          "bytes": 2426,
+          "sha256": "b8a85f122ea58fb85f2b0a1f87b8de2276bed434c78a502f3a62e8f31fd96635"
+        }
+      ],
+      "reference_models": [
+        {
+          "role": "inputs/credit_g/reference_fold_0.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/reference_fold_0.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/credit_g/models/fold_0.npz",
+          "bytes": 3392,
+          "sha256": "91077478da08ecb5403828cbbf082fba0422ac6d404065de21b54f09c133f0e8"
+        },
+        {
+          "role": "inputs/credit_g/reference_fold_1.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/reference_fold_1.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/credit_g/models/fold_1.npz",
+          "bytes": 3415,
+          "sha256": "ae285a719db98aef779851b46e11c3e31ac3be02f183486708881ed773ee1ff6"
+        },
+        {
+          "role": "inputs/credit_g/reference_fold_2.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/reference_fold_2.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/credit_g/models/fold_2.npz",
+          "bytes": 3383,
+          "sha256": "c5d4e92db12c1c673568101ff7d42f05d2aa4b73aa1dd44626e103eee20947ed"
+        },
+        {
+          "role": "inputs/credit_g/reference_fold_3.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/reference_fold_3.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/credit_g/models/fold_3.npz",
+          "bytes": 3399,
+          "sha256": "e222a80c8351831ced4e63eabfb6440696efb92014268d5fc0ff6f76ab1e583a"
+        },
+        {
+          "role": "inputs/credit_g/reference_fold_4.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/credit_g/reference_fold_4.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/credit_g/models/fold_4.npz",
+          "bytes": 3412,
+          "sha256": "0a4fe952ab7c27eafa7bca7404d5681eb258910dc2159473c9aba444d661d062"
+        }
+      ]
+    },
+    {
+      "scientific_key": "wsp601614-corewsp-adam-paired-blood-20261221-v1",
+      "binding_template": {
+        "schema": "corewsp-paired-control-bound-case-v1",
+        "ready_for_science": false,
+        "synthetic_qualification_passed": false,
+        "case_ordinal": 2,
+        "case_id": "blood",
+        "case_name": "blood-transfusion-service-center_split4",
+        "rows": 499,
+        "task_dir": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood",
+        "program_path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/program.py",
+        "reference_fold_models": [
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/reference_fold_0.npz",
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/reference_fold_1.npz",
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/reference_fold_2.npz",
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/reference_fold_3.npz",
+          "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/reference_fold_4.npz"
+        ],
+        "source_and_input_byte_gate_pending_new_entry": true
+      },
+      "data_and_program": [
+        {
+          "role": "inputs/blood/X.parquet",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/X.parquet",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/paper_programs/blood-transfusion-service-center_split4/X.parquet",
+          "bytes": 5446,
+          "sha256": "7fbef093f46694e954a9841ec47f80bf6f99e283692cc946ae841c7cfcd7380b"
+        },
+        {
+          "role": "inputs/blood/y.npy",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/y.npy",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/paper_programs/blood-transfusion-service-center_split4/y.npy",
+          "bytes": 627,
+          "sha256": "ede85c1dc311b513d5dd9bb89c1f6a3ef95ffc06056e362c7b1796a1ef6fe43c"
+        },
+        {
+          "role": "inputs/blood/folds.npy",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/folds.npy",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/paper_programs/blood-transfusion-service-center_split4/folds.npy",
+          "bytes": 627,
+          "sha256": "b6ea4340471a8e79234e8dcb1a676eff6084909ec6e797674625873df769a4d9"
+        },
+        {
+          "role": "inputs/blood/meta.json",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/meta.json",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/paper_programs/blood-transfusion-service-center_split4/meta.json",
+          "bytes": 515,
+          "sha256": "1333cdd4807b45fcb8eef903a57436aa1255ac7e50f009db1d3be4f628ff1c4b"
+        },
+        {
+          "role": "inputs/blood/program.py",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/program.py",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/official/tests/fixtures/paper_programs/blood-transfusion-service-center_split4/program.py",
+          "bytes": 4687,
+          "sha256": "a089963936daabe20e58a626adf1ca225007e62fa11ff919f4efd5f03b636073"
+        }
+      ],
+      "reference_models": [
+        {
+          "role": "inputs/blood/reference_fold_0.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/reference_fold_0.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/blood/models/fold_0.npz",
+          "bytes": 2094,
+          "sha256": "63bd5453da4006e4fc44f84486490c5b27cd0d7893ba75ed7103ddf78a1e0d75"
+        },
+        {
+          "role": "inputs/blood/reference_fold_1.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/reference_fold_1.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/blood/models/fold_1.npz",
+          "bytes": 2095,
+          "sha256": "8ce9f357db73e0d13925cbcacba94e554699ef2e538ead8b1313ff5bde27c22b"
+        },
+        {
+          "role": "inputs/blood/reference_fold_2.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/reference_fold_2.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/blood/models/fold_2.npz",
+          "bytes": 2095,
+          "sha256": "17062ce42ad181ccf739947d2c04563458d7ac8d6afd852c3a27a53d108b45c7"
+        },
+        {
+          "role": "inputs/blood/reference_fold_3.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/reference_fold_3.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/blood/models/fold_3.npz",
+          "bytes": 2094,
+          "sha256": "887c9cdac791561e96efeeab504db585689a352c25832732bdf5f577fb1b41b1"
+        },
+        {
+          "role": "inputs/blood/reference_fold_4.npz",
+          "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/inputs/blood/reference_fold_4.npz",
+          "source_path": "/tmp/wsp601614-hia-corewsp-20261221-v1/actual_logical_objects/blood/models/fold_4.npz",
+          "bytes": 2093,
+          "sha256": "ebd41e16ef8a71258cef586be102814db130e9749c73f3ade90edb971a16ea9f"
+        }
+      ]
+    }
+  ],
+  "fixed_algorithm": {
+    "dense": true,
+    "layer_widths_and_pre": "each corresponding train-fold program output",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "seed_derivation": [
+      20261221,
+      "case_ordinal",
+      "fold",
+      "seed"
+    ],
+    "bit_generator": "numpy.random.PCG64 via explicit SeedSequence",
+    "initialization": "Glorot uniform W; positive-zero b",
+    "standardization": "training phi only; float64 two-pass population moments; computed-zero scale becomes 1",
+    "stored_pre": "original per-fold pre; first layer affine reparameterization",
+    "dtype": "float64",
+    "loss": "full-batch unweighted binary cross-entropy logits",
+    "adam": {
+      "lr": 0.001,
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "epsilon": 1e-08,
+      "epsilon_position": "outside_sqrt_vhat",
+      "weight_decay": 0,
+      "gradient_clipping": false
+    },
+    "updates_per_fit": 1000,
+    "log_completed_updates": [
+      1,
+      10,
+      100,
+      500,
+      1000
+    ],
+    "logged_loss_is_preceding_iterate": true,
+    "early_stop": false,
+    "best_iterate": false,
+    "best_seed": false,
+    "hyperparameter_search": false,
+    "sparsity_mask_arm": false
+  },
+  "per_case_scientific_upper_bounds": {
+    "task_load": 1,
+    "program_load": 1,
+    "run_build": 5,
+    "initializer": 15,
+    "fits": 15,
+    "optimizer_updates": 15000,
+    "backward": 15000,
+    "training_forwards": 15015,
+    "explicit_training_phi": 5,
+    "explicit_internal_heldout_phi": 5,
+    "internal_heldout_forwards": 15,
+    "official_heldout_forwards": 20,
+    "official_auc": 24,
+    "fold_means": 4,
+    "seed_summaries": 1,
+    "standardizer_fit": 5,
+    "standardizer_apply": 5,
+    "first_layer_export_matvec": 15,
+    "network_storage_readbacks": 20
+  },
+  "aggregate_three_case_upper_bounds": {
+    "scientific_processes": 3,
+    "new_builds": 15,
+    "new_agent_generation_calls": 0,
+    "initializers_and_fits": 45,
+    "optimizer_updates_and_backward": 45000,
+    "training_forwards": 45045,
+    "heldout_internal_forwards": 45,
+    "official_heldout_forwards": 60,
+    "official_auc": 72,
+    "fold_means": 12,
+    "explicit_phi": 30,
+    "phi_calls_including_official_forwards": 90,
+    "nominal_train_row_visits_per_step_across_all_fits": 53988,
+    "nominal_train_row_visits_all_updates": 53988000,
+    "new_full_development_builds": 0
+  },
+  "proposed_process_profile": {
+    "provider_preference": [
+      "colab",
+      "kaggle"
+    ],
+    "normal_private_profile_only": true,
+    "cpu_soft_seconds": 45,
+    "cpu_hard_seconds": 46,
+    "wall_seconds": 60,
+    "address_space_bytes": 1073741824,
+    "file_size_rlimit_bytes": 4194304,
+    "open_files": 64,
+    "affinity_count": 1,
+    "blas_threads": 1,
+    "nice": 15,
+    "venued_or_allocated_now": false
+  },
+  "logical_cpu_matching": {
+    "per_case_per_arm_cpu_ns": 20000000000,
+    "shared_S": "task/program loads, original five builds/checks, source-model identity/readback",
+    "written": "S + E_W",
+    "gradient": "S + E_G for all three seeds together",
+    "cooperative_not_independent_hard_RLIMIT": true,
+    "shared_S_executed_once_and_not_double_counted_physically": true,
+    "agent_end_to_end_cost_match": false,
+    "overrun": "retain prefix, incomplete quality, no budget increase or reduced steps"
+  },
+  "evidence_limits_per_case": {
+    "file_bytes": 1048576,
+    "total_payload_bytes": 3145728,
+    "objects": 256,
+    "all_initial_final_and_failed_prefix_originals_retained_as_available": true,
+    "quality_bad_outcomes_must_not_be_filtered": true,
+    "actual_prefix_accounting": true,
+    "terminal_reserve": 163840,
+    "poison_after_failure": true
+  },
+  "unresolved_execution_requirements": [
+    "independent fixed synthetic gradient/Adam/standardization qualification",
+    "new actual interpreter and dependency/BLAS/PCG64 binary pins; reference profile alone not admission",
+    "complete input archive and real-origin loader binding in a new entry",
+    "normal provider plan/entry/resource attestations and once-only request envelope",
+    "root review of complete request and unique dispatch"
+  ],
+  "no_placeholder_truth_allowed": true,
+  "preserved_v1_protocol": {
+    "path": "/home/agent/neuron_native_recovery_v51/corewsp_training_control_preparation_v1/PROTOCOL_SOURCE_ONLY.json",
+    "bytes": 23527,
+    "sha256": "2e8f908dc2c139acf062ea6422bb327f3946d0f7a33646730f653557bcb99f9d"
+  },
+  "W_complete_metrics_precedes_G": true,
+  "completed_arm_flag_requires_phase_budget_return": true
+}

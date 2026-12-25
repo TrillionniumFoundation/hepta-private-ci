@@ -1,0 +1,31 @@
+{
+  "actual_guard_feasibility_or_value_not_evaluated": true,
+  "appendix": {
+    "bytes": 13647,
+    "name": "LoRA_True_Parent_Anchor_Hard_Protection_Independent_Appendix_ZH.md",
+    "sha256": "6886a95dd334b4bb74dbe37f92a66808ede3af772e69e412a985624a55913862"
+  },
+  "column_mask_caveat": "Retain D_parent C_g P^T; truncating D_parent before the cross moment needs a separate zero-cross-term condition",
+  "factor_uniqueness": "Unique iff B is full column rank (positive input dimension); otherwise ker(B) creates multiple factors",
+  "frozen_cloud_source_unchanged": true,
+  "hard_parent_feasibility_full_column_K": "(I-P_B) D_parent K = 0",
+  "new_matrix_statistics": 0,
+  "new_model_or_scientific_calls": 0,
+  "new_rank_or_projection_calls": 0,
+  "new_tests": 0,
+  "original_zero_anchor_formula": "Valid under its stated zero-update objective; not automatically a true-parent guard",
+  "ridge_reference_fixed": "D_cur effective matrix, not an A-factor ridge",
+  "scope": "Fixed common-input real matrix problem; no actual matrix statistics or numerical solve",
+  "simultaneous_new_parent_conditions": [
+    "ker([N K]) subset ker([D_cur N D_parent K])",
+    "(I-P_B)[D_cur N D_parent K]=0"
+  ],
+  "source": {
+    "bytes": 5493,
+    "name": "LoRA_Hard_Functional_Protection_And_NDU_ZH.md",
+    "sha256": "c268cd9679de1ceca88b66dc44dc0b635338030e65578c7efc6d21452fec9830"
+  },
+  "status": "INDEPENDENT_STATIC_MATHEMATICAL_REVIEW_COMPLETE",
+  "unavoidable_guard_loss": "||(I-P_B) D_parent C_g^(1/2)||_F^2",
+  "unique_effective_solution": "P_B (D_cur C_n + s D_parent C_g + mu R) (C_n + s C_g + mu I)^(-1)"
+}

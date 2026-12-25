@@ -1,0 +1,97 @@
+{
+  "CPU_before_write": 0.009815595000000003,
+  "F32_words_decoded": 512,
+  "GPU": 0,
+  "candidate": 0,
+  "checks": 80,
+  "complete": true,
+  "contrast_change_norm_upper": {
+    "denominator": "604462909807314587353088",
+    "display": 0.005853722612792957,
+    "numerator": "3538358203733706935771"
+  },
+  "contrast_norm_interval": [
+    {
+      "denominator": "1208925819614629174706176",
+      "display": 0.901217436711929,
+      "numerator": "1089505028327963921780697"
+    },
+    {
+      "denominator": "604462909807314587353088",
+      "display": 0.901217436711929,
+      "numerator": "544752514163981960890349"
+    }
+  ],
+  "contrast_norm_squared": {
+    "denominator": "281474976710656",
+    "display": 0.8121928682336197,
+    "numerator": "228611968670619"
+  },
+  "deployment_or_new_holdout_claimed": false,
+  "gradient": 0,
+  "input_passes": 2,
+  "inputs": {
+    "PROTOCOL_FROZEN.json": {
+      "bytes": 3896,
+      "sha256": "f8abe14c5f0d2a3b5a4b47b8d25e05a6b3c8ec08a544ceeedb02dba9b1a4fca0"
+    },
+    "UPSTREAM_DRIFT_METHOD_ZH.md": {
+      "bytes": 2610,
+      "sha256": "75cd8ba3e5d727d8a3a710e8f16d9d845856ae1a8b771a285aad4dad081f6f4f"
+    },
+    "actual_radius_v1/PER_ROW.json": {
+      "bytes": 123684,
+      "sha256": "9b7eeb7c6584e260d38e6c8737b7597f021760aa1630ae8a5146508902ca6c79"
+    },
+    "actual_radius_v1/RESULT.json": {
+      "bytes": 4615,
+      "sha256": "6cef900d384ac0875137efd18e22de290e7ac1040e26ad72a55ab25831a34db8"
+    },
+    "inputs/parent_act_head_2.f32le": {
+      "bytes": 2048,
+      "sha256": "1c6eb4f79ccd9167befead4ee916584039d2a58d9551c4965eb01c815d7baff3"
+    }
+  },
+  "joint_upstream_realizability_claimed": false,
+  "machine_F32_impossibility_claimed": false,
+  "new_model_forward": 0,
+  "optimizer": 0,
+  "protocol_sha256": "2d88aa47f964ea6424c0ec33e09f478108e8bb97863cdf75a411b260f3b97213",
+  "read_bytes_per_complete_pass": 136853,
+  "row_result": {
+    "bytes": 64368,
+    "sha256": "d0f221a1132c345fd8d811c324dcf68dfe303121cd9bad32de5ab6f53e1d0813"
+  },
+  "rows": 40,
+  "schema": "ACT40.upstream-drift.result.v1",
+  "scope": "after-only exact ideal-real necessary drift; fixed bias and original parent head ball",
+  "support_summary": {
+    "256": {
+      "maximum_relative_lower_bound": {
+        "denominator": "388398979520842051846779471263085443614536123300105",
+        "display": 0.5872570104240158,
+        "numerator": "228090023565148244343814122385092824565344406339584"
+      },
+      "minimum_relative_lower_bound": {
+        "denominator": "414727527482492288540242992285532413149019957279475",
+        "display": 0.5857809557732372,
+        "numerator": "242939487434165825180676551504916316097591172399104"
+      },
+      "strictly_positive_rows": 40
+    },
+    "64": {
+      "maximum_relative_lower_bound": {
+        "denominator": "388398979520842051846779471263085443614536123300105",
+        "display": 0.5904795114910842,
+        "numerator": "229341639691102459205185161873900748076694020030464"
+      },
+      "minimum_relative_lower_bound": {
+        "denominator": "414727527482492288540242992285532413149019957279475",
+        "display": 0.588998909377169,
+        "numerator": "244274061375877873057331085949540307638199305371648"
+      },
+      "strictly_positive_rows": 40
+    }
+  },
+  "wall_before_write": 0.011410637001972646
+}

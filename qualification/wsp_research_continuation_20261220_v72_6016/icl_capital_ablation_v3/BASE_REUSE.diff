@@ -1,0 +1,40 @@
+--- frozen_v2/icl_replay_worker.py
++++ source/icl_replay_base.py
+@@ -1,6 +1,7 @@
+-"""One fixed public capital_fable_s2 replay. No editor, training, or search.
+-
+-This file is only parsed during preparation. The parent owns the sole cloud launch.
++"""V2 reuse module for the separately frozen sparse ablation comparison.
++
++Original V2 scientific methods are preserved; only source evidence closure and
++the standalone-entry guard change here. The subclass owns its explicit new budget.
+ """
+ import base64
+ import hashlib
+@@ -211,8 +212,8 @@
+                 self.historical["seed"] == 2 and self.historical["n_test"] == 114, "author_run_binding")
+         extra = {"CAPITAL_SPLIT_FROZEN.json": split_raw,
+                  "PROTOCOL_FROZEN.json": encoded(self.config["protocol"]),
+-                 "source/icl_replay_worker.py": Path(__file__).read_bytes(),
+-                 "source/public_support.py": (Path(__file__).parent / "public_support.py").read_bytes(),
++                 **{"source/" + name: (Path(__file__).parent / name).read_bytes()
++                    for name in self.config["worker_sources"]},
+                  "MODEL_PUBLIC_METADATA.json": base64.b64decode(self.config["model_metadata_base64"]),
+                  "DATASET_PUBLIC_METADATA.json": base64.b64decode(self.config["dataset_metadata_base64"])}
+         zip_evidence(self.files, self.resources, extra)
+@@ -648,14 +649,6 @@
+         return 0 if success else 2
+ 
+ 
+-def main():
+-    require(len(sys.argv) == 4, "worker_argv")
+-    config_path, output, work = map(Path, sys.argv[1:])
+-    config = json.loads(config_path.read_bytes())
+-    for name in ("public_support.py", "icl_replay_worker.py"):
+-        require(sha_file(Path(__file__).parent / name) == config["worker_sources"][name], "worker_source_identity")
+-    return Replay(config, output, work).execute()
+-
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())
++    raise SystemExit("V2 reuse module only; use the separately frozen sparse comparison entry point")

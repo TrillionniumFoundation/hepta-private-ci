@@ -1,0 +1,17 @@
+--- compatibility_v4/weight_hia_measurements_v1.rs
++++ canonical_core_v5/weight_hia_measurements_v1.rs
+@@ -12,9 +12,11 @@
+ use crate::mcp::hia_provider::{canonical, weight_origin_v1};
+ 
+ const FUNCTION: &str = "wsp_f32_word_payload_v1";
+-// Exact reviewed Core for the 21-operation finite-word payload gate. This is
+-// not an optimizer, a model-quality proof or a universal refinement theorem.
+-const CORE_SHA256: &str = "54c2d8e8d0d84e98e46b0a1ca93c6943fd6d67e8f82d2cadeb690882e1dd447d";
++// Exact 2338-byte worker canonical Core for the 21-operation finite-word gate.
++// The historical 2339-byte export adds one LF and has SHA256
++// 54c2d8e8d0d84e98e46b0a1ca93c6943fd6d67e8f82d2cadeb690882e1dd447d. That export is not an accepted execution identity.
++// This is not an optimizer, model-quality proof or universal refinement theorem.
++const CORE_SHA256: &str = "31afe1d55126f2d73348332b9592449cc01e994e70e9b83ea413c0fe23ee9f9d";
+ const MAX_WORDS: usize = 3072;
+ const RECEIPT_BYTES: u64 = 64 * 1024;
+ const MEASUREMENT_BYTES: u64 = 16 * 1024 * 1024;

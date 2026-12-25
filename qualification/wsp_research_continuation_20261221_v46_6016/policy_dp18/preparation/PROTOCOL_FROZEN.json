@@ -1,0 +1,168 @@
+{
+  "actual_model_inputs_allowed": false,
+  "automatic_retry": false,
+  "case_names": [
+    "masked_READ_fixed_first_maximum",
+    "READ_is_only_legal_action",
+    "zero_slope_tie_WAIT_precedes_READ",
+    "zero_slope_tie_READ_precedes_REPAIR",
+    "positive_slope_strict_zero_tie",
+    "negative_slope_strict_zero_tie",
+    "opposite_slopes_shared_real_zero_singleton",
+    "same_rank_two_switches_are_atomic",
+    "half_min_subnormal_threshold",
+    "complete_finite_F32_endpoints_and_signed_zero",
+    "single_zero_rank_READ_tie",
+    "fixed_nonREAD_argmax_first_tie_at_one",
+    "selected_reverse_ancestor_and_reverse_event",
+    "same_cell_retarget_root_and_descendant_atomically",
+    "all_legal_closure_may_include_unchanged_root",
+    "two_worlds_two_laws_independent_caches",
+    "normalized_nondyadic_and_zero_mass_edges",
+    "stale_atomic_event_and_backward_edge_rejected"
+  ],
+  "cost_semantics": "one process self CPU snapshots and module wall; not wait4",
+  "execution_root": "/home/agent/wsp601614-wsp-continuation-20261220/coordinate56_policy_value_qualification_execution_v1",
+  "expected_functional_counts": {
+    "DP_cases": 6,
+    "actual_Actor_calls": 0,
+    "affine_rows": 14,
+    "cells": 20,
+    "expected_rejections": 2,
+    "incremental_updates": 10,
+    "model_calls": 0,
+    "original_full_DP_calls": 19,
+    "partition_calls": 12,
+    "policy_cases": 12,
+    "real_model_candidates": 0,
+    "scientific_input_reads": 0,
+    "signed_zero_wrapper_checks": 3,
+    "switches": 9,
+    "valid_caches": 9
+  },
+  "expected_incremental_counts": {
+    "DP_edge_terms": 46,
+    "DP_row_intents": 54,
+    "DP_row_returns": 54,
+    "ancestor_vertices_processed": 18,
+    "full_DP_intents": 9,
+    "full_DP_returns": 9,
+    "incremental_DP_intents": 10,
+    "incremental_DP_returns": 10,
+    "law_edges_validated": 54,
+    "law_preparation_intents": 10,
+    "law_preparation_returns": 9,
+    "law_states_validated": 36,
+    "policy_changes_applied": 13,
+    "reverse_edges_inspected": 8
+  },
+  "expected_original_counts": {
+    "all_action_edges_validated": 54,
+    "fresh_value_passes": 19,
+    "fresh_value_updates": 76,
+    "law_graphs_validated": 9
+  },
+  "files": [
+    {
+      "bytes": 12573,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/coordinate56_policy_value_qualification_preparation_v1/run_qualification_once.py",
+      "role": "runner",
+      "sha256": "be76fd3c5ab00875c4ac51dc070807f0c5fd3b5fc385f1ef44a0d51bf1c84afc"
+    },
+    {
+      "bytes": 14274,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/coordinate56_policy_value_qualification_preparation_v1/source/functional_cases.py",
+      "role": "functional_cases",
+      "sha256": "f55091eb53d6e3141404790e271e0697a69a240c2fd5bf46a915f1366faad8c5"
+    },
+    {
+      "bytes": 50306,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/coordinate56_policy_value_qualification_preparation_v1/LITERAL_CASES.json",
+      "role": "literal_cases",
+      "sha256": "b83ee8d6d599929b1d6d6b74a6589d3f1a959816db9fa39daba4640abb3ee979"
+    },
+    {
+      "bytes": 8104,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/coordinate56_policy_value_qualification_preparation_v1/source/exact_affine_policy_cells.py",
+      "role": "exact_affine_policy_cells",
+      "sha256": "14ca95ec11eaa6ea6d0244e48f966e4ecf0f5633ca790732a1efecdf7d6dd3dd"
+    },
+    {
+      "bytes": 8349,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/coordinate56_policy_value_qualification_preparation_v1/source/exact_incremental_fixed_law.py",
+      "role": "exact_incremental_fixed_law",
+      "sha256": "07110fe50700f896cb4e0c4f23acc0531570953e2d8b7490cd275e841c898ce1"
+    },
+    {
+      "bytes": 7973,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/coordinate56_policy_value_qualification_preparation_v1/source/f32_coordinate_interval.py",
+      "role": "f32_coordinate_interval",
+      "sha256": "6681695be2b6a718f525db6381bc363c4595e33dae5b4e81333dd49f1d6e8894"
+    },
+    {
+      "bytes": 4105,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/coordinate56_policy_value_qualification_preparation_v1/source/rational_f32.py",
+      "role": "rational_f32",
+      "sha256": "0b3b6505e95a7ab1c8f53484f53d190a40f5b2a6606b1cfc463be78d101b8f3d"
+    },
+    {
+      "bytes": 4912,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/coordinate56_policy_value_qualification_preparation_v1/source/frozen_value_core.py",
+      "role": "frozen_value_core",
+      "sha256": "b98f3c44bbb181f348d9e25e593ad2d160afbfb6a9ccd1af3d6e3c328e4e1314"
+    }
+  ],
+  "incremental_operation_caps": {
+    "DP_edge_terms": 46,
+    "DP_row_intents": 54,
+    "DP_row_returns": 54,
+    "ancestor_vertices_processed": 18,
+    "full_DP_intents": 9,
+    "full_DP_returns": 9,
+    "incremental_DP_intents": 10,
+    "incremental_DP_returns": 10,
+    "law_edges_validated": 54,
+    "law_preparation_intents": 10,
+    "law_preparation_returns": 9,
+    "law_states_validated": 36,
+    "policy_changes_applied": 13,
+    "reverse_edges_inspected": 8
+  },
+  "key": "wsp601614-coordinate56-policy-dp-functional18-20261220-v1",
+  "maximum_cases": 18,
+  "old_qualifications_rerun": [],
+  "output_contract": {
+    "BLAS_monotonicity_claim": false,
+    "case_and_DP_prefix_retained": true,
+    "full_stdout_stderr": true,
+    "maximum_events": 512,
+    "model_quality_claim": false,
+    "source_and_runtime_readback": true
+  },
+  "provenance": {
+    "literal_fixtures_not_generated_by_target_functions": true,
+    "new_functional_calls_during_preparation": 0,
+    "new_scientific_calls_during_preparation": 0,
+    "preparation_AST_only": true,
+    "v1_target_files_unmodified": true
+  },
+  "python_executable": {
+    "bytes": 13363368,
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+  },
+  "resources": {
+    "CPU_hard_seconds": 6,
+    "CPU_soft_seconds": 5,
+    "address_space_bytes": 268435456,
+    "affinity": [
+      0
+    ],
+    "file_size_bytes": 1048576,
+    "nice": 15,
+    "open_files": 64,
+    "wall_seconds": 15
+  },
+  "schema": "coordinate56-policy-dp-functional18-v1",
+  "source_root": "/home/agent/wsp601614-wsp-continuation-20261220/coordinate56_policy_value_qualification_preparation_v1/source"
+}

@@ -1,0 +1,19 @@
+--- frozen_h1/validation_worker.py
++++ h2/validation_worker.py
+@@ -25,6 +25,7 @@
+ 
+ 
+ C82_ARCHIVE_SHA = "604289be365bdf64373d878c4a9e5d5f54b09b652881080dc417ecd15c92e6ee"
++PARENT_ENRICHED_MANIFEST_SHA = "2e45dfd79724b77eb022f92f86c2ddccaa45e00928300925c25fd1c71d706f97"
+ E3_MANIFEST_SHA = "fd74261363cf33328939137dcf93ea45cb6598c2ba4f8992b949f9459abaca09"
+ FULL_CANDIDATE_SHA = "7f03680a8a0df0ee91f5879b36d06cbc2c784bf6905e9e29b3093ff0ffbd817c"
+ PROGRAM_SHA = "f3958eaf0aa5bfa3d5ae54afc6871fa24fdff07b9cb09438ca001d9321addd2c"
+@@ -92,7 +93,7 @@
+         self.endpoint_budgets={name:validate_candidate(original,raw,ORIGINAL_SUPPORT_SHA) for name,raw in self.endpoint_bytes.items()}
+         require(self.endpoint_budgets["parent"]["word_changes"]==0 and
+                 self.endpoint_budgets["E3"]["word_changes"]==2688,"fixed_support_word_counts")
+-        self.endpoint_manifests={"parent":ORIGINAL_MANIFEST_SHA,"E3":E3_MANIFEST_SHA,
++        self.endpoint_manifests={"parent":PARENT_ENRICHED_MANIFEST_SHA,"E3":E3_MANIFEST_SHA,
+             "Adam_C82":provenance["candidate_parameter_manifest_sha256"]}
+         self.data=json.loads(values["BENCHMARK_NEW32.json"])
+         self.exposure=json.loads(values["EXPOSURE_UNION160.json"])

@@ -1,0 +1,346 @@
+{
+  "full_write_set_count": 3072,
+  "full_write_set_sha256": "ed94be1e5ffcd5d01016637c9e3dcca78d2519cca7669e31698109500494b13f",
+  "omitted_fields": [
+    "edits",
+    "code_lease"
+  ],
+  "original": {
+    "bytes": 83534,
+    "sha256": "8889609e262bf2d2bdca9387841cec993baeccf9b10a3ba24bafa90fad6e580c"
+  },
+  "projection_not_original_bytes": true,
+  "value": {
+    "active_parent_unchanged": true,
+    "candidate_artifact": {
+      "id": "a-1ad5bb5659ac4ea0906f2e815ee04ccf",
+      "sha256": "d13f61703f6af88312a105deddfde56c802376fa4ff02e3f7b2366a8704ae8ae",
+      "uri": "hia://artifacts/04196cd2b25e48fb8bf7520053e9e819"
+    },
+    "effective_parent_evaluated": false,
+    "head": {
+      "artifact": {
+        "id": "a-a0e7dc32497c4df2bca419994ccd26ff",
+        "sha256": "4b519b1bd8c4939810ddf75eab341f0b9c61fcd990d5723762143db22599b306",
+        "uri": "hia://artifacts/0945a402486f435682509d3590d621d3"
+      },
+      "byte_length": 16364,
+      "candidate_artifact": {
+        "id": "a-1ad5bb5659ac4ea0906f2e815ee04ccf",
+        "sha256": "d13f61703f6af88312a105deddfde56c802376fa4ff02e3f7b2366a8704ae8ae",
+        "uri": "hia://artifacts/04196cd2b25e48fb8bf7520053e9e819"
+      },
+      "epoch": 1,
+      "generation": 0,
+      "pending_stage": "a32bd8fe00a54e04014b6e918c4dea49447f56115f35b8fd0d0aabe70fede11e",
+      "reservation": null,
+      "state": "quality_pending",
+      "tensor_binding": {
+        "behavior": {
+          "evaluated": false,
+          "quality_qualified": false
+        },
+        "container_contract": {
+          "behavior_policy": "not_qualified",
+          "candidate_sha256": "d13f61703f6af88312a105deddfde56c802376fa4ff02e3f7b2366a8704ae8ae",
+          "container_bytes": 16364,
+          "effective_parent_policy": "not_evaluated_by_this_owner",
+          "execution_scope": "isolated_immutable_artifact",
+          "header_sha256": "6b18214bced91f9a5d4b00ab150f061699302853dc2ef0ca082c0d4f44ab01a0",
+          "inverse_request_key": "d76f960e7eddf048f70cb4473f3ab232cd65f59fb72fc6cd2f19dab0a70d5762",
+          "non_target_sha256": "b0179659d249d8c3d620bb69bb468fb1341bb4065e8da550649ed0c4dd49374f",
+          "parent_sha256": "4b519b1bd8c4939810ddf75eab341f0b9c61fcd990d5723762143db22599b306",
+          "planning_evidence_sha256": "062f500ae0ac68b3f62e008e198b456c97f23f7d8a594ea92e1a833c2d4302cd",
+          "production_applied": false,
+          "schema": "hepta.wsp.safetensors-full-cohort.v1",
+          "shape": [
+            4,
+            768
+          ],
+          "source_plan_sha256": "c20260d41d890715c936f9c686f33ee8e431bc46c9048b03e2add6803ffcb51f",
+          "stage_request_key": "a32bd8fe00a54e04014b6e918c4dea49447f56115f35b8fd0d0aabe70fede11e",
+          "storage_factor_policy": "exact_f32_storage_only",
+          "storage_radius_f64_le": "0000000000005040",
+          "target_end": 13224,
+          "target_start": 936,
+          "tensor_name": "model.scorer.1.A",
+          "word_count": 3072,
+          "write_set_sha256": "ed94be1e5ffcd5d01016637c9e3dcca78d2519cca7669e31698109500494b13f"
+        },
+        "container_contract_id": "4d2bdd1ed16adaaf00867d658965b487b5a1f5a9e2ea955c305de363a109aa60",
+        "dtype": "f32le",
+        "effective_parent": {
+          "admitted": false,
+          "evaluated": false
+        },
+        "inference_equivalence_attested": false,
+        "inference_representation": "existing_safetensors_factor_storage",
+        "initial_sha256": "4b519b1bd8c4939810ddf75eab341f0b9c61fcd990d5723762143db22599b306",
+        "schema": "hepta.wsp.safetensors-full-cohort.v1",
+        "shape": [
+          4,
+          768
+        ],
+        "storage_factor": {
+          "policy": "exact_f32_storage_only",
+          "word_count": 3072
+        },
+        "tensor_name": "model.scorer.1.A",
+        "transaction_cost_contract": {
+          "cleanup_reserve_ms": 5000,
+          "host_cleanup_cpu_ms": 10,
+          "max_host_cpu_ms": 5000,
+          "max_native_calls": 6,
+          "max_pages": 6,
+          "max_total_cpu_ms": 15000,
+          "max_total_wall_ms": 20000,
+          "per_page_wall_ms": 500,
+          "schema": "hepta.wsp.transaction-cost-contract.v2"
+        },
+        "transaction_cost_contract_id": "dc5e28832f685cd786eaf0be51a25b154ed1c398d2087a889a815a8db6a75a82"
+      }
+    },
+    "mode": "buffer",
+    "model_quality_admitted": false,
+    "pages": [
+      {
+        "container_end": 5032,
+        "container_start": 936,
+        "edit_count": 1024,
+        "invocation": {
+          "artifact": {
+            "id": "a-11a5c5957e7a4262a90ae6abf6def9d7",
+            "sha256": "f301cf5b182efa262f63e8a30513d2118cf68337eef6307b0ffe301c1e7d9e01",
+            "uri": "hia://artifacts/27020c4de62e462eaa95f60cf1947939"
+          },
+          "bounded_host_invocation": {
+            "original_context_wall_ms": 500,
+            "prototype_host_adapter": true,
+            "timeout_ms": 500
+          },
+          "buffers": [
+            {
+              "argument": 0,
+              "artifact": {
+                "id": "a-b4f40f07b0a44c02856b60b5866324f7",
+                "sha256": "ff7718240d7cf650ee60e85b93db2fe99d5847f19f4b6c6288a779d425f9fe2c",
+                "uri": "hia://artifacts/6d16901586fc4293ab27d3a0ec9911fd"
+              },
+              "byte_length": 24640,
+              "kind": "readbuf",
+              "sha256": "ff7718240d7cf650ee60e85b93db2fe99d5847f19f4b6c6288a779d425f9fe2c"
+            },
+            {
+              "argument": 1,
+              "artifact": {
+                "id": "a-8ab31ce1243649b3aac48d748613bc20",
+                "sha256": "6b3c80d51470645f3bf5cef1bb84dc3cf00621523ed16bf56308954422b09645",
+                "uri": "hia://artifacts/f7096223184f4c9ebe5981c7ac21cd9e"
+              },
+              "byte_length": 4096,
+              "kind": "mutbuf",
+              "sha256": "6b3c80d51470645f3bf5cef1bb84dc3cf00621523ed16bf56308954422b09645"
+            }
+          ],
+          "generation": "1",
+          "status": "returned",
+          "termination_confirmed": true,
+          "values": [
+            0
+          ]
+        },
+        "page": 0,
+        "word_count": 1024
+      },
+      {
+        "container_end": 9128,
+        "container_start": 5032,
+        "edit_count": 1024,
+        "invocation": {
+          "artifact": {
+            "id": "a-11a5c5957e7a4262a90ae6abf6def9d7",
+            "sha256": "f301cf5b182efa262f63e8a30513d2118cf68337eef6307b0ffe301c1e7d9e01",
+            "uri": "hia://artifacts/27020c4de62e462eaa95f60cf1947939"
+          },
+          "bounded_host_invocation": {
+            "original_context_wall_ms": 500,
+            "prototype_host_adapter": true,
+            "timeout_ms": 500
+          },
+          "buffers": [
+            {
+              "argument": 0,
+              "artifact": {
+                "id": "a-58159f4a5f014b92bc038b1efc213260",
+                "sha256": "7fe8c617a59522621a5aa49b896b782f49603f2311478efebc438bf5ea952ceb",
+                "uri": "hia://artifacts/a951defb276a47fb937f6a9d15a9eb28"
+              },
+              "byte_length": 24640,
+              "kind": "readbuf",
+              "sha256": "7fe8c617a59522621a5aa49b896b782f49603f2311478efebc438bf5ea952ceb"
+            },
+            {
+              "argument": 1,
+              "artifact": {
+                "id": "a-66bdc1b7554e4b8eb365258b7fb242f8",
+                "sha256": "e5cdfd585e44116802136ee8c7a4d3ccdb430067d162f6fa23c5c8530c1c594f",
+                "uri": "hia://artifacts/7696ff4c49144b878c5abc679a49e8c8"
+              },
+              "byte_length": 4096,
+              "kind": "mutbuf",
+              "sha256": "e5cdfd585e44116802136ee8c7a4d3ccdb430067d162f6fa23c5c8530c1c594f"
+            }
+          ],
+          "generation": "1",
+          "status": "returned",
+          "termination_confirmed": true,
+          "values": [
+            0
+          ]
+        },
+        "page": 1,
+        "word_count": 1024
+      },
+      {
+        "container_end": 13224,
+        "container_start": 9128,
+        "edit_count": 1024,
+        "invocation": {
+          "artifact": {
+            "id": "a-11a5c5957e7a4262a90ae6abf6def9d7",
+            "sha256": "f301cf5b182efa262f63e8a30513d2118cf68337eef6307b0ffe301c1e7d9e01",
+            "uri": "hia://artifacts/27020c4de62e462eaa95f60cf1947939"
+          },
+          "bounded_host_invocation": {
+            "original_context_wall_ms": 500,
+            "prototype_host_adapter": true,
+            "timeout_ms": 500
+          },
+          "buffers": [
+            {
+              "argument": 0,
+              "artifact": {
+                "id": "a-5f36824d9d7340318da71a95a960e96f",
+                "sha256": "7347b96dad9b970e55fbef8fecbf44746d2700e6baa93fadc675386dd04a5e13",
+                "uri": "hia://artifacts/211d049905b743cbafcbe90cb84f4388"
+              },
+              "byte_length": 24640,
+              "kind": "readbuf",
+              "sha256": "7347b96dad9b970e55fbef8fecbf44746d2700e6baa93fadc675386dd04a5e13"
+            },
+            {
+              "argument": 1,
+              "artifact": {
+                "id": "a-95f5d786b9bf4c058811b4d3e82da361",
+                "sha256": "812eba931d9f931b85992a0d1e949d064d970983a33ad03a08b62774f911edea",
+                "uri": "hia://artifacts/a412d6211f2147d99449e3a39a3df18d"
+              },
+              "byte_length": 4096,
+              "kind": "mutbuf",
+              "sha256": "812eba931d9f931b85992a0d1e949d064d970983a33ad03a08b62774f911edea"
+            }
+          ],
+          "generation": "1",
+          "status": "returned",
+          "termination_confirmed": true,
+          "values": [
+            0
+          ]
+        },
+        "page": 2,
+        "word_count": 1024
+      }
+    ],
+    "parent": {
+      "artifact": {
+        "id": "a-a0e7dc32497c4df2bca419994ccd26ff",
+        "sha256": "4b519b1bd8c4939810ddf75eab341f0b9c61fcd990d5723762143db22599b306",
+        "uri": "hia://artifacts/0945a402486f435682509d3590d621d3"
+      },
+      "byte_length": 16364,
+      "candidate_artifact": null,
+      "epoch": 0,
+      "generation": 0,
+      "pending_stage": null,
+      "reservation": null,
+      "state": "ready",
+      "tensor_binding": {
+        "behavior": {
+          "evaluated": false,
+          "quality_qualified": false
+        },
+        "container_contract": {
+          "behavior_policy": "not_qualified",
+          "candidate_sha256": "d13f61703f6af88312a105deddfde56c802376fa4ff02e3f7b2366a8704ae8ae",
+          "container_bytes": 16364,
+          "effective_parent_policy": "not_evaluated_by_this_owner",
+          "execution_scope": "isolated_immutable_artifact",
+          "header_sha256": "6b18214bced91f9a5d4b00ab150f061699302853dc2ef0ca082c0d4f44ab01a0",
+          "inverse_request_key": "d76f960e7eddf048f70cb4473f3ab232cd65f59fb72fc6cd2f19dab0a70d5762",
+          "non_target_sha256": "b0179659d249d8c3d620bb69bb468fb1341bb4065e8da550649ed0c4dd49374f",
+          "parent_sha256": "4b519b1bd8c4939810ddf75eab341f0b9c61fcd990d5723762143db22599b306",
+          "planning_evidence_sha256": "062f500ae0ac68b3f62e008e198b456c97f23f7d8a594ea92e1a833c2d4302cd",
+          "production_applied": false,
+          "schema": "hepta.wsp.safetensors-full-cohort.v1",
+          "shape": [
+            4,
+            768
+          ],
+          "source_plan_sha256": "c20260d41d890715c936f9c686f33ee8e431bc46c9048b03e2add6803ffcb51f",
+          "stage_request_key": "a32bd8fe00a54e04014b6e918c4dea49447f56115f35b8fd0d0aabe70fede11e",
+          "storage_factor_policy": "exact_f32_storage_only",
+          "storage_radius_f64_le": "0000000000005040",
+          "target_end": 13224,
+          "target_start": 936,
+          "tensor_name": "model.scorer.1.A",
+          "word_count": 3072,
+          "write_set_sha256": "ed94be1e5ffcd5d01016637c9e3dcca78d2519cca7669e31698109500494b13f"
+        },
+        "container_contract_id": "4d2bdd1ed16adaaf00867d658965b487b5a1f5a9e2ea955c305de363a109aa60",
+        "dtype": "f32le",
+        "effective_parent": {
+          "admitted": false,
+          "evaluated": false
+        },
+        "inference_equivalence_attested": false,
+        "inference_representation": "existing_safetensors_factor_storage",
+        "initial_sha256": "4b519b1bd8c4939810ddf75eab341f0b9c61fcd990d5723762143db22599b306",
+        "schema": "hepta.wsp.safetensors-full-cohort.v1",
+        "shape": [
+          4,
+          768
+        ],
+        "storage_factor": {
+          "policy": "exact_f32_storage_only",
+          "word_count": 3072
+        },
+        "tensor_name": "model.scorer.1.A",
+        "transaction_cost_contract": {
+          "cleanup_reserve_ms": 5000,
+          "host_cleanup_cpu_ms": 10,
+          "max_host_cpu_ms": 5000,
+          "max_native_calls": 6,
+          "max_pages": 6,
+          "max_total_cpu_ms": 15000,
+          "max_total_wall_ms": 20000,
+          "per_page_wall_ms": 500,
+          "schema": "hepta.wsp.transaction-cost-contract.v2"
+        },
+        "transaction_cost_contract_id": "dc5e28832f685cd786eaf0be51a25b154ed1c398d2087a889a815a8db6a75a82"
+      }
+    },
+    "production_applied": false,
+    "status": "staged",
+    "storage_gate": {
+      "arithmetic_owner": "host_exact_integer",
+      "behavior_evaluated": false,
+      "binary_scale_exponent": -298,
+      "delta_squared_integer": "5993977691041419545345149443524218126247581543814519650381517707556225456793491915965202432",
+      "effective_parent_evaluated": false,
+      "integer_bits": 302,
+      "passed": true,
+      "radius_f64_le": "0000000000005040",
+      "schema": "hepta.wsp.exact-f32-storage-l2.v1"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "PPL_aggregation_independently_checked": true,
+  "all1026_saved_strings_independently_scored": true,
+  "all114_restored_generation_strings_and_tokens_equal": true,
+  "all_steps_parent_relative_budget_passed": true,
+  "changed_parameter_tensors": [
+    "model.layers.14.mlp.down_proj.weight",
+    "model.layers.14.mlp.gate_proj.weight",
+    "model.layers.14.mlp.up_proj.weight"
+  ],
+  "complete_forward_pairs": 372,
+  "evaluation_exposure": "all114 previously exposed; no blind claim",
+  "exact_F32_budget_squared_terms": 86016,
+  "exact_projected_states_checked": 32,
+  "input_RESULT_sha256": "d3238281025e2501095fde2cea05dd12b84cad443adbdbd7772ffbe3f077ae2b",
+  "new_candidates": 0,
+  "new_model_calls": 0,
+  "new_optimizer_steps": 0,
+  "norm_comparison_envelope": "relative squared-norm gamma_(2*2688+4), binary64 unit roundoff 2^-53",
+  "original_files_verified": 34,
+  "own_cpu_seconds": 0.753909386,
+  "parameter_continuity_passed": true,
+  "passed": true,
+  "raw_training_bytes_verified": 3096576,
+  "raw_training_records_verified": 256,
+  "reported_root_rows": 8832,
+  "retained_full_model_manifests_restored": true,
+  "scalar_F64_clip_scale_and_RN32_words_match": true,
+  "schema": "C82-independent-saved-evidence-audit-v1",
+  "scope": "Saved observation consistency, exact stored-word feasibility, rounding path, and scoring; not an independent derivative or model-loss recomputation, hardware attestation, or proof of no hidden calls.",
+  "scores": {
+    "baseline/arrow": {
+      "primary": 4,
+      "rows": 114,
+      "strict_firstline": 2,
+      "strict_fullgeneration": 0
+    },
+    "baseline/qa": {
+      "primary": 1,
+      "rows": 114,
+      "strict_firstline": 0,
+      "strict_fullgeneration": 0
+    },
+    "baseline/train": {
+      "primary": 3,
+      "rows": 114,
+      "strict_firstline": 2,
+      "strict_fullgeneration": 0
+    },
+    "baseline/word_answer": {
+      "primary": 1,
+      "rows": 114,
+      "strict_firstline": 1,
+      "strict_fullgeneration": 0
+    },
+    "candidate/arrow": {
+      "primary": 30,
+      "rows": 114,
+      "strict_firstline": 6,
+      "strict_fullgeneration": 0
+    },
+    "candidate/qa": {
+      "primary": 66,
+      "rows": 114,
+      "strict_firstline": 36,
+      "strict_fullgeneration": 2
+    },
+    "candidate/train": {
+      "primary": 93,
+      "rows": 114,
+      "strict_firstline": 93,
+      "strict_fullgeneration": 0
+    },
+    "candidate/word_answer": {
+      "primary": 61,
+      "rows": 114,
+      "strict_firstline": 61,
+      "strict_fullgeneration": 0
+    },
+    "restored/train": {
+      "primary": 3,
+      "rows": 114,
+      "strict_firstline": 2,
+      "strict_fullgeneration": 0
+    }
+  },
+  "step32_endpoint_sha256": "bdbf522218027c44fd530402d82e234a68556d0a0b95575265930fabdb40a496",
+  "train16_and_test114_country_inputs_disjoint": true,
+  "unchanged_parameter_manifest_entries": 287,
+  "wall_seconds": 0.7569179050005914
+}
