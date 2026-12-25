@@ -1,0 +1,59 @@
+--- origin_review_v1/source/closed_history.py
++++ origin_review_v2/source/closed_history.py
+@@ -24,6 +24,18 @@
+          and value["cancelled"] is False, "actual_closed_prior_H_not_a_candidate_claim")
+ 
+ 
++def member_tables(plan):
++    """Keep complete manifests intact and expose their different member formats."""
++    old, wrapper = plan["old_files"], plan["diagnostic_files"]
++    need(type(old) is dict and "RESULT.json" in old,
++         "original_complete_manifest_is_flat")
++    need(type(wrapper) is dict and set(wrapper) == {"schema", "files"}
++         and wrapper["schema"] == "hepta.e96.saved-error.outputs.v1"
++         and type(wrapper["files"]) is dict and "RESULT.json" in wrapper["files"],
++         "diagnostic_complete_manifest_schema")
++    return dict(old=old, diagnostic=wrapper["files"])
++
++
+ class History:
+     def __init__(self, frozen, checkpoint, environment):
+         self.frozen, self.reads = Path(frozen), Reads(checkpoint)
+@@ -38,6 +50,7 @@
+              and self.plan["epsilon"] == [1, 512] and self.plan["eta"] == 5
+              and self.plan["context_count"] == 512 and self.plan["parameter_dimension"] == 96,
+              "fixed_previous_run_and_new_finite_scope")
++        self.members = member_tables(self.plan)
+         h_closed(self.plan["original_H"], "1a2aa6f7b4c-d253-2154c",
+                  "d5cf86d33ed6ebd058cdf4d0da01006ac7daece261d513e2098adb0e54eca0ea")
+         h_closed(self.plan["diagnostic_H"], "1a2aa90ca0e-d253-219c8",
+@@ -107,9 +120,9 @@
+ 
+     def saved(self, which, name):
+         root = OLD if which == "old" else DIAG
+-        need(which in ("old", "diagnostic") and name in self.plan[which + "_files"],
++        need(which in ("old", "diagnostic") and name in self.members[which],
+              "fixed_history_member_only")
+-        raw, _ = self.whole(root / name, self.plan[which + "_files"][name])
++        raw, _ = self.whole(root / name, self.members[which][name])
+         need(len(raw) <= 16 << 20, "bounded_history_JSON")
+         return json.loads(raw)
+ 
+@@ -131,7 +144,7 @@
+             diagnostic = self.saved("diagnostic", name)
+             proposal = self.saved("old", prefix + "PROPOSAL.json")
+             need(proposal == tables[seed][k] and proposal["input_ids"] == list(ids)
+-                 and item["diagnostic"] == self.plan["diagnostic_files"][name]
++                 and item["diagnostic"] == self.members["diagnostic"][name]
+                  and (item["seed"], item["k"]) == (seed, k)
+                  and diagnostic["seed"] == seed and diagnostic["k"] == k
+                  and diagnostic["rows"] == 512 and diagnostic["original_decision"] == trial["decision"]
+@@ -151,7 +164,7 @@
+                 decision=trial["decision"], certificate=certificate,
+                 complete=True, restored=True, evidence_closed=True,
+                 source=dict(original_trial=self.plan["old_files"][prefix + "TRIAL_RESULT.json"],
+-                    diagnostic=self.plan["diagnostic_files"][name],
++                    diagnostic=self.members["diagnostic"][name],
+                     original_H=self.plan["original_H"], diagnostic_H=self.plan["diagnostic_H"]))
+         need(len(self.retained) == 10 and set(c["baseline_reuse"]["origins"]) == {str(s) for s in SEEDS},
+              "complete_retained_table_and_three_closed_origins")
