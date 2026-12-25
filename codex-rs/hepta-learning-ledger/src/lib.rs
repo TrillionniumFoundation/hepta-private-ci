@@ -21,6 +21,8 @@ mod ack_only_nonce;
 mod ack_only_recovery;
 mod causal_v2;
 mod checkpoint;
+#[path = "run_start_checkpointed.rs"]
+pub mod checkpointed_run_start;
 mod dataset_receipt_v3;
 mod dataset_records;
 mod durable;

@@ -132,6 +132,9 @@ pub(crate) struct AgentdState {
         std::sync::OnceLock<Arc<crate::AgentdCellLearningObservationOwnerV1>>,
     pub(crate) objective_runtime:
         std::sync::OnceLock<Arc<crate::objective_runtime::ObjectiveRuntimeHost>>,
+    #[cfg(unix)]
+    pub(crate) checkpointed_objective_runtime:
+        std::sync::OnceLock<Arc<crate::checkpointed_objective_host::ObjectiveRuntimeHost>>,
     plasticity_runtime: std::sync::OnceLock<
         crate::plasticity_learning_producer::AgentdLearningPlasticityProducerV1,
     >,
@@ -233,6 +236,33 @@ impl AgentdState {
         event_capacity: usize,
         intuition_serving_profile: crate::intuition_policy_serving::ServingProfile,
     ) -> Result<Self, AgentdError> {
+        Self::new_with_profile_and_run_owner(
+            identity,
+            registry,
+            event_capacity,
+            intuition_serving_profile,
+            AgentRunCoordinator::compose_runtime,
+        )
+    }
+
+    #[cfg(all(test, unix))]
+    fn new_with_run_owner(
+        identity: AgentdIdentity,
+        registry: FleetRegistry,
+        event_capacity: usize,
+        compose: impl FnOnce(RuntimeComposition) -> Result<AgentRunCoordinator, AgentRunError>,
+    ) -> Result<Self, AgentdError> {
+        let profile = crate::intuition_policy_serving::ServingProfile::from_environment()?;
+        Self::new_with_profile_and_run_owner(identity, registry, event_capacity, profile, compose)
+    }
+
+    fn new_with_profile_and_run_owner(
+        identity: AgentdIdentity,
+        registry: FleetRegistry,
+        event_capacity: usize,
+        intuition_serving_profile: crate::intuition_policy_serving::ServingProfile,
+        compose: impl FnOnce(RuntimeComposition) -> Result<AgentRunCoordinator, AgentRunError>,
+    ) -> Result<Self, AgentdError> {
         let mut events = EventBuffer::new(event_capacity)?;
         events.push(AgentdEventKind::Bootstrapped);
         events.push(AgentdEventKind::Lifecycle {
@@ -254,7 +284,7 @@ impl AgentdState {
             identity.app_server_socket.display(),
             crate::AGENTD_CONTROL_SCHEMA_VERSION
         );
-        let run_coordinator = AgentRunCoordinator::compose_runtime(RuntimeComposition {
+        let run_coordinator = compose(RuntimeComposition {
             agent_id: identity.agent_id.as_str().to_string(),
             supervisor_generation: identity.spawn_generation,
             agentd_generation: identity.spawn_generation,
@@ -314,6 +344,8 @@ impl AgentdState {
             evidence: std::sync::OnceLock::new(),
             automation_effect: std::sync::OnceLock::new(),
             objective_runtime: std::sync::OnceLock::new(),
+            #[cfg(unix)]
+            checkpointed_objective_runtime: std::sync::OnceLock::new(),
             native_memory_cell: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
             predecision_input_owner: std::sync::OnceLock::new(),
@@ -1290,6 +1322,26 @@ impl AgentdState {
         Ok(receipt)
     }
 
+    /// Runtime-only projection of the explicitly owned checkpointed journal.
+    /// Its additional proof remains with that owner; this creates no default
+    /// physical frame and does not attach the default Objective/Initial Root.
+    #[cfg(unix)]
+    pub(crate) fn start_checkpointed_run_start_record(
+        &self,
+        record: &codex_hepta_learning_ledger::checkpointed_run_start::RunStartRecordV1,
+    ) -> Result<RunReceipt, AgentdError> {
+        let projected = crate::checkpointed_objective_host::runtime_projection(record)?;
+        let now_ms = self.require_current_run_start(&projected)?;
+        let final_now_ms = self.require_current_run_start(&projected)?;
+        let now_ms = now_ms.max(final_now_ms);
+        let mut runs = self.runs.lock().map_err(poisoned_state)?;
+        let receipt = runs
+            .start_revalidated_checkpointed_run_start(now_ms, record)
+            .map_err(run_error)?;
+        self.track_intelligence_receipt(&receipt);
+        Ok(receipt)
+    }
+
     fn require_current_policy_run_start(
         &self,
         record: &RunStartRecordV1,
@@ -1445,3 +1497,13 @@ pub(crate) use objective_current_tests::CurrentFixture as TestCurrentObjectiveFi
 pub(crate) use objective_current_tests::fixture as test_current_objective_fixture;
 #[cfg(all(test, unix))]
 pub(crate) use objective_current_tests::unadmitted_fixture_with_state as test_unadmitted_objective_fixture_with_state;
+
+#[cfg(all(test, unix))]
+#[path = "state_journal_tests.rs"]
+mod journal_tests;
+
+#[cfg(all(test, unix))]
+pub(crate) fn checkpointed_objective_test_fixture()
+-> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
+    isolation_tests::fixture()
+}

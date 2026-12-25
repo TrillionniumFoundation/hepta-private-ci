@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 """Regression checks for declaration-only legacy NDU compatibility."""
 
-from __future__ import annotations
-
 import contextlib
 import importlib.util
 import io

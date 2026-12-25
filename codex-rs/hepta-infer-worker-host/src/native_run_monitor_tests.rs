@@ -219,3 +219,77 @@ fn current_lifecycle_generation_is_retained_with_its_original_process_fence() {
     assert!(retained.observe(Some(receipt)).is_err());
     assert_eq!(retained, before);
 }
+
+fn original_dispatch_fixture() -> (
+    NativeWorkerConfig,
+    NativeIntelligenceRunBinding,
+    AgentRunReceipt,
+    AgentRunReceipt,
+) {
+    let (config, binding, handoff) = handoff();
+    let dispatched = AgentRunReceipt {
+        phase: AgentRunPhase::Dispatched,
+        revision: handoff.revision + 1,
+        idempotent: false,
+        ..handoff.clone()
+    };
+    (config, binding, handoff, dispatched)
+}
+
+#[test]
+fn runtime_generation_is_bound_to_handoff_not_process_spawn() {
+    let (config, binding, handoff, dispatched) = original_dispatch_fixture();
+    let mut retained = RetainedIntelligenceRun::from_handoff(&config, &binding, handoff).unwrap();
+    assert_ne!(dispatched.generation, config.generation);
+    assert!(retained.accept_dispatch(&dispatched).is_ok());
+}
+
+#[test]
+fn dispatch_acknowledgement_cannot_drift_or_authorize_replay() {
+    type Mutation = fn(&mut AgentRunReceipt);
+    let cases: &[(&str, Mutation)] = &[
+        ("run", |r| r.run_id.push('x')),
+        ("phase", |r| r.phase = AgentRunPhase::ContextAttached),
+        ("revision", |r| r.revision += 1),
+        ("generation", |r| r.generation = 1),
+        ("fence", |r| r.fence_digest = "d".repeat(64)),
+        ("authority", |r| r.authority_epoch += 1),
+        ("deadline", |r| r.deadline_ms += 1),
+        ("context", |r| r.context_digest = Some("d".repeat(64))),
+        ("envelope", |r| {
+            r.compilation_receipt_digest = Some("d".repeat(64))
+        }),
+        ("terminal", |r| r.terminal_observed = true),
+        ("replay", |r| r.idempotent = true),
+        ("cancel", |r| {
+            r.cancel_reason = Some("cancelled".to_string())
+        }),
+        ("cancel acknowledgement", |r| {
+            r.cancel_ack_deadline_ms = Some(50)
+        }),
+    ];
+    let (config, binding, handoff, dispatched) = original_dispatch_fixture();
+    for (name, mutate) in cases {
+        let mut retained =
+            RetainedIntelligenceRun::from_handoff(&config, &binding, handoff.clone()).unwrap();
+        let mut changed = dispatched.clone();
+        mutate(&mut changed);
+        assert_ne!(changed, dispatched, "mutation {name} must be effective");
+        assert!(
+            retained.accept_dispatch(&changed).is_err(),
+            "accepted {name}"
+        );
+    }
+}
+
+#[test]
+fn dispatch_revision_overflow_and_invalid_handoff_are_rejected() {
+    let (config, mut binding, mut handoff, dispatched) = original_dispatch_fixture();
+    handoff.revision = u64::MAX;
+    binding.expected_revision = u64::MAX;
+    let mut retained = RetainedIntelligenceRun::from_handoff(&config, &binding, handoff).unwrap();
+    assert!(retained.accept_dispatch(&dispatched).is_err());
+    let (config, binding, mut handoff, _dispatched) = original_dispatch_fixture();
+    handoff.phase = AgentRunPhase::Dispatched;
+    assert!(RetainedIntelligenceRun::from_handoff(&config, &binding, handoff).is_err());
+}

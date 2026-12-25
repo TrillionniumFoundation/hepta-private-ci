@@ -14,6 +14,10 @@ use codex_hepta_paths::HeptaFleetRoot;
 
 use crate::AgentdError;
 
+#[cfg(unix)]
+#[path = "config_checkpointed_objective.rs"]
+mod checkpointed_objective;
+
 #[path = "config_finite_application.rs"]
 mod finite_application;
 
@@ -182,6 +186,8 @@ pub struct AgentdConfig {
     evidence_recovery_frontier_file: Option<PathBuf>,
     evidence_recovery_frontier_trust_file: Option<PathBuf>,
     objective_profile_file: Option<PathBuf>,
+    #[cfg(unix)]
+    checkpointed_objective_owner: Option<checkpointed_objective::CheckpointedObjectiveOwnerConfig>,
     notes_objective: Option<crate::AgentdNotesObjectiveConfig>,
     desktop_objective: Option<crate::AgentdDesktopObjectiveConfig>,
     original_notes_seed_only: bool,
@@ -386,6 +392,8 @@ impl AgentdConfig {
             evidence_recovery_frontier_file: None,
             evidence_recovery_frontier_trust_file: None,
             objective_profile_file: None,
+            #[cfg(unix)]
+            checkpointed_objective_owner: None,
             notes_objective: None,
             desktop_objective: None,
             original_notes_seed_only: false,

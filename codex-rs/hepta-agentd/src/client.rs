@@ -205,6 +205,35 @@ impl AgentdClient {
         }
     }
 
+    /// Use only an explicitly selected checkpointed compatibility owner.
+    /// The normal Objective route and its historical readback remain separate.
+    pub async fn checkpointed_objective_start(
+        &self,
+        request: AuthBusObjectiveIngress,
+    ) -> Result<crate::CheckpointedObjectiveStartOutcome, AgentdError> {
+        match self
+            .send(AgentdRequest::checkpointed_objective_start(
+                self.request_id(),
+                self.spawn_generation,
+                request,
+            ))
+            .await?
+            .payload
+        {
+            AgentdPayload::CheckpointedObjectiveRun(receipt) => {
+                Ok(crate::CheckpointedObjectiveStartOutcome::Admitted { receipt })
+            }
+            AgentdPayload::ObjectiveConflict {
+                run_id,
+                conflict_digest,
+            } => Ok(crate::CheckpointedObjectiveStartOutcome::Conflict {
+                run_id,
+                conflict_digest,
+            }),
+            payload => unexpected(payload),
+        }
+    }
+
     /// Read one exact request's historical publication. This never retries the
     /// request and cannot prove non-admission or an external-effect outcome.
     pub async fn objective_admission(

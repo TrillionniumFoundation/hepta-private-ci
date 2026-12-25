@@ -323,6 +323,17 @@ impl AgentdState {
                         .map_err(AgentdError::Protocol)?,
                     );
                 }
+                #[cfg(unix)]
+                if self.checkpointed_objective_runtime.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            "objective.checkpointed.start",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
                 if self.native_memory_cell.get().is_some() {
                     capabilities.push(
                         crate::AgentdCapability::new(
@@ -403,6 +414,43 @@ impl AgentdState {
                         socket_path: self.identity.app_server_socket.clone(),
                         transport: SessionTransport::CodexAppServerWebsocketOverUds,
                     })
+                }
+            }
+            crate::AgentdMethod::CheckpointedObjectiveStart { request } => {
+                #[cfg(unix)]
+                {
+                    let Some(host) = self.checkpointed_objective_runtime.get() else {
+                        return self.response_with_payload(
+                            request_id,
+                            current_generation,
+                            AgentdPayload::Error {
+                                code: "checkpointed_objective_unavailable".to_string(),
+                                message: "no checkpointed compatibility owner is configured"
+                                    .to_string(),
+                            },
+                        );
+                    };
+                    match host.submit(self, request, current_generation).await? {
+                        crate::checkpointed_objective_host::ObjectiveStartResult::Admitted(
+                            receipt,
+                        ) => AgentdPayload::CheckpointedObjectiveRun(receipt),
+                        crate::checkpointed_objective_host::ObjectiveStartResult::Conflict {
+                            run_id,
+                            conflict_digest,
+                        } => AgentdPayload::ObjectiveConflict {
+                            run_id,
+                            conflict_digest,
+                        },
+                    }
+                }
+                #[cfg(not(unix))]
+                {
+                    let _ = request;
+                    AgentdPayload::Error {
+                        code: "checkpointed_objective_unavailable".to_string(),
+                        message: "checkpointed compatibility owner is unavailable on this platform"
+                            .to_string(),
+                    }
                 }
             }
             crate::AgentdMethod::ObjectiveStart { request } => {
@@ -1790,3 +1838,9 @@ fn now_seconds() -> Result<i64, AgentdError> {
     i64::try_from(seconds)
         .map_err(|_| AgentdError::Protocol("system clock exceeds i64 seconds".to_string()))
 }
+
+#[cfg(all(test, unix))]
+#[path = "state_run_control.rs"]
+mod run_control;
+#[cfg(all(test, unix))]
+pub(crate) use run_control::InstanceCommand;

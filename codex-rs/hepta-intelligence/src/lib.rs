@@ -109,6 +109,8 @@ pub use outcome_credit_v2::append_observed_outcome_v2;
 pub use outcome_credit_v2::append_outcome_credit_v2;
 pub use outcome_credit_v2::read_outcome_credit_history_v1;
 
+#[path = "checkpointed_objective_run.rs"]
+pub mod checkpointed_objective_run;
 mod objective_run;
 
 pub use ndu_stochastic_admission::NduStochasticAdmissionError;

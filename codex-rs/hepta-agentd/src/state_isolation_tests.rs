@@ -1006,3 +1006,51 @@ async fn late_readiness_cannot_reopen_a_draining_agent() -> anyhow::Result<()> {
     }
     Ok(())
 }
+
+#[cfg(unix)]
+pub(super) fn fixture_with_constructor(
+    construct: impl FnOnce(AgentdIdentity, FleetRegistry, usize) -> Result<AgentdState, AgentdError>,
+) -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
+    let temp = tempfile::tempdir()?;
+    let root = temp.path().canonicalize()?;
+    #[cfg(unix)]
+    fs::set_permissions(&root, fs::Permissions::from_mode(0o700))?;
+    let fleet_path = root.join("fleet");
+    let fleet_root = HeptaFleetRoot::parse(fleet_path.clone())?;
+    let registry = FleetRegistry::initialize(fleet_root.clone())?;
+    let workspace = root.join("workspace");
+    fs::create_dir(&workspace)?;
+    let agent_id = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")?;
+    let manifest = AgentManifest::new(
+        agent_id.clone(),
+        WorkspaceBinding::new(&workspace, &fleet_root)?,
+        ResourceBudget::local_default(),
+    )?;
+    let record = registry.register(manifest)?;
+    registry.compare_and_transition(
+        &agent_id,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
+    let identity = AgentdIdentity {
+        agent_id,
+        layout: record.layout.clone(),
+        spawn_generation: 1,
+        fleet_root: fleet_path,
+        workspace,
+        resources: record.manifest.resources,
+        home_root: record.layout.home_root().to_path_buf(),
+        run_root: record.layout.run_root().to_path_buf(),
+        control_socket: record.layout.agentd_control_socket().to_path_buf(),
+        app_server_socket: record.layout.app_server_socket().to_path_buf(),
+    };
+    let state = construct(identity, registry.clone(), /*event_capacity*/ 16)?;
+    registry.compare_and_transition(
+        &state.identity.agent_id,
+        /*expected_generation*/ 1,
+        AgentLifecycle::Running,
+    )?;
+    state.refresh_generation()?;
+    state.mark_app_server_ready()?;
+    Ok((temp, registry, state))
+}

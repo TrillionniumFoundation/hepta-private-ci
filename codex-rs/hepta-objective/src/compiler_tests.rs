@@ -341,3 +341,65 @@ fn persisted_semantic_bytes_recompute_objective_digest() {
         ))
     );
 }
+
+#[test]
+fn scalar_conflict_replays_the_published_full_set_core() {
+    let mut source = envelope();
+    source.constraints = [
+        ("a-lower", "a", ConstraintRelation::AtLeast, 2),
+        ("a-upper", "a", ConstraintRelation::AtMost, 1),
+        ("z-lower", "z", ConstraintRelation::AtLeast, 2),
+        ("z-upper", "z", ConstraintRelation::AtMost, 1),
+    ]
+    .into_iter()
+    .map(|(name, axis, relation, bound)| Constraint {
+        id: id(name),
+        class: ConstraintClass::Task,
+        axis: id(axis),
+        relation,
+        bound: FixedQ32::from_raw(bound),
+        evidence_source: id("request-1"),
+    })
+    .collect();
+
+    // Generate the receipt from the typed source through the compatibility
+    // compiler; do not accept an arbitrary stored core or digest as evidence.
+    let published = must_err(must(compile(source.clone())));
+    assert_eq!(
+        published.conflicting_ids,
+        vec![id("z-lower"), id("z-upper")]
+    );
+    assert_eq!(
+        published.conflict_digest,
+        Digest32::of_bytes(&super::canonical_native_objective_conflict_bytes_v1(
+            &published
+        ))
+    );
+    let replayed = must_err(must(super::compile_with_published_conflict(
+        source.clone(),
+        Some(published.conflict_digest),
+    )));
+    assert_eq!(replayed, published);
+
+    let mut reordered = source.clone();
+    reordered.constraints.reverse();
+    assert_eq!(
+        must_err(must(super::compile_with_published_conflict(
+            reordered,
+            Some(published.conflict_digest),
+        ))),
+        published
+    );
+
+    // The prior digest cannot force the old z-core after the source changes.
+    source
+        .constraints
+        .retain(|constraint| constraint.axis == id("a"));
+    source.source_digest = Digest32::of_bytes(b"changed-scalar-source");
+    let changed = must_err(must(super::compile_with_published_conflict(
+        source,
+        Some(published.conflict_digest),
+    )));
+    assert_eq!(changed.conflicting_ids, vec![id("a-lower"), id("a-upper")]);
+    assert_ne!(changed.conflict_digest, published.conflict_digest);
+}

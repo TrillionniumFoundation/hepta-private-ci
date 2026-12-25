@@ -400,6 +400,8 @@ pub use codex_hepta_agent_protocol::OrdinaryMemoryQueryV1;
 pub use codex_hepta_agent_protocol::OrdinaryMemoryReadOutcomeV1;
 pub use codex_hepta_agent_protocol::OrdinaryMemoryResponseV1;
 pub use codex_hepta_agent_protocol::OrdinaryMemoryResultV1;
+#[cfg(unix)]
+mod checkpointed_objective_host;
 mod cognitive_bootstrap;
 mod cognitive_context;
 mod cognitive_neural_bootstrap;
@@ -533,6 +535,8 @@ mod neuron_v13_generation_update_runtime;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
 mod objective_input_replay;
+#[cfg(any(unix, test))]
+mod objective_publication_validation;
 mod objective_runtime;
 mod plasticity_anchor_journal;
 mod plasticity_host;
@@ -674,6 +678,8 @@ pub use codex_hepta_agent_protocol::AutomationEffectReconcileSnapshot;
 pub use codex_hepta_agent_protocol::AutomationEffectReconcileState;
 pub use codex_hepta_agent_protocol::AutomationEffectSnapshot;
 pub use codex_hepta_agent_protocol::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY;
+pub use codex_hepta_agent_protocol::CheckpointedObjectiveRunAdmission;
+pub use codex_hepta_agent_protocol::CheckpointedObjectiveStartOutcome;
 pub use codex_hepta_agent_protocol::CognitiveContextItem;
 pub use codex_hepta_agent_protocol::CognitiveContextPlan;
 pub use codex_hepta_agent_protocol::CognitiveContextRevalidation;
@@ -703,6 +709,7 @@ pub use codex_hepta_agent_protocol::ObjectiveAdmissionUnknownReason;
 pub use codex_hepta_agent_protocol::ObjectiveJournalAnchor;
 pub use codex_hepta_agent_protocol::ObjectivePublicationOutcome;
 pub use codex_hepta_agent_protocol::ObjectiveRunAdmission;
+pub use codex_hepta_agent_protocol::ObjectiveRunExecutionBinding;
 pub use codex_hepta_agent_protocol::ObjectiveStartOutcome;
 pub use codex_hepta_agent_protocol::ReadinessSnapshot;
 pub use codex_hepta_agent_protocol::SessionIngress;

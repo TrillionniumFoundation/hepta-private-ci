@@ -98,6 +98,10 @@ async fn run_with_admitted_evidence_store(
     recovered_evidence_store: codex_hepta_evidence::HeptaEvidenceStore,
     borrowed_provider_auth_store: Option<codex_app_server::BorrowedProviderAuthStore>,
 ) -> Result<(), AgentdError> {
+    #[cfg(unix)]
+    config.require_checkpointed_objective_compatibility()?;
+    #[cfg(unix)]
+    let checkpointed_objective = config.checkpointed_objective_owner();
     let notes_objective = config.notes_objective();
     let desktop_objective = config.desktop_objective();
     if notes_objective.is_some() || desktop_objective.is_some() {
@@ -178,6 +182,12 @@ async fn run_with_admitted_evidence_store(
     if objective_profile_file.is_some() && trust_file.is_none() {
         return Err(AgentdError::Invalid(
             "objective profile requires explicit AuthBus trust configuration".to_string(),
+        ));
+    }
+    #[cfg(unix)]
+    if checkpointed_objective.is_some() && trust_file.is_none() {
+        return Err(AgentdError::Invalid(
+            "checkpointed objective requires explicit AuthBus trust configuration".to_string(),
         ));
     }
     let checkpoint_file = config
@@ -455,6 +465,29 @@ async fn run_with_admitted_evidence_store(
             .objective_runtime
             .set(host)
             .map_err(|_| AgentdError::Protocol("objective runtime already attached".to_string()))?;
+        state.refresh_generation()?;
+    }
+    #[cfg(unix)]
+    if let Some(owner) = checkpointed_objective {
+        state.refresh_generation()?;
+        let host = Arc::new(
+            crate::checkpointed_objective_host::ObjectiveRuntimeHost::open(
+                &identity,
+                &owner.profile_file,
+                owner.checkpoint_file,
+            )?,
+        );
+        host.reconcile(
+            &state,
+            state.current_generation()?,
+            crate::authbus_ingress::now_ms()?,
+        )?;
+        state
+            .checkpointed_objective_runtime
+            .set(host)
+            .map_err(|_| {
+                AgentdError::Protocol("checkpointed objective owner already attached".to_string())
+            })?;
         state.refresh_generation()?;
     }
     let cognitive_runtime = match production_writer_host.as_ref() {
@@ -1020,6 +1053,14 @@ pub(crate) async fn monitor_runtime(
                 Ok(()) => {
                     state.mark_app_server_ready()?;
                     if let Some(host) = state.objective_runtime.get() {
+                        host.reconcile(
+                            &state,
+                            state.current_generation()?,
+                            crate::authbus_ingress::now_ms()?,
+                        )?;
+                    }
+                    #[cfg(unix)]
+                    if let Some(host) = state.checkpointed_objective_runtime.get() {
                         host.reconcile(
                             &state,
                             state.current_generation()?,

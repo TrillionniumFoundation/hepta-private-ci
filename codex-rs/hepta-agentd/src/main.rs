@@ -45,6 +45,8 @@ fn main() -> anyhow::Result<()> {
             let mut plasticity_bootstrap_descriptor: Option<PathBuf> = None;
             let mut plasticity_bootstrap_descriptor_digest: Option<Digest32> = None;
             let mut objective_profile = None;
+            let mut checkpointed_objective_profile = None;
+            let mut checkpointed_objective_checkpoint = None;
             let mut app_server_profile = None;
             let mut authbus_checkpoint = None;
             let mut evidence_trust = None;
@@ -173,6 +175,18 @@ fn main() -> anyhow::Result<()> {
                         "duplicate --objective-profile-file"
                     );
                     objective_profile = Some(path);
+                } else if flag == "--checkpointed-objective-profile-file" {
+                    anyhow::ensure!(
+                        checkpointed_objective_profile.is_none(),
+                        "duplicate --checkpointed-objective-profile-file"
+                    );
+                    checkpointed_objective_profile = Some(path);
+                } else if flag == "--checkpointed-objective-checkpoint-file" {
+                    anyhow::ensure!(
+                        checkpointed_objective_checkpoint.is_none(),
+                        "duplicate --checkpointed-objective-checkpoint-file"
+                    );
+                    checkpointed_objective_checkpoint = Some(path);
                 } else if flag == "--automation-effect-host-file" {
                     anyhow::ensure!(
                         automation_effect_host.is_none(),
@@ -223,6 +237,27 @@ fn main() -> anyhow::Result<()> {
             }
             if let Some(path) = objective_profile {
                 config = config.with_objective_profile_file(path.into());
+            }
+            match (
+                checkpointed_objective_profile,
+                checkpointed_objective_checkpoint,
+            ) {
+                (None, None) => {}
+                (Some(profile), Some(checkpoint)) => {
+                    #[cfg(unix)]
+                    {
+                        config = config
+                            .with_checkpointed_objective_owner(profile.into(), checkpoint.into())?;
+                    }
+                    #[cfg(not(unix))]
+                    {
+                        let _ = (profile, checkpoint);
+                        anyhow::bail!("checkpointed objective compatibility owner requires Unix");
+                    }
+                }
+                _ => anyhow::bail!(
+                    "--checkpointed-objective-profile-file and --checkpointed-objective-checkpoint-file must be configured together"
+                ),
             }
             if let Some(path) = evidence_trust {
                 config = config.with_evidence_trust_file(path.into());

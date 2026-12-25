@@ -38,7 +38,10 @@ pub use authbus::AuthBusTextBody;
 pub use authbus::AuthBusTextIngress;
 pub use authbus::AuthBusTextState;
 pub use authbus::AuthBusTextStatus;
+pub use authbus::CheckpointedObjectiveRunAdmission;
+pub use authbus::CheckpointedObjectiveStartOutcome;
 pub use authbus::ObjectiveRunAdmission;
+pub use authbus::ObjectiveRunExecutionBinding;
 pub use authbus::ObjectiveStartOutcome;
 pub use automation_chain_observation::AUTOMATION_EFFECT_CHAIN_OBSERVATION_VERSION;
 pub use automation_chain_observation::AutomationEffectTaskAcceptanceV1;
@@ -340,6 +343,20 @@ impl AgentdRequest {
             request_id,
             spawn_generation,
             method: AgentdMethod::ObjectiveStart { request },
+        }
+    }
+
+    /// Select only the separately configured checkpointed compatibility owner.
+    pub fn checkpointed_objective_start(
+        request_id: u64,
+        spawn_generation: u64,
+        request: AuthBusObjectiveIngress,
+    ) -> Self {
+        Self {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id,
+            spawn_generation,
+            method: AgentdMethod::CheckpointedObjectiveStart { request },
         }
     }
 
@@ -667,6 +684,9 @@ pub enum AgentdMethod {
     ObjectiveStart {
         request: AuthBusObjectiveIngress,
     },
+    CheckpointedObjectiveStart {
+        request: AuthBusObjectiveIngress,
+    },
     ObjectiveAdmission {
         query: ObjectiveAdmissionQuery,
     },
@@ -905,6 +925,7 @@ pub enum AgentdPayload {
     Drain(DrainSnapshot),
     SessionIngress(SessionIngress),
     ObjectiveRun(ObjectiveRunAdmission),
+    CheckpointedObjectiveRun(CheckpointedObjectiveRunAdmission),
     ObjectiveAdmission {
         outcome: ObjectiveAdmissionOutcome,
     },
@@ -1649,3 +1670,7 @@ mod objective_tests;
 #[cfg(test)]
 #[path = "automation_effect_chain_tests.rs"]
 mod automation_effect_chain_tests;
+
+#[cfg(test)]
+#[path = "checkpointed_objective_tests.rs"]
+mod checkpointed_objective_tests;

@@ -1663,3 +1663,6 @@ impl AgentdIntelligenceProductRunnerV1 {
             .map_err(AgentdIntelligenceLedgerError::Ledger)
     }
 }
+
+#[path = "objective_publication_validation_tests.rs"]
+mod objective_publication_validation;
