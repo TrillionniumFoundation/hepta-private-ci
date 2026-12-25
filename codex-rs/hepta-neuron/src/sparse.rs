@@ -14,6 +14,13 @@ use crate::CellStateSplitError;
 use crate::CellStateSplitPlanV1;
 use crate::cell_split::build_validated_child_state_v1;
 
+#[path = "sparse_split_seed.rs"]
+mod split_seed;
+
+#[cfg(test)]
+#[path = "sparse_split_seed_tests.rs"]
+mod split_seed_tests;
+
 const Q: i64 = 1 << 24;
 const H: i64 = 8 * Q;
 const ELIGIBILITY_L1: i64 = 4 * Q;
@@ -177,6 +184,32 @@ impl SparseConfig {
 }
 
 impl SparseCheckpoint {
+    /// Logical field bytes for the fixed composite observation, not heap/RSS.
+    /// Count all five private vectors before the observation can clone them.
+    pub(crate) fn cell_readset_material_bytes(&self) -> Result<usize, SparseError> {
+        let width = self.temporal.len();
+        let vectors = [
+            &self.temporal,
+            &self.activation,
+            &self.activity,
+            &self.threshold,
+            &self.eligibility,
+        ];
+        if !(5..=256).contains(&width) || vectors.iter().any(|values| values.len() != width) {
+            return Err(SparseError::InvalidCheckpoint);
+        }
+        // Seven digests, projection count, sequence/time, and five u64 lengths.
+        vectors
+            .into_iter()
+            .try_fold(7_usize * 32 + 4 + 2 * 8 + 5 * 8, |sum, values| {
+                values
+                    .len()
+                    .checked_mul(8)
+                    .and_then(|bytes| sum.checked_add(bytes))
+                    .ok_or(SparseError::InvalidCheckpoint)
+            })
+    }
+
     pub fn digest(&self) -> Digest32 {
         self.digest
     }

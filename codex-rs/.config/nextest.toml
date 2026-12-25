@@ -127,3 +127,12 @@ retries = 0
 filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 6 }
+
+# Each scenario keeps its own fleet concurrent. Nextest runs the two scenarios
+# in separate processes, so their in-process semaphore cannot serialize them.
+[test-groups.hepta_agentd_rolling_fleet]
+max-threads = 1
+
+[[profile.default.overrides]]
+filter = 'package(codex-hepta-agentd) & binary(=five_agent_rolling_upgrade)'
+test-group = 'hepta_agentd_rolling_fleet'

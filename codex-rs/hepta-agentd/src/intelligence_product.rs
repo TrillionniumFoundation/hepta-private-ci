@@ -6,8 +6,10 @@
 //! fact. Only the Agentd caller, after a final currentness fence, may publish the
 //! proposal digest or append the exact Decision/Outcome event.
 //!
-//! A timed-out worker may finish pure computation later, but its result is
-//! dropped and it has no effect/ledger capability. Durable ledger uncertainty is
+//! A timed-out worker may still finish a Cell journal write; timeout does not
+//! prove unchanged state. Its dispatch result is dropped, its permit remains
+//! held, and only original-request readback may recover the Cell. It has no
+//! external effect/learning-ledger capability. Durable ledger uncertainty is
 //! represented explicitly and reconciled only by replaying the exact event with
 //! its original predecessor through a freshly recovered journal.
 
@@ -29,8 +31,10 @@ use codex_hepta_types::FixedQ32;
 #[path = "intelligence_evaluation.rs"]
 mod evaluation;
 pub use evaluation::AgentdEvaluationBindingV1;
-use evaluation::AgentdEvaluationSessionV1;
+use evaluation::AgentdEvaluationMaterialV1;
+use evaluation::AgentdEvaluationSourceV1;
 pub use evaluation::AgentdIntelligenceEvaluationError;
+pub use evaluation::AgentdSelectedEvaluationPortV1;
 pub use evaluation::AgentdSignedEvaluationV1;
 pub use evaluation::intelligence_evaluation_binding_payload_v1;
 
@@ -231,6 +235,12 @@ pub struct AgentdIntelligenceOwnerInputsV1 {
 }
 
 struct AgentdOwnerPortsV1 {
+    cell_stage: Option<(
+        crate::AgentdCanonicalCellScopesV1,
+        crate::AgentdCanonicalCellStageV3,
+    )>,
+    cell_policy: Option<crate::AgentdCellScoredPolicyV1>,
+    cell_execution: Option<(tokio::runtime::Handle, Instant)>,
     objective_envelope: Option<ObjectiveSourceEnvelopeV1>,
     objective_profile: Option<ObjectiveAdmissionProfileV1>,
     objective_context: Option<ObjectiveAdmissionContextV1>,
@@ -245,16 +255,19 @@ struct AgentdOwnerPortsV1 {
     intuition_request: Option<CalibratedDecisionRequestV1>,
     context_request: Option<CompilationRequest>,
     evaluation_request: Option<EvaluationRequest>,
-    evaluation_session: Option<AgentdEvaluationSessionV1>,
+    evaluation_source: Option<AgentdEvaluationSourceV1>,
     selected_candidate: Option<StableId>,
 }
 
 impl AgentdOwnerPortsV1 {
     fn new(
         value: AgentdIntelligenceOwnerInputsV1,
-        evaluation_session: Option<AgentdEvaluationSessionV1>,
+        evaluation_source: Option<AgentdEvaluationSourceV1>,
     ) -> Self {
         Self {
+            cell_stage: None,
+            cell_policy: None,
+            cell_execution: None,
             objective_envelope: Some(value.objective_envelope),
             objective_profile: Some(value.objective_profile),
             objective_context: Some(value.objective_context),
@@ -269,7 +282,7 @@ impl AgentdOwnerPortsV1 {
             intuition_request: Some(value.intuition_request),
             context_request: Some(value.context_request),
             evaluation_request: Some(value.evaluation_request),
-            evaluation_session,
+            evaluation_source,
             selected_candidate: None,
         }
     }
@@ -414,6 +427,91 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
+        if let Some((scopes, mut stage)) = self.cell_stage.take() {
+            let template = Self::take(&mut self.intuition_request, input.stage, "policy template")?;
+            let started = Instant::now();
+            let (runtime, deadline) = self
+                .cell_execution
+                .as_ref()
+                .ok_or_else(|| Self::reject(input.stage, "missing managed Cell worker"))?;
+            let execution =
+                crate::AgentdCellStageExecutionV1::new(runtime.clone(), *deadline, input)?;
+            let completed = stage.complete_in_worker(input, template.clone(), execution)?;
+            let (output, policy) = match (&scopes, completed) {
+                (
+                    crate::AgentdCanonicalCellScopesV1::Single(scope),
+                    crate::intelligence_canonical_cell_v3::CanonicalCellCompletionV3::Sparse(
+                        completed,
+                    ),
+                ) => {
+                    if &completed.features.checkpoint().partition_snapshot.scope != scope
+                        || !completed.binds(input, &template)
+                    {
+                        return Err(Self::reject(input.stage, "committed Cell input changed"));
+                    }
+                    (
+                        completed.features.feature_snapshot_digest(),
+                        completed.policy,
+                    )
+                }
+                (
+                    crate::AgentdCanonicalCellScopesV1::Single(scope),
+                    crate::intelligence_canonical_cell_v3::CanonicalCellCompletionV3::MemPair(
+                        completed,
+                    ),
+                ) => {
+                    if &completed.features.checkpoint().partition_snapshot.scope != scope
+                        || !completed.binds(input, &template)
+                    {
+                        return Err(Self::reject(input.stage, "committed MEM input changed"));
+                    }
+                    (
+                        completed.features.feature_snapshot_digest(),
+                        completed.policy,
+                    )
+                }
+                (
+                    crate::AgentdCanonicalCellScopesV1::SparseMem { sparse, mem },
+                    crate::intelligence_canonical_cell_v3::CanonicalCellCompletionV3::SparseMem(
+                        completed,
+                    ),
+                ) => {
+                    if &completed.features.readset().sparse.partition_snapshot.scope != sparse
+                        || &completed.features.readset().mem.partition_snapshot.scope != mem
+                        || !completed.binds(input, &template)
+                    {
+                        return Err(Self::reject(
+                            input.stage,
+                            "committed Sparse/MEM input changed",
+                        ));
+                    }
+                    (
+                        completed.features.feature_snapshot_digest(),
+                        completed.policy,
+                    )
+                }
+                (
+                    crate::AgentdCanonicalCellScopesV1::Single(_),
+                    crate::intelligence_canonical_cell_v3::CanonicalCellCompletionV3::SparseMem(_),
+                )
+                | (
+                    crate::AgentdCanonicalCellScopesV1::SparseMem { .. },
+                    crate::intelligence_canonical_cell_v3::CanonicalCellCompletionV3::Sparse(_)
+                    | crate::intelligence_canonical_cell_v3::CanonicalCellCompletionV3::MemPair(_),
+                ) => {
+                    return Err(Self::reject(input.stage, "typed Cell scopes changed"));
+                }
+            };
+            Self::within_budget(input, started)?;
+            self.intuition_request = Some(policy.request.clone());
+            self.cell_policy = Some(policy);
+            return Self::receipt(
+                input,
+                "neuron.runtime",
+                output,
+                CanonicalPortDecisionV1::Continue,
+            );
+        }
         let config = Self::take(&mut self.neural_config, input.stage, "neural config")?;
         let tick = Self::take(&mut self.neural_tick, input.stage, "neural tick")?;
         let previous = Self::take(&mut self.neural_previous, input.stage, "neural previous")?;
@@ -469,10 +567,25 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             input.stage,
             "intuition request",
         )?;
+        if self
+            .cell_policy
+            .as_ref()
+            .is_some_and(|policy| policy.request != request)
+        {
+            return Err(Self::reject(input.stage, "consumed Cell policy changed"));
+        }
         if request.objective_digest != input.objective_digest {
             return Err(Self::reject(input.stage, "intuition objective"));
         }
         let started = Instant::now();
+        if let Some(policy) = &self.cell_policy {
+            let (output, decision) = policy.decide(request)?;
+            Self::within_budget(input, started)?;
+            if let CanonicalPortDecisionV1::Selected { candidate_id, .. } = &decision {
+                self.selected_candidate = Some(candidate_id.clone());
+            }
+            return Self::receipt(input, "intuition.policy", output, decision);
+        }
         let receipt = decide_calibrated_v2(request)
             .map_err(|_| Self::reject(input.stage, "intuition decision"))?;
         Self::within_budget(input, started)?;
@@ -533,22 +646,16 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             input.stage,
             "evaluation request",
         )?;
-        if request.objective_digest != input.objective_digest
-            || self.selected_candidate.as_ref() != Some(&request.candidate_id)
-        {
-            return Err(Self::reject(input.stage, "evaluation binding"));
-        }
-        let session = Self::take(
-            &mut self.evaluation_session,
+        let candidate = self
+            .selected_candidate
+            .as_ref()
+            .ok_or_else(|| Self::reject(input.stage, "selected candidate"))?;
+        let source = Self::take(
+            &mut self.evaluation_source,
             input.stage,
             "signed evaluation",
         )?;
-        let started = Instant::now();
-        let now = wall_clock_ms().map_err(|_| Self::reject(input.stage, "evaluation clock"))?;
-        let receipt = session
-            .evaluate(input, &request.candidate_id, now)
-            .map_err(|_| Self::reject(input.stage, "signed evaluation binding or evidence"))?;
-        Self::within_budget(input, started)?;
+        let receipt = source.evaluate(input, candidate, request)?;
         Self::receipt(
             input,
             "learning.eval",
@@ -608,6 +715,8 @@ pub enum AgentdIntelligenceProductError {
     CandidateSetMismatch,
     Clock,
     InvalidAuthorityVerifier,
+    MissingCellPolicy,
+    CellRunBindingMismatch,
     Run(crate::AgentRunError),
 }
 
@@ -629,6 +738,10 @@ pub struct AgentdIntelligenceProductRunnerV1 {
 
 #[path = "intelligence_product_runner.rs"]
 mod runner;
+pub use runner::AgentdPreparedCellRunV1;
+
+#[path = "intelligence_deadline.rs"]
+mod deadline;
 
 fn authority_signing_payload(
     file: &IntelligenceAuthorityFileV1,

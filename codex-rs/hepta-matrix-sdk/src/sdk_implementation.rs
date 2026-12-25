@@ -77,7 +77,7 @@ impl MatrixSdkClient {
             .map_err(|_| MatrixSdkError::Authentication)?;
         persist_session(sidecar.paths.session(), &session)?;
         sidecar.verify_authenticated_identity()?;
-        sidecar.enable_event_cache()?;
+        sidecar.verify_event_cache()?;
         Ok(sidecar)
     }
 
@@ -115,7 +115,7 @@ impl MatrixSdkClient {
         verify_session_identity(&sidecar.config, &session)?;
         persist_session(sidecar.paths.session(), &session)?;
         sidecar.verify_authenticated_identity()?;
-        sidecar.enable_event_cache()?;
+        sidecar.verify_event_cache()?;
         Ok((sidecar, session))
     }
 
@@ -147,7 +147,7 @@ impl MatrixSdkClient {
             .await;
             if matches!(restore, Ok(Ok(()))) {
                 sidecar.verify_authenticated_identity()?;
-                sidecar.enable_event_cache()?;
+                sidecar.verify_event_cache()?;
                 return Ok((sidecar, session));
             }
         }
@@ -320,11 +320,13 @@ impl MatrixSdkClient {
         result
     }
 
-    fn enable_event_cache(&self) -> Result<(), MatrixSdkError> {
+    fn verify_event_cache(&self) -> Result<(), MatrixSdkError> {
+        // SDK 0.20 enables the cache by default and exposes its availability.
+        // Session activation still requires it for the durable sync boundary.
         self.client
             .event_cache()
-            .subscribe()
-            .map_err(|_| MatrixSdkError::Initialization)
+            .map(|_| ())
+            .ok_or(MatrixSdkError::Initialization)
     }
 
     fn verify_authenticated_identity(&self) -> Result<(), MatrixSdkError> {
@@ -514,10 +516,7 @@ fn classify_connect_error(
     }
 }
 
-fn error_chain_contains(
-    error: &(dyn StdError + 'static),
-    needles: &[&str],
-) -> bool {
+fn error_chain_contains(error: &(dyn StdError + 'static), needles: &[&str]) -> bool {
     let mut current = Some(error);
     while let Some(error) = current {
         let message = error.to_string().to_ascii_lowercase();
@@ -767,10 +766,7 @@ mod tests {
         assert_send_sync::<MatrixSdkClient>();
         assert_eq!(classify_http_status(403), MatrixTransportError::Permanent);
         assert_eq!(classify_http_status(404), MatrixTransportError::Permanent);
-        assert_eq!(
-            classify_http_status(408),
-            MatrixTransportError::ReadTimeout
-        );
+        assert_eq!(classify_http_status(408), MatrixTransportError::ReadTimeout);
         assert_eq!(
             classify_http_status(429),
             MatrixTransportError::RateLimited { retry_after_ms: 0 }
