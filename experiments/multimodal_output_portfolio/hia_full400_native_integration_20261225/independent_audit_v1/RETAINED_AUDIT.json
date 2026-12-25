@@ -1,0 +1,3405 @@
+{
+  "schema": "hepta.hia.full400.independent-retained-audit.v1",
+  "created_utc": "2026-12-25T17:12:30.851026+00:00",
+  "audit_mode": "stdlib-only retained ZIP/JSON/NPY/Git-byte inspection",
+  "scientific_reexecution": false,
+  "model_imports": 0,
+  "model_forwards": 0,
+  "native_library_loads": 0,
+  "hia_tool_calls": 0,
+  "files_modified_in_originals": 0,
+  "audited_repository_pin": "f2744208ea40a056303bd1c8832b9bad3752b00e",
+  "checks": {
+    "complete_archive": {
+      "payload_files": 65,
+      "manifest_inclusive_members": 66,
+      "manifest_sha256": "9e35f910e9cb0404f21f2ab2f8ad4dd76dc0eccffbcd984e85fc07e052e51ce2",
+      "all_sha256_and_bytes_passed": true
+    },
+    "public_archive": {
+      "payload_files": 64,
+      "manifest_inclusive_members": 65,
+      "manifest_sha256": "ce2f3ec7e7ac3c298c7b693c18bb3f1fdb76eb4ea1b1f41ca613aaa51f9ca8a1",
+      "all_sha256_and_bytes_passed": true
+    },
+    "upstream_closure": {
+      "payload_files": 133,
+      "manifest_inclusive_members": 134,
+      "manifest_sha256": "152d82ea9ac92b74a9fceae437688e82dcb4464e1c949dfaa3317d82bf8cab05",
+      "all_sha256_and_bytes_passed": true
+    },
+    "admitted_inputs": {
+      "files": 138,
+      "verified": true
+    },
+    "full400_integration_v1_source": {
+      "sha256": "9d41e644e3d59f91777abde050b90276221fc4979f2673f5caa42974a2c12427",
+      "execution_files": 14,
+      "verified": true
+    },
+    "full400_integration_v2_source": {
+      "sha256": "8a86fc814bb83cfd71b7989d3a517eb42281aef827a2d23b7b59c748d5c9d56b",
+      "execution_files": 19,
+      "verified": true
+    },
+    "git_files": {
+      "pin": "f2744208ea40a056303bd1c8832b9bad3752b00e",
+      "files": 64,
+      "all_blobs_exact": true
+    }
+  },
+  "archives": {
+    "complete": {
+      "bytes": 9333424,
+      "sha256": "e46696a223d6c1717896656e4bca4a7c2021771a812f813af124e65407b6b631"
+    },
+    "public": {
+      "bytes": 149949,
+      "sha256": "1f278e582d310a4a169f90a1e95b25c7cf819e6a9f8ab70af060925bf7c49fa4"
+    },
+    "upstream_closure": {
+      "bytes": 9047641,
+      "sha256": "dabd78d6b1fe55c0f56210396271f54b8b3b01a09074e126e075e7b4c111b269"
+    },
+    "actual_arrays": {
+      "bytes": 666946,
+      "sha256": "37f74d9a9ea8c7ac3bcbbb62233c6a24bcc421f938935e09330619a0db4328b7"
+    },
+    "reference_arrays": {
+      "bytes": 530319,
+      "sha256": "751c3eccb07293050dae3168cfea68eb59c4fd04be715934a7c1569e885f6524"
+    }
+  },
+  "common_payload_exact_count": 63,
+  "source_revision": {
+    "unchanged_files": [
+      "bundle_identity.py",
+      "case_table.py",
+      "stage_inputs.py",
+      "INPUT_MANIFEST.json",
+      "WORKLOAD.json"
+    ],
+    "identifier_only_files": [
+      "native_lazy_runtime.py",
+      "verify_full400.py",
+      "launch.py"
+    ],
+    "functional_loader_files": [
+      "native_binding.py",
+      "linux_uapi.py"
+    ],
+    "scientific_inputs_equal": true,
+    "workload_equal": true,
+    "elf_equal": true
+  },
+  "execution": {
+    "positive_traces": 172,
+    "positive_native_calls": 348,
+    "physical_paths": 42,
+    "ledger_operation_counts": {
+      "depth_0": 28,
+      "encoder_and_initial_state": 172,
+      "hia_actor_and_public_admission": 348,
+      "two_terminal_heads": 172,
+      "depth_1": 112,
+      "selected_innovation_kernel": 176,
+      "qvi_tick": 2816,
+      "depth_2": 32
+    },
+    "positive_work": 3856,
+    "negative_work": 2,
+    "total_validation_work": 3858,
+    "negative_preflight_cases": 10,
+    "negative_paid_unknown_context": 1,
+    "positive_qvi_ticks": 2816,
+    "positive_initializations": 172,
+    "total_initializations_including_negative": 173,
+    "metrics_reconstructed": {
+      "moment": 0.12832875312368433,
+      "external_net_ce": 0.5132899809861702,
+      "gross_terminal_ce": 0.5165810725529202,
+      "mean_work": 6.53125,
+      "maximum_work": 40
+    },
+    "mass_reconstruction_max_error": 0.0,
+    "collapsed_mass_max_error": 6.938893903907228e-18,
+    "terminal_metadata_max_error": 0.0,
+    "native_elf": {
+      "bytes": 13720,
+      "sha256": "d9b37062138dd78386e7f3983b18e1a0b6f4a8992ceea401a18d38dc6512ea68"
+    },
+    "all_native_integer_returns_reconciled": true,
+    "terminals": {
+      "full400_integration_v1": {
+        "status": "failed",
+        "exit_code": 1,
+        "child_reaped": true,
+        "wall_seconds": 0.5213937170010468,
+        "scientific_passed": false,
+        "qualification_sha256": "7b0ce21a1c08c0ae0ca9eea715201c6c38af1b842cfc307d4ee954ece016d5a1"
+      },
+      "full400_integration_v2": {
+        "status": "succeeded",
+        "exit_code": 0,
+        "child_reaped": true,
+        "wall_seconds": 3.452167396000732,
+        "scientific_passed": true,
+        "qualification_sha256": "bdb26335234f522cf9204358fdd9e5e425857dd1170028f301dd33da4da11960"
+      }
+    }
+  },
+  "array_comparison": {
+    "arrays": 520,
+    "state_arrays": 348,
+    "output_arrays": 172,
+    "float64_words": 146424,
+    "dtype_shape_c_order_bytes_equal": true,
+    "finite": true,
+    "records": [
+      {
+        "actual": "c0_r0_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r0_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r1_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r1_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r2_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r2_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r3_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r3_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r4_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r4_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r5_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r5_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r6_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r6_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r7_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r7_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r8_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r8_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r9_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r9_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r10_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r10_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r11_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r11_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r12_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r12_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r13_g0_state.npy",
+        "reference": "selected_0_0_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r13_outputs.npy",
+        "reference": "selected_0_0_outputs.npy",
+        "data_sha256": "35060d4371973c1b0563308c16a8c09a092ef7a4d27849b83d15e7dc1b6d90d0",
+        "words": 42
+      },
+      {
+        "actual": "c0_r14_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r14_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r14_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r15_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r15_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r15_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r16_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r16_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r16_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r17_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r17_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r17_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r18_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r18_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r18_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r19_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r19_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r19_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r20_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r20_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r20_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r21_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r21_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r21_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r22_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r22_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r22_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r23_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r23_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r23_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r24_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r24_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r24_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r25_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r25_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r25_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r26_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r26_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r26_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r27_g0_state.npy",
+        "reference": "selected_0_1_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r27_g1_state.npy",
+        "reference": "selected_0_1_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r27_outputs.npy",
+        "reference": "selected_0_1_outputs.npy",
+        "data_sha256": "9a263659be31f3502fafaff32f7b6d7f6b782dfc3557ba5e84d2f9dd45741b44",
+        "words": 42
+      },
+      {
+        "actual": "c0_r28_g0_state.npy",
+        "reference": "selected_0_2_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r28_g1_state.npy",
+        "reference": "selected_0_2_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r28_g2_state.npy",
+        "reference": "selected_0_2_2_state.npy",
+        "data_sha256": "7ae6c23c460d2e3d8b3c39b20a1c2b5fb568102e9deb5e2fd8feb21c5edd665f",
+        "words": 400
+      },
+      {
+        "actual": "c0_r28_outputs.npy",
+        "reference": "selected_0_2_outputs.npy",
+        "data_sha256": "f81eaba53d4f7a1ed4bee364afb833be16577e362a42fd8a5d67a03b642dfb24",
+        "words": 42
+      },
+      {
+        "actual": "c0_r29_g0_state.npy",
+        "reference": "selected_0_3_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r29_g1_state.npy",
+        "reference": "selected_0_3_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r29_g2_state.npy",
+        "reference": "selected_0_3_2_state.npy",
+        "data_sha256": "b9773dbab9f78bc4862c1c01db8a2a4b62fc0818dd6df87b9e92a8e2ba864ca9",
+        "words": 400
+      },
+      {
+        "actual": "c0_r29_outputs.npy",
+        "reference": "selected_0_3_outputs.npy",
+        "data_sha256": "fb46971c3c808ec205210d6d40ad8bca204ffe8842672a9ed1f277cb0f548c22",
+        "words": 42
+      },
+      {
+        "actual": "c0_r30_g0_state.npy",
+        "reference": "selected_0_4_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r30_g1_state.npy",
+        "reference": "selected_0_4_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r30_g2_state.npy",
+        "reference": "selected_0_4_2_state.npy",
+        "data_sha256": "58449e1e378193de46afd1d716b40a4b01064bb26b6d37ee7cec01275489d02a",
+        "words": 400
+      },
+      {
+        "actual": "c0_r30_outputs.npy",
+        "reference": "selected_0_4_outputs.npy",
+        "data_sha256": "96d5d8c5e4917c57b362ad1cc5b3821d22b1cd434fc5d6db40da65d04996fee3",
+        "words": 42
+      },
+      {
+        "actual": "c0_r31_g0_state.npy",
+        "reference": "selected_0_5_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r31_g1_state.npy",
+        "reference": "selected_0_5_1_state.npy",
+        "data_sha256": "aed5e73a3995656fe7c56590f6a2fdc345ea25084f741c2c157b53ff6ceb35a3",
+        "words": 400
+      },
+      {
+        "actual": "c0_r31_g2_state.npy",
+        "reference": "selected_0_5_2_state.npy",
+        "data_sha256": "96f62f8dac4158554472efda431d9cbd998af68386f7af9a912ba2306c1deeaf",
+        "words": 400
+      },
+      {
+        "actual": "c0_r31_outputs.npy",
+        "reference": "selected_0_5_outputs.npy",
+        "data_sha256": "bddd6af0c1dfb4407de001743ff83da115d025440ab8fefb80458cab59b0ae58",
+        "words": 42
+      },
+      {
+        "actual": "c0_r32_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r32_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r32_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r33_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r33_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r33_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r34_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r34_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r34_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r35_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r35_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r35_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r36_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r36_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r36_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r37_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r37_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r37_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r38_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r38_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r38_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r39_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r39_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r39_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r40_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r40_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r40_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r41_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r41_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r41_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r42_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r42_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r42_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r43_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r43_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r43_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r44_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r44_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r44_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r45_g0_state.npy",
+        "reference": "selected_0_6_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r45_g1_state.npy",
+        "reference": "selected_0_6_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r45_outputs.npy",
+        "reference": "selected_0_6_outputs.npy",
+        "data_sha256": "31c2937603898c38411723a6c00b279fbbecf182eaa7dbff92388501f243073d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r46_g0_state.npy",
+        "reference": "selected_0_7_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r46_g1_state.npy",
+        "reference": "selected_0_7_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r46_g2_state.npy",
+        "reference": "selected_0_7_2_state.npy",
+        "data_sha256": "5b468c0afaafde0dfbbff1824c20fc088ccd4719b09dfe48e49576179ba1974a",
+        "words": 400
+      },
+      {
+        "actual": "c0_r46_outputs.npy",
+        "reference": "selected_0_7_outputs.npy",
+        "data_sha256": "23c7e339b73cf3fd7d5c2ade8bc8aef10bd5d3c0e878ee2ca1c1818d95d8e3f3",
+        "words": 42
+      },
+      {
+        "actual": "c0_r47_g0_state.npy",
+        "reference": "selected_0_8_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r47_g1_state.npy",
+        "reference": "selected_0_8_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r47_g2_state.npy",
+        "reference": "selected_0_8_2_state.npy",
+        "data_sha256": "638528d0ece6ef3957048878fc22dc96f385af249c2b226f27768072c8d27337",
+        "words": 400
+      },
+      {
+        "actual": "c0_r47_outputs.npy",
+        "reference": "selected_0_8_outputs.npy",
+        "data_sha256": "19cb71f83a5ba7e8591a016500cdc91d606b42df670a5a3d001c03b57e103865",
+        "words": 42
+      },
+      {
+        "actual": "c0_r48_g0_state.npy",
+        "reference": "selected_0_9_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r48_g1_state.npy",
+        "reference": "selected_0_9_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r48_g2_state.npy",
+        "reference": "selected_0_9_2_state.npy",
+        "data_sha256": "19306d6c4d21b9c431a861628bf9f8cb8f320d2e43c5deced80fe843f5ff527f",
+        "words": 400
+      },
+      {
+        "actual": "c0_r48_outputs.npy",
+        "reference": "selected_0_9_outputs.npy",
+        "data_sha256": "112195e286b55c96fcecd561c75dcb87d402b05d375209ba602cc245e21bb4d6",
+        "words": 42
+      },
+      {
+        "actual": "c0_r49_g0_state.npy",
+        "reference": "selected_0_10_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r49_g1_state.npy",
+        "reference": "selected_0_10_1_state.npy",
+        "data_sha256": "9541081795c2011ce1fad24a61a30af69eb907d8015cba75bbe8a647f93bd7ad",
+        "words": 400
+      },
+      {
+        "actual": "c0_r49_g2_state.npy",
+        "reference": "selected_0_10_2_state.npy",
+        "data_sha256": "c08f828062f9f7521ff5457cac76f5fbdcbf663e2e99845c4a3c9a41a66015b5",
+        "words": 400
+      },
+      {
+        "actual": "c0_r49_outputs.npy",
+        "reference": "selected_0_10_outputs.npy",
+        "data_sha256": "7283f23339f7709d28806553a3b30b5275d28ec2038fb7fc4e972d582bb1ff58",
+        "words": 42
+      },
+      {
+        "actual": "c0_r50_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r50_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r50_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r51_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r51_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r51_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r52_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r52_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r52_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r53_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r53_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r53_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r54_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r54_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r54_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r55_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r55_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r55_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r56_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r56_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r56_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r57_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r57_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r57_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r58_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r58_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r58_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r59_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r59_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r59_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r60_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r60_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r60_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r61_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r61_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r61_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r62_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r62_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r62_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r63_g0_state.npy",
+        "reference": "selected_0_11_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r63_g1_state.npy",
+        "reference": "selected_0_11_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r63_outputs.npy",
+        "reference": "selected_0_11_outputs.npy",
+        "data_sha256": "91d8cb9ded670a02902f27562f290162bf7dc680575672c3b8ae39ca47aef52a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r64_g0_state.npy",
+        "reference": "selected_0_12_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r64_g1_state.npy",
+        "reference": "selected_0_12_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r64_g2_state.npy",
+        "reference": "selected_0_12_2_state.npy",
+        "data_sha256": "9e7e2c526a826b7a3829e91e8c0ceda4ead42c4aa63583d3f005083fd25f227f",
+        "words": 400
+      },
+      {
+        "actual": "c0_r64_outputs.npy",
+        "reference": "selected_0_12_outputs.npy",
+        "data_sha256": "510ef6d0affd17f48789dcaf4a6f1b84ab6362b2498eca893dfd175c5dee560a",
+        "words": 42
+      },
+      {
+        "actual": "c0_r65_g0_state.npy",
+        "reference": "selected_0_13_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r65_g1_state.npy",
+        "reference": "selected_0_13_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r65_g2_state.npy",
+        "reference": "selected_0_13_2_state.npy",
+        "data_sha256": "913be882dc4dad754ac3fe1081b2cafbd5fe59fec5a54452862542394bca4ac5",
+        "words": 400
+      },
+      {
+        "actual": "c0_r65_outputs.npy",
+        "reference": "selected_0_13_outputs.npy",
+        "data_sha256": "5df3d0698615ed2e54efa93c7d1432568c801b7626428216922496e015fd7e91",
+        "words": 42
+      },
+      {
+        "actual": "c0_r66_g0_state.npy",
+        "reference": "selected_0_14_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r66_g1_state.npy",
+        "reference": "selected_0_14_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r66_g2_state.npy",
+        "reference": "selected_0_14_2_state.npy",
+        "data_sha256": "1713f717f988a9a9c177cfdc9e2f7973d71b05363f44ad26dfdd002cf1b57664",
+        "words": 400
+      },
+      {
+        "actual": "c0_r66_outputs.npy",
+        "reference": "selected_0_14_outputs.npy",
+        "data_sha256": "c76b037b97b60653a886ae1b031c2f08a63e47155d6e7476d63b0cb1b10bbedd",
+        "words": 42
+      },
+      {
+        "actual": "c0_r67_g0_state.npy",
+        "reference": "selected_0_15_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r67_g1_state.npy",
+        "reference": "selected_0_15_1_state.npy",
+        "data_sha256": "29114023c8bfc4cf341ca6ba40f7b3b43ab4d859e916b67dc6f86d56d4396ed1",
+        "words": 400
+      },
+      {
+        "actual": "c0_r67_g2_state.npy",
+        "reference": "selected_0_15_2_state.npy",
+        "data_sha256": "9c5be0423fbe9661a13b0c72b37a43d802243f32264c5cdba079893850f60345",
+        "words": 400
+      },
+      {
+        "actual": "c0_r67_outputs.npy",
+        "reference": "selected_0_15_outputs.npy",
+        "data_sha256": "8dd091a73e4ad0f9d95c5339f2e243c58af4d22c133e08bee971a4844db3c35d",
+        "words": 42
+      },
+      {
+        "actual": "c0_r68_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r68_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r68_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r69_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r69_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r69_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r70_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r70_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r70_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r71_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r71_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r71_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r72_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r72_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r72_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r73_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r73_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r73_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r74_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r74_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r74_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r75_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r75_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r75_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r76_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r76_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r76_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r77_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r77_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r77_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r78_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r78_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r78_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r79_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r79_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r79_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r80_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r80_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r80_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r81_g0_state.npy",
+        "reference": "selected_0_16_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r81_g1_state.npy",
+        "reference": "selected_0_16_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r81_outputs.npy",
+        "reference": "selected_0_16_outputs.npy",
+        "data_sha256": "a69f7d3797a400950c89a0e1113a50c1295f68b44ba5d5de2ee30ddb04bb81ef",
+        "words": 42
+      },
+      {
+        "actual": "c0_r82_g0_state.npy",
+        "reference": "selected_0_17_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r82_g1_state.npy",
+        "reference": "selected_0_17_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r82_g2_state.npy",
+        "reference": "selected_0_17_2_state.npy",
+        "data_sha256": "2e15ef18a1079c496f684a4fbb9d1ab61f64b090d5ec3c6e399514dd7a5b6521",
+        "words": 400
+      },
+      {
+        "actual": "c0_r82_outputs.npy",
+        "reference": "selected_0_17_outputs.npy",
+        "data_sha256": "328d0269320020f91872cf1c03653e5fbb7a7ff0f5725c3034831d4811d01764",
+        "words": 42
+      },
+      {
+        "actual": "c0_r83_g0_state.npy",
+        "reference": "selected_0_18_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r83_g1_state.npy",
+        "reference": "selected_0_18_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r83_g2_state.npy",
+        "reference": "selected_0_18_2_state.npy",
+        "data_sha256": "4c3cdb8b5b9b4fbcd34412969f6eee34d1ae3cd5f4f5d2850a3db086632a4ff6",
+        "words": 400
+      },
+      {
+        "actual": "c0_r83_outputs.npy",
+        "reference": "selected_0_18_outputs.npy",
+        "data_sha256": "8ce7e1d1208a20dce3950ab31281e2cbd805441c65d842130265ed6cd0cf32b8",
+        "words": 42
+      },
+      {
+        "actual": "c0_r84_g0_state.npy",
+        "reference": "selected_0_19_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r84_g1_state.npy",
+        "reference": "selected_0_19_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r84_g2_state.npy",
+        "reference": "selected_0_19_2_state.npy",
+        "data_sha256": "d178ac29118184b10aee867762847c89630a57a007633684777d739c6d37a9ee",
+        "words": 400
+      },
+      {
+        "actual": "c0_r84_outputs.npy",
+        "reference": "selected_0_19_outputs.npy",
+        "data_sha256": "6197c32421df2029e7f821641238cc633a2f907a758c5f1fdd05434aa700251f",
+        "words": 42
+      },
+      {
+        "actual": "c0_r85_g0_state.npy",
+        "reference": "selected_0_20_0_state.npy",
+        "data_sha256": "ba7e520c7cb6366fc4df50039ef05603640299ecab3edda6d7f3ecff2fd95fda",
+        "words": 400
+      },
+      {
+        "actual": "c0_r85_g1_state.npy",
+        "reference": "selected_0_20_1_state.npy",
+        "data_sha256": "c74a267c38488afbec57ca4dad87a57cbf464d801a8fccaa6a1b10f9862ab591",
+        "words": 400
+      },
+      {
+        "actual": "c0_r85_g2_state.npy",
+        "reference": "selected_0_20_2_state.npy",
+        "data_sha256": "d2285059bd7425e4af1b6804ccd06f32a874b953b48a27ddc01c3d68ad4a8b34",
+        "words": 400
+      },
+      {
+        "actual": "c0_r85_outputs.npy",
+        "reference": "selected_0_20_outputs.npy",
+        "data_sha256": "a5ef632835ea40f34ee33cb77540239f61697b10852d9f6f3bee771d9a4925f0",
+        "words": 42
+      },
+      {
+        "actual": "c1_r0_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r0_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r1_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r1_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r2_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r2_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r3_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r3_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r4_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r4_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r5_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r5_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r6_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r6_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r7_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r7_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r8_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r8_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r9_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r9_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r10_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r10_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r11_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r11_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r12_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r12_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r13_g0_state.npy",
+        "reference": "selected_1_0_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r13_outputs.npy",
+        "reference": "selected_1_0_outputs.npy",
+        "data_sha256": "4d481978a6e7453e784e2d1dead909357f409c0b724dd0b7f6a816947d648bf5",
+        "words": 42
+      },
+      {
+        "actual": "c1_r14_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r14_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r14_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r15_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r15_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r15_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r16_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r16_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r16_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r17_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r17_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r17_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r18_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r18_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r18_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r19_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r19_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r19_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r20_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r20_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r20_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r21_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r21_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r21_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r22_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r22_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r22_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r23_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r23_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r23_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r24_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r24_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r24_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r25_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r25_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r25_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r26_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r26_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r26_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r27_g0_state.npy",
+        "reference": "selected_1_1_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r27_g1_state.npy",
+        "reference": "selected_1_1_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r27_outputs.npy",
+        "reference": "selected_1_1_outputs.npy",
+        "data_sha256": "3389a426a3de77a52a4ee0d5bc5ecfb7744e963c871a1d260b28a71442a1c717",
+        "words": 42
+      },
+      {
+        "actual": "c1_r28_g0_state.npy",
+        "reference": "selected_1_2_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r28_g1_state.npy",
+        "reference": "selected_1_2_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r28_g2_state.npy",
+        "reference": "selected_1_2_2_state.npy",
+        "data_sha256": "485cbd1ac878119815e2d84693988343c0a9442a2947fda1a7a5d01f0da3a3ae",
+        "words": 400
+      },
+      {
+        "actual": "c1_r28_outputs.npy",
+        "reference": "selected_1_2_outputs.npy",
+        "data_sha256": "18cc796ade37d030927cebad47118e28b435df5e9728ea06992454d9dfd86548",
+        "words": 42
+      },
+      {
+        "actual": "c1_r29_g0_state.npy",
+        "reference": "selected_1_3_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r29_g1_state.npy",
+        "reference": "selected_1_3_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r29_g2_state.npy",
+        "reference": "selected_1_3_2_state.npy",
+        "data_sha256": "d19ec7cd54789ffb446a7bb11620732832e417da255eadbac269d7a1f0139b3a",
+        "words": 400
+      },
+      {
+        "actual": "c1_r29_outputs.npy",
+        "reference": "selected_1_3_outputs.npy",
+        "data_sha256": "0c73ae8f5d6634793d2cc01eda4effee08f928bf78738bdcf5cd80401146f81f",
+        "words": 42
+      },
+      {
+        "actual": "c1_r30_g0_state.npy",
+        "reference": "selected_1_4_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r30_g1_state.npy",
+        "reference": "selected_1_4_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r30_g2_state.npy",
+        "reference": "selected_1_4_2_state.npy",
+        "data_sha256": "202d5f623f3aee5de5a8860ae66d32886f0bf9a05da54f67dd4d70bcb8d81c51",
+        "words": 400
+      },
+      {
+        "actual": "c1_r30_outputs.npy",
+        "reference": "selected_1_4_outputs.npy",
+        "data_sha256": "655cb39fb6c404c7fdd404d96bd624cef7eb6a5de7792e924048e48ae7684ee3",
+        "words": 42
+      },
+      {
+        "actual": "c1_r31_g0_state.npy",
+        "reference": "selected_1_5_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r31_g1_state.npy",
+        "reference": "selected_1_5_1_state.npy",
+        "data_sha256": "81d5f4c15960515ebdb8656cbff068c3773ca2c6a236185da55e15d3e61372fe",
+        "words": 400
+      },
+      {
+        "actual": "c1_r31_g2_state.npy",
+        "reference": "selected_1_5_2_state.npy",
+        "data_sha256": "476fd0212c8707ad6a3cca803a619aa5c3b27c362cabc2ec27bffc43450a4024",
+        "words": 400
+      },
+      {
+        "actual": "c1_r31_outputs.npy",
+        "reference": "selected_1_5_outputs.npy",
+        "data_sha256": "5e55d2ac95417655d4062e15398d63ea950fc95512e70342d1b4aa50317d7d69",
+        "words": 42
+      },
+      {
+        "actual": "c1_r32_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r32_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r32_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r33_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r33_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r33_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r34_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r34_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r34_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r35_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r35_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r35_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r36_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r36_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r36_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r37_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r37_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r37_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r38_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r38_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r38_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r39_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r39_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r39_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r40_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r40_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r40_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r41_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r41_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r41_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r42_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r42_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r42_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r43_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r43_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r43_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r44_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r44_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r44_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r45_g0_state.npy",
+        "reference": "selected_1_6_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r45_g1_state.npy",
+        "reference": "selected_1_6_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r45_outputs.npy",
+        "reference": "selected_1_6_outputs.npy",
+        "data_sha256": "c5c1f8928e36b8a721c9a815fb2ed777bb859572971fa4de9a976de3fab1349c",
+        "words": 42
+      },
+      {
+        "actual": "c1_r46_g0_state.npy",
+        "reference": "selected_1_7_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r46_g1_state.npy",
+        "reference": "selected_1_7_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r46_g2_state.npy",
+        "reference": "selected_1_7_2_state.npy",
+        "data_sha256": "94ebbb6bf7c487a3afa946a155fbdb51417c0ae07bec790e61449fbc2a343b5d",
+        "words": 400
+      },
+      {
+        "actual": "c1_r46_outputs.npy",
+        "reference": "selected_1_7_outputs.npy",
+        "data_sha256": "7a437c1e4b1ea8d92e34a0cd036a0d863f0e1f56c24b714b060b2091d0da4f1b",
+        "words": 42
+      },
+      {
+        "actual": "c1_r47_g0_state.npy",
+        "reference": "selected_1_8_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r47_g1_state.npy",
+        "reference": "selected_1_8_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r47_g2_state.npy",
+        "reference": "selected_1_8_2_state.npy",
+        "data_sha256": "fb88e02e2d5d058b8ef9ee0369ac23df6e6f5bf8977a05f1b7f480f5a40f3ec0",
+        "words": 400
+      },
+      {
+        "actual": "c1_r47_outputs.npy",
+        "reference": "selected_1_8_outputs.npy",
+        "data_sha256": "6a261029b02f08034915ee6bd32698d610a7d543993708fc313f0b78d7621070",
+        "words": 42
+      },
+      {
+        "actual": "c1_r48_g0_state.npy",
+        "reference": "selected_1_9_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r48_g1_state.npy",
+        "reference": "selected_1_9_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r48_g2_state.npy",
+        "reference": "selected_1_9_2_state.npy",
+        "data_sha256": "eccafce547b90ec7dcd55a67c4833f0571bcb331145814272250186bf8ce70d4",
+        "words": 400
+      },
+      {
+        "actual": "c1_r48_outputs.npy",
+        "reference": "selected_1_9_outputs.npy",
+        "data_sha256": "881e3c59a7419015705f9413c2b93f8f55417805076ea009657b5ec7009c16be",
+        "words": 42
+      },
+      {
+        "actual": "c1_r49_g0_state.npy",
+        "reference": "selected_1_10_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r49_g1_state.npy",
+        "reference": "selected_1_10_1_state.npy",
+        "data_sha256": "0838ed8e244c0ff3445f7c64217a19c12dc743d26b462d124c768082883b7bfb",
+        "words": 400
+      },
+      {
+        "actual": "c1_r49_g2_state.npy",
+        "reference": "selected_1_10_2_state.npy",
+        "data_sha256": "aefe4a213abb2802e0707b74645fc41419f2e91a93bb01bd66ad2e4bccbd0414",
+        "words": 400
+      },
+      {
+        "actual": "c1_r49_outputs.npy",
+        "reference": "selected_1_10_outputs.npy",
+        "data_sha256": "23b309f02c0fe381df0882142f31ff371228588df1ad1ef28d9b9b946a53e0dd",
+        "words": 42
+      },
+      {
+        "actual": "c1_r50_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r50_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r50_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r51_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r51_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r51_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r52_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r52_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r52_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r53_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r53_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r53_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r54_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r54_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r54_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r55_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r55_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r55_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r56_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r56_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r56_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r57_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r57_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r57_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r58_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r58_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r58_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r59_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r59_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r59_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r60_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r60_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r60_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r61_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r61_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r61_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r62_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r62_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r62_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r63_g0_state.npy",
+        "reference": "selected_1_11_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r63_g1_state.npy",
+        "reference": "selected_1_11_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r63_outputs.npy",
+        "reference": "selected_1_11_outputs.npy",
+        "data_sha256": "7efb17434b3f43061b59898ea967c0a3fc40de2df492a219ca94cb2facb4a965",
+        "words": 42
+      },
+      {
+        "actual": "c1_r64_g0_state.npy",
+        "reference": "selected_1_12_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r64_g1_state.npy",
+        "reference": "selected_1_12_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r64_g2_state.npy",
+        "reference": "selected_1_12_2_state.npy",
+        "data_sha256": "b5fddc40632bfbf51e468c1fd7eef0f54ecbb84b46e828e09828f85c808c2c07",
+        "words": 400
+      },
+      {
+        "actual": "c1_r64_outputs.npy",
+        "reference": "selected_1_12_outputs.npy",
+        "data_sha256": "ccc332d3f2f38fd19ddf26b7533eb99eb7ebfffb3b86a75fa77c1441f72784e0",
+        "words": 42
+      },
+      {
+        "actual": "c1_r65_g0_state.npy",
+        "reference": "selected_1_13_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r65_g1_state.npy",
+        "reference": "selected_1_13_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r65_g2_state.npy",
+        "reference": "selected_1_13_2_state.npy",
+        "data_sha256": "8376c7c9534bbee2f6b96f3daadf668ff08b9efa2760f0190acbaec3e6edcea2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r65_outputs.npy",
+        "reference": "selected_1_13_outputs.npy",
+        "data_sha256": "6c27dab7f0401b8b363e4c8265837e8c909ffb55767686ce39c5eabe41dbad96",
+        "words": 42
+      },
+      {
+        "actual": "c1_r66_g0_state.npy",
+        "reference": "selected_1_14_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r66_g1_state.npy",
+        "reference": "selected_1_14_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r66_g2_state.npy",
+        "reference": "selected_1_14_2_state.npy",
+        "data_sha256": "eda90f1c5447eb18efe355b463a5f179471c7d0ac3c71d5f782c12c390945a2a",
+        "words": 400
+      },
+      {
+        "actual": "c1_r66_outputs.npy",
+        "reference": "selected_1_14_outputs.npy",
+        "data_sha256": "4c0e12a5dbd9569097b2c3c3f0ba3df7d43cd54fd5097d9ff2264299da9a287d",
+        "words": 42
+      },
+      {
+        "actual": "c1_r67_g0_state.npy",
+        "reference": "selected_1_15_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r67_g1_state.npy",
+        "reference": "selected_1_15_1_state.npy",
+        "data_sha256": "5b3079c5839777645f33f230bf379b98363e78079b5948fd550abbb8716d97ce",
+        "words": 400
+      },
+      {
+        "actual": "c1_r67_g2_state.npy",
+        "reference": "selected_1_15_2_state.npy",
+        "data_sha256": "288935644d126105900261174fff08d48253c187038d1934b935a7df7b01794e",
+        "words": 400
+      },
+      {
+        "actual": "c1_r67_outputs.npy",
+        "reference": "selected_1_15_outputs.npy",
+        "data_sha256": "5d10be18617871f3fa3aa19bafe363e96c53d8eb506389dcd46ab4f16e76b56b",
+        "words": 42
+      },
+      {
+        "actual": "c1_r68_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r68_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r68_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r69_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r69_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r69_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r70_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r70_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r70_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r71_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r71_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r71_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r72_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r72_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r72_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r73_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r73_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r73_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r74_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r74_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r74_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r75_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r75_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r75_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r76_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r76_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r76_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r77_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r77_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r77_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r78_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r78_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r78_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r79_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r79_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r79_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r80_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r80_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r80_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r81_g0_state.npy",
+        "reference": "selected_1_16_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r81_g1_state.npy",
+        "reference": "selected_1_16_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r81_outputs.npy",
+        "reference": "selected_1_16_outputs.npy",
+        "data_sha256": "198b42a1f4a1b13a55dca0d7ee0546374b9c24c5bdcbb9007765d089ee2454d9",
+        "words": 42
+      },
+      {
+        "actual": "c1_r82_g0_state.npy",
+        "reference": "selected_1_17_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r82_g1_state.npy",
+        "reference": "selected_1_17_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r82_g2_state.npy",
+        "reference": "selected_1_17_2_state.npy",
+        "data_sha256": "2ed2e1c820f0dee2f8092033853a401e1ea0fc02459ca1a5f2c4965317e72dde",
+        "words": 400
+      },
+      {
+        "actual": "c1_r82_outputs.npy",
+        "reference": "selected_1_17_outputs.npy",
+        "data_sha256": "2d5cd63e7e1491697d48c339afb33963222ba911c638e6f921c8b289e32183c4",
+        "words": 42
+      },
+      {
+        "actual": "c1_r83_g0_state.npy",
+        "reference": "selected_1_18_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r83_g1_state.npy",
+        "reference": "selected_1_18_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r83_g2_state.npy",
+        "reference": "selected_1_18_2_state.npy",
+        "data_sha256": "f875c6e67ad3d7834044176468862a0a34620c663084001f4576480933bf49d0",
+        "words": 400
+      },
+      {
+        "actual": "c1_r83_outputs.npy",
+        "reference": "selected_1_18_outputs.npy",
+        "data_sha256": "efd4853f8d4aa8429b79192056dbff6a01480e6ddddf29222be2166c1591227f",
+        "words": 42
+      },
+      {
+        "actual": "c1_r84_g0_state.npy",
+        "reference": "selected_1_19_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r84_g1_state.npy",
+        "reference": "selected_1_19_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r84_g2_state.npy",
+        "reference": "selected_1_19_2_state.npy",
+        "data_sha256": "e19dd92e94bf43060413ad8098f19cc061c5b091506db07098245838c1e7d297",
+        "words": 400
+      },
+      {
+        "actual": "c1_r84_outputs.npy",
+        "reference": "selected_1_19_outputs.npy",
+        "data_sha256": "41deaceff1b151247fac773392672fce7f0cbe2e4735e3adac170acb36554267",
+        "words": 42
+      },
+      {
+        "actual": "c1_r85_g0_state.npy",
+        "reference": "selected_1_20_0_state.npy",
+        "data_sha256": "2be8f5ecf90aaf97e19057d3ad398dd04d61af5926b4582a3817e3fb2e710523",
+        "words": 400
+      },
+      {
+        "actual": "c1_r85_g1_state.npy",
+        "reference": "selected_1_20_1_state.npy",
+        "data_sha256": "8201cb58b2080c9fbae23a4ddfb09f0f86046e38b29fb3dd07b590eebb407ac2",
+        "words": 400
+      },
+      {
+        "actual": "c1_r85_g2_state.npy",
+        "reference": "selected_1_20_2_state.npy",
+        "data_sha256": "5e5ac44981331f275776c883e928b15dc56a4a2550e52e199d08c3916b87f612",
+        "words": 400
+      },
+      {
+        "actual": "c1_r85_outputs.npy",
+        "reference": "selected_1_20_outputs.npy",
+        "data_sha256": "5f025ab8f538d4bc434fe7856660b763740ffe8a208b7640f8a8ddc8c82694d4",
+        "words": 42
+      }
+    ]
+  },
+  "runtime_boundary": {
+    "hia": "retained u8-to-u32 floor_actor scalar unsigned ELF",
+    "physics": "NumPy F64 encoder/initial400/selected innovation/16-step segments/terminal heads",
+    "rust_float_executor_called": false,
+    "hia_full400_float": false,
+    "state_dependent_hia_actor": false,
+    "policy_nonterminal": [
+      0.875,
+      0.0625,
+      0.0625
+    ],
+    "admission": "exact known public observation, generation, budget, full400 state key",
+    "model_coverage": "two already-known public synthetic contexts; no holdout"
+  },
+  "proof": {
+    "outcome": "proved",
+    "queries": 5,
+    "profile": "hia.safe-core.unsigned-acyclic-single-borrow.supplied-elf.x86_64.v1",
+    "scope": "one retained scalar ELF under explicit trusted assumptions",
+    "assumption_ids": [
+      "identified_checker_execution",
+      "safe_core_assumption_0",
+      "safe_core_assumption_1",
+      "safe_core_assumption_2",
+      "safe_core_assumption_3",
+      "safe_core_assumption_4",
+      "safe_core_assumption_5",
+      "agent_scalar_projection"
+    ],
+    "assumptions_proved_here": false,
+    "whole_python_numpy_machine_proof": false,
+    "evaluation_report_complete": true,
+    "adopted": false
+  },
+  "first_failures": {
+    "upstream_trap_actor_v1": {
+      "process_state": "timed_out",
+      "exit_code": 124,
+      "completed_native_calls": null,
+      "successful_bound_domain_report": false,
+      "timeout_cause_established": false,
+      "cost_not_inferred_zero": true
+    },
+    "integration_loader_v1": {
+      "exception": "AttributeError",
+      "before_cdll": true,
+      "native_calls": 0,
+      "physics_calls": 0,
+      "retained_arrays": 0,
+      "qualification_sha256": "7b0ce21a1c08c0ae0ca9eea715201c6c38af1b842cfc307d4ee954ece016d5a1"
+    }
+  },
+  "provenance_gap": {
+    "v2_git_receipt_copied_v1": true,
+    "receipt_commit": "2a93b00d9edb0bf3d3a90e1b7803976e1d548d02",
+    "receipt_source_manifest_sha256": "9d41e644e3d59f91777abde050b90276221fc4979f2673f5caa42974a2c12427",
+    "actual_v2_source_manifest_sha256": "8a86fc814bb83cfd71b7989d3a517eb42281aef827a2d23b7b59c748d5c9d56b",
+    "local_source_before_after_verified": true,
+    "v2_prior_git_publication_proved": false,
+    "observed_v2_path_commit_history": [
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "query_ref": "f2744208ea40a056303bd1c8832b9bad3752b00e",
+        "path_index": 0,
+        "commits": []
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "query_ref": "f2744208ea40a056303bd1c8832b9bad3752b00e",
+        "path_index": 1,
+        "commits": [
+          {
+            "sha": "df7ec5bb2fe42ca8075265ffbd4f57035eaafa58",
+            "author_date": "2026-12-25T16:36:47Z",
+            "committer_date": "2026-12-25T16:36:47Z",
+            "message": "research(ndu): publish real HIA full400 paths and complete natural archive\n\nRetain failed v1 loader admission and successful v2: 172 paths, 348 native calls, 2816 physical steps, 520 exact arrays and complete paid accounting. Publish all public originals in the source ZIP and link full Library closure. Record the completed 11004-file natural archive and exact-rational pre-execution cost sensitivity revision."
+          }
+        ]
+      }
+    ],
+    "do_not_rewrite_original_receipt": true
+  },
+  "derived_publication_privacy": {
+    "files_with_absolute_home_prefix": [
+      "frozen_inputs/native/HIA_BUILD.json"
+    ],
+    "scientific_blocker": false,
+    "originals_unchanged": true
+  },
+  "auxiliary_evidence": {
+    "publication/v1/results/V1_STOP_STATE.json": {
+      "bytes": 1026,
+      "sha256": "343daaa92dd58adb80d7e41a8450f9925bde83881fe7da256297f8859e7b422b"
+    },
+    "publication/v1/results/V1_EXECUTOR_SUMMARY.json": {
+      "bytes": 727,
+      "sha256": "081da0bb04cd6c1e793c6ad6d22e9f09cc9e7d8619513fe58f40c93e134d6004"
+    },
+    "publication/v1/results/original_responses/evaluate_terminal_status_raw.json": {
+      "bytes": 951,
+      "sha256": "68a3e1af50a888cd76c3ce815d62452e17bc86d8f0240772ce39c16d01184d1f"
+    },
+    "v2/results/COST_SUMMARY.json": {
+      "bytes": 2582,
+      "sha256": "ac2cf11ab96398433e6fcbe61765b6292e0a9834daa025ddf4f262f71c38b5d4"
+    },
+    "v2/results/retained/native_proof.json": {
+      "bytes": 12310,
+      "sha256": "c135a2acafabe6fefbcb37a75394bc6492352159d2e1673615f8bab7c10485b8"
+    },
+    "v2/results/retained/lowering_refinement_evidence.json": {
+      "bytes": 18185,
+      "sha256": "cb51a962ec52af9ed368667c022cd00f6f72837676e3df9e48da56c3745e10e3"
+    },
+    "v2/results/retained/lowering_refinement_assumptions.json": {
+      "bytes": 4220,
+      "sha256": "c34d2cb7a8a85fd2e70c2a16d86c289218406c7b06d2dd056a8609ba7cb8ee37"
+    },
+    "v2/results/retained/evaluation.json": {
+      "bytes": 2142,
+      "sha256": "f08883f1b8621339838d58ea7e83bbb6bf70d357164d0608806613aea86adb95"
+    }
+  },
+  "wall_seconds": 0.4616963640000904
+}
