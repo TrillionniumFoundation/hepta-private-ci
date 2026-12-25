@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.cost-prefix.single-stat-qualification-commands.v2",
+  "status": "PREPARED_NOT_EXECUTED",
+  "executor_host": "pocket4",
+  "new_remote_root": "/home/alex/work/cell-fcf2-cost-live-20261225-v2",
+  "source_manifest": {
+    "path": "/home/alex/work/cell-fcf2-cost-live-20261225-v2/bundle/SOURCE_MANIFEST.json",
+    "bytes": 3435,
+    "sha256": "6baab3bf00ba42f615dcbbfd33ea47d8194db0955bd000f233a2b54e51497aca"
+  },
+  "interpreter": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "runner_sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1",
+  "preflight": "Root must revalidate actual interpreter and installed runner, create this new root, retain all original runtime files, and use two separate original h jobs.",
+  "resources": {
+    "cpu_count": 1,
+    "memory_bytes": 2147483648,
+    "external_timeout_seconds": 180,
+    "internal_timeout_ns": 120000000000
+  },
+  "hot": {
+    "argv": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/null",
+      "/home/alex/work/cell-fcf2-cost-live-20261225-v2/bundle/qualification/live_cost_fixture.py",
+      "--manifest",
+      "/home/alex/work/cell-fcf2-cost-live-20261225-v2/bundle/SOURCE_MANIFEST.json",
+      "--manifest-sha256",
+      "6baab3bf00ba42f615dcbbfd33ea47d8194db0955bd000f233a2b54e51497aca",
+      "--runtime-contract",
+      "/home/alex/work/cell-fcf2-cost-live-20261225-v2/contracts/HOT_RUNTIME.json",
+      "--runtime-contract-sha256",
+      "0f1e7cec5dc1b598a364f12cd0ff4fbf2aee4b9c7ba3629cccb8c377ad7e925c",
+      "--go",
+      "/home/alex/work/cell-fcf2-cost-live-20261225-v2/contracts/HOT_GO.json",
+      "--go-sha256",
+      "a170a27d221c853c1d38301669adc47637c66a44a542a81c79da405f7bb9d9c5",
+      "--output",
+      "/home/alex/work/cell-fcf2-cost-live-20261225-v2/output/HOT"
+    ],
+    "go_pin": {
+      "path": "/home/alex/work/cell-fcf2-cost-live-20261225-v2/contracts/HOT_GO.json",
+      "bytes": 889,
+      "sha256": "a170a27d221c853c1d38301669adc47637c66a44a542a81c79da405f7bb9d9c5"
+    }
+  },
+  "cold": {
+    "argv_template": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/null",
+      "/home/alex/work/cell-fcf2-cost-live-20261225-v2/bundle/qualification/cold_cost_fixture.py",
+      "--manifest",
+      "/home/alex/work/cell-fcf2-cost-live-20261225-v2/bundle/SOURCE_MANIFEST.json",
+      "--manifest-sha256",
+      "6baab3bf00ba42f615dcbbfd33ea47d8194db0955bd000f233a2b54e51497aca",
+      "--runtime-contract",
+      "/home/alex/work/cell-fcf2-cost-live-20261225-v2/contracts/COLD_RUNTIME.json",
+      "--runtime-contract-sha256",
+      "0f1e7cec5dc1b598a364f12cd0ff4fbf2aee4b9c7ba3629cccb8c377ad7e925c",
+      "--go",
+      "/home/alex/work/cell-fcf2-cost-live-20261225-v2/contracts/COLD_GO.json",
+      "--go-sha256",
+      "ACTUAL_NEW_COLD_GO_SHA256",
+      "--output",
+      "/home/alex/work/cell-fcf2-cost-live-20261225-v2/output/COLD",
+      "--hot-result",
+      "/home/alex/work/cell-fcf2-cost-live-20261225-v2/output/HOT/RESULT.json",
+      "--hot-result-sha256",
+      "ACTUAL_NEW_HOT_RESULT_SHA256"
+    ],
+    "unresolved_before_hot": [
+      "actual hot RESULT FilePin",
+      "actual cold GO FilePin after binding that hot result"
+    ],
+    "go_changes_from_hot": {
+      "operation": "COLD_COST_METADATA_ONLY",
+      "runtime_contract": {
+        "path": "/home/alex/work/cell-fcf2-cost-live-20261225-v2/contracts/COLD_RUNTIME.json",
+        "bytes": 396,
+        "sha256": "0f1e7cec5dc1b598a364f12cd0ff4fbf2aee4b9c7ba3629cccb8c377ad7e925c"
+      },
+      "output_directory": "/home/alex/work/cell-fcf2-cost-live-20261225-v2/output/COLD",
+      "original_hot_result": "ACTUAL_NEW_HOT_RESULT_FILEPIN"
+    }
+  },
+  "old_v1_hot_result_reuse": false,
+  "cold_runtime_resume_authority": false,
+  "scientific_or_native_or_reader_calls": 0,
+  "formal_payload_reads": 0,
+  "automatic_retries": 0
+}
