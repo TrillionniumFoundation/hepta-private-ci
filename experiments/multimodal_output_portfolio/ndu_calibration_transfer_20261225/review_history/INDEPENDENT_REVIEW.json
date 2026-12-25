@@ -1,0 +1,139 @@
+{
+  "schema": "hepta-ndu-calibration-transfer-independent-review-v1",
+  "reviewer": "runtime_hia",
+  "reviewed_at_utc": "2026-12-25T20:36:43.406Z",
+  "source": {
+    "filename": "NDU_CALIBRATION_TRANSFER_DRAFT_ZH.md",
+    "bytes": 22879,
+    "sha256": "47e4dcdba22fc28567581eeb696e958d38099f6f2115f0c93354de2640284230",
+    "read_method": "normal h binary_read, one complete chunk, eof true",
+    "complete_text_read": true
+  },
+  "outcome": "No blocking mathematical defect found in the stated domain.",
+  "source_modified": false,
+  "scope": {
+    "covered": "All eight theorems, equations(1)-(24), all three H derivatives, constants, coefficient and residual bounds, fixed-policy and early-stop conditions, finite-candidate paired risk verification.",
+    "not_verified": [
+      "Linked implementation files were not fetched; mathematical equation review does not independently certify those source bindings.",
+      "No full IEEE bound, empirical calibration, sample independence, real cost range or candidate performance was established.",
+      "SDU background paper was not reread; no continuous-time theorem is certified."
+    ],
+    "scientific_execution": 0,
+    "prepare_calls": 0,
+    "hia_calls": 0,
+    "native_vm_solver_model_calls": 0,
+    "offline_exec_attempts": 0
+  },
+  "checks": [
+    {
+      "id": "H-existence-and-derivatives",
+      "status": "passed",
+      "evidence": [
+        "F'(u)=1+rho+3*kappa*u^2>=1+rho0>0 and F is onto R, so the inverse exists uniquely.",
+        "Writing psi=tanhc(z)*sech(z)^2, the RHS derivatives are (1-p)*(1+2*A*p*Delta*psi), p*(1-2*A*(1-p)*Delta*psi), and Delta-A*(1-2*p)*Delta^2*psi. Dividing by D gives all printed derivatives.",
+        "Both continuation brackets are>=1-2*A0*R>0; cross terms cancel exactly, so the whole child-vector infinity-norm derivative is 1/D.",
+        "The p=0,1 formulas are finite one-sided continuous extensions and require both continuation values to be defined."
+      ]
+    },
+    {
+      "id": "rational-constants",
+      "status": "passed",
+      "evidence": [
+        "R=27/20; 2*A0*R=27/40; monotonicity margin=13/40.",
+        "lambda=1/(21/20)=20/21.",
+        "R+A0*R^2=2889/1600, hence Lp=(2889/1600)/(21/20)=963/560.",
+        "Lp/(1-lambda)=20223/560=2889/80=36.1125.",
+        "rho0=0 alone would not yield strict contraction; theorem5 explicitly requires lambda<1 and the displayed profile meets it. Entropic action mixing is correctly treated as only1-Lipschitz."
+      ]
+    },
+    {
+      "id": "coefficient-fee-residual",
+      "status": "passed",
+      "evidence": [
+        "tanh(z)^2<=min(1,z^2)<=T0; |y|<=B0+A0*T0 and |F(H)|>=(1+rho0)|H| establish M.",
+        "For the displayed constants B0=1,T0=729/1600,M=7129/6720. This conservative M does not itself establish closure of[L,U].",
+        "H_rho=-H/D,H_kappa=-H^3/D,H_A=-tanh(z)^2/D give equation7 by integration over the common convex coefficient domain.",
+        "A known current fee subtracted outside H contributes |delta f|; hidden random fees must remain inside the branch or full payoff law.",
+        "Equation8 uses the true residual for the exact compared F and y. Both approximate sides require both residual errors. The text correctly preserves this and subsequent domain checks."
+      ]
+    },
+    {
+      "id": "CE-and-posterior",
+      "status": "passed",
+      "evidence": [
+        "For X=exp(-eta*r) in[ell,u], |E_P X-E_Q X|<=(u-ell)*epsilon and min(E_P X,E_Q X)>=ell give equation9. A two-point payoff law attains it.",
+        "Uniform reward perturbation adds d by monotonicity and cash translation, with the common-support range required.",
+        "Event-internal L1 plus event-external |a-b| is<=2*epsilon. Normalizing by a and then exchanging P,Q yields epsilon/max(a,b).",
+        "Q(e)>=m0 and epsilon<m0 first guarantee P(e)>0, then epsilon/max<=epsilon/Q(e)<=epsilon/m0. At epsilon=m0, P(e) may be zero, so strict positivity cannot be omitted."
+      ]
+    },
+    {
+      "id": "tree-propagation",
+      "status": "passed",
+      "evidence": [
+        "The relevant constant is for the whole continuation vector in infinity norm. Local operator discrepancies give e_h<=d_h+lambda_h*max child error.",
+        "ExactlyD implicit nodes yield equation14. With at mostD, max over k=0..D is needed; the exact finite-depth maximum is max(eT,lambda^D*eT+d*(1-lambda^D)/(1-lambda)).",
+        "The manuscript's looser max(eT,d/(1-lambda)) bound is valid. Nonexpansive intervening nodes must not conceal any local errors.",
+        "The policy must retain the same complete visible-history action map, estimated belief calculation, randomness, stop rule, legal actions and hard budget. Replacing the estimated belief by true belief changes the policy."
+      ]
+    },
+    {
+      "id": "constraint-selection",
+      "status": "passed",
+      "evidence": [
+        "Equation17 follows by inserting U_Q twice and taking a supremum; attainment is unnecessary.",
+        "For S=EC+Eb, a robustQ policy has true gap>=model gap-S>=delta.",
+        "A comparison policy with true gap>=delta+2*S has model gap>=delta+S and enters the conservative set, giving equation21 by the same2*EN+epsilon_opt argument.",
+        "The manuscript correctly limits the optimality claim to slack comparison policies unless a true optimum itself has slack, and gives an arbitrary-regret counterexample otherwise.",
+        "Uniform candidate coverage, baseline selection, and separate feasibility tolerance are explicitly required.",
+        "For delta0 the identical baseline may be accepted by exact self-comparison; this does not make a charged dynamic-controller path free."
+      ]
+    },
+    {
+      "id": "paired-Hoeffding",
+      "status": "passed_under_stated_sampling_contract",
+      "evidence": [
+        "Let ell=exp(-eta*b),u=exp(-eta*a),s=exp(-eta*delta). Each D lies in[ell-s*u,u-s*ell], of width(1+s)*(u-ell).",
+        "For each fixed candidate, P(E D-barD>t)<=exp(-2*n*t^2/W_delta^2); the stated radius gives alpha/M. A union over exactlyM paired comparisons gives alpha.",
+        "Shared baselines and correlation among candidates within one trial do not invalidate the bound and do not require an M+1 factor. Independence is required across complete trial rows.",
+        "On the simultaneous event, any accepted frozen candidate has E D<=0, equivalent to the CE improvement inequality.",
+        "Conditioning on independent training permits trained frozen candidates. Test-based selection among thoseM candidates is covered; post-test additions, refitting or adaptive stopping are not.",
+        "The a=b case is correctly deterministic."
+      ]
+    }
+  ],
+  "clarifications_recommended": [
+    {
+      "id": "fixed-constants",
+      "severity": "nonblocking_clarification",
+      "text": "Explicitly name n,alpha and the global payoff enclosure[a,b] as constants fixed before test reading, or based only on independent training information. Do not estimate the global range from sample extrema."
+    },
+    {
+      "id": "frequentist-interpretation",
+      "severity": "nonblocking_clarification",
+      "text": "State P(exists accepted candidate with trueCE gap<delta)<=alpha. This is not a claim that, conditional on observing acceptance, true feasibility has probability1-alpha."
+    },
+    {
+      "id": "full-trial-and-cost",
+      "severity": "application_obligation",
+      "text": "n counts independent complete rows, not candidates times contexts, tokens or enumerated model leaves. Random fees, timeouts and failed generation require the preregistered globally bounded payoff; shared machine state may invalidate row independence. A clipped or surrogate cost contract certifies that utility, not uncapped hardware cost."
+    },
+    {
+      "id": "coupling-and-target",
+      "severity": "application_obligation",
+      "text": "Common random numbers must preserve every policy's intended marginal law without cross-policy environmental interference. The result is pooled CE under the declared context distribution, not automatically each context/subgroup or an average of conditional CEs."
+    }
+  ],
+  "primary_reference_check": {
+    "url": "https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf",
+    "printed_page": 15,
+    "pdf_page_index": 3,
+    "observed": "Theorem1 equation2.3 gives the exp(-2*n*t^2) upper tail for independent variables in[0,1]; its next paragraph explicitly normalizes a common[a,b] interval. Applying it to -D supplies the needed lower sample tail.",
+    "quotations_reproduced": 0
+  },
+  "limits": [
+    "No scientific matrix, candidate, model, HIA or solver was run.",
+    "No source was modified. HIA v3 remains frozen.",
+    "Review is conditional mathematics, not empirical calibration or real-world constraint success."
+  ]
+}
