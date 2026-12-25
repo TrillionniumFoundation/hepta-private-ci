@@ -82,7 +82,7 @@ class Price(Charge):
         self.fn=ops["batch_cost"]
 
 
-def issued(mode,folder,visible,ops):
+def issued(mode,folder,visible,ops,compact):
     public=load(visible)
     selection,counts,tickets=freeze(visible,ops)
     # Compare the prior fit metadata only. The actual package ID is PIN.
@@ -130,10 +130,15 @@ def issued(mode,folder,visible,ops):
                         if answer is not None:
                             break
                         check(used<end<=amount,"entitlement")
-                        wire.send([3,i,end])
-                        part=wire.take(3+end-used)
-                        check(part[:3]==bytes([5,i,end]),"column interval")
-                        x.extend(part[3:])
+                        if compact:
+                            if rounds:
+                                wire.send([3])
+                            x.extend(wire.take(end-used))
+                        else:
+                            wire.send([3,i,end])
+                            part=wire.take(3+end-used)
+                            check(part[:3]==bytes([5,i,end]),"column interval")
+                            x.extend(part[3:])
                         used=end
                         rounds+=1
                         answer=ask(src["bank"],x,guard)
@@ -143,20 +148,21 @@ def issued(mode,folder,visible,ops):
                 elapsed=time.monotonic_ns()
                 check(not sock.recv(1),"trailing data")
                 outputs[name].append(answer)
-                check(wire.sent+wire.recv==13+6*rounds+used,"all bytes counted")
+                overhead=(rounds-buy) if compact else 6*rounds
+                check(wire.sent+wire.recv==13+overhead+used,"all bytes counted")
                 reports.append([buy,rounds,used,wire.sent,wire.recv,elapsed-start,elapsed-approved])
     counts.update(rank_guard=guard.calls,batch_cost=charge.calls)
     return dict(calls=dict(counts),orders=pin(encode(decisions)),predictions=pin(encode(outputs)),rows=reports)
 
 
-def main(library,folder,visible,output):
+def main(library,folder,visible,output,*,compact=False):
     check(platform.system()=="Linux" and platform.machine()=="x86_64","target")
     fds=[]
     try:
         ops,n=libraries(library,fds)
         outcomes={}
         def run(mode):
-            outcomes[mode]=issued(mode,folder,visible,ops)
+            outcomes[mode]=issued(mode,folder,visible,ops,compact)
         threads=[threading.Thread(target=run,args=(k,)) for k in MODES]
         for thread in threads:
             thread.start()
@@ -171,4 +177,8 @@ def main(library,folder,visible,output):
 
 
 if __name__=="__main__":
-    main(*map(Path,sys.argv[1:]))
+    args=sys.argv[1:]
+    compact=args[-1]=="--compact"
+    if compact:
+        args.pop()
+    main(*map(Path,args),compact=compact)

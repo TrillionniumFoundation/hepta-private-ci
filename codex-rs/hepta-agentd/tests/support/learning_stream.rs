@@ -109,7 +109,119 @@ fn refuses_unpaid_repeated_and_invalid_segments() -> TestResult<()> {
     Ok(())
 }
 
+const SCHEDULE_SHA: &str = "84aeb4a4388e9581fda06d52789f75f20f531cdabac3c694253097a24743c66e";
+
+fn schedule(root: &Path, mode: Mode, group: u8) -> TestResult<Option<Vec<usize>>> {
+    let Some(version) = std::env::var_os("HEPTA_TEST_PAID_PROTOCOL") else {
+        return Ok(None);
+    };
+    if version != "shared-v1" {
+        return Err("unknown test protocol".into());
+    }
+    let raw = std::fs::read(root.join("schedule.json"))?;
+    if Sha256Digest::for_bytes(&raw).as_str() != SCHEDULE_SHA {
+        return Err("unexpected schedule".into());
+    }
+    let data: serde_json::Value = serde_json::from_slice(&raw)?;
+    let (name, width) = if group < 2 {
+        ("wheat-seeds", 4)
+    } else {
+        ("sonar", 30)
+    };
+    let endpoints: Vec<usize> =
+        serde_json::from_value(data["choices"][name]["rules"]["4"][mode.name()].clone())?;
+    if endpoints.first().copied().unwrap_or(0) == 0
+        || endpoints.last() != Some(&width)
+        || endpoints.windows(2).any(|pair| pair[0] >= pair[1])
+    {
+        return Err("invalid segment order".into());
+    }
+    Ok(Some(endpoints))
+}
+
+fn compact(
+    peer: &mut UnixStream,
+    index: u8,
+    values: Option<&[u8]>,
+    ends: &[usize],
+) -> TestResult<(usize, usize)> {
+    let mut frame = vec![2, index, u8::from(values.is_some())];
+    let mut used = 0;
+    let mut rounds = 0;
+    if let Some(data) = values {
+        used = *ends.first().ok_or("no first section")?;
+        frame.extend_from_slice(data.get(..used).ok_or("first section")?);
+        rounds = 1;
+    }
+    peer.write_all(&frame)?;
+    loop {
+        let mut tag = [0];
+        peer.read_exact(&mut tag)?;
+        match tag[0] {
+            3 => {
+                let data = values.ok_or("no purchase")?;
+                let next = *ends.get(rounds).ok_or("no further section")?;
+                if next <= used || next > data.len() {
+                    return Err("invalid next section".into());
+                }
+                peer.write_all(&data[used..next])?;
+                used = next;
+                rounds += 1;
+            }
+            4 => {
+                let mut reply = [0; 2];
+                peer.read_exact(&mut reply)?;
+                let classes = if index < 42 { 3 } else { 2 };
+                if reply[0] != index || reply[1] >= classes {
+                    return Err("wrong final row or class".into());
+                }
+                peer.write_all(&[6, index, reply[1]])?;
+                peer.shutdown(std::net::Shutdown::Write)?;
+                assert_eq!(peer.read(&mut [0_u8; 1])?, 0);
+                return Ok((used, rounds));
+            }
+            _ => return Err("bad request tag".into()),
+        }
+    }
+}
+
+#[test]
+fn shared_schedule_frame_and_boundaries() -> TestResult<()> {
+    let (mut client, mut server) = UnixStream::pair()?;
+    client.write_all(&[3, 4, 0, 2])?;
+    client.shutdown(std::net::Shutdown::Write)?;
+    assert_eq!(
+        compact(&mut server, 0, Some(&[37, 38, 39, 40]), &[1, 3, 4])?,
+        (3, 2)
+    );
+    let mut data = Vec::new();
+    client.read_to_end(&mut data)?;
+    assert_eq!(data, vec![2, 0, 1, 37, 38, 39, 6, 0, 2]);
+    for (request, payload) in [
+        (vec![3], None),
+        (vec![3], Some(&[77][..])),
+        (vec![4, 1, 0], Some(&[77][..])),
+        (vec![4, 0, 3], Some(&[77][..])),
+    ] {
+        let (mut client, mut server) = UnixStream::pair()?;
+        client.write_all(&request)?;
+        client.shutdown(std::net::Shutdown::Write)?;
+        assert!(compact(&mut server, 0, payload, &[1]).is_err());
+        drop(server);
+        let mut seen = Vec::new();
+        client.read_to_end(&mut seen)?;
+        let expected = if payload.is_some() {
+            vec![2, 0, 1, 77]
+        } else {
+            vec![2, 0, 0]
+        };
+        assert_eq!(seen, expected);
+    }
+    Ok(())
+}
+
 async fn rows(root: &Path, mode: Mode, group: u8) -> TestResult<()> {
+    let endpoints = schedule(root, mode, group)?;
     let binary = std::fs::read(root.join("public-store.bin"))?;
     assert_eq!(binary.len(), 42 * 4 + 42 * 30);
     let server = responses::start_mock_server().await;
@@ -160,7 +272,11 @@ async fn rows(root: &Path, mode: Mode, group: u8) -> TestResult<()> {
             (168 + (row - 42) * 30, 30)
         };
         let allowed = (ans[1] == 1).then(|| &binary[offset..offset + width]);
-        let (sent, rounds) = transmit(&mut peer, index, allowed)?;
+        let (sent, rounds) = if let Some(ends) = &endpoints {
+            compact(&mut peer, index, allowed, ends)?
+        } else {
+            transmit(&mut peer, index, allowed)?
+        };
         assert!(rounds <= sent && sent <= width);
         assert_eq!(sent > 0, allowed.is_some());
     }
