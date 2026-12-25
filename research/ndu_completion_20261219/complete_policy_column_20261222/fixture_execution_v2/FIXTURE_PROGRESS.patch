@@ -1,0 +1,64 @@
+--- a/candidate_v3/source/policy_column_fixtures.py
++++ b/fixture_execution_v2/source/policy_column_fixtures_observed.py
+@@ -110,12 +110,21 @@
+     attach_information(p, law)
+     return p, law
+ 
++def run(progress=None):
+-def run():
+     results = []
++    def begin(name):
++        if progress is not None:
++            progress("start", {"name": name})
++    def record(row):
++        results.append(row)
++        if progress is not None:
++            progress("return", row)
+     def positive(name, check):
++        begin(name)
+         check()
++        record({"name": name, "outcome": "return"})
+-        results.append({"name": name, "outcome": "return"})
+     def rejected(name, expected, mutate, interval=False, solver=False):
++        begin(name)
+         p, l = base(interval)
+         mutate(p, l)
+         try:
+@@ -123,7 +132,7 @@
+             call([request(p, l)])
+         except ColumnError as exc:
+             assert exc.code == expected, (name, exc.code, expected)
++            record({"name": name, "outcome": "specified_reject", "code": exc.code})
+-            results.append({"name": name, "outcome": "specified_reject", "code": exc.code})
+         else:
+             raise AssertionError((name, "missing_rejection"))
+ 
+@@ -207,16 +216,18 @@
+     ):
+         rejected("legacy_" + name, error, lambda p, l, n=name: p.update(schema=n))
+ 
++    begin("source_sha")
+     p, l = base()
+     raw = request(p, l)
+     try:
+         export_column(raw[0], raw[1], h("wrong_pin"), raw[3])
+     except ColumnError as exc:
+         assert exc.code == "source_sha_mismatch"
++        record({"name": "source_sha", "outcome": "specified_reject", "code": exc.code})
+-        results.append({"name": "source_sha", "outcome": "specified_reject", "code": exc.code})
+     else:
+         raise AssertionError("source_sha")
+ 
++    begin("derived_bit_failure_is_incomplete")
+     w = Work()
+     a = w.q(1 << 2047)
+     square = w.mul(a, a)
+@@ -225,7 +236,7 @@
+     except ColumnError as exc:
+         assert exc.code == "derived_fraction_bit_incomplete"
+         assert w.attempted == 3 and w.returned == 2 and w.maximum_bits == 6142
++        record({"name": "derived_bit_failure_is_incomplete", "outcome": "specified_reject", "code": exc.code})
+-        results.append({"name": "derived_bit_failure_is_incomplete", "outcome": "specified_reject", "code": exc.code})
+     else:
+         raise AssertionError("derived_bit_failure")
+     run_information_fixtures(positive, rejected, base, request, export_column)
