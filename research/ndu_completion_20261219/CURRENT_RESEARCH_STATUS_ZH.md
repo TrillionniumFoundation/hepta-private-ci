@@ -1,8 +1,20 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V37 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+用户日期：2026-12-22，America/New_York。本页为 V38 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
 
-## V37 增量：外部三候选实际失败、全部T原件与两曲率射线运行
+## V38 增量：实际曲率收益与配对误差桥
+
+[old/sharp实际比较](e96_pixel_psd_majorizer_20261222/ray_comparison_actual_v1/README_ZH.md)已完成：两H均实际0、完整持久终态及双EOF，原件分别发表于0f3a2f58c11c7e617a74aef9ab34e89be8f3a3c0和84983c505aceec2243c3e7d3de85a7f682d5fa74。每profile三正射线、全部24槽/2304实际字通过原2048参考行及512名义PSD行；没有未运行槽。精确alpha从443/1048576、59/524288、51/131072升至887/524288、475/1048576、817/524288；20位网格后倍率约4.0045、4.0254、4.0049。Root精确确认新cap≤4旧cap，略大于4的显示倍率是分别向下网格的结果。
+
+同36输入72全读139974768 B、61源与158runtime固定，每次63 API/60 Work，原预算内完成；各约145秒。每次完整接收RESULT+42小原件，已核48份word-check和4608字。全部146大/小原件的Root重读仍未完成；两运行只做保存数据算术，physical九门、delta/B和实际收益均未预填。
+
+[理想梯度及机器差值桥](e96_pixel_psd_majorizer_20261222/delta_b_bridge_v1/DELTA_B_BRIDGE_ZH.md)与[配对增量](e96_pixel_psd_majorizer_20261222/paired_delta_b_v1/PAIRED_IDEAL_INCREMENT_ZH.md)13件83254 B已全文核同、分组发表至901c7e8d796055f73ae09020008dc3bb57fcf9c0。解析区间梯度可独立比较保存AD；配对tanh/sigmoid和平方损失恒等式避免不必要的两端误差常数底。当前是source-only；新有界资格和真实同点数值入口正在实现。未观测点的机器误差界仍未知。
+
+[外部实际限定独审](usps_external_fixed_pairs_20261222/science_actual_v1/independent_review/REVIEW_ZH.md)发表于a0ce186e8f9792dcc89e59683ca914b58a3a17ec：32原件2784704 B全文、首末原生身份、105精确有理关系与82元数据账务核查相符。三固定候选的quality/pixel失败与MAC通过保持，CE仍null；独立保存值后验CE另作新工作，不回写原求值顺序。
+
+继续推进真实端点、误差桥、后验CE和默认worker-host实际编译/借用路径。全模态codec、共享encoder训练、完整HIA后端、同预算优势与剩余全仓语义审计继续开放。下文保留V37及更早历史状态，当前以本节及后继原件为准。
+
+## 历史 V37 增量：外部三候选实际失败、全部T原件与两曲率射线运行
 
 [外部实际结果](usps_external_fixed_pairs_20261222/science_actual_v1/README_ZH.md)已完整取得终态并发表13bb50f89fd8971ae53488c4816d8ef6f5faecb2。H 1a2aba86cc6-d253-235a1实际exit0、complete/durable/terminal confirmed、双EOF4769/0；三个固定7103/k4、8207/k6、9301/k4均完成。程序成功不等于候选通过：三组均匀/鲁棒quality与pixel非退化均失败，均匀/鲁棒MAC门通过。按原廉价门规则，CE没有计算，保留null/not_evaluated，不能据此报告全局NDU下降或八门已全求值。
 
