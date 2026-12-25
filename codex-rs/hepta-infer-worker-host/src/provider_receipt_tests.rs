@@ -143,7 +143,7 @@ fn forged_or_cross_request_receipt_fails_closed() {
     signed.claims.request_id = "request.other".to_string();
     assert!(verifier.verify_at(&signed, 200).is_err());
 
-    let (verifier, signed) = signed();
+    let (verifier, signed) = self::signed();
     let verified = verifier.verify_at(&signed, 200).unwrap();
     let mut wrong = record();
     wrong.request.worker_generation += 1;
