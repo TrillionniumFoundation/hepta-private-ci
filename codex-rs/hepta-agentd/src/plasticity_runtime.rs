@@ -757,6 +757,9 @@ where
 #[path = "plasticity_runtime_lifetime_tests.rs"]
 mod lifetime_tests;
 
+#[cfg(all(test, target_os = "linux"))]
+pub(crate) use lifetime_tests::PlasticityOwnerFixture;
+
 #[cfg(test)]
 mod tests {
     use super::*;

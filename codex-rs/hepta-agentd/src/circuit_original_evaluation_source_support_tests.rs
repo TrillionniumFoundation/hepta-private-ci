@@ -445,6 +445,18 @@ fn original_b_ledger_activates_before_history_and_rejects_clock_regression() -> 
         activation - 1,
     )
     .expect_err("the production owner must reject use before trust activation");
+    // The activated verifier rejects the signed append before the separate
+    // owner clock check. Exercise both contracts at the original boundary.
+    assert!(matches!(
+        error.downcast_ref::<ProductionLedgerError>(),
+        Some(ProductionLedgerError::Evidence(
+            SignedEvidenceError::ValidityWindow
+        ))
+    ));
+    let error: anyhow::Error = writer
+        .ensure_current_trust(activation - 1)
+        .expect_err("the explicit owner clock must reject use before activation")
+        .into();
     assert!(matches!(
         error.downcast_ref::<ProductionLedgerError>(),
         Some(ProductionLedgerError::Binding(

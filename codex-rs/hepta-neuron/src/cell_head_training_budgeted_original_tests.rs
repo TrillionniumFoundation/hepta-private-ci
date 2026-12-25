@@ -225,13 +225,14 @@ fn request_budget_conflicts_are_rejected_before_original_owner_reads() -> TestRe
     assert_eq!(authorization.reads, (0, 0));
     assert!(learner.attempt_receipt().is_none());
     assert_eq!(journal.readback(&request)?, CellHeadTrainingStatusV1::Empty);
-    let permit = journal.admit(
-        &mut learner,
-        &request,
-        numerical.context(),
-        &mut authorization,
-    )?;
-    drop(permit);
+    {
+        let _permit = journal.admit(
+            &mut learner,
+            &request,
+            numerical.context(),
+            &mut authorization,
+        )?;
+    }
     assert!(temp.open().is_err());
     assert!(learner.attempt_receipt().is_none());
     Ok(())

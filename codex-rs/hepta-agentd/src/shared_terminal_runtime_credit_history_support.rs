@@ -429,7 +429,9 @@ pub(super) struct RuntimeCase {
 impl RuntimeCase {
     pub fn bytes(&self) -> (Vec<u8>, Vec<u8>) {
         self.learning
-            .with_writer(|writer| writer.durable_file_bytes_for_qualification())
+            .with_writer(
+                codex_hepta_learning_ledger::LedgerWriter::durable_file_bytes_for_qualification,
+            )
             .expect("same learning owner lock")
             .expect("same locked owner bytes")
     }

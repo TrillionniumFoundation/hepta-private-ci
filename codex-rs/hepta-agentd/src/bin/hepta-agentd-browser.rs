@@ -224,10 +224,10 @@ fn refresh_for(
     request: &BrowserServoCall,
     feed: Option<&BrowserRevocationFeed>,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    if matches!(request.method, BrowserServoMethod::NavigateOrAct) {
-        if let Some(feed) = feed {
-            feed.refresh_now()?;
-        }
+    if matches!(request.method, BrowserServoMethod::NavigateOrAct)
+        && let Some(feed) = feed
+    {
+        feed.refresh_now()?;
     }
     Ok(())
 }

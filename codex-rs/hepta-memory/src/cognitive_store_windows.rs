@@ -157,7 +157,10 @@ pub(super) fn sync_recovery_candidate(root: &Path, candidate: &Path) -> io::Resu
     directory.sync_all()
 }
 
-pub(super) fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreError> {
+pub(super) fn resolve_active_database_path(
+    root: &Path,
+    resolution: super::ActiveDatabaseResolution<'_>,
+) -> Result<PathBuf, CognitiveStoreError> {
     let directory = open_existing_private_state_directory(root).map_err(unavailable)?;
     let pointer_file = match open_private_state_child(
         &directory,
@@ -166,7 +169,7 @@ pub(super) fn resolve_active_database_path(root: &Path) -> Result<PathBuf, Cogni
     ) {
         Ok(file) => file,
         Err(error) if error.kind() == io::ErrorKind::NotFound => {
-            return legacy_database_path_if_no_recovered_generation(root);
+            return legacy_database_path_if_no_recovered_generation(root, resolution);
         }
         Err(error) => return Err(unavailable(error)),
     };

@@ -68,6 +68,9 @@ mod q24_completed_history;
 #[path = "client_q24_outcome.rs"]
 mod q24_outcome;
 
+#[path = "client_dev_memory.rs"]
+mod dev_memory;
+
 pub struct AgentdClient {
     socket_path: PathBuf,
     expected_agent_id: AgentId,

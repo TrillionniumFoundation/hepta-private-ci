@@ -100,6 +100,8 @@ async fn main() -> Result<()> {
         context_delivery: _,
         final_use_authority_config,
         observed_turn_output: _,
+        capture_record_path: _,
+        remember_dev_owner: _,
         intelligence,
         timeout_ms,
     } = options;
@@ -255,6 +257,11 @@ fn parse_native_arguments(
         && options.observed_turn_output.is_some()
     {
         return Err("signed execution does not support observed turn export".into());
+    }
+    if let native_cli::Invocation::Run(options) = &invocation
+        && (options.capture_record_path.is_some() || options.remember_dev_owner)
+    {
+        return Err("signed execution does not support native record persistence".into());
     }
     Ok(invocation)
 }

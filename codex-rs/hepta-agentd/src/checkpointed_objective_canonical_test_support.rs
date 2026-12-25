@@ -1,5 +1,6 @@
 use super::*;
 use crate::checkpointed_objective_host as objective_host;
+use crate::intelligence_authority_test_support::AuthorityDirectory;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_objective::ObjectiveAdmissionProfileV1;
 use codex_hepta_objective::ObjectiveSourceEnvelopeV1;
@@ -13,7 +14,7 @@ pub(super) struct HostFixture {
     pub(super) state: Arc<AgentdState>,
     pub(super) host: Arc<ObjectiveRuntimeHost>,
     pub(super) registry: FleetRegistry,
-    pub(super) authority: crate::intelligence_authority_test_support::AuthorityDirectory,
+    pub(super) authority: AuthorityDirectory,
     pub(super) owner: tempfile::TempDir,
     key: SigningKey,
     trust_file: PathBuf,
@@ -28,9 +29,17 @@ impl HostFixture {
             crate::state::checkpointed_objective_test_fixture().expect("registered Running owner");
         let identity = previous.identity().clone();
         drop(previous);
+        // This distinct checkpointed owner is an explicit compatibility fixture.
+        // Production still requires its authenticated policy host, while this
+        // isolated composition rejects installed default product owners.
         let state = Arc::new(
-            AgentdState::new(identity, registry.clone(), /*event_capacity*/ 16)
-                .expect("fresh owner"),
+            AgentdState::new_with_intuition_profile(
+                identity,
+                registry.clone(),
+                /*event_capacity*/ 16,
+                crate::intuition_policy_serving::ServingProfile::Test,
+            )
+            .expect("fresh owner"),
         );
         state.refresh_generation().expect("Running generation");
         std::fs::set_permissions(
@@ -148,44 +157,7 @@ impl HostFixture {
         &self,
         invocation: &AgentdProductQualifiedInvocationV1,
     ) -> crate::AuthBusObjectiveIngress {
-        let invocation = &invocation.invocation;
-        let mut request = crate::AuthBusObjectiveIngress {
-            issuer_id: "adapter.console".to_string(),
-            key_epoch: 1,
-            message_id: "message.checkpointed.canonical".to_string(),
-            sequence: 1,
-            expires_at_ms: crate::authbus_ingress::now_ms().expect("clock") + 120_000,
-            signature_hex: String::new(),
-            body: crate::AuthBusObjectiveBody {
-                spawn_generation: self.state.identity().spawn_generation,
-                run_id: invocation.request.run_id.to_string(),
-                objective_revision: invocation.inputs.objective_context.revision.get(),
-                source_envelope_json: source_json(&invocation.inputs.objective_envelope),
-                runtime_body_digest: digest("runtime-body").to_string(),
-                preference_state_digest: digest("preference").to_string(),
-                model_tuple_digest: digest("model").to_string(),
-                prompt_registry_digest: digest("prompt").to_string(),
-                artifact_set_digest: digest("artifact").to_string(),
-                authority_epoch: invocation.request.snapshot.authority_epoch(),
-                frozen_credit_v1: None,
-            },
-        };
-        let payload = objective_host::objective_payload(
-            self.state.identity(),
-            &request.body,
-            self.state.current_generation().expect("generation"),
-        )
-        .expect("original objective payload");
-        let claims = objective_host::objective_claims(self.state.identity(), &request, &payload)
-            .expect("original claims");
-        request.signature_hex = self
-            .key
-            .sign(&claims.signing_bytes())
-            .to_bytes()
-            .iter()
-            .map(|byte| format!("{byte:02x}"))
-            .collect();
-        request
+        signed_request(&self.state, &self.key, invocation)
     }
     pub(super) fn revoke(&self) {
         write_trust(
@@ -207,7 +179,56 @@ impl HostFixture {
             .clone()
     }
 }
-fn write_trust(state: &AgentdState, key: &SigningKey, path: &std::path::Path, revoked: bool) {
+pub(super) fn signed_request(
+    state: &AgentdState,
+    key: &SigningKey,
+    invocation: &AgentdProductQualifiedInvocationV1,
+) -> crate::AuthBusObjectiveIngress {
+    let invocation = &invocation.invocation;
+    let mut request = crate::AuthBusObjectiveIngress {
+        issuer_id: "adapter.console".to_string(),
+        key_epoch: 1,
+        message_id: "message.checkpointed.canonical".to_string(),
+        sequence: 1,
+        expires_at_ms: crate::authbus_ingress::now_ms().expect("clock") + 120_000,
+        signature_hex: String::new(),
+        body: crate::AuthBusObjectiveBody {
+            spawn_generation: state.identity().spawn_generation,
+            run_id: invocation.request.run_id.to_string(),
+            objective_revision: invocation.inputs.objective_context.revision.get(),
+            source_envelope_json: source_json(&invocation.inputs.objective_envelope),
+            runtime_body_digest: digest("runtime-body").to_string(),
+            preference_state_digest: digest("preference").to_string(),
+            model_tuple_digest: digest("model").to_string(),
+            prompt_registry_digest: digest("prompt").to_string(),
+            artifact_set_digest: digest("artifact").to_string(),
+            authority_epoch: invocation.request.snapshot.authority_epoch(),
+            frozen_credit_v1: None,
+        },
+    };
+    let payload = objective_host::objective_payload(
+        state.identity(),
+        &request.body,
+        state.current_generation().expect("generation"),
+    )
+    .expect("original objective payload");
+    let claims = objective_host::objective_claims(state.identity(), &request, &payload)
+        .expect("original claims");
+    request.signature_hex = key
+        .sign(&claims.signing_bytes())
+        .to_bytes()
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
+    request
+}
+
+pub(super) fn write_trust(
+    state: &AgentdState,
+    key: &SigningKey,
+    path: &std::path::Path,
+    revoked: bool,
+) {
     let public_key_hex = key
         .verifying_key()
         .as_bytes()

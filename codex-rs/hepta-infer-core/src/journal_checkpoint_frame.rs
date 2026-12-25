@@ -44,6 +44,7 @@ impl CheckpointFrame {
             return Ok(true);
         }
         let checkpoint = line.starts_with(super::LEGACY_CHECKPOINT_PREFIX)
+            || line.starts_with(super::local_candidate::SOURCE_CHECKPOINT_PREFIX)
             || line.starts_with(super::generation::CHECKPOINT_PREFIX);
         if checkpoint {
             let remaining = self

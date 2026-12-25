@@ -4,6 +4,52 @@
 //! Server execution path, and exposes a small local lifecycle/control socket.
 //! It does not implement a second runtime kernel or a fleet-wide message bus.
 
+mod bounded_execution_measurements;
+mod bounded_execution_membership;
+mod bounded_execution_policy;
+mod bounded_execution_reports;
+#[cfg(unix)]
+mod registered_software_action;
+#[cfg(unix)]
+mod registered_software_outcome;
+#[cfg(unix)]
+mod registered_software_process;
+#[cfg(unix)]
+mod registered_software_result;
+
+pub use bounded_execution_policy::SelectedSoftwareCandidateV1;
+pub use bounded_execution_policy::SelectedSoftwarePolicyInputV1;
+pub use bounded_execution_policy::SoftwareCandidateCalibrationV1;
+pub use bounded_execution_reports::BoundedExecutionOriginalReportsV1;
+pub use bounded_execution_reports::BoundedExecutionQualificationV1;
+pub use bounded_execution_reports::BoundedExecutionReportPinsV1;
+pub use bounded_execution_reports::SelectedSoftwareOriginalReportsV1;
+pub use bounded_execution_reports::SelectedSoftwareSelectorV1;
+#[cfg(unix)]
+pub use registered_software_action::PreparedRegisteredSoftwareActionV1;
+#[cfg(unix)]
+pub use registered_software_action::RegisteredSoftwareActionRequestV1;
+#[cfg(unix)]
+pub use registered_software_action::RegisteredSoftwareExecutionHostV1;
+#[cfg(unix)]
+pub use registered_software_outcome::RegisteredSoftwareObserverV1;
+#[cfg(unix)]
+pub use registered_software_outcome::RegisteredSoftwareOutcomeAcknowledgedErrorV1;
+#[cfg(unix)]
+pub use registered_software_outcome::RegisteredSoftwareOutcomeOwnerV1;
+#[cfg(unix)]
+pub use registered_software_outcome::RegisteredSoftwareOutcomeReceiptV1;
+#[cfg(unix)]
+pub use registered_software_outcome::RegisteredSoftwareOutcomeSignaturesV1;
+#[cfg(unix)]
+pub use registered_software_outcome::RegisteredSoftwareOutcomeSigningV1;
+#[cfg(unix)]
+pub use registered_software_process::RegisteredSoftwareProcessConfigV1;
+#[cfg(unix)]
+pub use registered_software_process::RegisteredSoftwareProcessV1;
+#[cfg(unix)]
+pub use registered_software_result::RegisteredSoftwareActionObservationV1;
+
 mod cell_semantic_number;
 #[cfg(unix)]
 mod cell_semantic_process;
@@ -427,6 +473,13 @@ mod control_engineering_terminal_journal;
 mod control_engineering_terminal_records;
 mod cross_owner_terminal;
 mod cross_owner_terminal_relation;
+#[cfg(unix)]
+mod dev_memory_owner;
+#[cfg(unix)]
+mod dev_native_record;
+mod dev_native_record_diagnostics;
+#[cfg(unix)]
+mod dev_native_record_host;
 mod error;
 mod event_buffer;
 mod evidence_frontier;
@@ -560,6 +613,8 @@ mod qualification_writer;
 mod runtime;
 mod runtime_tasks;
 mod self_iteration;
+mod shared_dense_cell;
+mod shared_dense_source;
 mod shared_terminal_cell;
 pub use memory_serving_process::MemoryServingProcessConfigV1;
 pub use memory_serving_process::MemoryServingProcessV1;
@@ -597,6 +652,24 @@ pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
+pub use shared_dense_cell::AgentdSharedDenseReplayHostV1;
+pub use shared_dense_cell::SharedDenseCandidateV1;
+pub use shared_dense_cell::SharedDenseCellError;
+pub use shared_dense_cell::SharedDenseModelV1;
+pub use shared_dense_cell::SharedDensePredictionV1;
+pub use shared_dense_cell::SharedDenseTrainingSessionV1;
+pub use shared_dense_cell::SharedDenseUpdateAdmissionV1;
+pub use shared_dense_cell::shared_dense_parameter_scope_v1;
+pub use shared_dense_source::FrozenSharedDenseSourceV1;
+pub use shared_dense_source::SHARED_DENSE_PROJECTION_PROFILE_V1;
+pub use shared_dense_source::SHARED_DENSE_SOURCE_PROFILE_V1;
+pub use shared_dense_source::SharedDenseInputOriginV1;
+pub use shared_dense_source::SharedDenseRowRoleV1;
+pub use shared_dense_source::SharedDenseSampleV1;
+pub use shared_dense_source::SharedDenseSourceDocumentV1;
+pub use shared_dense_source::SharedDenseSourceError;
+pub use shared_dense_source::SharedDenseSourceRowV1;
+pub use shared_dense_source::freeze_shared_dense_source_v1;
 pub use shared_terminal_cell::AgentdSharedReplayHostV1;
 pub use shared_terminal_cell::PublishedSharedTerminalCandidateV1;
 pub use shared_terminal_cell::PublishedSharedTerminalModelV1;
@@ -774,6 +847,14 @@ pub use control_engineering_terminal_records::DurableIterationJournalErrorV1;
 pub use control_engineering_terminal_records::IterationPlasticityKindV1;
 pub use control_engineering_terminal_records::IterationPlasticityTerminalDispositionV1;
 pub use control_engineering_terminal_records::IterationPlasticityTerminalReceiptV1;
+#[cfg(unix)]
+pub use dev_memory_owner::DevMemoryOwnerStartupV1;
+#[cfg(unix)]
+pub use dev_memory_owner::DevMemoryOwnerStatusV1;
+#[cfg(unix)]
+pub use dev_memory_owner::prepare_dev_memory_current_owner_v1;
+#[cfg(unix)]
+pub use dev_memory_owner::serve_dev_memory_current_owner_v1;
 pub use error::AgentdError;
 pub use evidence_frontier::EvidenceRecoveryFrontierV1;
 pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;

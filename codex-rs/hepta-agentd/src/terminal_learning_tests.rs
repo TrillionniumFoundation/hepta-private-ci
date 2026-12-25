@@ -64,7 +64,7 @@ use ledger_support::sign;
 
 // This test module also reopens the real durable ledger after dropping its owner.
 impl Fixture {
-    fn recover_writer(
+    fn try_recover_writer(
         &self,
         limit: usize,
         frontier: LedgerWitnessFrontier,
@@ -528,7 +528,7 @@ async fn recovered_ledger_does_not_invent_a_durable_iteration_checkpoint() -> an
     drop(writer);
     let recovered = fixtures
         .ledger_root
-        .recover_writer(/*limit*/ 64, frontier)?;
+        .try_recover_writer(/*limit*/ 64, frontier)?;
     recovered
         .revalidate_dataset_snapshot(receipt.candidate.dataset(), /*now*/ 50)
         .unwrap();

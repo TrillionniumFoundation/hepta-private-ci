@@ -226,6 +226,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
         Ok(Self {
             parent,
             data,
+            parent_anchors: None,
             plan: dual::PlanRef::Legacy(plan),
             target_channels: channels,
             statistics: binding.statistics,

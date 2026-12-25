@@ -40,7 +40,7 @@ fn context_keeps_original_record_and_instant_without_an_owner_grant() {
     assert_eq!(retained.record_binding(), original.record_binding());
     assert!(retained.require_record(&record).is_ok());
     assert!(retained.require_writer().is_err());
-    let mut changed = record.clone();
+    let mut changed = record;
     changed.authentication.sequence += 1;
     assert!(retained.require_record(&changed).is_err());
 }

@@ -147,7 +147,7 @@ fn policy_product_input(fixture: &PromptProductFixture) -> anyhow::Result<Policy
         portfolio: portfolio_request,
         exercise: exercise_request,
         compilation: codex_hepta_intelligence::PromptRegistryCompilationRequestV2 {
-            compilation_id: compilation_id.clone(),
+            compilation_id: compilation_id,
             serialization_id: id("serialization:verified-agentd-product"),
             attachment_id: id("attachment:verified-agentd-product"),
             registry_model_tuple: tuple.clone(),

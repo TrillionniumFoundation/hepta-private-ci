@@ -106,11 +106,30 @@ fn signed_entry_rejects_observed_turn_export_before_authority_documents_or_stdin
     };
     assert_eq!(options.observed_turn_output, Some(PathBuf::from(output)));
     assert_eq!(
-        parse_native_arguments(arguments)
+        parse_native_arguments(arguments.clone())
             .err()
             .ok_or("Observed turn export was not rejected")?
             .to_string(),
         "signed execution does not support observed turn export"
     );
+    for (flag, value) in [
+        ("--capture-native-turn-record", Some(output)),
+        ("--remember-native-turn-with-dev-owner", None),
+    ] {
+        let mut record = arguments[..arguments.len() - 2].to_vec();
+        record.push(flag.to_string());
+        record.extend(value.map(str::to_string));
+        assert!(matches!(
+            native_cli::parse(record.clone())?,
+            native_cli::Invocation::Run(_)
+        ));
+        assert_eq!(
+            parse_native_arguments(record)
+                .err()
+                .ok_or("Native record persistence was not rejected")?
+                .to_string(),
+            "signed execution does not support native record persistence"
+        );
+    }
     Ok(())
 }

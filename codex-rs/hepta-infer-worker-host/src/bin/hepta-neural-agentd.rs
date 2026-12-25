@@ -1,6 +1,10 @@
 //! Explicit qualified-neural composition around the original Agentd runtime.
 
 #[cfg(target_os = "linux")]
+#[path = "../smollm_cognitive_daemon_args.rs"]
+mod startup_args;
+
+#[cfg(target_os = "linux")]
 fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     use codex_hepta_agentd::AgentdConfig;
     use codex_hepta_agentd::preflight_evidence_recovery;
@@ -13,12 +17,10 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     use codex_hepta_infer_worker_host::smollm_cognitive_process::load_smollm_cognitive_cell_host_inputs_v2;
     use codex_hepta_infer_worker_host::smollm_cognitive_process::load_smollm_cognitive_host_inputs_v1;
     use codex_hepta_infer_worker_host::smollm_cognitive_process::load_smollm_cognitive_host_inputs_v2;
-    use codex_hepta_types::Digest32;
     use codex_utils_absolute_path::AbsolutePathBuf;
     use std::io;
     use std::os::unix::fs::MetadataExt;
     use std::os::unix::fs::OpenOptionsExt;
-    use std::path::PathBuf;
 
     enum HostInputs {
         OwnerV1(Box<SmolLmCognitiveHostInputsV1>),
@@ -46,52 +48,49 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
             }
         }
         Ok(|arg0_paths| async move {
-        let mut path = None;
-        let mut digest = None;
-        let mut host_format = None;
-        let mut recovery_frontier = None;
-        let mut recovery_frontier_trust = None;
-        let mut args = std::env::args_os().skip(/*n*/ 1);
-        while let Some(flag) = args.next() {
-            if flag == "--help" {
-                println!("hepta-neural-agentd --host-config ABSOLUTE_JSON --host-config-sha256 HEX --evidence-recovery-frontier-file ABSOLUTE_JSON --evidence-recovery-frontier-trust-file ABSOLUTE_JSON [--host-format owner-v1|owner-v2|cell-v2]\nUses the normal HEPTA_AGENT_* identity and original Agentd runtime. owner-v1 (default) retains the original host-v1 decoder. owner-v2 requires the independently pinned runtime snapshot in hepta-smollm-cognitive-host-v2. cell-v2 requires hepta-smollm-cognitive-cell-host-v2 with pinned runtime, complete TCD1 and sidecar bytes. All formats require the original evidence recovery admission before model preparation, real product-qualified neural bootstrap v3, and independently operated Unix FinalUse admission.");
-                return Ok(());
-            }
-            let value = args.next().ok_or_else(|| io::Error::other("missing neural host argument value"))?;
-            if flag == "--host-config" && path.is_none() {
-                path = Some(PathBuf::from(value));
-            } else if flag == "--host-config-sha256" && digest.is_none() {
-                digest = Some(value.into_string().map_err(|_| io::Error::other("host digest must be UTF-8"))?
-                    .parse::<Digest32>().map_err(io::Error::other)?);
-            } else if flag == "--host-format" && host_format.is_none() {
-                host_format = Some(value.into_string().map_err(|_| io::Error::other("host format must be UTF-8"))?);
-            } else if flag == "--evidence-recovery-frontier-file" && recovery_frontier.is_none() {
-                recovery_frontier = Some(PathBuf::from(value));
-            } else if flag == "--evidence-recovery-frontier-trust-file" && recovery_frontier_trust.is_none() {
-                recovery_frontier_trust = Some(PathBuf::from(value));
-            } else {
-                return Err(io::Error::other(format!("unknown or duplicate neural host flag {flag:?}")).into());
-            }
-        }
-        let path = path.ok_or_else(|| io::Error::other("--host-config is required"))?;
-        let digest = digest.ok_or_else(|| io::Error::other("--host-config-sha256 is required"))?;
-        let host_format = host_format.as_deref().unwrap_or("owner-v1");
-        // Only protected byte snapshots are decoded here. Qualification and
-        // selected parameter FDs still come from the original runtime owners.
-        let inputs = match host_format {
-            "owner-v1" => HostInputs::OwnerV1(Box::new(load_smollm_cognitive_host_inputs_v1(&path, digest).map_err(io::Error::other)?)),
-            "owner-v2" => HostInputs::OwnerV2(Box::new(load_smollm_cognitive_host_inputs_v2(&path, digest).map_err(io::Error::other)?)),
-            "cell-v2" => HostInputs::CellV2(Box::new(load_smollm_cognitive_cell_host_inputs_v2(&path, digest).map_err(io::Error::other)?)),
-            _ => return Err(io::Error::other("unsupported neural host format").into()),
+        let arguments = std::env::args_os().skip(/*n*/ 1).collect::<Vec<_>>();
+        let metadata_help = match arguments.as_slice() {
+            [flag] => flag == "--help",
+            [flag, format, help] => flag == "--host-format"
+                && matches!(format.to_str(), Some("owner-v1" | "owner-v2" | "cell-v2"))
+                && help == "--help",
+            _ => false,
         };
-        // Decode protected snapshots before fleet, model or journal owners.
-        let recovery_frontier = recovery_frontier.ok_or_else(|| io::Error::other("--evidence-recovery-frontier-file is required"))?;
-        let recovery_frontier_trust = recovery_frontier_trust.ok_or_else(|| io::Error::other("--evidence-recovery-frontier-trust-file is required"))?;
-        let config = AgentdConfig::from_process_environment()?
-            .with_evidence_recovery_frontier_files(recovery_frontier, recovery_frontier_trust);
-        // The original model preparation can open its inference journal and
-        // claim FinalUse. Admit the existing evidence image before those owners.
+        if metadata_help {
+            println!("hepta-neural-agentd --host-config ABSOLUTE_JSON --host-config-sha256 HEX --evidence-recovery-frontier-file ABSOLUTE_JSON --evidence-recovery-frontier-trust-file ABSOLUTE_JSON [--host-format owner-v1|owner-v2|cell-v2]\nUses the normal HEPTA_AGENT_* identity and original Agentd runtime. owner-v1 (default) retains the original host-v1 decoder. owner-v2 requires the independently pinned runtime snapshot in hepta-smollm-cognitive-host-v2. cell-v2 requires hepta-smollm-cognitive-cell-host-v2 with pinned runtime, complete TCD1 and sidecar bytes. All formats require the original independent evidence recovery admission before protected host decoding and model preparation, real product-qualified neural bootstrap v3, and independently operated Unix FinalUse admission.\nOptional: --evidence-trust-file ABSOLUTE_JSON; --authbus-trust-file ABSOLUTE_JSON with --authbus-checkpoint-file ABSOLUTE_JSON; --objective-profile-file ABSOLUTE_JSON requires the AuthBus pair. Finite Root Notes and unqualified-model flags are not accepted.");
+            return Ok(());
+        }
+        let args = startup_args::StartupInputs::parse(arguments.into_iter())
+            .map_err(|error| io::Error::other(error.to_string()))?;
+        let mut config = AgentdConfig::from_process_environment()?
+            .with_evidence_recovery_frontier_files(args.recovery_frontier, args.recovery_trust);
+        // The registered identity retains its existing writer lock. Admit the
+        // original read-only recovery image before decoding host inputs or
+        // opening any model, inference journal or FinalUse owner.
         preflight_evidence_recovery(&config).await?;
+        if let Some(authbus) = args.authbus {
+            config = config
+                .with_authbus_trust_file(authbus.trust)
+                .with_authbus_checkpoint_file(authbus.checkpoint);
+        }
+        if let Some(path) = args.evidence_trust {
+            config = config.with_evidence_trust_file(path);
+        }
+        if let Some(path) = args.objective_profile {
+            config = config.with_objective_profile_file(path);
+        }
+        // Preserve each current protected snapshot decoder and preparation API.
+        let inputs = match args.host_format {
+            startup_args::HostFormat::OwnerV1 => HostInputs::OwnerV1(Box::new(
+                load_smollm_cognitive_host_inputs_v1(&args.host_config, args.host_config_sha256)
+                    .map_err(io::Error::other)?)),
+            startup_args::HostFormat::OwnerV2 => HostInputs::OwnerV2(Box::new(
+                load_smollm_cognitive_host_inputs_v2(&args.host_config, args.host_config_sha256)
+                    .map_err(io::Error::other)?)),
+            startup_args::HostFormat::CellV2 => HostInputs::CellV2(Box::new(
+                load_smollm_cognitive_cell_host_inputs_v2(&args.host_config, args.host_config_sha256)
+                    .map_err(io::Error::other)?)),
+        };
         let codex_home = AbsolutePathBuf::from_absolute_path(&config.identity().home_root)?;
         codex_utils_home_dir::set_process_codex_home_override(codex_home)?;
         let prepared = match inputs {

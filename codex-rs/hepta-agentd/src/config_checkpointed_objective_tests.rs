@@ -11,7 +11,7 @@ use pretty_assertions::assert_eq;
 
 use super::AgentdConfig;
 
-fn fixture() -> (tempfile::TempDir, AgentdConfig, PathBuf, PathBuf) {
+pub(crate) fn fixture() -> (tempfile::TempDir, AgentdConfig, PathBuf, PathBuf) {
     let temp = tempfile::tempdir().expect("temporary root");
     let root = temp.path().canonicalize().expect("canonical root");
     let fleet_path = root.join("fleet");

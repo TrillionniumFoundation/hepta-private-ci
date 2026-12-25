@@ -17,12 +17,21 @@ use crate::AgentdError;
 #[cfg(unix)]
 #[path = "config_checkpointed_objective.rs"]
 mod checkpointed_objective;
+#[cfg(unix)]
+pub(crate) use checkpointed_objective::CheckpointedCanonicalIntelligenceConfig;
+#[cfg(unix)]
+pub(crate) use checkpointed_objective::CheckpointedObjectiveOwnerConfig;
+#[cfg(all(test, unix))]
+pub(crate) use checkpointed_objective::tests::fixture as checkpointed_objective_test_config;
 
 #[path = "config_finite_application.rs"]
 mod finite_application;
 
 #[path = "config_episodic.rs"]
 mod episodic;
+
+#[path = "config_dev_memory.rs"]
+mod dev_memory;
 
 #[path = "config_circuit_task.rs"]
 mod circuit_task;
@@ -181,6 +190,7 @@ pub struct AgentdConfig {
     sockets: AgentdSocketInputs,
     registry: FleetRegistry,
     authbus_trust_file: Option<PathBuf>,
+    dev_memory_owner_file: Option<PathBuf>,
     evidence_trust_file: Option<PathBuf>,
     automation_effect_host_file: Option<PathBuf>,
     evidence_recovery_frontier_file: Option<PathBuf>,
@@ -188,6 +198,8 @@ pub struct AgentdConfig {
     objective_profile_file: Option<PathBuf>,
     #[cfg(unix)]
     checkpointed_objective_owner: Option<checkpointed_objective::CheckpointedObjectiveOwnerConfig>,
+    #[cfg(unix)]
+    checkpointed_canonical_intelligence: Option<CheckpointedCanonicalIntelligenceConfig>,
     notes_objective: Option<crate::AgentdNotesObjectiveConfig>,
     desktop_objective: Option<crate::AgentdDesktopObjectiveConfig>,
     original_notes_seed_only: bool,
@@ -249,6 +261,8 @@ pub struct AgentdConfig {
     intelligence_invocation_provider:
         Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
     intelligence_physical_host: Option<std::sync::Arc<dyn crate::AgentdIntelligencePhysicalHostV1>>,
+    #[cfg(unix)]
+    registered_software: Option<std::sync::Arc<crate::RegisteredSoftwareExecutionHostV1>>,
     // Drop original facade state before the final registered process-owner file.
     _writer_lock: std::sync::Arc<File>,
 }
@@ -387,6 +401,7 @@ impl AgentdConfig {
             sockets: AgentdSocketInputs::Bind,
             _writer_lock: writer_lock,
             authbus_trust_file: None,
+            dev_memory_owner_file: None,
             evidence_trust_file: None,
             automation_effect_host_file: None,
             evidence_recovery_frontier_file: None,
@@ -394,6 +409,8 @@ impl AgentdConfig {
             objective_profile_file: None,
             #[cfg(unix)]
             checkpointed_objective_owner: None,
+            #[cfg(unix)]
+            checkpointed_canonical_intelligence: None,
             notes_objective: None,
             desktop_objective: None,
             original_notes_seed_only: false,
@@ -446,6 +463,8 @@ impl AgentdConfig {
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
             intelligence_physical_host: None,
+            #[cfg(unix)]
+            registered_software: None,
         })
     }
 
@@ -1130,6 +1149,30 @@ impl AgentdConfig {
         &self,
     ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>> {
         self.intelligence_invocation_provider.clone()
+    }
+
+    /// Explicit host opt-in to the distinct registered pure-program effect.
+    /// The ordinary default, Read action, and readiness evidence grant none.
+    #[cfg(unix)]
+    pub fn with_registered_software_execution(
+        mut self,
+        host: std::sync::Arc<crate::RegisteredSoftwareExecutionHostV1>,
+    ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
+        if self.registered_software.is_some() {
+            return Err(AgentdError::Invalid(
+                "registered software host already configured".into(),
+            ));
+        }
+        self.registered_software = Some(host);
+        Ok(self)
+    }
+
+    #[cfg(unix)]
+    pub(crate) fn registered_software_execution(
+        &self,
+    ) -> Option<std::sync::Arc<crate::RegisteredSoftwareExecutionHostV1>> {
+        self.registered_software.clone()
     }
 
     /// Install an explicit physical continuation using the original canonical

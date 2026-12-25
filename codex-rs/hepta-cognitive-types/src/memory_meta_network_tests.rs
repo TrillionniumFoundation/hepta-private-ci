@@ -349,7 +349,7 @@ fn ood_and_confidence_filters_produce_explicit_abstention() {
 #[test]
 fn evidence_digests_bind_replay_and_receipt_tampering_rejects() {
     let a = candidate("cell:a", MemoryCellRoleV1::Semantic);
-    let original = route(&policy(), &[a.clone()]);
+    let original = route(&policy(), std::slice::from_ref(&a));
     let mut changed = a;
     changed.support_digest = Some(digest("different-source-evidence"));
     let next = route(&policy(), &[changed]);
@@ -481,7 +481,7 @@ fn routed_receipt_replay_requires_the_original_policy_and_candidate_set() {
 
     // Changing the budget can defer an originally selected Cell; the old
     // receipt must not be accepted as the outcome of the new policy.
-    let mut changed_policy = p.clone();
+    let mut changed_policy = p;
     changed_policy.maximum_compute_units = 30;
     assert!(matches!(
         receipt.validate_against(&changed_policy, &original),
@@ -533,7 +533,7 @@ fn replay_artifact_evaluation_enter_only_a_next_generation_candidate() {
     wrong.forget_frontier_digest = digest("older-forget");
     assert!(wrong.validate_against(&current).is_err());
 
-    let mut wrong = proposal.clone();
+    let mut wrong = proposal;
     wrong.candidate_adapter_artifact_digest = current.adapter_artifact_digest;
     wrong.candidate_head_artifact_digest = current.head_artifact_digest;
     assert!(wrong.validate_against(&current).is_err());
@@ -613,7 +613,7 @@ fn three_generation_frozen_stem_chain_requires_distinct_replay_and_evaluation() 
     let recycled_chain = [first.clone(), second.clone(), stale_receipt];
     assert!(MemoryCellNextSnapshotCandidateV1::validate_chain(&recycled_chain).is_err());
 
-    let mut stale_evaluation = third.clone();
+    let mut stale_evaluation = third;
     stale_evaluation.independent_evaluation_digest = first.independent_evaluation_digest;
     assert!(stale_evaluation.validate_after(&second).is_ok());
     let recycled_chain = [first.clone(), second.clone(), stale_evaluation];

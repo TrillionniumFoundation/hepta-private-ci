@@ -323,7 +323,7 @@ async fn unconfirmed_evidence_open_preserves_error_and_retains_the_same_file() -
             let store = HeptaEvidenceStore::open(&sqlite)
                 .await
                 .map_err(open_error)?;
-            let _ = report.send(store.clone());
+            let _ = report.send(store);
             // The owner receives no pool handle on this branch. An independent
             // fixture observation keeps the actual pool available for cleanup.
             Err(EvidenceRecoveryOpenError::Unconfirmed(

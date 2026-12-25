@@ -14,7 +14,7 @@ type TestResult = Result<(), Box<dyn Error>>;
 #[test]
 fn permissions_are_checked_on_the_open_read_handle() -> TestResult {
     let fixture = Fixture::new()?;
-    let source = Source::open(fixture.path.clone())?;
+    let source = Source::open(fixture.path)?;
     let mut opened = source.open_snapshot()?;
     opened
         .file

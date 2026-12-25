@@ -152,6 +152,7 @@ impl DurableInferenceControl {
             self.generation.reserved_bytes()?,
             self.native.required_headroom_bytes()?,
             next.pending_receipt_bytes(),
+            self.local_candidate.pending_commit_bytes(),
         )?;
         self.neuron = next;
         Ok(())

@@ -199,7 +199,69 @@ fn ledger_decision(objective_digest: Digest32) -> LedgerEvent {
     })
 }
 
+// The complete original owner is retained, including both queue receivers and
+// durable stores. Close its files before removing the private fixture directory.
+pub(crate) struct PlasticityOwnerFixture {
+    _owner: super::PlasticityRuntimeOwnerV1,
+    _root: TempDir,
+}
+
+impl PlasticityOwnerFixture {
+    pub(crate) fn attach(state: &AgentdState) -> Result<Self, Box<dyn std::error::Error>> {
+        let root = tempfile::tempdir()?;
+        let files = runtime_files(root.path());
+        let mut ledger = DurableLedger::create(
+            new_file(&files.ledger),
+            digest("ledger:binding"),
+            /*max_records*/ 32,
+        )?;
+        ledger.append_qualification(
+            Digest32::ZERO,
+            ledger_decision(digest("plasticity-objective")),
+        )?;
+        let sources = build_owner_sources(
+            root.path(),
+            &ledger,
+            digest("plasticity-objective"),
+            digest("selected-artifact:lifetime"),
+        );
+        let signing = SigningFixture::new();
+        let verifier = signing.verifier(sources.objective_digest);
+        let (parameter_writer, parameter_anchor_store) = bootstrap_agentd_plasticity_writer_v1(
+            new_file(&files.parameter_registry),
+            new_file(&files.parameter_anchor),
+            digest("parameter-registry:scope"),
+            /*maximum_records*/ 32,
+        )?;
+        let (topology_writer, topology_anchor_store) = bootstrap_agentd_topology_writer_v1(
+            new_file(&files.topology_registry),
+            new_file(&files.topology_anchor),
+            digest("topology-registry:scope"),
+            /*maximum_records*/ 32,
+        )?;
+        let bootstrap = PlasticityRuntimeBootstrapV1::new(
+            /*capacity*/ 2,
+            sources.artifacts.clone(),
+            ledger,
+            Box::new(resolver(&sources)),
+            sources.owner_policy.clone(),
+            verifier,
+            parameter_writer,
+            parameter_anchor_store,
+            topology_writer,
+            topology_anchor_store,
+        )?;
+        let (handle, owner) = bootstrap.into_channel()?;
+        state.attach_plasticity_runtime(handle)?;
+        Ok(Self {
+            _owner: owner,
+            _root: root,
+        })
+    }
+}
+
 struct AgentdFixture {
+    plasticity_owners: Mutex<Vec<PlasticityOwnerFixture>>,
     _temp: TempDir,
     registry: FleetRegistry,
     identity: AgentdIdentity,
@@ -249,6 +311,7 @@ impl AgentdFixture {
             app_server_socket: record.layout.app_server_socket().to_path_buf(),
         };
         Self {
+            plasticity_owners: Mutex::new(Vec::new()),
             _temp: temp,
             registry,
             identity,
@@ -256,6 +319,14 @@ impl AgentdFixture {
     }
 
     fn state(&self) -> Arc<AgentdState> {
+        let state = self.unattached_state();
+        self.retain_plasticity_owner(&state)
+            .expect("retain original fixture plasticity owner");
+        state
+    }
+
+    // Native proposal tests attach their own exact bootstrap to this state.
+    fn unattached_state(&self) -> Arc<AgentdState> {
         let state = AgentdState::new(
             self.identity.clone(),
             self.registry.clone(),
@@ -266,6 +337,46 @@ impl AgentdFixture {
         state.mark_app_server_ready().expect("app ready");
         Arc::new(state)
     }
+
+    fn retain_plasticity_owner(
+        &self,
+        state: &AgentdState,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        let owner = PlasticityOwnerFixture::attach(state)?;
+        self.plasticity_owners
+            .lock()
+            .map_err(|_| std::io::Error::other("fixture plasticity owners poisoned"))?
+            .push(owner);
+        Ok(())
+    }
+}
+
+#[test]
+fn fixture_readiness_requires_the_retained_original_owner() {
+    let daemon = AgentdFixture::new();
+    let unattached = daemon.unattached_state();
+    assert!(
+        !unattached
+            .plasticity_admission_ready()
+            .expect("unattached fixture readiness")
+    );
+    drop(unattached);
+    let state = daemon.state();
+    assert!(
+        state
+            .plasticity_admission_ready()
+            .expect("live fixture owner")
+    );
+    daemon
+        .plasticity_owners
+        .lock()
+        .expect("retained fixture owners")
+        .clear();
+    assert!(
+        !state
+            .plasticity_admission_ready()
+            .expect("released fixture owner")
+    );
 }
 
 struct SigningFixture {
@@ -991,7 +1102,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         topology_anchor_store,
     )
     .expect("runtime bootstrap");
-    let state = daemon.state();
+    let state = daemon.unattached_state();
     let owner = crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, Some(bootstrap))
         .expect("compose daemon plasticity owner");
     let cancellation = CancellationToken::new();
@@ -1063,7 +1174,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     )
     .expect("reopen acknowledged topology writer");
 
-    let restarted_state = daemon.state();
+    let restarted_state = daemon.unattached_state();
     let restarted_bootstrap = PlasticityRuntimeBootstrapV1::new(
         /*capacity*/ 8,
         sources.artifacts.clone(),

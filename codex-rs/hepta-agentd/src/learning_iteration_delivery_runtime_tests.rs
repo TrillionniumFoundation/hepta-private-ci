@@ -264,6 +264,7 @@ async fn admitted_state(
     let cognitive =
         ok(codex_hepta_cognitive_store::DurableCognitiveStore::open(&daemon.identity.layout).await);
     ok(state.attach_cognitive_store(Arc::new(cognitive.clone())));
+    ok(daemon.retain_plasticity_owner(&state));
     ok(state.mark_runtime_prerequisites_ready());
     ok(state.mark_app_server_ready());
     assert!(ok(state.automation_admission_ready()));

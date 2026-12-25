@@ -12,7 +12,6 @@ use crate::AgentdIdentity;
 use crate::AgentdIntelligenceInvocationProviderV1;
 use crate::AgentdIntelligenceProductError;
 use crate::AgentdIntelligenceProductRunnerV1;
-use crate::AgentdProductQualifiedInvocationV1;
 use crate::intelligence_run_start::RunStartProvenance;
 use crate::intelligence_run_start::wall_clock_micros;
 
@@ -55,37 +54,6 @@ impl InvocationWindow {
 }
 
 impl AgentdIntelligenceProductRunnerV1 {
-    pub(crate) async fn build_host_product_qualified_invocation(
-        &self,
-        provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
-        identity: AgentdIdentity,
-        record: RunStartRecordV1,
-    ) -> Result<AgentdProductQualifiedInvocationV1, AgentdError> {
-        self.build_host_invocation_with(record, move |record| {
-            provider.build_product_qualified(&identity, record)
-        })
-        .await
-    }
-
-    pub(crate) async fn build_host_physical_product_qualified_invocation(
-        &self,
-        provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
-        identity: AgentdIdentity,
-        record: RunStartRecordV1,
-        writer_custody: Arc<std::fs::File>,
-    ) -> Result<crate::AgentdPhysicalProductQualifiedInvocationV1, AgentdError> {
-        self.build_host_invocation_with(record, move |record| {
-            let _writer_custody = writer_custody;
-            let value = provider.build_physical_product_qualified(&identity, record)?;
-            value
-                .prompt
-                .require_request(&value.qualified.invocation.request)
-                .map_err(|error| AgentdError::Invalid(format!("physical prompt: {error}")))?;
-            Ok(value)
-        })
-        .await
-    }
-
     #[cfg(test)]
     pub(crate) async fn build_host_invocation(
         &self,
@@ -97,6 +65,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             .await
     }
 
+    #[cfg(test)]
     async fn build_host_invocation_with<T, F>(
         &self,
         record: RunStartRecordV1,

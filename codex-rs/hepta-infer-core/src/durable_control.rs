@@ -41,6 +41,8 @@ const LEGACY_CHECKPOINT_PREFIX: &str = "legacy-checkpoint-v1|";
 
 #[path = "native_capture_journal.rs"]
 pub mod capture;
+#[path = "local_candidate_completion.rs"]
+pub mod local_candidate;
 #[path = "native_turn_material.rs"]
 pub mod material;
 #[path = "native_control.rs"]
@@ -239,6 +241,7 @@ pub struct DurableInferenceControl {
     capture: capture::NativeCaptureJournal,
     neuron: neuron::NeuronFeatureJournal,
     material: material::NativeTurnMaterialJournal,
+    local_candidate: local_candidate::LocalCandidateJournalV1,
     capacity: usize,
     journal_bytes: u64,
     poisoned: bool,
@@ -319,6 +322,7 @@ impl DurableInferenceControl {
         let mut capture = capture::NativeCaptureJournal::default();
         let mut neuron = neuron::NeuronFeatureJournal::default();
         let mut material = material::NativeTurnMaterialJournal::default();
+        let mut local_candidate = local_candidate::LocalCandidateJournalV1::default();
         let mut reader = BufReader::new(file.try_clone()?);
         let mut journal_bytes = 0_u64;
         let mut line = Vec::new();
@@ -350,7 +354,9 @@ impl DurableInferenceControl {
             if checkpoint_frame.observe(line, capacity)? {
                 continue;
             }
-            if let Some(json) = line.strip_prefix(LEGACY_CHECKPOINT_PREFIX) {
+            if let Some(json) = line.strip_prefix(local_candidate::SOURCE_CHECKPOINT_PREFIX) {
+                local_candidate.replay_source_checkpoint(&mut records, json)?;
+            } else if let Some(json) = line.strip_prefix(LEGACY_CHECKPOINT_PREFIX) {
                 replay_legacy_checkpoint(&mut records, json)?;
             } else if let Some(json) = line.strip_prefix(generation::CHECKPOINT_PREFIX) {
                 generation.replay_checkpoint(json)?;
@@ -364,13 +370,18 @@ impl DurableInferenceControl {
                 neuron.replay(json, &records)?;
             } else if let Some(json) = line.strip_prefix(material::JOURNAL_PREFIX) {
                 material.replay(json, &native.records)?;
+            } else if let Some(json) = line.strip_prefix(local_candidate::JOURNAL_PREFIX) {
+                local_candidate.replay(json, &records)?;
             } else {
-                apply_event(&mut records, &decode_event(line)?, /*replay*/ true)?;
+                let event = decode_event(line)?;
+                apply_event(&mut records, &event, /*replay*/ true)?;
+                local_candidate.observe_source(&event);
             }
             if records.len() + native.records.len() + generation.records.len() > capacity
                 || capture.records.len() > capacity
                 || neuron.records.len() > capacity
                 || material.records.len() > capacity
+                || local_candidate.records.len() > capacity
             {
                 return Err(Error::CapacityExceeded);
             }
@@ -379,6 +390,7 @@ impl DurableInferenceControl {
                 .pending_response_bytes()
                 .checked_add(material.pending_completion_bytes())
                 .and_then(|bytes| bytes.checked_add(neuron.pending_receipt_bytes()))
+                .and_then(|bytes| bytes.checked_add(local_candidate.pending_commit_bytes()))
                 .and_then(|bytes| bytes.checked_add(generation_reserved))
                 .ok_or(Error::ArithmeticOverflow)?;
             if journal_bytes
@@ -408,6 +420,7 @@ impl DurableInferenceControl {
             .pending_response_bytes()
             .checked_add(material.pending_completion_bytes())
             .and_then(|bytes| bytes.checked_add(neuron.pending_receipt_bytes()))
+            .and_then(|bytes| bytes.checked_add(local_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
             .ok_or(Error::ArithmeticOverflow)?;
         if journal_bytes
@@ -430,6 +443,7 @@ impl DurableInferenceControl {
             capture,
             neuron,
             material,
+            local_candidate,
             capacity,
             journal_bytes,
             poisoned: false,
@@ -634,6 +648,7 @@ impl DurableInferenceControl {
         let encoded = format!("{}\n", encode_event(&event));
         // Preserve the current native/capture/material/generation liability path.
         self.append(&encoded)?;
+        self.local_candidate.observe_source(&event);
         self.records.insert(request_id, prepared);
         Ok(result)
     }
@@ -670,6 +685,7 @@ impl DurableInferenceControl {
             .checked_add(self.capture.pending_response_bytes())
             .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
             .and_then(|bytes| bytes.checked_add(self.neuron.pending_receipt_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.local_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
             .and_then(|bytes| bytes.checked_add(native_reserved))
             .ok_or(Error::ArithmeticOverflow)
@@ -759,9 +775,11 @@ impl DurableInferenceControl {
             generation_reserved,
             native_reserved,
             self.neuron.pending_receipt_bytes(),
+            self.local_candidate.pending_commit_bytes(),
         )
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn append_with_complete_liabilities(
         &mut self,
         encoded: &str,
@@ -770,6 +788,7 @@ impl DurableInferenceControl {
         generation_reserved: u64,
         native_reserved: u64,
         pending_neuron_bytes: u64,
+        pending_local_candidate_bytes: u64,
     ) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
@@ -785,6 +804,7 @@ impl DurableInferenceControl {
             generation_reserved,
             native_reserved,
             pending_neuron_bytes,
+            pending_local_candidate_bytes,
         )? {
             return Err(Error::CapacityExceeded);
         }

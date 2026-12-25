@@ -30,11 +30,13 @@ use super::CognitiveStoreError;
 use super::CognitiveStoreOpenGuard;
 use super::REQUIRED_SCHEMA_OBJECTS;
 use super::REQUIRED_SCHEMA_ORACLE_SHA256;
+use super::UnpublishedRecoveryCandidate;
 use super::protect_database_file;
 use super::publication::CognitiveRecoveryPublication;
 use super::publication::RecoveryPublication;
 use super::recovered_database_filename;
 use super::resolve_active_database_path;
+use super::resolve_active_database_path_excluding_unpublished;
 use super::unavailable;
 use super::verify_store;
 use crate::ProductionAuthorityLease;
@@ -118,7 +120,7 @@ impl CognitiveStore {
             .await
             .map_err(unavailable)?;
         #[cfg(all(test, unix))]
-        super::custody_test_support::pause_acquired_if_armed(&mut *transaction, &self.path)
+        super::custody_test_support::pause_acquired_if_armed(&mut transaction, &self.path)
             .await
             .map_err(unavailable)?;
         let anchor = capture(&mut transaction, &self.owner_agent_id).await?;
@@ -238,6 +240,9 @@ impl CognitiveStore {
         config
             .materialize_identity_bound_recovery_copy(&source_guard, &candidate)
             .map_err(recovery_error)?;
+        let candidate_identity = UnpublishedRecoveryCandidate::retain(&canonical_root, &candidate)
+            .map_err(|error| CognitiveRecoveryError::Indeterminate(error.to_string()))?;
+        let mut publication_state = RecoveryCandidatePublication::Unpublished(&candidate_identity);
 
         let result = async {
             let pool = config
@@ -344,6 +349,7 @@ impl CognitiveStore {
                 return Err(error);
             }
 
+            publication_state = RecoveryCandidatePublication::Attempted;
             if let Err(error) =
                 publication.publish(&canonical_root, &candidate, expected, authority, verifier)
             {
@@ -374,21 +380,36 @@ impl CognitiveStore {
                 &canonical_root,
                 &candidate,
                 error,
+                publication_state,
             )),
         }
     }
+}
+
+enum RecoveryCandidatePublication<'a> {
+    Unpublished(&'a UnpublishedRecoveryCandidate),
+    Attempted,
 }
 
 fn reconcile_failed_recovery_candidate(
     root: &std::path::Path,
     candidate: &std::path::Path,
     error: CognitiveRecoveryError,
+    publication: RecoveryCandidatePublication<'_>,
 ) -> CognitiveRecoveryError {
     // A pointer rename can succeed while the following directory fsync reports
     // an error. In that state publication durability is unknown: never launder
     // it into ordinary Unavailable and never delete the possibly-active
     // generation. A later trusted recovery ceremony must reconcile it.
-    match resolve_active_database_path(root) {
+    let active = match publication {
+        RecoveryCandidatePublication::Unpublished(identity) if identity.path() == candidate => {
+            resolve_active_database_path_excluding_unpublished(root, identity)
+        }
+        RecoveryCandidatePublication::Unpublished(_) | RecoveryCandidatePublication::Attempted => {
+            resolve_active_database_path(root)
+        }
+    };
+    match active {
         Ok(active) if active == candidate => CognitiveRecoveryError::Indeterminate(format!(
             "active generation publication became ambiguous after pointer rename: {error}"
         )),

@@ -33,22 +33,152 @@ impl Drop for OwnedChild {
 }
 
 fn cli(args: &[String]) -> TestResult<Output> {
+    use codex_hepta_agentd::EvidenceRecoveryFrontierV4;
+    use codex_hepta_agentd::EvidenceRecoveryImageMode;
+    use codex_hepta_agentd::evidence_recovery_frontier_v4_signing_bytes;
+    use codex_hepta_agentd::prepare_evidence_recovery_image;
+    use codex_hepta_contracts::AgentId;
+    use codex_hepta_contracts::pq_auth::ML_DSA_65_SIGNATURE_BYTES;
+    use codex_hepta_contracts::pq_auth::PqNativeSigningKey;
+    use codex_hepta_contracts::pq_auth::ml_dsa_65_key_id_from_spki;
+    use codex_hepta_fleet::AgentLifecycle;
+    use codex_hepta_fleet::AgentManifest;
+    use codex_hepta_fleet::FleetRegistry;
+    use codex_hepta_fleet::ResourceBudget;
+    use codex_hepta_fleet::WorkspaceBinding;
+    use codex_hepta_paths::HeptaFleetRoot;
+    use std::os::unix::fs::DirBuilderExt;
+    use std::time::SystemTime;
+    use std::time::UNIX_EPOCH;
+
+    // Host decoding follows the original registered, independently signed
+    // recovery preflight. Prepare those real prerequisites in a separate fixture.
+    let directory = tempfile::tempdir()?;
+    let root = directory.path().canonicalize()?;
+    let fleet = HeptaFleetRoot::parse(root.join("fleet"))?;
+    let registry = FleetRegistry::initialize(fleet.clone())?;
+    let workspace = root.join("workspace");
+    std::fs::create_dir(&workspace)?;
+    let agent =
+        AgentId::parse("00000000-0000-4000-8000-000000000001").map_err(std::io::Error::other)?;
+    let record = registry.register(AgentManifest::new(
+        agent.clone(),
+        WorkspaceBinding::new(&workspace, &fleet)?,
+        ResourceBudget::local_default(),
+    )?)?;
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()?;
+    let prepared = runtime.block_on(prepare_evidence_recovery_image(
+        fleet.as_path(),
+        &agent,
+        record.lifecycle.generation,
+        EvidenceRecoveryImageMode::Initialize,
+    ))?;
+    assert_eq!(
+        (
+            prepared.schema_version,
+            prepared.agent_id,
+            prepared.registry_generation,
+            prepared.mode,
+            prepared.bound_store_id,
+        ),
+        (
+            1,
+            agent.clone(),
+            record.lifecycle.generation,
+            EvidenceRecoveryImageMode::Initialize,
+            None,
+        )
+    );
+    let seed = [62; 32].into();
+    let spki = PqNativeSigningKey::public_spki_from_seed(&seed);
+    let key = PqNativeSigningKey::from_owned_seed(seed, ml_dsa_65_key_id_from_spki(&spki)?)?;
+    let mut frontier = EvidenceRecoveryFrontierV4 {
+        schema_version: 4,
+        authentication_profile: "ml_dsa65_v2".into(),
+        store_id: format!("store:fixture:{agent}"),
+        frontier_generation: 1,
+        snapshot: prepared.snapshot,
+        source_commit: "e".repeat(/*n*/ 40),
+        source_tree: "f".repeat(/*n*/ 40),
+        created_at_unix_ms: u64::try_from(
+            SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis(),
+        )?,
+        signer_principal_id: "issuer:fixture-recovery".into(),
+        signer_key_epoch: 1,
+        signer_public_key_id_hex: hex(&key.public_key_id()),
+        signature_hex: "00".repeat(ML_DSA_65_SIGNATURE_BYTES),
+    };
+    frontier.signature_hex =
+        hex(&key.sign_exact_message(&evidence_recovery_frontier_v4_signing_bytes(&frontier)?)?);
+    let recovery = root.join("recovery");
+    std::fs::DirBuilder::new()
+        .mode(/*mode*/ 0o700)
+        .create(&recovery)?;
+    let frontier_file = recovery.join("frontier.json");
+    let trust_file = recovery.join("trust.json");
+    for (path, value) in [
+        (&frontier_file, serde_json::to_value(&frontier)?),
+        (
+            &trust_file,
+            serde_json::json!({
+                "schemaVersion": 2, "authenticationProfile": "ml_dsa65_v2",
+                "storeId": frontier.store_id, "minimumFrontierGeneration": 1,
+                "signerPrincipalId": frontier.signer_principal_id, "signerKeyEpoch": 1,
+                "publicSpkiHex": hex(key.public_spki()), "publicKeyIdHex": hex(&key.public_key_id()),
+                "revoked": false
+            }),
+        ),
+    ] {
+        let mut file = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(/*mode*/ 0o600)
+            .open(path)?;
+        file.write_all(&serde_json::to_vec(&value)?)?;
+        file.sync_all()?;
+    }
+    registry.compare_and_transition(
+        &agent,
+        record.lifecycle.generation,
+        AgentLifecycle::Starting,
+    )?;
     let mut command = Command::new(codex_utils_cargo_bin::cargo_bin("hepta-neural-agentd")?);
-    command.args(args);
-    // Supply the already-required recovery arguments; these dispatch negatives
-    // must reject before opening either file or entering a recovery owner.
-    command.args([
-        "--evidence-recovery-frontier-file",
-        "/absent-controlled-frontier",
-        "--evidence-recovery-frontier-trust-file",
-        "/absent-controlled-frontier-trust",
-    ]);
-    run_command(command)
+    command
+        .current_dir(&workspace)
+        .env(codex_hepta_paths::HEPTA_FLEET_ROOT_ENV, fleet.as_path())
+        .env("HEPTA_AGENT_ID", agent.as_str())
+        .env(
+            "HEPTA_AGENT_GENERATION",
+            (record.lifecycle.generation + 1).to_string(),
+        )
+        .env("HEPTA_AGENT_HOME", record.layout.home_root())
+        .env("HEPTA_AGENT_RUN_ROOT", record.layout.run_root())
+        .env("CODEX_HOME", record.layout.home_root())
+        .args(args)
+        .arg("--evidence-recovery-frontier-file")
+        .arg(frontier_file)
+        .arg("--evidence-recovery-frontier-trust-file")
+        .arg(trust_file);
+    let output = run_command(command)?;
+    assert!(!record.layout.agentd_control_socket().exists());
+    assert!(!record.layout.app_server_socket().exists());
+    Ok(output)
+}
+
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|byte| format!("{byte:02x}")).collect()
 }
 
 fn run_command(mut command: Command) -> TestResult<Output> {
+    if !command
+        .get_envs()
+        .any(|(name, value)| name == codex_hepta_paths::HEPTA_FLEET_ROOT_ENV && value.is_some())
+    {
+        command.env_remove(codex_hepta_paths::HEPTA_FLEET_ROOT_ENV);
+    }
     let child = command
-        .env_remove("HEPTA_FLEET_ROOT")
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())

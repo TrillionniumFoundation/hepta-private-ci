@@ -329,7 +329,6 @@ impl SharedEncoderDriver for SignedOffset {
 
 /// Actual owner-produced batches, not fabricated persisted feature capabilities.
 /// These controlled rows are only a byte-budget witness, without source grants.
-
 pub(in crate::cell_head_training) fn large_numerical_for_shape(
     input_width: usize,
     action_width: usize,

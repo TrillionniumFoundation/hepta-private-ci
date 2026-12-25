@@ -71,7 +71,7 @@ impl From<serde_json::Error> for NativeTurnReplayErrorV1 {
 /// A cold instance attests owner storage/citation consistency, not a new physical
 /// execution. Even self-consistent owner-authored JSON cannot become live capture.
 #[derive(Clone, Debug)]
-pub struct NativeStoredTurnV1 {
+pub struct NativeHistoricalTurnV1 {
     owner: AgentId,
     document: Document,
     memory: MemoryRevisionRecord,
@@ -81,7 +81,7 @@ pub struct NativeStoredTurnV1 {
 /// Later exports must revalidate; withdrawal cannot erase already exported bytes.
 #[derive(Clone, Debug)]
 pub struct NativeReplayTurnV1 {
-    stored: NativeStoredTurnV1,
+    stored: NativeHistoricalTurnV1,
     source: SharedExperienceUseV1,
     binding_digest: Digest32,
 }
@@ -90,12 +90,12 @@ impl NativeObservedTurnV1 {
     /// The host must obtain an explicit source-owner save action. Captured request
     /// context may contain other sources; this API does not infer their consent.
     /// Two durable store steps are used; a partial source append grants no access.
-    pub async fn save_for_replay(
+    pub async fn save_historical_for_replay(
         &self,
         store: &CognitiveStore,
         owner: &CognitiveAccess,
         saved_at_unix_seconds: i64,
-    ) -> Result<NativeStoredTurnV1, NativeTurnReplayErrorV1> {
+    ) -> Result<NativeHistoricalTurnV1, NativeTurnReplayErrorV1> {
         if store.owner_agent_id() != self.owner()
             || owner.agent_id() != self.owner()
             || owner.workspace_sha256().is_some()
@@ -140,7 +140,7 @@ impl NativeObservedTurnV1 {
                 },
             )
             .await?;
-        Ok(NativeStoredTurnV1 {
+        Ok(NativeHistoricalTurnV1 {
             owner: actual_owner,
             document,
             memory,
@@ -148,7 +148,7 @@ impl NativeObservedTurnV1 {
     }
 }
 
-impl NativeStoredTurnV1 {
+impl NativeHistoricalTurnV1 {
     pub fn owner(&self) -> &AgentId {
         &self.owner
     }
@@ -301,7 +301,7 @@ impl NativeReplayTurnV1 {
     pub async fn read_stored_turn(
         &self,
         store: &CognitiveStore,
-    ) -> Result<NativeStoredTurnV1, NativeTurnReplayErrorV1> {
+    ) -> Result<NativeHistoricalTurnV1, NativeTurnReplayErrorV1> {
         store.revalidate_shared_experience(&self.source).await?;
         Ok(self.stored.clone())
     }

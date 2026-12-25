@@ -9,6 +9,7 @@ impl DurableInferenceControl {
             .pending_response_bytes()
             .saturating_add(self.material.pending_completion_bytes())
             .saturating_add(self.neuron.pending_receipt_bytes())
+            .saturating_add(self.local_candidate.pending_commit_bytes())
             .saturating_add(self.generation.reserved_bytes().unwrap_or(u64::MAX))
             .saturating_add(self.native.required_headroom_bytes().unwrap_or(u64::MAX));
         JournalCapacityStatus {
@@ -51,9 +52,12 @@ impl DurableInferenceControl {
         let result = (|| {
             self.validate_generation_path_owner()?;
             if !self.native.records.is_empty() {
-                self.compact_native_journal()?;
+                self.compact_native_journal_for_generation()?;
             }
             let current = self.generation_maintenance_bytes()?;
+            let candidate_history = self
+                .local_candidate
+                .checkpoint_history(&self.records, &current)?;
             // Bind the presence of the exact modern native reference inside
             // the complete set, without decoding it into an older native format.
             let mut native_reference_seen = false;
@@ -88,6 +92,7 @@ impl DurableInferenceControl {
                 }
             }
             push_image_line(&mut image, checkpoint_frame::END, "")?;
+            image.extend_from_slice(&candidate_history);
             self.replace_generation_checkpoint(&image)
         })();
         if matches!(
@@ -113,6 +118,12 @@ impl DurableInferenceControl {
         let mut image = format!("{}{count}\n", checkpoint_frame::HEADER).into_bytes();
         for record in self.records.values() {
             validate_legacy_checkpoint(record)?;
+            if self
+                .local_candidate
+                .append_source_checkpoint(&mut image, record)?
+            {
+                continue;
+            }
             let json = serde_json::to_string(record)
                 .map_err(|_| Error::CorruptJournal("legacy checkpoint encode"))?;
             push_image_line(&mut image, LEGACY_CHECKPOINT_PREFIX, &json)?;

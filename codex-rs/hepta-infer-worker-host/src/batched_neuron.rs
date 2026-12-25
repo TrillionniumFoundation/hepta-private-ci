@@ -358,7 +358,7 @@ impl<D: ModelDriver + NeuronFeatureDriver> AuthenticatedNeuronMicrobatchWorkerV1
         }
         for id in &poll.expired_request_ids {
             self.pending.remove(id);
-            self.retired.insert(retired_identity(&id));
+            self.retired.insert(retired_identity(id));
         }
         let mut outcomes = Vec::new();
         if let Some(batch) = poll.batch {
@@ -455,7 +455,7 @@ impl<D: ModelDriver + NeuronFeatureDriver> AuthenticatedNeuronMicrobatchWorkerV1
                 .retain_scope_binding(scope, generation, fence, authority_epoch);
         for id in &removed {
             self.pending.remove(id);
-            self.retired.insert(retired_identity(&id));
+            self.retired.insert(retired_identity(id));
         }
         removed
     }

@@ -55,6 +55,7 @@ fn receipt(disposition: ProductionDispositionV1) -> AgentdIntuitionDecisionRecei
         production_record_id: None,
         learning: None,
         service_receipt_digest: digest("service"),
+        original_decision: None,
     }
 }
 

@@ -14,9 +14,11 @@ use std::fmt;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+use crate::CellHeadError;
 use crate::CellHeadV1;
 use crate::HeadCongruenceMomentsV1;
 use crate::HeadLearningContractV1;
+use crate::HeadLearningErrorV1;
 use crate::HeadPsdMomentSumV1;
 use crate::HeadSddMomentsV1;
 use crate::HeadStatisticsV1;
@@ -48,6 +50,12 @@ pub struct HeadRidgeSolutionV1 {
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum HeadRidgeErrorV1 {
+    Contract(HeadLearningErrorV1),
+    Head(CellHeadError),
+    InvalidActionIds,
+    ObjectiveMismatch,
+    PriorMismatch,
+    IllConditioned,
     Binding,
     InvalidRegularization,
     NumericallyUnresolved,

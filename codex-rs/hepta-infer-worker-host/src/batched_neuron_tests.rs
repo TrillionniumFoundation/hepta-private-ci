@@ -937,7 +937,7 @@ fn completed_request_history_does_not_consume_concurrent_queue_capacity() {
         );
         assert_eq!(worker.pending(), 0);
     }
-    let mut old_request = first.clone();
+    let mut old_request = first;
     old_request.authorization.request_id = "lifetime-0".into();
     old_request.authorization.reservation_id = "reservation-0".into();
     let binding = neuron_batch_final_use_binding_v1("worker-one", &key, &old_request).unwrap();

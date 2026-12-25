@@ -1,6 +1,7 @@
 //! Explicit compatibility owner selection. No environment default enables it.
 
 use std::path::PathBuf;
+use std::sync::Arc;
 
 use super::AgentdConfig;
 use crate::AgentdError;
@@ -11,7 +12,42 @@ pub(crate) struct CheckpointedObjectiveOwnerConfig {
     pub(crate) checkpoint_file: PathBuf,
 }
 
+pub(crate) struct CheckpointedCanonicalIntelligenceConfig {
+    pub(crate) runner: Arc<crate::AgentdIntelligenceProductRunnerV1>,
+    pub(crate) provider: Arc<dyn crate::AgentdCheckpointedIntelligenceInvocationProviderV1>,
+}
+
 impl AgentdConfig {
+    /// Attach the complete in-process pair to an explicitly selected checkpointed
+    /// owner. Startup retains the existing serving-profile and owner-isolation
+    /// checks; no wire request or default product field selects this composition.
+    pub fn with_checkpointed_canonical_intelligence(
+        mut self,
+        runner: Arc<crate::AgentdIntelligenceProductRunnerV1>,
+        provider: Arc<dyn crate::AgentdCheckpointedIntelligenceInvocationProviderV1>,
+    ) -> Result<Self, AgentdError> {
+        if self.checkpointed_objective_owner.is_none() {
+            return Err(AgentdError::Invalid(
+                "checkpointed canonical composition requires an explicit checkpointed owner".into(),
+            ));
+        }
+        if self.checkpointed_canonical_intelligence.is_some() {
+            return Err(AgentdError::Invalid(
+                "checkpointed canonical composition already configured".into(),
+            ));
+        }
+        self.require_checkpointed_objective_compatibility()?;
+        self.checkpointed_canonical_intelligence =
+            Some(CheckpointedCanonicalIntelligenceConfig { runner, provider });
+        Ok(self)
+    }
+
+    pub(crate) fn take_checkpointed_canonical_intelligence(
+        &mut self,
+    ) -> Option<CheckpointedCanonicalIntelligenceConfig> {
+        self.checkpointed_canonical_intelligence.take()
+    }
+
     /// Select the independent checkpointed compatibility owner as a complete
     /// pair. The default RunStart owner and its retained history remain separate.
     /// The checkpoint must be provisioned outside the registered Agent home.
@@ -54,6 +90,12 @@ impl AgentdConfig {
     /// canonical/finite/circuit product owner.
     pub(crate) fn require_checkpointed_objective_compatibility(&self) -> Result<(), AgentdError> {
         if self.checkpointed_objective_owner.is_none() {
+            if self.checkpointed_canonical_intelligence.is_some() {
+                return Err(AgentdError::Invalid(
+                    "checkpointed canonical composition requires an explicit checkpointed owner"
+                        .into(),
+                ));
+            }
             return Ok(());
         }
         let conflicting = self.objective_profile_file.is_some()
@@ -90,4 +132,4 @@ impl AgentdConfig {
 
 #[cfg(test)]
 #[path = "config_checkpointed_objective_tests.rs"]
-mod tests;
+pub(crate) mod tests;

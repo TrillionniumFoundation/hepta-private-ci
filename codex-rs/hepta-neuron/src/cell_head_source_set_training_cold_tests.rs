@@ -67,7 +67,9 @@ fn cold_decode_recomputes_scalar_moments_even_if_every_public_commitment_is_reha
     let mut journal = open(&temp, owners.clone())?;
     let preview = journal.preview(&learner, &request, &n.binding)?;
     let mut authority = Authority::install(&temp, &preview)?;
-    drop(journal.admit(&mut learner, &request, &n.binding, &mut authority)?);
+    {
+        let _permit = journal.admit(&mut learner, &request, &n.binding, &mut authority)?;
+    }
     let CellHeadSourceSetTrainingStatusV1::AdmittedUnknown(admission) =
         journal.readback(&request)?
     else {

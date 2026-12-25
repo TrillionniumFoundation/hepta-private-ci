@@ -178,6 +178,10 @@ impl Fixture {
         };
         let root_key = SigningKey::from_bytes(&[99; 32]);
         distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
+        // The expired-work fixture retains completions at at - 3 and at - 2.
+        // Its original trust must already have been active at those times.
+        // Every expiry and the public new-work deadline remain unchanged.
+        let activated_at = if expired_work { at - 5 } else { at };
         let trust = activate_learning_trust(
             &LearningTrustRootV1 {
                 root_id: distribution.root_id.clone(),
@@ -189,7 +193,7 @@ impl Fixture {
             },
             distribution,
             None,
-            at,
+            activated_at,
         )?;
         let ledger = DurableLedger::create(
             opened(&root, "ledger", true)?,

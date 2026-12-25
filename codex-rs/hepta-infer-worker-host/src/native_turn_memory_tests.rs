@@ -91,7 +91,7 @@ async fn grant(
         .unwrap()
 }
 
-fn assert_payloads(stored: &NativeStoredTurnV1, observed: &NativeObservedTurnV1) {
+fn assert_payloads(stored: &NativeHistoricalTurnV1, observed: &NativeObservedTurnV1) {
     assert_eq!(stored.owner(), observed.owner());
     assert_eq!(stored.generation(), observed.generation());
     assert_eq!(stored.observation_digest(), observed.digest());
@@ -115,7 +115,7 @@ pub(super) async fn assert_capture_memory_round_trip(
 ) -> Result<()> {
     let mut fixture = Fixture::new(observed.owner()).await;
     let saved = observed
-        .save_for_replay(&fixture.store, &fixture.owner, now_seconds())
+        .save_historical_for_replay(&fixture.store, &fixture.owner, now_seconds())
         .await?;
     assert_payloads(&saved, observed);
     assert!(saved.memory().content.len() <= MAX_NATIVE_MEMORY_DOCUMENT_BYTES_V1);
@@ -145,7 +145,8 @@ pub(super) async fn assert_capture_memory_round_trip(
     fixture.store.close().await;
     fixture.store = CognitiveStore::open(&fixture.layout).await?;
     let cold =
-        NativeStoredTurnV1::read_owner(&fixture.store, &fixture.owner, &saved.memory().id).await?;
+        NativeHistoricalTurnV1::read_owner(&fixture.store, &fixture.owner, &saved.memory().id)
+            .await?;
     assert_payloads(&cold, observed);
     assert_eq!(cold.memory(), saved.memory());
     let replay = cold
@@ -163,7 +164,7 @@ pub(super) async fn assert_capture_memory_round_trip(
     let exported = replay.read_stored_turn(&fixture.store).await?;
     assert_payloads(&exported, observed);
     // This is deliberately Stored, not a reconstructed NativeObservedTurnV1.
-    let _: &NativeStoredTurnV1 = &exported;
+    let _: &NativeHistoricalTurnV1 = &exported;
     Ok(())
 }
 
@@ -189,19 +190,19 @@ async fn native_replay_requires_exact_owner_consumer_scope_revision_and_current_
     );
     assert!(
         observed
-            .save_for_replay(&fixture.store, &wrong_access, now_seconds())
+            .save_historical_for_replay(&fixture.store, &wrong_access, now_seconds())
             .await
             .is_err()
     );
     assert!(
         observed
-            .save_for_replay(&fixture.store, &workspace_access, now_seconds())
+            .save_historical_for_replay(&fixture.store, &workspace_access, now_seconds())
             .await
             .is_err()
     );
     assert!(
         observed
-            .save_for_replay(
+            .save_historical_for_replay(
                 &fixture.store,
                 &fixture.owner,
                 /*saved_at_unix_seconds*/ 0
@@ -210,23 +211,23 @@ async fn native_replay_requires_exact_owner_consumer_scope_revision_and_current_
             .is_err()
     );
     let saved = observed
-        .save_for_replay(&fixture.store, &fixture.owner, now_seconds())
+        .save_historical_for_replay(&fixture.store, &fixture.owner, now_seconds())
         .await?;
     let other = Fixture::new(receiver.agent_id()).await;
     assert!(
-        NativeStoredTurnV1::read_owner(&other.store, &other.owner, &saved.memory().id)
+        NativeHistoricalTurnV1::read_owner(&other.store, &other.owner, &saved.memory().id)
             .await
             .is_err()
     );
     assert!(
-        NativeStoredTurnV1::read_owner(&fixture.store, &wrong_access, &saved.memory().id)
+        NativeHistoricalTurnV1::read_owner(&fixture.store, &wrong_access, &saved.memory().id)
             .await
             .is_err()
     );
     let mut wrong_revision = saved.memory().id.clone();
     wrong_revision.revision += 1;
     assert!(
-        NativeStoredTurnV1::read_owner(&fixture.store, &fixture.owner, &wrong_revision)
+        NativeHistoricalTurnV1::read_owner(&fixture.store, &fixture.owner, &wrong_revision)
             .await
             .is_err()
     );
@@ -390,7 +391,7 @@ async fn cold_native_memory_rejects_self_consistent_wrong_owner_source_and_withd
     let observed = capture_tests::captured_turn("input", "output");
     let fixture = Fixture::new(observed.owner()).await;
     let saved = observed
-        .save_for_replay(&fixture.store, &fixture.owner, now_seconds())
+        .save_historical_for_replay(&fixture.store, &fixture.owner, now_seconds())
         .await?;
 
     // Preserve canonical field order, and recompute the public observation hash.
@@ -430,7 +431,7 @@ async fn cold_native_memory_rejects_self_consistent_wrong_owner_source_and_withd
     )
     .await;
     assert!(matches!(
-        NativeStoredTurnV1::read_owner(&fixture.store, &fixture.owner, &wrong_owner_record.id)
+        NativeHistoricalTurnV1::read_owner(&fixture.store, &fixture.owner, &wrong_owner_record.id)
             .await,
         Err(NativeTurnReplayErrorV1::Binding("document source owner"))
     ));
@@ -443,7 +444,7 @@ async fn cold_native_memory_rejects_self_consistent_wrong_owner_source_and_withd
     )
     .await;
     assert!(matches!(
-        NativeStoredTurnV1::read_owner(&fixture.store, &fixture.owner, &wrong_source.id).await,
+        NativeHistoricalTurnV1::read_owner(&fixture.store, &fixture.owner, &wrong_source.id).await,
         Err(NativeTurnReplayErrorV1::Binding(
             "complete original source citation"
         ))
@@ -467,7 +468,8 @@ async fn cold_native_memory_rejects_self_consistent_wrong_owner_source_and_withd
     )
     .await;
     assert!(matches!(
-        NativeStoredTurnV1::read_owner(&fixture.store, &fixture.owner, &replaced_record.id).await,
+        NativeHistoricalTurnV1::read_owner(&fixture.store, &fixture.owner, &replaced_record.id)
+            .await,
         Err(NativeTurnReplayErrorV1::Binding(
             "stored observation content"
         ))
@@ -496,12 +498,12 @@ async fn cold_native_memory_rejects_self_consistent_wrong_owner_source_and_withd
         .await?;
     assert!(replay.read_stored_turn(&fixture.store).await.is_err());
     assert!(
-        NativeStoredTurnV1::read_owner(&fixture.store, &fixture.owner, &saved.memory().id)
+        NativeHistoricalTurnV1::read_owner(&fixture.store, &fixture.owner, &saved.memory().id)
             .await
             .is_err()
     );
     let current =
-        NativeStoredTurnV1::read_owner(&fixture.store, &fixture.owner, &revised.id).await?;
+        NativeHistoricalTurnV1::read_owner(&fixture.store, &fixture.owner, &revised.id).await?;
     let new_grant = grant(&fixture, current.memory(), purpose()).await;
     let current_replay = current
         .admit_replay(
@@ -532,7 +534,7 @@ async fn cold_native_memory_rejects_self_consistent_wrong_owner_source_and_withd
             .is_err()
     );
     assert!(
-        NativeStoredTurnV1::read_owner(&fixture.store, &fixture.owner, &revised.id)
+        NativeHistoricalTurnV1::read_owner(&fixture.store, &fixture.owner, &revised.id)
             .await
             .is_err()
     );
@@ -562,7 +564,7 @@ async fn native_memory_whole_document_limit_precedes_both_persistent_appends() -
     let time = now_seconds();
     assert!(matches!(
         observed
-            .save_for_replay(&fixture.store, &fixture.owner, time)
+            .save_historical_for_replay(&fixture.store, &fixture.owner, time)
             .await,
         Err(NativeTurnReplayErrorV1::MemoryBound)
     ));
@@ -617,7 +619,7 @@ pub(super) async fn assert_teacher_profile_not_downgraded(
     let fixture = Fixture::new(observed.owner()).await;
     assert!(matches!(
         observed
-            .save_for_replay(&fixture.store, &fixture.owner, now_seconds())
+            .save_historical_for_replay(&fixture.store, &fixture.owner, now_seconds())
             .await,
         Err(NativeTurnReplayErrorV1::Binding(
             "finite teacher profile is not Memory V1"

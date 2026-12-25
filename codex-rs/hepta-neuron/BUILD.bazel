@@ -124,3 +124,27 @@ rust_test(
         normal_dev = True,
     ),
 )
+
+rust_binary(
+    name = "cell_head_artifact_readback_v1",
+    testonly = True,
+    srcs = ["examples/cell_head_artifact_readback_v1.rs"],
+    crate_name = "cell_head_artifact_readback_v1",
+    edition = "2024",
+    deps = [":hepta-neuron"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+rust_binary(
+    name = "head_ridge_fit",
+    testonly = True,
+    srcs = ["examples/head_ridge_fit.rs"],
+    crate_name = "head_ridge_fit",
+    edition = "2024",
+    deps = [":hepta-neuron"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)

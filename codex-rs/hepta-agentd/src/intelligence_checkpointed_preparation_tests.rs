@@ -10,7 +10,8 @@ fn utc_timestamp(micros: u64) -> String {
     let mut days = seconds / 86_400;
     let mut year = 1970_u64;
     loop {
-        let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+        let leap =
+            year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400));
         let length = if leap { 366 } else { 365 };
         if days < length {
             break;
@@ -18,7 +19,7 @@ fn utc_timestamp(micros: u64) -> String {
         days -= length;
         year += 1;
     }
-    let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+    let leap = year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400));
     let months = [
         31,
         if leap { 29 } else { 28 },

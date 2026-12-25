@@ -1066,6 +1066,16 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     memory_tests::assert_teacher_profile_not_downgraded(&captured).await?;
     assert!(
         captured
+            .save_for_replay(
+                &replay_store,
+                &replay_owner,
+                i64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs())?
+            )
+            .await
+            .is_err()
+    );
+    assert!(
+        captured
             .save_plain_for_replay(
                 &replay_store,
                 &replay_owner,
@@ -1287,6 +1297,9 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
             "ordinary text is not a finite action label"
         );
         if id == "native-lexical-first" {
+            let store = codex_hepta_memory::CognitiveStore::open(&replay_layout).await?;
+            replay_tests::exercise_current_replay(&observation, &store).await?;
+            store.close().await;
             // Reuse this existing ordinary physical capture. No second run or
             // provider request is needed for the historical Memory round trip.
             memory_tests::assert_capture_memory_round_trip(&observation).await?;
@@ -1503,6 +1516,14 @@ mod capture_tests;
 mod lexical_input_tests;
 #[path = "native_plain_replay_tests.rs"]
 mod plain_replay_tests;
+#[cfg(unix)]
+#[path = "native_turn_record_tests.rs"]
+mod record_tests;
+#[cfg(unix)]
+#[path = "native_turn_remote_memory_tests.rs"]
+mod remote_memory_tests;
+#[path = "native_turn_replay_tests.rs"]
+mod replay_tests;
 
 #[path = "native_cell_sample_tests.rs"]
 mod cell_sample_tests;

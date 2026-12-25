@@ -7,9 +7,11 @@ use std::fs::OpenOptions;
 
 use codex_hepta_learning_ledger::DurableLedger;
 use codex_hepta_learning_ledger::LearningEvidenceTrustV1;
+use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
 use codex_hepta_learning_ledger::LearningTrustDistributionV1;
 use codex_hepta_learning_ledger::LearningTrustRootV1;
 use codex_hepta_learning_ledger::LedgerWitnessStore;
+use codex_hepta_learning_ledger::SignedEvidenceError;
 use codex_hepta_learning_ledger::SignedLearningTrustDistributionV1;
 use codex_hepta_learning_ledger::activate_learning_trust;
 use ed25519_dalek::Signer;
@@ -18,6 +20,8 @@ use pretty_assertions::assert_eq;
 
 struct TrustFixture {
     writer: LedgerWriter,
+    // Test-only signature/credential check; never supplied to the writer.
+    role_verifier: LearningEvidenceVerifierV1,
     _directory: tempfile::TempDir,
 }
 
@@ -70,6 +74,7 @@ impl TrustFixture {
             signature: [0; 64],
         };
         signed.signature = root_key.sign(&signed.signing_bytes()?).to_bytes();
+        let role_verifier = LearningEvidenceVerifierV1::new(signed.distribution.trust.clone())?;
         let trust =
             activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50)?;
         let directory_handle = File::open(directory.path())?;
@@ -82,6 +87,7 @@ impl TrustFixture {
         )?;
         Ok(Self {
             writer,
+            role_verifier,
             _directory: directory,
         })
     }
@@ -93,23 +99,41 @@ impl TrustFixture {
 }
 
 fn verify_role_evidence_at_expiry(
-    writer: &LedgerWriter,
+    fixture: &TrustFixture,
     request: &OriginalCircuitExperienceRequestV1,
 ) -> anyhow::Result<()> {
     // Both signatures and their enrolled principals remain current at 60.
-    // Only the root-authenticated distribution has reached its strict bound.
-    writer.verifier().verify(
-        LearningEvidenceRoleV1::Generator,
-        &request.decision_evidence,
-        &decision_signing_payload_v2(&request.decision)?,
-        /*now*/ 60,
-    )?;
-    writer.verifier().verify(
-        LearningEvidenceRoleV1::Observer,
-        &request.outcome_evidence,
-        &outcome_signing_payload_v2(&request.outcome),
-        /*now*/ 60,
-    )?;
+    // Check that property against the identical host-owned role trust alone;
+    // the writer's activated verifier must reject the expired distribution.
+    assert_eq!(
+        fixture.role_verifier.trust_digest(),
+        fixture.writer.verifier().trust_digest()
+    );
+    let decision_payload = decision_signing_payload_v2(&request.decision)?;
+    let outcome_payload = outcome_signing_payload_v2(&request.outcome);
+    for (role, evidence, payload) in [
+        (
+            LearningEvidenceRoleV1::Generator,
+            &request.decision_evidence,
+            &decision_payload,
+        ),
+        (
+            LearningEvidenceRoleV1::Observer,
+            &request.outcome_evidence,
+            &outcome_payload,
+        ),
+    ] {
+        fixture
+            .role_verifier
+            .verify(role, evidence, payload, /*now*/ 60)?;
+        assert!(matches!(
+            fixture
+                .writer
+                .verifier()
+                .verify(role, evidence, payload, /*now*/ 60),
+            Err(SignedEvidenceError::ValidityWindow)
+        ));
+    }
     Ok(())
 }
 
@@ -132,7 +156,7 @@ async fn expired_root_or_distribution_is_rejected_at_the_first_clock_without_wri
             &fixture.writer,
             &source.read_run_publication(&identity, &run)?,
         )?;
-        verify_role_evidence_at_expiry(&fixture.writer, &request)?;
+        verify_role_evidence_at_expiry(&fixture, &request)?;
         fixture.writer.ensure_current_trust(/*now*/ 59)?;
         let bytes = fixture.bytes()?;
         let snapshot = fixture.writer.read_current_durable_snapshot()?;
@@ -172,7 +196,7 @@ async fn root_or_distribution_expiry_after_outcome_does_not_acknowledge_the_comm
             &fixture.writer,
             &source.read_run_publication(&identity, &run)?,
         )?;
-        verify_role_evidence_at_expiry(&fixture.writer, &request)?;
+        verify_role_evidence_at_expiry(&fixture, &request)?;
         let mut times = [50, 50, 50, 60].into_iter();
         let result = append_with_clock(&source, &identity, &mut fixture.writer, &request, || {
             times

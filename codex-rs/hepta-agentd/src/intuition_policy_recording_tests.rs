@@ -293,6 +293,16 @@ fn configured_policy_records_original_payload_and_replays_one_durable_decision()
     let first = fixture.commit(NOW)?;
     let original_journal = fixture.journal_bytes()?;
     let replay = fixture.commit(NOW)?;
+    let original = first
+        .original_decision()
+        .ok_or_else(|| anyhow::anyhow!("actual original selected Decision source"))?;
+    assert_eq!(original.predecessor, Digest32::ZERO);
+    assert_eq!(
+        Some(&original.decision),
+        fixture.prepared.production.as_ref()
+    );
+    assert_eq!(original.evidence, fixture.evidence);
+    assert_eq!(replay.original_decision(), Some(original));
     let first_append = first
         .learning
         .ok_or_else(|| anyhow::anyhow!("actual first append"))?;
@@ -396,6 +406,31 @@ fn policy_qualification_expiry_is_checked_after_waiting_for_the_same_writer() ->
         serde_json::json!("prepared")
     );
     assert_eq!(fixture.learning_bytes()?.0, before);
+    Ok(())
+}
+
+#[test]
+fn effect_writer_access_refuses_contention_without_running_the_operation() -> Result<()> {
+    let fixture = Fixture::new(WitnessMode::Writable)?;
+    let invoked = AtomicBool::new(false);
+    let guard = fixture
+        .learning
+        .writer
+        .lock()
+        .map_err(|_| anyhow::anyhow!("original writer lock"))?;
+    let result = fixture.learning.try_with_writer(|_| {
+        invoked.store(true, Ordering::Release);
+    });
+    assert!(matches!(
+        result,
+        Err(AgentdIntuitionPolicyError::LearningLockBusy)
+    ));
+    assert!(!invoked.load(Ordering::Acquire));
+    drop(guard);
+    fixture.learning.try_with_writer(|_| {
+        invoked.store(true, Ordering::Release);
+    })?;
+    assert!(invoked.load(Ordering::Acquire));
     Ok(())
 }
 

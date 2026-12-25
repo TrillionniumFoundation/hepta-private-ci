@@ -50,10 +50,10 @@ fn main() -> std::io::Result<()> {
             })?,
         None => 1,
     };
-    if !(1..=3).contains(&exchanges) || arguments.next().is_some() {
+    if !(1..=5).contains(&exchanges) || arguments.next().is_some() {
         return Err(std::io::Error::new(
             std::io::ErrorKind::InvalidInput,
-            "fixture exchange count must be 1..=3",
+            "fixture exchange count must be 1..=5",
         ));
     }
     let listener = UnixListener::bind(&socket)?;

@@ -110,6 +110,20 @@ impl IntuitionPolicyLearningSink {
         Ok(operation(&mut writer))
     }
 
+    #[cfg(any(unix, test))]
+    pub(crate) fn try_with_writer<T>(
+        &self,
+        operation: impl FnOnce(&mut LedgerWriter) -> T,
+    ) -> Result<T, AgentdIntuitionPolicyError> {
+        let mut writer = self.writer.try_lock().map_err(|error| match error {
+            std::sync::TryLockError::WouldBlock => AgentdIntuitionPolicyError::LearningLockBusy,
+            std::sync::TryLockError::Poisoned(_) => {
+                AgentdIntuitionPolicyError::LearningLockPoisoned
+            }
+        })?;
+        Ok(operation(&mut writer))
+    }
+
     fn with_current_writer<T>(
         &self,
         clock: impl FnOnce() -> Result<u64, AgentdIntuitionPolicyError>,
@@ -207,6 +221,15 @@ pub struct AgentdIntuitionDecisionReceiptV2 {
     pub production_record_id: Option<StableId>,
     pub learning: Option<AppendReceipt>,
     pub service_receipt_digest: Digest32,
+    // Retain the actual signed append source without expanding every receipt
+    // carried by the canonical request future.
+    pub(crate) original_decision: Option<Box<crate::NativeTerminalDecisionV1>>,
+}
+
+impl AgentdIntuitionDecisionReceiptV2 {
+    pub fn original_decision(&self) -> Option<&crate::NativeTerminalDecisionV1> {
+        self.original_decision.as_deref()
+    }
 }
 
 #[derive(Debug)]
@@ -247,6 +270,7 @@ pub enum AgentdIntuitionPolicyError {
     UnexpectedDecisionEvidence,
     Qualification(IntuitionQualificationError),
     QualificationV3(IntuitionQualificationErrorV3),
+    LearningLockBusy,
     LearningLockPoisoned,
     Learning(ProductionLedgerError),
     IndeterminateAfterLedgerCommit {
@@ -290,6 +314,7 @@ impl AgentdIntuitionPolicyError {
             Self::UnexpectedDecisionEvidence => "agentd.intuition.unexpected_decision_evidence",
             Self::Qualification(_) => "agentd.intuition.legacy_qualification_rejected",
             Self::QualificationV3(source) => source.code(),
+            Self::LearningLockBusy => "agentd.intuition.learning_lock_busy",
             Self::LearningLockPoisoned => "agentd.intuition.learning_lock_poisoned",
             Self::Learning(_) => "agentd.intuition.learning_append_rejected",
             Self::IndeterminateAfterLedgerCommit { .. } => {
@@ -675,6 +700,19 @@ impl AgentdIntuitionPolicyHostV1 {
         if current_binding != prepared.host_binding_digest {
             return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
         }
+        // Preserve the original source before the existing owner consumes it.
+        // It is exposed only after the unchanged durable commit succeeds.
+        let original_decision = prepared
+            .production
+            .as_ref()
+            .zip(decision_evidence.as_ref())
+            .map(|(decision, evidence)| {
+                Box::new(crate::NativeTerminalDecisionV1 {
+                    predecessor: expected_ledger_head,
+                    decision: decision.clone(),
+                    evidence: evidence.clone(),
+                })
+            });
         let recorded_request = match (&prepared.production, &decision_evidence) {
             (Some(decision), Some(evidence)) => Some(crate::AgentdIntelligenceDecisionAppendV1 {
                 expected_predecessor: expected_ledger_head,
@@ -771,6 +809,7 @@ impl AgentdIntuitionPolicyHostV1 {
             production_record_id,
             learning,
             service_receipt_digest: Digest32::of_bytes(&bytes),
+            original_decision,
         })
     }
 }

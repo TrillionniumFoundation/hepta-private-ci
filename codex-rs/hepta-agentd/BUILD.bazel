@@ -33,6 +33,8 @@ _PRODUCTION_HOST_FIXTURES = [
     "//codex-rs/hepta-neuron:tests/support/joint_synthetic.rs",
     "tests/fixtures/android-bound-text-v1.json",
     "tests/fixtures/hos2_production_owner.json",
+    "tests/fixtures/registered_software_hold/protocol.json",
+    "tests/fixtures/registered_software_hold/qualification.json",
     "tests/fixtures/notes-bootstrap-v2.json",
     "tests/fixtures/notes-document-observation-v1.json",
     "tests/fixtures/notes-objective-literal-v1.json",
@@ -52,13 +54,18 @@ codex_rust_crate(
     # Match Cargo defaults on the ordinary library and product binaries.
     crate_features = ["production-cognitive-write"],
     crate_name = "codex_hepta_agentd",
-    extra_binaries_non_windows = ["//codex-rs/cli:codex"],
+    extra_binaries_non_windows = [
+        "//codex-rs/cli:codex",
+        "//codex-rs/hepta-infer-worker-host:hepta-infer-worker",
+    ],
     # The crate macro includes tests/** for all integration targets.
     integration_compile_data_extra = [
         "src/bin/hepta-agentd-browser.rs",
         "src/browser_servo_product_stream.rs",
         "src/browser_servo_product_stream_tests.rs",
+        "src/dev_memory_owner_protocol.rs",
         "src/native_terminal_owners_test_support.rs",
+        "//codex-rs/hepta-infer-worker-host:src/final_use_issuer_test_support.rs",
     ],
     integration_test_timeout = "long",
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.

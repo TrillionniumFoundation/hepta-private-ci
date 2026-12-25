@@ -322,10 +322,7 @@ async fn retention_failure_keeps_receipt_and_lock_without_activating_or_scanning
             .is_err()
     );
     assert_eq!(prepared.transition(), &t);
-    assert_eq!(
-        resolve_active_database_path(f.layout.cognitive_root()).unwrap(),
-        f.source_path
-    );
+    assert_eq!(prepared.active_database_path().unwrap(), f.source_path);
     assert!(
         f.layout
             .cognitive_root()
@@ -359,10 +356,7 @@ async fn crash_after_host_retention_resumes_before_and_after_pointer_publication
             .await
             .is_err()
     );
-    assert_eq!(
-        resolve_active_database_path(f.layout.cognitive_root()).unwrap(),
-        f.source_path
-    );
+    assert_eq!(prepared.active_database_path().unwrap(), f.source_path);
     drop(prepared); // Simulate process loss; only the independent witness survives.
     let resumed =
         CognitiveStore::resume_schema_upgrade(&f.layout, &f.host, &f.authority, &f.verifier)
@@ -416,10 +410,7 @@ async fn acknowledgement_without_independent_readback_and_revocation_cannot_acti
             .await
             .is_err()
     );
-    assert_eq!(
-        resolve_active_database_path(f.layout.cognitive_root()).unwrap(),
-        f.source_path
-    );
+    assert_eq!(prepared.active_database_path().unwrap(), f.source_path);
     assert_eq!(std::fs::read(&f.source_path).unwrap(), f.source_bytes);
 }
 
@@ -513,6 +504,13 @@ async fn changed_prepared_image_cannot_replace_exact_old_source() {
     let f = fixture(15).await;
     let mut prepared = prepare(&f).await;
     let t = prepared.transition().clone();
+    let prepared_identity = UnpublishedRecoveryCandidate::retain(
+        f.layout.cognitive_root(),
+        &f.layout
+            .cognitive_root()
+            .join(&t.prepared_database_filename),
+    )
+    .unwrap();
     f.host.fail_after.store(true, Ordering::SeqCst);
     assert!(
         prepared
@@ -540,7 +538,11 @@ async fn changed_prepared_image_cannot_replace_exact_old_source() {
             .is_err()
     );
     assert_eq!(
-        resolve_active_database_path(f.layout.cognitive_root()).unwrap(),
+        resolve_active_database_path_excluding_unpublished(
+            f.layout.cognitive_root(),
+            &prepared_identity,
+        )
+        .unwrap(),
         f.source_path
     );
     assert_eq!(std::fs::read(&f.source_path).unwrap(), f.source_bytes);
@@ -578,6 +580,66 @@ async fn stale_retained_transition_never_rolls_back_an_advanced_active_cut() {
         active
     );
     assert_eq!(std::fs::read(active).unwrap(), bytes);
+}
+
+#[tokio::test]
+async fn prepared_transition_cannot_exclude_an_unrelated_recovered_generation() {
+    let f = fixture(15).await;
+    let mut prepared = prepare(&f).await;
+    let unrelated = f
+        .layout
+        .cognitive_root()
+        .join(format!("cognitive_recovered_v1_{}.sqlite3", "2".repeat(64)));
+    std::fs::write(&unrelated, b"unresolved recovered generation").unwrap();
+    protect_database_file(&unrelated).unwrap();
+    assert!(matches!(
+        prepared.activate(&f.host, &f.authority, &f.verifier).await,
+        Err(CognitiveRecoveryError::Indeterminate(_))
+    ));
+    assert_eq!(
+        std::fs::read(unrelated).unwrap(),
+        b"unresolved recovered generation"
+    );
+    assert_eq!(std::fs::read(&f.source_path).unwrap(), f.source_bytes);
+    assert!(
+        !f.layout
+            .cognitive_root()
+            .join(".cognitive-active-v1")
+            .exists()
+    );
+}
+
+#[tokio::test]
+async fn missing_pointer_after_activation_cannot_replay_the_old_transition() {
+    let f = fixture(15).await;
+    let mut prepared = prepare(&f).await;
+    let store = prepared
+        .activate(&f.host, &f.authority, &f.verifier)
+        .await
+        .unwrap();
+    store
+        .append_source(
+            &CognitiveAccess::agent_private(f.owner.clone()),
+            &source(
+                CognitiveScope::AgentPrivate,
+                "advanced-after-upgrade",
+                "must survive pointer loss",
+            ),
+        )
+        .await
+        .unwrap();
+    let active = store.path().to_path_buf();
+    store.close().await;
+    let active_bytes = std::fs::read(&active).unwrap();
+    let pointer = f.layout.cognitive_root().join(".cognitive-active-v1");
+    std::fs::remove_file(&pointer).unwrap();
+    assert!(matches!(
+        CognitiveStore::resume_schema_upgrade(&f.layout, &f.host, &f.authority, &f.verifier).await,
+        Err(CognitiveRecoveryError::Indeterminate(_))
+    ));
+    assert_eq!(std::fs::read(active).unwrap(), active_bytes);
+    assert_eq!(std::fs::read(&f.source_path).unwrap(), f.source_bytes);
+    assert!(!pointer.exists());
 }
 
 #[path = "cognitive_schema_upgrade_lineage_tests.rs"]

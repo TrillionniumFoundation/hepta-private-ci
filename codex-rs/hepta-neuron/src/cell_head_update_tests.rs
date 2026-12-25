@@ -14,6 +14,9 @@ type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 #[path = "cell_head_update_action_tests.rs"]
 mod action_head;
 
+#[path = "cell_head_update_anchor_tests.rs"]
+mod parent_anchors;
+
 struct IdentityEncoder;
 impl SharedEncoderDriver for IdentityEncoder {
     fn encode(
@@ -55,6 +58,8 @@ struct Fixture {
     parent: CellHeadArtifactV1,
     data: CellHeadUpdateDatasetV1,
     plan: CellHeadUpdatePlanV1,
+    objective: CellHeadUpdateObjectiveV1,
+    anchors: Vec<CellHeadRetentionAnchorV1>,
 }
 
 impl Fixture {
@@ -113,6 +118,8 @@ impl Fixture {
         Ok(Self {
             definition,
             parent,
+            objective: CellHeadUpdateObjectiveV1::Ridge,
+            anchors: Vec::new(),
             data: CellHeadUpdateDatasetV1 {
                 scope: scope("dense-run"),
                 source_frontier: d("frontier"),
@@ -135,11 +142,13 @@ impl Fixture {
     }
 
     fn learner(&self) -> TestResult<CellHeadUpdateLearnerV1<'_>> {
-        Ok(CellHeadUpdateLearnerV1::new(
+        Ok(CellHeadUpdateLearnerV1::new_with_objective(
             &self.definition,
             &self.parent,
             &self.data,
             &self.plan,
+            self.objective,
+            &self.anchors,
         )?)
     }
 

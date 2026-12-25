@@ -90,7 +90,6 @@ impl RunningIteration {
             _daemon,
             root,
         } = fixture;
-        state.attach_plasticity_runtime(handle.clone())?;
         let stores = Arc::clone(&owner.stores);
         let cancellation = CancellationToken::new();
         let task_state = Arc::clone(&state);

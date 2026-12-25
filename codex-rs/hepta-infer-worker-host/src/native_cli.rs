@@ -27,6 +27,8 @@ pub(super) struct NativeCliOptions {
     pub context_delivery: NativeContextDelivery,
     pub final_use_authority_config: PathBuf,
     pub observed_turn_output: Option<PathBuf>,
+    pub capture_record_path: Option<PathBuf>,
+    pub remember_dev_owner: bool,
     pub intelligence: Option<IntelligenceCliOptions>,
     pub timeout_ms: u64,
 }
@@ -51,6 +53,8 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
     let mut context_delivery = "attach".to_string();
     let mut final_use_authority_config = None;
     let mut observed_turn_output = None;
+    let mut capture_record_path = None;
+    let mut remember_dev_owner = false;
     let mut intelligence_run_id = None;
     let mut intelligence_revision = None;
     let mut intelligence_context_digest = None;
@@ -61,6 +65,13 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
     while let Some(flag) = args.next() {
         if flag == "--help" {
             return Ok(Invocation::Help);
+        }
+        if flag == "--remember-native-turn-with-dev-owner" {
+            if remember_dev_owner {
+                return Err("dev-owner persistence must be selected only once".into());
+            }
+            remember_dev_owner = true;
+            continue;
         }
         let value = args.next().ok_or("missing argument value")?;
         match flag.as_str() {
@@ -88,6 +99,11 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
                 }
                 observed_turn_output = Some(path);
             }
+            "--capture-native-turn-record" => {
+                if capture_record_path.replace(PathBuf::from(value)).is_some() {
+                    return Err("capture record destination must be supplied only once".into());
+                }
+            }
             "--intelligence-run-id" => intelligence_run_id = Some(value),
             "--intelligence-revision" => intelligence_revision = Some(value.parse()?),
             "--intelligence-context-digest" => intelligence_context_digest = Some(value),
@@ -98,6 +114,21 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
     }
     if !native_profile_selected {
         return Err("--profile native-app-server must be selected explicitly".into());
+    }
+    if (capture_record_path.is_some() || remember_dev_owner)
+        && (context_query.is_some()
+            || intelligence_run_id.is_some()
+            || intelligence_revision.is_some()
+            || intelligence_context_digest.is_some()
+            || intelligence_envelope_digest.is_some())
+    {
+        return Err(
+            "native record export or persistence cannot inherit context or intelligence permission"
+                .into(),
+        );
+    }
+    if capture_record_path.is_some() && capture_record_path == observed_turn_output {
+        return Err("native record and observed-turn output require distinct destinations".into());
     }
     let intelligence = match (
         intelligence_run_id,
@@ -145,6 +176,8 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
             .ok_or("--final-use-authority-config is required")?,
         intelligence,
         observed_turn_output,
+        capture_record_path,
+        remember_dev_owner,
         timeout_ms,
     })))
 }

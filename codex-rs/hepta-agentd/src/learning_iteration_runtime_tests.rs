@@ -385,7 +385,7 @@ async fn coordinator_uses_native_proposal_owner_and_reconciles_lost_ack() {
         topology,
         topology_anchor,
     ));
-    let state = daemon.state();
+    let state = daemon.unattached_state();
     let owner = ok(crate::plasticity_runtime::compose_plasticity_runtime_v1(
         &state,
         Some(bootstrap),

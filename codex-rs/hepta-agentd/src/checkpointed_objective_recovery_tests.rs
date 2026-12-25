@@ -155,7 +155,7 @@ async fn mixed_historical_proofs_recover_current_runs_without_profile_migration(
             "key_epoch": 1,
             "public_key_hex": public_key_hex,
             "revoked": false,
-            "thread_ids": ["checkpointed-recovery-test"]
+            "thread_ids": ["checkpointed-recovery-test-route"]
         }))
         .expect("trust JSON"),
     )

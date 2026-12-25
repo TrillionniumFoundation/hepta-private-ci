@@ -38,6 +38,13 @@ pub(crate) mod source_capture;
 #[path = "memory_runtime_bootstrap.rs"]
 mod memory_bootstrap;
 
+#[path = "runtime_dev_memory.rs"]
+mod dev_memory;
+
+#[cfg(unix)]
+#[path = "runtime_checkpointed_objective.rs"]
+pub(crate) mod checkpointed_objective;
+
 #[path = "runtime_borrowed_provider.rs"]
 mod borrowed_provider;
 pub use borrowed_provider::run_with_borrowed_provider_auth_store;
@@ -98,10 +105,13 @@ async fn run_with_admitted_evidence_store(
     recovered_evidence_store: codex_hepta_evidence::HeptaEvidenceStore,
     borrowed_provider_auth_store: Option<codex_app_server::BorrowedProviderAuthStore>,
 ) -> Result<(), AgentdError> {
+    config.require_dev_memory_owner_compatibility(memory_bootstrap.is_some())?;
     #[cfg(unix)]
     config.require_checkpointed_objective_compatibility()?;
     #[cfg(unix)]
     let checkpointed_objective = config.checkpointed_objective_owner();
+    #[cfg(unix)]
+    let checkpointed_canonical_intelligence = config.take_checkpointed_canonical_intelligence();
     let notes_objective = config.notes_objective();
     let desktop_objective = config.desktop_objective();
     if notes_objective.is_some() || desktop_objective.is_some() {
@@ -193,6 +203,9 @@ async fn run_with_admitted_evidence_store(
     let checkpoint_file = config
         .authbus_checkpoint_file()
         .map(std::path::Path::to_path_buf);
+    let dev_memory_owner_file = config
+        .dev_memory_owner_file()
+        .map(std::path::Path::to_path_buf);
     let ranker = config.cognitive_ranker();
     let mut production_writer_host = config.production_writer_host();
     let episodic_snapshot_import = config.take_episodic_snapshot_import();
@@ -232,10 +245,30 @@ async fn run_with_admitted_evidence_store(
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
     let intelligence_physical = config.intelligence_physical_host();
+    #[cfg(unix)]
+    let registered_software = config.registered_software_execution();
     let objective_input_owner = config.objective_input_owner();
     let predecision_input_owner = config.predecision_input_owner();
     let cell_learning_observation_owner = config.cell_learning_observation_owner();
     let memory_federation_host_profile = config.memory_federation_host_profile();
+    #[cfg(unix)]
+    if let Some(host) = &registered_software {
+        let policy = intuition_policy_host.as_ref().ok_or_else(|| {
+            AgentdError::Invalid("registered software requires the actual policy owner".into())
+        })?;
+        policy
+            .require_learning_sink(&host.learning)
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        if intelligence_product.is_none()
+            || intelligence_invocation.is_none()
+            || cell_learning_observation_owner.is_none()
+            || intelligence_physical.is_some()
+        {
+            return Err(AgentdError::Invalid(
+                "registered software requires the original canonical live producer and a single effect owner".into(),
+            ));
+        }
+    }
     if episodic_snapshot_import.is_some()
         && (notes_objective.is_some() || desktop_objective.is_some() || neuron_generation.is_some())
     {
@@ -383,6 +416,12 @@ async fn run_with_admitted_evidence_store(
                 AgentdError::Invalid("cell learning observation owner already attached".into())
             })?;
     }
+    #[cfg(unix)]
+    if let Some(host) = registered_software {
+        state.registered_software.set(host).map_err(|_| {
+            AgentdError::Invalid("registered software host already attached".into())
+        })?;
+    }
     if let Some(ingress) = episodic_snapshot_import {
         state
             .episodic_snapshot_import
@@ -469,35 +508,23 @@ async fn run_with_admitted_evidence_store(
     }
     #[cfg(unix)]
     if let Some(owner) = checkpointed_objective {
-        state.refresh_generation()?;
-        let host = Arc::new(
-            crate::checkpointed_objective_host::ObjectiveRuntimeHost::open(
-                &identity,
-                &owner.profile_file,
-                owner.checkpoint_file,
-            )?,
-        );
-        host.reconcile(
-            &state,
-            state.current_generation()?,
-            crate::authbus_ingress::now_ms()?,
-        )?;
-        state
-            .checkpointed_objective_runtime
-            .set(host)
-            .map_err(|_| {
-                AgentdError::Protocol("checkpointed objective owner already attached".to_string())
-            })?;
-        state.refresh_generation()?;
+        checkpointed_objective::start(&state, owner, checkpointed_canonical_intelligence)?;
     }
-    let cognitive_runtime = match production_writer_host.as_ref() {
-        Some(host) => {
+    let dev_runtime = dev_memory::open(&state, dev_memory_owner_file.as_deref()).await?;
+    let cognitive_runtime = match (dev_runtime, production_writer_host.as_ref()) {
+        (Some(runtime), None) => runtime,
+        (Some(_), Some(_)) => {
+            return Err(AgentdError::Invalid(
+                "conflicting dev Memory mutation owners".to_string(),
+            ));
+        }
+        (None, Some(host)) => {
             state.refresh_generation()?;
             let runtime = host.cognitive_runtime();
             state.refresh_generation()?;
             runtime
         }
-        None => {
+        (None, None) => {
             let cognitive_layout = identity.layout.clone();
             open_cognitive_runtime_after_generation_fence(&state, || async move {
                 CognitiveStore::open(&cognitive_layout).await

@@ -51,6 +51,9 @@ mod intelligence_observability;
 mod intelligence_physical;
 #[path = "state_current_objective.rs"]
 mod objective_current;
+#[cfg(unix)]
+#[path = "registered_software_runtime.rs"]
+mod registered_software;
 
 pub(crate) use objective_current::CurrentObjectiveReadV1;
 
@@ -74,6 +77,12 @@ pub use circuit_task::AgentdCircuitTaskInvocationProviderV1;
 pub(crate) mod neuron_generation;
 
 pub(crate) struct AgentdState {
+    #[cfg(unix)]
+    pub(crate) dev_native_record_host:
+        std::sync::OnceLock<Arc<crate::dev_native_record_host::DevNativeRecordHostV1>>,
+    #[cfg(unix)]
+    pub(crate) registered_software:
+        std::sync::OnceLock<Arc<crate::RegisteredSoftwareExecutionHostV1>>,
     physical_runtime: std::sync::OnceLock<intelligence_physical::PhysicalRuntimeBindingV1>,
     invocation_runtime: std::sync::OnceLock<intelligence_physical::InvocationRuntimeBindingV1>,
     pub(crate) notes_objective: std::sync::OnceLock<AgentdNotesObjectiveConfig>,
@@ -312,6 +321,8 @@ impl AgentdState {
         })?;
         let prompt_pipeline = Arc::new(prompt_pipeline);
         Ok(Self {
+            #[cfg(unix)]
+            dev_native_record_host: std::sync::OnceLock::new(),
             notes_objective: std::sync::OnceLock::new(),
             #[cfg(target_os = "linux")]
             notes_organ_root: std::sync::OnceLock::new(),
@@ -326,6 +337,8 @@ impl AgentdState {
             )),
             authbus: std::sync::OnceLock::new(),
             intelligence_product: std::sync::OnceLock::new(),
+            #[cfg(unix)]
+            registered_software: std::sync::OnceLock::new(),
             physical_runtime: std::sync::OnceLock::new(),
             invocation_runtime: std::sync::OnceLock::new(),
             intelligence_invocation: std::sync::OnceLock::new(),
@@ -978,6 +991,17 @@ impl AgentdState {
         // This check precedes every early return, including an entirely absent
         // canonical composition. The inner serving gate alone cannot guard it.
         self.require_intuition_host_configuration()?;
+        #[cfg(unix)]
+        if self.registered_software.get().is_some()
+            && (self.intelligence_product.get().is_none()
+                || self.intelligence_invocation.get().is_none()
+                || self.physical_runtime.get().is_some())
+        {
+            return Err(AgentdError::Protocol(
+                "registered software requires complete canonical composition and one effect owner"
+                    .into(),
+            ));
+        }
         let (Some(runner), Some(provider)) = (
             self.intelligence_product.get(),
             self.intelligence_invocation.get(),
@@ -1064,6 +1088,12 @@ impl AgentdState {
                 })
             })
             .transpose()?;
+        #[cfg(unix)]
+        if self.registered_software.get().is_some() && semantic.is_none() {
+            return Err(AgentdError::Invalid(
+                "registered software requires the actual live semantic prediction".into(),
+            ));
+        }
         if semantic.is_some() {
             invocation_context.require_record(record)?;
             invocation_context.require_writer()?;
@@ -1237,6 +1267,12 @@ impl AgentdState {
             let deadline = physical_deadline.map_or(invocation_context.deadline(), |deadline| {
                 deadline.min(invocation_context.deadline())
             });
+            #[cfg(unix)]
+            let registered_context = invocation_context.clone();
+            #[cfg(unix)]
+            let registered_record = record.clone();
+            #[cfg(unix)]
+            let registered_runtime = tokio::runtime::Handle::current();
             return runner
                 .run_retained_owner_work_until(deadline, move || {
                     let result = custody.state.finish_canonical_semantic_owner_work(
@@ -1245,6 +1281,18 @@ impl AgentdState {
                         semantic,
                         invocation_context,
                     );
+                    #[cfg(unix)]
+                    let result = result.and_then(|admission| {
+                        custody.state.finish_registered_software_owner_work(
+                            &registered_record,
+                            prediction.as_ref(),
+                            admission,
+                            &registered_context,
+                            &registered_runtime,
+                        )
+                    });
+                    // The retained worker owns its permit, original runtime
+                    // and writer through the actual effect observation.
                     drop(custody);
                     result
                 })

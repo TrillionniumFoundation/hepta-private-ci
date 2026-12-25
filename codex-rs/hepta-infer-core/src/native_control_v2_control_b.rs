@@ -1,3 +1,9 @@
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum NativeCompactionScope {
+    NativeOnly,
+    WholeControl,
+}
+
 impl DurableInferenceControl {
     /// Compatibility port for historical trusted-host callers. New production
     /// callers use `settle_native_authorized` or signed reconciliation.
@@ -334,6 +340,35 @@ impl DurableInferenceControl {
         now_unix_ms: u64,
         failpoint: &mut dyn NativeMaintenanceFailpoint,
     ) -> Result<NativeMaintenanceReceipt, Error> {
+        self.compact_native_journal_for_scope(
+            now_unix_ms,
+            failpoint,
+            NativeCompactionScope::NativeOnly,
+        )
+    }
+
+    pub(in crate::durable_control) fn compact_native_journal_for_generation(
+        &mut self,
+    ) -> Result<NativeMaintenanceReceipt, Error> {
+        let now_unix_ms = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_err(|_| Error::InvalidTime)?
+            .as_millis()
+            .try_into()
+            .map_err(|_| Error::ArithmeticOverflow)?;
+        self.compact_native_journal_for_scope(
+            now_unix_ms,
+            &mut NoMaintenanceFailpoint,
+            NativeCompactionScope::WholeControl,
+        )
+    }
+
+    fn compact_native_journal_for_scope(
+        &mut self,
+        now_unix_ms: u64,
+        failpoint: &mut dyn NativeMaintenanceFailpoint,
+        scope: NativeCompactionScope,
+    ) -> Result<NativeMaintenanceReceipt, Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
@@ -345,7 +380,11 @@ impl DurableInferenceControl {
         // Capture and turn material authenticate native state at earlier
         // journal cuts. A native-only checkpoint cannot preserve those cuts.
         // Refuse before opening or creating any maintenance artifact.
-        if !self.capture.records.is_empty() || !self.material.records.is_empty() {
+        if !self.capture.records.is_empty()
+            || !self.material.records.is_empty()
+            || (scope == NativeCompactionScope::NativeOnly
+                && !self.local_candidate.records.is_empty())
+        {
             return Err(Error::InvalidTransition);
         }
         let result = self.compact_native_journal_inner(now_unix_ms, failpoint);

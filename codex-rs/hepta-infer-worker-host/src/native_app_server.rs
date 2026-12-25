@@ -84,8 +84,8 @@ mod capture;
 #[path = "native_turn_memory.rs"]
 mod memory;
 pub use memory::MAX_NATIVE_MEMORY_DOCUMENT_BYTES_V1;
+pub use memory::NativeHistoricalTurnV1;
 pub use memory::NativeReplayTurnV1;
-pub use memory::NativeStoredTurnV1;
 pub use memory::NativeTurnReplayErrorV1;
 
 #[path = "native_turn_start_authority.rs"]
@@ -107,6 +107,8 @@ use control_backend::NativeRunControl;
 mod validation;
 pub use capture::NativeCellActionSampleV1;
 pub use capture::NativeCellInputCapacityV1;
+pub use capture::NativeDevOwnerRecordReceiptV1;
+pub use capture::NativeDevOwnerStoredTurnV1;
 pub use capture::NativeFiniteCellProfileV1;
 pub use capture::NativeLexicalCaptureCapacityV1;
 pub use capture::NativeLexicalInputCostV1;
@@ -118,8 +120,12 @@ pub use capture::NativePlainTurnSavePhaseV1;
 pub use capture::NativePreTargetCellInputV1;
 pub use capture::NativePreTargetLexicalInputV1;
 pub use capture::NativeStoredPlainTurnV1;
+pub use capture::NativeStoredTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
+pub use capture::NativeTurnRecordDestinationV1;
+pub use capture::NativeTurnRecordReceiptV1;
+pub use capture::NativeTurnReplayInputV1;
 use capture::PendingNativeTurn;
 pub use capture::native_byte_class64_feature_space_digest_v1;
 #[path = "native_final_answer.rs"]

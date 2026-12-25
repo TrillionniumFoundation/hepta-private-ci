@@ -13,40 +13,21 @@ use codex_hepta_learning_ledger::*;
 use codex_hepta_types::FixedQ32;
 use std::fs::File;
 
+#[path = "support/terminal_cell_recovery.rs"]
+mod ledger_recovery;
 #[path = "support/memory_training_cases.rs"]
 mod memory_training_cases;
 #[path = "support/terminal_publication_owner.rs"]
 mod publication_support;
 #[path = "support/terminal_cell_owner.rs"]
 mod support;
+use support as ledger_support;
 use support::Fixture;
 use support::decision;
 use support::digest;
 use support::id;
 use support::outcome;
 use support::sign;
-
-impl Fixture {
-    fn recover_writer(&self, limit: usize, frontier: LedgerWitnessFrontier) -> LedgerWriter {
-        let ledger = DurableLedger::recover(
-            self.file("ledger"),
-            support::binding(),
-            limit,
-            LedgerRecovery::Acknowledged(frontier.anchor),
-        )
-        .unwrap();
-        let witness =
-            LedgerWitnessStore::recover(self.file("witness"), support::binding()).unwrap();
-        LedgerWriter::from_durable(
-            ledger,
-            witness,
-            support::activated_trust(),
-            &self.directory(),
-            &self.directory(),
-        )
-        .unwrap()
-    }
-}
 
 fn collect(owner: &mut LedgerWriter, prefix: &str, selected: &str, value: i64) {
     collect_with_support(owner, prefix, selected, value, decision().support_digest);

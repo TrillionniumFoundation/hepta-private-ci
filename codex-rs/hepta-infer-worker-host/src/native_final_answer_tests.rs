@@ -45,7 +45,7 @@ fn item_complete(id: &str, text: &str, phase: Option<&str>) -> ServerNotificatio
     })
 }
 
-fn completion(item: Option<ThreadItem>) -> TurnCompletedNotification {
+pub(super) fn completion(item: Option<ThreadItem>) -> TurnCompletedNotification {
     let ServerNotification::TurnCompleted(mut value) =
         terminal("thread-a", "turn-a", TurnStatus::Completed)
     else {
@@ -60,7 +60,7 @@ fn completion(item: Option<ThreadItem>) -> TurnCompletedNotification {
     value
 }
 
-fn stream(
+pub(super) fn stream(
     events: Vec<ServerNotification>,
     binding: &CodexTurnBinding,
 ) -> PendingNativeMessageStream {
@@ -71,7 +71,7 @@ fn stream(
     stream
 }
 
-fn good_events() -> Vec<ServerNotification> {
+pub(super) fn good_events() -> Vec<ServerNotification> {
     vec![
         turn_start(),
         item_start("answer", Some("final_answer")),

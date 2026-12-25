@@ -282,6 +282,7 @@ impl DurableInferenceControl {
             .pending_response_bytes()
             .checked_add(self.material.pending_completion_bytes())
             .and_then(|bytes| bytes.checked_add(self.neuron.pending_receipt_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.local_candidate.pending_commit_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))
             .ok_or(Error::ArithmeticOverflow)?;
         if (next_active.len() as u64)

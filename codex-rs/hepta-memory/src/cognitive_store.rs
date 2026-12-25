@@ -3,6 +3,7 @@ use std::fs;
 use std::fs::File;
 #[cfg(not(windows))]
 use std::fs::OpenOptions;
+use std::future::Future;
 use std::io::Read;
 use std::io::Write;
 use std::path::Path;
@@ -76,12 +77,20 @@ mod checkpoint_bind;
 #[path = "cognitive_store_gate_tests.rs"]
 mod gate_tests;
 
+#[cfg(test)]
+#[path = "cognitive_close_cancellation_tests.rs"]
+mod close_cancellation_tests;
+
 #[path = "cognitive_store_publication.rs"]
 mod publication;
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
+#[path = "cognitive_unpublished_candidate.rs"]
+mod unpublished_candidate;
 pub use publication::CognitiveRecoveryGrantProvider;
 pub use publication::CognitiveRecoveryPublication;
+use unpublished_candidate::ActiveDatabaseResolution;
+use unpublished_candidate::UnpublishedRecoveryCandidate;
 #[cfg(windows)]
 #[path = "cognitive_store_windows.rs"]
 mod windows;
@@ -441,14 +450,45 @@ impl CognitiveStore {
     /// Dropping a pool does not await its SQLite connection workers. A host
     /// handing the database to exact-cut recovery must await this method and
     /// drop its other handles before opening the recovered generation.
-    pub async fn close(self) {
-        if let Some(barrier) = &self.checkpoint_barrier {
-            barrier.close().await;
+    /// Constructing the close future retains a fence even if it is never polled.
+    /// Once polled, pending shutdown belongs to an independent task so cancelling
+    /// the caller cannot release the recovery fence while SQLite is still alive.
+    /// If that owner is lost, the fence remains held until process exit because
+    /// no shutdown acknowledgement can authorize a recovered generation.
+    pub fn close(self) -> impl Future<Output = ()> + Send {
+        // A second actual lock reference quarantines this generation if the
+        // future is never polled or its owner is lost before SQLite acknowledges close.
+        let fence = std::mem::ManuallyDrop::new(self._open_guard.clone());
+        async move {
+            let mut closing = Box::pin(async move {
+                if let Some(barrier) = &self.checkpoint_barrier {
+                    barrier.close().await;
+                }
+                if let Some(pool) = &self.observation_pool {
+                    pool.close().await;
+                }
+                self.pool.close().await;
+                // Capture the complete store, including its actual recovery fence.
+                drop(self);
+                drop(std::mem::ManuallyDrop::into_inner(fence));
+            });
+            // Preserve the original first-poll shutdown behavior. Transfer a
+            // pending owner before this future can yield to its caller.
+            let completed = std::future::poll_fn(|context| {
+                std::task::Poll::Ready(closing.as_mut().poll(context).is_ready())
+            })
+            .await;
+            if completed {
+                return;
+            }
+            let closing = tokio::spawn(closing);
+            if let Err(error) = closing.await {
+                if error.is_panic() {
+                    std::panic::resume_unwind(error.into_panic());
+                }
+                panic!("cognitive pool shutdown owner was cancelled: {error}");
+            }
         }
-        if let Some(pool) = &self.observation_pool {
-            pool.close().await;
-        }
-        self.pool.close().await;
     }
 
     pub fn path(&self) -> &Path {
@@ -1645,7 +1685,11 @@ fn valid_recovered_database_filename(value: &str) -> bool {
 
 fn legacy_database_path_if_no_recovered_generation(
     root: &Path,
+    resolution: ActiveDatabaseResolution<'_>,
 ) -> Result<PathBuf, CognitiveStoreError> {
+    if let ActiveDatabaseResolution::ExcludingUnpublished(candidate) = resolution {
+        candidate.revalidate(root).map_err(unavailable)?;
+    }
     let mut entries = 0usize;
     for entry in std::fs::read_dir(root).map_err(unavailable)? {
         let entry = entry.map_err(unavailable)?;
@@ -1660,17 +1704,46 @@ fn legacy_database_path_if_no_recovered_generation(
             .to_str()
             .is_some_and(valid_recovered_database_filename)
         {
+            if let ActiveDatabaseResolution::ExcludingUnpublished(candidate) = resolution
+                && entry.path() == candidate.path()
+            {
+                candidate.revalidate(root).map_err(unavailable)?;
+                continue;
+            }
             return Err(CognitiveStoreError::Corrupt(
                 "cognitive active database pointer is missing while recovered generations exist"
                     .to_string(),
             ));
         }
     }
+    if let ActiveDatabaseResolution::ExcludingUnpublished(candidate) = resolution {
+        candidate.revalidate(root).map_err(unavailable)?;
+    }
     Ok(root.join(COGNITIVE_DB_FILENAME))
 }
 
-#[cfg(not(windows))]
 pub(crate) fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreError> {
+    resolve_active_database_path_in_context(root, ActiveDatabaseResolution::Strict)
+}
+
+fn resolve_active_database_path_excluding_unpublished(
+    root: &Path,
+    candidate: &UnpublishedRecoveryCandidate,
+) -> Result<PathBuf, CognitiveStoreError> {
+    candidate.revalidate(root).map_err(unavailable)?;
+    let active = resolve_active_database_path_in_context(
+        root,
+        ActiveDatabaseResolution::ExcludingUnpublished(candidate),
+    );
+    candidate.revalidate(root).map_err(unavailable)?;
+    active
+}
+
+#[cfg(not(windows))]
+fn resolve_active_database_path_in_context(
+    root: &Path,
+    resolution: ActiveDatabaseResolution<'_>,
+) -> Result<PathBuf, CognitiveStoreError> {
     let pointer = root.join(COGNITIVE_ACTIVE_DB_POINTER);
 
     #[cfg(unix)]
@@ -1685,7 +1758,7 @@ pub(crate) fn resolve_active_database_path(root: &Path) -> Result<PathBuf, Cogni
         {
             Ok(file) => file,
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-                return legacy_database_path_if_no_recovered_generation(root);
+                return legacy_database_path_if_no_recovered_generation(root, resolution);
             }
             Err(error) => return Err(unavailable(error)),
         };
@@ -1705,7 +1778,7 @@ pub(crate) fn resolve_active_database_path(root: &Path) -> Result<PathBuf, Cogni
     let pointer_file = match File::open(&pointer) {
         Ok(file) => file,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-            return legacy_database_path_if_no_recovered_generation(root);
+            return legacy_database_path_if_no_recovered_generation(root, resolution);
         }
         Err(error) => return Err(unavailable(error)),
     };
@@ -1753,8 +1826,11 @@ pub(crate) fn resolve_active_database_path(root: &Path) -> Result<PathBuf, Cogni
 }
 
 #[cfg(windows)]
-pub(crate) fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreError> {
-    windows::resolve_active_database_path(root)
+fn resolve_active_database_path_in_context(
+    root: &Path,
+    resolution: ActiveDatabaseResolution<'_>,
+) -> Result<PathBuf, CognitiveStoreError> {
+    windows::resolve_active_database_path(root, resolution)
 }
 
 #[cfg(not(windows))]

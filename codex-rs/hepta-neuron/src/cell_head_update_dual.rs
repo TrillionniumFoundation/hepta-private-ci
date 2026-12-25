@@ -227,6 +227,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
         Ok(Self {
             parent,
             data,
+            parent_anchors: None,
             plan: PlanRef::Dual(plan),
             target_channels: TargetChannels::ActionOnlyOneHot,
             statistics: None,

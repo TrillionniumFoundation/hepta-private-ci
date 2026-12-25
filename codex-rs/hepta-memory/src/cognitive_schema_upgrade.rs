@@ -18,14 +18,17 @@ use super::CognitiveRecoveryError;
 use super::CognitiveStore;
 use super::CognitiveStoreOpenGuard;
 use super::PROFILE;
+use super::RecoveryCandidatePublication;
 use super::reconcile_failed_recovery_candidate;
 use crate::ProductionAuthorityLease;
 use crate::ProductionAuthorityVerifier;
 #[cfg(unix)]
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::cognitive_store::COGNITIVE_DB_FILENAME;
+use crate::cognitive_store::UnpublishedRecoveryCandidate;
 use crate::cognitive_store::publish_active_database;
 use crate::cognitive_store::resolve_active_database_path;
+use crate::cognitive_store::resolve_active_database_path_excluding_unpublished;
 use crate::cognitive_store::valid_recovered_database_filename;
 
 #[path = "cognitive_schema_upgrade_image.rs"]
@@ -51,6 +54,7 @@ pub struct PreparedCognitiveSchemaUpgradeV1 {
     config: SqliteConfig,
     transition: CognitiveSchemaUpgradeTransitionV1,
     open_guard: Option<Arc<CognitiveStoreOpenGuard>>,
+    prepared_identity: Option<UnpublishedRecoveryCandidate>,
 }
 
 impl CognitiveStore {
@@ -105,6 +109,8 @@ impl CognitiveStore {
             return Err(error);
         }
         let candidate = image.close().await;
+        let prepared_identity =
+            UnpublishedRecoveryCandidate::retain(&root, &candidate).map_err(indeterminate)?;
         Ok(PreparedCognitiveSchemaUpgradeV1 {
             root,
             config,
@@ -120,6 +126,7 @@ impl CognitiveStore {
                 prepared_database_filename: filename(&candidate)?,
             },
             open_guard: Some(Arc::new(guard)),
+            prepared_identity: Some(prepared_identity),
         })
     }
 
@@ -152,6 +159,7 @@ impl CognitiveStore {
             config,
             transition: *transition,
             open_guard: Some(Arc::new(guard)),
+            prepared_identity: None,
         }
         .activate(host, authority, verifier)
         .await
@@ -161,6 +169,33 @@ impl CognitiveStore {
 impl PreparedCognitiveSchemaUpgradeV1 {
     pub fn transition(&self) -> &CognitiveSchemaUpgradeTransitionV1 {
         &self.transition
+    }
+
+    fn active_database_path(&self) -> Result<PathBuf, CognitiveRecoveryError> {
+        match resolve_active_database_path(&self.root) {
+            Ok(active) => Ok(active),
+            Err(_) => {
+                // Activation never publishes this retained prepared image: it
+                // publishes a fresh verified copy. Only this exact unpublished
+                // identity may be excluded, never another recovered generation.
+                // Resume reaches here only after authenticating and freshly
+                // rereading the independent host transition under the owner lock.
+                let resumed_identity;
+                let identity = match &self.prepared_identity {
+                    Some(identity) => identity,
+                    None => {
+                        resumed_identity = UnpublishedRecoveryCandidate::retain(
+                            &self.root,
+                            &self.root.join(&self.transition.prepared_database_filename),
+                        )
+                        .map_err(indeterminate)?;
+                        &resumed_identity
+                    }
+                };
+                resolve_active_database_path_excluding_unpublished(&self.root, identity)
+                    .map_err(indeterminate)
+            }
+        }
     }
 
     /// Durably retain and freshly re-read the exact transition before atomic
@@ -206,7 +241,7 @@ impl PreparedCognitiveSchemaUpgradeV1 {
             }
         }
         require_transition(host, t)?;
-        let active = resolve_active_database_path(&self.root).map_err(indeterminate)?;
+        let active = self.active_database_path()?;
         let predecessor = active == self.root.join(&t.predecessor_database_filename);
         let (expected, schema) = if predecessor {
             (&t.old_anchor, profile::historical(&t.old_anchor)?)
@@ -246,6 +281,7 @@ impl PreparedCognitiveSchemaUpgradeV1 {
                 &self.root,
                 &path,
                 indeterminate(error),
+                RecoveryCandidatePublication::Attempted,
             ));
         }
         Ok(CognitiveStore {

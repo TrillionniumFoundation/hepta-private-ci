@@ -282,7 +282,7 @@ pub struct CellHeadOutputV1 {
     pub abstain: bool,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum CellHeadError {
     EmptyDigest(&'static str),
     InvalidInputWidth,

@@ -152,7 +152,9 @@ fn dual_learner_retains_original_fit_and_full_retention_without_a_second_attempt
     );
     assert_eq!(learner.propose(&request)?, result);
     assert_eq!(
-        learner.dual_fit_observation().map(|v| v.receipt()),
+        learner
+            .dual_fit_observation()
+            .map(crate::CellHeadActionOnlyDualFitV1::receipt),
         Some(fit.receipt())
     );
     assert_eq!(learner.attempt_receipt(), Some(&attempt));
@@ -236,7 +238,9 @@ fn dual_update_budget_profile_and_failed_retention_keep_the_original_gates() -> 
         Err(CellExecutionError::InvalidInput)
     );
     assert_eq!(
-        learner.dual_fit_observation().map(|v| v.receipt()),
+        learner
+            .dual_fit_observation()
+            .map(crate::CellHeadActionOnlyDualFitV1::receipt),
         Some(fit.receipt())
     );
     assert_eq!(learner.attempt_receipt(), Some(&attempt));

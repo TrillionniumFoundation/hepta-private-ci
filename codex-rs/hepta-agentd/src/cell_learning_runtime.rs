@@ -205,6 +205,7 @@ impl AgentdCellLearningObservationOwnerV1 {
 
     /// Borrowed by the explicitly attached effect owner after canonical
     /// admission. This is the same bounded handoff, not another source ledger.
+    #[cfg(unix)]
     pub(crate) fn get(
         &self,
         run_id: &StableId,

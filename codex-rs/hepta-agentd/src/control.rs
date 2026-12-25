@@ -487,13 +487,15 @@ async fn serve_connection_for<P: ControlProfile>(
             "unsupported agentd control schema",
         )
     } else {
-        let response = P::response(
+        // Keep the complete dispatch future off the nested connection task's stack.
+        // Its original deadline, cancellation and owner admission stay in this scope.
+        let response = Box::pin(P::response(
             &state,
             request.request_id,
             request.spawn_generation,
             request.method,
             &execution,
-        );
+        ));
         // This installed owner still authenticates RunStart and enforces its
         // actual admission, AuthBus expiry, Circuit budget and lifecycle bounds.
         // A transport deadline must not cancel its durable computation midway.

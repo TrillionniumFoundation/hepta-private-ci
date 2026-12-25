@@ -96,11 +96,9 @@ impl AgentdIntelligenceProductRunnerV1 {
                     crate::AgentRunError::InvalidRunStart("checkpointed publication"),
                 ))?;
         #[cfg(unix)]
-        let publication = if mode
-            .checkpointed_custody
-            .as_ref()
-            .is_some_and(|context| context.authenticated_replay())
-        {
+        let publication = if mode.checkpointed_custody.as_ref().is_some_and(
+            crate::AgentdCheckpointedIntelligenceInvocationContextV1::authenticated_replay,
+        ) {
             CheckpointedObjectiveValidationV1::AuthenticatedReplay {
                 run_id: record.snapshot.run_id.clone(),
                 objective_digest: record.snapshot.objective_digest,

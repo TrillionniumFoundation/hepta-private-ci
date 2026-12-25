@@ -120,6 +120,9 @@ pub const AGENTD_CONTROL_SCHEMA_VERSION: u32 = 2;
 /// runtime yet; it gives a future host/supervisor seam one strict wire shape.
 pub const HOST_TURN_AUTHORITY_BINDING_SCHEMA_VERSION: u32 = 1;
 pub const MAX_CONTROL_FRAME_BYTES: u64 = 65_536;
+/// Maximum JSON-encoded String length, including quotes, for a dev native
+/// record. Reserves 8KiB for the complete receipt/envelope and final newline.
+pub const MAX_DEV_NATIVE_RECORD_JSON_STRING_BYTES: usize = 57_344;
 pub const MAX_AUTOMATION_EFFECT_WIRE_BYTES: usize = 24 * 1024;
 /// Maximum serialized cognitive context accepted by both Agentd and the final model consumer.
 pub const MAX_COGNITIVE_CONTEXT_BYTES: usize = 8 * 1024;
@@ -654,6 +657,10 @@ impl AgentdRequest {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum AgentdMethod {
+    /// Explicit development owner record path. The bytes are not a live witness.
+    DevNativeRecordRemember {
+        record_json: String,
+    },
     OrdinaryMemory {
         request: OrdinaryMemoryControlV1,
     },
@@ -906,6 +913,10 @@ pub struct AgentdResponse {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum AgentdPayload {
+    /// Plain serialized owner-approved record and receipt; never a mutation cap.
+    DevNativeRecordStored {
+        record: serde_json::Value,
+    },
     OrdinaryMemory(OrdinaryMemoryResponseV1),
     MemoryCellRead(crate::MemoryCellReadSnapshot),
     Capabilities(AgentdCapabilitySet),

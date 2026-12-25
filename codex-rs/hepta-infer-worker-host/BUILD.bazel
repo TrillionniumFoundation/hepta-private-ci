@@ -6,6 +6,13 @@ load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
 load("//bazel/rules/testing:qualification_lease_clock.bzl", "qualification_lease_clock_library")
 load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
 
+# Use one retained-file owner identity wherever worker fixtures cross crates.
+_OWNED_FILE_READ_TEST_DEPENDENCIES = {
+    "//codex-rs/hepta-agentd": "//codex-rs/hepta-agentd:hepta-agentd-test-lib",
+    "//codex-rs/hepta-infer-core": "//codex-rs/hepta-infer-core:hepta-infer-core-test-lib",
+    "//codex-rs/hepta-neuron": "//codex-rs/hepta-neuron:hepta-neuron-test-lib",
+}
+
 codex_rust_crate(
     name = "hepta-infer-worker-host",
     compile_data = [
@@ -27,6 +34,14 @@ codex_rust_crate(
         "src/operator_memory_training.rs",
         "src/operator_sample_memory.rs",
     ],
+    integration_test_dependency_replacements = {
+        "hepta-infer-worker-host-generation_execution-test": _OWNED_FILE_READ_TEST_DEPENDENCIES,
+        "hepta-infer-worker-host-native_capture_cli-test": _OWNED_FILE_READ_TEST_DEPENDENCIES,
+    },
+    integration_test_library_targets = {
+        "hepta-infer-worker-host-generation_execution-test": ":hepta-infer-worker-host-owned-file-read-test-lib",
+        "hepta-infer-worker-host-native_capture_cli-test": ":hepta-infer-worker-host-owned-file-read-test-lib",
+    },
     # Keep the existing retained-file InferCore variant and its Agentd/Neuron
     # consumers on one test-only crate identity, as in the owned-file-read graph below.
     unit_test_dependency_replacements = {
@@ -46,12 +61,6 @@ codex_rust_crate(
 # Agentd's fixtures need the same Neuron/InferCore types through this dev edge.
 # Do not reuse this crate's unit-test library: its separate client test-support
 # dependency is not part of Agentd's ordinary client graph.
-_OWNED_FILE_READ_TEST_DEPENDENCIES = {
-    "//codex-rs/hepta-agentd": "//codex-rs/hepta-agentd:hepta-agentd-test-lib",
-    "//codex-rs/hepta-infer-core": "//codex-rs/hepta-infer-core:hepta-infer-core-test-lib",
-    "//codex-rs/hepta-neuron": "//codex-rs/hepta-neuron:hepta-neuron-test-lib",
-}
-
 _OWNED_FILE_READ_CRATE_DATA = DEP_DATA[package_name()]
 
 rust_library(
@@ -75,9 +84,10 @@ rust_library(
     deps = rust_test_dependencies(_OWNED_FILE_READ_TEST_DEPENDENCIES),
 )
 
-# The Agentd MEM15 test parent uses the same retained-child implementation.
+# Agentd fixtures reuse the exact issuer and retained-child test implementations.
 exports_files(
     [
+        "src/final_use_issuer_test_support.rs",
         "src/native_test_process_custody.rs",
         "src/native_test_process_custody_tests.rs",
     ],

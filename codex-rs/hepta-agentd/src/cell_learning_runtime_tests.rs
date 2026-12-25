@@ -61,21 +61,18 @@ async fn cell_learning_observation_retains_actual_input_and_refuses_rebinding_wi
         Some(temp)
     };
     let input_owner = Arc::new(open(&input_root, &scope(&source)).unwrap());
-    assert!(
-        fixture
-            .state
-            .predecision_input_owner
-            .set(Arc::clone(&input_owner))
-            .is_ok()
-    );
+    // This control fixture admits the real signed RunStart under Development.
+    // The durable capture and teacher owners below are exercised directly;
+    // installing only capture would opt the socket into an incomplete canonical
+    // product composition before the next original task is admitted.
+    assert!(fixture.state.predecision_input_owner.get().is_none());
     let (run, mut request1) = policy_inputs(&source);
     request1.candidates[1].utility = FixedQ32::ZERO;
     request1.completeness.candidate_set_digest =
         canonical_candidate_set_digest_v1(&request1.candidates).unwrap();
     let request1 = pipeline::teacher::prepare(request1).unwrap();
-    let input = capture_input(&fixture.state, source.record(), &run, &request1)
-        .await
-        .unwrap()
+    let input = input_owner
+        .capture(&identity, &source, &run, &request1)
         .unwrap();
     assert_eq!(input_owner.readback(&source).unwrap(), Some(input.clone()));
     let receipt = pipeline::teacher::receipt(

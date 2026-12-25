@@ -143,8 +143,9 @@ fn actual_strict_live_preview_and_use_rows_match_without_fitting() -> TestResult
         source_checks: 0,
         model_checks: 0,
     };
-    let permit = journal.admit(&mut learner, &request, &n.binding, &mut authority)?;
-    drop(permit);
+    {
+        let _permit = journal.admit(&mut learner, &request, &n.binding, &mut authority)?;
+    }
     assert_eq!((authority.source_checks, authority.model_checks), (3, 1));
     assert_eq!(authority.original.reads, [1, 1, 1, 1]);
     assert_eq!(authority.original.consumer_entries, 0);

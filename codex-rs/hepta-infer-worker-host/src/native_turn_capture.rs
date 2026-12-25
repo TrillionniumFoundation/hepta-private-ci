@@ -33,6 +33,15 @@ use super::Result;
 use super::passive_capture::PendingPassiveAnswer;
 use super::teacher_capture::PendingTeacherAnswer;
 
+#[path = "native_turn_replay.rs"]
+mod recorded_replay;
+pub use recorded_replay::NativeDevOwnerRecordReceiptV1;
+pub use recorded_replay::NativeDevOwnerStoredTurnV1;
+pub use recorded_replay::NativeStoredTurnV1;
+pub use recorded_replay::NativeTurnRecordDestinationV1;
+pub use recorded_replay::NativeTurnRecordReceiptV1;
+pub use recorded_replay::NativeTurnReplayInputV1;
+
 #[path = "native_plain_replay.rs"]
 mod replay;
 pub use replay::NativePlainTurnReplayV1;

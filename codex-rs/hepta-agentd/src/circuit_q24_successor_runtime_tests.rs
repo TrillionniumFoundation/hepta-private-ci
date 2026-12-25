@@ -77,6 +77,15 @@ async fn successor_effect_gate_rechecks_actual_draining_and_full_identity() -> a
     let mut f = fixture(/*lose_ack*/ false, /*expire*/ false).await?;
     let state = &f.runtime.state;
     let identity = &f.runtime.identity;
+    assert!(state.automation_admission_ready()?);
+    assert!(!state.plasticity_admission_ready()?);
+    assert!(
+        crate::cell_q24_publication_driver::require_successor_admission(state, identity).is_err()
+    );
+    // Retain both real receivers and their durable stores through all gates.
+    let _plasticity_owner = crate::plasticity_runtime::PlasticityOwnerFixture::attach(state)
+        .expect("retain original successor plasticity owner");
+    assert!(state.plasticity_admission_ready()?);
     crate::cell_q24_publication_driver::require_successor_admission(state, identity)?;
     let mut other = identity.clone();
     other.spawn_generation += 2;

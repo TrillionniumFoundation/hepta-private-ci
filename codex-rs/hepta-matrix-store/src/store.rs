@@ -86,7 +86,7 @@ pub use sync_observation::MatrixSyncUnchangedResultV1;
 const MATRIX_SCHEMA_VERSION: u32 = 1;
 const MATRIX_DB_FILENAME: &str = "matrix_1.sqlite3";
 const MATRIX_V2_SCHEMA_FINGERPRINT: &str =
-    "c3b7e335796d4289b03d2988fcb6bc7b83a35caa670a1a605ea4c9758f741e01";
+    "10fc4ca9d6bdfc01e6997e3b1df57e6de4475c5539a1dfec170ab55a026006ed";
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 const MATRIX_DISPATCH_SCHEMA_SOURCES: &[&str] = &[
     include_str!("../migrations/0006_matrix_dispatch_ledger.sql"),
@@ -100,6 +100,7 @@ const MATRIX_DISPATCH_SCHEMA_SOURCES: &[&str] = &[
     include_str!("../migrations/0016_outbox_fragment_length_index.sql"),
     include_str!("../migrations/0017_remove_legacy_outbox_message_index.sql"),
     include_str!("../migrations/0019_matrix_turn_recovery.sql"),
+    include_str!("../migrations/0021_matrix_turn_recovery_cycle.sql"),
 ];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]
@@ -1165,6 +1166,8 @@ impl MatrixDurableStore {
             return Err(MatrixDurableError::Conflict);
         }
         if existing.state == InboxDispatchState::Completed {
+            // Exact replay also clears progress left by an older live completion.
+            turn_recovery::clear_turn_recovery_tx(&mut transaction, &draft.event_id).await?;
             transaction.commit().await.map_err(unavailable)?;
             return Ok(existing);
         }
@@ -1219,11 +1222,7 @@ impl MatrixDurableStore {
         if inbox_updated.rows_affected() != 1 {
             return Err(MatrixDurableError::Conflict);
         }
-        sqlx::query("DELETE FROM matrix_turn_recovery WHERE event_id = ?")
-            .bind(draft.event_id.as_str())
-            .execute(&mut *transaction)
-            .await
-            .map_err(unavailable)?;
+        turn_recovery::clear_turn_recovery_tx(&mut transaction, &draft.event_id).await?;
         if recovery.is_some() {
             // This settlement is committed with the first inbox completion.
             // An already-cleared or newer active turn is left untouched, and
@@ -4459,7 +4458,11 @@ fn validate_stored_identity(value: &str) -> Result<(), MatrixDurableError> {
 }
 
 fn validate_sync_token(value: &str) -> Result<(), MatrixDurableError> {
-    if !(1..=4096).contains(&value.len()) || !value.bytes().all(|byte| byte.is_ascii_graphic()) {
+    if !(1..=4096).contains(&value.len())
+        || !value
+            .bytes()
+            .all(|byte| byte.is_ascii_graphic() || byte == b' ')
+    {
         return Err(MatrixDurableError::Invalid);
     }
     Ok(())

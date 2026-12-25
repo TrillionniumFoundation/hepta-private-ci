@@ -72,7 +72,8 @@ impl SchedulerFixture {
         )?;
         let bootstrap = configure(bootstrap, root.path())?;
         let (handle, owner) = bootstrap.into_channel()?;
-        let state = daemon.state();
+        let state = daemon.unattached_state();
+        state.attach_plasticity_runtime(handle.clone())?;
         Ok(Self {
             owner,
             handle,
@@ -485,6 +486,9 @@ async fn last_reserved_parameter_send_does_not_wait_for_other_queue_to_close() -
             .await?,
         response,
     };
+    // State retains an attached producer too. This queue-only test keeps the
+    // explicit topology sender alive until after the reserved parameter arrives.
+    drop(fixture.state);
     drop(fixture.handle);
     fixture.owner.parameter_receiver.close();
     let mut next = Box::pin(fixture.owner.next_command());

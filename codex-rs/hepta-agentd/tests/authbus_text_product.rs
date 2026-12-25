@@ -74,12 +74,15 @@ async fn signed_text_crosses_real_queue_once_and_current_trust_rejects_invalid_i
         agent.layout.home_root(),
         std::fs::Permissions::from_mode(0o700),
     )?;
+    // Startup validates the registry before the App Server can create a thread.
+    // Keep this nonempty bootstrap registration revoked; the real ThreadStart
+    // response below supplies the only route enabled before signed submission.
     write_trust(
         &trust_file,
         &agent.agent_id,
         &key,
-        &[],
-        /*revoked*/ false,
+        &["authbus-text-bootstrap-disabled".to_string()],
+        /*revoked*/ true,
     )?;
     let checkpoint_root = tempfile::tempdir()?;
     std::fs::set_permissions(

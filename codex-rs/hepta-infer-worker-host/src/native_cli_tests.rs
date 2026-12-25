@@ -71,6 +71,8 @@ fn complete_invocation_is_parsed_before_external_io() {
             context_delivery: super::NativeContextDelivery::Attach,
             final_use_authority_config: PathBuf::from("/authority.json"),
             observed_turn_output: None,
+            capture_record_path: None,
+            remember_dev_owner: false,
             intelligence: Some(IntelligenceCliOptions {
                 run_id: "run-1".into(),
                 expected_revision: 3,
@@ -258,5 +260,47 @@ fn observed_turn_export_requires_one_explicit_absolute_path() {
     assert_eq!(
         parse(relative).unwrap_err().to_string(),
         "--observed-turn-output must be absolute"
+    );
+}
+
+#[test]
+fn record_capture_and_dev_owner_flags_preserve_the_existing_export_option() {
+    let record_path = PathBuf::from(ABSOLUTE_JOURNAL_PATH).with_file_name("record.json");
+    let mut arguments = required_arguments();
+    arguments.extend([
+        "--capture-native-turn-record".to_string(),
+        record_path.to_string_lossy().into_owned(),
+        "--remember-native-turn-with-dev-owner".to_string(),
+        "--observed-turn-output".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+    ]);
+    let Invocation::Run(options) = parse(arguments.clone()).unwrap() else {
+        panic!("explicit record persistence should run");
+    };
+    assert_eq!(options.capture_record_path, Some(record_path));
+    assert_eq!(
+        options.observed_turn_output,
+        Some(PathBuf::from(ABSOLUTE_JOURNAL_PATH))
+    );
+    assert!(options.remember_dev_owner);
+    arguments.push("--remember-native-turn-with-dev-owner".to_string());
+    assert_eq!(
+        parse(arguments).unwrap_err().to_string(),
+        "dev-owner persistence must be selected only once"
+    );
+}
+
+#[test]
+fn distinct_record_formats_cannot_reserve_the_same_destination() {
+    let mut arguments = required_arguments();
+    arguments.extend([
+        "--capture-native-turn-record".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+        "--observed-turn-output".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+    ]);
+    assert_eq!(
+        parse(arguments).unwrap_err().to_string(),
+        "native record and observed-turn output require distinct destinations"
     );
 }

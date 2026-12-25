@@ -247,6 +247,7 @@ async fn post_rename_publication_failure_is_indeterminate_and_retains_candidate(
         CognitiveRecoveryError::Unavailable(
             "injected directory fsync failure after pointer rename".to_string(),
         ),
+        RecoveryCandidatePublication::Attempted,
     );
     assert!(
         matches!(

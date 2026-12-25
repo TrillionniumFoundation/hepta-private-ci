@@ -485,7 +485,7 @@ async fn current_durable_run_start_requires_live_owner_trust() -> anyhow::Result
             "key_epoch": 1,
             "public_key_hex": public_key_hex,
             "revoked": revoked,
-            "thread_ids": []
+            "thread_ids": ["run-start-test-route"]
         });
         fs::write(&trust_file, serde_json::to_vec(&value).expect("trust json"))
             .expect("write trust");

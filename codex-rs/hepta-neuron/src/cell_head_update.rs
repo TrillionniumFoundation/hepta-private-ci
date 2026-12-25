@@ -26,6 +26,10 @@ pub use dual::CellHeadDualUpdatePlanV1;
 #[path = "cell_head_update_data.rs"]
 mod data;
 
+#[path = "cell_head_update_anchors.rs"]
+mod anchors;
+pub use anchors::CellHeadUpdateObjectiveV1;
+
 #[path = "cell_head_update_action.rs"]
 mod action_head;
 
@@ -101,6 +105,7 @@ struct AttemptCalls {
 pub struct CellHeadUpdateLearnerV1<'a> {
     parent: &'a CellHeadArtifactV1,
     data: &'a CellHeadUpdateDatasetV1,
+    parent_anchors: Option<anchors::ParentAnchors<'a>>,
     plan: dual::PlanRef<'a>,
     target_channels: TargetChannels,
     statistics: Option<UpdateStatistics<'a>>,
@@ -243,11 +248,30 @@ impl CellHeadUpdateLearnerV1<'_> {
                         .artifact(),
                 ),
                 None => match self.target_channels {
-                    TargetChannels::ActionAndValue => encode(
-                        fit_cell_head_ridge(self.parent.head(), &plan.ridge, &self.data.training)
+                    TargetChannels::ActionAndValue => match self.parent_anchors {
+                        None => encode(
+                            fit_cell_head_ridge(
+                                self.parent.head(),
+                                &plan.ridge,
+                                &self.data.training,
+                            )
                             .map_err(|_| CellExecutionError::InvalidInput)?
                             .artifact(),
-                    ),
+                        ),
+                        Some(anchors) => encode(
+                            crate::fit_cell_head_ridge_retained(
+                                self.parent.head(),
+                                &crate::CellHeadRetentionPlanV1 {
+                                    ridge: plan.ridge.clone(),
+                                    anchor_weight: anchors.anchor_weight,
+                                },
+                                &self.data.training,
+                                anchors.rows,
+                            )
+                            .map_err(|_| CellExecutionError::InvalidInput)?
+                            .artifact(),
+                        ),
+                    },
                     TargetChannels::ActionOnlyOneHot => encode(
                         fit_cell_head_action_only_ridge(
                             self.parent.head(),

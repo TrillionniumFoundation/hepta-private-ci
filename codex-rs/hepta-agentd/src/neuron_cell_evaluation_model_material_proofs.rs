@@ -143,6 +143,9 @@ pub(super) fn holdout(member: &Member, bundle: &Bundle) -> Result<Digest32, Erro
     }
     let candidate_plan = plan.digest()?;
     let baseline_plan = plan.digest()?;
+    // The original execution authenticates all plan bytes, including the
+    // final-cohort commitment before the metric contracts.
+    let _final_cohort_digest = plan.digest()?;
     // The complete plan bytes are authenticated by the original signed raw
     // execution. Parse each original section to reject alternate encodings.
     for _ in 0..member.metrics {

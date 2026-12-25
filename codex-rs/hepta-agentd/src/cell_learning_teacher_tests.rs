@@ -3,7 +3,6 @@
 //! kernel and its Generator signs the resulting real durable Decision.
 
 use super::*;
-use codex_hepta_intuition::*;
 use pretty_assertions::assert_eq;
 
 const TEACHER: &[u8] = b"dev-local-teacher-v1:complete-read-wait;bounded-q32-utilities;actual-decide-calibrated-v2;reference-read";

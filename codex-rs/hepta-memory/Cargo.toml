@@ -42,6 +42,8 @@ unicode-segmentation = { workspace = true }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 codex-hepta-hos2-io = { path = "../hepta-hos2-io" }
+
+[target.'cfg(unix)'.dependencies]
 rustix = { workspace = true, features = ["fs", "process", "time"] }
 
 [target.'cfg(windows)'.dependencies]
