@@ -3626,6 +3626,21 @@ mod takeover_regression_tests {
                 LocalOutcomeState::Indeterminate
             );
 
+            let retained = successor
+                .reconcile(
+                    "occurrence:takeover",
+                    LocalReconcileOutcome::StillIndeterminate,
+                )
+                .await
+                .expect("successor retains unknown outcome");
+            assert_eq!(retained.state, LocalOutcomeState::Indeterminate);
+            assert!(matches!(
+                successor.release().await,
+                Err(ProductionWriterError::Local(
+                    LocalLeaseOutboxError::IllegalTransition(_)
+                ))
+            ));
+
             let settled = successor
                 .reconcile("occurrence:takeover", LocalReconcileOutcome::Committed)
                 .await
@@ -3638,6 +3653,10 @@ mod takeover_regression_tests {
                     .expect("terminal status"),
                 LocalOutcomeState::Committed
             );
+            successor
+                .release()
+                .await
+                .expect("settled inherited occurrence permits ordinary release");
         })
         .await;
     }
@@ -4225,6 +4244,10 @@ mod final_use_dispatch_tests {
             ),
             (2, expected)
         );
+        successor
+            .release()
+            .await
+            .expect("settled inherited dispatch permits ordinary release");
         Ok(())
     }
 }
