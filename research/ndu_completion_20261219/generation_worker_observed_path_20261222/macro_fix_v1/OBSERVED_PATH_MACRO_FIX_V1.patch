@@ -1,0 +1,10 @@
+--- a/codex-rs/hepta-infer-worker-host/tests/generation_execution/observed_path_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/tests/generation_execution/observed_path_tests.rs
+@@ -1,6 +1,7 @@
+ use super::*;
+ use codex_hepta_ndu::GenerationOwnerEventKindV1 as Event;
+ use codex_hepta_ndu::GenerationOwnerTraceGapV1 as Gap;
++use pretty_assertions::assert_eq;
+ 
+ fn assert_view(session: &GenerationWorkerSessionV1, count: usize, spent: u32) {
+     let view = session.observed_path();
