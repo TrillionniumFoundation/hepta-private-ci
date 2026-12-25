@@ -1,0 +1,31 @@
+hia-asm.v1 hepta.hia.program.v8 lag_blend
+exports(lag_blend)
+fn lag_blend(direct:u64,memory:u64,weight:u64) -> (u64) effects(trap) entry(entry)
+block entry(direct:u64,memory:u64,weight:u64)
+  ceiling:u64 = const() {"value":562949953421312}
+  cap:u64 = const() {"value":4096}
+  a:bool = compare.le(direct,ceiling)
+  b:bool = compare.le(memory,ceiling)
+  w:bool = compare.le(weight,cap)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,w)
+  branch ok blend(direct,memory,weight) invalid()
+block blend(x:u64,y:u64,u:u64)
+  scale:u64 = const() {"value":4096}
+  bias:u64 = const() {"value":1152921504606846976}
+  left:u64 = const() {"value":2047}
+  right:u64 = const() {"value":2048}
+  shift:u64 = const() {"value":12}
+  v:u64 = int.sub.checked(scale,u)
+  first:u64 = int.mul.checked(v,x)
+  second:u64 = int.mul.checked(u,y)
+  total:u64 = int.add.checked(first,second)
+  negative:bool = compare.lt(total,bias)
+  offset:u64 = select(negative,left,right)
+  rounded:u64 = int.add.checked(total,offset)
+  result:u64 = int.shr.checked(rounded,shift)
+  ret(result)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
