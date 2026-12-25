@@ -1,0 +1,361 @@
+{
+  "schema": "finite-dag-pooled-ndu-eta-qualification-v1",
+  "completed": true,
+  "scope": "synthetic exact arithmetic, no author code or real checkpoint execution",
+  "source_sha256": "74ac8f1bc0bafe498d57c4864613b97ec29ce7c67be903ac9a36d3b6ee1f53d7",
+  "alpha": "19/20",
+  "gamma": "1/4",
+  "lambda": "5",
+  "cost_per_decision_including_terminal": "1/100",
+  "cases": [
+    {
+      "world": {
+        "prior": "1/2",
+        "accuracy": "3/4",
+        "read_fee": "1/10",
+        "reset_fee": "1/20",
+        "horizon": "2"
+      },
+      "enumerated_policies": 243,
+      "loss_atoms": 15,
+      "exhaustive_DP_nodes": 176,
+      "directed_interval_checks": 105,
+      "parent_J": "-13/50",
+      "anchor_eta": "1",
+      "fixed_eta_teacher_J": "21/200",
+      "global_J": "21/200",
+      "global_minus_parent": "73/200",
+      "adaptive_tolerance": "1/1000",
+      "adaptive": {
+        "evaluations": 8,
+        "best": "21/200",
+        "upper": "21/200",
+        "eta": "11/10",
+        "trace": [
+          {
+            "evaluations": 3,
+            "lower": "2/25",
+            "upper": "289/800",
+            "gap": "9/32"
+          },
+          {
+            "evaluations": 4,
+            "lower": "2/25",
+            "upper": "967/4000",
+            "gap": "647/4000"
+          },
+          {
+            "evaluations": 5,
+            "lower": "2/25",
+            "upper": "99/800",
+            "gap": "7/160"
+          },
+          {
+            "evaluations": 6,
+            "lower": "21/200",
+            "upper": "99/800",
+            "gap": "3/160"
+          },
+          {
+            "evaluations": 7,
+            "lower": "21/200",
+            "upper": "219/2000",
+            "gap": "9/2000"
+          },
+          {
+            "evaluations": 8,
+            "lower": "21/200",
+            "upper": "21/200",
+            "gap": "0"
+          }
+        ]
+      },
+      "exact_search_evaluations": 8
+    },
+    {
+      "world": {
+        "prior": "2/5",
+        "accuracy": "9/10",
+        "read_fee": "1/20",
+        "reset_fee": "1/50",
+        "horizon": "2"
+      },
+      "enumerated_policies": 243,
+      "loss_atoms": 18,
+      "exhaustive_DP_nodes": 209,
+      "directed_interval_checks": 153,
+      "parent_J": "-3/50",
+      "anchor_eta": "1",
+      "fixed_eta_teacher_J": "2389/5000",
+      "global_J": "119/200",
+      "global_minus_parent": "131/200",
+      "adaptive_tolerance": "1/1000",
+      "adaptive": {
+        "evaluations": 8,
+        "best": "119/200",
+        "upper": "119/200",
+        "eta": "1/10",
+        "trace": [
+          {
+            "evaluations": 3,
+            "lower": "2329/5000",
+            "upper": "4513/5000",
+            "gap": "273/625"
+          },
+          {
+            "evaluations": 4,
+            "lower": "21/40",
+            "upper": "2272/3125",
+            "gap": "5051/25000"
+          },
+          {
+            "evaluations": 5,
+            "lower": "21/40",
+            "upper": "8757/12500",
+            "gap": "4389/25000"
+          },
+          {
+            "evaluations": 6,
+            "lower": "119/200",
+            "upper": "2461/4000",
+            "gap": "81/4000"
+          },
+          {
+            "evaluations": 7,
+            "lower": "119/200",
+            "upper": "4841/8000",
+            "gap": "81/8000"
+          },
+          {
+            "evaluations": 8,
+            "lower": "119/200",
+            "upper": "119/200",
+            "gap": "0"
+          }
+        ]
+      },
+      "exact_search_evaluations": 8
+    },
+    {
+      "world": {
+        "prior": "3/4",
+        "accuracy": "2/3",
+        "read_fee": "1/5",
+        "reset_fee": "1/10",
+        "horizon": "2"
+      },
+      "enumerated_policies": 243,
+      "loss_atoms": 15,
+      "exhaustive_DP_nodes": 176,
+      "directed_interval_checks": 105,
+      "parent_J": "6/25",
+      "anchor_eta": "1",
+      "fixed_eta_teacher_J": "6/25",
+      "global_J": "6/25",
+      "global_minus_parent": "0",
+      "adaptive_tolerance": "1/1000",
+      "adaptive": {
+        "evaluations": 5,
+        "best": "6/25",
+        "upper": "6/25",
+        "eta": "1",
+        "trace": [
+          {
+            "evaluations": 3,
+            "lower": "6/25",
+            "upper": "123/200",
+            "gap": "3/8"
+          },
+          {
+            "evaluations": 4,
+            "lower": "6/25",
+            "upper": "93/200",
+            "gap": "9/40"
+          },
+          {
+            "evaluations": 5,
+            "lower": "6/25",
+            "upper": "6/25",
+            "gap": "0"
+          }
+        ]
+      },
+      "exact_search_evaluations": 5
+    },
+    {
+      "world": {
+        "prior": "1/10",
+        "accuracy": "4/5",
+        "read_fee": "1/20",
+        "reset_fee": "1/20",
+        "horizon": "2"
+      },
+      "enumerated_policies": 243,
+      "loss_atoms": 9,
+      "exhaustive_DP_nodes": 90,
+      "directed_interval_checks": 36,
+      "parent_J": "27/50",
+      "anchor_eta": "1",
+      "fixed_eta_teacher_J": "1481/2500",
+      "global_J": "1481/2500",
+      "global_minus_parent": "131/2500",
+      "adaptive_tolerance": "1/1000",
+      "adaptive": {
+        "evaluations": 8,
+        "best": "1481/2500",
+        "upper": "1481/2500",
+        "eta": "-9/10",
+        "trace": [
+          {
+            "evaluations": 3,
+            "lower": "693/1250",
+            "upper": "20331/20000",
+            "gap": "9243/20000"
+          },
+          {
+            "evaluations": 4,
+            "lower": "359/625",
+            "upper": "15961/20000",
+            "gap": "4473/20000"
+          },
+          {
+            "evaluations": 5,
+            "lower": "1481/2500",
+            "upper": "7929/10000",
+            "gap": "401/2000"
+          },
+          {
+            "evaluations": 6,
+            "lower": "1481/2500",
+            "upper": "3007/5000",
+            "gap": "9/1000"
+          },
+          {
+            "evaluations": 7,
+            "lower": "1481/2500",
+            "upper": "477/800",
+            "gap": "77/20000"
+          },
+          {
+            "evaluations": 8,
+            "lower": "1481/2500",
+            "upper": "1481/2500",
+            "gap": "0"
+          }
+        ]
+      },
+      "exact_search_evaluations": 8
+    },
+    {
+      "world": {
+        "prior": "1/2",
+        "accuracy": "1",
+        "read_fee": "1/50",
+        "reset_fee": "1/50",
+        "horizon": "2"
+      },
+      "enumerated_policies": 99,
+      "loss_atoms": 9,
+      "exhaustive_DP_nodes": 70,
+      "directed_interval_checks": 36,
+      "parent_J": "-13/50",
+      "anchor_eta": "1",
+      "fixed_eta_teacher_J": "241/200",
+      "global_J": "241/200",
+      "global_minus_parent": "293/200",
+      "adaptive_tolerance": "1/1000",
+      "adaptive": {
+        "evaluations": 6,
+        "best": "241/200",
+        "upper": "241/200",
+        "eta": "-49/50",
+        "trace": [
+          {
+            "evaluations": 3,
+            "lower": "111/100",
+            "upper": "241/200",
+            "gap": "19/200"
+          },
+          {
+            "evaluations": 4,
+            "lower": "111/100",
+            "upper": "241/200",
+            "gap": "19/200"
+          },
+          {
+            "evaluations": 5,
+            "lower": "6/5",
+            "upper": "241/200",
+            "gap": "1/200"
+          },
+          {
+            "evaluations": 6,
+            "lower": "241/200",
+            "upper": "241/200",
+            "gap": "0"
+          }
+        ]
+      },
+      "exact_search_evaluations": 6
+    },
+    {
+      "world": {
+        "prior": "1",
+        "accuracy": "1/2",
+        "read_fee": "1/5",
+        "reset_fee": "1/5",
+        "horizon": "2"
+      },
+      "enumerated_policies": 243,
+      "loss_atoms": 9,
+      "exhaustive_DP_nodes": 30,
+      "directed_interval_checks": 36,
+      "parent_J": "31/25",
+      "anchor_eta": "-1",
+      "fixed_eta_teacher_J": "31/25",
+      "global_J": "31/25",
+      "global_minus_parent": "0",
+      "adaptive_tolerance": "1/1000",
+      "adaptive": {
+        "evaluations": 2,
+        "best": "31/25",
+        "upper": "31/25",
+        "eta": "-1",
+        "trace": [
+          {
+            "evaluations": 2,
+            "lower": "31/25",
+            "upper": "31/25",
+            "gap": "0"
+          }
+        ]
+      },
+      "exact_search_evaluations": 2
+    }
+  ],
+  "pooled_case": {
+    "worlds": 2,
+    "joint_policies": 225,
+    "loss_atoms": 9,
+    "global_pooled_J": "21/100",
+    "common_eta_DP_matches_enumeration": true,
+    "scope": "one shared eta for the pooled loss distribution"
+  },
+  "normalization": {
+    "exact_formula_cases": 100,
+    "double_cost_counterexample": {
+      "fee": "0",
+      "eta": "1",
+      "EVnext": "1/200",
+      "A": "1",
+      "correct_continuation_score": "1/200",
+      "incorrect_extra_cost_score": "-1/200",
+      "effect": "an extra current-cost subtraction changes the greedy decision"
+    }
+  },
+  "entropy_calls": 0,
+  "checkpoint_forwards": 0,
+  "weight_updates": 0,
+  "new_Hepta_worlds": 0,
+  "CPU_seconds": 0.6943848109999999
+}
