@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.pft.zero-risk-minimum-energy.protocol.v1",
+  "source_and_input_sha256": {
+    "zero_risk_minimum_energy.py": "65a1c56d3219e00e9c610ac475db764b52cbad84bfee77a74d2f29b7135b1cde",
+    "run_zero_risk_minimum_energy.py": "7f560c05f22078c710def0b33e6a9dc26152d018a527a52c6c35f6cdfa92b833",
+    "run_zero_risk_study.py": "c4ff240af11ecc374c5d392463de068de1468f8f1a030e7f1dd91b393acb3bd3",
+    "probability_dual_risk.py": "910242091545ac1ee116b7735bbdc5b6da30c24762c81c24cb437ac4429a53f5",
+    "/workspace/scratch/95e8bf235579/pft-work/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/v2/path_probability_floor.py": "72c4bb488b8c97ad37066ebcac65f7a9de2331fcd8f9712cca54f7663fc02ab5",
+    "/workspace/scratch/95e8bf235579/pft-work/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/v2/newton_cg_refinement.py": "4c87485836b7639d0b24a218e398afd980c055f6228021e2955931e4ae6fde5e",
+    "inputs/INPUTS.npz": "a7b1ef8d1a6ecc1cfe53726ae21a72c85d99c92bf9ae2b9cf6e4317383511e01",
+    "zero_risk_local_v1/CANDIDATE.npz": "ada00e37988d5632ee921e7aac815baf63afe3e871ea83af46d060a815243389"
+  },
+  "rho": 0.95,
+  "objective": "0.5*||U||_F^2",
+  "zero_risk_rows": "exposed calibration64+transfer32",
+  "hard_protection_rows": 16,
+  "initializer": "retained strict Slater feasible LP candidate",
+  "solver": "SLSQP with original-coordinate strong-convex Lagrangian lower bound",
+  "maximum_iterations": 1000,
+  "maximum_loss_evaluations": 10000,
+  "time_limit_seconds": 90,
+  "installed_cache_risk_budget": 2.5e-05,
+  "installed_protection_max": 1e-05,
+  "installed_candidate_rounding": "F64 parent+planned update, round to F32, subtract exact parent F32",
+  "global_positive_risk_budget_energy_optimum": false,
+  "new_unseen_quality_panel_reads": 0,
+  "new_model_forward_calls": 0,
+  "new_network_backprop_calls": 0,
+  "candidate_selection": "No fresh panel is loaded; rejected optimality is retained, not overwritten"
+}

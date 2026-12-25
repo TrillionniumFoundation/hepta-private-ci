@@ -1,0 +1,132 @@
+{
+  "schema": "pft.covariance-independent-runtime-review.v1",
+  "passed": true,
+  "record_count": 20,
+  "model_imports": 0,
+  "real_model_forwards": 0,
+  "remote_probes": 0,
+  "records": [
+    {
+      "name": "runner_import_does_not_import_torch",
+      "passed": true
+    },
+    {
+      "name": "large_common_F32_logit_gauge_regression",
+      "passed": true,
+      "previous_nll": 0.0,
+      "corrected_nll": 1.3862943611198906
+    },
+    {
+      "name": "panel_full_KL_and_NLL_Decimal_oracle",
+      "passed": true
+    },
+    {
+      "name": "nonfinite_actual_panel_metrics_rejected",
+      "passed": true,
+      "invalid_cases": 2
+    },
+    {
+      "name": "successful_cleanup_keeps_complete_and_verifies_restoration",
+      "passed": true
+    },
+    {
+      "name": "state_mismatch_cannot_remain_complete",
+      "passed": true
+    },
+    {
+      "name": "restoration_exception_gets_failed_receipt",
+      "passed": true
+    },
+    {
+      "name": "frozen_read_failure_sources_unchanged",
+      "passed": true
+    },
+    {
+      "name": "frozen_read_failure_model_files_unchanged",
+      "passed": true
+    },
+    {
+      "name": "setup_failure_without_loaded_parent_is_recorded",
+      "passed": true
+    },
+    {
+      "name": "expired_process_budget_cannot_remain_complete",
+      "passed": true
+    },
+    {
+      "name": "every_synthetic_cleanup_emitted_a_receipt",
+      "passed": true,
+      "receipt_count": 7
+    },
+    {
+      "name": "wrapper_missing_freeze_False",
+      "passed": true
+    },
+    {
+      "name": "wrapper_missing_freeze_True",
+      "passed": true
+    },
+    {
+      "name": "conditional_eta_full_vocabulary_bound",
+      "passed": true,
+      "eta": 0.24254562909187874,
+      "mean_full_kl": 0.050637520526908994,
+      "bound": 0.2504169672699561
+    },
+    {
+      "name": "one_quarter_net_Hoeffding_tail_constant",
+      "passed": true,
+      "union_bound": 0.0500000000000002
+    },
+    {
+      "name": "complete_nine_arm_call_budget",
+      "passed": true,
+      "maximum_counts": {
+        "backbone_calls": 310,
+        "head_calls": 307,
+        "design_f64_full_head_products": 3,
+        "prompts": 2260,
+        "input_tokens": 291436
+      }
+    },
+    {
+      "name": "original_margin_frozen_sources_unchanged",
+      "passed": true
+    },
+    {
+      "name": "numerical_and_analytic_reviews_bound_to_current_sources",
+      "passed": true
+    },
+    {
+      "name": "runner_unchanged_during_review_and_no_torch_import",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "covariance_margin.py": "c061abf279854e577a0bf47155f6e257de57879d5b8db0acaf6c00291c014e23",
+    "run_covariance_experiment.py": "32eb58b876784d4f879a7621abedc509c8d1f7755a53bd962ad1e66de82ad390",
+    "execute_registered.py": "e2c4921a869d205364df2d6d7c5a45da40b0cbb8a3060321ef7116581a2ed5ce",
+    "PROTOCOL.json": "b074edd61a62351838708976250cc22d0698419ca771cea6198f0fc1ccf4a9c7",
+    "THEORY_ZH.md": "c43d0136ffe44c656de34b733622680332b1792abe13b32cf4e4c48411bc2ef0",
+    "INPUTS.npz": "500998bda86a6e0691cf3506df0346f88fce0ac06201b11be7823488f112adc9",
+    "INPUTS.json": "8a4ab4f40fd651964742a35db3ca511433a723b379e074ec42a486094a6a04ed",
+    "check_runtime_integrity.py": "22ca48536761ce563eb364d5ba7054981e9dedbde2d31777d5c7531c6aa64bd2",
+    "independent_review_checks.py": "527f563ba01519350c248087a5a2b6bf9170525bb97969f7429827552f032357",
+    "CHECK_RESULTS.json": "60b9a1e399449d67d8aa4fd6144742aba75418251f84cf648578e4ab9cad78b6",
+    "INDEPENDENT_REVIEW_CHECKS.json": "c9c32794620ed527bdee3dee6d5a3bbe9e848924cd6052b83e39e3a7f2a59dab",
+    "../output_margin/margin_qp.py": "2658baa304f870f97ba1f10ddb9ab4367a3d6ab7a87d5ffca9fb78e154647dda",
+    "../output_margin/run_model_experiment.py": "505e5fea45dab4aeb7254e980489a5777929148396f11017cc6eabeb0140dbb8"
+  },
+  "scope": "Numerical arrays, synthetic cleanup/receipt callbacks and static execution review. No actual model success or tensor restoration claimed.",
+  "post_streaming_review": {
+    "record": "COVARIANCE_STREAM_EQUIVALENCE.json",
+    "passed": true,
+    "maximum_field_difference": 0.0,
+    "broad_suite_repeated": false,
+    "current_source_sha256": {
+      "run_covariance_experiment.py": "e5f6f7d67f29b4f0b0ecc9d37cdf1ea756d12720112331d686bd445eae4a4b0e",
+      "execute_registered.py": "a9c42dcec36eba7311a29e87f78d97d5ce61796b90d797c7ccbe520de0384e82",
+      "compare_vectorized_reference.py": "fa316ff7a8c01bf58bb552941266d52e79c747fd22f1620ffc8eec10df7af4a3"
+    }
+  }
+}

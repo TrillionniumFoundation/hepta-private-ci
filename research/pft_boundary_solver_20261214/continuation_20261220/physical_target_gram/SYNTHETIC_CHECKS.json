@@ -1,0 +1,45 @@
+{
+  "schema": "pft.physical-target-gram.synthetic-checks.v1",
+  "tests_passed": 2,
+  "tests_run": 2,
+  "exit_code": 0,
+  "unittest_seconds": 8.136,
+  "successful_local_owner_phase_processes": 6,
+  "rejected_local_subprocess_attempts": 2,
+  "local_subprocess_attempts": 8,
+  "rejections": [
+    "phase replay with original receipt unchanged",
+    "changed input bytes rejected and failure receipt retained"
+  ],
+  "physical_remote_jobs": 0,
+  "actual_saved_candidate_reads": 0,
+  "checkpoint_head_reads": 0,
+  "model_loads": 0,
+  "model_forwards": 0,
+  "synthetic_metrics": {
+    "synthetic_only": true,
+    "local_worker_processes": 6,
+    "physical_remote_jobs": 0,
+    "new_model_forwards": 0,
+    "max_worker_wall_seconds": 0.02955638999992516,
+    "max_worker_peak_rss_KiB": 79748,
+    "proposal_difference_from_original_coordinate_QP": 5.4182286171837626e-15,
+    "original_protection_max": 2.6675539466239343e-15,
+    "energy_identity_error": 8.881784197001252e-16,
+    "minimum_full_vocabulary_margin": 0.9999999999999947
+  },
+  "additional_checks": [
+    "full retained rank required; weak positive Gram mode rejected",
+    "last vocabulary token participates among all50304 rivals",
+    "wrong offline proposal makes aggregate acceptance false while original-coordinate checks remain separately true"
+  ],
+  "source_hashes": {
+    "PROTOCOL.json": "f6a78741e5382661d395f34a4404538057db4554ddc148c45e5d7fa630c6fd02",
+    "README_ZH.md": "42b477b07406a3a851d69d423d80d6aa8596ede0880959817c622607db9b1b92",
+    "RUN_MANIFEST.template.json": "005b975d4bd02d12dfa2d57bff89e65ba84f84e9c275c5a6a84dd94e7bc4e535",
+    "SYNTHETIC_TEST_OUTPUT.txt": "f2fba3277e80c5a9b06348efb0da9186b4c2c2787e0b47627c7845d5e2b2e656",
+    "coordinator.py": "8d1a2bfd8f354bd4605155ba6633e30544447d7fe61723c19c5533577183f225",
+    "owner_worker.py": "4e58dc8af740e8989ed47d2db2d3b7d2e09595c1b73804df54e6ec42b9f1da15",
+    "test_physical_target_gram.py": "79e78896b9e4e33da3738156cb22740941a909f57326906fa1a74f61f451ee59"
+  }
+}

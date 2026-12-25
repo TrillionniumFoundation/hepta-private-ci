@@ -1,0 +1,34 @@
+{
+  "schema": "pft.two-host-persistent.migration-amendment.v1",
+  "date": "2026-12-22",
+  "frozen_source_commit": "fe946ce5497024a9f0c27cbaf972428df82007ef",
+  "original_model_id": "bc5f53fbe2cbd474d0854bf3a120e265e0144e87e6d1df55ede17fa05c6c81d9",
+  "reason": "The second executor outage replaced the local VM, removed its workspace and reset its monotonic clock. The original two remote owners and their durable PTY archives remained running at recovery inspection.",
+  "observed_progress": {
+    "committed_rounds": 18,
+    "round_18_requests": "Both writes completed before local executor loss",
+    "recovered_owner_archive_bytes": {
+      "0": 40715,
+      "1": 40743
+    },
+    "recovered_owner_state": "running",
+    "recovered_gradient_contributions_per_owner": 19
+  },
+  "immutable_rules": [
+    "Preserve the original MODEL bytes/model_id, DATA, source hashes, step, objective, host sessions and scientific owner PIDs.",
+    "Do not rerun the central reference, resend round18 for computation, restart owners, change idle/lifetime limits, or create replacement science sessions.",
+    "Recover states0..19 only by combining already-produced archived gradients in the original owner order. Match each reconstructed parameter SHA to the next archived response input SHA before accepting recovery.",
+    "Proceed with remaining rounds19..23 only if both original owners are still running and the amendment plus recovery source are frozen first. Otherwise retain a failed/incomplete trial."
+  ],
+  "recovery_location": "rog: /home/qian-qi/HeptaRuntimeTasks/pft2-0bf8-20261222-v1/controller_recovered_v1",
+  "evidence_rules": [
+    "Save every original available tool receipt and complete unmodified PTY archive before reconstruction.",
+    "Label reconstructed request/state files as recovered from original responses; do not label them historical observations.",
+    "Any pre-migration per-call/round timing or receipt that was lost is unavailable. No synthetic timing, guessed byte count or fabricated historical H acknowledgement is permitted.",
+    "All complete-trial performance summaries are incomplete. Report surviving host compute counters/CPU and clearly scoped new windows separately; no full-trial speedup claim.",
+    "Preserve original prepared_clock literally. Never subtract monotonic values from different machines/boots. Original prepare-to-result monotonic duration is unavailable; any UTC window has an explicit clock-domain/uncertainty label.",
+    "Record original owner exit evidence even if idle budget expires during recovery. A timed-out owner is a failure, not a resumed persistent worker."
+  ],
+  "math_changes": "None. No new data, fitting, test observation, objective, coefficient update rule or scientific repeat.",
+  "closure": "Numeric trajectory consistency may still be checked if original owners complete all24 calls; cost-accounting completeness remains false because historical local records were lost."
+}

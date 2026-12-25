@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.pft.hia-scalar-endpoint.freeze.v1",
+  "purpose": "Execute the bounded Q24 terminal affine map F(x)=1.5*x+0.25, without runtime adoption or learning-benefit claim.",
+  "input_domain": {
+    "type": "u64",
+    "accepted_integer_min": 0,
+    "accepted_integer_max": 67108864,
+    "real_q24_min": 0,
+    "real_q24_max": 4
+  },
+  "output_range_q24": [
+    4194304,
+    104857600
+  ],
+  "arithmetic_max_numerator": "1759218604441600",
+  "max_real_rounding_error": "0.5 * 2^-24; even X exact, odd X rounded downward by half an output LSB",
+  "case_count": 304,
+  "returned_cases": 301,
+  "trapped_cases": 3,
+  "generator": {
+    "seed": "20261217",
+    "lcg_a": "1664525",
+    "lcg_c": "1013904223",
+    "modulus": "2^32",
+    "samples": 256
+  },
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+    }
+  },
+  "inputs": {
+    "program": {
+      "bytes": 1342,
+      "hex": "89975a3f05808bcad322276a986311a1e9e6398e1b2504135728fb8372661f18"
+    },
+    "workload": {
+      "bytes": 30164,
+      "hex": "8edf2d8444b0b1a6d5a6a3b0b19156067ebf24b4595697ed07b137e9b1fd793e"
+    },
+    "objective": {
+      "bytes": 220,
+      "hex": "68888c2e33b3aa3fea336eb5782293f21bcf7ebb76677ff770130b7f838efa6c"
+    },
+    "cost_policy": {
+      "bytes": 187,
+      "hex": "1711267754b441de912f0dd08fc0e100796c1ccddc4823a232cdc56a8594a072"
+    }
+  },
+  "same_program_baseline": true,
+  "independent_machine_refinement_requested": true,
+  "execution_status": "PREPARED_NOT_EXECUTED",
+  "adoption_requested": false
+}

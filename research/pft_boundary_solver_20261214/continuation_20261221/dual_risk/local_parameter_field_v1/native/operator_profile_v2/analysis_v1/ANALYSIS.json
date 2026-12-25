@@ -1,0 +1,395 @@
+{
+  "actual_phases": {
+    "baseline_free_greedy": {
+      "complete": true,
+      "cpu_seconds": 0.9609781150000005,
+      "model_counts": {
+        "backbone_calls": 33,
+        "backbone_calls_started": 33,
+        "head_calls": 33,
+        "head_calls_started": 33,
+        "input_tokens": 4752,
+        "input_tokens_started": 4752,
+        "prompts": 33,
+        "prompts_started": 33
+      },
+      "wall_seconds": 0.6881082651671022
+    },
+    "candidate_and_model_file_verification": {
+      "complete": true,
+      "cpu_seconds": 0.061666730999999975,
+      "wall_seconds": 0.052981839049607515
+    },
+    "field_free_greedy": {
+      "complete": true,
+      "cpu_seconds": 1.0079527809999993,
+      "model_counts": {
+        "backbone_calls": 33,
+        "backbone_calls_started": 33,
+        "head_calls": 33,
+        "head_calls_started": 33,
+        "input_tokens": 4752,
+        "input_tokens_started": 4752,
+        "prompts": 33,
+        "prompts_started": 33
+      },
+      "wall_seconds": 0.7366589759476483
+    },
+    "model_load": {
+      "complete": true,
+      "cpu_seconds": 1.8316876439999998,
+      "wall_seconds": 2.0756557330023497
+    },
+    "panel_calibration64": {
+      "complete": true,
+      "cpu_seconds": 0.510815204,
+      "model_counts": {
+        "backbone_calls": 4,
+        "backbone_calls_started": 4,
+        "head_calls": 4,
+        "head_calls_started": 4,
+        "input_tokens": 8192,
+        "input_tokens_started": 8192,
+        "prompts": 64,
+        "prompts_started": 64
+      },
+      "wall_seconds": 0.347459333948791
+    },
+    "panel_exposed_first64": {
+      "complete": true,
+      "cpu_seconds": 0.493336588,
+      "model_counts": {
+        "backbone_calls": 4,
+        "backbone_calls_started": 4,
+        "head_calls": 4,
+        "head_calls_started": 4,
+        "input_tokens": 8192,
+        "input_tokens_started": 8192,
+        "prompts": 64,
+        "prompts_started": 64
+      },
+      "wall_seconds": 0.3359742418397218
+    },
+    "panel_exposed_second64": {
+      "complete": true,
+      "cpu_seconds": 0.49516022999999976,
+      "model_counts": {
+        "backbone_calls": 4,
+        "backbone_calls_started": 4,
+        "head_calls": 4,
+        "head_calls_started": 4,
+        "input_tokens": 8192,
+        "input_tokens_started": 8192,
+        "prompts": 64,
+        "prompts_started": 64
+      },
+      "wall_seconds": 0.3388345849234611
+    },
+    "panel_protection16": {
+      "complete": true,
+      "cpu_seconds": 0.13770546000000028,
+      "model_counts": {
+        "backbone_calls": 1,
+        "backbone_calls_started": 1,
+        "head_calls": 1,
+        "head_calls_started": 1,
+        "input_tokens": 2048,
+        "input_tokens_started": 2048,
+        "prompts": 16,
+        "prompts_started": 16
+      },
+      "wall_seconds": 0.09752895589917898
+    },
+    "panel_third64": {
+      "complete": true,
+      "cpu_seconds": 0.4993655669999999,
+      "model_counts": {
+        "backbone_calls": 4,
+        "backbone_calls_started": 4,
+        "head_calls": 4,
+        "head_calls_started": 4,
+        "input_tokens": 8192,
+        "input_tokens_started": 8192,
+        "prompts": 64,
+        "prompts_started": 64
+      },
+      "wall_seconds": 0.3416094270069152
+    },
+    "panel_transfer32": {
+      "complete": true,
+      "cpu_seconds": 0.2543669450000001,
+      "model_counts": {
+        "backbone_calls": 2,
+        "backbone_calls_started": 2,
+        "head_calls": 2,
+        "head_calls_started": 2,
+        "input_tokens": 4096,
+        "input_tokens_started": 4096,
+        "prompts": 32,
+        "prompts_started": 32
+      },
+      "wall_seconds": 0.17578892200253904
+    },
+    "teacher_actual_prefixes": {
+      "complete": true,
+      "cpu_seconds": 1.0397191380000006,
+      "model_counts": {
+        "backbone_calls": 33,
+        "backbone_calls_started": 33,
+        "head_calls": 33,
+        "head_calls_started": 33,
+        "input_tokens": 4752,
+        "input_tokens_started": 4752,
+        "prompts": 33,
+        "prompts_started": 33
+      },
+      "wall_seconds": 0.7621477949433029
+    },
+    "third_panel_derivation_after_candidate_freeze": {
+      "complete": true,
+      "cpu_seconds": 0.07291128600000002,
+      "wall_seconds": 0.07556938380002975
+    }
+  },
+  "all_checks_passed": true,
+  "all_times_are_observed_not_uninstrumented": true,
+  "analysis_source": {
+    "bytes": 7656,
+    "sha256": "d7a8d72193ac54bf839ffe770dd3dba141d895a0b33dd049837e304593dce60e"
+  },
+  "callback_self_wall_ns": 1390010659,
+  "callback_time_may_not_be_subtracted_to_estimate_unobserved_runtime": true,
+  "checks": {
+    "all_expected_counts": true,
+    "all_twelve_unchanged_archive_files": true,
+    "array_count_130": true,
+    "boundary_complete": true,
+    "closed_frames": true,
+    "disjoint_group_sum_exact_ns": true,
+    "field_partition_exact_ns": true,
+    "no_hooks_or_replacement": true,
+    "no_load_profile_events": true,
+    "observation_partition_exact_ns": true,
+    "one_launch_no_retry": true,
+    "partition/backbone_forward": true,
+    "partition/compact_actual": true,
+    "partition/f32_numpy_output_copy": true,
+    "partition/f32_tensor_numpy_view": true,
+    "partition/field_apply": true,
+    "partition/field_coordinates": true,
+    "partition/field_timer_envelope": true,
+    "partition/head_forward": true,
+    "partition/observation": true,
+    "partition/panel_metrics": true,
+    "partition/parent_statistics": true,
+    "partition/path_metrics": true,
+    "partition/save_npz": true,
+    "partition/save_observation": true,
+    "partition/write_result_json": true,
+    "profile_complete": true,
+    "retained_identity/PROFILE.json": true,
+    "retained_identity/STDERR.txt": true,
+    "retained_identity/STDOUT.txt": true,
+    "retained_identity/WORKER_RESULTS.json": true,
+    "retained_identity/actual_results/COMPLETION.json": true,
+    "retained_identity/actual_results/EVALUATION_INPUTS.npz": true,
+    "retained_identity/actual_results/RESULTS.json": true,
+    "retained_identity/actual_results/THIRD64_INPUTS.npz": true,
+    "retained_identity/actual_results/baseline_greedy.npz": true,
+    "retained_identity/actual_results/calibration64.npz": true,
+    "retained_identity/actual_results/exposed_first64.npz": true,
+    "retained_identity/actual_results/exposed_second64.npz": true,
+    "retained_identity/actual_results/field_greedy.npz": true,
+    "retained_identity/actual_results/protection16.npz": true,
+    "retained_identity/actual_results/teacher.npz": true,
+    "retained_identity/actual_results/third64.npz": true,
+    "retained_identity/actual_results/transfer32.npz": true,
+    "return_count/backbone_forward": true,
+    "return_count/compact_actual": true,
+    "return_count/f32_numpy_output_copy": true,
+    "return_count/f32_tensor_numpy_view": true,
+    "return_count/field_apply": true,
+    "return_count/field_coordinates": true,
+    "return_count/field_timer_envelope": true,
+    "return_count/head_forward": true,
+    "return_count/observation": true,
+    "return_count/panel_metrics": true,
+    "return_count/parent_statistics": true,
+    "return_count/path_metrics": true,
+    "return_count/save_npz": true,
+    "return_count/save_observation": true,
+    "return_count/write_result_json": true,
+    "science_equivalence": true,
+    "science_success": true,
+    "summary_count_28": true,
+    "supervisor_success": true,
+    "worker_uncovered_nonnegative": true
+  },
+  "completed": true,
+  "events": 3442909,
+  "field_cost": {
+    "calls_completed": 40,
+    "calls_started": 40,
+    "cpu_seconds": 0.029168423000000665,
+    "failed_calls": 0,
+    "rows_completed": 370,
+    "rows_started": 370,
+    "scope": "Includes all gate distances, dot products, correction and writes, including failed calls; zero activation is not zero computation",
+    "wall_seconds": 0.016101919813081622
+  },
+  "field_parts_ns": {
+    "field_apply": 7256091,
+    "field_coordinates": 6407139,
+    "field_timer_envelope": 2821207
+  },
+  "inputs": {
+    "audit/actual_review_v1/view/RESULTS.json": {
+      "bytes": 115932,
+      "sha256": "befaee1f04a55dd4c882183ff8bc1dbab9068d0eb3b5ec9fc0c8c80f07540beb"
+    },
+    "native/operator_profile_v2/SOURCE_MANIFEST.json": {
+      "bytes": 1148,
+      "sha256": "138dffc82f83d60fe10b263a0fb398d4225635a139b21f8e13306dc554fa37c4"
+    },
+    "native/operator_profile_v2/run_v1/PROFILE.json": {
+      "bytes": 4638,
+      "sha256": "c101849748f9b23f624de1491c847ff8a53b9797236d162c007a4970c4e92d77"
+    },
+    "native/operator_profile_v2/run_v1/RESULTS.json": {
+      "bytes": 10006,
+      "sha256": "3d047639c8006607c3c32583378aa87cf7e64f001eb2d8b3dcaba7a0fa035023"
+    },
+    "native/operator_profile_v2/run_v1/WORKER_RESULTS.json": {
+      "bytes": 17739,
+      "sha256": "324c735541866481cb80c3187cbcabe9d1faacedfaf3a348e880c49e1b13d7e5"
+    },
+    "native/operator_profile_v2/run_v1/actual_results/RESULTS.json": {
+      "bytes": 115938,
+      "sha256": "a5bfaac27c7a339673ffcb5fda11f9b50e69f062a91f642c2363222963f6eace"
+    }
+  },
+  "load_boundary_ns": 2014650620,
+  "model_counts": {
+    "backbone_calls": 118,
+    "backbone_calls_started": 118,
+    "head_calls": 118,
+    "head_calls_started": 118,
+    "input_tokens": 53168,
+    "input_tokens_started": 53168,
+    "prompts": 403,
+    "prompts_started": 403
+  },
+  "nonoverlapping_measured_groups_ns": {
+    "field_timer_envelope_total": 16484437,
+    "model_observation_total": 2848305029,
+    "npz_save_after_load": 118092655,
+    "result_json_write": 156446500,
+    "save_observation_other": 8860666,
+    "statistics_and_metrics": 813872757
+  },
+  "nonoverlapping_measured_total_ns": 3962062044,
+  "observation_parts_ns": {
+    "backbone_forward": 2545896789,
+    "f32_numpy_output_copy": 5327609,
+    "f32_tensor_numpy_view": 2521642,
+    "head_forward": 262583935,
+    "observation": 31975054
+  },
+  "observation_parts_percent": {
+    "backbone_forward": 89.38287027123035,
+    "f32_numpy_output_copy": 0.18704488970657926,
+    "f32_tensor_numpy_view": 0.08853131860267484,
+    "head_forward": 9.218954161387327,
+    "observation": 1.1225993590730692
+  },
+  "original_unprofiled_run": {
+    "bound_scope": "Same old trace with all other costs fixed; not a measured speedup.",
+    "field_fraction": 0.00296328561928398,
+    "field_seconds": 0.012368239229544997,
+    "perfect_field_elimination_upper_speed_factor": 1.0029720927790753,
+    "result_identity": {
+      "bytes": 115932,
+      "sha256": "befaee1f04a55dd4c882183ff8bc1dbab9068d0eb3b5ec9fc0c8c80f07540beb"
+    },
+    "wall_seconds": 4.173826224869117
+  },
+  "reference_file_byte_equalities": {
+    "COMPLETION.json": true,
+    "EVALUATION_INPUTS.npz": true,
+    "THIRD64_INPUTS.npz": true,
+    "baseline_greedy.npz": true,
+    "calibration64.npz": true,
+    "exposed_first64.npz": true,
+    "exposed_second64.npz": true,
+    "field_greedy.npz": true,
+    "protection16.npz": true,
+    "teacher.npz": true,
+    "third64.npz": true,
+    "transfer32.npz": true
+  },
+  "schema": "pft.operator-profile.saved-analysis.v1",
+  "scientific_driver_cpu_seconds": 7.503975931,
+  "scientific_driver_wall_excludes_late_result_json_writes": true,
+  "scientific_driver_wall_seconds": 6.166647528996691,
+  "scientific_files": {
+    "COMPLETION.json": {
+      "bytes": 187,
+      "sha256": "54631c59302140a9bbde49269a365cba0cc9c3d2f0ae0e60ceeb6f51c9f916f2"
+    },
+    "EVALUATION_INPUTS.npz": {
+      "bytes": 1112,
+      "sha256": "13b1b3521794833bc4f0a41a987f00a2d00b1072e7ff8c00d8ed3f2b8b589390"
+    },
+    "RESULTS.json": {
+      "bytes": 115938,
+      "sha256": "a5bfaac27c7a339673ffcb5fda11f9b50e69f062a91f642c2363222963f6eace"
+    },
+    "THIRD64_INPUTS.npz": {
+      "bytes": 15259,
+      "sha256": "d734badad14ca1b2b03eb48cdd08bfa010f3213d46f4fdea376ad3c8b1d94263"
+    },
+    "baseline_greedy.npz": {
+      "bytes": 23308,
+      "sha256": "196b96fd52608dbb4ecbb4e9008b5be37384b4f2a60159aa434d8a805630933e"
+    },
+    "calibration64.npz": {
+      "bytes": 77908,
+      "sha256": "84762da8c93d773e74ce08a6b58631954f29ed1b9461af4e5edd7ad36dfce32b"
+    },
+    "exposed_first64.npz": {
+      "bytes": 77947,
+      "sha256": "bbdf961d1a46c807ad082d6df05466ccbf5242ab6f38121d29d129ac16cea7b7"
+    },
+    "exposed_second64.npz": {
+      "bytes": 77406,
+      "sha256": "695be1c1e969546fff06a440f34baef9515f462693bae45ed656c2e22d8cd4cd"
+    },
+    "field_greedy.npz": {
+      "bytes": 33419,
+      "sha256": "05a9a70d907d84afb9e01f68b87160a134b3ddfe0a537062aae5ba399850de6b"
+    },
+    "protection16.npz": {
+      "bytes": 21133,
+      "sha256": "7de5778b7066526ed910f46de8a9279f5d5de52411c6d7cf720509817798535c"
+    },
+    "teacher.npz": {
+      "bytes": 31772,
+      "sha256": "558e8115adc51bef0b411f8ff4c0a3f23c4693e0900413b88b709e36fc6e2a84"
+    },
+    "third64.npz": {
+      "bytes": 78671,
+      "sha256": "610f07957d2e2d6829107e7f3a39b74056c6a3822a3b4dfc47245a40542e0a43"
+    },
+    "transfer32.npz": {
+      "bytes": 40840,
+      "sha256": "7f929685af9df0fd453bb4b0b9beae7d9bead6474311a2a2e1db265dd2f5bab2"
+    }
+  },
+  "scientific_replays_by_this_analysis": 0,
+  "supervisor_wall_seconds": 6.976932815974578,
+  "worker_cpu_seconds": 7.913723427,
+  "worker_maximum_rss_kib": 576904,
+  "worker_uncovered_meaning": "All worker time outside measured intervals and loader boundary; includes setup, unmeasured Python, observer, equivalence checks and bookkeeping, not pure model compute.",
+  "worker_uncovered_seconds": 0.46655585512774156,
+  "worker_wall_seconds": 6.4432685191277415
+}

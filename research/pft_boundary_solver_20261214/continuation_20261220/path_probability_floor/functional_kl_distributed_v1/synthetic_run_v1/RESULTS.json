@@ -1,0 +1,1218 @@
+{
+  "accepted": true,
+  "all_registered_positive_phases_completed": true,
+  "comparison": {
+    "Q_distance": 1.3889291629059502e-14,
+    "Q_distance_limit": 0.013411788157259333,
+    "accepted": true,
+    "central_common_gap": 2.248422249806481e-05,
+    "common_lower_diagnostic": 36.41060230604948,
+    "distributed_common_gap": 2.2484222448326818e-05,
+    "fixed_Q_distance_floor": 8.25977077382602e-08,
+    "gates": {
+      "Q_distance_consistent_with_original_gaps": true,
+      "central_counter_identities": true,
+      "central_original_accepted": true,
+      "common_lower_not_above_either_objective": true,
+      "distributed_original_audit_accepted": true,
+      "fixed_relative_objective_agreement": true
+    },
+    "negative_gap_allowance": 8.278817583748601e-12,
+    "objective_error": 4.973799150320701e-14,
+    "objective_scale": 36.41062479027198,
+    "ordinary_F64_diagnostics_only": true,
+    "quality_generalization_claim": null,
+    "speedup_claim": null
+  },
+  "complete": true,
+  "distributed_original": {
+    "Q_inverse_gradient_squared_sum": 1.2507178642943398e-25,
+    "accepted": true,
+    "alpha": 0.2231435513142097,
+    "audit_sha256": "a18e9e5bbd810150f58c495e383da0e14fb603d0289a31e2025ba786fb05a0b3",
+    "best_of_selected_and_analytic_zero_lower": 36.41060230604949,
+    "calibration_KL": 3.283883103138207,
+    "calibration_range_error": 4.7247294948392095e-15,
+    "complementarity": -2.2484222473352976e-05,
+    "energy": 34.111906618075196,
+    "energy_identity_error": 2.842170943040401e-14,
+    "equality_dual_term_retained": 2.926749212158702e-14,
+    "full_training_speedup": null,
+    "gates": {
+      "calibration_range_identity": true,
+      "finite_original_diagnostics": true,
+      "metric_energy_identity": true,
+      "original_Q_inverse_stationarity": true,
+      "original_complementarity": true,
+      "original_protection": true,
+      "selected_original_dual_gap": true,
+      "strict_original_loss": true,
+      "strict_original_probability": true,
+      "target_range_identity": true
+    },
+    "multiplier": 89.555419921875,
+    "negative_gap_roundoff_allowance": 8.278817583748591e-12,
+    "new_model_forwards": 0,
+    "objective": 36.41062479027194,
+    "objective_scale": 36.41062479027194,
+    "ordinary_F64_diagnostics_only": true,
+    "ordinary_F64_duality_gap": 2.2484222448326818e-05,
+    "original_Q_inverse_stationarity_norm": 3.5365489736384815e-13,
+    "original_protection_max": 3.1086244689504383e-15,
+    "owner_Q_inverse_gradient_squared": [
+      6.302644258867017e-26,
+      3.334594480279812e-27,
+      5.8710749360484e-26
+    ],
+    "path_loss": 0.22314330024931053,
+    "path_probability_F64": 0.8000002008519446,
+    "phase4_results": [
+      {
+        "body": {
+          "complete": true,
+          "input_sha256": "014dd5b05ec76b4aa309688cfc89b8321512860fa6d0266df47e8a33aa4b3d59",
+          "kind": "result",
+          "owner_id": "owner-0",
+          "payload": {
+            "Q_inverse_gradient_squared": 6.302644258867017e-26,
+            "actual_aggregate_evaluation_sha256": "a18e9e5bbd810150f58c495e383da0e14fb603d0289a31e2025ba786fb05a0b3",
+            "gradient_Frobenius_norm": 2.648175862127812e-13,
+            "proposal_update_sha256": "beb3d2882d4020c629d49d500c2590e213a284bab141b62fe698215baf04a2c5"
+          },
+          "phase": 4,
+          "previous_receipt_sha256": "99c817b9d0716ebfd0c1172444951e7627ae6c02fb3e5acde48c0e0784ef7a7c",
+          "problem_sha256": "7167495813d4cc5c68acbf0f0211f20825d0da2164ab5c31de26bca1f91a39f7",
+          "request_sha256": "5205045fd71b6defbc05b5a251e5d79179a20b91a66c21f4b8096f963c2141c3",
+          "schema": "pft.functional-kl-distributed.v1",
+          "source_sha256": "16687544ae6c9a737443517393034c062e0329106a53a249805d1fa7648871a9"
+        },
+        "sha256": "97c3f1ca7b56d68cc1dc8e8b3cadad16f77a44ce21fbf3895eef8530613c8dd7"
+      },
+      {
+        "body": {
+          "complete": true,
+          "input_sha256": "e29ade4714da02c872fc7944fad31f309e914dc6b50e37685de850b813acb40b",
+          "kind": "result",
+          "owner_id": "owner-1",
+          "payload": {
+            "Q_inverse_gradient_squared": 3.334594480279812e-27,
+            "actual_aggregate_evaluation_sha256": "a18e9e5bbd810150f58c495e383da0e14fb603d0289a31e2025ba786fb05a0b3",
+            "gradient_Frobenius_norm": 6.30123946902104e-14,
+            "proposal_update_sha256": "c8159a40b697078f6f146d39a7585cf714765ec5f30e980e2f8f0366edd1e6ca"
+          },
+          "phase": 4,
+          "previous_receipt_sha256": "44766589cec1ed31f288e3eb123d1e170be952629c5db5ab8533cfa5f51d969c",
+          "problem_sha256": "7167495813d4cc5c68acbf0f0211f20825d0da2164ab5c31de26bca1f91a39f7",
+          "request_sha256": "84e1f57b2b3532aec31bc21d04d2deee4752aca90cec5606f0a0964aefc0a528",
+          "schema": "pft.functional-kl-distributed.v1",
+          "source_sha256": "16687544ae6c9a737443517393034c062e0329106a53a249805d1fa7648871a9"
+        },
+        "sha256": "3d010f53eb3eaec233f2bd3948c43fb26e98e4e2a334d3b5d906536ad993568e"
+      },
+      {
+        "body": {
+          "complete": true,
+          "input_sha256": "1bbc03ab0bf8d1776653fceae00c48dc202cb5df08b0dbc8d9592e67bb13f97c",
+          "kind": "result",
+          "owner_id": "owner-2",
+          "payload": {
+            "Q_inverse_gradient_squared": 5.8710749360484e-26,
+            "actual_aggregate_evaluation_sha256": "a18e9e5bbd810150f58c495e383da0e14fb603d0289a31e2025ba786fb05a0b3",
+            "gradient_Frobenius_norm": 2.4395417365180735e-13,
+            "proposal_update_sha256": "4338b7cc106e49700951e2bde1f5cf650b438d9b3530e24f66ae81786579648b"
+          },
+          "phase": 4,
+          "previous_receipt_sha256": "b9939efc1344bd0214e23b40d9d940be6fe59f93011e29862407e80124b858e7",
+          "problem_sha256": "7167495813d4cc5c68acbf0f0211f20825d0da2164ab5c31de26bca1f91a39f7",
+          "request_sha256": "7a0d0dbb67bb582d94b17c4e47a39fbf4c7f2d52b806c8259b99f522ccf615d4",
+          "schema": "pft.functional-kl-distributed.v1",
+          "source_sha256": "16687544ae6c9a737443517393034c062e0329106a53a249805d1fa7648871a9"
+        },
+        "sha256": "b3569ce0b5648a2fb163455fa3f703d5935ae52e4918c8b4004ecf14068e6391"
+      }
+    ],
+    "physical_owner_jobs": 0,
+    "proposal_sha256": "8c8cf7952eda2dcddb7e434180f9e5f4a66754fd2d19a6d7dec3b84ab167f9ef",
+    "selected_original_lower_diagnostic": 36.41060230604949,
+    "stationarity_limit": 8.259770773826014e-07,
+    "target_range_error": 4.3943308926848214e-15
+  },
+  "full_training_speedup": null,
+  "imported_source_not_changed": true,
+  "invalid_controls": [
+    {
+      "error": "ValueError('kappa: invalid scalar')",
+      "error_type": "ValueError",
+      "expected_error_text": "kappa: invalid scalar",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "negative_kappa",
+      "passed": true
+    },
+    {
+      "error": "ValueError('rho must be below one')",
+      "error_type": "ValueError",
+      "expected_error_text": "rho must be below one",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "rho_one",
+      "passed": true
+    },
+    {
+      "error": "ValueError('target logits: dimensions or finite-value contract differs')",
+      "error_type": "ValueError",
+      "expected_error_text": "finite-value contract",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "nonfinite_logits",
+      "passed": true
+    },
+    {
+      "error": "ValueError('owner columns must cover one contiguous nonoverlapping partition')",
+      "error_type": "ValueError",
+      "expected_error_text": "contiguous nonoverlapping",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "overlapping_columns",
+      "passed": true
+    },
+    {
+      "error": "LinAlgError('Matrix is not positive definite')",
+      "error_type": "LinAlgError",
+      "expected_error_text": "positive definite",
+      "expected_types": [
+        "LinAlgError"
+      ],
+      "name": "indefinite_metric",
+      "passed": true
+    },
+    {
+      "error": "ValueError('v1 owner metric must be exactly symmetric; no averaging or jitter')",
+      "error_type": "ValueError",
+      "expected_error_text": "exactly symmetric",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "nonsymmetric_metric",
+      "passed": true
+    },
+    {
+      "error": "ValueError('exactly one result and request per registered owner required')",
+      "error_type": "ValueError",
+      "expected_error_text": "exactly one result",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "missing_owner",
+      "passed": true
+    },
+    {
+      "error": "ValueError('missing, duplicate or unregistered owner')",
+      "error_type": "ValueError",
+      "expected_error_text": "duplicate",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "duplicate_owner",
+      "passed": true
+    },
+    {
+      "error": "ValueError('packet digest mismatch')",
+      "error_type": "ValueError",
+      "expected_error_text": "packet digest mismatch",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "altered_result_without_new_digest",
+      "passed": true
+    },
+    {
+      "error": "ValueError('shared row/model/source/owner/phase identity mismatch')",
+      "error_type": "ValueError",
+      "expected_error_text": "identity mismatch",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "wrong_parent_identity",
+      "passed": true
+    },
+    {
+      "error": "ValueError('shared row/model/source/owner/phase identity mismatch')",
+      "error_type": "ValueError",
+      "expected_error_text": "identity mismatch",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "wrong_row_identity",
+      "passed": true
+    },
+    {
+      "error": "ValueError('shared row/model/source/owner/phase identity mismatch')",
+      "error_type": "ValueError",
+      "expected_error_text": "identity mismatch",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "wrong_vocabulary_identity",
+      "passed": true
+    },
+    {
+      "error": "ValueError('shared row/model/source/owner/phase identity mismatch')",
+      "error_type": "ValueError",
+      "expected_error_text": "identity mismatch",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "wrong_owner_source_identity",
+      "passed": true
+    },
+    {
+      "error": "ValueError('owner request names a different predecessor')",
+      "error_type": "ValueError",
+      "expected_error_text": "different predecessor",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "stale_predecessor",
+      "passed": true
+    },
+    {
+      "error": "ValueError('request bytes differ from the deterministic coordinator stage')",
+      "error_type": "ValueError",
+      "expected_error_text": "deterministic coordinator stage",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "different_deterministic_request",
+      "passed": true
+    },
+    {
+      "error": "ValueError('received Gram is indefinite beyond fixed roundoff scale')",
+      "error_type": "ValueError",
+      "expected_error_text": "indefinite",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "indefinite_Gram",
+      "passed": true
+    },
+    {
+      "error": "ValueError('ambiguous numerical Gram rank')",
+      "error_type": "ValueError",
+      "expected_error_text": "ambiguous",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "ambiguous_Gram_rank",
+      "passed": true
+    },
+    {
+      "error": "ValueError('global protection must have full registered row rank')",
+      "error_type": "ValueError",
+      "expected_error_text": "full registered row rank",
+      "expected_types": [
+        "ValueError"
+      ],
+      "name": "rank_deficient_global_protection",
+      "passed": true
+    }
+  ],
+  "logical_encoded_F64_elements": 486,
+  "network_wire_bytes": null,
+  "new_model_forwards": 0,
+  "owner_function_calls": {
+    "geometry_owner": 6,
+    "main_owner": 12
+  },
+  "packet_JSON_bytes": 43240,
+  "packet_files": [
+    {
+      "bytes": 538,
+      "encoded_F64_elements": 0,
+      "path": "main/phase1/owner-0/REQUEST.json",
+      "sha256": "5bb5d5467f82afd4255c6ad699a6c03aa9c90489ae6c6670813f0478637342ba"
+    },
+    {
+      "bytes": 1280,
+      "encoded_F64_elements": 14,
+      "path": "main/phase1/owner-0/RESULT.json",
+      "sha256": "7221b391c508a6746ffef0197f1d554f07981a22c16b4c378b2ac099111e1bea"
+    },
+    {
+      "bytes": 538,
+      "encoded_F64_elements": 0,
+      "path": "main/phase1/owner-1/REQUEST.json",
+      "sha256": "f5eee93ccaaa8bc8dec6ca2fa19b5d0d53e8a81a00fc63ab7ea3c10019e3884c"
+    },
+    {
+      "bytes": 1283,
+      "encoded_F64_elements": 14,
+      "path": "main/phase1/owner-1/RESULT.json",
+      "sha256": "98c133ad08ec864751a91bfe22db7c48fa3a3b1d832300a6415cbf08e015a267"
+    },
+    {
+      "bytes": 538,
+      "encoded_F64_elements": 0,
+      "path": "main/phase1/owner-2/REQUEST.json",
+      "sha256": "c067e13b1384fc52386f1a8d186bc91a10377d062b257e7238f918abcc0f3da4"
+    },
+    {
+      "bytes": 1280,
+      "encoded_F64_elements": 14,
+      "path": "main/phase1/owner-2/RESULT.json",
+      "sha256": "cf9fa04dd9ed9709c866cce43e28ed5deb3665ab2c56ab6278a18079cee226d6"
+    },
+    {
+      "bytes": 1020,
+      "encoded_F64_elements": 10,
+      "path": "main/phase2/owner-0/REQUEST.json",
+      "sha256": "4a58d05b1877c216374db91c5d22927d01faf6d9137b3c4739d7f0f521ddd137"
+    },
+    {
+      "bytes": 1711,
+      "encoded_F64_elements": 35,
+      "path": "main/phase2/owner-0/RESULT.json",
+      "sha256": "8f3ac61129a8599e70551bde4469db335808564656c005025dc74a21f36ed124"
+    },
+    {
+      "bytes": 1020,
+      "encoded_F64_elements": 10,
+      "path": "main/phase2/owner-1/REQUEST.json",
+      "sha256": "f32c8c1ee3b13eed250bc9250ffd2e4a24e6d264ca03b0d989f89f77e815b214"
+    },
+    {
+      "bytes": 1711,
+      "encoded_F64_elements": 35,
+      "path": "main/phase2/owner-1/RESULT.json",
+      "sha256": "8133c18b1f3dd1d52a8c718c98cee034e256a76311f57922012e9ae2b96bad89"
+    },
+    {
+      "bytes": 1020,
+      "encoded_F64_elements": 10,
+      "path": "main/phase2/owner-2/REQUEST.json",
+      "sha256": "b62a5cf4c025ae6c158881274e0d4b5846b6e28c1999b7313772081a91ce728f"
+    },
+    {
+      "bytes": 1711,
+      "encoded_F64_elements": 35,
+      "path": "main/phase2/owner-2/RESULT.json",
+      "sha256": "93ba858534a59da9a7aec08e3fc2afcc3777774ef19899c76ed92268f07a3fe1"
+    },
+    {
+      "bytes": 538,
+      "encoded_F64_elements": 0,
+      "path": "fullrank_geometry/phase1/owner-0/REQUEST.json",
+      "sha256": "ebf3fcf4d18788ceec1bdce5dd7e28c7bd5dca57a9c10e49fa0aa77d835fb071"
+    },
+    {
+      "bytes": 1281,
+      "encoded_F64_elements": 14,
+      "path": "fullrank_geometry/phase1/owner-0/RESULT.json",
+      "sha256": "70471631d153313ca2c3c79d731d74989afb1347112b9bd505876f85ccd38372"
+    },
+    {
+      "bytes": 538,
+      "encoded_F64_elements": 0,
+      "path": "fullrank_geometry/phase1/owner-1/REQUEST.json",
+      "sha256": "566632aa24f98692cc38a3b15d6f1c87be24976faf4f20b2e642f26aaf215c66"
+    },
+    {
+      "bytes": 1283,
+      "encoded_F64_elements": 14,
+      "path": "fullrank_geometry/phase1/owner-1/RESULT.json",
+      "sha256": "54cfa25ae203379cf6870d83e7117a4e5f3c3ff59d62dd89c4230d4c797a11f0"
+    },
+    {
+      "bytes": 538,
+      "encoded_F64_elements": 0,
+      "path": "fullrank_geometry/phase1/owner-2/REQUEST.json",
+      "sha256": "f66e758789572bcdf5c3534467b4736bf90f9f9cf652400291c6e9b58095c2ea"
+    },
+    {
+      "bytes": 1281,
+      "encoded_F64_elements": 14,
+      "path": "fullrank_geometry/phase1/owner-2/RESULT.json",
+      "sha256": "f47d0b296c7c35514c0bb44058260cbd68b7264e1e8413ffd3839f55d62fe68e"
+    },
+    {
+      "bytes": 1020,
+      "encoded_F64_elements": 10,
+      "path": "fullrank_geometry/phase2/owner-0/REQUEST.json",
+      "sha256": "2f95e862495d6f9dcb8f461217153d9f0ff2c61f11f8885d37429edfc69ae298"
+    },
+    {
+      "bytes": 1711,
+      "encoded_F64_elements": 35,
+      "path": "fullrank_geometry/phase2/owner-0/RESULT.json",
+      "sha256": "49a721931f7508453b97245ae2dac7eec848ee3ea8fae4add144ada422f7f567"
+    },
+    {
+      "bytes": 1020,
+      "encoded_F64_elements": 10,
+      "path": "fullrank_geometry/phase2/owner-1/REQUEST.json",
+      "sha256": "f371aecd9ad692fa09cb4bc1d3443c47e888ff7d7f9ee24f665b4d2e7091525a"
+    },
+    {
+      "bytes": 1711,
+      "encoded_F64_elements": 35,
+      "path": "fullrank_geometry/phase2/owner-1/RESULT.json",
+      "sha256": "4f3fe3e5500b0ac678fd08db5167fa282cb8325f35239926c51364ceeface048"
+    },
+    {
+      "bytes": 1020,
+      "encoded_F64_elements": 10,
+      "path": "fullrank_geometry/phase2/owner-2/REQUEST.json",
+      "sha256": "2f761d79eed0694ef56c6c5c538f82547924660ca7ba6442554d3ed29e5385e0"
+    },
+    {
+      "bytes": 1711,
+      "encoded_F64_elements": 35,
+      "path": "fullrank_geometry/phase2/owner-2/RESULT.json",
+      "sha256": "c32db3f3d73890735d590016eda46b8f38267b039df8e40f6e44debb8fef0f16"
+    },
+    {
+      "bytes": 1036,
+      "encoded_F64_elements": 10,
+      "path": "main/phase3/owner-0/REQUEST.json",
+      "sha256": "797ab894ced6a16409c5164f01e0401a828f3355a39dbd144aedba44a1ee5a6a"
+    },
+    {
+      "bytes": 1866,
+      "encoded_F64_elements": 20,
+      "path": "main/phase3/owner-0/RESULT.json",
+      "sha256": "a111269d3eea7be59f3897030f89b5ff01f29c5c65b9cc037ef4017776de25ba"
+    },
+    {
+      "bytes": 1036,
+      "encoded_F64_elements": 10,
+      "path": "main/phase3/owner-1/REQUEST.json",
+      "sha256": "4cb97edb7c5eb1f077b04345b723efdd68e609981b8c504dcf9ada4a62bdb032"
+    },
+    {
+      "bytes": 1865,
+      "encoded_F64_elements": 20,
+      "path": "main/phase3/owner-1/RESULT.json",
+      "sha256": "289d0b398b7e13a28270a633a16dd09a3314db37389b0e96dabcf5a8354d2f6c"
+    },
+    {
+      "bytes": 1036,
+      "encoded_F64_elements": 10,
+      "path": "main/phase3/owner-2/REQUEST.json",
+      "sha256": "112b1734cb22a811abe5f09ec8323c371b6a6a4da1fdf2d40b098f09cf593b19"
+    },
+    {
+      "bytes": 1865,
+      "encoded_F64_elements": 20,
+      "path": "main/phase3/owner-2/RESULT.json",
+      "sha256": "ffda0081e0835dc5cfb34b9fc4fc7a718df07e7a7b01189aca03b168d3c92793"
+    },
+    {
+      "bytes": 1370,
+      "encoded_F64_elements": 14,
+      "path": "main/phase4/owner-0/REQUEST.json",
+      "sha256": "c4af12fc970c0de25887cf8377accc3b651f2722e8429cfa5cfc3add394e38e1"
+    },
+    {
+      "bytes": 1042,
+      "encoded_F64_elements": 0,
+      "path": "main/phase4/owner-0/RESULT.json",
+      "sha256": "c7e1adecf2ef1441a8ac2422ab7610416cb66b5aec80a6c761d581b6a3796eea"
+    },
+    {
+      "bytes": 1370,
+      "encoded_F64_elements": 14,
+      "path": "main/phase4/owner-1/REQUEST.json",
+      "sha256": "71aac9093854765056529c11a013a5a52fdbadf4d26ca2c796a4a4e786eb1393"
+    },
+    {
+      "bytes": 1041,
+      "encoded_F64_elements": 0,
+      "path": "main/phase4/owner-1/RESULT.json",
+      "sha256": "c512cc1653e3a7aaec24f12247daeb94e8c3fc4dcf07aa4df428689a157206df"
+    },
+    {
+      "bytes": 1370,
+      "encoded_F64_elements": 14,
+      "path": "main/phase4/owner-2/REQUEST.json",
+      "sha256": "18995ecb026237bc44e2bd1e8eaf836e3bd7b1b55e144b26193291ae68d88a92"
+    },
+    {
+      "bytes": 1041,
+      "encoded_F64_elements": 0,
+      "path": "main/phase4/owner-2/RESULT.json",
+      "sha256": "cc5360e5e33e57c2037783e5f834a2aae04218541702fb906365b83734fe601f"
+    }
+  ],
+  "physical_hosts": 0,
+  "physical_owner_jobs": 0,
+  "quality_generalization_claim": null,
+  "run_registration_sha256": "c2ed5af0633a6cd74d5e4e35fa136564976852d6737b40ffbd8610724a81980d",
+  "schema": "pft.functional-kl-distributed.synthetic-result.v1",
+  "solver_arm_launch_attempts": 2,
+  "solver_calls": 2,
+  "solver_invocations_confirmed_by_return": 2,
+  "solver_unresolved_arms": [],
+  "source_commit": "6855806eb6544542fcc0c2e581d0cfa0b826d143",
+  "source_freeze_sha256": "04d81a7c0714e82652f5819417aea5c3677820181470147d7b1070393f879300",
+  "source_identities_after": [
+    {
+      "bytes": 14308,
+      "path": "contracts.py",
+      "sha256": "8e10ba6ffaccb908fdebbd9b51b400ac1b093cb580ed74c44da302ff3d0985b6"
+    },
+    {
+      "bytes": 9059,
+      "path": "owner.py",
+      "sha256": "16687544ae6c9a737443517393034c062e0329106a53a249805d1fa7648871a9"
+    },
+    {
+      "bytes": 24246,
+      "path": "coordinator.py",
+      "sha256": "8263972717c7361976b580c1365eecce0a92b37accd15ad42b1ae340f8006f8e"
+    },
+    {
+      "bytes": 2115,
+      "path": "upstream.py",
+      "sha256": "7f2b949e36c1d646e04df271f9d9fbaab93316040fa6244aa9139ce94177569a"
+    },
+    {
+      "bytes": 4312,
+      "path": "fixture.py",
+      "sha256": "8648a312d3508bea4edfaf595449b2b143f0010402f40042ca3163303fc2ccd4"
+    },
+    {
+      "bytes": 32066,
+      "path": "run_synthetic.py",
+      "sha256": "66253512d25a791fb95296d5b0f8c1efbdd234034af7643b685ec13032dbf44a"
+    },
+    {
+      "bytes": 12083,
+      "path": "execute_registered.py",
+      "sha256": "f2cc4187e4055ddfff06e8fc416c1ed965074bd0102f07f6e96bd4bbca22162b"
+    },
+    {
+      "bytes": 8970,
+      "path": "PROTOCOL.json",
+      "sha256": "deb76203099174adeb39b06ad9f61ccc453ebe3c4801f013f886f16bbfea5d9c"
+    },
+    {
+      "bytes": 7647,
+      "path": "README_ZH.md",
+      "sha256": "c75d1999c7fd7ab0d4282a90e63fd4fc491fa08c2f9ffa6997de15bc05851572"
+    },
+    {
+      "bytes": 4571,
+      "path": "MATH_ZH.md",
+      "sha256": "5505ea65d6ae9073b666621d965c215fce9a96fae77dc8d8edbca86551afe9ad"
+    },
+    {
+      "bytes": 1111,
+      "path": "PEER_STATIC_REVIEW.json",
+      "sha256": "cc1ad7edbfd5676ce7b43a2943e91395a0fb9e2c56935af16833b7c8266b8c58"
+    },
+    {
+      "bytes": 6356,
+      "path": "STATIC_REVIEW.json",
+      "sha256": "12402ca775fcddcb135514e52bb0c96c03cd1a4be2522b93e8995df1e281fda4"
+    },
+    {
+      "bytes": 7128,
+      "path": "../functional_kl_solver_v1/functional_kl.py",
+      "sha256": "a71528bf5bf5df1b42f5ed48f871f70c73996b367fce93a032ae928e6c546d01"
+    },
+    {
+      "bytes": 9995,
+      "path": "../functional_kl_solver_v1/newton_cg.py",
+      "sha256": "d7614235d4ac757ee1562b576d01074ccd5f67e949d07a1e50a14b138f0dc4c7"
+    },
+    {
+      "bytes": 36503,
+      "path": "../functional_kl_solver_v1/joint_solver.py",
+      "sha256": "eff79a6db246108692a68899355a60a2925be434bdb79424e715ed10b13425a7"
+    },
+    {
+      "bytes": 6959,
+      "path": "../functional_kl_solver_v1/PROTOCOL.json",
+      "sha256": "fadd49c3a5f45a5f534c9d51e6e68ab3d79d5c090f248f05ca4ea43239646aa2"
+    },
+    {
+      "bytes": 1749,
+      "path": "../functional_kl_solver_v1/SOURCE_FREEZE.json",
+      "sha256": "d966fd6a3be09ef70d1e3829c5ab5c60fa99685df9b8a858aa74562f6a46a3be"
+    },
+    {
+      "bytes": 6605,
+      "path": "../functional_kl/DISTRIBUTED_JOINT_REDUCTION_ZH.md",
+      "sha256": "35ba1338069d1b02c114009a46be904caeb3a04ab457c4519598e34c12465b22"
+    }
+  ],
+  "status": "accepted",
+  "timed_worker_excludes_stdlib_startup_and_registration_parse": true,
+  "timings": [
+    {
+      "CPU_seconds": 0.0,
+      "category": "input_preparation",
+      "name": "fixture/main",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0026048380004795035
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "input_admission",
+      "name": "main/admit/owner-0",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0007163489990489325
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "input_admission",
+      "name": "main/admit/owner-1",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0003965440009778831
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "input_admission",
+      "name": "main/admit/owner-2",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.000462287000118522
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "coordinator",
+      "name": "main/phase1_requests",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.00032871800067368895
+    },
+    {
+      "CPU_seconds": 0.003997312999999947,
+      "category": "main_owner",
+      "name": "main/phase1/owner-0",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0014773080001759809
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "main_owner",
+      "name": "main/phase1/owner-1",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0007820139999239473
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "main_owner",
+      "name": "main/phase1/owner-2",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0007352370012085885
+    },
+    {
+      "CPU_seconds": 0.003998844000000057,
+      "category": "coordinator",
+      "name": "main/projection",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0032152520016097696
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "coordinator",
+      "name": "main/phase2_requests",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0004860879998886958
+    },
+    {
+      "CPU_seconds": 0.0039984690000000045,
+      "category": "main_owner",
+      "name": "main/phase2/owner-0",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0014302970012067817
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "main_owner",
+      "name": "main/phase2/owner-1",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0014198700009728782
+    },
+    {
+      "CPU_seconds": 0.004003721999999987,
+      "category": "main_owner",
+      "name": "main/phase2/owner-2",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0011562970012164442
+    },
+    {
+      "CPU_seconds": 0.00400199499999998,
+      "category": "coordinator",
+      "name": "main/reduction",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.003389399000297999
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('kappa: invalid scalar')",
+      "name": "invalid/negative_kappa",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0002527579999878071
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('rho must be below one')",
+      "name": "invalid/rho_one",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 6.67610001983121e-05
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('target logits: dimensions or finite-value contract differs')",
+      "name": "invalid/nonfinite_logits",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 3.179900159011595e-05
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('owner columns must cover one contiguous nonoverlapping partition')",
+      "name": "invalid/overlapping_columns",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.00023263099865289405
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "LinAlgError('Matrix is not positive definite')",
+      "name": "invalid/indefinite_metric",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.00047408700083906297
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('v1 owner metric must be exactly symmetric; no averaging or jitter')",
+      "name": "invalid/nonsymmetric_metric",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0004266819996701088
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('exactly one result and request per registered owner required')",
+      "name": "invalid/missing_owner",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0004891359985776944
+    },
+    {
+      "CPU_seconds": 0.0039972489999999805,
+      "category": "invalid_control",
+      "error": "ValueError('missing, duplicate or unregistered owner')",
+      "name": "invalid/duplicate_owner",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0008518360009475145
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('packet digest mismatch')",
+      "name": "invalid/altered_result_without_new_digest",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0005657560013787588
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('shared row/model/source/owner/phase identity mismatch')",
+      "name": "invalid/wrong_parent_identity",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0012370509994070744
+    },
+    {
+      "CPU_seconds": 0.003996102000000001,
+      "category": "invalid_control",
+      "error": "ValueError('shared row/model/source/owner/phase identity mismatch')",
+      "name": "invalid/wrong_row_identity",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0016223050006374251
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('shared row/model/source/owner/phase identity mismatch')",
+      "name": "invalid/wrong_vocabulary_identity",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.001479168000514619
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('shared row/model/source/owner/phase identity mismatch')",
+      "name": "invalid/wrong_owner_source_identity",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0007344220011873404
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('owner request names a different predecessor')",
+      "name": "invalid/stale_predecessor",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.00046596799984399695
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('request bytes differ from the deterministic coordinator stage')",
+      "name": "invalid/different_deterministic_request",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0005144959995959653
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('received Gram is indefinite beyond fixed roundoff scale')",
+      "name": "invalid/indefinite_Gram",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.00019164700097462628
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('ambiguous numerical Gram rank')",
+      "name": "invalid/ambiguous_Gram_rank",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0002730050000536721
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "invalid_control",
+      "error": "ValueError('global protection must have full registered row rank')",
+      "name": "invalid/rank_deficient_global_protection",
+      "returned": false,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0001493440013291547
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "input_preparation",
+      "name": "fixture/fullrank_geometry",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0012673490000452148
+    },
+    {
+      "CPU_seconds": 0.0039408219999998995,
+      "category": "input_admission",
+      "name": "fullrank_geometry/admit/owner-0",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.000397980000343523
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "input_admission",
+      "name": "fullrank_geometry/admit/owner-1",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0002536689989938168
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "input_admission",
+      "name": "fullrank_geometry/admit/owner-2",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0002639009999256814
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "coordinator",
+      "name": "fullrank_geometry/phase1_requests",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0002887579994421685
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "geometry_owner",
+      "name": "fullrank_geometry/phase1/owner-0",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0009957090005627833
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "geometry_owner",
+      "name": "fullrank_geometry/phase1/owner-1",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0007574039991595782
+    },
+    {
+      "CPU_seconds": 0.003976669000000044,
+      "category": "geometry_owner",
+      "name": "fullrank_geometry/phase1/owner-2",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0008458250013063662
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "coordinator",
+      "name": "fullrank_geometry/projection",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0018466170004103333
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "coordinator",
+      "name": "fullrank_geometry/phase2_requests",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.00042321299952163827
+    },
+    {
+      "CPU_seconds": 0.003975672000000041,
+      "category": "geometry_owner",
+      "name": "fullrank_geometry/phase2/owner-0",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0009665629986557178
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "geometry_owner",
+      "name": "fullrank_geometry/phase2/owner-1",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0013091709988657385
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "geometry_owner",
+      "name": "fullrank_geometry/phase2/owner-2",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.0012315069998294348
+    },
+    {
+      "CPU_seconds": 0.0038348790000000132,
+      "category": "coordinator",
+      "name": "fullrank_geometry/reduction",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 0,
+      "wall_seconds": 0.005533968998861383
+    },
+    {
+      "CPU_seconds": 0.390665135,
+      "category": "solver",
+      "name": "main/reduced_complete_KL",
+      "returned": true,
+      "solver_arm": "distributed",
+      "solver_arm_launch_attempts": 1,
+      "wall_seconds": 0.38945257799969113
+    },
+    {
+      "CPU_seconds": 0.003944075000000047,
+      "category": "coordinator",
+      "name": "main/phase3_requests",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 1,
+      "wall_seconds": 0.0038210180009627948
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "main_owner",
+      "name": "main/phase3/owner-0",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 1,
+      "wall_seconds": 0.0031175059993984178
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "main_owner",
+      "name": "main/phase3/owner-1",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 1,
+      "wall_seconds": 0.00192320899986953
+    },
+    {
+      "CPU_seconds": 0.003927340999999918,
+      "category": "main_owner",
+      "name": "main/phase3/owner-2",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 1,
+      "wall_seconds": 0.0022499360002257163
+    },
+    {
+      "CPU_seconds": 0.011923458000000053,
+      "category": "coordinator",
+      "name": "main/aggregate",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 1,
+      "wall_seconds": 0.012857096000516322
+    },
+    {
+      "CPU_seconds": 0.008000241000000075,
+      "category": "coordinator",
+      "name": "main/actual_shift_audit",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 1,
+      "wall_seconds": 0.006094517000747146
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "coordinator",
+      "name": "main/phase4_requests",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 1,
+      "wall_seconds": 0.0009696919987618458
+    },
+    {
+      "CPU_seconds": 0.004001361999999897,
+      "category": "main_owner",
+      "name": "main/phase4/owner-0",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 1,
+      "wall_seconds": 0.0016441839998151409
+    },
+    {
+      "CPU_seconds": 0.0,
+      "category": "main_owner",
+      "name": "main/phase4/owner-1",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 1,
+      "wall_seconds": 0.0014467389992205426
+    },
+    {
+      "CPU_seconds": 0.003999738000000086,
+      "category": "main_owner",
+      "name": "main/phase4/owner-2",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 1,
+      "wall_seconds": 0.0013951430009910837
+    },
+    {
+      "CPU_seconds": 0.00799391100000002,
+      "category": "coordinator",
+      "name": "main/final_original",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 1,
+      "wall_seconds": 0.007478045999960159
+    },
+    {
+      "CPU_seconds": 0.004004995999999927,
+      "category": "independent_audit",
+      "name": "independent_original_audit",
+      "returned": true,
+      "solver_arm": null,
+      "solver_arm_launch_attempts": 1,
+      "wall_seconds": 0.004397775001052651
+    },
+    {
+      "CPU_seconds": 0.163993724,
+      "category": "solver",
+      "name": "central_complete_KL",
+      "returned": true,
+      "solver_arm": "central",
+      "solver_arm_launch_attempts": 2,
+      "wall_seconds": 0.16440545600016776
+    }
+  ],
+  "unknown_solver_arm_not_assumed_zero_science": true,
+  "worker_timed_CPU_including_scientific_imports": 1.0916696160000001,
+  "worker_timed_wall_including_scientific_imports": 1.0979346559997794
+}

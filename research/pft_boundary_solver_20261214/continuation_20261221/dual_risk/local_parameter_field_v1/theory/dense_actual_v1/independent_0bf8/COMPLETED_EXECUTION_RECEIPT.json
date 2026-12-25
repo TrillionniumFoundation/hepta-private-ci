@@ -1,0 +1,182 @@
+{
+  "schema": "pft.dense-actual.independent-readback.completed-process-receipt.0bf8.v1",
+  "current_execution_status": "succeeded",
+  "current_scientific_verification_status": "complete_saved_array_recomputation_passed",
+  "recovered_job": {
+    "job_id": "1a29b41db35-d253-6d7c",
+    "idempotency_key": "pft-0bf8-dense-independent-readback-recovered-v1",
+    "request_digest": "21b814843968467d990663d70a059cba035b18ec939b0ce601a4fedafe677877",
+    "launch_state": "launched",
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a29b41db35-d253-6d7c"
+    }
+  },
+  "requested_resources": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 180
+  },
+  "original_launch_history": {
+    "schema": "pft.dense-actual.independent-readback.process-receipt.0bf8.v1",
+    "execution_status": "launch_unknown",
+    "scientific_verification_status": "not_yet_observed",
+    "unique_operation_key": "pft-0bf8-dense-independent-readback-v1",
+    "job_id": "1a29b3df2f5-d253-6d32",
+    "request_digest": "21b814843968467d990663d70a059cba035b18ec939b0ce601a4fedafe677877",
+    "requested_resources": {
+      "cpu_quota_percent": 200,
+      "memory_max_bytes": 2147483648,
+      "nice": 15,
+      "timeout_seconds": 180
+    },
+    "execution_count_confirmed": null,
+    "new_operation_key_retries": 0,
+    "original_experiment_modified": false,
+    "output_directory_create_only": true,
+    "source_lines": 412,
+    "launch": {
+      "automatic_retry": false,
+      "job_id": "1a29b3df2f5-d253-6d32",
+      "outcome": "unknown",
+      "reconcile_via": "process_status",
+      "state": "launch_unknown",
+      "status_authoritative": false
+    },
+    "followup_observations": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "direct SSH original deadline expired; no automatic retry"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nControlSocket <operator-mac-home>/.ssh/hr7248-rog-ts-ce7404014b50106f002a42df875b7baf3f52b6ce already exists, disabling multiplexing\r\nFileNotFoundError: [Errno 2] No such file or directory: 'pft-0bf8-dense-readback-v1'"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "direct SSH original deadline expired; no automatic retry"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    ],
+    "recovery": "Query this original durable job only. Do not claim a completed model experiment or successful independent readback from a launch_unknown response."
+  },
+  "original_unknown_launch_fence": {
+    "audit_recorded": true,
+    "business_effects_reverted": false,
+    "created_unix_ms": 1797901107322,
+    "current_process_quiescence_verified": false,
+    "directory_identity": {
+      "device": 66306,
+      "inode": 42903540,
+      "uid": 1000
+    },
+    "fence_bytes": 818,
+    "fence_sha256": "6a7841e9892954af1002b122f703c9a52a70b99726dd94a64c3a7454292b3dd4",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "job_id": "1a29b3df2f5-d253-6d32",
+    "launch_lock_identity": {
+      "device": 66306,
+      "inode": 42903541,
+      "uid": 1000
+    },
+    "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+    "original_request_must_not_be_replayed": true,
+    "request_digest": "21b814843968467d990663d70a059cba035b18ec939b0ce601a4fedafe677877",
+    "retirement_observed_unix_ms": 1797901107325,
+    "retirement_publication_confirmed": true,
+    "reused_retirement": false,
+    "schema": "hepta.process-retire-unobserved-result.v1",
+    "state": "retired_unobserved",
+    "unit": "hepta-runtime-job-1a29b3df2f5-d253-6d32"
+  },
+  "confirmed_recovered_executions": 1,
+  "historical_original_execution_outcome": "unknown",
+  "original_model_experiment_reexecuted": false,
+  "original_experiment_modified": false,
+  "output_directory_create_only": true,
+  "terminal_status": {
+    "at_unix_ms": 1797901116283,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a29b41db35-d253-6d7c",
+    "launch_nonce": "bed08019dcb078a9ec7230b68f5451e2",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 115,
+        "stored": 115
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"completed\": true, \"all_independent_checks_passed\": true, \"failed_checks\": [], \"wall_seconds\": 1.485435351030901}\n",
+  "stderr": "",
+  "result_file": {
+    "name": "RESULTS.json",
+    "bytes": 19355,
+    "sha256": "3eaa4809ce3dd69b106a1736e8c1eb0af010a2d9c14816e859ff7352288f95e2"
+  },
+  "script_file": {
+    "name": "verify_saved_0bf8.py",
+    "bytes": 26397,
+    "sha256": "02aecb6bbf1c916f94b9aa49a4ccaf78b6b10562682b4be58e8d95078580c88a",
+    "line_count": 412
+  },
+  "full_arrays_resident_on_execution_host": true,
+  "original_full_arrays_downloaded_for_this_readback": false
+}

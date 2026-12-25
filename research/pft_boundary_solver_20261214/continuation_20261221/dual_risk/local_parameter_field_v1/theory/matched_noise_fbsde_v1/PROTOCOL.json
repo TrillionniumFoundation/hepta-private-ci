@@ -1,0 +1,110 @@
+{
+  "schema": "pft.matched-noise-fbsde.protocol.v1",
+  "status": "source_only_no_experiment_executed",
+  "scientific_scope": "Fixed two-dimensional shared-kernel cross-entropy and independent quadratic oracle. Tests exact identities numerically, no LLM or Monte Carlo claim.",
+  "Gamma": [
+    [
+      1,
+      0.25
+    ],
+    [
+      0.25,
+      0.8
+    ]
+  ],
+  "A": "2*Gamma (binary margin metric)",
+  "initial_x": [
+    0.1,
+    -0.2
+  ],
+  "tau": 0.7,
+  "epsilon": 0.2,
+  "counts": [
+    1,
+    2
+  ],
+  "positive_counts": [
+    1,
+    1
+  ],
+  "offsets": [
+    0.2,
+    -0.3
+  ],
+  "lambda_grid": [
+    0,
+    0.05,
+    0.2,
+    0.6,
+    1.5,
+    3
+  ],
+  "derivative_lambdas": [
+    0.2,
+    0.6,
+    1.5
+  ],
+  "main_order": 128,
+  "comparison_order": 96,
+  "difference_step": 0.0002,
+  "root_upper": 16,
+  "root_alpha": "mean(loss_floor, reference_expected_loss)",
+  "root_xtol": 1e-11,
+  "root_rtol": 1e-13,
+  "root_maxiter": 80,
+  "epsilon_grid": [
+    0.5,
+    0.2,
+    0.08,
+    0.03,
+    0.01
+  ],
+  "dimension_grid": [
+    1,
+    2,
+    32,
+    128,
+    1659999
+  ],
+  "mode_maxiter": 60,
+  "mode_residual_inf_tolerance": 2e-12,
+  "mode_max_backtracks": 30,
+  "source_freeze": "All source/proof/protocol hashes must be published before the single experiment",
+  "execution": {
+    "preferred": "HeptaRuntime Colab preinstalled numpy/scipy if confirmed; otherwise verified ROG Python",
+    "runs": 1,
+    "internal_wall_seconds": 40,
+    "outer_wall_seconds": 90,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "threads": 1,
+    "output_bytes_ceiling": 1048576,
+    "random_sampling": false,
+    "model_calls": 0,
+    "training": false,
+    "weight_changes": false,
+    "unseen_corpus_sampling": false,
+    "package_install": false,
+    "rerun_on_failure": false
+  },
+  "checks": {
+    "quadrature_order_comparison_abs": 2e-9,
+    "centered_vs_direct_abs": 2e-8,
+    "quadratic_oracle_abs": 3e-10,
+    "first_derivative_abs": 0.000002,
+    "hessian_abs": 0.00002,
+    "HJB_abs": 0.000002,
+    "arbitrary_center_abs": 5e-9,
+    "boundary_abs": 1e-9,
+    "unmatched_HJB_diagnostic_min_abs": 0.00001,
+    "naive_center_residual_diagnostic_min_abs": 0.0001
+  },
+  "interpretation": {
+    "finite_quadrature": "deterministic F64 quadrature, not an outward interval enclosure",
+    "classical_method": "Cole-Hopf/path integral control is prior published work",
+    "novel_work_scope": "shared-parameter-field specialization, arbitrary-center residual compensation and explicit computational accounting",
+    "endpoint": "expected terminal CE, not pointwise stochastic target or original-weight identification",
+    "dimensions": "worst-case sufficient bound growth is not a complexity lower bound on every problem"
+  }
+}

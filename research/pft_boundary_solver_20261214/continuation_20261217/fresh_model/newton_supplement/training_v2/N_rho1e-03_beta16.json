@@ -1,0 +1,155 @@
+{
+  "all_actual_oracle_calls_so_far": 19,
+  "artifact": {
+    "file": "N_rho1e-03_beta16.npz",
+    "sha256": "22d467b5caaf37a383af76de3ffbcaeb28dfe4e04c26dce087bbdf1d361ededd"
+  },
+  "beta": 16,
+  "constructor_completed": true,
+  "converged": true,
+  "core_vs_original_objective_agreement": true,
+  "fit": {
+    "accepted_steps": 3,
+    "armijo_c1": 0.0001,
+    "beta": 16.0,
+    "budget_scope": "Initial/final gradient, all Hessian-vector products, direction projections, and line differences share one cap; two independent original-objective postchecks are reserved.",
+    "converged": true,
+    "core_oracle_calls": 18,
+    "external_gradient_tolerance": 1e-07,
+    "failure": null,
+    "failure_stage": null,
+    "final_objective": 4.4970909315872705,
+    "fit_seconds_excluding_preconditioner": 0.1894382571335882,
+    "gradient_frobenius": 1.2655751395921946e-07,
+    "initial_gradient_frobenius": 4.385263526431557,
+    "initial_objective": 4.501970105934924,
+    "initial_preconditioner_succeeded": true,
+    "initial_state_evaluated": true,
+    "iterations_attempted": 3,
+    "last_accepted_state_preserved": true,
+    "maximum_backtracks": 60,
+    "maximum_cg_iterations": 4096,
+    "maximum_iterations": 2000,
+    "maximum_total_oracle_calls": 10000,
+    "method": "supplementary_penalty_preconditioned_Newton_PCG_Armijo",
+    "oracle_counts": {
+      "directional_projection": 3,
+      "hessian_vector": 7,
+      "line_difference": 3,
+      "objective_gradient": 5
+    },
+    "preconditioner_seconds": 0.0001409540418535471,
+    "regularizer": 0.10055364112833125,
+    "relative_gradient": 2.8859728314253387e-08,
+    "reserved_postfit_objective_checks": 2,
+    "scope": "NumPy FP64 reference for original full-vocabulary CE plus common quadratic penalties; no model inference, calibration or test selection.",
+    "stop_reason": "original_external_gradient_gate",
+    "strong_convexity_suboptimality_bound": 7.964308482423146e-14,
+    "terminal_evaluation_attempted": true,
+    "terminal_evaluation_failure": null,
+    "terminal_point_recomputed": true,
+    "trace": [
+      {
+        "accepted": true,
+        "after_objective": 4.497091190195136,
+        "after_relative_gradient": 0.00746582931711389,
+        "alpha": 1.0,
+        "backtracks": 0,
+        "before_objective": 4.501970105934924,
+        "before_relative_gradient": 1.0,
+        "cg": {
+          "forcing": 0.25,
+          "forcing_met": true,
+          "initial_preconditioned_residual": 0.09901661963107937,
+          "iterations": 1,
+          "minimum_observed_positive_curvature": 0.009850839698789119,
+          "true_preconditioned_residual": 0.0007265898598162495,
+          "true_residual_frobenius": 0.032661377707380736,
+          "true_residual_restarts": 0
+        },
+        "directional_derivative": -0.009757962186942432,
+        "iteration": 1,
+        "local_objective_difference": -0.004878915739787489
+      },
+      {
+        "accepted": true,
+        "after_objective": 4.497090931641375,
+        "after_relative_gradient": 0.00010351272926581834,
+        "alpha": 1.0,
+        "backtracks": 0,
+        "before_objective": 4.497091190195136,
+        "before_relative_gradient": 0.00746582931711389,
+        "cg": {
+          "forcing": 0.026965581246821167,
+          "forcing_met": true,
+          "initial_preconditioned_residual": 0.0007271425719789133,
+          "iterations": 1,
+          "minimum_observed_positive_curvature": 5.406262002555229e-07,
+          "true_preconditioned_residual": 1.0502501369733215e-05,
+          "true_residual_frobenius": 0.0004538795380772704,
+          "true_residual_restarts": 0
+        },
+        "directional_derivative": -5.171079313917921e-07,
+        "iteration": 2,
+        "local_objective_difference": -2.5855376257716935e-07
+      },
+      {
+        "accepted": true,
+        "after_objective": 4.4970909315872705,
+        "after_relative_gradient": 2.8859728314253387e-08,
+        "alpha": 1.0,
+        "backtracks": 0,
+        "before_objective": 4.497090931641375,
+        "before_relative_gradient": 0.00010351272926581834,
+        "cg": {
+          "forcing": 0.003240907013183126,
+          "forcing_met": true,
+          "initial_preconditioned_residual": 1.050347826809957e-05,
+          "iterations": 2,
+          "minimum_observed_positive_curvature": 4.092634730666681e-14,
+          "true_preconditioned_residual": 2.093422308430314e-09,
+          "true_residual_frobenius": 1.265441719973392e-07,
+          "true_residual_restarts": 0
+        },
+        "directional_derivative": -1.0820692359144238e-10,
+        "iteration": 3,
+        "local_objective_difference": -5.4103462455171895e-11
+      }
+    ]
+  },
+  "fit_invoked": true,
+  "id": "N_rho1e-03_beta16",
+  "ideal_diagnostics": {
+    "B_suboptimality_bound": 7.964308444862601e-14,
+    "D_suboptimality_bound": 8550.062851483084,
+    "JB": 4.497090931587271,
+    "JD": 20.130939059656722,
+    "fixed_zero_gradient_denominator": 4.385263526431558,
+    "gradient_B_frobenius": 1.2655751366078998e-07,
+    "gradient_D_frobenius": 41.466611908683994,
+    "lambda": 0.10055364112833125,
+    "relative_original_B_gradient": 2.8859728246200576e-08
+  },
+  "original_objective_postchecks_consumed": 1,
+  "remaining_reserved_installed_objective_postchecks": 1,
+  "rho": 0.001,
+  "training_candidate_seconds": 0.26174928108230233,
+  "training_objective_comparisons": {
+    "B": {
+      "floating_diagnostic_not_interval_certificate": true,
+      "new_minus_original_JB": -1.7070198587987306e-08,
+      "new_strong_convexity_bound_residual": -1.7070278231071755e-08,
+      "original_JB": 4.49709094865747,
+      "original_converged": false,
+      "original_id": "B_rho1e-03_beta16"
+    },
+    "D": {
+      "floating_diagnostic_not_interval_certificate": true,
+      "new_minus_original_JB": -0.1354880761614874,
+      "new_strong_convexity_bound_residual": -0.13548807616156702,
+      "original_JB": 4.632579007748759,
+      "original_converged": true,
+      "original_id": "D_rho1e-03_beta16"
+    }
+  }
+}

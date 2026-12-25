@@ -1,0 +1,111 @@
+{
+  "schema": "pft.hia.closed-loop-q32.static-process.v2",
+  "amendment": {
+    "schema": "pft.hia.closed-loop-q32.scope-amendment.v1",
+    "reason": "Root requested explicit terminal norm/gap semantics before freezing.",
+    "numerical_or_control_flow_changes": false,
+    "changes": [
+      {
+        "name": "run_closedloop.py",
+        "old": "Fresh ordinary-F64 scalar gradient; not a real-arithmetic interval bound.",
+        "value": "Fresh ordinary-F64 legacy p-target field norm/gap. If stored anchor mass differs from one, this is not the exact derivative of the literal saved KL. A true-gradient bound additionally requires the recorded mass defect and still-unknown exp/BLAS errors.",
+        "old_sha256": "3c4b801c943fa9c093ae4aadc77cfdad3fae7a5fc9d4d448f293b5b7aa7acdcf",
+        "new_sha256": "3575998f542830fbf743c9de1df84f6e15b45834cb67bfe5e44ff25c38d84eb4",
+        "old_blob": "6df4995a2c01da7e58c0f00f2c0a181a5e0601b1",
+        "new_blob": "1c468fe7d55c16c76a48c72381b74534ea4c7d56"
+      },
+      {
+        "name": "verify_closedloop.py",
+        "old": "Ordinary-F64 full gradient freshly recomputed; no interval exp/BLAS certification.",
+        "value": "Fresh ordinary-F64 legacy p-target field norm/gap. If stored anchor mass differs from one, this is not the exact derivative of the literal saved KL. A true-gradient bound additionally requires the recorded mass defect and still-unknown exp/BLAS errors.",
+        "old_sha256": "3a9f386a7c81d15b29c89e07b97dbe2d0287ce41e826553818ce81d02d7fdd35",
+        "new_sha256": "3e2ea0fabbb7b2004ac9259bfc4aecbef7a329f20c71e0a43b1284273b29ecc7",
+        "old_blob": "eea902e521f0a3e35ef85b25fe08ab83dbb47d1f",
+        "new_blob": "45255d23187e022dddc9d3f11b81617bfdf9ed99"
+      }
+    ]
+  },
+  "prior_candidate_manifest_blob": "9d7fcaa159615d1251fd700efcb4a3ce48e9444f",
+  "candidate_manifest_blob": "293cdacea9bdf11c48849d0d6fc3f9a519042d28",
+  "stage_start": {
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import ast, hashlib, json, pathlib, sys, time\\nwall,cpu=time.perf_counter(),time.process_time()\\np=json.loads(sys.stdin.read())\\nroot=pathlib.Path(p[\\\"directory\\\"])\\ndef sha(b):\\n    return hashlib.sha256(b).hexdigest()\\nsources=[]\\nfor item in p[\\\"manifest\\\"][\\\"files\\\"]:\\n    path=root/\\\"source\\\"/item[\\\"name\\\"]\\n    raw=path.read_bytes()\\n    assert len(raw)==item[\\\"bytes\\\"] and sha(raw)==item[\\\"sha256\\\"], item[\\\"name\\\"]\\n    if item[\\\"name\\\"].endswith(\\\".py\\\"):\\n        tree=ast.parse(raw.decode(\\\"utf-8\\\"),filename=str(path))\\n        compile(tree,str(path),\\\"exec\\\")\\n    sources.append({\\\"name\\\":item[\\\"name\\\"],\\\"bytes\\\":len(raw),\\\"sha256\\\":sha(raw),\\n                    \\\"ast_parse_without_execution\\\":item[\\\"name\\\"].endswith(\\\".py\\\")})\\namendments=[]\\nfor edit in p[\\\"amendment\\\"][\\\"changes\\\"]:\\n    old=p[\\\"old_sources\\\"][edit[\\\"name\\\"]]\\n    assert sha(old.encode())==edit[\\\"old_sha256\\\"]\\n    oldtree=ast.parse(old)\\n    changed=0\\n    for node in ast.walk(oldtree):\\n        if isinstance(node,ast.Constant) and node.value==edit[\\\"old\\\"]:\\n            node.value=edit[\\\"value\\\"]\\n            changed+=1\\n    assert changed==1\\n    newtree=ast.parse((root/\\\"source\\\"/edit[\\\"name\\\"]).read_text())\\n    assert ast.dump(oldtree,include_attributes=False)==ast.dump(newtree,include_attributes=False)\\n    amendments.append({\\\"name\\\":edit[\\\"name\\\"],\\\"only_one_terminal_scope_string_changed\\\":True,\\n                       \\\"old_sha256\\\":edit[\\\"old_sha256\\\"],\\\"new_sha256\\\":edit[\\\"new_sha256\\\"]})\\nidentities=[]\\nfor directory,items in ((root/\\\"inputs\\\",p[\\\"references\\\"][\\\"inputs\\\"]),\\n                        (root/\\\"owner_source\\\",p[\\\"references\\\"][\\\"owner_sources\\\"])):\\n    for item in items:\\n        raw=(directory/item[\\\"name\\\"]).read_bytes()\\n        assert len(raw)==item[\\\"bytes\\\"] and sha(raw)==item[\\\"sha256\\\"]\\n        identities.append({\\\"path\\\":str(directory/item[\\\"name\\\"]),\\\"bytes\\\":len(raw),\\\"sha256\\\":sha(raw)})\\nnative=p[\\\"references\\\"][\\\"native\\\"]\\nraw=pathlib.Path(native[\\\"rog_path\\\"]).read_bytes()\\nassert len(raw)==native[\\\"bytes\\\"] and sha(raw)==native[\\\"sha256\\\"]\\nreport={\\\"schema\\\":\\\"pft.hia.closed-loop-q32.static-preparation.v2\\\",\\\"directory\\\":str(root),\\n        \\\"candidate_sources\\\":sources,\\\"scope_amendment_ast_comparison\\\":amendments,\\n        \\\"original_input_and_owner_source_byte_identities\\\":identities,\\n        \\\"native_elf_sha256\\\":sha(raw),\\\"native_elf_loaded\\\":False,\\\"candidate_module_imports\\\":0,\\n        \\\"scientific_execution\\\":False,\\\"numeric_and_control_flow_AST_unchanged\\\":True,\\n        \\\"wall_through_checks\\\":time.perf_counter()-wall,\\\"cpu_through_checks\\\":time.process_time()-cpu}\\ntext=json.dumps(report,indent=2,sort_keys=True)+\\\"\\\\n\\\"\\nwith (root/\\\"STATIC_PREPARATION_V2.json\\\").open(\\\"x\\\") as f:\\n    f.write(text)\\nwith (root/\\\"CANDIDATE_SOURCES_V2.json\\\").open(\\\"x\\\") as f:\\n    json.dump(p[\\\"manifest\\\"],f,indent=2)\\n    f.write(\\\"\\\\n\\\")\\nprint(json.dumps({\\\"report_path\\\":str(root/\\\"STATIC_PREPARATION_V2.json\\\"),\\n\\\"sha256\\\":sha(text.encode()),\\\"bytes\\\":len(text.encode()),\\\"all_8_files_checked\\\":True,\\n\\\"numeric_and_control_flow_AST_unchanged\\\":True,\\\"scientific_execution\\\":False,\\n\\\"wall_through_checks\\\":report[\\\"wall_through_checks\\\"],\\\"cpu_through_checks\\\":report[\\\"cpu_through_checks\\\"]}))\\n\"\n    ],\n    \"created_unix_ms\": 1797998480319,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2a10f8bbf-d253-f405\",\n    \"idempotency_key\": \"pft-hia-closed-loop-q32-0bf8-static-scope-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a10f8bbf-d253-f405\",\n    \"request_digest\": \"367c615707556a59a732d5475dcb9b79c730892c5a63fc4b9b857ae8094e8d42\",\n    \"request_fingerprint\": 3926120001573317209,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a10f8bbf-d253-f405\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a10f8bbf-d253-f405\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "caller_wall_ms": 4771
+  },
+  "stage_read": {
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a10f8bbf-d253-f405\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227265706f72745f70617468223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7066742d6869612d636c6f7365642d6c6f6f702d7133322d306266382d76312f5354415449435f5052455041524154494f4e5f56322e6a736f6e222c2022736861323536223a202236353831646535393364303865373135316636316238656262646131353130366138386436643764623338626163653862623038393238383531353732336463222c20226279746573223a20343437342c2022616c6c5f385f66696c65735f636865636b6564223a20747275652c20226e756d657269635f616e645f636f6e74726f6c5f666c6f775f4153545f756e6368616e676564223a20747275652c2022736369656e74696669635f657865637574696f6e223a2066616c73652c202277616c6c5f7468726f7567685f636865636b73223a20302e3032363732333030333934363234343731372c20226370755f7468726f7567685f636865636b73223a20302e30323637323237327d0a\",\n    \"eof\": true,\n    \"next_offset\": 390,\n    \"offset\": 0,\n    \"size\": 390,\n    \"text\": \"{\\\"report_path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/STATIC_PREPARATION_V2.json\\\", \\\"sha256\\\": \\\"6581de593d08e7151f61b8ebbda15106a88d6d7db38bace8bb089288515723dc\\\", \\\"bytes\\\": 4474, \\\"all_8_files_checked\\\": true, \\\"numeric_and_control_flow_AST_unchanged\\\": true, \\\"scientific_execution\\\": false, \\\"wall_through_checks\\\": 0.026723003946244717, \\\"cpu_through_checks\\\": 0.02672272}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "caller_wall_ms": 3462
+  },
+  "stage_status": {
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797998480926,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a10f8bbf-d253-f405\",\n  \"launch_nonce\": \"e4de6999743fd40b1cc2d82fdf162968\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 390,\n      \"stored\": 390\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "caller_wall_ms": 2487
+  },
+  "static_read": {
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"chunk_sha256\":\"6581de593d08e7151f61b8ebbda15106a88d6d7db38bace8bb089288515723dc\",\"data_base64\":\"ewogICJjYW5kaWRhdGVfbW9kdWxlX2ltcG9ydHMiOiAwLAogICJjYW5kaWRhdGVfc291cmNlcyI6IFsKICAgIHsKICAgICAgImFzdF9wYXJzZV93aXRob3V0X2V4ZWN1dGlvbiI6IHRydWUsCiAgICAgICJieXRlcyI6IDkzOTIsCiAgICAgICJuYW1lIjogImluZGVwZW5kZW50X21hdGgucHkiLAogICAgICAic2hhMjU2IjogImRiZjVjZGJmZTE2MDBlMjJiMjkyYzY3YjYwNGFlMDRhOGYxYzgyMGFjYzljZTJjMDE5MTEzMjYwZDlkOTk3NDkiCiAgICB9LAogICAgewogICAgICAiYXN0X3BhcnNlX3dpdGhvdXRfZXhlY3V0aW9uIjogZmFsc2UsCiAgICAgICJieXRlcyI6IDYxOTAsCiAgICAgICJuYW1lIjogIlBST1RPQ09MLmpzb24iLAogICAgICAic2hhMjU2IjogIjhjYWZjZDcwY2ViNzM4MGJjNjA4ZDhmZjU4MjQ0ZDc4NWFlZjIzM2IzNDRiMGFiNjFkOTA3ZGU4ZDhkMzY5ZTgiCiAgICB9LAogICAgewogICAgICAiYXN0X3BhcnNlX3dpdGhvdXRfZXhlY3V0aW9uIjogZmFsc2UsCiAgICAgICJieXRlcyI6IDUzMDYsCiAgICAgICJuYW1lIjogIlJFRkVSRU5DRVMuanNvbiIsCiAgICAgICJzaGEyNTYiOiAiNTgwODI1MmFlMTI5ZmU4Nzk5NDAzN2MxMzA0ZTZmNzAyMmEwZGYxNTU4NTQ5NjNhNWNhZWQ3MjA4YzUxYmQwMCIKICAgIH0sCiAgICB7CiAgICAgICJhc3RfcGFyc2Vfd2l0aG91dF9leGVjdXRpb24iOiB0cnVlLAogICAgICAiYnl0ZXMiOiAyMTI4OSwKICAgICAgIm5hbWUiOiAicnVuX2Nsb3NlZGxvb3AucHkiLAogICAgICAic2hhMjU2IjogIjM1NzU5OThmNTQyODMwZmJmNzQzYzlkZTFkZjg0ZjZlMTViNDU4MzRjYjY3YmZlNWU0NGZmMjVjMzhkODRlYjQiCiAgICB9LAogICAgewogICAgICAiYXN0X3BhcnNlX3dpdGhvdXRfZXhlY3V0aW9uIjogdHJ1ZSwKICAgICAgImJ5dGVzIjogMjI1MjEsCiAgICAgICJuYW1lIjogInZlcmlmeV9jbG9zZWRsb29wLnB5IiwKICAgICAgInNoYTI1NiI6ICIzZTJlYTBmYWJiYjdiMjAwNGFjOTI1OWJmYzRhZWNiZWY3YTMyOWYyMGM3MWUwYTQzYjEyODQyNzNiMjllY2M3IgogICAgfSwKICAgIHsKICAgICAgImFzdF9wYXJzZV93aXRob3V0X2V4ZWN1dGlvbiI6IHRydWUsCiAgICAgICJieXRlcyI6IDYyMjcsCiAgICAgICJuYW1lIjogImV4ZWN1dGVfb25jZS5weSIsCiAgICAgICJzaGEyNTYiOiAiZTRhYmRmOTQ2Njk0YTRiNmE4YTQxMWY2ODllMGY1MjIyNGIwZjA5M2M0YTY0ZDU1NjczOTUyNzA1YWI1MGFhNSIKICAgIH0sCiAgICB7CiAgICAgICJhc3RfcGFyc2Vfd2l0aG91dF9leGVjdXRpb24iOiBmYWxzZSwKICAgICAgImJ5dGVzIjogOTI4NSwKICAgICAgIm5hbWUiOiAiVEhFT1JZX1pILm1kIiwKICAgICAgInNoYTI1NiI6ICI3NjE5ZDZhMWU3ZDQzYzM0YTBhMzQyNjAyZjcyZDU1NjBiZTdmNmRhYzRkMDUyOTM5NTBmZmZhNDJmMWI5NTI0IgogICAgfSwKICAgIHsKICAgICAgImFzdF9wYXJzZV93aXRob3V0X2V4ZWN1dGlvbiI6IGZhbHNlLAogICAgICAiYnl0ZXMiOiA0NDA2LAogICAgICAibmFtZSI6ICJSRUFETUVfWkgubWQiLAogICAgICAic2hhMjU2IjogIjNkODVkYmMxZDhjYTUwMmE5N2VkNmVhODczNDZkNDcwNDBmMWVlMDI0NjM4OWUwY2MzOTdiODFlZWI3ZGVkYWEiCiAgICB9CiAgXSwKICAiY3B1X3Rocm91Z2hfY2hlY2tzIjogMC4wMjY3MjI3MiwKICAiZGlyZWN0b3J5IjogIi9ob21lL3FpYW4tcWkvSGVwdGFSdW50aW1lVGFza3MvcGZ0LWhpYS1jbG9zZWQtbG9vcC1xMzItMGJmOC12MSIsCiAgIm5hdGl2ZV9lbGZfbG9hZGVkIjogZmFsc2UsCiAgIm5hdGl2ZV9lbGZfc2hhMjU2IjogIjU2MTFkY2I5MmNlYmFjYWI3NTc0ZTEyMjc1NmIzZDBhMDQ4NmUxZjY0ZTFhMWNkZDJhMzY2Yzg2ODg4MzIxYmYiLAogICJudW1lcmljX2FuZF9jb250cm9sX2Zsb3dfQVNUX3VuY2hhbmdlZCI6IHRydWUsCiAgIm9yaWdpbmFsX2lucHV0X2FuZF9vd25lcl9zb3VyY2VfYnl0ZV9pZGVudGl0aWVzIjogWwogICAgewogICAgICAiYnl0ZXMiOiA3NjIsCiAgICAgICJwYXRoIjogIi9ob21lL3FpYW4tcWkvSGVwdGFSdW50aW1lVGFza3MvcGZ0LWhpYS1jbG9zZWQtbG9vcC1xMzItMGJmOC12MS9pbnB1dHMvQk9VTkRfUFJPVE9DT0wuanNvbiIsCiAgICAgICJzaGEyNTYiOiAiZTU5NTIzNzBkMTNhY2E1ZTVhYWU3NDRhNDJhNGEwM2Q2ZDMzNjllZTVkMzg3ZTcwZTM5MTNmYjliNjIzZGJhOSIKICAgIH0sCiAgICB7CiAgICAgICJieXRlcyI6IDc2NzY0LAogICAgICAicGF0aCI6ICIvaG9tZS9xaWFuLXFpL0hlcHRhUnVudGltZVRhc2tzL3BmdC1oaWEtY2xvc2VkLWxvb3AtcTMyLTBiZjgtdjEvaW5wdXRzL0RBVEEubnB6IiwKICAgICAgInNoYTI1NiI6ICJkNDBhM2Y4YTg1Njk0MGQ2ZDY5NTgyODAwYTIwZmNlOGEwYzk2MTA1NDI5ZGM3OTk1YmFkZTU0Mzk3Y2QwMDZiIgogICAgfSwKICAgIHsKICAgICAgImJ5dGVzIjogMTc1MDkwLAogICAgICAicGF0aCI6ICIvaG9tZS9xaWFuLXFpL0hlcHRhUnVudGltZVRhc2tzL3BmdC1oaWEtY2xvc2VkLWxvb3AtcTMyLTBiZjgtdjEvaW5wdXRzL1RSQUpFQ1RPUklFUy5ucHoiLAogICAgICAic2hhMjU2IjogIjdhM2IyYjk4ZTgzMjM0MzQ3MDczYWQ1NWEwNzFlOWQyNjJiNTA4Mzg4MGYxZTRlM2I5ZTE5NTZiOTIyYjQ4YjMiCiAgICB9LAogICAgewogICAgICAiYnl0ZXMiOiAzOTM4OCwKICAgICAgInBhdGgiOiAiL2hvbWUvcWlhbi1xaS9IZXB0YVJ1bnRpbWVUYXNrcy9wZnQtaGlhLWNsb3NlZC1sb29wLXEzMi0wYmY4LXYxL2lucHV0cy9zaGFyZF8wLm5weiIsCiAgICAgICJzaGEyNTYiOiAiNTk4Y2FmM2RhMjRlZjA2NWJmOWRmZTcxYTFiNzg4Yjg2NmUzODliOWI4ZmQ1MjE2MDI1NjY3ZjIzM2U1ZjBiZiIKICAgIH0sCiAgICB7CiAgICAgICJieXRlcyI6IDM5Mzg4LAogICAgICAicGF0aCI6ICIvaG9tZS9xaWFuLXFpL0hlcHRhUnVudGltZVRhc2tzL3BmdC1oaWEtY2xvc2VkLWxvb3AtcTMyLTBiZjgtdjEvaW5wdXRzL3NoYXJkXzEubnB6IiwKICAgICAgInNoYTI1NiI6ICI2NzA3YWEwZjgyMDljODUwMTc1YWNmNGFkN2YzODA5YjJjN2RmZDU0ODk0M2UyNDBlZTI4N2ZhZTljYzdlZmI4IgogICAgfSwKICAgIHsKICAgICAgImJ5dGVzIjogNzczOCwKICAgICAgInBhdGgiOiAiL2hvbWUvcWlhbi1xaS9IZXB0YVJ1bnRpbWVUYXNrcy9wZnQtaGlhLWNsb3NlZC1sb29wLXEzMi0wYmY4LXYxL293bmVyX3NvdXJjZS9vd25lcl9jb3JlLnB5IiwKICAgICAgInNoYTI1NiI6ICI0ZmQ5NDg2NWU0NWEyZmU4YjYzN2M1MzNlZDM0OWU1N2Q4OTExMmQzZmM0NGYwMTIzZDAzNGU4ZTU3ODAxNjQxIgogICAgfSwKICAgIHsKICAgICAgImJ5dGVzIjogMTg0OTMsCiAgICAgICJwYXRoIjogIi9ob21lL3FpYW4tcWkvSGVwdGFSdW50aW1lVGFza3MvcGZ0LWhpYS1jbG9zZWQtbG9vcC1xMzItMGJmOC12MS9vd25lcl9zb3VyY2UvcnVuLnB5IiwKICAgICAgInNoYTI1NiI6ICI1ODMxNGVhNDZlNzJlZjc1ZWNlY2M1NTMwYjkxN2M2OGNlODYxZDgxN2NmYWNkNTM4MjVhN2IwMDM2MmIxMjg2IgogICAgfSwKICAgIHsKICAgICAgImJ5dGVzIjogNDQyMiwKICAgICAgInBhdGgiOiAiL2hvbWUvcWlhbi1xaS9IZXB0YVJ1bnRpbWVUYXNrcy9wZnQtaGlhLWNsb3NlZC1sb29wLXEzMi0wYmY4LXYxL293bmVyX3NvdXJjZS9QUk9UT0NPTC5qc29uIiwKICAgICAgInNoYTI1NiI6ICJjOTMyMjY0YmI3YWEyYjFkNjNmMjY0ZjRhZWIwYzg5OThjM2NmMzJjODMzMTA3NmJhMzgyM2JiNGNlMzY5ODE4IgogICAgfQogIF0sCiAgInNjaGVtYSI6ICJwZnQuaGlhLmNsb3NlZC1sb29wLXEzMi5zdGF0aWMtcHJlcGFyYXRpb24udjIiLAogICJzY2llbnRpZmljX2V4ZWN1dGlvbiI6IGZhbHNlLAogICJzY29wZV9hbWVuZG1lbnRfYXN0X2NvbXBhcmlzb24iOiBbCiAgICB7CiAgICAgICJuYW1lIjogInJ1bl9jbG9zZWRsb29wLnB5IiwKICAgICAgIm5ld19zaGEyNTYiOiAiMzU3NTk5OGY1NDI4MzBmYmY3NDNjOWRlMWRmODRmNmUxNWI0NTgzNGNiNjdiZmU1ZTQ0ZmYyNWMzOGQ4NGViNCIsCiAgICAgICJvbGRfc2hhMjU2IjogIjNjNGI4MDFjOTQzZmE5YzA5M2FlNGFhZGM3N2NmZGFkM2ZhZTdhNWZjOWQ0ZDQ0OGYyOTNiNWI3YWE3YWNkY2YiLAogICAgICAib25seV9vbmVfdGVybWluYWxfc2NvcGVfc3RyaW5nX2NoYW5nZWQiOiB0cnVlCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJ2ZXJpZnlfY2xvc2VkbG9vcC5weSIsCiAgICAgICJuZXdfc2hhMjU2IjogIjNlMmVhMGZhYmJiN2IyMDA0YWM5MjU5YmZjNGFlY2JlZjdhMzI5ZjIwYzcxZTBhNDNiMTI4NDI3M2IyOWVjYzciLAogICAgICAib2xkX3NoYTI1NiI6ICIzYTlmMzg2YTdjODFkMTViMjljODllMDdiOTdkYmUyZDAyODdjZTQxZTgyNjU1MzgxOGNlODFkMDJkN2ZkZDM1IiwKICAgICAgIm9ubHlfb25lX3Rlcm1pbmFsX3Njb3BlX3N0cmluZ19jaGFuZ2VkIjogdHJ1ZQogICAgfQogIF0sCiAgIndhbGxfdGhyb3VnaF9jaGVja3MiOiAwLjAyNjcyMzAwMzk0NjI0NDcxNwp9Cg==\",\"eof\":true,\"next_offset\":4474,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/STATIC_PREPARATION_V2.json\",\"size\":4474,\"version\":\"66306:45614090:4474:1797998480912040214:1797998480912040214\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "caller_wall_ms": 2448
+  },
+  "source_writes": {
+    "run_closedloop.py": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"mode\":384,\"sha256\":\"3575998f542830fbf743c9de1df84f6e15b45834cb67bfe5e44ff25c38d84eb4\",\"size\":21289,\"version\":\"66306:45613950:21289:1797998445531274040:1797998445534401066\",\"written\":21289}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "caller_wall_ms": 3483
+    },
+    "verify_closedloop.py": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"mode\":384,\"sha256\":\"3e2ea0fabbb7b2004ac9259bfc4aecbef7a329f20c71e0a43b1284273b29ecc7\",\"size\":22521,\"version\":\"66306:45614033:22521:1797998446659614753:1797998446663392359\",\"written\":22521}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "caller_wall_ms": 4746
+    }
+  },
+  "scientific_execution": false
+}

@@ -1,0 +1,140 @@
+{
+  "schema": "pft66c-native-exact-psd-core-evidence-v1",
+  "date": "2026-12-17",
+  "timezone": "America/New_York",
+  "scope": "Standalone dependency-free exact PSD math tests only; full codex-hepta-neuron package and real activation fixture integration not yet claimed.",
+  "host": "rog",
+  "toolchain": {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/rustc",
+      "--version",
+      "--verbose"
+    ],
+    "elapsed_seconds": 0.09010651498101652,
+    "exit_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_utf8": "",
+    "stdout_sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6",
+    "stdout_utf8": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n"
+  },
+  "source_frozen": {
+    "head_exact_psd_math.rs": "7fa2fee54148094c97d9ef88f6247e7bc0ddfe9855085b7f773aa43953233fee",
+    "head_exact_psd_math_tests.rs": "112710aca8057a2e290e856c8ace1f3e1511f03d8b6ba69ad991057a10de725f",
+    "head_exact_psd_primes.rs": "28c732e90bbed914aafc8c8843fc233fd5f06a013f64c0756649740d90819619"
+  },
+  "plain_rustc_test": {
+    "binary_sha256": "3e9b5c258d856f341e4a286a974bb1eeebb1d895f61b34e68af76b92850c47db",
+    "commands": [
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/rustc",
+          "--edition=2021",
+          "--test",
+          "head_exact_psd_math.rs",
+          "-O",
+          "-o",
+          "native_exact_psd_tests_plain"
+        ],
+        "elapsed_seconds": 0.6561905751004815,
+        "exit_code": 0,
+        "stderr_sha256": "51d7e9b3a1de5c2e125250ce95b5fcf78344c9c1f110b54014d09ac63c1ecbbd",
+        "stderr_utf8": "warning: method `append_canonical` is never used\n  --> head_exact_psd_math.rs:99:19\n   |\n52 | impl HeadPsdIntegerV1 {\n   | --------------------- method in this implementation\n...\n99 |     pub(crate) fn append_canonical(&self, bytes: &mut Vec<u8>) {\n   |                   ^^^^^^^^^^^^^^^^\n   |\n   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: 1 warning emitted\n\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_utf8": ""
+      },
+      {
+        "argv": [
+          "/home/qian-qi/HeptaRuntimeTasks/pft66c-exact-psd-core-v1/native_exact_psd_tests_plain",
+          "--test-threads=1",
+          "--nocapture"
+        ],
+        "elapsed_seconds": 0.08356834901496768,
+        "exit_code": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_utf8": "",
+        "stdout_sha256": "abf486bed46795e88d40df0a697dd735f7cb7dda8b88c25bf36434462ebc9e61",
+        "stdout_utf8": "\nrunning 8 tests\ntest tests::a_residual_hidden_by_four_primes_is_rejected_by_the_full_bound ... ok\ntest tests::all_moduli_are_distinct_primes_with_the_declared_lower_bound ... ok\ntest tests::complete_width_and_maximum_witness_height_are_supported ... ok\ntest tests::legitimate_rank_one_native_gap_is_admitted_exactly ... ok\ntest tests::noncanonical_words_and_oversized_witnesses_are_rejected ... ok\ntest tests::one_word_tampering_and_non_psd_grams_cannot_enter ... ok\ntest tests::sign_shape_and_original_integer_gram_bounds_are_checked ... ok\ntest tests::zero_pivots_and_positive_definite_matrices_keep_the_exact_rank ... ok\n\ntest result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s\n\n"
+      }
+    ],
+    "completed_unix": 1797562765.8823688,
+    "passed": true,
+    "schema": "pft66c-native-core-plain-test-v1",
+    "source_files": {
+      "head_exact_psd_math.rs": "7fa2fee54148094c97d9ef88f6247e7bc0ddfe9855085b7f773aa43953233fee",
+      "head_exact_psd_math_tests.rs": "112710aca8057a2e290e856c8ace1f3e1511f03d8b6ba69ad991057a10de725f",
+      "head_exact_psd_primes.rs": "28c732e90bbed914aafc8c8843fc233fd5f06a013f64c0756649740d90819619"
+    },
+    "sources_unchanged": true,
+    "started_unix": 1797562765.142435
+  },
+  "extra_strict_diagnostic": {
+    "commands": [
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/rustc",
+          "--version",
+          "--verbose"
+        ],
+        "elapsed_seconds": 0.09010651498101652,
+        "exit_code": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_utf8": "",
+        "stdout_sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6",
+        "stdout_utf8": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n"
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.cargo/bin/rustc",
+          "--edition=2021",
+          "--test",
+          "head_exact_psd_math.rs",
+          "-O",
+          "-D",
+          "warnings",
+          "-o",
+          "native_exact_psd_tests"
+        ],
+        "elapsed_seconds": 0.24957860703580081,
+        "exit_code": 1,
+        "stderr_sha256": "fe03747af7ea7884474189fcb58e185a71e420a7b34a87d20b4acc20e0c97ad2",
+        "stderr_utf8": "error: method `append_canonical` is never used\n  --> head_exact_psd_math.rs:99:19\n   |\n52 | impl HeadPsdIntegerV1 {\n   | --------------------- method in this implementation\n...\n99 |     pub(crate) fn append_canonical(&self, bytes: &mut Vec<u8>) {\n   |                   ^^^^^^^^^^^^^^^^\n   |\n   = note: `-D dead-code` implied by `-D warnings`\n   = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`\n\nerror: aborting due to 1 previous error\n\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_utf8": ""
+      }
+    ],
+    "completed_unix": 1797562512.5315208,
+    "passed": false,
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "schema": "pft66c-exact-psd-core-native-result-v1",
+    "source_files": [
+      {
+        "name": "head_exact_psd_math.rs",
+        "sha256": "7fa2fee54148094c97d9ef88f6247e7bc0ddfe9855085b7f773aa43953233fee",
+        "size": 6733
+      },
+      {
+        "name": "head_exact_psd_math_tests.rs",
+        "sha256": "112710aca8057a2e290e856c8ace1f3e1511f03d8b6ba69ad991057a10de725f",
+        "size": 4988
+      },
+      {
+        "name": "head_exact_psd_primes.rs",
+        "sha256": "28c732e90bbed914aafc8c8843fc233fd5f06a013f64c0756649740d90819619",
+        "size": 4443
+      }
+    ],
+    "source_schema": "pft66c-exact-psd-core-source-v1",
+    "sources_unchanged": true,
+    "started_unix": 1797562512.191073
+  },
+  "readback_file_sha256": "611d0d418dbf922bebe45f0751e620c3a4173bcceaddabc5e3f24334cb09417b",
+  "original_jobs": {
+    "strict": "1a28712fbf6-774e-40a9",
+    "normal": "1a287170acf-774e-40de"
+  },
+  "claim_limits": [
+    "8 behavior tests passed; no full-package result is asserted",
+    "Unused append_canonical warning comes from isolated math-only harness; the integrated moment digest calls it",
+    "No new model run, training speedup or downstream adoption was established by these tests"
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "schema": "pft.matched-recovery-raw-terminal-summary.v1",
+  "wrapper_sha256": "20799b587d1e6cb8b340a91c4a9b4a1c3705f76e8f8fcd264b59949fee6db502",
+  "study_sha256": "de26cbd7aed3091cdd6bdd11b5b4127f6f6f3b6009917b449566a2fd31dcbb7e",
+  "complete": true,
+  "records": 27,
+  "integrity_errors": [],
+  "summary": {
+    "comparisons": [
+      {
+        "case_id": "case_01",
+        "comparator": "lbfgs_shared_svd",
+        "primary": true,
+        "all_three_repetitions_matched": true,
+        "ratio_definition": "median comparator conditional cost / median SVD conditional cost",
+        "conditional_wall_ratio": 3.293422783221348,
+        "conditional_cpu_ratio": 3.2935537292793993,
+        "full_pipeline_speedup": null,
+        "median_wall_seconds": {
+          "svd": 0.0007397837471216917,
+          "lbfgs_shared_svd": 0.0024364206474274397
+        },
+        "median_cpu_seconds": {
+          "svd": 0.0007403039999999833,
+          "lbfgs_shared_svd": 0.0024382310000004015
+        }
+      },
+      {
+        "case_id": "case_01",
+        "comparator": "lbfgs_native",
+        "primary": false,
+        "all_three_repetitions_matched": true,
+        "ratio_definition": "median comparator conditional cost / median SVD conditional cost",
+        "conditional_wall_ratio": 10.715669393364967,
+        "conditional_cpu_ratio": 10.691941418660525,
+        "full_pipeline_speedup": null,
+        "median_wall_seconds": {
+          "svd": 0.0007397837471216917,
+          "lbfgs_native": 0.00792727805674076
+        },
+        "median_cpu_seconds": {
+          "svd": 0.0007403039999999833,
+          "lbfgs_native": 0.007915286999999882
+        }
+      },
+      {
+        "case_id": "case_02",
+        "comparator": "lbfgs_shared_svd",
+        "primary": true,
+        "all_three_repetitions_matched": true,
+        "ratio_definition": "median comparator conditional cost / median SVD conditional cost",
+        "conditional_wall_ratio": 3.143160644658957,
+        "conditional_cpu_ratio": 3.1432634106625175,
+        "full_pipeline_speedup": null,
+        "median_wall_seconds": {
+          "svd": 0.0007744901813566685,
+          "lbfgs_shared_svd": 0.0024343470577150583
+        },
+        "median_cpu_seconds": {
+          "svd": 0.0007749989999999984,
+          "lbfgs_shared_svd": 0.0024360260000000356
+        }
+      },
+      {
+        "case_id": "case_02",
+        "comparator": "lbfgs_native",
+        "primary": false,
+        "all_three_repetitions_matched": true,
+        "ratio_definition": "median comparator conditional cost / median SVD conditional cost",
+        "conditional_wall_ratio": 13.619002468126299,
+        "conditional_cpu_ratio": 13.610731110620504,
+        "full_pipeline_speedup": null,
+        "median_wall_seconds": {
+          "svd": 0.0007744901813566685,
+          "lbfgs_native": 0.010547783691436052
+        },
+        "median_cpu_seconds": {
+          "svd": 0.0007749989999999984,
+          "lbfgs_native": 0.010548302999999759
+        }
+      },
+      {
+        "case_id": "case_03",
+        "comparator": "lbfgs_shared_svd",
+        "primary": true,
+        "all_three_repetitions_matched": true,
+        "ratio_definition": "median comparator conditional cost / median SVD conditional cost",
+        "conditional_wall_ratio": 2.2883127425074656,
+        "conditional_cpu_ratio": 2.2859208432577387,
+        "full_pipeline_speedup": null,
+        "median_wall_seconds": {
+          "svd": 0.001202401239424944,
+          "lbfgs_shared_svd": 0.0027514700777828693
+        },
+        "median_cpu_seconds": {
+          "svd": 0.00120409199999999,
+          "lbfgs_shared_svd": 0.002752458999999874
+        }
+      },
+      {
+        "case_id": "case_03",
+        "comparator": "lbfgs_native",
+        "primary": false,
+        "all_three_repetitions_matched": true,
+        "ratio_definition": "median comparator conditional cost / median SVD conditional cost",
+        "conditional_wall_ratio": 55.707077509830036,
+        "conditional_cpu_ratio": 55.616873959797445,
+        "full_pipeline_speedup": null,
+        "median_wall_seconds": {
+          "svd": 0.001202401239424944,
+          "lbfgs_native": 0.06698225904256105
+        },
+        "median_cpu_seconds": {
+          "svd": 0.00120409199999999,
+          "lbfgs_native": 0.06696783299999987
+        }
+      }
+    ],
+    "rejected_successful_worker_records": [],
+    "all_primary_pairs_matched": true,
+    "full_pipeline_speedup": null,
+    "inference_scope": "Descriptive fixed finite array comparison only; no complete model-training speed inference.",
+    "entire_registered_execution_complete": true
+  },
+  "elapsed": {
+    "wall_seconds": 38.0274707749486,
+    "parent_cpu_seconds": 0.400894233,
+    "fresh_worker_cpu_seconds_sum": 35.004279999999994
+  },
+  "cases": [
+    {
+      "case_id": "case_01",
+      "arm": "svd",
+      "repetition": 0,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_01",
+      "arm": "lbfgs_native",
+      "repetition": 0,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_01",
+      "arm": "lbfgs_shared_svd",
+      "repetition": 0,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_01",
+      "arm": "lbfgs_native",
+      "repetition": 1,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_01",
+      "arm": "lbfgs_shared_svd",
+      "repetition": 1,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_01",
+      "arm": "svd",
+      "repetition": 1,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_01",
+      "arm": "lbfgs_shared_svd",
+      "repetition": 2,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_01",
+      "arm": "svd",
+      "repetition": 2,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_01",
+      "arm": "lbfgs_native",
+      "repetition": 2,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_02",
+      "arm": "svd",
+      "repetition": 0,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_02",
+      "arm": "lbfgs_native",
+      "repetition": 0,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_02",
+      "arm": "lbfgs_shared_svd",
+      "repetition": 0,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_02",
+      "arm": "lbfgs_native",
+      "repetition": 1,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_02",
+      "arm": "lbfgs_shared_svd",
+      "repetition": 1,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_02",
+      "arm": "svd",
+      "repetition": 1,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_02",
+      "arm": "lbfgs_shared_svd",
+      "repetition": 2,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_02",
+      "arm": "svd",
+      "repetition": 2,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_02",
+      "arm": "lbfgs_native",
+      "repetition": 2,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_03",
+      "arm": "svd",
+      "repetition": 0,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_03",
+      "arm": "lbfgs_native",
+      "repetition": 0,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_03",
+      "arm": "lbfgs_shared_svd",
+      "repetition": 0,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_03",
+      "arm": "lbfgs_native",
+      "repetition": 1,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_03",
+      "arm": "lbfgs_shared_svd",
+      "repetition": 1,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_03",
+      "arm": "svd",
+      "repetition": 1,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_03",
+      "arm": "lbfgs_shared_svd",
+      "repetition": 2,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_03",
+      "arm": "svd",
+      "repetition": 2,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    },
+    {
+      "case_id": "case_03",
+      "arm": "lbfgs_native",
+      "repetition": 2,
+      "scientific_success": true,
+      "worker_complete": true,
+      "returncode": 0,
+      "failure": null
+    }
+  ],
+  "scoped_runtime_job_files": [
+    "child.json",
+    "exit.json",
+    "exit.witness.json",
+    "launch.json",
+    "launch.lock",
+    "owner-intent.json",
+    "owner.lock",
+    "request.json",
+    "runner.py",
+    "started.json",
+    "stderr.log",
+    "stdout.log"
+  ]
+}

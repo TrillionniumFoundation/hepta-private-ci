@@ -1,0 +1,556 @@
+{
+  "protocol": {
+    "schema": "pft.direct-nll.positive-risk-bound.protocol.v1",
+    "inputs": {
+      "parent": {
+        "sha256": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc",
+        "bytes": 184236
+      },
+      "candidate": {
+        "sha256": "b341c22aa9bbb5fdaaf1b8169365c4a55262e82624bb7e455bba96e8a55bf7c8",
+        "bytes": 72958
+      },
+      "runner": {
+        "sha256": "ebdb04691a16c8ba04a3c5e963e9e2ccc0f50160ebde0c34f31a7fdc28513201",
+        "bytes": 6991
+      },
+      "kernel": {
+        "sha256": "d6a1b2ca19c65adc6ecb5abd7d50fdfd7180ab8303a30fd57a30b22bc32a2cba",
+        "bytes": 8591
+      },
+      "multiplier_result": {
+        "sha256": "a123380944125f9719e64d791f576f72d44f6298992ed3a45be59a6cf6ed24f1",
+        "bytes": 82209
+      }
+    },
+    "update_key": "direct_nll_update",
+    "lambda_path": 148.01237822856973,
+    "nu_nll": 24.180876651135776,
+    "original": {
+      "rho": 0.95,
+      "delta": 0.01
+    },
+    "design": {
+      "rho": 0.951,
+      "delta": 0.009
+    },
+    "old_risk_budget": 2.5e-05,
+    "protection_tolerance": 1e-05,
+    "multipliers_are_caller_supplied_retained_values_not_optimized": true,
+    "multiplier_result_binding_only": true,
+    "scalar_eta_only": true,
+    "ordinary_F64_diagnostic": true,
+    "strict_interval_bound": false,
+    "next64_access": false,
+    "candidate_fits": 0,
+    "model_calls": 0,
+    "network_backprop_calls": 0
+  },
+  "completed": true,
+  "diagnostic_accepted": true,
+  "geometry": {
+    "numerical_integrity_accepted": true,
+    "ordinary_F64_diagnostic": true,
+    "strict_interval_bound": false,
+    "scalar_search_status": "scalar_root_converged",
+    "scalar_search_converged": true,
+    "risk_multiplier": 6843.7056540846825,
+    "risk_budget": 2.5e-05,
+    "protection_tolerance": 1e-05,
+    "common_dual_formula": -18.504511969564227,
+    "common_dual_residual_corrected": -18.50451196523992,
+    "common_dual_spectral": -18.50451196523994,
+    "original_spectral_difference": 4.324288482848715e-09,
+    "relaxed_protection_penalty": 0.00020409196168632698,
+    "equality_multiplier_l1": 20.409196168632697,
+    "original_stationarity_norm": 7.3654810749390434e-09,
+    "original_relative_residual": 3.386194549838892e-11,
+    "original_equality_gram_residual": 7.75225984145363e-13,
+    "surrogate_protection_max": 4.3520742565306136e-13,
+    "selected_surrogate_risk": 2.5000000000376003e-05,
+    "selected_spectral_risk": 2.5000000000089312e-05,
+    "selected_scalar_derivative": 8.931115395849343e-17,
+    "protection_rank_cutoff": 5.427621494907292e-10,
+    "protection_singular_values": [
+      298.38664724087613,
+      194.03249142653976,
+      135.21558620383396,
+      105.16490370785421,
+      98.06600979308266,
+      86.77943233053162,
+      80.18663510591155,
+      74.64760413138998,
+      66.27146081313498,
+      61.772138085946736,
+      57.38149568333364,
+      49.56662266506211,
+      48.23993775238277,
+      46.72610139877992,
+      42.28055011357336,
+      37.60588592040825
+    ],
+    "risk_singular_values_in_kerP": [
+      34.986385444476184,
+      21.989436290507705,
+      16.417663190595416,
+      15.70788945651294,
+      14.722583358446801,
+      14.20574599619716,
+      13.082466685387526,
+      12.477670102293706,
+      12.14567479440568,
+      11.492840670006943,
+      11.372891511710625,
+      10.585942123867936,
+      10.267110063628708,
+      9.852821468795183,
+      9.616809975972465,
+      9.118677422800072,
+      9.063778360558615,
+      8.831193411584808,
+      8.584964990320055,
+      8.569561748011623,
+      8.136884148881029,
+      7.964119637250478,
+      7.814942932764839,
+      7.526796499418067,
+      7.470463022979336,
+      7.071237769622978,
+      6.784042175839371,
+      6.6865325907146715,
+      6.591217939512663,
+      6.358549002102036,
+      6.285554643284981,
+      6.2123067083513295,
+      6.10275522321224,
+      5.831284411829021,
+      5.62067481254021,
+      5.583204595318707,
+      5.511216812021283,
+      5.47510328680089,
+      5.156145070391269,
+      5.131773421621388,
+      4.984274388252183,
+      4.760390891095367,
+      4.6878410706745095,
+      4.631466893385637,
+      4.517988180131116,
+      4.48213077388762,
+      4.165810901908143,
+      4.043548373891061,
+      3.946990757599276,
+      3.8983537681989633,
+      3.8095016179900565,
+      3.719218960096618,
+      3.5696687596481786,
+      3.439083756913762,
+      3.3896665169022033,
+      3.280118051301114,
+      3.170119721426182,
+      3.1575630876115075,
+      3.0575386259020267,
+      3.0109388505524617,
+      2.8486991752310145,
+      2.794663464521412,
+      2.77319894119351,
+      2.6421614615351223,
+      2.534471381645064,
+      2.45425496609104,
+      2.3008898750649274,
+      2.252702128679955,
+      2.16238859443072,
+      2.1230184370854897,
+      1.9895649530802726,
+      1.9556536983624004,
+      1.9168407150119084,
+      1.8463949615106685,
+      1.8025842557383303,
+      1.7210977022580851,
+      1.6887026981383766,
+      1.6222865902731065,
+      1.5971789075872984,
+      1.396513362650716,
+      1.3628516503177155,
+      1.3236795980773919,
+      1.1838764492670049,
+      1.1654002724612362,
+      1.1106851252972305,
+      1.0076144539523686,
+      0.9759094237638406,
+      0.9020874718584996,
+      0.8307409160029379,
+      0.7622996685441659,
+      0.68428762290134,
+      0.5830730837457081,
+      0.5038474106927092,
+      0.4519857438739297,
+      0.40611850741928146,
+      0.2778486097325382
+    ],
+    "scalar_trace": [
+      {
+        "eta": 0.0,
+        "common_dual": -5461.379295964286,
+        "surrogate_risk": 896297.5861234034,
+        "derivative": 896297.5860984034
+      },
+      {
+        "eta": 1.0,
+        "common_dual": -442.40048948508326,
+        "surrogate_risk": 258.42723554494137,
+        "derivative": 258.4272105449414
+      },
+      {
+        "eta": 2.0,
+        "common_dual": -291.20857011749433,
+        "surrogate_risk": 90.36225095643172,
+        "derivative": 90.36222595643173
+      },
+      {
+        "eta": 4.0,
+        "common_dual": -187.66692769828657,
+        "surrogate_risk": 30.260258333212366,
+        "derivative": 30.260233333212366
+      },
+      {
+        "eta": 8.0,
+        "common_dual": -119.52322357383565,
+        "surrogate_risk": 9.762733431480715,
+        "derivative": 9.762708431480714
+      },
+      {
+        "eta": 16.0,
+        "common_dual": -76.3467102307581,
+        "surrogate_risk": 3.0232068262684306,
+        "derivative": 3.0231818262684307
+      },
+      {
+        "eta": 32.0,
+        "common_dual": -50.20239384147516,
+        "surrogate_risk": 0.8898580956014998,
+        "derivative": 0.8898330956014997
+      },
+      {
+        "eta": 64.0,
+        "common_dual": -35.185242239638875,
+        "surrogate_risk": 0.2483185934748178,
+        "derivative": 0.2482935934748178
+      },
+      {
+        "eta": 128.0,
+        "common_dual": -26.97820846073609,
+        "surrogate_risk": 0.06632227923288403,
+        "derivative": 0.06629727923288403
+      },
+      {
+        "eta": 256.0,
+        "common_dual": -22.658927556138103,
+        "surrogate_risk": 0.01720014804035297,
+        "derivative": 0.01717514804035297
+      },
+      {
+        "eta": 512.0,
+        "common_dual": -20.442357889001208,
+        "surrogate_risk": 0.004384245490235223,
+        "derivative": 0.004359245490235223
+      },
+      {
+        "eta": 1024.0,
+        "common_dual": -19.32718973196922,
+        "surrogate_risk": 0.0011070554099199155,
+        "derivative": 0.0010820554099199155
+      },
+      {
+        "eta": 2048.0,
+        "common_dual": -18.78454213084108,
+        "surrogate_risk": 0.0002781689368662159,
+        "derivative": 0.0002531689368662159
+      },
+      {
+        "eta": 4096.0,
+        "common_dual": -18.55053383939992,
+        "surrogate_risk": 6.971984886301695e-05,
+        "derivative": 4.471984886301695e-05
+      },
+      {
+        "eta": 8192.0,
+        "common_dual": -18.510056194036814,
+        "surrogate_risk": 1.7452289419521357e-05,
+        "derivative": -7.547710580478644e-06
+      },
+      {
+        "eta": 6144.0,
+        "common_dual": -18.506502402780352,
+        "surrogate_risk": 3.10130447704685e-05,
+        "derivative": 6.013044770468496e-06
+      },
+      {
+        "eta": 7168.0,
+        "common_dual": -18.5048784894756,
+        "surrogate_risk": 2.2790654267266907e-05,
+        "derivative": -2.209345732733094e-06
+      },
+      {
+        "eta": 6656.0,
+        "common_dual": -18.504644197949556,
+        "surrogate_risk": 2.6428787926412912e-05,
+        "derivative": 1.428787926412911e-06
+      },
+      {
+        "eta": 6912.0,
+        "common_dual": -18.504528822071325,
+        "surrogate_risk": 2.45087846004449e-05,
+        "derivative": -4.912153995551015e-07
+      },
+      {
+        "eta": 6784.0,
+        "common_dual": -18.504525091742813,
+        "surrogate_risk": 2.5441640621444038e-05,
+        "derivative": 4.416406214440367e-07
+      },
+      {
+        "eta": 6848.0,
+        "common_dual": -18.50451203251241,
+        "surrogate_risk": 2.4968679097202255e-05,
+        "derivative": -3.1320902797746464e-08
+      },
+      {
+        "eta": 6816.0,
+        "common_dual": -18.504514778518686,
+        "surrogate_risk": 2.5203495795194927e-05,
+        "derivative": 2.0349579519492593e-07
+      },
+      {
+        "eta": 6832.0,
+        "common_dual": -18.5045124662539,
+        "surrogate_risk": 2.5085675321991e-05,
+        "derivative": 8.567532199099936e-08
+      },
+      {
+        "eta": 6840.0,
+        "common_dual": -18.504512015391022,
+        "surrogate_risk": 2.502707466005094e-05,
+        "derivative": 2.7074660050939827e-08
+      },
+      {
+        "eta": 6844.0,
+        "common_dual": -18.504511965556173,
+        "surrogate_risk": 2.4997851301120978e-05,
+        "derivative": -2.148698879023467e-09
+      },
+      {
+        "eta": 6842.0,
+        "common_dual": -18.50451197586192,
+        "surrogate_risk": 2.501245657873812e-05,
+        "derivative": 1.2456578738117343e-08
+      },
+      {
+        "eta": 6843.0,
+        "common_dual": -18.504511967057727,
+        "surrogate_risk": 2.5005152340402366e-05,
+        "derivative": 5.1523404023650894e-09
+      },
+      {
+        "eta": 6843.5,
+        "common_dual": -18.504511965394318,
+        "surrogate_risk": 2.500150142099665e-05,
+        "derivative": 1.5014209966481582e-09
+      },
+      {
+        "eta": 6843.75,
+        "common_dual": -18.504511965247115,
+        "surrogate_risk": 2.499967626113215e-05,
+        "derivative": -3.237388678497871e-10
+      },
+      {
+        "eta": 6843.625,
+        "common_dual": -18.50451196526368,
+        "surrogate_risk": 2.5000588816080913e-05,
+        "derivative": 5.888160809116845e-10
+      },
+      {
+        "eta": 6843.6875,
+        "common_dual": -18.504511965241143,
+        "surrogate_risk": 2.500013253236088e-05,
+        "derivative": 1.32532360879302e-10
+      },
+      {
+        "eta": 6843.71875,
+        "common_dual": -18.50451196524056,
+        "surrogate_risk": 2.4999904395185134e-05,
+        "derivative": -9.5604814866814e-11
+      },
+      {
+        "eta": 6843.703125,
+        "common_dual": -18.504511965239956,
+        "surrogate_risk": 2.5000018463382662e-05,
+        "derivative": 1.846338266127466e-11
+      },
+      {
+        "eta": 6843.7109375,
+        "common_dual": -18.504511965240038,
+        "surrogate_risk": 2.4999961429186313e-05,
+        "derivative": -3.857081368774146e-11
+      },
+      {
+        "eta": 6843.70703125,
+        "common_dual": -18.504511965239942,
+        "surrogate_risk": 2.4999989946260087e-05,
+        "derivative": -1.0053739914558544e-11
+      },
+      {
+        "eta": 6843.705078125,
+        "common_dual": -18.50451196523994,
+        "surrogate_risk": 2.5000004204815276e-05,
+        "derivative": 4.204815274720837e-12
+      },
+      {
+        "eta": 6843.7060546875,
+        "common_dual": -18.504511965239935,
+        "surrogate_risk": 2.499999707553616e-05,
+        "derivative": -2.9244638428840928e-12
+      },
+      {
+        "eta": 6843.70556640625,
+        "common_dual": -18.504511965239935,
+        "surrogate_risk": 2.5000000640175336e-05,
+        "derivative": 6.401753347535458e-13
+      },
+      {
+        "eta": 6843.705810546875,
+        "common_dual": -18.50451196523994,
+        "surrogate_risk": 2.4999998857855652e-05,
+        "derivative": -1.1421443489329636e-12
+      },
+      {
+        "eta": 6843.7056884765625,
+        "common_dual": -18.504511965239935,
+        "surrogate_risk": 2.499999974901547e-05,
+        "derivative": -2.509845325006973e-13
+      },
+      {
+        "eta": 6843.705627441406,
+        "common_dual": -18.50451196523993,
+        "surrogate_risk": 2.5000000194595396e-05,
+        "derivative": 1.945953943501607e-13
+      },
+      {
+        "eta": 6843.705657958984,
+        "common_dual": -18.50451196523994,
+        "surrogate_risk": 2.499999997180543e-05,
+        "derivative": -2.8194572463400083e-14
+      },
+      {
+        "eta": 6843.705642700195,
+        "common_dual": -18.50451196523994,
+        "surrogate_risk": 2.5000000083200412e-05,
+        "derivative": 8.320041094338031e-14
+      },
+      {
+        "eta": 6843.70565032959,
+        "common_dual": -18.504511965239935,
+        "surrogate_risk": 2.500000002750292e-05,
+        "derivative": 2.7502919239990112e-14
+      },
+      {
+        "eta": 6843.705654144287,
+        "common_dual": -18.504511965239935,
+        "surrogate_risk": 2.4999999999654175e-05,
+        "derivative": -3.4582661170498574e-16
+      },
+      {
+        "eta": 6843.7056522369385,
+        "common_dual": -18.50451196523993,
+        "surrogate_risk": 2.5000000013578553e-05,
+        "derivative": 1.3578551396340247e-14
+      },
+      {
+        "eta": 6843.705653190613,
+        "common_dual": -18.504511965239935,
+        "surrogate_risk": 2.5000000006616365e-05,
+        "derivative": 6.616364086383525e-15
+      },
+      {
+        "eta": 6843.70565366745,
+        "common_dual": -18.504511965239935,
+        "surrogate_risk": 2.500000000313527e-05,
+        "derivative": 3.1352687373392696e-15
+      },
+      {
+        "eta": 6843.7056539058685,
+        "common_dual": -18.504511965239935,
+        "surrogate_risk": 2.5000000001394722e-05,
+        "derivative": 1.394721062817142e-15
+      },
+      {
+        "eta": 6843.705654025078,
+        "common_dual": -18.504511965239935,
+        "surrogate_risk": 2.5000000000524447e-05,
+        "derivative": 5.244455314901836e-16
+      },
+      {
+        "eta": 6843.7056540846825,
+        "common_dual": -18.50451196523994,
+        "surrogate_risk": 2.5000000000089312e-05,
+        "derivative": 8.931115395849343e-17
+      }
+    ],
+    "maximum_bracket_doublings": 80,
+    "maximum_bisections": 160,
+    "protection_free_width": 112,
+    "risk_null_gradient_square": 36.32439059908532,
+    "candidate_fits": 0,
+    "model_calls": 0
+  },
+  "cases": {
+    "design": {
+      "rho": 0.951,
+      "alpha": 0.05024121643674679,
+      "delta": 0.009,
+      "beta": 36.32637033477255,
+      "dual_lower_bound_F64": 17.821858369532627,
+      "relaxed_protection_lower_bound_F64": 17.821654277570943,
+      "anchor_two_cut_risk_protection_feasible_F64": true,
+      "anchor_energy_minus_relaxed_lower": 0.34269364545288283,
+      "relative_gap_to_relaxed_lower": 0.01922905921725642,
+      "comparison_to_exact_P_bound_is_not_exact_P_feasibility_proof": true,
+      "weak_duality_consistent_with_feasible_anchor": true
+    },
+    "original": {
+      "rho": 0.95,
+      "alpha": 0.05129329438755058,
+      "delta": 0.01,
+      "beta": 36.14646889854109,
+      "dual_lower_bound_F64": 17.641956933301167,
+      "relaxed_protection_lower_bound_F64": 17.641752841339482,
+      "anchor_two_cut_risk_protection_feasible_F64": true,
+      "anchor_energy_minus_relaxed_lower": 0.5225950816843437,
+      "relative_gap_to_relaxed_lower": 0.02962262799985269,
+      "comparison_to_exact_P_bound_is_not_exact_P_feasibility_proof": true,
+      "weak_duality_consistent_with_feasible_anchor": true
+    }
+  },
+  "anchor": {
+    "energy": 18.164347923023826,
+    "path_loss": 0.05024021647549154,
+    "path_probability": 0.9510009509636291,
+    "exposed64_mean_delta_nll": 0.008999000043828542,
+    "old96_risk": 9.49578044005687e-28,
+    "protection_max": 2.3517519036083592e-14,
+    "update_array_sha256": "18ffb41ad875e0817548ef2aca49c15987927ad0b2e11a488f5e695fed28cea9"
+  },
+  "baseline_partition_compression_errors": {
+    "teacher": 3.552713678800501e-15,
+    "fresh64": 3.552713678800501e-15
+  },
+  "combined_inner_product_roundoff": 0.0,
+  "original_minus_design_lower": -0.17990143623146082,
+  "expected_threshold_translation": -0.17990143623145152,
+  "cached_loss_gradient_panel_evaluations": 2,
+  "positive_risk_optimum_solved": false,
+  "scalar_optimization_does_not_refit_candidate": true,
+  "arithmetic_sha256": "ee8c84588a213d7c554bf9b1075afa5fe190b1962cd454d38a8bd53ecb85652e",
+  "inputs_unchanged": true,
+  "wall_seconds": 0.020770310999068897,
+  "cpu_seconds": 0.020770811
+}

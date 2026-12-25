@@ -1,0 +1,156 @@
+{
+  "all_preflight_checks": true,
+  "candidate_fits": 0,
+  "corpus_reads": 0,
+  "execution_configuration": {
+    "blas_threads": [
+      2,
+      2
+    ],
+    "default_dtype": "torch.float32",
+    "deterministic_algorithms": true,
+    "environment_overrides": {
+      "MALLOC_ARENA_MAX": "2",
+      "MKL_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "packages_inside_existing_venv": {
+      "numpy": true,
+      "scipy": true,
+      "threadpoolctl": true,
+      "tokenizers": true,
+      "torch": true,
+      "transformers": true
+    },
+    "torch_interop_threads": 1,
+    "torch_threads": 2
+  },
+  "existing_resource_limits": {
+    "RLIMIT_AS": [
+      -1,
+      -1
+    ],
+    "RLIMIT_CPU": [
+      -1,
+      -1
+    ],
+    "RLIMIT_FSIZE": [
+      -1,
+      -1
+    ],
+    "RLIMIT_NOFILE": [
+      1024,
+      524288
+    ]
+  },
+  "files": {
+    "candidate/FIELD.npz": {
+      "bytes": 20576,
+      "sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c"
+    },
+    "candidate/RESULTS.json": {
+      "bytes": 1982,
+      "sha256": "dd658e7898789dbd41f9520c68f911b0485ebe6a642b16a10bf782dc0ed2f256"
+    },
+    "direct_nll_actual_v1/actual_v1/NEXT64_INPUTS.npz": {
+      "bytes": 13991,
+      "sha256": "29497774028ab7e7ec2d42878fd4c4af6c79037d31ef53dedfd38985a63f5309"
+    },
+    "fresh64/RUNTIME_PROFILE.json": {
+      "bytes": 2347,
+      "sha256": "6bc335e57e100ab6deafb70ac9414f6a8da227dddde320aea529877abb514a76"
+    },
+    "fresh64/actual_v1/PARENT_STATISTICS.npz": {
+      "bytes": 184236,
+      "sha256": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc"
+    },
+    "fresh64/data/OLD_INPUTS.npz": {
+      "bytes": 25058,
+      "sha256": "012631f1a37f171431ae43dfaab762442f7b61552b0e3a255baa19e063360ff6"
+    },
+    "fresh64/data/OLD_TRANSFER_INPUTS.npz": {
+      "bytes": 7910,
+      "sha256": "ee771a1f32ab704fb602ecfa56ab6ee4acf466dafe1ea688405f6d8fd66b2834"
+    },
+    "fresh64/evidence.py": {
+      "bytes": 8097,
+      "sha256": "fd763c9b1579130461dd55d111d02ef28b9485eb58710b7877a611a16116950d"
+    },
+    "fresh64/runtime.py": {
+      "bytes": 9019,
+      "sha256": "59c66de3fd66698f396acc6ed11e5550af6c36cb04fc3ad1cf7dfc1c99efa618"
+    },
+    "local_parameter_field_v1/PROTOCOL.json": {
+      "bytes": 3091,
+      "sha256": "3aae65287ebd2c515e342c11b1085a556ba6aa536498e013a556815d73f920f3"
+    },
+    "local_parameter_field_v1/actual_v1/ACTUAL_PROTOCOL.json": {
+      "bytes": 1556,
+      "sha256": "6ccf9aa38b6ce2c7dd241e388a6b446134b5c53f9c33f3dbcb5b1f44d6286dc7"
+    },
+    "local_parameter_field_v1/actual_v1/MANIFEST.json": {
+      "bytes": 1919,
+      "sha256": "a1568e825cadb79e7324d4094e5864a430d26d24a6a25b55266cab365ca70dba"
+    },
+    "local_parameter_field_v1/actual_v1/observations.py": {
+      "bytes": 8086,
+      "sha256": "83e8226871c24ffcaf51a02e1e6aa7662d74c58768bcc8bda070e9a6122a2f11"
+    },
+    "local_parameter_field_v1/actual_v1/prepare_data.py": {
+      "bytes": 4276,
+      "sha256": "f7cffea4265897f8873dfb3ee645f59488d16ac4dd22e00ad6fdbb4090d00ec8"
+    },
+    "local_parameter_field_v1/actual_v1/run.py": {
+      "bytes": 17563,
+      "sha256": "9e804bee70d09b14be74425ea01b67e495c3f46ea401f8e9f4359ffff7f1b81b"
+    },
+    "local_parameter_field_v1/field.py": {
+      "bytes": 8344,
+      "sha256": "38b235a5dff9c8620a5af6628eefca4f4d75f0804d9739264a3be58a6c6efa91"
+    },
+    "model/config.json": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    "model/generation_config.json": {
+      "bytes": 111,
+      "sha256": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090"
+    },
+    "model/model.safetensors": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    },
+    "model/special_tokens_map.json": {
+      "bytes": 441,
+      "sha256": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c"
+    },
+    "model/tokenizer.json": {
+      "bytes": 2114042,
+      "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+    },
+    "model/tokenizer_config.json": {
+      "bytes": 4834,
+      "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+    }
+  },
+  "free_output_bytes": 309456977920,
+  "model_forward_calls": 0,
+  "model_loads": 0,
+  "package_installs": 0,
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.3"
+  },
+  "python": "3.12.3",
+  "resource_limit_changes": 0,
+  "schema": "pft.local-field.rog-preflight.v1",
+  "scientific_source_commit": "fb041a61b1796128090b1babcad745d95bdfdc00",
+  "wall_seconds": 1.9682975129690021
+}

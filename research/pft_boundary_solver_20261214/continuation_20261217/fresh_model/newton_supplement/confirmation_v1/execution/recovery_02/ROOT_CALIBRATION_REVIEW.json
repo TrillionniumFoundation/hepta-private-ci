@@ -1,0 +1,48 @@
+{
+  "schema": "pft.actual-newton-calibration-root-review.v1",
+  "reviewed_utc": "2026-12-18T08:11:58.403120+00:00",
+  "selection_sha256": "f1d44942b532c4936800dd566568010751e2e55690913e4f12fc7378a7373965",
+  "source_manifest_sha256": "42bef774bfcdc8e0f7fb01e65ed63ef4912507fb10139dd15e5ed385973a5467",
+  "chosen": {
+    "N": "N_rho1e-06_beta16"
+  },
+  "eligible_count": 6,
+  "ideal_training_convergence_preserved": true,
+  "all_18_cross_bounds": true,
+  "selected_ideal_relative_gradient": 2.934447633374414e-08,
+  "selected_installed_gradient_frobenius": 0.0023601669130065934,
+  "selected_installed_relative_gradient_computed": 0.0005382041236019272,
+  "installed_passes_ideal_1e_7_gradient_threshold": false,
+  "installation_gradient_is_predeclared_diagnostic_only": true,
+  "selected_calibration": {
+    "adaptation": {
+      "actual_head_seconds": 0.06835384340956807,
+      "full_vocabulary_size": 50304,
+      "logits_sha256": "f1f63969758bfff5270c87fc80926ba3953c2a128bc8e4815f86629ae23f767c",
+      "nll": 4.364513254646809,
+      "perplexity": 78.61112702716132,
+      "rows": 512,
+      "top1_accuracy": 0.24609375
+    },
+    "protection": {
+      "actual_head_seconds": 0.008887905161827803,
+      "full_vocabulary_size": 50304,
+      "logits_sha256": "c66b4d0538b02442e6660c90d385d545698d9357c0027a678c419c52061b9186",
+      "maximum_abs_logit_change": 0.06220531463623047,
+      "mean_kl_parent_to_candidate": 1.3955429903756897e-05,
+      "nll": 4.802551866050969,
+      "nll_increase": -0.0009472934592515969,
+      "perplexity": 121.82089180394952,
+      "rows": 128,
+      "top1_accuracy": 0.2421875,
+      "top1_changes": 0
+    }
+  },
+  "final_test_loaded": false,
+  "known_candidate_mixed_calls": 226,
+  "unknown_original_attempt_mixed_call_upper_bound_separate": 9,
+  "unknown_original_attempt_time_seconds": null,
+  "independent_selection_audit_sha256": "55c6bb6d38e4473dfabeda5ddf41daa4b2dd77075c5d6cf4c0cbbfb32c929c30",
+  "artifact_integrity_complete_at_first_audit": false,
+  "scope": "Actual installed candidate calibration; no held-out quality or end-to-end speed claim. Full remote NPZ hash coverage and final plans are separate next evidence."
+}

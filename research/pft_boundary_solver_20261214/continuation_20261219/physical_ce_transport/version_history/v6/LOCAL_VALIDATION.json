@@ -1,0 +1,26 @@
+{
+  "schema": "pft.physical-ce.recovered-validation-record.v1",
+  "tests_passed": 43,
+  "returncode": 0,
+  "unittest_seconds": 9.539,
+  "outer_wall_seconds": 10.951293903002806,
+  "log_sha256": "972237234b0f72966440372d92925ac40a9a7826198bcfcdefd4034c73005318",
+  "source_freeze_sha256": "12ab48d936c1083e4c3c618a41b3a9e53d2ab85c355d8aec32b25ce7222ab702",
+  "science_source_freeze_sha256": "20d94a790c94888dcfd78dd29d7181190499d096ea7f19e5e8f029165d8ae7a6",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_transport.py",
+    "test_v4_predecessor.py",
+    "test_v5_predecessor.py",
+    "test_v6_predecessor.py"
+  ],
+  "actual_execution_before_executor_reset": true,
+  "rerun_after_recovery": false,
+  "original_log_reconstructed_and_exact_SHA_verified": true,
+  "record_metadata_recreated_after_reset": true,
+  "scope": "Actual original local tests, not remote/model/real-cache work. Science test uses real controller init on synthetic metadata. Transport includes synthetic local owner and lifecycle children, pure fixed-evidence gates, and stubbed preparation boundary. All candidate runtime bytes and new test source bytes matched original pre-reset SHA."
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "pft.shared-field.mathematical-diagnostics.protocol.20261222.v1",
+  "purpose": "Validate shared-softmax stability, residual, representation drift, and actual-optimizer cost transfer formulas on deterministic low-dimensional problems.",
+  "statistical_inference": false,
+  "llm_training_or_inference": false,
+  "random_draws": 0,
+  "independent_task_population": {
+    "task_count": 4,
+    "observations_per_task": 1,
+    "sampling_law_for_exact_expectation": "uniform IID with replacement; enumerate all multinomial compositions with exact rational masses",
+    "training_task_counts": [2, 4, 8],
+    "feature_dimension": 2,
+    "vocabulary_size": 3,
+    "mu": 1.3,
+    "protection_weight": 0.35,
+    "feature_norm_upper": 1.0
+  },
+  "solver": {
+    "method": "damped exact-Hessian Newton",
+    "gradient_norm_stop": 2e-12,
+    "max_newton_iterations": 80,
+    "max_line_search_steps": 35,
+    "armijo_coefficient": 0.0001,
+    "line_search_absolute_rounding_slack": 1e-15
+  },
+  "inequality_diagnostic_tolerance": {
+    "relative": 1e-9,
+    "absolute": 1e-10,
+    "meaning": "ordinary F64 comparison slack, not a rigorous mathematical bound"
+  },
+  "residual_transfer": {
+    "terminal_quadratic_lambda": 1.7,
+    "nominal_noise_variance": 0.3,
+    "horizon": 1.2,
+    "momentum_decay": 0.8,
+    "initial_observation": 0.25,
+    "initial_momentum_cases": [0.0, 0.6],
+    "actual_variance_cases": [0.0, 0.3],
+    "feedback_gain_cases": [0.8, 1.0],
+    "integrator": "DOP853",
+    "rtol": 2e-12,
+    "atol": 2e-14,
+    "cost_identity_absolute_tolerance": 2e-10
+  },
+  "output_policy": "Output directory must not already exist. Preserve failures and report actual execution. Do not reinterpret these diagnostics as task-transfer gains or interval verification."
+}

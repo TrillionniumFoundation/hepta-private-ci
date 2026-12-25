@@ -1,0 +1,1345 @@
+{
+  "schema": "pft.independent-cost-baseline.v1",
+  "scope": "Historical pre-final-stage snapshot. Local immutable metadata only; no model, cache, test, remote job or Git mutation.",
+  "sources": {
+    "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json": {
+      "bytes": 720866,
+      "sha256": "b903770e3d9222eb1700563d1f2c2380af3c85a6741f57f65997953ee6cf7ad8"
+    },
+    "pft-original-fit-recovery/audit/SELECTION_INDEPENDENT_AUDIT.json": {
+      "bytes": 6908,
+      "sha256": "c581e783745f207d29c3d5dc966894c16d65acb7eec6f614a04614726e8e6007"
+    },
+    "pft-cost-baselines/original_fit_recovery/AUDIT_EXECUTION_RECEIPT.json": {
+      "bytes": 8595,
+      "sha256": "4b4ec37146db22a622deb87de516e754496f95604cc6aa7c2d3e38812c672af3"
+    },
+    "pft-cost-baselines/ORIGINAL_FIT_STDOUT_COMPLETE.jsonl": {
+      "bytes": 6559,
+      "sha256": "de3ef98171f81060ec83e8592d5c8e89658fe9960143ed1a626984227ece49c8"
+    },
+    "pft-newton-target/NEWTON_TRAINING_FROZEN.json": {
+      "bytes": 68206,
+      "sha256": "72fd3223a840b26ee5c46737a07a1a0b5f37ec712214cd2f2451eabed9eca774"
+    },
+    "pft-newton-target/EXECUTION_RECEIPT.json": {
+      "bytes": 5412,
+      "sha256": "acb166e7365239194c2caf38ae295f62cfb71b738ab7db2012ec1a9a527f89f8"
+    },
+    "pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json": {
+      "bytes": 17683,
+      "sha256": "d76227f97755da4fce98d9a3765b5f61f91da284a65066360522977157ffccc3"
+    },
+    "pft-newton-target/QUALIFICATION.json": {
+      "bytes": 5005,
+      "sha256": "2a437f88bf17527f9c88762c9966121495d6157c211bf22721a431df760d5b21"
+    },
+    "pft-original-fit-recovery/original_fit/B_rho1e-01_beta256.json": {
+      "bytes": 4017,
+      "sha256": "537019ca0578980e4c1bc8bad242d6bed276416f987988d2f3021cce26720081"
+    },
+    "pft-original-fit-recovery/original_fit/B_rho1e-01_beta1.json": {
+      "bytes": 4006,
+      "sha256": "4e5a74ac6abd4f6546b59d638d8f3a5ae21d8f7c28a6652a40a2eb302c5f6662"
+    },
+    "pft-original-fit-recovery/original_fit/D_rho1e-01_beta1.json": {
+      "bytes": 52992,
+      "sha256": "b86f9f1f08bbf67979166c8ca6aeb154b128861ac8d4f5f95049fd8adf16f182"
+    },
+    "pft-original-fit-recovery/original_fit/B_rho1e-01_beta16.json": {
+      "bytes": 4022,
+      "sha256": "04b09a6ca372350e81e2f6f26e629e7d68a5de60329f3963d987f24e14772ce1"
+    },
+    "pft-original-fit-recovery/original_fit/D_rho1e-01_beta16.json": {
+      "bytes": 52968,
+      "sha256": "144e5430aa526d80db3b198dab179dada3c7b7536a00da1de5a76262ca89dbaa"
+    },
+    "pft-original-fit-recovery/original_fit/D_rho1e-03_beta1.json": {
+      "bytes": 53113,
+      "sha256": "3cbdf055f618156ff922e6bc6c2ce6f5fcafc4b657bd4fa4eeccb08a10c4ad77"
+    },
+    "pft-original-fit-recovery/original_fit/B_rho1e-06_beta1.json": {
+      "bytes": 4018,
+      "sha256": "e21ec1553dcdce5ba916ebc73ff3b02a7fade6e608f0d92f5c46f9d69d7e8017"
+    },
+    "pft-original-fit-recovery/original_fit/B_rho1e-06_beta256.json": {
+      "bytes": 4020,
+      "sha256": "03dd7d20bf571ca29d6ea174278c7f1d085303a43efde13d1a76f92cfae62c4a"
+    },
+    "pft-original-fit-recovery/original_fit/D_rho1e-06_beta1.json": {
+      "bytes": 52960,
+      "sha256": "8ca864d46445758d4fd815d5a60126235e5089ff9931f45eb5e9685fb7322f93"
+    },
+    "pft-original-fit-recovery/original_fit/B_rho1e-03_beta1.json": {
+      "bytes": 4011,
+      "sha256": "8f9b6fc106c52357c6b5812cca4e4bf96c0eb8cc8b23f14281b770ce5818ef7c"
+    },
+    "pft-original-fit-recovery/original_fit/D_rho1e-03_beta256.json": {
+      "bytes": 52914,
+      "sha256": "1535a8f44ed235c63d5646a77cdfbad5bd2871ca6c2e73377f7b9d565c032070"
+    },
+    "pft-original-fit-recovery/original_fit/B_rho1e-03_beta256.json": {
+      "bytes": 4019,
+      "sha256": "df036d6e613923ea8035859f35041033c179cc074959466aebf5053adcef21db"
+    },
+    "pft-original-fit-recovery/original_fit/D_rho1e-03_beta16.json": {
+      "bytes": 52821,
+      "sha256": "148a372c6cb2a74d30475fc5034c7c326b67c75b61ea605b4a4b16515e32b0c8"
+    },
+    "pft-original-fit-recovery/original_fit/B_rho1e-03_beta16.json": {
+      "bytes": 4021,
+      "sha256": "ddfceaf55c2640f9ed3b7873537116472ec0458c7d26162538ade13dac81bbe1"
+    },
+    "pft-original-fit-recovery/original_fit/D_rho1e-06_beta16.json": {
+      "bytes": 52806,
+      "sha256": "a4a5a2dd550562d4c82a73d1eb61595d0b8366b5c47539488bfb3b2cea3ee85d"
+    },
+    "pft-original-fit-recovery/original_fit/B_rho1e-06_beta16.json": {
+      "bytes": 4029,
+      "sha256": "7f0f3bdd6cbe97258de9059b50691bf4523b23c87a985f6425b682aa8245f5bf"
+    },
+    "pft-original-fit-recovery/original_fit/D_rho1e-01_beta256.json": {
+      "bytes": 52739,
+      "sha256": "719863a790a228909b0777abab7efc390a68f1be889d3a88166e23a5bdba02e5"
+    },
+    "pft-original-fit-recovery/original_fit/D_rho1e-06_beta256.json": {
+      "bytes": 52837,
+      "sha256": "b865f7a3ec4590ce8cedbba50e96737dc4135f116d89642eb1a21f9f03c7b927"
+    },
+    "pft-newton-target/N_rho1e-01_beta16.json": {
+      "bytes": 6007,
+      "sha256": "ea74a66636a0731ee7efe14ef039a9b71b011518c8bb3d450212a135543f0476"
+    },
+    "pft-newton-target/N_rho1e-01_beta256.json": {
+      "bytes": 6047,
+      "sha256": "c940c716a74acd34f769795e11eda1ba792565eea308ea6e600cb4bc0b32b486"
+    },
+    "pft-newton-target/N_rho1e-06_beta16.json": {
+      "bytes": 6018,
+      "sha256": "a74100a81900b0b273b3525511b952273c98d2199b27e4b1f4bdfc03203124d8"
+    },
+    "pft-newton-target/N_rho1e-06_beta256.json": {
+      "bytes": 6061,
+      "sha256": "697957703453f99deef084ac34266f440837d5a4b9185357fd6fdd58915ebf41"
+    },
+    "pft-newton-target/N_rho1e-01_beta1.json": {
+      "bytes": 6865,
+      "sha256": "9824d883dc851ab46354ebd4896db29a5de0a08da033f6383a851ec73fd21433"
+    },
+    "pft-newton-target/N_rho1e-06_beta1.json": {
+      "bytes": 7747,
+      "sha256": "03cf011c4b77f78421ed0274a0eca234f6638f5fd490b027833005c7ad5593b7"
+    },
+    "pft-newton-target/N_rho1e-03_beta1.json": {
+      "bytes": 7733,
+      "sha256": "debd619ac9af0048a31379c3946af07167266567b6bc9ca83d186fbadff12083"
+    },
+    "pft-newton-target/N_rho1e-03_beta16.json": {
+      "bytes": 6019,
+      "sha256": "15401f8271c2aef9d552cfb5e3839c6b6fd67e3eb77d4cbff186a145391efed9"
+    },
+    "pft-newton-target/N_rho1e-03_beta256.json": {
+      "bytes": 6052,
+      "sha256": "de75e532a30282acd4e25ac5c339d59d94146eb768f59db2bcaf4d1f5f11e437"
+    },
+    "pft-v5-sources/natural_fit.py": {
+      "bytes": 16472,
+      "sha256": "4383e085391587ce082fd6836aff9de31e9b168303286d9bcf6734e638c90b32"
+    },
+    "pft-v5-sources/natural_runtime.py": {
+      "bytes": 15233,
+      "sha256": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450"
+    },
+    "pft-original-fit-recovery/audit/audit_sealed_selection.py": {
+      "bytes": 13259,
+      "sha256": "0fd6203c2b3004575abb0609664f66de66590767c83106c8aae8d4b15cfbe5d8"
+    },
+    "pft-newton-target/natural_newton_training.py": {
+      "bytes": 13943,
+      "sha256": "b2e2c38b406ce6b7294303a4c4a4ff15c4bd8e93efcf9f7c2e686e20c208d88e"
+    },
+    "pft-newton-target/ce_newton_reference.py": {
+      "bytes": 18385,
+      "sha256": "963d02e398b44c7e8eb1a615950fbbd3b6997b26ed122044c6cc739141eb8265"
+    },
+    "pft-newton-target/run_training_with_receipt.py": {
+      "bytes": 5871,
+      "sha256": "bea9eed59b7ece1af36bc1e94d428abf9bbf8f303fce3849e4f00613debf2c4d"
+    },
+    "pft-newton-target/audit_newton_training.py": {
+      "bytes": 15780,
+      "sha256": "63bda413c11f346a0ae1a597d4ef0835fb1d93d02109a14edebe544a07253d64"
+    }
+  },
+  "metrics": [
+    {
+      "id": "old_B_search",
+      "label_zh": "原 B 九候选搜索",
+      "value": 701.2246339134872,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "/method_search_seconds/B",
+      "contained_in": "old_worker",
+      "note_zh": ""
+    },
+    {
+      "id": "old_B_with_shared",
+      "label_zh": "原 B 含共享归属视图",
+      "value": 720.8288614333142,
+      "unit": "seconds",
+      "kind": "overlapping_attribution",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "/method_total_with_shared_features_seconds/B",
+      "contained_in": null,
+      "note_zh": "B、D 均含同一共享成本，不得直接相加。"
+    },
+    {
+      "id": "old_B_fit_seconds",
+      "label_zh": "原 B 拟合合计",
+      "value": 674.0823709422257,
+      "unit": "seconds",
+      "kind": "derived_sum",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "sum records[method=B] / fit_seconds",
+      "contained_in": "old_B_search",
+      "note_zh": ""
+    },
+    {
+      "id": "old_B_diagnostic_seconds",
+      "label_zh": "原 B 诊断合计",
+      "value": 1.021174031542614,
+      "unit": "seconds",
+      "kind": "derived_sum",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "sum records[method=B] / diagnostic_seconds",
+      "contained_in": "old_B_search",
+      "note_zh": ""
+    },
+    {
+      "id": "old_B_calibration_seconds",
+      "label_zh": "原 B 校准合计",
+      "value": 23.96595812123269,
+      "unit": "seconds",
+      "kind": "derived_sum",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "sum records[method=B] / calibration_seconds",
+      "contained_in": "old_B_search",
+      "note_zh": ""
+    },
+    {
+      "id": "old_B_other_candidate_seconds",
+      "label_zh": "原 B 其余合计",
+      "value": 2.1551308184862137,
+      "unit": "seconds",
+      "kind": "derived_remainder",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "sum records[method=B] / other_candidate_seconds",
+      "contained_in": "old_B_search",
+      "note_zh": ""
+    },
+    {
+      "id": "old_D_search",
+      "label_zh": "原 D 九候选搜索",
+      "value": 27.204157505882904,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "/method_search_seconds/D",
+      "contained_in": "old_worker",
+      "note_zh": ""
+    },
+    {
+      "id": "old_D_with_shared",
+      "label_zh": "原 D 含共享归属视图",
+      "value": 46.80838502570987,
+      "unit": "seconds",
+      "kind": "overlapping_attribution",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "/method_total_with_shared_features_seconds/D",
+      "contained_in": null,
+      "note_zh": "B、D 均含同一共享成本，不得直接相加。"
+    },
+    {
+      "id": "old_D_fit_seconds",
+      "label_zh": "原 D 拟合合计",
+      "value": 0.02449505589902401,
+      "unit": "seconds",
+      "kind": "derived_sum",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "sum records[method=D] / fit_seconds",
+      "contained_in": "old_D_search",
+      "note_zh": ""
+    },
+    {
+      "id": "old_D_diagnostic_seconds",
+      "label_zh": "原 D 诊断合计",
+      "value": 0.3396519301459193,
+      "unit": "seconds",
+      "kind": "derived_sum",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "sum records[method=D] / diagnostic_seconds",
+      "contained_in": "old_D_search",
+      "note_zh": ""
+    },
+    {
+      "id": "old_D_calibration_seconds",
+      "label_zh": "原 D 校准合计",
+      "value": 24.772469430230558,
+      "unit": "seconds",
+      "kind": "derived_sum",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "sum records[method=D] / calibration_seconds",
+      "contained_in": "old_D_search",
+      "note_zh": ""
+    },
+    {
+      "id": "old_D_other_candidate_seconds",
+      "label_zh": "原 D 其余合计",
+      "value": 2.0675410896074027,
+      "unit": "seconds",
+      "kind": "derived_remainder",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "sum records[method=D] / other_candidate_seconds",
+      "contained_in": "old_D_search",
+      "note_zh": ""
+    },
+    {
+      "id": "old_common_feature_seconds",
+      "label_zh": "共享特征",
+      "value": 14.735726951854303,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "/common_feature_seconds",
+      "contained_in": "old_shared",
+      "note_zh": ""
+    },
+    {
+      "id": "old_common_statistics_seconds",
+      "label_zh": "共享统计",
+      "value": 0.4687094329856336,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "/common_statistics_seconds",
+      "contained_in": "old_shared",
+      "note_zh": ""
+    },
+    {
+      "id": "old_shared_observation_serialization_seconds",
+      "label_zh": "共享序列化",
+      "value": 4.3997911349870265,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "/shared_observation_serialization_seconds",
+      "contained_in": "old_shared",
+      "note_zh": ""
+    },
+    {
+      "id": "old_shared",
+      "label_zh": "原共享成本（仅计一次）",
+      "value": 19.604227519826964,
+      "unit": "seconds",
+      "kind": "derived_sum",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "feature + statistics + serialization",
+      "contained_in": "old_worker",
+      "note_zh": ""
+    },
+    {
+      "id": "old_load",
+      "label_zh": "原载入与内部资格计时",
+      "value": 0.2201340610627085,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "/model/load_hash_qualification_seconds",
+      "contained_in": "old_worker",
+      "note_zh": "模型/config文件哈希在此计时开始前，不能将此值作为全部哈希成本。"
+    },
+    {
+      "id": "old_control",
+      "label_zh": "原数值控制实验",
+      "value": 2.53709315485321,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "/control/total_control_seconds",
+      "contained_in": "old_worker",
+      "note_zh": ""
+    },
+    {
+      "id": "old_worker_remainder",
+      "label_zh": "原 worker 未单列余量",
+      "value": 3.615119921742007,
+      "unit": "seconds",
+      "kind": "derived_remainder",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "worker - B - D - shared - load - control",
+      "contained_in": "old_worker",
+      "note_zh": ""
+    },
+    {
+      "id": "old_worker",
+      "label_zh": "原 fit 内部 worker",
+      "value": 754.405366076855,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+      "pointer_or_formula": "/total_fit_worker_seconds",
+      "contained_in": "old_child",
+      "note_zh": ""
+    },
+    {
+      "id": "old_child",
+      "label_zh": "原 fit 外层墙钟",
+      "value": 756.572633423144,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-cost-baselines/ORIGINAL_FIT_STDOUT_COMPLETE.jsonl",
+      "pointer_or_formula": "JSONL[20]/receipt/wall_seconds",
+      "contained_in": null,
+      "note_zh": "已含 fit worker 及所有子项。"
+    },
+    {
+      "id": "old_child_remainder",
+      "label_zh": "原外层减内部余量",
+      "value": 2.167267346289009,
+      "unit": "seconds",
+      "kind": "derived_remainder",
+      "source": "pft-cost-baselines/ORIGINAL_FIT_STDOUT_COMPLETE.jsonl",
+      "pointer_or_formula": "receipt.wall_seconds - selection.total_fit_worker_seconds",
+      "contained_in": "old_child",
+      "note_zh": ""
+    },
+    {
+      "id": "old_audit_internal",
+      "label_zh": "原 selection 审计内部",
+      "value": 4.68134108511731,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-original-fit-recovery/audit/SELECTION_INDEPENDENT_AUDIT.json",
+      "pointer_or_formula": "/audit_seconds_separate_from_fit",
+      "contained_in": "old_audit_wrapper",
+      "note_zh": ""
+    },
+    {
+      "id": "old_audit_wrapper",
+      "label_zh": "原 selection 审计包装计时",
+      "value": 4.8339702459052205,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-cost-baselines/original_fit_recovery/AUDIT_EXECUTION_RECEIPT.json",
+      "pointer_or_formula": "/wall_seconds",
+      "contained_in": null,
+      "note_zh": "fit 之后独立工作；内部审计时间已包含。不可自行扩展为含归档传输。"
+    },
+    {
+      "id": "N_candidates",
+      "label_zh": "N 九候选训练",
+      "value": 3.754110587295145,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-newton-target/NEWTON_TRAINING_FROZEN.json",
+      "pointer_or_formula": "/supplement_training_candidate_seconds",
+      "contained_in": "N_worker",
+      "note_zh": ""
+    },
+    {
+      "id": "N_shared",
+      "label_zh": "N 缓存重构与 parent oracle",
+      "value": 0.9222331589553505,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-newton-target/NEWTON_TRAINING_FROZEN.json",
+      "pointer_or_formula": "/shared_reconstruction_and_parent_oracle_seconds",
+      "contained_in": "N_worker",
+      "note_zh": ""
+    },
+    {
+      "id": "N_fit_seconds",
+      "label_zh": "N 求解器 fit合计",
+      "value": 3.233116898452863,
+      "unit": "seconds",
+      "kind": "derived_sum",
+      "source": "pft-newton-target/NEWTON_TRAINING_FROZEN.json",
+      "pointer_or_formula": "sum records / fit_seconds",
+      "contained_in": "N_candidates",
+      "note_zh": ""
+    },
+    {
+      "id": "N_preconditioner_seconds",
+      "label_zh": "N 预条件构建合计",
+      "value": 0.0024475203827023506,
+      "unit": "seconds",
+      "kind": "derived_sum",
+      "source": "pft-newton-target/NEWTON_TRAINING_FROZEN.json",
+      "pointer_or_formula": "sum records / preconditioner_seconds",
+      "contained_in": "N_candidates",
+      "note_zh": ""
+    },
+    {
+      "id": "N_other_candidate_seconds",
+      "label_zh": "N 其他候选成本合计",
+      "value": 0.5185461684595793,
+      "unit": "seconds",
+      "kind": "derived_remainder",
+      "source": "pft-newton-target/NEWTON_TRAINING_FROZEN.json",
+      "pointer_or_formula": "sum records / other_candidate_seconds",
+      "contained_in": "N_candidates",
+      "note_zh": ""
+    },
+    {
+      "id": "N_worker_remainder",
+      "label_zh": "N worker 未单列余量",
+      "value": 2.1678118486888707,
+      "unit": "seconds",
+      "kind": "derived_remainder",
+      "source": "pft-newton-target/NEWTON_TRAINING_FROZEN.json",
+      "pointer_or_formula": "worker - candidates - shared",
+      "contained_in": "N_worker",
+      "note_zh": ""
+    },
+    {
+      "id": "N_worker",
+      "label_zh": "N 训练内部 worker",
+      "value": 6.844155594939366,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-newton-target/NEWTON_TRAINING_FROZEN.json",
+      "pointer_or_formula": "/total_training_supplement_seconds",
+      "contained_in": "N_child",
+      "note_zh": ""
+    },
+    {
+      "id": "N_child",
+      "label_zh": "N 训练子进程墙钟",
+      "value": 7.655841812957078,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-newton-target/EXECUTION_RECEIPT.json",
+      "pointer_or_formula": "/wall_seconds",
+      "contained_in": null,
+      "note_zh": "Child process wall includes startup/import/training/grid reports/final seal; wrapper prerequisite checks and remote deployment are separate."
+    },
+    {
+      "id": "N_child_remainder",
+      "label_zh": "N 子进程减内部余量",
+      "value": 0.8116862180177122,
+      "unit": "seconds",
+      "kind": "derived_remainder",
+      "source": "pft-newton-target/EXECUTION_RECEIPT.json",
+      "pointer_or_formula": "receipt.wall_seconds - training.total_training_supplement_seconds",
+      "contained_in": "N_child",
+      "note_zh": ""
+    },
+    {
+      "id": "N_audit",
+      "label_zh": "N 独立训练审计窗口",
+      "value": 0.708315356168896,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json",
+      "pointer_or_formula": "/audit_wall_seconds_separate_from_training",
+      "contained_in": null,
+      "note_zh": "From before NumPy import through all reads/recomputations/final pin checks; output serialization and process startup are additional."
+    },
+    {
+      "id": "N_qualification",
+      "label_zh": "N 16 项资格内部套件",
+      "value": 0.3828279781155288,
+      "unit": "seconds",
+      "kind": "measured",
+      "source": "pft-newton-target/QUALIFICATION.json",
+      "pointer_or_formula": "/seconds",
+      "contained_in": null,
+      "note_zh": "资格开销单列；不是整个进程 wall。"
+    },
+    {
+      "id": "old_fit_cpu_user_seconds",
+      "label_zh": "old_fit cpu_user_seconds",
+      "value": 2349.482318,
+      "unit": "seconds",
+      "kind": "separate_resource_metric",
+      "source": "pft-cost-baselines/ORIGINAL_FIT_STDOUT_COMPLETE.jsonl",
+      "pointer_or_formula": "cpu_user_seconds",
+      "contained_in": null,
+      "note_zh": "CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。"
+    },
+    {
+      "id": "old_fit_cpu_system_seconds",
+      "label_zh": "old_fit cpu_system_seconds",
+      "value": 500.33876,
+      "unit": "seconds",
+      "kind": "separate_resource_metric",
+      "source": "pft-cost-baselines/ORIGINAL_FIT_STDOUT_COMPLETE.jsonl",
+      "pointer_or_formula": "cpu_system_seconds",
+      "contained_in": null,
+      "note_zh": "CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。"
+    },
+    {
+      "id": "old_fit_maximum_child_rss_kib",
+      "label_zh": "old_fit maximum_child_rss_kib",
+      "value": 1909052,
+      "unit": "KiB",
+      "kind": "separate_resource_metric",
+      "source": "pft-cost-baselines/ORIGINAL_FIT_STDOUT_COMPLETE.jsonl",
+      "pointer_or_formula": "maximum_child_rss_kib",
+      "contained_in": null,
+      "note_zh": "CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。"
+    },
+    {
+      "id": "N_training_cpu_user_seconds",
+      "label_zh": "N_training cpu_user_seconds",
+      "value": 14.3185,
+      "unit": "seconds",
+      "kind": "separate_resource_metric",
+      "source": "pft-newton-target/EXECUTION_RECEIPT.json",
+      "pointer_or_formula": "cpu_user_seconds",
+      "contained_in": null,
+      "note_zh": "CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。"
+    },
+    {
+      "id": "N_training_cpu_system_seconds",
+      "label_zh": "N_training cpu_system_seconds",
+      "value": 2.6882159999999997,
+      "unit": "seconds",
+      "kind": "separate_resource_metric",
+      "source": "pft-newton-target/EXECUTION_RECEIPT.json",
+      "pointer_or_formula": "cpu_system_seconds",
+      "contained_in": null,
+      "note_zh": "CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。"
+    },
+    {
+      "id": "N_training_maximum_child_rss_kib",
+      "label_zh": "N_training maximum_child_rss_kib",
+      "value": 1024216,
+      "unit": "KiB",
+      "kind": "separate_resource_metric",
+      "source": "pft-newton-target/EXECUTION_RECEIPT.json",
+      "pointer_or_formula": "maximum_child_rss_kib",
+      "contained_in": null,
+      "note_zh": "CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。"
+    },
+    {
+      "id": "N_audit_audit_process_cpu_user_seconds",
+      "label_zh": "N_audit audit_process_cpu_user_seconds",
+      "value": 2.077182,
+      "unit": "seconds",
+      "kind": "separate_resource_metric",
+      "source": "pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json",
+      "pointer_or_formula": "audit_process_cpu_user_seconds",
+      "contained_in": null,
+      "note_zh": "CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。"
+    },
+    {
+      "id": "N_audit_audit_process_cpu_system_seconds",
+      "label_zh": "N_audit audit_process_cpu_system_seconds",
+      "value": 0.399842,
+      "unit": "seconds",
+      "kind": "separate_resource_metric",
+      "source": "pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json",
+      "pointer_or_formula": "audit_process_cpu_system_seconds",
+      "contained_in": null,
+      "note_zh": "CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。"
+    },
+    {
+      "id": "N_audit_audit_process_maximum_rss_kib",
+      "label_zh": "N_audit audit_process_maximum_rss_kib",
+      "value": 148916,
+      "unit": "KiB",
+      "kind": "separate_resource_metric",
+      "source": "pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json",
+      "pointer_or_formula": "audit_process_maximum_rss_kib",
+      "contained_in": null,
+      "note_zh": "CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。"
+    }
+  ],
+  "candidate_aggregates": {
+    "B": {
+      "candidates": 9,
+      "converged": 0,
+      "calibration_eligible": 0,
+      "candidate_seconds": 701.2246339134872,
+      "fit_seconds": 674.0823709422257,
+      "preconditioner_seconds": null,
+      "diagnostic_seconds": 1.021174031542614,
+      "calibration_seconds": 23.96595812123269,
+      "other_candidate_seconds": 2.1551308184862137
+    },
+    "D": {
+      "candidates": 9,
+      "converged": 9,
+      "calibration_eligible": 6,
+      "candidate_seconds": 27.204157505882904,
+      "fit_seconds": 0.02449505589902401,
+      "preconditioner_seconds": null,
+      "diagnostic_seconds": 0.3396519301459193,
+      "calibration_seconds": 24.772469430230558,
+      "other_candidate_seconds": 2.0675410896074027
+    },
+    "N": {
+      "candidates": 9,
+      "converged": 9,
+      "calibration_eligible": null,
+      "candidate_seconds": 3.754110587295145,
+      "fit_seconds": 3.233116898452863,
+      "preconditioner_seconds": 0.0024475203827023506,
+      "diagnostic_seconds": null,
+      "calibration_seconds": null,
+      "other_candidate_seconds": 0.5185461684595793
+    }
+  },
+  "candidate_count": 27,
+  "original_choice_preserved": {
+    "B": "parent",
+    "D": "D_rho1e-06_beta16"
+  },
+  "original_B_failed_convergence_cost_retained_seconds": 701.2246339134872,
+  "original_scientific_observations": {
+    "calibration_adaptation": {
+      "batches": 32,
+      "input_token_visits": 65536,
+      "prompts": 512,
+      "seconds": 1.380851128604263
+    },
+    "calibration_protection": {
+      "batches": 8,
+      "input_token_visits": 16384,
+      "prompts": 128,
+      "seconds": 0.2775662529747933
+    },
+    "training_adaptation": {
+      "batches": 128,
+      "input_token_visits": 262144,
+      "prompts": 2048,
+      "seconds": 9.428913043811917
+    },
+    "training_protection": {
+      "batches": 16,
+      "input_token_visits": 32768,
+      "prompts": 256,
+      "seconds": 0.7174062579870224
+    }
+  },
+  "scientific_backbone_input_tokens_before_new_stages": 376832,
+  "original_loader_probe_tokens_separate": 32,
+  "Newton_training_new_backbone_tokens": 0,
+  "oracle_work": {
+    "B_fit_objective_evaluations": 19818,
+    "B_postfit_objective_evaluations": 18,
+    "D_postfit_objective_evaluations": 18,
+    "Newton_core_categories": {
+      "objective_gradient": 50,
+      "hessian_vector": 85,
+      "directional_projection": 32,
+      "line_difference": 32
+    },
+    "Newton_core_sum": 199,
+    "Newton_original_CE_training_postchecks": 9,
+    "Newton_training_mixed_plus_postchecks": 208,
+    "Newton_candidate_audit_checks": 9,
+    "Newton_shared_parent_audit_checks": 1,
+    "Newton_future_reserved_installed_checks_not_yet_actual": 9,
+    "Newton_candidate_total_including_future_reserved": 226,
+    "caution": "Mixed categories are unequal-cost work; future reservations are not actual execution; shared checks are separate."
+  },
+  "covered_disjoint_recorded_windows": {
+    "metric_ids": [
+      "old_child",
+      "old_audit_wrapper",
+      "N_child",
+      "N_audit"
+    ],
+    "sum_seconds": 769.7707608381752,
+    "qualification_internal_seconds_separate": 0.3828279781155288,
+    "is_end_to_end_total": false,
+    "is_project_elapsed_wall": false,
+    "caution": "Four separate windows only. Newton audit is an internal partial window. Later stages, setup, prior research, pre/post hashing and transfer not completely covered."
+  },
+  "pending_stages_and_unmeasured_overhead": [
+    {
+      "id": "Newton_calibration",
+      "status": "awaiting_actual_terminal_receipt",
+      "seconds": null,
+      "needed": "NEWTON_SELECTION_FROZEN or failure + wrapper receipt; all 9 candidate costs; attempted/completed head rows and loader work",
+      "copied_history_not_to_recount": "original fit; Newton training; qualification; training audit"
+    },
+    {
+      "id": "original_four_arm_final",
+      "status": "awaiting_actual_terminal_receipt",
+      "seconds": null,
+      "needed": "FINAL_RESULTS + per-example SHA + wrapper; 4 arm counts and actual generation tokens",
+      "copied_history_not_to_recount": "original fit/search/shared/model/control"
+    },
+    {
+      "id": "Newton_two_arm_final",
+      "status": "awaiting_actual_terminal_receipt",
+      "seconds": null,
+      "needed": "NEWTON_FINAL_RESULTS or failure + per-example SHA + old result SHA + wrapper; completed and attempted work; parent/cross-arm gates",
+      "copied_history_not_to_recount": "all old, Newton training, calibration, audit and qualification costs"
+    },
+    {
+      "id": "wrapper_hashing_and_transfer",
+      "status": "not_completely_measured",
+      "seconds": null,
+      "needed": "pre/post hashing scopes and overall wrapper; measured deployment/archive/readback if available; no inference from RPC wait"
+    },
+    {
+      "id": "earlier_setup_preparation_research",
+      "status": "outside_restored_stage_baseline",
+      "seconds": null,
+      "needed": "actual separate records before a project end-to-end claim"
+    },
+    {
+      "id": "Newton_audit_startup_and_serialization",
+      "status": "outside_internal_audit_window",
+      "seconds": null,
+      "needed": "outer receipt if available, no rerun"
+    },
+    {
+      "id": "qualification_process_overhead",
+      "status": "outside_internal_suite_timer",
+      "seconds": null,
+      "needed": "outer receipt if available, no rerun"
+    }
+  ],
+  "no_double_count_rules": [
+    "Never add an envelope to its components.",
+    "Count shared original acquisition/statistics/serialization once.",
+    "Preserve every B failure and the first N candidate.",
+    "Historical copied fields are references, not new work.",
+    "CPU seconds and RSS are separate from wall.",
+    "Reserved future work is not actual work.",
+    "Transfer bytes and RPC poll waits are not measured execution seconds.",
+    "Retain failed elapsed/attempted counts; unknown is null, never zero."
+  ],
+  "reconciliation": {
+    "passed": true,
+    "checks": [
+      {
+        "check": "one_original_terminal_receipt",
+        "passed": true
+      },
+      {
+        "check": "original_fit_exit0_immutable_and_selection_pinned",
+        "passed": true
+      },
+      {
+        "check": "original_audit_exit0_passed_and_pinned",
+        "passed": true
+      },
+      {
+        "check": "Newton_training_receipt_pinned_exit0_unchanged",
+        "passed": true
+      },
+      {
+        "check": "Newton_independent_audit_passed_and_pinned",
+        "passed": true
+      },
+      {
+        "check": "original_B_cost_preserved",
+        "passed": true
+      },
+      {
+        "check": "Newton_qualification_16_complete",
+        "passed": true
+      },
+      {
+        "check": "B_rho1e-01_beta256_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "B_rho1e-01_beta1_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "D_rho1e-01_beta1_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "B_rho1e-01_beta16_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "D_rho1e-01_beta16_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "D_rho1e-03_beta1_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "B_rho1e-06_beta1_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "B_rho1e-06_beta256_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "D_rho1e-06_beta1_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "B_rho1e-03_beta1_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "D_rho1e-03_beta256_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "B_rho1e-03_beta256_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "D_rho1e-03_beta16_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "B_rho1e-03_beta16_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "D_rho1e-06_beta16_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "B_rho1e-06_beta16_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "D_rho1e-01_beta256_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "D_rho1e-06_beta256_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "N_rho1e-01_beta16_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "N_rho1e-01_beta256_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "N_rho1e-06_beta16_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "N_rho1e-06_beta256_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "N_rho1e-01_beta1_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "N_rho1e-06_beta1_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "N_rho1e-03_beta1_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "N_rho1e-03_beta16_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "N_rho1e-03_beta256_report_matches_seal",
+        "passed": true
+      },
+      {
+        "check": "all_18_stdout_candidate_costs_match",
+        "passed": true
+      },
+      {
+        "check": "B_candidate_sum",
+        "passed": true
+      },
+      {
+        "check": "D_candidate_sum",
+        "passed": true
+      },
+      {
+        "check": "N_candidate_sum",
+        "passed": true
+      },
+      {
+        "check": "B_shared_attribution",
+        "passed": true
+      },
+      {
+        "check": "D_shared_attribution",
+        "passed": true
+      },
+      {
+        "check": "Newton_actual_mixed_call_reconciliation",
+        "passed": true
+      },
+      {
+        "check": "Newton_candidate_audit_budget_reconciliation",
+        "passed": true
+      },
+      {
+        "check": "original_observer_shape_count_consistency",
+        "passed": true
+      },
+      {
+        "check": "Newton_new_forward_zero",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_B_search",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_B_with_shared",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_B_fit_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_B_diagnostic_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_B_calibration_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_B_other_candidate_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_D_search",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_D_with_shared",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_D_fit_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_D_diagnostic_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_D_calibration_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_D_other_candidate_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_common_feature_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_common_statistics_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_shared_observation_serialization_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_shared",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_load",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_control",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_worker_remainder",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_worker",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_child",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_child_remainder",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_audit_internal",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_audit_wrapper",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_candidates",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_shared",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_fit_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_preconditioner_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_other_candidate_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_worker_remainder",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_worker",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_child",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_child_remainder",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_audit",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_qualification",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_fit_cpu_user_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_fit_cpu_system_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_old_fit_maximum_child_rss_kib",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_training_cpu_user_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_training_cpu_system_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_training_maximum_child_rss_kib",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_audit_audit_process_cpu_user_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_audit_audit_process_cpu_system_seconds",
+        "passed": true
+      },
+      {
+        "check": "finite_nonnegative_N_audit_audit_process_maximum_rss_kib",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/audit/SELECTION_INDEPENDENT_AUDIT.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-cost-baselines/original_fit_recovery/AUDIT_EXECUTION_RECEIPT.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-cost-baselines/ORIGINAL_FIT_STDOUT_COMPLETE.jsonl",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/NEWTON_TRAINING_FROZEN.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/EXECUTION_RECEIPT.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/QUALIFICATION.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/B_rho1e-01_beta256.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/B_rho1e-01_beta1.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/D_rho1e-01_beta1.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/B_rho1e-01_beta16.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/D_rho1e-01_beta16.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/D_rho1e-03_beta1.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/B_rho1e-06_beta1.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/B_rho1e-06_beta256.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/D_rho1e-06_beta1.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/B_rho1e-03_beta1.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/D_rho1e-03_beta256.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/B_rho1e-03_beta256.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/D_rho1e-03_beta16.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/B_rho1e-03_beta16.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/D_rho1e-06_beta16.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/B_rho1e-06_beta16.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/D_rho1e-01_beta256.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/original_fit/D_rho1e-06_beta256.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/N_rho1e-01_beta16.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/N_rho1e-01_beta256.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/N_rho1e-06_beta16.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/N_rho1e-06_beta256.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/N_rho1e-01_beta1.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/N_rho1e-06_beta1.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/N_rho1e-03_beta1.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/N_rho1e-03_beta16.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/N_rho1e-03_beta256.json",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-v5-sources/natural_fit.py",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-v5-sources/natural_runtime.py",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-original-fit-recovery/audit/audit_sealed_selection.py",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/natural_newton_training.py",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/ce_newton_reference.py",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/run_training_with_receipt.py",
+        "passed": true
+      },
+      {
+        "check": "source_unchanged_pft-newton-target/audit_newton_training.py",
+        "passed": true
+      }
+    ]
+  },
+  "final_quality_and_end_to_end_advantage": "not_yet_assessed"
+}

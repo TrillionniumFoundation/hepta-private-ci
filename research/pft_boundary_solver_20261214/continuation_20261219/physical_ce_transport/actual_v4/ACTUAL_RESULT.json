@@ -1,0 +1,71 @@
+{
+  "schema": "pft.physical-v4.public-result.v1",
+  "status": "PREPARATION_ACCEPTED_CLOUD_JOB_CANCELLED_BEFORE_DISPATCH",
+  "scientific_success": false,
+  "successful_physical_owner_count": 1,
+  "successful_cloud_owner_responses": 0,
+  "fully_aggregated_rounds": 0,
+  "ledger_events": 49,
+  "local_commands": 8,
+  "last_command_returncode": 2,
+  "last_error": "fixed_cloud_runtime_no_longer_exists",
+  "original_job": {
+    "job_id": "40786f27-b476-4151-abff-22965b6185c4",
+    "state": "cancelled",
+    "submit_attempts": 0,
+    "dispatched_at": null,
+    "worker_pid": null,
+    "worker_start_ticks": null,
+    "local_only_cancel": true,
+    "cloud_receipt": null,
+    "cloud_execution_stopped": false
+  },
+  "pre_cancellation_original_key_observation": {
+    "found": true,
+    "ledger_present": true,
+    "state": "queued",
+    "submit_attempts": 0
+  },
+  "Q_proposal": {
+    "source_freeze_sha256": "e04bdff8aa4a90dd47d51bbb80c9a4baf142c1040de9b864639772b7e5ebc9cd",
+    "accepted_iteration": 1,
+    "original_threshold": 4.3195969151363185e-08,
+    "original_residual": 5.2936711695621166e-08,
+    "accepted_residual": 3.063241491130381e-08,
+    "direction_sha256": "d78945baad46e1b0df167eb5e25b407012775cdad717fc50eea1ff9bfd56d80d",
+    "alpha_solution_computed": false
+  },
+  "cost": {
+    "cost_scope_complete_for_all_cloud_process_cpu": false,
+    "full_remote_process_cpu_seconds": null,
+    "initial_deployment_included": true,
+    "initial_deployment_receipt": {
+      "bytes": 9238,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v4/INITIAL_DEPLOYMENT.json",
+      "sha256": "88cb7344ecd65fbe88e9182a67c89a75e150878aca7dc9a4494ca76df1627984",
+      "totals_not_automatically_combined": true
+    },
+    "known_successful_cloud_jobs": 0,
+    "local_command_stderr_bytes": 0,
+    "local_command_stdout_bytes": 2389,
+    "local_commands": 8,
+    "network_wire_bytes_measured": false,
+    "scope": "ledger begins in this supervisor; root PTY startup and prior staging remain separate; do not sum overlapping wall intervals",
+    "sum_known_cloud_process_wall_seconds": 0,
+    "sum_local_command_cpu_seconds": 4.089544999999999,
+    "sum_local_command_wall_seconds": 9.399814479751512,
+    "supervisor_cpu_seconds": 0.512648269,
+    "supervisor_session_wall_seconds": 10.212612729985267
+  },
+  "cancellation_wall_seconds": 0.8822903980035335,
+  "source_evidence": {
+    "archive_sha256": "9de9607ffd5593a4fd6ff4449420787d95efaa0a432d7a251f854a2a6c1e6bcd",
+    "archive_bytes": 509409,
+    "archive_members": 123,
+    "raw_member_bytes": 768292,
+    "stop_sha256": "491ab5fa4bd08248c3da4c1d33f3b193bdf7518ec34dc0331011d71059fe3ecd",
+    "ledger_sha256": "86e97091452cba77654f7047aa02c072c289e9b1930c35f69ee47d2f74797b55",
+    "independent_review_sha256": "8da0b6983ee004646a38186eb4a80902d7b29efb3de351b1b84577095657955a"
+  },
+  "scope": "Known local preparation and ROG round0 succeeded; original cloud submission never dispatched and was atomically retired. No dual-owner result or speedup; no unknown experiment replay."
+}

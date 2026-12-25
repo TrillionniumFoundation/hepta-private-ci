@@ -1,0 +1,55 @@
+hia-asm.v1 hepta.hia.program.v8 pft_int16_gate128_v1
+fn read_signed16(source:readbuf,index:usize) -> (i64) effects(read,trap) entry(entry)
+block entry(source:readbuf,index:usize)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(index,one)
+  lo:u8 = buffer.load(source,index)
+  hi:u8 = buffer.load(source,next)
+  low:i64 = int.cast(lo) {"mode":"wrap"}
+  high:i64 = int.cast(hi) {"mode":"wrap"}
+  base:i64 = const() {"value":256}
+  signbit:i64 = const() {"value":32768}
+  modulus:i64 = const() {"value":65536}
+  highpart:i64 = int.mul.checked(high,base)
+  unsigned:i64 = int.add.checked(low,highpart)
+  negative:bool = compare.ge(unsigned,signbit)
+  signed:i64 = int.sub.checked(unsigned,modulus)
+  value:i64 = select(negative,signed,unsigned)
+  ret(value)
+end
+fn pft_gate128(query:readbuf,center:readbuf,radius_squared:i64) -> (u32) effects(read,trap) entry(entry)
+block entry(query:readbuf,center:readbuf,radius_squared:i64)
+  qlen:usize = buffer.len(query)
+  clen:usize = buffer.len(center)
+  required:usize = const() {"value":256}
+  izero:usize = const() {"value":0}
+  zero:i64 = const() {"value":0}
+  badq:bool = compare.ne(qlen,required)
+  badc:bool = compare.ne(clen,required)
+  badr:bool = compare.lt(radius_squared,zero)
+  badlength:bool = bool.or(badq,badc)
+  invalid:bool = bool.or(badlength,badr)
+  branch invalid invalid_input() loop(query,center,radius_squared,izero,zero)
+block loop(q:readbuf,c:readbuf,r:i64,index:usize,total:i64)
+  size:usize = const() {"value":256}
+  more:bool = compare.lt(index,size)
+  branch more body(q,c,r,index,total) done(r,total)
+block body(qb:readbuf,cb:readbuf,rb:i64,at:usize,acc:i64)
+  qvalue:i64 = call(qb,at) {"function":"read_signed16"}
+  cvalue:i64 = call(cb,at) {"function":"read_signed16"}
+  difference:i64 = int.sub.checked(qvalue,cvalue)
+  square:i64 = int.mul.checked(difference,difference)
+  updated:i64 = int.add.checked(acc,square)
+  two:usize = const() {"value":2}
+  next:usize = int.add.checked(at,two)
+  jump loop(qb,cb,rb,next,updated)
+block done(radius:i64,distance2:i64)
+  active:bool = compare.lt(distance2,radius)
+  yes:u32 = const() {"value":1}
+  no:u32 = const() {"value":0}
+  result:u32 = select(active,yes,no)
+  ret(result)
+block invalid_input()
+  invalid_code:u32 = const() {"value":2}
+  ret(invalid_code)
+end

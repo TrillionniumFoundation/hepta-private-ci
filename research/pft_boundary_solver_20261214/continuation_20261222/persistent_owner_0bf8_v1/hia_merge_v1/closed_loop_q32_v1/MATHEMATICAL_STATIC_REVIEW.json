@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.pft.hia.closed-loop-static-mathematical-review.v1",
+  "date": "2026-12-22",
+  "reviewer": "theory_continuation",
+  "source_blobs": {
+    "manifest": "9d7fcaa159615d1251fd700efcb4a3ce48e9444f",
+    "independent_math": "fa6dca82d53ff7f93f4fcc549441e3dc1ad08feb",
+    "run_closedloop": "6df4995a2c01da7e58c0f00f2c0a181a5e0601b1",
+    "verify_closedloop": "eea902e521f0a3e35ef85b25fe08ab83dbb47d1f",
+    "protocol": "2d5772e9fdf207bce661b7d5125c0250f1ce34a7",
+    "theory": "4d4c4ffd23df7f808b0219fef79bff5e2a8b86fe"
+  },
+  "status": "STATIC_MATHEMATICS_AND_FEEDBACK_DATAFLOW_PASS",
+  "blocking_mathematical_defects": [],
+  "performed": {
+    "source_read": true,
+    "new_scientific_execution": false,
+    "gradient_evaluation": false,
+    "native_execution": false,
+    "new_data_read": false,
+    "git_ref_change": false
+  },
+  "confirmed": [
+    "Each owner receives the current actual returned-native Q32 state divided by 2^32; the representation is exact within the integer state guards.",
+    "Fresh owner round/input SHA/compute count/cached=false checks bind the gradient operands to the current state.",
+    "Only native returns drive next state; bigint oracle is checked independently and does not substitute state.",
+    "The saved verifier binds all native input/return records, state transitions, per-owner quantization and independent F64 trajectory.",
+    "Exact binary-rational nearest-even quantization and full-product bigint oracle are independent of the native quotient/remainder implementation.",
+    "The isqrt-based lower/upper rational norm brackets satisfy checked squared inequalities.",
+    "rho=max(0,map_upper-q*distance_lower) gives a valid finite observed-trajectory recurrence with q=5/13 and initial distance zero.",
+    "Exact squared checks compare actual next error with the recursively built envelope.",
+    "The verifier checks nonnegative stored weights/targets before exact curvature accounting, separately constructs legacy-field and literal stored-KL bounds, and gates on alpha*L<=1+q for both. This review does not claim the data-dependent gate has already passed.",
+    "The target-mass derivative discrepancy is separately bounded and is not substituted for unknown exp/BLAS/summation errors.",
+    "Ordinary NumPy/scalar disagreement is labeled an implementation discrepancy, not a true-gradient error bound.",
+    "No speedup, large-model training or physical multi-host consensus conclusion is supported by this fixture."
+  ],
+  "clarification_recommended": {
+    "location": "run_closedloop.py and verify_closedloop.py terminal scope strings",
+    "content": "Name the reported residual as the legacy p-target field residual. If stored teacher mass differs from one, it is not the literal saved-KL derivative. A mathematical literal-KL gap would additionally require the mass correction and an upper bound on unknown ordinary floating gradient error.",
+    "requires_changing_registered_update_or_data": false,
+    "existing_context": "THEORY_ZH.md section 1 already makes the distinction; recommendation makes standalone result JSON equally clear."
+  },
+  "scope": "Static inspection only. No acceptance gate or trajectory outcome has been evaluated. Execution still requires root source freeze and explicit GO."
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "hepta-reward-uniformization-jvp-protocol-v1",
+  "date": "2026-12-14",
+  "freeze_scope": "Cloud re-execution is prospective to this frozen protocol; local exploratory and development runs preceded this file.",
+  "objective": "Check exact-arithmetic cumulative-reward and JVP tail bounds for finite generator actions, including the nonconservative augmentation in the pinned HCSN _flow. No full-model claim.",
+  "seed": 20261214,
+  "cases": {
+    "binary64": 86,
+    "random_matrices": 24,
+    "hcsn_single_step": 54,
+    "hcsn_segmented_operator_only": 8,
+    "high_precision_rational": 18,
+    "scalar_sharpness": 4,
+    "invalid_plan_rejections": 5
+  },
+  "case_selection": "Fixed source enumerations; no input/result selection during cloud run.",
+  "dependencies": [
+    "Python >=3.10",
+    "NumPy",
+    "SciPy",
+    "mpmath"
+  ],
+  "resources": {
+    "device": "CPU",
+    "gpu_required": false,
+    "threads": 1,
+    "network_required": false,
+    "target_timeout_seconds": 120
+  },
+  "references": [
+    "SciPy expm of doubled augmented block",
+    "SciPy expm_frechet",
+    "central finite difference at h=2e-5 and h=1e-5",
+    "independent full augmented-matrix Poisson polynomial",
+    "mpmath 70 decimal digits for exact rational cases"
+  ],
+  "criteria": {
+    "binary64_bounds": "Each measured error <= analytic truncation bound + 5e-11 * max(1, reference value and direction infinity norms). The comparison margin is not part of the theorem and is not a proved roundoff enclosure.",
+    "high_precision": "Each measured error <= exact Poisson-tail expression + 1e-60 * max(1, errors, bounds), all evaluated at 70 digits; raw largest positive excess is also reported.",
+    "sharpness": "Correct scalar reward and derivative tail equality error < 2e-15 for N=0,1,2,5; using state tail for reward fails in all four.",
+    "polynomial_agreement": "Largest raw augmented polynomial mismatch < 2e-12.",
+    "two_reference_agreement": "Block expm vs expm_frechet maximum mismatch < 2e-10.",
+    "fine_accuracy": "Among frozen order>=32 cases, each state/reward/JVP maximum error < 5e-9.",
+    "finite_difference": "All recorded two-step FD discrepancies < 5e-7.",
+    "invalid_plans": "Exactly five invalid plan constructions reject."
+  },
+  "source_provenance": {
+    "open_gap": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "6b6cb63eeefb81cce3a7f1e1be4f62664fca62d3",
+      "path": "qualification/pft-single-input-20261213/ANALYTIC_TANGENT_ROUTE.zh-CN.md",
+      "section": "4: cumulative-reward augmentation is not conservative"
+    },
+    "hcsn_capsule": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "97239878a7f239161a3e7ce0846456b9a621ef0e",
+      "path": "qualification/pft_six_experiments_20261125/actual_hcsn/runtime_capsule.tar.gz",
+      "git_blob": "56f916ea0d84eb249debc0bda67359d4adc1ef09",
+      "model_py_sha256": "aabc7a29ebfdaed592ebd4a16d7e4db927a6a88cb7247d4b334fd7299eab8576",
+      "generator_py_sha256": "a41e840088282586545b4f84cccbbf0fe22471dd158b45283cda8002fc25d876"
+    }
+  },
+  "limitations": [
+    "HCSN cases are a pinned formula transcription, not native execution.",
+    "Rate, duration, truncation order and substeps are frozen before taking a direction.",
+    "QVI/remap/end-to-end network chain rules are outside this check.",
+    "No floating roundoff theorem, finite-volume convergence theorem, inverse identifiability, decentralized training quality or speedup is claimed.",
+    "Raw augmented mode matches repeated truncated augmentation. Preserve mode is a separate explicitly selected algorithm with the same exact limit."
+  ],
+  "development_record": "The first 79-case local run compared 70-digit equalities with bare <= and failed twice at the final arithmetic bit. Its original results are retained. The comparison now reports a separately declared 1e-60 margin; no mathematical bound or sampled input was changed to mask a violation. Multi-step raw-augmentation coverage was then added."
+}

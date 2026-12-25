@@ -1,0 +1,21 @@
+{
+  "profile": "pft.pythia14m.natural-readout.v1",
+  "protocol_blob": "83c79896d3411dfa47125d8ae3e2651ee86d9c48",
+  "files": {
+    "natural_protocol.py": "098f86c867ff59be83292d997f544616f4b091e2",
+    "prepare_natural_inputs.py": "8d6e13150ad98094495da76d464ab6a0beb826c8",
+    "natural_objectives.py": "f76908e043e7814a233dd35685198e48a9aa5e77",
+    "natural_runtime.py": "23c6136369b1b21f344baf87ea05fa8e56b48a62",
+    "natural_fit.py": "dcbcc1ba4267fb1803c57b5dadb6fb0b2a4d6324",
+    "natural_evaluate.py": "9524b12bbfc0763a72f872c8c499a109b4f258f1",
+    "test_natural_worker.py": "c4977a2e5a3550d43e8745818dc1e129679f86c8"
+  },
+  "qualification_only_before_root_fit_gate": true,
+  "notes": [
+    "Compute SHA256 and verify each Git blob identity after materializing exactly these bytes.",
+    "SOURCE_FREEZE.json must contain profile,protocol_blob,files:{name:{sha256,git_blob}},packages:{torch,numpy,transformers,safetensors,tokenizers,... actual distribution versions}.",
+    "Run source compile and python test_natural_worker.py in isolated cwd with OMP_NUM_THREADS=MKL_NUM_THREADS=OPENBLAS_NUM_THREADS=4.",
+    "Do not fit or evaluate before split manifest/source freeze/loader receipts are reviewed; preparation and numerical unit qualification are permitted."
+  ],
+  "amendment": "Numerical repair for observed synthetic LBFGS gradient stall: optimize mathematically identical JB minus constant parent NLL via expm1/log1p, safe row fallback to unmodified logsumexp. Original full objective/gradient and 1e-7 acceptance unchanged, global budget unchanged. Nineteen tests include independent value/gradient equivalence over zero, moderate and large updates plus real previous failure. Boundary fix: use strict |u|<40; equality uses original logsumexp derivative. Twenty tests include exact +/-40 and adjacent binary64 values under actual clamp semantics and the permitted zero-at-boundary derivative convention."
+}

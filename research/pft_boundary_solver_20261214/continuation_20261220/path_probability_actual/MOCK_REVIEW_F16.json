@@ -1,0 +1,21 @@
+{
+  "schema": "pft.path-probability-actual-F16-loader-review.v1",
+  "tests": 15,
+  "passed": true,
+  "failures": [],
+  "errors": [],
+  "wall_seconds": 5.3648277550018975,
+  "process_cpu_seconds": 4.936002177000001,
+  "max_rss_kib": 238740,
+  "actual_model_runs": 0,
+  "real_candidate_npz_numerical_reads": 0,
+  "F16_test": "Real pinned F16 checkpoint header recorded in test; small synthetic F16/F32 file readback compared word-for-word to torch2.10.0+cpu float32 promotion; no model tensor data was used.",
+  "sources": {
+    "run_model_experiment.py": "0a748834d361279c1e63d78028bd0853e681e5f6a7cd39eaff9276ca1452c1f7",
+    "execute_registered.py": "381aaf3384f856486089bcf30dd5f0740eca68a3fe47c80f4b29c39b85fb7feb",
+    "test_actual_runner.py": "fc30270fc9fda4bc24d9f09a3d840dd0b168761ebdb792676cae58a2f184eab2",
+    "registration.py": "74b1a86376c8cb1783df270c9a46185beec024a9c2ed7757af2bc001e335c523",
+    "runner_helpers.py": "f832ce157226aa94de111f2ca0a5cd6941bc787ecfacbb666456ddef4f6fbc7e"
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+}

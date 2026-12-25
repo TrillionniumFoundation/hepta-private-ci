@@ -1,0 +1,206 @@
+{
+  "schema": "hepta.shared-moment-reference.root-readback.v1",
+  "passed": true,
+  "checks_passed": 32,
+  "checks": [
+    {
+      "id": "raw_0_complete",
+      "passed": true
+    },
+    {
+      "id": "raw_0_bytes",
+      "passed": true
+    },
+    {
+      "id": "raw_0_digest",
+      "passed": true
+    },
+    {
+      "id": "raw_1_complete",
+      "passed": true
+    },
+    {
+      "id": "raw_1_bytes",
+      "passed": true
+    },
+    {
+      "id": "raw_1_digest",
+      "passed": true
+    },
+    {
+      "id": "raw_2_complete",
+      "passed": true
+    },
+    {
+      "id": "raw_2_bytes",
+      "passed": true
+    },
+    {
+      "id": "raw_2_digest",
+      "passed": true
+    },
+    {
+      "id": "raw_3_complete",
+      "passed": true
+    },
+    {
+      "id": "raw_3_bytes",
+      "passed": true
+    },
+    {
+      "id": "raw_3_digest",
+      "passed": true
+    },
+    {
+      "id": "receipt_original_byte_equality",
+      "passed": true
+    },
+    {
+      "id": "exit_zero",
+      "passed": true
+    },
+    {
+      "id": "nested_receipt_equal",
+      "passed": true
+    },
+    {
+      "id": "receipt_digest_bound",
+      "passed": true
+    },
+    {
+      "id": "12_tests_no_skip",
+      "passed": true
+    },
+    {
+      "id": "source_pins_and_unchanged",
+      "passed": true
+    },
+    {
+      "id": "shared_moment_reachability.py_bytes",
+      "passed": true
+    },
+    {
+      "id": "shared_moment_reachability.py_sha256",
+      "passed": true
+    },
+    {
+      "id": "shared_moment_reachability.py_blob_binding",
+      "passed": true
+    },
+    {
+      "id": "test_shared_moment_reachability.py_bytes",
+      "passed": true
+    },
+    {
+      "id": "test_shared_moment_reachability.py_sha256",
+      "passed": true
+    },
+    {
+      "id": "test_shared_moment_reachability.py_blob_binding",
+      "passed": true
+    },
+    {
+      "id": "freeze_shared_moment_reference.py_bytes",
+      "passed": true
+    },
+    {
+      "id": "freeze_shared_moment_reference.py_sha256",
+      "passed": true
+    },
+    {
+      "id": "freeze_shared_moment_reference.py_blob_binding",
+      "passed": true
+    },
+    {
+      "id": "stdout_evidence_equal",
+      "passed": true
+    },
+    {
+      "id": "6561_cases",
+      "passed": true
+    },
+    {
+      "id": "72_merge_decisions",
+      "passed": true
+    },
+    {
+      "id": "target_energy_required_counterexample",
+      "passed": true
+    },
+    {
+      "id": "no_model_training_claim",
+      "passed": true
+    }
+  ],
+  "test_execution": "Original Mac Python 3.14.3 arm64 execution, 12 unit tests; no rerun by this review",
+  "root_review_execution": "functions JavaScript V8 independent digest and receipt binding",
+  "source_math_review": {
+    "pseudoinverse": "C+^T(C+ S C+^T)^-1 C+, with four exact Moore-Penrose identities",
+    "reachability": "genuine paired rows; residual=0; rank(B)=rank(S); full-rank endpoint determinant positive; otherwise extend with positive orientation",
+    "witness": "FS=B; tr(FSF^T)-2<F,B>+e=0; det(F)>0",
+    "oracle_independence": "2x2 raw column determinants and stacked-row minors do not call S/B/e diagnosis; returned witnesses checked against raw rows"
+  },
+  "verified_evidence": {
+    "exhaustive_2x2": {
+      "entry_set": [
+        -1,
+        0,
+        1
+      ],
+      "initial_matrices": 81,
+      "target_matrices": 81,
+      "pair_cases": 6561,
+      "independent_oracle": "raw column determinants and stacked-row 2x2 minors",
+      "verdict_counts": {
+        "reachable": 1409,
+        "linear_relations_incompatible": 2384,
+        "rank_collapse": 1616,
+        "orientation_reversal": 1152
+      },
+      "all_raw_endpoint_witnesses_checked": true
+    },
+    "matrix_shard_merge": {
+      "dimension": 4,
+      "paired_rows": 22,
+      "shards": 4,
+      "shard_sizes": [
+        5,
+        6,
+        5,
+        6
+      ],
+      "merge_orders": 24,
+      "binary_tree_shapes": 3,
+      "complete_decisions_checked": 72,
+      "raw_row_endpoint_checks_per_decision": 22,
+      "known_positive_determinant_map_recovered": true,
+      "all_exact_statistics_equal": true,
+      "inputs_unchanged": true
+    },
+    "same_S_B_different_e": {
+      "gram": [
+        [
+          "2"
+        ]
+      ],
+      "cross": [
+        [
+          "2"
+        ]
+      ],
+      "target_energies": [
+        "2",
+        "4"
+      ],
+      "residuals": [
+        "0",
+        "2"
+      ],
+      "different_verdicts": true
+    }
+  },
+  "source_truth_authenticated": false,
+  "sample_overlap_verified": false,
+  "general_energy_optimum_computed": false,
+  "real_model_training_executed": false
+}

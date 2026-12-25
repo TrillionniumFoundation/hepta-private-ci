@@ -1,0 +1,49 @@
+{
+  "local_executor_reset": {
+    "effect": "/tmp toolchain and dependency cache disappeared; workspace source and first-patch evidence survived",
+    "first_patch_suite_rerun": false
+  },
+  "fallback": {
+    "host": "mac",
+    "reason": "workspace capacity was insufficient for a persistent local toolchain; reused observed installed Rust 1.96.0 and just 1.58.0",
+    "global_toolchain_default_changed": false
+  },
+  "auxiliary_jobs": [
+    {
+      "host": "rog",
+      "job_id": "1a277ff8a81-10ced-1c610",
+      "purpose": "read-only toolchain inspection",
+      "status": "unobserved",
+      "reason": "no eligible reachable endpoint",
+      "configured_timeout_seconds": 45,
+      "scope": "read-only inspection; no training or build launched"
+    },
+    {
+      "host": "mac",
+      "job_id": "1a27801c056-10ced-1c63f",
+      "purpose": "unneeded isolated just download",
+      "state": "timed_out",
+      "exit_code": 124,
+      "timed_out": true,
+      "output_complete": true
+    },
+    {
+      "host": "mac",
+      "job_id": "1a27800f495-10ced-1c62e",
+      "purpose": "installed toolchain inventory",
+      "state": "succeeded",
+      "exit_code": 0,
+      "timed_out": false,
+      "output_complete": true
+    },
+    {
+      "host": "mac",
+      "job_id": "1a2780447e1-10ced-1c674",
+      "purpose": "standard just path inspection",
+      "state": "succeeded",
+      "exit_code": 0,
+      "timed_out": false,
+      "output_complete": true
+    }
+  ]
+}

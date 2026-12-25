@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.pft.native-input-bundles.v1",
+  "input_manifest_sha256": "2804fae32da5db685e13fd815d251558051445adf5ed5c40a8fd1181cb03010b",
+  "native_execution_observed": false,
+  "original_file_count": 34,
+  "archives": [
+    {
+      "file": "core_small.tar.gz",
+      "bytes": 529951,
+      "sha256": "8df3a31891f727ecfb1d4f0d3657b7516ab58151f7083319906a790abf224d91",
+      "contains": [
+        "COST_REVIEW.zh-CN.md",
+        "INPUT_MANIFEST.json",
+        "REAL_MOMENT_REVIEW.zh-CN.md",
+        "pythia_width_1.expected_candidate.json",
+        "pythia_width_1.json",
+        "pythia_width_1.provenance.json",
+        "pythia_width_1.reconstructed_diagnosis.json",
+        "pythia_width_1.shard.json",
+        "pythia_width_16.expected_candidate.json",
+        "pythia_width_16.json",
+        "pythia_width_16.provenance.json",
+        "pythia_width_16.reconstructed_diagnosis.json",
+        "pythia_width_16.shard.json",
+        "pythia_width_32.expected_candidate.json",
+        "pythia_width_32.json",
+        "pythia_width_32.provenance.json",
+        "pythia_width_32.reconstructed_diagnosis.json",
+        "pythia_width_32.shard.json",
+        "pythia_width_4.expected_candidate.json",
+        "pythia_width_4.json",
+        "pythia_width_4.provenance.json",
+        "pythia_width_4.reconstructed_diagnosis.json",
+        "pythia_width_4.shard.json",
+        "pythia_width_64.expected_candidate.json",
+        "pythia_width_64.provenance.json",
+        "reject_different_row_oracle.json",
+        "reject_duplicate_sample.json",
+        "reject_legacy_profile_new_witness.json",
+        "reject_noncanonical_integer.json",
+        "reject_stale_source_head.json",
+        "reject_tampered_diagonal.json"
+      ],
+      "git_blob_sha": "edfec59e92f696ceb7f06924367a8f77ea83006f"
+    },
+    {
+      "file": "width64_0.tar.gz",
+      "bytes": 778416,
+      "sha256": "dbd598ef95b902572210b9d8e674c3637ce363cdba897ad756fd21e9c29173ae",
+      "contains": [
+        "pythia_width_64.json"
+      ],
+      "git_blob_sha": "08fcbfa94829a27e23b327efac9056e5f44aa300"
+    },
+    {
+      "file": "width64_1.tar.gz",
+      "bytes": 702815,
+      "sha256": "1f9092e1e624d5bf3ff30db3441e7003728b5e6333d23e5bf6a51e3ce881291a",
+      "contains": [
+        "pythia_width_64.shard.json"
+      ],
+      "git_blob_sha": "e6060e2e25d8f244b159c317868604d039edd82f"
+    },
+    {
+      "file": "width64_2.tar.gz",
+      "bytes": 607160,
+      "sha256": "99e91616b1f281537b049367f264e2ecae5f3a371bebee043b9b3ae7fe07aa80",
+      "contains": [
+        "pythia_width_64.reconstructed_diagnosis.json"
+      ],
+      "git_blob_sha": "9592054485617d3e51a92c7f80d7711f0cdb765b"
+    }
+  ],
+  "restore": "Extract all four archives into the same directory. All members are regular files under native_inputs/. core_small plus width64_0 contain everything needed by run_native_fixtures.py; the other two archives preserve redundant source packet and reconstructed diagnosis. Verify archive SHA256 and INPUT_MANIFEST before execution."
+}

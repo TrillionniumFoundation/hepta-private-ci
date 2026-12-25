@@ -1,0 +1,40 @@
+{
+  "schema": "dense_existing_teacher_inventory_protocol_v1",
+  "purpose": "Only identify retained full teacher logits; no new optimization or model observation.",
+  "sources": {
+    "shared_parent": "4095e7464e7def4124941ec1febfac5b5a6d2fa3359082e801671ce1b6681a98",
+    "parent_statistics": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc",
+    "field": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c"
+  },
+  "expected_teacher": {
+    "shape": [
+      33,
+      50304
+    ],
+    "dtype": "float32",
+    "sha256": "2308ecd07a0aa6c1ae334c72def1a37999fa12f8a92869f6c8c4ec7adf93028a"
+  },
+  "checks": [
+    "source byte hashes before and after",
+    "teacher hidden/labels/prompt/writable",
+    "selected logits and true-label logits bitwise",
+    "FIELD centers and labels"
+  ],
+  "budget": {
+    "runs": 1,
+    "timeout_seconds": 30,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "threads": 1
+  },
+  "limits": {
+    "model_calls": 0,
+    "actual_dense_solves": 0,
+    "new_corpus_reads": 0,
+    "new_iid_arrays": 0,
+    "source_writes": 0,
+    "raw_logit_publication": false
+  },
+  "f64_logsumexp_diagnostics": "Not rigorous function-error enclosures; never certify exact mass from rounded f.",
+  "failure_policy": "Retain identity failure; no substitute source, model retry or fitting."
+}

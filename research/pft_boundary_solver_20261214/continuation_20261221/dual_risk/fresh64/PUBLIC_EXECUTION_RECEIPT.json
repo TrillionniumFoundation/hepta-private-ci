@@ -1,0 +1,126 @@
+{
+  "schema": "pft.fresh64.public-execution-receipt.v1",
+  "source_commit": "ee85c4e1b2ebaaed3767d0fd8ae8e7ff9a083992",
+  "seal_commit": "72b654d35af87e3374f6376c51d6dd3853bbcddb",
+  "sealed_manifest_sha256": "06a2484e613d533c1e82ea7d3dd4f96993f42e58ea70fe30a2e634387e5971eb",
+  "execution_identity_sha256": "1cd302cde6669450d0f1bb387fded2963688e61bbc2684b40cd75e7af906177d",
+  "private_runtime_receipt_sha256": "1e0c1d13228970ae4768d667a4c0301b77d60dcda001aad89a6eed573acfb173",
+  "private_original_result_sha256": "f30e45f6e6095d1fff3c4d0b1449f9ccd5ad40690ae090a5c2698c3cdc10ac4a",
+  "public_manifest_sha256": "3af3baede63192f27785f34910ab2fb9fed121c86c05f5c0106680f435658f1e",
+  "public_zip_sha256": "8b5b150ab1ab4bbe81d282f90aa92cc671f675301a96969019dd08ed9a376e19",
+  "public_zip_bytes": 581005,
+  "remote_git_source_and_manifest_verified": true,
+  "deployment_and_default_preflight_passed": true,
+  "actual_execute_requests": 1,
+  "automatic_retries": 0,
+  "terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true
+  },
+  "scientific_execution": {
+    "complete": true,
+    "scientific_success": false,
+    "primary_candidate": "design951",
+    "final_parent_restored": true,
+    "final_parent_state_sha256": "ebb22308c7b862665b14e718abd8c2e8d5552a48fbd00ce421dd05ea0aa19f51",
+    "started_utc": "2026-12-21T07:09:03.468410+00:00",
+    "finished_utc": "2026-12-21T07:09:11.343042+00:00",
+    "wall_seconds": 7.874628072837368,
+    "cpu_seconds": 10.554258118,
+    "max_rss_kib": 699076,
+    "model_counts": {
+      "backbone_calls_started": 276,
+      "backbone_calls": 276,
+      "head_calls_started": 276,
+      "head_calls": 276,
+      "prompts_started": 936,
+      "prompts": 936,
+      "input_tokens_started": 123504,
+      "input_tokens": 123504
+    },
+    "candidate_fits": 0,
+    "reverse_ad_calls": 0,
+    "model_file_writes": 0,
+    "candidate_selection_from_fresh64": false,
+    "fresh64_parent_calls": 4,
+    "new64_tokenizations_started": 1,
+    "new64_tokenizations_completed": 1
+  },
+  "arm_outcomes": [
+    {
+      "id": "design951",
+      "evaluated": true,
+      "parent_restored": true,
+      "scientific_success": false,
+      "failed_gates": [
+        "fresh64"
+      ],
+      "errors": []
+    },
+    {
+      "id": "lp",
+      "evaluated": true,
+      "parent_restored": true,
+      "scientific_success": false,
+      "failed_gates": [
+        "protection",
+        "fresh64"
+      ],
+      "errors": []
+    },
+    {
+      "id": "kappa10",
+      "evaluated": true,
+      "parent_restored": true,
+      "scientific_success": false,
+      "failed_gates": [
+        "exposed96",
+        "fresh64",
+        "effective_risk96",
+        "actual_risk96"
+      ],
+      "errors": []
+    }
+  ],
+  "runtime_stderr": "`torch_dtype` is deprecated! Use `dtype` instead!\n",
+  "read_only_transport_errors_preserved": [
+    {
+      "operation": "preflight_log_read",
+      "error_code": "INVALID_ARGUMENT",
+      "scientific_execution_retried": false
+    },
+    {
+      "operation": "actual_results_small_file_batch_read",
+      "error_code": "INVALID_ARGUMENT",
+      "scientific_execution_retried": false
+    }
+  ],
+  "retrieval": {
+    "chunk_count": 12,
+    "chunk_sha256_verified": true,
+    "archive_sha256_verified": true,
+    "public_whitelist_file_count": 6,
+    "all_public_file_sizes_and_sha256_verified": true,
+    "original_public_and_private_bytes_unchanged": true
+  },
+  "independent_review": {
+    "file": "INDEPENDENT_ACTUAL_REVIEW_V3.json",
+    "sha256": "7b2d12a907b96341a4c155656b289e81b07956ab58319fa106f04084a18a4204",
+    "verification_passed": true,
+    "check_count": 1112,
+    "failed_checks": [],
+    "model_calls": 0,
+    "candidate_fits": 0
+  },
+  "privacy": {
+    "host_login_paths_omitted": true,
+    "raw_job_session_identity_omitted": true,
+    "raw_private_receipts_published": false
+  },
+  "private_preflight_receipt_sha256": "98ca3898ccd88f6c86718a418bf4d9143e8aab89a88a8e26a0d6f9e9678302b5"
+}

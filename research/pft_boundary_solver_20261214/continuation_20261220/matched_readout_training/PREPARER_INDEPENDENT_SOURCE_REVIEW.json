@@ -1,0 +1,70 @@
+{
+  "schema": "pft.matched-preparer-independent-source-review.v1",
+  "date": "2026-12-20",
+  "decision": "No remaining implementation blocker found in the reviewed narrow repair; no actual input execution performed.",
+  "scope": "source-only independent review; no NPZ/model reads or scientific worker calls",
+  "unchanged_files": {
+    "matched_readout.py": {
+      "bytes_equal": true,
+      "sha256": "998eac9485fe8dc20c6652be54aef9952eab48b2397dbd6cb99f410cf6be7ef2"
+    },
+    "run_registered_arrays.py": {
+      "bytes_equal": true,
+      "sha256": "8f5952842a0c5d0aa72a113b0feab70e19a4b633618af2dd50d186bbd723e577"
+    },
+    "run_registered_study.py": {
+      "bytes_equal": true,
+      "sha256": "e7ac3fcb16756616f18e4f402dc2c7a2fce33dbc08200ad7372ce682ae1277e0"
+    },
+    "PROTOCOL.json": {
+      "bytes_equal": true,
+      "sha256": "8b21ca2fa35b52f786afc310e4b42df0ddd1765dee3d87adf58a80284728fb7c"
+    }
+  },
+  "unchanged_original_functions": [
+    "new_json",
+    "bound_json",
+    "bind_file",
+    "flag_value",
+    "terminal_metadata",
+    "verify_registration",
+    "copy_candidate",
+    "verify_binding_map",
+    "finish_preparation",
+    "prepare",
+    "build_copies",
+    "main"
+  ],
+  "changed_original_functions": [
+    "verify_upstream"
+  ],
+  "added_functions": [
+    "synthetic_check"
+  ],
+  "examined_source_sha256": {
+    "prepare_registered_inputs.py": "1df4c619729b591f497db0de3abe941a8c81511f4c466f64bbd1572b8d6feddd",
+    "check_preparation.py": "0c7a0ad428bce70f6730d63e50d462c1ab02d3af51f612ef302d37ce0b477872"
+  },
+  "findings": [
+    "The missing __main__ entry point and synthetic_check dispatch are now implemented.",
+    "UPSTREAM explicitly maps to the preserved original absolute directory; Git verification uses that upstream tree's own repository.",
+    "terminal_metadata, all receipt/model/output/script absolute identity checks, copy_candidate, preparation, final verification and manifest quarantine functions remain AST-identical.",
+    "The new synthetic suite confines np.load to fresh temporary fixtures, guards against access to update/parent_rows/installed_rows, injects source/input/output binding failures, checks common P and EOS/dtypes, and tests negative probability observations without case selection."
+  ],
+  "test_provenance": {
+    "implementer_reported_synthetic_checks": 28,
+    "implementer_reported_passed": true,
+    "independent_reviewer_reran_full_suite": false,
+    "independent_reviewer_performed_AST_and_byte_checks": true
+  },
+  "unchanged_execution_requirements": [
+    "New source must execute in a Git checkout containing the published source freeze and matching committed bytes.",
+    "Freeze must include the repaired preparer and its check_preparation.py dependency in addition to existing source/protocol files.",
+    "Original UPSTREAM directory, historical commit and receipt-bound model/output/script absolute paths must remain available; this repair does not make them relocatable."
+  ],
+  "actual_saved_arrays_read": 0,
+  "checkpoint_reads": 0,
+  "model_forwards": 0,
+  "registered_workers_launched": 0,
+  "old_sources_modified": false
+}

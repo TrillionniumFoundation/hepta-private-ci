@@ -1,0 +1,1770 @@
+{
+  "all_targets_solved": false,
+  "automatic_retry": false,
+  "complete": false,
+  "correction_result_artifact": {
+    "file_bytes": 145040,
+    "filename": "correction/CORRECTION_RESULT.json",
+    "sha256": "84a092c6a7609193b70073b963fed49dedddeacee5a6c98c74b74504948d922e"
+  },
+  "cost": {
+    "cpu_seconds": 155.50268795600002,
+    "peak_rss": {
+      "bytes": 942759936,
+      "source": "getrusage process-lifetime peak RSS; Linux KiB converted to bytes"
+    },
+    "scope": "complete ML checks, loader, old J reads, correction and restoration; launcher/outer costs separate",
+    "wall_seconds": 106.55567902000621
+  },
+  "counts": {
+    "evaluated_candidate_points": 36,
+    "loader_probes_reported_separately": true,
+    "ordinary": {
+      "calls_completed": 38,
+      "calls_started": 38,
+      "input_token_visits_started": 9728,
+      "prompts_started": 76
+    },
+    "parent_controls": 2,
+    "section_and_installation": {
+      "candidate_installations_completed": 36,
+      "candidate_installations_started": 36,
+      "new_jvp_calls": 0,
+      "new_reverse_autograd_calls": 0,
+      "section_linear_solves_completed": 36,
+      "section_linear_solves_started": 36
+    }
+  },
+  "external_source_admission_sha256": "6778f5da36b3c3c5be47447082999812458bab7bc1ece124a7fcfcbf453822fa",
+  "final_data_loaded": false,
+  "initial_parent_state_verified": true,
+  "input_source_admission_artifact": {
+    "file_bytes": 6284,
+    "filename": "INPUT_AND_SOURCE_ADMISSION.json",
+    "sha256": "df428a68079eb5578ffc8e239333ab38767a8bcf0237bd7b6e0672b971528c76"
+  },
+  "jacobian_F64_array_bytes": 225083392,
+  "jacobian_admission_artifact": {
+    "file_bytes": 38213,
+    "filename": "JACOBIAN_ADMISSION.json",
+    "sha256": "62fd7881b2fe8d9f0372c838af09a88d7da005ae2f4461ec7959868d01aea5dd"
+  },
+  "jacobian_parameter_blocks": 76,
+  "kernel_change_or_curvature_bound_inferred_without_measurement": false,
+  "loader": {
+    "actual_internal_probes": {
+      "backbone_calls": 2,
+      "input_token_visits": 32,
+      "maximum_abs_error": 6.67572021484375e-06,
+      "relative_frobenius": 3.8371154824518617e-07,
+      "synthetic_loader_probe_only": true,
+      "top1_equal": true
+    },
+    "calls_completed": 1,
+    "calls_started": 1
+  },
+  "model": {
+    "attention": "eager",
+    "canonical_last_readout_parity": {
+      "backbone_calls": 2,
+      "input_token_visits": 32,
+      "maximum_abs_error": 6.67572021484375e-06,
+      "relative_frobenius": 3.8371154824518617e-07,
+      "synthetic_loader_probe_only": true,
+      "top1_equal": true
+    },
+    "device": "cpu",
+    "dtype": "float32",
+    "head_shape": [
+      50304,
+      128
+    ],
+    "immutable_parameters_sha256": "89f6f7eaf75bf1eca207ee5774d386fec1ffeb2463e88b33f4ad30bf2da122ad",
+    "interop_threads": 1,
+    "load_hash_qualification_seconds": 0.6183757120743394,
+    "numpy": "2.3.5",
+    "parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590",
+    "parent_parameter_sha256": "edeca2746be8839e6938fefa033d682dfc03768bcffd29b87adf602fcac4af09",
+    "python": "3.12.3",
+    "safetensors": "0.7.0",
+    "stored_model_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "threads": 4,
+    "torch": "2.13.0+cpu",
+    "transformers": "4.57.3"
+  },
+  "new_training_or_quality_claim": false,
+  "original_reference_data_modified": false,
+  "parent_parameters_and_buffers_restored": true,
+  "parent_state": {
+    "full_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+    "full_parameter_sha256": "edeca2746be8839e6938fefa033d682dfc03768bcffd29b87adf602fcac4af09",
+    "restorations": 37,
+    "verified": true
+  },
+  "protocol_completed": true,
+  "protocol_id": "pft-frozen-j-nonlinear-correction-20261219-v1",
+  "reference_result_sha256": "ad2d6ba62ba031f6e453c173a59c5c66a91a7ee8adf5100bcb343652cbfb831d",
+  "schema": "pft.frozen-j-correction.execution-result.v1",
+  "source_manifest_sha256": "603920f7dc873ca6acf6b6c09d85ed175ce79268755553f51577e2ae6ecd8d4e",
+  "summary": {
+    "RN32_contraction_proved": false,
+    "all_targets_solved": false,
+    "arms": {
+      "epsilon_1e-2__inverse": {
+        "cpu_seconds": 54.747974231,
+        "epsilon": 0.01,
+        "evaluated_points": 12,
+        "name": "epsilon_1e-2__inverse",
+        "parent_restored": true,
+        "points": [
+          {
+            "actual_log_probs": [
+              -2.4700550551725344,
+              -2.9732626388078467
+            ],
+            "dual_coefficients": [
+              8.706313471552976e-08,
+              1.0675603248508942e-08
+            ],
+            "first_inference_difference_from_original": [
+              0.0,
+              0.0
+            ],
+            "index": 0,
+            "installation_details_artifact": {
+              "file_bytes": 84880,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-2__inverse__point_00.json",
+              "sha256": "abc905a39189b6ad5ad07e0e2833dc985e7f8109883ff04d917dd80c14101ed5"
+            },
+            "installed_parameter_buffer_sha256": "1e877bf0b089af0636809be0159cf5b012c60586f2e7da28c3fd113126cdad82",
+            "label": "epsilon_1e-2__inverse__point_00",
+            "maximum_section_norm": 0.0282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369626,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-2__inverse__point_00.npz",
+              "sha256": "72cdc32645c1585acf5f28d7c2280c61442af1b004598e9112342e7d7f56a89f"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.000418080626722693,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.01414213562373095,
+            "section_z": [
+              0.01,
+              0.01
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -1.8933780272512024e-06,
+              -0.0004180763393932807
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.470035992107271,
+              -2.9737799465397927
+            ],
+            "dual_coefficients": [
+              8.706984400110165e-08,
+              1.0206087907616493e-08
+            ],
+            "index": 1,
+            "installation_details_artifact": {
+              "file_bytes": 84880,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-2__inverse__point_01.json",
+              "sha256": "76b40383c6876bc55eba5234f961c90121ea1f021d94314ae43444da2e8a6b82"
+            },
+            "installed_parameter_buffer_sha256": "07db8916c41ae041dcadb0d08eb5c2697c16bff0a3408bdea017f168fae8f09f",
+            "label": "epsilon_1e-2__inverse__point_01",
+            "maximum_section_norm": 0.0282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369614,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-2__inverse__point_01.npz",
+              "sha256": "d0067bcac196a143a08bdaaf536f74d8a865f00651c17aee436a78b18ef4c82e"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00010142012513965866,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.013848299428522991,
+            "section_z": [
+              0.009998106621972749,
+              0.00958192366060672
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -2.09564432904763e-05,
+              9.923139255274549e-05
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4701857821719813,
+              -2.9732304172488107
+            ],
+            "dual_coefficients": [
+              8.688069264016254e-08,
+              1.0318721401688904e-08
+            ],
+            "index": 2,
+            "installation_details_artifact": {
+              "file_bytes": 84894,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-2__inverse__point_02.json",
+              "sha256": "066ed2d5fc18adad4e2eaa11184361a2120402dcd480ce226413f1b74f570824"
+            },
+            "installed_parameter_buffer_sha256": "73c91634f25de6d427388bdfe6ff49b16c9324163f5c10bad4aea1b7f6051c7c",
+            "label": "epsilon_1e-2__inverse__point_02",
+            "maximum_section_norm": 0.0282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369649,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-2__inverse__point_02.npz",
+              "sha256": "5b490b0e5c4a6a514a85464e98f48517f3e86707f78cb4465d16e734ed10fcbd"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.0004683655616481047,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.013902096563155313,
+            "section_z": [
+              0.009977150178682273,
+              0.009681155053159465
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              0.00012883362141957733,
+              -0.00045029789842931933
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4699870095373777,
+              -2.974173265872226
+            ],
+            "dual_coefficients": [
+              8.803463318808476e-08,
+              9.80572657679402e-09
+            ],
+            "index": 3,
+            "installation_details_artifact": {
+              "file_bytes": 84872,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-2__inverse__point_03.json",
+              "sha256": "85503dccadb07f73abbc2a7c22521467152bbfbf9c18dd99136d85a0f7c8f028"
+            },
+            "installed_parameter_buffer_sha256": "67d41b784011bf7b1810fd6fa15289ccf0604d9dedf28573ffb26e2cc53ecc4e",
+            "label": "epsilon_1e-2__inverse__point_03",
+            "maximum_section_norm": 0.0282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369620,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-2__inverse__point_03.npz",
+              "sha256": "f42d02e26b30b627d3473114a5ec2f99518e1b89acd0b0db7ee106337ffe4363"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.0004974913891208352,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.01368720688741694,
+            "section_z": [
+              0.01010598380010185,
+              0.009230857154730146
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -6.993901318397278e-05,
+              0.0004925507249859962
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4699874771914843,
+              -2.9737502380604104
+            ],
+            "dual_coefficients": [
+              8.739437499781271e-08,
+              1.0362901406366933e-08
+            ],
+            "index": 4,
+            "installation_details_artifact": {
+              "file_bytes": 84874,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-2__inverse__point_04.json",
+              "sha256": "0d6d53614a303db3589b14799c4bd80032d1bd0f2d96abc2b0c356692651b1ed"
+            },
+            "installed_parameter_buffer_sha256": "592f94e6881cfe44fdc151a052ff19924a1e25ff4ad03678bc36aeefda7cceb9",
+            "label": "epsilon_1e-2__inverse__point_04",
+            "maximum_section_norm": 0.0282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369668,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-2__inverse__point_04.npz",
+              "sha256": "1f5f7fae0d44ddf88c823579df7e7b1796241657084d55d0ba6ee9f2442a1d83"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 9.828379921312268e-05,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.01397379174599176,
+            "section_z": [
+              0.010036044786917877,
+              0.009723407879716142
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -6.947135907742208e-05,
+              6.95229131704167e-05
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.47014535823606,
+              -2.973249451793775
+            ],
+            "dual_coefficients": [
+              8.678178950050305e-08,
+              1.044486737802252e-08
+            ],
+            "index": 5,
+            "installation_details_artifact": {
+              "file_bytes": 84866,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-2__inverse__point_05.json",
+              "sha256": "4bcf98c8d442df1fdf379696aad3f23fbed229df5b3809ab8c58ca97b7c4b4a2"
+            },
+            "installed_parameter_buffer_sha256": "9424e868279c9db9d804631ea7d5bb24626e0e6bbab2a2af5ba904c6b9215ccf",
+            "label": "epsilon_1e-2__inverse__point_05",
+            "maximum_section_norm": 0.0282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369605,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-2__inverse__point_05.npz",
+              "sha256": "49ab1938bea0e22daee8186786c14afa99d4db81eeb682c12840da304e051897"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.0004402321575394891,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.013972618917253887,
+            "section_z": [
+              0.009966573427840455,
+              0.009792930792886559
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              8.840968549828077e-05,
+              -0.0004312633534651056
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.469963390948527,
+              -2.9740461302828956
+            ],
+            "dual_coefficients": [
+              8.758047300486581e-08,
+              9.955506663807715e-09
+            ],
+            "index": 6,
+            "installation_details_artifact": {
+              "file_bytes": 84910,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-2__inverse__point_06.json",
+              "sha256": "2bfe55cbcb1a4cbda346cb359311af993296e4a3966169116b88c64ed9267f7d"
+            },
+            "installed_parameter_buffer_sha256": "c194bc33f495d3d2ca29f83cf9765197697ad0ca3994dc56e8128f73439d48d9",
+            "label": "epsilon_1e-2__inverse__point_06",
+            "maximum_section_norm": 0.0282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369701,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-2__inverse__point_06.npz",
+              "sha256": "d71c8d5d4c4bd78d1e1329cf69b3c0c1af49bf9343d007b4cf2ab3cf8db7eb39"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.0003772018640790405,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.013738395199434721,
+            "section_z": [
+              0.010054983113338736,
+              0.009361667439421453
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -9.355760203488828e-05,
+              0.00036541513565557793
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4700699349382456,
+              -2.9737218765224527
+            ],
+            "dual_coefficients": [
+              8.674035291699415e-08,
+              1.0371187641642751e-08
+            ],
+            "index": 7,
+            "installation_details_artifact": {
+              "file_bytes": 84906,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-2__inverse__point_07.json",
+              "sha256": "aefda2ec88c28d344b6302e247dcc958c77be09098b13f6ad4aecb47ddedd71b"
+            },
+            "installed_parameter_buffer_sha256": "826ce77fcf72202b243eb7d07282729a2ca53a7c9c7441de972b97a0c23d46b6",
+            "label": "epsilon_1e-2__inverse__point_07",
+            "maximum_section_norm": 0.0282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369615,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-2__inverse__point_07.npz",
+              "sha256": "0e5fbee243fca72aa884b44ee2250f3157e48f110407b77efd7798178b02da36"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 4.316138406581904e-05,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.013922863701107697,
+            "section_z": [
+              0.009961425511303848,
+              0.009727082575077031
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              1.298638768387761e-05,
+              4.116137521270602e-05
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4700891058287495,
+              -2.9731011598031865
+            ],
+            "dual_coefficients": [
+              8.685184630378358e-08,
+              1.041670006798565e-08
+            ],
+            "index": 8,
+            "installation_details_artifact": {
+              "file_bytes": 84874,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-2__inverse__point_08.json",
+              "sha256": "524145d8dff72306d1ea9be92de908290eb3c0954a0be10fe94a1c35e28c1587"
+            },
+            "installed_parameter_buffer_sha256": "758d52612e85c88a274f2df4e40e7472c42a96139e1092e77f0e157b6d182475",
+            "label": "epsilon_1e-2__inverse__point_08",
+            "maximum_section_norm": 0.0282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369612,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-2__inverse__point_08.npz",
+              "sha256": "e3cd8b0b6aef68209cb96d47383101511a107389efad9fe2d02712f879bb37bd"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.0005804467997684549,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.01396092699655148,
+            "section_z": [
+              0.009974411898987725,
+              0.009768243950289737
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              3.2157278187838756e-05,
+              -0.0005795553440535173
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4701181018252774,
+              -2.9738260325889927
+            ],
+            "dual_coefficients": [
+              8.716590802764959e-08,
+              9.763899397048042e-09
+            ],
+            "index": 9,
+            "installation_details_artifact": {
+              "file_bytes": 84871,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-2__inverse__point_09.json",
+              "sha256": "15475b08dbb00a6f96f5b09dcc2f8bc187cf6f0036799a0288a832e9a645f367"
+            },
+            "installed_parameter_buffer_sha256": "090369386412b7646789a8b72b1feface6069b10faca1b7f4a2110a2e00eb6e9",
+            "label": "epsilon_1e-2__inverse__point_09",
+            "maximum_section_norm": 0.0282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369569,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-2__inverse__point_09.npz",
+              "sha256": "c465dad47779b84662e283969b12b8a01952622821c4f815b04c3eabca047888"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00015766065421025965,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.013585412213104739,
+            "section_z": [
+              0.010006569177175564,
+              0.00918868860623622
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              6.115327471567511e-05,
+              0.00014531744175272365
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4700131496288535,
+              -2.9738291847809615
+            ],
+            "dual_coefficients": [
+              8.769363718830848e-08,
+              9.92372495119986e-09
+            ],
+            "index": 10,
+            "installation_details_artifact": {
+              "file_bytes": 84887,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-2__inverse__point_10.json",
+              "sha256": "3df0636618bf537679c3289eb382cdb308eaccc03560f11fc37df2790d3c0443"
+            },
+            "installed_parameter_buffer_sha256": "77660dcb86713ac2c45059b31cf57a499a413bb92854b9b7204fd118f4fbaed8",
+            "label": "epsilon_1e-2__inverse__point_10",
+            "maximum_section_norm": 0.0282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369718,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-2__inverse__point_10.npz",
+              "sha256": "2f759f858310d2c9c1e59b0e55e2664d4b7d724fe86381cabd9d68f0c1411514"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00015479527667274992,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.013728900330041337,
+            "section_z": [
+              0.01006772245189124,
+              0.009334006047988943
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -4.379892170813804e-05,
+              0.00014846963372150412
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4699399900938497,
+              -2.973479868214761
+            ],
+            "dual_coefficients": [
+              8.730159503428929e-08,
+              1.0092940253518214e-08
+            ],
+            "index": 11,
+            "installation_details_artifact": {
+              "file_bytes": 84892,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-2__inverse__point_11.json",
+              "sha256": "e27d971ed9286c848e002fae56f5234a949254cdf6ea4cdde41611ff3d8bd250"
+            },
+            "installed_parameter_buffer_sha256": "c9be22165b2a4218cc58118df04bb70686dc412a4170fad71a9555b472e9f55e",
+            "label": "epsilon_1e-2__inverse__point_11",
+            "maximum_section_norm": 0.0282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369609,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-2__inverse__point_11.npz",
+              "sha256": "83a75f771c197a4c4587789a11f081a02c7d3a391a83b0eb1af872d800871364"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00023241938577191472,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.013798419764349411,
+            "section_z": [
+              0.010023923530183101,
+              0.009482475681710447
+            ],
+            "status": "point_limit",
+            "target_minus_actual": [
+              -0.00011695845671200189,
+              -0.00020084693247879315
+            ],
+            "threshold": 1e-06
+          }
+        ],
+        "solved": false,
+        "status": "point_limit",
+        "target_log_probs": [
+          -2.4700569485505617,
+          -2.97368071514724
+        ],
+        "wall_seconds": 37.28149999096058
+      },
+      "epsilon_1e-3__inverse": {
+        "cpu_seconds": 42.719672027,
+        "epsilon": 0.001,
+        "evaluated_points": 12,
+        "name": "epsilon_1e-3__inverse",
+        "parent_restored": true,
+        "points": [
+          {
+            "actual_log_probs": [
+              -2.479025383173431,
+              -2.9825990885842164
+            ],
+            "dual_coefficients": [
+              8.706313471552977e-09,
+              1.0675603248508942e-09
+            ],
+            "first_inference_difference_from_original": [
+              0.0,
+              0.0
+            ],
+            "index": 0,
+            "installation_details_artifact": {
+              "file_bytes": 84745,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-3__inverse__point_00.json",
+              "sha256": "de8f9edabc04e21b63075654381922d097a02c7788485e9b80c8b2ea9f55eaad"
+            },
+            "installed_parameter_buffer_sha256": "0488fd4156a31cb400f767f446379a5c022d30f8fd7fbf46d987d125044385f1",
+            "label": "epsilon_1e-3__inverse__point_00",
+            "maximum_section_norm": 0.00282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369682,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-3__inverse__point_00.npz",
+              "sha256": "44d5b2efc711afc9157d8fb8838f03d64993e7748781ce7c31fff902999ac7c3"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 8.751724872521876e-05,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.001414213562373095,
+            "section_z": [
+              0.001,
+              0.001
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -3.1565377130782224e-05,
+              -8.16265630234625e-05
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.47908482927945,
+              -2.9824603464861683
+            ],
+            "dual_coefficients": [
+              8.434285283434522e-09,
+              9.776291646831799e-10
+            ],
+            "index": 1,
+            "installation_details_artifact": {
+              "file_bytes": 84784,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-3__inverse__point_01.json",
+              "sha256": "58667c9423b9b9817f7da1e4b278eb681ea0a69c934214cabddd371015449ea1"
+            },
+            "installed_parameter_buffer_sha256": "6f17d72884bf75fbe18605c9129a9216719b5b39b708059aa4ddaa3ffaad3795",
+            "label": "epsilon_1e-3__inverse__point_01",
+            "maximum_section_norm": 0.00282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369636,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-3__inverse__point_01.npz",
+              "sha256": "2976223c92b7a435518381a598adf526a3f34fc9b190ec20283e5bd7edd6aa3b"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00022212537411518674,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.0013346442928795458,
+            "section_z": [
+              0.0009684346228692178,
+              0.0009183734369765375
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              2.7880728888263206e-05,
+              -0.00022036866107155717
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4790510341441294,
+              -2.9825658421702075
+            ],
+            "dual_coefficients": [
+              8.690858439380872e-09,
+              7.285375348529233e-10
+            ],
+            "index": 2,
+            "installation_details_artifact": {
+              "file_bytes": 84753,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-3__inverse__point_02.json",
+              "sha256": "3703df7d544c22d56006bd8d1439ef58a768a79d1b77b450c229354ee1450c67"
+            },
+            "installed_parameter_buffer_sha256": "380a2d9ad64565daf838bd9cae9e1a67b5da57dd3f053a08b0011da927cdbb16",
+            "label": "epsilon_1e-3__inverse__point_02",
+            "maximum_section_norm": 0.00282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369639,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-3__inverse__point_02.npz",
+              "sha256": "1a54f08e891a6ddbfdc9ba62ec0997528dc5ba2446df14717094734fc33688f0"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.0001150251322786817,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.0012164928883202709,
+            "section_z": [
+              0.000996315351757481,
+              0.0006980047759049804
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -5.9144064321614565e-06,
+              -0.00011487297703238752
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4790407318139254,
+              -2.9827480431403792
+            ],
+            "dual_coefficients": [
+              8.645437959133601e-09,
+              5.998315060263424e-10
+            ],
+            "index": 3,
+            "installation_details_artifact": {
+              "file_bytes": 84781,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-3__inverse__point_03.json",
+              "sha256": "007e65a595dafcbbbff31f70d149273aeae697c674b5ffa36afad089853bf6ae"
+            },
+            "installed_parameter_buffer_sha256": "75aa8f543ad9dba6127bd81a58156ce89093289fed74a12a935eb6f1a9f5b774",
+            "label": "epsilon_1e-3__inverse__point_03",
+            "maximum_section_norm": 0.00282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369677,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-3__inverse__point_03.npz",
+              "sha256": "f25a5c30a9a4e5f273314190819c1ed398f96c6258f0ad17e48af0ba99127cbd"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 6.925345628415341e-05,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.0011493201152671403,
+            "section_z": [
+              0.0009904009453253195,
+              0.0005831317988725928
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -1.6216736636209816e-05,
+              6.732799313935445e-05
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4790824853387,
+              -2.982792003196413
+            ],
+            "dual_coefficients": [
+              8.499594068534471e-09,
+              6.7636409821242e-10
+            ],
+            "index": 4,
+            "installation_details_artifact": {
+              "file_bytes": 84757,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-3__inverse__point_04.json",
+              "sha256": "ac1847e127634ce475cc2779b4b45b73d9c4669b945f7cab6715f4268e20d9f9"
+            },
+            "installed_parameter_buffer_sha256": "d91cf9919c856fa2d1b5f5241ad7fa1a0d39db492d4c9c5d1dcb74972f823c8d",
+            "label": "epsilon_1e-3__inverse__point_04",
+            "maximum_section_norm": 0.00282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369643,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-3__inverse__point_04.npz",
+              "sha256": "553983cfd9df39c9665f7fab330f18f7046d0ae6a3b209f257dc6ba22513f950"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00011418037238132626,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.0011713807295168606,
+            "section_z": [
+              0.0009741842086891097,
+              0.0006504597920119473
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              2.553678813832505e-05,
+              0.00011128804917293067
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.479084193698785,
+              -2.9823162644705574
+            ],
+            "dual_coefficients": [
+              8.717146484493755e-09,
+              7.999496707691078e-10
+            ],
+            "index": 5,
+            "installation_details_artifact": {
+              "file_bytes": 84743,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-3__inverse__point_05.json",
+              "sha256": "29e4aac62419a629415e7acc9a5ce17ca19830f3eba47e30b7ffd833d435fffc"
+            },
+            "installed_parameter_buffer_sha256": "8a03215d38c773dc266e454b532dfcea5851ba4b052bf2feac826eaf64287901",
+            "label": "epsilon_1e-3__inverse__point_05",
+            "maximum_section_norm": 0.00282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369633,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-3__inverse__point_05.npz",
+              "sha256": "dd50e2391fb3ef2b8be5337b53945a78a0e2164d41aa58be6a294b295594994f"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.0003654676371937779,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.0012568619037298656,
+            "section_z": [
+              0.0009997209968274348,
+              0.000761747841184878
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              2.724514822327606e-05,
+              -0.00036445067668244846
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.479063835066806,
+              -2.9829336918136464
+            ],
+            "dual_coefficients": [
+              8.976180260192656e-09,
+              3.890476132897288e-10
+            ],
+            "index": 6,
+            "installation_details_artifact": {
+              "file_bytes": 84776,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-3__inverse__point_06.json",
+              "sha256": "96675e38530a8b6417f383645d7a0bc2bc8797e767da23f12b689fb2124154c9"
+            },
+            "installed_parameter_buffer_sha256": "8a419ca9d265989d9b50a4b18ffa5e181e216ace1ad47ce72aa1491749ae84b5",
+            "label": "epsilon_1e-3__inverse__point_06",
+            "maximum_section_norm": 0.00282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369625,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-3__inverse__point_06.npz",
+              "sha256": "b0233d4c8ed1a2f5379a782f36e6b8d12c98c5ec95087eb2a2ac23741c5d820c"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.0002530703812226122,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.0011011378206210102,
+            "section_z": [
+              0.0010269661450507108,
+              0.0003972971645024295
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              6.886516244364316e-06,
+              0.0002529766664065569
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.478941160910465,
+              -2.9826653745263902
+            ],
+            "dual_coefficients": [
+              9.02242197205929e-09,
+              6.728299227421521e-10
+            ],
+            "index": 7,
+            "installation_details_artifact": {
+              "file_bytes": 84755,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-3__inverse__point_07.json",
+              "sha256": "8e6afaab2b8e1532d6a4693e31bf5bd685d3f83333ab1382424ea6f5e67e9926"
+            },
+            "installed_parameter_buffer_sha256": "6162083d92a7860c6faa6f591a4ea33300940bc399b5d5f77f2b4b0ff05194a6",
+            "label": "epsilon_1e-3__inverse__point_07",
+            "maximum_section_norm": 0.00282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369695,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-3__inverse__point_07.npz",
+              "sha256": "afbaa53efcb1a01dedb575adfb1dc95926b03e2a2887b28c6e4f39976c058d4b"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00011679945311188343,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.001221354731612384,
+            "section_z": [
+              0.0010338526612950752,
+              0.0006502738309089864
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -0.00011578764009678721,
+              -1.5340620849624287e-05
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4790894753990687,
+              -2.982549932387294
+            ],
+            "dual_coefficients": [
+              8.00874062877605e-09,
+              6.620507370337669e-10
+            ],
+            "index": 8,
+            "installation_details_artifact": {
+              "file_bytes": 84763,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-3__inverse__point_08.json",
+              "sha256": "752a8fa50079175bff576ba8c2a93cd5395e7249a21d17ebd65a8c696920c264"
+            },
+            "installed_parameter_buffer_sha256": "63cdec0d39527b7245db384fdf5d731137888c9f939e8c7bf496c50cfff4ca2b",
+            "label": "epsilon_1e-3__inverse__point_08",
+            "maximum_section_norm": 0.00282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369679,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-3__inverse__point_08.npz",
+              "sha256": "c2f8566c9ab9ac53d8ab0d120cc320fbb7549c06ff2c5068ed8c00561cb94a12"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00013476693278701685,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.0011162363389462372,
+            "section_z": [
+              0.0009180650211982879,
+              0.0006349332100593621
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              3.25268485070751e-05,
+              -0.00013078275994571342
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.479010723305705,
+              -2.9827493963460867
+            ],
+            "dual_coefficients": [
+              8.301030715190547e-09,
+              5.133311042710374e-10
+            ],
+            "index": 9,
+            "installation_details_artifact": {
+              "file_bytes": 84778,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-3__inverse__point_09.json",
+              "sha256": "b3efdf1430ac4f38f4fc9abeed7c73ae9cb50eb0cedf16b9349d35622fc3251e"
+            },
+            "installed_parameter_buffer_sha256": "3fbac7ced3065392c27fde259a6e059566255cf823561f416feb5a202babc43c",
+            "label": "epsilon_1e-3__inverse__point_09",
+            "maximum_section_norm": 0.00282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369645,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-3__inverse__point_09.npz",
+              "sha256": "280a31d37e3ef42cab3492e63a35cb5a5918685a2c31c759fde564fabec34b91"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 8.278816544112256e-05,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.0010760077040150467,
+            "section_z": [
+              0.000950591869705363,
+              0.0005041504501136487
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -4.622524485675683e-05,
+              6.868119884684276e-05
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4792187053364794,
+              -2.9826866896284825
+            ],
+            "dual_coefficients": [
+              7.892175575598697e-09,
+              5.930560947927552e-10
+            ],
+            "index": 10,
+            "installation_details_artifact": {
+              "file_bytes": 84761,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-3__inverse__point_10.json",
+              "sha256": "961b75ed4091b27e0631e0bc3cb495837c2d4cde6cd4b4bcc9da181744dd401f"
+            },
+            "installed_parameter_buffer_sha256": "97ec974e5a637f2ce123131f8721007d94cfb977fe34fc8c502056eb72a5a131",
+            "label": "epsilon_1e-3__inverse__point_10",
+            "maximum_section_norm": 0.00282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369692,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-3__inverse__point_10.npz",
+              "sha256": "c28951390e8d7b810fa7182752e398c5d7baa9654103585940b8d83f1327adf6"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.000161867081942474,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.001070520943368627,
+            "section_z": [
+              0.0009043666248486062,
+              0.0005728316489604915
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              0.0001617567859177882,
+              5.97448124262101e-06
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4789799247917133,
+              -2.982692471774576
+            ],
+            "dual_coefficients": [
+              9.309162514870302e-09,
+              5.9075255900849e-10
+            ],
+            "index": 11,
+            "installation_details_artifact": {
+              "file_bytes": 84769,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_1e-3__inverse__point_11.json",
+              "sha256": "7c5f376b1f13c65344f3eb5770e832eb56e142106eabf9f95942823d21b6aa12"
+            },
+            "installed_parameter_buffer_sha256": "435dee3179c2a05d80a40549931eac57982833abfe8a18ffcd9c19c9dc994955",
+            "label": "epsilon_1e-3__inverse__point_11",
+            "maximum_section_norm": 0.00282842712474619,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369641,
+              "filename": "correction/OBSERVATIONS/epsilon_1e-3__inverse__point_11.npz",
+              "sha256": "d1d10d1cb8ad43345777a3cd85b12ae233127c6d6fee0450cd494cdbfb9be8c2"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 7.791583737241861e-05,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.0012131099139586952,
+            "section_z": [
+              0.0010661234107663944,
+              0.0005788061302031125
+            ],
+            "status": "point_limit",
+            "target_minus_actual": [
+              -7.70237588483269e-05,
+              1.1756627336101388e-05
+            ],
+            "threshold": 1e-06
+          }
+        ],
+        "solved": false,
+        "status": "point_limit",
+        "target_log_probs": [
+          -2.4790569485505616,
+          -2.98268071514724
+        ],
+        "wall_seconds": 24.494789936114103
+      },
+      "epsilon_5e-2__inverse": {
+        "cpu_seconds": 48.03640953099999,
+        "epsilon": 0.05,
+        "evaluated_points": 12,
+        "name": "epsilon_5e-2__inverse",
+        "parent_restored": true,
+        "points": [
+          {
+            "actual_log_probs": [
+              -2.430250645918605,
+              -2.933116452399031
+            ],
+            "dual_coefficients": [
+              4.353156735776488e-07,
+              5.337801624254471e-08
+            ],
+            "first_inference_difference_from_original": [
+              0.0,
+              0.0
+            ],
+            "index": 0,
+            "installation_details_artifact": {
+              "file_bytes": 85298,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_5e-2__inverse__point_00.json",
+              "sha256": "e4a176ef4543b383393e7b8d0f88b96eada254c89eb98ad3d29060993bfc29d2"
+            },
+            "installed_parameter_buffer_sha256": "54a8e18b11b8be40ab77e0cc93d617061764e9536155c1ddd2cc1e1c473c90ba",
+            "label": "epsilon_5e-2__inverse__point_00",
+            "maximum_section_norm": 0.14142135623730953,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369708,
+              "filename": "correction/OBSERVATIONS/epsilon_5e-2__inverse__point_00.npz",
+              "sha256": "68ac31c55e8d8e2d03d2dfa92e0207aa1c7f6f14348e2a01951d7366b17e45a6"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.0005965828688480414,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.07071067811865477,
+            "section_z": [
+              0.05,
+              0.05
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              0.0001936973680431997,
+              -0.0005642627482087548
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4299237423848417,
+              -2.9342011879084584
+            ],
+            "dual_coefficients": [
+              4.370443042476278e-07,
+              5.273339105458563e-08
+            ],
+            "index": 1,
+            "installation_details_artifact": {
+              "file_bytes": 85284,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_5e-2__inverse__point_01.json",
+              "sha256": "bf9772094c3add4dab7ce5108ca4db3c297768e2081602490c247381194fdd92"
+            },
+            "installed_parameter_buffer_sha256": "2afe9d9dc4a5e4bd0b855804dd8df35ccf8d252c1c268d25d9a3480c0e4f68be",
+            "label": "epsilon_5e-2__inverse__point_01",
+            "maximum_section_norm": 0.14142135623730953,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369713,
+              "filename": "correction/OBSERVATIONS/epsilon_5e-2__inverse__point_01.npz",
+              "sha256": "b73154980ea7b16b357e4449b36321b52c0b99b041b6fa6a076c8f6576d28880"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.000537248338998085,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.07045068752753836,
+            "section_z": [
+              0.0501936973680432,
+              0.04943573725179125
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -0.0001332061657199901,
+              0.0005204727612184712
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.430209647386623,
+              -2.933405980384614
+            ],
+            "dual_coefficients": [
+              4.3584814047582595e-07,
+              5.3325456261328057e-08
+            ],
+            "index": 2,
+            "installation_details_artifact": {
+              "file_bytes": 85286,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_5e-2__inverse__point_02.json",
+              "sha256": "ed2772840e6c5fccbb749e1748ada33fc5dbcf73366d3d105b6f54b662acf193"
+            },
+            "installed_parameter_buffer_sha256": "40aeedbe8bc1825ac7e4fec126bfba56b69eb358549a8fd6aa930713bedb8592",
+            "label": "epsilon_5e-2__inverse__point_02",
+            "maximum_section_norm": 0.14142135623730953,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369638,
+              "filename": "correction/OBSERVATIONS/epsilon_5e-2__inverse__point_02.npz",
+              "sha256": "c6afeb810f3a61be209b77d8b9d1a3e106adabe8f5d2c0273f43a96f2ae871e4"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.000314318507774594,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.07072252610223854,
+            "section_z": [
+              0.05006049120232321,
+              0.04995621001300972
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              0.00015269883606139345,
+              -0.0002747347626259611
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4299559042759817,
+              -2.93357520805109
+            ],
+            "dual_coefficients": [
+              4.3720140502882224e-07,
+              5.3008339709386685e-08
+            ],
+            "index": 3,
+            "installation_details_artifact": {
+              "file_bytes": 85312,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_5e-2__inverse__point_03.json",
+              "sha256": "b65b88ca34b4e34e2e6dd365f632c17796811e8421a435d4f66af15cca60e63e"
+            },
+            "installed_parameter_buffer_sha256": "00c1988745900f928d83b1c0be4da4213412c3c2f0bdfbe3fef226e7da0e7e30",
+            "label": "epsilon_5e-2__inverse__point_03",
+            "maximum_section_norm": 0.14142135623730953,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369669,
+              "filename": "correction/OBSERVATIONS/epsilon_5e-2__inverse__point_03.npz",
+              "sha256": "ce86e02054312321e1c6be5c595416e2bac44191d8bae2e3407c3795f3af185a"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00014608796241778952,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.07063719584528694,
+            "section_z": [
+              0.050213190038384606,
+              0.04968147525038376
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -0.00010104427457990894,
+              -0.00010550709614998155
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.430093708525539,
+              -2.9334743324977826
+            ],
+            "dual_coefficients": [
+              4.3632193061020803e-07,
+              5.289545580916257e-08
+            ],
+            "index": 4,
+            "installation_details_artifact": {
+              "file_bytes": 85283,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_5e-2__inverse__point_04.json",
+              "sha256": "adda44dd2b6e91d97512faa2e132e10486cf79d99a7ad112ffaf29e2e7114ac1"
+            },
+            "installed_parameter_buffer_sha256": "a5c029945681be42fbda0b2adc80a63f39b6e200f20caf0a358d591fc8c51a32",
+            "label": "epsilon_5e-2__inverse__point_04",
+            "maximum_section_norm": 0.14142135623730953,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369629,
+              "filename": "correction/OBSERVATIONS/epsilon_5e-2__inverse__point_04.npz",
+              "sha256": "9ccafdbe9d1e409371e5a40d093039920092e554475cdc1b9e9e59e1fb128cbc"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00020963085115836738,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.07049116094576972,
+            "section_z": [
+              0.0501121457638047,
+              0.04957596815423378
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              3.675997497731842e-05,
+              -0.00020638264945738172
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4300601938585022,
+              -2.933937666997096
+            ],
+            "dual_coefficients": [
+              4.3665552466900013e-07,
+              5.26615796874312e-08
+            ],
+            "index": 5,
+            "installation_details_artifact": {
+              "file_bytes": 85335,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_5e-2__inverse__point_05.json",
+              "sha256": "79dfb027ce22a2e3ffe213a63b04175001e30432833536f814ff14ffcdc1130e"
+            },
+            "installed_parameter_buffer_sha256": "b9e929eae658fbc5f620084dd8efebd7383f58ca51482ca4b37ceec062654b6d",
+            "label": "epsilon_5e-2__inverse__point_05",
+            "maximum_section_norm": 0.14142135623730953,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369680,
+              "filename": "correction/OBSERVATIONS/epsilon_5e-2__inverse__point_05.npz",
+              "sha256": "0d00692fa0ed7ed73e53ccf7bc14f9b6265405095553c189c7d689f7816e9e97"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00025697234319687137,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.07037235763927958,
+            "section_z": [
+              0.050148905738782015,
+              0.049369585504776395
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              3.2453079406025154e-06,
+              0.00025695184985607966
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4301799642801614,
+              -2.9336625807412497
+            ],
+            "dual_coefficients": [
+              4.366696404229895e-07,
+              5.2950030201987815e-08
+            ],
+            "index": 6,
+            "installation_details_artifact": {
+              "file_bytes": 85297,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_5e-2__inverse__point_06.json",
+              "sha256": "ecf60401b270bbb99bd1b4db1062c0778b791ce290a86991a03ba70c51026328"
+            },
+            "installed_parameter_buffer_sha256": "0b9f2209d60238b6206c58c6a50a5a1d2bfaa02b888faa4569394a9d75dbb1bd",
+            "label": "epsilon_5e-2__inverse__point_06",
+            "maximum_section_norm": 0.14142135623730953,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369660,
+              "filename": "correction/OBSERVATIONS/epsilon_5e-2__inverse__point_06.npz",
+              "sha256": "b911af7fb3480c51eb769899c2210f889d698323d25cf5629ceee7cbe22f273f"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00012434519053653803,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.07055516610726682,
+            "section_z": [
+              0.05015215104672262,
+              0.049626537354632475
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              0.00012301572959971807,
+              -1.8134405990188895e-05
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.429821302794857,
+              -2.9337875299606
+            ],
+            "dual_coefficients": [
+              4.377485201396814e-07,
+              5.292280441677301e-08
+            ],
+            "index": 7,
+            "installation_details_artifact": {
+              "file_bytes": 85302,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_5e-2__inverse__point_07.json",
+              "sha256": "465317aae1324f4e093546e148fbd1080fd8985b3b3dd03c810fa92b54266630"
+            },
+            "installed_parameter_buffer_sha256": "79bcc8127b162977e72ad71fb25b4625b731ba5a74c16a93e170d78d5915ccf3",
+            "label": "epsilon_5e-2__inverse__point_07",
+            "maximum_section_norm": 0.14142135623730953,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369704,
+              "filename": "correction/OBSERVATIONS/epsilon_5e-2__inverse__point_07.npz",
+              "sha256": "6a6c73bc9c84d4136bbcd49a9d3df27217ddd38e726561aca49fb3b5d14703f6"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.0002587244219911701,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.07062992310276067,
+            "section_z": [
+              0.050275166776322336,
+              0.049608402948642286
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -0.00023564575570445,
+              0.0001068148133600566
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.430193298317753,
+              -2.933442692375364
+            ],
+            "dual_coefficients": [
+              4.356778291990301e-07,
+              5.30559207968699e-08
+            ],
+            "index": 8,
+            "installation_details_artifact": {
+              "file_bytes": 85302,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_5e-2__inverse__point_08.json",
+              "sha256": "dbe1f11f7fb5a699bf38c4fa8169acaa7568d4d5be56295323643a69e294a310"
+            },
+            "installed_parameter_buffer_sha256": "923e0747350a75c1c6d5a680296e3c987372aad80c091728f4606b88357cf797",
+            "label": "epsilon_5e-2__inverse__point_08",
+            "maximum_section_norm": 0.14142135623730953,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369655,
+              "filename": "correction/OBSERVATIONS/epsilon_5e-2__inverse__point_08.npz",
+              "sha256": "aa6d5a505f1ccc2cc428848ea01db458593e9af70a3eba786e99c5d5e638d93c"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00027431022391570097,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.0705376250032291,
+            "section_z": [
+              0.050039521020617886,
+              0.04971521776200234
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              0.0001363497671915681,
+              -0.00023802277187590093
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.42999295705937,
+              -2.9342121990662005
+            ],
+            "dual_coefficients": [
+              4.368857965722743e-07,
+              5.278095357090301e-08
+            ],
+            "index": 9,
+            "installation_details_artifact": {
+              "file_bytes": 85289,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_5e-2__inverse__point_09.json",
+              "sha256": "e77a1e3b976a986f77004122b45bf3f24266afa0012d668d7f782bf0e9f47b3b"
+            },
+            "installed_parameter_buffer_sha256": "eb98e690981b144c4c258b948b1700c2bc2289971ae93498c37b345c098d449e",
+            "label": "epsilon_5e-2__inverse__point_09",
+            "maximum_section_norm": 0.14142135623730953,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369654,
+              "filename": "correction/OBSERVATIONS/epsilon_5e-2__inverse__point_09.npz",
+              "sha256": "155263bb802be9a84a8abda29919fd89fc805d1e4765397084599cff9c11f8e3"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.0005353223954390223,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.07046709042812782,
+            "section_z": [
+              0.050175870787809454,
+              0.04947719499012644
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              -6.399149119173941e-05,
+              0.000531483918960518
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4300965013117457,
+              -2.933306402107569
+            ],
+            "dual_coefficients": [
+              4.362954811010209e-07,
+              5.338153020550753e-08
+            ],
+            "index": 10,
+            "installation_details_artifact": {
+              "file_bytes": 85300,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_5e-2__inverse__point_10.json",
+              "sha256": "4fe3d5fd643ed1544c9f63da2bc0f9758df1d34bfba036c7d9a1c4e80a359337"
+            },
+            "installed_parameter_buffer_sha256": "8daa74803296df82ade51fa364cf55fd5fa6420a629681a908979d8c898f1c43",
+            "label": "epsilon_5e-2__inverse__point_10",
+            "maximum_section_norm": 0.14142135623730953,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369709,
+              "filename": "correction/OBSERVATIONS/epsilon_5e-2__inverse__point_10.npz",
+              "sha256": "934007b54e2067035e56125d33d6512119b229903a57be464db22893b3c95f17"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 0.00037639696144494577,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.07079596325265264,
+            "section_z": [
+              0.050111879296617715,
+              0.05000867890908696
+            ],
+            "status": "correction_required",
+            "target_minus_actual": [
+              3.955276118405848e-05,
+              -0.0003743130396709482
+            ],
+            "threshold": 1e-06
+          },
+          {
+            "actual_log_probs": [
+              -2.4299906622457463,
+              -2.933611043313446
+            ],
+            "dual_coefficients": [
+              4.3666290433277886e-07,
+              5.295886396105637e-08
+            ],
+            "index": 11,
+            "installation_details_artifact": {
+              "file_bytes": 85299,
+              "filename": "correction/INSTALLATION_DETAILS/epsilon_5e-2__inverse__point_11.json",
+              "sha256": "892854beba2721456662350a04e5a855922994168a7dbb67b79d9e3a0725b939"
+            },
+            "installed_parameter_buffer_sha256": "89b61b1c2e5a2a3b90c274aa93febd17ba0f8af380ed27d616038c9e373c682c",
+            "label": "epsilon_5e-2__inverse__point_11",
+            "maximum_section_norm": 0.14142135623730953,
+            "model_forward_attempted": true,
+            "model_forward_completed": true,
+            "observation_artifact": {
+              "array_bytes": 402448,
+              "exact_readback_verified": true,
+              "file_bytes": 369658,
+              "filename": "correction/OBSERVATIONS/epsilon_5e-2__inverse__point_11.npz",
+              "sha256": "6ee7ce8e6046078b1ceb8639f8e0225afe2d512fc2a36673b56bd80708b0e73a"
+            },
+            "parent_restored": true,
+            "reason": "admitted",
+            "residual_l2": 9.616672309203367e-05,
+            "restored_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2",
+            "satisfies_fixed_threshold": false,
+            "section_norm": 0.07056016165448713,
+            "section_z": [
+              0.05015143205780177,
+              0.04963436586941601
+            ],
+            "status": "point_limit",
+            "target_minus_actual": [
+              -6.628630481531061e-05,
+              -6.967183379380515e-05
+            ],
+            "threshold": 1e-06
+          }
+        ],
+        "solved": false,
+        "status": "point_limit",
+        "target_log_probs": [
+          -2.4300569485505616,
+          -2.93368071514724
+        ],
+        "wall_seconds": 30.173103272914886
+      }
+    },
+    "parent_after_log_probs": [
+      -2.480056108941083,
+      -2.9836805160165873
+    ],
+    "parent_before_log_probs": [
+      -2.480056108941083,
+      -2.9836805160165873
+    ],
+    "parent_control_exact_repeat": true,
+    "protocol_completed": true,
+    "status": "protocol_finished_unsolved_arms"
+  }
+}

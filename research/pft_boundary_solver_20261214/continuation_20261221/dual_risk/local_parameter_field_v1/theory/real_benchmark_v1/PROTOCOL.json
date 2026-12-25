@@ -1,0 +1,68 @@
+{
+  "schema": "pft.local-field.paired-coefficient-benchmark-protocol.v1",
+  "method_order": [
+    "safeguarded_newton",
+    "monotone_dual"
+  ],
+  "attempts_per_method": 1,
+  "total_authorized_coefficient_solves": 2,
+  "problem": "min .5||b||^2, sum softplus(s-sqrt(q)*b)<=alpha, b>=0; same frozen s/q/alpha and common old assessment",
+  "input_members": [
+    "norms2",
+    "margins"
+  ],
+  "alpha_source": "Exact stored F64 alpha from frozen fit RESULTS.json",
+  "frozen_sha256": {
+    "cloud_fit_v1/run_v1/FIELD.npz": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+    "cloud_fit_v1/run_v1/RESULTS.json": "dd658e7898789dbd41f9520c68f911b0485ebe6a642b16a10bf782dc0ed2f256",
+    "field.py": "38b235a5dff9c8620a5af6628eefca4f4d75f0804d9739264a3be58a6c6efa91",
+    "theory/safeguarded_newton_v1/safeguarded_newton.py": "c565a688b2c555b620dc1705576467820e2c8f626251fdcf946d12d9468fc6e3",
+    "theory/safeguarded_newton_v1/SOURCE_MANIFEST.json": "916e546f6c5c6722f36c43b787fa216764617bc5cec4274d67a93e4bccb573b4",
+    "solver_comparison_v1/benchmark.py": "06f8bb3660c4f2b1bef00edfb71f3728420aadc22f68fcefe60b1487ffa3876a",
+    "solver_comparison_v1/PROTOCOL.json": "f541e479f96e7784ecf844cb9f3265134c7f6429eed8a6baf297c8953e1b209f",
+    "solver_comparison_v1/SOURCE_MANIFEST.json": "3dbe27e7c6f17b7fce46e6286cf33caedc5f10fe327a285ed66d7d3cd9d4ed52",
+    "solver_comparison_v1/run_v1/RESULTS.json": "9a85eaa9f663e82cbbe42f41372130fc7e80e25330ef56da96f0f51a35fde7f0"
+  },
+  "quality": {
+    "absolute_loss_violation_max": 1e-10,
+    "minimum_coordinate_min": -1e-12,
+    "relative_primal_dual_gap_max": 0.000001,
+    "stationarity_inf_max": 1e-7
+  },
+  "additional_strict_saved_f64_feasibility_required": true,
+  "assessment_difference_max": 1e-12,
+  "independent_assessor": "SHA-bound existing solver_comparison_v1/benchmark.py:assess; no source modifications",
+  "monotone": {
+    "outer_steps": 80,
+    "inner_steps": 80,
+    "max_brackets": 64
+  },
+  "newton": "No override of frozen default limits/tolerances",
+  "thread_environment": [
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS"
+  ],
+  "thread_verification": "Set environment before numpy/scipy imports; additionally enforce/check threadpoolctl pools if available, otherwise report environment-only control explicitly",
+  "execution": {
+    "outer_timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "memory_max_bytes": 1073741824,
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "timing": "One fixed order, no warmup or repeats. Separate imports, input preparation, solver call plus returned coordinate conversion, independent validation, and entry window. Newton internal checks remain part of its cost.",
+  "historical_slsqp": "Use only saved records, never rerun SLSQP. Cross-run descriptive context with historical software, never paired timing.",
+  "input_before_after_hashes": true,
+  "immutable_array_inputs": true,
+  "failures": "Retain method and final records. No automatic retry, alternate starts, budget expansion or FIELD promotion.",
+  "exit_policy": "0 only if both calls completed, strict+quality+diagnostic agreement hold and all before/after hashes match; otherwise 2 after retaining results",
+  "scientific_candidate_changed": false,
+  "model_parameter_writes": 0,
+  "backbone_evaluations": 0,
+  "new_panel_reads": 0,
+  "preparation_only_until_root_publication_and_authorization": true
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "pft.operator-profile.preparation-failure.v1",
+  "job_id": "1a299b63978-d253-4d56",
+  "idempotency_key": "pft-operator-profile-observer-checks-95e8-v1",
+  "request_digest": "e476efa63d71308162c1284cbc068e7685fe13a9baf21036634c8b7f7094865f",
+  "state": "failed",
+  "exit_code": 1,
+  "timed_out": false,
+  "mechanics_tests": 4,
+  "passed": 3,
+  "failed": 1,
+  "model_loads": 0,
+  "model_calls": 0,
+  "panel_reads": 0,
+  "known_cause": "The Tensor.numpy c_call and c_return exposed different bound-method object identities; pairing by id(arg) left a C span open.",
+  "diagnosis_numpy_argument_identity_equal": false,
+  "repair": "Pair all C events by calling frame and LIFO order; do not depend on transient bound-method identity.",
+  "source_only_and_no_science_retry": true
+}

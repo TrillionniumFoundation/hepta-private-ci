@@ -1,0 +1,61 @@
+{
+  "schema": "pft.hia-integer.root-prefix-readback.v1",
+  "kind": "independent readback of already executed native observations; no rerun",
+  "original_evaluation_job": "1a287a7f5a0-774e-45ce",
+  "original_request_sha256": "a917a5e7df4a33719b7523d900232f2ef30221a761e93ff12e191ad9b59429bc",
+  "workload_git_blob": "18c596856178db20c382d714eb8c160fea3d552d",
+  "workload_bytes": 32590,
+  "workload_sha256": "f5cd4030b6e4e9bb2a3066aee1260d57f513ff97f420ffbd89ba56bd875bdac7",
+  "measurement_prefix_bytes": 129536,
+  "measurement_prefix_sha256": "66af7e82cf832b91502db2ea79f2e6e37b8021d457a94480721fffa96bd3cdd8",
+  "native_runs_source_character_span": [
+    884,
+    51530
+  ],
+  "native_runs_extract_bytes": 50646,
+  "native_runs_extract_sha256": "b2c94daefa3740e71412d5883606b37abcf0c5a7a1952fc95a5eabdabad71836",
+  "both_arms_same_native_bytes": true,
+  "artifact_bytes_each": 13720,
+  "selected_metric": "artifact_bytes",
+  "outcome": "unchanged",
+  "adopted": false,
+  "arms": {
+    "baseline": {
+      "native_sha256": "1e3edacc4bcf972818c3a02abe3314cf97396cdd2e73f16f91f157286c221b7c",
+      "normal_cases": 301,
+      "normal_value_mismatches": 0,
+      "expected_abort_traps": 3,
+      "trap_returncode": -6,
+      "normal_ffi_sum_ns": 409455,
+      "warmup_iterations": 0,
+      "repetitions": 1,
+      "normal_process_wall_ns": 105716151,
+      "trap_process_wall_ns": [
+        1238139038,
+        1231458795,
+        1238007051
+      ]
+    },
+    "candidate": {
+      "native_sha256": "1e3edacc4bcf972818c3a02abe3314cf97396cdd2e73f16f91f157286c221b7c",
+      "normal_cases": 301,
+      "normal_value_mismatches": 0,
+      "expected_abort_traps": 3,
+      "trap_returncode": -6,
+      "normal_ffi_sum_ns": 427224,
+      "warmup_iterations": 0,
+      "repetitions": 1,
+      "normal_process_wall_ns": 124144243,
+      "trap_process_wall_ns": [
+        1243005289,
+        1244888924,
+        1239413070
+      ]
+    }
+  },
+  "frozen_integer_formula": "Q24 raw output=2*X+2^22 for 0<=X<=3*2^24; otherwise abort",
+  "complete_measurement_artifact_sha256_verified": false,
+  "fractional_multiplication_or_rounding_exercised": false,
+  "complete_training_cost_or_speedup_established": false,
+  "limitation": "The complete native_runs JSON is contained in a recovered prefix. The full original measurement/cost artifacts are not yet completely recovered or hash verified."
+}

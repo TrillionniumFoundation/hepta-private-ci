@@ -1,0 +1,250 @@
+{
+  "schema": "pft.hia.q32.cost-summary.v1",
+  "native_call_scope": {
+    "calls": 4650,
+    "total_ffi_inclusive_ns": 12365239,
+    "median_ns": 1958,
+    "p95_ns": 3994,
+    "mean_ns": 2659.1911827956988,
+    "max_ns": 488031,
+    "warmup": 0,
+    "repetitions": 1
+  },
+  "five_context_service_scopes": {
+    "context_setup_ns": 3446826068,
+    "evaluation_ns": 38467009820,
+    "native_child_ns": 1396309671,
+    "emit_ns": 1311372284,
+    "scoped_setup_plus_evaluation_ns": 41913835888,
+    "nesting": "emit_ns is inside context_setup_ns; native_call_scope is inside native_child_ns, which is inside evaluation_ns. Sum across contexts can include overlap in elapsed time."
+  },
+  "first_reference_preparation": {
+    "wall_seconds": 0.31664053599979525,
+    "child_user_seconds": 0.2443,
+    "child_system_seconds": 0.065606,
+    "provenance": "Transcribed from completed exec tool output before local executor replacement; this is not the lost original MANIFEST."
+  },
+  "authorized_reference_recovery": {
+    "wall_seconds": 0.32127587900004073,
+    "child_user_seconds": 0.259303,
+    "child_system_seconds": 0.045648999999999995,
+    "scientific_compute_replay": true,
+    "all_five_workloads_match_first_sha": true,
+    "arrays_historical_identity": "unknown"
+  },
+  "two_reference_preparations_total": {
+    "wall_seconds": 0.637916414999836,
+    "child_cpu_seconds": 0.6148580000000001
+  },
+  "independent_observation_audit": {
+    "returncode": 0,
+    "wall_seconds": 0.8696923420066014,
+    "child_user_seconds": 0.836063,
+    "child_system_seconds": 0.031002,
+    "verifier_sha256": "753f3bddda5bc50a2094a06cb059e9662ec3daf77573f5073643128c5afe21bc"
+  },
+  "readonly_artifact_collection": {
+    "schema": "pft.hia.readonly-collection-cost.v1",
+    "wall_seconds": 0.20047858805628493,
+    "process_cpu_seconds": 0.19959231,
+    "scientific_execution": false,
+    "archive": "/home/qian/HeptaRuntimeTasks/pft-q32-c365e1a1-native-export-v1/NATIVE_ARTIFACTS.tar.gz",
+    "archive_sha256": "1dd29573b287d46b20bc739ba84c5e0dfe26974fddfe17860ba5ae92fea63f81",
+    "archive_bytes": 1046232,
+    "manifest_sha256": "95a2003323154059e69047352f7dca35457830ab28a7d9724110edf28fb9a5ad",
+    "unique_artifacts": 67,
+    "raw_bytes": 12165600
+  },
+  "control_plane_receipt_snapshot": {
+    "schema": "pft.hia.observed-control-plane-cost.v1",
+    "records": 364,
+    "sum_observed_caller_wall_ms": 1043738,
+    "error_count": 7,
+    "scope": "Sum of observed tool-call durations, not elapsed workflow time. Concurrent calls overlap. Receipt-write waits, interrupted transport calls, pre-driver discovery and agent planning are not fully measured. No complete end-to-end cost claim.",
+    "full_cost_complete": false
+  },
+  "transfer": {
+    "schema": "pft.hia.archive-transfer.v1",
+    "source_host": "x230",
+    "source_path": "/home/qian/HeptaRuntimeTasks/pft-q32-c365e1a1-native-export-v1/NATIVE_ARTIFACTS.tar.gz",
+    "source_version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+    "expected_size": 1046232,
+    "expected_sha256": "1dd29573b287d46b20bc739ba84c5e0dfe26974fddfe17860ba5ae92fea63f81",
+    "whole_destination_sha256_verified": true,
+    "chunks": [
+      {
+        "offset": 0,
+        "next_offset": 65536,
+        "chunk_sha256": "3e6e0b1177a29e076d14aefda40153595b9d023d85f951b48f58878c37d1b9b7",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_0",
+        "caller_wall_ms": null
+      },
+      {
+        "offset": 65536,
+        "next_offset": 131072,
+        "chunk_sha256": "a1a34386a6a0b4716b6b9af65df866fdef3542b3d2ebe73dfed66aa06b55a8fe",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_65536",
+        "caller_wall_ms": 2471
+      },
+      {
+        "offset": 131072,
+        "next_offset": 196608,
+        "chunk_sha256": "a0950f6f784af8c4678501a3f3584c05f773c4c7cfd7ba01133d5ad8f4aa1b94",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_131072",
+        "caller_wall_ms": 1643
+      },
+      {
+        "offset": 196608,
+        "next_offset": 262144,
+        "chunk_sha256": "a070997a730cd408a70972418abd489495b2b5c6a702586a525446940563ec06",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_196608",
+        "caller_wall_ms": 1642
+      },
+      {
+        "offset": 262144,
+        "next_offset": 327680,
+        "chunk_sha256": "40ca03d080c6e6993430276532fe03607ff95f1476787181e6c18150dfd02532",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_262144",
+        "caller_wall_ms": 1854
+      },
+      {
+        "offset": 327680,
+        "next_offset": 393216,
+        "chunk_sha256": "f27203b94fa46df91817fd3c509cfc26e95f479976a6cbb0267dd08c124a3fdc",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_327680",
+        "caller_wall_ms": 2381
+      },
+      {
+        "offset": 393216,
+        "next_offset": 458752,
+        "chunk_sha256": "ecebf0746d39800410c4db08ae86c527c1c8bb991f9fefc070de1f7edd2eabe8",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_393216",
+        "caller_wall_ms": 18119
+      },
+      {
+        "offset": 458752,
+        "next_offset": 524288,
+        "chunk_sha256": "5ab77ae6ccc861922a3c8bac07ebfff9dda8d199243920bc129e1aa8f99a9b93",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_458752",
+        "caller_wall_ms": 18119
+      },
+      {
+        "offset": 524288,
+        "next_offset": 589824,
+        "chunk_sha256": "963be7fe7d123067f266175fc6936ce774858a26e9f001c2793bbfb2b00a2c39",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_524288",
+        "caller_wall_ms": 2295
+      },
+      {
+        "offset": 589824,
+        "next_offset": 655360,
+        "chunk_sha256": "535f16cdd8c6218c46945618a330725b48501c46ea62f91f0ec6f7e0901086ef",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_589824",
+        "caller_wall_ms": 1347
+      },
+      {
+        "offset": 655360,
+        "next_offset": 720896,
+        "chunk_sha256": "3b593a58cd3586716a4d41660355e4da55e970cb6dd3f86994b76a3625c6f9f5",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_655360",
+        "caller_wall_ms": 2065
+      },
+      {
+        "offset": 720896,
+        "next_offset": 786432,
+        "chunk_sha256": "ca19a2b882268ebcca1570587d1b896cee940e175dd5a977bce96915ff80312f",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_720896",
+        "caller_wall_ms": 1972
+      },
+      {
+        "offset": 786432,
+        "next_offset": 851968,
+        "chunk_sha256": "6a187ddf9457663be39e1ff4035771a485554b0bec3e44514ad562b4361c35a8",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_786432",
+        "caller_wall_ms": 2350
+      },
+      {
+        "offset": 851968,
+        "next_offset": 917504,
+        "chunk_sha256": "365a65444fa68f92146fad63eae8728b8083c0038a0a191fccf60b9e0c8478e6",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_851968",
+        "caller_wall_ms": 3664
+      },
+      {
+        "offset": 917504,
+        "next_offset": 983040,
+        "chunk_sha256": "a9ed890d56c2c53be66348dbad6e1c7a27291783188af181f9b4a748999fe9e0",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_917504",
+        "caller_wall_ms": 1416
+      },
+      {
+        "offset": 983040,
+        "next_offset": 1046232,
+        "chunk_sha256": "010324cba034e9d4baea20cd4c21814876c733aed39f53a521f8ea12995204e6",
+        "version": "2053:1103448:1046232:1797994416087961198:1797994416087961198",
+        "key": "native_archive_chunk_983040",
+        "caller_wall_ms": 1505
+      }
+    ],
+    "failed_attempts": [
+      {
+        "offset": 524288,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "remote helper on x230-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2235"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        },
+        "wall_ms": 8499
+      },
+      {
+        "offset": 589824,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "remote helper on x230-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2235"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        },
+        "wall_ms": 8508
+      }
+    ],
+    "note": "Each successful 64 KiB page was committed to functions store by ending its exec before the next pair. Binary concatenation was verified against the complete destination SHA256. Initial page timing was not recorded."
+  },
+  "unknown_or_unattributed": [
+    "External agent planning/model time and token cost.",
+    "Some pre-driver discovery costs.",
+    "Persistent receipt-write latency and any in-flight readback call interrupted before its record was returned.",
+    "Original reference array digest lost with the replaced local executor; recovered array historical byte identity cannot be established.",
+    "Additional handoff transport operations after the 364-file control-plane snapshot."
+  ],
+  "service_global_prefix_handling": "Global/unattributed entries in five cost-ledger prefixes are not added five times and are not claimed as this task's exclusive costs.",
+  "full_search_cost_complete": false,
+  "speedup_or_net_benefit_proved": false
+}

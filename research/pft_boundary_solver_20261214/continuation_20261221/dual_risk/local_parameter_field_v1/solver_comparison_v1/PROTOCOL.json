@@ -1,0 +1,55 @@
+{
+  "alpha_source": "Frozen fit RESULTS.json alpha, not recomputed from a rounded display value",
+  "attempts_per_method": 1,
+  "backbone_evaluations": 0,
+  "candidate_sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+  "created_client_date": "2026-12-21",
+  "dual": {
+    "inner_steps": 80,
+    "max_brackets": 64,
+    "outer_steps": 80
+  },
+  "dual_lower": "For lambda>=0, LB=E+lambda*(L-alpha)-.5*||b-lambda*sqrt(q)*sigmoid(s-sqrt(q)*b)||^2. Lagrangian has strong-convexity constant 1; this is a real-arithmetic lower bound. F64 evaluation is a numerical diagnostic, not a rigorous enclosure.",
+  "execution": {
+    "blas_threads": 1,
+    "device": "cpu",
+    "dtype": "float64",
+    "outer_timeout_seconds": 120,
+    "torch_interop_threads": 1,
+    "torch_threads": 1
+  },
+  "field_source_sha256": "38b235a5dff9c8620a5af6628eefca4f4d75f0804d9739264a3be58a6c6efa91",
+  "fit_results_sha256": "dd658e7898789dbd41f9520c68f911b0485ebe6a642b16a10bf782dc0ed2f256",
+  "input_after_check": true,
+  "input_members": [
+    "norms2",
+    "margins"
+  ],
+  "method_order": [
+    "monotone_dual",
+    "slsqp_analytic",
+    "slsqp_autograd"
+  ],
+  "model_parameter_writes": 0,
+  "new_data_reads": 0,
+  "problem": "min .5 sum b_i^2 subject to sum softplus(s_i-sqrt(q_i)*b_i)<=alpha and b_i>=0",
+  "promotion_to_actual_candidate": false,
+  "quality": {
+    "absolute_loss_violation_max": 1e-10,
+    "minimum_coordinate_min": -1e-12,
+    "relative_primal_dual_gap_max": 1e-06,
+    "stationarity_inf_max": 1e-07
+  },
+  "schema": "pft.local-field.solver-comparison.v1",
+  "scope": "One descriptive solve per method for the identical frozen 33-variable coefficient problem. Autograd is confined to these coefficients. This does not compare full-network BP, train a foundation model, establish statistical speedup, or change the deployed field.",
+  "slsqp": {
+    "ftol": 1e-12,
+    "initial_point": "zero",
+    "maxiter": 500,
+    "method_wall_limit_seconds": 30
+  },
+  "slsqp_multiplier": "max(0, dot(b,r)/dot(r,r)), r=sqrt(q)*sigmoid(s-sqrt(q)*b); fixed least-squares diagnostic, no reoptimization",
+  "strict_feasibility_reported_separately": true,
+  "variables": "b_i=a_i/sqrt(q_i), dimension 33",
+  "warmup": "Exactly one scalar torch derivative of .5*x*x at x=.25 before the method sequence, without fit data; import and warmup cost reported separately"
+}

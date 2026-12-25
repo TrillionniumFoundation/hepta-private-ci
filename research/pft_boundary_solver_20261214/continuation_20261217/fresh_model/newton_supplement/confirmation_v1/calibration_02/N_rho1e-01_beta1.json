@@ -1,0 +1,263 @@
+{
+  "additional_independent_audit_evaluations": 1,
+  "all_actual_oracle_calls_after_calibration": 28,
+  "artifact": {
+    "file": "N_rho1e-01_beta1.npz",
+    "sha256": "b6e6ed86ec46ce7161db43829016692b2103d15801394977b15192e4f557a0ec"
+  },
+  "beta": 1,
+  "calibration": {
+    "adaptation": {
+      "actual_head_seconds": 0.033791408874094486,
+      "full_vocabulary_size": 50304,
+      "logits_sha256": "309a09de60ec65f355f1b925de7bad13faa25cdb14d914d749fce7f29421a129",
+      "nll": 4.345213812780823,
+      "perplexity": 77.10852250450665,
+      "rows": 512,
+      "top1_accuracy": 0.251953125
+    },
+    "protection": {
+      "actual_head_seconds": 0.009309415938332677,
+      "full_vocabulary_size": 50304,
+      "logits_sha256": "82390c5b301e49e2ca22a359180ba0b4b1fb1a793e9c911da0107b79d47fac4b",
+      "maximum_abs_logit_change": 0.46846580505371094,
+      "mean_kl_parent_to_candidate": 0.00038230996926399063,
+      "nll": 4.798299584435805,
+      "nll_increase": -0.005199575074415819,
+      "perplexity": 121.30397488245266,
+      "rows": 128,
+      "top1_accuracy": 0.2421875,
+      "top1_changes": 2
+    }
+  },
+  "calibration_candidate_seconds": 2.6022008729632944,
+  "calibration_seconds": 2.409662341931835,
+  "eligible": false,
+  "fit": {
+    "converged": true,
+    "source": "sealed original-objective Newton training"
+  },
+  "id": "N_rho1e-01_beta1",
+  "ideal_diagnostics": {
+    "B_suboptimality_bound": 6.832251277352846e-17,
+    "D_suboptimality_bound": 66.48581083495773,
+    "JB": 4.469387407940609,
+    "JD": 19.879593196769846,
+    "fixed_zero_gradient_denominator": 4.385263526431558,
+    "gradient_B_frobenius": 3.7067714875387745e-08,
+    "gradient_D_frobenius": 36.566078167680104,
+    "lambda": 10.055364112833125,
+    "relative_original_B_gradient": 8.452790727847327e-09
+  },
+  "installation": {
+    "immutable_head_complement_sha256": "abec7806d2f099d7d021468fbe1a7ac41406d36b54ef4c54617e36b4fab90de8",
+    "immutable_parameters_sha256": "89f6f7eaf75bf1eca207ee5774d386fec1ffeb2463e88b33f4ad30bf2da122ad",
+    "installation_verification_seconds": 0.06595064583234489,
+    "installed_delta_frobenius": 0.04905736033985299,
+    "installed_delta_sha256": "571b970aa4bd82e14980f7db73a3e22b199ef47f6751d040f743f5b777c40715",
+    "installed_rows_sha256": "350ec17afe7613fdc2edf85f8062ede31a2cfda9c47aca190a30e285cfc7a109",
+    "parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590",
+    "restoration_verification_seconds": 0.04270435287617147,
+    "restored_parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590"
+  },
+  "installed_diagnostic_seconds": 0.014339020010083914,
+  "installed_diagnostics": {
+    "B_suboptimality_bound": 1.0853397102265719e-09,
+    "D_suboptimality_bound": 66.48581369762786,
+    "JB": 4.469387407944821,
+    "JD": 19.879593223710195,
+    "floating_diagnostic_not_interval_certificate": true,
+    "gradient_B_frobenius": 0.00014773954089846748,
+    "gradient_D_frobenius": 36.566078954890315,
+    "lambda": 10.055364112833125,
+    "norm": "Frobenius"
+  },
+  "installed_gradient_is_diagnostic_only": true,
+  "installed_objective_postcheck_attempts": 1,
+  "installed_vs_ideal_gradient_B_frobenius_difference": 0.0001477024731835921,
+  "method": "N",
+  "oracle_count_available": true,
+  "remaining_reserved_installed_objective_postchecks": 0,
+  "rho": 0.1,
+  "training_converged_preserved": true,
+  "training_record_preserved": {
+    "all_actual_oracle_calls_so_far": 26,
+    "artifact": {
+      "file": "N_rho1e-01_beta1.npz",
+      "sha256": "cc95ebea40af96a281bce32231b90cf2805bb8cb93bffe4edb845d00879f3196"
+    },
+    "beta": 1,
+    "constructor_completed": true,
+    "converged": true,
+    "core_vs_original_objective_agreement": true,
+    "fit": {
+      "accepted_steps": 4,
+      "armijo_c1": 0.0001,
+      "beta": 1.0,
+      "budget_scope": "Initial/final gradient, all Hessian-vector products, direction projections, and line differences share one cap; two independent original-objective postchecks are reserved.",
+      "converged": true,
+      "core_oracle_calls": 25,
+      "external_gradient_tolerance": 1e-07,
+      "failure": null,
+      "failure_stage": null,
+      "final_objective": 4.469387407940608,
+      "fit_seconds_excluding_preconditioner": 0.2331488491035998,
+      "gradient_frobenius": 3.706771513322194e-08,
+      "initial_gradient_frobenius": 4.385263526431557,
+      "initial_objective": 4.501970105934924,
+      "initial_preconditioner_succeeded": true,
+      "initial_state_evaluated": true,
+      "iterations_attempted": 4,
+      "last_accepted_state_preserved": true,
+      "maximum_backtracks": 60,
+      "maximum_cg_iterations": 4096,
+      "maximum_iterations": 2000,
+      "maximum_total_oracle_calls": 10000,
+      "method": "supplementary_penalty_preconditioned_Newton_PCG_Armijo",
+      "oracle_counts": {
+        "directional_projection": 4,
+        "hessian_vector": 11,
+        "line_difference": 4,
+        "objective_gradient": 6
+      },
+      "preconditioner_seconds": 0.00015008100308477879,
+      "regularizer": 10.055364112833125,
+      "relative_gradient": 8.452790786642928e-09,
+      "reserved_postfit_objective_checks": 2,
+      "scope": "NumPy FP64 reference for original full-vocabulary CE plus common quadratic penalties; no model inference, calibration or test selection.",
+      "stop_reason": "original_external_gradient_gate",
+      "strong_convexity_suboptimality_bound": 6.832251372399872e-17,
+      "terminal_evaluation_attempted": true,
+      "terminal_evaluation_failure": null,
+      "terminal_point_recomputed": true,
+      "trace": [
+        {
+          "accepted": true,
+          "after_objective": 4.4694861451486805,
+          "after_relative_gradient": 0.07003038159063818,
+          "alpha": 1.0,
+          "backtracks": 0,
+          "before_objective": 4.501970105934924,
+          "before_relative_gradient": 1.0,
+          "cg": {
+            "forcing": 0.25,
+            "forcing_met": true,
+            "initial_preconditioned_residual": 0.2600080618647472,
+            "iterations": 1,
+            "minimum_observed_positive_curvature": 0.07024697232138041,
+            "true_preconditioned_residual": 0.014632503116870017,
+            "true_residual_frobenius": 0.29336251072506386,
+            "true_residual_restarts": 0
+          },
+          "directional_derivative": -0.06506083688264712,
+          "iteration": 1,
+          "local_objective_difference": -0.03248396078624347
+        },
+        {
+          "accepted": true,
+          "after_objective": 4.46938827899706,
+          "after_relative_gradient": 0.0061480788982052675,
+          "alpha": 1.0,
+          "backtracks": 0,
+          "before_objective": 4.4694861451486805,
+          "before_relative_gradient": 0.07003038159063818,
+          "cg": {
+            "forcing": 0.1229208450502188,
+            "forcing_met": true,
+            "initial_preconditioned_residual": 0.0151095341478599,
+            "iterations": 1,
+            "minimum_observed_positive_curvature": 0.0002662690405148364,
+            "true_preconditioned_residual": 0.001400206221831265,
+            "true_residual_frobenius": 0.026806091370609627,
+            "true_residual_restarts": 0
+          },
+          "directional_derivative": -0.00019574182121899367,
+          "iteration": 2,
+          "local_objective_difference": -9.786615162087388e-05
+        },
+        {
+          "accepted": true,
+          "after_objective": 4.469387407949901,
+          "after_relative_gradient": 2.1310216603724785e-05,
+          "alpha": 1.0,
+          "backtracks": 0,
+          "before_objective": 4.46938827899706,
+          "before_relative_gradient": 0.0061480788982052675,
+          "cg": {
+            "forcing": 0.03749087299681087,
+            "forcing_met": true,
+            "initial_preconditioned_residual": 0.0014055655580630026,
+            "iterations": 2,
+            "minimum_observed_positive_curvature": 3.417803471857551e-08,
+            "true_preconditioned_residual": 4.549553376147735e-06,
+            "true_residual_frobenius": 9.282623172445867e-05,
+            "true_residual_restarts": 0
+          },
+          "directional_derivative": -1.7420587455795772e-06,
+          "iteration": 3,
+          "local_objective_difference": -8.710471586877882e-07
+        },
+        {
+          "accepted": true,
+          "after_objective": 4.469387407940608,
+          "after_relative_gradient": 8.452790786642928e-09,
+          "alpha": 1.0,
+          "backtracks": 0,
+          "before_objective": 4.469387407949901,
+          "before_relative_gradient": 2.1310216603724785e-05,
+          "cg": {
+            "forcing": 0.0021379234074968482,
+            "forcing_met": true,
+            "initial_preconditioned_residual": 4.5707164963229345e-06,
+            "iterations": 3,
+            "minimum_observed_positive_curvature": 8.250983375309086e-16,
+            "true_preconditioned_residual": 1.7067001709011647e-09,
+            "true_residual_frobenius": 3.707226620713362e-08,
+            "true_residual_restarts": 0
+          },
+          "directional_derivative": -1.8584972305805538e-11,
+          "iteration": 4,
+          "local_objective_difference": -9.292485883864283e-12
+        }
+      ]
+    },
+    "fit_invoked": true,
+    "id": "N_rho1e-01_beta1",
+    "ideal_diagnostics": {
+      "B_suboptimality_bound": 6.832251277352846e-17,
+      "D_suboptimality_bound": 66.48581083495773,
+      "JB": 4.469387407940609,
+      "JD": 19.879593196769846,
+      "fixed_zero_gradient_denominator": 4.385263526431558,
+      "gradient_B_frobenius": 3.7067714875387745e-08,
+      "gradient_D_frobenius": 36.566078167680104,
+      "lambda": 10.055364112833125,
+      "relative_original_B_gradient": 8.452790727847327e-09
+    },
+    "original_objective_postchecks_consumed": 1,
+    "remaining_reserved_installed_objective_postchecks": 1,
+    "report_sha256": "9824d883dc851ab46354ebd4896db29a5de0a08da033f6383a851ec73fd21433",
+    "rho": 0.1,
+    "training_candidate_seconds": 0.2956958438735455,
+    "training_objective_comparisons": {
+      "B": {
+        "floating_diagnostic_not_interval_certificate": true,
+        "new_minus_original_JB": -5.471179065352771e-13,
+        "new_strong_convexity_bound_residual": -5.471862290480507e-13,
+        "original_JB": 4.469387407941156,
+        "original_converged": false,
+        "original_id": "B_rho1e-01_beta1"
+      },
+      "D": {
+        "floating_diagnostic_not_interval_certificate": true,
+        "new_minus_original_JB": -0.26572713634571965,
+        "new_strong_convexity_bound_residual": -0.2657271363457197,
+        "original_JB": 4.735114544286328,
+        "original_converged": true,
+        "original_id": "D_rho1e-01_beta1"
+      }
+    }
+  },
+  "training_report_sha256": "9824d883dc851ab46354ebd4896db29a5de0a08da033f6383a851ec73fd21433",
+  "within_original_candidate_oracle_budget": true
+}

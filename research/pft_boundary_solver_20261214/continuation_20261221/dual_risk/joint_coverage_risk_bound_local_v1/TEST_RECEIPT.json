@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.pft.joint-coverage-risk-bound.tests.v1",
+  "tests_run": 3,
+  "failures": 0,
+  "errors": 0,
+  "successful": true,
+  "source_unchanged": true,
+  "source_sha256": {
+    "test_joint_coverage_risk_bound.py": "5f548bed0dc104cc5a3d65d71d1ae4ac7c843de248d6c4c6d10ea29b38c2d05b",
+    "joint_coverage_risk_bound.py": "43e814681011549a979346ec940b21265c83545bc7da557b033474608c58431a"
+  },
+  "observations": {
+    "analytic": {
+      "joint_minimum": 0.7687248222691224,
+      "mu": 5.545177444479562,
+      "lower": 0.7687248222691222,
+      "oracles": {
+        "False": {
+          "energy": 0.7687248222691224,
+          "lower": 0.7687248222691222,
+          "gap": 2.220446049250313e-16
+        },
+        "True": {
+          "energy": 0.7581244673801645,
+          "lower": 0.757634467380163,
+          "gap": 0.0004900000000014337
+        }
+      }
+    },
+    "multioutput": {
+      "original_space_energy": 18.234420708222377,
+      "lower": 18.23442070822256,
+      "gap": -1.8474111129762605e-13,
+      "independent_kkt_residual": 6.723898676075589e-08,
+      "independent_mu": 83.358525350437,
+      "analytic_tangent_mu": 83.35852537426744,
+      "original_spectral_disagreement": 7.105427357601002e-15
+    },
+    "edge_cases": {
+      "inactive_mu_zero": true,
+      "singular_covariance_rejected": true,
+      "complex_and_nonfinite_rejected": true,
+      "negative_multiplier_rejected": true
+    }
+  },
+  "synthetic_data_only": true,
+  "new_model_calls": 0,
+  "wall_seconds": 0.013358920001337538
+}

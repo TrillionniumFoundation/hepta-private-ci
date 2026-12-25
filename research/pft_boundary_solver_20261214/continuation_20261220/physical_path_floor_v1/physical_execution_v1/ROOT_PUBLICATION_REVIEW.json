@@ -1,0 +1,205 @@
+{
+  "schema": "pft.physical-path-floor.root-publication-review.v1",
+  "scope": "Read-only review and publication of completed fixed-feature physical probability-floor protocol.",
+  "source_commit": "4e434a54af16801763835e65979decbad6fe69e0",
+  "source_freeze_sha256": "2b8a4f34406dc8dd622189da1a4d12ab8ba9e66031739a8c63b7c90729b413bc",
+  "complete_execution_index": {
+    "git_blob_sha": "b75961fa93d7fc55a4afbbbbd31d504f534baf40",
+    "sha256": "ef24bac0cacdb9b06d790f04d77ab142aa0b8c67edb3ea45b4d54683e297f100",
+    "files": 118,
+    "bytes": 878424,
+    "unique_paths_checked": true,
+    "summed_bytes_checked": true
+  },
+  "root_reviewed_original_documents": [
+    "Complete execution index",
+    "PHASE3_CONTROLLER.json",
+    "FINAL_INDEPENDENT_REVIEW.json",
+    "TOTAL_COSTS.json"
+  ],
+  "root_independently_read_authoritative_corrected_phase2_terminal": {
+    "at_unix_ms": 1797827375337,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a296dc598b-d253-2424",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "root_independently_rehashed_final_controller_on_rog": {
+    "bytes": 7836,
+    "sha256": "d844c51fc65a3b34f6ed1b429a378a31c6d950d450690c004668dd1926ff5140",
+    "match": true
+  },
+  "original_coordinate_verification": {
+    "accepted": true,
+    "gates": {
+      "finite_original_statistics": true,
+      "original_protection": true,
+      "owner_HU_statistics": true,
+      "owner_PU_statistics": true,
+      "owner_energy_statistics": true,
+      "original_energy_identity": true,
+      "original_range_identity": true,
+      "finite_original_diagnostic": true,
+      "strict_loss_floor": true,
+      "strict_probability_floor": true,
+      "original_stationarity": true,
+      "original_duality_gap": true
+    },
+    "original_coordinate_checks_passed": true,
+    "F32_proposal_finite": true,
+    "original_protection_max": 6.60392911332224e-14,
+    "energy": 0.6415529874704751,
+    "owner_HU_vs_central_error": 4.283902196695207e-14,
+    "owner_PU_vs_central_error": 1.0257339820005465e-14,
+    "owner_energy_vs_central_error": 0,
+    "energy_identity_error": 0,
+    "range_identity_error": 5.70281405439169e-13,
+    "original_floor": {
+      "gates": {
+        "finite_original_diagnostic": true,
+        "strict_loss_floor": true,
+        "strict_probability_floor": true,
+        "original_stationarity": true,
+        "original_duality_gap": true
+      },
+      "accepted": true,
+      "original_full_vocabulary_loss": 0.05129325713018762,
+      "alpha": 0.05129329438755058,
+      "path_probability_F64": 0.9500000353944954,
+      "conditional_target_probabilities_F64": [
+        0.9984821921850044,
+        0.9981135270903354,
+        0.9989806623328226,
+        0.9984531488886844,
+        0.9990383792318495,
+        0.9979814382730834,
+        0.9989980184531615,
+        0.9990055366359276,
+        0.9980729952912434,
+        0.9986277151235335,
+        0.9989143640831151,
+        0.9983888349716961,
+        0.9974936602979882,
+        0.9992593548037548,
+        0.9981477357964185,
+        0.9978236996164103,
+        0.9992160052562091,
+        0.9973485097238753,
+        0.9993132590370434,
+        0.9993626250635864,
+        0.9983237616234578,
+        0.9962118316029859,
+        0.9985825991565996,
+        0.9979604048666404,
+        0.9993441061973207,
+        0.9975491203303725,
+        0.9991381629740985,
+        0.9979261935620423,
+        0.9983218515913667,
+        0.9983594346107632,
+        0.9989030947477558,
+        0.998785831373151,
+        0.9983262436745429
+      ],
+      "energy": 0.6415529874704751,
+      "multiplier": 2.764556884765625,
+      "equality_multiplier_norm": 0.013436227712488185,
+      "equality_linear_term_retained": 3.420778382088874e-16,
+      "original_stationarity_norm": 5.871098550266401e-11,
+      "original_dual_lower_diagnostic": 0.6415528844703762,
+      "protection_tolerance_adjusted_lower_diagnostic": 0.6415528825230201,
+      "original_best_lower_diagnostic": 0.6415528844703762,
+      "ordinary_F64_original_duality_gap": 1.0300009889441242e-7,
+      "relative_original_duality_gap": 1.0300009889441242e-7,
+      "negative_gap_roundoff_allowance": 2.2879476091475226e-12,
+      "ordinary_F64_diagnostics_only": true,
+      "uses_selected_multiplier_only_not_reduced_best_bound": true
+    },
+    "offline_proposal_difference": 3.5136849642282187e-12,
+    "offline_energy_difference": 4.0190073491430667e-14,
+    "offline_agreement_passed": true,
+    "offline_reference_role": "fresh V3 same H/P/Z/S/rho floor; verification only after owner pullback",
+    "F32_word_differences_from_offline": 0,
+    "F32_word_count": 3584,
+    "new_model_forwards": 0,
+    "new_actual_greedy_or_quality_evaluation": false,
+    "physical_execution_requires_external_transport_receipts": true,
+    "full_training_speedup": null,
+    "full_parameter_recovery": false
+  },
+  "independent_readback_summary": {
+    "all_passed": true,
+    "input_bindings_recomputed": 30,
+    "packet_files": 16,
+    "packed_arrays": 24,
+    "proposal_concatenation_exact": true,
+    "input_bindings_not_locally_rehashed": [
+      "COORDINATOR_INPUTS.npz",
+      "REFERENCE_INPUTS.npz"
+    ]
+  },
+  "process_accounting": {
+    "owner_successes": 6,
+    "coordinator_scientific_successes": 3,
+    "coordinator_operator_launches": 4,
+    "operator_import_failures": 1,
+    "corrected_launches": 1,
+    "owner_replays": 0,
+    "unknown_terminals": 0,
+    "new_actual_model_forwards": 0,
+    "new_model_installations": 0
+  },
+  "cost_accounting": {
+    "owner_wall_sum_seconds": 0.04146421328186989,
+    "coordinator_wall_sum_seconds": 23.012428047135472,
+    "inner_solver_seconds_included_in_coordinator": 1.1802394271362573,
+    "orchestration_window_seconds": 2021.4381740093231,
+    "logical_F64_bytes_including_initial_arrays_and_update_blocks": 162480,
+    "wire_protocol_bytes_measured": false
+  },
+  "complete_offline_package": false,
+  "unarchived_large_coordinator_input": {
+    "host": "rog",
+    "path": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1/prepared_v1/COORDINATOR_INPUTS.npz",
+    "bytes": 12340029,
+    "sha256": "728399eb1bdd0ebf8546680a73c4fdebdd8bde00cfa3b89501b3ff76849484f5",
+    "git_archived": false
+  },
+  "limitations": [
+    "All 118 originals retain successes, the operator import failure, pre-published correction, read failures, and all three phases.",
+    "Root reviewed index and original controller diagnostics; no worker or solver reexecution.",
+    "The F32 comparison concerns proposed row words versus archived V3 edit; this protocol made no model installation or quality measurement.",
+    "Owner wall sum, coordinator time, and orchestration window have different scopes and are not additive or comparative speed evidence.",
+    "The 12,340,029-byte coordinator input remains on ROG at frozen hash; this is not yet a complete offline package.",
+    "This is fixed-backbone, fixed-feature readout optimization, not full parameter identification or full decentralized training."
+  ]
+}

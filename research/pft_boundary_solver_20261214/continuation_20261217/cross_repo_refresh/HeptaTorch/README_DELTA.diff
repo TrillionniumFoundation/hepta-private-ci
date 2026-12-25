@@ -1,0 +1,27 @@
+--- README@a49454d
++++ README@17aff31
+@@ -1,4 +1,24 @@
+ # HeptaTorch
++
++## Checkout build with the Int64 argument-order correction
++
++`make unified3397-runtime` reconstructs the current 3,397-function HIA candidate
++and builds two fresh native images with the fixed compiler and linker.
++Both actual builds pass: all 29 compilation units and all 94 compared products,
++including executable modes, match. The source is `a38b5f15071959f8b092a04730012ce0266d1ab084c535908c036c7749305569`;
++the native image is `37a0ae3f3efbc56c7343628eefe16fc4e7feaa8ba4e0c40f97f25c65c7bd95b3`.
++The [build guide](docs/building-joint3397.md) gives the source-only command,
++required tool identities, output locations and the exact verification scope.
++
++The change restores the original Int64 argument handler for ranks zero through
++four while retaining the existing descriptor route for higher ranks.
++The complete source inverse preserves the other 3,396 function bodies.
++Numerical regression for this new image is tracked separately from the
++[earlier 64-case qualification](reports/combined3397_original64_scoped_r150_v2/qualification.json),
++which belongs to source `dd5b20e3…` and native image `e60c66ed…`.
++Function counts describe HIA implementation size; upstream PyTorch operator
++and subsystem acceptance remains recorded in
++[the full acceptance ledger](compatibility/full-acceptance.json).
+ 
+ ## Checkout-only 3395-function candidate
+ 

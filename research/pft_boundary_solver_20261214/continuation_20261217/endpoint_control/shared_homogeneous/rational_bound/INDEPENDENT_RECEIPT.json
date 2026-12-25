@@ -1,0 +1,147 @@
+{
+  "kind": "independent_exact_series_oracle_for_rational_post_verifier",
+  "source_pins_before": {
+    "shared_control_rational_bound.py": {
+      "git_blob": "bf6959ea1ef6efbb5073ca078efe2151ad30f898",
+      "sha256": "927798c47a433b5faadba2fbbed64560b51758a711f9ce6f32ba3410b9291b0b",
+      "bytes": 11557
+    },
+    "shared_moment_reachability.py": {
+      "git_blob": "a4459b4f3486a35af1c57f0d6e6c1396a4a5d1c3",
+      "sha256": "130587fd4a9c7ac995720cc69c9ef6928553d54a6aa50defff3fc1dee4c39063",
+      "bytes": 15606
+    },
+    "log1p_rational_oracle.py": {
+      "git_blob": "e3587aa64e5a1ab9f36d136bb61681bb51171b06",
+      "sha256": "9f603f5c704826899885a526c58d6a963ba92918ce933094198d8a4d0c6f60a3",
+      "bytes": 2194
+    },
+    "independent_post_oracles.py": {
+      "git_blob": "2b4c101358f35e6dba8ce072c8164c1e2263b4e7",
+      "sha256": "ec48d1dec0ccb71dca2e263441e4721c5a57f14e800e56cdfdba557463107a80",
+      "bytes": 9884
+    }
+  },
+  "source_pins_after": {
+    "shared_control_rational_bound.py": {
+      "git_blob": "bf6959ea1ef6efbb5073ca078efe2151ad30f898",
+      "sha256": "927798c47a433b5faadba2fbbed64560b51758a711f9ce6f32ba3410b9291b0b",
+      "bytes": 11557
+    },
+    "shared_moment_reachability.py": {
+      "git_blob": "a4459b4f3486a35af1c57f0d6e6c1396a4a5d1c3",
+      "sha256": "130587fd4a9c7ac995720cc69c9ef6928553d54a6aa50defff3fc1dee4c39063",
+      "bytes": 15606
+    },
+    "log1p_rational_oracle.py": {
+      "git_blob": "e3587aa64e5a1ab9f36d136bb61681bb51171b06",
+      "sha256": "9f603f5c704826899885a526c58d6a963ba92918ce933094198d8a4d0c6f60a3",
+      "bytes": 2194
+    },
+    "independent_post_oracles.py": {
+      "git_blob": "2b4c101358f35e6dba8ce072c8164c1e2263b4e7",
+      "sha256": "ec48d1dec0ccb71dca2e263441e4721c5a57f14e800e56cdfdba557463107a80",
+      "bytes": 9884
+    }
+  },
+  "source_bytes_unchanged": true,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "tests_run": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "wall_seconds": 0.02537784800006193,
+  "metrics": {
+    "valid_but_inaccurate": {
+      "valid": true,
+      "accepted": false,
+      "parameter_upper": "226532753786289952321571149071023868046669544165/15973756176765102988804336570078749566395700215808"
+    },
+    "identity": {
+      "nonzero_tail_not_used": true,
+      "rank_zero_error": "0"
+    },
+    "independent_log_brackets": {
+      "all_checks_exact_fraction": true,
+      "cases": [
+        {
+          "delta": "-7/320",
+          "log_width_rounded_for_display": 1.2893391633830306e-43
+        },
+        {
+          "delta": "-1/100",
+          "log_width_rounded_for_display": 4.04040404040404e-52
+        },
+        {
+          "delta": "0",
+          "log_width_rounded_for_display": 0.0
+        },
+        {
+          "delta": "1/100",
+          "log_width_rounded_for_display": 4e-52
+        },
+        {
+          "delta": "7/320",
+          "log_width_rounded_for_display": 1.261134869184027e-43
+        }
+      ]
+    },
+    "noncoordinate_projection": {
+      "rank": 1,
+      "projected_accepted": true,
+      "raw_accepted": false,
+      "projection_distance_squared": "32901411601534841346361263287121/166153499473114484112975882535043072",
+      "projected_parameter_upper": "317202251847392219257875002104265/3993439044191275747201084142519687391598925053952",
+      "raw_parameter_upper": "7192991526849741091603427600903978915872737093921/511160197656483295641738770242519986124662406905856"
+    },
+    "rejections": {
+      "explicit_float_conversion_preserved": true,
+      "negative_controls": 6
+    },
+    "scalar_certificates": {
+      "exact_oracle_checks": true,
+      "cases": [
+        {
+          "delta": "-7/320",
+          "parameter_bound": "2622349312751171873656720863335875/31947512353530205977608673140157499132791400431616",
+          "accepted": true
+        },
+        {
+          "delta": "-1/100",
+          "parameter_bound": "2547854330977200414444153407414991/31947512353530205977608673140157499132791400431616",
+          "accepted": true
+        },
+        {
+          "delta": "0",
+          "parameter_bound": "0",
+          "accepted": true
+        },
+        {
+          "delta": "1/100",
+          "parameter_bound": "317202251847392219257875002104265/3993439044191275747201084142519687391598925053952",
+          "accepted": true
+        },
+        {
+          "delta": "7/320",
+          "parameter_bound": "1325201944315573380759182593207127/15973756176765102988804336570078749566395700215808",
+          "accepted": true
+        }
+      ]
+    },
+    "sqrt": {
+      "exact_integer_cases": 27,
+      "precision_bits": [
+        16,
+        64,
+        160
+      ]
+    }
+  },
+  "output": "test_bad_candidate_and_accuracy_rejection_are_separate (__main__.PostOracles.test_bad_candidate_and_accuracy_rejection_are_separate) ... ok\ntest_identity_nonzero_candidate_and_rank_zero (__main__.PostOracles.test_identity_nonzero_candidate_and_rank_zero) ... ok\ntest_independent_log_intervals_certified_by_exp_series (__main__.PostOracles.test_independent_log_intervals_certified_by_exp_series) ... ok\ntest_noncoordinate_projector_and_raw_subject_separation (__main__.PostOracles.test_noncoordinate_projector_and_raw_subject_separation) ... ok\ntest_rejections_and_explicit_binary64_conversion (__main__.PostOracles.test_rejections_and_explicit_binary64_conversion) ... ok\ntest_scalar_parameter_field_energy_and_row_error (__main__.PostOracles.test_scalar_parameter_field_energy_and_row_error) ... ok\ntest_sqrt_bounds_and_minimal_dyadic_ceiling (__main__.PostOracles.test_sqrt_bounds_and_minimal_dyadic_ceiling) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.025s\n\nOK\n",
+  "all_bound_comparisons_use_Fraction": true,
+  "float_log_used_only_to_propose_candidate": true,
+  "oracle_log_and_exp_intervals_use_rational_series": true,
+  "model_data_used": false,
+  "hia_native_execution": false
+}

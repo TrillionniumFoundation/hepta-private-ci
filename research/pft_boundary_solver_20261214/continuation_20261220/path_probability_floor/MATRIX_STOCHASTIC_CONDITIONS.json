@@ -1,0 +1,242 @@
+{
+  "schema": "pft.matrix-stochastic-hard-boundary-condition-check.v1",
+  "status": "Author derivation and independent coordinator analytical review completed; references updated to verified formal publications.",
+  "document": {
+    "path": "MATRIX_STOCHASTIC_BOUNDARY_ZH.md",
+    "bytes": 23705,
+    "sha256": "7691e2d8aba56ad3b2764377e79edd36328ed9529c229bf4833738739d6bdce1",
+    "git_blob_sha": "593066bf3b32bb8f794943ace3203457de7fec12"
+  },
+  "scope": "Deterministic finite-dimensional linear drift-control system with additive Brownian noise, deterministic endpoints, fixed usual Brownian filtration, and quadratic weighted energy. Analytical derivation only.",
+  "assumptions": [
+    {
+      "id": "A1",
+      "statement": "0<T<infinity; finite dimensions; z0 and y are deterministic finite vectors known initially."
+    },
+    {
+      "id": "A2",
+      "statement": "D(t), G(t), Q(t) are deterministic Lebesgue measurable; Q(t) is finite symmetric positive definite almost everywhere."
+    },
+    {
+      "id": "A3",
+      "statement": "Integral ||D Q^(-1/2)||_F^2 dt and integral ||G||_F^2 dt are finite."
+    },
+    {
+      "id": "A4",
+      "statement": "W(t)=integral_t^T D Q^(-1) D^T ds is positive definite for every t<T."
+    },
+    {
+      "id": "A5",
+      "statement": "The probability space, Brownian motion and its usual augmented natural filtration are fixed; controls are predictable and cannot anticipate future noise."
+    },
+    {
+      "id": "A6",
+      "statement": "Admissibility is finite E integral u^T Q u dt; no unweighted L2 claim without additional bounds on Q."
+    }
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "claim": "Finite-energy hard reachability iff I1<infinity",
+      "verdict": "proved under A1-A6",
+      "proof": "Sections 5 and 7; soft-value monotone lower bound proves necessity; explicit locally constructed feedback and terminal extension prove sufficiency.",
+      "pitfall_prevented": "Deterministic controllability alone does not make terminal additive noise cancellable with finite adapted energy."
+    },
+    {
+      "id": "C02",
+      "claim": "u*=Q^(-1)D^T W^(-1)(y-Z), J*=0.5 e0^T W0^(-1)e0+0.5 I1",
+      "verdict": "proved when I1 is finite",
+      "proof": "Equations (4), (5), (13), (15), (24); strict convexity on the closed affine feasible set establishes uniqueness.",
+      "pitfall_prevented": "When I1 is infinite the local feedback expression is not called an admissible finite-energy optimum."
+    },
+    {
+      "id": "C03",
+      "claim": "Noncommuting error representation",
+      "verdict": "proved with left multiplication",
+      "proof": "P'=P A P and d(Pe)=-P G dW give e_t=W_t[W0^(-1)e0-integral_0^t W_s^(-1)G_s dW_s]. Section 3 supplies an exact two-dimensional noncommuting counterexample to reversing the factors.",
+      "numerical_execution_used": false
+    },
+    {
+      "id": "C04",
+      "claim": "Itô energy identity",
+      "verdict": "requested identity is correct only for the feedback; general identity requires a nonnegative square",
+      "proof": "Equation (8) adds E integral ||u-Q^(-1)D^T P e^u||_Q^2; equation (9) is its zero-square specialization."
+    },
+    {
+      "id": "C05",
+      "claim": "Singular weighted terminal remainder vanishes",
+      "verdict": "proved under finite I1",
+      "proof": "Equations (10)-(12); W_s^(-1) W_t W_s^(-1) <= W_s^(-1) for s<=t follows by congruence, permitting dominated convergence.",
+      "pitfall_prevented": "Ordinary endpoint convergence does not itself control multiplication by a divergent inverse Gramian."
+    },
+    {
+      "id": "C06",
+      "claim": "Actual continuous terminal state exists",
+      "verdict": "proved",
+      "proof": "Finite weighted energy gives integrable drift by Cauchy-Schwarz; additive noise has a continuous L2 terminal. Equation (14) identifies the extended endpoint as y almost surely."
+    },
+    {
+      "id": "C07",
+      "claim": "Independent energy cross-check",
+      "verdict": "proved without numerical execution",
+      "proof": "Equation (15) uses nonnegative Tonelli exchange and integral_s^T A_t dt=W_s to recover the exact energy, preserving all matrix factor orders."
+    },
+    {
+      "id": "C08",
+      "claim": "Remainder bound for an arbitrary hard-feasible finite-energy control",
+      "verdict": "proved",
+      "proof": "Equation (16): conditional expectation removes future noise, then conditional Jensen and the Gramian-normalized integral operator bound give R(t)<=E integral_t^T ||u||_Q^2."
+    },
+    {
+      "id": "C09",
+      "claim": "Soft P_beta, feedback and value",
+      "verdict": "proved for every beta>0",
+      "proof": "Equations (18)-(22); P_beta=(beta^(-1) I+W)^(-1), P_beta(T)=beta I, completion of squares supplies the exact value and unique optimizer."
+    },
+    {
+      "id": "C10",
+      "claim": "Soft adjoint dY_beta=P_beta G dW, Y_beta(T)=beta(Z_beta(T)-y)",
+      "verdict": "proved with the stated sign convention",
+      "proof": "Y_beta=P_beta(Z_beta-y)=-P_beta e_beta; drift cancels in the product rule, equation (23)."
+    },
+    {
+      "id": "C11",
+      "claim": "V_beta increases to hard value, possibly infinity",
+      "verdict": "proved",
+      "proof": "Pointwise Loewner monotonicity of P_beta plus monotone convergence of the nonnegative trace term; any hard-feasible finite-energy control bounds every soft value from above."
+    },
+    {
+      "id": "C12",
+      "claim": "Canonical hard Y has an L2 terminal iff I2<infinity",
+      "verdict": "proved",
+      "proof": "Equations (25)-(26); Itô isometry identifies its second moment exactly. L2 terminal means L2 martingale extension, not a formal endpoint declaration.",
+      "qualification": "The canonical hard-optimum adjoint is considered in the finite-I1 primal problem; I2 further characterizes its L2 terminal extension."
+    },
+    {
+      "id": "C13",
+      "claim": "I2 is stronger than I1",
+      "verdict": "proved and strictness demonstrated",
+      "proof": "I1<=||W0||_op I2 by equation (27). The diagonal example b=0,a=1/4,sigma!=0 has finite I1 and infinite I2."
+    },
+    {
+      "id": "C14",
+      "claim": "Soft endpoint MSE tends to zero even when I1 is infinite",
+      "verdict": "proved",
+      "proof": "Equations (28)-(30); resolvents (I+beta W_s)^(-1) converge to zero for s<T and have operator norm at most one; ||G_s||_F^2 dominates."
+    },
+    {
+      "id": "C15",
+      "claim": "J*-V_beta equals the weighted control-difference square plus beta endpoint-error square",
+      "verdict": "proved when I1 is finite",
+      "proof": "Equation (31) is the quadratic expansion of F_beta around its stationary minimizer using the same Brownian noise for both controls.",
+      "pitfall_prevented": "This is distinct from substituting the local-feedback difference in the Itô completion square."
+    },
+    {
+      "id": "C16",
+      "claim": "Strong convergence of soft controls and states",
+      "verdict": "proved under finite I1; I2 not required",
+      "proof": "Equations (31)-(33) give H_Q convergence, beta times endpoint MSE tending to zero, energy convergence, and S2 state convergence."
+    },
+    {
+      "id": "C17",
+      "claim": "No hidden bounded-energy approximation when I1 is infinite",
+      "verdict": "proved",
+      "proof": "A bounded H_Q subsequence plus weak compactness and continuity of the terminal operator would produce a finite-energy hard-feasible limit, contradicting necessity. Section 10 also gives exact scalar divergent-cost formulas."
+    },
+    {
+      "id": "C18",
+      "claim": "Diagonal power-law integrability thresholds",
+      "verdict": "proved including equality and zero-noise cases",
+      "proof": "For Q=I, D_ii=(T-t)^b_i, G_ii=sigma_i(T-t)^a_i: I1 finite iff a_i>b_i and I2 finite iff a_i>2b_i+1/2 for each sigma_i!=0. Equalities diverge logarithmically; inactive coordinates impose no noise threshold."
+    },
+    {
+      "id": "C19",
+      "claim": "Linear state drift and partial terminal output transformation",
+      "verdict": "proved with original SDE well-posedness assumptions",
+      "proof": "Z=C Phi(T,t)X, derivative_t Phi(T,t)=-Phi(T,t)F_t, D=C Phi B, G=C Phi Sigma. Equations (38)-(39) preserve multiplication order.",
+      "clarification": "This is partial terminal-output constraint under the fixed full Brownian filtration, not control under partial observation of the state."
+    },
+    {
+      "id": "C20",
+      "claim": "Endpoint data determine the historical weights or controls",
+      "verdict": "not established and generally false in the control prototype",
+      "proof": "Section 13 constructs deterministic finite-energy perturbations in the terminal integration operator's infinite-dimensional nullspace. A metric chooses a unique optimum, not a unique generating history."
+    },
+    {
+      "id": "C21",
+      "claim": "Extension to random coefficients, nonlinear full-model dynamics, Hepta physical decentralization or HIA execution",
+      "verdict": "explicitly not claimed",
+      "proof": "Future-integral Gramians may become anticipative for random coefficients. The document proves no nonlinear training, system efficiency, or language execution theorem."
+    }
+  ],
+  "important_scope_corrections": [
+    "State explicitly that coefficients and target are deterministic.",
+    "Do not omit the extra square in the general-control Itô identity.",
+    "Prove the weighted remainder separately before taking the singular terminal limit.",
+    "Use I1 for primal finite-energy reachability and I2 for the canonical adjoint L2 terminal.",
+    "Do not infer finite energy or hard solvability from vanishing soft endpoint MSE.",
+    "Interpret C X_T=y as a partial terminal-output constraint; smaller observation filtrations require a different theorem.",
+    "Do not silently replace a singular remaining Gramian by a pseudoinverse without range compatibility conditions.",
+    "Apply diagonal noise thresholds only to nonzero noise coordinates."
+  ],
+  "references": [
+    {
+      "id": "R1",
+      "authors": "Peter Bank; Moritz Voß",
+      "title": "Linear Quadratic Stochastic Control Problems with Stochastic Terminal Constraint",
+      "journal": "SIAM Journal on Control and Optimization",
+      "volume": "56",
+      "issue": "2",
+      "pages": "672–699",
+      "year": 2018,
+      "doi": "10.1137/16M1104597",
+      "url": "https://epubs.siam.org/doi/10.1137/16M1104597",
+      "verified_scope": "Publisher metadata and abstract; background only, independent proof under stated assumptions."
+    },
+    {
+      "id": "R2",
+      "authors": "Xiuchun Bi; Jingrui Sun; Jie Xiong",
+      "title": "Optimal control for controllable stochastic linear systems",
+      "journal": "ESAIM: COCV",
+      "volume": "26",
+      "article": "98",
+      "year": 2020,
+      "doi": "10.1051/cocv/2020027",
+      "url": "https://www.numdam.org/item/COCV_2020__26_1_A98_0/",
+      "verified_scope": "Official journal metadata and abstract; background only."
+    },
+    {
+      "id": "R3",
+      "authors": "Yongxin Chen; Tryphon Georgiou; Michele Pavon",
+      "title": "Optimal control of the state statistics for a linear stochastic system",
+      "venue": "54th IEEE Conference on Decision and Control",
+      "pages": "6508–6515",
+      "year": 2015,
+      "doi": "10.1109/CDC.2015.7403245",
+      "url": "https://escholarship.org/uc/item/6v6816m5",
+      "verified_scope": "Author university publication archive and formal publication metadata; terminal distribution/statistics is distinguished from deterministic point terminal."
+    }
+  ],
+  "evidence": {
+    "proof_mode": "Analytical derivations, matrix inequalities, Itô calculus, conditional Jensen, Tonelli, dominated/monotone convergence, and Hilbert-space quadratic optimality.",
+    "numerical_integrations": 0,
+    "stochastic_simulations": 0,
+    "actual_solver_calls": 0,
+    "actual_model_calls": 0,
+    "ROG_processes": 0,
+    "git_refs_modified": false,
+    "document_hash_checked": true,
+    "independent_coordinator_review_completed": true,
+    "git_refs_modified_scope": "Author performed no ref mutation; publication is performed separately by the coordinator."
+  },
+  "editorial_revision": {
+    "author_document_blob_sha": "e18609997a892e3e26b5e17659f83216d125159a",
+    "author_document_sha256": "9b7d2716384fbd6dc045d116d208ef76b260addf796ac82ee28c470637324058",
+    "author_condition_blob_sha": "92b9c93c03cf3a0a6ee3cea0fa8ec4675f446bb4",
+    "changed_sections": [
+      "15: R1 and R3 formal-publication metadata and URLs"
+    ],
+    "proof_sections_0_through_14_unchanged": true,
+    "proof_sections_sha256": "eff133308effb317a027be0b35d97b402c3cdce25c79e1a43e0eacae933eb5ee"
+  }
+}

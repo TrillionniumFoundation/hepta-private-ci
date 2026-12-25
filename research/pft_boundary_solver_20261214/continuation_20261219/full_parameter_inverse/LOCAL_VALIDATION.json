@@ -1,0 +1,78 @@
+{
+  "schema": "pft.full-parameter-inverse.local-validation.v1",
+  "registration_frozen_before_real_probe": true,
+  "real_model_or_calibration_loaded": false,
+  "torch_available_in_local_test_environment": false,
+  "real_torch_api_executed": false,
+  "synthetic_or_mock_tests": true,
+  "new_external_independent_reviewer": false,
+  "reviewer_availability": "All four concurrency slots were occupied during implementation; no second-agent review is claimed.",
+  "source_manifest_sha256": "73b9b18072c755c39c5ec501aaadbccf1f1c88953821c4dbc9e567dbcaa33f9f",
+  "files_sha256_before_this_record": {
+    "PROTOCOL.json": "be4b483efe384abbb07a9c3698aa38b7816aa5ec4e06777fad7682423d29265f",
+    "README.md": "48d1e71fc1268debba1ff7e379ed870318db9ac7e854b47d967353633374c543",
+    "SOURCE_FREEZE.json": "73b9b18072c755c39c5ec501aaadbccf1f1c88953821c4dbc9e567dbcaa33f9f",
+    "full_parameter_probe.py": "7486be5bbf59690e83f27aabc66dbeb6bce87a022083752ede8fc48a2cb22a83",
+    "inverse_math.py": "0625c242acf8362330483adc72bc03862c760e909e96a50ab76f52fa1828c7eb",
+    "launch_registered.py": "5612e9a2467d77cd7bc2ff6959d4736c445b3178b1b0af24a7b06c40ad25a7cd",
+    "parameter_identity.py": "f9101a4de5443b852e964d0147c224cde5905bb13aba4c7b7affab71c24d9244",
+    "run_full_parameter.py": "cebc9c92899dd8c2df6fbe56c4e3dcb263308a8bf253a0b5c864c1ccc1d1acd0",
+    "test_inverse_math.py": "71bf5383caeebda8664658d6fa597ebdea56b3dabcc6f21f45170b13992da6a0",
+    "test_parameter_state.py": "8aeb51ac0ac00bd03463dc230e4591da20fd6f30c51fcbe816fa28c6b32a4512",
+    "test_probe_flow.py": "ccbb4676222956df7a1d20730906da95ac1208ab098b0a07b3390c7208d58c9e"
+  },
+  "source_files": {
+    "launch_registered.py": "5612e9a2467d77cd7bc2ff6959d4736c445b3178b1b0af24a7b06c40ad25a7cd",
+    "run_full_parameter.py": "cebc9c92899dd8c2df6fbe56c4e3dcb263308a8bf253a0b5c864c1ccc1d1acd0",
+    "inverse_math.py": "0625c242acf8362330483adc72bc03862c760e909e96a50ab76f52fa1828c7eb",
+    "parameter_identity.py": "f9101a4de5443b852e964d0147c224cde5905bb13aba4c7b7affab71c24d9244",
+    "full_parameter_probe.py": "7486be5bbf59690e83f27aabc66dbeb6bce87a022083752ede8fc48a2cb22a83",
+    "PROTOCOL.json": "be4b483efe384abbb07a9c3698aa38b7816aa5ec4e06777fad7682423d29265f",
+    "../calibration_forward/calibration_forward.py": "87bbdf7f03dabb21d4a4c9d5af870c2c06da5027cef7e80106c1677aa92f6612",
+    "../calibration_forward/PROTOCOL.json": "882d14bc747c2c87a1621510c661e68ec91cc24517bd1d7edfa11d15a9e4086a",
+    "../calibration_forward/SOURCE_FREEZE.json": "65381d1db50aa5512a346908f8d8c197dda63110f135e529730c7e02d7fdec0d",
+    "../calibration_forward/original_worker/natural_protocol.py": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad",
+    "../calibration_forward/original_worker/natural_runtime.py": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450"
+  },
+  "old_forward_source_entries_unchanged": 4,
+  "tests": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B -m unittest -v test_inverse_math.py test_parameter_state.py test_probe_flow.py",
+    "count": 14,
+    "failures": 0,
+    "errors": 0,
+    "unittest_reported_seconds": 0.179,
+    "tool_exit_code": 0,
+    "tool_chunk_id": "07e735",
+    "output": "test_complete_block_gram_and_minimum_energy_inverse (test_inverse_math.FullParameterMathTest.test_complete_block_gram_and_minimum_energy_inverse) ... ok\ntest_f32_installation_error_is_separate_from_ideal_increment (test_inverse_math.FullParameterMathTest.test_f32_installation_error_is_separate_from_ideal_increment) ... ok\ntest_gradient_scale_matches_independent_one_column_least_squares (test_inverse_math.FullParameterMathTest.test_gradient_scale_matches_independent_one_column_least_squares) ... ok\ntest_impossible_log_probability_target_is_not_replaced (test_inverse_math.FullParameterMathTest.test_impossible_log_probability_target_is_not_replaced) ... ok\ntest_nonlinear_actual_residual_decomposes_at_installed_parameters (test_inverse_math.FullParameterMathTest.test_nonlinear_actual_residual_decomposes_at_installed_parameters) ... ok\ntest_rank_condition_and_zero_baseline_denominator_are_explicit (test_inverse_math.FullParameterMathTest.test_rank_condition_and_zero_baseline_denominator_are_explicit) ... ok\ntest_autograd_requests_every_parameter_and_two_separate_outputs (test_parameter_state.FullParameterStateTest.test_autograd_requests_every_parameter_and_two_separate_outputs) ... ok\ntest_distinct_parameters_with_shared_storage_are_rejected (test_parameter_state.FullParameterStateTest.test_distinct_parameters_with_shared_storage_are_rejected) ... ok\ntest_install_exception_restores_parameters_buffers_and_metadata (test_parameter_state.FullParameterStateTest.test_install_exception_restores_parameters_buffers_and_metadata) ... ok\ntest_partial_installation_overflow_restores_earlier_parameter (test_parameter_state.FullParameterStateTest.test_partial_installation_overflow_restores_earlier_parameter) ... ok\ntest_all_six_fixed_arms_use_all_parameters_and_restore_full_state (test_probe_flow.FullProbeFlowTest.test_all_six_fixed_arms_use_all_parameters_and_restore_full_state) ... ok\ntest_forward_failure_after_installation_restores_buffers_and_all_parameters (test_probe_flow.FullProbeFlowTest.test_forward_failure_after_installation_restores_buffers_and_all_parameters) ... ok\ntest_invalid_fixed_target_skips_without_reselection_or_installation (test_probe_flow.FullProbeFlowTest.test_invalid_fixed_target_skips_without_reselection_or_installation) ... ok\ntest_source_admission_rejects_changed_bytes_and_existing_bytecode (test_probe_flow.FullProbeFlowTest.test_source_admission_rejects_changed_bytes_and_existing_bytecode) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.179s\n\nOK\n"
+  },
+  "syntax_check": {
+    "all_new_python_sources_compiled_without_execution": true,
+    "no_future_imports": true,
+    "all_modules_under_500_lines": true,
+    "source_hashes_unchanged_after_format": true
+  },
+  "format": {
+    "command": "/tmp/pft_53fa14228509_tools/just fmt",
+    "workdir": "codex-rs",
+    "exit_code": 0,
+    "tool_chunk_id": "057ba2",
+    "output": "No changed files need formatting. Use --all for a full repository check.\n",
+    "tests_rerun_after_format": false
+  },
+  "scopes": [
+    "Dense full-J minimum-energy inverse and gradient scaling oracle",
+    "Explicit rank/condition/target/denominator failure",
+    "Nonlinear residual and F32 installation-error decomposition",
+    "All-parameter autograd request contract including unused slot",
+    "Whole parameter/buffer/metadata restore on forward exception and partial installation overflow",
+    "Six independent fixed method/epsilon arms with artifact readback",
+    "No target replacement on invalid log probability",
+    "Pre-interpreter source freeze and old-bytecode rejection"
+  ],
+  "remaining_execution_steps": [
+    "Root review of registered sources",
+    "Actual Torch 2.13.0+cpu / Transformers 4.57.3 execution under the registered launcher",
+    "Verification of real output, complete-state restoration and resource costs"
+  ],
+  "interpretation": "Synthetic/mocked local logic evidence only. No real Jacobian, model-forward success, uniform nonlinear bound, historical-weight recovery or training-speed improvement is claimed."
+}

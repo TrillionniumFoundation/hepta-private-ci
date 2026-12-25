@@ -1,0 +1,119 @@
+[
+  {
+    "case": "observed_shared_pure_contraction",
+    "control_at_end": [
+      -9.210340371976182,
+      0.0
+    ],
+    "energy": 42.41518488382717,
+    "flow_at_end": [
+      0.0001,
+      0.0
+    ],
+    "scale": 0.0001
+  },
+  {
+    "case": "observed_shared_pure_contraction",
+    "control_at_end": [
+      -13.815510557964274,
+      0.0
+    ],
+    "energy": 95.43416598861116,
+    "flow_at_end": [
+      1e-06,
+      0.0
+    ],
+    "scale": 1e-06
+  },
+  {
+    "case": "observed_shared_pure_contraction",
+    "control_at_end": [
+      -18.420680743952367,
+      0.0
+    ],
+    "energy": 169.66073953530878,
+    "flow_at_end": [
+      1e-08,
+      0.0
+    ],
+    "scale": 1e-08
+  },
+  {
+    "case": "observed_shared_pure_contraction",
+    "control_at_end": [
+      -23.025850929940457,
+      0.0
+    ],
+    "energy": 265.0949055239199,
+    "flow_at_end": [
+      1e-10,
+      0.0
+    ],
+    "scale": 1e-10
+  },
+  {
+    "case": "observed_energy_ordering",
+    "homogeneous_1_to_2": 2.4022650695910073e+307,
+    "horizon": 1e-308,
+    "shared_scale_2": 2.4022650695910073e+307,
+    "single_affine_0_to_1": 3.8840969994784804e+307
+  },
+  {
+    "case": "observed_energy_ordering",
+    "homogeneous_1_to_2": 2.402265069591006e-309,
+    "horizon": 1e+308,
+    "shared_scale_2": 2.402265069591006e-309,
+    "single_affine_0_to_1": 3.88409699947848e-309
+  },
+  {
+    "case": "observed_intermediate_sinh_overflow",
+    "full_flow_at_end": [
+      1.0,
+      -2.0000000000001617e+200
+    ],
+    "full_flow_at_half": [
+      9.99999999999978e-201,
+      -1.0
+    ]
+  },
+  {
+    "case": "tiny_distance_tiny_horizon",
+    "control_end": [
+      4.999999999999789e-93,
+      9.999999999999914e+107
+    ],
+    "control_start": [
+      -4.999999999999771e-93,
+      9.999999999999914e+107
+    ],
+    "distance": 9.99999999999978e-201,
+    "energy": 4.999999999999779e-93,
+    "theta0": -4.99999999999988e-201
+  },
+  {
+    "case": "normalized_huge_time",
+    "energy": 3.0344872817361215e-306,
+    "half_flow": [
+      4.472135955357351e-06,
+      8.944271909820277e-06
+    ]
+  },
+  {
+    "exception": "NumericalRangeError",
+    "label": "exact positive slope numerical range: 1/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "message": "positive shared scale is outside nonzero binary64 range",
+    "status": "raised"
+  },
+  {
+    "exception": "NumericalRangeError",
+    "label": "exact positive slope numerical range: 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "message": "positive shared scale cannot be represented in binary64",
+    "status": "raised"
+  },
+  {
+    "exception": "NumericalRangeError",
+    "label": "true energy overflow",
+    "message": "minimum energy overflows binary64",
+    "status": "raised"
+  }
+]

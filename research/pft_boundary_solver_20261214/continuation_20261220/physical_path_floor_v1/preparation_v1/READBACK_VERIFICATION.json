@@ -1,0 +1,155 @@
+{
+  "schema": "pft.physical-path-floor.preparation-readback-verification.v1",
+  "all_passed": true,
+  "count": 35,
+  "records": [
+    {
+      "name": "terminal_prepare_complete_and_integrity_clean",
+      "passed": true
+    },
+    {
+      "name": "source_commit_fixed",
+      "passed": true
+    },
+    {
+      "name": "authoritative_source_freeze_fixed",
+      "passed": true
+    },
+    {
+      "name": "manifest_raw_hash",
+      "passed": true
+    },
+    {
+      "name": "problem_raw_hash",
+      "passed": true
+    },
+    {
+      "name": "fixed_fresh_source",
+      "passed": true
+    },
+    {
+      "name": "fixed_fresh_design_hashes",
+      "passed": true
+    },
+    {
+      "name": "head_and_state_identity",
+      "passed": true
+    },
+    {
+      "name": "strict_rho_metric_no_cached_Z",
+      "passed": true
+    },
+    {
+      "name": "owners_exact",
+      "passed": true
+    },
+    {
+      "name": "original_hash:owner_0/INPUT.json",
+      "passed": true
+    },
+    {
+      "name": "original_hash:owner_0/phase_1_request.json",
+      "passed": true
+    },
+    {
+      "name": "owner_0:packet_identity",
+      "passed": true
+    },
+    {
+      "name": "owner_0:request_identity",
+      "passed": true
+    },
+    {
+      "name": "owner_0:H_shape_and_bytes",
+      "passed": true
+    },
+    {
+      "name": "owner_0:H_finite",
+      "passed": true
+    },
+    {
+      "name": "owner_0:P_shape_and_bytes",
+      "passed": true
+    },
+    {
+      "name": "owner_0:P_finite",
+      "passed": true
+    },
+    {
+      "name": "original_hash:owner_1/INPUT.json",
+      "passed": true
+    },
+    {
+      "name": "original_hash:owner_1/phase_1_request.json",
+      "passed": true
+    },
+    {
+      "name": "owner_1:packet_identity",
+      "passed": true
+    },
+    {
+      "name": "owner_1:request_identity",
+      "passed": true
+    },
+    {
+      "name": "owner_1:H_shape_and_bytes",
+      "passed": true
+    },
+    {
+      "name": "owner_1:H_finite",
+      "passed": true
+    },
+    {
+      "name": "owner_1:P_shape_and_bytes",
+      "passed": true
+    },
+    {
+      "name": "owner_1:P_finite",
+      "passed": true
+    },
+    {
+      "name": "owner_H_concatenation_matches_fresh_V3",
+      "passed": true
+    },
+    {
+      "name": "owner_P_concatenation_matches_fresh_V3",
+      "passed": true
+    },
+    {
+      "name": "four_fresh_members_zero_reference_U_reads",
+      "passed": true
+    },
+    {
+      "name": "one_head_product_no_model_or_remote",
+      "passed": true
+    },
+    {
+      "name": "large_archive_exact_file_hash_bound",
+      "passed": true
+    },
+    {
+      "name": "large_archive_not_falsely_published",
+      "passed": true
+    },
+    {
+      "name": "reference_raw_copy_exact",
+      "passed": true
+    },
+    {
+      "name": "all_three_jobs_terminal_success",
+      "passed": true
+    },
+    {
+      "name": "preparation_once_and_no_owners",
+      "passed": true
+    }
+  ],
+  "method": "Independent stdlib-only raw text/hash/binary packet decoding; concatenate the two owner row slices to verify exact original fresh H/P hashes. No numerical solver, NPZ member opening, Z reconstruction or model calls.",
+  "additional_real_npz_members_read": 0,
+  "reference_U_members_read": 0,
+  "solver_calls": 0,
+  "model_calls": 0,
+  "owner_dispatches": 0,
+  "stored_Z_member_independently_reopened": false,
+  "Z_evidence_scope": "Frozen prepare executed its strict V3 Z hash gate; exact COORDINATOR_INPUTS file hash independently read from ROG. Full archive remains operator-retained pending later Git preservation."
+}

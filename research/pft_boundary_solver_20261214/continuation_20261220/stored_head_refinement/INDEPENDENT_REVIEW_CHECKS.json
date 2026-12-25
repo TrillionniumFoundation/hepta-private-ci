@@ -1,0 +1,143 @@
+{
+  "schema": "pft.stored-head-independent-focused-review.v1",
+  "passed": true,
+  "records": [
+    {
+      "case": "full_V_streamed_metrics_match_frozen_vectorized_reference",
+      "rows": 17,
+      "vocabulary": 50304,
+      "maximum_numeric_difference": 0.0,
+      "all_common_fields_checked": [
+        "actual_full_vocabulary_logits_sha256",
+        "candidate_mean_nll",
+        "forward_kl",
+        "max_abs_nll_change",
+        "max_logit_drift",
+        "mean_forward_kl",
+        "mean_nll_change",
+        "nll_changes",
+        "parent_mean_nll",
+        "row_max_logit_drift",
+        "rows",
+        "top1_changes"
+      ],
+      "metric_row_block": 16
+    },
+    {
+      "case": "required_bindings_positive_synthetic_fixture",
+      "result": "accepted complete synthetic registration"
+    },
+    {
+      "case": "missing_external_helper_rejected",
+      "result": "required frozen sources are missing: ../probability_boundary/run_model_experiment.py"
+    },
+    {
+      "case": "manifest_freeze_disagreement_rejected",
+      "result": "manifest input is not identically bound by the freeze: ../output_margin/tiny_input.bin"
+    },
+    {
+      "case": "substituted_model_identity_rejected",
+      "result": "model mapping is not the exact inherited six-file checkpoint identity"
+    },
+    {
+      "case": "changed_model_bytes_rejected",
+      "result": "frozen model file differs: config.json"
+    },
+    {
+      "case": "actual_finalizer_none",
+      "repair_confirmed": true,
+      "raw_joint_observation_preserved": true,
+      "cleanup_attempted": [
+        "remove_hook",
+        "restore_full_head"
+      ]
+    },
+    {
+      "case": "actual_finalizer_observation_write",
+      "repair_confirmed": false,
+      "raw_joint_observation_preserved": true,
+      "cleanup_attempted": [
+        "remove_hook",
+        "restore_full_head"
+      ]
+    },
+    {
+      "case": "actual_finalizer_restore",
+      "repair_confirmed": false,
+      "raw_joint_observation_preserved": true,
+      "cleanup_attempted": [
+        "remove_hook",
+        "restore_full_head"
+      ]
+    },
+    {
+      "case": "actual_finalizer_candidate_changed",
+      "repair_confirmed": false,
+      "raw_joint_observation_preserved": true,
+      "cleanup_attempted": [
+        "remove_hook",
+        "restore_full_head"
+      ]
+    },
+    {
+      "case": "actual_finalizer_commit_changed",
+      "repair_confirmed": false,
+      "raw_joint_observation_preserved": true,
+      "cleanup_attempted": [
+        "remove_hook",
+        "restore_full_head"
+      ]
+    },
+    {
+      "case": "actual_finalizer_hook_removal",
+      "repair_confirmed": false,
+      "raw_joint_observation_preserved": true,
+      "cleanup_attempted": [
+        "remove_hook",
+        "restore_full_head"
+      ]
+    },
+    {
+      "case": "actual_finalizer_count_overrun",
+      "repair_confirmed": false,
+      "raw_joint_observation_preserved": true,
+      "cleanup_attempted": [
+        "remove_hook",
+        "restore_full_head"
+      ]
+    },
+    {
+      "case": "actual_finalizer_digest_io",
+      "repair_confirmed": false,
+      "raw_joint_observation_preserved": true,
+      "cleanup_attempted": [
+        "remove_hook",
+        "restore_full_head"
+      ]
+    },
+    {
+      "case": "layout_gate_rejects_contiguous_saved_view_wrong_dtype_or_shape",
+      "negative_cases": 3
+    },
+    {
+      "case": "exclusive_fsync_writers_preserve_small_candidate_commit",
+      "actual_checkpoint_bytes": 0
+    }
+  ],
+  "record_count": 16,
+  "source_sha256": {
+    "refinement.py": "0fd172d600cc5c45136771c525248d675e34e98d4fb6b5c4a76168d2b5bd9e17",
+    "run_model_experiment.py": "74f5b371c63d8ecbe68d5f89f5461cb605fed8c25acfd421106b8e781d9e6ef1",
+    "PROTOCOL.json": "1ffb2f8914058d123327be4c0fe0655ebdd689acbf262625d5bdafceb61e54fc",
+    "INPUTS.json": "384879402f41ef66fed232652e3eda9557ef95f7e41d195a097cce5bb237fc58",
+    "execute_registered.py": "183b265ae728586fc9ea70754c3bcfe4d29c6d19a0a79e6be831139b4521380e",
+    "../probability_boundary/run_model_experiment.py": "71105c0029687c4802afd2b0bf172a6a41fb9f10be482977f9fc791bf52a853b"
+  },
+  "review_script_sha256": "a801fc39362816fd5c2547f32d4f29da84932f20f003d7d0e7fdccad985dee84",
+  "actual_checkpoint_loads": 0,
+  "actual_stored_head_calls": 0,
+  "actual_model_forward_calls": 0,
+  "torch_imported": false,
+  "source_bytes_unchanged": true,
+  "scope": "Full-V synthetic metrics, tiny registration fixtures, actual finalizer AST with fake callbacks, layout predicate and small fsync writers. No actual inference, kernel-equivalence or successful repair claim."
+}

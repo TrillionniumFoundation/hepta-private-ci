@@ -1,0 +1,144 @@
+{
+  "schema": "hepta-native-moment-solve-validation-v1",
+  "host": "rog",
+  "rust_toolchain": "1.96.0",
+  "nextest_version": "0.9.111",
+  "nextest_release_archive_sha256": "5f72b9de22843e3dd92722df4e46000716bd8f92b365941cfc1853338b056df3",
+  "nextest_binary_sha256": "2cff7d5e3ebea04460c629c4c20f8ba58c7c7ce80d731074b0d34a4d802a26c5",
+  "full_crate": {
+    "commit": "e5497a989f495fca0994bc7f1a4bfc66bc03dbc6",
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron"
+    ],
+    "job_id": "1a274c8ce79-10ced-194bb",
+    "passed": 317,
+    "skipped": 0,
+    "binaries": 6,
+    "nextest_seconds": 7.146,
+    "command_seconds": 15.850994860054925,
+    "returncode": 0
+  },
+  "incremental_test_only_change": {
+    "commit": "e0ae2258d2485bb28199fad9496c095a86987cf2",
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "head_ridge"
+    ],
+    "job_id": "1a274cb8d75-10ced-194fa",
+    "passed": 8,
+    "skipped": 310,
+    "binaries": 6,
+    "nextest_seconds": 0.006,
+    "command_seconds": 2.1174035319127142,
+    "returncode": 0,
+    "production_solver_unchanged_since_full_crate_commit": true
+  },
+  "clippy_fix": {
+    "commit": "e0ae2258d2485bb28199fad9496c095a86987cf2",
+    "command": [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-neuron"
+    ],
+    "job_id": "1a274ccf583-10ced-19520",
+    "returncode": 0,
+    "seconds": 9.031620546011254,
+    "source_changes": false
+  },
+  "format": {
+    "commit": "e0ae2258d2485bb28199fad9496c095a86987cf2",
+    "commands": [
+      [
+        "just",
+        "fmt"
+      ],
+      [
+        "just",
+        "fmt",
+        "--base",
+        "c88fb902634ee664a1598649d815648bb00eccfe"
+      ]
+    ],
+    "job_id": "1a274ce439a-10ced-19538",
+    "returncode": 0,
+    "seconds": 0.23439577396493405,
+    "patch": "e0ae-fmt-base.patch",
+    "patch_sha256": "b23d6c839255e626197daeb8f22c4b461c33332fc2a51d8e52b09d85c495aef2",
+    "files": [
+      "codex-rs/hepta-neuron/src/head_ridge.rs",
+      "codex-rs/hepta-neuron/src/head_ridge_tests.rs"
+    ],
+    "kind": "rustfmt only; no tests rerun after fix/fmt per repository instructions"
+  },
+  "observed_warnings": [
+    "nextest 0.9.111 ignored profile.local.inherits in repository configuration",
+    "unused imbl workspace patch",
+    "scoped run-nextest metadata package-ID warnings"
+  ],
+  "preparation": [
+    "First main sparse checkout timed out after 180 seconds before any working files appeared. Its owned stale zero-byte index.lock was removed only after no related Git process remained. Later exact revision fetch and checkout succeeded.",
+    "Source-build cargo-nextest install had network timeouts and was cancelled by owned process API after checksum-verified official same-version release binary was ready."
+  ],
+  "scope": "Actual targeted Linux crate execution. No claim that all repository/platform/feature matrices passed.",
+  "evidence_files": {
+    "e0ae-fix-fmt.status.json": {
+      "bytes": 738,
+      "sha256": "7b8fd30fc65dbc7f47c444028fc70a19865ab9c333a213c4835f7ec12eb87de9"
+    },
+    "e0ae-fix-fmt.stderr.txt": {
+      "bytes": 1443,
+      "sha256": "78b98c90e3501552a5ba49829911b93d4ae47cd8447d5e9c3bed6169586dbde8"
+    },
+    "e0ae-fix-fmt.stdout.txt": {
+      "bytes": 773,
+      "sha256": "29da259370c1ff80903c2e8d3fae2aff6107cb0ff7ec3b58cacaf651b033c2c2"
+    },
+    "e0ae-fmt-base.patch": {
+      "bytes": 17323,
+      "sha256": "b23d6c839255e626197daeb8f22c4b461c33332fc2a51d8e52b09d85c495aef2"
+    },
+    "e0ae-fmt-base.status.json": {
+      "bytes": 732,
+      "sha256": "e08aec7537dc60e83777a1cf7f40bea9318dc2b603a9d7913d2f07e1e8d296e1"
+    },
+    "e0ae-fmt-base.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "e0ae-fmt-base.stdout.txt": {
+      "bytes": 430,
+      "sha256": "644962c6effa53aaae10c8323c85372e4453bae08fad6b69a9d12bceb9cc4644"
+    },
+    "e0ae-ridge-test.status.json": {
+      "bytes": 738,
+      "sha256": "d3cf315801a0fc5da9ed4b24ab5414ae9508ca87cce4e7b30b37d6b980b7b58a"
+    },
+    "e0ae-ridge-test.stderr.txt": {
+      "bytes": 3716,
+      "sha256": "3c498099a5b171ed701b4f20a0c75ca1a83bc023393afa4566d3bd6957228082"
+    },
+    "e0ae-ridge-test.stdout.txt": {
+      "bytes": 584,
+      "sha256": "1c01976d9a494059e0e01915c8b09eac551f9492b8f72973effaa22cae29d65b"
+    },
+    "e549-full-test.status.json": {
+      "bytes": 740,
+      "sha256": "9b8f70bc9589cdbf316ce364c5630cb23a4d2f8d33b6c2a1d94fcb17118d579f"
+    },
+    "e549-full-test.stderr.txt": {
+      "bytes": 46561,
+      "sha256": "7228a9b72ffd329065abdf0152095dcd853bbcb399f5d0f7aee3132afa7fe59c"
+    },
+    "e549-full-test.stdout.txt": {
+      "bytes": 717,
+      "sha256": "6836149ac8bb27d6b05721d4ad23fb8d3e6264c4255475f2a749bfd214ef62f9"
+    }
+  }
+}

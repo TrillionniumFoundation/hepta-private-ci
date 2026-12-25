@@ -1,0 +1,178 @@
+{
+  "schema": "pft.physical-controller-synthetic-review.v1",
+  "all_passed": true,
+  "count": 40,
+  "records": [
+    {
+      "name": "complete_synthetic_freeze_accepts",
+      "passed": true
+    },
+    {
+      "name": "missing_required_input_rejected:../output_margin/actual_run_v1/RESULTS.json",
+      "passed": true
+    },
+    {
+      "name": "missing_required_input_rejected:../output_margin/actual_run_v1/case_03_margin_qp_candidate.npz",
+      "passed": true
+    },
+    {
+      "name": "missing_required_input_rejected:../target_gram_margin/actual_matrix_comparison_v1/RESULTS.json",
+      "passed": true
+    },
+    {
+      "name": "missing_required_input_rejected:../target_gram_margin/actual_matrix_comparison_v1/case_03_proposal.npz",
+      "passed": true
+    },
+    {
+      "name": "unapproved_model_identity_rejected",
+      "passed": true
+    },
+    {
+      "name": "missing_model_mapping_rejected",
+      "passed": true
+    },
+    {
+      "name": "missing_local_matrix_binding",
+      "passed": true
+    },
+    {
+      "name": "missing_owner_request_binding",
+      "passed": true
+    },
+    {
+      "name": "invalid_source_commit",
+      "passed": true
+    },
+    {
+      "name": "different_model_directory",
+      "passed": true
+    },
+    {
+      "name": "different_registered_freeze_snapshot",
+      "passed": true
+    },
+    {
+      "name": "valid_initial_manifest_accepts",
+      "passed": true
+    },
+    {
+      "name": "transport_state_rejected",
+      "passed": true
+    },
+    {
+      "name": "transport_timed_out_rejected",
+      "passed": true
+    },
+    {
+      "name": "transport_exit_code_rejected",
+      "passed": true
+    },
+    {
+      "name": "transport_host_alias_rejected",
+      "passed": true
+    },
+    {
+      "name": "transport_readback_request_sha256_rejected",
+      "passed": true
+    },
+    {
+      "name": "phase1_records_complete_hash_chain",
+      "passed": true
+    },
+    {
+      "name": "phase2_records_complete_hash_chain",
+      "passed": true
+    },
+    {
+      "name": "phase3_records_complete_hash_chain",
+      "passed": true
+    },
+    {
+      "name": "completed_stage_cannot_replay",
+      "passed": true
+    },
+    {
+      "name": "replay_preserves_original_terminal_and_records_rejection",
+      "passed": true
+    },
+    {
+      "name": "changed_B_rejected_before_phase2",
+      "passed": true
+    },
+    {
+      "name": "changed_B_rejected_before_phase2_keeps_false_terminal",
+      "passed": true
+    },
+    {
+      "name": "changed_prior_owner_statistic_rejected",
+      "passed": true
+    },
+    {
+      "name": "changed_prior_owner_statistic_rejected_keeps_false_terminal",
+      "passed": true
+    },
+    {
+      "name": "changed_C_rejected_before_phase3",
+      "passed": true
+    },
+    {
+      "name": "changed_C_rejected_before_phase3_keeps_false_terminal",
+      "passed": true
+    },
+    {
+      "name": "mid_stage_transport_mutation_invalidates_success",
+      "passed": true
+    },
+    {
+      "name": "raw_acceptance_retained_but_final_success_cleared",
+      "passed": true
+    },
+    {
+      "name": "mid_phase2_previous_B_mutation_detected_at_finalize",
+      "passed": true
+    },
+    {
+      "name": "mid_phase2_failure_writes_terminal",
+      "passed": true
+    },
+    {
+      "name": "prior_controller_missing_B_binding_rejected",
+      "passed": true
+    },
+    {
+      "name": "body_failure_retained",
+      "passed": true
+    },
+    {
+      "name": "body_failure_has_immutable_false_terminal",
+      "passed": true
+    },
+    {
+      "name": "ambiguous_started_stage_cannot_replay",
+      "passed": true
+    },
+    {
+      "name": "ambiguous_stage_runs_no_numerical_callback",
+      "passed": true
+    },
+    {
+      "name": "preflight_error_before_run_directory_is_retained",
+      "passed": true
+    },
+    {
+      "name": "preflight_failure_writes_non_overwriting_terminal",
+      "passed": true
+    }
+  ],
+  "actual_saved_matrix_reads": 0,
+  "actual_checkpoint_reads": 0,
+  "actual_head_or_model_calls": 0,
+  "remote_dispatches": 0,
+  "method": "Opaque toy byte/JSON fixtures; actual controller binding/control flow; numerical phase callback replaced; no owner arithmetic retest.",
+  "source_sha256": {
+    "run_local_stage.py": "1906865dff6959422734c2f6cd10ac158ebe11fa08e6eef5e6a29f6d90d6d367",
+    "test_local_stage_review.py": "9c11f9d47ed0ebc02782361e29388a20e47a32c2471a9df93abfd7c8863471f3",
+    "owner_worker.py": "4e58dc8af740e8989ed47d2db2d3b7d2e09595c1b73804df54e6ec42b9f1da15",
+    "coordinator.py": "8d1a2bfd8f354bd4605155ba6633e30544447d7fe61723c19c5533577183f225"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "pft.covariance-prereg-independent-review.v1",
+  "passed": true,
+  "real_model_loads": 0,
+  "real_model_forwards": 0,
+  "analytic_nondiagonal_cases": [
+    {
+      "penalty": 0.0,
+      "update": [
+        [
+          1.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      "energy": 0.5,
+      "euclidean_energy": 0.5,
+      "reference_logit_mse": 1.0,
+      "actual_two_class_forward_kl": 0.12011450695827752,
+      "ideal_kl_upper_bound": 0.25
+    },
+    {
+      "penalty": 1.0,
+      "update": [
+        [
+          1.0
+        ],
+        [
+          -0.5
+        ]
+      ],
+      "energy": 0.75,
+      "euclidean_energy": 0.625,
+      "reference_logit_mse": 0.25,
+      "actual_two_class_forward_kl": 0.0309298036201614,
+      "ideal_kl_upper_bound": 0.0625
+    },
+    {
+      "penalty": 10.0,
+      "update": [
+        [
+          1.0
+        ],
+        [
+          -0.9090909090909092
+        ]
+      ],
+      "energy": 0.9545454545454541,
+      "euclidean_energy": 0.9132231404958678,
+      "reference_logit_mse": 0.00826446280991734,
+      "actual_two_class_forward_kl": 0.0010327023109401035,
+      "ideal_kl_upper_bound": 0.002066115702479335
+    }
+  ],
+  "shared_runner_helpers_ast_identical": {
+    "state_digest": true,
+    "backbone": true,
+    "panel": true
+  },
+  "actual_greedy_ast_identical": true,
+  "arm_finally_ast_identical": true,
+  "observation_finite_guard_and_centered_metrics_added": true,
+  "outer_finally_hardened_and_requires_separate_failure_checks": true,
+  "historical_cases_and_protection_arrays_identical": true,
+  "reference_source_span_including_last_label": [
+    10000,
+    26384
+  ],
+  "new_observation_source_span_including_last_label": [
+    30000,
+    40208
+  ],
+  "target_source_span": [
+    1024,
+    1184
+  ],
+  "new_observation_disjoint_from_reference_and_targets": true,
+  "reference_overlaps_previous_observation_source_region": true,
+  "previous_observation_used_for_new_final_evaluation": false,
+  "source_hashes": {
+    "covariance_margin.py": "c061abf279854e577a0bf47155f6e257de57879d5b8db0acaf6c00291c014e23",
+    "run_covariance_experiment.py": "32eb58b876784d4f879a7621abedc509c8d1f7755a53bd962ad1e66de82ad390",
+    "prepare_inputs.py": "af57de6f2489f16824f5d9233b7cbc6f4ecd631e05e33e161403ff4364c06d1b",
+    "THEORY_ZH.md": "c43d0136ffe44c656de34b733622680332b1792abe13b32cf4e4c48411bc2ef0",
+    "PROTOCOL.json": "b074edd61a62351838708976250cc22d0698419ca771cea6198f0fc1ccf4a9c7",
+    "independent_review_checks.py": "527f563ba01519350c248087a5a2b6bf9170525bb97969f7429827552f032357"
+  }
+}

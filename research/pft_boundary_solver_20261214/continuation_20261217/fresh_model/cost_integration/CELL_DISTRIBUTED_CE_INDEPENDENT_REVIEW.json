@@ -1,0 +1,32 @@
+{
+  "schema": "pft.cell-ce-newton-independent-math-review.v1",
+  "reviewed_source": {
+    "path": "pft-moment-ce-counterexample/CELL_DISTRIBUTED_CE_NEWTON_PROTOCOL.zh-CN.md",
+    "bytes": 5414,
+    "sha256": "b773420c1a2dc81ff62193cf28d3e16f95eec8f236900736e3300a97e75461fb"
+  },
+  "source_current": {
+    "path": "pft-moment-ce-counterexample/CELL_DISTRIBUTED_CE_NEWTON_PROTOCOL.zh-CN.md",
+    "bytes": 5414,
+    "sha256": "b773420c1a2dc81ff62193cf28d3e16f95eec8f236900736e3300a97e75461fb"
+  },
+  "report": {
+    "path": "pft-cost-integration/CELL_DISTRIBUTED_CE_INDEPENDENT_REVIEW.zh-CN.md",
+    "bytes": 5592,
+    "sha256": "cf30245ef1642f1c85e2b5043b9726f6c8a1ff66a84b3000678de23adbf8c7d6"
+  },
+  "core_math_passed": true,
+  "issues": [],
+  "nonblocking_clarifications": [
+    "Explicit global N>0 and M>0 or a separately defined empty protection term.",
+    "Additional Delta/V distribution and initialization costs are outside a single vector collective."
+  ],
+  "scope": "Independent algebraic review only; no model/data execution, experiments, tests, original source edits or Git mutations.",
+  "checks": [
+    "0 <= diag(q)-qq^T <= I/2 for subprobability q",
+    "S=I_c tensor Q^-1/2 gives I <= S A S <= (1+gamma/2) I",
+    "Exact CG energy bound, inner-system scope, fixed Delta/HVP",
+    "Training weights n_i/N, protection m_i/M, ridge once",
+    "2(r-1)dc*8 per dense FP64 tree reduce+broadcast; d128 c846 r16 arithmetic"
+  ]
+}

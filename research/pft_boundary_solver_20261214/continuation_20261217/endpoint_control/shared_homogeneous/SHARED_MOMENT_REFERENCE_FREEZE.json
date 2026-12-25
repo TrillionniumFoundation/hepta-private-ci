@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.shared-moment-reachability.reference-freeze.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "related_proof_blob": "c0ce012c83ddbd27aef0726d128a7c23458c447a",
+  "implementation": [
+    {
+      "filename": "shared_moment_reachability.py",
+      "blob_sha": "a4459b4f3486a35af1c57f0d6e6c1396a4a5d1c3",
+      "bytes": 15606,
+      "sha256": "130587fd4a9c7ac995720cc69c9ef6928553d54a6aa50defff3fc1dee4c39063",
+      "git_blob_sha": "a4459b4f3486a35af1c57f0d6e6c1396a4a5d1c3"
+    },
+    {
+      "filename": "test_shared_moment_reachability.py",
+      "blob_sha": "d11a7547230fbbc4379f6d981e6a25f2e16deb4d",
+      "bytes": 11954,
+      "sha256": "9ea432f7f44152726c40be03ad6e4d71c8a522f49810f224319d45467456211b",
+      "git_blob_sha": "d11a7547230fbbc4379f6d981e6a25f2e16deb4d"
+    },
+    {
+      "filename": "freeze_shared_moment_reference.py",
+      "blob_sha": "8d0da2a8032f5a44069823222de0f92d7b5c839d",
+      "bytes": 4220,
+      "sha256": "640f825ce02286b6a31ca650b0fffed7abfd057e09582c74f13dfffb375a93b4",
+      "git_blob_sha": "8d0da2a8032f5a44069823222de0f92d7b5c839d"
+    },
+    {
+      "filename": "SHARED_MOMENT_REFERENCE.zh-CN.md",
+      "blob_sha": "2df433301e01ee409e1c8863e2e478570c100378"
+    }
+  ],
+  "execution": {
+    "receipt": {
+      "filename": "SHARED_MOMENT_REFERENCE_RECEIPT.json",
+      "blob_sha": "9d548585ed9e952237fe141a6fb607ad1dc33b97",
+      "sha256": "67b64885e2554a05cf56cf81d13591c696102e80b4decfa582d143bca07dd4cb",
+      "bytes": 5773
+    },
+    "full_wrapper": {
+      "filename": "MAC_EXECUTION_EVIDENCE.json",
+      "blob_sha": "b4a0fd7965bfdf9334a4328183e60c4412f991df",
+      "job_id": "1a287666a23-774e-432a"
+    },
+    "executor": "hia-mac",
+    "python_version": "3.14.3",
+    "platform": "Darwin arm64",
+    "tests_run": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "test_elapsed_ns": 1074283750,
+    "all_passed": true,
+    "independent_evidence": {
+      "exhaustive_2x2": {
+        "entry_set": [
+          -1,
+          0,
+          1
+        ],
+        "initial_matrices": 81,
+        "target_matrices": 81,
+        "pair_cases": 6561,
+        "independent_oracle": "raw column determinants and stacked-row 2x2 minors",
+        "verdict_counts": {
+          "reachable": 1409,
+          "linear_relations_incompatible": 2384,
+          "rank_collapse": 1616,
+          "orientation_reversal": 1152
+        },
+        "all_raw_endpoint_witnesses_checked": true
+      },
+      "matrix_shard_merge": {
+        "dimension": 4,
+        "paired_rows": 22,
+        "shards": 4,
+        "shard_sizes": [
+          5,
+          6,
+          5,
+          6
+        ],
+        "merge_orders": 24,
+        "binary_tree_shapes": 3,
+        "complete_decisions_checked": 72,
+        "raw_row_endpoint_checks_per_decision": 22,
+        "known_positive_determinant_map_recovered": true,
+        "all_exact_statistics_equal": true,
+        "inputs_unchanged": true
+      },
+      "same_S_B_different_e": {
+        "gram": [
+          [
+            "2"
+          ]
+        ],
+        "cross": [
+          [
+            "2"
+          ]
+        ],
+        "target_energies": [
+          "2",
+          "4"
+        ],
+        "residuals": [
+          "0",
+          "2"
+        ],
+        "different_verdicts": true
+      }
+    },
+    "receipt_consistency_checks": {
+      "raw_receipt_matches_retrieved_original": true,
+      "nested_execution_receipt_matches": true,
+      "stdout_evidence_matches": true,
+      "execution_exit_zero": true,
+      "actual_suite_passed": true,
+      "source_before_after_unchanged": true,
+      "source_file_records_match": true,
+      "receipt_digest_claim_matches": true
+    }
+  },
+  "scope": {
+    "genuine_same_coordinate_paired_rows_assumed": true,
+    "source_authentication": false,
+    "sample_identity_or_overlap_verification": false,
+    "general_energy_optimum": false,
+    "integer_or_amplitude_constrained_control": false,
+    "native_or_scalar_affine_files_modified": false,
+    "branch_refs_modified": false,
+    "tests_are_synthetic_exact_algebra_not_model_training": true
+  }
+}

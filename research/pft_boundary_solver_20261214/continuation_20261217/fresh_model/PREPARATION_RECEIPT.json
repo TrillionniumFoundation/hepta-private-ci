@@ -1,0 +1,183 @@
+{
+  "exit_code": 0,
+  "fit_executed": false,
+  "input_manifest": {
+    "books": {
+      "adaptation": {
+        "body_bytes": 428902,
+        "body_sha256": "0004336b88039c9b6eda29f6dcfc96ed2f202fdced26df93b30a68502db0d3a9",
+        "partition_boundaries": [
+          0,
+          63987,
+          85316,
+          106646
+        ],
+        "raw_bytes": 448885,
+        "raw_sha256": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+        "token_ids_le_i64_sha256": "f9546becd965528403be400a9bc945120c9ceb705aab108b23fe05833e8cfa82",
+        "tokens": 106646
+      },
+      "protection": {
+        "body_bytes": 184658,
+        "body_sha256": "e7fa47b8f86fb72b92fd2718c2292b7d0fb2ee840a6c5d0982b30e60178a40a5",
+        "partition_boundaries": [
+          0,
+          28237,
+          37650,
+          47063
+        ],
+        "raw_bytes": 204384,
+        "raw_sha256": "2892e919000e17c83e1dac51b30f4675db50536b644d7579fe8a89bb399a9bdc",
+        "token_ids_le_i64_sha256": "120b827cf4590985d18174a61fd775804349e5ea806a16b310c03577028e2b50",
+        "tokens": 47063
+      }
+    },
+    "constants_sha256": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad",
+    "distinct_contexts": 3584,
+    "no_model_loaded": true,
+    "profile": "pft.pythia14m.natural-readout.v1",
+    "protocol_blob": "83c79896d3411dfa47125d8ae3e2651ee86d9c48",
+    "source_sha256": "3055172e885e4cf3e219b4f34c157012f5d737e130ab13404551a632d43a4c91",
+    "splits": {
+      "adaptation_calibration": {
+        "context_length": 128,
+        "end": 85316,
+        "file": "adaptation_calibration.npz",
+        "maximum_target_position": 85315,
+        "minimum_target_position": 64115,
+        "row_ids_sha256": "7b058ab38f471fbfd75a589f4fbb640be7486c84552b8c97c3d8d32f2edd6ca5",
+        "rows": 512,
+        "sha256": "7f97e09c155f0c45370581bb16e01e316a4cd54b9f8dcc58f57013b728d58497",
+        "start": 63987
+      },
+      "adaptation_test": {
+        "context_length": 128,
+        "end": 106646,
+        "file": "adaptation_test.npz",
+        "maximum_target_position": 106645,
+        "minimum_target_position": 85444,
+        "row_ids_sha256": "4e556b0d84a8f0dfb8ec9ca742909fec0a73c8c473f73e3d8fa70d2555e78a08",
+        "rows": 512,
+        "sha256": "b05ac5d138e081ec243fe41f53c0cf0da0d8a855f0bed28bed14f3a41a39806a",
+        "start": 85316
+      },
+      "adaptation_train": {
+        "context_length": 128,
+        "end": 63987,
+        "file": "adaptation_train.npz",
+        "maximum_target_position": 63986,
+        "minimum_target_position": 128,
+        "row_ids_sha256": "006b9df4e52ef69858c8f6245973a60abe7a557efe823a6053c7074858b362f3",
+        "rows": 2048,
+        "sha256": "bf943428ff86ba8cd3f707cbc59a0bb3e4a16f7d619fb016b4fe6076d163e680",
+        "start": 0
+      },
+      "protection_calibration": {
+        "context_length": 128,
+        "end": 37650,
+        "file": "protection_calibration.npz",
+        "maximum_target_position": 37649,
+        "minimum_target_position": 28365,
+        "row_ids_sha256": "0382a7622edc8e576a526aa55421d78c27d156d46849d67deb04f05c6006eb80",
+        "rows": 128,
+        "sha256": "5a63f2e4032bd771eb004d140c98b277a4d9ea9342bb0e0ddea9502e2964fa25",
+        "start": 28237
+      },
+      "protection_test": {
+        "context_length": 128,
+        "end": 47063,
+        "file": "protection_test.npz",
+        "maximum_target_position": 47062,
+        "minimum_target_position": 37778,
+        "row_ids_sha256": "696a580a8d54f30fe96ca46b15b35dd96ddf4141d391bff6d57f10eebd19d88a",
+        "rows": 128,
+        "sha256": "504ddc332ecee3235a98a7876234cf8f5e92622654cdfd6f08073aa500c6dad3",
+        "start": 37650
+      },
+      "protection_train": {
+        "context_length": 128,
+        "end": 28237,
+        "file": "protection_train.npz",
+        "maximum_target_position": 28236,
+        "minimum_target_position": 128,
+        "row_ids_sha256": "f509d3bacd76032330c200ec6cb9f5cde3867d4d76d6a8747a27538cfe094fd3",
+        "rows": 256,
+        "sha256": "dc922d7f761265d19caec232eb942af47d55e59c2a49013321781c80e64b0a4c",
+        "start": 0
+      }
+    },
+    "tokenizer_sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+    "tokenizers_version": "0.22.2",
+    "wall_seconds": 0.2755806769710034
+  },
+  "input_manifest_sha256": "793add3cdab303f79082c033ebb512a5d89e3cd78492c9f42db59b79f14e8e74",
+  "model_loaded": false,
+  "network_downloads": false,
+  "root": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1",
+  "schema": "pft66c.natural14m-frozen-data-preparation.v1",
+  "source_after_sha256": {
+    "natural_protocol.py": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad",
+    "prepare_natural_inputs.py": "3055172e885e4cf3e219b4f34c157012f5d737e130ab13404551a632d43a4c91"
+  },
+  "source_before": {
+    "natural_protocol.py": {
+      "bytes": 1251,
+      "git_blob": "098f86c867ff59be83292d997f544616f4b091e2",
+      "sha256": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad"
+    },
+    "prepare_natural_inputs.py": {
+      "bytes": 5233,
+      "git_blob": "8d6e13150ad98094495da76d464ab6a0beb826c8",
+      "sha256": "3055172e885e4cf3e219b4f34c157012f5d737e130ab13404551a632d43a4c91"
+    }
+  },
+  "source_unchanged": true,
+  "steps": [
+    {
+      "args": [
+        "/home/qian-qi/.venvs/rocm10/bin/python",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "--no-compile",
+        "--disable-pip-version-check",
+        "--target",
+        "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/deps",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheels/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheels/huggingface_hub-0.36.0-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "name": "existing_tokenizer_install",
+      "seconds": 0.4137355671264231,
+      "stderr": "",
+      "stdout": "Processing ./HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheels/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\nProcessing ./HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheels/huggingface_hub-0.36.0-py3-none-any.whl\nInstalling collected packages: tokenizers, huggingface-hub\n\nSuccessfully installed huggingface-hub-0.36.0 tokenizers-0.22.2\n"
+    },
+    {
+      "args": [
+        "/home/qian-qi/.venvs/rocm10/bin/python",
+        "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/prepare_natural_inputs.py",
+        "--tokenizer",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/tokenizer_compatibility/pythia14m_tokenizer.json",
+        "--frankenstein",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/frankenstein.txt",
+        "--time-machine",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/time_machine.txt",
+        "--out",
+        "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs"
+      ],
+      "exit": 0,
+      "name": "prepare_frozen_natural_inputs",
+      "seconds": 0.39007405703887343,
+      "stderr": "",
+      "stdout": "{\"distinct_contexts\": 3584, \"manifest_sha256\": \"793add3cdab303f79082c033ebb512a5d89e3cd78492c9f42db59b79f14e8e74\", \"no_model_loaded\": true}\n"
+    }
+  ],
+  "system_or_existing_venv_modified": false,
+  "wheel_pins": {
+    "huggingface_hub-0.36.0-py3-none-any.whl": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d",
+    "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67"
+  }
+}

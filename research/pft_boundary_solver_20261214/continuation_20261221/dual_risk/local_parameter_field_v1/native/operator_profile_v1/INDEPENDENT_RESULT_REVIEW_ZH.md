@@ -1,0 +1,11 @@
+# 性能观测 v1 终态独立核对
+
+仅读取保存的 PROFILE / WORKER_RESULTS / RESULTS，没有重跑模型或观测。
+
+PROFILE.json SHA 49c4bba3b712d8fa4ec66b2d1ebc3aef877e92156343a32e9d6e530b9763a061；WORKER_RESULTS.json SHA 7c2354465678774531db934d52b63fd69417cc1ceddea98686ce0d95e199dc39；RESULTS.json SHA cd2fac10e00ac4573e42e5acb1a8d75b6154a3335567ef0232ff4719db311f53。
+
+记录明确分开了结果：原科学 completed/all_scientific_checks=true；130个保存数组相等，equivalence.checks实际有28项且全相等；整体 all_checks_passed=false。不能将completed=true或科学轨迹一致改写成计时成功。
+
+事件数5,000,001，固定上限5,000,000；错误是predeclared profile event limit exceeded。load_model已开始一次但return为零，留有一个未闭合观察帧；backbone/head未形成有效统计。profile_restored_to_none=true，函数替换和model hooks都是零。
+
+仅两次save_npz记录完整；callback_self_wall_ns=4,757,004,168不是全部观测开销。worker的10.142995656秒wall和11.410807805秒CPU也不能通过相减推出未观测运行延迟。v1失败及原回执应永久保留；任何只在加载完成后启用观察的新v2都是新冻结实验，不是v1修辞上的成功。

@@ -1,0 +1,630 @@
+{
+  "schema": "hepta.pft-boundary-research-blockers.v1",
+  "date": "2026-12-14",
+  "scope": "Original input/output-to-parameter-field and efficient decentralized-training goal, with separately bounded implementation and mathematical closures.",
+  "all_original_goal_blockers_closed": false,
+  "historical_ledger": {
+    "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0bff999ce29f912943e852665ebe50201a6713cf/qualification/decentralized-cell-learning-r17-20261214/CURRENT_STATE.json",
+    "obligations": 57,
+    "prior_closed_local": 16,
+    "remaining_under_original_scope": 41,
+    "this_report_reclassifies_them": false
+  },
+  "items": [
+    {
+      "id": "PFT-01",
+      "question": "Which initial and terminal variables does the current PFT manuscript actually define?",
+      "status": "resolved_modeling",
+      "achieved": "Mapped prompt/target to a terminal loss function over augmented training state, preserving the distinction between utility, parameters and PMP adjoint.",
+      "evidence": [
+        "reward_uniformization/PFT_VARIABLE_MAP.zh-CN.md",
+        "REPORT.zh-CN.md"
+      ],
+      "remaining": "Any subsequent algorithm must use the same variable types and supply its own coefficients and terminal function."
+    },
+    {
+      "id": "PFT-02",
+      "question": "Does one input/output pair uniquely identify arbitrary historical full-model weights?",
+      "status": "unconditional_claim_refuted",
+      "achieved": "An exact linear nullspace counterexample and parameter-selection distinction establish why the stated information is insufficient in general.",
+      "evidence": [
+        "REPORT.zh-CN.md",
+        "NATIVE_SOLVER.zh-CN.md",
+        "continuation_20261217/audit/RECENT_PRIMARY_LITERATURE_AND_INVERSE_SCOPE.zh-CN.md"
+      ],
+      "remaining": "A positive recovery result requires a restricted identifiable model class, additional observations or an explicit prior-based selection objective."
+    },
+    {
+      "id": "PFT-03",
+      "question": "Can exact native head statistics generate a bounded existing CellHeadV1 candidate?",
+      "status": "implemented_and_native_verified",
+      "achieved": "Mean-loss/bias-regularized ridge compiler with actual prior/objective binding, exact integer residual bound and exact parameter-change budget.",
+      "evidence": [
+        "NATIVE_SOLVER.zh-CN.md",
+        "validation/rust/VALIDATION.json"
+      ],
+      "remaining": "Task-specific data owner, frozen downstream evaluation and adoption are separate."
+    },
+    {
+      "id": "PFT-04",
+      "question": "Will every action/value/uncertainty output remain in its native domain over an explicitly declared integer input box?",
+      "status": "implemented_and_native_verified",
+      "achieved": "Owner-bound exact all-row accumulator extrema and native single-truncation conditions; nine actual native tests.",
+      "evidence": [
+        "NATIVE_INPUT_BOX.zh-CN.md",
+        "validation/box/VALIDATION.json"
+      ],
+      "remaining": "The real service input domain must actually be covered by the owner's declaration."
+    },
+    {
+      "id": "PFT-05",
+      "question": "How can known invertible affine Cell coordinates preserve a shared direct-solve objective?",
+      "status": "proved_and_cloud_verified",
+      "achieved": "Correct statistics/prior/metric/curvature transport; exact independent raw-row oracle and Colab replay.",
+      "evidence": [
+        "affine_transport/AFFINE_THEORY.zh-CN.md",
+        "affine_transport/AFFINE_CLOUD_REVIEW.json"
+      ],
+      "remaining": "Arbitrary unknown nonlinear feature relations are outside this result."
+    },
+    {
+      "id": "PFT-06",
+      "question": "Can arbitrary nonlinear encoders be merged solely because tensor dimensions match?",
+      "status": "unconditional_claim_refuted",
+      "achieved": "Exact sign-loss counterexample for x squared, plus explicit approximate affine alignment bounds.",
+      "evidence": [
+        "affine_transport/AFFINE_THEORY.zh-CN.md"
+      ],
+      "remaining": "Construct a valid common representation or establish a task/domain-specific information and alignment condition."
+    },
+    {
+      "id": "PFT-07",
+      "question": "What truncation bounds cover actual non-conservative accumulated reward and its JVP?",
+      "status": "proved_and_cloud_science_verified",
+      "achieved": "Single-step, repeated raw-augmented and noncommuting piecewise bounds; first 86-case cloud run fully collected; separate 97-problem cloud science verified from six original artifacts.",
+      "evidence": [
+        "reward_uniformization/THEORY.zh-CN.md",
+        "reward_uniformization/GLOBAL_SUBSTEP_THEORY.zh-CN.md",
+        "validation/cloud_affine_reward/ROOT_ARTIFACT_REVIEW.json",
+        "reward_uniformization/global_cloud_readback_review.json"
+      ],
+      "remaining": "Original second-run collection still lacks its declared source artifact; see PFT-18. Full HCSN parameter/discretization chains remain outside these finite matrix results."
+    },
+    {
+      "id": "PFT-08",
+      "question": "Can the bound cover actual binary64 output error, including rounding?",
+      "status": "proved_and_cloud_verified",
+      "achieved": "Independent rational exponential/Poisson bounds and outward interval finite action with explicit arithmetic and underflow assumptions; seven frozen cases and all nine criteria passed in Colab, with all 16 archive members verified and 25 independent exact readback checks.",
+      "evidence": [
+        "interval_oracle/THEORY.zh-CN.md",
+        "interval_oracle/results.local.json",
+        "audit/INTERVAL_ORACLE_REVIEW.zh-CN.md",
+        "interval_oracle/cloud_readback_review.json",
+        "validation/cloud_interval/CURRENT_STATE.zh-CN.md",
+        "validation/cloud_interval/fallback/ARTIFACT_VERIFICATION.json"
+      ],
+      "remaining": "Preserve the bounded domain, IEEE arithmetic assumptions and separate original expired request; full HCSN discretization and parameter-to-generator errors require additional bounds."
+    },
+    {
+      "id": "PFT-09",
+      "question": "Can known coupled linear dynamics with memory and limited control channels solve a terminal target directly?",
+      "status": "proved_and_cloud_verified",
+      "achieved": "Exact reachability criterion, minimum-energy hard solution and strictly convex soft solution, with KKT/adjoint/raw dynamics comparisons.",
+      "evidence": [
+        "CONTROL_REACHABILITY.zh-CN.md",
+        "reachability/CLOUD_REVIEW.json",
+        "validation/cloud_reachability/ARTIFACT_VERIFICATION.json"
+      ],
+      "remaining": "Nonlinear or uncertain dynamics need separate coefficient/error and reachability assumptions."
+    },
+    {
+      "id": "PFT-10",
+      "question": "How do imperfect local coefficients affect the final parameter-boundary answer?",
+      "status": "proved_and_exact_local_verified",
+      "achieved": "Ordered propagation to F and free endpoint b, soft candidate/parameter/objective bounds, actual terminal parameter extraction, hard full-row-rank stability and two rank/range counterexamples.",
+      "evidence": [
+        "reachability_perturbation/THEORY.zh-CN.md",
+        "reachability_perturbation/results.first.json",
+        "reachability_perturbation/ROOT_REVIEW.zh-CN.md"
+      ],
+      "remaining": "Obtain valid full-model coefficient/operator bounds, trajectory domain and nonlinear remainders. A single local JVP bound does not supply these."
+    },
+    {
+      "id": "PFT-11",
+      "question": "Can two physical hosts process only their own raw shard and independently recover the same candidate from exchanged statistics?",
+      "status": "physical_two_replica_round_verified",
+      "achieved": "Three actual ROG/Colab phases completed; each host generated only its own 384-row shard, then both independently solved from statistics in opposite order. Complete candidate bytes match each other and the actual-packet raw-row oracle exactly.",
+      "evidence": [
+        "peer_round/PROTOCOL.zh-CN.md",
+        "peer_round/PEER_FINAL_REVIEW.zh-CN.md",
+        "peer_round/PEER_FINAL_ROG_AUDIT.json",
+        "peer_round/actual_oracle/results.actual.json",
+        "validation/peer_round/rog-merge/ARTIFACT_VERIFICATION.json"
+      ],
+      "remaining": "This is controlled synthetic data with one coordinating operator. Independent organizations, production owner adoption, physical failure recovery and full-model quality/cost remain separate."
+    },
+    {
+      "id": "PFT-12",
+      "question": "Do byte hashes and structural checks prove that an open node honestly computed declared moments?",
+      "status": "not_established_counterexample_retained",
+      "achieved": "A rehashed positive-diagonal moment forgery passes structural checks and changes the solution; seven separate malformed/stale/missing controls are rejected. A separate conditional owner-row identity audit now checks specified trusted rows against fixed moments with independent integer challenges; it does not establish the external truth of those rows.",
+      "evidence": [
+        "peer_round/PROTOCOL.zh-CN.md",
+        "peer_round/PEER_ROUND_REVIEW.zh-CN.md",
+        "moment_identity_audit/README.zh-CN.md"
+      ],
+      "remaining": "Supply actual data/feature authority, authenticated identities and a suitable semantic verification protocol with measured cost."
+    },
+    {
+      "id": "PFT-13",
+      "question": "Does the current method improve fresh large-model prompts from endpoint-only supervision?",
+      "status": "original_fit_audited_newton_grid_converged_and_independently_audited_final_quality_pending",
+      "achieved": "Frozen v5 passed20 qualifications and executed2944 training/calibration prompts (376832 tokens). Original job recovered succeeded/exit0 with all18 candidates; nineD converged and six calibration eligible, zeroB passed the original convergence gate. Original seal b903770e independently audited across18 candidates; chosen D_rho1e-06_beta16 and B=parent. Full failed-candidate costs preserved. Newtonv2 has14 local,2 independent failure-path checks and actual16 frozen-Torch target checks; natural supplement and final evaluation are separate. Actual frozen ROG target16 qualification passed. Supplementary nine-candidate Newton training completed/exit0 and independently recomputed all nine original NPZ; maximum original CE relative gradient 2.934447639604078e-8, below1e-7. Training subprocess wall7.655841813s, independent audit0.708315356s. No new physical installation/calibration/finaltest has yet run.",
+      "evidence": [
+        "REPORT.zh-CN.md",
+        "audit/RUNTIME_HIA_AUDIT.zh-CN.md",
+        "continuation_20261217/fresh_model/PARTIAL_FIT_READBACK.json",
+        "continuation_20261217/fresh_model/PROTOCOL.md",
+        "continuation_20261217/fresh_model/newton_supplement/ROOT_STATIC_REVIEW.zh-CN.md",
+        "continuation_20261217/recovery/ORIGINAL_JOB_RECOVERY_RECEIPT_v2.json",
+        "continuation_20261217/fresh_model/newton_supplement/ROOT_STATIC_REVIEW_V2.zh-CN.md",
+        "continuation_20261217/fresh_model/ORIGINAL_FIT_RECOVERY_20261218.zh-CN.md",
+        "continuation_20261217/fresh_model/newton_supplement/training_v2/README.zh-CN.md"
+      ],
+      "remaining": "Freeze/review new confirmation profile, physically install all frozen Newton candidates, apply unchanged calibration rule and seal selection, then execute original four-arm and supplementary two-arm final evaluation with complete costs. Broad whole-model quality/decentralized efficiency remain separate."
+    },
+    {
+      "id": "PFT-14",
+      "question": "Is complete decentralized training cheaper at equivalent model quality?",
+      "status": "not_established_existing_negative_results",
+      "achieved": "Audited R18 full-cost slowdowns, HIA kernel versus orchestration timings, and exact payload accounting.",
+      "evidence": [
+        "REPORT.zh-CN.md",
+        "audit/DECENTRALIZATION_AUDIT.zh-CN.md",
+        "peer_round/PEER_TIMING_ERRATA.zh-CN.md",
+        "validation/peer_round/CONTROL_SPANS.json",
+        "continuation_20261217/native_qualification/native_pair/README.zh-CN.md",
+        "continuation_20261217/native_qualification/full_native_gate/README.md"
+      ],
+      "remaining": "Measure representation generation, real transfers, solving, verification, retries, loading and same-quality completion across actual independent participants."
+    },
+    {
+      "id": "PFT-15",
+      "question": "Are model-owner adoption, rollback and cross-node active-version consistency complete?",
+      "status": "open",
+      "achieved": "Candidates bind versions and owner context; selected repositories contain bounded handoff/adoption interfaces.",
+      "evidence": [
+        "audit/DECENTRALIZATION_AUDIT.zh-CN.md",
+        "NATIVE_INPUT_BOX.zh-CN.md"
+      ],
+      "remaining": "Task evaluator acceptance and actual owner-mediated atomic adoption/rollback across physical nodes remain unexecuted here."
+    },
+    {
+      "id": "PFT-16",
+      "question": "Is HIA useful and is the whole runtime/learning stack already replaced?",
+      "status": "bounded_usefulness_supported_whole_target_open",
+      "achieved": "Actual bounded native integer execution and independent replay exist; required numerical/layout/rejection semantics have concrete interfaces. New hia-direct integer affine single-step profile actually passed 301 normal plus three expected trap inputs per same-artifact arm; independent prefix readback verifies every value. The original fractional profile remained lowering-blocked.",
+      "evidence": [
+        "audit/RUNTIME_HIA_AUDIT.zh-CN.md",
+        "audit/DECENTRALIZATION_AUDIT.zh-CN.md",
+        "continuation_20261217/endpoint_control/CELL_HIA_DISCRETE_BRIDGE_PROOF.zh-CN.md",
+        "continuation_20261217/endpoint_control/BRIDGE_INDEPENDENT_REVIEW.json",
+        "continuation_20261217/native_qualification/HIA_U64_VERIFIER_DERIVATION.md",
+        "continuation_20261217/endpoint_control/hia_integer/README.zh-CN.md",
+        "continuation_20261217/audit/CROSS_REPO_CACHED_HEAD_REFRESH.zh-CN.md"
+      ],
+      "remaining": "Choose and qualify necessary profiles; full HeptaTorch/HeptaKernel rewrite and a general training speed advantage remain separate uncompleted targets."
+    },
+    {
+      "id": "PFT-17",
+      "question": "Can the current Chain settle open-network useful training work in production?",
+      "status": "open_readiness_false",
+      "achieved": "Audited finite native work replay, owner-bound handoff and conditional usefulness bookkeeping.",
+      "evidence": [
+        "audit/DECENTRALIZATION_AUDIT.zh-CN.md"
+      ],
+      "remaining": "Consensus/runtime qualification, independent sampling/cost/identity authorities, adoption and economic settlement remain unestablished in the pinned readiness state."
+    },
+    {
+      "id": "PFT-18",
+      "question": "Did the second global-tail cloud request complete its original artifact collection contract?",
+      "status": "original_collection_incomplete",
+      "achieved": "Remote compute succeeded; six original artifacts passed strict size/SHA checks and the frozen 97-problem science result passed independent readback review. The original seven-artifact collection contract remains incomplete.",
+      "evidence": [
+        "validation/cloud_global_tail/PARTIAL_ARTIFACT_VERIFICATION.json",
+        "validation/cloud_global_tail/CURRENT_STATE.zh-CN.md",
+        "reward_uniformization/global_cloud_readback_review.json",
+        "continuation_20261217/recovery/ORIGINAL_CLOUD_REINSPECTION_20261217.json"
+      ],
+      "remaining": "The declared source artifact later returned 404. Preserve original request identity and the missing artifact; do not substitute local bytes or mark COLLECTED."
+    },
+    {
+      "id": "PFT-19",
+      "question": "Can already allocated sample IDs be transmitted without repeating the complete list?",
+      "status": "lossless_codec_proved_and_actual_packet_verified",
+      "achieved": "Trusted common allocation determines all IDs. Lossless round-trip retains the original validator and complete byte identity: actual ROG 27804 to 2072 B, actual Colab 27830 to 2098 B. Nine rejection controls pass; semantic forgery remains accepted as in the original protocol.",
+      "evidence": [
+        "allocated_id_codec/README.zh-CN.md",
+        "allocated_id_codec/ROOT_REVIEW.zh-CN.md",
+        "allocated_id_codec/first_results/results.json",
+        "allocated_id_codec/additional_colab_results/results.json"
+      ],
+      "remaining": "Baseline physical workers still sent full packets. Receiver O(n) ID work and external trusted allocation persist; deployed network and whole-training benefit require measurement."
+    },
+    {
+      "id": "PFT-20",
+      "question": "Can actual cross-host statistics produce a native candidate and identical consumer behavior under the original numerical contract?",
+      "status": "stats_only_native_verified_under_sdd_profile",
+      "achieved": "Actual two-host canonical moments reached a distinct checked SDD numerical type without raw rows or generator seeds, merged and produced the complete same candidate as the prior actual row-witness native run. Actual full crate 334/334; three frozen fixtures; 27 runner checks and 36 independent exact readback checks passed.",
+      "evidence": [
+        "peer_native_compile/PROTOCOL.zh-CN.md",
+        "validation/native_peer/attempt2/extracted/conformance-results/results.json",
+        "validation/native_peer/attempt2/ARTIFACT_VERIFICATION.json",
+        "audit/native_peer_readback/REVIEW.zh-CN.md",
+        "audit/native_peer_readback/NATIVE_ACTUAL_REVIEW.json",
+        "audit/native_theory_readback/REVIEW.zh-CN.md",
+        "stats_only_import/API.zh-CN.md",
+        "stats_only_import/theory/THEORY.zh-CN.md",
+        "validation/native_sdd/VALIDATION.json",
+        "stats_only_import/independent_native_readback/REVIEW.zh-CN.md"
+      ],
+      "remaining": "The SDD profile does not accept every PSD Gram or prove joint bounded-integer row realizability, source truth, ID ownership, privacy, task quality or adoption. Cross-platform execution is a separate next qualification."
+    },
+    {
+      "id": "PFT-21",
+      "question": "Can a known nonquadratic terminal objective select a computable parameter path law through decomposable Cell boundary potentials?",
+      "status": "conditional_theory_exact_local_and_colab_verified",
+      "achieved": "Classical KL/Doob control specialized to explicit finite parameter semantics; six frozen continuous-semigroup models with exact joint/factor/message/path checks and independent numerical readback. Same-input variance gain, negative other-input covariance, coupling and restricted shared-rate controls retained. Actual Colab first execution was collected and released; all scientific fields match the local first run, with all 18 archive members and six frozen sources verified and 20 independent cloud readback checks.",
+      "evidence": [
+        "finite_boundary_control/THEORY.zh-CN.md",
+        "finite_boundary_control/README.zh-CN.md",
+        "finite_boundary_control/results.first.json",
+        "finite_boundary_control/independent_actual_review/READBACK.first.json",
+        "validation/cloud_finite_control/CURRENT_STATE.json",
+        "finite_boundary_control/independent_cloud_review/READBACK.first.json"
+      ],
+      "remaining": "Low-complexity terminal representation and actual writable parameter dynamics for a real model, application-specific full-time approximation bounds, physical snapshot consistency, retained-task quality and complete cost. General residual-to-path bounds are separately recorded in PFT-22."
+    },
+    {
+      "id": "PFT-22",
+      "question": "How does an approximate backward potential affect the full controlled path law and original KL objective?",
+      "status": "conditional_full_path_bounds_and_analytic_qualification_verified",
+      "achieved": "Normalized backward residual state oscillation yields both directed path KL bounds, total variation and exact original-objective gap; scalar gauge, fixed initial law, deterministic refresh corrections and inconsistent-edge limitations proved. Five first analytic cases and 21 independent closed-form readback checks passed.",
+      "evidence": [
+        "approximate_boundary_control/THEORY.zh-CN.md",
+        "approximate_boundary_control/README.zh-CN.md",
+        "approximate_boundary_control/results.first.json",
+        "approximate_boundary_control/LOCAL_READBACK.first.json",
+        "approximate_boundary_control/independent_theory_review/REVIEW.zh-CN.md"
+      ],
+      "remaining": "Supply valid full-time residual or predictable intensity-error bounds for the real parameter implementation and actual state/epoch-consistent control. Finite snapshots alone do not establish these conditions."
+    },
+    {
+      "id": "PFT-23",
+      "question": "Can trusted owner rows verify a previously fixed moment declaration more cheaply than complete matrix reconstruction?",
+      "status": "conditional_identity_audit_first_qualification_verified",
+      "achieved": "Exact integer matrix-vector identity with three independent 48-bit-coordinate challenge rounds; fixed-error acceptance upper bound 2^-144 under stated protocol assumptions. Both actual shards and merged claim accepted, three wrong-data/claim controls rejected in all rounds, ten malformed inputs rejected, and 20 independent actual-readback checks passed.",
+      "evidence": [
+        "moment_identity_audit/THEORY.zh-CN.md",
+        "moment_identity_audit/README.zh-CN.md",
+        "moment_identity_audit/CHALLENGES.json",
+        "moment_identity_audit/results.first.json",
+        "moment_identity_audit/independent_actual_review/READBACK.first.json"
+      ],
+      "remaining": "Externally trusted row provenance and feature generation, authenticated declaration-before-challenge timing, real network/native implementation and complete cost. A source digest or arithmetic identity does not establish data authority."
+    },
+    {
+      "id": "PFT-24",
+      "question": "Can a structured multi-target terminal objective avoid explicit exponential product expansion when selecting Cell parameter endpoints?",
+      "status": "bounded_factor_graph_inference_and_first_exact_qualification_verified",
+      "achieved": "Known positive terminal factors and independent finite reference Cells admit exact bucket elimination and reverse sum-product cavities; zero unary entries, repeated equal-valued factors and disconnected roots handled. Three fixed models, 13 snapshots, 96 cavity entries, 47 edges, 323 endpoint probabilities and 64 grid paths passed; 236 independent evidence/closed-form readback checks. Complexity is explicit in the supplied induced width, input table sizes and rational bit costs.",
+      "evidence": [
+        "factor_graph_control/THEORY.zh-CN.md",
+        "factor_graph_control/README.zh-CN.md",
+        "factor_graph_control/first_run/results.first.json",
+        "factor_graph_control/FIRST_READBACK.json",
+        "continuation_20261217/finite_terminal_inverse/DECENTRALIZED_BOUNDARY_CONDITIONS_REVIEW.zh-CN.md"
+      ],
+      "remaining": "A low-width computable terminal representation for the actual LLM, factor-generation and full-model evaluation cost, parameter discretization, actual common-state consistency and physical peer execution. Endpoint-conditioned bridge control has an extra information-cost term when the endpoint is revealed."
+    },
+    {
+      "id": "PFT-25",
+      "question": "Has the native statistics solver been qualified across ROG and cloud under one new compact executable identity?",
+      "status": "new_compact_elf_rog_passed_cloud_submission_unknown_permission_blocked",
+      "achieved": "New independent stripped-debug ELF passed the original three fixtures and 27 checks on ROG, matching all old stdout/stderr and candidate bytes. All 40 archive members and full decompressed ELF SHA verified, plus 120 independent evidence checks. Original strict allocated-section metadata comparison remains false; loader-range comparison separately recorded.",
+      "evidence": [
+        "validation/native_sdd_compact/README.zh-CN.md",
+        "validation/native_sdd_compact/CURRENT_STATE.json",
+        "validation/native_sdd_compact/LOADER_INPUT_READBACK.json",
+        "validation/native_sdd_compact/independent-static-review/ROG_ACTUAL_READBACK.json",
+        "validation/native_sdd_compact/cloud/raw/READBACK_MANIFEST.json",
+        "continuation_20261217/recovery/ORIGINAL_CLOUD_REINSPECTION_20261217.json"
+      ],
+      "remaining": "Original new Kaggle submit is MAY_HAVE_BEEN_SENT after transport failure, with identity unverified and original kernels.get denied by HTTP 403. No cloud science result exists here. The old debug-ELF private-input route separately has datasets.get HTTP 403. Neither request was bypassed or relabeled as successful."
+    },
+    {
+      "id": "PFT-26",
+      "question": "Can the native numerical ingress accept additional non-SDD Gram matrices while preserving the original exact objective and error bound?",
+      "status": "finite_psd_profiles_proved_full_native_gates_verified",
+      "achieved": "Both the complete bounded congruence-witness profile and the deterministic characteristic-polynomial profile are integrated with the original G/RHS/prior/objective and unchanged ridge kernel. Actual pinned Mac source 3161ccac passed 372 crate tests, 10 explicit example tests and 24 frozen inputs (legacy 5 positive/6 negative; charpoly 5 positive/8 negative). One bounded-equivalent div_ceil fix was accepted after tests by separate source review; the historical helper source-review-required failure is retained unchanged.",
+      "evidence": [
+        "congruence_import/README.zh-CN.md",
+        "congruence_import/theory/THEORY.zh-CN.md",
+        "validation/native_congruence/README.zh-CN.md",
+        "validation/native_congruence/ROOT_ARTIFACT_READBACK.json",
+        "congruence_import/independent_actual_review/ACTUAL_NATIVE_REVIEW.zh-CN.md",
+        "continuation_20261217/independent_review/PSD_COMPLETENESS_REVIEW.zh-CN.md",
+        "continuation_20261217/native_qualification/NATIVE_CORE_EVIDENCE.json",
+        "continuation_20261217/native_qualification/fixtures/INPUT_MANIFEST.json",
+        "continuation_20261217/proofless_psd/PROOFLESS_PSD.zh-CN.md",
+        "continuation_20261217/native_qualification/full_native_gate/README.md",
+        "continuation_20261217/native_qualification/full_native_gate/ROOT_POST_FIX_ACCEPTANCE.json"
+      ],
+      "remaining": "Finite-profile numerical ingress is qualified. General bounded-integer row realizability, authentic paired-row provenance, task utility, actual model-owner adoption, cross-node active versions and GitHub workflow completion remain separate. PSD admission does not waive the unchanged downstream i128 ridge limits.",
+      "continuation_20261217": {
+        "mathematical_closure": "Every PSD Gram in the original finite dimension/word profile has a bounded exact integer congruence witness; the legacy transform family has a strict real-row counterexample.",
+        "implementation": "Automatic exact LDL and deterministic CRT verification, typed moment admission, original-coordinate sum and unchanged ridge integration.",
+        "execution": "Actual 372 crate + 10 example tests, zero skipped, and old 11/new 13 fixtures on a single unchanged example binary. just fix and just fmt passed; only div_ceil source change reviewed as equivalent. No tests repeated after fix/fmt.",
+        "independent_evidence": "continuation_20261217/independent_review/PSD_COMPLETENESS_REVIEW.zh-CN.md",
+        "native_evidence": "continuation_20261217/native_qualification/full_native_gate/ROOT_POST_FIX_ACCEPTANCE.json"
+      },
+      "previous_status_before_continuation": "bounded_congruence_profile_proved_and_native_verified",
+      "previous_status_before_native_full_gate": "finite_psd_profile_proved_core_verified_integration_pending",
+      "previous_achieved_before_native_full_gate": "A separate checked type validates original moment constraints and bounded invertible lower-triangular C, then exactly verifies weak SDD of C G C^T. The unchanged ridge core receives original G/RHS. Actual a06881f source passed 338 crate tests including four new tests; all 23 archive members and 105 independent evidence comparisons verified. Production core bytes unchanged after reviewed fix/fmt."
+    },
+    {
+      "id": "PFT-27",
+      "question": "When can a fixed-bias Gram and RHS be jointly realized by exactly n arbitrary real rows?",
+      "status": "proved_and_reference_verified_real_unbounded_rows",
+      "achieved": "With G_bb=n Q^2, the exact necessary-and-sufficient conditions are G PSD, rank(G)<=n, and ker(G) contained in ker(B). A Householder construction establishes the fixed bias; existing congruence witnesses expose all nullspace checks. A standard-library exact diagnostic passed 14 tests including 250 explicit-row cases and d=65 checks.",
+      "evidence": [
+        "continuation_20261217/real_moment_realizability/REAL_MOMENT_REALIZABILITY.zh-CN.md",
+        "continuation_20261217/real_moment_realizability/PYTHON_TEST_RECEIPT.json"
+      ],
+      "remaining": "This is an unbounded real-row result. Integer lattice feasibility, row bounds, source truth, model utility and native deployment are not implied."
+    },
+    {
+      "id": "PFT-28",
+      "question": "Can fixed-bias Gram/RHS declarations be completely reconstructed as bounded integer rows when n is one or two?",
+      "status": "proved_constructive_and_exact_exhaustive_reference_verified_n1_n2",
+      "achieved": "Complete joint construction for coordinate-specific feature and target bounds. Actual 16 tests passed, including all 3645 n=1 and 44217 n=2 one-dimensional candidate moment matrices against independently enumerated rows, plus all 729 bounded two-dimensional row pairs. A bounded-real n=4 counterexample is retained.",
+      "evidence": [
+        "continuation_20261217/bounded_integer_rows_n12/BOUNDED_INTEGER_ROWS_N12.zh-CN.md",
+        "continuation_20261217/bounded_integer_rows_n12/BOUNDED_INTEGER_ROWS_TEST_RECEIPT.json"
+      ],
+      "remaining": "General n>2 bounded integer realizability, original source identity, model utility, and native deployment remain separate. Unsupported sample counts explicitly return unsupported."
+    },
+    {
+      "id": "PFT-29",
+      "question": "How much unobserved-output ambiguity remains under exact linear endpoint constraints and a declared norm prior?",
+      "status": "exact_attainable_set_proved_and_archive_diagnostic_verified",
+      "achieved": "The attainable output set is exactly a Euclidean ball of squared radius (rho^2-||Delta0||_F^2)||P_null h||^2; the center is the minimax prediction. Exact incremental observation and norm identities proved. Actual 8 tests with 120 generated cases and 9 archive-backed rational counterpairs passed. In a 513-parameter scalar readout, 1/4/16 independent endpoints leave 512/509/497 unobserved directions.",
+      "evidence": [
+        "continuation_20261217/endpoint_information/ENDPOINT_INFORMATION_BOUND.zh-CN.md",
+        "continuation_20261217/endpoint_information/ARCHIVE_AMBIGUITY_RECEIPT.json"
+      ],
+      "remaining": "The result assumes fixed linear features, exact numeric targets and a valid declared norm prior. It does not identify arbitrary backbone parameters or establish held-out model quality. Additional observations in the n=4 and n=16 archive scenarios exceed the original illustrative norm budget; these negative results remain."
+    },
+    {
+      "id": "PFT-30",
+      "question": "Does the new complete PSD witness route save communication on the pinned 244-row activation archive?",
+      "status": "measured_not_a_uniform_communication_gain",
+      "achieved": "Canonical moment-plus-witness sizes and actual JSON bytes were counted for feature widths 1/4/16/32/64. At width64 the numeric moments plus witness are 4.732393 times row numeric bytes; actual shard JSON is 9.976755 times central row JSON. The 531806-byte witness is explicitly included.",
+      "evidence": [
+        "continuation_20261217/native_qualification/fixtures/COST_REVIEW.zh-CN.md",
+        "continuation_20261217/native_qualification/fixtures/COST_COMPARISON.json",
+        "continuation_20261217/proofless_psd/CHARPOLY_FIXTURE_INDEPENDENT_REVIEW.json",
+        "continuation_20261217/native_qualification/native_pair/README.zh-CN.md",
+        "continuation_20261217/native_qualification/full_native_gate/README.md"
+      ],
+      "remaining": "The original witness protocol retains its measured negative size result. A separate charpoly profile now eliminates transmitted C/D, with 98,534-byte width64 canonical shard JSON including its newline. Receiver-core paired timings and complete debug-process observations are recorded separately; neither proves complete physical communication or training improvement. Break-even claims must include new data, IDs, verification, transfer and retry costs."
+    },
+    {
+      "id": "PFT-31",
+      "question": "Can the receiver verify the same bounded integer PSD Gram without a transmitted C/D witness?",
+      "status": "proved_deterministic_and_full_native_integration_verified",
+      "achieved": "det(tI+G) has all nonnegative coefficients iff real symmetric G is PSD. Exact modular Hessenberg and signed CRT reconstruct every coefficient under B<=4843 for d<=65 and |G_ij|<=2^70, using at most 162 fixed primes and 160 u32 words. The separate typed/profile ingress preserves the original objective and rejects witness field presence, including null. Five archived positive and eight rejection inputs passed actual native qualification.",
+      "evidence": [
+        "continuation_20261217/proofless_psd/PROOFLESS_PSD.zh-CN.md",
+        "continuation_20261217/proofless_psd/INTEGRATION_BYTE_COMPARISON.json",
+        "continuation_20261217/native_qualification/full_native_gate/ROOT_POST_FIX_ACCEPTANCE.json"
+      ],
+      "remaining": "PSD verification is not external row-source authentication, downstream range-budget acceptance, model utility or adoption. Small cores were slower than the old witness route; complete training benefit remains unestablished."
+    },
+    {
+      "id": "PFT-32",
+      "question": "Can exact witness construction reduce CPU cost while preserving the same output?",
+      "status": "bareiss_producer_implemented_and_paired_reference_measured",
+      "achieved": "Bareiss producer preserves the five archived Fraction C/D outputs, with actual eight tests and 15,625 exhaustive small matrices. At the archived dimension65, three paired runs gave old/new medians 4.292656545/0.890208058 seconds (ratio about4.82).",
+      "evidence": [
+        "continuation_20261217/automatic_congruence/"
+      ],
+      "remaining": "The measurement is reference witness construction, not native verifier or whole training cost. Witness bytes are unchanged."
+    },
+    {
+      "id": "PFT-33",
+      "question": "Can declared continuous neural operators select a minimum-energy parameter field directly from numerical endpoints?",
+      "status": "conditional_closed_form_proved_and_numerical_reference_verified",
+      "achieved": "Global homogeneous single-state minimum [log^2(norm ratio)+angle^2]/(2T), scalar affine single-pair minimum [asinh(y)-asinh(x)]^2/(2T), and shared scalar affine minimum hyperbolic distance squared/(2T) are derived with complete flows and PMP equations. The numerical implementation is qualified in its declared binary64 range by the V2 39-test run.",
+      "evidence": [
+        "continuation_20261217/endpoint_control/README.zh-CN.md",
+        "continuation_20261217/endpoint_control/ENDPOINT_MINIMUM_ENERGY_REVIEW.zh-CN.md",
+        "continuation_20261217/endpoint_control/SHARED_ENDPOINT_CONTROL_PROOF.zh-CN.md",
+        "continuation_20261217/endpoint_control/numeric_v2/RECEIPT.json"
+      ],
+      "remaining": "Declared deterministic numerical states and unconstrained L2 controls are required. General Transformer reachability, arbitrary shared matrix global energy optimum, stochastic PFT boundary functions, numerical accuracy for every finite input, and actual model quality are not solved by these formulas."
+    },
+    {
+      "id": "PFT-34",
+      "question": "Can shared matrix endpoint reachability be decided from exactly mergeable paired-row moments?",
+      "status": "conditional_theorem_constructive_exact_reference_verified",
+      "achieved": "For genuine same-coordinate paired rows, S=XX^T, B=YX^T, e=||Y||_F^2 determine exact endpoint linear consistency, rank preservation and full-rank orientation. Fraction pseudoinverse and positive-orientation extension return a raw-endpoint-verifiable map. Actual12 tests passed, including all6561 two-by-two pairs and72 four-dimensional shard-order/tree decisions.",
+      "evidence": [
+        "continuation_20261217/endpoint_control/shared_homogeneous/SHARED_MOMENT_REFERENCE.zh-CN.md",
+        "continuation_20261217/endpoint_control/shared_homogeneous/SHARED_MOMENT_REFERENCE_RECEIPT.json",
+        "continuation_20261217/endpoint_control/shared_homogeneous/ROOT_INDEPENDENT_READBACK.json",
+        "continuation_20261217/endpoint_control/shared_homogeneous/INDEPENDENT_STATIC_REVIEW.md"
+      ],
+      "remaining": "Authentic aligned paired rows remain a premise. Arbitrary untrusted declarations and overlap admission, unrestricted global matrix minimization, HIA deployment and model gain remain open. Local global optimality and exact a-posteriori bounds are separately recorded as PFT-38 through PFT-40."
+    },
+    {
+      "id": "PFT-35",
+      "question": "Are the observed closed-form reference cancellation and intermediate-range failures repaired?",
+      "status": "known_v1_failures_repaired_v2_actual_39_tests_passed",
+      "achieved": "V2 fixes contraction sign/scale, extreme-horizon energy, overflowing intermediate sinh, exact-positive-rational misclassification and collapsed endpoint-coordinate false solutions. Actual Mac Python3.14.3 NumPy2.4.2 run passed unchanged original23 tests plus16 targeted regressions, with7 source files unchanged before/after. Root independently verified66 byte/source/result bindings.",
+      "evidence": [
+        "continuation_20261217/endpoint_control/NUMERICAL_BOUNDARY_FINDINGS_V1.json",
+        "continuation_20261217/endpoint_control/reference_v1/",
+        "continuation_20261217/endpoint_control/numeric_v2/NUMERICAL_REPAIR_V2.md",
+        "continuation_20261217/endpoint_control/numeric_v2/ROOT_INDEPENDENT_READBACK.json"
+      ],
+      "remaining": "Binary64 range and conditioning restrictions remain explicit. The64-eps angular convention remains. No unrestricted real-arithmetic implementation, new model forward or training-speed claim follows."
+    },
+    {
+      "id": "PFT-36",
+      "question": "How can the closed-form fields compile to Cell steps with a correct quantization and execution budget?",
+      "status": "analytic_bridge_and_separate_integer_single_step_native_verified",
+      "achieved": "Exact analytic grid transitions remove freeze error for the two declared fields; midpoint operator bounds of order1/N and1/N^2 are proved. Generator/step/input/execution errors propagate deterministically. Pinned CellHead source uses one row-final toward-zero Q24 division, so successful row execution error is strictly less than one LSB. Intermediate range and over-refinement counterexamples are retained. A separate bounded integer 2x+1/4 HIA profile has actual native execution and root value readback; it does not qualify the original 1.5x+1/4 multiplication profile.",
+      "evidence": [
+        "continuation_20261217/endpoint_control/CELL_HIA_DISCRETE_BRIDGE_PROOF.zh-CN.md",
+        "continuation_20261217/endpoint_control/BRIDGE_INDEPENDENT_REVIEW.json",
+        "continuation_20261217/native_qualification/HIA_U64_VERIFIER_DERIVATION.md",
+        "continuation_20261217/endpoint_control/hia_integer/ROOT_NATIVE_READBACK.json",
+        "continuation_20261217/endpoint_control/hia_scalar/EVALUATION_REJECTION_ORIGINAL.json"
+      ],
+      "remaining": "State writeback loops, multi-Cell execution, fractional multiply lowering, bounded special-function compilation and end-to-end adoption remain open. Both original artifact tails/EOF/full SHA remain unrecovered; complete native_runs within the retained prefix are independently checked."
+    },
+    {
+      "id": "PFT-37",
+      "question": "Which stochastic terminal constraints admit finite path entropy and finite control energy?",
+      "status": "conditional_boundary_theorems_and_scalar_actual_checks_verified",
+      "achieved": "Proved the singular deterministic endpoint obstruction for nondegenerate Brownian reference, distinguished soft/Gaussian/mean-only/discrete-event objectives, and gave explicit Gaussian and degenerating-diffusion examples. 22 actual analytic checks and independent numerical quadrature are retained with two failed initial integrators.",
+      "evidence": [
+        "continuation_20261217/STOCHASTIC_ENDPOINT_BOUNDARIES.zh-CN.md",
+        "continuation_20261217/STOCHASTIC_ENDPOINT_CHECK_RECEIPT.json",
+        "continuation_20261217/STOCHASTIC_ENDPOINT_INDEPENDENT_REVIEW.zh-CN.md"
+      ],
+      "remaining": "Known reference dynamics and realizable control channels are required. These scalar examples do not infer a high-dimensional unknown boundary function or demonstrate LLM training."
+    },
+    {
+      "id": "PFT-38",
+      "question": "Can the shared matrix minimum-energy control be characterized beyond endpoint reachability?",
+      "status": "existence_and_geodesic_characterization_proved",
+      "achieved": "Established global minimizer existence, Euler-Poincare dynamics, product-exponential flow, rank-at-most-r initial control, reduction to minimum-norm endpoint roots and at-most 2r active subspace. SPD and two-dimensional scaled-rotation cases have explicit global values; a broad real-log claim is rejected by diag(-1,-2).",
+      "evidence": [
+        "continuation_20261217/endpoint_control/SHARED_MATRIX_GEODESIC_PROOF.zh-CN.md"
+      ],
+      "remaining": "Arbitrary shooting roots are not necessarily global minima. A generic efficient global minimum-norm-root algorithm is not supplied."
+    },
+    {
+      "id": "PFT-39",
+      "question": "Is there a constructive region where shared matrix controls have a unique computable global minimum?",
+      "status": "explicit_local_region_proved_and_actual_numerical_reference_verified",
+      "achieved": "For exact squared endpoint displacement at most 49/102400, proved contraction on radius 1/32 with q <= 585/1984, uniqueness and global minimum via energy/existence. Actual root 12 and independent 8 numerical tests include coupled ODE, conservation and original-row checks. First 11/12 stopping-accuracy failure retained and resolved by tighter solver stopping tolerance.",
+      "evidence": [
+        "continuation_20261217/endpoint_control/LOCAL_SHARED_CONTROL_CONTRACTION.zh-CN.md",
+        "continuation_20261217/endpoint_control/shared_homogeneous/local_solver/ROOT_RECEIPT.json",
+        "continuation_20261217/endpoint_control/shared_homogeneous/local_solver/INDEPENDENT_RECEIPT.json"
+      ],
+      "remaining": "The condition is sufficient and local. Floating solver alone has no rigorous execution-error enclosure; high rank, genuine source rows and neural nonlinearities retain their own obligations."
+    },
+    {
+      "id": "PFT-40",
+      "question": "Can a stored numerical shared-control matrix receive an exact a-posteriori parameter-field error bound?",
+      "status": "exact_rational_reference_proved_and_independently_verified",
+      "achieved": "Exact S/B/e projection, rational degree8 residual, strict exponential-product tail and upward integer-square-root enclosures bound parameter, field, flow, energy and original rows. Root 8 tests include 1556 sqrt cases; independent 7 use rational log/exp intervals. Both raw and projected controls, input statistics and hashes are bound. Failed initial test assertion retained; algorithm unchanged.",
+      "evidence": [
+        "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/README.zh-CN.md",
+        "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/RATIONAL_CONTROL_POSTVERIFIER_PROOF.zh-CN.md",
+        "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/ROOT_RECEIPT.json",
+        "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/INDEPENDENT_RECEIPT.json",
+        "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/POSTERIOR_PROOF_REVIEW.zh-CN.md"
+      ],
+      "remaining": "Dimension <= 8 reference profile does not bound arbitrary rational bit complexity. The bound concerns the exact real field generated by stored matrices; actual floating matrix exponentials, Q24/HIA execution, source authenticity and model utility are not included. No machine-checked theorem claim."
+    },
+    {
+      "id": "PFT-41",
+      "question": "Can a requested parameter or output distribution supply an explicit terminal boundary for a known finite Cell reference?",
+      "status": "conditional_inverse_adapter_and_exact_reference_qualified",
+      "achieved": "For one fixed initial state, constructed h_T=mu/r_T with support and zero-row rules; unique optimal path law, nonunique unvisited controls, observable lift preserving within-output conditionals, and mixed-initial counterexample. Independent finite11 and observable-theorem3 checks passed; the separate observable API passed15 first-run checks including all64 paths of its fixture. Independent theory review connects the inverse marginal ratio to existing low-width inference: independent reference denominators add only unary factors; observable/readout constraints require width to be checked on the complete representation.",
+      "evidence": [
+        "continuation_20261217/finite_terminal_inverse/README.zh-CN.md",
+        "continuation_20261217/finite_terminal_inverse/FINITE_CELL_TERMINAL_INVERSE.zh-CN.md",
+        "continuation_20261217/finite_terminal_inverse/observable_api/OBSERVABLE_BRIDGE_RECEIPT.json",
+        "continuation_20261217/finite_terminal_inverse/DECENTRALIZED_BOUNDARY_CONDITIONS_REVIEW.zh-CN.md"
+      ],
+      "remaining": "Known truthful reference kernels and output map are premises. Mixed-initial two-marginal solving, a compact real-LLM representation, rational resource limits, physical distributed execution, writable-weight integration and model utility remain unestablished."
+    },
+    {
+      "id": "PFT-42",
+      "question": "Does a closed backward-boundary formula imply an efficient exact solution for arbitrary compact coupled Cell outputs?",
+      "status": "general_polynomial_work_guarantee_blocked_by_explicit_counting_reduction",
+      "achieved": "For independent fair binary reference Cells and a polynomial-size CNF neural output, exact boundary normalization contains #SAT. An always-feasible selector and positive likelihood in[1/2,1] make even the first optimal transition exactly encode the count. Independent review confirms rational output encoding and total-work scope.",
+      "evidence": [
+        "continuation_20261217/finite_terminal_inverse/EXACT_BOUNDARY_COMPUTATIONAL_SCOPE.zh-CN.md",
+        "continuation_20261217/finite_terminal_inverse/EXACT_BOUNDARY_SCOPE_INDEPENDENT_REVIEW.zh-CN.md"
+      ],
+      "remaining": "No P!=NP claim, Pythia-specific lower bound or blanket approximation hardness follows. A useful implementation must establish actual low-width/low-rank structure or a separately justified approximation with quality and complete cost."
+    }
+  ],
+  "last_updated": "2026-12-17 America/New_York",
+  "latest_continuation": {
+    "source_head_before_ledger_update": "76d569aaaf4a4a921b80533a83459ec81aa86838",
+    "scope": "Separate mathematical and implementation results do not reclassify the original57/16/41 ledger.",
+    "native_gate": "372+10 actual tests and24 actual inputs; one reviewed equivalent post-test source fix",
+    "numerical_control": "39 actual V2 tests",
+    "shared_matrix": "12 actual exact-reference tests",
+    "github_actions": {
+      "run_id": 50219079542,
+      "status_at_readback": "queued",
+      "head": "4a2595e6eef90d4e2340a044247bf2db0d1fcf81",
+      "new_charpoly_dispatch": "HTTP403 rejected; no new run"
+    },
+    "twenty_hours_claimed_complete": false,
+    "shared_geodesic": "Global existence/characterization plus constructive local global minimum.",
+    "shared_control_qualified_tests": {
+      "numerical_root": 12,
+      "numerical_independent": 8,
+      "rational_root": 8,
+      "rational_independent": 7
+    },
+    "fresh_model": {
+      "scientific_prompts_observed": 2944,
+      "scientific_input_token_visits": 376832,
+      "final_test_observed": false,
+      "original_fit_job": "1a287af7ccf-774e-464e",
+      "transport_reconciliation_pending": false,
+      "observed_candidate_completion_events": 18,
+      "sealed_selection_observed": true,
+      "newton_local_tests": 14,
+      "newton_independent_initial_failure_tests": 2,
+      "newton_target_16_qualification_executed": true,
+      "original_fit_state": "succeeded",
+      "original_fit_exit_code": 0,
+      "selection_sha256": "b903770e3d9222eb1700563d1f2c2380af3c85a6741f57f65997953ee6cf7ad8",
+      "independent_selection_audit_passed": true,
+      "independent_selection_audit_sha256": "c581e783745f207d29c3d5dc966894c16d65acb7eec6f614a04614726e8e6007",
+      "newton_target_16_qualification_passed": true,
+      "newton_target_16_qualification_sha256": "2a437f88bf17527f9c88762c9966121495d6157c211bf22721a431df760d5b21",
+      "newton_training_candidates_observed": 9,
+      "newton_training_all_converged": true,
+      "newton_training_seal_sha256": "72fd3223a840b26ee5c46737a07a1a0b5f37ec712214cd2f2451eabed9eca774",
+      "newton_training_independent_audit_passed": true,
+      "newton_training_independent_audit_sha256": "d76227f97755da4fce98d9a3765b5f61f91da284a65066360522977157ffccc3",
+      "newton_final_test_executed": false
+    },
+    "finite_terminal_inverse": {
+      "finite_independent_tests": 11,
+      "observable_lift_tests": 3,
+      "observable_api_tests": 15,
+      "physical_decentralization_executed": false
+    },
+    "hia_single_step": {
+      "integer_native_valid_per_arm": 301,
+      "integer_expected_domain_traps_per_arm": 3,
+      "arms_share_artifact": true,
+      "original_fractional_native_executed": false,
+      "complete_artifact_recovery": false
+    }
+  }
+}

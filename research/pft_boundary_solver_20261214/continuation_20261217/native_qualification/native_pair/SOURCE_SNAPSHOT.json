@@ -1,0 +1,38 @@
+{
+  "compilation_command": "rustc --edition=2024 -O -D warnings paired_psd_harness.rs -o paired_psd_harness",
+  "files": [
+    {
+      "bytes": 6917,
+      "git_blob_sha1": "c460c15121d43a168fc4c73981e818bcf4d3a5ea",
+      "path": "head_exact_psd_math.rs",
+      "sha256": "5f5ca2498d89e3a36334a27b64e1324b20d1f327c48ecfe7bce48bf7bf4de1dd"
+    },
+    {
+      "bytes": 12979,
+      "git_blob_sha1": "dd343547dc2564a23413f39519bcff7e5442150c",
+      "path": "head_charpoly_psd_math.rs",
+      "sha256": "496a3b418b1f193d32587a447a7ad722e316d34671b3f085227b9ec2fdad5268"
+    },
+    {
+      "bytes": 4443,
+      "git_blob_sha1": "ea4a289922e5df60ad228c9b6fa56f953dbbc478",
+      "path": "head_exact_psd_primes.rs",
+      "sha256": "28c732e90bbed914aafc8c8843fc233fd5f06a013f64c0756649740d90819619"
+    },
+    {
+      "bytes": 4772,
+      "git_blob_sha1": "a48a656fed1d6f1ae568253cd18feef55290caee",
+      "path": "paired_psd_harness.rs",
+      "sha256": "645f7c1063185c310c46575dd451d8d1cf49d90cbf243a9d79aa16d544f8f543"
+    },
+    {
+      "bytes": 4335,
+      "git_blob_sha1": "c83aec85e34246db9a6297ecfefb7ba946db7b83",
+      "path": "measure_native_pair.py",
+      "sha256": "1a3c739886ddb85fa31ca020ffb5237a3a44201826b1aad589601bf3d6ba1864"
+    }
+  ],
+  "run_command": "python3 measure_native_pair.py --binary ./paired_psd_harness --inputs inputs --output paired_run_v1",
+  "schema": "hepta.pft.native-psd-paired-source.v1",
+  "state": "source prepared; measurement not executed"
+}

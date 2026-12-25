@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.pft.field-spd-colab-aggregate.v1",
+  "passed": true,
+  "source_repository": "TrillionniumFoundation/hepta-papers",
+  "source_commit": "9c214f2933d48e2bddb15534040437ea9d6b1990",
+  "input_sha256": "88cea33b215e46b736486b2270e7f4b3adb21241e72ef22f7ccea55e892fffa8",
+  "protocol_sha256": "f0160ec4ba4ead00b68bebe41ee2f044db1aadb872125ec5782151c425bdd451",
+  "bundle_sha256": "d23fd11a7d06d27683f7b266e36b9107edffcb2f82db44974f3d14e28956ddcd",
+  "new_source_sha256": {
+    "field_spd.py": "8560bc632667061bf0fcd309a0179568d7c5809496a7f33def31f46a1c8a7bcc",
+    "run_archive.py": "4be7e03c8970d2de649b2a48726aa6552b1102346e606413e72dc1bb431a5aa4",
+    "test_field_spd.py": "31862f91665a0df03b565d78d3f033368d72462a5ffd01c3ebb91e21a8e8e6f4"
+  },
+  "archive_identities": [
+    {
+      "key": "gpt_policy",
+      "path": "papers/LLM_theory/experiments/exact_tree/results/gpt2-alice-137/policy.npz",
+      "blob": "b276d26e1c49521dca59f7bc964cb34d4f3c260a",
+      "size": 1455,
+      "sha256": "4554a5280ce602fa84b08eb60a6bcd223965d885e45bfb1accd19381246d1cc2",
+      "size_bytes": 1455,
+      "git_blob": "b276d26e1c49521dca59f7bc964cb34d4f3c260a"
+    },
+    {
+      "key": "gpt_reference",
+      "path": "papers/LLM_theory/experiments/exact_tree/results/gpt2-alice-137/reference.npz",
+      "blob": "bd3edf6e14a9e5992acdec886a9b7105dce090d1",
+      "size": 437928,
+      "sha256": "5bc2d10a246d006858896d040585ef62aab54d23c8601ca587e270661ae76ec0",
+      "size_bytes": 437928,
+      "git_blob": "bd3edf6e14a9e5992acdec886a9b7105dce090d1"
+    },
+    {
+      "key": "pythia_reference",
+      "path": "papers/LLM_theory/experiments/exact_tree/results/pythia70m-alice-137/reference.npz",
+      "blob": "d06ef95af1b40ac3970cf0d65340ceb323560892",
+      "size": 430538,
+      "sha256": "df7dcfdcab6f2d11af22c66d14a9337024c13bea5e59ab679809e452f2decaf3",
+      "size_bytes": 430538,
+      "git_blob": "d06ef95af1b40ac3970cf0d65340ceb323560892"
+    },
+    {
+      "key": "pythia_policy",
+      "path": "papers/LLM_theory/experiments/exact_tree/results/pythia70m-alice-137/policy.npz",
+      "blob": "c6560eae3a90d1fb13251350f35a10a68be6c472",
+      "size": 1456,
+      "sha256": "7febbe05c4255b8c5dfbc052bf74ae4b387aa1d0985b2f619d1be5f1a5f59943",
+      "size_bytes": 1456,
+      "git_blob": "c6560eae3a90d1fb13251350f35a10a68be6c472"
+    }
+  ],
+  "summary": {
+    "datasets": 2,
+    "unique_stages": 10,
+    "owner_partition_variants": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "checked_stage_solves": 40,
+    "rhs_per_stage": 3,
+    "maximum_relative_gradient": 6.755913835676162e-16,
+    "maximum_relative_action_error_bound": 6.806901485775277e-16,
+    "maximum_stored_policy_absolute_error": 2.6645352591003757e-15,
+    "maximum_reduced_dimension": 2
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "independent_checks": {
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "log": "test_dense_reference_and_owner_partitions (test_field_spd.FieldControlTests.test_dense_reference_and_owner_partitions) ... ok\ntest_full_bellman_value_includes_drift_and_noise (test_field_spd.FieldControlTests.test_full_bellman_value_includes_drift_and_noise) ... ok\ntest_invalid_curvature_rejected (test_field_spd.FieldControlTests.test_invalid_curvature_rejected) ... ok\ntest_nonfinite_backward_value_is_not_returned (test_field_spd.FieldControlTests.test_nonfinite_backward_value_is_not_returned) ... ok\ntest_nonsymmetric_field_matrix_is_not_a_cholesky_input (test_field_spd.FieldControlTests.test_nonsymmetric_field_matrix_is_not_a_cholesky_input) ... ok\ntest_rank_deficiency_and_zero_action_map (test_field_spd.FieldControlTests.test_rank_deficiency_and_zero_action_map) ... ok\ntest_rank_truncation_cannot_hide_required_direction (test_field_spd.FieldControlTests.test_rank_truncation_cannot_hide_required_direction) ... ok\ntest_singular_curvature_with_affine_term_outside_its_range (test_field_spd.FieldControlTests.test_singular_curvature_with_affine_term_outside_its_range) ... ok\ntest_small_relative_residual_can_still_have_large_action_error (test_field_spd.FieldControlTests.test_small_relative_residual_can_still_have_large_action_error) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.203s\n\nOK\n"
+  },
+  "elapsed_seconds": 0.0974520300005679,
+  "execution_wall_seconds": 0.4750381150006433,
+  "artifact_created_utc": "2026-12-20T00:01:42.527002+00:00",
+  "scope": {
+    "frozen_pretrained_feature_adapter_parameters": 116,
+    "new_model_training": false,
+    "new_quality_test": false,
+    "native_hia": false,
+    "physical_multi_peer_run": false,
+    "timings_establish_training_speedup": false,
+    "original_confirmation_final_replayed": false,
+    "private_raw_inputs_published_in_result": false
+  },
+  "complete_private_result": {
+    "sha256": "d9a7b735c2b8c95b87095d02727e6ad9fc758feb56ac630d56994b19224c75e4",
+    "size": 95601
+  }
+}

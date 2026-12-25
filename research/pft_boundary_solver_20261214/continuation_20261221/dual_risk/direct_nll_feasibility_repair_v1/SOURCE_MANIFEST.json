@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.pft.direct-nll-repair-source-manifest.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "sources": {
+    "repair.py": {
+      "path": "repair.py",
+      "bytes": 14305,
+      "sha256": "73f6fdb2d5f9376f02a27c32c429ee152f9289451e987c39952816d4fde80bf8"
+    },
+    "check.py": {
+      "path": "check.py",
+      "bytes": 3868,
+      "sha256": "40f64e448ca9f4b273e426e839cf5430bc8c996393a034d990f06a4e57bc1b7d"
+    },
+    "PROTOCOL.json": {
+      "path": "PROTOCOL.json",
+      "bytes": 2350,
+      "sha256": "59bd472fdcf62d909a76c706fe1ffcd1baa28c0ffc60967e64654a8710f8b0e2"
+    },
+    "PREPARATION_CHECKS.json": {
+      "path": "PREPARATION_CHECKS.json",
+      "bytes": 1003,
+      "sha256": "e132beb4adf4cde666b4f59690fb66c07c4bb699d071054886cc67693b4bddb7"
+    },
+    "ONE_STEP_DERIVATION_ZH.md": {
+      "path": "ONE_STEP_DERIVATION_ZH.md",
+      "bytes": 4869,
+      "sha256": "4a823ce05de75c42d44ea7a84eca375981e26c3d3c3ee9bf1f24655d836c66b7"
+    }
+  },
+  "frozen_sources": {
+    "fit": {
+      "path": "../direct_nll_diagnostic_v1/fit.py",
+      "bytes": 15702,
+      "sha256": "2e1413d52b30c4c1a57994d254f1ed2d566f1bf075cd848c709045edef1c27ca"
+    },
+    "protocol": {
+      "path": "../direct_nll_diagnostic_v1/PROTOCOL.json",
+      "bytes": 2598,
+      "sha256": "cdfb556544ce8638882dea241bb266e70f0cbb1dd782f796adb3e858d97f66c9"
+    }
+  },
+  "inputs": {
+    "parent_statistics": {
+      "path": "../fresh64/actual_v1/PARENT_STATISTICS.npz",
+      "bytes": 184236,
+      "sha256": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc"
+    },
+    "failed_candidate": {
+      "path": "../direct_nll_diagnostic_v1/run_v1/CANDIDATES.npz",
+      "bytes": 72958,
+      "sha256": "60913c9e8b33921a29d357b068226733b83a21d06020181c3e184dfb3f898a60"
+    }
+  },
+  "actual_archived_candidate_repair_executions_so_far": 0,
+  "optimizer_calls": 0,
+  "new_model_calls": 0,
+  "execution_requires": "root-published freeze commit and externally supplied SOURCE_MANIFEST SHA"
+}

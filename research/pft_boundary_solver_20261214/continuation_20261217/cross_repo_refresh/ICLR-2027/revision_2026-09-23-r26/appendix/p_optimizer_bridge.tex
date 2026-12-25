@@ -1,0 +1,103 @@
+\section{Multidriver optimizer limits and reduction to the common FBSDE}
+\label{app:optimizer-bridge}
+This appendix separates what Taylor expansion derives from a stochastic optimizer, the multidriver semimartingale limit, and the additional rank-one and coefficient restrictions that reduce that limit to the scalar common family. The rolling-target calculation remains separate in Appendix~\ref{app:continuation-semantics}.
+
+\subsection{What is derived from the optimizer}
+Let \(t_n^\Delta=n\Delta\), \(0\le n\le N_\Delta\), with \(N_\Delta\Delta\to T\). Let \(A^\Delta\) be measurable at the pre-intervention time and constant thereafter. Conditional on \(A^\Delta=a\), suppose
+\[
+\Delta\theta_{n+1}
+=b_\theta(S_n,\tau_n^\Delta)\Delta+
+\Sigma_\theta(S_n,\tau_n^\Delta)\sqrt\Delta\,\xi_{n+1}^\Delta+
+r_{n+1}^{\theta,\Delta},
+\]
+where \(\xi_{n+1}^\Delta\in\R^m\), \(\E_n\xi_{n+1}^\Delta=0\), \(\E_n[\xi_{n+1}^\Delta(\xi_{n+1}^\Delta)^\top]=I_m\), and the vector conditional Lindeberg condition holds. Taylor expansion of \(U_n^\Delta=F_a(\theta_n)\) gives
+\begin{equation}
+\Delta U_{n+1}^\Delta
+=h_{F_a}(S_n,\tau_n^\Delta)\Delta+
+\Gamma_{F_a}(S_n,\tau_n^\Delta)\sqrt\Delta\,\xi_{n+1}^\Delta+
+\rho_{n+1}^{U,\Delta},
+\label{eq:projected-array}
+\end{equation}
+where
+\[
+h_{F_a}=DF_a b_\theta+\tfrac12\operatorname{tr}(\Sigma_\theta\Sigma_\theta^\top D^2F_a),
+\qquad
+\Gamma_{F_a}=DF_a\Sigma_\theta\in\R^{1\times m}.
+\]
+For the role-energy family \(D^3F_a=0\). We require
+\begin{equation}
+\E\sum_{n<N_\Delta}|\E_n\rho_{n+1}^{U,\Delta}|\to0,\qquad
+\E\sum_{n<N_\Delta}\E_n|\rho_{n+1}^{U,\Delta}-\E_n\rho_{n+1}^{U,\Delta}|^2\to0.
+\label{eq:optimizer-remainder}
+\end{equation}
+Appendix~\ref{app:bridge-details} gives primitive sufficient conditions.
+
+\subsection{A multidriver characteristic theorem}
+Let the recursive backward array have a vector martingale coefficient \(\mathbf Z_n^\Delta\in\R^{1\times m}\). For predictable candidate coefficients \(\bar h^\Delta_n,\bar g^\Delta_n,\mathbf\Gamma^\Delta_n,\mathbf Z^\Delta_n\), assume the integrated drift errors vanish and
+\begin{align}
+\Delta U_{n+1}^\Delta-\E_n\Delta U_{n+1}^\Delta
+&=\mathbf\Gamma_n^\Delta\sqrt\Delta\,\xi_{n+1}^\Delta+R_{n+1}^{U,\Delta},\\
+\Delta V_{n+1}^\Delta-\E_n\Delta V_{n+1}^\Delta
+&=\mathbf Z_n^\Delta\sqrt\Delta\,\xi_{n+1}^\Delta+R_{n+1}^{V,\Delta},
+\end{align}
+where the residuals are conditionally orthogonal to every coordinate of \(\xi^\Delta\) and
+\[
+\E\sum_{n<N_\Delta}(|R_{n+1}^{U,\Delta}|^2+|R_{n+1}^{V,\Delta}|^2)\to0.
+\]
+Assume also
+\[
+V_{N_\Delta}^\Delta=\Phi(A^\Delta,U_{N_\Delta}^\Delta)+e_T^\Delta,\qquad \E|e_T^\Delta|^2\to0,
+\]
+causal strict/relaxed control convergence, and strong \(L^2\) tightness of the vector integrands. Proposition~\ref{prop:zprimitive} in Appendix~\ref{app:bridge-details} derives the latter from a recursive decoupling-map estimator with a uniform modulus of continuity.
+
+\begin{theorem}[Controlled multidriver semimartingale limit]
+\label{thm:multidriver-bridge}
+Under the preceding assumptions, conditional Lindeberg, uniform \(2+\delta\) state moments, compact containment of the frozen environment, and \eqref{eq:optimizer-remainder}, the joint interpolants are tight. Every limit admits an \(m\)-dimensional Brownian motion \(B\), Brownian relative to the canonical filtration containing state, integrand, and control, such that
+\begin{align}
+dA_s&=0,\\
+dU_s&=\bar h_s\,ds+\mathbf\Gamma_s\,dB_s,\\
+dV_s&=-\bar g_s\,ds+\mathbf Z_s\,dB_s,\qquad V_T=\Phi(A,U_T).
+\end{align}
+In the relaxed-control case the drift coefficients are integrated against the predictable Young measure. No one-dimensional common driver is assumed in this theorem.
+\end{theorem}
+
+For an optimizer-generated \(U\), the theorem uses \(\bar h=h_{F_A}\) and \(\mathbf\Gamma=\Gamma_{F_A}\) after the Taylor remainder is removed. A selected backward generator remains an empirical or structural identification restriction; the theorem does not manufacture it from the forward projection.
+
+\subsection{Rank-one/common-driver reduction}
+For a predictable unit direction \(e_s^\Delta\in\R^m\), define
+\begin{equation}
+\mathcal D_\Delta(e)
+=\int_0^T\!\left(
+\|\mathbf\Gamma_s^\Delta-\sigma_s^\Delta(e_s^\Delta)^\top\|^2+
+\|\mathbf Z_s^\Delta-z_s^\Delta(e_s^\Delta)^\top\|^2
+\right)ds.
+\label{eq:rank-one-defect}
+\end{equation}
+
+\begin{proposition}[Derived scalar common driver]
+\label{prop:rank-one-reduction}
+Suppose \(\mathcal D_\Delta(e^\Delta)\to0\) in probability, \(e^\Delta\to e\) in \(L^2(dt\otimes d\mathbb P)\), and \(\|e_s\|=1\) a.e. Then every multidriver limit satisfies
+\[
+\mathbf\Gamma_s=\sigma_s e_s^\top,\qquad
+\mathbf Z_s=z_s e_s^\top.
+\]
+The process \(W_t=\int_0^t e_s^\top dB_s\) is Brownian in the same canonical filtration and
+\[
+dU_s=\bar h_sds+\sigma_s dW_s,\qquad
+dV_s=-\bar g_sds+z_s dW_s.
+\]
+\end{proposition}
+\begin{proof}
+The defect and strong \(L^2\) convergence identify the limiting martingale integrands. Since \(e\) is predictable and unit norm, \(W\) is a continuous local martingale with \(\langle W\rangle_t=t\); L\'evy's characterization gives Brownianity. Substitution yields the scalar stochastic integrals.
+\end{proof}
+
+The Section~\ref{sec:family} FBSDE follows if, in addition,
+\[
+\bar h_s-h_\eps(A,U_s,V_s,z_s,\tau_s)\to0,\quad
+\bar g_s-g(A,U_s,V_s,z_s,\tau_s)\to0,\quad
+\sigma_s-\sigma(A,V_s,z_s)\to0
+\]
+in the declared integrated topologies. This is the coefficient-level identification surface. The Round-11 change is that high-dimensional optimizer noise is permitted first; shared scalar noise is a derived rank-one reduction whose orthogonal defect can be measured.
+
+\paragraph{Recursive value versus empirical rolling window.}
+The backward array above is recursive and has a terminal condition. The executed \(H\)-step rolling regression target is a different object. Its nonlocal endpoint limit is proved in Appendix~\ref{app:continuation-semantics}.

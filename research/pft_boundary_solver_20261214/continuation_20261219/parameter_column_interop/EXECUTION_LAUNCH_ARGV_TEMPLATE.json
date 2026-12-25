@@ -1,0 +1,49 @@
+{
+  "schema": "pft.parameter-column.launch-template.v1",
+  "argv": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "-X",
+    "pycache_prefix=/dev/null",
+    "-c",
+    "import hashlib,pathlib,sys;p=sys.argv[1];b=pathlib.Path(p).read_bytes();h=sys.argv[2];\nif hashlib.sha256(b).hexdigest()!=h: raise SystemExit('entry_source_changed')\nsys.argv=[p,*sys.argv[3:]];exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/parameter_column_interop_bundle_v1/verified_column_entry.py",
+    "4ba0237942712e860d50e45d3225cb0a84598c70a3a47499026f88c69025041e",
+    "--source-root",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/parameter_column_interop_bundle_v1",
+    "--source-freeze-sha256",
+    "c887ba9a9330386d3d03f3b0eb0749f123475631dc206267dfd24a1a8f7d8096",
+    "--script",
+    "supervise_columns.py"
+  ],
+  "shell": false,
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219",
+  "bundle": {
+    "filename": "parameter_column_execution_bundle_v1.zip",
+    "bytes": 50417,
+    "sha256": "0d2e1e0362b5a9bd832454a3bb1fe75438e7cca0899f6d8f7097f6c598a54d12"
+  },
+  "source_root": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/parameter_column_interop_bundle_v1",
+  "output": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/parameter_column_interop_run_v1",
+  "execution_source_freeze_sha256": "c887ba9a9330386d3d03f3b0eb0749f123475631dc206267dfd24a1a8f7d8096",
+  "entry_source_sha256": "4ba0237942712e860d50e45d3225cb0a84598c70a3a47499026f88c69025041e",
+  "original_provision_key": "pft-ce-ray-53fa14228509-cloud-v3",
+  "original_binding": {
+    "endpoint": "m-s-use4a3-ov078nuwj54m",
+    "kernel_id": "da83fc05-9a3d-418c-b182-a4399cf84161",
+    "profile_hash": "abb49ca726f4deb381cda76235df72256c003c22dca678218b6102eeb5d62846",
+    "session_id": "dc252fff-9ad5-4017-a5b0-67fe6129f0f2"
+  },
+  "cloud_job_keys": {
+    "gram": "pft-pblock18-53fa-v1-gram-colab",
+    "update": "pft-pblock18-53fa-v1-update-colab"
+  },
+  "source_publish_and_review_required_before_first_execution": true,
+  "existing_output_must_not_exist": true,
+  "new_resources_allowed": false,
+  "automatic_retry": false,
+  "author_has_executed_this_argv": false,
+  "whole_attempt_wall_seconds": 900,
+  "staging_and_root_PTY_cost_must_be_recorded_separately": true
+}

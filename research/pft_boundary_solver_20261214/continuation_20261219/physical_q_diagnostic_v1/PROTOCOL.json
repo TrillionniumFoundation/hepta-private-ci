@@ -1,0 +1,65 @@
+{
+  "schema": "pft.physical-q-diagnostic.protocol.v1",
+  "status": "registered_before_first_real_diagnostic",
+  "training_path": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-scientific-fit-v1/fit/TRAINING_OBSERVATIONS.npz",
+  "training_sha256": "ce7a47f71ab6ff97e147ae10d0ed4d7c53205776b85554256b7eb366b6f37fa4",
+  "science_freeze_sha256": "2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4",
+  "dimensions": {
+    "training_rows": 64,
+    "protection_rows": 32,
+    "writable_classes": 16,
+    "features": 128,
+    "vocabulary": 50304
+  },
+  "selection": "Exact original ordered first64 training, first32 protected training and first16 writable classes; discarded selected logits merged into complete immutable tail.",
+  "rho": 0.000001,
+  "beta": 16,
+  "gate": "Unchanged ||Q64 D+g64||_F <= 1e-8 max(1,||g64||_F), using original F64 NumPy expression for every candidate and refinement iterate.",
+  "operators": [
+    "original materialized Q64",
+    "structured ridge D + beta P.T(P D)/M, same P64/ridge64"
+  ],
+  "precision": "Record F64 and longdouble residuals, actual longdouble bits/epsilon. Q-inverse residual norm uses longdouble residual and F64 eig/SVD; numerical diagnostic, not rigorous error bound.",
+  "methods": [
+    "original_direct_numpy_solve",
+    "dense_cholesky",
+    "dense_diagonal_equilibrated_cholesky",
+    "dense_eigh",
+    "structured_full_SVD_basis",
+    "structured_augmented_QR",
+    "structured_Woodbury_comparison"
+  ],
+  "refinement": [
+    {
+      "start": "direct",
+      "residual": "materialized Q longdouble",
+      "steps": 5
+    },
+    {
+      "start": "direct",
+      "residual": "structured longdouble",
+      "steps": 5
+    },
+    {
+      "start": "SVD",
+      "residual": "structured longdouble",
+      "steps": 5
+    }
+  ],
+  "refinement_rule": "Same materialized-Q LU preconditioner; fixed five steps when available. Record all iterates/failures, no winner selection or threshold changes.",
+  "limits": {
+    "wall_seconds": 120,
+    "cpu_seconds": 120,
+    "address_space_bytes": 1073741824,
+    "threads": 1
+  },
+  "scope": "TRAIN/source read-only diagnostic. No calibration, final data, model, alpha solve, cloud/owner dispatch or production write. Only create-only diagnostic report files.",
+  "predecessor": {
+    "transport_revision": "v3",
+    "stop_sha256": "1d666f22aff63b335fefbeb37e60b533a893e8471ca8db49e0112eb80f135fe1",
+    "ledger_sha256": "931e0eafed9856b93934c460417f86422c856cd968ff9dae8833651c7a42cdbf",
+    "reason": "Q proposal residual",
+    "local_preparation_commands": 1,
+    "cloud_keys": 0
+  }
+}

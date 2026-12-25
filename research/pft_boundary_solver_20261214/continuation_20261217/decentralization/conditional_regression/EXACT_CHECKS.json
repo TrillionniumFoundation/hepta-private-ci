@@ -1,0 +1,97 @@
+{
+  "schema": "pft.conditional-regression-exact-checks.v1",
+  "python": "3.12.16",
+  "arithmetic": "fractions.Fraction exact rational",
+  "checks": [
+    {
+      "name": "nonzero_mean_centering",
+      "passed": true,
+      "detail": {
+        "centered_Z": "3",
+        "uncentered_Z": "19/5"
+      }
+    },
+    {
+      "name": "local_centering_is_not_global_centering",
+      "passed": true,
+      "detail": {
+        "local_Z": "1",
+        "global_Z": "1/26",
+        "between_variance": "25"
+      }
+    },
+    {
+      "name": "uncentered_sum_merge",
+      "passed": true,
+      "detail": {
+        "N": 4,
+        "Sigma": "26",
+        "B": "1"
+      }
+    },
+    {
+      "name": "correlated_full_rank_driver",
+      "passed": true,
+      "detail": {
+        "Z": [
+          "3",
+          "-1"
+        ],
+        "B": [
+          "5",
+          "1"
+        ]
+      }
+    },
+    {
+      "name": "time_only_denominator_failure",
+      "passed": true,
+      "detail": {
+        "dt": "1",
+        "Sigma": "2",
+        "B": "6",
+        "correct_Z": "3",
+        "time_only_Z": "6"
+      }
+    },
+    {
+      "name": "singular_nonidentifiability",
+      "passed": true,
+      "detail": {
+        "different_Z_same_predictions": [
+          [
+            "73/5",
+            "-29/5"
+          ],
+          [
+            "3/5",
+            "6/5"
+          ],
+          [
+            "-101/15",
+            "73/15"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "minimum_norm_selects_one_representative",
+      "passed": true,
+      "detail": {
+        "norm_squared": "9/5 + 5 a^2"
+      }
+    },
+    {
+      "name": "excess_loss_identity",
+      "passed": true,
+      "detail": {
+        "L(z)-L(zstar)": "26 (z-1/26)^2"
+      }
+    }
+  ],
+  "failures": 0,
+  "model_or_data_loaded": false,
+  "new_training_samples": 0,
+  "source_sha256": "7cfda32cf8a491bb0a01ca3b5e04ee4850a9426b72e835d529b8535fd47abd87",
+  "proof_sha256": "d799a0394cda6ad8e7b0a1dde09425a2c01a1df349d746b7f1c7fbfe9b6862dd"
+}

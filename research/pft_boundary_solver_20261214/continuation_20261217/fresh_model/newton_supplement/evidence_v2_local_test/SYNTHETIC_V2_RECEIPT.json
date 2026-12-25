@@ -1,0 +1,67 @@
+{
+  "after": {
+    "ce_newton_reference.py": {
+      "bytes": 18385,
+      "git_blob_expected": "efd476b6682661d3b544e2cb2b1d92c4a3fb9934",
+      "sha256": "963d02e398b44c7e8eb1a615950fbbd3b6997b26ed122044c6cc739141eb8265"
+    },
+    "natural_newton_training.py": {
+      "bytes": 13798,
+      "git_blob_expected": "3fe47a6bd89d2eb6b477ea4ac257163f44536409",
+      "sha256": "bef2910f64e693c195855beb4bea1576da85c1feb2b37360180d1004ed720a47"
+    },
+    "qualify_newton_against_v5.py": {
+      "bytes": 6551,
+      "git_blob_expected": "8de2f96065e0d7b744cfcd0a5173054119af316c",
+      "sha256": "a9af57e770d6759179cd00a8c3607afab1aba984de49d64ae1106c42c94358ca"
+    },
+    "test_ce_newton_reference.py": {
+      "bytes": 12492,
+      "git_blob_expected": "79cb6cf090afc55469434a176ba1a22af7eafdd9",
+      "sha256": "2464f2bcb7ff45df63016bec5192ca25d8663bcc6cb88fb6ccafa74884167362"
+    }
+  },
+  "before": {
+    "ce_newton_reference.py": {
+      "bytes": 18385,
+      "git_blob_expected": "efd476b6682661d3b544e2cb2b1d92c4a3fb9934",
+      "sha256": "963d02e398b44c7e8eb1a615950fbbd3b6997b26ed122044c6cc739141eb8265"
+    },
+    "natural_newton_training.py": {
+      "bytes": 13798,
+      "git_blob_expected": "3fe47a6bd89d2eb6b477ea4ac257163f44536409",
+      "sha256": "bef2910f64e693c195855beb4bea1576da85c1feb2b37360180d1004ed720a47"
+    },
+    "qualify_newton_against_v5.py": {
+      "bytes": 6551,
+      "git_blob_expected": "8de2f96065e0d7b744cfcd0a5173054119af316c",
+      "sha256": "a9af57e770d6759179cd00a8c3607afab1aba984de49d64ae1106c42c94358ca"
+    },
+    "test_ce_newton_reference.py": {
+      "bytes": 12492,
+      "git_blob_expected": "79cb6cf090afc55469434a176ba1a22af7eafdd9",
+      "sha256": "2464f2bcb7ff45df63016bec5192ca25d8663bcc6cb88fb6ccafa74884167362"
+    }
+  },
+  "errors": 0,
+  "failures": 0,
+  "no_model_forward": true,
+  "no_natural_data": true,
+  "numpy": "2.3.5",
+  "py_compile_files": [
+    "ce_newton_reference.py",
+    "test_ce_newton_reference.py",
+    "natural_newton_training.py",
+    "qualify_newton_against_v5.py"
+  ],
+  "python": "3.12.16",
+  "schema": "pft.newton-reference.local-synthetic-qualification.v2",
+  "seconds": 0.33498621799981265,
+  "skipped": 0,
+  "sources_unchanged": true,
+  "successful": true,
+  "test_log": "test_actual_armijo_acceptance_records_and_monotone_objective (test_ce_newton_reference.NewtonQualification.test_actual_armijo_acceptance_records_and_monotone_objective) ... ok\ntest_all_original_nine_fixture_parameters_meet_external_gate (test_ce_newton_reference.NewtonQualification.test_all_original_nine_fixture_parameters_meet_external_gate) ... ok\ntest_full_vocabulary_objective_gradient_and_hvp (test_ce_newton_reference.NewtonQualification.test_full_vocabulary_objective_gradient_and_hvp) ... ok\ntest_global_budget_preserves_last_accepted_point (test_ce_newton_reference.NewtonQualification.test_global_budget_preserves_last_accepted_point) ... ok\ntest_global_pcg_direction_matches_independent_dense_hessian (test_ce_newton_reference.NewtonQualification.test_global_pcg_direction_matches_independent_dense_hessian) ... ok\ntest_hessian_couples_classes_and_keeps_complement (test_ce_newton_reference.NewtonQualification.test_hessian_couples_classes_and_keeps_complement) ... ok\ntest_ill_conditioned_feature_penalty_fixture (test_ce_newton_reference.NewtonQualification.test_ill_conditioned_feature_penalty_fixture) ... ok\ntest_initial_preconditioner_exception_retains_initial_gradient_count (test_ce_newton_reference.NewtonQualification.test_initial_preconditioner_exception_retains_initial_gradient_count) ... ok\ntest_initial_state_exception_retains_consumed_oracle (test_ce_newton_reference.NewtonQualification.test_initial_state_exception_retains_consumed_oracle) ... ok\ntest_local_line_difference_matches_full_objective_for_large_and_boundary_updates (test_ce_newton_reference.NewtonQualification.test_local_line_difference_matches_full_objective_for_large_and_boundary_updates) ... ok\ntest_original_gradient_gate_not_whitened_gradient_gate (test_ce_newton_reference.NewtonQualification.test_original_gradient_gate_not_whitened_gradient_gate) ... ok\ntest_trial_gradient_exception_cannot_commit_unaccepted_state (test_ce_newton_reference.NewtonQualification.test_trial_gradient_exception_cannot_commit_unaccepted_state) ... ok\ntest_whitened_global_spectral_bound (test_ce_newton_reference.NewtonQualification.test_whitened_global_spectral_bound) ... ok\ntest_zero_initial_gradient_returns_parent_without_newton_step (test_ce_newton_reference.NewtonQualification.test_zero_initial_gradient_returns_parent_without_newton_step) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.132s\n\nOK\n",
+  "tests_run": 14,
+  "threads_env": 4,
+  "v5_torch_compatibility_not_run_here": true
+}

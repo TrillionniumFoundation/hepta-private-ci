@@ -1,0 +1,126 @@
+diff --git a/codex-rs/hepta-neuron/examples/head_ridge_compile.rs b/codex-rs/hepta-neuron/examples/head_ridge_compile.rs
+index 69998075..3302d312 100644
+--- a/codex-rs/hepta-neuron/examples/head_ridge_compile.rs
++++ b/codex-rs/hepta-neuron/examples/head_ridge_compile.rs
+@@ -151,7 +151,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+         .map(|value| value.parse())
+         .collect::<Result<_, _>>()?;
+     if provenance.iter().any(|digest| digest.is_zero())
+-        || provenance[1..provenance.len() - 1].iter().collect::<BTreeSet<_>>().len()
++        || provenance[1..provenance.len() - 1]
++            .iter()
++            .collect::<BTreeSet<_>>()
++            .len()
+             != request.provenance.packet_sha256.len()
+     {
+         return Err("nonzero source identities and distinct packets required".into());
+@@ -159,7 +162,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+     let raw = request.contract;
+     let generation = Generation::new(raw.generation)?;
+     let encoder_digest = raw.encoder_digest.parse()?;
+-    let action_ids = raw.action_ids.into_iter().map(StableId::new).collect::<Result<Vec<_>, _>>()?;
++    let action_ids = raw
++        .action_ids
++        .into_iter()
++        .map(StableId::new)
++        .collect::<Result<Vec<_>, _>>()?;
+     let prior = CellHeadV1::new(
+         StableId::new(request.prior.cell_id)?,
+         generation,
+@@ -187,13 +194,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+         feature_width: raw.feature_width,
+         action_ids,
+     };
+-    let rows = request.canonical_rows.into_iter().map(|row| {
+-        Ok(HeadTrainingRowV1 {
+-            sample_id: row.sample_id.parse()?,
+-            features_q24: row.features_q24,
+-            targets_q24: row.targets_q24,
++    let rows = request
++        .canonical_rows
++        .into_iter()
++        .map(|row| {
++            Ok(HeadTrainingRowV1 {
++                sample_id: row.sample_id.parse()?,
++                features_q24: row.features_q24,
++                targets_q24: row.targets_q24,
++            })
+         })
+-    }).collect::<Result<Vec<_>, codex_hepta_types::DigestParseError>>()?;
++        .collect::<Result<Vec<_>, codex_hepta_types::DigestParseError>>()?;
+     // Preserve the library invariant: imported moments are never a constructor.
+     let statistics = HeadStatisticsV1::from_rows(contract, &rows)?;
+     let expected = request.expected_statistics;
+@@ -228,37 +239,40 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+         };
+         probes.push(json!({"request_id": request.request_id.as_str(), "output": output}));
+     }
+-    println!("{}", json!({
+-        "profile": "hepta.head-ridge.row-witness-native-result.v1",
+-        "request_sha256": Digest32::of_bytes(&input).to_string(),
+-        "provenance": {
+-            "common_sha256": request.provenance.common_sha256,
+-            "packet_sha256": request.provenance.packet_sha256,
+-            "canonical_candidate_sha256": request.provenance.canonical_candidate_sha256,
+-        },
+-        "contract_digest": statistics.contract().digest()?.to_string(),
+-        "objective_digest": statistics.contract().objective_digest.to_string(),
+-        "prior_digest": statistics.contract().prior_digest.to_string(),
+-        "statistics_digest": solution.statistics_digest.to_string(),
+-        "source_head_digest": solution.source_head_digest.to_string(),
+-        "sample_count": statistics.sample_count(),
+-        "gram_q48_decimal": statistics.gram_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
+-        "rhs_q48_decimal": statistics.rhs_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
+-        "maximum_normal_residual_q72_decimal": solution.maximum_normal_residual_q72.to_string(),
+-        "per_action_error_upper_q24_decimal": solution.per_action_error_upper_q24.to_string(),
+-        "delta_squared_q48_decimal": solution.delta_squared_q48.to_string(),
+-        "candidate": {
+-            "cell_id": candidate.cell_id().as_str(), "generation": candidate.generation().get(),
+-            "encoder_digest": candidate.encoder_digest().to_string(),
+-            "head_digest": candidate.head_digest().to_string(),
+-            "input_width": candidate.input_width(), "action_width": candidate.action_width(),
+-            "weights_q24": candidate.weights_q24(), "bias_q24": candidate.bias_q24(),
+-            "abstain_threshold_q24": candidate.abstain_threshold_q24(),
+-        },
+-        "synthetic_identity_probes": probes,
+-        "scope": "Canonical row-witness conformance; synthetic identity encoder; immutable candidate only",
+-        "head_installed": false,
+-        "action_execution_allowed": false,
+-    }));
++    println!(
++        "{}",
++        json!({
++            "profile": "hepta.head-ridge.row-witness-native-result.v1",
++            "request_sha256": Digest32::of_bytes(&input).to_string(),
++            "provenance": {
++                "common_sha256": request.provenance.common_sha256,
++                "packet_sha256": request.provenance.packet_sha256,
++                "canonical_candidate_sha256": request.provenance.canonical_candidate_sha256,
++            },
++            "contract_digest": statistics.contract().digest()?.to_string(),
++            "objective_digest": statistics.contract().objective_digest.to_string(),
++            "prior_digest": statistics.contract().prior_digest.to_string(),
++            "statistics_digest": solution.statistics_digest.to_string(),
++            "source_head_digest": solution.source_head_digest.to_string(),
++            "sample_count": statistics.sample_count(),
++            "gram_q48_decimal": statistics.gram_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
++            "rhs_q48_decimal": statistics.rhs_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
++            "maximum_normal_residual_q72_decimal": solution.maximum_normal_residual_q72.to_string(),
++            "per_action_error_upper_q24_decimal": solution.per_action_error_upper_q24.to_string(),
++            "delta_squared_q48_decimal": solution.delta_squared_q48.to_string(),
++            "candidate": {
++                "cell_id": candidate.cell_id().as_str(), "generation": candidate.generation().get(),
++                "encoder_digest": candidate.encoder_digest().to_string(),
++                "head_digest": candidate.head_digest().to_string(),
++                "input_width": candidate.input_width(), "action_width": candidate.action_width(),
++                "weights_q24": candidate.weights_q24(), "bias_q24": candidate.bias_q24(),
++                "abstain_threshold_q24": candidate.abstain_threshold_q24(),
++            },
++            "synthetic_identity_probes": probes,
++            "scope": "Canonical row-witness conformance; synthetic identity encoder; immutable candidate only",
++            "head_installed": false,
++            "action_execution_allowed": false,
++        })
++    );
+     Ok(())
+ }

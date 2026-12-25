@@ -1,0 +1,43 @@
+{
+  "schema": "pft.direct-nll.positive-risk-bound.preparation.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "client_date": "2026-12-21",
+  "files": {
+    "PROOF_ZH.md": {
+      "sha256": "0f0f9145acf1e3d9befb8b287774867ca3edf024b2b570ef51ec38823fcc9168",
+      "bytes": 6790
+    },
+    "bound.py": {
+      "sha256": "d6a1b2ca19c65adc6ecb5abd7d50fdfd7180ab8303a30fd57a30b22bc32a2cba",
+      "bytes": 8591
+    },
+    "run_bound.py": {
+      "sha256": "ebdb04691a16c8ba04a3c5e963e9e2ccc0f50160ebde0c34f31a7fdc28513201",
+      "bytes": 6991
+    }
+  },
+  "expected_exposed_parent_sha256": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc",
+  "candidate_and_multipliers_pending_root_paths": true,
+  "protection_domain": "ker P, not ker([P;R96])",
+  "risk_budget": 2.5e-05,
+  "protection_tolerance": 1e-05,
+  "design": {
+    "rho": 0.951,
+    "mean_delta_nll_max": 0.009
+  },
+  "original": {
+    "rho": 0.95,
+    "mean_delta_nll_max": 0.01
+  },
+  "fixed_anchor_and_nonnegative_loss_multipliers": true,
+  "eta_scalar_search_only": true,
+  "same_eta_for_both_gate_constants": true,
+  "strict_interval_bound": false,
+  "ordinary_F64_diagnostic": true,
+  "syntax_checks_passed": true,
+  "numerical_execution_performed": false,
+  "model_calls": 0,
+  "candidate_fits": 0,
+  "next64_access": false,
+  "new_test_batches": 0
+}

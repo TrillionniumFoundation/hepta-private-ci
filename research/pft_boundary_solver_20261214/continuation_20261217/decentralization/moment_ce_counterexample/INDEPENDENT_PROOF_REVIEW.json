@@ -1,0 +1,24 @@
+{
+  "schema": "pft.ce-moment-counterexample.independent-proof-review.v1",
+  "passed": true,
+  "document": "MOMENTS_DO_NOT_IDENTIFY_CE_OPTIMUM.zh-CN.md",
+  "document_bytes": 3150,
+  "document_sha256": "1158c6807f5c2bddf62f6e19d41ee792ec7794a8ea44b1088949f6d30c28ad9d",
+  "scope": "Proof review only; no new numerical tests, model runs or data access.",
+  "verified_claims": [
+    "Both five-row datasets have class counts (4,1), sum h=1, sum h^2=3, and per-class feature sums (0,1); the one-hot and zero-parent fixed-margin ridge RHS agree.",
+    "The stated logistic objectives and derivatives follow from logits (0,h*t) and labels (0,0,0,0,1).",
+    "J'_A(0)=J'_B(0)=-1/10 and J''_A(0)=J''_B(0)=3/20+lambda.",
+    "For every finite real lambda>=0, the Hessian is strictly positive, the derivative at zero is negative and the derivative at positive infinity is positive; each objective has one positive global minimizer.",
+    "Strict concavity of tanh and tanh(0)=0 imply c*tanh(c*x)>c^2*tanh(x), x>0 and 0<c<1.",
+    "For c=3/5 and 4/5, the squared coefficients sum to one; hence J'_B(t)>J'_A(t) for every t>0 and 0<t*_B<t*_A.",
+    "At lambda=0, J'_A=(3*sigmoid(t)-2)/5, yielding t*_A=log(2)."
+  ],
+  "strengthening_corollary": "J_B(0)=J_A(0), so integrating the positive derivative difference gives J_B(t)>J_A(t) for all t>0. Thus J_B(t*_B)>J_A(t*_B)>=J_A(t*_A); the minimum objective values are also strictly different.",
+  "fourth_moment_arithmetic": "sum_A h^4=3; sum_B h^4=2*(3/5)^4+2*(4/5)^4+1=1299/625.",
+  "conclusion_limit": "Only the specified counts, Gram/RHS and zero-point CE/gradient/Hessian summaries are ruled out as universally sufficient for exact CE minimization. No impossibility of general decentralized CE, arbitrary compression, approximation, or multi-round gradient/HVP aggregation is claimed.",
+  "source_modified": false,
+  "new_tests_executed": false,
+  "new_model_forward_calls": 0,
+  "final_test_read": false
+}

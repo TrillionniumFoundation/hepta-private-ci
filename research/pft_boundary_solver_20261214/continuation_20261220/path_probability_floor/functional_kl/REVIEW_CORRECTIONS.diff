@@ -1,0 +1,308 @@
+--- initial/FUNCTIONAL_KL_BOUNDARY_ZH.md
++++ reviewed/FUNCTIONAL_KL_BOUNDARY_ZH.md
+@@ -29,6 +29,8 @@
+ \]
+ K凸、非负，K(0)=0。F64实现中极小值的消去误差必须原样报告并另行评估，不能任意截断后仍声称导数完全对应。
+ 
++这里的p⁰与log Z(0)必须同时来自同一份z⁰。若以后以R(F64)乘封存parent head(F32提升至F64)构建z⁰，再以z⁰+RU定义候选，本式精确描述该固定特征代理；它不保证与真实父/候选F32 forward logits位级相同。实际完整词表forward KL须独立评价。不能把另一套F32 forward产生的父概率混入代理log-partition，否则K(0)=0与梯度中心关系不再对应同一个KL。当前prepare_calibration内部使用同一baseline，没有此混用。
++
+ ## 2. 联合目标与可辨识性
+ 
+ 给定κ≥0、Q正定，可求
+@@ -46,6 +48,10 @@
+ a\log(a/\rho)+(1-a)\log((1-a)/(1-\rho)).
+ \]
+ 右侧是p_y^U≥ρ约束下Bernoulli KL的最小值（对p_y^U>a严格递增）。若m行中含该行，平均K至少为该下界/m。没有修改能同时满足任意严格新目标和零功能变化。
++
++更精确地，在q小于完整词表且所有父logits有限时，K(U)=0当且仅当RU=0。证明：均值KL为零使每行完整分布相同；至少一个冻结列的logit不变，其概率相同迫使两个partition相同；继而每个可写logit增量均为零。逆向立即成立。因此零KL与硬保护共同要求[P;R]U=0。若[P;R]满列秩，或H位于其行空间，父模型已经失败的目标不能零KL修复。
++
++这些是条件性冲突，不能据有限面板行数就宣称任意实例不可行。若H在null([P;R])上的映射满行秩，则任意有限目标logit增量在数学上仍可零KL实现。实际秩、条件数、能量与F32安装误差必须另行测量。将旧64行观察面板改作校准只产生已暴露开发数据，不会产生独立测试集。
+ 
+ ## 3. 必须使用联合行空间
+ 
+@@ -84,7 +90,11 @@
+ \[
+ u_2+(\kappa/2)\tanh((m_0+u_2)/2)=0
+ \]
+-的唯一根；κ>0时根在(−m₀,0)，因为左侧导数≥1。u₁方向的KKT乘子为m₀−u₂>0，故这给出全局最优解。它严格降低校准KL，但增加能量。κ趋于无穷时u₂趋于−m₀，校准KL趋0，能量趋m₀²，而原能量为m₀²/2。目标行空间删除的方向恰好可用于取消校准漂移。
++的唯一根；κ>0时根在(−m₀,0)，因为左侧导数≥1。对线性门g_linear=m₀−u₁≤0，乘子λ_linear=m₀−u₂>0。对原单步NLL门g_nll=log(1+exp(−u₁))+logρ≤0，其边界梯度为−(1−ρ)，所以
++\[
++\lambda_{\rm nll}=\frac{m_0-u_2}{1-\rho}.
++\]
++两种约束具有同一可行集，但乘子的尺度不同；ρ=.95时相差因子20。测试分别记录两种乘子，并核对原NLL的stationarity、feasibility与complementarity。KKT与凸性给出全局最优解。它严格降低校准KL，但增加能量。κ趋于无穷时u₂趋于−m₀，校准KL趋0，能量趋m₀²，而原能量为m₀²/2。目标行空间删除的方向恰好可用于取消校准漂移。
+ 
+ 若校准特征也等于h，则下界KL(Bern(.5)||Bern(ρ))不可避免；节点更多或计算更久不改变它。
+ 
+--- initial/run_synthetic_review.py
++++ reviewed/run_synthetic_review.py
+@@ -70,6 +70,51 @@
+         and geometry["target_output_difference"]<1e-13 and geometry["calibration_output_difference"]<1e-13
+         and geometry["target_only_missing_direction_target_norm"]==0
+         and geometry["target_only_missing_direction_calibration_norm"]>0)
++    # Non-diagonal Q and a genuine joint-null component: the observable rows
++    # fix coordinates 1..3, protection fixes coordinate 5, and coordinate 4
++    # has a separate analytic minimum-energy value.
++    dense_cholesky = np.array([[2.,0.,0.,0.,0.],
++                              [.5,1.5,0.,0.,0.],
++                              [.25,-.25,1.25,0.,0.],
++                              [.5,.25,-.5,1.,0.],
++                              [0.,.25,.125,-.25,1.75]])
++    dense_metric = dense_cholesky@dense_cholesky.T
++    dense_h = np.array([[1.,0.,0.,0.,0.],[0.,1.,0.,0.,0.]])
++    dense_r = np.array([[1.,1.,1.,0.,0.],[.3,.2,-.7,0.,0.],[-.2,.6,.5,0.,0.]])
++    dense_p = np.array([[0.,0.,0.,0.,1.]])
++    dense_u = np.array([[.2,-.3],[-.1,.4],[.35,-.2],[2.,-1.5],[0.,0.]])
++    dense_lift, dense_geometry = joint_feature_lift(dense_h,dense_r,dense_p,dense_metric)
++    dense_projected = dense_lift@(dense_lift.T@dense_metric@dense_u)
++    dense_removed = dense_u-dense_projected
++    analytic_projected = dense_u.copy()
++    analytic_projected[3] = -(dense_metric[3,:3]@dense_u[:3])/dense_metric[3,3]
++    energy_before = float(.5*np.sum(dense_u*(dense_metric@dense_u)))
++    energy_after = float(.5*np.sum(dense_projected*(dense_metric@dense_projected)))
++    energy_removed = float(.5*np.sum(dense_removed*(dense_metric@dense_removed)))
++    dense_geometry.update({
++        "metric_off_diagonal_norm":float(np.linalg.norm(dense_metric-np.diag(np.diag(dense_metric)))),
++        "input_protection_max_abs":float(np.max(np.abs(dense_p@dense_u))),
++        "projected_protection_max_abs":float(np.max(np.abs(dense_p@dense_projected))),
++        "target_output_difference":float(np.max(np.abs(dense_h@(dense_projected-dense_u)))),
++        "calibration_output_difference":float(np.max(np.abs(dense_r@(dense_projected-dense_u)))),
++        "analytic_projection_max_abs_difference":float(np.max(np.abs(dense_projected-analytic_projected))),
++        "removed_frobenius_norm":float(np.linalg.norm(dense_removed)),
++        "energy_before":energy_before,"energy_after":energy_after,"energy_removed":energy_removed,
++        "metric_cross_inner_product":float(np.sum(dense_projected*(dense_metric@dense_removed))),
++        "pythagorean_residual":energy_before-energy_after-energy_removed})
++    dense_geometry["passed"] = bool(dense_geometry["protection_rank"]==1
++        and dense_geometry["joint_rank"]==3 and dense_geometry["protected_width"]==4
++        and dense_geometry["metric_off_diagonal_norm"]>0
++        and dense_geometry["input_protection_max_abs"]==0
++        and dense_geometry["projected_protection_max_abs"]<1e-11
++        and dense_geometry["errors"]["metric_orthonormality"]<1e-11
++        and dense_geometry["target_output_difference"]<1e-11
++        and dense_geometry["calibration_output_difference"]<1e-11
++        and dense_geometry["analytic_projection_max_abs_difference"]<1e-11
++        and dense_geometry["removed_frobenius_norm"]>1
++        and energy_before>energy_after and energy_removed>0
++        and abs(dense_geometry["metric_cross_inner_product"])<1e-11
++        and abs(dense_geometry["pythagorean_residual"])<1e-11)
+     rho=.95
+     m=math.log(rho/(1-rho))
+     logcosh=lambda x: float(np.logaddexp(x,-x)-math.log(2.))
+@@ -78,12 +123,30 @@
+         u2=0. if kappa==0 else brentq(lambda x:x+.5*kappa*math.tanh((m+x)/2),-m,0.,xtol=1e-14,rtol=1e-14)
+         kl=logcosh((m+u2)/2)
+         energy=.5*(m*m+u2*u2)
++        calibration_derivative=.5*kappa*math.tanh((m+u2)/2)
++        linear_multiplier=m-u2
++        nll_multiplier=linear_multiplier/(1-rho)
++        target_probability=1/(1+math.exp(-m))
++        nll_constraint=math.log1p(math.exp(-m))+math.log(rho)
++        linear_stationarity=[m+calibration_derivative-linear_multiplier,
++                             u2+calibration_derivative]
++        nll_stationarity=[m+calibration_derivative-nll_multiplier*(1-target_probability),
++                          u2+calibration_derivative]
+         row={"kappa":kappa,"u":[m,u2],"calibration_kl":kl,"energy":energy,
+              "joint_objective":energy+kappa*kl,
+              "target_only_objective":m*m/2+kappa*logcosh(m/2),
+-             "stationarity_u2":u2+.5*kappa*math.tanh((m+u2)/2),
+-             "active_constraint_multiplier":m-u2}
+-        row["passed"]=bool(abs(row["stationarity_u2"])<1e-12 and row["active_constraint_multiplier"]>0
++             "stationarity_u2":u2+calibration_derivative,
++             "linear_margin_multiplier":linear_multiplier,"path_nll_multiplier":nll_multiplier,
++             "linear_margin_constraint":0.,"path_nll_constraint":nll_constraint,
++             "target_probability":target_probability,
++             "linear_margin_stationarity":linear_stationarity,"path_nll_stationarity":nll_stationarity,
++             "path_nll_complementarity":nll_multiplier*nll_constraint}
++        row["passed"]=bool(abs(row["stationarity_u2"])<1e-12
++                          and row["linear_margin_multiplier"]>0 and row["path_nll_multiplier"]>0
++                          and max(abs(x) for x in linear_stationarity)<1e-12
++                          and max(abs(x) for x in nll_stationarity)<1e-12
++                          and abs(nll_constraint)<1e-14
++                          and abs(row["path_nll_complementarity"])<1e-12
+                           and row["joint_objective"]<=row["target_only_objective"]+1e-13)
+         toy.append(row)
+     pareto=all(toy[i+1]["calibration_kl"]<=toy[i]["calibration_kl"] and toy[i+1]["energy"]>=toy[i]["energy"] for i in range(4))
+@@ -103,10 +166,12 @@
+             invalid.append({"name":name,"refused":True})
+     result={"schema":"pft.functional-kl.synthetic-review.v1","runtime":{"python":platform.python_version(),"numpy":np.__version__,"scipy":scipy.__version__},
+             "source_sha256":{f:hashlib.sha256(Path(__file__).with_name(f).read_bytes()).hexdigest() for f in ["functional_kl.py","run_synthetic_review.py"]},
+-            "derivatives":derivatives,"joint_geometry":geometry,"analytic_toy":toy,"pareto_monotonicity":pareto,
++            "derivatives":derivatives,"joint_geometry":geometry,"non_diagonal_joint_null_geometry":dense_geometry,
++            "analytic_toy":toy,"pareto_monotonicity":pareto,
+             "same_condition_conflict":conflict,"invalid_input_controls":invalid,"model_calls":0,"physical_owner_jobs":0,"hia_executions":0,
+             "scientific_scope":"Fixed synthetic algebra/derivative/reduction validation and one-dimensional analytic example, not model quality or a trained candidate.",
+-            "passed":bool(derivatives["passed"] and geometry["passed"] and all(t["passed"] for t in toy) and pareto and conflict["passed"] and all(x["refused"] for x in invalid)),
++            "passed":bool(derivatives["passed"] and geometry["passed"] and dense_geometry["passed"]
++                          and all(t["passed"] for t in toy) and pareto and conflict["passed"] and all(x["refused"] for x in invalid)),
+             "wall_seconds":time.perf_counter()-started}
+     with Path(__file__).with_name("SYNTHETIC_RESULTS.json").open("x") as stream:
+         json.dump(result,stream,indent=2,allow_nan=False)
+--- initial/PROTOCOL.json
++++ reviewed/PROTOCOL.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "pft.functional-kl.synthetic-protocol.v1",
+   "declared_before_execution": true,
+-  "scope": "exact KL value/gradient/HVP and joint protected rowspace only; no model training",
++  "scope": "exact KL value/gradient/HVP, joint protected rowspace, non-diagonal metric projection and analytic toy KKT only; no model training",
+   "fixed_dimensions": {
+     "feature_width": 4,
+     "calibration_rows": 3,
+@@ -40,8 +40,156 @@
+   "registered_results_file": "SYNTHETIC_RESULTS.json",
+   "no_post_result_parameter_selection": true,
+   "source_sha256": {
+-    "FUNCTIONAL_KL_BOUNDARY_ZH.md": "fcd84daf3909afc444dfe9b820af3be7541d15a499a8435d715c8876d1fa32a6",
++    "FUNCTIONAL_KL_BOUNDARY_ZH.md": "554f50eb8c40ba3ff8c1164a50d8307393d15437621d6967c78310d0e92cf95b",
+     "functional_kl.py": "a71528bf5bf5df1b42f5ed48f871f70c73996b367fce93a032ae928e6c546d01",
+-    "run_synthetic_review.py": "6eec691d2f17555b351360b5af81b3908090f57d5c7d9765f3053a5b39b7fa7b"
++    "run_synthetic_review.py": "d7972236fc406b1cfa71c27e9ff3a0ea53f744a0278309f46fa90f0a10a41afe"
++  },
++  "revision": "independent-static-review-corrections-before-first-execution",
++  "initial_source_commit": "7c351945da0efc06122f11ef84b4060786c54fee",
++  "baseline_contract": {
++    "parent_probabilities_and_log_partition": "Both derived from the identical parent_logits z0 passed to prepare_calibration.",
++    "fixed_feature_proxy": "If z0 is F64 features times the sealed F32 parent head promoted to F64, candidates are defined by z0 + R U.",
++    "actual_f32_forward": "Proxy KL is distinct from independent complete-vocabulary parent/candidate F32 forward KL; no bitwise equivalence is claimed.",
++    "mixed_baseline_probabilities_forbidden": true,
++    "negative_roundoff_kl_clipping": false
++  },
++  "non_diagonal_joint_null_geometry": {
++    "feature_width": 5,
++    "calibration_rows": 3,
++    "target_rows": 2,
++    "protection_rows": 1,
++    "writable_columns": 2,
++    "cholesky": [
++      [
++        2.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0
++      ],
++      [
++        0.5,
++        1.5,
++        0.0,
++        0.0,
++        0.0
++      ],
++      [
++        0.25,
++        -0.25,
++        1.25,
++        0.0,
++        0.0
++      ],
++      [
++        0.5,
++        0.25,
++        -0.5,
++        1.0,
++        0.0
++      ],
++      [
++        0.0,
++        0.25,
++        0.125,
++        -0.25,
++        1.75
++      ]
++    ],
++    "target_features": [
++      [
++        1.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0
++      ],
++      [
++        0.0,
++        1.0,
++        0.0,
++        0.0,
++        0.0
++      ]
++    ],
++    "calibration_features": [
++      [
++        1.0,
++        1.0,
++        1.0,
++        0.0,
++        0.0
++      ],
++      [
++        0.3,
++        0.2,
++        -0.7,
++        0.0,
++        0.0
++      ],
++      [
++        -0.2,
++        0.6,
++        0.5,
++        0.0,
++        0.0
++      ]
++    ],
++    "protection": [
++      [
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        1.0
++      ]
++    ],
++    "input_update": [
++      [
++        0.2,
++        -0.3
++      ],
++      [
++        -0.1,
++        0.4
++      ],
++      [
++        0.35,
++        -0.2
++      ],
++      [
++        2.0,
++        -1.5
++      ],
++      [
++        0.0,
++        0.0
++      ]
++    ],
++    "metric_rule": "Q = L @ L.T for the fixed lower triangular Cholesky above",
++    "protection_rank": 1,
++    "protected_width": 4,
++    "joint_rank": 3,
++    "projection_rule": "lift @ (lift.T @ Q @ U)",
++    "analytic_fourth_coordinate": "-(Q[3,:3] @ U[:3]) / Q[3,3], other coordinates unchanged",
++    "absolute_residual_tolerance": 1e-11,
++    "minimum_removed_frobenius_norm": 1.0,
++    "checks": [
++      "metric orthonormality",
++      "hard protection",
++      "H and R outputs retained",
++      "analytic projection",
++      "strict energy reduction",
++      "Q-orthogonal cross term",
++      "Pythagorean energy split"
++    ]
++  },
++  "toy_multiplier_conventions": {
++    "linear_margin_constraint": "g = m - u1 <= 0; multiplier = m - u2",
++    "path_nll_constraint": "g = log(1 + exp(-u1)) + log(rho) <= 0; multiplier = (m - u2)/(1-rho)",
++    "stationarity_max_abs_error": 1e-12,
++    "active_nll_constraint_max_abs_error": 1e-14,
++    "complementarity_max_abs_error": 1e-12,
++    "ordinary_f64_diagnostic_not_interval_certificate": true
+   }
+ }

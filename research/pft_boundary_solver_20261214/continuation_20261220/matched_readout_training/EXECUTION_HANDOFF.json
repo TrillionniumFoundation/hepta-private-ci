@@ -1,0 +1,67 @@
+{
+  "schema": "pft.matched-readout-handoff-argv.v1",
+  "status": "not_executed; root publication and new isolated Git objects required",
+  "environment": {
+    "TMPDIR": "/dev/shm/pft-aa90530a/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "commands": [
+    {
+      "name": "source_and_metadata_byte_checks_only",
+      "argv": [
+        "/workspace/scratch/4864fb75520e/.venv-pft/bin/python",
+        "-B",
+        "/dev/shm/pft-aa90530a/matched_readout_repo/research/pft_boundary_solver_20261214/continuation_20261220/matched_readout_training/prepare_registered_inputs.py",
+        "--source-commit",
+        "<PUBLISHED_COMMIT>",
+        "--model",
+        "/workspace/scratch/4864fb75520e/model_cache/pythia-14m",
+        "--check-only"
+      ],
+      "npz_members_opened": 0
+    },
+    {
+      "name": "single_fixed_input_preparation",
+      "argv": [
+        "/workspace/scratch/4864fb75520e/.venv-pft/bin/python",
+        "-B",
+        "/dev/shm/pft-aa90530a/matched_readout_repo/research/pft_boundary_solver_20261214/continuation_20261220/matched_readout_training/prepare_registered_inputs.py",
+        "--source-commit",
+        "<PUBLISHED_COMMIT>",
+        "--model",
+        "/workspace/scratch/4864fb75520e/model_cache/pythia-14m",
+        "--output",
+        "/dev/shm/pft-aa90530a/matched_readout_runs/inputs_v1"
+      ],
+      "expected_candidate_archives": 3,
+      "expected_allowed_arrays": 15,
+      "no_prior_update_access": true
+    },
+    {
+      "name": "exactly_27_sequential_fresh_workers_no_retry",
+      "argv": [
+        "/workspace/scratch/4864fb75520e/.venv-pft/bin/python",
+        "-B",
+        "/dev/shm/pft-aa90530a/matched_readout_repo/research/pft_boundary_solver_20261214/continuation_20261220/matched_readout_training/run_registered_study.py",
+        "--source-commit",
+        "<PUBLISHED_COMMIT>",
+        "--input-manifest",
+        "/dev/shm/pft-aa90530a/matched_readout_runs/inputs_v1/REGISTERED_INPUTS.json",
+        "--input-manifest-sha256",
+        "<SHA256_REPORTED_IN_PREPARATION_RESULT>",
+        "--output",
+        "/dev/shm/pft-aa90530a/matched_readout_runs/study_v1"
+      ],
+      "maximum_workers": 27,
+      "worker_wall_seconds": 120
+    }
+  ],
+  "publication_required_files": 11,
+  "source_freeze_sha256": "3d409636145fe5744d4654df668b7187b2406bb9e8dd0370e6e46e1dea17acb8",
+  "missing_runtime_prerequisite": "Materialize the root-published Git commit/tree/blob identities under /dev/shm/pft-aa90530a/matched_readout_repo/.git; no need to modify historical upstream.",
+  "historical_git_object_prechecked": true
+}

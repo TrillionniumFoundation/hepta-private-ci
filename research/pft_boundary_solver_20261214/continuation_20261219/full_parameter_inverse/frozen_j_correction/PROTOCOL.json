@@ -1,0 +1,89 @@
+{
+  "all_points_retained": true,
+  "automatic_retry": false,
+  "batch": 16,
+  "calibration_splits": {
+    "adaptation_calibration": {
+      "rows": 512,
+      "sha256": "7f97e09c155f0c45370581bb16e01e316a4cd54b9f8dcc58f57013b728d58497"
+    },
+    "protection_calibration": {
+      "rows": 128,
+      "sha256": "5a63f2e4032bd771eb004d140c98b277a4d9ea9342bb0e0ddea9502e2964fa25"
+    }
+  },
+  "claims_not_made": [
+    "RN32 map contraction",
+    "uniform Jacobian/Hessian bound",
+    "whole-model global optimum",
+    "historical weight recovery",
+    "decentralized execution",
+    "training acceleration"
+  ],
+  "completion": "protocol_completed means all three arms terminate under fixed rules and parent restored; complete additionally requires all_targets_solved. Unsolved complete protocol exits 2 and preserves all evidence.",
+  "config_sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+  "data_scope": "Same two exposed adaptation rows; no new protection, final, test or fresh holdout forwards",
+  "duplicate_state_policy": "Before each candidate forward, compare complete installed parameter+buffer SHA against all previously observed states in this run including parent. Stop that arm as repeated_installed_state without another forward; this conservative stop does not prove impossibility.",
+  "epsilon_order": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "failure": "Reject nonfinite data/steps/residuals or norm guard violation; per-arm numerical/forward failure is recorded and restoration verified before continuing. Failed restoration aborts the full experiment. No retries.",
+  "forward_source_manifest_sha256": "65381d1db50aa5512a346908f8d8c197dda63110f135e529730c7e02d7fdec0d",
+  "id": "pft-frozen-j-nonlinear-correction-20261219-v1",
+  "initial_candidate_coefficients_and_state_must_match_original": true,
+  "initial_section_coefficients": "z0=[epsilon,epsilon]",
+  "input_manifest_sha256": "793add3cdab303f79082c033ebb512a5d89e3cd78492c9f42db59b79f14e8e74",
+  "input_sequence_length": 128,
+  "interop_threads": 1,
+  "maximum_candidate_installations": 36,
+  "maximum_ordinary_forward_calls": 38,
+  "maximum_ordinary_input_token_visits": 9728,
+  "maximum_ordinary_prompts": 76,
+  "maximum_points_per_arm": 12,
+  "maximum_section_norm_factor": 2.0,
+  "mode": "inference",
+  "model_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+  "model_states": "Every point installs absolutely from the same original parent, then restores all parameters/buffers/flags; never accumulate F32 parameter updates",
+  "motivation_precision_result_sha256": "e3e7c46a19881f66e754c01f2c4d0950d36298beaab4b0ad4bcffcfef5478cfb",
+  "new_jvp_calls": 0,
+  "new_reverse_autograd_calls": 0,
+  "norm_guard": "Euclidean norm of section coordinate z, at most twice norm(z0); not a bound on dual nu=K^-1 z",
+  "observation_labels": [
+    285,
+    190
+  ],
+  "observation_rows": [
+    0,
+    1
+  ],
+  "old_inverse_arm_names": [
+    "epsilon_1e-3__inverse",
+    "epsilon_1e-2__inverse",
+    "epsilon_5e-2__inverse"
+  ],
+  "original_protocol_sha256": "be4b483efe384abbb07a9c3698aa38b7816aa5ec4e06777fad7682423d29265f",
+  "original_worker_sha256": {
+    "natural_protocol.py": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad",
+    "natural_runtime.py": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450"
+  },
+  "parent_control_exact_repeat_required_for_success": false,
+  "parent_inference_controls": {
+    "after": 1,
+    "before": 1
+  },
+  "parent_result_filename": "FULL_PARAMETER_INVERSE_RESULT.json",
+  "reference_result_sha256": "ad2d6ba62ba031f6e453c173a59c5c66a91a7ee8adf5100bcb343652cbfb831d",
+  "reference_run_directory": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/full_parameter_inverse_run_v1",
+  "reference_source_freeze_sha256": "73b9b18072c755c39c5ec501aaadbccf1f1c88953821c4dbc9e567dbcaa33f9f",
+  "required_torch": "2.13.0+cpu",
+  "required_transformers": "4.57.3",
+  "section": "P=J^T K^-1, K is the original exact stored Gram; evaluate Pz by np.linalg.solve(K,z) then the original block_direction and F64-add/F32-store installation",
+  "status": "registered-before-first-correction-execution",
+  "success_absolute_l2_residual": 1e-06,
+  "target": "original grad parent log-prob plus epsilon in each coordinate; never recentered to a new baseline",
+  "threads": 4,
+  "update": "z_next=z+(target-actual_inference_log_probs), in F64; no damping, line search or new Jacobian",
+  "vocabulary": 50304
+}

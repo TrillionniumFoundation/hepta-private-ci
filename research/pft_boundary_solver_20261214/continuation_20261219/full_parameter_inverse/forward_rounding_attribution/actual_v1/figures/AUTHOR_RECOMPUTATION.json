@@ -1,0 +1,601 @@
+{
+  "schema": "pft.forward-rounding-attribution.author-recomputation.v1",
+  "reviewer_role": "author of attribution core; arithmetic recomputation, not an independent implementation audit",
+  "new_model_execution": false,
+  "new_array_or_parameter_installation": false,
+  "new_derivative_or_linear_solve": false,
+  "raw_NPZ_or_J_or_parameter_arrays_read": false,
+  "input_identities": {
+    "FORWARD_ROUNDING_ATTRIBUTION_RESULT.json": {
+      "bytes": 109457,
+      "sha256": "5d27a9f9d7bd2388f01e9385232f74fdc9002b9ec7e6b498b32ec966207092b0"
+    },
+    "FORWARD_ROUNDING_ATTRIBUTION_OUTER_RESULT.json": {
+      "bytes": 17398,
+      "sha256": "7c24e3c85b713d2aff18b2060cda9d506a2db78eaa7e5d235491360381d709f1"
+    },
+    "FROZEN_J_CORRECTION_RESULT.json": {
+      "bytes": 74340,
+      "sha256": "fcb775933a6baaa2a8aa6201c189c5a874f2d4828b541b0d448ccc8169984eb5"
+    },
+    "CORRECTION_RESULT.json": {
+      "bytes": 145040,
+      "sha256": "84a092c6a7609193b70073b963fed49dedddeacee5a6c98c74b74504948d922e"
+    }
+  },
+  "six_original_installation_detail_files_checked_by_original_SHA": true,
+  "vector_formula_checks": 48,
+  "maximum_vector_formula_absolute_error": 0.0,
+  "maximum_hypot_vs_recorded_norm_ulp_difference": 1.0,
+  "maximum_stored_gram_residual_recomputation_error": 0.0,
+  "maximum_vector_sum_identity_roundoff_norm": 0.0,
+  "counts": {
+    "clone_installations_completed": 12,
+    "clone_installations_started": 12,
+    "forward_totals": {
+      "clone": {
+        "calls_completed": 14,
+        "calls_started": 14,
+        "input_token_visits_started": 3584,
+        "prompts_started": 28
+      },
+      "original_f32": {
+        "calls_completed": 2,
+        "calls_started": 2,
+        "input_token_visits_started": 512,
+        "prompts_started": 4
+      }
+    },
+    "loader_probes_reported_separately": true,
+    "new_derivative_and_solve_calls": {
+      "new_jvp_calls": 0,
+      "new_reverse_autograd_calls": 0,
+      "new_section_linear_solves": 0
+    },
+    "ordinary_calls": 16,
+    "ordinary_input_token_visits": 4096,
+    "ordinary_prompts": 32,
+    "original_model_candidate_installations": 0
+  },
+  "loader": {
+    "actual_internal_probes": {
+      "backbone_calls": 2,
+      "input_token_visits": 32,
+      "maximum_abs_error": 6.67572021484375e-06,
+      "relative_frobenius": 3.8371154824518617e-07,
+      "synthetic_loader_probe_only": true,
+      "top1_equal": true
+    },
+    "calls_completed": 1,
+    "calls_started": 1
+  },
+  "control_consistency": {
+    "current_F32_parent_exact_repeat": true,
+    "current_F32_parent_matches_saved_correction_controls": true,
+    "original_after_vs_historical_logits": {
+      "current_dtype": "float32",
+      "frobenius_difference": 0.0,
+      "historical_dtype": "float32",
+      "maximum_absolute_difference": 0.0,
+      "numeric_elements_different": 0,
+      "same_dtype_exact_words": true,
+      "shape": [
+        2,
+        50304
+      ]
+    },
+    "original_before_vs_historical_logits": {
+      "current_dtype": "float32",
+      "frobenius_difference": 0.0,
+      "historical_dtype": "float32",
+      "maximum_absolute_difference": 0.0,
+      "numeric_elements_different": 0,
+      "same_dtype_exact_words": true,
+      "shape": [
+        2,
+        50304
+      ]
+    },
+    "path_control_qualified": true,
+    "promoted_parent_exact_repeat": true,
+    "promoted_parent_minus_historical_F32_log_probs": [
+      -8.947078828036581e-06,
+      0.0005437526327920494
+    ],
+    "promoted_parent_vs_current_F32_logits": {
+      "current_dtype": "float64",
+      "frobenius_difference": 0.2272928988123685,
+      "historical_dtype": "float32",
+      "maximum_absolute_difference": 0.006016232697608759,
+      "numeric_elements_different": 100608,
+      "same_dtype_exact_words": false,
+      "shape": [
+        2,
+        50304
+      ]
+    },
+    "qualification_scope": "these controls only; historical candidate F32 outputs are not rerun"
+  },
+  "promoted_parent_minus_historical_parent_log_probs": [
+    -8.947078828036581e-06,
+    0.0005437526327920494
+  ],
+  "original_parent_unchanged_recorded": true,
+  "original_and_clone_restoration_recorded": true,
+  "reported_ML_cost": {
+    "cpu_seconds_to_result_assembly": 57.323208806,
+    "peak_rss": {
+      "bytes": 1250009088,
+      "source": "getrusage process-lifetime peak RSS; Linux KiB converted to bytes"
+    },
+    "scope": "ML admission, source binding, loader, historical reads, clone experiment and restoration; final serialization is included by launcher/outer",
+    "wall_seconds_to_result_assembly": 51.00186693901196
+  },
+  "outer_wall_seconds": 52.319756485987455,
+  "outer_execution_cost": {
+    "aggregate_hard_memory_cap": false,
+    "automatic_retry": false,
+    "cleanup_actions": [],
+    "group_samples": 466,
+    "hard_address_space_limit_bytes_per_process": 8589934592,
+    "last_group_members_before_reap": [
+      {
+        "pid": 3446347,
+        "rss_bytes": 0,
+        "start_ticks": 128006953,
+        "state": "Z"
+      }
+    ],
+    "leader_retained_until_cleanup": true,
+    "owned_process_group_stopped": true,
+    "partial_outputs_preserved": true,
+    "pid": 3446347,
+    "reason": null,
+    "returncode": 0,
+    "sampled_group_rss_peak_bytes": 1266405376,
+    "sampled_group_rss_scope": "sum of live member RSS; shared pages may be counted repeatedly",
+    "signal_received": null,
+    "state": "succeeded",
+    "supervisor_cpu_seconds": 5.584347089,
+    "wait4_cpu_system_seconds": 22.038256,
+    "wait4_cpu_user_seconds": 36.407645,
+    "wait4_peak_rss_bytes": 1250009088,
+    "wait4_scope": "direct launcher and descendants it waited; not un-waited orphan usage",
+    "wall_seconds": 52.24518234515563
+  },
+  "disk_usage_before_final_receipt": {
+    "scientific": 14193763,
+    "supervision": 17344
+  },
+  "plain_tensor_attribute_dtypes": [
+    {
+      "module": "gpt_neox.rotary_emb",
+      "attribute": "original_inv_freq",
+      "dtype": "float32"
+    }
+  ],
+  "all_F64_forward_claim": false,
+  "pure_Taylor_curvature_claim": false,
+  "contribution_percentages_from_norm_ratios": false,
+  "points": [
+    {
+      "label": "epsilon_1e-3__inverse__point_00",
+      "epsilon": 0.001,
+      "index_zero_based": 0,
+      "display_point_number": 1,
+      "old_J_nominal_prediction_from_saved_per_parameter_records": [
+        0.0010000000000000117,
+        0.001000000000000002
+      ],
+      "vectors": {
+        "historical_F32_target_residual": [
+          3.1565377130782224e-05,
+          8.16265630234625e-05
+        ],
+        "promoted_ideal_target_residual": [
+          6.695030576597816e-06,
+          0.0004697300121776493
+        ],
+        "weight_rounding_effect_under_promoted_path": [
+          -3.754168491187926e-06,
+          -2.4061387405627244e-05
+        ],
+        "historical_F32_minus_promoted_rounded_path": [
+          2.8624515045372334e-05,
+          -0.0003640420617485596
+        ],
+        "parent_historical_F32_minus_promoted_path": [
+          8.947078828036581e-06,
+          -0.0005437526327920494
+        ],
+        "historical_F32_change_minus_old_J_prediction": [
+          3.0725767652273455e-05,
+          8.142743237093855e-05
+        ],
+        "promoted_ideal_change_minus_old_J_prediction": [
+          1.4802499926125628e-05,
+          -7.422175126692407e-05
+        ],
+        "parent_centered_historical_minus_promoted_path": [
+          1.9677436217335753e-05,
+          0.00017971057104348986
+        ]
+      },
+      "norms": {
+        "historical_F32_change_minus_old_J_prediction": 8.703160081456198e-05,
+        "historical_F32_minus_promoted_rounded_path": 0.00036516569606649094,
+        "historical_F32_target_residual": 8.751724872521876e-05,
+        "parent_centered_historical_minus_promoted_path": 0.00018078465322273496,
+        "parent_historical_F32_minus_promoted_path": 0.0005438262368512947,
+        "promoted_ideal_change_minus_old_J_prediction": 7.568343521003849e-05,
+        "promoted_ideal_target_residual": 0.0004697777216672116,
+        "weight_rounding_effect_under_promoted_path": 2.4352497714688436e-05
+      },
+      "hypot_vs_recorded_norm_ulp_difference": {
+        "historical_F32_target_residual": 0.0,
+        "promoted_ideal_target_residual": 0.0,
+        "weight_rounding_effect_under_promoted_path": 0.0,
+        "historical_F32_minus_promoted_rounded_path": 1.0,
+        "parent_historical_F32_minus_promoted_path": 0.0,
+        "historical_F32_change_minus_old_J_prediction": 0.0,
+        "promoted_ideal_change_minus_old_J_prediction": 0.0,
+        "parent_centered_historical_minus_promoted_path": 0.0
+      },
+      "identity_roundoff_norms": {
+        "target_residual": 0.0,
+        "parent_centered": 0.0
+      }
+    },
+    {
+      "label": "epsilon_1e-3__inverse__point_11",
+      "epsilon": 0.001,
+      "index_zero_based": 11,
+      "display_point_number": 12,
+      "old_J_nominal_prediction_from_saved_per_parameter_records": [
+        0.0010661234107664068,
+        0.0005788061302031133
+      ],
+      "vectors": {
+        "historical_F32_target_residual": [
+          7.70237588483269e-05,
+          -1.1756627336101388e-05
+        ],
+        "promoted_ideal_target_residual": [
+          6.038120047557882e-05,
+          -0.00013027196442561007
+        ],
+        "weight_rounding_effect_under_promoted_path": [
+          6.255053422332679e-06,
+          5.357401183569976e-06
+        ],
+        "historical_F32_minus_promoted_rounded_path": [
+          1.0387504950415405e-05,
+          0.0001131579359059387
+        ],
+        "parent_historical_F32_minus_promoted_path": [
+          8.947078828036581e-06,
+          -0.0005437526327920494
+        ],
+        "historical_F32_change_minus_old_J_prediction": [
+          1.0060738603423101e-05,
+          0.0004092381118082633
+        ],
+        "promoted_ideal_change_minus_old_J_prediction": [
+          2.365259058711598e-06,
+          -0.0002530298580732948
+        ],
+        "parent_centered_historical_minus_promoted_path": [
+          1.440426122378824e-06,
+          0.0006569105686979881
+        ]
+      },
+      "norms": {
+        "historical_F32_change_minus_old_J_prediction": 0.0004093617600822517,
+        "historical_F32_minus_promoted_rounded_path": 0.00011363370414444578,
+        "historical_F32_target_residual": 7.791583737241861e-05,
+        "parent_centered_historical_minus_promoted_path": 0.0006569121479273528,
+        "parent_historical_F32_minus_promoted_path": 0.0005438262368512947,
+        "promoted_ideal_change_minus_old_J_prediction": 0.00025304091275326707,
+        "promoted_ideal_target_residual": 0.0001435850761262446,
+        "weight_rounding_effect_under_promoted_path": 8.235741664109721e-06
+      },
+      "hypot_vs_recorded_norm_ulp_difference": {
+        "historical_F32_target_residual": 1.0,
+        "promoted_ideal_target_residual": 1.0,
+        "weight_rounding_effect_under_promoted_path": 1.0,
+        "historical_F32_minus_promoted_rounded_path": 0.0,
+        "parent_historical_F32_minus_promoted_path": 0.0,
+        "historical_F32_change_minus_old_J_prediction": 0.0,
+        "promoted_ideal_change_minus_old_J_prediction": 1.0,
+        "parent_centered_historical_minus_promoted_path": 0.0
+      },
+      "identity_roundoff_norms": {
+        "target_residual": 0.0,
+        "parent_centered": 0.0
+      }
+    },
+    {
+      "label": "epsilon_1e-2__inverse__point_00",
+      "epsilon": 0.01,
+      "index_zero_based": 0,
+      "display_point_number": 1,
+      "old_J_nominal_prediction_from_saved_per_parameter_records": [
+        0.010000000000000113,
+        0.010000000000000016
+      ],
+      "vectors": {
+        "historical_F32_target_residual": [
+          1.8933780272512024e-06,
+          0.0004180763393932807
+        ],
+        "promoted_ideal_target_residual": [
+          5.407770435450487e-06,
+          0.00041844490170550586
+        ],
+        "weight_rounding_effect_under_promoted_path": [
+          5.497027154799383e-06,
+          4.030567203727742e-05
+        ],
+        "historical_F32_minus_promoted_rounded_path": [
+          -9.011419562998668e-06,
+          -4.067423434950257e-05
+        ],
+        "parent_historical_F32_minus_promoted_path": [
+          8.947078828036581e-06,
+          -0.0005437526327920494
+        ],
+        "historical_F32_change_minus_old_J_prediction": [
+          1.0537685485381698e-06,
+          0.0004178772087406399
+        ],
+        "promoted_ideal_change_minus_old_J_prediction": [
+          1.3515239784774036e-05,
+          -0.0001255068617391844
+        ],
+        "parent_centered_historical_minus_promoted_path": [
+          -1.795849839103525e-05,
+          0.0005030783984425469
+        ]
+      },
+      "norms": {
+        "historical_F32_change_minus_old_J_prediction": 0.00041787853739217357,
+        "historical_F32_minus_promoted_rounded_path": 4.1660521149628576e-05,
+        "historical_F32_target_residual": 0.000418080626722693,
+        "parent_centered_historical_minus_promoted_path": 0.0005033988305945682,
+        "parent_historical_F32_minus_promoted_path": 0.0005438262368512947,
+        "promoted_ideal_change_minus_old_J_prediction": 0.00012623246036601952,
+        "promoted_ideal_target_residual": 0.00041847984389264557,
+        "weight_rounding_effect_under_promoted_path": 4.067879676093147e-05
+      },
+      "hypot_vs_recorded_norm_ulp_difference": {
+        "historical_F32_target_residual": 1.0,
+        "promoted_ideal_target_residual": 0.0,
+        "weight_rounding_effect_under_promoted_path": 0.0,
+        "historical_F32_minus_promoted_rounded_path": 0.0,
+        "parent_historical_F32_minus_promoted_path": 0.0,
+        "historical_F32_change_minus_old_J_prediction": 0.0,
+        "promoted_ideal_change_minus_old_J_prediction": 0.0,
+        "parent_centered_historical_minus_promoted_path": 0.0
+      },
+      "identity_roundoff_norms": {
+        "target_residual": 0.0,
+        "parent_centered": 0.0
+      }
+    },
+    {
+      "label": "epsilon_1e-2__inverse__point_11",
+      "epsilon": 0.01,
+      "index_zero_based": 11,
+      "display_point_number": 12,
+      "old_J_nominal_prediction_from_saved_per_parameter_records": [
+        0.01002392353018321,
+        0.009482475681710463
+      ],
+      "vectors": {
+        "historical_F32_target_residual": [
+          0.00011695845671200189,
+          0.00020084693247879315
+        ],
+        "promoted_ideal_target_residual": [
+          4.783898517546348e-05,
+          -4.408039827463739e-05
+        ],
+        "weight_rounding_effect_under_promoted_path": [
+          -3.838191498761745e-05,
+          -4.131733892354106e-05
+        ],
+        "historical_F32_minus_promoted_rounded_path": [
+          0.00010750138652415586,
+          0.0002862446696769716
+        ],
+        "parent_historical_F32_minus_promoted_path": [
+          8.947078828036581e-06,
+          -0.0005437526327920494
+        ],
+        "historical_F32_change_minus_old_J_prediction": [
+          9.219531705019143e-05,
+          0.0007181721201157051
+        ],
+        "promoted_ideal_change_minus_old_J_prediction": [
+          3.20229243416896e-05,
+          -7.050784342977484e-05
+        ],
+        "parent_centered_historical_minus_promoted_path": [
+          9.855430769611928e-05,
+          0.000829997302469021
+        ]
+      },
+      "norms": {
+        "historical_F32_change_minus_old_J_prediction": 0.0007240657225676908,
+        "historical_F32_minus_promoted_rounded_path": 0.00030576552948802867,
+        "historical_F32_target_residual": 0.00023241938577191472,
+        "parent_centered_historical_minus_promoted_path": 0.0008358280168020888,
+        "parent_historical_F32_minus_promoted_path": 0.0005438262368512947,
+        "promoted_ideal_change_minus_old_J_prediction": 7.74391610783021e-05,
+        "promoted_ideal_target_residual": 6.505113384614345e-05,
+        "weight_rounding_effect_under_promoted_path": 5.639409449436576e-05
+      },
+      "hypot_vs_recorded_norm_ulp_difference": {
+        "historical_F32_target_residual": 0.0,
+        "promoted_ideal_target_residual": 0.0,
+        "weight_rounding_effect_under_promoted_path": 0.0,
+        "historical_F32_minus_promoted_rounded_path": 0.0,
+        "parent_historical_F32_minus_promoted_path": 0.0,
+        "historical_F32_change_minus_old_J_prediction": 0.0,
+        "promoted_ideal_change_minus_old_J_prediction": 0.0,
+        "parent_centered_historical_minus_promoted_path": 0.0
+      },
+      "identity_roundoff_norms": {
+        "target_residual": 0.0,
+        "parent_centered": 0.0
+      }
+    },
+    {
+      "label": "epsilon_5e-2__inverse__point_00",
+      "epsilon": 0.05,
+      "index_zero_based": 0,
+      "display_point_number": 1,
+      "old_J_nominal_prediction_from_saved_per_parameter_records": [
+        0.05000000000000058,
+        0.05000000000000008
+      ],
+      "vectors": {
+        "historical_F32_target_residual": [
+          -0.0001936973680431997,
+          0.0005642627482087548
+        ],
+        "promoted_ideal_target_residual": [
+          -0.00013774747328199055,
+          0.00035342305485475123
+        ],
+        "weight_rounding_effect_under_promoted_path": [
+          3.0448034407992708e-05,
+          -9.218058864224332e-06
+        ],
+        "historical_F32_minus_promoted_rounded_path": [
+          -8.639792916920186e-05,
+          0.00022005775221822788
+        ],
+        "parent_historical_F32_minus_promoted_path": [
+          8.947078828036581e-06,
+          -0.0005437526327920494
+        ],
+        "historical_F32_change_minus_old_J_prediction": [
+          -0.00019453697752234295,
+          0.0005640636175560862
+        ],
+        "promoted_ideal_change_minus_old_J_prediction": [
+          -0.00012964000393309721,
+          -0.0001905287085899668
+        ],
+        "parent_centered_historical_minus_promoted_path": [
+          -9.534500799723844e-05,
+          0.0007638103850102773
+        ]
+      },
+      "norms": {
+        "historical_F32_change_minus_old_J_prediction": 0.0005966677469697748,
+        "historical_F32_minus_promoted_rounded_path": 0.00023641069450442675,
+        "historical_F32_target_residual": 0.0005965828688480414,
+        "parent_centered_historical_minus_promoted_path": 0.00076973825083566,
+        "parent_historical_F32_minus_promoted_path": 0.0005438262368512947,
+        "promoted_ideal_change_minus_old_J_prediction": 0.0002304511215349883,
+        "promoted_ideal_target_residual": 0.0003793181014642423,
+        "weight_rounding_effect_under_promoted_path": 3.181281830543488e-05
+      },
+      "hypot_vs_recorded_norm_ulp_difference": {
+        "historical_F32_target_residual": 0.0,
+        "promoted_ideal_target_residual": 0.0,
+        "weight_rounding_effect_under_promoted_path": 0.0,
+        "historical_F32_minus_promoted_rounded_path": 0.0,
+        "parent_historical_F32_minus_promoted_path": 0.0,
+        "historical_F32_change_minus_old_J_prediction": 0.0,
+        "promoted_ideal_change_minus_old_J_prediction": 0.0,
+        "parent_centered_historical_minus_promoted_path": 0.0
+      },
+      "identity_roundoff_norms": {
+        "target_residual": 0.0,
+        "parent_centered": 0.0
+      }
+    },
+    {
+      "label": "epsilon_5e-2__inverse__point_11",
+      "epsilon": 0.05,
+      "index_zero_based": 11,
+      "display_point_number": 12,
+      "old_J_nominal_prediction_from_saved_per_parameter_records": [
+        0.050151432057802356,
+        0.04963436586941608
+      ],
+      "vectors": {
+        "historical_F32_target_residual": [
+          6.628630481531061e-05,
+          6.967183379380515e-05
+        ],
+        "promoted_ideal_target_residual": [
+          -1.0185640910709282e-05,
+          -4.741206124592168e-06
+        ],
+        "weight_rounding_effect_under_promoted_path": [
+          4.3031079192346056e-05,
+          5.021214351597081e-05
+        ],
+        "historical_F32_minus_promoted_rounded_path": [
+          3.344086653367384e-05,
+          2.4200896402426508e-05
+        ],
+        "parent_historical_F32_minus_promoted_path": [
+          8.947078828036581e-06,
+          -0.0005437526327920494
+        ],
+        "historical_F32_change_minus_old_J_prediction": [
+          -8.598536246560984e-05,
+          0.00043510683372513514
+        ],
+        "promoted_ideal_change_minus_old_J_prediction": [
+          -0.00015351022936359315,
+          -0.0001830588389853116
+        ],
+        "parent_centered_historical_minus_promoted_path": [
+          2.449378770563726e-05,
+          0.000567953529194476
+        ]
+      },
+      "norms": {
+        "historical_F32_change_minus_old_J_prediction": 0.00044352163342125116,
+        "historical_F32_minus_promoted_rounded_path": 4.127923135432596e-05,
+        "historical_F32_target_residual": 9.616672309203367e-05,
+        "parent_centered_historical_minus_promoted_path": 0.0005684814482114867,
+        "parent_historical_F32_minus_promoted_path": 0.0005438262368512947,
+        "promoted_ideal_change_minus_old_J_prediction": 0.0002389056907022376,
+        "promoted_ideal_target_residual": 1.1235048565884568e-05,
+        "weight_rounding_effect_under_promoted_path": 6.612815688438932e-05
+      },
+      "hypot_vs_recorded_norm_ulp_difference": {
+        "historical_F32_target_residual": 0.0,
+        "promoted_ideal_target_residual": 0.0,
+        "weight_rounding_effect_under_promoted_path": 0.0,
+        "historical_F32_minus_promoted_rounded_path": 0.0,
+        "parent_historical_F32_minus_promoted_path": 0.0,
+        "historical_F32_change_minus_old_J_prediction": 0.0,
+        "promoted_ideal_change_minus_old_J_prediction": 0.0,
+        "parent_centered_historical_minus_promoted_path": 0.0
+      },
+      "identity_roundoff_norms": {
+        "target_residual": 0.0,
+        "parent_centered": 0.0
+      }
+    }
+  ],
+  "limitations": [
+    "The historical candidate F32 outputs are saved outputs, not candidate forwards repeated in this run.",
+    "A-B compares installed parameter values under the same promoted path, with internal F32 attention/RoPE operations retained.",
+    "Cross-path and old-J remainders are not pure Taylor curvature or a uniform derivative bound.",
+    "Norms do not add: vector terms may cancel. The figure contains no contribution percentages.",
+    "This arithmetic reads original saved JSON only; tensor readbacks and state restoration are recorded evidence, not repeated here."
+  ],
+  "source": {
+    "bytes": 17213,
+    "sha256": "a180b6300f88b49c749fffb1f5c88daed0c737f13b6810aba5a9777a267a4c07"
+  }
+}

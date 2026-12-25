@@ -1,0 +1,250 @@
+{
+  "accel_devices": [
+    "/dev/accel/accel0"
+  ],
+  "bios": "2.11",
+  "board": "G1628-04",
+  "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+  "gpus": [
+    {
+      "busy_percent": 0,
+      "card": "card1",
+      "device": "0x150e",
+      "gtt_total": 16085540864,
+      "gtt_used": 2054275072,
+      "mclk": "0: 400Mhz \n1: 800Mhz \n2: 937Mhz *",
+      "sclk": "0: 600Mhz *\n1: 1100Mhz \n2: 2900Mhz",
+      "vendor": "0x1002",
+      "vram_total": 536870912,
+      "vram_used": 507314176
+    }
+  ],
+  "hostname": "alex-G1628-04",
+  "hwmon": [
+    {
+      "name": "acpitz",
+      "path": "/sys/class/hwmon/hwmon1",
+      "values": {
+        "temp1_input": "66000"
+      }
+    },
+    {
+      "name": "BATT",
+      "path": "/sys/class/hwmon/hwmon2",
+      "values": {
+        "power1_input": "0"
+      }
+    },
+    {
+      "name": "r8169_0_c400:00",
+      "path": "/sys/class/hwmon/hwmon3",
+      "values": {
+        "temp1_input": "31000"
+      }
+    },
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon4",
+      "values": {
+        "temp1_input": "45850",
+        "temp2_input": "46850",
+        "temp3_input": "58850"
+      }
+    },
+    {
+      "name": "k10temp",
+      "path": "/sys/class/hwmon/hwmon5",
+      "values": {
+        "temp1_input": "65750"
+      }
+    },
+    {
+      "name": "iwlwifi_1",
+      "path": "/sys/class/hwmon/hwmon6",
+      "values": {
+        "temp1_input": "57000"
+      }
+    },
+    {
+      "name": "gpdfan",
+      "path": "/sys/class/hwmon/hwmon7",
+      "values": {
+        "fan1_input": "4045"
+      }
+    },
+    {
+      "name": "amdgpu",
+      "path": "/sys/class/hwmon/hwmon8",
+      "values": {
+        "freq1_input": "600000000",
+        "power1_average": "24240000",
+        "power1_input": "24240000",
+        "temp1_input": "48000"
+      }
+    }
+  ],
+  "kernel": "7.0.14-p4cred1",
+  "machine": "x86_64",
+  "memory": {
+    "MemAvailable": "9560592 kB",
+    "MemTotal": "31417076 kB",
+    "SwapFree": "9588496 kB",
+    "SwapTotal": "58720244 kB"
+  },
+  "platform": "linux",
+  "platform_profile": "performance",
+  "power_limit_semantics": "Driver-reported requests/cached values; not measured sustained power.",
+  "power_limits": {},
+  "power_supplies": [
+    {
+      "path": "/sys/class/power_supply/ACAD",
+      "values": {
+        "POWER_SUPPLY_NAME": "ACAD",
+        "POWER_SUPPLY_ONLINE": "1",
+        "POWER_SUPPLY_TYPE": "Mains"
+      }
+    },
+    {
+      "path": "/sys/class/power_supply/BATT",
+      "values": {
+        "POWER_SUPPLY_CAPACITY": "99",
+        "POWER_SUPPLY_NAME": "BATT",
+        "POWER_SUPPLY_POWER_NOW": "0",
+        "POWER_SUPPLY_STATUS": "Full",
+        "POWER_SUPPLY_TYPE": "Battery"
+      }
+    }
+  ],
+  "product": "G1628-04",
+  "sampled_at_unix_ms": 1797825776197,
+  "schema": "hepta-hardware-v1",
+  "sensors": [
+    {
+      "available": true,
+      "sensor": "acpitz",
+      "source": "/sys/class/hwmon/hwmon1/temp1_input",
+      "unit": "C",
+      "value": 66
+    },
+    {
+      "available": true,
+      "sensor": "BATT",
+      "source": "/sys/class/hwmon/hwmon2/power1_input",
+      "unit": "W",
+      "value": 0
+    },
+    {
+      "available": true,
+      "sensor": "r8169_0_c400:00",
+      "source": "/sys/class/hwmon/hwmon3/temp1_input",
+      "unit": "C",
+      "value": 31
+    },
+    {
+      "available": true,
+      "sensor": "nvme",
+      "source": "/sys/class/hwmon/hwmon4/temp1_input",
+      "unit": "C",
+      "value": 45.85
+    },
+    {
+      "available": true,
+      "sensor": "nvme",
+      "source": "/sys/class/hwmon/hwmon4/temp2_input",
+      "unit": "C",
+      "value": 46.85
+    },
+    {
+      "available": true,
+      "sensor": "nvme",
+      "source": "/sys/class/hwmon/hwmon4/temp3_input",
+      "unit": "C",
+      "value": 58.85
+    },
+    {
+      "available": true,
+      "sensor": "k10temp",
+      "source": "/sys/class/hwmon/hwmon5/temp1_input",
+      "unit": "C",
+      "value": 65.75
+    },
+    {
+      "available": true,
+      "sensor": "iwlwifi_1",
+      "source": "/sys/class/hwmon/hwmon6/temp1_input",
+      "unit": "C",
+      "value": 57
+    },
+    {
+      "available": true,
+      "sensor": "gpdfan",
+      "source": "/sys/class/hwmon/hwmon7/fan1_input",
+      "unit": "RPM",
+      "value": 4045
+    },
+    {
+      "available": true,
+      "sensor": "amdgpu",
+      "source": "/sys/class/hwmon/hwmon8/temp1_input",
+      "unit": "C",
+      "value": 48
+    },
+    {
+      "available": true,
+      "sensor": "amdgpu",
+      "source": "/sys/class/hwmon/hwmon8/power1_average",
+      "unit": "W",
+      "value": 24.24
+    },
+    {
+      "available": true,
+      "sensor": "amdgpu",
+      "source": "/sys/class/hwmon/hwmon8/power1_input",
+      "unit": "W",
+      "value": 24.24
+    },
+    {
+      "available": true,
+      "sensor": "amdgpu",
+      "source": "/sys/class/hwmon/hwmon8/freq1_input",
+      "unit": "Hz",
+      "value": 600000000
+    }
+  ],
+  "thunderbolt": [
+    {
+      "generation": "4",
+      "name": "0-0",
+      "unique_id": "67033804-20b9-9589-ffff-ffffffffffff"
+    },
+    {
+      "generation": "4",
+      "name": "1-0",
+      "unique_id": "67033804-21b9-9589-ffff-ffffffffffff"
+    },
+    {
+      "name": "1-0:2.1"
+    },
+    {
+      "name": "1-0:2.2"
+    },
+    {
+      "device_name": "ai395",
+      "name": "1-2",
+      "rx_speed": "10.0 Gb/s",
+      "tx_speed": "10.0 Gb/s",
+      "unique_id": "e0c93804-4068-2689-ffff-ffffffffffff"
+    },
+    {
+      "name": "1-2.0"
+    },
+    {
+      "name": "domain0",
+      "security": "user"
+    },
+    {
+      "name": "domain1",
+      "security": "user"
+    }
+  ]
+}

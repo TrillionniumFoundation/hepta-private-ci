@@ -1,0 +1,57 @@
+{
+  "schema": "pft.matched-readout-interrupted-attempt.v1",
+  "source_commit": "008349530d02e99a8f70564d1c396d662fef3b96",
+  "source_freeze_sha256": "3d409636145fe5744d4654df668b7187b2406bb9e8dd0370e6e46e1dea17acb8",
+  "original_controller_session": 96655,
+  "registered_workers": 27,
+  "preparation": {
+    "complete": true,
+    "bound_files_check_only": 40,
+    "source_candidate_archives_opened": 3,
+    "copied_arrays": 15,
+    "old_update_read": false,
+    "model_calls": 0,
+    "input_manifest_sha256": "10c7dfa1e6e2405b272a852362b6a517ac5be995eabacec12d8b198a023cd5be",
+    "prepared_archive_sha256": {
+      "case_01": "e48a015e9e215971e58c0891df68315fabec7d0b92651ee7632ab09fd53f6f05",
+      "case_02": "eafa07ebf3ad29f28992310c158c39a22a9da73fbc7a6bdd31bff3c856b33bb5",
+      "case_03": "59931c62702afa78224b23fd222dfe942c95b018daaf6294ed8b7e3536b7063a"
+    }
+  },
+  "last_observation": {
+    "tool_clock_utc": "2026-12-21 02:23:16 UTC",
+    "study_complete": false,
+    "record_count": 19,
+    "integrity_errors": [],
+    "last_record": {
+      "case_id": "case_03",
+      "arm": "svd",
+      "repetition": 0,
+      "returncode": 0,
+      "worker_complete": true,
+      "scientific_success": true,
+      "worker_result_sha256": "7cffcadf82c58e5a9a5accc9c97beefd613e6fa9e4f9cda906bc0db568eac5d3"
+    }
+  },
+  "terminal_status": "unavailable_after_executor_key_change",
+  "original_exit_code": null,
+  "final_receipt_collected": false,
+  "original_local_output_files_recovered": false,
+  "all_27_finished_proven": false,
+  "all_first_19_quality_passes_proven": false,
+  "environment_change": {
+    "confirmed_by_tool_clock_utc": "2026-12-21 02:26:27 UTC",
+    "error": "exec-server transport disconnected; executor key changed during session recovery",
+    "original_cwd_missing": true,
+    "original_old_workspace_missing": true,
+    "original_tmpfs_root_missing": true,
+    "relevant_PFT_files_found_by_new_workspace_filename_search": false
+  },
+  "replay": {
+    "original_attempt_restarted": false,
+    "recovery_requires_separate_disclosed_registration": true,
+    "scientific_cases_arms_thresholds_and_order_to_remain_same": true,
+    "do_not_relabel_unknown_as_success": true
+  },
+  "evidence_scope": "Controller observations and exact metadata retained in tool responses; not reconstructed original result files or a complete performance dataset."
+}

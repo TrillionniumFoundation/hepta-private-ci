@@ -1,0 +1,131 @@
+hia-asm.v1 hepta.hia.program.v8 pft_int16_gate33_v1
+fn read_signed16(source:readbuf,index:usize) -> (i64) effects(read,trap) entry(entry)
+block entry(source:readbuf,index:usize)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(index,one)
+  lo:u8 = buffer.load(source,index)
+  hi:u8 = buffer.load(source,next)
+  low:i64 = int.cast(lo) {"mode":"wrap"}
+  high:i64 = int.cast(hi) {"mode":"wrap"}
+  base:i64 = const() {"value":256}
+  signbit:i64 = const() {"value":32768}
+  modulus:i64 = const() {"value":65536}
+  highpart:i64 = int.mul.checked(high,base)
+  unsigned:i64 = int.add.checked(low,highpart)
+  negative:bool = compare.ge(unsigned,signbit)
+  signed:i64 = int.sub.checked(unsigned,modulus)
+  value:i64 = select(negative,signed,unsigned)
+  ret(value)
+end
+fn read_threshold(source:readbuf,index:usize) -> (i64) effects(read,trap) entry(entry)
+block entry(source:readbuf,index:usize)
+  one:usize = const() {"value":1}
+  p1:usize = int.add.checked(index,one)
+  p2:usize = int.add.checked(p1,one)
+  p3:usize = int.add.checked(p2,one)
+  p4:usize = int.add.checked(p3,one)
+  p5:usize = int.add.checked(p4,one)
+  p6:usize = int.add.checked(p5,one)
+  p7:usize = int.add.checked(p6,one)
+  b0:u8 = buffer.load(source,index)
+  b1:u8 = buffer.load(source,p1)
+  b2:u8 = buffer.load(source,p2)
+  b3:u8 = buffer.load(source,p3)
+  b4:u8 = buffer.load(source,p4)
+  b5:u8 = buffer.load(source,p5)
+  b6:u8 = buffer.load(source,p6)
+  b7:u8 = buffer.load(source,p7)
+  zero8:u8 = const() {"value":0}
+  bad5:bool = compare.ne(b5,zero8)
+  bad6:bool = compare.ne(b6,zero8)
+  bad7:bool = compare.ne(b7,zero8)
+  bad56:bool = bool.or(bad5,bad6)
+  bad_high:bool = bool.or(bad56,bad7)
+  a0:i64 = int.cast(b0) {"mode":"wrap"}
+  a1:i64 = int.cast(b1) {"mode":"wrap"}
+  a2:i64 = int.cast(b2) {"mode":"wrap"}
+  a3:i64 = int.cast(b3) {"mode":"wrap"}
+  a4:i64 = int.cast(b4) {"mode":"wrap"}
+  w1:i64 = const() {"value":256}
+  w2:i64 = const() {"value":65536}
+  w3:i64 = const() {"value":16777216}
+  w4:i64 = const() {"value":4294967296}
+  v1:i64 = int.mul.checked(a1,w1)
+  v2:i64 = int.mul.checked(a2,w2)
+  v3:i64 = int.mul.checked(a3,w3)
+  v4:i64 = int.mul.checked(a4,w4)
+  s1:i64 = int.add.checked(a0,v1)
+  s2:i64 = int.add.checked(s1,v2)
+  s3:i64 = int.add.checked(s2,v3)
+  total:i64 = int.add.checked(s3,v4)
+  cap:i64 = const() {"value":549739036801}
+  too_large:bool = compare.gt(total,cap)
+  invalid:bool = bool.or(bad_high,too_large)
+  negative_one:i64 = const() {"value":-1}
+  result:i64 = select(invalid,negative_one,total)
+  ret(result)
+end
+fn pft_gate33(query:readbuf,records:readbuf,count:i64) -> (u32) effects(read,trap) entry(entry)
+block entry(query:readbuf,records:readbuf,count:i64)
+  qlen:usize = buffer.len(query)
+  required:usize = const() {"value":256}
+  one:i64 = const() {"value":1}
+  maximum:i64 = const() {"value":33}
+  bad_query:bool = compare.ne(qlen,required)
+  bad_low:bool = compare.lt(count,one)
+  bad_high:bool = compare.gt(count,maximum)
+  bad_count:bool = bool.or(bad_low,bad_high)
+  invalid:bool = bool.or(bad_query,bad_count)
+  branch invalid invalid_input() prepare(query,records,count)
+block prepare(q:readbuf,cells:readbuf,count:i64)
+  n:usize = int.cast(count) {"mode":"wrap"}
+  stride:usize = const() {"value":264}
+  required:usize = int.mul.checked(n,stride)
+  actual:usize = buffer.len(cells)
+  invalid:bool = compare.ne(actual,required)
+  zero:usize = const() {"value":0}
+  branch invalid invalid_input() outer(q,cells,n,zero)
+block outer(q:readbuf,cells:readbuf,n:usize,cell:usize)
+  more:bool = compare.lt(cell,n)
+  branch more begin_cell(q,cells,n,cell) all_outside()
+block begin_cell(q:readbuf,cells:readbuf,n:usize,cell:usize)
+  stride:usize = const() {"value":264}
+  coordinates:usize = const() {"value":256}
+  base:usize = int.mul.checked(cell,stride)
+  threshold_at:usize = int.add.checked(base,coordinates)
+  threshold:i64 = call(cells,threshold_at) {"function":"read_threshold"}
+  zero:i64 = const() {"value":0}
+  invalid:bool = compare.lt(threshold,zero)
+  start:usize = const() {"value":0}
+  branch invalid invalid_input() inner(q,cells,n,cell,base,threshold,start,zero)
+block inner(q:readbuf,cells:readbuf,n:usize,cell:usize,base:usize,threshold:i64,at:usize,total:i64)
+  length:usize = const() {"value":256}
+  more:bool = compare.lt(at,length)
+  branch more body(q,cells,n,cell,base,threshold,at,total) done_cell(q,cells,n,cell,threshold,total)
+block body(q:readbuf,cells:readbuf,n:usize,cell:usize,base:usize,threshold:i64,at:usize,total:i64)
+  center_at:usize = int.add.checked(base,at)
+  qvalue:i64 = call(q,at) {"function":"read_signed16"}
+  cvalue:i64 = call(cells,center_at) {"function":"read_signed16"}
+  difference:i64 = int.sub.checked(qvalue,cvalue)
+  square:i64 = int.mul.checked(difference,difference)
+  updated:i64 = int.add.checked(total,square)
+  two:usize = const() {"value":2}
+  next:usize = int.add.checked(at,two)
+  jump inner(q,cells,n,cell,base,threshold,next,updated)
+block done_cell(q:readbuf,cells:readbuf,n:usize,cell:usize,threshold:i64,total:i64)
+  uncertain:bool = compare.lt(total,threshold)
+  branch uncertain needs_f64() advance(q,cells,n,cell)
+block advance(q:readbuf,cells:readbuf,n:usize,cell:usize)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(cell,one)
+  jump outer(q,cells,n,next)
+block all_outside()
+  zero:u32 = const() {"value":0}
+  ret(zero)
+block needs_f64()
+  one:u32 = const() {"value":1}
+  ret(one)
+block invalid_input()
+  two:u32 = const() {"value":2}
+  ret(two)
+end

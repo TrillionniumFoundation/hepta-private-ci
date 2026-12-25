@@ -1,0 +1,39 @@
+{
+  "schema": "pft.probability-interruption-review.v1",
+  "observed_utc": "2026-12-20T16:12:30.924583+00:00",
+  "source_commit": "13dec7f974b12194cca5682d39670987e69fa70c",
+  "exit_code": -9,
+  "timeout_triggered": false,
+  "wall_seconds": 379.7474029320001,
+  "full_runner_results_present": false,
+  "cause": "SIGKILL observed; underlying cause unconfirmed",
+  "postprocess_file_checks": {
+    "sources_unchanged": true,
+    "checkpoint_files_unchanged": true
+  },
+  "completed_arms": [
+    {
+      "file": "case_00_exact_logodds_minimum_energy.json",
+      "sha256": "d8f02b7159090847b9d0e60257cffa9c4b8ab9637bc8a5ee1b3e5836661db380",
+      "parent_restored": true,
+      "joint_boundary_passed": true,
+      "path_probability": 0.9500000645609133,
+      "strict_path_probability_at_least_rho": true,
+      "proposal_energy": 0.06833987894307103,
+      "installed_increment_energy": 0.06833987883358375,
+      "strict_installed_quarter_budget_satisfied": null
+    },
+    {
+      "file": "case_00_quarter_energy_logodds_least_squares.json",
+      "sha256": "217f1a5178c317678d9a49d536e1e4b1b7e1eb9c6f838c5d2e3851540c1ac67b",
+      "parent_restored": true,
+      "joint_boundary_passed": false,
+      "path_probability": 0.0033484527904830237,
+      "strict_path_probability_at_least_rho": false,
+      "proposal_energy": 0.0170849697357656,
+      "installed_increment_energy": 0.017084970088528523,
+      "strict_installed_quarter_budget_satisfied": false
+    }
+  ],
+  "unobserved_remaining_case_state": "No per-case terminal receipt for case_01, case_02 or case_03; no inference of zero execution or parent-state restoration for the killed process."
+}

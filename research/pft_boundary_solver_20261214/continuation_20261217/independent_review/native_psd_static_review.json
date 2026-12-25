@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.pft.independent-native-psd-static-review.v1",
+  "files": {
+    "native_exact_psd/head_exact_psd_math.rs": {
+      "sha256": "7fa2fee54148094c97d9ef88f6247e7bc0ddfe9855085b7f773aa43953233fee",
+      "bytes": 6733
+    },
+    "native_exact_psd/head_exact_psd_math_tests.rs": {
+      "sha256": "112710aca8057a2e290e856c8ace1f3e1511f03d8b6ba69ad991057a10de725f",
+      "bytes": 4988
+    },
+    "native_exact_psd/head_exact_psd_primes.rs": {
+      "sha256": "28c732e90bbed914aafc8c8843fc233fd5f06a013f64c0756649740d90819619",
+      "bytes": 4443
+    },
+    "native_exact_psd/head_exact_psd_moments.rs": {
+      "sha256": "092eb196ad7c2b1e5a643f324cd080abfcd3c9f586888b65c24895662ad5d8df",
+      "bytes": 5853
+    },
+    "native_exact_psd/head_exact_psd_moments_tests.rs": {
+      "sha256": "0aaa3a29860f5e332a0731d3f9174df7b20eebca99b9853326d8a9a63f759240",
+      "bytes": 5631
+    },
+    "modified/codex-rs/hepta-neuron/src/head_ridge.rs": {
+      "sha256": "4ea8cba4e66b41691b54e974d6fbdbf47be7d48d695bcc32309742d68a914f7e",
+      "bytes": 15404
+    },
+    "modified/codex-rs/hepta-neuron/src/head_psd_moment_sum.rs": {
+      "sha256": "f5ca68da2018ea3203c73567c33a108ad5fe338de0e5ee29a37bde941c856074",
+      "bytes": 6016
+    },
+    "modified/codex-rs/hepta-neuron/src/lib.rs": {
+      "sha256": "432af55a41967ae6e435f27354f90b2e25504c00480fc63b2dfb8c845d73b02e",
+      "bytes": 18343
+    },
+    "modified/codex-rs/hepta-neuron/examples/head_sdd_compile.rs": {
+      "sha256": "f3fad96011b0c41b0a095e2f4ecb2c7f8782c4224b6c64b75ded99f2bab427f1",
+      "bytes": 18152
+    }
+  },
+  "mathematics_review": "passed",
+  "integration_static_review": "passed",
+  "input_bounds": {
+    "dimension_max": 65,
+    "gram_magnitude_power_two_max": 70,
+    "transform_limb_max": 160,
+    "diagonal_limb_max": 320,
+    "limb_bits": 32
+  },
+  "verified_properties": [
+    "canonical integers and positive nonzero original C diagonal",
+    "dynamic deterministic CRT bound includes D",
+    "fixed prime family qualified independently",
+    "signed G residues normalized",
+    "u128 partial sums below 2^69",
+    "lower-triangle checks imply full symmetric identity",
+    "moment/bias/ID constraints and contract bound retained",
+    "new digest domain binds original moments and witness",
+    "Exact source copies original moments only",
+    "merge retains common contract, disjoint IDs and total capacity",
+    "global regularization added exactly once by unchanged solver",
+    "explicit example profile preserves legacy rejection",
+    "central row oracle compares complete solution"
+  ],
+  "ridge_core_base_commit": "149e8ca264a664e76b8cd2aa5092b647c8b4162a",
+  "ridge_core_bytes_unchanged": true,
+  "ridge_core_sha256": "deb6805d2dc26400ca8480769da8e80632b719282dc6fedfaf46ac4e9b4f65d2",
+  "native_execution_performed_by_this_reviewer": false,
+  "remaining": "Actual compilation and native execution receipts belong to the execution phase."
+}

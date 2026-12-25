@@ -1,0 +1,50 @@
+--- before/confirm_newton_calibration.py
++++ after/confirm_newton_calibration.py
+@@ -79,6 +79,7 @@
+               "planned_probe_input_token_visits_per_successful_invocation": 32,
+               "completed_probe_input_token_visits": 0, "failed_invocation_actual_probe_token_visits": None}
+     readout_work, records, identity = {}, [], None
++    current_candidate, current_candidate_started = None, None
+     try:
+         shared_start = time.perf_counter()
+         observed = frozen_arrays(training_path, {
+@@ -120,6 +121,7 @@
+         # Preserve the actual training order; no refit, new grid, or hidden retry.
+         for ordinal, prior in enumerate(training["records"]):
+             candidate_start = time.perf_counter()
++            current_candidate_started = candidate_start
+             key = prior["id"]
+             audit_calls = context["training_audit_checks"][key]["additional_independent_audit_evaluations"]
+             prior_calls = prior.get("all_actual_oracle_calls_so_far")
+@@ -133,6 +135,7 @@
+                 "remaining_reserved_installed_objective_postchecks": 1,
+                 "all_actual_oracle_calls_after_calibration": prior_calls + audit_calls if type(prior_calls) is int else None,
+             }
++            current_candidate = record
+             if "ideal_diagnostics" in prior:
+                 record["ideal_diagnostics"] = prior["ideal_diagnostics"]
+             try:
+@@ -187,6 +190,7 @@
+             json_new(out / (key + ".json"), record)
+             record["report_sha256"] = sha(out / (key + ".json"))
+             records.append(record)
++            current_candidate, current_candidate_started = None, None
+             print({"calibration_candidate_complete": ordinal + 1, "id": key,
+                    "training_converged": prior["converged"], "eligible": record["eligible"]}, flush=True)
+         n_index = grid_index(records, "N")
+@@ -229,8 +233,15 @@
+         print({"newton_selection_sha256": sha(out / "NEWTON_SELECTION_FROZEN.json"),
+                "chosen": result["chosen"], "final_test_loaded_in_this_calibration_process": False}, flush=True)
+     except BaseException as error:
++        # Unexpected exceptions may escape before the current candidate is appended.
++        # Keep its already-consumed oracle ledger separate from completed reports.
++        active = current_candidate if (current_candidate is not None
++            and not any(record is current_candidate for record in records)) else None
+         failure = {"profile": PROFILE, "complete": False, "failure": type(error).__name__ + ": " + str(error),
+                    "traceback": traceback.format_exc(), "records_completed": records,
++                   "current_candidate_incomplete": active,
++                   "current_candidate_seconds_until_failure": (
++                       time.perf_counter() - current_candidate_started if active is not None else None),
+                    "loader_qualification_work": loader, "head_readout_work": readout_work,
+                    "new_scientific_backbone_input_token_visits": 0,
+                    "total_worker_seconds_until_failure": time.perf_counter() - tick,

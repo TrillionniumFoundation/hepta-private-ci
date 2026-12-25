@@ -1,0 +1,219 @@
+{
+  "schema": "vocabulary-owner-partition-v1",
+  "client_date": "2026-12-22 America/New_York",
+  "trial_id": "pft-vocab-0bf8-20261222-v1",
+  "status": "source_registration_only_until_parent_GO",
+  "scientific_question": "Whether two persistent local vocabulary shards reproduce the exact cached full-vocabulary ideal-F64 objective and every gradient coordinate at three fixed archived coefficient probes.",
+  "source_sha256": {
+    "field_core.py": "aa8e39d350dffe1eaa641aab56bfe40289a46e0187f9857d29766139f050bb08",
+    "launch.py": "83bd3cc12d23278e29124e3596077d62c6dd919a0eb9b34effe5fa91d735a890",
+    "owner.py": "b29b882b14e8431875650f4514b4337dc490432ca325ca8f1b6c2d44b94d50a7",
+    "run.py": "0e70c17ba426d07c2ef8672cf68b805c534869701d20179b4cacf42c6af326de",
+    "wire.py": "116470553e14684a61c199873f98ca85000793f2f1e19dd35e2f311e4f80d953"
+  },
+  "prior_study_source_commit": "ae7387d5e6c811cf54493c712963b6f3dcb35213",
+  "observed_repository_commit": "531c844b0b411990abe5dc933e8966589e17bb7c",
+  "prior_study_artifact_job": "70d5d60759d9173b9218f0fe3ebeb5653163df881d10ffe77eca6209a8f4f60a",
+  "inputs": {
+    "FIT_INPUTS.npz": {
+      "bytes": 17810025,
+      "sha256": "3808619e95c586d1cd87ec1df14016e6928f4245cdb5083f0881d64e81b4b916"
+    },
+    "COEFFICIENTS.npz": {
+      "bytes": 7357562,
+      "sha256": "fccc1d0e147c6c1e86436705d3bcf10b175c004fa49fa3b2561e8949e743b39a"
+    }
+  },
+  "input_arrays": {
+    "train_z": {
+      "shape": [
+        64,
+        50304
+      ],
+      "dtype": "<f4"
+    },
+    "train_phi": {
+      "shape": [
+        64,
+        9
+      ],
+      "dtype": "<f8"
+    },
+    "train_y": {
+      "shape": [
+        64
+      ],
+      "dtype": "<i8"
+    },
+    "train_task": {
+      "shape": [
+        64
+      ],
+      "dtype": "<i8"
+    },
+    "protection_z": {
+      "shape": [
+        32,
+        50304
+      ],
+      "dtype": "<f4"
+    },
+    "protection_phi": {
+      "shape": [
+        32,
+        9
+      ],
+      "dtype": "<f8"
+    },
+    "protection_y": {
+      "shape": [
+        32
+      ],
+      "dtype": "<i8"
+    },
+    "protection_task": {
+      "shape": [
+        32
+      ],
+      "dtype": "<i8"
+    }
+  },
+  "coefficient_key": "matrix__shared_mu_0.1",
+  "matrix_shape": [
+    50304,
+    9
+  ],
+  "mu": 0.1,
+  "gamma": 1,
+  "probes": [
+    0,
+    0.5,
+    1
+  ],
+  "vocabulary_partitions": [
+    [
+      0,
+      25152
+    ],
+    [
+      25152,
+      50304
+    ]
+  ],
+  "objective": {
+    "definition": "Sum of globally task-weighted training CE, gamma times globally task-weighted fixed-parent protection KL, plus mu/2 times Frobenius squared norm.",
+    "arithmetic": "Read cached F32 base logits, cast to F64, add phi@B.T in F64; no F32 deployment-store roundtrip.",
+    "weights": "Separately within train and protection, row weight = 1/(number of tasks * rows in that task); protection additionally multiplied by gamma. No shard-local weight or target normalization.",
+    "parent_target": "Freeze p0 and logp0 from full-vocabulary protection base logits before either arm; retain the KL target-entropy constant.",
+    "central_reference": "Stable full-vocabulary softmax in 16-row blocks with two configured and observed BLAS threads.",
+    "shard_gradient": "mu*B[J,:] + sum_r weight[r]*(global_probability[r,J]-fixed_target[r,J]) outer phi[r]; concatenate disjoint blocks; no averaging.",
+    "shard_scalar_accounting": "Training CE counted by the shard containing the label; protection KL and regularizer summed by vocabulary coordinates. Scalars are accounting pieces, not independently optimized shard objectives."
+  },
+  "execution": {
+    "host": "rog",
+    "host_kind": "one physical execution host with two subprocess owners; no cross-host/network performance claim",
+    "python": "/usr/bin/python3",
+    "array_dependency": "numpy only; standard-library ctypes reads existing OpenBLAS getters",
+    "managed_job_cpu_quota_percent": 200,
+    "managed_job_memory_max_bytes": 1073741824,
+    "managed_job_timeout_seconds": 600,
+    "outer_child_timeout_seconds": 420,
+    "central_blas_threads": 2,
+    "owner_blas_threads_each": 1,
+    "thread_gate": "Before scientific calls, every discovered OpenBLAS pool getter must equal requested threads; effective cgroup CPU budget must equal 2.",
+    "other_load": "Record affinity, cgroup hierarchy, loadavg, boot and hostname digests. Shared host, no exclusivity promise. Parent gives nonoverlapping timing window for this team's tasks.",
+    "order": "Common hash/load/parent-target preparation, central probes 0/.5/1, shard staging, two persistent owners, partition probes 0/.5/1, stop/reap, full-coordinate validation, artifacts.",
+    "cache_policy": "Single fixed order; no cache flush; no warmup, repeated timing, candidate search or performance confidence interval.",
+    "coordinator_resources": "During partition kernels the main process retains its configured 2-thread BLAS pool but submits no dense BLAS work; it performs small collectives/pipe handling. The 2-CPU cgroup budget covers controller plus both owners together.",
+    "background_activity": "Parent's separate task-private Torch download/install may still be active during this bounded benchmark; its 196MB download and any installation overlap must be recorded in execution receipts. Parent will delay its 8-token scientific study until benchmark completion.",
+    "scientific_launches": 1,
+    "central_evaluations": 3,
+    "owner_gradient_calls_each": 3,
+    "new_fit_calls": 0,
+    "new_model_calls": 0,
+    "test_data_accesses": 0
+  },
+  "transport": {
+    "kind": "Direct local subprocess binary pipes; H only launches the bounded outer driver and collects artifacts.",
+    "frame": "8-byte network-order uint32 JSON-length/payload-length header, canonical JSON metadata, optional C-order little-endian F64 payload.",
+    "max_json_bytes": 65536,
+    "max_payload_bytes": 8388608,
+    "absolute_frame_timeout_seconds": 30,
+    "sequence": [
+      "ready",
+      "start_probe/local_max",
+      "global_max/local_sum",
+      "global_sum/components",
+      "audit_gradient/gradient",
+      "next probe",
+      "stop/bye/reap"
+    ],
+    "versioning": "Every frame binds model_id, owner index, expected probe and exact phase; model_id binds frozen source/protocol, both original file identities, all shard file identities, coefficient key, weights, mu/gamma and probes.",
+    "duplicates": "No automatic resend. Out-of-order, duplicate, stale, missing, unknown-version, nonfinite or malformed frames fail the trial. No contribution is treated as zero.",
+    "failures": "Do not relaunch a worker or scientific trial. Preserve failures, partial byte counters, stderr and lifecycle; terminate/reap only created owners. A new scientific trial requires a new frozen protocol and GO."
+  },
+  "byte_accounting": {
+    "normalization_raw_f64_bytes_per_probe": 6144,
+    "normalization_raw_f64_bytes_three_probes": 18432,
+    "full_gradient_audit_raw_f64_bytes_per_probe": 3621888,
+    "full_gradient_audit_raw_f64_bytes_three_probes": 10865664,
+    "counting_point": "Coordinator send+receive counts every complete pipe frame once; raw os.read/os.write counters independently include partial transfers.",
+    "categories": "normalization ndarray bytes, full-gradient audit ndarray bytes, other control/JSON/scalar wire bytes, and initialization shard array/file bytes are separate. The numeric_payload_bytes field counts only raw ndarray bytes; JSON numbers remain part of total wire bytes.",
+    "input_distribution": "Write each uncompressed npz shard once and read it once in its owner; staged array/file counts and measured staging/startup costs retained. This is local file I/O, not measured network traffic.",
+    "analytic_comparison": "The prior 2358 ratio compares specific analytic ndarray payload conventions only; it is not a speedup, throughput gain, or measured end-to-end ratio."
+  },
+  "tolerances": {
+    "gradient_max_abs": 1e-10,
+    "row_normalizer_max_abs": 1e-10,
+    "objective_components_abs": 1e-9,
+    "norm_squared_abs": 1e-9,
+    "norm_squared_relative": 1e-10
+  },
+  "acceptance": [
+    "Every one of 452736 gradient coordinates at each of three fixed probes is finite and within the frozen maximum absolute error.",
+    "All 96 row maxima and log normalizers per probe match the full-vocabulary central reference.",
+    "Training CE, fixed protection KL including constant, regularizer, total objective and gradient squared norm match the registered tolerances.",
+    "Exactly two original owner PIDs return three gradients each and exit zero; their actual BLAS getters remain one.",
+    "Central actual BLAS getters remain two, effective whole-job CPU cap two, and all source/input/model/shard identities match.",
+    "Raw counters match successful frame wire counts; normalization and full-gradient audit ndarray byte totals match the fixed exact values.",
+    "Cost interpretation includes common preparation, central arm, partition staging/startup/collectives/audit/shutdown, validation and artifact costs."
+  ],
+  "cost_measurement": {
+    "main": "Per-phase CLOCK_MONOTONIC wall and process CPU; reaped owners' user/system CPU from RUSAGE_CHILDREN. Overlapping wall intervals are not summed into elapsed time.",
+    "outer": "LAUNCH_RECEIPT measures child interpreter launch through reaping including final child report and artifacts, plus reaped child/descendant CPU. Its final receipt/manifest writes are outside that child boundary.",
+    "external": "H dispatch, private source staging and wrapper interpreter startup/final bookkeeping remain separate native tool receipts. Never combine independent clocks by monotonic subtraction.",
+    "memory": "RUSAGE_CHILDREN maxrss is nonadditive and is not a combined peak-memory measurement."
+  },
+  "artifacts": [
+    "source/",
+    "MODEL.json",
+    "shard_0.npz",
+    "shard_1.npz",
+    "coordinator_wire.jsonl",
+    "owner_0_wire.jsonl",
+    "owner_1_wire.jsonl",
+    "OWNER_LIFECYCLE.json",
+    "ARRAYS.npz",
+    "RESULTS.json",
+    "LAUNCH_RECEIPT.json",
+    "FINAL_MANIFEST.json",
+    "MAIN.stdout",
+    "MAIN.stderr",
+    "owner_0.stderr",
+    "owner_1.stderr"
+  ],
+  "cloud_priority_evidence": {
+    "qiqian": "Parent reported allocate rejected COLAB_RUNTIME_NOT_TASK_OWNED, not_dispatched, reservation released.",
+    "sunfo": "Parent reported plan rejected NO_READY_ACCOUNT / EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING; no execute.",
+    "private_input_help": "diagnose-inputs --help exposes an existing --request-id diagnostic. It does not establish availability or authorization to stage a new private-input job.",
+    "decision": "Use already authorized bounded ROG cached replay. Do not occupy or bind another task's runtime."
+  },
+  "limitations": [
+    "Fixed-probe functional and cost experiment, not new training or proof of faster training.",
+    "One host, centralized max/sum collectives, trusted processes; no decentralized consensus or multi-host throughput claim.",
+    "Only the frozen cached 64 train plus 32 protection rows and archived shared coefficient are observed; no held-out evaluation, new fitting or language generation.",
+    "Single trial and fixed arm order do not estimate a speed distribution or remove shared-host and cache effects.",
+    "Full-gradient audit intentionally sends every coordinate and is reported separately but remains included in full measured trial cost.",
+    "The scalar loss/gradient-normalization equivalence does not establish general nonlinear whole-model identifiability or a direct universal FBSDE weight solver."
+  ]
+}

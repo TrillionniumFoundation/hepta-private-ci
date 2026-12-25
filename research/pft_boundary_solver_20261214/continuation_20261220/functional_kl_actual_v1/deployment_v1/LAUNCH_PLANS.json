@@ -1,0 +1,73 @@
+{
+  "schema": "pft.functional-kl-actual.registered-launch-plan.v1",
+  "status": "prepared_only_waiting_for_ROG_authoritative_physical_job_state",
+  "depends_on_physical_job": "1a296dc598b-d253-2424",
+  "source_commit": "d7fb3b6e42feeb627d45b7c5c96c590ca4bcd1d6",
+  "mock_results_commit": "701fcddbbf23b2dfbb019c7be58a35ee52e6e4fe",
+  "source_freeze_sha256": "1fea64d51244f2b31b201062e8f78bc0e63fabb7b2e8893f97d065b4899c6eb2",
+  "automatic_retries": 0,
+  "scientific_execution_count": 0,
+  "source_input_transport_only": {
+    "host": "rog",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+    "args": [
+      "-u",
+      "-B",
+      "-c",
+      "<exact deploy_source.py bytes>"
+    ],
+    "stdin": "<bounded JSON containing exact source-input ZIP, launch wrapper and manifest>",
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/pft-functional-kl-actual-v1-aa90530a",
+    "idempotency_key": "pft-functional-kl-actual-v1-aa90530a-deploy-source-inputs-once",
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15
+  },
+  "check_only": {
+    "host": "rog",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+    "args": [
+      "-u",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/pft-functional-kl-actual-v1-aa90530a/actual_source_v1/repo/research/pft_boundary_solver_20261214/continuation_20261220/functional_kl_actual_v1/run_actual_model.py",
+      "--model",
+      "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/model/pythia-14m",
+      "--source-commit",
+      "d7fb3b6e42feeb627d45b7c5c96c590ca4bcd1d6",
+      "--expected-freeze-sha256",
+      "1fea64d51244f2b31b201062e8f78bc0e63fabb7b2e8893f97d065b4899c6eb2",
+      "--check-only"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/pft-functional-kl-actual-v1-aa90530a",
+    "idempotency_key": "pft-functional-kl-actual-v1-aa90530a-check-only-once",
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15
+  },
+  "actual_once": {
+    "host": "rog",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+    "args": [
+      "-u",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/pft-functional-kl-actual-v1-aa90530a/launch_actual_once.py"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/pft-functional-kl-actual-v1-aa90530a",
+    "env": {
+      "MALLOC_ARENA_MAX": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "pft-functional-kl-actual-v1-aa90530a-four-kappa-actual-once",
+    "timeout_seconds": 1200,
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 2147483648,
+    "nice": 15
+  },
+  "admission": "Restore authoritative ROG prior-job state; finish or account for physical stages; independent deployment readback and check-only succeed; exact virtualenv/packages/resource admission; root then starts one actual study. No claim that pending jobs have executed."
+}

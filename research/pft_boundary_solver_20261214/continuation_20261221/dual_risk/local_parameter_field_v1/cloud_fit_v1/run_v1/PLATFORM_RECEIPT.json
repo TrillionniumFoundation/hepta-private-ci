@@ -1,0 +1,114 @@
+{
+  "actual_rlimits": {
+    "AS": [
+      1073741824,
+      1073741824
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      45,
+      46
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "NOFILE": [
+      64,
+      64
+    ]
+  },
+  "adapter_job_id": "e9dc508c-89fa-4572-b32f-2086596cd0ca",
+  "affinity": [
+    0
+  ],
+  "after_input_bytes_unchanged": null,
+  "artifact_manifest": {
+    "ENVIRONMENT.json": {
+      "sha256": "f08f459850258818377ce9633c1c1020bd4ddd22cbaace5f18e68e2b04d47685",
+      "size": 741
+    },
+    "FIELD.npz": {
+      "sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+      "size": 20576
+    },
+    "RESULTS.json": {
+      "sha256": "dd658e7898789dbd41f9520c68f911b0485ebe6a642b16a10bf782dc0ed2f256",
+      "size": 1982
+    },
+    "SCIENCE_STDERR.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "SCIENCE_STDOUT.txt": {
+      "sha256": "8858b2faa98ea34252435100ce95910b1f99a9a54705e169562282103a843a65",
+      "size": 1820
+    },
+    "TASK_RECEIPT.json": {
+      "sha256": "fa86ee8d9bedd3a8d5cbf8d82d848ea52d42ed0e4ce3423aa89079ac3378e6c4",
+      "size": 1145
+    }
+  },
+  "automatic_retries": 0,
+  "before_input_bytes_verified": true,
+  "cloud_provider_success_claimed": false,
+  "collect_wall_seconds": 18.0595457800664,
+  "execute_invocations": 1,
+  "execute_wall_seconds": 121.54994601407088,
+  "input_verification": {
+    "compute_succeeded": false,
+    "state": "not_confirmed"
+  },
+  "missing_expected_artifacts": [
+    "FAILURE.txt"
+  ],
+  "original_result_preserved": true,
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": false,
+    "provider_terminal_state": "failed"
+  },
+  "postcondition_failure_cause_confirmed": false,
+  "private_input_archive": {
+    "bytes": 204222,
+    "sha256": "14878484b0079d762624aefc014508b7492c67fa4d9d7908bb46a6c534a99095"
+  },
+  "private_input_total_bytes": 201887,
+  "process_profile": {
+    "address_space_bytes": 1073741824,
+    "affinity_count": 1,
+    "aggregate_memory_or_CPU_quota_claimed": false,
+    "cgroup_enforced": false,
+    "core_bytes": 0,
+    "cpu_hard_seconds": 46,
+    "cpu_soft_seconds": 45,
+    "file_bytes": 4194304,
+    "name": "private-cpu-process-60-v1",
+    "nice": 15,
+    "nofile": 64,
+    "scope": "scientific-child-process",
+    "wall_seconds": 60
+  },
+  "provider": "colab",
+  "provider_request_id": "hc-9afdd580d282c6b2545fbd43fe4bc6ce7b5d176e",
+  "release": {
+    "kernel_submit_attempts": 1,
+    "owned_kernel": true,
+    "owned_runtime": true,
+    "phase": "released",
+    "release_submit_attempts": 1,
+    "runtime_submit_attempts": 1,
+    "updated_at": "2026-12-21T14:46:12.047158+00:00"
+  },
+  "remote_raw_receipts_preserved": true,
+  "request_id": "pft-local-field-fit-95e8-v1",
+  "router_state": "COLLECTED",
+  "schema": "pft.local-field.colab-platform-review.v1",
+  "source_commit": "794128383861a55aa6f1bac04ad60651e16d1a87",
+  "source_manifest_sha256": "118e4014a0d96d51007aab43ed102ee9e7e319fe228af03e118159ecb996c4da",
+  "source_sha256": "f606b90f63a7dc66f54da47d66a0e5df5ab2494f160a0ae8c7b59df5ffe46689"
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "pft.fixed-dense-field.amplitude.execution.v1",
+  "source_commit": "d3d0cf05378ac502b90d44c75bab07d20f5b7516",
+  "source_manifest_sha256": "a0171a405b8594ed6464df65bad26004c03fb861ed95bc043974084801e111fe",
+  "requested_profile": {
+    "threads": 1,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10,
+    "timeout_seconds": 30
+  },
+  "jobs": [
+    {
+      "kind": "fixed_preparation",
+      "job_id": "1a299e22861-d253-51b9",
+      "stable_key": "pft-dense-field-amplitude-preparation-95e8-v1",
+      "created_unix_ms": 1797878065249,
+      "status": {
+        "at_unix_ms": 1797878065815,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a299e22861-d253-51b9",
+        "launch_nonce": "4c136accfe9220f2f4c01d0b0ba2b290",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 108,
+            "stored": 108
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\"passed\": true, \"groups\": 2, \"sha256\": \"10426f43ae968f2a5c4c728d34b906b8164889a38b74cd82bc66ea6cab99d2d8\"}\n",
+      "stderr": "",
+      "body_wall_seconds": 0.0032082630787044764,
+      "body_cpu_seconds": 0.0027046790000000015,
+      "created_to_terminal_observation_seconds": 0.566
+    },
+    {
+      "kind": "readonly_exact_bound",
+      "job_id": "1a299e24f39-d253-51be",
+      "stable_key": "pft-dense-field-amplitude-readonly-bound-95e8-v1",
+      "created_unix_ms": 1797878075193,
+      "status": {
+        "at_unix_ms": 1797878075942,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a299e24f39-d253-51be",
+        "launch_nonce": "1e7f6b4f82895540041d2fef2b65aeea",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 130,
+            "stored": 130
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\"completed\": true, \"passed\": true, \"G\": 18, \"result_sha256\": \"33a43e7c7cdbf4dfd563072bc6a7c105657410f05fa66c828d5f3f9e502d3e20\"}\n",
+      "stderr": "",
+      "body_wall_seconds": 0.21271453704684973,
+      "body_cpu_seconds": 0.18523059800000002,
+      "created_to_terminal_observation_seconds": 0.749
+    }
+  ],
+  "body_times_exclude_imports_and_final_JSON_writing": true,
+  "model_calls": 0,
+  "new_corpus_reads": 0,
+  "iid_array_reads": 0,
+  "coefficient_fits": 0,
+  "coefficient_changes": 0,
+  "automatic_retry": false,
+  "peak_memory_measured": false,
+  "financial_cost_measured": false
+}

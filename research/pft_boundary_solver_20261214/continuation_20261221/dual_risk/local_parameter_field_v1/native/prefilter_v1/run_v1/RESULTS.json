@@ -1,0 +1,348 @@
+{
+  "additional_direct_abi_calls": 12,
+  "automatic_retries": 0,
+  "benchmark": [
+    {
+      "calls_per_round_each": 10,
+      "cells": 33,
+      "exact_logit_words_equal": true,
+      "logit_columns": 64,
+      "median_per_call_seconds": {
+        "prefilter": 0.00013738300185650587,
+        "reference": 2.319440245628357e-05
+      },
+      "mode": "all_outside",
+      "per_call_samples_seconds": {
+        "prefilter": [
+          0.00014004309196025133,
+          0.0001371497055515647,
+          0.00013738300185650587
+        ],
+        "reference": [
+          2.3436802439391614e-05,
+          2.319440245628357e-05,
+          2.2325688041746618e-05
+        ]
+      },
+      "prefilter_over_reference_ratio": 5.92311020365552,
+      "prefilter_stats_including_warmup": {
+        "calls": 31,
+        "fallback_calls": 0,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {},
+        "fallback_wall_seconds": 0.0,
+        "fast_returns": 31,
+        "native_calls": 1023,
+        "native_errors": 0,
+        "native_wall_seconds": 0.0030698373448103666,
+        "quantize_wall_seconds": 0.00021466915495693684,
+        "total_wall_seconds": 0.004288977477699518
+      },
+      "prepare_wall_seconds": 0.0002254219725728035,
+      "rounds": 3,
+      "rows": 1,
+      "synthetic_input_sha256": "bc89186c965d337fe5ea5daad3da11af0a23e08391d511e35fd7cb4a55a40638",
+      "warmups_each": 1,
+      "width": 128
+    },
+    {
+      "calls_per_round_each": 10,
+      "cells": 33,
+      "exact_logit_words_equal": true,
+      "logit_columns": 64,
+      "median_per_call_seconds": {
+        "prefilter": 6.92717032507062e-05,
+        "reference": 2.9960088431835176e-05
+      },
+      "mode": "first_cell_requires_f64",
+      "per_call_samples_seconds": {
+        "prefilter": [
+          7.170019671320915e-05,
+          6.919049192219973e-05,
+          6.92717032507062e-05
+        ],
+        "reference": [
+          2.9960088431835176e-05,
+          3.0535086989402774e-05,
+          2.945710439234972e-05
+        ]
+      },
+      "prefilter_over_reference_ratio": 2.3121328032229385,
+      "prefilter_stats_including_warmup": {
+        "calls": 31,
+        "fallback_calls": 31,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {
+          "uncertain_support": 31
+        },
+        "fallback_wall_seconds": 0.0009546279907226562,
+        "fast_returns": 0,
+        "native_calls": 31,
+        "native_errors": 0,
+        "native_wall_seconds": 0.00010874425061047077,
+        "quantize_wall_seconds": 0.00021724915131926537,
+        "total_wall_seconds": 0.0021802992559969425
+      },
+      "prepare_wall_seconds": 0.00023197405971586704,
+      "rounds": 3,
+      "rows": 1,
+      "synthetic_input_sha256": "13ce3e4b20d6c4ef88479ba779d48d194b749946cfd9f52ee30eb3542a3a8435",
+      "warmups_each": 1,
+      "width": 128
+    },
+    {
+      "calls_per_round_each": 10,
+      "cells": 33,
+      "exact_logit_words_equal": true,
+      "logit_columns": 64,
+      "median_per_call_seconds": {
+        "prefilter": 0.00085562898311764,
+        "reference": 6.304499693214894e-05
+      },
+      "mode": "all_outside",
+      "per_call_samples_seconds": {
+        "prefilter": [
+          0.0009048009058460593,
+          0.0008444690145552158,
+          0.00085562898311764
+        ],
+        "reference": [
+          6.304499693214894e-05,
+          7.000900804996491e-05,
+          6.22434075921774e-05
+        ]
+      },
+      "prefilter_over_reference_ratio": 13.571719006323303,
+      "prefilter_stats_including_warmup": {
+        "calls": 31,
+        "fallback_calls": 0,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {},
+        "fallback_wall_seconds": 0.0,
+        "fast_returns": 31,
+        "native_calls": 8184,
+        "native_errors": 0,
+        "native_wall_seconds": 0.024659241549670696,
+        "quantize_wall_seconds": 0.0002889407332986593,
+        "total_wall_seconds": 0.026902704732492566
+      },
+      "prepare_wall_seconds": 0.000218698987737298,
+      "rounds": 3,
+      "rows": 8,
+      "synthetic_input_sha256": "d688452559ef3e1ff4b8a51a4232a574ba7e112b8df55bc9ee5a5575d6bc48f5",
+      "warmups_each": 1,
+      "width": 128
+    },
+    {
+      "calls_per_round_each": 10,
+      "cells": 33,
+      "exact_logit_words_equal": true,
+      "logit_columns": 64,
+      "median_per_call_seconds": {
+        "prefilter": 0.00011880130041390658,
+        "reference": 7.328910287469625e-05
+      },
+      "mode": "first_cell_requires_f64",
+      "per_call_samples_seconds": {
+        "prefilter": [
+          0.00011880130041390658,
+          0.00013410288374871016,
+          0.0001173374941572547
+        ],
+        "reference": [
+          7.328910287469625e-05,
+          7.336931303143501e-05,
+          7.18885101377964e-05
+        ]
+      },
+      "prefilter_over_reference_ratio": 1.6209954243405513,
+      "prefilter_stats_including_warmup": {
+        "calls": 31,
+        "fallback_calls": 31,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {
+          "uncertain_support": 31
+        },
+        "fallback_wall_seconds": 0.002351407427340746,
+        "fast_returns": 0,
+        "native_calls": 31,
+        "native_errors": 0,
+        "native_wall_seconds": 0.00013564596883952618,
+        "quantize_wall_seconds": 0.0002947715111076832,
+        "total_wall_seconds": 0.003835117444396019
+      },
+      "prepare_wall_seconds": 0.0004017420578747988,
+      "rounds": 3,
+      "rows": 8,
+      "synthetic_input_sha256": "456491654aebbdc674c27bc85ee42ca837f345d330e8537163e97f9e9ee52bea",
+      "warmups_each": 1,
+      "width": 128
+    },
+    {
+      "calls_per_round_each": 10,
+      "cells": 33,
+      "exact_logit_words_equal": true,
+      "logit_columns": 64,
+      "median_per_call_seconds": {
+        "prefilter": 0.0064772273879498245,
+        "reference": 0.0008077763952314854
+      },
+      "mode": "all_outside",
+      "per_call_samples_seconds": {
+        "prefilter": [
+          0.0064772273879498245,
+          0.00649096209090203,
+          0.005937142879702151
+        ],
+        "reference": [
+          0.0008077763952314854,
+          0.0008725587045773864,
+          0.0007591824047267437
+        ]
+      },
+      "prefilter_over_reference_ratio": 8.018589582694648,
+      "prefilter_stats_including_warmup": {
+        "calls": 31,
+        "fallback_calls": 0,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {},
+        "fallback_wall_seconds": 0.0,
+        "fast_returns": 31,
+        "native_calls": 65472,
+        "native_errors": 0,
+        "native_wall_seconds": 0.1867741011083126,
+        "quantize_wall_seconds": 0.0005309104453772306,
+        "total_wall_seconds": 0.19555188133381307
+      },
+      "prepare_wall_seconds": 0.00028678704984486103,
+      "rounds": 3,
+      "rows": 64,
+      "synthetic_input_sha256": "533e39bdb5d90f940081635f1a63a778f9303befbd50064bab4830c330a07cec",
+      "warmups_each": 1,
+      "width": 128
+    },
+    {
+      "calls_per_round_each": 10,
+      "cells": 33,
+      "exact_logit_words_equal": true,
+      "logit_columns": 64,
+      "median_per_call_seconds": {
+        "prefilter": 0.00040802338626235726,
+        "reference": 0.0003554661059752107
+      },
+      "mode": "first_cell_requires_f64",
+      "per_call_samples_seconds": {
+        "prefilter": [
+          0.00041392650455236436,
+          0.00040802338626235726,
+          0.00039902671705931424
+        ],
+        "reference": [
+          0.0003549220971763134,
+          0.00035734360571950676,
+          0.0003554661059752107
+        ]
+      },
+      "prefilter_over_reference_ratio": 1.1478545476029487,
+      "prefilter_stats_including_warmup": {
+        "calls": 31,
+        "fallback_calls": 31,
+        "fallback_exceptions": 0,
+        "fallback_reasons": {
+          "uncertain_support": 31
+        },
+        "fallback_wall_seconds": 0.011127063538879156,
+        "fast_returns": 0,
+        "native_calls": 31,
+        "native_errors": 0,
+        "native_wall_seconds": 0.00011938763782382011,
+        "quantize_wall_seconds": 0.00046682427637279034,
+        "total_wall_seconds": 0.012631351826712489
+      },
+      "prepare_wall_seconds": 0.0003592418506741524,
+      "rounds": 3,
+      "rows": 64,
+      "synthetic_input_sha256": "6bdcd69f4bbd1a34474b7ef21a91d6a831db98687037c3022506804e86bdb36e",
+      "warmups_each": 1,
+      "width": 128
+    }
+  ],
+  "benchmark_scope": "Synthetic component only; no model inference or training speed claim",
+  "candidate_file_reads": 0,
+  "completed": true,
+  "cpu_seconds": 0.42185840399999996,
+  "environment": {
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.12.3",
+    "scipy": "1.17.0",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "threadpools": [
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas",
+        "version": "0.3.30"
+      }
+    ]
+  },
+  "field_source": {
+    "bytes": 8344,
+    "sha256": "38b235a5dff9c8620a5af6628eefca4f4d75f0804d9739264a3be58a6c6efa91"
+  },
+  "functional": {
+    "errors": 0,
+    "failures": 0,
+    "passed": true,
+    "tests_run": 16
+  },
+  "max_internal_seconds": 60,
+  "maximum_rss_kib": 62976,
+  "model_calls": 0,
+  "native_artifact": {
+    "bytes": 13760,
+    "sha256": "e0b84235a517a42c8659c9cc20e36d6a92b4d48446c495a056d241bb5e1bb001"
+  },
+  "native_evaluate_calls_completed": 76464,
+  "native_evaluate_calls_started": 76464,
+  "native_load_wall_seconds": 0.0002813260070979595,
+  "native_recompilations": 0,
+  "new_model_or_quality_samples": 0,
+  "passed": true,
+  "real_panel_reads": 0,
+  "schema": "pft.hia-prefilter.synthetic-check.v1",
+  "source_manifest": {
+    "bytes": 1233,
+    "sha256": "80e435e7df427e2bb7b6c55831568fcdcd988deb4645125f0dc4907b2ffeff13"
+  },
+  "sources": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 5493,
+      "sha256": "7b3f8c0de5d7d6785b9fed9a72d0881209a106607b0dc7acebc5e895885fecbe"
+    },
+    "prefilter.py": {
+      "bytes": 13950,
+      "sha256": "45eb4ae7b336a33e263d66375830c0d322c4f1853f1f58fadc41cbef9982a7e9"
+    },
+    "run_checks.py": {
+      "bytes": 8454,
+      "sha256": "66736d83b5e181e0d2c316b67e911a64306a8b14395ea3bcfcc7b11fb69885f2"
+    },
+    "synthetic.py": {
+      "bytes": 1207,
+      "sha256": "359caf2470edd2159be152deb027cf441988c3cb529e6e7b2ba4eaaca047b0ee"
+    },
+    "test_prefilter.py": {
+      "bytes": 13788,
+      "sha256": "e510c8ca32c396255ed6be3390647ec30d574b3d75dbd270d2e060be29be721c"
+    }
+  },
+  "wall_budget_exceeded": false,
+  "wall_seconds": 0.42612126911990345
+}
