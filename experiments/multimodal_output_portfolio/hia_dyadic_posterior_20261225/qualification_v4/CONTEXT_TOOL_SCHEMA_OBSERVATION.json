@@ -1,0 +1,19 @@
+{
+  "schema": "hepta-hia-context-budget-tool-metadata-observation-v1",
+  "observed_utc": "2026-12-25T19:57:02.801Z",
+  "discovered_catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "tool": "mcp__codex_apps__h_hia_context",
+  "description_exact": "Retain an immutable optimization context from permitted compiler/target profiles, a task objective, workload, budget and optional baseline. The server resolves profiles and samples target facts; a hardware observation is not a resource reservation. The objective selects what to optimize without changing HIA semantics or granting runtime authority. This tool is part of plugin `h`.\n\nMCP server instructions: Filesystem tools. File lines render as `N:hh|content`; `N:hh` is the line id edit tools target, and edit results are diffs with fresh ids, so edits chain without re-viewing files. Reuse returned content and ids; read complete relevant blocks, then act on them. Each response costs a round trip: first decide what you need next, then request every call that doesn't depend on another's result in that one response.\n\nCompute resource discovery: for substantial training, rendering, scientific or batch computation,...\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__h_hia_context(args: { baseline_program: { id: string; sha256: string; uri: string; } | null; budget: {\n  cost_policy: { id: string; sha256: string; uri: string; };\n  max_candidates: number /* minimum: 1, maximum: 4096 */;\n  // Unsigned decimal; server additionally enforces u64 range.\n  max_memory_bytes: string;\n  max_model_tokens: number /* minimum: 0, maximum: 100000000 */;\n  max_native_wall_ms: number /* minimum: 1, maximum: 3600000 */;\n  max_total_wall_ms: number /* minimum: 1, maximum: 86400000 */;\n}; catalog_sha256: string; compiler_profile: { id: string; sha256: string; }; objective: { id: string; sha256: string; uri: string; }; request_key: string; target_profile: { id: string; sha256: string; }; workload: { id: string; sha256: string; uri: string; }; }): Promise<CallToolResult<{ status?: \"completed\"; } | { status?: \"accepted\"; } | { status?: \"rejected\"; } | { status?: \"unknown\"; }>>; };\n```",
+  "extracted_declared_schema_limits": {
+    "max_total_wall_ms": {
+      "minimum": 1,
+      "maximum": 86400000
+    },
+    "max_native_wall_ms": {
+      "minimum": 1,
+      "maximum": 3600000
+    }
+  },
+  "limits_are_not_resource_reservation_or_execution_authority": true,
+  "resource_or_policy_mutations": 0
+}
