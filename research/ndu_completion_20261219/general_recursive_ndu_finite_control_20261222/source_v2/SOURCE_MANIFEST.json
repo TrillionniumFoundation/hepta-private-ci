@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.root.finite-recursive-ndu.source-manifest.v2",
+  "parent_v1_commit": "b7da6c063535931fa9515ba6f323a75bdbc13bc5",
+  "code_commit": "cd7c0e0ed62f6b765d6877261990cc7f940fd971",
+  "proof_commit": "586e8970403dadb936c20acfd3a3de94b30f82c7",
+  "files": {
+    "ndu_exact_arithmetic_v1.js": {
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f"
+    },
+    "finite_ndu_control_v1.js": {
+      "bytes": 12904,
+      "sha256": "711ae205a0624bfc2cef2e88dd074e99c2b71d36f1a28d35c7b3af77c6f266aa"
+    },
+    "finite_ndu_checks_v1.js": {
+      "bytes": 9646,
+      "sha256": "04a79143029135a5709ab75be94fb0b52cd484e7131ac63871c3fcbbfc441683"
+    },
+    "FINITE_RECURSIVE_NDU_ZH.md": {
+      "bytes": 16567,
+      "sha256": "686d712ca6e7807c5b8142841ec4cc1fc1d07d75d8019efb73587c6c90eea63b"
+    }
+  },
+  "unchanged_source_bindings": {
+    "commit": "b7da6c063535931fa9515ba6f323a75bdbc13bc5",
+    "path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/source_v1/SOURCE_BINDINGS.json",
+    "sha256": "1318d29ac4728740c1a05e819070930ffe4233c7ce2d701b2822d0659f0981ae"
+  },
+  "entry": "runFiniteNduChecksV1(makeFiniteNduControlV1, makeNduRationalV1)",
+  "load_order": [
+    "ndu_exact_arithmetic_v1.js",
+    "finite_ndu_control_v1.js",
+    "finite_ndu_checks_v1.js"
+  ],
+  "expected_vector": {
+    "requests": 22,
+    "complete": 14,
+    "rejected": 8,
+    "actions": 44,
+    "atoms": 56,
+    "states": 33,
+    "policies": 10,
+    "q32_products": 6,
+    "neural_units": 2
+  },
+  "scope": "One fixed20-case pure JavaScript call; all22 API observations persisted; no model, H, host IO, old qualification or LP replay.",
+  "independent_delta_review_required": true,
+  "actual": null
+}
