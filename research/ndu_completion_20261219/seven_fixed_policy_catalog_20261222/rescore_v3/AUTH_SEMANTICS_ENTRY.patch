@@ -1,0 +1,30 @@
+--- a/run_rescore.py
++++ b/run_rescore.py
+@@ -140,7 +140,7 @@
+     auth = json.loads(checked(args.authorization, auth_pin))
+     need(auth["schema"] == "hepta.seven-fixed-rescore.authorization.v1"
+          and auth["source_root"] == str(SOURCE) and auth["output"] == str(OUTPUT)
++         and auth["source_review_complete"] is True and auth["automatic_retry"] is False
+-         and auth["runtime_preflight_complete"] is True and auth["automatic_retry"] is False
+          and auth["work_seconds"] == 240 and auth["final_seconds"] == 280
+          and type(auth["source_publication"]) is str and len(auth["source_publication"]) == 40
+          and all(c in "0123456789abcdef" for c in auth["source_publication"]),
+@@ -149,7 +149,7 @@
+     record = dict(schema="hepta.seven-fixed-endpoint-rescore.result.v1", source_revision=3, passed=False,
+                   first_error=None, final_errors=[], outputs={}, source_before={}, source_after={},
+                   input_before={}, input_after={}, current_epoch=None, study=None,
++                  authorization=auth, authorization_pin=auth_pin, runtime_preflight_status="not_started")
+-                  authorization=auth, authorization_pin=auth_pin)
+     sources, input_paths, expected_inputs, artifacts = {}, {}, {}, {}
+     epoch, study, rounding, np, torch, q = None, None, None, None, None, None
+     try:
+@@ -205,7 +205,9 @@
+         from rescore_runtime import Epoch
+         epoch = Epoch(SOURCE, OUTPUT, historical, plan["current_system"], start + 240, start + 280)
+         record["current_epoch"] = epoch.obs
++        record["runtime_preflight_status"] = "started_in_this_H"
+         epoch.preflight()
++        record["runtime_preflight_status"] = "complete_in_this_H"
+         rounding = ctypes.CDLL(None).fegetround
+         rounding.argtypes, rounding.restype = [], ctypes.c_int
+         need(rounding() == 0, "FE_TONEAREST_before_import")

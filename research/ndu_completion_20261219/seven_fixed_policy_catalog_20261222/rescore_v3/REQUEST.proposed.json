@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.seven-fixed-rescore.request-template.v1",
+  "source_only": true,
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-seven-fixed-endpoint-rescore-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-seven-fixed-endpoint-rescore-282018167c22-v1/run_v1/pycache",
+      "/home/qian-qi/.cache/ndu-seven-fixed-endpoint-rescore-282018167c22-v1/source_v3/run_rescore.py",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-seven-fixed-endpoint-rescore-282018167c22-v1/AUTH.json",
+      "--authorization-sha256",
+      "<ROOT_ACTUAL_AUTH_SHA256>"
+    ],
+    "timeout_seconds": 300,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-seven-fixed-endpoint-rescore-current-epoch-282018167c22-v1-source3"
+  },
+  "expected_work": {
+    "contexts": 7546,
+    "batches": 119,
+    "linear_MAC": 4877975872,
+    "leaf_exp": 2414720,
+    "metric_scalar": 262699248,
+    "summary_contexts": 7546,
+    "reverse_calls": 0,
+    "updates": 0,
+    "random_draws": 0,
+    "root_log_calls": 0
+  },
+  "source_freeze": {
+    "bytes": 2933,
+    "sha256": "388f343bcafe6f272e258e57c4cba6205ed3d95a39e373ee59b9d67c393dc5c7"
+  },
+  "outputs": {
+    "root": "/home/qian-qi/.cache/ndu-seven-fixed-endpoint-rescore-282018167c22-v1/run_v1",
+    "success_files": 24,
+    "result": "RESULT.json",
+    "manifest": "MANIFEST.json"
+  },
+  "prerequisites": [
+    "Root full source review/publication and exact25-source-file materialization (23 payload plus freeze and admission manifest).",
+    "Root reviews expected18 file pins and their provenance. This H performs the actual18-file preflight before numerical imports and records its started/completed state; no future external runtime preflight is asserted.",
+    "Fill source_publication/source_manifest/source_review_complete only after actual source review/publication; hash the exact AUTH bytes. All25 paths stay fixed and are verified within the H.",
+    "No author execution or automatic retry. Root consumes layout4+module5, full24 outputs and real H gates; source_v1/source_v2 retained unexecuted."
+  ],
+  "actual_H": null,
+  "source_revision": 3,
+  "layout_qualification": {
+    "expected_names": [
+      "layout_cf_matches_np_load_copy",
+      "layout_flag_requires_bool",
+      "layout_stride_metadata_rejected",
+      "layout_payload_length_exact"
+    ],
+    "normal_returns": 1,
+    "specified_rejections": 3,
+    "synthetic_archives": 5,
+    "decode_calls": 5,
+    "legacy_np_load_calls": 2,
+    "legacy_copy_bytes": 96,
+    "generated_byte_cap": 8192,
+    "counts_against_original_decode_caps": true,
+    "model_calls": 0,
+    "file_IO": 0,
+    "scope": "Fixed C/F interpretation followed by C-copy; non-bool flag, stride field, and payload length reject. This is not new scientific qualification."
+  },
+  "module_qualification": {
+    "expected_names": [
+      "torch_virtual_exact_singletons",
+      "torch_virtual_clone_rejected",
+      "other_relative_module_rejected",
+      "module_static_dictionary_only",
+      "global_read_reservation_before_update"
+    ],
+    "normal_returns": 2,
+    "specified_rejections": 3,
+    "module_inspections": 5,
+    "synthetic_book_updates": 4,
+    "payload_file_reads": 0,
+    "model_calls": 0,
+    "scope": "Fixed real Torch singleton identity plus static lookup, other-relative rejection and shared pre-request budget; no sys.modules mutation or new model."
+  },
+  "runtime_wrapper_limits": {
+    "files": 1280,
+    "modules": 4096,
+    "read_calls": 12288,
+    "opens": 3072,
+    "reader_shard_opens": 512,
+    "reader_count": 6,
+    "bytes": 2147483648
+  }
+}

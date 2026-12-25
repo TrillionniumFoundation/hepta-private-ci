@@ -1,0 +1,69 @@
+--- a/run_rescore.py
++++ b/run_rescore.py
+@@ -12,7 +12,7 @@
+ import traceback
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-seven-fixed-endpoint-rescore-282018167c22-v1")
++SOURCE, OUTPUT = ROOT / "source_v3", ROOT / "run_v1"
+-SOURCE, OUTPUT = ROOT / "source_v2", ROOT / "run_v1"
+ IO = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+ WRITES = dict(reserved_bytes=0, returned_bytes=0, files={}, attempts=[], cleanup_errors=[])
+ FINAL_DEADLINE = float("inf")
+@@ -140,16 +140,16 @@
+     auth = json.loads(checked(args.authorization, auth_pin))
+     need(auth["schema"] == "hepta.seven-fixed-rescore.authorization.v1"
+          and auth["source_root"] == str(SOURCE) and auth["output"] == str(OUTPUT)
++         and auth["source_review_complete"] is True and auth["automatic_retry"] is False
+-         and auth["runtime_preflight_complete"] is True and auth["automatic_retry"] is False
+          and auth["work_seconds"] == 240 and auth["final_seconds"] == 280
+          and type(auth["source_publication"]) is str and len(auth["source_publication"]) == 40
+          and all(c in "0123456789abcdef" for c in auth["source_publication"]),
+          "actual_Root_authorization")
+     OUTPUT.mkdir(parents=True, exist_ok=False)
++    record = dict(schema="hepta.seven-fixed-endpoint-rescore.result.v1", source_revision=3, passed=False,
+-    record = dict(schema="hepta.seven-fixed-endpoint-rescore.result.v1", source_revision=2, passed=False,
+                   first_error=None, final_errors=[], outputs={}, source_before={}, source_after={},
+                   input_before={}, input_after={}, current_epoch=None, study=None,
++                  authorization=auth, authorization_pin=auth_pin, runtime_preflight_status="not_started")
+-                  authorization=auth, authorization_pin=auth_pin)
+     sources, input_paths, expected_inputs, artifacts = {}, {}, {}, {}
+     epoch, study, rounding, np, torch, q = None, None, None, None, None, None
+     try:
+@@ -166,7 +166,7 @@
+         record["source_before"] = {name: pin(raw) for name, raw in source_raw.items()}
+         plan = json.loads(source_raw["RESCORE_PLAN.json"])
+         need(auth["profile"] == plan["profile"] and plan["source_root"] == str(SOURCE)
++             and plan["output"] == str(OUTPUT) and plan["source_revision"] == 3
+-             and plan["output"] == str(OUTPUT) and plan["source_revision"] == 2
+              and len(plan["columns"]) == 7, "fixed_seven_plan")
+         column_sources(plan, json.loads(source_raw["COLUMNS_CATALOG.json"]),
+                        json.loads(source_raw["SAME_MU_ACTUAL_MANIFEST.json"]),
+@@ -205,7 +205,9 @@
+         from rescore_runtime import Epoch
+         epoch = Epoch(SOURCE, OUTPUT, historical, plan["current_system"], start + 240, start + 280)
+         record["current_epoch"] = epoch.obs
++        record["runtime_preflight_status"] = "started_in_this_H"
+         epoch.preflight()
++        record["runtime_preflight_status"] = "complete_in_this_H"
+         rounding = ctypes.CDLL(None).fegetround
+         rounding.argtypes, rounding.restype = [], ctypes.c_int
+         need(rounding() == 0, "FE_TONEAREST_before_import")
+@@ -230,6 +232,9 @@
+         record["study"]["layout_qualification"] = {}
+         layout.run(record["study"]["decode"], start + 240, record["study"]["layout_qualification"])
+         need(list(layout.NAMES) == plan["layout_qualification"]["expected_names"], "fixed_layout_cases")
++        record["study"]["module_qualification"] = {}
++        layout.run_modules(epoch, start + 240, record["study"]["module_qualification"])
++        need(list(layout.MODULE_NAMES) == plan["module_qualification"]["expected_names"], "fixed_module_cases")
+         prepared = study.prepare(input_raw, plan, record["study"])
+         epoch.snapshot("before")
+         need(time.monotonic() < start + 240, "work_deadline_before_scores")
+@@ -273,6 +278,8 @@
+         and record["study"] is not None and tuple(record["study"]["completed"]) == study.ORDER
+         and record["study"]["layout_qualification"]["passed"] is True
+         and record["study"]["layout_qualification"]["first_error"] is None
++        and record["study"]["module_qualification"]["passed"] is True
++        and record["study"]["module_qualification"]["first_error"] is None
+         and len(record["outputs"]) == 22 and q is not None
+         and record["qualification_after"] == {k: q[k] for k in ("result", "manifest")}
+         and not IO["cleanup_errors"] and not WRITES["cleanup_errors"])
