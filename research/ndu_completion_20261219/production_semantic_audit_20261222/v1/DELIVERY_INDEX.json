@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.production-semantic-audit-delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "suggested_publication_prefix": "research/ndu_completion_20261219/production_semantic_audit_20261222/v1/",
+  "fixed_refs": {
+    "main": "cc50d7e0cabefe53f9da8f02d29b139f72107122",
+    "research": "39c0ecdfb3911a9d9fbd79f74802e4cf6f6cb232"
+  },
+  "manifest": {
+    "relative": "MANIFEST.json",
+    "blob_sha": "740e4dbbea89b4523c1189b5e5975b9eb680799c",
+    "bytes": 6581,
+    "sha256": "56efe80ad73a7eeace6f927e1579b66a24fa9a6a69188f4bc4839cb1db145fe6",
+    "lines": 224
+  },
+  "payloads": [
+    {
+      "relative": "SEMANTIC_CALL_CHAIN_ZH.md",
+      "blob_sha": "7415d49d92240dbabb23026dfd0754136954bcc7",
+      "bytes": 22951,
+      "sha256": "3ff9891835e572a6e315c77eacae4cae72ea135707811091ab231c23bbb3aeb7",
+      "lines": 140,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "CURRENT_RESEARCH_STATUS_DELTA_ZH.md",
+      "blob_sha": "4d214fe50b7980fbc44ace0b3d4d309c1358da0e",
+      "bytes": 3332,
+      "sha256": "efe0816b63b335112aad146e7601a140cf1da484e7418a4282bee6713f91d655",
+      "lines": 17,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "CELL_JOIN_NARROW_REVIEW_ZH.md",
+      "blob_sha": "623222779d59d41aedf270b280e38ce3cd77a00e",
+      "bytes": 7135,
+      "sha256": "6b18cae63ec6408c31f6aab309dfd7382f979399f7b99f5a2c585f4ee4a95445",
+      "lines": 69,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "READ_COVERAGE.json",
+      "blob_sha": "33d6ce5507502e466b6e697671b32b3fc58ba809",
+      "bytes": 158675,
+      "sha256": "d8b51bafc70d6e8b92329c3bb11e506f3578fc5b993a222762e94e1b7d77c114",
+      "lines": 333,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "EVIDENCE_BRANCH_DELTAS.json",
+      "blob_sha": "866976e74e19d44e2aef87dcd6fbdad1c38cdd85",
+      "bytes": 76660,
+      "sha256": "ce5c488c56a2060aeb627b235fc53d928e8612cb8e091ce386bc12da644f81de",
+      "lines": 378,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "MODULE_INVENTORY_01.tsv",
+      "blob_sha": "f64401bc8f8b0e46819631ce18229aa9a895bb26",
+      "bytes": 50820,
+      "sha256": "f8c6711407248e1e3d1e0f55dd76629d781d3a84bbc3fefe5c882dff86045f18",
+      "lines": 281,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "MODULE_INVENTORY_02.tsv",
+      "blob_sha": "0a51b730915ece800bda55af2fb4dd54aa0cd83a",
+      "bytes": 46692,
+      "sha256": "d2e2c3ca86cf391fd60903b8976535e41d60fc18747e77d4308229b803ab6d21",
+      "lines": 262,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "AUDIO_FIXTURE_SPLIT_REVIEW.json",
+      "blob_sha": "65d0683128b474d41b58a1b17dd1217196e6bedc",
+      "bytes": 1646,
+      "sha256": "e60728803aa855008d6debb6faecb5483e713a1635941d3531251d565088de19",
+      "lines": 47,
+      "full_readback": "full_equal"
+    }
+  ],
+  "total_files_including_manifest": 9,
+  "total_bytes_including_manifest": 374492,
+  "publication_groups": [
+    [
+      "SEMANTIC_CALL_CHAIN_ZH.md",
+      "CURRENT_RESEARCH_STATUS_DELTA_ZH.md",
+      "CELL_JOIN_NARROW_REVIEW_ZH.md",
+      "AUDIO_FIXTURE_SPLIT_REVIEW.json"
+    ],
+    [
+      "READ_COVERAGE.json"
+    ],
+    [
+      "EVIDENCE_BRANCH_DELTAS.json"
+    ],
+    [
+      "MODULE_INVENTORY_01.tsv"
+    ],
+    [
+      "MODULE_INVENTORY_02.tsv"
+    ]
+  ],
+  "ready_to_publish_review_only": true,
+  "production_code_change_in_this_bundle": false,
+  "important_results": [
+    "Research retains the same-run feasible NDU receipt and prevents rejected-candidate reinjection; main differs. No duplicate patch.",
+    "Historical 59395 three exact regressions passed; current full product/runner has later changes. Current signed-test source was directly rejoined byte-for-byte to historical source.",
+    "Concrete real invocation / per-step provider and end-to-end multimodal numerical provenance remain the highest-value integration work.",
+    "Cell candidate narrow interface review preserves readback/currentness and original execution/completion; not whole-package or actual-test approval.",
+    "Side review of audio fixture macro split independently reconstructed 4 hunks +10/-2 and preserved the remaining test source."
+  ],
+  "final_historical_signed_join": {
+    "sha": "c068b1e7a21215c6e62771ed132c7c6bd4187fe7",
+    "contentMatchesCurrent": true
+  },
+  "boundary": {
+    "inventory_and_semantic_coverage_separate": true,
+    "full_repository_semantic_read": false,
+    "all_current_head_tests_passed": false,
+    "no_private_receipt_replay_path_demonstrated": true,
+    "new_model_or_test_execution": false,
+    "H_dispatches": 0,
+    "host_writes": 0,
+    "ref_writes": 0
+  }
+}
