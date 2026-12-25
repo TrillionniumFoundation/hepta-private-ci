@@ -111,21 +111,27 @@ python3 -B "$repo_dir/hia/validation_matrix.py" \
 These variables are explicit local inputs, not stored host paths. The workflow
 uses each runner's own temporary directory, run ID, attempt and consumer mode.
 
-## Superseding obsolete runs
+## Completing and superseding validation runs
 
-The existing workflow/PR-or-branch concurrency group is retained with
-`cancel-in-progress: true`. This workflow validates a candidate; it does not
-publish sequential deployment state or require every superseded commit to finish.
-A newer run therefore supersedes unfinished validation in the same existing
-group. Original runs and available logs remain identifiable. Cancellation is
-never accepted as a successful matrix result, and required check names and
-qualification stages do not change.
+The existing workflow/PR-or-branch concurrency group uses
+`cancel-in-progress: false`. An active qualification completes while GitHub
+retains the latest pending revision in that group. A new push can replace an
+older pending run; it does not automatically cancel the running qualification.
+Cancellation is never accepted as a successful matrix result. Required check
+names and qualification stages remain unchanged.
 
 The configuration follows
 [GitHub's concurrency semantics](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
-Artifact retention still runs under the existing `always()` conditions when
-GitHub permits the cancelled job to execute those steps; a run cancelled before
-receiving a runner cannot invent artifacts.
+If an obsolete run must be cancelled, identify its exact candidate and preserve
+its available evidence first. Cancellation can leave an `always()` aggregate
+queued; verify the run's terminal status before treating the group as released.
+GitHub's
+[force-cancel endpoint](https://docs.github.com/en/rest/actions/workflow-runs#force-cancel-a-workflow-run)
+is available when normal cancellation does not finish that identified run.
+
+Artifact retention uses the existing `always()` conditions when GitHub permits
+those steps to execute. A run cancelled before receiving a runner has no
+execution artifacts to preserve.
 
 ## Remaining host boundary
 
