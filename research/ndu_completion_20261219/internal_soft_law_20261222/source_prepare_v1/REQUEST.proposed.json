@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.internal-soft-law.source-prepare-request.v1",
+  "source_only": true,
+  "execution_ready": false,
+  "Root_only_dispatch": true,
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "cwd": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/source_prepare_v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/source_prepare_v1/materialize_sources.py",
+      "--source-bytes",
+      "13622",
+      "--source-sha256",
+      "387f6cf03e8000e42da54d31ef28f5d9185da32a0e1cb37856c17f555d7fb467"
+    ],
+    "timeout_seconds": 60,
+    "memory_max_bytes": 134217728,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-internal-soft-law-source-prepare-282018167c22-v1"
+  },
+  "inputs": [
+    {
+      "relative": "materialize_sources.py",
+      "path": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/source_prepare_v1/materialize_sources.py",
+      "bytes": 13622,
+      "sha256": "387f6cf03e8000e42da54d31ef28f5d9185da32a0e1cb37856c17f555d7fb467",
+      "blob_sha": "d47400df0a6cfb9407bf97558e26f600a4b9aaa3"
+    },
+    {
+      "relative": "SOURCE_BUNDLE.json",
+      "path": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/source_prepare_v1/SOURCE_BUNDLE.json",
+      "bytes": 355278,
+      "sha256": "bdcaef3be5647b5440eaec9d8e241715c9379da5d9600415fd2da50a97c6cc54",
+      "blob_sha": "9be75536f42df3b5451024de9bb4117dbc43c3b3"
+    }
+  ],
+  "interpreter": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "before_after_required": true
+  },
+  "output": {
+    "execution_source_root": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/execution_source_v1",
+    "source_files": 32,
+    "source_bytes": 322741,
+    "report_root": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/source_prepare_result_v1",
+    "normal_reports": [
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "late_failure_report": "FINALIZATION_FAILED.json",
+    "directory_creation": "entry creates both output directories,exist_ok=false; Root must not precreate them",
+    "file_creation": "O_EXCL|O_NOFOLLOW,0600; directories0700"
+  },
+  "original_map": {
+    "name": "internal_soft_law_execution_v1/MATERIALIZATION_MAP.json",
+    "blob_sha": "09872f37590f4c707f0a921e318a3bb0b1659d32",
+    "bytes": 10512,
+    "sha256": "7551b77520c4f15c4457cd1921e2e0ee7b39de50bc45d5ff953295f1296a8a9e",
+    "lines": 1,
+    "readback": "full_equal"
+  },
+  "original_execution_source_freeze": {
+    "name": "internal_soft_law_execution_v1/SOURCE_FREEZE.json",
+    "blob_sha": "f5b93c25e713345e51cebf4f6edee1307f8b25bc",
+    "bytes": 4582,
+    "sha256": "b92d6ecf126ed5ac198c1d27006656d78ffac16facb43f3f323a6f37d2cd54d9",
+    "lines": 1,
+    "readback": "full_equal"
+  },
+  "original_execution_source_manifest": {
+    "name": "internal_soft_law_execution_v1/SOURCE_MANIFEST.json",
+    "blob_sha": "bd632365286734ef28a95d808b47e6498c7ddc2f",
+    "bytes": 7007,
+    "sha256": "b4e7373bb12319d4d977b863fdd666ada4d76ecc7906175889eeec7b9e76733a",
+    "lines": 1,
+    "readback": "full_equal"
+  },
+  "bounds": {
+    "H_seconds": 60,
+    "work_seconds": 45,
+    "final_seconds": 55,
+    "memory_bytes": 134217728,
+    "cpu_pct": 100,
+    "read_opens": 80,
+    "read_calls": 256,
+    "read_reserved_bytes": 33554432,
+    "max_read_file": 8388608,
+    "write_attempts": 35,
+    "write_calls": 128,
+    "total_write_bytes": 2097152,
+    "max_source_member_bytes": 65536,
+    "max_report_bytes": 1048576,
+    "directory_sync_opens": 8,
+    "inventory_entries": 32,
+    "max_runtime_source_bytes": 322741
+  },
+  "preconditions": [
+    "Root verifies and creates only the two declared prepare inputs at the fixed source_prepare_v1 paths; no source files are parsed/imported/executed.",
+    "Root confirms fixed source_prepare_result_v1 and execution_source_v1 do not already exist. Existing names are errors and are never deleted or overwritten.",
+    "Use the exact request and same idempotency key once. Preserve every partial target and actual result on failure; no automatic retry."
+  ],
+  "acceptance": [
+    "Actual integer zero and full H/EOF/terminal receipts.",
+    "RESULT.passed true, all32 files_before==files_after and exact final inventory.",
+    "Two prepare inputs and interpreter full SHA/st_dev/ino/mode/nlink/uid/gid/size/mtime_ns/ctime_ns unchanged within this run.",
+    "Original execution source files equal the unmodified final map; Root then reads complete materialized sources before qualification/capture."
+  ],
+  "non_actions": [
+    "no candidate import/compile/exec",
+    "no model/LP/RNG/training",
+    "no changes to old43 artifacts",
+    "no H qualification or capture dispatch"
+  ],
+  "actual_H": null
+}
