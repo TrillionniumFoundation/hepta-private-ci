@@ -1,6 +1,7 @@
 //! Additional checks through the real CURRENT-fenced rank owner.
 //! Existing storage, socket, revocation and complete product-path tests remain.
 use super::*;
+use pretty_assertions::assert_eq;
 
 fn repeated_items(values: &[CognitiveContextItem], count: usize) -> Vec<CognitiveContextItem> {
     (0..count)
