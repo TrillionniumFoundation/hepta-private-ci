@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.root.recovery-index.v119",
+  "prefix": "research/ndu_completion_20261219/continuation_119",
+  "parent_checkpoint": {
+    "commit": "b47c0693f27d11adbb5cfc422434c590179eba46",
+    "path": "research/ndu_completion_20261219/continuation_118/ROOT_RECOVERY_INDEX_118.json"
+  },
+  "keys": 106,
+  "missing": [],
+  "packs": [
+    {
+      "path": "research/ndu_completion_20261219/continuation_119/ACTIVE_01.json",
+      "bytes": 742194,
+      "sha256": "0879dafba7eb61f97a41e1fe9127f2991a6e52b988fd1b6cf11a25dbe2b4a615"
+    },
+    {
+      "path": "research/ndu_completion_20261219/continuation_119/ACTIVE_02.json",
+      "bytes": 737488,
+      "sha256": "d6e564e18f0d01fd7a5504bc402c511c1cf7ca302a68b0f45078079136225dbc"
+    },
+    {
+      "path": "research/ndu_completion_20261219/continuation_119/ACTIVE_03.json",
+      "bytes": 250854,
+      "sha256": "ca5cdaec28cc9cda7f95d92102d420e8361086ebbe629fe59a9e5c04ac34513c"
+    }
+  ],
+  "worker13_status": "closed_cancelled_do_not_replay",
+  "canonical_law_status": "closed_exit0_all9_producer_readback_root_full_large_transport_pending",
+  "new_H_must_not_replay": true,
+  "packs_ref": "7ac0a64a184b0a1bc598802b668c91fa2e07974d",
+  "research_ref": "research/ndu-completion-control-20261219-ec2b",
+  "recovery": "Restore parent118 only if needed, then these106 values. Both v13 and canonical-law H are terminal and must never be replayed. Resume full canonical output collection and the independent due12 / Native work."
+}
