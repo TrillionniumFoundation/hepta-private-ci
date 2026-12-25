@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.promised-risk.prefreeze-review.v1",
+  "source_manifest_sha256": "34e13ff35149d3e77fa3441e2f0ecd5422cb54faabb9529e9d33aaed63900093",
+  "files": 13,
+  "python_files_ast_checked": 9,
+  "json_parse_checked": true,
+  "codespell": "unavailable; not executed or passed",
+  "scientific_imports": 0,
+  "scientific_executions": 0,
+  "benchmark_rows_read": 0,
+  "original_28_before_kernel_plus_5_later_count_ast_confirmed": true,
+  "additional_production_branch_cost_fixtures": 2,
+  "additional_resource_refusal_checks": 4,
+  "original_core_and_primary_law_unchanged": true,
+  "changes": [
+    {
+      "file": "PREFREEZE_REVIEW_ZH.md",
+      "new": true,
+      "candidate_sha256": "382fd1f5aa09d8a9a0cba6aa5e1c88bc1cd69b5a301376378c740a290df359b9"
+    },
+    {
+      "file": "PROTOCOL.json",
+      "new": true,
+      "candidate_sha256": "f22883e57309d9f47b9c234e535685288ccbda2c34346ad76cf6b053c644988f"
+    },
+    {
+      "file": "SOURCE_PROVENANCE.json",
+      "new": true,
+      "candidate_sha256": "b8620744585ce9815b194a3bb07ea5b436a4eaa9b60956b9ccdbf7dfde3aff7a"
+    },
+    {
+      "file": "THEORY_ZH.md",
+      "initial_sha256": "3c6c3a2356d72de5552a959a1eb54333a19e0bbe1ba18444f7b06397375978a7",
+      "candidate_sha256": "386a05e7537ef3863e0599ac6556d2a7d4803ede85895e1117796138c6e1f7c2",
+      "changed": true
+    },
+    {
+      "file": "frozen_driver.py",
+      "initial_sha256": "20ccbe478c3730bcc7dca83d72c8a8e17547d28ad643d1413dabfdfd50629790",
+      "candidate_sha256": "20ccbe478c3730bcc7dca83d72c8a8e17547d28ad643d1413dabfdfd50629790",
+      "changed": false
+    },
+    {
+      "file": "promised_risk.py",
+      "initial_sha256": "cdf65be9a08390f2a2d62c3d30b1a4888b95c3976c89b1e3ad41edd48460db72",
+      "candidate_sha256": "cdf65be9a08390f2a2d62c3d30b1a4888b95c3976c89b1e3ad41edd48460db72",
+      "changed": false
+    },
+    {
+      "file": "qualification_contracts.py",
+      "initial_sha256": "72b4e4f10519729c4aa0444578d41a7bee50fb0d9c43d5d7a7bf63da3ef55cd1",
+      "candidate_sha256": "d3c434d1b75d59de9a2377c9dc659f09bc61215e60c0ffd2e61fafff5b226337",
+      "changed": true
+    },
+    {
+      "file": "qualification_edges.py",
+      "new": true,
+      "candidate_sha256": "0d133155b040d64f22a519c1207ad7777c9223aeaf7557b1fc17f3619e0743a0"
+    },
+    {
+      "file": "qualification_laws.py",
+      "initial_sha256": "a9a638f28c6111e7fffbbf21a2f493ba94f247ec606d18c4ec40a76658158d56",
+      "candidate_sha256": "a9a638f28c6111e7fffbbf21a2f493ba94f247ec606d18c4ec40a76658158d56",
+      "changed": false
+    },
+    {
+      "file": "qualification_policies.py",
+      "initial_sha256": "391e1f4745d4be27673dd4399274ccc8e720802fa21771f8fd5a9c8910764ad5",
+      "candidate_sha256": "6b51e86b39742683479e611ca441563a1a0ebf63e72318611ba686e786c5b67c",
+      "changed": true
+    },
+    {
+      "file": "risk_contracts.py",
+      "initial_sha256": "8c68dbe629264fc6c592e4cf23d5a62f952a46f5ed758e2d5f5da648c24d8965",
+      "candidate_sha256": "8c68dbe629264fc6c592e4cf23d5a62f952a46f5ed758e2d5f5da648c24d8965",
+      "changed": false
+    },
+    {
+      "file": "upstream/weighted_implicit_feedback.py",
+      "initial_sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd",
+      "candidate_sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd",
+      "changed": false
+    },
+    {
+      "file": "verify_promised_risk.py",
+      "initial_sha256": "7006c7921753275f8bb4774016c04c4a2fd7dddb0692b7d235865b1d9444bf5b",
+      "candidate_sha256": "c107b0b39d07d31582cd1773b099cf0665bb0b82da03d04933613cf006f7cd71",
+      "changed": true
+    }
+  ],
+  "findings": [
+    "No blocking formula or core assembly problem found within the fixed finite deterministic contract.",
+    "Prefreeze coverage gap closed: branch-dependent external fee factors are now tested through production compilation.",
+    "Prefreeze retention gap closed: complete-policy/budget comparisons and refusal attempts are journaled before assertions.",
+    "Resource-guard behavior now has bounded source-level cases, including a temporary mock record limit rather than 20001 expensive backups."
+  ],
+  "limitations": [
+    "This artifact is a static source review and preparation, not a scientific qualification result.",
+    "The modified qualification/protocol additions require final root read review and complete source publication before the single first run.",
+    "Known-law finite deterministic profile; no learned posterior or neural parameter training is established."
+  ]
+}
