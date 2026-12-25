@@ -1,0 +1,225 @@
+{
+  "schema": "hepta.selected-context-baseline.fixed-two-fit-work-plan.v1",
+  "status": "source only; qualification actual and both training results unknown",
+  "comparison": {
+    "seed": 1103,
+    "steps_per_arm": 600,
+    "batch_size": 64,
+    "contexts": 1078,
+    "arm": "joint",
+    "objective": "root_moment_eta5",
+    "same_batch_sha256": "a2e6554ac42e14a717424757aa9cdae593bdb6251eb8a1beca990f10a25dab32",
+    "same_optimizer": true,
+    "same_initial_parameters": 18,
+    "leaf_seed_per_arm": 1401103,
+    "arms": [
+      {
+        "name": "cv_n1",
+        "samples": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "cv_n2",
+        "samples": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "proposal_denominator": 1048576,
+    "adaptive_proposal": false,
+    "one_final_checkpoint_each": true,
+    "old_three_controls_rerun": false
+  },
+  "forward": {
+    "scope": "Dense linear forward MAC and explicit root-moment exp only. Reverse, optimizer, nonlinear primitives, reductions, validation, IO and wall/CPU are separate.",
+    "per_arm": [
+      {
+        "n": 1,
+        "contexts": 38400,
+        "per_context": 32768,
+        "train_MAC": 1258291200,
+        "score_MAC": 1393707392,
+        "total_MAC": 2651998592,
+        "train_exp": 192000,
+        "score_exp": 689920,
+        "total_exp": 881920,
+        "cv_scalar": 1075200
+      },
+      {
+        "n": 2,
+        "contexts": 38400,
+        "per_context": 59744,
+        "train_MAC": 2294169600,
+        "score_MAC": 1393707392,
+        "total_MAC": 3687876992,
+        "train_exp": 384000,
+        "score_exp": 689920,
+        "total_exp": 1073920,
+        "cv_scalar": 1843200
+      }
+    ],
+    "combined": {
+      "selected_linear_mac": 3552460800,
+      "full_score_linear_mac": 2787414784,
+      "total_linear_mac": 6339875584,
+      "selected_exp": 576000,
+      "full_score_exp": 1379840,
+      "total_exp": 1955840
+    },
+    "baseline_extra_forward": 0,
+    "baseline_extra_exp": 0,
+    "historical_cost_removed": false,
+    "observed_speedup": null
+  },
+  "control_variate": {
+    "formula": "raw_estimated_moment + b(x) * (1 - estimated_total_mass); one common b across all routes, stopped",
+    "source": "each arm's complete already-paid initial_training root_moment_eta5 vector",
+    "range": [
+      0,
+      2
+    ],
+    "negative_estimates": "retained and averaged directly; no clipping/log/rejection merely for sign",
+    "reduction_events_per_call": 25,
+    "scalar_count_per_context": "20*n + 8; sum/mean count matches the frozen CV kernel's registered convention",
+    "n1_scalar_attempted_returned": 1075200,
+    "n2_scalar_attempted_returned": 1843200,
+    "combined_scalar_attempted_returned": 2918400,
+    "baseline_gather_elements_per_arm": 38400,
+    "baseline_full_range_checks_per_arm": 2,
+    "baseline_hash_calls_per_arm": 604,
+    "baseline_hash_bytes_per_arm": 341696,
+    "baseline_full_value_and_id_bytes_per_observation": 17248,
+    "baseline_batch_value_bytes_per_step": 512,
+    "scope": "Counts register the explicit additional arithmetic only. Finite/type checks, detach/copies, JSON, hashing and scalar conversions are separately described; none are silently counted as free forward or reverse MAC.",
+    "variance_improvement_guarantee": false
+  },
+  "calls": {
+    "per_arm": {
+      "sampler": 600,
+      "torch_randint_calls": 3000,
+      "selected_evaluator": 600,
+      "backward": 600,
+      "Adam_step": 600,
+      "training_shape_checks": 602,
+      "complete_full_tree_objective": 34,
+      "full_tree_update_calls": 0,
+      "full_score_contexts": 2156,
+      "sampled_log_loss": 0,
+      "baseline_initial_table": 1,
+      "baseline_final_table_check": 1,
+      "api_file_checks": 6
+    },
+    "n1_random_words": 192000,
+    "n2_random_words": 384000,
+    "selected_linear_events_per_arm": 15000,
+    "cv_reduction_events_per_arm": 15000,
+    "combined_backward": 1200,
+    "combined_Adam_step": 1200
+  },
+  "ledgers": {
+    "selected": "Every core attempted/returned linear/exp event, CV scalar event, baseline batch value pin, all sampled words, raw/CV/mass estimates and first failure are saved in selected_work.jsonl. A core return followed by CV failure is separately visible.",
+    "fit": "Caller retains fit_work even on failure. Backward/Adam attempt precedes call and return follows it; interrupted calls are not silently complete.",
+    "scoring": "Observer records every original score_training call, contexts, planned MAC/exp and return. It does not invent partial inner full-tree costs.",
+    "shape": "602 metadata checks, each started/returned separately; metadata checks are not model MAC.",
+    "completed_updates": "Only validated and completed Adam updates count; partial/failure journals remain.",
+    "sampler": "600 attempted/returned sampler APIs on success, each with five randint calls. If an API fails internally, partial draw count is unknown; the five-call per-API upper bound remains, not a reported zero.",
+    "baseline": "Before and after rows contain the actual raw f64 values and int64 IDs pins; each step hashes its 64 gathered values. First observation is never reset.",
+    "api": "Three actually loaded API files are fully read before and after each arm using the same checked reader. An observation is saved even when the comparison throws; later API/baseline failure cannot overwrite an earlier algorithm error."
+  },
+  "runtime": {
+    "work_seconds": 7200,
+    "final_seconds": 7260,
+    "H_seconds": 7320,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "threads": 2,
+    "interop_threads": 1,
+    "critical_files_per_pass": 14,
+    "critical_passes": 2,
+    "critical_read_returned_bytes": 998606496,
+    "critical_reserved_bytes": 998606552,
+    "critical_opens": 28,
+    "critical_read_calls": 1002,
+    "critical_reader_cap_bytes": 2147483648,
+    "critical_reader_open_cap": 1024,
+    "critical_reader_read_call_cap": 8192,
+    "primary_original_files_per_pass": 3,
+    "primary_original_returned_bytes_both_passes": 15267218,
+    "scope": "Critical Reader is unchanged; ordinary three primary rereads remain. No 703-file/full-installed-metadata or whole stdlib attestation claim."
+  },
+  "source_inputs": {
+    "named_file_checks_normal": 64,
+    "named_read_attempt_cap": 64,
+    "named_byte_reservation_cap": 33554432,
+    "fixed_eighteen_roles_bytes": 528562,
+    "authorization_cap": 65536,
+    "qualification_result_cap": 4194304,
+    "api_repeat_checks": 12,
+    "api_repeat_bytes": 116612,
+    "named_returned_upper_bytes": 25090026,
+    "named_reserved_upper_bytes": 25090090,
+    "combined_explicit_normal_returned_upper_bytes": 1023696522,
+    "combined_explicit_reserved_upper_bytes": 1023696642,
+    "count_identity": "2 admission reads + 2*(18 fixed roles + entry + profile + AUTH + actual ten-test RESULT) + 6 primary-runtime reads + 12 per-arm API reads = 64.",
+    "qualification_result_read_twice": true,
+    "old_pair_review_read_twice": true,
+    "old_raw_selected_review_read_twice": true,
+    "reused_NPZ_IO": "Unchanged common.arrays decodes train and cohort once and the original generator/actor once per arm (six archive calls). These ZIP reads/copies are separate from the checked-file ledger.",
+    "reused_output_IO": "Original common.npz/dump/manifest write and re-read fixed outputs; not hidden inside forward MAC or the named-input IO counter.",
+    "actual_output_sizes": null
+  },
+  "output": {
+    "selected_journal_records_per_arm": 600,
+    "selected_journal_line_cap": 32768,
+    "selected_journal_byte_cap_per_arm": 19660800,
+    "combined_selected_journal_byte_cap": 39321600,
+    "outer_result_byte_cap": 4194304,
+    "success_files": 34,
+    "per_arm_success_files_including_manifest": 16,
+    "new_per_arm_file": "context_baseline.npz",
+    "top_level": [
+      "1103_batches.npz",
+      "CV_TRAINING_RESULT.json"
+    ],
+    "existing_fit_manifests": true,
+    "aggregate_output_hard_quota_claimed": false,
+    "note": "Original finite-array NPZ/dump/manifest behavior is retained; there is no new general output owner. Explicit byte caps cover the CV journal and outer RESULT, as in the parent fit."
+  },
+  "failure": {
+    "first_error_preserved": true,
+    "partial_fit_work_caller_owned": true,
+    "shape_failure_before_first_forward": true,
+    "failed_output_not_reused": true,
+    "automatic_retry": false,
+    "source_after_failure_nonzero": true,
+    "work_deadline": "Checked between original operations; an in-progress native call remains subject to the external H limit.",
+    "final_deadline": "Original shared 7200/7260/7320 second work/final/H window covers both arms; no per-arm clock reset.",
+    "pre_authorization_failure": "Nonzero before fresh output creation; no manufactured successful RESULT.",
+    "per_arm_final_invariants": "Baseline/API final observations run after partial failure; cleanup errors append without replacing primary. Successful fit RESULT/MANIFEST are written only after these observations.",
+    "first_arm_failure": "Second arm not_started; no retry or alternate seed."
+  },
+  "scientific_limits": {
+    "continuous_F64": true,
+    "probability_gradient": true,
+    "reward_gradient": true,
+    "proposal_gradient": false,
+    "physical_cost_through_probability": true,
+    "full_tree_reference_default_changed": false,
+    "physical_qplus_gradient": false,
+    "robust_or_external_acceptance": "not evaluated",
+    "candidate_selection": "fixed final step600",
+    "actual_H": null,
+    "context_baseline": "stopped; conditional unbiasedness in ideal finite probability calculus, not an optimal-baseline or finite-step convergence claim",
+    "sample_count_comparison": "Both configurations were fixed before their results. No checkpoint or winning-arm selection.",
+    "source_family": "Public shape-fixed selected core + frozen CV wrapper; original raw fit's guarded v1 core and historical actual result remain unchanged."
+  }
+}
