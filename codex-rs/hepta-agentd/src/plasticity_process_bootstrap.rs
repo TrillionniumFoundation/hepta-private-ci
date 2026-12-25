@@ -914,3 +914,7 @@ mod tests {
         assert!(existing_paths_alias(&left, &right).expect("identity check"));
     }
 }
+
+#[cfg(test)]
+#[path = "plasticity_process_bootstrap_lineage_tests.rs"]
+mod lineage_rejection_tests;
