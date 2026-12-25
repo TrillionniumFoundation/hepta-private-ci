@@ -358,6 +358,13 @@ clip 为1-Lipschitz。输入、参数各一次最近舍入，加最终一次舍�
    [Final 原件](results/metro_r4_final.json)中候选 `s1_n1_p0_c1` 的 NMSE 为 `0.2592799997`，基线为 `0.0897859336`；
    85 周中候选 10 周更好、75 周更差，`prespecified_source_development_positive=false`，实际采用基线，新头带来的改进为 0。
    它是资格结果之后修改的开发比较，不是项目级未见确认。后续独立域/时间块须另冻结，不能在本次 final 后重新选臂。
+   后续 [R5](PRED_DEVELOPMENT_R5_ZH.md)在 `dc9813dee7bab5f0116d6c55f91a53077cbfdad9` 冻结 31 源后单次完成：
+   保持 24 维/50 系数，仅换两个目标相位记忆坐标，selection 选 B；[final](results/metro_r5_final.json)
+   B/周基线 NMSE 为 0.07046172/0.08978593，双头 NMSE 都改善，双头 MAE 都变差，85 周为 41 胜/44 负。
+   它说明修正记忆提供的信息可改善这个开发任务，不构成跨域确认；所有原 R3/R4 结果保留。
+   [独立 HIA MEM 环](MEM_PHASE_RING_ZH.md)已完成真实编译、11 项门禁和完整成本：原生后解码异常的发布缺陷已修复，
+   冷恢复 338 步逐字节相同；完整包装在 d=4/64 的 2,048 事件为 48.4107/364.1515 ms，慢于本轮 deque。
+   它尚未接入已冻结 R5，接入须经过原 MEM owner、source/FinalUse 与 journal，并保持严格/可信状态路径的合同区别。
 4. **在一个累积 commit 组合 MEM/PRED/CTRL/ACT。** 先核 typed-owner、next-use、robust-credit、HCSN 与 HIA 集成的差异，
    只组合实际需要的原接口。MEM 留存迟到反馈依赖并用原退休/handoff fence；CTRL 使用完整 outcome/next-state 联合关系，
    把有限表结论接到真实 ticket、同一 carry 和完整策略费用；ACT 经原 TaskFlow 和效果提交。

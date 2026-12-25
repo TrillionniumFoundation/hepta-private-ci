@@ -3,6 +3,11 @@
 2026-12-25。整体七谱系判断、近期研究、数学条件和产品接入计划见
 [AUDIT_AND_PLAN_ZH.md](AUDIT_AND_PLAN_ZH.md)。本目录是该计划中已执行的数值切片。
 
+最新完成两项独立切片：R5 在不增加特征维数或参数个数的情况下替换两个目标相位记忆坐标，
+开发集 final NMSE 相对周基线降低约 21.52%，但双头 MAE 变差、85 周中 44 周更差；
+完整原件见[一次执行交付清单](results/metro_r5_delivery_manifest.json)。
+[MEM 目标相位环](MEM_PHASE_RING_ZH.md)另完成 11 项原生门禁和成本测量，尚未接入冻结 R5。
+
 ## 实际改变
 
 旧 SITE 研究已证明原49参数头的范围与投影会限制可达到的预测误差。
@@ -244,3 +249,45 @@ python -B research/seven_cell_20261224/vector_readout/test_simplex.py \
 
 这项边界实际绑定主 ELF 字节和导出入口；可信 Python/libc 依赖、原 source admission、参数 CURRENT
 及 FinalUse 仍需各自验证。它没有自动激活原 ordinary Reader，也没有把数值资格转成任务收益。
+
+## Metro R5：同维目标相位记忆的实际结果
+
+[R5 协议](PRED_DEVELOPMENT_R5_ZH.md)及 31 份执行源码在 `dc9813dee7bab5f0116d6c55f91a53077cbfdad9`
+冻结后单次运行。A 保持 R4 的 S1/N0/P0/C0；B 仅把两个交通量特征换为 `t−167h` 与 `t−162h`
+的历史坐标。两臂均为 24 维、2 个 head、50 个系数，共完成 2 个模型/4 个线性解。
+选择、检查、成本和预测摘要先冻结，再建立一次评分标记；原 R3/R4 文件与冻结源码未变。
+
+| 观察 | A | B | 周基线 |
+| --- | ---: | ---: | ---: |
+| selection NMSE | 0.26043142 | 0.08313039 | 0.11756179 |
+| final NMSE | 0.25258089 | 0.07046172 | 0.08978593 |
+| final 1h NMSE | 0.10513654 | 0.05513402 | 0.08650545 |
+| final 6h NMSE | 0.40002523 | 0.08578942 | 0.09306642 |
+| final 1h MAE，源单位 | 463.9591 | 323.0099 | 315.9035 |
+| final 6h MAE，源单位 | 963.0253 | 354.1114 | 318.8537 |
+
+预定 selection 规则选择并采用 B；final 的总体 NMSE 和双头 NMSE 均优于周基线，
+因此冻结的局部开发正判据通过。与此同时，B 的双头 MAE 都差于基线；85 个自然周中，
+相对周基线为 41 周更好/44 周更差，相对 A 为 83/2。这些周来自相关时间序列，不能视为独立试验。
+它是 R4 曝光后的表示开发实验，不是未见项目确认、普遍优势或 RSI。
+
+[原始 run](results/metro_r5_run.json)和[外层执行记录](results/metro_r5_execution_summary.json)
+分别为 3.5513 与 3.7698 秒；成本的完整范围及全部样本见[costs](results/metro_r5_costs.json)。
+两个全新进程各恢复 212 个后续端点，float/整数输出与完整末态逐字节相同。
+父进程 21,504 次与恢复子进程 424 次 native 调用主要来自核对/成本重放，不能说成训练迭代。
+完整 31 工件索引保留六个 NPZ 的身份；原 NPZ 仍在本任务 runner，不以重评分代替取回。
+
+## MEM：独立 HIA 目标相位状态原语
+
+[mem_phase_ring.hepta](mem_phase_ring.hepta)以显式 tick、period 和完整有界状态保存 168 行历史，
+逐小时完整时段输出上述两个目标对齐的 lag；缺口重新暖机，所有拒绝在首次双 buffer 写入之前完成。
+它只复制已编码 word，额外数值误差为零；动态归一化需要另一份状态合同。
+
+首轮通过后，独立审阅实际复现了包装在原生成功后解码异常仍发布状态的缺陷。
+修后先解码再发布、不确定失败使 owner 失效，新增门禁与原失败均保留。
+[当前 11 项门禁](results/mem_phase_tests_v2.json)包括真实 ABI 拒绝、边界、回绕、并发、异常及新进程恢复。
+[固定成本](results/mem_phase_benchmark_v2.json)每路径每维 2,048 事件：完整包装中位数为
+48.4107 ms（d=4）和 364.1515 ms（d=64），deque 为 2.6936/20.2146 ms。
+原生路径逐事件扫描全部 168d 状态，校验边界强于私有 deque，当前测量未显示加速。
+下一步由现有 MEM owner、source/FinalUse 和 journal 接管其实际持有与恢复，详见
+[合同、推导、原始失败与费用](MEM_PHASE_RING_ZH.md)。
