@@ -1,0 +1,66 @@
+{
+  "schema": "hepta-fixed-bellman-support-protocol-v1",
+  "request_id": "wsp25-7b12-known-law-bellman-support-v1",
+  "predecessor_source_freeze": "f750382884872b80bea78183010b29fc46d833b6e4b1dabbb9c396ce1e564c4b",
+  "predecessor_result": "b04c2b1618132f77acf7adbfb49e4db990f4215c6212bdf3335d8cff957f159f",
+  "predecessor_saved_audit": "7b0754b4af725249549e7c16ba5f776c77039b8f974a9c0306377b4077fb6ea9",
+  "raw_inputs": "Same 38 pinned inputs and 276 eta ledger from active-support v1.",
+  "information_order": "Same old development_000; policy bytes durable before secondary numerical use. Secondary data already exposed.",
+  "graph": {
+    "nodes": 396,
+    "probability_edges": 437,
+    "legal_actions": 1453,
+    "inclusive_calls_max": 7
+  },
+  "eta": 1,
+  "gamma": "1/4",
+  "call_cost": "1/100",
+  "initial_price": "5+max(0,-saved_eta1_hinge_marginal)",
+  "candidate_rule": "True primary Bellman greedy except root restricted to original legal continuation; canonical smallest index ties.",
+  "candidates": 1,
+  "initial_DP": 1,
+  "conditional_verification_DP_max": 1,
+  "fixed_policy_PMF_max": 2,
+  "new_LP": 0,
+  "new_Actor": 0,
+  "new_gradients": 0,
+  "new_worlds": 0,
+  "new_random_draws": 0,
+  "secant": "(candidate_net-safe_net)/(candidate_hinge-safe_hinge)",
+  "mixture": "(parent_risk-1)/(20*candidate_hinge)",
+  "conditional_guards": "Positive hinge, lambda_star>=5, q in [0,1], primary continuous mixture meets mean/risk/calls.",
+  "identity_reuse": "Full old action-table equality reuses PMFs. Exact price equality reuses initial V/certificate.",
+  "variants": [
+    "continuous q",
+    "floor(q*2^48)/2^48"
+  ],
+  "theta": "Full original CDF breakpoint certificate on [0,1]; no endpoint-only CVaR inference.",
+  "Q32": "Existing outward interval diagnostic only; no budget-margin search or native authorization.",
+  "outputs": {
+    "body_slots": 26,
+    "total_files": 28,
+    "single_file_bytes": 4194304,
+    "total_with_pending_bytes": 67108864,
+    "terminal_joint_atoms": 1188
+  },
+  "optimality": "Exact rational equality, no tolerance; other275 thresholds reuse already verified original upper ledger.",
+  "resources": {
+    "CPU_soft": 30,
+    "CPU_hard": 35,
+    "internal_alarm": 40,
+    "child_wall": 45,
+    "outer_wall": 55,
+    "AS_bytes": 1073741824,
+    "cores": 1,
+    "free_bytes": 134217728
+  },
+  "qualification": {
+    "old_analytic_groups": 6,
+    "new_analytic_groups": 1,
+    "old_refusals": 4,
+    "actual_Hepta_calls": 0
+  },
+  "automatic_retry": false,
+  "price_menu": false,
+  "status": "PRE_EXECUTION_NO_SCIENCE"
+}

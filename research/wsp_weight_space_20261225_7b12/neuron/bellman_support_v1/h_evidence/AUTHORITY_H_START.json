@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import hashlib,json,os\nfrom pathlib import Path\np=Path('/home/qian-qi/wsp-active-support-7b12-v1-recovery/bellman_support_v1')\nassert not (p/'run_rog_v1').exists()\ndef pinned(path,expected):\n b=Path(path).read_bytes();assert hashlib.sha256(b).hexdigest()==expected\n return {'path':path,'bytes':len(b),'sha256':expected}\nreviews=[pinned('/home/qian-qi/.cache/wsp-root-bellman-support-source-review-7b12-v1.json','525f04e4363af81bd50d8b5edd84965d58db7be020181d6b42eff1b6cca1379b'),pinned('/home/qian-qi/.cache/wsp-bellman-support-core-review-7b12-v1.json','d10bb4de52a172a8084f13a28a5ea503f4fe60be04b04839fcb00c0d68a8f7e2')]\nr=p.parent/'bellman_support_v1_readiness'\nreadiness=[pinned(str(r/name),pin) for name,pin in [('colab.RECEIPT.json','f7e6b4977936a1d2a428dce81aacc9388874cce35a6b6fbb4b584cbb8b033bce'),('colab.stdout.private.json','f5b4c9d607a615594914abf7ceac6b7bbb835ca4bc64f2359415eecf09f67b6e'),('kaggle.RECEIPT.json','50fa88b489a910c576e2822dcf2f3e791c0df1948969df7008faaa3eeac7646c'),('kaggle.stdout.private.json','e67e70d623965aac8c35365e8a6689ad69a8baa8cf4b194a09906c85b5ee2b00')]]\nd={'schema':'hepta-bellman-support-execution-authority-v1','request_id':'wsp25-7b12-known-law-bellman-support-v1','source_freeze_sha256':'4f31f3d342d9f87db99d56c21b123c191143f22d17ea5d754ad034324562b1c0','backend':'ROG_HOME_SINGLE_CPU_AFTER_FORMAL_CLOUD_UNAVAILABLE_AND_PRIMARY_OFFLINE','source_reviews':reviews,'readiness_receipts':readiness,'root_authorization':'Original single bounded execution explicitly authorized; no change to frozen algorithm, data, policy menu or scientific resource budget.','automatic_retry':False,'new_scientific_operations_in_authority_write':0}\nb=(json.dumps(d,sort_keys=True,indent=2)+'\\n').encode()\nf=p/'EXECUTION_AUTHORITY.json'\nwith f.open('xb') as s:s.write(b);s.flush();os.fsync(s.fileno())\nos.chmod(f,0o600);fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)\nassert f.read_bytes()==b\nprint(json.dumps({'path':str(f),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'new_scientific_operations':0}))\n"
+    ],
+    "created_unix_ms": 1798233102011,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2af0b96bb-d253-29a0b",
+    "idempotency_key": "wsp25-7b12-bellman-v1-authority-seal",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2af0b96bb-d253-29a0b",
+    "request_digest": "cc2877b8fa848cdb3f160ced13acbc1b4d88ed505fa7416fabbd3dbfdfda57b1",
+    "request_fingerprint": 14711139819166405000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2af0b96bb-d253-29a0b"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2af0b96bb-d253-29a0b"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

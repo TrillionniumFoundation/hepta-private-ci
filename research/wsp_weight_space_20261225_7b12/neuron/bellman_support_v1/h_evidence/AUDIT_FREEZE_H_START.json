@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import ast,hashlib,json,os,sys\nfrom pathlib import Path\nb=Path('/home/qian-qi/wsp-active-support-7b12-v1-recovery/bellman_support_v1');p=b/'saved_audit_v1';p.mkdir(mode=0o700)\no=json.load(sys.stdin)\nold=(b.parent/'saved_audit_v1'/'audit.py').read_bytes();assert hashlib.sha256(old).hexdigest()=='3fdc6bcdfaca6cabc4e60ab6616ac8fd05362c93af142db959839280b0aefdf7'\nt=old.decode();tree=ast.parse(t);lines=t.splitlines(keepends=True)\nnames=('require','digest','take_f','enc_f','rec','atoms','old_pmf','stats','decimals')\nblocks={n.name:''.join(lines[n.lineno-1:n.end_lineno]) for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in names}\nassert set(blocks)==set(names)\no['decoder.py']='from fractions import Fraction as F\\nfrom math import gcd\\nimport hashlib,struct\\nCOST=F(1,100)\\n\\n'+'\\n\\n'.join(blocks[n] for n in names)\no['DECODER_ORIGIN.json']=json.dumps({'original_saved_audit_sha256':hashlib.sha256(old).hexdigest(),'functions':list(names),'extraction':'Exact complete AST source blocks, no execution. All required module globals explicitly declared.'},sort_keys=True,indent=2)+'\\n'\nrows=[]\nfor name,value in o.items():\n raw=value.encode()\n if name.endswith('.py'):ast.parse(raw)\n with (p/name).open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())\n os.chmod(p/name,0o600);rows.append({'file':name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})\nfr=(json.dumps({'schema':'hepta-frozen-saved-audit-v1','request_id':'wsp25-7b12-bellman-support-saved-audit-v1','files':sorted(rows,key=lambda x:x['file']),'science_executions_before_freeze':0},sort_keys=True,indent=2)+'\\n').encode()\nwith (p/'SOURCE_FREEZE.json').open('xb') as f:f.write(fr);f.flush();os.fsync(f.fileno())\nos.chmod(p/'SOURCE_FREEZE.json',0o600)\nfor d in (p,b):\n fd=os.open(d,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)\nprint(json.dumps({'path':str(p),'source_freeze':{'bytes':len(fr),'sha256':hashlib.sha256(fr).hexdigest()},'files':rows,'new_scientific_operations':0}),flush=True)\n"
+    ],
+    "created_unix_ms": 1798233316189,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2af0edb5d-d253-29a58",
+    "idempotency_key": "wsp25-7b12-bellman-saved-audit-v1-freeze",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2af0edb5d-d253-29a58",
+    "request_digest": "9a322d8f3082645c2318b34dbb6017b330f7f7f9935e63929f3ef0cefd15369e",
+    "request_fingerprint": 11110993323693860000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2af0edb5d-d253-29a58"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2af0edb5d-d253-29a58"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

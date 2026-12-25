@@ -1,0 +1,57 @@
+{
+  "formulas": {
+    "active_support_numeric_diagnostic": "floor(dm - dr/4 - dn/100)",
+    "difference_with_k_zero": "numeric diagnostic minus native score is either 0 or 1.",
+    "full_proposed_margins_still_sufficient": "DeltaMean>=2/S implies integer dm>0 and hence dm>=1. DeltaRisk<=-2/S and DeltaCalls<=-2/S imply dr,dn<=0. Therefore native score>=dm>=1 for k=0.",
+    "native_reference_score": "dm - ceil(dr/4) - ceil(dn/100) - edit_cost_upper_words",
+    "simple_J_only_sufficient": "DeltaJ >= 5/S implies native_score >= 1, when edit_cost=0 and epsilon=0.",
+    "universal_error_native_k_zero": "S*DeltaJ - native_score < 2*(1+1/4+1/100) + 3/4 + 99/100 = 213/50 = 4.26"
+  },
+  "illustrative_word_algebra": {
+    "S": "2^32",
+    "candidate": {
+      "calls": "1+1/(100*S)",
+      "mean": "99/(100*S)",
+      "risk": "1/(100*S)"
+    },
+    "diagnostic_score": 1,
+    "exact_S_times_DeltaJ": "10587/2500 = 4.2348",
+    "limitation": "DeltaMean=1.98/S fails the proposed >=2/S margin; this refutes only a standalone 4/S value argument, not the entire simultaneous margin rule.",
+    "native_score": 0,
+    "not_a_new_measured_distribution": true,
+    "outward_differences": {
+      "dm": 0,
+      "dn": -99,
+      "dr": -3
+    },
+    "parent": {
+      "calls": "1+10099/(100*S)",
+      "mean": "-99/(100*S)",
+      "risk": "499/(100*S)"
+    }
+  },
+  "new_scientific_operations": 0,
+  "references": {
+    "derivation": {
+      "git_blob": "10be9f8abeb7607a68f5fe275f45e1b170ef892b",
+      "path": "research/wsp_weight_space_20261225_7b12/methodology/Q32_BUDGET_MARGIN_DERIVATION_20261225.zh.md",
+      "ref": "67221fa3731fb8c7ab0ac6faf2f7efea988533da",
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    "native": {
+      "expected_sha256": "83b1c2331964d8e3f569f62ccffe4264bd7acb9c1056bbc142d6f5bdd4a5a3f0",
+      "git_blob": "18a635fd166a8cee3f23c347bfd35aad0ba8561d",
+      "path": "experiments/weight/hia_ndu_owner_20261225_7b12/ndu_budget/budget_contract.py",
+      "ref": "1ee84ed38eaf43e19bb5633b3e4c2a2b77a55b1e",
+      "repository": "TrillionniumFoundation/hepta-runtime"
+    }
+  },
+  "review_kind": "Source and algebra only; no import, solver, native call, PMF, model or new candidate.",
+  "schema": "hepta-Q32-margin-native-mapping-readonly-review-v1",
+  "scope": [
+    "No edit cost or nonzero epsilon is included in these scalar constants; other prices need their own calculation.",
+    "The current Bellman-support source explicitly labels its interval_gate as a nonnative sufficient enclosure diagnostic. Its source or experiment menu is unchanged.",
+    "Common-quantile conditions, shared law mixture, actual owner binding and policy quality must still be separately proved.",
+    "All current Bellman-support scientific execution counts remain zero at time of this read-only review."
+  ]
+}

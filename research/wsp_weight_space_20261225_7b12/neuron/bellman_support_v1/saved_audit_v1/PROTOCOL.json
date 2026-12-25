@@ -1,0 +1,47 @@
+{
+  "schema": "hepta-bellman-support-saved-audit-protocol-v1",
+  "request_id": "wsp25-7b12-bellman-support-saved-audit-v1",
+  "scope": "Independently re-evaluate saved one-step Bellman inequalities, argmax ties, saved PMF statistics and full-prior CDF certificate; no inverse-DAG solve or PMF propagation.",
+  "menu": {
+    "original_source_pins": 27,
+    "original_input_files": 38,
+    "artifact_count": 28,
+    "stored_value_vectors": 2,
+    "one_step_action_checks": 2906,
+    "saved_candidate_PMFS": 2,
+    "saved_reference_PMFS": 4,
+    "original_eta_rows_identity_reuse": 276,
+    "mixture_variants": [
+      "continuous",
+      "Q48 floor"
+    ],
+    "max_cuts_per_variant": 552
+  },
+  "zero_operations": [
+    "new_DP",
+    "new_PMF_propagation",
+    "new_LP",
+    "new_model",
+    "new_policy",
+    "new_world",
+    "new_native",
+    "new_gradient"
+  ],
+  "resources": {
+    "CPU_soft_hard": [
+      20,
+      25
+    ],
+    "alarm_seconds": 30,
+    "outer_wall_seconds": 35,
+    "memory_bytes": 1073741824,
+    "one_core": true
+  },
+  "failure": "One invocation only; any pin, arithmetic, time, schema, output or completeness failure produces an unsuccessful audit. No retuning or solver.",
+  "limits": [
+    "Shared original input decoder is reused and identified; the arithmetic formulas in this audit do not call the scientific graph/risk solvers.",
+    "PMF origin remains the recorded original fixed-policy run. This audit checks saved PMF arithmetic and the primary priced-policy identity, not a fresh probability recurrence.",
+    "Other 275 eta bounds inherit the original checked proof chain; no new LP or universal-domain claim.",
+    "The historical Q32 endpoint diagnostic is reproduced as such, not substituted for the native per-term rounding gate."
+  ]
+}
