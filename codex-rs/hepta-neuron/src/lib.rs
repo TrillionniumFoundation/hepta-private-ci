@@ -44,6 +44,11 @@ mod hcsn_qvi_prepared400;
 mod hcsn_qvi_root15_tree;
 mod hcsn_qvi_tree400;
 mod hcsn_qvi_tree400_ledger;
+mod hcsn_qvi_floor400;
+mod hcsn_qvi_floor400_contract;
+mod hcsn_qvi_floor400_ledger;
+mod hcsn_qvi_floor400_model;
+mod hcsn_qvi_floor400_session;
 #[cfg(test)]
 mod hcsn_qvi_tree400_test_support;
 pub mod hcsn_shadow_readout;
@@ -545,3 +550,22 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+pub use hcsn_qvi_floor400::HcsnQviFloor400ChallengeV1;
+pub use hcsn_qvi_floor400::HcsnQviFloor400ExecutionV1;
+pub use hcsn_qvi_floor400::HcsnQviFloor400FailureV1;
+pub use hcsn_qvi_floor400::HcsnQviFloor400PendingV1;
+pub use hcsn_qvi_floor400::HcsnQviFloor400TransitionV1;
+pub use hcsn_qvi_floor400::HcsnQviFloor400V1;
+pub use hcsn_qvi_floor400::HcsnQviFloor400VisitV1;
+pub use hcsn_qvi_floor400_contract::HCSN_QVI_FLOOR400_BUDGET_V1;
+pub use hcsn_qvi_floor400_contract::HCSN_QVI_FLOOR400_MODEL_BYTES_V1;
+pub use hcsn_qvi_floor400_contract::HCSN_QVI_FLOOR400_NATIVE_SHA256_V1;
+pub use hcsn_qvi_floor400_contract::HCSN_QVI_FLOOR400_PROFILE_V1;
+pub use hcsn_qvi_floor400_contract::HCSN_QVI_FLOOR400_REPLY_BYTES_V1;
+pub use hcsn_qvi_floor400_contract::HCSN_QVI_FLOOR400_REQUEST_BYTES_V1;
+pub use hcsn_qvi_floor400_contract::HcsnQviFloor400ErrorV1;
+pub use hcsn_qvi_floor400_contract::HcsnQviFloor400ReplyV1;
+pub use hcsn_qvi_floor400_contract::HcsnQviFloor400RequestV1;
+pub use hcsn_qvi_floor400_ledger::HcsnQviFloor400CallLedgerV1;
+pub use hcsn_qvi_floor400_model::HcsnQviFloor400ModelV1;
