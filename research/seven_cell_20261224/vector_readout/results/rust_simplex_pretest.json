@@ -1,0 +1,78 @@
+{
+  "schema": "hepta-rust-simplex-pretest-v1",
+  "research_base_commit": "702032dcb13013a4bfeed3fc3e60929bf614df76",
+  "source_checkout_base_commit": "f38fe63c81563e378ca9999506b760b3df6ae3af",
+  "previous_source_manifest_sha256": "b362bc7e41e605285a59675fc09d8add2409b3a6b16be4441ef48230ca5fc89a",
+  "patch_sha256_before_format": "fda4e6b372750083d0c94efb4d8da994ec67812d4e2c36e7a695a7450199a8ce",
+  "formatter_base_commit": "565f1aa52bc00bc350e9df46072d7add8901db89",
+  "formatter_scope": [
+    "codex-rs/hepta-infer-worker-host/src/affine_parameter_profile_v1.rs",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/affine_tests.rs"
+  ],
+  "branch_ref_unchanged": true,
+  "tests_run": false,
+  "started_utc": "2026-12-25T15:51:04.081461+00:00",
+  "steps": [
+    {
+      "name": "fmt_initial",
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "565f1aa52bc00bc350e9df46072d7add8901db89"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3644278598949313,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "seconds": 47.49226287798956,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4f8614297cc9412a70e0672d41a449c28da1fae8aa0ae10f4cf983790b2ae248"
+    },
+    {
+      "name": "fmt_final",
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "565f1aa52bc00bc350e9df46072d7add8901db89"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3640781049616635,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "unrelated_auto_fixes_restored_to_original_snapshot": [
+    "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+    "codex-rs/hepta-agentd/src/objective_runtime.rs"
+  ],
+  "status": "ready_for_tests",
+  "finished_utc": "2026-12-25T15:51:52.335622+00:00",
+  "source_manifest": "source_final_simplex.json",
+  "source_manifest_sha256": "dc0b978bdd702d6b8c39fe58bebe54ca7eb257b98c99e8a292ae418eab6d66d4",
+  "files": {
+    "codex-rs/hepta-agentd/src/cell_parameter_reader.rs": "8e1cb8f122db3529287de3dacef0abcba3f57d8430e2da5b12ea4966c8a93d94",
+    "codex-rs/hepta-agentd/tests/sequence_parameters.rs": "9d4e4c9e7a80cecdb601d44cc28c624f235b3c6a6ff960b1c62a43c6e3e6a567",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/affine_tests.rs": "3f023de5efd4c512b9959dd40713dbab2b6df4a65cc60a93643c2426c0ab8598",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/material.rs": "72026a010ee97158097af3840f46cf94d60c5a1f2027120cc54bcdc37a9163b4",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/with_current_tests.rs": "778d627d4a4b49f9b622680de48e7cd402dfcd791258dae6fd925554b9d8b5e4",
+    "codex-rs/hepta-infer-worker-host/src/affine_parameter_profile_v1.rs": "4877deee4f824586d5bc9dcff92240fab58b36ea129b2c7c951e1270eaf0045c",
+    "codex-rs/hepta-infer-worker-host/src/lib.rs": "aa32b4d0370f9e8bdaa2db442a88645e4a968922b4b717c5d2641838a5d91420"
+  },
+  "final_patch_sha256": "6fb0740394243ea1d9cd6abb3dc43b33375bbfe4c028a67294afcfe5efe1926e",
+  "format_diff_sha256": "77b9663960af4feb6fae3f3ff71bc29afbdb833b20cf053b710344d5ae6205b2"
+}

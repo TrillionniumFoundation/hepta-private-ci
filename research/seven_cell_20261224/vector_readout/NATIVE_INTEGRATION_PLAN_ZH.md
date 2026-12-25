@@ -7,6 +7,9 @@
 `88949c5131a69ad91c7fb37ee9e672a5a9969905`；七个最终 Rust 源文件清单 SHA256 为
 `b362bc7e41e605285a59675fc09d8add2409b3a6b16be4441ef48230ca5fc89a`。
 两包门禁共 598 项通过，原配置的 12 项跳过；见[原始门禁](results/rust_final_gates.json)。
+随后仅扩展参数模块与 affine 测试，增加精确 Simplex 模型准入和联合舍入身份；
+[新七文件清单](results/rust_simplex_source_manifest.json)及[新两包门禁](results/rust_simplex_gates.json)
+记录 405+197=602 项通过、原 12 项 skip。原 598 项是旧版本证据，未重写或合并计数。
 参数准入和同步持锁片段已实现。随后新增的研究用 Python 主 ELF owner 已通过独立门禁；
 Rust ordinary 路径中的 native owner、Reader 泛化及默认产品接线仍待完成。
 
@@ -105,7 +108,7 @@ FIFO 首败、外部 linker 别名和失败 FD 生命周期记录均保留，详
 其 device digest 表示软件目标平台，不是独特物理 CPU 身份或远程 attestation。
 其 `:107` 的 ABI 明写 scalar、score-only、no-encoder、no-gpu；不能直接当作 affine runtime。
 
-affine v3 目前的 runtime digest 绑定 HIA image/compiler/export/数值 ABI 声明。
+`AffineParameterProfileV1` 目前的 runtime digest 绑定 HIA image/compiler/export/数值 ABI 声明。
 参数 CAS、坐标单位和 source encoding 一致性并不证明实际已加载那些代码。
 下一 native profile 还须核验实际宿主、实际持有 image、导出名、adapter ABI 和目标平台。
 若上述身份进入 receipt，须用明确版本的 runtime composition；不得改写旧 digest 的历史含义。

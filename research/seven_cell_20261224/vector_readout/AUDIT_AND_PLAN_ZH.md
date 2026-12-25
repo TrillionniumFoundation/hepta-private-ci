@@ -114,7 +114,9 @@ NDU 主体仍只有 System/Domain/Agent/Episode；DecisionCell 是所属主体�
   实际 image 加载、同一材料的 native 计算及原 receipt 适配仍按 [native 接口审查](NATIVE_INTEGRATION_PLAN_ZH.md)继续，门禁结果按其精确版本单列。
 - 新增 HIA simplex 数值核已[真实编译](results/simplex_build_v1.json)，并通过 [11/11 原生测试](results/simplex_tests_v1.stderr.txt)：
   覆盖输入盒上的模型约束、每行 Q24 总质量精确为 `Q`、联合舍入及拒绝时输出不变。
-  [执行记录](results/simplex_tests_v1.json)明确未使用真实数据；对应的新 Rust simplex kind 仍在开发，未计入上述 598 项门禁，也未证明任务质量或生产接线。
+  [执行记录](results/simplex_tests_v1.json)明确未使用真实数据。随后 [Rust simplex 准入](SIMPLEX_ADMISSION_ZH.md)也已实现，
+  新冻结七文件版本通过 [602 项完整包门禁](results/rust_simplex_gates.json)（405+197，原配置仍跳过 12 项）；
+  21 项 target 是其中子集，旧 598 项证据保持原字节。精确概率合法性仍不证明任务质量或生产接线。
 - 研究用 [held-image owner](HELD_IMAGE_ZH.md) 已通过 [13 项独立进程门禁](results/held_image_tests_v2.json)：
   同一主 ELF 快照、kernel seals 和真实导出映射相绑定，路径替换与外部旧 FD 路径缓存不会返回错误 reader。
   FIFO 首败与修复前后原件保留；该实现仅覆盖可信 Linux 研究进程的主映像，不覆盖完整动态依赖，也未接入 ordinary/FinalUse。

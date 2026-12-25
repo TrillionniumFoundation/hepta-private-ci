@@ -22,6 +22,9 @@ pub enum AffineReadoutKindV1 {
     /// Independent [0, 1] scores; no distribution or calibration guarantee.
     UnitInterval,
     SignedWire,
+    /// Joint Q24 probabilities, rounded by largest remainder with ascending
+    /// parameter-head index ties; legal mass does not imply calibration.
+    Simplex,
 }
 
 impl AffineReadoutKindV1 {
@@ -29,6 +32,7 @@ impl AffineReadoutKindV1 {
         match self {
             Self::UnitInterval => "readout",
             Self::SignedWire => "readout_signed",
+            Self::Simplex => "readout_simplex",
         }
     }
 }
@@ -92,6 +96,36 @@ impl AffineParameterProfileV1 {
         {
             return Err(Error::Binding);
         }
+        if d.profile == AffineReadoutKindV1::Simplex {
+            let stride = d.features + 1;
+            let offset = 8 * Q;
+            let encoded_zero_sum = offset * d.heads as u64;
+            let mut encoded_bias_sum = 0;
+            // The shared word/shape checks above bound each row L1 by 512Q
+            // and each encoded column sum by 256Q, before any arithmetic here.
+            for head in d.weights.chunks_exact(stride) {
+                let bias = head[d.features];
+                let l1 = head[..d.features]
+                    .iter()
+                    .map(|word| word.abs_diff(offset))
+                    .sum::<u64>();
+                if bias < offset || bias - offset < l1 {
+                    return Err(Error::Binding);
+                }
+                encoded_bias_sum += bias;
+            }
+            if encoded_bias_sum != encoded_zero_sum + Q
+                || (0..d.features).any(|column| {
+                    d.weights
+                        .chunks_exact(stride)
+                        .map(|head| head[column])
+                        .sum::<u64>()
+                        != encoded_zero_sum
+                })
+            {
+                return Err(Error::Binding);
+            }
+        }
         let cell_id = StableId::new(d.cell_id.clone()).map_err(|_| Error::Binding)?;
         let mut encodings = [Digest32::ZERO; 6];
         for (out, value) in encodings.iter_mut().zip(&d.source_encodings) {
@@ -104,12 +138,20 @@ impl AffineParameterProfileV1 {
             }
             outputs.push((coordinate, parse_digest(unit)?));
         }
+        let runtime_contract: &[u8] = match d.profile {
+            AffineReadoutKindV1::UnitInterval | AffineReadoutKindV1::SignedWire => {
+                b"corev9;x64;u64le;q24;ties-even;extent=1048576;rows=1;zero-prediction"
+            }
+            AffineReadoutKindV1::Simplex => {
+                b"corev9;x64;u64le;q24;largest-remainder;head-index-tie=ascending;extent=1048576;rows=1;zero-prediction"
+            }
+        };
         let runtime_digest = Digest32::of_parts(&[
             b"hepta.affine-native-runtime.v1\0",
             parse_digest(&d.image_digest)?.as_array(),
             parse_digest(&d.compiler_digest)?.as_array(),
             d.profile.export_name().as_bytes(),
-            b"corev9;x64;u64le;q24;ties-even;extent=1048576;rows=1;zero-prediction",
+            runtime_contract,
         ]);
         let device_digest = parse_digest(&d.device_digest)?;
         Ok(Self {

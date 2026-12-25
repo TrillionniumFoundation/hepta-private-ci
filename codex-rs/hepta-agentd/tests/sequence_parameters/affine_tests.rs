@@ -37,6 +37,23 @@ fn document() -> serde_json::Value {
     })
 }
 
+fn simplex_document() -> serde_json::Value {
+    let mut value = document();
+    value["profile"] = json!("simplex");
+    value["coordinates"] = json!([4, 0]);
+    value["units"] = json!(vec![digest("probability-unit").to_string(); 2]);
+    let offset = 8 * Q24;
+    value["weights"] = json!([
+        offset + Q24 / 8,
+        offset - Q24 / 8,
+        offset + Q24 / 2,
+        offset - Q24 / 8,
+        offset + Q24 / 8,
+        offset + Q24 / 2,
+    ]);
+    value
+}
+
 fn decode(
     value: &serde_json::Value,
 ) -> Result<AffineParameterProfileV1, AgentdCellParameterErrorV1> {
@@ -50,19 +67,21 @@ fn case() -> (
     Arc<ImmutableFeatureSequenceV3>,
     NeuronModelRuntimeTupleV1,
 ) {
-    let (published, reader, source, runtime, _) = case_with_parameters();
+    let (published, reader, source, runtime, _) = case_with_parameters(&document());
     (published, reader, source, runtime)
 }
 
-fn case_with_parameters() -> (
+fn case_with_parameters(
+    head: &serde_json::Value,
+) -> (
     artifacts::Published,
     AgentdCellParameterReaderV1,
     Arc<ImmutableFeatureSequenceV3>,
     NeuronModelRuntimeTupleV1,
     Arc<Mutex<CellParameterBundleOwnerV1>>,
 ) {
-    let bytes = serde_json::to_vec(&document()).expect("head bytes");
-    let profile = decode(&document()).expect("strict head");
+    let bytes = serde_json::to_vec(head).expect("head bytes");
+    let profile = decode(head).expect("strict head");
     let published = artifacts::Published::new([b"base", b"adapter", &bytes]);
     let (value, _) = signed::signed_fixture();
     let mut d = support::definition(&value);
@@ -328,7 +347,7 @@ fn affine_exact_cas_pin_and_metadata_changes_affect_selected_identity() {
 
 #[test]
 fn affine_synchronous_material_keeps_original_owners_and_objects() {
-    let (published, reader, source, runtime, parameters) = case_with_parameters();
+    let (published, reader, source, runtime, parameters) = case_with_parameters(&document());
     let mut owned =
         OwnedAffineParametersV1::bind(reader, Arc::clone(&source), runtime).expect("admit");
     let (profile_address, expected_schema) = {
@@ -362,4 +381,225 @@ fn affine_synchronous_material_keeps_original_owners_and_objects() {
         Err(AgentdCellParameterErrorV1::Closure(_))
     ));
     assert_eq!(calls, 1);
+}
+
+#[test]
+fn simplex_owner_keeps_exact_words_head_order_source_and_current_boundary() {
+    let head = simplex_document();
+    let (published, reader, source, runtime, parameters) = case_with_parameters(&head);
+    let mut owned = OwnedAffineParametersV1::bind(reader, Arc::clone(&source), runtime.clone())
+        .expect("admit exact simplex model through original CAS owner");
+    let material = owned
+        .with_current_material(|profile, retained| {
+            assert!(matches!(
+                parameters.try_lock(),
+                Err(std::sync::TryLockError::WouldBlock)
+            ));
+            assert!(matches!(
+                published.artifacts.try_lock(),
+                Err(std::sync::TryLockError::WouldBlock)
+            ));
+            assert!(std::ptr::eq(retained, source.as_ref()));
+            (
+                profile.kind(),
+                profile.kind().export_name(),
+                profile.outputs().to_vec(),
+                profile.native_weights(),
+                profile.runtime(id("affine-model")),
+            )
+        })
+        .expect("borrow same simplex model under original locks");
+    let expected_words = head["weights"]
+        .as_array()
+        .expect("weight array")
+        .iter()
+        .flat_map(|value| value.as_u64().expect("encoded u64").to_le_bytes())
+        .collect::<Vec<_>>();
+    assert_eq!(
+        material,
+        (
+            AffineReadoutKindV1::Simplex,
+            "readout_simplex",
+            vec![
+                (4, digest("probability-unit")),
+                (0, digest("probability-unit"))
+            ],
+            expected_words,
+            runtime,
+        )
+    );
+    published.advance_current();
+    let mut called = false;
+    assert!(owned.with_current_material(|_, _| called = true).is_err());
+    assert!(!called);
+}
+
+#[test]
+fn simplex_rejects_exact_quantized_row_mass_column_and_word_violations() {
+    let offset = 8 * Q24;
+    let cases = [
+        // Only total bias mass changes; no tolerance is admitted.
+        [
+            offset,
+            offset,
+            offset + Q24 / 2,
+            offset,
+            offset,
+            offset + Q24 / 2 + 1,
+        ],
+        [
+            offset,
+            offset,
+            offset + Q24 / 2,
+            offset,
+            offset,
+            offset + Q24 / 2 - 1,
+        ],
+        // Column balance and total bias remain exact, but the first row is negative.
+        [
+            offset + 1,
+            offset + 1,
+            offset + 1,
+            offset - 1,
+            offset - 1,
+            offset + Q24 - 1,
+        ],
+        [offset, offset, offset - 1, offset, offset, offset + Q24 + 1],
+        // Every row has ample bias; only the last feature column changes.
+        [
+            offset,
+            offset,
+            offset + Q24 / 2,
+            offset,
+            offset + 1,
+            offset + Q24 / 2,
+        ],
+        [
+            offset,
+            offset,
+            offset + Q24 / 2,
+            offset,
+            offset - 1,
+            offset + Q24 / 2,
+        ],
+    ];
+    for weights in cases {
+        let mut value = simplex_document();
+        value["weights"] = json!(weights);
+        assert!(matches!(
+            decode(&value),
+            Err(AgentdCellParameterErrorV1::Binding)
+        ));
+    }
+    for word in [16 * Q24 as u64 + 1, u64::MAX] {
+        let mut value = simplex_document();
+        value["weights"][5] = json!(word);
+        assert!(matches!(
+            decode(&value),
+            Err(AgentdCellParameterErrorV1::Binding)
+        ));
+    }
+}
+
+#[test]
+fn simplex_admits_single_head_full_shape_equalities_and_zero_probability_heads() {
+    let offset = 8 * Q24;
+    for (features, heads) in [(1usize, 1usize), (64, 2), (64, 16)] {
+        let mut words = Vec::with_capacity(heads * (features + 1));
+        for head in 0..heads {
+            let mut row = vec![offset; features];
+            if heads > 1 {
+                let signed_mass = (if head % 2 == 0 { Q24 } else { -Q24 }) / heads as i64;
+                row[features - 1] += signed_mass;
+            }
+            words.extend(row);
+            words.push(offset + Q24 / heads as i64);
+        }
+        let mut value = simplex_document();
+        value["features"] = json!(features);
+        value["heads"] = json!(heads);
+        value["state_width"] = json!(heads.max(/*other*/ 5));
+        value["coordinates"] = json!((0..heads).collect::<Vec<_>>());
+        value["units"] = json!(vec![digest("probability-unit").to_string(); heads]);
+        value["weights"] = json!(words);
+        let profile = decode(&value).expect("closed-box equality and shape boundaries");
+        assert_eq!(
+            (profile.kind(), profile.shape(), profile.native_weights()),
+            (
+                AffineReadoutKindV1::Simplex,
+                (features, heads),
+                words
+                    .iter()
+                    .flat_map(|word| (*word as u64).to_le_bytes())
+                    .collect::<Vec<_>>(),
+            )
+        );
+        let last_feature = (heads - 1) * (features + 1) + features - 1;
+        value["weights"][last_feature] = json!(words[last_feature] + 1);
+        assert!(matches!(
+            decode(&value),
+            Err(AgentdCellParameterErrorV1::Binding)
+        ));
+        if heads == 16 {
+            let mut one_hot = vec![offset; heads * (features + 1)];
+            one_hot[features] += Q24;
+            value["weights"] = json!(one_hot);
+            decode(&value).expect("one-hot mass permits fifteen exactly zero heads");
+        }
+    }
+}
+
+#[test]
+fn affine_runtime_preserves_legacy_contract_bytes_and_binds_simplex_joint_rounding() {
+    let legacy = b"corev9;x64;u64le;q24;ties-even;extent=1048576;rows=1;zero-prediction";
+    let simplex = b"corev9;x64;u64le;q24;largest-remainder;head-index-tie=ascending;extent=1048576;rows=1;zero-prediction";
+    for (name, kind, export, contract) in [
+        (
+            "unit_interval",
+            AffineReadoutKindV1::UnitInterval,
+            "readout",
+            legacy.as_slice(),
+        ),
+        (
+            "signed_wire",
+            AffineReadoutKindV1::SignedWire,
+            "readout_signed",
+            legacy.as_slice(),
+        ),
+        (
+            "simplex",
+            AffineReadoutKindV1::Simplex,
+            "readout_simplex",
+            simplex.as_slice(),
+        ),
+    ] {
+        let mut value = simplex_document();
+        value["profile"] = json!(name);
+        let profile = decode(&value).expect("same legal model across distinct output contracts");
+        let expected = Digest32::of_parts(&[
+            b"hepta.affine-native-runtime.v1\0",
+            digest("native-image").as_array(),
+            digest("compiler").as_array(),
+            export.as_bytes(),
+            contract,
+        ]);
+        assert_eq!(
+            (
+                profile.kind(),
+                profile.kind().export_name(),
+                profile.runtime(id("model")).runtime_digest
+            ),
+            (kind, export, expected),
+        );
+        if kind == AffineReadoutKindV1::Simplex {
+            let wrong_rounding = Digest32::of_parts(&[
+                b"hepta.affine-native-runtime.v1\0",
+                digest("native-image").as_array(),
+                digest("compiler").as_array(),
+                export.as_bytes(),
+                legacy,
+            ]);
+            assert_ne!(expected, wrong_rounding);
+        }
+    }
 }

@@ -226,6 +226,13 @@ python -B research/seven_cell_20261224/vector_readout/test_simplex.py \
 原首轮缺少 `codex` 测试前置二进制的 3 项失败、收集器路径更正和后续完整通过均保存，
 详见[最终门禁](results/rust_final_gates.json)。这不是全 workspace gate 或默认产品激活。
 
+随后新增 [Simplex 参数准入](SIMPLEX_ADMISSION_ZH.md)：原 ArtifactOwner/CAS 下对量化后的
+行非负界、总偏置 Q 和逐列零和做整数检查，并绑定最大余数/原 head 下标平手规则。
+旧两个 profile 的 runtime 合同字节保持兼容；同一概率头可以映射到乱序但独立的输出坐标。
+这两个文件的后续版本通过 [602 项完整包门禁](results/rust_simplex_gates.json)
+（agentd 405、worker-host 197；原 12 项 skip），21 项 target 包含在其中。
+两次版本的记录分别保留，不累计为 1,200 个不同测试；本轮没有重复真实数据或原生数值资格。
+
 ## 已实现的研究主映像 owner
 
 [pinned_image.py](pinned_image.py) 要求独立宿主选择的 ELF 和 process-image 摘要，
