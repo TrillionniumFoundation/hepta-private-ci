@@ -35,6 +35,20 @@ mod gate;
 pub(crate) use gate::NativeGenerationBindingSessionV1;
 pub(crate) use gate::NativeGenerationStepGateV1;
 
+#[path = "native_generation_numeric_evidence.rs"]
+mod numeric_evidence;
+#[path = "native_generation_projection.rs"]
+mod projection;
+#[path = "native_generation_consequence.rs"]
+mod consequence;
+#[path = "native_generation_numeric_provider.rs"]
+mod numeric_provider;
+pub use projection::{NativeEncodedQueryV1, NativeProjectionContractV1,
+    NativeProjectionEncoderV1, NativeProjectionWorkV1};
+pub use consequence::NativeProjectionConsequenceModelV1;
+pub use numeric_provider::{NativeProjectionCellPortV1, NativeProjectionCellReadbackV1,
+    NativeProjectionHostFutureV1, NativeProjectionSourceFrameV1, NativeProjectionStepProviderV1};
+
 /// The host fixes this policy before entering the generation loop. Registered
 /// utility/resource axes retain their original units; modeled DP units are not
 /// physical MAC, token, memory or billing measurements.
@@ -47,6 +61,8 @@ pub struct NativeGenerationNduPolicyV1 {
     utility: UtilityProfile,
     scalarization: Option<ScalarizationProfile>,
     evaluation: EvaluationPolicyV1,
+    projection: Option<NativeProjectionContractV1>,
+    consequence_model: Option<Digest32>,
 }
 
 impl NativeGenerationNduPolicyV1 {
@@ -66,9 +82,22 @@ impl NativeGenerationNduPolicyV1 {
         }
         source_template.digest()?;
         Ok(Self { native_profile, cell_definition, cell_scope, source_template,
-            utility, scalarization, evaluation })
+            utility, scalarization, evaluation, projection: None, consequence_model: None })
     }
 
+    pub fn with_projection(mut self, contract: NativeProjectionContractV1,
+        consequence_model: Digest32) -> Result<Self> {
+        contract.require_identity(&self.source_template)?;
+        if consequence_model.is_zero() { return Err("native numeric model identity is missing".into()); }
+        self.projection = Some(contract);
+        self.consequence_model = Some(consequence_model);
+        Ok(self)
+    }
+    pub fn projection_contract(&self) -> Option<&NativeProjectionContractV1> {
+        self.projection.as_ref()
+    }
+
+    pub fn consequence_model_digest(&self) -> Option<Digest32> { self.consequence_model }
     pub fn native_profile(&self) -> Digest32 { self.native_profile }
     pub fn cell_definition(&self) -> Digest32 { self.cell_definition }
     pub fn cell_scope(&self) -> &CellScopeV1 { &self.cell_scope }
@@ -95,12 +124,23 @@ impl NativeGenerationNduPolicyV1 {
     fn require_source(
         &self, query: &NativeGenerationStepQueryV1,
         cell: &GenerationCellObservationV1, now_ms: u64,
+        encoded: Option<&NativeEncodedQueryV1>,
     ) -> Result<()> {
         let mut expected = self.source_template.clone();
         // These are the two declared varying source fields. All encoder,
         // normalization, purpose, scope, generation and authority fields remain
         // the exact host-selected source profile, never a cross-format alias.
-        expected.base.input_digest = query.encoder_input_digest();
+        expected.base.input_digest = match (&self.projection, encoded) {
+            (None, None) => query.encoder_input_digest(),
+            (Some(contract), Some(encoded)) if encoded.contract() == contract => {
+                encoded.require_query(query, now_ms)?;
+                if cell.source_content_digest() != encoded.sequence().content_digest()
+                    || cell.source_expires_at_ms() != encoded.sequence().expires_at_ms()
+                { return Err("native Cell consumed another encoded sequence".into()); }
+                encoded.stem_source_digest()
+            }
+            _ => return Err("native projection requires its private actual encoding proof".into()),
+        };
         expected.base.source_frontier_digest = cell.state().source_frontier;
         if query.profile_digest() != self.native_profile
             || cell.state().definition_digest != self.cell_definition
@@ -138,6 +178,9 @@ pub struct NativeGenerationStepInputsV1 {
     current: Box<dyn CurrentCell>,
     objective: Digest32,
     evaluation: NduEvaluationReceiptV2,
+    contributions: ContributionSet,
+    encoding: Option<NativeEncodedQueryV1>,
+    numeric_evidence: Option<serde_json::Value>,
     binding_digest: Digest32,
 }
 
@@ -150,8 +193,28 @@ impl NativeGenerationStepInputsV1 {
         cell: GenerationCellObservationV1,
         contributions: ContributionSet,
     ) -> Result<Self> {
+        Self::evaluate_bound(policy, query, use_at, view, cell, contributions, None, None)
+    }
+
+    pub(super) fn evaluate_projected_current<W: AnchorWitnessStore + Send + Sync + 'static>(
+        policy: &NativeGenerationNduPolicyV1, query: &NativeGenerationStepQueryV1,
+        use_at: &NativeGenerationUseV1, view: Arc<CellOwnerJournalReadbackV1<W>>,
+        cell: GenerationCellObservationV1, contributions: ContributionSet,
+        encoding: NativeEncodedQueryV1, numeric_evidence: serde_json::Value,
+    ) -> Result<Self> {
+        Self::evaluate_bound(policy, query, use_at, view, cell, contributions,
+            Some(encoding), Some(numeric_evidence))
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn evaluate_bound<W: AnchorWitnessStore + Send + Sync + 'static>(
+        policy: &NativeGenerationNduPolicyV1, query: &NativeGenerationStepQueryV1,
+        use_at: &NativeGenerationUseV1, view: Arc<CellOwnerJournalReadbackV1<W>>,
+        cell: GenerationCellObservationV1, contributions: ContributionSet,
+        encoding: Option<NativeEncodedQueryV1>, numeric_evidence: Option<serde_json::Value>,
+    ) -> Result<Self> {
         cell.require_current(&view)?;
-        policy.require_source(query, &cell, use_at.now_ms())?;
+        policy.require_source(query, &cell, use_at.now_ms(), encoding.as_ref())?;
         let objective = policy.objective_digest(query, &cell, use_at)?;
         let mut expected: BTreeSet<_> = query.catalog().iter()
             .map(|row| row.candidate_id.clone()).collect();
@@ -178,7 +241,7 @@ impl NativeGenerationStepInputsV1 {
         // axes, complete aggregation, abstain and feasibility. The supplied
         // numbers remain a responsibility of the explicit host numeric producer.
         let evaluation = evaluate_candidates_with_policy(
-            contributions, policy.utility.clone(), policy.scalarization.clone(),
+            contributions.clone(), policy.utility.clone(), policy.scalarization.clone(),
             policy.evaluation.clone(),
         )?;
         let selected = query.selected_candidate();
@@ -193,10 +256,14 @@ impl NativeGenerationStepInputsV1 {
             b"hepta.native-generation.step-inputs.v1\0",
             objective.as_array(), evaluation.evaluation_digest_v2.as_array(),
         ]);
+        let binding_digest = if let Some(numeric) = &numeric_evidence {
+            Digest32::of_parts(&[b"hepta.native-generation.numeric-step-inputs.v1\0",
+                binding_digest.as_array(), &serde_json::to_vec(numeric)?])
+        } else { binding_digest };
         let current = Box::new(CellLease { view, cell: cell.clone() });
         current.require_current()?;
         Ok(Self { policy: policy.clone(), cell, current, objective,
-            evaluation, binding_digest })
+            evaluation, contributions, encoding, numeric_evidence, binding_digest })
     }
 
     pub fn cell(&self) -> &GenerationCellObservationV1 { &self.cell }
@@ -208,7 +275,7 @@ impl NativeGenerationStepInputsV1 {
         query: &NativeGenerationStepQueryV1, use_at: &NativeGenerationUseV1,
     ) -> Result<()> {
         self.current.require_current()?;
-        policy.require_source(query, &self.cell, use_at.now_ms())?;
+        policy.require_source(query, &self.cell, use_at.now_ms(), self.encoding.as_ref())?;
         if &self.policy != policy
             || self.objective != policy.objective_digest(query, &self.cell, use_at)?
             || self.evaluation.base.objective_digest != self.objective

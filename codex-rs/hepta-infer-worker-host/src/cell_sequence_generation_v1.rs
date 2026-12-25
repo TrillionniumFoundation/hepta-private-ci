@@ -40,6 +40,7 @@ pub struct GenerationCellObservationV1 {
     observation_digest: Digest32,
     source_identity: FeatureSequenceIdentityV3,
     source_expires_at_ms: u64,
+    source_content_digest: Digest32,
 }
 
 #[derive(Debug)]
@@ -134,8 +135,9 @@ impl GenerationCellObservationV1 {
         let observation_digest = observation_digest(&state, &receipt, input_digest);
         let source_identity = reader.provider.sequence.identity().clone();
         let source_expires_at_ms = reader.provider.sequence.expires_at_ms();
+        let source_content_digest = reader.provider.sequence.content_digest();
         let binding = Self { state, receipt, input_bytes, input_digest, observation_digest,
-            source_identity, source_expires_at_ms };
+            source_identity, source_expires_at_ms, source_content_digest };
         binding.require_current(view)?;
         Ok(binding)
     }
@@ -150,6 +152,7 @@ impl GenerationCellObservationV1 {
     /// Original admitted sequence identity; not a new source-use grant.
     pub fn source_identity(&self) -> &FeatureSequenceIdentityV3 { &self.source_identity }
     pub fn source_expires_at_ms(&self) -> u64 { self.source_expires_at_ms }
+    pub fn source_content_digest(&self) -> Digest32 { self.source_content_digest }
 
     pub(crate) fn require_current<W: AnchorWitnessStore>(
         &self, view: &CellOwnerJournalReadbackV1<W>,

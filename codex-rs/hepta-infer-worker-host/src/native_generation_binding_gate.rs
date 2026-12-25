@@ -3,6 +3,8 @@
 use std::time::Duration;
 
 use codex_hepta_contracts::FinalUseBinding;
+use codex_hepta_infer_core::durable_control::DurableInferenceControl;
+use codex_hepta_infer_core::durable_control::native::NativeNduFinalUseEvidenceV1;
 use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeRunRecord;
 use codex_hepta_types::Digest32;
@@ -118,6 +120,31 @@ impl NativeGenerationStepGateV1<'_> {
             return Err("native original owner record changed after NDU final-use evaluation".into());
         }
         inputs.require(self.policy, &self.query, &current_use)
+    }
+
+    /// Same original writer and dispatch revision; no effect permission here.
+    pub fn persist_before_enter(&self, control: &mut DurableInferenceControl) -> Result<()> {
+        let (inputs, use_at) = self.effect.as_ref()
+            .ok_or("native numeric FinalUse input is missing before journal sync")?;
+        let encoded = inputs.final_use_evidence(&self.query, use_at)?;
+        control.record_native_ndu_final_use(self.query.request_id(), encoded)?;
+        Ok(())
+    }
+
+    pub fn require_persisted_before_enter(
+        &self, binding: &FinalUseBinding, record: &NativeRunRecord, now_ms: u64,
+        saved: Option<&NativeNduFinalUseEvidenceV1>,
+    ) -> Result<()> {
+        self.require_before_enter(binding, record, now_ms)?;
+        let (inputs, use_at) = self.effect.as_ref().ok_or("native numerical input is absent")?;
+        let expected = inputs.final_use_evidence(&self.query, use_at)?;
+        let saved = saved.ok_or("native numerical FinalUse evidence was not synced")?;
+        if saved.native_request_id != self.query.request_id() || saved.evidence_json != expected
+            || saved.owner_record_digest
+                != codex_hepta_infer_core::durable_control::native::native_ndu_record_digest_v1(record)?
+                    .to_string()
+        { return Err("native persisted numerical FinalUse evidence differs".into()); }
+        Ok(())
     }
 
     pub fn local_binding_digest(&self) -> Result<Digest32> {
