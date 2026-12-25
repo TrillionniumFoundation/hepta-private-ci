@@ -1,0 +1,112 @@
+{
+  "schema": "ndu.worker.result-snapshot.source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "scope": "Only worker_build.finish changes. Original running/failed sources and outputs are preserved.",
+  "parent_manifest": {
+    "blob_sha": "126aaf32e763557c4df1ea236d47735ff3cebb6f",
+    "bytes": 12270,
+    "sha256": "d4e45a567958632693f3d725004a1237f1459f639e8972546f5a138c679bbbf4"
+  },
+  "parent_freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "bytes": 7030,
+    "sha256": "2406b6a6d89381e1f4e5ee899ecc146fb8928552263b152f399abbfc18614070",
+    "blob_sha": "1c21ffaadf6e75dede3bd7645da0031c802a94e1",
+    "lines": 1,
+    "origin": "new_source_only",
+    "full_readback_equal": true
+  },
+  "full_first_last_source_reads": [
+    {
+      "name": "worker_build.py",
+      "blob_sha": "583f63cb34c0175aec61da69e2b42d6470d91d22",
+      "bytes": 11464,
+      "sha256": "c73c682e1a98c6d1a8945dcefde6f167f76dc3adf1e65520aaa8e1ee1c834035",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "worker_inputs.py",
+      "blob_sha": "186eb007318d3de2c95e5d635b02bffdd4d0b5eb",
+      "bytes": 10234,
+      "sha256": "6cee8d47e21793c4698a84fc1490735326fde9eb6f7b4df111e192b736b74366",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "byte_inputs.py",
+      "blob_sha": "0885bd79c6f11a57f1c6b12c37ad21ea0b006c25",
+      "bytes": 9470,
+      "sha256": "6a8b433f10defa17373b09317052a418f529e854a0171fa192663407c9decb07",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "worker_disk.py",
+      "blob_sha": "cb1f1fb522bd1da32deb1216489cabefc5c572c3",
+      "bytes": 5046,
+      "sha256": "1d27a6c6eb8f1f36665e64b8b15d993c8bcf23328508d3454eaad434704c686e",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "worker_checks.py",
+      "blob_sha": "034c320ccb9ec7b45ba96ea2e477c66440e3be86",
+      "bytes": 10806,
+      "sha256": "8b6818928580da57c8b0cbbcb574ad99c6313f9de89dd736da1ff2211129908b",
+      "first_last_full_equal": true
+    },
+    {
+      "name": "run_stage.py",
+      "blob_sha": "0c3eb0992e47c3fcd347157f355e4319194eb16c",
+      "bytes": 4247,
+      "sha256": "00f98bba2a35f70b119cf33b22977bc2906162814d571fa32820e9cb0d7ac082",
+      "first_last_full_equal": true
+    }
+  ],
+  "fixture_parent": {
+    "name": "regression_copy_remaining.py",
+    "blob_sha": "93f2742ae9219a3f00bcf8a4829d3ddba4e2c0d5",
+    "bytes": 9632,
+    "sha256": "7962bdaf0ca190dc92526a2321488c253458a66298c53bd03541c301e460d8c0",
+    "reuse": "Original bootstrap read/load and final result writer; new five-case body. No previous fixture success is claimed."
+  },
+  "interpreter": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "static_checks": {
+    "outside_finish_exact": true,
+    "production_literal_forward_and_reverse": true,
+    "production_hunks": 2,
+    "production_added": 15,
+    "production_deleted": 6,
+    "fixture_original_loader_source_reused": true,
+    "fixture_calls_full_imported_finish": true,
+    "candidate_compiled_or_executed": false,
+    "expected_fixture_cases": 5
+  },
+  "actual_failure": {
+    "job_id": "1a2abe23064-d253-23c4a",
+    "observation_source": "Root supplied actual failure facts; this patch task did not independently reread the full run RESULT",
+    "original_cargo_disk_failure_preserved": true,
+    "secondary_error": "whole_result_readback",
+    "never_relabelled_as_fixed": true
+  },
+  "tuple_source": {
+    "path": "worker_disk.py",
+    "expression": "self.new_link_identity = {'link': stamp(st), 'target': identity}",
+    "result_path": "disk_accounting.new_license_identity.link",
+    "correction": "byte_inputs.read_file returns list(stamp(before)); worker_inputs cache_snapshot metadata is already list in this fixed source."
+  },
+  "runtime_effects": {
+    "extra_json_dumps": 1,
+    "extra_json_loads": 1,
+    "extra_file_read_calls": 0,
+    "extra_file_write_calls": 0,
+    "serialized_result_byte_limit": 8388608,
+    "cumulative_metadata_limit_unchanged": true,
+    "whole_build_limits_unchanged": true,
+    "new_H_calls": 0,
+    "new_Cargo_calls": 0
+  },
+  "fixture_expected_count": 5,
+  "fixture_actual": null
+}
