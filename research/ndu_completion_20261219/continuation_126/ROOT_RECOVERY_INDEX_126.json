@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.root.recovery-index.v126",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "branch": "research/ndu-completion-control-20261219-ec2b",
+  "parent_index": {
+    "blob": "9b40d28ec108499aaa686fc2630b431d5af626e9",
+    "path": "research/ndu_completion_20261219/continuation_125/ROOT_RECOVERY_INDEX_125.json"
+  },
+  "packs": [
+    {
+      "path": "research/ndu_completion_20261219/continuation_126/ACTIVE_01.json",
+      "blob": "24cadf2d0a58051d0779162e728c306e8d8e4e21",
+      "bytes": 150851,
+      "sha256": "b514a314ff801449fac0a214d05ede975b617b2dd1d4a4f1c86a8447c55743c6",
+      "commit": "475d73ab87246252725aec6d3ac91da71dde987e"
+    }
+  ],
+  "completed_actuals": {
+    "shared_TI_failed_v1": "de1865bea57bc1065931985d7619ca55932629f8",
+    "shared_TI_pass_v2": "09ae235cae0adcd2c4db6f52f1d5395f5573bb22",
+    "native29_disk_failure": "933680bad643ce63dafa8036e04022a41bec2201"
+  },
+  "pending_source_indices": {
+    "recursive_rust": "1e410d69eaef6a5c39bfb09ae3c16ec58f6824f6",
+    "recursive_peer": "d2c5cb46b22838ea735a71306f4b0694c8b23686",
+    "MP1_adapter": "7735e91f38ec21e58866d4f131639a3bbdcb3b49",
+    "Golden_Rust2": "b42a82010a885dd8ff6b722c673367234025ec4a"
+  },
+  "guards": [
+    "All H identities in pack are already terminal except read-only DUDEP whose status must be reconciled.",
+    "No Native29 install or Cargo started; do not rerun unit29_v1.",
+    "Do not reduce original 12 GiB free-space gate.",
+    "Do not overwrite current v6 source/cache/artifacts before verified backup.",
+    "Root is sole ref writer and host dispatcher."
+  ]
+}
