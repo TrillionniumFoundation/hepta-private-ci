@@ -1,0 +1,55 @@
+{
+  "seeds": [
+    20261225120,
+    20261225121,
+    20261225122,
+    20261225123
+  ],
+  "persistence": [
+    0.0,
+    0.5,
+    0.9
+  ],
+  "training_samples": 512,
+  "validation_samples": 512,
+  "test_samples": 2048,
+  "steps": 8,
+  "dimension": 8,
+  "weight_norm": 0.4,
+  "true_kappa": 0.4330127018922193,
+  "tau": 0.25,
+  "nodes": 64,
+  "iterations": 32,
+  "prior_precision": 8.0,
+  "pressure_prior_precision": 1.0,
+  "methods": [
+    "static_em",
+    "renewal_em",
+    "renewal_lbfgs",
+    "renewal_autograd"
+  ],
+  "validation_oracle_allowance": 0.02,
+  "selection": "minimum validation NLL, including initialization",
+  "timing": "construction, updates, forward-only train/validation monitoring; excludes final test",
+  "scope": "synthetic continuous-Gaussian refreshing pressure; finite GH likelihood fit",
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "torch": "2.5.1+cpu",
+    "machine": "x86_64",
+    "system": "Linux",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "source_sha256": {
+    "renewal.py": "d95c89011222f1c905a056a72edfffa3e0803fabbb36bb0ec8920b63c9151575",
+    "check.py": "535cc1e8731de7571b775928d2d819f9325fe61f68faed90fb1fd664db2e7690",
+    "torch_check.py": "b06e92c03b15af00c1d615c9cef3ec70f1962399b5a01e1645d309fd02d1e0b3",
+    "fit.py": "cb2474dc05bbeaec6d71c25d328b4eb6a0c53f386830d0a7823e829b67ff6e23"
+  }
+}

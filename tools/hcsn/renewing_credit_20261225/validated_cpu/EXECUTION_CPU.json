@@ -1,0 +1,45 @@
+{
+  "provider": "configured_operator_host",
+  "resource": "CPU",
+  "synthetic_only": true,
+  "commands": [
+    {
+      "name": "check",
+      "arguments": [
+        "check.py"
+      ],
+      "working_directory": "source/tools/hcsn/renewing_credit_20261225",
+      "exit_code": 0,
+      "seconds": 0.5277499263174832
+    },
+    {
+      "name": "torch_check",
+      "arguments": [
+        "torch_check.py"
+      ],
+      "working_directory": "source/tools/hcsn/renewing_credit_20261225",
+      "exit_code": 0,
+      "seconds": 2.26071617892012
+    },
+    {
+      "name": "fit",
+      "arguments": [
+        "fit.py",
+        "--out",
+        "results"
+      ],
+      "working_directory": "source/tools/hcsn/renewing_credit_20261225",
+      "exit_code": 0,
+      "seconds": 269.5104209012352
+    }
+  ],
+  "scientific_success": true,
+  "timeout_seconds_per_stage": 1800,
+  "elapsed_seconds": 274.0541280093603,
+  "completed_panels": 12,
+  "completed_fits": 48,
+  "numerical_stderr_empty": true,
+  "frozen_payload_sha256": "0642bf7d03418aed23fc254568057fc9100fc071535aaa73d7c83bf24fccdb0b",
+  "summary_source_sha256": "45e781944928d7423f84b441fb8cb8011b2e9a4b964338bb086db5deba3d66fd",
+  "timing_limitations": "Single-thread CPU workflow including common forward monitoring; no general neural-network speed claim"
+}
