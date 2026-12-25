@@ -106,13 +106,21 @@ fn fixture() -> (
                 .collect(),
         },
     };
-    let prepared = prepare_plan(
-        &snapshot,
+    let prepared = prepare_input(&snapshot, &input);
+    (snapshot, prepared, input)
+}
+
+fn prepare_input(
+    snapshot: &GlobalStateSnapshotV1,
+    input: &NduPlanningInputV1,
+) -> PreparedPlanInputV1 {
+    prepare_plan(
+        snapshot,
         PlanningRequestV1 {
             plan_id: id("read-plan"),
             now_micros: 100,
             deadline_micros: 190,
-            evaluation_policy_digest: canonical_ndu_planning_policy_digest(&input)
+            evaluation_policy_digest: canonical_ndu_planning_policy_digest(input)
                 .expect("policy binding"),
             resource_profile_digest: digest("bounded-context-read"),
             candidates: ["abstain", "read-context"]
@@ -140,8 +148,7 @@ fn fixture() -> (
             }],
         },
     )
-    .expect("prepared plan");
-    (snapshot, prepared, input)
+    .expect("prepared plan")
 }
 
 #[test]
@@ -209,4 +216,144 @@ fn expired_snapshot_cannot_become_a_plan_despite_valid_ndu_scores() {
         evaluate_prepared_plan_with_ndu(&snapshot, &prepared, input, 201),
         Err(NduPlanningError::Planner(PlannerError::SnapshotExpired)),
     );
+}
+
+fn scalarized_fixture(
+    weights: [i64; 2],
+) -> (
+    GlobalStateSnapshotV1,
+    PreparedPlanInputV1,
+    NduPlanningInputV1,
+) {
+    let (snapshot, _, mut input) = fixture();
+    input
+        .profile
+        .dimensions
+        .push((id("latency"), AxisDirection::Minimize));
+    input.policy = legacy_evaluation_policy(&input.profile).expect("two-axis policy");
+    input.scalarization = Some(ScalarizationProfile {
+        profile_id: id("registered-context-tradeoff"),
+        weights: ["coverage", "latency"]
+            .into_iter()
+            .zip(weights)
+            .map(|(axis, value)| AxisValue {
+                axis: id(axis),
+                value: FixedQ32::from_raw(value),
+            })
+            .collect(),
+    });
+    for contribution in &mut input.contributions.contributions {
+        contribution.utility.push(AxisValue {
+            axis: id("latency"),
+            value: if contribution.candidate_id == id("abstain") {
+                FixedQ32::ZERO
+            } else {
+                FixedQ32::ONE
+            },
+        });
+        contribution.uncertainty.push(AxisValue {
+            axis: id("latency"),
+            value: FixedQ32::ZERO,
+        });
+    }
+    // Both candidates are feasible and nondominated. The registered weights,
+    // rather than a unique Pareto point, must decide the planner's projection.
+    let prepared = prepare_input(&snapshot, &input);
+    (snapshot, prepared, input)
+}
+
+#[test]
+fn scalarized_frontier_composes_winners_ties_and_negative_scores_into_the_real_planner() {
+    let quarter = FixedQ32::ONE.raw() / 4;
+    for (weights, read_score, chosen, disposition, projected) in [
+        (
+            [3 * quarter, quarter],
+            2 * quarter,
+            Some("read-context"),
+            EvaluationDisposition::ScalarizedRecommendation,
+            PlanningEvaluationDispositionV1::ScalarizedRecommendation,
+        ),
+        (
+            [2 * quarter, 2 * quarter],
+            0,
+            None,
+            EvaluationDisposition::ScalarizationTieRequiresSlowPath,
+            PlanningEvaluationDispositionV1::ScalarizationTieRequiresSlowPath,
+        ),
+        (
+            [quarter, 3 * quarter],
+            -2 * quarter,
+            Some("abstain"),
+            EvaluationDisposition::ScalarizedRecommendation,
+            PlanningEvaluationDispositionV1::ScalarizedRecommendation,
+        ),
+    ] {
+        let (snapshot, prepared, input) = scalarized_fixture(weights);
+        let policy_digest =
+            canonical_ndu_planning_policy_digest(&input).expect("registered policy");
+        let result =
+            evaluate_prepared_plan_with_ndu(&snapshot, &prepared, input, /*now_micros*/ 110)
+                .expect("actual owner scalarization and planner composition");
+        let expected_candidate = chosen.map(id);
+        let scored: Vec<_> = result
+            .ndu_evaluation
+            .base
+            .pareto_frontier
+            .iter()
+            .map(|candidate| (candidate.candidate_id.clone(), candidate.scalar_score))
+            .collect();
+        assert_eq!(
+            (
+                scored,
+                result.ndu_evaluation.base.disposition,
+                result.ndu_evaluation.base.advisory_recommendation.as_ref(),
+                result.plan.chosen_candidate_id(),
+                result.plan.evaluation_disposition(),
+                result.plan.evaluation_policy_digest(),
+                result.plan.ndu_evaluation_digest(),
+            ),
+            (
+                vec![
+                    (id("abstain"), Some(FixedQ32::ZERO)),
+                    (id("read-context"), Some(FixedQ32::from_raw(read_score)))
+                ],
+                disposition,
+                expected_candidate.as_ref(),
+                expected_candidate.as_ref(),
+                projected,
+                policy_digest,
+                result.ndu_evaluation.evaluation_digest_v2,
+            ),
+        );
+        assert!(!result.plan.authority().grants_any());
+        let requests =
+            request_execution_grants(&snapshot, &prepared, &result.plan, /*now_micros*/ 110);
+        match expected_candidate {
+            Some(_) => assert!(
+                requests
+                    .expect("read-only scalarized plan")
+                    .requests()
+                    .is_empty()
+            ),
+            None => assert_eq!(requests, Err(PlannerError::NoAdvisoryChoice)),
+        }
+    }
+}
+
+#[test]
+fn invalid_registered_scalarization_returns_the_original_error_without_a_plan() {
+    let one = FixedQ32::ONE.raw();
+    for (weights, error) in [
+        ([one, one], NduError::IncompleteScalarization),
+        (
+            [-1, one + 1],
+            NduError::InvalidWeight("coverage".to_owned()),
+        ),
+    ] {
+        let (snapshot, prepared, input) = scalarized_fixture(weights);
+        assert_eq!(
+            evaluate_prepared_plan_with_ndu(&snapshot, &prepared, input, /*now_micros*/ 110),
+            Err(NduPlanningError::Ndu(error)),
+        );
+    }
 }

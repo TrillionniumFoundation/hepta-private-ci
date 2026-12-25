@@ -1,0 +1,97 @@
+filegroup(
+    name = "build_inputs",
+    srcs = glob(["*.hepta"]) + [
+        "build.py",
+        "cargo_build.rs",
+        "cargo_fd_build.rs",
+        "cargo_fd_elf.rs",
+        "cargo_native_archive.rs",
+        "cargo_native_elf_naming.rs",
+        "cargo_native_producer.rs",
+        "experimental/native_archive/archive_emit.hepta",
+        "experimental/native_archive/contract.json",
+        "experimental/native_elf_naming/contract.json",
+        "experimental/native_elf_naming/normalize.hepta",
+        "fd_archive.py",
+        "fd_build.py",
+        "fd_transfer.contract.json",
+        "fd_transfer.provenance.json",
+        "fd_transfer_syscalls.S",
+        "native_archive.selection.json",
+        "native_archive_backend.py",
+        "native_elf_naming.selection.json",
+        "native_elf_naming_backend.py",
+        "native_producer_budget.S",
+        "native_producer_budget.py",
+        "native_source_producer.py",
+        "toolchain.json",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+exports_files([
+    "cargo_native_archive.rs",
+    "cargo_native_elf_naming.rs",
+    "cargo_build.rs",
+    "cargo_native_producer.rs",
+    "cargo_fd_build.rs",
+    "cargo_fd_elf.rs",
+])
+
+filegroup(
+    name = "ndu_fixed_original",
+    srcs = [
+        "tests/fixtures/ndu_pareto/fixed.rs.txt",
+        "tests/fixtures/ndu_pareto/fixed_tests.rs",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "memory_outcome_transition_original_fixture",
+    srcs = [
+        "tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
+        "tests/fixtures/memory_outcome_transition/original_step.rs",
+    ],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)
+
+# Exact original decision code is linked only by Memory differential tests.
+filegroup(
+    name = "memory_claim_transition_original_fixture",
+    srcs = ["tests/fixtures/memory_claim_transition_original.rs"],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)
+
+filegroup(
+    name = "agent_run_deadline_original_fixture",
+    srcs = ["tests/fixtures/agent_run_deadline/original_step.rs"],
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)
+
+filegroup(
+    name = "agent_run_transition_original_fixture",
+    srcs = ["tests/fixtures/agent_run_transition/original_owner.rs"],
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_plasticity_original_fixture",
+    srcs = ["tests/fixtures/neuron_plasticity/original_step.rs"],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_temporal_credit_original_fixture",
+    srcs = [
+        "tests/fixtures/neuron_temporal_credit/original_helpers.rs",
+        "tests/fixtures/neuron_temporal_credit/original_step.rs",
+    ],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_real_time_credit_original_fixture",
+    srcs = ["tests/fixtures/neuron_real_time_credit/original_functions.rs"],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)

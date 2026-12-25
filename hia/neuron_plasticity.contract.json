@@ -1,0 +1,51 @@
+{
+  "schema": "codex.hia.neuron-plasticity.contract.v1",
+  "entry": "f0(source, output, workspace) -> u32",
+  "byte_order": "little-endian",
+  "signed_values": "i64 two's complement stored as u64 words",
+  "buffer_limit_bytes": 1048576,
+  "maximum_request_bytes": 4288,
+  "maximum_reply_bytes": 2080,
+  "workspace_bytes": 0,
+  "workspace_rule": "This module's v1 request is canonical only with an empty workspace; source, output and workspace also obey the common 1 MiB cap.",
+  "invalid_request": 4294967295,
+  "insufficient_output": 4294967294,
+  "failure_atomicity": "Malformed source, nonempty/oversized workspace, oversized buffer declarations and short output write no source/output/workspace bytes. Domain history errors return a versioned zero-valued reply.",
+  "operations": {
+    "1": {
+      "request": "96 + 16*d; version, op, d, history_count, index, sample_length, reserved=0, reserved=0; 32-byte checkpoint digest; prior sums[d]; sample[d]",
+      "reply": "32 + 8*d; version, op, status, d; successor sums[d]"
+    },
+    "2": {
+      "request": "64 + 8*d; version, op, d, history_count, index=count, reserved=0, reserved=0, reserved=0; sums[d]",
+      "reply": "32 + 8*d; version, op, status, d; means[d]"
+    },
+    "3": {
+      "request": "64 + 16*(d+m); version, op, d, m, learning_rate, group_cap, reserved=0, reserved=0; eligibility[d], modulators[m], eligibility_projection[d], modulator_projection[m]",
+      "reply": "64; version, op, status=0, count=0, eligibility, modulator, delta, clipped_flag"
+    },
+    "4": {
+      "request": "32 + 8*g; version, op, groups, global_cap; group_deltas[g]",
+      "reply": "32 + 8*g; version, op, projected_flag, groups; projected_deltas[g]"
+    }
+  },
+  "domain_errors": {
+    "1": "history count outside 1..1024",
+    "2": "dimension outside 1..256",
+    "3": "empty sample checkpoint digest",
+    "4": "sample dimension differs",
+    "5": "sample L1 exceeds 4Q or component outside [-4Q,4Q]"
+  },
+  "numeric_bounds": {
+    "Q": 16777216,
+    "history_count": 1024,
+    "eligibility_dimension": 256,
+    "modulator_dimension": 8,
+    "groups": 256,
+    "eligibility_l1": 67108864,
+    "prior_sums_l1": "index * 4Q",
+    "maximum_magnitude_intermediate": 4503599627370496,
+    "rounding": "Q24 products use ties-to-even; arithmetic mean and global L1 projection divide toward zero"
+  },
+  "typed_scope": "accumulate_plasticity only; canonical sorting/duplicate checks, projection/modulator/trust checks, all digests and authority remain in Rust. Temporal-credit uses its independent neuron_temporal_credit module; the public real-time-credit shadow/library path reuses neuron_temporal_credit arithmetic without an active product caller."
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "codex.hia.wire-frame-buffer-contract.v1",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_wire_frame",
+  "source_sha256": "b628290cda6ebef32e4d6bdba0132cf067b944a365e8bef3fc2c47635e6b99e9",
+  "source_bytes": 11057,
+  "source_authority": {
+    "revision": "6c1b1596dc18b1fb00cf83340175d91fdbf20eb8",
+    "path": "codex-rs/hepta-wire/src/envelope_v2.rs",
+    "blob": "d64a08a7b44548f120eaef607c5d99e1b7862e2f",
+    "sha256": "e46dd7deff3367506e9e6ff8c1ec021fbc3eb12a2cc5a97748abc4283011cabb",
+    "bytes": 8867,
+    "fixture": "hia/tests/fixtures/wire_frame_original.rs.gz"
+  },
+  "original_dependencies": [
+    {
+      "revision": "6c1b1596dc18b1fb00cf83340175d91fdbf20eb8",
+      "path": "codex-rs/hepta-wire/src/envelope.rs",
+      "blob": "00e767ccc12e1703296f8f73ef1f53da6996922a",
+      "sha256": "3242f512996a04c453c2574b660f865049f05f07a0a183a7d6db50266f5743b5",
+      "bytes": 7725,
+      "fixture": "hia/tests/fixtures/wire_frame_v1_original.rs.gz"
+    },
+    {
+      "revision": "6c1b1596dc18b1fb00cf83340175d91fdbf20eb8",
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "blob": "5dd1c69efc956909c17662932ce08daf973c178c",
+      "sha256": "b3a20bdfa31e21380c29b3061a77c9aa552fa0d4ac8a1f7b5f51f2854d31cc9d",
+      "bytes": 13353,
+      "fixture": "hia/tests/fixtures/wire_frame_identity_original.rs.gz"
+    },
+    {
+      "revision": "6c1b1596dc18b1fb00cf83340175d91fdbf20eb8",
+      "path": "codex-rs/hepta-types/src/digest.rs",
+      "blob": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+      "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+      "bytes": 4681,
+      "fixture": "hia/tests/fixtures/wire_frame_digest_original.rs.gz"
+    },
+    {
+      "revision": "6c1b1596dc18b1fb00cf83340175d91fdbf20eb8",
+      "path": "codex-rs/hepta-types/src/bounded.rs",
+      "blob": "5b8afd7be362d5383283d03b785b57b6128fa28d",
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9",
+      "bytes": 3413,
+      "fixture": "hia/tests/fixtures/wire_frame_bounded_original.rs.gz"
+    }
+  ],
+  "request": {
+    "header_words": [
+      "protocol=1",
+      "encoded_length"
+    ],
+    "word_encoding": "little-endian u64",
+    "tail": "original encoded[..min(encoded_length,54)], preserving big-endian wire fields",
+    "length": "16 + min(encoded_length,54), exactly",
+    "maximum_bytes": 70
+  },
+  "reply": {
+    "bytes": 64,
+    "words": [
+      "protocol=1",
+      "tag",
+      "a",
+      "b",
+      "c",
+      "d",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "tags": {
+      "0": "admitted: a=schema_end, b=producer_end, c=payload_end, d=generation",
+      "1": "Truncated",
+      "2": "Magic",
+      "3": "Version: a=actual u16 wire version",
+      "4": "IdentityLength",
+      "5": "Generation",
+      "6": "PayloadLength",
+      "7": "LengthMismatch"
+    },
+    "error_payload": "all zero except a for Version"
+  },
+  "decision_order": [
+    "encoded_length >= 54",
+    "magic HPTA",
+    "wire version 2",
+    "both identity lengths in 1..=128",
+    "generation nonzero",
+    "payload length in 1..=1048576",
+    "54 + schema length + producer length + payload length equals encoded_length"
+  ],
+  "refusal": {
+    "invalid_request": 4294967295,
+    "short_output": 4294967294,
+    "precedence": "internal protocol and prefix extent validation precede output capacity; domain decisions require 64 reply bytes"
+  },
+  "ownership": {
+    "source": "read only; maximum 54 original frame bytes copied by the caller",
+    "output": "only the first 64 bytes on accepted protocol frames; unchanged on refusal",
+    "workspace": "unused and unchanged"
+  },
+  "scope": "EnvelopeV2 header and exact frame boundaries. UTF-8, StableId, SHA-256 digest checks, payload ownership, encoding and stream state remain Rust."
+}

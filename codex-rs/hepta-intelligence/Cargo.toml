@@ -10,6 +10,17 @@ name = "codex_hepta_intelligence"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+default = []
+hia-native = [
+    "codex-hepta-context-compiler/hia-native",
+    "codex-hepta-ndu/hia-native",
+    "codex-hepta-neuron/hia-native",
+    "codex-hepta-objective/hia-native",
+    "codex-hepta-types/hia-native",
+    "codex-hepta-prompt-registry/hia-native",
+]
+
 [lints]
 workspace = true
 

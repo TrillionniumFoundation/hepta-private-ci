@@ -1,0 +1,292 @@
+"""Complete consumer-mode plans and admission of independently executed CI reports."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+
+import agentd_fixture_policy as agentd
+import crash_fixture_policy as fixtures
+import exec_server_version_support as exec_support
+
+MODES = ("default", "native")
+BASE_ABI = ("responses_dispatch", "responses_stream_state", "responses_websocket_state", "request_retry")
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def canonical_digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def consumer_modes(mode):
+    require(mode in ("all", *MODES), "unknown consumer mode")
+    return MODES if mode == "all" else (mode,)
+
+
+def identity(repo, data, source):
+    paths = ("hia/toolchain.json", "hia/joint_module_roles.json", "hia/validate.py",
+             "hia/validation_matrix.py", "hia/consumer_manifest.py",
+             "codex-rs/Cargo.lock", "codex-rs/rust-toolchain.toml")
+    return {"source": source, "files": {path: digest(repo / path) for path in paths},
+            "manifest_sha256": canonical_digest(data)}
+
+
+def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=False):
+    """Generate every applicable stage from current consumers and their existing policies."""
+    require(type(native_elf_naming) is bool, "ELF naming selection must be explicit")
+    modes = consumer_modes(mode)
+    names = ["temporary-directory", "source", "manifest", "input-identity", "dispatch-original",
+             "hepta-source", "rustc", "native-build", "nextest-configuration",
+             "inputs-unchanged", "plan-coverage"]
+    if not compiler_prepared:
+        names += ["hepta-init", "hepta-fetch", "hepta-checkout"]
+    reports = {"build-receipt": "checks", "current-admission": "checks",
+               "token-admission": "checks", "prefix-admission": "checks",
+               "seek-abi": "boundary_calls", "token-abi": "native_calls"}
+    if native_archive:
+        reports["native-archive-budget"] = "checks"
+    if native_elf_naming:
+        reports["native-elf-naming-budget"] = "checks"
+    if "fd_transfer" in data["platform_components"]:
+        reports["fd-build-receipt"] = "checks"
+    for module in (*BASE_ABI, *data["domain_abi_modules"]):
+        reports[module + "-abi"] = "checks" if module == "learning_ledger_envelope" else "native_calls"
+    if "ndu_fixed" in data["domain_abi_modules"]:
+        reports["ndu-fixed-convergence-abi"] = "native_calls"
+    packages = [owner["package"] for owner in data["owners"]]
+    require(len(packages) == len(set(packages)), "duplicate manifest consumer")
+    if "codex-hepta-runtime" in packages:
+        names += ["runtime-fsync-source", "runtime-fsync-build"]
+        reports["runtime-fsync-probe"] = "checks"
+    if exec_support.PACKAGE in packages:
+        names += ["exec-release-" + role + suffix for role in ("minimum", "latest")
+                  for suffix in ("-download", "-version")]
+    cases = {}
+    for selected in modes:
+        for package in packages:
+            prefix = selected + "-" + package
+            if package == agentd.PACKAGE:
+                names += [prefix + "-configuration", selected + "-agentd-codex-build",
+                          prefix + "-offline-plan", prefix + "-offline-coverage"]
+                for profile in agentd.PROFILES:
+                    name = prefix + "-" + profile
+                    names += [name + "-selection", name + "-configuration-admission"]
+                    cases[name] = {"package": package, "mode": selected, "profile": profile}
+            elif package == exec_support.PACKAGE:
+                names += [prefix + suffix for suffix in
+                          ("-source-admission", "-current-cli", "-inventory", "-skew-inventory")]
+                for layer in ("minimum", "current-smoke", "latest"):
+                    name = prefix if layer == "minimum" else prefix + "-" + layer
+                    names += [name + "-binary-admission", name + "-binary-posthash"]
+                    cases[name] = {"package": package, "mode": selected, "layer": layer}
+            else:
+                cases[prefix] = {"package": package, "mode": selected}
+                if fixtures.has_fixture(package):
+                    names.append(prefix + "-selection")
+                if package == fixtures.memory_fixture_policy.PACKAGE:
+                    names += [prefix + suffix for suffix in
+                              ("-configuration", "-fixture-environment", "-configuration-admission")]
+                if package in (fixtures.app_server_fixture_policy.PACKAGE,
+                               fixtures.supervisor_fixture_policy.PACKAGE):
+                    names += [prefix + suffix for suffix in
+                              ("-support-environment", "-support-build",
+                               "-support-admission", "-support-posthash")]
+                if package == fixtures.app_server_fixture_policy.PACKAGE:
+                    names.append(prefix + "-zsh-fixture")
+    if "native" in modes:
+        names += ["policy-prepare", "policy-defining-crate-refresh", "policy-consumer-build",
+                  "policy-admission"]
+    names += list(reports) + list(cases)
+    require(len(names) == len(set(names)), "duplicate planned stage")
+    return {"schema": "codex.hia.consumer-plan.v1", "consumer_mode": mode,
+            "consumer_modes": list(modes), "compiler_prepared": compiler_prepared,
+            "native_archive": native_archive, "native_elf_naming": native_elf_naming,
+            "owner_packages": packages,
+            "stages": sorted(names), "junit": cases, "reports": reports}
+
+
+def coverage(summary, expected, *, finishing=False):
+    require(summary.get("plan") == expected, "consumer plan changed or differs from current source")
+    rows = summary.get("stages", [])
+    stages = {row["name"]: row for row in rows}
+    require(len(rows) == len(stages) and set(stages) == set(expected["stages"]),
+            "missing, duplicate or unexpected applicable stages")
+    for name, row in stages.items():
+        status = "running" if finishing and name == "plan-coverage" else "passed"
+        require(row.get("status") == status, "unsuccessful stage: " + name)
+        require(row.get("returncode", 0) == 0, "nonzero stage: " + name)
+    for name in expected["junit"]:
+        count = stages[name].get("result", {}).get("tests")
+        require(type(count) is int and count > 0, "zero or missing executed owner cases: " + name)
+    for name, key in expected["reports"].items():
+        count = stages[name].get("result", {}).get(key)
+        require(type(count) is int and count > 0, "zero or missing gate checks: " + name)
+    require(stages["inputs-unchanged"].get("result") == {"unchanged": True}, "missing post-run input check")
+    if "native" in expected["consumer_modes"]:
+        count = stages["policy-admission"].get("result", {}).get("consumer_artifacts")
+        require(type(count) is int and count > 0, "missing actual policy compiler artifacts")
+    return {"plan_sha256": canonical_digest(expected), "stages": len(stages),
+            "owner_runs": len(expected["junit"])}
+
+
+def replay_exec_inventory(path, receipt, original=None):
+    require(digest(path) == receipt["record"]["sha256"], "Exec inventory bytes changed")
+    selected = exec_support.inventory_selection(json.loads(path.read_text()), original)
+    prior = {key: value for key, value in receipt.items() if key not in ("record", "binaries")}
+    require(selected == prior, "Exec compiled selection differs from its admitted receipt")
+    return {**selected, "record": receipt["record"]}
+
+
+def check_evidence(repo, root, summary):
+    """Re-admit downloaded XML, compiled selections and positive ABI reports."""
+    import validate
+    stages = {row["name"]: row for row in summary["stages"]}
+    expected = summary["plan"]
+    agentd_plans, agentd_results = {}, {}
+    for mode in expected["consumer_modes"]:
+        prefix = mode + "-" + agentd.PACKAGE
+        if prefix + "-offline-plan" in stages:
+            inventories = {profile: agentd.admit_inventory(
+                repo, root / "logs" / (prefix + "-" + profile + "-selection.stdout"), profile)
+                for profile in agentd.PROFILES}
+            agentd_plans[mode] = agentd.plan_selections(inventories)
+            agentd_results[mode] = {}
+    for name, owner in expected["junit"].items():
+        package, mode = owner["package"], owner["mode"]
+        prefix = mode + "-" + package
+        recorded = stages[name]["result"]
+        xml = root / "reports" / (name + ".xml")
+        log = root / "logs" / (name + ".stderr")
+        expected_hash = (recorded["junit"]["sha256"] if isinstance(recorded.get("junit"), dict)
+                         else recorded["sha256"])
+        require(digest(xml) == expected_hash, "JUnit bytes changed: " + name)
+        if package == exec_support.PACKAGE:
+            full = replay_exec_inventory(root / "logs" / (prefix + "-inventory.stdout"),
+                                         stages[prefix + "-inventory"]["result"])
+            selected = full if owner["layer"] == "minimum" else replay_exec_inventory(
+                root / "logs" / (prefix + "-skew-inventory.stdout"),
+                stages[prefix + "-skew-inventory"]["result"], full)
+            result = exec_support.admit_junit(xml, log, selected)
+        else:
+            selected = None
+            inventory = root / "logs" / (prefix + "-selection.stdout")
+            if package == agentd.PACKAGE:
+                selected = agentd_plans[mode]["profiles"][owner["profile"]]
+            elif package == fixtures.memory_fixture_policy.PACKAGE:
+                selected = fixtures.memory_fixture_policy.admit_inventory(repo, inventory)
+            elif package == fixtures.supervisor_fixture_policy.PACKAGE:
+                selected = fixtures.supervisor_fixture_policy.admit_inventory(repo, inventory)
+            elif package == fixtures.app_server_fixture_policy.PACKAGE:
+                selected = fixtures.app_server_fixture_policy.admit_inventory(repo, inventory, mode == "native")
+            elif package == fixtures.artifact_fixture_policy.PACKAGE:
+                selected = fixtures.artifact_fixture_policy.replay_inventory(
+                    repo, inventory, stages[prefix + "-selection"]["result"],
+                    root / "reports" / (mode + "-artifact"))
+            elif fixtures.has_fixture(package):
+                selected = fixtures.admit_inventory(repo, inventory)
+            result = validate.junit_result(xml, log, selected)
+            if package == agentd.PACKAGE:
+                agentd_results[mode][owner["profile"]] = result
+        require(result["tests"] == recorded["tests"], "JUnit count differs from stage receipt: " + name)
+        if package == fixtures.artifact_fixture_policy.PACKAGE:
+            current = {key: (row["bytes"], row["sha256"])
+                       for key, row in result["fixture_reports"].items()}
+            admitted = {key: (row["bytes"], row["sha256"])
+                        for key, row in recorded["fixture_reports"].items()}
+            require(current == admitted, "artifact child completion bytes changed: " + name)
+    for mode, selected in agentd_plans.items():
+        agentd.admit_coverage(repo, selected, agentd_results[mode])
+    for name, key in expected["reports"].items():
+        recorded = stages[name]["result"]
+        report = (root / "runtime-fsync/probe.json" if name == "runtime-fsync-probe"
+                  else root / "reports" / Path(recorded["report"]).name)
+        if name == "runtime-fsync-probe":
+            checks = json.loads(report.read_text()).get("checks", [])
+            require(len(checks) == 9 and all(row.get("passed") is True for row in checks),
+                    "runtime fsync evidence did not pass all nine checks")
+        require(digest(report) == recorded["sha256"], "ABI report bytes changed: " + name)
+        result = validate.positive_report(report, key)
+        require(result[key] == recorded[key], "ABI report count differs: " + name)
+
+
+def admit_pair(repo, paths, revision, job_result, native_archive=False, native_elf_naming=False):
+    import validate
+    require(job_result == "success", "one or more matrix jobs did not succeed")
+    require(len(paths) == 2, "exactly two matrix summaries are required")
+    source = validate.source_state(repo)
+    require(source["revision"] == revision, "aggregate checkout differs from the run commit")
+    data = validate.manifest(repo)
+    bound = identity(repo, data, source)
+    seen, compiler, rust = set(), None, None
+    for path in paths:
+        summary = json.loads(path.read_text())
+        mode = summary.get("consumer_mode")
+        require(mode in MODES and mode not in seen, "missing or duplicate consumer mode")
+        seen.add(mode)
+        require(summary.get("schema") == "codex.hia.validation.v1" and
+                summary.get("status") == "passed" and summary.get("whole_product_qualified") is False,
+                "unsuccessful or overclaimed validation summary")
+        expected = plan(data, mode, True, native_archive, native_elf_naming)
+        admitted = coverage(summary, expected)
+        if native_elf_naming:
+            selection = summary.get("native_elf_naming_selection", {})
+            require(set(selection) == {"path", "sha256"} and isinstance(selection["path"], str) and
+                    Path(selection["path"]).is_absolute() and
+                    selection["sha256"] == digest(repo / "hia/native_elf_naming.selection.json"),
+                    "matrix ELF naming selection differs from checked canonical bytes")
+        else:
+            require("native_elf_naming_selection" not in summary,
+                    "unselected matrix claims native ELF naming")
+        stages = {row["name"]: row for row in summary["stages"]}
+        require(summary.get("input_identity") == bound and
+                stages["input-identity"].get("result") == bound and
+                stages["source"].get("result") == source and
+                stages["manifest"].get("result") == data,
+                "candidate commit, tree, lock or source receipts differ")
+        require(stages["plan-coverage"].get("result") == admitted, "coverage receipt differs")
+        current_compiler = stages["hepta-source"].get("result", {})
+        current_rust = stages["rustc"].get("result", {})
+        require(current_compiler.get("revision") == data["lock"]["revision"] and
+                current_compiler.get("status") == "" and
+                re.fullmatch(r"[0-9a-f]{40}", current_compiler.get("tree", "")),
+                "compiler pin or tree differs")
+        rust_identity = {key: current_rust.get(key) for key in ("sha256", "version")}
+        require(re.fullmatch(r"[0-9a-f]{64}", rust_identity["sha256"] or "") and
+                isinstance(rust_identity["version"], str) and rust_identity["version"],
+                "missing actual Rust compiler identity")
+        require(compiler is None or compiler == current_compiler, "matrix compiler sources differ")
+        require(rust is None or rust == rust_identity, "matrix Rust compilers differ")
+        compiler, rust = current_compiler, rust_identity
+        check_evidence(repo, path.parent, summary)
+    require(seen == set(MODES), "incomplete consumer mode coverage")
+    return {"schema": "codex.hia.consumer-matrix.v1", "status": "passed",
+            "input_identity": bound, "consumer_modes": list(MODES),
+            "owner_packages": [owner["package"] for owner in data["owners"]],
+            "whole_product_qualified": False}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, required=True)
+    parser.add_argument("--reports", type=Path, required=True)
+    parser.add_argument("--expected-revision", required=True)
+    parser.add_argument("--job-result", required=True)
+    parser.add_argument("--native-archive", action="store_true")
+    parser.add_argument("--native-elf-naming", action="store_true")
+    args = parser.parse_args()
+    paths = sorted(args.reports.rglob("summary.json"))
+    print(json.dumps(admit_pair(args.repo.resolve(strict=True), paths,
+                               args.expected_revision, args.job_result, args.native_archive,
+                               args.native_elf_naming), indent=2))
+
+
+if __name__ == "__main__":
+    main()

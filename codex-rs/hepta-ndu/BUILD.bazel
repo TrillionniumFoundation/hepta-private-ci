@@ -2,5 +2,6 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-ndu",
+    compile_data = ["//hia:ndu_fixed_original"],
     crate_name = "codex_hepta_ndu",
 )

@@ -331,3 +331,105 @@ fn actual_memory_port_commits_and_recovers_with_durable_independent_witness() {
         2
     );
 }
+
+fn reference_tick_with_transient_envelope(
+    shape: (u16, u16, u16),
+    budget: u64,
+    expected_abstain: bool,
+) -> u64 {
+    let (n, h, b) = shape;
+    let parameters = (usize::from(n) + 1) * usize::from(h) + (usize::from(h) + 1) * usize::from(b);
+    let bytes = encoded(n, h, b, &vec![0; parameters]);
+    let artifact = checked(MemoryCellArtifactV1::from_bytes(&bytes));
+    let (native, mut config, manifest) = configurations(&artifact);
+    // A zero-input, zero-weight model has zero calibration error. Cover the
+    // tick's sequence so that abstention depends only on the existing envelope.
+    config.calibration.valid_from_sequence = 1;
+    config.resource_envelope.transient_allocation_bytes = budget;
+    let scope = JournalScope {
+        scope_digest: checked(crate::runtime_types::subject_scope_digest(&checked(
+            StableId::new("memory.subject"),
+        ))),
+        objective_digest: Digest32::of_bytes(b"memory.objective"),
+    };
+    let files = Files::new();
+    let witness = checked(FileAnchorWitnessStore::open(
+        files.open("witness"),
+        scope,
+        native.generation,
+        /*max_records*/ 8,
+    ));
+    let mut owner = checked(NeuronRuntime::bootstrap(
+        files.open("journal"),
+        native,
+        scope,
+        /*max_records*/ 8,
+        config.clone(),
+        witness,
+    ));
+    let mut port = checked(MemoryCellModelPortV1::from_bytes(
+        &bytes, &manifest, &config,
+    ));
+    let journal_before = checked(fs::read(files.0.join("journal")));
+    let witness_before = checked(fs::read(files.0.join("witness")));
+    let mut request = input(1, Digest32::ZERO, [0, 0]);
+    request.feature_vector_q24.resize(usize::from(n), 0);
+    request.input_feature_digest = canonical_feature_vector_digest_v1(&request.feature_vector_q24);
+    let result = checked(owner.tick_reference_memory(&mut port, request));
+    let cost = result.tick.resource_receipt.transient_allocation_bytes;
+    assert_eq!(result.tick.abstain, expected_abstain);
+    assert_eq!(result.tick.abstain, cost > budget);
+    assert_eq!(result.signal.abstain, result.tick.abstain);
+    assert!(!result.signal.authority.grants_any());
+    let anchor = checked(checked(owner.current_anchor()).ok_or("reference tick committed"));
+    assert_eq!(anchor.sequence, 1);
+    let journal_after = checked(fs::read(files.0.join("journal")));
+    let witness_after = checked(fs::read(files.0.join("witness")));
+    // The resource envelope is soft: abstaining output still commits state.
+    assert_ne!(journal_after, journal_before);
+    assert_ne!(witness_after, witness_before);
+    let mut invalid = input(2, anchor.checkpoint_digest, [2 * Q24, 0]);
+    invalid.feature_vector_q24.resize(usize::from(n), 0);
+    invalid.input_feature_digest = canonical_feature_vector_digest_v1(&invalid.feature_vector_q24);
+    assert_eq!(
+        owner.tick_reference_memory(&mut port, invalid),
+        Err(NeuronRuntimeError::Model(NeuronModelError::Rejected))
+    );
+    assert_eq!(checked(owner.current_anchor()), Some(anchor));
+    assert_eq!(checked(fs::read(files.0.join("journal"))), journal_after);
+    assert_eq!(checked(fs::read(files.0.join("witness"))), witness_after);
+    cost
+}
+
+#[test]
+fn reference_memory_soft_envelope_commits_at_and_below_the_actual_backend_cost() {
+    for shape in [(2, 2, 2), (512, 1_024, 32)] {
+        // Keep the pre-existing fixture ceiling. Never raise it to fit a backend.
+        let cost = reference_tick_with_transient_envelope(shape, 1 << 20, false);
+        assert!(cost > 1);
+        assert!(cost <= 1 << 20);
+        assert_eq!(
+            reference_tick_with_transient_envelope(shape, cost - 1, true),
+            cost
+        );
+        assert_eq!(
+            reference_tick_with_transient_envelope(shape, cost, false),
+            cost
+        );
+    }
+}
+
+#[test]
+fn reference_memory_preserves_the_original_cost_and_abstention_envelope() {
+    // Both backends use the original array sizes under the same fixed ceiling.
+    // The native execute route borrows its unique features instead of taking
+    // the public shared-slice prediction route's additional input copy.
+    assert_eq!(
+        reference_tick_with_transient_envelope((512, 1_024, 32), 9_992, false),
+        9_992
+    );
+    assert_eq!(
+        reference_tick_with_transient_envelope((2, 2, 2), 124, false),
+        124
+    );
+}

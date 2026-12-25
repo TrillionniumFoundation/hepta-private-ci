@@ -32,6 +32,7 @@ use crate::UnlearningLineageEventV1;
 const MAX_RECORDS: usize = 1_000_000;
 const MAX_CANDIDATES: usize = 128;
 const MAX_RETRIEVAL_CANDIDATES: usize = 512;
+#[cfg(not(feature = "hia-native"))]
 const MAX_RETRIEVAL_SELECTED: usize = 16;
 const MAX_CREDIT_ALLOCATIONS: usize = 256;
 const EVENT_DIGEST_DOMAIN: &[u8] = b"hepta.learning-ledger.event.v1";
@@ -150,6 +151,25 @@ impl LearningLedger {
         let record_id = event.record_id().clone();
         let event_digest = digest_event(&event);
 
+        #[cfg(feature = "hia-native")]
+        if let Some(position) = crate::append_transition_native::prepare(
+            self.records.len(),
+            MAX_RECORDS,
+            &record_id,
+            event_digest,
+            self.record_digests.get(&record_id),
+        )? {
+            let record = self
+                .records
+                .get(position)
+                .ok_or(LedgerError::InternalInvariant)?;
+            return Ok(PreparedAppend {
+                record: record.clone(),
+                disposition: AppendDisposition::IdempotentReplay,
+            });
+        }
+
+        #[cfg(not(feature = "hia-native"))]
         if let Some((existing_digest, position)) = self.record_digests.get(&record_id) {
             if *existing_digest != event_digest {
                 return Err(LedgerError::IdentityConflict(record_id.to_string()));
@@ -164,6 +184,7 @@ impl LearningLedger {
             });
         }
 
+        #[cfg(not(feature = "hia-native"))]
         if self.records.len() >= MAX_RECORDS {
             return Err(LedgerError::RecordLimitExceeded);
         }
@@ -198,6 +219,7 @@ impl LearningLedger {
             disposition,
         } = prepared;
         let result = receipt(&record, disposition);
+        #[cfg(not(feature = "hia-native"))]
         if disposition == AppendDisposition::Appended {
             let head = self
                 .records
@@ -208,6 +230,19 @@ impl LearningLedger {
             {
                 return Err(LedgerError::InternalInvariant);
             }
+            self.index_record(&record);
+            self.records.push(record);
+        }
+        #[cfg(feature = "hia-native")]
+        if crate::append_transition_native::apply(
+            self.records.len(),
+            disposition,
+            record.sequence.get(),
+            self.records
+                .last()
+                .map_or(Digest32::ZERO, |row| row.chain_digest),
+            record.predecessor_chain_digest,
+        )? {
             self.index_record(&record);
             self.records.push(record);
         }
@@ -388,6 +423,15 @@ impl LearningLedger {
         Ok(())
     }
 
+    #[cfg(feature = "hia-native")]
+    fn validate_retrieval_assignment(
+        &self,
+        assignment: &RetrievalAssignmentFact,
+    ) -> Result<(), LedgerError> {
+        crate::retrieval_validation_native::validate(assignment)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     fn validate_retrieval_assignment(
         &self,
         assignment: &RetrievalAssignmentFact,
@@ -1595,3 +1639,19 @@ fn push_len(bytes: &mut Vec<u8>, value: usize) {
 #[cfg(test)]
 #[path = "ledger_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "append_transition_tests.rs"]
+mod append_transition_tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "append_transition_oracle.rs"]
+mod append_transition_oracle;
+
+#[cfg(test)]
+#[path = "retrieval_validation_tests.rs"]
+mod retrieval_validation_tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "retrieval_validation_oracle.rs"]
+mod retrieval_validation_oracle;

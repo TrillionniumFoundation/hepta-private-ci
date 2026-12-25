@@ -143,6 +143,7 @@ The only canonical definitions are in `docs/contracts/OBJECTIVE_ERRORS.json`:
 | `OBJ-E007` | time-state, deadline or feasibility availability | unavailable; variant-specific retry |
 | `OBJ-E008` | terminality or durable semantic-identity conflict | conflict |
 | `OBJ-E009` | untrusted evidence attempts authority escalation | security rejected |
+| `OBJ-E010` | invalid native execution boundary or returned Objective result | integrity rejected; non-retryable |
 
 `OBJ-E007` is a stable error-code family, **not** a blanket retry instruction. `ObjectiveError::FeasibilityBudgetExhausted` and `ObjectiveAdmissionError::SourceFromFuture` may succeed after transient state changes; `LocaleNotAllowed`, stale source, missing/before-observation/expired deadline require changed input or configuration. Rust callers use the variant-level `retryable()` policy. `ObjectiveConflictReceiptV1` and `CompileDisposition::ExplicitAbstain` are typed non-error outcomes. Rust variants, documentation and external adapters must be checked against the canonical registry; no component may assign a local alternate meaning to a code.
 

@@ -141,6 +141,31 @@ impl FleetHarness {
     }
 
     #[allow(dead_code)]
+    pub(crate) fn start_with_production_writer_bootstrap(
+        &mut self,
+        agent: &AgentFixture,
+        descriptor: &Path,
+        signer: &str,
+        verifying_key_hex: &str,
+    ) -> Result<()> {
+        let command = AgentCommand::new(
+            agentd_binary()?,
+            vec![
+                "--production-writer-bootstrap-file".into(),
+                descriptor.as_os_str().to_owned(),
+                "--production-writer-authority-signer".into(),
+                signer.into(),
+                "--production-writer-authority-verifying-key".into(),
+                verifying_key_hex.into(),
+            ],
+        )?;
+        self.supervisor
+            .start(&agent.agent_id, command, Instant::now())?;
+        self.started = true;
+        Ok(())
+    }
+
+    #[allow(dead_code)]
     pub(crate) fn start_with_authbus_trust_file(
         &mut self,
         agent: &AgentFixture,
