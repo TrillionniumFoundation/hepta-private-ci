@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.conditional12.root-source-review.v1",
+  "source_index_blob": "bd1821edb16ae871fc838ac0fb713a59290dbe1e",
+  "files": [
+    {
+      "name": "conditional12_work.js",
+      "bytes": 3551,
+      "sha256": "99ebf9e81fa0e6df845377a88487feb8cc0bfff52ba6edc6eb855ab5c0a06f8d",
+      "blob": "cd7e65a18b53409cc3cf377960a12fd1c027b0a7",
+      "lines": 77,
+      "full_readback": true
+    },
+    {
+      "name": "conditional12_exact.js",
+      "bytes": 11154,
+      "sha256": "c530c605c3093015e4cdd011b0abb92e7541289c27933a7e5271437bda95ba37",
+      "blob": "91e20dc35e989f835aca89b5ef1e521af087ecc1",
+      "lines": 190,
+      "full_readback": true
+    },
+    {
+      "name": "conditional12_candidate.js",
+      "bytes": 7746,
+      "sha256": "80b08bd84c21eb683490c0134c6fe5074fecad0c6dbe98001ff2fbf4f3e3ed89",
+      "blob": "5541e4cf4bf15c18b06bca6973c8838ea40507b6",
+      "lines": 138,
+      "full_readback": true
+    },
+    {
+      "name": "conditional12_qualification.js",
+      "bytes": 10467,
+      "sha256": "d4bd86e7e1c4f0c50174cd39d736b3f5106be3f83f19211d28b7f7da7a6f9341",
+      "blob": "6fb33f588719891b72da3216499deb3e95f65f50",
+      "lines": 140,
+      "full_readback": true
+    },
+    {
+      "name": "conditional12_candidate_qualification.js",
+      "bytes": 6949,
+      "sha256": "dd585c849b87de9435e0a7e83b6d52278f0fc2087144770ef153bbdcef9843be",
+      "blob": "a1b45b456e586d8f06d3c3bad6616de0e89e8e0d",
+      "lines": 97,
+      "full_readback": true
+    },
+    {
+      "name": "EXACT_PROOF_ZH.md",
+      "bytes": 14659,
+      "sha256": "8e6c799db31a46ff71498f42f998a7ebe7dd96b41cdd845cfed594ba673b90b5",
+      "blob": "c12529d485aa84e7095392b645bc9a452d9c7153",
+      "lines": 156,
+      "full_readback": true
+    }
+  ],
+  "complete_source_read": true,
+  "mathematical_scope": "two observed bins, seven complete policies per bin, two distinct simplex constraints; exact supplied-matrix optimum only",
+  "static_findings": {
+    "original2048_hard_rows_preserved": true,
+    "separate512_raw_MAC_gate": true,
+    "all512_root_ratios_checked": true,
+    "one_bounded_float_candidate": true,
+    "one_exact_basis_reconstruction": true,
+    "determinants": 25,
+    "dimension": 12,
+    "integer_bits": 65536,
+    "coefficient_bits": 2120,
+    "certificate_bits": 25469,
+    "old6dimensional_source_unchanged": true
+  },
+  "qualification": {
+    "entry": "runConditional12AllQualification",
+    "fixed_cases": 28,
+    "expected_normal_returns": 16,
+    "expected_specified_rejections": 12,
+    "shared_deadline_ms": 20000,
+    "output_cap_bytes": 2097152,
+    "execution_surface": "functions.exec V8 JavaScript; no Node or host process",
+    "new_H": 0,
+    "new_model": 0,
+    "new_AD": 0,
+    "real_data_reads": 0,
+    "automatic_retry": false
+  },
+  "actual": null
+}
