@@ -1,0 +1,116 @@
+{
+  "schema": "hcsn.independent-mathematical-tests.v1",
+  "started_utc": "2026-12-21T17:12:12.765240+00:00",
+  "finished_utc": "2026-12-21T17:12:13.784533+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/test_profile_algebra.py"
+  ],
+  "source_manifest": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/profile_algebra_checks.py",
+      "sha256": "bb33d23f1e90ed98d41f7068ce29ba720dd2ad6858a8ce7f5580c4faf2966f58",
+      "bytes": 11605
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/test_profile_algebra.py",
+      "sha256": "1da6ee1d892ab85183067ed3f42a8d79d3d72e0f49fbd5ad13e5a2379a77fda6",
+      "bytes": 17567
+    }
+  ],
+  "sources_unchanged_during_run": true,
+  "exit_code": 0,
+  "elapsed_seconds": 1.0190318370005116,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "thread_limits": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "stdout": "PROFILE_ALGEBRA_METRICS {\"bounds_counterexample\": {\"accepted_joint_backtracking_alpha\": 0.25, \"bounded_optimizer_calls\": 0, \"clipped_loss\": 0.5, \"constrained_loss\": 0.029411764705882353, \"constrained_point\": [-1.0, 0.5294117647058824], \"initial_loss\": 0.125}, \"damped_values\": {\"nuisance_penalty\": 0.06049630415483057, \"profiled_penalized_value\": 0.06507890696923019, \"projection_defect\": 0.10109634501867783, \"residual_loss\": 0.004582602814399652}, \"invalid_controls\": {\"input_mutation\": false, \"missing_penalty_block\": true, \"negative_penalty\": true, \"negative_rank_threshold\": true, \"nonfinite_residual\": true, \"nonsymmetric_penalty\": true}, \"joint_scaling\": {\"original_slope\": -32.04248884762109, \"prediction_identity_error\": 3.552713678800501e-15, \"reprofile_vs_scaled_nuisance_difference\": 2.4689806749676553}, \"nonidentity_damping\": {\"full_step_unique\": true, \"joint_step_error\": 1.1977649953665668e-14, \"normal_residual_norm\": 1.1709223272435986e-14, \"penalized_model_value\": 1.594236647940242, \"residual_loss\": 0.6536535569196212}, \"penalty_rank\": {\"geometric_rank\": 0, \"material_penalty_curvature_discard_rejected\": true, \"penalized_rank\": 1}, \"projection_floor\": {\"geometric_rank\": 0, \"input_scale_floor\": 1.892713005454122e-13, \"model_rank\": 0, \"rank_rtol\": 0.0}, \"rank18\": {\"fitted_residual_error\": 1.651185147818126e-14, \"joint_rank\": 59, \"joint_shape\": [81, 65], \"minimum_loss\": 0.4654053175810283, \"nuisance_ranks\": [18, 18, 18], \"shared_rank\": 5}, \"shared_rank_deficient\": {\"fitted_residual_error\": 2.7551920676369436e-14, \"joint_minimum_norm_scalar_step\": [-0.4999999999999998, -0.49999999999999994], \"sequential_scalar_step\": [0.0, -1.0], \"shared_rank\": 4}, \"zero_widths\": {\"no_parameters_loss\": 2.5, \"nuisance_only\": true, \"shared_only\": true}}\n",
+  "stderr": "test_clipping_can_increase_loss_and_bounded_kkt_reference_is_better (__main__.ProfileAlgebraTests.test_clipping_can_increase_loss_and_bounded_kkt_reference_is_better) ... ok\ntest_damped_profile_is_not_a_residual_projection (__main__.ProfileAlgebraTests.test_damped_profile_is_not_a_residual_projection) ... ok\ntest_invalid_inputs_are_rejected_without_mutating_valid_blocks (__main__.ProfileAlgebraTests.test_invalid_inputs_are_rejected_without_mutating_valid_blocks) ... ok\ntest_joint_scaling_predictions_and_reprofiling_are_distinct (__main__.ProfileAlgebraTests.test_joint_scaling_predictions_and_reprofiling_are_distinct) ... ok\ntest_nonidentity_damping_matches_independent_augmented_least_squares (__main__.ProfileAlgebraTests.test_nonidentity_damping_matches_independent_augmented_least_squares) ... ok\ntest_penalty_rank_is_not_data_identifiability_and_curvature_is_preserved (__main__.ProfileAlgebraTests.test_penalty_rank_is_not_data_identifiability_and_curvature_is_preserved) ... ok\ntest_projection_roundoff_does_not_create_identifiability (__main__.ProfileAlgebraTests.test_projection_roundoff_does_not_create_identifiability) ... ok\ntest_rank_eighteen_blocks_match_full_joint_residual_minimum (__main__.ProfileAlgebraTests.test_rank_eighteen_blocks_match_full_joint_residual_minimum) ... ok\ntest_shared_rank_deficiency_and_minimum_norm_semantics (__main__.ProfileAlgebraTests.test_shared_rank_deficiency_and_minimum_norm_semantics) ... ok\ntest_zero_width_shared_nuisance_and_all_parameters (__main__.ProfileAlgebraTests.test_zero_width_shared_nuisance_and_all_parameters) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.337s\n\nOK\n",
+  "metrics": {
+    "bounds_counterexample": {
+      "accepted_joint_backtracking_alpha": 0.25,
+      "bounded_optimizer_calls": 0,
+      "clipped_loss": 0.5,
+      "constrained_loss": 0.029411764705882353,
+      "constrained_point": [
+        -1.0,
+        0.5294117647058824
+      ],
+      "initial_loss": 0.125
+    },
+    "damped_values": {
+      "nuisance_penalty": 0.06049630415483057,
+      "profiled_penalized_value": 0.06507890696923019,
+      "projection_defect": 0.10109634501867783,
+      "residual_loss": 0.004582602814399652
+    },
+    "invalid_controls": {
+      "input_mutation": false,
+      "missing_penalty_block": true,
+      "negative_penalty": true,
+      "negative_rank_threshold": true,
+      "nonfinite_residual": true,
+      "nonsymmetric_penalty": true
+    },
+    "joint_scaling": {
+      "original_slope": -32.04248884762109,
+      "prediction_identity_error": 3.552713678800501e-15,
+      "reprofile_vs_scaled_nuisance_difference": 2.4689806749676553
+    },
+    "nonidentity_damping": {
+      "full_step_unique": true,
+      "joint_step_error": 1.1977649953665668e-14,
+      "normal_residual_norm": 1.1709223272435986e-14,
+      "penalized_model_value": 1.594236647940242,
+      "residual_loss": 0.6536535569196212
+    },
+    "penalty_rank": {
+      "geometric_rank": 0,
+      "material_penalty_curvature_discard_rejected": true,
+      "penalized_rank": 1
+    },
+    "projection_floor": {
+      "geometric_rank": 0,
+      "input_scale_floor": 1.892713005454122e-13,
+      "model_rank": 0,
+      "rank_rtol": 0.0
+    },
+    "rank18": {
+      "fitted_residual_error": 1.651185147818126e-14,
+      "joint_rank": 59,
+      "joint_shape": [
+        81,
+        65
+      ],
+      "minimum_loss": 0.4654053175810283,
+      "nuisance_ranks": [
+        18,
+        18,
+        18
+      ],
+      "shared_rank": 5
+    },
+    "shared_rank_deficient": {
+      "fitted_residual_error": 2.7551920676369436e-14,
+      "joint_minimum_norm_scalar_step": [
+        -0.4999999999999998,
+        -0.49999999999999994
+      ],
+      "sequential_scalar_step": [
+        0.0,
+        -1.0
+      ],
+      "shared_rank": 4
+    },
+    "zero_widths": {
+      "no_parameters_loss": 2.5,
+      "nuisance_only": true,
+      "shared_only": true
+    }
+  },
+  "scope": "Deterministic mathematical and numerical correctness checks; no experimental data, fitting, RNG or performance benchmark."
+}

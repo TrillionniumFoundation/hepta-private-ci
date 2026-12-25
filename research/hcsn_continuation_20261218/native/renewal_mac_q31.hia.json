@@ -1,0 +1,255 @@
+{
+  "schema": "hepta.hia.program.v1",
+  "module": "hcsn_renewal_q31",
+  "exports": [
+    "renewal_mac_q31"
+  ],
+  "functions": [
+    {
+      "name": "renewal_mac_q31",
+      "params": [
+        {
+          "name": "acc",
+          "type": "u64"
+        },
+        {
+          "name": "a",
+          "type": "u64"
+        },
+        {
+          "name": "b",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ],
+      "effects": [
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "acc",
+              "type": "u64"
+            },
+            {
+              "name": "a",
+              "type": "u64"
+            },
+            {
+              "name": "b",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "unit",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 2147483648
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "acc_limit",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4294967296
+              }
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "acc",
+                "acc_limit"
+              ],
+              "out": [
+                {
+                  "name": "acc_ok",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "a",
+                "unit"
+              ],
+              "out": [
+                {
+                  "name": "a_ok",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "b",
+                "unit"
+              ],
+              "out": [
+                {
+                  "name": "b_ok",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "acc_ok",
+                "a_ok"
+              ],
+              "out": [
+                {
+                  "name": "first_ok",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "first_ok",
+                "b_ok"
+              ],
+              "out": [
+                {
+                  "name": "accepted",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "accepted",
+            "then": {
+              "target": "calculate",
+              "args": [
+                "acc",
+                "a",
+                "b"
+              ]
+            },
+            "else": {
+              "target": "reject",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "calculate",
+          "params": [
+            {
+              "name": "sum_in",
+              "type": "u64"
+            },
+            {
+              "name": "left",
+              "type": "u64"
+            },
+            {
+              "name": "right",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "scale_bits",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 31
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "left",
+                "right"
+              ],
+              "out": [
+                {
+                  "name": "product",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.shr.checked",
+              "args": [
+                "product",
+                "scale_bits"
+              ],
+              "out": [
+                {
+                  "name": "scaled",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "sum_in",
+                "scaled"
+              ],
+              "out": [
+                {
+                  "name": "answer",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "answer"
+            ]
+          }
+        },
+        {
+          "id": "reject",
+          "params": [],
+          "ops": [],
+          "term": {
+            "op": "trap",
+            "code": "bounds"
+          }
+        }
+      ]
+    }
+  ]
+}

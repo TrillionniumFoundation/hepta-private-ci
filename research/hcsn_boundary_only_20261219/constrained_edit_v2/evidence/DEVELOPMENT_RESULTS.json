@@ -1,0 +1,94 @@
+{
+  "schema": "hcsn.qvi-constrained-edit.development-results.v2",
+  "qualification": false,
+  "development_tests": 6,
+  "development_tests_passed": 6,
+  "arithmetic_checks": 76,
+  "arithmetic_checks_passed": 76,
+  "kept_original_runs": [
+    "run_001",
+    "run_002"
+  ],
+  "final_run": "run_002",
+  "old_counterexample": {
+    "candidate_weights": [
+      [
+        0.3366666666633334,
+        -0.07333333332666653,
+        -4.202256381301327e-17
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "candidate_row_sums": [
+      0.40999999999,
+      0.0,
+      0.0
+    ],
+    "maximum_target_prediction_error": 1.0258460747536446e-13,
+    "maximum_keep_prediction_error": 1.1102230246251565e-16,
+    "maximum_keep_prediction_change": 0.0,
+    "counts": {
+      "svd_calls": 1,
+      "forward_solve_calls": 4,
+      "inverse_boundary_calls": 6,
+      "minimum_l1_lp_calls": 1,
+      "qp_calls": 1,
+      "dual_lp_calls": 1,
+      "optimizer_iterations": 9
+    },
+    "wall_seconds": 0.10525320600004306
+  },
+  "computed_primal_dual_gap": 5.5564277137709617e-14,
+  "locked_nonzero_example": {
+    "candidate_weights": [
+      [
+        0.3366666666633333,
+        -0.07333333332666675,
+        0.02
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "candidate_row_sums": [
+      0.42999999999000005,
+      0.0,
+      0.0
+    ],
+    "maximum_target_prediction_error": 1.0480505352461478e-13,
+    "maximum_keep_prediction_change": 2.5757174171303632e-14,
+    "wall_seconds": 0.16753235100009078
+  },
+  "test_process_wall_seconds": 2.461757108000029,
+  "reported_unittest_seconds": 1.041,
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "threads": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    }
+  },
+  "bp_steps": 0,
+  "external_observation_acquisition_cost": null,
+  "scope": "Fixed observed-boundary stationary-QVI development fixtures; no BP speed comparison, real task, training or fresh qualification."
+}

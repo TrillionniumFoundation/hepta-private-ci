@@ -1,0 +1,34 @@
+{
+  "schema": "boundary-only-independent-jet-checks-v1",
+  "points": 64,
+  "max_errors": {
+    "margin": 1.251776460264864e-14,
+    "adaptation": 1.790234627208065e-14
+  },
+  "max_brent_difference": 1.678865380050354e-14,
+  "rejections": {
+    "boundary_outside_chart": "observed boundary leaves declared chart",
+    "slope_outside_branch": "observed slope leaves declared inverse branch",
+    "folding_global_domain": "chart does not prove a unique monotone inverse",
+    "constant_boundary": "positive adaptation, recovery and observable amplitude required"
+  },
+  "bounds": {
+    "beta_min": 8.570217585265139,
+    "beta_max": 8.653375898600112,
+    "bz_min": [
+      0.003262167621655323,
+      0.003262167621655323,
+      0.003262167621655323
+    ],
+    "D_min": 0.5066666666666668
+  },
+  "exact_bound_checks": {
+    "positive_boundary_derivative": true,
+    "positive_chart_D": true,
+    "positive_bz_lower_bound": true,
+    "positive_clock_floor": true,
+    "inward_guard_dominates": true,
+    "adaptation_box_contains_twice_margin": true,
+    "liquidity_inside_table": true
+  }
+}

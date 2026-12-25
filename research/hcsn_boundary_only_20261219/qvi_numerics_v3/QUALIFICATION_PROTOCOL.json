@@ -1,0 +1,80 @@
+{
+  "schema": "hcsn.qvi-joint-enclosure-qualification.protocol.v1",
+  "purpose": "Fresh joint stationary boundary and ideal center-derivative numerical qualification; no dynamic BP or learning-speed claim",
+  "publication_required_before_input_generation": true,
+  "sources": [
+    "research/hcsn_boundary_only_20261219/qvi_numerics_v3/boundary_and_slope.py",
+    "research/hcsn_boundary_only_20261219/qvi_numerics_v3/run_qualification.py",
+    "research/hcsn_boundary_only_20261219/qvi_numerics_v3/QUALIFICATION_PROTOCOL.json",
+    "research/hcsn_boundary_only_20261219/qvi_numerics_v2/enclosed_boundary.py",
+    "research/hcsn_boundary_only_20261219/qvi_numerics_v2/qualification_oracle.py",
+    "research/hcsn_boundary_only_20261219/qvi_numerics_v2/run_qualification.py"
+  ],
+  "pinned_dependencies": {
+    "research/hcsn_boundary_only_20261219/qvi_numerics_v2/enclosed_boundary.py": "7328d93f7c8f4bb74f11666b9f389e527f3e82c21d77337971f1c600ef8f2145",
+    "research/hcsn_boundary_only_20261219/qvi_numerics_v2/qualification_oracle.py": "7db5d090b5f49c6e2d62c4c51e5ddbdc7c3f00f5490a781204dfc434f55eb097",
+    "research/hcsn_boundary_only_20261219/qvi_numerics_v2/run_qualification.py": "704591be4039e76f6ed32fe102e6d19b0014121ddd6a71897551afd7e782d2b6"
+  },
+  "solver_module": "research/hcsn_boundary_only_20261219/qvi_numerics_v3/boundary_and_slope.py",
+  "generator_module": "research/hcsn_boundary_only_20261219/qvi_numerics_v2/run_qualification.py",
+  "oracle_module": "research/hcsn_boundary_only_20261219/qvi_numerics_v2/qualification_oracle.py",
+  "physical_configurations": 64,
+  "anchor_configurations": 16,
+  "seeded_configurations": 48,
+  "seed": 48002,
+  "generator": "Pinned v2 configurations(protocol) and centers(physics); new seed and anchor parameters; no rejection, selection or resampling",
+  "anchor_epsilon_levels": [3e-20, 3e-16, 3e-12, 3e-8, 3e-4, 0.03, 0.3, 0.97],
+  "anchor_drift_values": [-0.17, 0.17],
+  "seeded_log10_ranges": {
+    "epsilon_requested": [-20.0, -0.045757490560675115],
+    "nonzero_drift_magnitude": [-3.0, 1.0],
+    "diffusion": [-2.0, 1.0],
+    "discount": [-2.0, 1.0],
+    "reward_slope": [-2.0, 2.0],
+    "event_cost": [-4.0, 1.0]
+  },
+  "seeded_reset_range": [-2.0, 2.0],
+  "drift_sign_cycle": [0, 1, -1],
+  "center_cases_per_configuration": 8,
+  "center_cases": ["rounded_seam", "seam_next_float_below", "seam_next_float_above", "positive_z_1e-6", "positive_z_1", "positive_z_50", "positive_z_1e6", "separated_immediate_cycle"],
+  "point_count": 512,
+  "duplicates": "Retain every labeled case, including binary64 center collisions; record distinct actual inputs separately",
+  "solver": {
+    "absolute_tolerance": 1e-12,
+    "relative_tolerance": 1e-13,
+    "derivative_absolute_tolerance": 1e-30,
+    "derivative_relative_tolerance": 1e-10,
+    "precisions": [64, 128, 256],
+    "max_iterations": 256
+  },
+  "maximum_rigorous_derivative_relative_error": "3e-10",
+  "oracle": {
+    "mpmath_version": "1.3.0",
+    "point_digits": [160, 250],
+    "interval_digits": 250,
+    "serialized_endpoint_digits": 270,
+    "method": "Unchanged independently enclosed v2 Lambert/linear candidate oracle, including signed-root residual, geometry and point truncation uncertainty",
+    "maximum_boundary_interval_width_per_unit_scale": "1e-100",
+    "maximum_two_precision_point_difference_per_unit_scale": "1e-100",
+    "scope": "Conditional on the pinned mpmath interval arithmetic contract; iv remains experimental"
+  },
+  "acceptance_checks": [
+    "All six unchanged v2 boundary/derivative containment and oracle gates",
+    "Exact Fraction accounting for the returned binary64 derivative and its entire returned interval",
+    "Derivative error upper <= derivative allowance lower <= exact requested absolute-plus-relative allowance",
+    "Entire independent 250-digit derivative oracle interval is contained in the returned derivative interval",
+    "Derivative error upper divided by the positive returned derivative lower endpoint <= 3e-10",
+    "All published source identities unchanged"
+  ],
+  "negative_controls": [
+    "Unchanged v2 physical boundary beyond finite binary64 output range",
+    "Unchanged v2 unattainable boundary absolute tolerance",
+    "Unchanged v2 insufficient geometry precision",
+    "Positive-gap baseline with derivative absolute tolerance at minimum positive binary64 and zero derivative relative tolerance"
+  ],
+  "coverage_gate": "All 512 fresh physical inputs must be accepted; every refusal remains recorded and leaves coverage incomplete",
+  "correctness_gate": "Every accepted result must pass all boundary, derivative, oracle and exact arithmetic checks",
+  "overall_gate": "Full coverage, accepted-result correctness, no unexpected solver/oracle/comparison errors, all four negative controls rejected, and unchanged sources",
+  "cost": "Retain generation, oracle, solver, comparison/persistence, full worker and process times; count successful scalar root iterations and extra iterations after boundary-only tolerance first holds. Failed-call internal iteration counts are unavailable and must not be invented.",
+  "failure_policy": "Keep all inputs and outcomes. No discard, reseeding, adaptive post-result tolerance changes or reinterpretation of v2 as joint accuracy qualification. A revised method requires a new frozen protocol and fresh inputs."
+}

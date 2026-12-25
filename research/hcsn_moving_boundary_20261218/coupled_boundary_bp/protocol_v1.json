@@ -1,0 +1,208 @@
+{
+  "schema": "hepta.hcsn.coupled-boundary-bp.v1",
+  "scope": "Two-layer whole-window deterministic feedforward composition of the frozen SparseCuspRenewal. No online causal endogenous SDE, performance, parameter-identification or generalization claim.",
+  "profile": {
+    "times": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    "refractory": 0.2,
+    "macro_indices": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "nodes": 128,
+    "cutoff": 4,
+    "mass_tolerance": 1e-8,
+    "array_budget_bytes": 67108864
+  },
+  "constants": {
+    "b1": [
+      0.12,
+      0.15,
+      0.135,
+      0.1,
+      0.12
+    ],
+    "b2": [
+      0.12,
+      0.14,
+      0.13,
+      0.11,
+      0.12
+    ],
+    "u1": [
+      1,
+      0.5,
+      -0.5,
+      -1,
+      0.25
+    ],
+    "v1": [
+      -0.4,
+      0.6,
+      0,
+      -0.8,
+      1
+    ],
+    "u2": [
+      1,
+      -0.4,
+      0.8,
+      -0.6,
+      0.25
+    ],
+    "v2": [
+      -0.6,
+      0.9,
+      -0.5,
+      0.3,
+      1
+    ],
+    "layer1_theta_amplitudes": [
+      0.004,
+      0.003
+    ],
+    "layer1_drift_base": 0.02,
+    "layer1_drift_amplitude": 0.004,
+    "layer1_sigma_base": 0.3,
+    "layer1_sigma_amplitude": 0.004,
+    "layer1_reset_base": 0.12,
+    "layer1_reset_amplitude": 0.002,
+    "layer1_absolute_initial_base": 0.3,
+    "layer1_absolute_initial_feature_coefficient": 0.01,
+    "count_center": 0.65,
+    "message_scale": 0.1,
+    "layer2_theta_amplitudes": [
+      0.006,
+      0.004
+    ],
+    "layer2_second_message_coefficients": [
+      0.2,
+      -0.15
+    ],
+    "layer2_drift": 0.02,
+    "layer2_sigma": 0.3,
+    "layer2_reset": 0.12,
+    "layer2_absolute_initial_base": 0.3,
+    "layer2_absolute_initial_feature_coefficient": -0.005,
+    "signed_functional": "trapezoid_weight*(cos(2*pi*t/T)-0.3*sin(4*pi*t/T))"
+  },
+  "initial_parameters": [
+    -0.3,
+    0.2,
+    -0.2,
+    0.1,
+    -0.4,
+    0.7,
+    -0.4,
+    -0.2
+  ],
+  "teacher_parameters": [
+    0.6,
+    -0.4,
+    0.5,
+    -0.3,
+    0.8,
+    1.1,
+    -0.7,
+    0.4
+  ],
+  "finite_difference": {
+    "features": [
+      -0.75,
+      0,
+      0.65
+    ],
+    "steps": [
+      0.00001,
+      0.000005
+    ],
+    "coordinates": 8,
+    "outputs": 2,
+    "component_comparisons": 96,
+    "absolute_tolerance": 5e-8,
+    "relative_tolerance": 0.000005,
+    "reference": "NumPy composition using the same frozen finite operator"
+  },
+  "negative_controls": {
+    "detach_both_messages": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "require_exact_zero": true,
+      "minimum_full_gradient_difference": 0.000001
+    },
+    "detach_second_initial_theta0_only": {
+      "minimum_full_gradient_difference": 0.000001
+    },
+    "record_forward_value_differences": true
+  },
+  "training": {
+    "features": [
+      -0.9,
+      -0.45,
+      0,
+      0.45,
+      0.9
+    ],
+    "heldout_features": [
+      -0.75,
+      -0.25,
+      0.25,
+      0.75
+    ],
+    "steps": 12,
+    "optimizer": "SGD",
+    "learning_rate": 1,
+    "momentum": 0,
+    "weight_decay": 0,
+    "loss": "0.5*mean over all samples and both outputs of squared error",
+    "record_steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "early_stopping": false,
+    "search": false,
+    "acceptance": [
+      "all recorded values and parameters are finite",
+      "final training loss is smaller than initial training loss",
+      "at least one of p[0:4] actually changes"
+    ],
+    "heldout_policy": "Record at every step; never select parameters, steps or gates using heldout."
+  },
+  "execution": {
+    "threads": 1,
+    "bytecode_disabled": true,
+    "publish_source_before_run": true,
+    "fresh_output_directory_required": true,
+    "retain_all_stencils_predictions_parameters_failures": true,
+    "scientific_runs_before_publication": 0,
+    "no_performance_claim": true
+  },
+  "failure_policy": "Keep startup/partial/final/log/source receipts, record the exact failed stage and exception, return failure. Do not change points, tolerances, optimizer or step count and do not automatically rerun."
+}

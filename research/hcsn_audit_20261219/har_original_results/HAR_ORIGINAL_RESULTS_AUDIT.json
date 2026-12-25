@@ -1,0 +1,98 @@
+{
+  "schema": "hcsn.har.original-three-seed-independent-review.v1",
+  "record_integrity_passed": true,
+  "complete_scientific_jobs": 3,
+  "checks": 6720,
+  "per_seed": [
+    {
+      "seed": 20261218,
+      "checks": 2241,
+      "failed_checks": [],
+      "record_integrity_passed": true,
+      "complete_scientific_job": true,
+      "raw_report_sha256": "0f0800b060f8729e4282e8b9658dc2a28b61180aedfb82cc3201021bbbe17d2c",
+      "limitations": [
+        "Only the selected validation logits are retained. Other epochs' F1/accuracy are recomputed from their saved confusion matrices; their cross entropy and online training loss are finite receipts, not independently regenerated.",
+        "Checkpoints are hashed without tensor deserialization or model replay. Initial encoder hashes and CUDA time/memory counters are checked for receipt consistency, not independently measured hardware events.",
+        "Ridge Gram/RHS, standardization statistics, coefficients and scores are retained; the full raw feature matrix is not. Equation residuals and selected metrics are recomputed without claiming a second encoder evaluation."
+      ]
+    },
+    {
+      "seed": 20261219,
+      "checks": 2241,
+      "failed_checks": [],
+      "record_integrity_passed": true,
+      "complete_scientific_job": true,
+      "raw_report_sha256": "e2648358c76bbefa36b7282a450ac01a22b15d672f0725a54c0b94ff34477f02",
+      "limitations": [
+        "Only the selected validation logits are retained. Other epochs' F1/accuracy are recomputed from their saved confusion matrices; their cross entropy and online training loss are finite receipts, not independently regenerated.",
+        "Checkpoints are hashed without tensor deserialization or model replay. Initial encoder hashes and CUDA time/memory counters are checked for receipt consistency, not independently measured hardware events.",
+        "Ridge Gram/RHS, standardization statistics, coefficients and scores are retained; the full raw feature matrix is not. Equation residuals and selected metrics are recomputed without claiming a second encoder evaluation."
+      ]
+    },
+    {
+      "seed": 20261220,
+      "checks": 2238,
+      "failed_checks": [],
+      "record_integrity_passed": true,
+      "complete_scientific_job": true,
+      "raw_report_sha256": "b8b89db6389cc8585e9221c4d28cc247109326edf43ad84ca4e2ce7b4add0020",
+      "limitations": [
+        "Only the selected validation logits are retained. Other epochs' F1/accuracy are recomputed from their saved confusion matrices; their cross entropy and online training loss are finite receipts, not independently regenerated.",
+        "Checkpoints are hashed without tensor deserialization or model replay. Initial encoder hashes and CUDA time/memory counters are checked for receipt consistency, not independently measured hardware events.",
+        "Ridge Gram/RHS, standardization statistics, coefficients and scores are retained; the full raw feature matrix is not. Equation residuals and selected metrics are recomputed without claiming a second encoder evaluation."
+      ]
+    }
+  ],
+  "mean_macro_f1": {
+    "hcsn": 0.8848906314186018,
+    "gelu": 0.8937829102307475,
+    "lif": 0.8739601714910133,
+    "transformer": 0.8730300888233189,
+    "ridge": 0.6647993774901557
+  },
+  "comparisons": [
+    {
+      "difference": "hcsn-minus-gelu",
+      "mean_macro_f1_difference": -0.008892278812145715,
+      "descriptive_95_percent_interval": [
+        -0.02170129235853174,
+        0.001485439726327052
+      ]
+    },
+    {
+      "difference": "hcsn-minus-lif",
+      "mean_macro_f1_difference": 0.010930459927588454,
+      "descriptive_95_percent_interval": [
+        -0.0009541250720993905,
+        0.02446141576449872
+      ]
+    },
+    {
+      "difference": "hcsn-minus-transformer",
+      "mean_macro_f1_difference": 0.011860542595282908,
+      "descriptive_95_percent_interval": [
+        -0.022605271810882975,
+        0.05448697774851496
+      ]
+    },
+    {
+      "difference": "hcsn-minus-ridge",
+      "mean_macro_f1_difference": 0.22009125392844608,
+      "descriptive_95_percent_interval": [
+        0.1858759262353318,
+        0.2501285703152509
+      ]
+    }
+  ],
+  "analysis_sha256": "6891d08ea20c88c4c107a288ff41ed350555158cd14501bd572b7bb5df0ca5d4",
+  "bootstrap_arrays_sha256": "dd839c7038eeac276381cc03345e25036bd99bc2de0b339567fe16cf5e683400",
+  "staging_sha256": "73b3fe13ae965e41f273fa833d3c5ad56ad7e85ea696b6d6cae2166066fd315f",
+  "data_equivalence_sha256": "b2c76b80cbce7cfb989d49f840ac5bfd19d8ac66bb361c25da7da48c7ced95fd",
+  "driver_sha256": "3b8f4db7ed858a40259e62a556c2492c666a01304a5c0c5abfb36120d722b0f9",
+  "elapsed_seconds": 0.5649811730254441,
+  "torch_imported": false,
+  "training_qualification_fitting_or_model_forward_repeated": false,
+  "scientific_source_identity_unchanged": true,
+  "scope": "Original saved records, array arithmetic, normal-equation residuals, dataset identity, complete counters and the frozen paired subject-cluster bootstrap. Hardware counters and checkpoint forward behavior remain receipt/source-bound; no neural replay."
+}

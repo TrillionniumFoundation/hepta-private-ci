@@ -1,0 +1,789 @@
+{
+  "scope": "Independent saved-array arithmetic and receipt consistency; no Torch, model replay, training or new qualification trajectories.",
+  "checks": [
+    {
+      "name": "protocol_status",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": "frozen",
+        "recomputed": "frozen"
+      }
+    },
+    {
+      "name": "protocol_sha256",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": "5444df4f26af66d2384780414ea056043eb9ee461740169fe0ded6a5bfa311ce",
+        "recomputed": "5444df4f26af66d2384780414ea056043eb9ee461740169fe0ded6a5bfa311ce"
+      }
+    },
+    {
+      "name": "source_manifest_sha256",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": "0957f479930767c4ab49eac222ae3b3ae55f33ccbf26d0d95d6e00aace7763ae",
+        "recomputed": "0957f479930767c4ab49eac222ae3b3ae55f33ccbf26d0d95d6e00aace7763ae"
+      }
+    },
+    {
+      "name": "source:model.py",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": "8348f9be12cffc2999219a017f97addfa5f622e0f05cb94561caf23455a488a0",
+        "recomputed": "8348f9be12cffc2999219a017f97addfa5f622e0f05cb94561caf23455a488a0"
+      }
+    },
+    {
+      "name": "source_bytes:model.py",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": 5156,
+        "recomputed": 5156
+      }
+    },
+    {
+      "name": "source:analytic.py",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": "599ccefc6e0478afc7a3f9c1da066f3edda334c00222fd3247cb925d8aa650e4",
+        "recomputed": "599ccefc6e0478afc7a3f9c1da066f3edda334c00222fd3247cb925d8aa650e4"
+      }
+    },
+    {
+      "name": "source_bytes:analytic.py",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": 1818,
+        "recomputed": 1818
+      }
+    },
+    {
+      "name": "source:qualification.py",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": "dc254ea00cef28a89ed74fbc93210c1e68c87365f84cbdcdf952ecb2a5dd1cbb",
+        "recomputed": "dc254ea00cef28a89ed74fbc93210c1e68c87365f84cbdcdf952ecb2a5dd1cbb"
+      }
+    },
+    {
+      "name": "source_bytes:qualification.py",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": 8944,
+        "recomputed": 8944
+      }
+    },
+    {
+      "name": "source:qualification_protocol_v1.json",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": "5444df4f26af66d2384780414ea056043eb9ee461740169fe0ded6a5bfa311ce",
+        "recomputed": "5444df4f26af66d2384780414ea056043eb9ee461740169fe0ded6a5bfa311ce"
+      }
+    },
+    {
+      "name": "source_bytes:qualification_protocol_v1.json",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": 2587,
+        "recomputed": 2587
+      }
+    },
+    {
+      "name": "published_v1_protocol",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": "5444df4f26af66d2384780414ea056043eb9ee461740169fe0ded6a5bfa311ce",
+        "recomputed": "5444df4f26af66d2384780414ea056043eb9ee461740169fe0ded6a5bfa311ce"
+      }
+    },
+    {
+      "name": "published_v1_manifest",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": "0957f479930767c4ab49eac222ae3b3ae55f33ccbf26d0d95d6e00aace7763ae",
+        "recomputed": "0957f479930767c4ab49eac222ae3b3ae55f33ccbf26d0d95d6e00aace7763ae"
+      }
+    },
+    {
+      "name": "model_source",
+      "passed": true,
+      "category": "identity",
+      "details": {
+        "recorded": "8348f9be12cffc2999219a017f97addfa5f622e0f05cb94561caf23455a488a0",
+        "recomputed": "8348f9be12cffc2999219a017f97addfa5f622e0f05cb94561caf23455a488a0"
+      }
+    },
+    {
+      "name": "panel_count_from_protocol",
+      "passed": true,
+      "category": "static-arithmetic",
+      "details": {
+        "recorded": 203,
+        "recomputed": 203
+      }
+    },
+    {
+      "name": "reported_panel_count",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": 203,
+        "recomputed": 203
+      }
+    },
+    {
+      "name": "saved_panel",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": null
+    },
+    {
+      "name": "case_order_prefix",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": [
+          "population_float64_cpu",
+          "population_float32_cpu",
+          "population_float32_cuda",
+          "classifier_float32_cpu",
+          "classifier_float32_cuda"
+        ],
+        "recomputed": [
+          "population_float64_cpu",
+          "population_float32_cpu",
+          "population_float32_cuda",
+          "classifier_float32_cpu",
+          "classifier_float32_cuda"
+        ]
+      }
+    },
+    {
+      "name": "case_count_bounded",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": null
+    },
+    {
+      "name": "completed_case_count",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": 5,
+        "recomputed": 5
+      }
+    },
+    {
+      "name": "float64_cpu:physical_parameters",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": null
+    },
+    {
+      "name": "float64_cpu:shape:values",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": null
+    },
+    {
+      "name": "float64_cpu:independent_reference:values",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": {
+        "maximum_absolute_error": 6.661338147750939e-16,
+        "maximum_scaled_error": 1.782010414605766e-05,
+        "finite": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "float64_cpu:reported_errors:values",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": {
+          "maximum_absolute_error": 4.440892098500626e-16,
+          "maximum_scaled_error": 1.0443425916433674e-05,
+          "finite": true,
+          "passed": true
+        },
+        "recomputed": {
+          "maximum_absolute_error": 4.440892098500626e-16,
+          "maximum_scaled_error": 1.0443425916433674e-05,
+          "finite": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "float64_cpu:shape:jacobian",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": null
+    },
+    {
+      "name": "float64_cpu:independent_reference:jacobian",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": {
+        "maximum_absolute_error": 7.105427357601002e-15,
+        "maximum_scaled_error": 1.7650392731056376e-06,
+        "finite": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "float64_cpu:reported_errors:jacobian",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": {
+          "maximum_absolute_error": 1.0658141036401503e-14,
+          "maximum_scaled_error": 2.091898397754837e-06,
+          "finite": true,
+          "passed": true
+        },
+        "recomputed": {
+          "maximum_absolute_error": 1.0658141036401503e-14,
+          "maximum_scaled_error": 2.091898397754837e-06,
+          "finite": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "float64_cpu:reported_domain",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": {
+          "passed": true
+        },
+        "recomputed": {
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "float64_cpu:reported_case_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "float32_cpu:physical_parameters",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": null
+    },
+    {
+      "name": "float32_cpu:shape:values",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": null
+    },
+    {
+      "name": "float32_cpu:independent_reference:values",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": {
+        "maximum_absolute_error": 8.881784197001252e-16,
+        "maximum_scaled_error": 1.5063567653699687e-05,
+        "finite": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "float32_cpu:reported_errors:values",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": {
+          "maximum_absolute_error": 6.156868401774318e-07,
+          "maximum_scaled_error": 0.004692063480721556,
+          "finite": true,
+          "passed": true
+        },
+        "recomputed": {
+          "maximum_absolute_error": 6.156868401774318e-07,
+          "maximum_scaled_error": 0.004692063480721556,
+          "finite": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "float32_cpu:shape:jacobian",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": null
+    },
+    {
+      "name": "float32_cpu:independent_reference:jacobian",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": {
+        "maximum_absolute_error": 1.4210854715202004e-14,
+        "maximum_scaled_error": 7.543634133673646e-06,
+        "finite": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "float32_cpu:reported_errors:jacobian",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": {
+          "maximum_absolute_error": 1.0193943431602293e-05,
+          "maximum_scaled_error": 0.004752739475912116,
+          "finite": true,
+          "passed": true
+        },
+        "recomputed": {
+          "maximum_absolute_error": 1.0193943431602293e-05,
+          "maximum_scaled_error": 0.004752739475912116,
+          "finite": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "float32_cpu:reported_domain",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": {
+          "passed": true
+        },
+        "recomputed": {
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "float32_cpu:reported_case_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "float32_cuda:physical_parameters",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": null
+    },
+    {
+      "name": "float32_cuda:shape:values",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": null
+    },
+    {
+      "name": "float32_cuda:independent_reference:values",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": {
+        "maximum_absolute_error": 8.881784197001252e-16,
+        "maximum_scaled_error": 1.5063567653699687e-05,
+        "finite": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "float32_cuda:reported_errors:values",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": {
+          "maximum_absolute_error": 6.156868401774318e-07,
+          "maximum_scaled_error": 0.0020978558259185202,
+          "finite": true,
+          "passed": true
+        },
+        "recomputed": {
+          "maximum_absolute_error": 6.156868401774318e-07,
+          "maximum_scaled_error": 0.0020978558259185202,
+          "finite": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "float32_cuda:shape:jacobian",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": null
+    },
+    {
+      "name": "float32_cuda:independent_reference:jacobian",
+      "passed": true,
+      "category": "raw-arithmetic",
+      "details": {
+        "maximum_absolute_error": 1.4210854715202004e-14,
+        "maximum_scaled_error": 7.543634133673646e-06,
+        "finite": true,
+        "passed": true
+      }
+    },
+    {
+      "name": "float32_cuda:reported_errors:jacobian",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": {
+          "maximum_absolute_error": 1.0267581345146937e-05,
+          "maximum_scaled_error": 0.004752739475912116,
+          "finite": true,
+          "passed": true
+        },
+        "recomputed": {
+          "maximum_absolute_error": 1.0267581345146937e-05,
+          "maximum_scaled_error": 0.004752739475912116,
+          "finite": true,
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "float32_cuda:reported_domain",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": {
+          "passed": true
+        },
+        "recomputed": {
+          "passed": true
+        }
+      }
+    },
+    {
+      "name": "float32_cuda:reported_case_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "classifier_float32_cpu:model_order",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": [
+          "hcsn",
+          "gelu",
+          "lif",
+          "transformer"
+        ],
+        "recomputed": [
+          "hcsn",
+          "gelu",
+          "lif",
+          "transformer"
+        ]
+      }
+    },
+    {
+      "name": "classifier_float32_cpu:hcsn:parameter_count",
+      "passed": true,
+      "category": "static-arithmetic",
+      "details": {
+        "recorded": 102174,
+        "recomputed": 102174
+      }
+    },
+    {
+      "name": "classifier_float32_cpu:hcsn:finite_claim_is_boolean",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": null
+    },
+    {
+      "name": "classifier_float32_cpu:hcsn:reported_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "classifier_float32_cpu:gelu:parameter_count",
+      "passed": true,
+      "category": "static-arithmetic",
+      "details": {
+        "recorded": 102174,
+        "recomputed": 102174
+      }
+    },
+    {
+      "name": "classifier_float32_cpu:gelu:finite_claim_is_boolean",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": null
+    },
+    {
+      "name": "classifier_float32_cpu:gelu:reported_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "classifier_float32_cpu:lif:parameter_count",
+      "passed": true,
+      "category": "static-arithmetic",
+      "details": {
+        "recorded": 102174,
+        "recomputed": 102174
+      }
+    },
+    {
+      "name": "classifier_float32_cpu:lif:finite_claim_is_boolean",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": null
+    },
+    {
+      "name": "classifier_float32_cpu:lif:reported_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "classifier_float32_cpu:transformer:parameter_count",
+      "passed": true,
+      "category": "static-arithmetic",
+      "details": {
+        "recorded": 107142,
+        "recomputed": 107142
+      }
+    },
+    {
+      "name": "classifier_float32_cpu:transformer:finite_claim_is_boolean",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": null
+    },
+    {
+      "name": "classifier_float32_cpu:transformer:reported_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "classifier_float32_cpu:initialization_claim_is_boolean",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": null
+    },
+    {
+      "name": "classifier_float32_cpu:reported_group_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "classifier_float32_cuda:model_order",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": [
+          "hcsn",
+          "gelu",
+          "lif",
+          "transformer"
+        ],
+        "recomputed": [
+          "hcsn",
+          "gelu",
+          "lif",
+          "transformer"
+        ]
+      }
+    },
+    {
+      "name": "classifier_float32_cuda:hcsn:parameter_count",
+      "passed": true,
+      "category": "static-arithmetic",
+      "details": {
+        "recorded": 102174,
+        "recomputed": 102174
+      }
+    },
+    {
+      "name": "classifier_float32_cuda:hcsn:finite_claim_is_boolean",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": null
+    },
+    {
+      "name": "classifier_float32_cuda:hcsn:reported_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "classifier_float32_cuda:gelu:parameter_count",
+      "passed": true,
+      "category": "static-arithmetic",
+      "details": {
+        "recorded": 102174,
+        "recomputed": 102174
+      }
+    },
+    {
+      "name": "classifier_float32_cuda:gelu:finite_claim_is_boolean",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": null
+    },
+    {
+      "name": "classifier_float32_cuda:gelu:reported_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "classifier_float32_cuda:lif:parameter_count",
+      "passed": true,
+      "category": "static-arithmetic",
+      "details": {
+        "recorded": 102174,
+        "recomputed": 102174
+      }
+    },
+    {
+      "name": "classifier_float32_cuda:lif:finite_claim_is_boolean",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": null
+    },
+    {
+      "name": "classifier_float32_cuda:lif:reported_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "classifier_float32_cuda:transformer:parameter_count",
+      "passed": true,
+      "category": "static-arithmetic",
+      "details": {
+        "recorded": 107142,
+        "recomputed": 107142
+      }
+    },
+    {
+      "name": "classifier_float32_cuda:transformer:finite_claim_is_boolean",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": null
+    },
+    {
+      "name": "classifier_float32_cuda:transformer:reported_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "classifier_float32_cuda:initialization_claim_is_boolean",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": null
+    },
+    {
+      "name": "classifier_float32_cuda:reported_group_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "reported_overall_decision",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": {
+        "recorded": true,
+        "recomputed": true
+      }
+    },
+    {
+      "name": "nonnegative_elapsed",
+      "passed": true,
+      "category": "receipt-consistency",
+      "details": null
+    },
+    {
+      "name": "torch_not_imported",
+      "passed": true,
+      "category": "execution-scope",
+      "details": null
+    }
+  ],
+  "limitations": [
+    "Classifier logits, parameter gradients and initial tensors were not saved by V1. Their finite/shared-initialization assertions can only be checked for receipt consistency, shape and static parameter counts; this audit does not independently recompute those tensors."
+  ],
+  "scientific_gate_recomputed": true,
+  "artifact_sha256": {
+    "summary.json": "e87a4fa17f66fc1183bb1ddab5d5c2782de8377eceafab2b50d63fdc8aa99526",
+    "qualification_arrays.npz": "34ddda12af0c9e92a3c40f82c1d99c870c82ceaa7dd607d4a9ba2257b94fa697"
+  },
+  "qualification_complete": true,
+  "unobserved_cases": [],
+  "verifier_sha256": {
+    "verify_qualification.py": "c81b9eccb2656255ca5965ae46eefcacf49b9a94e0ba512f38367d0aba60b178",
+    "audit_common.py": "7cf771e6f6074f475ec5e323524476f0912224be02a3cd81052f46a8555bc9a3",
+    "population_reference.py": "1d44f5732d3855ee26943669fe76458f835fed0fe5be0c157fcb786b91d3e390"
+  },
+  "record_integrity_passed": true,
+  "verifier_numpy_version": "2.3.5"
+}

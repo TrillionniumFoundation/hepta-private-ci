@@ -1,0 +1,241 @@
+{
+  "schema": "hcsn.independent-mathematical-tests.v1",
+  "started_utc": "2026-12-21T17:12:12.795275+00:00",
+  "finished_utc": "2026-12-21T17:12:14.781307+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "research/hcsn_boundary_only_20261219/qvi_prepared_boundary_v1/test_prepared_boundary.py"
+  ],
+  "source_manifest": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_prepared_boundary_v1/prepared_boundary.py",
+      "sha256": "ebfe7a2617ff1aef6003b02eb392bd9635322505b36c92e688567c5b607a40b5",
+      "bytes": 13512
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_prepared_boundary_v1/test_prepared_boundary.py",
+      "sha256": "073040333a8fd5d1d0f907d93a00b6a1a721fb6d1b22901b128fb92295010949",
+      "bytes": 13792
+    }
+  ],
+  "sources_unchanged_during_run": true,
+  "exit_code": 0,
+  "elapsed_seconds": 1.9851987860020017,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "thread_limits": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "stdout": "PREPARED_BOUNDARY_METRICS {\"derivatives\": {\"finite_difference_maximum_error\": 1.9353241231812035e-11, \"left_curvature_limit\": 25.32563028779503, \"left_curvature_sequence\": [24.393444841085188, 25.315915946211295, 25.32553349143818], \"right_curvature\": 0.0}, \"domain_rejections\": {\"bad_centers\": 4, \"physics\": [\"drift:nan\", \"diffusion:0.0\", \"diffusion:1e+308\", \"discount:0.0\", \"refractory:1e-12\", \"refractory:1e+308\", \"reward_slope:-1.0\", \"event_cost:0.0\"], \"wrong_geometry_type\": true}, \"failure_accounting\": {\"analytic_work\": {\"bisection_steps\": 0, \"bracket_expansions\": 0, \"fallbacks\": 0, \"lambertw_calls\": 0, \"lambertw_internal_iterations\": null, \"newton_steps\": 0, \"root_function_evaluations\": 1}, \"exhausted_budget_work\": {\"bisection_steps\": 0, \"bracket_expansions\": 0, \"fallbacks\": 1, \"lambertw_calls\": 1, \"lambertw_internal_iterations\": null, \"newton_steps\": 0, \"root_function_evaluations\": 2}, \"failure_message\": \"Root correction budget exhausted before residual admission\"}, \"immutability\": {\"copied_physics\": true, \"extra_reward_center_is_not_read\": true, \"frozen_geometry\": true}, \"injected_lambert_paths\": [{\"fallback_reasons\": [\"lambert_nonfinite\", \"replacement_initial_guess\"], \"method\": \"safeguarded_fallback\", \"status\": \"nonfinite\", \"work\": {\"bisection_steps\": 0, \"bracket_expansions\": 0, \"fallbacks\": 1, \"lambertw_calls\": 1, \"lambertw_internal_iterations\": null, \"newton_steps\": 4, \"root_function_evaluations\": 6}}, {\"fallback_reasons\": [\"lambert_nonreal\", \"replacement_initial_guess\"], \"method\": \"safeguarded_fallback\", \"status\": \"nonreal\", \"work\": {\"bisection_steps\": 0, \"bracket_expansions\": 0, \"fallbacks\": 1, \"lambertw_calls\": 1, \"lambertw_internal_iterations\": null, \"newton_steps\": 4, \"root_function_evaluations\": 6}}, {\"fallback_reasons\": [\"lambert_invalid_root_coordinate\", \"replacement_initial_guess\"], \"method\": \"safeguarded_fallback\", \"status\": \"invalid_root_coordinate\", \"work\": {\"bisection_steps\": 0, \"bracket_expansions\": 0, \"fallbacks\": 1, \"lambertw_calls\": 1, \"lambertw_internal_iterations\": null, \"newton_steps\": 4, \"root_function_evaluations\": 6}}, {\"fallback_reasons\": [\"replacement_initial_guess\"], \"method\": \"safeguarded_fallback\", \"status\": \"requires_correction\", \"work\": {\"bisection_steps\": 0, \"bracket_expansions\": 0, \"fallbacks\": 1, \"lambertw_calls\": 1, \"lambertw_internal_iterations\": null, \"newton_steps\": 4, \"root_function_evaluations\": 7}}, {\"fallback_reasons\": [\"lambert_raised_ValueError\", \"replacement_initial_guess\"], \"method\": \"safeguarded_fallback\", \"status\": \"raised_ValueError\", \"work\": {\"bisection_steps\": 0, \"bracket_expansions\": 0, \"fallbacks\": 1, \"lambertw_calls\": 1, \"lambertw_internal_iterations\": null, \"newton_steps\": 4, \"root_function_evaluations\": 6}}], \"near_seam\": {\"cases\": 28, \"decimal_maximum_errors\": [1.4024157483380164e-15, 1.7763568394002505e-15, 1.2656542480726785e-14], \"fallback_cases\": 5, \"minimum_renewal_gap\": 1.01e-08, \"regime_uncertainty_flags\": 12}, \"regular_grid\": {\"cases\": 15, \"decimal_maximum_errors\": [8.604228440844963e-16, 3.608224830031759e-15, 8.604228440844963e-16], \"existing_solver_maximum_errors\": [3.774758283725532e-15, 8.604228440844963e-16], \"method_counts\": {\"analytic_cycle\": 5, \"lambert_candidate\": 10}}, \"surplus_kernel\": [{\"absolute_error\": 0.0, \"root\": 0.0, \"rounding_allowance\": 5e-324}, {\"absolute_error\": 0.0, \"root\": 1e-12, \"rounding_allowance\": 3.5527136788005007e-39}, {\"absolute_error\": 6.162975822039155e-33, \"root\": 1e-08, \"rounding_allowance\": 3.5527136788005013e-31}, {\"absolute_error\": 0.0, \"root\": 9.999999999999999e-05, \"rounding_allowance\": 3.5527136788005004e-23}, {\"absolute_error\": 3.3633163706406105e-21, \"root\": 0.0001, \"rounding_allowance\": 3.552713678800501e-19}, {\"absolute_error\": 3.3649707318657166e-21, \"root\": 0.00010000000000000002, \"rounding_allowance\": 3.5527136788005016e-19}, {\"absolute_error\": 0.0, \"root\": 1.0, \"rounding_allowance\": 3.552713678800501e-15}, {\"absolute_error\": 0.0, \"root\": 20.0, \"rounding_allowance\": 7.105427357601002e-14}]}\n",
+  "stderr": "test_center_derivative_and_c1_but_not_c2_seam (__main__.PreparedBoundaryTests.test_center_derivative_and_c1_but_not_c2_seam) ... ok\ntest_decimal_and_existing_solver_on_regular_grid (__main__.PreparedBoundaryTests.test_decimal_and_existing_solver_on_regular_grid) ... ok\ntest_fixed_geometry_is_copied_and_immutable (__main__.PreparedBoundaryTests.test_fixed_geometry_is_copied_and_immutable) ... ok\ntest_invalid_domains_are_explicitly_rejected (__main__.PreparedBoundaryTests.test_invalid_domains_are_explicitly_rejected) ... ok\ntest_lambert_failures_are_reported_and_corrected (__main__.PreparedBoundaryTests.test_lambert_failures_are_reported_and_corrected) ... ok\ntest_negative_branch_never_calls_lambert_and_failed_budget_retains_work (__main__.PreparedBoundaryTests.test_negative_branch_never_calls_lambert_and_failed_budget_retains_work) ... ok\ntest_small_renewal_gap_and_regime_seam_against_decimal (__main__.PreparedBoundaryTests.test_small_renewal_gap_and_regime_seam_against_decimal) ... ok\ntest_stable_surplus_and_piecewise_kernel_join (__main__.PreparedBoundaryTests.test_stable_surplus_and_piecewise_kernel_join) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.674s\n\nOK\n",
+  "metrics": {
+    "derivatives": {
+      "finite_difference_maximum_error": 1.9353241231812035e-11,
+      "left_curvature_limit": 25.32563028779503,
+      "left_curvature_sequence": [
+        24.393444841085188,
+        25.315915946211295,
+        25.32553349143818
+      ],
+      "right_curvature": 0.0
+    },
+    "domain_rejections": {
+      "bad_centers": 4,
+      "physics": [
+        "drift:nan",
+        "diffusion:0.0",
+        "diffusion:1e+308",
+        "discount:0.0",
+        "refractory:1e-12",
+        "refractory:1e+308",
+        "reward_slope:-1.0",
+        "event_cost:0.0"
+      ],
+      "wrong_geometry_type": true
+    },
+    "failure_accounting": {
+      "analytic_work": {
+        "bisection_steps": 0,
+        "bracket_expansions": 0,
+        "fallbacks": 0,
+        "lambertw_calls": 0,
+        "lambertw_internal_iterations": null,
+        "newton_steps": 0,
+        "root_function_evaluations": 1
+      },
+      "exhausted_budget_work": {
+        "bisection_steps": 0,
+        "bracket_expansions": 0,
+        "fallbacks": 1,
+        "lambertw_calls": 1,
+        "lambertw_internal_iterations": null,
+        "newton_steps": 0,
+        "root_function_evaluations": 2
+      },
+      "failure_message": "Root correction budget exhausted before residual admission"
+    },
+    "immutability": {
+      "copied_physics": true,
+      "extra_reward_center_is_not_read": true,
+      "frozen_geometry": true
+    },
+    "injected_lambert_paths": [
+      {
+        "fallback_reasons": [
+          "lambert_nonfinite",
+          "replacement_initial_guess"
+        ],
+        "method": "safeguarded_fallback",
+        "status": "nonfinite",
+        "work": {
+          "bisection_steps": 0,
+          "bracket_expansions": 0,
+          "fallbacks": 1,
+          "lambertw_calls": 1,
+          "lambertw_internal_iterations": null,
+          "newton_steps": 4,
+          "root_function_evaluations": 6
+        }
+      },
+      {
+        "fallback_reasons": [
+          "lambert_nonreal",
+          "replacement_initial_guess"
+        ],
+        "method": "safeguarded_fallback",
+        "status": "nonreal",
+        "work": {
+          "bisection_steps": 0,
+          "bracket_expansions": 0,
+          "fallbacks": 1,
+          "lambertw_calls": 1,
+          "lambertw_internal_iterations": null,
+          "newton_steps": 4,
+          "root_function_evaluations": 6
+        }
+      },
+      {
+        "fallback_reasons": [
+          "lambert_invalid_root_coordinate",
+          "replacement_initial_guess"
+        ],
+        "method": "safeguarded_fallback",
+        "status": "invalid_root_coordinate",
+        "work": {
+          "bisection_steps": 0,
+          "bracket_expansions": 0,
+          "fallbacks": 1,
+          "lambertw_calls": 1,
+          "lambertw_internal_iterations": null,
+          "newton_steps": 4,
+          "root_function_evaluations": 6
+        }
+      },
+      {
+        "fallback_reasons": [
+          "replacement_initial_guess"
+        ],
+        "method": "safeguarded_fallback",
+        "status": "requires_correction",
+        "work": {
+          "bisection_steps": 0,
+          "bracket_expansions": 0,
+          "fallbacks": 1,
+          "lambertw_calls": 1,
+          "lambertw_internal_iterations": null,
+          "newton_steps": 4,
+          "root_function_evaluations": 7
+        }
+      },
+      {
+        "fallback_reasons": [
+          "lambert_raised_ValueError",
+          "replacement_initial_guess"
+        ],
+        "method": "safeguarded_fallback",
+        "status": "raised_ValueError",
+        "work": {
+          "bisection_steps": 0,
+          "bracket_expansions": 0,
+          "fallbacks": 1,
+          "lambertw_calls": 1,
+          "lambertw_internal_iterations": null,
+          "newton_steps": 4,
+          "root_function_evaluations": 6
+        }
+      }
+    ],
+    "near_seam": {
+      "cases": 28,
+      "decimal_maximum_errors": [
+        1.4024157483380164e-15,
+        1.7763568394002505e-15,
+        1.2656542480726785e-14
+      ],
+      "fallback_cases": 5,
+      "minimum_renewal_gap": 1.01e-08,
+      "regime_uncertainty_flags": 12
+    },
+    "regular_grid": {
+      "cases": 15,
+      "decimal_maximum_errors": [
+        8.604228440844963e-16,
+        3.608224830031759e-15,
+        8.604228440844963e-16
+      ],
+      "existing_solver_maximum_errors": [
+        3.774758283725532e-15,
+        8.604228440844963e-16
+      ],
+      "method_counts": {
+        "analytic_cycle": 5,
+        "lambert_candidate": 10
+      }
+    },
+    "surplus_kernel": [
+      {
+        "absolute_error": 0.0,
+        "root": 0.0,
+        "rounding_allowance": 5e-324
+      },
+      {
+        "absolute_error": 0.0,
+        "root": 1e-12,
+        "rounding_allowance": 3.5527136788005007e-39
+      },
+      {
+        "absolute_error": 6.162975822039155e-33,
+        "root": 1e-08,
+        "rounding_allowance": 3.5527136788005013e-31
+      },
+      {
+        "absolute_error": 0.0,
+        "root": 9.999999999999999e-05,
+        "rounding_allowance": 3.5527136788005004e-23
+      },
+      {
+        "absolute_error": 3.3633163706406105e-21,
+        "root": 0.0001,
+        "rounding_allowance": 3.552713678800501e-19
+      },
+      {
+        "absolute_error": 3.3649707318657166e-21,
+        "root": 0.00010000000000000002,
+        "rounding_allowance": 3.5527136788005016e-19
+      },
+      {
+        "absolute_error": 0.0,
+        "root": 1.0,
+        "rounding_allowance": 3.552713678800501e-15
+      },
+      {
+        "absolute_error": 0.0,
+        "root": 20.0,
+        "rounding_allowance": 7.105427357601002e-14
+      }
+    ]
+  },
+  "scope": "Deterministic mathematical and numerical correctness checks; no experimental data, fitting, RNG or performance benchmark."
+}

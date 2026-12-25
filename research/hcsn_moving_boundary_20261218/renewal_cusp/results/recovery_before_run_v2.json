@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.hcsn.cusp-refinement-recovery.v1",
+  "frozen_source_commit": "5aa2d88759b67f35de88d16a283068dace42d7a0",
+  "previous_launch_observation": {
+    "functions_cell_id": "g4:137",
+    "unified_session_id": null,
+    "process_exit_code": null,
+    "error": "Failed to create unified exec process: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+    "state_at_interruption": "Startup unconfirmed; no numerical result or summary observed."
+  },
+  "recovered_read_only_observation": {
+    "observed_utc": "2026-12-18T09:48:38.299713+00:00",
+    "processes": [],
+    "paths": [
+      {
+        "path": "cusp.py",
+        "exists": true,
+        "is_file": true,
+        "sha256": "4b6977d7871fe971131c3e5e8497e6c195f4d797f2c1e19b0b0409385beb2c15"
+      },
+      {
+        "path": "qualify_refinement_v2.py",
+        "exists": true,
+        "is_file": true,
+        "sha256": "983710c7b25c7db55ce2c5937bc7e3c5c67052dd6e8f3a7196ff39467abe45a2"
+      },
+      {
+        "path": "refinement_protocol_v2.json",
+        "exists": true,
+        "is_file": true,
+        "sha256": "cb2d205a089af7feede6f817255731240c58227ea50f9c323d9a33bd4e0741e2"
+      },
+      {
+        "path": "results/run_v2",
+        "exists": false,
+        "is_file": false,
+        "sha256": null
+      },
+      {
+        "path": "results/execution_run_v2.json",
+        "exists": false,
+        "is_file": false,
+        "sha256": null
+      }
+    ],
+    "free_bytes": 289353728
+  },
+  "decision": "Root authorized one original six-grid run after confirming no matching process and no run_v2/output receipt. All three checked source hashes match the frozen source; retain v1 unchanged.",
+  "safeguards": {
+    "bytecode_disabled": true,
+    "threads": 1,
+    "reuse_original_virtual_environment": true,
+    "new_monte_carlo": false,
+    "changed_tolerances": false
+  }
+}

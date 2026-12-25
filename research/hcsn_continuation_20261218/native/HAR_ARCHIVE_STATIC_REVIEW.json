@@ -1,0 +1,19 @@
+{
+  "schema": "hcsn.har.archive-static-review.v1",
+  "date": "2026-12-18",
+  "timezone": "America/New_York",
+  "static_ready": true,
+  "source_path": "native/har_artifacts.py",
+  "bytes": 5368,
+  "sha256": "b1061c0c897313882d1ec58a0d347ee9d1180956c3a62c0a8bed4294964c7c6d",
+  "reviewed_properties": [
+    "Frozen payload/mode/seed/source-file identity and exact artifact names bind the wrapper receipt to the preparation manifest.",
+    "Top-level archive bytes and every member match retained SHA256 and byte-count manifests.",
+    "Only unique regular relative POSIX members are accepted; absolute paths, dot components, backslashes and nonregular members are rejected.",
+    "Member count and total uncompressed output have explicit bounds; writes use a new task-owned destination and do not overwrite an existing extraction.",
+    "Archive integrity and scientific validity remain separate. source_identity_after, wrapper_status and optional observed outer-file hash are reported, not silently converted into a successful scientific gate."
+  ],
+  "scope": "Static source/AST/hash review only. No extraction repeated, no scientific module imported, no numerical qualification or training replayed. Official lifecycle/controller binding and scientific validation are separate evidence.",
+  "scientific_execution": false,
+  "unpacker_execution_by_reviewer": false
+}

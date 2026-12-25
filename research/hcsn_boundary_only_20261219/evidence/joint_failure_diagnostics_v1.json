@@ -1,0 +1,150 @@
+[
+  {
+    "seed": 1301,
+    "source_commit": "02f19cdf8a9dd6a674a2e4030fdf15bfd1b161ba",
+    "source_result_sha256": "bbd8c159b0e3e2cdf9a320192bdec7a0c97334b4f0d7cd283c13aabfac6bc0de",
+    "source_arrays_sha256": "c2f0813bf652ac3b3769250d2b7f20479aa849b53fdfc4a8f568c7ca0ed50ea9",
+    "parameters": [
+      -0.24785610490038268,
+      0.21294455997601044,
+      1.1069604520329999,
+      0.05,
+      -0.061468958449745724
+    ],
+    "loss": 0.00014783820826813705,
+    "saved_loss": 0.00014783820826813705,
+    "analytic_gradient": [
+      -4.581673892600472e-05,
+      0.00015360764359430415,
+      -0.00019046319964918942,
+      9.776305128391074e-05,
+      1.2846981695888406e-06
+    ],
+    "finite_difference_checks": [
+      {
+        "epsilon": 1e-05,
+        "finite_difference": [
+          -4.5816738892937886e-05,
+          0.00015360764369596333,
+          -0.00019046320084243823,
+          9.776305111183465e-05,
+          1.284698131838631e-06
+        ],
+        "max_absolute_error": 1.1932488146442627e-12
+      },
+      {
+        "epsilon": 1e-06,
+        "finite_difference": [
+          -4.581673883059627e-05,
+          0.00015360764324737469,
+          -0.00019046319945194897,
+          9.776305175015869e-05,
+          1.2846983676526036e-06
+        ],
+        "max_absolute_error": 4.662479441159412e-13
+      }
+    ],
+    "projected_gradient_inf_norm": 0.00019046319964918942,
+    "scaled_residual_jacobian_singular_values": [
+      0.29511858356213416,
+      0.011216618566290252,
+      0.0035607025409852655,
+      0.0007584657691340682,
+      0.0004051345412124536
+    ],
+    "scaled_residual_jacobian_condition_number": 728.4458705469233,
+    "single_feasible_descent_probe": {
+      "step": 1.0,
+      "parameters": [
+        -0.24781028816145667,
+        0.21279095233241613,
+        1.107150915232649,
+        0.05,
+        -0.06147024314791531
+      ],
+      "loss": 0.00014777832840216413,
+      "change": -5.987986597292085e-08
+    },
+    "counts": {
+      "forward_trajectories": 88,
+      "reverse_trajectories": 4,
+      "optimizer_calls": 0
+    },
+    "elapsed_seconds": 5.2722496220012545,
+    "scope": "Post hoc diagnostic using saved training probes. Central differences evaluate the smooth model extension near optimization bounds. No optimization, no new training, no changed qualification gates or results. Local Jacobian conditioning is not a global identifiability proof."
+  },
+  {
+    "seed": 1303,
+    "source_commit": "02f19cdf8a9dd6a674a2e4030fdf15bfd1b161ba",
+    "source_result_sha256": "5d05790426418fa685d0cfeacc6b529ebe485ee4a5fe7c36d570186bd7d9a9fc",
+    "source_arrays_sha256": "bf65663b8aaf05fcac91919ec1929a6e82692fb89c1d608dc06993b70f4f6e6c",
+    "parameters": [
+      -0.29144282686239054,
+      0.18722030037744036,
+      1.1019814407623965,
+      0.05,
+      0.07678126374780075
+    ],
+    "loss": 0.0001736357645339804,
+    "saved_loss": 0.0001736357645339804,
+    "analytic_gradient": [
+      -3.11540274750317e-05,
+      0.00015975516508517736,
+      -0.00015115940350449522,
+      0.00012749478627155605,
+      -1.369382130000615e-05
+    ],
+    "finite_difference_checks": [
+      {
+        "epsilon": 1e-05,
+        "finite_difference": [
+          -3.115402753210272e-05,
+          0.00015975516510119718,
+          -0.00015115940480244687,
+          0.00012749478624533503,
+          -1.3693821246483095e-05
+        ],
+        "max_absolute_error": 1.2979516550090664e-12
+      },
+      {
+        "epsilon": 1e-06,
+        "finite_difference": [
+          -3.115402709842185e-05,
+          0.00015975516475831824,
+          -0.00015115940388223028,
+          0.00012749478630767665,
+          -1.3693821087918528e-05
+        ],
+        "max_absolute_error": 3.777350611119945e-13
+      }
+    ],
+    "projected_gradient_inf_norm": 0.00015975516508517736,
+    "scaled_residual_jacobian_singular_values": [
+      0.29771265672719943,
+      0.011365167587024723,
+      0.0042584807166889125,
+      0.0029697675027403276,
+      0.001936696561770273
+    ],
+    "scaled_residual_jacobian_condition_number": 153.72189046231884,
+    "single_feasible_descent_probe": {
+      "step": 1.0,
+      "parameters": [
+        -0.2914116728349155,
+        0.18706054521235518,
+        1.1021326001659009,
+        0.05,
+        0.07679495756910076
+      ],
+      "loss": 0.0001735876891877958,
+      "change": -4.807534618458346e-08
+    },
+    "counts": {
+      "forward_trajectories": 88,
+      "reverse_trajectories": 4,
+      "optimizer_calls": 0
+    },
+    "elapsed_seconds": 4.301593818003312,
+    "scope": "Post hoc diagnostic using saved training probes. Central differences evaluate the smooth model extension near optimization bounds. No optimization, no new training, no changed qualification gates or results. Local Jacobian conditioning is not a global identifiability proof."
+  }
+]

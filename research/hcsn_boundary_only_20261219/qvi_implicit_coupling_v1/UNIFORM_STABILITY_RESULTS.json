@@ -1,0 +1,547 @@
+{
+  "schema": "hcsn.implicit-uniform-stability.independent-synthetic-review.v1",
+  "tested_at_utc": "2026-12-21 16:15:25 UTC",
+  "status": "passed",
+  "test_command": "python -B -m unittest -v test_uniform_stability",
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "unittest_elapsed_seconds": 0.997,
+  "source_manifest": [
+    {
+      "path": "UNIFORM_STABILITY_ZH.md",
+      "sha256": "7fc7c509f594bd749c4ed384e133b4f2caf261854c21a978af7cf0572b698b5c"
+    },
+    {
+      "path": "uniform_stability.py",
+      "sha256": "d66c3ccce1e421111c7e5fde33a4386a5e4b094d522910338ba0036e2412dd06"
+    },
+    {
+      "path": "implicit_coupling.py",
+      "sha256": "ec3e3cf21eedb89172105c6558451d1b6976370e9363c52ca95690996d629795"
+    },
+    {
+      "path": "sequence.py",
+      "sha256": "ac0ae5f55e30af9b567e69606c528f1c3dd04a4e330232c13a76c6b5920de714"
+    },
+    {
+      "path": "test_implicit_coupling.py",
+      "sha256": "7cbb31d84343faa4630c94e7715358af59c56932700b28a354d5fe7a452c750c"
+    },
+    {
+      "path": "test_uniform_stability.py",
+      "sha256": "ebea912dd6088cbce7c8fc5818e0afdfe5b76a684dbd0c6ae800bba672a38f7a"
+    }
+  ],
+  "runtime": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "test_style": {
+    "lines": 389,
+    "one_letter_bindings": [],
+    "comment_tokens": 0,
+    "future_import": false
+  },
+  "fixture_design_algebraic_probes": [
+    {
+      "block_length": 8,
+      "drive_contraction": 0.0019474999999999994,
+      "implementation_contraction_bound": 0.000912142857142857,
+      "minorization": 0.5646772425227194,
+      "block_contraction_bound": 0.4510401878387479,
+      "admitted": true
+    },
+    {
+      "block_length": 12,
+      "drive_contraction": 0.0019474999999999994,
+      "implementation_contraction_bound": 0.000912142857142857,
+      "minorization": 0.6281372794601215,
+      "block_contraction_bound": 0.3955312639329287,
+      "admitted": true
+    },
+    {
+      "block_length": 16,
+      "drive_contraction": 0.0019474999999999994,
+      "implementation_contraction_bound": 0.000912142857142857,
+      "minorization": 0.5930716844872486,
+      "block_contraction_bound": 0.43861021385285365,
+      "admitted": true
+    },
+    {
+      "block_length": 20,
+      "drive_contraction": 0.0019474999999999994,
+      "implementation_contraction_bound": 0.000912142857142857,
+      "minorization": 0.5316287550339003,
+      "block_contraction_bound": 0.5081292274031549,
+      "admitted": true
+    },
+    {
+      "block_length": 24,
+      "drive_contraction": 0.0019474999999999994,
+      "implementation_contraction_bound": 0.000912142857142857,
+      "minorization": 0.4724928756449317,
+      "block_contraction_bound": 0.5754044110875175,
+      "admitted": true
+    }
+  ],
+  "metrics": {
+    "centered_jvp_errors": {
+      "boundary": 5.600229481539376e-13,
+      "drive": 9.219430774365378e-13,
+      "events": 2.344222906069948e-13,
+      "state": 1.111182706178132e-12
+    },
+    "derivatives": {
+      "dual_pairing_error": 2.7755575615628914e-17,
+      "final_product_norm": 0.0050166808984916916,
+      "maximum_boundary_slope_error": 5.551115123125783e-17,
+      "maximum_feedback_correction_norm": 0.0001764245209392618,
+      "maximum_input_gain_ratio": 0.3362242598359419,
+      "maximum_jvp_assembly_error": 1.1102230246251565e-16,
+      "maximum_prefix_bound_ratio": 0.9981292904516117,
+      "maximum_sliding_block_norm": 0.2608368443965853,
+      "maximum_transition_error": 5.551115123125783e-17
+    },
+    "envelope": {
+      "maximum_minorization_error": 1.1102230246251565e-16,
+      "maximum_mixing_bound_ratio": 0.5800657746372133,
+      "minimum_entry_gap": 0,
+      "minimum_transition_commutator": 0.027721282798833846
+    },
+    "experimental_rng_calls": 0,
+    "failed_conditions": {
+      "large_feedback_contraction": 2.5010612499999993,
+      "one_step_bound": 1.001951300157056,
+      "separated_admitted": false,
+      "separated_solver_bound": 2.0489121428571426,
+      "separated_theorem_bound": 0.4510401878387472
+    },
+    "finite_differences": {
+      "final_same_input_distance": 0.00041987888333021306,
+      "initial_distance": 1.5555555555555556,
+      "input_sup_difference": 0.15,
+      "maximum_forced_bound_ratio": 0.9638290796394618,
+      "maximum_input_only_bound_ratio": 0.03854534091582136,
+      "maximum_positive_time_same_input_bound_ratio": 0.3549928631741711,
+      "maximum_same_input_bound_ratio": 1,
+      "queue_only_initial_state": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "fixture": {
+      "H": [
+        [
+          0.13999999999999999,
+          -0.06,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0.13999999999999999,
+          -0.06
+        ]
+      ],
+      "L": [
+        [
+          0.35,
+          0.7,
+          1.0499999999999998,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0.3,
+          0.6,
+          0.8999999999999999,
+          1.2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "W": [
+        [
+          0.2,
+          0.6
+        ],
+        [
+          -0.45,
+          0.15
+        ]
+      ],
+      "Z": [
+        [
+          0.03,
+          -0.024,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0.03,
+          -0.024
+        ]
+      ],
+      "beta": [
+        0.35,
+        0.55
+      ],
+      "cells": [
+        {
+          "diffusion": 0.27,
+          "feature_decay": 6.021185737471523,
+          "feature_gain": 1.2222222222222223,
+          "maximum_speed": 0.6,
+          "minimum_speed": 0.5,
+          "nodes": 3,
+          "queue_length": 1,
+          "reset_distribution": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "spacing": 0.35,
+          "step": 0.1,
+          "weight_call": 0.28,
+          "weight_risk": 0.47
+        },
+        {
+          "diffusion": 0.30000000000000004,
+          "feature_decay": 4.290505722813892,
+          "feature_gain": 1.3,
+          "maximum_speed": 0.6,
+          "minimum_speed": 0.5,
+          "nodes": 4,
+          "queue_length": 2,
+          "reset_distribution": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "spacing": 0.3,
+          "step": 0.1,
+          "weight_call": 0.33,
+          "weight_risk": 0.42
+        }
+      ],
+      "center_limit": 20,
+      "physics": [
+        {
+          "diffusion": 0.27,
+          "discount": 0.9,
+          "drift": 0.07,
+          "event_cost": 0.012,
+          "refractory": 0.1,
+          "reset_level": 0.8,
+          "reward_slope": 1.1
+        },
+        {
+          "diffusion": 0.30000000000000004,
+          "discount": 1,
+          "drift": -0.039999999999999994,
+          "event_cost": 0.017,
+          "refractory": 0.2,
+          "reset_level": 0.9,
+          "reward_slope": 1.3
+        }
+      ],
+      "readout_owners": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "initial": [
+      0.14285714285714285,
+      0.21428571428571427,
+      0.2857142857142857,
+      0.35714285714285715,
+      0.07407407407407407,
+      0.1111111111111111,
+      0.14814814814814814,
+      0.18518518518518517,
+      0.2222222222222222,
+      0.25925925925925924
+    ],
+    "inputs": [
+      [
+        0.12,
+        0.1333307638509934
+      ],
+      [
+        0.2646461727859848,
+        0.20204034223387696
+      ],
+      [
+        0.38971516465125805,
+        0.21904255252766952
+      ],
+      [
+        0.47827947427201906,
+        0.1820362253300804
+      ],
+      [
+        0.5183523378150561,
+        0.09602999342277457
+      ],
+      [
+        0.50451008119012,
+        -0.027335603179067303
+      ],
+      [
+        0.4386261888944347,
+        -0.17136360970956144
+      ],
+      [
+        0.32961773667491046,
+        -0.31656051115072825
+      ],
+      [
+        0.19223850715769317,
+        -0.44327458804196196
+      ],
+      [
+        0.04508213458283873,
+        -0.534355684518641
+      ],
+      [
+        -0.09193445636339737,
+        -0.5774764014533857
+      ],
+      [
+        -0.2002667128703271,
+        -0.5668005520975063
+      ],
+      [
+        -0.2652523722293266,
+        -0.5037730625786478
+      ],
+      [
+        -0.2780959303076651,
+        -0.39692440792786793
+      ],
+      [
+        -0.23705907177129387,
+        -0.26071605230245154
+      ],
+      [
+        -0.1476959429105048,
+        -0.11358315765401711
+      ],
+      [
+        -0.022101423995217057,
+        0.024560528958380956
+      ],
+      [
+        0.12272585602990807,
+        0.1350179076130844
+      ],
+      [
+        0.26718420422895384,
+        0.20283909028816693
+      ]
+    ],
+    "minorization_rounding": {
+      "actual_rounding_rejected": true,
+      "block_length": 256,
+      "computed_minorization": 1.0000000000000009,
+      "injected_out_of_range_minorization_rejected": true
+    },
+    "optimizer_calls": 0,
+    "simplex_vertices": {
+      "cases": 24,
+      "maximum_mass_error": 2.220446049250313e-16,
+      "maximum_solver_contraction": 0.0009121428571428569
+    },
+    "tangent_domain_vertices": 360,
+    "uniform_bound": {
+      "admitted": true,
+      "arithmetic": "binary64; no directed-rounding claim",
+      "block_contraction_bound": 0.4510401878387479,
+      "block_length": 8,
+      "bounded_input_gain": 0.24670110218392668,
+      "cell_minorizations": [
+        0.6470150740994666,
+        0.5646772425227194
+      ],
+      "center_gains": [
+        0.10349999999999998,
+        0.11399999999999999
+      ],
+      "center_ranges": [
+        [
+          0.29,
+          0.49699999999999994
+        ],
+        [
+          0.49000000000000005,
+          0.718
+        ]
+      ],
+      "drive_contraction": 0.0019474999999999994,
+      "drive_gain": 0.016666666666666663,
+      "drive_gains": [
+        0.014285714285714284,
+        0.016666666666666663
+      ],
+      "feedback_gain": 0.11684999999999998,
+      "implementation_contraction_bound": 0.000912142857142857,
+      "input_step_gain": 0.016699188335950927,
+      "local_gains": [
+        0.027749999999999997,
+        0.03
+      ],
+      "lower_transitions": [
+        [
+          [
+            0.7690612244897959,
+            0.1726122448979592,
+            0,
+            0.3333333333333333
+          ],
+          [
+            0.029755102040816335,
+            0.7690612244897959,
+            0.20236734693877556,
+            0.3333333333333333
+          ],
+          [
+            0,
+            0.029755102040816335,
+            0.7690612244897959,
+            0.3333333333333333
+          ],
+          [
+            0.1726122448979592,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0.7,
+            0.2166666666666667,
+            0,
+            0,
+            0.25,
+            0
+          ],
+          [
+            0.05000000000000002,
+            0.7,
+            0.2166666666666667,
+            0,
+            0.25,
+            0
+          ],
+          [
+            0,
+            0.05000000000000002,
+            0.7,
+            0.2666666666666667,
+            0.25,
+            0
+          ],
+          [
+            0,
+            0,
+            0.05000000000000002,
+            0.7,
+            0.25,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0.2166666666666667,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "minorization": 0.5646772425227194,
+      "reason": "Uniform multi-step sufficient condition holds",
+      "schema": "hcsn.implicit-uniform-stability.v1",
+      "within_block_amplification": 1.0137393206658383
+    },
+    "zero_speed_width": {
+      "block_bound": 0.3054279363338761,
+      "input_gain": 0
+    }
+  },
+  "scope": [
+    "Deterministic synthetic fixture; no experiment observations or qualification seeds.",
+    "No optimizer or experimental RNG calls.",
+    "Real-arithmetic sufficient conditions reviewed; binary64 diagnostics are not directed-rounding enclosures.",
+    "The tested source rejects minorization above one; failure of a sufficient condition does not establish instability.",
+    "Trajectory/JVP/VJP checks verify implementation and do not replace the uniform theorem.",
+    "Strict contraction does not prevent long-horizon initial-state gradients from vanishing."
+  ],
+  "persistence_history": {
+    "original_review_write_failed_during_executor_outage": true,
+    "original_results_json_write_attempted": false,
+    "evidence_recovered_from_retained_session_metrics": true,
+    "local_source_and_test_identity_verified_after_restore": true,
+    "tests_rerun_after_restore": false
+  }
+}

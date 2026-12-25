@@ -1,0 +1,23 @@
+{
+  "schema": "renewal_transport_cap_only_remote_review_v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "path": "research/hcsn_moving_boundary_20261218/renewal_transport.py",
+  "before_ref": "2d7a61fd5894e9e3041c4044057a6a4590840570",
+  "after_ref": "aea4aad3c4b0152dba7b1bd705bc8c1b5258bd72",
+  "before_blob_sha": "b788563280a8eedf089752135e694c605836e176",
+  "after_blob_sha": "853f022c27e524dec384d1e4329129bff2002b3f",
+  "changed_lines": [
+    {
+      "line": 74,
+      "before": "        or not 2 <= len(times) <= 257",
+      "after": "        or not 2 <= len(times) <= 513"
+    },
+    {
+      "line": 81,
+      "before": "            \"finite matching paths with 1..256 positive intervals are required\"",
+      "after": "            \"finite matching paths with 1..512 positive intervals are required\""
+    }
+  ],
+  "exact_match_after_declared_two_substitutions": true,
+  "numerical_execution": false
+}

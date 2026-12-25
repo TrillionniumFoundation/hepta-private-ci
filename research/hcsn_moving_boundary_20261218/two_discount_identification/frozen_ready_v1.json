@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.hcsn.two-discount-identification.frozen-ready.v1",
+  "utc": "2026-12-18T09:03:33.845995+00:00",
+  "formal_validation_executed": false,
+  "development_tests": {
+    "passed": 7,
+    "total": 7,
+    "exit_code": 0,
+    "receipt": "development_tests_v1.json"
+  },
+  "source_identity_chain": "Tested core/test numerical AST unchanged through lint import ordering and final formatting; separate receipts retained. Runner was statically compiled, not formally executed.",
+  "source_files": {
+    "inverse.py": {
+      "sha256": "dc5ba38692cf4877477b288bca12c10a8658a4eacfde17de0e3ca70b577af1af",
+      "lines": 284,
+      "bytes": 11000
+    },
+    "test_inverse.py": {
+      "sha256": "35123579f0d823efce5dab6bd8c646d01a0311786d6df8d0dfb485d53196b6cc",
+      "lines": 183,
+      "bytes": 7201
+    },
+    "verify.py": {
+      "sha256": "e90e6d93e748f4a450a450b8c26deb9e7877f32e497317adc150b8c41c506b49",
+      "lines": 386,
+      "bytes": 15787
+    },
+    "protocol.json": {
+      "sha256": "0d15fde37648fedde0d1a3e6bf88891bfe61c9036ff115dc5f6e77af4b7a6ebd",
+      "lines": 44,
+      "bytes": 4160
+    },
+    "README.md": {
+      "sha256": "4080379423ea4a9df354ab6f19214a8b922edb93447d56393fd6cb1441f943f6",
+      "lines": 190,
+      "bytes": 7520
+    },
+    "development_tests_v1.json": {
+      "sha256": "943dc0504f743e73b13ec7729822b00e8b01f2f97a495ed958f63b2377546566",
+      "lines": 11,
+      "bytes": 1524
+    },
+    "lint_source_identity.json": {
+      "sha256": "ea5a7a4443da2c6918d01629a959cfe24e18bb04200f2c7c26b2867f266f70f0",
+      "lines": 24,
+      "bytes": 1121
+    },
+    "format_source_identity.json": {
+      "sha256": "f1ae205a553c381c1b2df97507b76d7e72d12d58bea8e8c8dea3d3a9b515a8cf",
+      "lines": 55,
+      "bytes": 2000
+    }
+  },
+  "formal_case_count": 23,
+  "additional_check": "near-discount sensitivity growth",
+  "scope": "Known distance and two positive rates, constant-coefficient perpetual local identification; no performance or finite-sample learning claim."
+}

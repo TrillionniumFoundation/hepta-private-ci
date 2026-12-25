@@ -1,0 +1,39 @@
+{
+  "schema": "hcsn.streaming-qualification.v1",
+  "parent_commit": "665bc25d58735ef0386a850aac973df9d71dc903",
+  "model": "original uncorrected aggregate finite quadrature",
+  "cases": [
+    {"name": "flat8", "steps": 8, "kind": "flat", "refractory": 0.25},
+    {"name": "hump8", "steps": 8, "kind": "hump", "refractory": 0.25},
+    {"name": "alternating16", "steps": 16, "kind": "alternating", "refractory": 0.25},
+    {"name": "unreleased8", "steps": 8, "kind": "hump", "refractory": 2.0}
+  ],
+  "horizon": 1.0,
+  "nodes": 128,
+  "cutoff": 4.0,
+  "mass_tolerance": 1e-8,
+  "max_steps": 64,
+  "physical": [0.23, 0.17, -0.05, 0.31],
+  "boundary_formula": "0.08 + (0 for flat; 0.025*sin(2*pi*t)+0.012*t for hump; 0.008*((-1)^i-1)+0.015*t for alternating)",
+  "cuts": "unique sorted 0,d,d+1,d+2,floor(N/2),N within horizon",
+  "forward_absolute_tolerance": 5e-13,
+  "gradient_absolute_tolerance": 1e-7,
+  "gradient_relative_tolerance": 2e-5,
+  "finite_difference_steps": [2e-6, 1e-6],
+  "chunk_gradient_absolute_tolerance": 2e-12,
+  "warm_state_direction_seed": 20261218,
+  "warm_state_direction_count": 4,
+  "negative_control_minimum_difference": 1e-8,
+  "thread_limit": 1,
+  "qualification_scope": [
+    "forward parity and checkpoint cuts including release seam",
+    "bitwise checkpoint numerical round trip",
+    "cold physical and all boundary derivatives for signed terminal states",
+    "warm state and parameter directional derivatives",
+    "full state cotangent chaining over chunks",
+    "missing density and queue gradient negative controls",
+    "retained state size and explicit interface rejections"
+  ],
+  "failure_rule": "retain every record; report failure without changing this protocol; repairs use a new version and directory",
+  "not_measured": ["continuous-limit error", "cusp map", "process RSS", "GPU speed", "task generalization"]
+}

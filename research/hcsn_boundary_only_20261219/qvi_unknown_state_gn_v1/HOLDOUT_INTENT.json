@@ -1,0 +1,23 @@
+{
+  "schema": "hcsn.saved-holdout.intent.v1",
+  "task": "Evaluate the already frozen analytic-Jacobian TRF workflow on all nine upstream unknown-state v2 qualification cases",
+  "method_source_commit": "ac23f69e62cc1876ae1a5665ff242c9bf6bca516",
+  "fit_gn_sha256": "c14d8b106c353bdf2f34c1403953a88f9dc52a12b22e560cfa3f06b78638c688",
+  "upstream_science_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+  "upstream_capsule_manifest_commit": "d20a502a01a18cb7c8b9f10096d9db206c5aa7a9",
+  "seeds": [8201, 8202, 8203],
+  "levels": [0, 1, 2],
+  "noise_standard_deviations": [0, 0.00001, 0.0001],
+  "fitting_settings_source": "qvi_unknown_state_gn_v1/DEVELOPMENT_PROTOCOL.json at 8177e5e808340be43146fb454798b4633ab68bb6, retaining the same five physical weights, 65 joint coordinates, two cold starts, bounds, loss scaling, GN QA, TRF options and two independent 20-coordinate calibrations",
+  "optimizer": {"method": "trf", "max_nfev": 220, "ftol": 1e-13, "xtol": 1e-13, "gtol": 1e-9},
+  "teacher_initial_states_to_learner": false,
+  "selection": "Minimum observed-prefix endpoint loss among the two cold starts, before future scoring; no change based on qualification outcomes",
+  "forecast_gate": "Both training-trajectory and new-trajectory future RMSE at most max(1e-5,3*noise_std), mass error at most 3e-13",
+  "data_policy": "Use the original complete observations.npz bytes from independently admitted upstream frozen cloud archives. No regeneration, resampling, new RNG, rejection by BP performance, replacement seed, fallback fitter or automatic retry of ambiguous effects.",
+  "coverage": "All nine intended cases remain in the denominator. Missing, timed-out, invalid or rejected cases remain separately visible; a partial archive cannot count as a completed fit.",
+  "freeze_order": "Method core already published before upstream qualification execution. This holdout plan is frozen after the two seed6203 development outcomes, before the main investigator reads any upstream qualification scientific endpoint results. Provider terminal success alone was observed for the first qualification case.",
+  "data_independence": "Qualification is held out from seed6203 development. These are the same nine data cases as the upstream BP evaluation, not another independently generated data set.",
+  "cost_policy": "Prefer HeptaRuntime Colab CPU after the current frozen matrix. Each GN case has its own launch/provider/source/evidence receipt. Preserve template setup, all starts, QA, failed work, calibration, forecasting, serialization and externally observed lifecycle separately. Cross-provider or cross-process runtimes do not establish a causal speed advantage over BP.",
+  "execution_gate": "Publish the complete qualification adapter and exact source/case manifest before any GN qualification fit. Preserve input archive and observation digests, immutable scientific snapshots, all candidate histories and raw predictions. This intent alone is not evidence that any qualification case ran.",
+  "scope": "Finite synthetic system identification and forecast; no foundation-model, biological neuron, gradient-free, native HIA or general weight-recovery claim"
+}

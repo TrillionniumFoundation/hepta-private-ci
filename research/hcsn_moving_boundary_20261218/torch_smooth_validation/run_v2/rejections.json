@@ -1,0 +1,32 @@
+[
+  {
+    "name": "nonpositive_discount",
+    "passed": true,
+    "error_type": "ValueError",
+    "message": "positive discount/tolerance and gap in (0,1) required"
+  },
+  {
+    "name": "normalization_gap",
+    "passed": true,
+    "error_type": "ArithmeticError",
+    "message": "1-k is below the declared conditioning threshold; q=0 unsupported"
+  },
+  {
+    "name": "unresolved_entry_flux",
+    "passed": true,
+    "error_type": "ArithmeticError",
+    "message": "entry flux mass is unresolved; refine space or cutoff"
+  },
+  {
+    "name": "unsupported_live_diffusion",
+    "passed": true,
+    "error_type": "ArithmeticError",
+    "message": "diffusion lies outside the supported binary64 arithmetic domain"
+  },
+  {
+    "name": "differentiable_discount",
+    "passed": true,
+    "error_type": "ValueError",
+    "message": "discount must be a fixed scalar, not a differentiable input"
+  }
+]

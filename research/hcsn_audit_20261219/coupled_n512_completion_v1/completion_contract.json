@@ -1,0 +1,84 @@
+{
+  "schema": "hcsn.coupled.missing-grid.singlethread-completion.v1",
+  "new_grid": 512,
+  "prior_completed_grids": [
+    128,
+    256
+  ],
+  "prior_grids_reexecuted": 0,
+  "prior_output_directory": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git",
+  "prior_publication_commit": "d64462258a4241bf48872c5a7503cbe71c1b01a8",
+  "prior_manifest_sha256": "08e3c5a5cc4a0040fe2a141b67a2741f06b7ca3f4a0851319b61c15799213053",
+  "prior_run_status": "timed_out",
+  "prior_controller_span_seconds": 605.399,
+  "fixed_prior_files": [
+    {
+      "path": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git/execution_start.json",
+      "bytes": 718,
+      "sha256": "cde38797dbacf72873b52711e51170dfb005a2563ed2f73d89e82fc03b432674"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git/negative_flux_feedback_128.json",
+      "bytes": 28795,
+      "sha256": "9279722ece26a61beb67e89c2401a951fb842a9135c04dde0d006a8ef473963e"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git/negative_flux_feedback_128.npz",
+      "bytes": 41420,
+      "sha256": "ef394f4c8ef423a2d1f7bd8fc1738426f7c78fd65e57265253c8e290f91671a9"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git/negative_flux_feedback_256.json",
+      "bytes": 56126,
+      "sha256": "c2583e9efa99fb0600a4594115f9d8c0dfc3c6de64170c7e5bcb1d80269906de"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git/negative_flux_feedback_256.npz",
+      "bytes": 75713,
+      "sha256": "c305833e69946f80e93ebf15f1714b02b85e2afd6d08cbeaf61762285fea2fcf"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git/reproduction_check.json",
+      "bytes": 2117,
+      "sha256": "3a5e9b06379a46ab7fadcd5c0e480067dda1d38b3523c75ce7406facfb2301e0"
+    }
+  ],
+  "required_runtime": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "machine": "x86_64",
+    "python_executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "openblas_library_identities": [
+      {
+        "name": "libopenblasp-r0.3.32.so",
+        "sha256": "be2e7d119279836105e0361be92c78dbcd8a6e7357e74339bdbb32a5195ee35e"
+      }
+    ]
+  },
+  "execution_env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "execution_limits": {
+    "wall_seconds": 600,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100
+  },
+  "native_getter_admission": "Every loaded observed OpenBLAS native get_num_threads getter must equal one after full imports; otherwise execute zero grids.",
+  "scientific_protocol": "Exact original published protocol, mathematical modules, parameters, 24/48 rules, queries and thresholds remain unchanged. Only the missing N512 is computed.",
+  "limits": [
+    "The earlier remote run remains timed_out and has no synthesized summary.",
+    "N128/N256 are prior original rows and arrays with fixed hashes; they are not recomputed.",
+    "The final table combines explicitly identified runs under different thread environments.",
+    "Original local V1 gate=false is preserved.",
+    "This is the same manufactured negative-feedback qualification, not a task benchmark or general-feedback closure.",
+    "The old timeout cost remains in the cost ledger; no training-time advantage is claimed.",
+    "Any new failure or negative density is retained; no extra grids are added after results."
+  ]
+}

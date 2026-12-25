@@ -1,0 +1,315 @@
+{
+  "schema": "hepta.hcsn.torch-smooth-risk.protocol.v1",
+  "model": "Fixed deterministic polygon boundary; constant positive diffusion and positive fixed discount. Derivatives cover all absolute boundary knots, absolute initial state, drift and sigma; no q or time-knot gradients.",
+  "inputs_seed": 184218,
+  "times": [
+    0.0,
+    0.25,
+    0.6,
+    1.1,
+    1.6
+  ],
+  "profiles": [
+    {
+      "nodes": 192,
+      "time_nodes": 32
+    },
+    {
+      "nodes": 384,
+      "time_nodes": 64
+    }
+  ],
+  "cutoff": 4.0,
+  "mass_tolerance": 1e-08,
+  "minimum_gap": 1e-06,
+  "observables": [
+    "P",
+    "k",
+    "A_T",
+    "C_q"
+  ],
+  "parameter_order": "all boundary knots, absolute initial, drift, sigma",
+  "cases": [
+    {
+      "name": "level",
+      "boundary": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "initial": 0.12,
+      "drift": 0.03,
+      "sigma": 0.28,
+      "discount": 0.7,
+      "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+    },
+    {
+      "name": "ramp_up",
+      "boundary": [
+        0,
+        0.01,
+        0.024,
+        0.044,
+        0.064
+      ],
+      "initial": 0.16499999999999998,
+      "drift": 0.03,
+      "sigma": 0.28,
+      "discount": 0.7,
+      "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+    },
+    {
+      "name": "ramp_down",
+      "boundary": [
+        0,
+        -0.0125,
+        -0.03,
+        -0.055,
+        -0.08
+      ],
+      "initial": 0.21,
+      "drift": 0.03,
+      "sigma": 0.28,
+      "discount": 0.7,
+      "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+    },
+    {
+      "name": "hump",
+      "boundary": [
+        0,
+        0.04,
+        0.075,
+        0.025,
+        -0.02
+      ],
+      "initial": 0.255,
+      "drift": 0.03,
+      "sigma": 0.28,
+      "discount": 0.7,
+      "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+    },
+    {
+      "name": "alternating",
+      "boundary": [
+        0,
+        -0.025,
+        0.045,
+        -0.035,
+        0.03
+      ],
+      "initial": 0.3,
+      "drift": 0.03,
+      "sigma": 0.28,
+      "discount": 0.7,
+      "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+    },
+    {
+      "name": "fresh_00",
+      "boundary": [
+        -0.04532855856215166,
+        -0.05873739277928064,
+        -0.02460209889225161,
+        0.0002874447786779394,
+        -0.024472180811650618
+      ],
+      "initial": 0.165247351770053,
+      "drift": -0.03613732135468548,
+      "sigma": 0.2307126302800874,
+      "discount": 0.15,
+      "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+    },
+    {
+      "name": "fresh_01",
+      "boundary": [
+        -0.02499154185942879,
+        -0.027163762571526147,
+        -0.009489428966266339,
+        0.020165632163205147,
+        -0.006374876587442513
+      ],
+      "initial": 0.33351991855218827,
+      "drift": 0.04391644667641379,
+      "sigma": 0.30646328773128473,
+      "discount": 0.7,
+      "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+    },
+    {
+      "name": "fresh_02",
+      "boundary": [
+        -0.011867933494113483,
+        -0.0410912342543832,
+        -0.0732783512964558,
+        -0.08120005098528968,
+        -0.09290553242204377
+      ],
+      "initial": 0.42194230756440726,
+      "drift": 0.05977984775301693,
+      "sigma": 0.3425578091884641,
+      "discount": 2.0,
+      "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+    },
+    {
+      "name": "fresh_03",
+      "boundary": [
+        -0.004155293148533967,
+        -0.006053013577598153,
+        0.0072518864306560585,
+        -0.02430640971381246,
+        -0.04503125183022994
+      ],
+      "initial": 0.3939528174395102,
+      "drift": 0.027364873495646237,
+      "sigma": 0.32313650094556384,
+      "discount": 0.15,
+      "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+    },
+    {
+      "name": "fresh_04",
+      "boundary": [
+        0.024212237417668606,
+        0.056975815236501914,
+        0.07322423387056679,
+        0.04933856382506936,
+        0.0642164087724581
+      ],
+      "initial": 0.37538008879685186,
+      "drift": -0.017853446955235913,
+      "sigma": 0.35786860561228084,
+      "discount": 0.7,
+      "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+    },
+    {
+      "name": "fresh_05",
+      "boundary": [
+        0.01803599921472518,
+        0.04405203581547084,
+        0.050835070616755795,
+        0.05420227036102889,
+        0.063968019576881
+      ],
+      "initial": 0.13432789657094674,
+      "drift": 0.007371959398916855,
+      "sigma": 0.32172197104885736,
+      "discount": 2.0,
+      "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+    },
+    {
+      "name": "fresh_06",
+      "boundary": [
+        -0.044717094594652534,
+        -0.034906517974836924,
+        -0.025531300804094964,
+        -0.03595677644450031,
+        -0.06260637125487532
+      ],
+      "initial": 0.1635280942769774,
+      "drift": 0.0697674311781726,
+      "sigma": 0.270661068513197,
+      "discount": 0.15,
+      "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+    },
+    {
+      "name": "fresh_07",
+      "boundary": [
+        0.058828139630224666,
+        0.08809074548048725,
+        0.053797014485454486,
+        0.08379612015533269,
+        0.05710717408414477
+      ],
+      "initial": 0.2559869255967136,
+      "drift": 0.07310270923497994,
+      "sigma": 0.33712796085232555,
+      "discount": 0.7,
+      "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+    }
+  ],
+  "finite_difference_cases": [
+    "level",
+    "hump",
+    "alternating",
+    "fresh_00",
+    "fresh_03",
+    "fresh_07"
+  ],
+  "finite_difference_step": 1e-06,
+  "finite_difference_absolute_tolerance": 2e-07,
+  "finite_difference_relative_tolerance": 2e-06,
+  "numpy_absolute_tolerance": 2e-10,
+  "numpy_relative_tolerance": 2e-10,
+  "grid_absolute_tolerance": 2e-07,
+  "grid_relative_tolerance": 2e-06,
+  "gradient_grid_absolute_tolerance": 2e-07,
+  "gradient_grid_relative_tolerance": 2e-06,
+  "batch_absolute_tolerance": 2e-11,
+  "batch_relative_tolerance": 2e-11,
+  "translation_tolerance": 2e-11,
+  "contact_cases": [
+    "hump",
+    "alternating"
+  ],
+  "contact_margins": [
+    0.02,
+    0.01,
+    0.005,
+    0.0025,
+    0.00125
+  ],
+  "contact_coefficient_relative_tolerance": 0.02,
+  "contact_derivative_relative_tolerance": 0.02,
+  "contact_interpretation": "P=1 and zero value derivatives for stopped/contact branch; from above, (1-P)/x^2 -> A_T/(sigma^2 C_q), P_x/x -> -2 A_T/(sigma^2 C_q). These numerical checks do not turn finite quadrature into an exact C1 theorem.",
+  "reference_decimal_digits": 100,
+  "affine_cases": [
+    {
+      "drift": -0.25,
+      "sigma": 0.3,
+      "horizon": 1.6,
+      "margin": 0.2,
+      "discount": 0.7
+    },
+    {
+      "drift": 0.0,
+      "sigma": 0.3,
+      "horizon": 1.6,
+      "margin": 0.2,
+      "discount": 0.7
+    },
+    {
+      "drift": 0.2,
+      "sigma": 0.3,
+      "horizon": 1.6,
+      "margin": 0.2,
+      "discount": 0.7
+    },
+    {
+      "drift": 0.03,
+      "sigma": 0.28,
+      "horizon": 1.6,
+      "margin": 0.00125,
+      "discount": 0.7
+    }
+  ],
+  "affine_absolute_tolerance": 2e-09,
+  "affine_relative_tolerance": 2e-08,
+  "entrance_drifts": [
+    -20.0,
+    -12.001,
+    -11.999,
+    -3.0,
+    0.0,
+    0.2
+  ],
+  "entrance_relative_tolerance": 2e-10,
+  "entrance_absolute_tolerance": 1e-290,
+  "rejections": [
+    "nonpositive_discount",
+    "normalization_gap",
+    "unresolved_entry_flux",
+    "unsupported_live_diffusion",
+    "differentiable_discount"
+  ],
+  "retention": "Write each case and reference attempt to a new output directory before the final summary. Retain every failure, raw gradient and finite-difference stencil; refuse overwriting. No probability clipping or silent grid replacement.",
+  "interpretation": "Empirical FP64 quadrature and whole-normalization derivative qualification. Not a financial debt/equity contract, endogenous boundary, q=0 implementation, GPU/HIA result, training-speed claim or uniform error theorem."
+}

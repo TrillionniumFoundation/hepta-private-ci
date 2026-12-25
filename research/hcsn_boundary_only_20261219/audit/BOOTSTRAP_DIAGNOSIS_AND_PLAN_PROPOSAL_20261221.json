@@ -1,0 +1,435 @@
+{
+  "schema": "hcsn.gn-bootstrap-diagnosis.v1",
+  "recorded_at": "2026-12-21T18:03:07.513Z",
+  "source_commit": "7d94b08dd5ca472d9544fe755918fd44be0aa261",
+  "freeze_commit": "70e452b73f11cc1dfe7ffe4b190b7ed4cb1f6cd3",
+  "observed_state": {
+    "submitted": 2,
+    "remotely_collected": 2,
+    "released": 2,
+    "root_independently_admitted": 2,
+    "active": 0,
+    "unexecuted": 7,
+    "failed_plan_count": 2
+  },
+  "findings": [
+    "Both wave-2 plans failed before a router request record was created; original-ID inspect returned REQUEST_NOT_FOUND and no scientific execute was called.",
+    "The manager maps uncaught BaseException to BOOTSTRAP_OPERATION_FAILED. AuthFailure is handled separately as authorization_required. The original exception type/message is not exposed in retained output.",
+    "The router initializes authenticated=false and readiness=false before the inventory call. An exception before the account observation leaves that default; it is not evidence of revoked credentials.",
+    "One bounded subsequent inventory probe and one readiness probe on each unchanged fixed account succeeded: authorized, available, ready, can_create=true, allocation_blockers=[].",
+    "Current probes demonstrate recovery. The exact original exception cause remains unknown; no repair, login, authentication change, policy override, or account rotation was performed."
+  ],
+  "source_evidence": {
+    "router": {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v14-colab-private-inputs-process-v1/hepta_compute_base.py",
+      "sha256": "c2c52489b929e8a516c6fd04880fa9ab2711ba8f218ebd020147a966716607ee",
+      "excerpts": [
+        {
+          "line": 1046,
+          "text": "    def probe(self, provider, account, accelerator, wall_seconds, request_id):"
+        },
+        {
+          "line": 1047,
+          "text": "        result = {\"provider\": provider, \"account\": account, \"observed_at\": now(), \"authenticated\": False,"
+        },
+        {
+          "line": 1048,
+          "text": "                  \"ready\": False, \"blockers\": [], \"resource\": {\"accelerator\": accelerator}}"
+        },
+        {
+          "line": 1049,
+          "text": "        try:"
+        },
+        {
+          "line": 1050,
+          "text": "            with self.store.account_lock(provider, account, timeout=0):"
+        },
+        {
+          "line": 1051,
+          "text": "                # Detect a live mutation, but do not hold the lock during read-only probes."
+        },
+        {
+          "line": 1052,
+          "text": "                pass"
+        },
+        {
+          "line": 1053,
+          "text": "            if provider == \"colab\":"
+        },
+        {
+          "line": 1054,
+          "text": "                inv = self.launcher.call(provider, account, [\"manage\", \"inventory\"])"
+        },
+        {
+          "line": 1055,
+          "text": "                result[\"authenticated\"] = inv.get(\"account\", {}).get(\"status\") == \"authorized\""
+        },
+        {
+          "line": 1056,
+          "text": "                result[\"account_identity_sha256\"] = account_identity(provider, inv.get(\"account\", {}))"
+        },
+        {
+          "line": 1057,
+          "text": "                eligibility = inv.get(\"eligibility\", {})"
+        },
+        {
+          "line": 1058,
+          "text": "                assignments = inv.get(\"assignments\", {})"
+        },
+        {
+          "line": 1059,
+          "text": "                kind = \"DEFAULT\" if accelerator == \"cpu\" else \"GPU\""
+        },
+        {
+          "line": 1060,
+          "text": "                model = \"NONE\" if accelerator == \"cpu\" else accelerator"
+        },
+        {
+          "line": 1061,
+          "text": "                eligible = eligibility.get(\"status\") == \"available\" and any("
+        },
+        {
+          "line": 1062,
+          "text": "                    x.get(\"variant\") == kind and x.get(\"accelerator\") == model and x.get(\"shape\") == \"STANDARD\""
+        },
+        {
+          "line": 1063,
+          "text": "                    and x.get(\"eligible\") is True for x in eligibility.get(\"runtime_specs\", []))"
+        },
+        {
+          "line": 1064,
+          "text": "                result[\"resource\"].update(eligible=eligible, eligibility_evidence=\"public_runtime_specs_eligible_true\" if eligible else None)"
+        },
+        {
+          "line": 1065,
+          "text": "                if not eligible:"
+        },
+        {
+          "line": 1066,
+          "text": "                    result[\"blockers\"].append(\"RESOURCE_NOT_ELIGIBLE\")"
+        },
+        {
+          "line": 1067,
+          "text": "                result[\"active_runtime_count\"] = len(assignments.get(\"runtimes\", [])) if assignments.get(\"status\") == \"available\" else None"
+        },
+        {
+          "line": 1068,
+          "text": "                if assignments.get(\"status\") != \"available\":"
+        },
+        {
+          "line": 1069,
+          "text": "                    result[\"blockers\"].append(\"ASSIGNMENTS_UNKNOWN\")"
+        },
+        {
+          "line": 1070,
+          "text": "                elif result[\"active_runtime_count\"]:"
+        },
+        {
+          "line": 1071,
+          "text": "                    result[\"blockers\"].append(\"EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING\")"
+        },
+        {
+          "line": 1072,
+          "text": "                readiness = self.launcher.call(provider, account, [\"manage\", \"readiness\"])"
+        },
+        {
+          "line": 1073,
+          "text": "                result[\"profile_binding_ready\"] = readiness.get(\"job_profile_supported\") is True"
+        },
+        {
+          "line": 1074,
+          "text": "                result[\"allocation_blockers\"] = ["
+        },
+        {
+          "line": 1075,
+          "text": "                    {k: item.get(k) for k in (\"key\", \"phase\", \"error_code\") if item.get(k) is not None}"
+        },
+        {
+          "line": 1076,
+          "text": "                    for item in readiness.get(\"allocation_blockers\", [])]"
+        },
+        {
+          "line": 1077,
+          "text": "                if readiness.get(\"can_create\") is not True:"
+        },
+        {
+          "line": 1078,
+          "text": "                    result[\"blockers\"].append(\"ALLOCATION_ADAPTER_NOT_READY\")"
+        },
+        {
+          "line": 1079,
+          "text": "                if not result[\"profile_binding_ready\"]:"
+        },
+        {
+          "line": 1080,
+          "text": "                    result[\"blockers\"].append(\"JOB_PROFILE_BINDING_UNAVAILABLE\")"
+        },
+        {
+          "line": 1081,
+          "text": "            else:"
+        },
+        {
+          "line": 1082,
+          "text": "                quota = self.launcher.call(provider, account, [\"batch\", \"quota\"])"
+        },
+        {
+          "line": 1083,
+          "text": "                result[\"authenticated\"] = quota.get(\"account\", {}).get(\"authenticated\") is True"
+        },
+        {
+          "line": 1084,
+          "text": "                result[\"account_identity_sha256\"] = account_identity(provider, quota.get(\"account\", {}))"
+        },
+        {
+          "line": 1085,
+          "text": "                raw = quota.get(\"raw_quota\", {})"
+        },
+        {
+          "line": 1086,
+          "text": "                gpu = raw.get(\"gpuQuota\", raw.get(\"gpu_quota\"))"
+        },
+        {
+          "line": 1087,
+          "text": "                if not isinstance(gpu, dict):"
+        },
+        {
+          "line": 1088,
+          "text": "                    raise RouterError(\"QUOTA_SCHEMA_INVALID\")"
+        },
+        {
+          "line": 1089,
+          "text": "                remaining = max(0.0, duration(gpu.get(\"totalTimeAllowed\", 0)) - duration(gpu.get(\"timeUsed\", \"0s\")) - duration(gpu.get(\"timeReserved\", \"0s\")))"
+        },
+        {
+          "line": 1090,
+          "text": "                result[\"resource\"].update(remaining_seconds=remaining, eligible=accelerator == \"cpu\" or remaining >= wall_seconds)"
+        },
+        {
+          "line": 1091,
+          "text": "                if accelerator != \"cpu\" and remaining < wall_seconds:"
+        },
+        {
+          "line": 1092,
+          "text": "                    result[\"blockers\"].append(\"INSUFFICIENT_ACCOUNT_QUOTA\")"
+        },
+        {
+          "line": 1093,
+          "text": "                readiness = self.launcher.call(provider, account, [\"batch\", \"readiness\", \"--request-id\", request_id])"
+        },
+        {
+          "line": 1094,
+          "text": "                result[\"submission_ready\"] = readiness.get(\"ready\") is True"
+        },
+        {
+          "line": 1095,
+          "text": "                result[\"notebook_scope_ready\"] = readiness.get(\"inventory_verified\", readiness.get(\"ready\")) is True"
+        },
+        {
+          "line": 1096,
+          "text": "                result[\"submission_route\"] = readiness.get(\"creation_protocol\", \"owned_inventory_legacy\")"
+        },
+        {
+          "line": 1097,
+          "text": "                if not result[\"submission_ready\"]:"
+        },
+        {
+          "line": 1098,
+          "text": "                    result[\"blockers\"].append((readiness.get(\"error\") or {}).get(\"code\", \"NOTEBOOK_PREFLIGHT_FAILED\"))"
+        },
+        {
+          "line": 1099,
+          "text": "            if not result[\"authenticated\"]:"
+        },
+        {
+          "line": 1100,
+          "text": "                result[\"blockers\"].append(\"AUTHORIZATION_UNVERIFIED\")"
+        },
+        {
+          "line": 1101,
+          "text": "            result[\"ready\"] = not result[\"blockers\"]"
+        },
+        {
+          "line": 1102,
+          "text": "        except RouterError as exc:"
+        },
+        {
+          "line": 1103,
+          "text": "            result[\"blockers\"].append(exc.code)"
+        },
+        {
+          "line": 1104,
+          "text": "        result[\"completed_at\"] = now()"
+        },
+        {
+          "line": 1105,
+          "text": "        return result"
+        }
+      ]
+    },
+    "dispatcher": {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-inputs-process-dispatch-v1/release_dispatcher.py",
+      "sha256": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba"
+    },
+    "account_launcher": {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-inputs-phase-chunks-stage-abi-v2/account_launcher.py",
+      "sha256": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+      "hash_matches_release_manifest": true
+    },
+    "manager": {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-inputs-phase-chunks-stage-abi-v2/manage_colab.py",
+      "sha256": "ab43f4dd2beebaeb42a158558864f3645ada987405d1f269a4233e34ecb0b6c3",
+      "bytes": 64865,
+      "error_handling_excerpt": [
+        "1164-        except AuthFailure as exc:",
+        "1165-            result, rc = {\"status\": \"authorization_required\", \"error_code\": exc.code}, 3",
+        "1166-        except (BootstrapError, resources.ResourceProfileError, stale_bound.ContractError) as exc:",
+        "1167-            result, rc = {\"status\": \"blocked\", \"error_code\": exc.code}, 2",
+        "1168-        except BaseException:",
+        "1169:            result, rc = {\"status\": \"blocked\", \"error_code\": \"BOOTSTRAP_OPERATION_FAILED\"}, 2"
+      ]
+    }
+  },
+  "probes": [
+    {
+      "slot": 1,
+      "inventory_job_id": "1a299beb2be-d253-4e3e",
+      "inventory_observed_at": "2026-12-21T17:55:47.287718+00:00",
+      "account_status": "authorized",
+      "eligibility_status": "available",
+      "readiness_job_id": "1a299c1e3e4-d253-4e98",
+      "readiness": {
+        "allocation_blockers": [],
+        "authorized": true,
+        "can_create": true,
+        "job_profile_supported": true,
+        "resource_profiles": [
+          "legacy-600s-32m-v1",
+          "research-3600s-128m-v1"
+        ],
+        "status": "ready"
+      }
+    },
+    {
+      "slot": 2,
+      "inventory_job_id": "1a299beacff-d253-4e3d",
+      "inventory_observed_at": "2026-12-21T17:55:46.123092+00:00",
+      "account_status": "authorized",
+      "eligibility_status": "available",
+      "readiness_job_id": "1a299c1e050-d253-4e97",
+      "readiness": {
+        "allocation_blockers": [],
+        "authorized": true,
+        "can_create": true,
+        "job_profile_supported": true,
+        "resource_profiles": [
+          "legacy-600s-32m-v1",
+          "research-3600s-128m-v1"
+        ],
+        "status": "ready"
+      }
+    }
+  ],
+  "proposed_same_account_plans": [
+    {
+      "case_id": "qualification_seed8201_level2",
+      "request_id": "hcsn-gn7d94-fe984c-q8201-l2-v1",
+      "slot": 1,
+      "account": "sunfo",
+      "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+      "capsule_sha256": "400681566900171de3ef1c544e931c319671a54e9be6164bf751af3758f7b3ae",
+      "capsule_bytes": 260404,
+      "original_plan_native_job_id": "1a299b74cb7-d253-4d70",
+      "original_plan_outcome": "NO_READY_ACCOUNT/BOOTSTRAP_OPERATION_FAILED",
+      "original_request_inspection": {
+        "error": {
+          "code": "REQUEST_NOT_FOUND",
+          "details": {}
+        },
+        "ok": false
+      },
+      "scientific_execute_called": false,
+      "proposed_fresh_plan": {
+        "executable": "/home/qian-qi/.local/bin/hepta-compute",
+        "argv": [
+          "plan",
+          "--provider",
+          "colab",
+          "--account",
+          "sunfo",
+          "--accelerator",
+          "cpu",
+          "--timeout",
+          "600",
+          "--request-id",
+          "hcsn-gn7d94-fe984c-q8201-l2-v1",
+          "--source",
+          "/home/qian-qi/.local/share/hepta-research/hcsn_saved_gn_7d94_fe984c/sources/unknown_state_gn_qualification_seed8201_level2.py",
+          "--artifact",
+          "unknown_state_gn_qualification_seed8201_level2.zip",
+          "--artifact",
+          "unknown_state_gn_qualification_seed8201_level2_receipt.json",
+          "--json"
+        ],
+        "native_idempotency_key": "hcsn-gn7d94-fe984c-q8201-l2-v1-plan-after-readiness-recovery-v1",
+        "preserves_provider_request_identity": true,
+        "requires_root_review": true
+      },
+      "if_admitted": "Validate exact fixed-account identity, source hash, CPU/600s, empty scientific effects and no account rotation; execute this case once under the existing published authorization.",
+      "if_rejected_or_unknown": "Retain the outcome and stop this case without automatic plan or execute retry."
+    },
+    {
+      "case_id": "qualification_seed8202_level0",
+      "request_id": "hcsn-gn7d94-fe984c-q8202-l0-v1",
+      "slot": 2,
+      "account": "tomas",
+      "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+      "capsule_sha256": "7b0c5b2a3814326c0d096174b3e055766b9a610d316596781e98777de707ac23",
+      "capsule_bytes": 260080,
+      "original_plan_native_job_id": "1a299b771a5-d253-4d76",
+      "original_plan_outcome": "NO_READY_ACCOUNT/BOOTSTRAP_OPERATION_FAILED",
+      "original_request_inspection": {
+        "error": {
+          "code": "REQUEST_NOT_FOUND",
+          "details": {}
+        },
+        "ok": false
+      },
+      "scientific_execute_called": false,
+      "proposed_fresh_plan": {
+        "executable": "/home/qian-qi/.local/bin/hepta-compute",
+        "argv": [
+          "plan",
+          "--provider",
+          "colab",
+          "--account",
+          "tomas",
+          "--accelerator",
+          "cpu",
+          "--timeout",
+          "600",
+          "--request-id",
+          "hcsn-gn7d94-fe984c-q8202-l0-v1",
+          "--source",
+          "/home/qian-qi/.local/share/hepta-research/hcsn_saved_gn_7d94_fe984c/sources/unknown_state_gn_qualification_seed8202_level0.py",
+          "--artifact",
+          "unknown_state_gn_qualification_seed8202_level0.zip",
+          "--artifact",
+          "unknown_state_gn_qualification_seed8202_level0_receipt.json",
+          "--json"
+        ],
+        "native_idempotency_key": "hcsn-gn7d94-fe984c-q8202-l0-v1-plan-after-readiness-recovery-v1",
+        "preserves_provider_request_identity": true,
+        "requires_root_review": true
+      },
+      "if_admitted": "Validate exact fixed-account identity, source hash, CPU/600s, empty scientific effects and no account rotation; execute this case once under the existing published authorization.",
+      "if_rejected_or_unknown": "Retain the outcome and stop this case without automatic plan or execute retry."
+    }
+  ],
+  "new_plan_performed": false,
+  "new_execute_performed": false,
+  "automatic_retry": false,
+  "capsule_regeneration": false,
+  "original_evidence_preserved": true,
+  "next_step": "Root review of these two explicit fresh planning attempts after observed readiness recovery; preserve original failure receipts and retain all existing guards.",
+  "output_location": "/home/qian-qi/.local/share/hepta-research/hcsn_saved_gn_7d94_fe984c/receipts/BOOTSTRAP_DIAGNOSIS_AND_PLAN_PROPOSAL.json"
+}

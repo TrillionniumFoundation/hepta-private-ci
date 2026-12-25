@@ -1,0 +1,177 @@
+{
+  "schema": "hcsn.qvi-dual-chart.qualification-protocol.v1",
+  "z_grid": [
+    0.02,
+    0.1,
+    0.5,
+    1,
+    4,
+    10,
+    18
+  ],
+  "decay_grid": [
+    0.25,
+    1,
+    4
+  ],
+  "forward_relative_steps": [
+    1e-05,
+    5e-06
+  ],
+  "inverse_slack_steps": [
+    0.001,
+    0.0005
+  ],
+  "tolerances": {
+    "roundtrip_atol": 1e-09,
+    "roundtrip_rtol": 1e-09,
+    "forward_fd_atol": 2e-09,
+    "forward_fd_rtol": 2e-06,
+    "inverse_fd_atol": 2e-07,
+    "inverse_fd_rtol": 1e-05,
+    "jacobian_inverse_atol": 2e-10,
+    "physical_atol": 1e-10,
+    "physical_rtol": 1e-09,
+    "linear_reachability_atol": 1e-10
+  },
+  "controls": [
+    {
+      "id": "nonpositive_call",
+      "mode": "inverse",
+      "value": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "negative_call",
+      "mode": "inverse",
+      "value": [
+        -1,
+        0.5
+      ]
+    },
+    {
+      "id": "zero_risk",
+      "mode": "inverse",
+      "value": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "unit_risk",
+      "mode": "inverse",
+      "value": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "too_small_dimensionless_margin",
+      "mode": "forward",
+      "value": [
+        -6.907755278982137,
+        0
+      ]
+    },
+    {
+      "id": "too_large_dimensionless_margin",
+      "mode": "forward",
+      "value": [
+        3.044522437723423,
+        0
+      ]
+    },
+    {
+      "id": "coordinate_overflow",
+      "mode": "forward",
+      "value": [
+        800,
+        0
+      ]
+    },
+    {
+      "id": "invalid_shape",
+      "mode": "inverse",
+      "value": [
+        1,
+        0.5,
+        2
+      ]
+    },
+    {
+      "id": "slightly_above_supported_maximum",
+      "mode": "forward",
+      "value": [
+        2.995732273554491,
+        0
+      ]
+    }
+  ],
+  "physical_realization": {
+    "state": 1,
+    "reset_gap": 0.8,
+    "diffusion": 0.6,
+    "discount": 1,
+    "refractory": 0.25,
+    "event_cost": 0.2
+  },
+  "fixed_linear_example": {
+    "X": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "Q": [
+      [
+        1
+      ],
+      [
+        0
+      ]
+    ],
+    "feasible_delta": [
+      [
+        0,
+        0.1
+      ],
+      [
+        0,
+        -0.2
+      ]
+    ],
+    "infeasible_residual": [
+      [
+        0.1,
+        0.2,
+        0.4
+      ],
+      [
+        0.2,
+        0.4,
+        0.1
+      ]
+    ]
+  },
+  "source_parent": {
+    "publication_commit": "ce55a50fe51cbe0380284a409c39199ff466bf50",
+    "stationary_reset_qvi_sha256": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead"
+  },
+  "scope": [
+    "21 predeclared active chart points; 84 forward and 84 inverse finite-difference comparisons.",
+    "Two fixed steps, no case or tolerance tuning after execution.",
+    "A stationary physical realization at each point is distinct from one time-varying optimal-control model.",
+    "Linear reachability positive and negative controls; no empirical training or generalization claims.",
+    "Lambert-W is numerically evaluated; closed-form does not mean zero-cost arithmetic.",
+    "Forward z and inverse P guards are strict. Endpoint floating roundoff may reject; numerical roundtrip qualification is only at the 21 interior points.",
+    "Nine prespecified domain controls include a point formerly admitted by the forward endpoint allowance. Failed checks exit nonzero; run exceptions retain failure.json and original traceback."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "hcsn.initial-message-gauge.test-results.v1",
+  "command": "python3 -B -m unittest discover -s research/hcsn_boundary_only_20261219/qvi_unknown_state_v1 -p test_initial_message_gauge.py -v",
+  "exit_code": 0,
+  "tests": 4,
+  "fixed_horizon": 64,
+  "message_displacements": [[0.01, 0.0], [0.0, -0.015], [0.008, 0.012], [-0.011, -0.009]],
+  "central_difference_step": 0.00002,
+  "maximum_event_error": 2.7755575615628914e-17,
+  "maximum_retained_state_error": 2.220446049250313e-16,
+  "maximum_tangent_null_error": 8.977387111691951e-14,
+  "independent_null_directions": 2,
+  "capture": "Complete results observed in exec/write_stdin output. This file records the measured summary, not a reconstructed raw stdout log.",
+  "validation": [
+    "Original finite model independently rerun at each transported initial state.",
+    "Constructed matrix compared to original scalar finite-step implementation.",
+    "Numerically differentiated initialization map checked against the separately implemented analytic event Jacobian.",
+    "Unsupported coupling, direct local state drive and rejected numerical domains raise errors."
+  ],
+  "scope": "Fixed deterministic unit fixtures; no experimental qualification data, optimization or runtime speed measurement."
+}

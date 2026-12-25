@@ -1,0 +1,130 @@
+{
+  "schema": "hcsn.boundary-only.local-multistart-execution.v2",
+  "provider": "local_cpu_fallback",
+  "accelerator": "cpu",
+  "source_commit": "4d1357caf61c1fe76edddded5a1fbf28d9bf5111",
+  "status": "complete",
+  "started_at_utc": "2026-12-19T14:55:04.139741+00:00",
+  "execution_requested": true,
+  "scientific_execution_started": true,
+  "automatic_retries": 0,
+  "qualification_seeds": [
+    2301,
+    2302,
+    2303
+  ],
+  "scientific_wall_limit_seconds": 600,
+  "parallel_scientific_processes": 1,
+  "cloud_allocation_attempts": 0,
+  "fallback_basis": "Prior official Colab request confirmed released and never dispatched; root separately authorized this small local follow-up.",
+  "phase_seconds": {
+    "source_preparation": 4.724282515002415,
+    "frozen_regressions": 6.544278629000473,
+    "qualification_process": 154.82415947799745,
+    "artifact_and_cost_checks": 0.013290294002217706
+  },
+  "failure": null,
+  "controller_sha256": "4a1ccc52948a200ba23108278f97ba7cc647ee190758bec4905040659909cf13",
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "regression_modules": [
+    "test_boundary_only",
+    "test_direct_identification",
+    "test_joint_multistart"
+  ],
+  "regression_exit_code": 0,
+  "scientific_exit_code": 0,
+  "qualification_summary": {
+    "schema": "hcsn.boundary-only.joint-multistart.v2",
+    "mode": "qualification",
+    "seeds": [
+      2301,
+      2302,
+      2303
+    ],
+    "results": [
+      {
+        "seed": 2301,
+        "mode": "qualification",
+        "selected_start": 1,
+        "same_data_across_starts": true,
+        "selection_field": "final_train_loss",
+        "total_attempt_seconds": 48.50020685199706,
+        "reference_initial_train_loss": 0.07585991396581163,
+        "reference_initial_heldout_loss": 0.0810727336311644,
+        "selected_final_train_loss": 2.3711559116534663e-15,
+        "selected_final_heldout_loss": 6.29341029261605e-15,
+        "train_loss_reduction": 31992798783489.785,
+        "heldout_loss_reduction": 12882162430484.732,
+        "passed": true
+      },
+      {
+        "seed": 2302,
+        "mode": "qualification",
+        "selected_start": 1,
+        "same_data_across_starts": true,
+        "selection_field": "final_train_loss",
+        "total_attempt_seconds": 40.6568242659996,
+        "reference_initial_train_loss": 0.06744720997083438,
+        "reference_initial_heldout_loss": 0.08138898302305052,
+        "selected_final_train_loss": 3.2849066274500976e-16,
+        "selected_final_heldout_loss": 4.000068704863018e-16,
+        "train_loss_reduction": 205324587941758.78,
+        "heldout_loss_reduction": 203468962730823.06,
+        "passed": true
+      },
+      {
+        "seed": 2303,
+        "mode": "qualification",
+        "selected_start": 1,
+        "same_data_across_starts": true,
+        "selection_field": "final_train_loss",
+        "total_attempt_seconds": 61.6967871300003,
+        "reference_initial_train_loss": 0.06890838282476658,
+        "reference_initial_heldout_loss": 0.08269766134140655,
+        "selected_final_train_loss": 4.76574880476248e-16,
+        "selected_final_heldout_loss": 7.726085499748438e-16,
+        "train_loss_reduction": 144590883086211.88,
+        "heldout_loss_reduction": 107036948198540.11,
+        "passed": true
+      }
+    ],
+    "all_passed": true,
+    "source_identity_unchanged": true,
+    "complete_elapsed_seconds": 151.07651142800023,
+    "provider": "local_cpu_fallback",
+    "automatic_retries": 0,
+    "original_v1_results_replaced": false,
+    "cost_scope": "Both attempts, including generation, checks, verification and persistence."
+  },
+  "all_attempt_retention_checks": [
+    {
+      "seed": 2301,
+      "both_original_attempts_retained": true,
+      "selection_by_saved_training_loss_verified": true,
+      "complete_attempt_seconds": 48.50020685199706,
+      "selected_start": 1
+    },
+    {
+      "seed": 2302,
+      "both_original_attempts_retained": true,
+      "selection_by_saved_training_loss_verified": true,
+      "complete_attempt_seconds": 40.6568242659996,
+      "selected_start": 1
+    },
+    {
+      "seed": 2303,
+      "both_original_attempts_retained": true,
+      "selection_by_saved_training_loss_verified": true,
+      "complete_attempt_seconds": 61.6967871300003,
+      "selected_start": 1
+    }
+  ],
+  "source_identity_after": true,
+  "completed_at_utc": "2026-12-19T14:57:50.294300+00:00",
+  "elapsed_before_packaging_seconds": 166.1546509990003,
+  "exit_code": 0
+}

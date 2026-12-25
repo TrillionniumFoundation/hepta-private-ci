@@ -1,0 +1,150 @@
+{
+  "schema": "hcsn.exact-latent-socp.runner-bookkeeping-qualification.v2",
+  "passed": true,
+  "checks": [
+    {
+      "check": "old_hash",
+      "passed": true
+    },
+    {
+      "check": "new_hash",
+      "passed": true
+    },
+    {
+      "check": "only_one_filename_expression_changed",
+      "passed": true
+    },
+    {
+      "check": "compiles",
+      "passed": true
+    },
+    {
+      "check": "reverted_AST_identical",
+      "passed": true
+    },
+    {
+      "check": "twelve_case_ids",
+      "passed": true
+    },
+    {
+      "check": "all_stems_allowed",
+      "passed": true
+    },
+    {
+      "check": "no_lowercase_collision",
+      "passed": true
+    },
+    {
+      "check": "collision_negative_control",
+      "passed": true
+    },
+    {
+      "check": "original_check_scalar_budget_optimum",
+      "passed": true
+    },
+    {
+      "check": "original_check_scalar_half_slack_optimum",
+      "passed": true
+    },
+    {
+      "check": "original_check_protected_positive",
+      "passed": true
+    },
+    {
+      "check": "original_check_budget_boundary_inward",
+      "passed": true
+    },
+    {
+      "check": "original_check_weighted_budget",
+      "passed": true
+    },
+    {
+      "check": "original_check_one_population_hcsn",
+      "passed": true
+    },
+    {
+      "check": "original_check_duplicate_conflict",
+      "passed": true
+    },
+    {
+      "check": "original_check_protected_collision",
+      "passed": true
+    },
+    {
+      "check": "original_check_budget_boundary_outward",
+      "passed": true
+    },
+    {
+      "check": "original_check_non_exposed_readout",
+      "passed": true
+    },
+    {
+      "check": "original_check_current_outside_budget",
+      "passed": true
+    },
+    {
+      "check": "only_expected_missing_check",
+      "passed": true
+    },
+    {
+      "check": "missing_case_independently_supported",
+      "passed": true,
+      "Q_gram_error": 1.0
+    },
+    {
+      "check": "old_uppercase_rejected",
+      "passed": true
+    },
+    {
+      "check": "new_name_retains_semantic_case_ID",
+      "passed": true
+    },
+    {
+      "check": "duplicate_rejected",
+      "passed": true
+    },
+    {
+      "check": "duplicate_attempt_preserves_first",
+      "passed": true
+    },
+    {
+      "check": "all_original_files_unchanged",
+      "passed": true
+    }
+  ],
+  "checks_total": 27,
+  "checks_failed": 0,
+  "name_mapping": {
+    "scalar_budget_optimum": "scalar_budget_optimum",
+    "scalar_half_slack_optimum": "scalar_half_slack_optimum",
+    "protected_positive": "protected_positive",
+    "budget_boundary_inward": "budget_boundary_inward",
+    "weighted_budget": "weighted_budget",
+    "one_population_hcsn": "one_population_hcsn",
+    "duplicate_conflict": "duplicate_conflict",
+    "protected_collision": "protected_collision",
+    "budget_boundary_outward": "budget_boundary_outward",
+    "non_exposed_readout": "non_exposed_readout",
+    "current_outside_budget": "current_outside_budget",
+    "nonorthogonal_Q": "nonorthogonal_q"
+  },
+  "original_files_unchanged": 117,
+  "original_driver_reexecuted": false,
+  "solver_calls": 0,
+  "training_runs": 0,
+  "source_metadata": {
+    "schema": "hcsn.exact-latent-socp.runner-bookkeeping.v2",
+    "mathematical_source_commit": "032e6bc920dbe1d3811bfc7d98e325ec35ebd568",
+    "mathematical_manifest_sha256": "28ec32abb6560d8e91133923488c0adffab8c3ea6570331b9c0ae3e8dd438c5c",
+    "old_runner_sha256": "b647288ea05668c082b5b6dfbca806d70d40634d13c50dee7f5f2f57a65edbe8",
+    "new_runner_sha256": "80922a1f0c0a40106bff147234a356b1a609c84b302419f54f835c84c59d80da",
+    "new_repository_path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/run_qualification_v2.py",
+    "only_behavior_change": "The qualification-check artifact stem is case_id.lower(); semantic case IDs and all mathematical code, tolerances and original files are unchanged.",
+    "original_env2_driver_exit_code": 1,
+    "original_driver_rerun": false,
+    "solver_rerun": false
+  },
+  "reviewer_sha256": "239ee16cae4015152c632618ae16ebd9a898e2a9c74f4168055e235f602d65c9",
+  "recovery_sha256": "32ed8d727838b24537cd61e726950b1a635cbc266cfb5b76902376afa56dcd54",
+  "wall_before_report_seconds": 0.04475991800063639
+}

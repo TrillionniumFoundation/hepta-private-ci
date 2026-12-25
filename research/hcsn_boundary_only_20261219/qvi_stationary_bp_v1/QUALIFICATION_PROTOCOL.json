@@ -1,0 +1,15 @@
+{
+  "schema": "hcsn.stationary-bp.qualification.v1",
+  "status_at_authoring": "not run; input generation waits for a matched published-source receipt",
+  "qualification_seed": 2026121921,
+  "dimensions": [1, 2, 4, 8],
+  "row_norm_targets": [0.0, 0.4, 0.8, 0.95],
+  "regimes": ["positive_gap", "near_seam", "immediate_cycle"],
+  "expected_positive_cases": 48,
+  "expected_negative_cases": 5,
+  "expected_total_cases": 53,
+  "quantitative_gates": "same DEVELOPMENT_PROTOCOL budgets and Fraction checks; all constructed candidates use boundary_tolerance=1e-12",
+  "publication_receipt": {"authorization": "root explicitly authorizes stationary BP qualification", "published_commit": "40 lowercase hex characters", "source_sha256": "exact complete source inventory"},
+  "failure_policy": "retain every predefined case and all failures; no tolerance change, seed substitution or overwritten output directory",
+  "scope": "declared synthetic contractive stationary networks; not all input parameters, losses or dynamic trajectories"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "budget_and_copy",
+  "result": {
+    "declared_estimate_bytes": 2225472,
+    "below_budget_rejection": {
+      "expected_exception": "MemoryError",
+      "actual_exception": "MemoryError",
+      "message": "sparse cusp array estimate 2225472 exceeds budget 2225471",
+      "passed": true
+    },
+    "grid_calls_on_rejection": 0,
+    "checks": {
+      "estimate_matches_published_formula": true,
+      "below_budget_rejected": true,
+      "below_budget_grid_calls_zero": true,
+      "exact_declared_budget_accepts": true,
+      "fixed_times_copied": true,
+      "macro_indices_copied": true,
+      "theta_copied": true
+    },
+    "passed": true
+  }
+}

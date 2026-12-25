@@ -1,0 +1,207 @@
+{
+  "schema": "hcsn.cloud.collection.20261218.v2",
+  "request_id": "hcsn-causal-renewal-t4-20261218-v2",
+  "provider": "colab",
+  "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "T4",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "created_at": "2026-12-19T01:35:57.053623+00:00",
+  "updated_at": "2026-12-19T01:41:29.365510+00:00",
+  "source_sha256": "1bf2186508552d60b3086dae84afebeec211da22ec45b4977e7f42a8ac731efd",
+  "payload_sha256": "a22db42a9039914fc5766328690c65aea52a92154521fbc84260b1bc37dc8474",
+  "source_bytes": 54272,
+  "allocation_limit_seconds": 600,
+  "scientific_deadline_seconds": 480,
+  "actual_spec": {
+    "accelerator": "T4",
+    "shape": "STANDARD",
+    "variant": "GPU"
+  },
+  "cloud_process": {
+    "state": "succeeded",
+    "cloud_execution_stopped": true,
+    "submit_attempts": 1,
+    "code_sha256": "1bf2186508552d60b3086dae84afebeec211da22ec45b4977e7f42a8ac731efd"
+  },
+  "release": {
+    "phase": "released",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "runtime_submit_attempts": 1,
+    "kernel_submit_attempts": 1,
+    "release_submit_attempts": 1,
+    "updated_at": "2026-12-19T01:41:29.287847+00:00"
+  },
+  "controller_jobs": {
+    "source_stage": "1a28bf0a9ff-774e-6cef",
+    "plan": "1a28bf0c745-774e-6cf2",
+    "execute": "1a28bf1239f-774e-6cf9",
+    "collect_unobserved": "1a28bf37a0e-774e-6d16",
+    "original_cloud_request_inspection": "1a28bf5393c-774e-6d23",
+    "collect_original_request_after_controller_fence": "1a28bf5d657-774e-6d32"
+  },
+  "execute_terminal": {
+    "at_unix_ms": 1797644262785,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a28bf1239f-774e-6cf9",
+    "launch_nonce": "4edc896210f8a3941aade34ddcfc72f7",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 7008,
+        "stored": 7008
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "collector_terminal": {
+    "at_unix_ms": 1797644489387,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a28bf5d657-774e-6d32",
+    "launch_nonce": "d21ae51da6721b891733ec337c67c402",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 9368,
+        "stored": 9368
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "collector_transport_recovery": {
+    "original_controller_request_digest": "4dfedc41330282a5fc3b6fdcf49d6bb1dd1cab6c4793a560f8ad0d67bab77b10",
+    "exact_controller_identity_reconciled_before_fence": true,
+    "missing_original_remote_job_directory_observed": true,
+    "historical_controller_execution_outcome": "unknown",
+    "future_original_controller_launch_fenced": true,
+    "fence_sha256": "251f6f5834308def1310930befa325057f51a384aeb679b8eaa097f0145811bd",
+    "original_router_request_inspected": true,
+    "state_before_collection_resumption": "REMOTE_TERMINAL",
+    "same_cloud_request_id_preserved": true,
+    "new_scientific_request": false,
+    "science_submission_replayed": false
+  },
+  "artifact_manifest": {
+    "hcsn_gpu_arrays.npz": {
+      "sha256": "254138262b569bd250b9b7677ea68e14404b2ab9f2b0703b3f65210106e95eba",
+      "size": 60561
+    },
+    "hcsn_gpu_results.json": {
+      "sha256": "d17fb27bb31db5ecc7e1ae37ce77f9719dc7bd623722fd952c5a59111a9e684d",
+      "size": 20763
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "89cb84a9704167f1d67bae2f70201415d1e717322c801de5f9706f99c8a8d1c8",
+      "size": 2561
+    }
+  },
+  "downloaded_artifacts": [
+    {
+      "name": "hcsn_gpu_arrays.npz",
+      "bytes": 60561,
+      "sha256": "254138262b569bd250b9b7677ea68e14404b2ab9f2b0703b3f65210106e95eba",
+      "local_path": "cloud_v2_artifacts/hcsn_gpu_arrays.npz"
+    },
+    {
+      "name": "hcsn_gpu_results.json",
+      "bytes": 20763,
+      "sha256": "d17fb27bb31db5ecc7e1ae37ce77f9719dc7bd623722fd952c5a59111a9e684d",
+      "local_path": "cloud_v2_artifacts/hcsn_gpu_results.json"
+    }
+  ],
+  "missing_expected_artifacts": [],
+  "direct_binary_reads": {
+    "results_json": {
+      "complete": true,
+      "bytes": 20763,
+      "sha256": "d17fb27bb31db5ecc7e1ae37ce77f9719dc7bd623722fd952c5a59111a9e684d"
+    },
+    "arrays_npz": {
+      "complete": true,
+      "bytes": 60561,
+      "sha256": "254138262b569bd250b9b7677ea68e14404b2ab9f2b0703b3f65210106e95eba"
+    }
+  },
+  "qualification": {
+    "passed": true,
+    "records": 50,
+    "independently_recomputed_parity_records": 44,
+    "maximum_absolute_gradient_error": 1.0658141036401503e-14,
+    "maximum_absolute_value_error": 3.9968028886505635e-15,
+    "elapsed_seconds": 39.641081213999996,
+    "environment": {
+      "python": "3.13.18",
+      "numpy": "2.4.6",
+      "torch": "2.14.1+cu130",
+      "torch_cuda": "13.0",
+      "device": "Tesla T4",
+      "device_bytes": 15637086208,
+      "cpu_threads": 1
+    }
+  },
+  "account_aliases_identity_hashes_endpoints_and_kernel_ids_omitted": true,
+  "claim_limits": {
+    "actual_t4_execution": true,
+    "actual_source_bound_cpu_gpu_manual_adjoint_parity": true,
+    "actual_steady_state_implementation_timing": true,
+    "end_to_end_training_speedup": false,
+    "model_quality_superiority": false,
+    "transformer_or_snn_baseline_comparison": false,
+    "task_learning_experiment": false
+  }
+}

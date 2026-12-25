@@ -1,0 +1,58 @@
+{
+  "schema": "hcsn.two-regime.raw-review-controller.v1",
+  "review_manifest_sha256": "a4577529f03a003c864a5adb883f08af1efb187508a40f124dbf3ead6a7bd32d",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/dev/shm/hcsn-b963-two-regime-independent-review-v1/verify_two_regime_arrays.py",
+    "--root",
+    "/dev/shm/hcsn-b963-two-regime-v1",
+    "--archive",
+    "/dev/shm/hcsn-b963-root-stage-v1/two_regime_original_results_v1.tar.gz",
+    "--output",
+    "/dev/shm/hcsn-b963-two-regime-independent-review-v1/results_review_v1",
+    "--review-manifest-sha256",
+    "a4577529f03a003c864a5adb883f08af1efb187508a40f124dbf3ead6a7bd32d"
+  ],
+  "python": "3.12.16",
+  "exit_code": 0,
+  "timed_out": false,
+  "launch_exception": null,
+  "requested_thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "thread_scope": "Environment requests only; no CPU affinity/native thread getter verification.",
+  "wall_seconds": 4.893047821999062,
+  "child_user_seconds": 4.342006,
+  "child_system_seconds": 0.5433939999999999,
+  "child_maxrss_bytes_linux": 75149312,
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 90,
+    "wall_timeout_seconds": 120
+  },
+  "source_before": {
+    "verify_two_regime_arrays.py": "981db04370d834e74afaebcde91e9e69160395f6de07517f0205b219fb7f263a",
+    "run_once.py": "4b2bd9f788081b10cbf29762c4a0634f0dfe19166ac33b7e78820505882e6ebf",
+    "protocol.json": "2249720c8eb06b43d93f08775a10b5d657da356700a0b96de56ab1a919b2661b",
+    "STATIC_PREPARATION.json": "3e99c2814459a8854bd989876c5e6b2a93f9dcf84995dc75b28809b9283ed67d"
+  },
+  "source_after": {
+    "verify_two_regime_arrays.py": "981db04370d834e74afaebcde91e9e69160395f6de07517f0205b219fb7f263a",
+    "run_once.py": "4b2bd9f788081b10cbf29762c4a0634f0dfe19166ac33b7e78820505882e6ebf",
+    "protocol.json": "2249720c8eb06b43d93f08775a10b5d657da356700a0b96de56ab1a919b2661b",
+    "STATIC_PREPARATION.json": "3e99c2814459a8854bd989876c5e6b2a93f9dcf84995dc75b28809b9283ed67d"
+  },
+  "source_unchanged": true,
+  "stdout_bytes": 184,
+  "stderr_bytes": 0,
+  "independent_summary_exists": true,
+  "scientific_producer_invocations": 0,
+  "root_solves": 0,
+  "W_calls": 0
+}

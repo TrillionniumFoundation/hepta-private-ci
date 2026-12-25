@@ -1,0 +1,197 @@
+{
+  "schema": "hepta.hcsn.sparse-cusp.independent-static-review.v1",
+  "scientific_execution": false,
+  "timing_execution": false,
+  "manifests": {
+    "forward_frozen_sources.json": {
+      "sha256": "49836c3a9b20815cfe9d22fe3a5f860bf5c25b21b8d661292d6601be02f54fe9",
+      "source_count": 7,
+      "checks": {
+        "moving_boundary.py": {
+          "expected": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+          "current": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+          "matches": true
+        },
+        "renewal_transport.py": {
+          "expected": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+          "current": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+          "matches": true
+        },
+        "renewal_cusp/cusp.py": {
+          "expected": "4b6977d7871fe971131c3e5e8497e6c195f4d797f2c1e19b0b0409385beb2c15",
+          "current": "4b6977d7871fe971131c3e5e8497e6c195f4d797f2c1e19b0b0409385beb2c15",
+          "matches": true
+        },
+        "sparse_cusp_renewal/__init__.py": {
+          "expected": "565c8b432fd83ff462f19eba7ab798c31910a6363bbd634e705bd306afc51ad3",
+          "current": "565c8b432fd83ff462f19eba7ab798c31910a6363bbd634e705bd306afc51ad3",
+          "matches": true
+        },
+        "sparse_cusp_renewal/forward.py": {
+          "expected": "59a6dd73a58af2302296bb6fabc7472e8e4a36a89021bb6e7de7035a61b8f6f6",
+          "current": "59a6dd73a58af2302296bb6fabc7472e8e4a36a89021bb6e7de7035a61b8f6f6",
+          "matches": true
+        },
+        "sparse_cusp_renewal/qualify_forward.py": {
+          "expected": "40538f9770a211ca5cec1a598a5c1eaa6563a4de582386e243ed48769917bd26",
+          "current": "40538f9770a211ca5cec1a598a5c1eaa6563a4de582386e243ed48769917bd26",
+          "matches": true
+        },
+        "sparse_cusp_renewal/forward_protocol_v1.json": {
+          "expected": "81d459d617098ae4d9013e825408850f1e7c4c29a25fc67a3e85e3b600c6a6d1",
+          "current": "81d459d617098ae4d9013e825408850f1e7c4c29a25fc67a3e85e3b600c6a6d1",
+          "matches": true
+        }
+      },
+      "all_match": true
+    },
+    "vjp_frozen_sources.json": {
+      "sha256": "2d98beb42e08950fd727289df8474179ad3791398dfabb8ff39b665d6f6b95a9",
+      "source_count": 17,
+      "checks": {
+        "sparse_cusp_renewal/__init__.py": {
+          "expected": "565c8b432fd83ff462f19eba7ab798c31910a6363bbd634e705bd306afc51ad3",
+          "current": "565c8b432fd83ff462f19eba7ab798c31910a6363bbd634e705bd306afc51ad3",
+          "matches": true
+        },
+        "sparse_cusp_renewal/forward.py": {
+          "expected": "59a6dd73a58af2302296bb6fabc7472e8e4a36a89021bb6e7de7035a61b8f6f6",
+          "current": "59a6dd73a58af2302296bb6fabc7472e8e4a36a89021bb6e7de7035a61b8f6f6",
+          "matches": true
+        },
+        "sparse_cusp_renewal/manual.py": {
+          "expected": "a4e2a4bf9cbdc24f82b3d3673c047ffc0ad6459a93092a3c8b105c76f9528150",
+          "current": "a4e2a4bf9cbdc24f82b3d3673c047ffc0ad6459a93092a3c8b105c76f9528150",
+          "matches": true
+        },
+        "sparse_cusp_renewal/torch_bridge.py": {
+          "expected": "67201b463b493fbda67093e0327239c94fa748e78b9a9d4e58dda312a9c3dba5",
+          "current": "67201b463b493fbda67093e0327239c94fa748e78b9a9d4e58dda312a9c3dba5",
+          "matches": true
+        },
+        "sparse_cusp_renewal/qualify_vjp.py": {
+          "expected": "5697704387aadc3e8498bbf8aede6c953685dc232d5e3435411d261cc75088c8",
+          "current": "5697704387aadc3e8498bbf8aede6c953685dc232d5e3435411d261cc75088c8",
+          "matches": true
+        },
+        "sparse_cusp_renewal/vjp_protocol_v1.json": {
+          "expected": "8cea5181a499ec84b901a85ae6baf23f8d1431988a6c85db3e439e003fad0e47",
+          "current": "8cea5181a499ec84b901a85ae6baf23f8d1431988a6c85db3e439e003fad0e47",
+          "matches": true
+        },
+        "aggregate_renewal/__init__.py": {
+          "expected": "1b69b65948bd633f34e42ccbb952d6717ad64638e4b1ef25262b6b4f4f2feacb",
+          "current": "1b69b65948bd633f34e42ccbb952d6717ad64638e4b1ef25262b6b4f4f2feacb",
+          "matches": true
+        },
+        "aggregate_renewal/forward.py": {
+          "expected": "497028382e2e3e868ee9e7e5274ec90aefaba05cae581fa360f299ef5aeb6056",
+          "current": "497028382e2e3e868ee9e7e5274ec90aefaba05cae581fa360f299ef5aeb6056",
+          "matches": true
+        },
+        "aggregate_renewal/manual.py": {
+          "expected": "d0590fa51f4969b7223acc92cf2e859a06f1ae5919171f2be90f41e6f1f8c81a",
+          "current": "d0590fa51f4969b7223acc92cf2e859a06f1ae5919171f2be90f41e6f1f8c81a",
+          "matches": true
+        },
+        "renewal_vjp/__init__.py": {
+          "expected": "7c2ae716cb42e61e233e8aeda129b04e0ca046cd02c4aff5d39015fdac709eff",
+          "current": "7c2ae716cb42e61e233e8aeda129b04e0ca046cd02c4aff5d39015fdac709eff",
+          "matches": true
+        },
+        "renewal_vjp/manual.py": {
+          "expected": "7d0083e0c006f39e07b3de5ffa3cb8ab1389030de51850ccca02d52a999e5c1d",
+          "current": "7d0083e0c006f39e07b3de5ffa3cb8ab1389030de51850ccca02d52a999e5c1d",
+          "matches": true
+        },
+        "renewal_cusp_vjp/__init__.py": {
+          "expected": "56ed1cccc26a52d5347ae72d68af96c1a20209c9bc29378419f1ebcbf297bc48",
+          "current": "56ed1cccc26a52d5347ae72d68af96c1a20209c9bc29378419f1ebcbf297bc48",
+          "matches": true
+        },
+        "renewal_cusp_vjp/manual.py": {
+          "expected": "15ca7f956f2f8eb99c4f99dcdc88704c192d705616c06eccda17d80c56a8460a",
+          "current": "15ca7f956f2f8eb99c4f99dcdc88704c192d705616c06eccda17d80c56a8460a",
+          "matches": true
+        },
+        "renewal_cusp_vjp/cohort.py": {
+          "expected": "9144f71fbde86ddb84f933c0aec820fdd10b3987ee28bebc0e4b4005e1fcf54f",
+          "current": "9144f71fbde86ddb84f933c0aec820fdd10b3987ee28bebc0e4b4005e1fcf54f",
+          "matches": true
+        },
+        "renewal_cusp/cusp.py": {
+          "expected": "4b6977d7871fe971131c3e5e8497e6c195f4d797f2c1e19b0b0409385beb2c15",
+          "current": "4b6977d7871fe971131c3e5e8497e6c195f4d797f2c1e19b0b0409385beb2c15",
+          "matches": true
+        },
+        "renewal_transport.py": {
+          "expected": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+          "current": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+          "matches": true
+        },
+        "moving_boundary.py": {
+          "expected": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+          "current": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+          "matches": true
+        }
+      },
+      "all_match": true
+    }
+  },
+  "python_sources": {
+    "__init__.py": {
+      "sha256": "565c8b432fd83ff462f19eba7ab798c31910a6363bbd634e705bd306afc51ad3",
+      "ast_sha256": "a8a5287f667ee08bf2b0da73d4283c79020992de29815b847430134241475eb3"
+    },
+    "forward.py": {
+      "sha256": "59a6dd73a58af2302296bb6fabc7472e8e4a36a89021bb6e7de7035a61b8f6f6",
+      "ast_sha256": "221b4d5ad34ea782dd3014ec8971f4f08af98c4432e73be48d3063891b9fd72e"
+    },
+    "manual.py": {
+      "sha256": "a4e2a4bf9cbdc24f82b3d3673c047ffc0ad6459a93092a3c8b105c76f9528150",
+      "ast_sha256": "0e4d678aeeb0589d54909be102242926bf858174be35271b1bee9bdfd2e69b96"
+    },
+    "torch_bridge.py": {
+      "sha256": "67201b463b493fbda67093e0327239c94fa748e78b9a9d4e58dda312a9c3dba5",
+      "ast_sha256": "00221ec6417b6596664310f9e4368098d9ed5c351d5b3ac501ffa88b9eb56005"
+    },
+    "qualify_forward.py": {
+      "sha256": "40538f9770a211ca5cec1a598a5c1eaa6563a4de582386e243ed48769917bd26",
+      "ast_sha256": "53e2ed42fc8b572ddcba38a2fc8755756bc96e320eef9ad92c86ed7eccbf6f00"
+    },
+    "qualify_vjp.py": {
+      "sha256": "5697704387aadc3e8498bbf8aede6c953685dc232d5e3435411d261cc75088c8",
+      "ast_sha256": "f9ac6253ee982d67e078c4ab62c2d9594ba0a4c726e1e719c2ec8a8b34e38861"
+    }
+  },
+  "protocol_sha256": {
+    "forward_protocol_v1.json": "81d459d617098ae4d9013e825408850f1e7c4c29a25fc67a3e85e3b600c6a6d1",
+    "vjp_protocol_v1.json": "8cea5181a499ec84b901a85ae6baf23f8d1431988a6c85db3e439e003fad0e47"
+  },
+  "current_vjp_asts_match_format_receipt": true,
+  "one_blank_import_separator_recovers_first_read": true,
+  "scope": "Static mathematical/API/protocol audit only; no inherited numerical or performance qualification.",
+  "forward_domain_names": [
+    "macro_start",
+    "macro_end",
+    "macro_duplicate",
+    "macro_fractional",
+    "trainable_macro",
+    "trainable_times",
+    "nonuniform_times",
+    "unaligned_refractory",
+    "theta_shape",
+    "theta_nonfinite",
+    "initial_nonpositive",
+    "reset_nonpositive",
+    "sigma_nonpositive",
+    "negative_early_weight",
+    "negative_late_count"
+  ],
+  "forward_expected_stages": 20,
+  "vjp_coordinate_comparisons": 108,
+  "vjp_expected_stages": 65,
+  "budget_reference_recomputed": 2225472,
+  "static_identity_and_protocol_counts_pass": true,
+  "review_document_sha256": "bfe9b631c9fa88e87fe1d8a840f02869cd0aefb568ba89b4e50429c0e6028238"
+}
