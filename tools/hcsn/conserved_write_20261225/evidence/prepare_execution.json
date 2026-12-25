@@ -1,0 +1,75 @@
+{
+  "python_executable": "/task/cpu/venv/bin/python",
+  "source_manifest_sha256": "75a40ec1ff909bb41eb71484042e2324fe6a1f7e7a959d682641cda575bcd365",
+  "source_files": {
+    "paired_renewal_20261225/active/guarded_write.py": {
+      "sha256": "20d48e07dce7d18c7ce4b99bec848bd0034881cbf3c477f617103d2e6f40611a",
+      "bytes": 7425
+    },
+    "paired_renewal_20261225/active/guarded_check.py": {
+      "sha256": "cdf203e35930fe2e33107061083eac856b3ee74f5a615b7a700eddbf5efa9930",
+      "bytes": 2541
+    },
+    "conserved_write_20261225/conserved_write.py": {
+      "sha256": "29f678686caa6f025ec56284f31a4ffcfd45971a11018e720cfcceb73e63b41d",
+      "bytes": 9600
+    },
+    "conserved_write_20261225/check.py": {
+      "sha256": "c40103e2b1f37a37e0cd6b12c40fd953cf35bf479a6abf2404b25f16390ca2df",
+      "bytes": 11442
+    },
+    "conserved_write_20261225/real_prepare.py": {
+      "sha256": "d9f8af6156fb1eef9c75d6568dc47234098f87ea0b762028e61bb0392c4defc5",
+      "bytes": 4328
+    },
+    "conserved_write_20261225/real_compare.py": {
+      "sha256": "45d5a6fede20f66b1ea02b3c548a0320818e6716d5599654758032117689efbd",
+      "bytes": 17098
+    },
+    "probability_write_20261225/probability_write.py": {
+      "sha256": "bb4b1ec6267c0b75f36eb81f3e7b925309eb5c2b4cdfc9d3e0b760cbc63cd665",
+      "bytes": 5356
+    },
+    "probability_write_20261225/polytope.py": {
+      "sha256": "dcb4e8b1f7df9e06b0b2af5c01364d33c33fc5b669c943ac7cfc50b42b3ef9b7",
+      "bytes": 7306
+    }
+  },
+  "single_thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "stages": [
+    {
+      "stage": "prepare",
+      "command": [
+        "/task/cpu/venv/bin/python",
+        "-B",
+        "/task/shd/real-runtime-v2/conserved_write_20261225/real_prepare.py",
+        "--source-root",
+        "/task/shd/pinned/paired",
+        "--mass",
+        "/task/shd/mass.npz",
+        "--out",
+        "/task/shd/price-targets-v2.pt"
+      ],
+      "cwd": "/task/shd",
+      "exit_code": 0,
+      "process_wall_seconds": 12.938665789086372,
+      "stdout": {
+        "path": "/task/shd/real-prepare-v2.stdout.txt",
+        "bytes": 2309,
+        "sha256": "3ffb34c4c84d0ab964105ed0016626fe928b705b38d0dcf1592ccb9afe28de98"
+      },
+      "stderr": {
+        "path": "/task/shd/real-prepare-v2.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "original_raw_sha256": "b5f333fd3b98537e68026a9adf58baf86b21717dfa39232989136550e9b0bd4d",
+  "public_view": {"derivation": "path-alias-v1", "manifest": "../PUBLIC_VIEWS.json"}
+}

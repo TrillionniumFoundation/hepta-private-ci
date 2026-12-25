@@ -1,0 +1,87 @@
+{
+  "python_executable": "/task/cpu/venv/bin/python",
+  "source_manifest_sha256": "75a40ec1ff909bb41eb71484042e2324fe6a1f7e7a959d682641cda575bcd365",
+  "source_files": {
+    "paired_renewal_20261225/active/guarded_write.py": {
+      "sha256": "20d48e07dce7d18c7ce4b99bec848bd0034881cbf3c477f617103d2e6f40611a",
+      "bytes": 7425
+    },
+    "paired_renewal_20261225/active/guarded_check.py": {
+      "sha256": "cdf203e35930fe2e33107061083eac856b3ee74f5a615b7a700eddbf5efa9930",
+      "bytes": 2541
+    },
+    "conserved_write_20261225/conserved_write.py": {
+      "sha256": "29f678686caa6f025ec56284f31a4ffcfd45971a11018e720cfcceb73e63b41d",
+      "bytes": 9600
+    },
+    "conserved_write_20261225/check.py": {
+      "sha256": "c40103e2b1f37a37e0cd6b12c40fd953cf35bf479a6abf2404b25f16390ca2df",
+      "bytes": 11442
+    },
+    "conserved_write_20261225/real_prepare.py": {
+      "sha256": "d9f8af6156fb1eef9c75d6568dc47234098f87ea0b762028e61bb0392c4defc5",
+      "bytes": 4328
+    },
+    "conserved_write_20261225/real_compare.py": {
+      "sha256": "45d5a6fede20f66b1ea02b3c548a0320818e6716d5599654758032117689efbd",
+      "bytes": 17098
+    },
+    "probability_write_20261225/probability_write.py": {
+      "sha256": "bb4b1ec6267c0b75f36eb81f3e7b925309eb5c2b4cdfc9d3e0b760cbc63cd665",
+      "bytes": 5356
+    },
+    "probability_write_20261225/polytope.py": {
+      "sha256": "dcb4e8b1f7df9e06b0b2af5c01364d33c33fc5b669c943ac7cfc50b42b3ef9b7",
+      "bytes": 7306
+    }
+  },
+  "single_thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "stages": [
+    {
+      "stage": "compare",
+      "command": [
+        "/task/cpu/venv/bin/python",
+        "-B",
+        "/task/shd/real-runtime-v2/conserved_write_20261225/real_compare.py",
+        "--cache",
+        "/task/shd/price-targets-v2.pt",
+        "--registration-dir",
+        "/task/shd/pinned/paired/active",
+        "--out",
+        "/task/shd/real-results-v3"
+      ],
+      "cwd": "/task/shd",
+      "exit_code": 0,
+      "process_wall_seconds": 84.77344120806083,
+      "stdout": {
+        "path": "/task/shd/real-compare-v3.stdout.txt",
+        "bytes": 1132,
+        "sha256": "44306e65c81a0533d3cc4e10283bf48d47e1c95df203f11ae8408db49a3a9d9c"
+      },
+      "stderr": {
+        "path": "/task/shd/real-compare-v3.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "previous_attempt": {
+    "job": "1a2adb76d31-d253-2758c",
+    "terminal_state": "timed_out",
+    "exit_code": 124,
+    "timeout_seconds": 20,
+    "prepare_exit_code": 0,
+    "partial_records_excluded": 24
+  },
+  "timeout_seconds": 1200,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 4294967296,
+  "nice": 10,
+  "original_raw_sha256": "cee6234e5c8ff01cff2c61cd4458b56be121f0cab9b918a85d325ccef74d4496",
+  "public_view": {"derivation": "path-alias-v1", "manifest": "../PUBLIC_VIEWS.json"}
+}

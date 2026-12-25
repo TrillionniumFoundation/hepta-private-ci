@@ -1,0 +1,103 @@
+{
+  "schema": "hcsn-public-evidence-views-v1",
+  "derivation": "path-alias-v1",
+  "aliases": {
+    "/task/cpu": "isolated scientific environment and execution bundles",
+    "/task/shd": "SHD data, cache, and edit run directory"
+  },
+  "original_bytes_retained_outside_repository": true,
+  "original_raw_archive_disclosed": false,
+  "entries": [
+    {
+      "path": "evidence/prepare_execution.json",
+      "kind": "JSON path-alias view; numeric fields retained; predecessor SHA appended",
+      "original_raw_sha256": "b5f333fd3b98537e68026a9adf58baf86b21717dfa39232989136550e9b0bd4d",
+      "original_raw_bytes": 2664,
+      "public_sha256": "a043dbc92dc4dde531420259192a9b75fd34983baf6e0ebd08a2a81ea736b96a",
+      "public_bytes": 2672
+    },
+    {
+      "path": "evidence/real_execution.json",
+      "kind": "JSON path-alias view; numeric fields retained; predecessor SHA appended",
+      "original_raw_sha256": "cee6234e5c8ff01cff2c61cd4458b56be121f0cab9b918a85d325ccef74d4496",
+      "original_raw_bytes": 2999,
+      "public_sha256": "7acf47a04deb1801ea41d5189de472aefdc3686d5df51792c9f9c3a36e3a24e7",
+      "public_bytes": 3007
+    },
+    {
+      "path": "evidence/train_download.json",
+      "kind": "JSON path-alias view; numeric fields retained; predecessor SHA appended",
+      "original_raw_sha256": "91fad3f11a9b3866618abd1f2ee1f46a64af4eadf956077c9caf54c06052581f",
+      "original_raw_bytes": 337,
+      "public_sha256": "d18bc4604773a513e06635683e1fdc0b6112eca1dc4ccc5ea940eb2ed7e87892",
+      "public_bytes": 499
+    },
+    {
+      "path": "evidence/test_download.json",
+      "kind": "JSON path-alias view; numeric fields retained; predecessor SHA appended",
+      "original_raw_sha256": "0278fd3a985831868d432fbaece9a36d05c8565b50a1db3b80e529a8f01fc4c6",
+      "original_raw_bytes": 334,
+      "public_sha256": "628eb2e59ff8803bd306acea18fc0dbb6f17c5b26a41ccff74b1137f5b8bc227",
+      "public_bytes": 496
+    },
+    {
+      "path": "evidence/guard_v1_failure.stderr.txt",
+      "kind": "Text log path-alias view; predecessor and public SHA are in this manifest",
+      "original_raw_sha256": "cf31e9960fb4a197521d30a45a504db5a822de269dd375628c873c03418d095f",
+      "original_raw_bytes": 1116,
+      "public_sha256": "389154031656513e7cb733fff4b07501f6bdf6c6e892e4cbc8e3991d4dcb5cc2",
+      "public_bytes": 1038
+    },
+    {
+      "path": "README.md",
+      "kind": "Documentation: logical reproduction paths and public-view provenance",
+      "original_raw_sha256": "73cfebed347163638b71eb345f3a6371532dc43798642a640c4d37326970e8b5",
+      "original_raw_bytes": 8010,
+      "public_sha256": "a0696aa4481a3a080fc8e00b9989fe52357a06419a6d4d4c157bed25e6a43308",
+      "public_bytes": 8515
+    },
+    {
+      "path": "RESULTS_ZH.md",
+      "kind": "Documentation: distinguish raw retained log from public path-alias view",
+      "original_raw_sha256": "11adac28dba2f77552f27764437fb0c708eb9ce667ed27c79632f71b04e09d85",
+      "original_raw_bytes": 4481,
+      "public_sha256": "c153628206ce38a4f1e808200603b89e6f277fd5e3b1e384d0203ca4acb5c6b5",
+      "public_bytes": 4810
+    },
+    {
+      "path": "REAL_RESULTS_ZH.md",
+      "kind": "Documentation: logical summary output path and public-view provenance",
+      "original_raw_sha256": "9a1f94de5ea9acc2b3a913abcdae4a2cf2f856dc4f115a63f9cd470aecd99791",
+      "original_raw_bytes": 12395,
+      "public_sha256": "0ddbac8c4fbe006feeeb6cea4c2010eeda6916a37eacd5c083545e499aa135bd",
+      "public_bytes": 12979
+    }
+  ],
+  "manifest_predecessor_raw_sha256": "79343583572a56abeb7608a67521c220f83a34289250752b2e4241794a9d1bce",
+  "invariants": {
+    "scientific_sources_and_numeric_records_unchanged": {
+      "tools/hcsn/conserved_write_20261225/check.py": "c40103e2b1f37a37e0cd6b12c40fd953cf35bf479a6abf2404b25f16390ca2df",
+      "tools/hcsn/conserved_write_20261225/conserved_write.py": "29f678686caa6f025ec56284f31a4ffcfd45971a11018e720cfcceb73e63b41d",
+      "tools/hcsn/conserved_write_20261225/evidence/guard_v2_checks.json": "d3104796be41e79c0d7eb9c30d022b900daa6de5205fa27654f8cb7ee06594d1",
+      "tools/hcsn/conserved_write_20261225/evidence/real_result.json.gz": "a861063c44ff968371e9105d6af8b8abb80da857b479c6b23b4a8276357b879f",
+      "tools/hcsn/conserved_write_20261225/evidence/real_summary.json": "b4a1d77cbd5f892e9c9a8472e1991edb9da8ffb8f2e1b4a8df677cef1b33960d",
+      "tools/hcsn/conserved_write_20261225/real_compare.py": "45d5a6fede20f66b1ea02b3c548a0320818e6716d5599654758032117689efbd",
+      "tools/hcsn/conserved_write_20261225/real_prepare.py": "d9f8af6156fb1eef9c75d6568dc47234098f87ea0b762028e61bb0392c4defc5",
+      "tools/hcsn/conserved_write_20261225/summarize_real.py": "6a92849be9e6c2dee32c5489f004d16dce8f36ac8a3a8d031773c3c1bcd22bdc",
+      "tools/hcsn/paired_renewal_20261225/active/guarded_write.py": "20d48e07dce7d18c7ce4b99bec848bd0034881cbf3c477f617103d2e6f40611a"
+    },
+    "panels_rerun": false
+  },
+  "scan": {
+    "scope": "all UTF-8 files, decompressed gzip content, and the active Guard in this delivery",
+    "excluded": "controller lock files and bytecode directories",
+    "forbidden_path_roots": [
+      "home",
+      "Users",
+      "tmp",
+      "workspace",
+      "opt"
+    ],
+    "residual_matches": 0
+  }
+}

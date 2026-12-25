@@ -1,0 +1,28 @@
+{
+  "resource": "CPU",
+  "provider": "configured_operator_host",
+  "synthetic_only": true,
+  "commands": [
+    {
+      "name": "conserved",
+      "arguments": [
+        "tools/hcsn/conserved_write_20261225/check.py",
+        "legacy_guarded_write.py"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "seconds": 3.8691397728398442
+    },
+    {
+      "name": "probability",
+      "arguments": [
+        "check.py"
+      ],
+      "working_directory": "source/tools/hcsn/probability_write_20261225",
+      "exit_code": 0,
+      "seconds": 5.6345050111413
+    }
+  ],
+  "scientific_success": true,
+  "elapsed_seconds": 11.56981037883088
+}
