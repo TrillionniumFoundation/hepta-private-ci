@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.joint-affine-golden.rust2-request.v1",
+  "status": "source-only; Root must publish, materialize and authorize before dispatch",
+  "actual": null,
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-joint-affine-golden-rust-282018167c22-v1/source_v1/run_golden_rust2.py",
+      "--source-freeze-sha256",
+      "1d281610b5b9e895aa9e75503ded18eeed9ecee6d76655311f7b65c09ff97933",
+      "--authority-sha256",
+      "ROOT_FILLED_ACTUAL_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-joint-affine-golden-rust-282018167c22-v1/source_v1",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-joint-affine-golden-rust2-282018167c22-v1"
+  },
+  "output": "/home/qian-qi/.cache/ndu-joint-affine-golden-rust-282018167c22-v1/run_v1",
+  "required_authority_edits": [
+    "approved=true",
+    "source_publication=<actual normal ref commit>"
+  ],
+  "never_repeat_old_H": true,
+  "no_old_worker_Cargo": true,
+  "immutable_native_files": 7
+}
