@@ -1,0 +1,43 @@
+{
+  "E_release_or_full_StudyChain_closure_authorized": false,
+  "V1_V2_E_payload_access_authorized": false,
+  "actual_augmented_float_problem_kept_separate": true,
+  "budget": {
+    "address_space_bytes": 2147483648,
+    "artifact_output_limit_bytes": 32505856,
+    "automatic_retries": 0,
+    "cpu_seconds": 120,
+    "max_Reader_calls": 0,
+    "max_V1_V2_E_payload_reads": 0,
+    "max_native_calls": 0,
+    "max_solver_calls": 0,
+    "outer_log_cost_mode": "ACTUAL_TERMINAL_OBSERVATION",
+    "outer_log_hard_cap_enforced": false,
+    "single_output_bytes": 8388608,
+    "wall_seconds": 180
+  },
+  "exact_gap_upper_bound": "sum_j r_j^2 / (2 D_j)",
+  "extra_raw_to_q_error_added": false,
+  "fixed_gap_gate": {
+    "denominator": 1073741824,
+    "numerator": 1
+  },
+  "matrix_lower_bound": "H=mean(phi phi^T)+D >= D > 0",
+  "method": "T1_schur_moment_ridge_v1",
+  "new_candidate_if_bound_passes": "new post-result artifact only; no owner selection, next-use or product adoption",
+  "new_solver_or_Reader_or_native_calls": 0,
+  "normal_convention": "n dot (y-q) <= 0 for all feasible y; r=g+n",
+  "normal_residual": "lower:min(g,0); upper:max(g,0); interior:g",
+  "objective": "original exact Fraction mean squared affine residual / 2 + original T1-only Schur diagonal ridge / 2",
+  "old_result_reclassification_authorized": false,
+  "original_fit_status_remains": "FAILED_NO_CANDIDATE",
+  "original_method_contract_sha256": "ab574bd19fe9a497800bec5aef4fef2af40208a36ed8fcfbf01217f192b042d2",
+  "original_result_sha256": "d883427c94a76b957311c1bdbe87e43a82cd78228a8b01ae10ef7a925fd0dc4e",
+  "schema": "hepta.learn.moment-q24-verification-contract.v1",
+  "scope": "hepta.learn.T1-moment-q24-post-result.narrow.v1",
+  "solver_status_primal_and_residual_consistency_gates_unchanged": true,
+  "status": "STATIC_NOT_EXECUTED",
+  "unique_point": "exact original nearest-even Q24 projection of the one retained actual raw x, followed by the original unchanged box",
+  "verification": "q24_diagonal_normal_bound_post_result_v1",
+  "verification_proposed_after_this_failure": true
+}
