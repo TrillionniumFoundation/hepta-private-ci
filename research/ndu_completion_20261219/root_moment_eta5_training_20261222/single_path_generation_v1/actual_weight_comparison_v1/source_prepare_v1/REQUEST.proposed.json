@@ -1,0 +1,141 @@
+{
+  "schema": "hepta.single-path.actual-comparison-source-prepare-request.v1",
+  "source_only": true,
+  "execution_ready": false,
+  "Root_only_dispatch": true,
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "cwd": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/source_prepare_actual_comparison_v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/source_prepare_actual_comparison_v1/materialize_sources.py",
+      "--source-bytes",
+      "14862",
+      "--source-sha256",
+      "bb39cc3dbd5be503a7b6abc5cfe86e115b3ce6f67bb8df916c413c93c1b26373"
+    ],
+    "timeout_seconds": 60,
+    "memory_max_bytes": 134217728,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-single-path-real-weights-source-prepare-282018167c22-v1"
+  },
+  "inputs": [
+    {
+      "relative": "materialize_sources.py",
+      "path": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/source_prepare_actual_comparison_v1/materialize_sources.py",
+      "bytes": 14862,
+      "sha256": "bb39cc3dbd5be503a7b6abc5cfe86e115b3ce6f67bb8df916c413c93c1b26373",
+      "blob_sha": "7326719045d502561a03ad0c0d1099d2b0d630bd"
+    },
+    {
+      "relative": "SOURCE_BUNDLE.json",
+      "path": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/source_prepare_actual_comparison_v1/SOURCE_BUNDLE.json",
+      "bytes": 469756,
+      "sha256": "25e86fbc78805f18611910959b38e38d22d6b4695953311b22be0386656a232b",
+      "blob_sha": "99612573914d65c5d01948d4942c0827f6f9788c"
+    }
+  ],
+  "interpreter": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "before_after_required": true
+  },
+  "output": {
+    "comparison_source_root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/actual_comparison_source_v1",
+    "source_files": 40,
+    "source_bytes": 421739,
+    "report_root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/source_prepare_actual_comparison_result_v1",
+    "normal_reports": [
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "late_failure_report": "FINALIZATION_FAILED.json",
+    "directory_creation": "Entry creates TARGET/OUTPUT with exist_ok=False; neither may preexist.",
+    "file_creation": "O_EXCL|O_NOFOLLOW,0600; requested directory0700",
+    "late_failure_readback": "not_attempted_emergency_write_only; verified=false"
+  },
+  "original_map": {
+    "name": "MATERIALIZATION_MAP.json",
+    "blob_sha": "f451d3b2453d21a6b55f46a94fee5ef5ac1827d3",
+    "bytes": 15985,
+    "sha256": "5a210e88248375145652031985f4178f2f24d9c641f5917f9be92bc530e5e306",
+    "lines": 1
+  },
+  "original_execution_source_freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "blob_sha": "bf895222b563aab9361a719cd71b41dcc6fdc80d",
+    "bytes": 5611,
+    "sha256": "1cf61da5407c7aa18cb1b4352f54a2b96c4a73eaac177e83620c7afbc8114015",
+    "lines": 1
+  },
+  "original_execution_source_manifest": {
+    "name": "SOURCE_MANIFEST.json",
+    "blob_sha": "30eea5cb4bf750f1813df08fe309a822c8f5cfae",
+    "bytes": 9589,
+    "sha256": "354e9209a4b30b5c436d1279d4b23afcbca5f1bbecc561afc1fd51bb92a6c0d3",
+    "lines": 1
+  },
+  "parent_script": {
+    "name": "materialize_sources.py",
+    "blob_sha": "8487874043dd33bb8140e91b3dc4374537289a44",
+    "bytes": 14670,
+    "sha256": "d286640371747ee265a9b5d17d3085f0615603a97e121d400f6b926bb547be32",
+    "lines": 275,
+    "accepted_actual_ref": "a3ad013b9185ac9d867b1de5245083d57cd95376",
+    "actual_acceptance_source": "Root reports accepted fixed36; no H replay by author"
+  },
+  "exact_delta": {
+    "name": "FIXED36_TO_FIXED40.patch",
+    "bytes": 8897,
+    "sha256": "e01a635a62c606765f7e9680a77e17a9c8c19dd4da1df0a6635a0db5565c0004",
+    "lines": 112,
+    "blob_sha": "f649f463a443350ceae5936192f86d5d8634e979"
+  },
+  "bounds": {
+    "H_seconds": 60,
+    "work_seconds": 45,
+    "final_seconds": 55,
+    "memory_bytes": 134217728,
+    "cpu_pct": 100,
+    "read_opens": 88,
+    "read_calls": 256,
+    "read_reserved_bytes": 33554432,
+    "max_read_file": 8388608,
+    "write_attempts": 43,
+    "write_calls": 128,
+    "total_write_bytes": 2097152,
+    "normal_write_cap": 1572864,
+    "failure_write_reserve": 524288,
+    "max_source_member_bytes": 65536,
+    "max_report_bytes": 1048576,
+    "max_manifest_bytes": 256,
+    "max_failure_bytes": 524288,
+    "directory_sync_opens": 8,
+    "inventory_entries": 40,
+    "max_runtime_source_bytes": 421739
+  },
+  "preconditions": [
+    "Root normally creates ROOT/PREP and only the two fixed inputs; verifies full bytes and leaves TARGET/OUTPUT absent.",
+    "Canonical ordinary input files/directories and exact interpreter pin required; no capabilities or no-writer guarantee assumed.",
+    "One exact stable request/key; no automatic retry/rekey/rollback/removal. Preserve partial files and nonzero outcomes.",
+    "Bundle/map are only preparation metadata.40 candidate texts remain opaque bytes: no Python syntax parse, JSON payload parse, imports, compilation, model or candidate execution."
+  ],
+  "acceptance": [
+    "H integer0 complete durable terminal with both EOFs plus RESULT.passed=true; saved passed=true cannot override late H1.",
+    "Exact40 inventory, files_before==files_after, two prepare inputs plus Python full SHA and nine-field metadata equal before/after.",
+    "All40 outputs match unmodified map; RESULT/MANIFEST full readback and output/root fsync completed before final deadline.",
+    "Root receives actual reports/materialized bytes before separate comparison AUTH. This script does not create comparison AUTH/output or run qualification/comparison."
+  ],
+  "non_actions": [
+    "no candidate parse/import/exec",
+    "no model/AD/LP/RNG",
+    "no prior16/18/capture replay",
+    "no old files modified"
+  ],
+  "actual_H": null
+}
