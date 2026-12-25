@@ -704,3 +704,38 @@ python3 fallback_live.py "$DEBIT"
 python3 fallback_eval.py
 python3 verify_fallback.py
 ~~~
+
+## 34　GRID 语音、时钟与零样本交付
+
+先保留第 33 节的缓存和动态库。给 GRID_ROOT 指定新的绝对路径。以下使用 bash、curl 和 FFmpeg 7.1.6。GRID_AUDIO 与 GRID_SYNC 缺省均为 GRID_ROOT。源为[官方 3625687 版](https://doi.org/10.5281/zenodo.3625687)，许可及处理见[数据说明](SPOKEN_ZH.md)。公开核验只要标准库与仓内文件。重读数据要按顺序重建下游，首次下载整个面板保留约 18 GiB 余量，原始媒体与逐条结果均留在专用的私有工作目录。
+
+~~~
+python3 verify_spoken.py
+python3 verify_spoken_rate.py
+umask 077
+python3 test_spoken.py
+python3 test_spoken_rate.py
+python3 spoken_source.py alignments.zip audio_25k.zip s1.zip s9.zip s4.zip
+python3 spoken_text.py
+python3 spoken_sync.py
+python3 spoken_energy.py
+python3 spoken_video.py 3 {1..20}
+python3 spoken_decode_check.py 1
+python3 spoken_decode_check.py 4
+python3 spoken_prefix.py {1..20}
+python3 spoken_panel.py train
+python3 spoken_offers.py train
+python3 spoken_run.py train "$DEBIT" 4
+python3 spoken_summary.py train
+for part in grammar train; do
+  python3 spoken_ceiling.py "$part" || exit 1
+  python3 spoken_rate.py "$part" || exit 1
+done
+python3 spoken_video.py 3 {22..25}
+python3 spoken_prefix.py {22..25}
+python3 spoken_panel.py dev
+python3 verify_spoken.py
+python3 verify_spoken_rate.py
+~~~
+
+空间有限时可逐个视频包处理。仅在专用暂存目录内用 GRID_DISCARD=1，视频程序成功后会移除相应下载包，复核拒收记录时可能重新下载。截断进程的末尾退出状态可能随读缓冲改变。保留首次诊断报告，用重复解码的可见字节与实际覆盖判断接纳。重新运行后用同批文件重建指纹。
