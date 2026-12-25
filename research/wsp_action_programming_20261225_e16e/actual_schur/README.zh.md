@@ -36,6 +36,12 @@
 
 本轮没有生成新世界、训练梯度、重算策略PMF或安装生产权重。未声称NDU、CVaR、市场收益改善或完整NeuroCRISPR复现。完整48计划、源身份、负控制与阶段成本在 `RESULT.public.json`；原权重和隐藏状态只保存在私有证据。
 
+## 显式依赖固定与逐状态重建
+
+后续 [actual_schur_validation](../actual_schur_validation/VALIDATION_REPORT.zh.md) 对同一32世界、六标签和原冻结参数完成validation-only重放，并保存逐状态H48、raw4、六维q、mask和动作。独立验证器不调用Actor，使用冻结读出按原语义重建102235次state×model输出，raw4、q和动作的字差异均为零。与原实验比较的动作变化计数精确一致，误差聚合最大差8.67e-19。
+
+新协议明确绑定此前漏记的ray协议与全部依赖；旧过程漏记pin以及旧edited逐状态输出未保存的事实保留。新记录可以逐字节重建，旧实验只可核对当时保存的聚合与来源。首次续验在合法源码软链接的containment检查处失败，Actor调用为零；其源码和失败成本保留，revision2只修正源码路径解析。准备、失败、成功及独立重建的已计量CPU约18.385041秒。
+
 ```sh
 python -B run.py --inputs "$FROZEN_INPUT_DESCRIPTOR" --fresh "$COMPLETED_FRESH2_RUN" --output "$NEW_PRIVATE_OUTPUT"
 ```

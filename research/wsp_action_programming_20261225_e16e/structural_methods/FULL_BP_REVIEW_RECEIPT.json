@@ -1,0 +1,109 @@
+{
+  "schema": "full-bp-independent-review-receipt-v1",
+  "date": "2026-12-25",
+  "completed": true,
+  "validation_attempts": 1,
+  "failed_numeric_attempts": 0,
+  "process_CPU_seconds": 6.636477378,
+  "analysis_CPU_seconds": 6.498579619,
+  "static_CPU_seconds": 0.025076041,
+  "verifier_source": {
+    "file": "full_bp_result_review.py",
+    "bytes": 23281,
+    "sha256": "47e865c004b1d29a63b3e89e67f778cc93e17f392135b772e84760867374d391"
+  },
+  "CDF_dependency": {
+    "file": "regret_result_review.py",
+    "bytes": 33825,
+    "sha256": "b8ff22cb6afc30e41c29ea8a5fb1149ec4c201f7439d1a6121a045a4b296008d"
+  },
+  "source_and_result_identities": {
+    "PMFs": {
+      "bytes": 94849,
+      "sha256": "0938c0c64e98b7929b26e53f82badb11a148fefd04d2839324ede9b57b80eb25"
+    },
+    "RESULT": {
+      "bytes": 37031,
+      "sha256": "0fb0b6d5aa066cc83d64faf4c00d863b7f66d87659f6099314a1fc39ce5d46b2"
+    },
+    "actions": {
+      "bytes": 303726,
+      "sha256": "6d1c0a941ec5933f9684d60d46f972fa7d1350e15bbc3b28a65e44ea9dae5375"
+    },
+    "checkpoint_admission": {
+      "bytes": 1275,
+      "sha256": "6bdd2a941f4d2ee25ec18452cdf1f79348ec34ece200643b25f80d69187ae7ef"
+    },
+    "evaluation_source_freeze": {
+      "bytes": 2523,
+      "sha256": "b5fa74f6f837696d7a9c8fc6bb5626e8543b62415d50f31f1272297c817718a0"
+    },
+    "fit_source_freeze": {
+      "bytes": 2759,
+      "sha256": "77ce787f2489cbf8ff17512496f2da64b0f7534e146ab9e5c355f7929970e0b9"
+    },
+    "inputs": {
+      "bytes": 540778,
+      "sha256": "1eaf3206c408679161f632a7f572cac78e1fffbf9ccf6507a36740c3cc358f9a"
+    },
+    "parameters_frozen": {
+      "bytes": 1351,
+      "sha256": "9cd7e0b92a46bdf496a60c98bbcf5a5a6c34cee6968241a43e6422ce74e50faf"
+    },
+    "parent_model": {
+      "bytes": 172222,
+      "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+    },
+    "preflight": {
+      "bytes": 2769,
+      "sha256": "c79084dc3aeac42a36559955d772c459edc0fd6b45aa1b206e2495d633743112"
+    },
+    "release": {
+      "bytes": 1039,
+      "sha256": "9ad1a1617817b23314ebe0a9ba59f3fe6fd922035ba981234c8fe88e6bac11bc"
+    },
+    "secondary": {
+      "bytes": 48234,
+      "sha256": "f21a97f16ea0e0a51c977e434bf2e8e0271fa2a5c2baff1a3fa0522bd324c2bc"
+    }
+  },
+  "observed": {
+    "worlds": 689,
+    "scalar_checks": 1464,
+    "action_mismatches": 0,
+    "secondary_positive_counts": {
+      "calls": 2,
+      "mean": 0
+    },
+    "pooled_both_laws_pass_both_sample_baseline_budgets": true,
+    "ood_both_laws_fail_e6_calls": true
+  },
+  "scope": {
+    "worlds": 689,
+    "development": 177,
+    "confirmation": 512,
+    "primary_comparisons_unchanged": 96,
+    "secondary_comparisons": 60,
+    "full_BP_parameter_count": 4287,
+    "complete_loss_CDF": true,
+    "saved_comparator_PMFS_unchanged": true,
+    "checkpoint_norm_exact": true,
+    "saved_forward_discrepancy_arrays_checked": true,
+    "no_Actor_or_fit_or_PMFS_or_bootstrap_reexecution": true
+  },
+  "limitations": [
+    "Calls are exactly aggregated pinned per-world summaries; no independent graph/path replay",
+    "Saved Actor/core discrepancy arrays are rechecked; original neural forwards are not rerun",
+    "Recorded candidate freeze precedes access release; access-history claims are not independently authenticated",
+    "4287 nonlinear parameters are a wider real-arithmetic class, not an equal-parameter-count comparison or global optimizer proof",
+    "Separate60-comparison secondary family only; no combined95percent or population CVaR/J claim"
+  ],
+  "public_result": {
+    "file": "FULL_BP_REVIEW_RESULT.json",
+    "bytes": 560566,
+    "sha256": "657e06dbc2d52a4cf31c9be00e2301facfbfc4191b79b9e78236950d9b215e88"
+  },
+  "original_sources_or_results_modified": false,
+  "Git_or_Library_actions": 0,
+  "publication": "Source/hash/aggregate only; raw private input and forward/model/world/PMF data excluded"
+}

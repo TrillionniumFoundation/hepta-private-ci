@@ -1,0 +1,115 @@
+{
+  "schema": "actual-schur-validation-execution-receipt-v2",
+  "date": "2026-12-25",
+  "completed": true,
+  "public_artifacts": [
+    {
+      "file": "revision2/run.py",
+      "bytes": 10321,
+      "sha256": "db854bc0dafa4cf9640c912491817413add3e8d48799df47b45d296bc09a54b2"
+    },
+    {
+      "file": "revision2/evidence.py",
+      "bytes": 9300,
+      "sha256": "d26b1c80e2ee6d683deca583f0f9048e7c821cca59fefd1061adc5fb0c2e850a"
+    },
+    {
+      "file": "revision2/verify_records.py",
+      "bytes": 10885,
+      "sha256": "3f6c47f29f1f04aac4840f8cf8d8450615b4685ebf66180a849ce14c381737fd"
+    },
+    {
+      "file": "revision2/PROTOCOL.json",
+      "bytes": 12194,
+      "sha256": "58f7340c0a2bf5b1a16bfe7a9a827204b606ca5557d0cfedcf81590afe3ecf88"
+    },
+    {
+      "file": "revision2/SOURCE_FREEZE.json",
+      "bytes": 2996,
+      "sha256": "daa3fedc97d46ac85599d27611bcbbc472d02dc4b2c0bf81a989326add41170c"
+    },
+    {
+      "file": "RECONSTRUCTION_RESULT.json",
+      "bytes": 4703,
+      "sha256": "f67698752f50af9d6d8dc46316e6addb414a30b30f81da27c2e826ded72bbcdf"
+    },
+    {
+      "file": "VALIDATION_REPORT.zh.md",
+      "bytes": 4815,
+      "sha256": "5b15a39a69359e1cd67248b4b99d69df42a9467966bbe71769523d05e6c7ae81"
+    }
+  ],
+  "original_run": {
+    "bytes": 38969,
+    "sha256": "27b579bf734f4d135a47916c07893421816245e34b1de668087c7290173b6d4a"
+  },
+  "failed_attempt": {
+    "protocol_sha256": "b16bd479dbbcd25e300479df9c29ed3363e04d041cc86ae220d7712b5ce02094",
+    "RESULT": {
+      "bytes": 1253,
+      "sha256": "e400ac6f92936a8023f9a55f3410f94919094cdef13a751cf75578aab5f9abbd"
+    },
+    "error": "Member escapes declared root: original source directory was an authorized symlink",
+    "process_CPU_seconds": 0.350368485,
+    "Actor_calls": 0,
+    "records": 0,
+    "preserved": true
+  },
+  "successful_replay": {
+    "protocol": {
+      "bytes": 12194,
+      "sha256": "58f7340c0a2bf5b1a16bfe7a9a827204b606ca5557d0cfedcf81590afe3ecf88"
+    },
+    "source_freeze": {
+      "bytes": 2996,
+      "sha256": "daa3fedc97d46ac85599d27611bcbbc472d02dc4b2c0bf81a989326add41170c"
+    },
+    "RESULT": {
+      "bytes": 2971,
+      "sha256": "e6b997b3719a79c2a979443e556d07ea64726d87a0cb659000f2ba73a7c3f0f0"
+    },
+    "CPU_seconds": 13.656999619999999,
+    "process_CPU_seconds": 13.806787098,
+    "Actor_counts": {
+      "original_Actor_predict_calls": 14605,
+      "modified_Actor_predict_calls": 87630,
+      "worlds_replayed": 32
+    },
+    "private_evidence_bytes": 7616958,
+    "worlds": 32,
+    "labels": 6,
+    "original_fixed_parameters": true
+  },
+  "independent_reconstruction": {
+    "source": "revision2/verify_records.py",
+    "process_CPU_seconds": 3.432392805,
+    "Actor_calls": 0,
+    "state_model_checks": 102235,
+    "mismatches": {
+      "actions": 0,
+      "q_words": 0,
+      "raw4_words": 0
+    },
+    "maximum_absolute_errors": {
+      "q": 0,
+      "raw4": 0
+    },
+    "record_manifest": {
+      "bytes": 15095,
+      "sha256": "d240742256c8c0a30ba2084e0d2e8098abcc4d08c186030a9dd41be3f83dde83"
+    }
+  },
+  "preparation_process_CPU_seconds": 0.750807259,
+  "revision2_static_CPU_seconds": 0.044685481,
+  "total_metered_CPU_seconds": 18.385041127999997,
+  "orchestration_failure": "One tool JavaScript ReferenceError before apply_patch/execution; no files changed, no Actor call, CPU not separately metered.",
+  "no_new_fit_or_worlds": true,
+  "no_historical_rewrite": true,
+  "no_primary_or_BP_statistics_changes": true,
+  "private_exclusions": [
+    "MEMBERS.private.json in both revisions",
+    "Original private descriptors, checkpoints and arrays",
+    "Both validation output directories, including per-state NPZ records and raw failure traceback"
+  ],
+  "publication_performed_by_sidecar": false
+}

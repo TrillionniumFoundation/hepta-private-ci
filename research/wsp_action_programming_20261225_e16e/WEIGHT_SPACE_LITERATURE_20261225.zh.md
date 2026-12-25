@@ -36,6 +36,8 @@ WeightCode主协议对autograd、手工BP、有限差分目标优化及迭代标
 
 LoopedWSP重放固定作者commit `eaf9d7023ebcf00a848e05a754792b647ff801fb`，两个Maze输入与两个Hanoi输入各做baseline、no-op、单权重符号破坏和精确恢复。两次执行各51项检查通过，合计1.256620 CPU秒。基线／no-op／恢复通过，四个破坏控制失败，源文件hash未变。这检验了真实保存权重的功能与恢复，不代表独立发现其电路或长尺度benchmark复现。见 `loopedwsp_reproduction/README.md`。
 
+此后同分支的[有限迷宫Reset消融](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5860195c82035d28dde354a4e1eb19777bb666ea/research/wsp_looped_maze_20261225_7b12)完成140次求解和17683次block循环，独立BFS核对全部输出。12个主例在原float64／实际float32下均通过，删除40个缓冲清理系数或8个旧指针清理系数后均失败，恢复原系数后恢复12/12。该并行工作的解析检查定位 `x−ReLU(x)+ReLU(−x)=0`，区分持续状态、每步工作区和替换写入。它验证已知解析权重的清理机制，不能直接外推到Laya或Hepta物理reset；本工作已读取其固定提交、保留原协议措辞勘误与31.231413722 CPU秒成本，没有重复执行或冒称新发现。
+
 Schur核心的八项独立检查覆盖精确冗余、满秩残差、错误补偿、奇异保留矩阵、输出贡献抵消、非均匀权重与bias、ridge目标、分布变化。后续真实E6实验保护全部四个读出；第39通道的联合补偿显著优于直接删除和错配补偿，却仍引起29个原Actor动作变化。该结果说明吸收是有用的工程原语，同时直接反驳“低均方读出误差必然保住策略”的过强推断。见 `actual_schur/README.zh.md`。
 
 并行研究的[COOL-MC固定提交](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/10a47b16d2f7fa71d9dc01eca2e50f9934e7dd9d/research/wsp_weight_space_20261225_7b12/literature/coolmc_replay_v1)实际运行原Torch forward 412913次。保留一个阶段准确率约37.87%升到98.39%，安全概率却从1降到0的反例，以及模型检查反馈后恢复的阶段。五种FrozenLake策略的有理数精确值均为68523329/83337029；默认浮点最优值出现约1.26e-5偏差。它提示Hepta在小收益差上应先审验收数值精度，不能不断编辑正确权重来追逐求解误差。

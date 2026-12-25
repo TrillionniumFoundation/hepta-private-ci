@@ -104,9 +104,13 @@ q_{CALL}=(2p-1)-\rho/A,\quad q_{PUT}=-(2p-1)-\rho/A,\quad q_{STOP}=0.
 
 BP 在开发集相对 zero159 的 mean 和 J 失败；第二批 pooled 和 IID 通过两父策略；OOD 相对 E6 的 calls 增加约 0.052482，未通过。相对 zero159 则通过。这个差异说明扩大可编辑类和降低拟合损失也不能替代闭环预算控制；它不证明所有训练算法必然较差。
 
+独立结果审阅随后核对 689 个世界、1,464 项完整 CDF／指标差／次级界标量，以及精确参数半径和保存的全部动作差异。核对均一致，耗时 6.636477378 CPU 秒，没有重跑模型或 PMF。第四条读出权重未修改，但 encoder 已修改，故不能说 raw belief logit 功能不变。参数冻结与结果开放的时间顺序有保存记录，评估源码在开放之后冻结；这一区分以及不能独立认证全局访问历史的限制均保留在 `structural_methods/FULL_BP_REVIEW.zh.md`。
+
 ### 5.5 统计结论
 
 主实验 96 项同时 Hoeffding 比较使用 family alpha 0.05，mean 和 calls 均为 **0/48 正下界**。4000 次配对分层 bootstrap 仅作逐比较近似描述。secondary BP 的 60 项经验 Bernstein 比较有两项 calls 下界为正，都是相对未加 bias 的 teacher-occupancy Adam；没有 mean 正下界。两族没有被合并声称联合 95%，也没有总体 CVaR／J 或跨研究迭代覆盖结论。
+
+为避免继续投入不足量的重复实验，`statistical_planning` 对已经暴露的逐世界配对矩做了单独资源规划。若下一轮固定两个 teacher＋bias 候选、两种 law、两父策略，只检验 pooled mean／calls 的 16 项新族，取经验 Bernstein 的对数上界 7，在未来均值和方差等于当前规划假设时，最小偶数样本上限为 14,758。效果缩为一半／四分之一时分别为 33,668／80,854。按旧 15 标签流水线线性外推约为 2.79／6.36／15.27 CPU 小时，不能当成新五标签或云平台的实测耗时。这是 0.319 CPU 秒的既有样本分析，不是未来成功概率、当前新置信结论或总体 CVaR／J 证明；原 96 项族保持原样。
 
 ## 6. 最新方法复现与真实电路修改
 
@@ -118,7 +122,11 @@ NeuroCRISPR 的固定读出吸收先有八项独立合成检查，继而落到�
 
 在已暴露的 16 IID＋16 OOD 探针、14,605 个实际状态上，正确补偿产生 29 次动作变化，直接删除 362 次，错误列补偿 680 次。平均 logit 误差减少没有保住全部动作；逐状态 margin 与完整行为仍需验收。该实验没有据此声称 NDU 改善或完整 NeuroCRISPR benchmark 复现。
 
+后续同输入、同参数的显式固定依赖重放保存全部逐状态输出；独立实现重建 102,235 次 state×model 的 raw4、q 和动作，字差异均为零，旧动作变化计数也完全一致。包括零前向的首次路径解析失败、准备和独立重建，已计量 CPU 约 18.385041 秒。历史缺失 pin 不作追溯改写。
+
 同研究分支的并行 Colab 结果还包括 COOL-MC 作者保留策略重放、两步 33 维 belief alpha-value 编译。本工作阅读了其固定提交和回执，没有把它们计为自己的新 GPT 搜索。COOL-MC 保留了准确率提高但安全概率降为零的阶段；alpha-value 以精确 Bayes 和 Q48 外向区间处理系数。这些结果共同支持把形式化任务性质置于局部拟合指标之上。
+
+并发新增的 LoopedWSP 迷宫研究还完成 140 次求解及两类 Reset 删除／恢复消融：原例 12/12，删除缓冲或旧指针清理均为 0/12，精确恢复回到 12/12。这里的成功是固定作者电路中的已知系数恢复，未证明任意已训练网络可自动定位修复。更新内容和来源已并入文献综述。
 
 ## 7. REA 式 HIA 子系统的实现范围
 
@@ -130,6 +138,10 @@ REA 借鉴点是可追踪的检查、假设、实验和反馈组织。系统应�
 2. 三路 53 项 affine 计算与六动作选择。159 参数、特征和父分数采用受限 Q96 可精确编码，乘积／累加用更宽整数。1,188 个真实冻结案例与 Fraction 分数、动作和保存 F64 动作一致；另有拒绝域与 codec 检查。
 3. 实际 159 权重补丁及逆补丁；开发集接受和拒绝路径都执行过，验收失败恢复原字节。
 4. 文件 CAS、fsync、SQLite WAL/FULL、启动隔离、所有者／generation、重新 admission 与 consume 的持久化控制。进程 SIGKILL、陈旧租约及重入被专门验证；不将进程中断测试等同硬件断电证明。
+
+最新 `confirmed_owner_v3` 已将固定的新确认集证据、实际 159 字参数编辑、原生 affine、原生质量比较与持久 owner 串接。teacher direct＋bias 通过 12 组经验质量门；原 support direct＋bias 实际失败并恢复完整父参数。11 个子进程覆盖 5 次计划 SIGKILL；成功轮 255 次正式原生调用、33 个新租约全部释放。真实 affine 覆盖预先固定的 16 个 candidate×row 对，因事务／恢复重放执行 40 次，全部分数、动作及 tie 与独立参考相同。它不是全部新世界行的 HIA 前向。首次使用 STOP=0 专用比较器比较任意端点被拒绝，后改用已 admission 的 affine 内核，原失败与成本仍保留；两轮和准备合计 73.602336 CPU 秒、273 次原生调用、36 个租约。
+
+同分支并发的 [alpha33 原生只读执行](https://github.com/TrillionniumFoundation/hepta-runtime/tree/9a640d316eb088b38d341bbb85ec7ee9310d086f/experiments/weight/hia_ndu_owner_20261225_7b12/maxaffine_native_v1)覆盖 875 次 owner 调用、29,505 个向量点积、105 个完整动作决定；[完整 generation owner](https://github.com/TrillionniumFoundation/hepta-runtime/tree/28875b860b9b6edd48c3ba3a15e7c02c099c7478/experiments/weight/hia_ndu_owner_20261225_7b12/maxaffine_generation_v1)新增 36 项故障／并发检查，并对真实两字改动做 HIA 点积后因缺少端到端质量证据而拒绝发布。本文读取了固定提交和结果；这些并行工作独立计量，未算作本线程重新执行。
 
 完整 Bayes／encoder、策略规划、全部 PMF 与质量审阅仍在来源固定的宿主实现中。当前原语不能覆盖任意 dtype、任意权重规模、一般 first-passage 语义或所有非线性网络。真实修改价格仍未知，任何全局 NDU 成本比较应保留未定价状态。
 

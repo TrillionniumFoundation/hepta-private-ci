@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.wsp.pilot-resource-planning.protocol.v1",
+  "date": "2026-12-25",
+  "analysis_status": "Designed after all second-confirmation outcomes; planning only",
+  "candidate_labels": ["teacher_occupancy_direct__budget_bias", "teacher_occupancy_adam__budget_bias"],
+  "saved_manifest": {"bytes": 63277, "sha256": "442013d6c12bf203ef40e22ef9fd634a7e85e517e1ff49837e7a12f2d03f24a4"},
+  "saved_execution": {"bytes": 2003, "sha256": "110c7f53449eb05108736968d6718601af572fd6ad448b4193718729110e43f3"},
+  "proposed_future_family": "Two already selected candidates, two laws, two parents, paired mean and calls:16 one-sided comparisons at alpha0.05 in a new independent equal IID/OOD sample",
+  "bound_reference": "Maurer-Pontil2009Theorem11 bounded independent nonidentical observations; log(2*16/0.05)<7 verified by an exact positive exponential series",
+  "planning_bound": "observed_mean_lower - sqrt(14*pilot_variance_upper/n) - 49*range_width/(3*(n-1)) > 0",
+  "pilot_handling": "512 saved paired moments, exact rational inputs enclosed at80binary digits; sample variance upper bounded around their midpoint mean",
+  "sensitivity": "Future effect assumed equal to, one half of, or one quarter of the observed positive effect; variance fixed at its pilot upper estimate in all scenarios",
+  "not_a_power_guarantee": "Future sample means and variances are random and can differ. Solving this planning inequality does not establish a probability of future success.",
+  "cohorts": "Prospective pooled equal-mixture family only. Separate domain confidence requires a separately budgeted family.",
+  "tail_risk": "No population CVaR or J qualification; a complete future protocol must add a valid tail-risk confidence construction rather than relabel a mean/call bound.",
+  "current_primary": "Unchanged96-comparison family, zero positive bounds; do not shrink or relabel it after seeing outcomes",
+  "new_model_execution": false,
+  "CPU_limit_seconds": 45,
+  "wall_limit_seconds": 60
+}
