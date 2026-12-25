@@ -1,0 +1,57 @@
+{
+  "profile": "full-law-qvi-inpainting-token-study-v1",
+  "arm": "fixed",
+  "eta": 4.0,
+  "seed": 17,
+  "updates": 240,
+  "model_fit_rows": 512,
+  "training_forward_examples": 122880,
+  "training_qvi_tick_examples": 7864320,
+  "parameter_count": 779,
+  "optimizer_seconds": 341.5179630979999,
+  "exports": {
+    "critic_fit": {
+      "rows": 512,
+      "wall_seconds": 1.204372074000048,
+      "maximum_mass_error": 2.55351295663786e-15,
+      "expected_first_passage_events": 2102.587031438692,
+      "qvi_tick_examples": 32768,
+      "artifact_bytes": 9489098,
+      "artifact_sha256": "d133f43a6d07db9599bb72dcbe4d863333ab370170d932954fb59f81b1f75275"
+    },
+    "validation": {
+      "rows": 256,
+      "wall_seconds": 0.607162505000133,
+      "maximum_mass_error": 2.4424906541753444e-15,
+      "expected_first_passage_events": 1045.9535346522243,
+      "qvi_tick_examples": 16384,
+      "artifact_bytes": 4746368,
+      "artifact_sha256": "d6c7013a73cc5ac8f613ef465175e5d4985b16c378260f485cced7cb388ab068"
+    }
+  },
+  "wall_seconds_before_manifest": 347.1318473250001,
+  "checkpoint_sha256": "091c59e7cee30d6dab7bc386d9adc4eb52e471e73ee0126af1255b7e12231dbe",
+  "inputs_sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+  "teacher_sha256": "5b796d072b9b80a4e317132f229344f880b45e9982a4f96290caa2df3f2098de",
+  "source_sha256": {
+    "qvi_batch.py": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca",
+    "joint_model.py": "2af94dc4a8845e6a8f2286f9dcb8f8060022b152f9c80f30350eb37361290a7f",
+    "verify_joint_model.py": "fb3345ead1beaaf4e9b3e8591728fa61f0a848786b3acea6ea9ca4a3592aef2e",
+    "train_qvi_study.py": "6c540f5389a846497da026f9639238354eb66573094314be04f1fae8cf4bfb16",
+    "TRAINING_PROTOCOL.json": "500056b24eca1ab225f2806ce83d75c2a65adec69931bbda8c671bc92af488f2"
+  },
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "affinity_count": 2,
+    "thread_variables": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "confirmation_forward_examples": 0,
+  "confirmation_metrics_computed": false
+}
