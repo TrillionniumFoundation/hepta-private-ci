@@ -8,8 +8,9 @@ snapshot read, local metadata receipt or an unknown transport result does not
 satisfy the independent current-cut acknowledgement. Cancellation or uncertain
 settlement must not rearm an already attempted operation.
 
-The ordinary compiled migration chain now ends at version 23, including
-`migrations/0023_pre_boundary_rejection_insert_guard.sql`.
+The ordinary compiled migration chain now ends at version 24. Version 23 retains
+`migrations/0023_pre_boundary_rejection_insert_guard.sql`; version 24 adds
+`migrations/0024_replay_grant_effect.sql`.
 `src/cognitive_legacy_lineage.rs` recognizes finite historical families by
 their complete original migration identities. Its separate Current-origin and
 Source16d migrators preserve the original descriptions and checksums, and
