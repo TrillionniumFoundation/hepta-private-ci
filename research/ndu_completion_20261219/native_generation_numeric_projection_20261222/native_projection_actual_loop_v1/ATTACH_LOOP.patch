@@ -1,0 +1,9 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_generation_projection_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_generation_projection_tests.rs
+@@ -155,3 +155,6 @@
+     let increment=if r*2>d || r*2==d && q%2==1 {1_i128} else {0};
+     ((q+increment)*total.signum()) as i64
+ }
++
++#[path = "native_generation_projection_loop_tests.rs"]
++mod native_loop;
