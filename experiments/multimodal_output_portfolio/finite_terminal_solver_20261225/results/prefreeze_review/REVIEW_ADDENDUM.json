@@ -1,0 +1,51 @@
+{
+  "all_other_thirteen_manifested_source_files_byte_identical": true,
+  "changed_files": {
+    "PROTOCOL.json": {
+      "bytes": 5321,
+      "sha256": "daa3649e40288d3422d6374e401dd388b024815b316a0af9186cd9a352064534"
+    },
+    "finite_qualification_admission.py": {
+      "bytes": 8370,
+      "sha256": "f4ac96f3a604d612c0e4c90c57785151cda3877c2de77a27378179022dbc7f4a"
+    },
+    "finite_solver.py": {
+      "bytes": 8156,
+      "sha256": "dabbc89b6f7b79167358f5d102f0447d00b6860f02700f5d46bef6c60d2db60f"
+    }
+  },
+  "original_manifest_sha256": "7913e3c688ab20b3f342401fc22946acd5375850d6de89f7f7c56e49c0546e10",
+  "original_review": {
+    "bytes": 6095,
+    "sha256": "bef5f6277749ee64dadffc55673ab08654933d85f02b6d1568cc6dcafaa4c748"
+  },
+  "private_media_reads": 0,
+  "qualification_status": "unexecuted by reviewer; must follow complete source publication and preserve first original result",
+  "resolved_findings": [
+    {
+      "id": "residual_attempt_ledger",
+      "resolution": "All final_residual rows are recorded with started status before the residual operation. A caught numeric failure marks them failed_attempt and preserves them in WorkFailure; successful rows become completed. Successful total units remain unchanged. The predeclared residual-underflow case now calls solve and requires the attempted row and FloatingPointError cause."
+    },
+    {
+      "id": "normalized_context_weight_underflow",
+      "resolution": "settle_emit now rejects nonfinite or nonpositive weights after normalization. The source fixture uses three identical zero-loss contexts and fees 0/186.25/186.25, and requires the normalization-specific error rather than an earlier zero exponential. No guard was relaxed."
+    }
+  ],
+  "reviewed_manifest_sha256": "bc5099cf2709c4048eeec106fce7b06d8891ff8c81623075f7a3cbdd2a11b204",
+  "reviewer": "repo_audit",
+  "schema": "hepta.finite-terminal.independent-source-review-addendum.v1",
+  "scientific_executions": 0,
+  "scientific_imports": 0,
+  "status": "no_remaining_blocking_source_findings_in_reviewed_scope; actual first qualification still required",
+  "unchanged_qualification_counts": {
+    "central_comparisons": 92,
+    "numerical_refusal_classes": 4,
+    "pre_kernel_refusals": 24
+  },
+  "unchanged_scientific_scope": [
+    "Complete finite-step VJP remains distinct from the uncertified IFT interface.",
+    "All candidate work, final support scan, fixed render tariffs and Emit timing remain unchanged.",
+    "No target estimator, physical codec, generator training, benchmark or generalized continuation claim has been added."
+  ],
+  "validation_method": "Read exact diff and all revised source/control flow; verify manifest and changed-file identities using standard-library hashing only."
+}
