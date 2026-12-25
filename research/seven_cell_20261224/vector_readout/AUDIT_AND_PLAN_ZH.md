@@ -20,6 +20,24 @@ main 的 13 个 `.hia` 文件全部位于 research，未见 `.hepta` 后缀。
 上轮较广的树与语言扫描及其边界保存在[基座 README](../README.md#二仓库覆盖及版本边界)。
 本轮未恢复 main 已撤回的敏感原件，也未读取旧研究的封存正式 E。
 
+### 与现有整体方向的关系
+
+本报告从属于现有[全局开发规范 v8](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c85ff8b89a7111f5deb37e0c42434ab78dac2026/docs/DEVELOPMENT.md)，不建立另一份全局执行权威。
+该规范的目标已是有状态、向量化的 DecisionCell，组成类型明确的 Neural Circuit，再由稳定端口封装为 organ/CNS。
+共享 base、organ adapter、cell adapter/head，事件驱动的稀疏激活、快执行与慢学习两循环，均已有明确设计。
+TaskFlow 的持久 run/step/outbox/reconciliation 是 Circuit 的执行基础；应沿现有模块演进。
+当前问题主要是这些目标与实际单标量 Reader、分支组合、参数消费和长期效用证据之间的差距。
+
+该规范将 Laya 作为初始可训练实现候选，同时明确后端中立及未因此激活产品。
+所以先测实际可部署的共享 encoder/小头，再比较 Laya 或其他候选的质量、驻留内存和全费用，
+不能仅凭名称确定最终 stem，也不需要每个实例复制完整模型。
+NDU 主体仍只有 System/Domain/Agent/Episode；DecisionCell 是所属主体的局部计算与适应单元。
+细胞或 organ 的组合不等于另建 NDU 主体，也不要求每个细胞同步调用中央求解器。
+
+[静态 STATUS](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c85ff8b89a7111f5deb37e0c42434ab78dac2026/docs/STATUS.md)
+列出40模块、205合同、67持久域、91工作包，并明确动态事实另查真实候选。
+这些清单和旧 baseline 标签不是当前分支运行完成率；下文将实际新增代码与运行结果单独核对。
+
 ### 已有增量应复用
 
 - [主线角色](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c85ff8b89a7111f5deb37e0c42434ab78dac2026/codex-rs/hepta-types/src/cell_role.rs)
@@ -77,6 +95,9 @@ main 的 13 个 `.hia` 文件全部位于 research，未见 `.hepta` 后缀。
 资格迹及更新规则；按任务条件分化，而不是给每个实例复制完整大模型和工具进程。
 同一 encoder 的缓存键至少包括输入内容、可用时点、缺失掩码、用途及 encoder/preprocess 版本。
 不能仅凭文本相同复用跨时间或跨权限的观察。
+现有[仿生规范中的 Laya 审阅](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c85ff8b89a7111f5deb37e0c42434ab78dac2026/docs/learning/NEURAL_BIOMIMICRY_SPEC.md)
+还指出其输入联合编码 question、options 与 state。不同问题或动作选项不能只按 state 命中旧 embedding；
+共享权重不自动节省这次前向。若采用独立的公共感知编码与私有决策头，必须检验拆分后的信息充分性和任务质量。
 
 四类初始内核是：小型数值头、显式时间的动态核、持久读写核、确定性服务核。
 它们共享宿主生命周期，不要求拥有相同 checkpoint 字节布局。

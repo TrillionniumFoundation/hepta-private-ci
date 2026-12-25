@@ -126,3 +126,8 @@ SITE 31秒采样抖动与少数长间隔均保留，只复现原行窗口，不�
 source/model/runtime身份、next-use及CJ06，指出三条研究分支不是一个累积产品。
 新向量权重需要新的composition；完整signed值域超出旧±8Q回执。
 [RUNTIME_ZH.md](RUNTIME_ZH.md)保存现网显式v9拒绝、隔离新版worker成功及资源生命周期证据。
+
+[NEXT_PRED_PROTOCOL_ZH.md](NEXT_PRED_PROTOCOL_ZH.md)冻结下一轮同维时间表示、因果归一化、
+持久值残差与最终裁剪对照；新域资格尚未核定，协议未执行。
+其R2修订和[pred_math_review.py](pred_math_review.py)用4组合成人工例子核对单位、函数类、
+正则化几何和Q24平移边界，结果不包含任何新的真实数据拟合或评分。
