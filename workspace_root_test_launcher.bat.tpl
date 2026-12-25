@@ -21,6 +21,11 @@ if not defined test_bin (
 
 __WORKSPACE_ROOT_SETUP__
 
+if defined CODEX_BAZEL_REQUIRED_TEST_NAMESPACES (
+  call :verify_required_test_namespaces
+  if not "!ERRORLEVEL!"=="0" exit /b !ERRORLEVEL!
+)
+
 set "TOTAL_SHARDS=%RULES_RUST_TEST_TOTAL_SHARDS%"
 if not defined TOTAL_SHARDS set "TOTAL_SHARDS=%TEST_TOTAL_SHARDS%"
 if defined TESTBRIDGE_TEST_ONLY if "%~1"=="" (
@@ -37,6 +42,16 @@ if defined TOTAL_SHARDS if not "%TOTAL_SHARDS%"=="0" (
 )
 
 "%test_bin%" %*
+exit /b %ERRORLEVEL%
+
+:verify_required_test_namespaces
+powershell.exe -NoProfile -Command ^
+  "$ErrorActionPreference = 'Stop';" ^
+  "$tests = @(& $env:test_bin --list --format terse); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE };" ^
+  "foreach ($namespace in ($env:CODEX_BAZEL_REQUIRED_TEST_NAMESPACES -split ',')) {" ^
+  "  if ([string]::IsNullOrWhiteSpace($namespace) -or -not $namespace.EndsWith('::', [StringComparison]::Ordinal)) { throw 'Invalid required Windows test namespace' };" ^
+  "  if (@($tests | Where-Object { $_.StartsWith($namespace, [StringComparison]::Ordinal) -and $_.EndsWith(': test', [StringComparison]::Ordinal) }).Count -eq 0) { throw ('Required Windows test namespace has no discovered tests: ' + $namespace) }" ^
+  "}"
 exit /b %ERRORLEVEL%
 
 :run_selected_libtest
