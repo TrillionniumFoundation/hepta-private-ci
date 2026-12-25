@@ -1,0 +1,160 @@
+{
+  "schema": "heptatrader.wsp.looped_maze.protocol.v1",
+  "frozen_at_utc": "2026-12-25T11:37:49.715758+00:00",
+  "author_repository": "mbzuai-oryx/LoopedWSP",
+  "author_commit": "ced6af4f31c0d603ac51f739b59ab1c23e9a724b",
+  "author_tree": "0503bbe9c548b218cd75a48bb4f88b49a786107a",
+  "paper": "https://arxiv.org/abs/2612.41432v1",
+  "license": "MIT",
+  "scope": "Finite maze paths and numerical/recurrent-state stability only",
+  "excluded": [
+    "SAT",
+    "SATLIB",
+    "cryptographic tasks",
+    "new LLM calls",
+    "training",
+    "Pocket4 labels or weights"
+  ],
+  "primary_inputs": {
+    "generator": "Independent deterministic DFS spanning tree, plus exactly n seeded wall openings; fixed endpoints(1,1),(n-2,n-2), no model-based resampling",
+    "sizes": [
+      7,
+      11,
+      15
+    ],
+    "seeds": [
+      11,
+      23,
+      47
+    ],
+    "additional": [
+      "7x7 open interior with multiple shortest paths",
+      "15x15 deterministic serpentine corridor",
+      "7x7 adjacent S/G"
+    ],
+    "count": 12
+  },
+  "stress_inputs": {
+    "sizes": [
+      31,
+      127
+    ],
+    "open_patch": "5x5 at bottom-right interior; rest walls; S/G opposite patch corners",
+    "arms": [
+      "float64_base",
+      "float32_base"
+    ],
+    "loop_cap": 64,
+    "count": 2,
+    "no_embedding_extension": true
+  },
+  "oracle": "Independent queue BFS from S, first-visit parent chain in D,L,R,U order; model outputs never fed to oracle",
+  "author_qualification": {
+    "original_grid": 12,
+    "original_global": {
+      "case_indices": [
+        0,
+        1,
+        9,
+        11
+      ],
+      "count": 4
+    },
+    "instrumented_float64_must_match_original_grid_outputs_and_loop_count": true,
+    "failure_action": "halt further ablations, retain zero/partial counts; no silent source repair"
+  },
+  "arms": [
+    {
+      "name": "float64_base",
+      "dtype": "float64"
+    },
+    {
+      "name": "float32_base",
+      "dtype": "float32"
+    },
+    {
+      "name": "one_loop",
+      "dtype": "float64",
+      "loop_cap": 1
+    },
+    {
+      "name": "side_loops",
+      "dtype": "float64",
+      "loop_cap": "side"
+    },
+    {
+      "name": "no_buffer_reset",
+      "dtype": "float64",
+      "edit": "L0.W2 rows46..85 set0"
+    },
+    {
+      "name": "no_pointer_reset",
+      "dtype": "float64",
+      "edit": "L0.W2 rows30..37 set0"
+    },
+    {
+      "name": "postcopy_noise_0.01",
+      "dtype": "float64",
+      "noise_uniform_bound": 0.01
+    },
+    {
+      "name": "postcopy_noise_0.125",
+      "dtype": "float64",
+      "noise_uniform_bound": 0.125
+    },
+    {
+      "name": "block_relative_noise_1e-4",
+      "dtype": "float64",
+      "noise_relative_sigma": 0.0001,
+      "domain": "Only originally nonzero L0 tensors; all embedding/readout tensors fixed"
+    },
+    {
+      "name": "buffer_reset_repaired",
+      "dtype": "float64",
+      "edit": "Create no_buffer_reset copy then restore original40 coefficients; exact weight equality required"
+    }
+  ],
+  "noise": {
+    "seed": 20261225,
+    "postcopy": "Every loop after attention and before MLP, only h columns15..34; independent bounded uniforms, same standardized draws paired between amplitudes",
+    "early_stop_disabled_for_postcopy_noise": true,
+    "block_weight_noise_seed": 20261226
+  },
+  "budget": {
+    "default_loops": "2*side*side",
+    "early_stop": "Only deterministic arms, exact array_equal",
+    "single_CPU_thread": true,
+    "planned_primary_model_solves": 136,
+    "planned_stress_model_solves": 4,
+    "total_planned_model_solves": 140,
+    "max_absolute_hidden": 1000000000000.0,
+    "nonfinite_or_overflow_action": "record failed numerical case; no retry",
+    "provider_preference": [
+      "formal HeptaRuntime Colab",
+      "formal HeptaRuntime Kaggle",
+      "explicitly recorded same-source local CPU fallback if unavailable"
+    ],
+    "wall_seconds": 540,
+    "optimizer_updates": 0
+  },
+  "metrics": [
+    "independent BFS shortest path and DLRU canonical equality",
+    "author checker separately",
+    "actual loops",
+    "hidden dtype of all intermediates",
+    "max buffer residual",
+    "max Boolean deviation columns7..14",
+    "finite state status",
+    "parameter edit and exact restoration hashes",
+    "per-case CPU and wall cost",
+    "durable completion after every case"
+  ],
+  "claim_limits": [
+    "No Maze-Hard benchmark dataset or test claim",
+    "No recovery of original author LLM session",
+    "No reproduction of paper training baselines",
+    "Local-window runner is a declared arithmetic implementation, not a proof of global attention equivalence under perturbed weights",
+    "No Hepta Neuron or actual trading performance claim",
+    "Released position tables are128; no extrapolation to paper100000x100000"
+  ]
+}
