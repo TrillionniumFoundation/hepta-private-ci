@@ -733,7 +733,6 @@ fn owner_sharded_ack_is_rechecked_in_a_fresh_process() {
         .args([
             "--exact",
             "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_cold_worker",
-            "--ignored",
             "--nocapture",
         ])
         .env("HEPTA_PFT_OWNER_FIXTURE_ROOT", &fixture.root)
@@ -752,8 +751,15 @@ fn owner_sharded_ack_is_rechecked_in_a_fresh_process() {
 }
 
 #[test]
-#[ignore = "called only by the new-process owner parent test"]
 fn owner_sharded_cold_worker() {
+    if std::env::var_os("HEPTA_PFT_OWNER_FIXTURE_ROOT").is_none()
+        && std::env::var_os("HEPTA_PFT_OWNER_STATE_PIN").is_none()
+    {
+        // Direct suite execution must exercise the same real cold owner path.
+        // The child receives both values, so this starts exactly one new process.
+        owner_sharded_ack_is_rechecked_in_a_fresh_process();
+        return;
+    }
     let (fixture, proof) = full_fixture();
     let mut config = fixture.config.clone();
     config.root =
