@@ -739,3 +739,32 @@ python3 verify_spoken_rate.py
 ~~~
 
 空间有限时可逐个视频包处理。仅在专用暂存目录内用 GRID_DISCARD=1，视频程序成功后会移除相应下载包，复核拒收记录时可能重新下载。截断进程的末尾退出状态可能随读缓冲改变。保留首次诊断报告，用重复解码的可见字节与实际覆盖判断接纳。重新运行后用同批文件重建指纹。
+
+## 35　合法后缀与 54 次训练
+
+保留前述 GRID_ROOT、物理表、单线程 PyTorch CPU。留出组只建数据档案。训练使用 5 个进程，评分 4 个，全部适配本实验的 Linux fork 环境。公开汇总核验为 verify_syntax。
+
+~~~
+python3 spoken_video.py 3 {26..34}
+python3 spoken_prefix.py {26..34}
+python3 spoken_panel.py test
+python3 test_syntax.py
+python3 syntax_eval.py baseline dev
+python3 syntax_fit.py
+python3 syntax_eval.py evaluate dev
+python3 syntax_compare.py
+python3 verify_syntax.py
+~~~
+
+## 36　随前缀结算持仓
+
+先完成第 35 节并保留三种主体所有种子的拟合结果。使用前述实际的 DEBIT 动态库。逐笔付款、实际交付和按照同一策略重新展开的整条路径进行交叉核对。详细汇总核验为 verify_filtered。LP 双对偶支持使用双精度并复算可行价格。
+
+~~~
+python3 filtered_data.py
+python3 test_filtered.py
+python3 filtered_solve.py
+python3 filtered_live.py dev "$DEBIT"
+python3 filtered_eval.py dev
+python3 verify_filtered.py
+~~~
