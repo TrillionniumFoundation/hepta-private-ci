@@ -1,0 +1,291 @@
+{
+  "schema": "hepta.recursive-ndu.continuation-contract.design.v1",
+  "status": "source_and_mathematics_only",
+  "executable_runtime": false,
+  "repository_files_modified": false,
+  "new_H_or_model_or_training": false,
+  "profiles": [
+    {
+      "id": "main_scalar_q32",
+      "objective": "authenticated finite event reverse fold",
+      "update": "U[k]=clip(instant[k]+round_even_Q32(discount[k]*U[k+1]))",
+      "source_key": "recursive",
+      "joint_law_constructed": false,
+      "general_fbsde_solved": false
+    },
+    {
+      "id": "research_finite_expected_or_entropic",
+      "objective": "finite-budget finite-horizon completion DP",
+      "eta": "explicit configuration; not implicitly 5",
+      "source_keys": [
+        "control",
+        "completion",
+        "execution"
+      ],
+      "conditions": [
+        "actual conditional kernel",
+        "same legal actions/completion",
+        "nonanticipation",
+        "physical costs",
+        "sufficient state"
+      ]
+    },
+    {
+      "id": "digit_terminal_eta5",
+      "objective": "M=E exp[-5(Q-C/200000)], J=-log(M)/5",
+      "source_keys": [
+        "model",
+        "train",
+        "same_mu",
+        "single_generate",
+        "single_support"
+      ],
+      "soft_training_law_distinct_from_q52": true,
+      "physical_single_path_equivalence": null
+    },
+    {
+      "id": "declared_entropic_bsde",
+      "objective": "same fully charged terminal payoff under joint filtration",
+      "driver": "f=r-(5/2)*norm(Z)^2",
+      "terminal": "G",
+      "moment": "N_t=E[exp(-5*(A_T+G))|F_t]",
+      "conditions": [
+        "N positive and finite",
+        "true-martingale integrability",
+        "continuous joint Brownian complete representation; orthogonal martingale component = 0 or incorporated into extended Brownian/Z",
+        "jump convention explicit",
+        "compatible stopping/reset",
+        "a remaining general orthogonal martingale requires its bracket and jump terms; the displayed quadratic driver alone does not cover it"
+      ]
+    },
+    {
+      "id": "general_recursive_driver",
+      "objective": "explicit f(t,S,Y,Z,a), terminal G, admissible filtration/control",
+      "source_keys": [
+        "spec",
+        "nf",
+        "upa",
+        "or"
+      ],
+      "actual_driver_calibration": null,
+      "actual_global_well_posedness": null
+    }
+  ],
+  "state_fields": [
+    {
+      "name": "time_and_remaining_rank",
+      "meaning": "event time and finite termination/reset rank",
+      "visible": true
+    },
+    {
+      "name": "public_request_x",
+      "meaning": "observed input; no unrevealed label or target used by control",
+      "visible": true
+    },
+    {
+      "name": "encoder_or_preference_h",
+      "meaning": "fixed initial encoder plus declared intervention update",
+      "sufficiency_certificate": null
+    },
+    {
+      "name": "generation_L",
+      "meaning": "token/image/cache/modality/phase and skip tensors",
+      "visible": true
+    },
+    {
+      "name": "physical_budget_b",
+      "meaning": "remaining actual resource vector",
+      "complete_cost_mapping": null
+    },
+    {
+      "name": "cumulative_A",
+      "meaning": "all accrued net reward in fixed root units",
+      "observed_or_belief": "must be declared"
+    },
+    {
+      "name": "risk_D",
+      "meaning": "exp(-eta*A) when observed",
+      "may_be_erased_on_reset": false
+    },
+    {
+      "name": "information_I",
+      "meaning": "history sufficient statistic; pi/sigma when hidden",
+      "actual_joint_kernel": null
+    },
+    {
+      "name": "committed_policy_K",
+      "meaning": "whole policy selected by root ticket",
+      "free_later_reselection": false
+    },
+    {
+      "name": "model_parameters_psi",
+      "meaning": "offline trained parameters held fixed during inference",
+      "online_update_requires_new_contract": true
+    },
+    {
+      "name": "model_input_runtime_epoch",
+      "meaning": "exact parameters/buffers/input/runtime/operation semantics",
+      "inheritance_on_change": false
+    },
+    {
+      "name": "legal_menu_and_terminal_rule",
+      "meaning": "all positive physical branches must obey completion and resource caps",
+      "hard_constraints_not_replaced_by_expectations": true
+    }
+  ],
+  "initialization": {
+    "source_of_h0": "fixed E_psi(public x)",
+    "encoder_linear_mac_in_old_model": 4608,
+    "draft_heads_linear_mac": 1184,
+    "old_BASE": 5792,
+    "actual_total_encoder_cost": null,
+    "D0": 1,
+    "A0": 0,
+    "label_leakage_permitted": false,
+    "root_value_conditional_on_initial_information": true
+  },
+  "transitions": [
+    {
+      "event": "root_policy_ticket",
+      "integer_type": "uint32",
+      "update": "K becomes selected entire policy",
+      "conditional_uniformity_evidence": null,
+      "selection_overhead": null
+    },
+    {
+      "event": "internal_node_ticket",
+      "integer_type": "uint52",
+      "update": "Q52 reserve-one counts from all actual legal node probabilities; select branch",
+      "independence_and_conditional_uniformity": null
+    },
+    {
+      "event": "network_action",
+      "update": "evaluate reached layers only; record actual tensors and all operation work",
+      "full_tree_before_selection": false
+    },
+    {
+      "event": "physical_spend",
+      "update": "b'=b-c_full",
+      "condition": "every reachable positive-probability path remains admissible"
+    },
+    {
+      "event": "payoff_observation",
+      "update": "A'=A+r; D'=D*exp(-eta*r) if observed",
+      "hidden_case": "update pi/sigma using joint kernel"
+    },
+    {
+      "event": "feedback",
+      "update": "reveal only events available to policy; update history/state",
+      "future_atom_visibility": false
+    },
+    {
+      "event": "terminal_generation",
+      "update": "produce selected token/image; run original validator/decoder; include terminal G and fees",
+      "completion_receipt_is_not_output_validation": true
+    },
+    {
+      "event": "reset_or_forced_hit",
+      "update": "declared joint transition with original priority; preserve paid cost, risk, and public information",
+      "unproved_non_zeno_expected_count_bound": false
+    },
+    {
+      "event": "parameter_or_runtime_change",
+      "update": "new epoch; re-admit tables/kernels/error bounds",
+      "old_evidence_automatic_reuse": false
+    }
+  ],
+  "finite_moment_recursion": {
+    "scope": "fixed eta and same joint physical law; r measurable at next observed history",
+    "fixed_policy": "m_n=E[exp(-eta*r_next)*m_next|G_n]",
+    "optimized": "min over legal actions only if continuation policy class is closed under observable-history pasting",
+    "root_policy_commitment_preserved": true,
+    "shared_neural_parameter_class_rectangularity": null,
+    "zero_or_infinite_moment_rejected": true
+  },
+  "hidden_information": {
+    "pi": "P(X=x|G)",
+    "sigma": "E[D*1{X=x}|G]",
+    "required_conditional_closure": "joint (X_next,observation,exp(-eta*r)) kernel conditionally independent of earlier hidden D given retained state",
+    "ell": "pi*P_o*1",
+    "pi_next": "pi*P_o/ell",
+    "sigma_next": "sigma*Q_o/ell",
+    "d": "sigma*1",
+    "rho": "sigma/d",
+    "xi": "lambda_physical_cost/d",
+    "r_o": "rho*Q_o*1",
+    "xi_next": "xi*ell/r_o",
+    "zero_physical_branch": "skip without division",
+    "risk_branch_weights_are_physical_probabilities": false,
+    "physical_cost_term": "xi dot (pi*c)",
+    "homogeneity_requires_menu_scale_invariance": true,
+    "lambda_is_not_undeclared_same_mu_2048_dual": true
+  },
+  "training_chain": {
+    "offline_full_tree": "fixed data/batch/init -> soft 320 leaves -> mean utility or M -> probability and reward gradients -> Adam -> new psi",
+    "selected_or_cv": "history/before-batch proposal and baseline fixed -> sampled selected leaves -> unbiased only under stated support/conditioning -> Adam",
+    "same_mu": "begin old lambda/proposal -> context/leaf draw -> form estimator -> backward/Adam -> next lambda",
+    "finite_steps_imply_convergence": false,
+    "inference": "fixed psi -> committed whole policy -> actual node Q52 -> selected layers -> terminal validation",
+    "inference_uses_AD": false
+  },
+  "common_cost_acceptance": {
+    "per_input_translation": "same deterministic added cost for both policies shifts conditional CE equally",
+    "global_moment_reweighting": "mu^k_x=mu_x*k(x)/(mu dot k)",
+    "allowed_sufficient_conditions": [
+      "same positive k on all relevant inputs and paths",
+      "pointwise conditional improvement plus valid same-input factorization; strictness separately checked",
+      "certificate covers every transformed mu^k",
+      "rebuild fully charged columns and recheck original gates"
+    ],
+    "random_path_cost_factorization_assumed": false,
+    "absolute_path_budget_counts_all_costs": true,
+    "old_45_linear_mac_slack_is_full_overhead_budget": false
+  },
+  "encoder_contract": {
+    "exact": "same menus, terminal data, immediate rewards/costs and all next quotient-state joint kernels for every legal history/action; preserve commitment/risk",
+    "approximate_entropic_bound": "Psi_eta(delta,S)=log(1+delta*(exp(eta*S)-1))/eta",
+    "eta_zero_limit": "delta*S",
+    "policy_loss_two_times_bound_requires": [
+      "uniform reachable-state/action errors",
+      "same legal menus",
+      "admissible policy lift",
+      "terminal error bound"
+    ],
+    "actual_encoder_markov_sufficiency": null
+  },
+  "numerical_contract": {
+    "strict_word_gate_unchanged": true,
+    "actual_30_path_strict_equal": 8,
+    "actual_30_path_completed": 30,
+    "actual_summary_source": "Root full-read report and published ref a6ad4baf1faf6abfd69644a462a44cc2eb580297; not a new independent full read here",
+    "probe_context_ids": [
+      1059,
+      205
+    ],
+    "saved_pixel_worst_context_id_reported_by_Root": 446,
+    "probe_ULP_does_not_certify_saved_slack": true,
+    "torch_or_libm_correct_rounding_assumed": false,
+    "allclose_substituted_for_original_gate": false,
+    "future_global_error_bounds": null,
+    "allowed_successor": [
+      "rebuild same declared single-path physical law and full costs",
+      "prove full-domain error enclosure and original-gate margin"
+    ]
+  },
+  "merton_boundary": {
+    "tokens_are_traded_assets": false,
+    "self_financing_proved": null,
+    "market_completeness_proved": null,
+    "asset_formula_transfer_authorized": false
+  },
+  "open_obligations": [
+    "independent EU full text not located within completed bounded search",
+    "joint filtration/representation for actual general driver",
+    "Picard self-map on the actual filtration, not vector projection alone",
+    "physical dispatcher/ticket/decoder/validator total-cost mapping",
+    "same policy/input/epoch single-path law and output metrics",
+    "all legal reachable-state numerical bounds",
+    "same-mu hard feasibility after complete overhead",
+    "continuous-time discretization consistency and stability if claiming HJB implementation"
+  ]
+}
