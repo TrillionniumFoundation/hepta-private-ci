@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.controlled-qvi.root-training.protocol.v1",
+  "status_at_freeze": "no real-data optimization or validation for this new profile executed",
+  "dependencies": {
+    "controlled_core_commit": "e0aab51ed0e5c2de1908b9ccad3314b463676675",
+    "lazy_inference_commit": "bb51a9d0ee3f5be66a2c063983cc3ba5be605e54",
+    "required_qualifications": ["exact shared-tree adjoint", "actual lazy execution", "new static-gradient and exact Adam-resume qualification"]
+  },
+  "data": {
+    "archive_sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+    "dataset": "previously used sklearn/UCI1797-row handwritten digits benchmark; not historically untouched data",
+    "split": "existing PCG64 seed202612254 permutation is reused without resampling",
+    "model_fit_positions": [0, 512],
+    "unused_critic_fit_positions": [512, 1024],
+    "validation_positions": [1024, 1280],
+    "confirmation_positions_not_forwarded": [1280, 1797],
+    "normalizer": "only the original512 model_fit observed images",
+    "input": "fixed checkerboard32 observed pixels;32 missing pixels zero",
+    "output": "actual categorical digit token and8x8 image copying observed pixels and completing missing pixels",
+    "prior_information": "earlier project studies and some earlier-profile validation results were available before this new freeze; empirical validation selection is not a fresh generalization guarantee"
+  },
+  "profile": {
+    "eta": 4.0,
+    "reward": "0.5*actual_token_correct + 0.5*(1-MSE64_image) - 0.0005*executed_work",
+    "initialization": "pinned main teacher body and seed-matched encoder/head/driver/actor initialization in all arms; no task-trained weights reused",
+    "body": "unchanged full-law QVI; one input-conditioned ResetDeposit cold start; A/B are bounded5D driver offsets",
+    "maximum_refinements": 2,
+    "ticks_per_refinement": 16,
+    "driver_offset_bound": 0.25,
+    "actor_information": "readout8 + original held input5 + depth/budget2; restricted observable information class",
+    "hard_cap": 38,
+    "tariff": {"encoder": 1, "qvi_tick": 1, "controller_including_final_emit": 1, "paired_decoder": 2},
+    "dynamic_work": "4+17*generation, giving4/21/38",
+    "static_work": "3+16*generation, giving3/19/35; actual execution never invokes actor",
+    "tariff_scope": "abstract research operation units, not measured FLOPs/MACs/energy/latency",
+    "readout_limit": "depth0 repeats upper4 boundary as mean/final, so decoder has only4 independent state coordinates; equal stored parameter counts do not make this equivalent to an8-unit direct hidden layer of possible rank5"
+  },
+  "training": {
+    "seeds": [17, 71],
+    "arms_in_order": ["joint", "static_Emit", "static_A", "static_B", "static_AA", "static_AB", "static_BA", "static_BB"],
+    "total_runs": 16,
+    "updates_per_run": 240,
+    "batch": "all512 model_fit contexts at every update",
+    "joint_loss": "log(E_context E_actor_path E_actual_token exp(-4*joint_terminal_reward))/4; exact seven paths and ten tokens per path",
+    "static_loss": "same root CE of the one declared fixed route, separately optimized without any controller fee or actor gradient",
+    "training_pixels": "continuous sigmoid outputs; no claim that this differentiates the discontinuous uint8 quantizer",
+    "optimizer": {"name": "Adam", "learning_rate": 0.01, "beta1": 0.9, "beta2": 0.999, "epsilon": 1e-8, "global_trainable_gradient_norm_cap": 5.0, "parameter_box": [-16, 16]},
+    "gauge": "freeze body[68:76] at original teacher values, train adapter bias; fixed-base [-16,16] adapter is a new bounded family, not the old two-bias summed box",
+    "unused_parameters": "static actors and unused driver coordinates retain initial values with zero moments; storage width885 is not intrinsic model dimension",
+    "early_stopping": "none",
+    "regularization": "none",
+    "segments": [120, 120],
+    "resume": "store and restore parameters, Adam m/v, global step, base initial bias, model_fit normalizer, complete history, input/source/teacher hashes; second segment must match first checkpoint bytes and global step120",
+    "training_work": "62,914,560 QVI tick-examples across16 full runs; all7 static training costs per seed retained",
+    "runtime": "each120-update science job admitted under600s; no shortening, optimizer reset or new data split to fit a lease; unfinished/failed job is retained and not reported completed",
+    "threads": "OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=MKL_NUM_THREADS=1 before Python imports NumPy",
+    "fairness": "same data and update counts, not equal training wall time or equal representational capacity"
+  },
+  "validation": {
+    "candidates_per_seed": 58,
+    "order": "joint model:7 static routes, sampled actor, greedy actor; then7 static-trained models in arm order, each with all7 static routes in route order",
+    "static_and_greedy": "actual lazy execution; all ten terminal token atoms exactly integrated",
+    "sampled": "exact complete seven-path by ten-token joint law; rollout noise never chooses the winner",
+    "physical_image": "round-to-nearest-even uint8 and actual8x8 grayscale PNG encode/decode for every retained terminal image",
+    "selection": "highest root CE_eta4; exact ties choose lower mean work then earlier fixed candidate index",
+    "baseline": "best of all56 admitted static candidates, selected on the same validation; inclusion gives empirical nonnegative selected-vs-static difference only",
+    "cost_accounting": "retain all16 optimizer costs, both segment wall receipts, every candidate evaluation and PNG/search cost; never charge full-tree precomputation as an online saving",
+    "sampled_execution_check_seed": "202612264+model_seed; token uniforms then two control uniforms per row; used only for physical execution checks",
+    "sampled_execution_gate": "selected leaf/state/token/actor probability differences<=2e-13 and zero uint8 pixel differences on the frozen sample; failure retains artifacts and prevents selection completion",
+    "confirmation": "no confirmation predictions or selection in these entry points; later separately frozen confirmation reports all admitted candidates without refit or reselection"
+  },
+  "synthetic_qualification": {
+    "data": "already pinned three-context artificial fixture; no benchmark examples",
+    "static_direction_seed": 202612262,
+    "static_gradient_check": "all7 fixed routes, all9 stored parameter families, two central steps2e-5 and1e-5; scaled tolerance2e-6",
+    "independent_value_check": "all7 static root values equal the previously qualified tree's constant-fee-adjusted terminal laws within2e-13",
+    "resume_check": "joint and static_AB each run240 synthetic updates continuously and independently as120+checkpoint reload+120; parameter/m/v/global step/normalizer and full numerical histories must be bitwise equal in the same environment",
+    "negative_resume": "at joint120 boundary, zeroing m/v while preserving global step must change the next3 updates; wrong checkpoint/source identity must reject",
+    "candidate_pipeline": "exercise all58 candidate interfaces on synthetic fixture, exact joint laws, PNG roundtrips, and root-CE/mean-work/index tie rules; these are qualification fixtures, not fair training comparisons",
+    "failure_policy": "preserve original receipts; revisions require a new freeze before rerun"
+  },
+  "scope": "New38-unit profile does not contain all policies of old71-unit profile. Previous direct-model results remain references and negative evidence, not substitutes for independently optimized static baselines. No claim of natural audio/video/language generation, foundation-model scale, population-global optimality, HIA speedup or completed20-hour work follows."
+}
