@@ -1,0 +1,62 @@
+hia-asm.v1 hepta.hia.program.v8 read_batch
+exports(read_batch)
+fn read_batch(policy:u64,frame:u64,width:u64,remaining:u64) -> (u64) effects(trap) entry(entry)
+block entry(policy:u64,frame:u64,width:u64,remaining:u64)
+  word:u64 = const() {"value":4294967295}
+  length:u64 = const() {"value":60}
+  bits:u64 = const() {"value":1152921504606846975}
+  maximum:u64 = const() {"value":12}
+  nil:u64 = const() {"value":0}
+  initial:u64 = const() {"value":1}
+  max_width:u64 = const() {"value":64}
+  max_bytes:u64 = const() {"value":131072}
+  n:u64 = int.shr.checked(frame,length)
+  groups:u64 = bit.and(frame,bits)
+  a:bool = compare.le(policy,word)
+  b:bool = compare.gt(n,nil)
+  c:bool = compare.le(n,maximum)
+  d:bool = compare.gt(width,nil)
+  e:bool = compare.le(width,max_width)
+  f:bool = compare.le(remaining,max_bytes)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  abcd:bool = bool.and(ab,cd)
+  valid:bool = bool.and(abcd,ef)
+  branch valid scan(policy,groups,width,remaining,n,initial,nil) reject()
+block scan(p:u64,list:u64,bytes:u64,budget:u64,count:u64,bit:u64,acc:u64)
+  last:u64 = const() {"value":31}
+  low:u64 = const() {"value":4}
+  g:u64 = bit.and(list,last)
+  legal:bool = compare.ge(g,low)
+  branch legal consume(p,list,bytes,budget,count,bit,acc,g) reject()
+block consume(mask:u64,tail:u64,cost:u64,left:u64,items:u64,flag:u64,total:u64,group:u64)
+  one:u64 = const() {"value":1}
+  skip:u64 = const() {"value":5}
+  zero:u64 = const() {"value":0}
+  suffix:u64 = int.shr.checked(mask,group)
+  take:u64 = bit.and(suffix,one)
+  wants:bool = compare.eq(take,one)
+  charge:u64 = select(wants,cost,zero)
+  delta:u64 = select(wants,flag,zero)
+  fits:bool = compare.le(charge,left)
+  available:u64 = select(fits,left,charge)
+  after:u64 = int.sub.checked(available,charge)
+  answer:u64 = int.add.checked(total,delta)
+  rest:u64 = int.shr.checked(tail,skip)
+  next:u64 = int.add.checked(flag,flag)
+  size:u64 = int.sub.checked(items,one)
+  more:bool = compare.gt(size,zero)
+  branch fits advance(mask,rest,cost,after,size,next,answer,more) reject()
+block advance(pol:u64,payload:u64,unit:u64,credit:u64,rows:u64,step:u64,out:u64,again:bool)
+  branch again scan(pol,payload,unit,credit,rows,step,out) check(payload,out)
+block check(padding:u64,result:u64)
+  empty:u64 = const() {"value":0}
+  ok:bool = compare.eq(padding,empty)
+  branch ok done(result) reject()
+block done(value:u64)
+  ret(value)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
