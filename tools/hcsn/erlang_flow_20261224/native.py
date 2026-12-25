@@ -49,8 +49,9 @@ def integer(b, a, r):
     return ((16*b+9*c+27*p+12*j+32)//64, (S+a-2*j+1)//2)
 
 
-def compile_op(directory):
-    source = Path(__file__).with_name("erlang.hepta")
+def compile_op(directory, source=None):
+    if source is None:
+        source = Path(__file__).with_name("erlang.hepta")
     obj = directory/"step.o"
     image = directory/"step.so"
     main = "from hepta.cli import hia_main; raise SystemExit(hia_main())"
