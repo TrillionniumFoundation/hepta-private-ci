@@ -1,0 +1,459 @@
+--- v9/compile_resources.py
++++ v10/compile_resources.py
+@@ -1,83 +1,176 @@
+-"""One same-commit compile-time data addition to the exact warm checkout."""
++"""Read existing v9 MODULES; one fixed macro-only overlay, no cache copies."""
++from pathlib import Path
+ import json
+ import os
++import stat
+ import byte_inputs as bio
+-from byte_inputs import require, check_time, read_file, file_identity, blob_id, write_new
++from byte_inputs import require, check_time, read_file, file_identity, blob_id, write_new, stamp
+ import worker_inputs as inputs
++import cache_repair_epoch
+ 
+ COMMIT = "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655"
+ RELATIVE = "docs/modules/MODULES.json"
+-PIN = {"bytes": 60117, "sha256": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5"}
++PIN = {"bytes":60117,"sha256":"be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5"}
+ GIT_BLOB = "e4a5965a06b0af917130bd929158e714684a91bc"
+-SELECTION_PIN = {"bytes": 769, "sha256": "7507375948b2bcf04070ae77599ec71c0b5748bc251bb1599bbc73c8d5ca40a4"}
+-CATALOG_PIN = {"mode": "100644", "bytes": 14778,
+-    "sha256": "1372843a06d3aaefaad74b6adcd22a5720189e8f43f35cb59c26c336e6cd56fd"}
+-STATE = {"schema": "ndu.worker.same-commit-compile-resource.v1",
+-    "commit": COMMIT, "path": RELATIVE, "pin": PIN, "git_blob": GIT_BLOB,
+-    "started": False, "write_completed": False, "readback_completed": False,
+-    "after_completed": False, "files_added": 0, "bytes_written": 0,
+-    "directories_created": [], "before_tree_files": None, "after_tree_files": None,
+-    "first_error": None, "IO": []}
++SELECTION_PIN = {"bytes":769,"sha256":"7507375948b2bcf04070ae77599ec71c0b5748bc251bb1599bbc73c8d5ca40a4"}
++CATALOG_PIN = {"mode":"100644","bytes":14778,
++    "sha256":"1372843a06d3aaefaad74b6adcd22a5720189e8f43f35cb59c26c336e6cd56fd"}
++MACRO_RELATIVE = "codex-rs/hepta-infer-worker-host/tests/generation_execution/observed_path_tests.rs"
++MACRO_OLD = {"bytes":6776,"sha256":"e2ea5a4f9d9de3b6414240b12478db81bc8f73ff75cbff2d4efdbaa1e29a8fa2"}
++MACRO_NEW = {"bytes":6810,"sha256":"e59078f53ce239d8d9ad4ea12f1fbca636ce3584c3c94ac2685bd9a07fdfea87"}
++MACRO_BLOB = "10b599e67c64c214c29041564e020f4e038c1759"
++MARKER = b"use codex_hepta_ndu::GenerationOwnerTraceGapV1 as Gap;\n"
++INSERT = b"use pretty_assertions::assert_eq;\n"
++STATE = {"schema":"ndu.worker.existing-resource-macro-overlay.v10",
++    "commit":COMMIT,"resource_path":RELATIVE,"resource_pin":PIN,
++    "started":False,"readback_completed":False,"after_completed":False,
++    "resource_write_calls":0,"cache_write_calls":0,"directories_created":[],
++    "source_tree_copies":0,"macro_started":False,"macro_write_completed":False,
++    "rename_attempted":False,"rename_returned":False,"directory_synced":False,
++    "full_tree_checked":False,"first_error":None,"IO":[],
++    "external_namespace_exclusion":None,"automatic_rollback":False}
+ 
+ 
+-def add(prior, expected, deadline):
++def compose(prior, expected, deadline):
+     inputs.INPUTS["compile_resource"] = STATE
+     before_io = dict(bio.IO)
+     try:
+-        require(not STATE["started"], "single_create_only_resource_addition")
++        require(not STATE["started"] and cache_repair_epoch.STATE["admitted"],
++                "one_existing_resource_after_repair_admission")
+         STATE["started"] = True
+-        selection_pin, selection_raw, _ = read_file(
+-            bio.SOURCE / "SOURCE_SELECTION.json", deadline, SELECTION_PIN["bytes"], keep=True)
++        selection_pin, raw, _ = read_file(bio.SOURCE/"SOURCE_SELECTION.json",
++                                         deadline, SELECTION_PIN["bytes"], keep=True)
+         require(selection_pin == SELECTION_PIN and
+-                prior["source_before"][str(bio.ROOT / "source_v1/SOURCE_SELECTION.json")] ==
+-                SELECTION_PIN, "original_actual_source_selection_pin")
+-        selection = json.loads(selection_raw)
+-        require(selection["commit"] == COMMIT and selection["selectors"] == [".cargo", "codex-rs"] and
++                prior["source_before"][str(bio.ROOT/"source_v1/SOURCE_SELECTION.json")] == SELECTION_PIN,
++                "original_actual_source_selection_pin")
++        selection = json.loads(raw)
++        require(selection["commit"] == COMMIT and selection["selectors"] == [".cargo","codex-rs"] and
+                 selection["files"] == 10451 and selection["bytes"] == 110200544,
+-                "same_original_commit_and_omitted_docs_selection")
+-        require(len(expected) == 10460 and sum(v["bytes"] for v in expected.values()) == 110331776 and
++                "same_original_commit_not_latest_research_head")
++        require(len(expected) == 10460 and sum(x["bytes"] for x in expected.values()) == 110331776 and
+                 expected["codex-rs/hepta-fleet/src/module_catalog.rs"] == CATALOG_PIN and
+-                RELATIVE not in expected, "exact_warm_tree_before_resource")
+-        STATE["before_tree_files"] = len(expected)
+-        observed, data, _ = read_file(bio.SOURCE / "MODULES.json", deadline, PIN["bytes"], keep=True)
+-        require(observed == PIN and blob_id(data) == GIT_BLOB, "same_commit_full_resource_bytes")
+-        target = inputs.TREE / RELATIVE
+-        require(inputs.TREE.resolve(strict=True) == inputs.TREE and
+-                not os.path.lexists(inputs.TREE / "docs") and not os.path.lexists(target),
+-                "create_only_root_docs_resource")
++                RELATIVE not in expected and expected[MACRO_RELATIVE] == dict(MACRO_OLD,mode="100644"),
++                "original_full_v6_tree_and_old_macro")
++        resource = cache_repair_epoch.V9["inputs"]["compile_resource"]
++        require(resource["commit"] == COMMIT and resource["path"] == RELATIVE and resource["pin"] == PIN and
++                resource["git_blob"] == GIT_BLOB and resource["readback_completed"] is True and
++                resource["after_completed"] is True and resource["files_added"] == 1,
++                "fixed_actual_v9_resource_already_present")
++        found, data, _ = read_file(bio.SOURCE/"MODULES.json",deadline,PIN["bytes"],keep=True)
++        require(found == PIN and blob_id(data) == GIT_BLOB, "same_commit_resource_source")
++        actual, _, metadata = read_file(inputs.TREE/RELATIVE,deadline,PIN["bytes"])
++        STATE["resource_before"] = {"pin":actual,"metadata":metadata}
++        require(actual == PIN, "existing_MODULES_full_bytes_no_creation")
+         successor = dict(expected)
+-        successor[RELATIVE] = dict(PIN, mode="100644")
+-        require(len(successor) == 10461 and sum(v["bytes"] for v in successor.values()) == 110391893,
+-                "exact_resource_successor_tree_count_bytes")
+-        for directory in (inputs.TREE / "docs", inputs.TREE / "docs/modules"):
+-            check_time(deadline)
+-            directory.mkdir(mode=0o700)
+-            STATE["directories_created"].append(str(directory))
+-            require(directory.resolve(strict=True) == directory, "canonical_resource_directory")
++        successor[RELATIVE] = dict(PIN,mode="100644")
++        require(len(successor) == 10461 and sum(x["bytes"] for x in successor.values()) == 110391893,
++                "full_current_10461_tree")
++        STATE.update(readback_completed=True,before_tree_files=10461,before_tree_bytes=110391893)
++        return successor
++    except BaseException as exc:
++        STATE["first_error"] = STATE["first_error"] or {"type":type(exc).__name__,"message":str(exc)}
++        raise
++    finally:
++        STATE["IO"].append({k:bio.IO[k]-before_io[k] for k in before_io})
++
++
++def apply_macro(expected, deadline):
++    before_io = dict(bio.IO)
++    target = inputs.TREE/MACRO_RELATIVE
++    temporary = target.with_name(".ndu_v10_observed_path_tests.tmp")
++    backup = inputs.OUTPUT/"MACRO_BEFORE.rs"
++    STATE.update(target=str(target),temporary=str(temporary),backup=str(backup))
++    try:
++        require(STATE["readback_completed"] and not STATE["macro_started"],
++                "single_fixed_macro_replacement")
++        STATE["macro_started"] = True
++        require(len(expected) == 10461 and sum(x["bytes"] for x in expected.values()) == 110391893 and
++                expected[MACRO_RELATIVE] == dict(MACRO_OLD,mode="100644"),
++                "all_current_tree_was_checked_before_macro")
++        before, old, old_metadata = read_file(target,deadline,MACRO_OLD["bytes"],keep=True)
++        STATE["macro_before"] = {"pin":before,"metadata":old_metadata}
++        require(before == MACRO_OLD and old.count(MARKER) == 1 and INSERT not in old,
++                "fixed_macro_old_file_and_unique_literal")
++        found, new, _ = read_file(bio.SOURCE/"observed_path_tests.rs",deadline,MACRO_NEW["bytes"],keep=True)
++        require(found == MACRO_NEW and blob_id(new) == MACRO_BLOB and
++                new == old.replace(MARKER,MARKER+INSERT,1), "one_line_34_byte_macro_change_only")
++        require(target.parent.resolve(strict=True) == target.parent and
++                not os.path.lexists(temporary) and old_metadata[3] == os.getuid() == 1000 and
++                old_metadata[4] == os.getgid() == 1000, "owned_canonical_macro_parent_and_fresh_temp")
+         check_time(deadline)
+-        write_new(target, data)
+-        STATE.update(write_completed=True, files_added=1, bytes_written=len(data))
+-        os.chmod(target, 0o644)
+-        require(file_identity(target, deadline, PIN["bytes"]) == PIN and
+-                not target.stat().st_mode & 0o111, "resource_exact_whole_readback")
+-        STATE.update(readback_completed=True, after_tree_files=len(successor))
++        write_new(backup,old)
++        STATE["backup_written"] = len(old)
++        require(file_identity(backup,deadline,MACRO_OLD["bytes"]) == MACRO_OLD,
++                "whole_original_macro_saved_before_replacement")
++        write_new(temporary,new)
++        STATE["macro_write_completed"] = True
++        os.chmod(temporary,stat.S_IMODE(old_metadata[2]))
++        temp_pin, _, temp_metadata = read_file(temporary,deadline,MACRO_NEW["bytes"])
++        STATE["temporary_before_rename"] = {"pin":temp_pin,"metadata":temp_metadata}
++        require(temp_pin == MACRO_NEW and temp_metadata[3:6] == old_metadata[3:6],
++                "temporary_content_owner_and_single_link")
++        require(list(stamp(target.lstat())) == old_metadata and
++                target.resolve(strict=True) == target and temporary.resolve(strict=True) == temporary,
++                "macro_observed_before_rename_not_atomic_CAS")
++        check_time(deadline)
++        STATE["rename_attempted"] = True
++        os.replace(temporary,target)
++        STATE["rename_returned"] = True
++        descriptor = os.open(target.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
++        primary = None
++        try:
++            os.fsync(descriptor)
++            STATE["directory_synced"] = True
++        except BaseException as exc:
++            primary = exc
++            raise
++        finally:
++            try:
++                os.close(descriptor)
++            except BaseException as exc:
++                bio.CLEANUP.append({"type":type(exc).__name__,"message":str(exc)})
++                if primary is None:
++                    raise
++        actual, _, metadata = read_file(target,deadline,MACRO_NEW["bytes"])
++        STATE["macro_after"] = {"pin":actual,"metadata":metadata}
++        require(actual == MACRO_NEW and metadata[:8] == temp_metadata[:8] and not os.path.lexists(temporary),
++                "exact_installed_macro_no_remaining_temp")
++        successor = dict(expected)
++        successor[MACRO_RELATIVE] = dict(MACRO_NEW,mode="100644")
++        require(len(successor) == 10461 and sum(x["bytes"] for x in successor.values()) == 110391927,
++                "same_10461_with_only_34_added_bytes")
++        observed = bio.tree_identities(inputs.TREE,successor,deadline)
++        require(observed == successor, "full_10461_tree_after_macro")
++        manifest_pin = inputs.metadata(inputs.OUTPUT/"PATCHED_TREE_MANIFEST.json",successor)
++        require(bio.pinned_json(inputs.OUTPUT/"PATCHED_TREE_MANIFEST.json",manifest_pin,deadline) == successor,
++                "whole_new_tree_manifest_readback")
++        STATE.update(full_tree_checked=True,tree_manifest=manifest_pin,
++                     after_tree_files=10461,after_tree_bytes=110391927)
+         return successor
+     except BaseException as exc:
+-        STATE["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
++        STATE["first_error"] = STATE["first_error"] or {"type":type(exc).__name__,"message":str(exc)}
++        STATE["temporary_exists_at_failure"] = os.path.lexists(temporary)
++        STATE["target_exists_at_failure"] = os.path.lexists(target)
+         raise
+     finally:
+-        STATE["IO"].append({k: bio.IO[k] - before_io[k] for k in before_io})
++        STATE["IO"].append({k:bio.IO[k]-before_io[k] for k in before_io})
+ 
+ 
+ def after(deadline):
+     before_io = dict(bio.IO)
+     try:
+-        require(STATE["readback_completed"] and
+-                file_identity(inputs.TREE / RELATIVE, deadline, PIN["bytes"]) == PIN,
+-                "resource_final_full_identity")
++        require(STATE["readback_completed"], "existing_resource_was_read")
++        resource, _, metadata = read_file(inputs.TREE/RELATIVE,deadline,PIN["bytes"])
++        STATE["resource_after"] = {"pin":resource,"metadata":metadata}
++        require(STATE["resource_after"] == STATE["resource_before"], "existing_resource_first_last")
++        if STATE["rename_returned"]:
++            found, _, metadata = read_file(inputs.TREE/MACRO_RELATIVE,deadline,MACRO_NEW["bytes"])
++            STATE["macro_final"] = {"pin":found,"metadata":metadata}
++            require(STATE["full_tree_checked"] and STATE["macro_final"] == STATE["macro_after"],
++                    "macro_final_exact_identity")
+         STATE["after_completed"] = True
+     except BaseException as exc:
+-        STATE["first_error"] = STATE["first_error"] or {"type": type(exc).__name__, "message": str(exc)}
++        STATE["first_error"] = STATE["first_error"] or {"type":type(exc).__name__,"message":str(exc)}
+         raise
+     finally:
+-        STATE["IO"].append({k: bio.IO[k] - before_io[k] for k in before_io})
++        STATE["IO"].append({k:bio.IO[k]-before_io[k] for k in before_io})
+--- v9/warm_state.py
++++ v10/warm_state.py
+@@ -8,6 +8,7 @@
+ from byte_inputs import require, check_time, read_file, raw_file, pinned_json, tree_identities, stamp
+ import worker_inputs as inputs
+ import worker_cache_reuse as retained
++import compile_resources
+ 
+ PREVIOUS = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6")
+ PREVIOUS_OUTPUT = PREVIOUS / "validation_run_v1"
+@@ -114,7 +115,7 @@
+     return row
+ 
+ 
+-def admit(authority, deadline):
++def admit(authority, prior, deadline):
+     global PINS, EXPECTED
+     before_io = dict(bio.IO)
+     inputs.INPUTS["warm_state"] = STATE
+@@ -190,6 +191,7 @@
+             manifest["files"]["PATCHED_TREE_MANIFEST.json"], deadline)
+         require(len(EXPECTED) == 10460 and sum(v["bytes"] for v in EXPECTED.values()) == 110331776,
+                 "same_10460_source_tree")
++        EXPECTED = compile_resources.compose(prior, EXPECTED, deadline)
+         tree_identities(inputs.TREE, EXPECTED, deadline)
+         for directory in inputs.TREE.parents:
+             for suffix in (".cargo/config", ".cargo/config.toml"):
+--- v9/worker_build.py
++++ v10/worker_build.py
+@@ -1,4 +1,4 @@
+-"""Warm canonical v6 build: original17 plus audio23; same-commit resource addition and separate v9 evidence."""
++"""Same original40; read existing MODULES, apply only fixed macro, bind actual isolated caches."""
+ from pathlib import Path
+ from hashlib import sha256
+ import json
+@@ -20,6 +20,7 @@
+ import worker_proc_observation
+ import warm_state
+ import compile_resources
++import cache_repair_epoch
+ 
+ 
+ def inventory(deadline):
+@@ -88,7 +89,7 @@
+ def main(binding, start, freeze_sha, auth_sha):
+     deadline, final_deadline = start + 1680, start + 1760
+     inputs.OUTPUT.mkdir(mode=0o700)
+-    result = {"schema": "ndu.worker.joint-original17-audio23.warm-resource.v9", "passed": False,
++    result = {"schema": "ndu.worker.joint-original17-audio23.repaired-cache-macro.v10", "passed": False,
+         "first_error": None, "cleanup_errors": [], "source_freeze_sha256": freeze_sha,
+         "bootstrap_IO": binding["_bootstrap_IO"], "passed_cases": 0,
+         "phases": {k: "not_run" for k in ("admission", "warm", "profile", "compile", "borrow", "runtime", "memory", "audio")},
+@@ -108,8 +109,10 @@
+         auth_pin = file_identity(authority_path, deadline, 1024 ** 2)
+         require(auth_pin["sha256"] == auth_sha, "actual_authority_bytes")
+         authority = pinned_json(authority_path, auth_pin, deadline)
+-        require(authority["schema"] == "ndu.worker.build.authorization.v9" and
++        require(authority["schema"] == "ndu.worker.build.authorization.v10" and
+                 authority["source_freeze_sha256"] == freeze_sha, "current_source_authority")
++        cache_repair_epoch.retained_v9(authority, deadline)
++        cache_repair_epoch.repair(authority, deadline)
+         inputs.INPUTS["retained_v2_failure_before"] = inputs.retained_v2_failure(authority, deadline)
+         inputs.INPUTS["retained_v3_failure_before"] = inputs.retained_v3_failure(authority, deadline)
+         inputs.INPUTS["retained_v4_failure_before"] = inputs.retained_v4_failure(authority, deadline)
+@@ -136,9 +139,9 @@
+                 {"bytes": 0, "sha256": sha256(b"").hexdigest()}, "original_empty_git_config")
+         result["phases"][phase], phase = "completed", "warm"
+         result["phases"][phase] = "started"
+-        cache, expected = warm_state.admit(authority, deadline)
+-        expected = compile_resources.add(prior, expected, deadline)
++        cache, expected = warm_state.admit(authority, prior, deadline)
+         inputs.cache_snapshot(cache, deadline)
++        expected = compile_resources.apply_macro(expected, deadline)
+         meter.sample(meter.assets, deadline, strict=True)
+         result["phases"][phase], phase = "completed", None
+         logs, target, temp = inputs.OUTPUT / "commands", warm_state.ACTIVE_TARGET, inputs.OUTPUT / "tmp"
+@@ -212,6 +215,10 @@
+         result["source_after"] = after
+         require(before is not None and after == before, "source_before_after")
+     close_check("source", sources_after)
++    if cache_repair_epoch.STATE["v9_passes"]:
++        close_check("retained_v9_failure", lambda: cache_repair_epoch.retained_v9(authority, final_deadline))
++    if cache_repair_epoch.STATE["repair_passes"]:
++        close_check("actual_repair_and_current_six", lambda: cache_repair_epoch.repair(authority, final_deadline))
+     if "retained_v2_failure_before" in inputs.INPUTS:
+         def failure_after():
+             after = inputs.retained_v2_failure(authority, final_deadline)
+--- v9/byte_inputs.py
++++ v10/byte_inputs.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/source_v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/source_v1")
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
+--- v9/worker_inputs.py
++++ v10/worker_inputs.py
+@@ -9,7 +9,7 @@
+                          check_time, stamp, close_one)
+ 
+ BASE_TREE = ROOT / "checkout_v1"
+-RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9")
++RUN_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10")
+ WARM_ROOT = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6")
+ TREE = WARM_ROOT / "checkout_v1"
+ OUTPUT = RUN_ROOT / "validation_run_v1"
+--- v9/run_stage.py
++++ v10/run_stage.py
+@@ -9,7 +9,7 @@
+ import sys
+ import types
+ 
+-SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/source_v1")
++SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/source_v1")
+ OWNED = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3/preparation_v1/owned_command.py")
+ BOOT = {"read_calls": 0, "returned_bytes": 0}
+ OWNED_PIN = {"bytes": 7723, "sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391"}
+@@ -85,7 +85,7 @@
+     load_exact("owned_command", SOURCE / "owned_command.py", content["owned_command.py"])
+     for name in ("prepare_cache", "build_profile", "cargo_disk", "owned_cache", "worker_inputs", "compiler_epoch",
+                  "worker_disk", "worker_checks", "audio_qualification", "worker_cache_reuse",
+-                 "worker_proc_observation", "warm_state", "compile_resources", "worker_build"):
++                 "worker_proc_observation", "cache_repair_epoch", "compile_resources", "warm_state", "worker_build"):
+         load_exact(name, SOURCE / (name + ".py"), content[name + ".py"])
+     binding["_bootstrap_IO"] = dict(BOOT)
+     return sys.modules["worker_build"].main(binding, START, sys.argv[1], sys.argv[3])
+--- v9/worker_disk.py
++++ v10/worker_disk.py
+@@ -1,4 +1,4 @@
+-"""Ten complete roots; canonical v6 generated state plus new v9 evidence share 12 GiB."""
++"""Twelve complete roots; repaired current baselines, same active and aggregate byte caps."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -21,8 +21,10 @@
+     "retained_failed_v5": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5"),
+     "retained_failed_v7": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7"),
+     "retained_failed_v8": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8"),
++    "retained_failed_v9": Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9"),
++    "retained_cache_repair": Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1"),
+ }
+-ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_v9": RUN_ROOT}
++ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_v10": RUN_ROOT}
+ COPY_LINK = "checkout_v1/codex-rs/vendor/bubblewrap/LICENSE"
+ COPY_PIN = {"bytes": 7, "sha256": "400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22"}
+ NEW_LINK = "dependency_run_v1/cargo_home/git/checkouts/nucleo-425d994cd74b3654/4253de9/matcher/LICENSE"
+@@ -137,10 +139,10 @@
+                     row["bytes"] += st.st_size
+                     if label in ACTIVE_ROOTS:
+                         require(active_prefix + row["bytes"] <= NEW_ROOT_LIMIT,
+-                                "warm_v6_plus_new_v9_12GiB")
++                                "warm_v6_plus_new_v10_12GiB")
+                     total = prefix_bytes + row["bytes"]
+                     self.peak = max(self.peak, total)
+-                    require(total <= AGGREGATE_LIMIT, "all_ten_roots_20GiB")
++                    require(total <= AGGREGATE_LIMIT, "all_twelve_roots_20GiB")
+                 if strict:
+                     require(stamp(before) == stamp(directory.lstat()), "closed_directory_metadata")
+             if strict:
+@@ -168,7 +170,7 @@
+     def sample(self, root, deadline=None, strict=False):
+         deadline = self.deadline if deadline is None else deadline
+         require(Path(root) == Path(self.assets) and self.samples_attempted < 600,
+-                "same_ten_root_meter_sample_cap")
++                "same_twelve_root_meter_sample_cap")
+         self.samples_attempted += 1
+         started = time.monotonic_ns()
+         self.last = {"complete": False, "roots": {}, "old_assets_bytes": None,
+@@ -196,10 +198,10 @@
+             self.last_completed_source = {"root": str(root), "complete": True,
+                 "sample": self.samples_attempted, "started_ns": started,
+                 "completed_ns": completed, "aggregate_bytes": total, "active_build_bytes": active,
+-                "old_assets_bytes": old, "ten_roots": [str(root),
++                "old_assets_bytes": old, "twelve_roots": [str(root),
+                     *(str(v) for v in RETAINED_ROOTS.values()),
+                     *(str(v) for v in ACTIVE_ROOTS.values())],
+-                "scope": "complete ten-root observation, sampled not atomic"}
++                "scope": "complete twelve-root observation, sampled not atomic"}
+             return self.last["aggregate_bytes"]
+         except BaseException as exc:
+             self.last["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+@@ -213,9 +215,9 @@
+         return self.sample(root)
+ 
+     def report(self):
+-        return {"schema": "ndu.worker.aggregate-disk-meter.v9", "sampled_not_atomic": True,
++        return {"schema": "ndu.worker.aggregate-disk-meter.v10", "sampled_not_atomic": True,
+                 "regular_sizes_counted_by_path": True, "old_assets_limit_bytes": 2 * GIB,
+-                "active_v6_plus_new_v9_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
++                "active_v6_plus_new_v10_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+                 "minimum_free_before_build_bytes": MINIMUM_FREE,
+                 "old": self.base.report(), "retained_roots": {k: str(v) for k, v in RETAINED_ROOTS.items()},
+                 "active_roots": {k: str(v) for k, v in ACTIVE_ROOTS.items()},
+--- v9/worker_proc_observation.py
++++ v10/worker_proc_observation.py
+@@ -16,14 +16,18 @@
+          "hepta-runtime-job-1a2ac9afafe-d253-255a5.service",
+          "hepta-runtime-job-1a2acd38444-d253-25d05.service",
+          "hepta-runtime-job-1a2ad0c387d-d253-262d4.service",
+-         "hepta-runtime-job-1a2ad3eda56-d253-266e8.service")
++         "hepta-runtime-job-1a2ad3eda56-d253-266e8.service",
++         "hepta-runtime-job-1a2ad708b9a-d253-26c75.service",
++         "hepta-runtime-job-1a2adadcc24-d253-27436.service")
+ ROOTS = (OLD_ROOT, Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6"),
+          Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7"),
+-         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8"))
++         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8"),
++         Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9"),
++         Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1"))
+ UID = 1000
+ PID_CAP, ENTRY_CAP = 4096, 8192
+ CGROUP_CAP, CWD_CAP = 16384, 8192
+--- v9/observed_path_tests.rs
++++ v10/observed_path_tests.rs
+@@ -1,6 +1,7 @@
+ use super::*;
+ use codex_hepta_ndu::GenerationOwnerEventKindV1 as Event;
+ use codex_hepta_ndu::GenerationOwnerTraceGapV1 as Gap;
++use pretty_assertions::assert_eq;
+ 
+ fn assert_view(session: &GenerationWorkerSessionV1, count: usize, spent: u32) {
+     let view = session.observed_path();
