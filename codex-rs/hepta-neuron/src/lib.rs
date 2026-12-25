@@ -53,6 +53,7 @@ mod continuous_time;
 mod deletion;
 mod hcsn_pen_phase;
 pub mod hcsn_qvi;
+pub mod hcsn_rollover;
 pub mod hcsn_shadow_readout;
 mod head_learning_contract;
 mod inference_control;

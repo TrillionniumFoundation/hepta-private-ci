@@ -1,0 +1,14 @@
+{
+  "data": "CREMA-D 12x20, HCSN R10",
+  "design": "group-cross-fitted linear fusion on fixed features",
+  "split": "64 development actors, 4 outer folds of 16, 3 inner folds; freeze full development via 4-fold cross-fitting. 27 test actors, familiar then new",
+  "main_group": "all 540 existing test examples, repeated use in earlier HCSN rounds",
+  "tests": "16 prespecified comparisons in study.PRIMARY, paired 27-actor differences for both squared score loss and accuracy, two-sided sign-flip under independent sign symmetry, Holm across 32 tests",
+  "exploratory": "324 familiar and 216 new utterances analysed separately, Holm within each stratum",
+  "modes": ["stats","hx","poly","leak","none","no_call","no_risk"],
+  "neural_gain": 1.5,
+  "drive_amplitude": 0.25,
+  "fixed_ridge": [0.5,1.0,0.5,0.5,2.0],
+  "map_penalty": 0.003,
+  "historical_exploration": "descriptor families and penalties informed by previously observed results and un-nested 64-actor development sweeps. Test labels not used to select this protocol's coefficients."
+}
