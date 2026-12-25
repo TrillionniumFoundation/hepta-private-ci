@@ -257,6 +257,10 @@ def experiment(smoke=False):
         torch.set_num_threads(1)
     device = torch.device("cpu" if smoke else "cuda:0")
     start = clock()
+    if not smoke:
+        # Materialize the primary context before loading the NVRTC module via the driver.
+        torch.zeros(1, device=device)
+        torch.cuda.synchronize(device)
     unit = Stream(device)
     compile_time = sync(unit) - start
     checks = check(unit)
