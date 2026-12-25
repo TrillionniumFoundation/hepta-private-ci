@@ -12,7 +12,10 @@
 | `pythia_same_support/` | 六任务同支持 257 参数：直接编辑 0/6，BP 1/6 | 独立机制对照；非论文原表或普遍能力结果 |
 | `eta1_scalar_bp/` | 同一 READ 标量：解析与 margin64 均 8/8；CE 固定步数均 7/8 | 已曝光八状态；保留全部 16 项表示资格与 128 backward 成本 |
 | `eta1_maxmargin/` | 同一 READ 坐标全 Q48 唯一最大共同 margin；8 actor + 8 codec | 同 η=1、同八行；保留连续 gap，不增加 J 或替换原候选 |
+| [Hepta 原生 maxmargin](https://github.com/TrillionniumFoundation/Hepta/tree/f54616877f0b10e59965199dfd16296432c47528/examples/hia_maxmargin_q53) | HIA 自行选 Q48 权重并构造参数；32 优化器 + 8 仿射 owned 调用、0 活动租约 | host 提供有身份的包络与舍入界；同八行全分数一致，无额外 J；324 编译源文件与固定 Git 身份一致 |
 | `root_robustness/` | 固定根混合 q>0 的 secondary 改进必负；相对各自 stop 的 maximin 唯一 q=0 | 两条已曝光 law 的代数推论；K 上界继承原 K+1 拒绝证据 |
+| `base170_numeric_audit/` | 实际底座 170 张量、321,908,998 数值全部有限；完整逐张量统计 | 同一643.8MB顺序流统计及SHA；无模型调用，无质量改善结论 |
+| [Hepta 原生 F32 补丁](https://github.com/TrillionniumFoundation/Hepta/tree/efc25976cddc127aca6ec763aea404a723adc7e1/examples/hia_f32_patch) | 29 合成 + 4 实际 adapter 隔离副本 owned 调用；9988B完整逆补丁恢复、0活动租约 | 两阶段全部检查后写入；公开合成输入，实际原字仅私有；无模型收益或生产采用 |
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
 组合可能意外向上舍入而超预算。新策略 primary J 优于旧 support_safe，但 secondary J

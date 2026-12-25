@@ -60,7 +60,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "5dc5676e23de3b4a661e1520a0c5ae4a1dc2020d"
+      "sourceBlob": "0eb2d59b0e3d2a9e350fac4aa290f1df57e64af7"
     },
     {
       "operation": "canonical_objective_intent_digest_v1",
@@ -84,7 +84,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "427e6c01db0629c2b1609509bfca972ec6470f4c"
+      "sourceBlob": "e6fa5f69cf325f721e5ecac372d75677642e646e"
     },
     {
       "operation": "admit_and_compile_objective_v1",
@@ -125,7 +125,7 @@
       "delegatedCallees": [],
       "sourcePathExists": true,
       "productRole": "compatibility_not_canonical_product_path",
-      "sourceBlob": "427e6c01db0629c2b1609509bfca972ec6470f4c"
+      "sourceBlob": "e6fa5f69cf325f721e5ecac372d75677642e646e"
     },
     {
       "operation": "check_feasibility_v1",
@@ -155,7 +155,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "c540d050dfdc59688d3ef5406537b1a3c32471db"
+      "sourceBlob": "db9c5e477044073ab9205aad4ba4c5d2057716cb"
     },
     {
       "operation": "compile",
@@ -190,7 +190,7 @@
       "sourcePathExists": true,
       "publicCompatibilityEntrypoint": "compile_prevalidated_legacy_objective_v1",
       "publicCompatibilityFeature": "qualification-legacy-compile",
-      "sourceBlob": "24c56904504effc64cc7964149a3a845ec83217c"
+      "sourceBlob": "6c7fee5d5cb35e5bbcfd8badb943816eb48a5bb3"
     },
     {
       "operation": "encode_objective_function_v1",
@@ -229,7 +229,7 @@
         }
       ],
       "sourcePathExists": true,
-      "sourceBlob": "9a04b17f4b18ed352bdb285f0334b00755e6866e"
+      "sourceBlob": "d8d86d389c57befdd61f5f4ef23526f3a2fc0913"
     },
     {
       "operation": "admit_objective_v1",
@@ -255,7 +255,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "427e6c01db0629c2b1609509bfca972ec6470f4c"
+      "sourceBlob": "e6fa5f69cf325f721e5ecac372d75677642e646e"
     },
     {
       "operation": "compile_admitted_objective_v1",
@@ -285,7 +285,7 @@
         }
       ],
       "sourcePathExists": true,
-      "sourceBlob": "427e6c01db0629c2b1609509bfca972ec6470f4c"
+      "sourceBlob": "e6fa5f69cf325f721e5ecac372d75677642e646e"
     },
     {
       "operation": "decode_objective_function_v1",
@@ -310,7 +310,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "9a04b17f4b18ed352bdb285f0334b00755e6866e"
+      "sourceBlob": "d8d86d389c57befdd61f5f4ef23526f3a2fc0913"
     },
     {
       "operation": "encode_authenticated_objective_function_v1",
@@ -375,7 +375,8 @@
         }
       ],
       "sourcePathExists": true,
-      "productRole": "compatibility_revalidation_not_checkpointed_product_path"
+      "productRole": "compatibility_revalidation_not_checkpointed_product_path",
+      "sourceBlob": "d8d86d389c57befdd61f5f4ef23526f3a2fc0913"
     },
     {
       "operation": "validate_admission_profile_v1",
@@ -405,7 +406,8 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "reuseBoundary": "static profile validation and indexes only; no authentication, time, revocation, generation, fence or final-use authority"
+      "reuseBoundary": "static profile validation and indexes only; no authentication, time, revocation, generation, fence or final-use authority",
+      "sourceBlob": "3ebc6cf8882c899a8ff7e7a2ce9ae4514730c331"
     },
     {
       "operation": "compile_authoritative_objective_v1",
@@ -445,7 +447,8 @@
           "role": "consume_admission_and_compile_once"
         }
       ],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "3ebc6cf8882c899a8ff7e7a2ce9ae4514730c331"
     },
     {
       "operation": "encode_proof_bearing_objective_function_v1",
@@ -506,7 +509,8 @@
           "role": "strict_canonical_wire_revalidation"
         }
       ],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "97c22987092f0285c2ebecc3a55033d252f52bf3"
     }
   ],
   "canonicalReadinessProtocols": [
@@ -628,7 +632,15 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/src/objective_runtime.rs",
-      "object": "bd6c4861b1f18d2b11c8b703eba6fb0fd3cf9d77"
+      "object": "1ed40e53ab2bb6a18ce14a4520f914a9269ed1a9"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/objective_product_e2e.rs",
+      "object": "6a5c5db772ca8e6c2168169de23e49b9ce26c5f7"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/checkpointed_objective_run_tests.rs",
+      "object": "42a2c28832dd9bf7b4ce9b43524cdc83e39e9140"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/objective_run_tests.rs",
@@ -640,19 +652,19 @@
     },
     {
       "path": "codex-rs/hepta-objective",
-      "object": "2ab339d5cdb7e6b8f090aed3eb11aec4b37c87d7"
+      "object": "ed90216ee43ef275c266380c10ebc463cf0d00d2"
     },
     {
       "path": "codex-rs/hepta-objective/src/compiler.rs",
-      "object": "24c56904504effc64cc7964149a3a845ec83217c"
+      "object": "6c7fee5d5cb35e5bbcfd8badb943816eb48a5bb3"
     },
     {
       "path": "codex-rs/hepta-objective/src/compiler_tests.rs",
-      "object": "7dc29fa41d0846adc337580197e93602b25bf1f0"
+      "object": "96a5b5ab98ef6a9ffa63e73ed24ad201a8278ea8"
     },
     {
       "path": "codex-rs/hepta-objective/src/feasibility.rs",
-      "object": "c540d050dfdc59688d3ef5406537b1a3c32471db"
+      "object": "db9c5e477044073ab9205aad4ba4c5d2057716cb"
     },
     {
       "path": "codex-rs/hepta-objective/src/feasibility_exhaustive_tests.rs",
@@ -660,19 +672,31 @@
     },
     {
       "path": "codex-rs/hepta-objective/src/feasibility_tests.rs",
-      "object": "c77c620fe88a59619bb71aa041836957e86c6387"
+      "object": "49332a5a45e86666a2d6dd38c5d3fa18b8fc03e2"
     },
     {
       "path": "codex-rs/hepta-objective/src/objective_admission.rs",
-      "object": "427e6c01db0629c2b1609509bfca972ec6470f4c"
+      "object": "e6fa5f69cf325f721e5ecac372d75677642e646e"
     },
     {
       "path": "codex-rs/hepta-objective/src/objective_admission_tests.rs",
-      "object": "7945a31db9081111c4288db5c90a2c09cb5e6544"
+      "object": "5837767e4d22e93a63fd07c70ae4e740e60a96f6"
     },
     {
       "path": "codex-rs/hepta-objective/src/objective_function_v1.rs",
-      "object": "9a04b17f4b18ed352bdb285f0334b00755e6866e"
+      "object": "d8d86d389c57befdd61f5f4ef23526f3a2fc0913"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/objective_function_v1_strict_tests.rs",
+      "object": "f7296eb68c1f063ee926e8edbef290012887e5e4"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/proof_projection.rs",
+      "object": "97c22987092f0285c2ebecc3a55033d252f52bf3"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/proof_projection_tests.rs",
+      "object": "5b123b2986ef256ccfba8b52c371e4a6ec80b22d"
     },
     {
       "path": "codex-rs/hepta-objective/src/source_envelope_json.rs",
@@ -680,7 +704,7 @@
     },
     {
       "path": "codex-rs/hepta-objective/src/source_envelope_json_tests.rs",
-      "object": "0f100d4b0ab82b202cbe8eb69dedd0b6f0b1f577"
+      "object": "157915170cf46287ee2549422254d0d21342b2c5"
     },
     {
       "path": "codex-rs/hepta-objective/src/source_envelope_v1_tests.rs",
@@ -688,18 +712,26 @@
     },
     {
       "path": "codex-rs/hepta-objective/src/source_envelope_validation.rs",
-      "object": "5dc5676e23de3b4a661e1520a0c5ae4a1dc2020d"
+      "object": "0eb2d59b0e3d2a9e350fac4aa290f1df57e64af7"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/validated_admission.rs",
+      "object": "3ebc6cf8882c899a8ff7e7a2ce9ae4514730c331"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/validated_admission_tests.rs",
+      "object": "034cab7d3f2c75d249448bde0e4b606e64222cef"
     },
     {
       "path": "docs/modules/objective.compiler/TECHNICAL.md",
-      "object": "6c627878c86207f41091eb56fedf701b1e49ddd4"
+      "object": "6c5bdbceeacbd8b7fea9d836575dbb3f063ea01e"
     }
   ],
   "mappingSourceIdentityMode": "exact_blob",
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "17f4cde8f6075c0e9da4759527353c352d574379",
-    "tree": "45cee3bfbb68d0c824e516149fc5f33a57cddd44"
+    "commit": "e952c273ace2ac12fd4815380e3f665a0d009bfd",
+    "tree": "b46d59575b1e2e9b91887ab110dac933aa517e8f"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
