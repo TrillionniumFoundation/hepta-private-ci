@@ -209,6 +209,7 @@ impl UnixFinalUseAuthorizer {
                 if reason.is_empty() || reason.len() > MAX_DENIAL_REASON_BYTES {
                     return Err("invalid final-use authority denial reason".into());
                 }
+                crate::native_observability::record_authority_denial();
                 Err(format!("final-use authority denied turn/start: {reason}").into())
             }
             _ => Err("final-use authority response must contain exactly one outcome".into()),

@@ -299,6 +299,32 @@ impl AppServerModelDriver {
         boundaries: NativeRunBoundaries<'_>,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
+        let request_id = admission.request_id.clone();
+        let result = self
+            .run_bound_inner(
+                control,
+                admission,
+                prompt,
+                context_query,
+                boundaries,
+                cancellation,
+            )
+            .await;
+        if let Ok(output) = &result {
+            crate::native_observability::record_output(&request_id, output);
+        }
+        result
+    }
+
+    async fn run_bound_inner(
+        &self,
+        control: &mut NativeRunControl<'_>,
+        admission: NativeAdmission,
+        prompt: String,
+        context_query: Option<String>,
+        boundaries: NativeRunBoundaries<'_>,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeRunOutput> {
         let NativeRunBoundaries {
             context_delivery,
             intelligence,
