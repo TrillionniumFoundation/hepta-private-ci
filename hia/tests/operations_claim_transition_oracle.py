@@ -59,7 +59,7 @@ def frozen_sources():
     return sources, manifest, {str(archive): ARCHIVE_SHA, str(manifest_path): MANIFEST_SHA}
 
 
-def original_workspace_state(root):
+def complete_original_workspace_state(root):
     """Bind the complete historical checkout, including manifests and ignored files."""
     root = root.resolve(strict=True)
     require(not root.is_relative_to(ROOT.resolve()) and not ROOT.resolve().is_relative_to(root),
@@ -112,9 +112,25 @@ def original_workspace_state(root):
                 inventory_sha256=digest(json.dumps(bindings, separators=(",", ":")).encode()))
 
 
+def original_workspace_state(root):
+    import historical_privacy_workspace as privacy
+    if REVISION in privacy.REVISIONS:
+        require(privacy.selected(), "explicit canonical privacy workspace profile required")
+        return privacy.state(root, REVISION, TREE, ROOT, LOCK_PATH, LOCK_SHA,
+                             "workspace_lock_sha256")
+    return complete_original_workspace_state(root)
+
+
 def prepare_original_workspace(work, explicit, report):
+    import historical_privacy_workspace as privacy
+
     if explicit is not None:
         root = explicit.resolve(strict=True)
+    elif REVISION in privacy.REVISIONS:
+        require(privacy.selected(), "explicit canonical privacy workspace profile required")
+        root = work / "original-workspace"
+        report["original_workspace_preparation"] = privacy.prepare_projected_workspace(
+            ROOT, root, REVISION, TREE, env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
     else:
         root = work / "original-workspace"
         require(not root.exists(), "preserve the previous original workspace")

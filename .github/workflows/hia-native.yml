@@ -95,7 +95,7 @@ jobs:
           GH_TOKEN: "${{ github.token }}"
         run: |
           python3 - <<'PY'
-          import base64, hashlib, json, os, subprocess
+          import base64, hashlib, json, os, subprocess, sys
           from pathlib import Path
           rows = json.loads(subprocess.check_output(
               ["python3", "source/hia/validate.py", "--list-oracles"], text=True))
@@ -105,6 +105,14 @@ jobs:
                  "GIT_CONFIG_VALUE_0": "AUTHORIZATION: basic " + auth,
                  "GIT_CONFIG_KEY_1": "remote.origin.promisor", "GIT_CONFIG_VALUE_1": "true",
                  "GIT_CONFIG_KEY_2": "remote.origin.partialclonefilter", "GIT_CONFIG_VALUE_2": "blob:none"}
+          sys.path.insert(0, str(Path("source/hia/tests").resolve()))
+          import historical_privacy_workspace as privacy
+          governance = privacy.authority()["governance"]
+          privacy_revisions = [governance["commits"][0]["parent"]]
+          privacy_revisions += [step["revision"] for step in governance["commits"]]
+          for revision in privacy_revisions:
+              subprocess.run(["git", "-C", "source", "fetch", "--no-tags", "--depth=1",
+                              "--filter=blob:none", "origin", revision], check=True, env=env)
           for row in rows:
               subprocess.run(["git", "-C", "source", "fetch", "--no-tags", "--depth=1",
                               "--filter=blob:none", "origin", row["revision"]], check=True, env=env)
@@ -120,8 +128,8 @@ jobs:
                   if tree != row["tree"]:
                       raise ValueError("historical workspace tree differs")
                   directory = Path(os.environ["RUNNER_TEMP"]) / "hia-native-original-operations-claim"
-                  subprocess.run(["git", "-C", "source", "worktree", "add", "--detach",
-                                  str(directory), row["revision"]], check=True, env=env)
+                  privacy.prepare_projected_workspace(Path("source"), directory,
+                                                      row["revision"], row["tree"], env=env)
           PY
 
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
@@ -168,10 +176,12 @@ jobs:
           python3 hia/tests/test_cognitive_revision_dependencies.py
           python3 hia/tests/test_validation_paths.py
           python3 hia/tests/test_operations_claim_transition_workspace.py
+          python3 hia/tests/test_historical_privacy_workspace.py
 
       - name: Build B1-B3 and validate current owners
         env:
           HIA_SOURCE: "${{ github.workspace }}/compiler"
+          HIA_HISTORICAL_WORKSPACE_PROFILE: canonical-privacy-projection-v1
         run: |
           # The full owner inventory includes the original long SQLite and KG soaks.
           # Keep 30 minutes of the four-hour job for setup and evidence retention.
