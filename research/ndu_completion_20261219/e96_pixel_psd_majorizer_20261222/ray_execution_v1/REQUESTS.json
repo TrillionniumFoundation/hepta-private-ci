@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.e96.nominal-PSD-ray.planned-requests.v1",
+  "source_only": true,
+  "requests": [
+    {
+      "stage": "qualify",
+      "program": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "-X",
+        "pycache_prefix=/home/qian-qi/.cache/ndu-e96-pixel-psd-ray-result-282018167c22-v1/qualification_v1/pycache",
+        "/home/qian-qi/.cache/ndu-e96-pixel-psd-ray-source-282018167c22-v1/execution_review_v1/run_ray.py",
+        "qualify",
+        "/home/qian-qi/.cache/ndu-e96-pixel-PSD-ray-qualify-282018167c22-v1_AUTH.root.json",
+        "ROOT_FILLED_AUTH_SHA256"
+      ],
+      "cwd": "/home/qian-qi/.cache",
+      "idempotency_key": "ndu-e96-pixel-PSD-ray-qualify-282018167c22-v1",
+      "wall_seconds": 60,
+      "cooperative_work_seconds": 45,
+      "cooperative_final_seconds": 55,
+      "memory_max_bytes": 536870912,
+      "cpu_max_percent": 100,
+      "stage_output": "/home/qian-qi/.cache/ndu-e96-pixel-psd-ray-result-282018167c22-v1/qualification_v1",
+      "status": "not_dispatched",
+      "actual_H": null
+    },
+    {
+      "stage": "old",
+      "program": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "-X",
+        "pycache_prefix=/home/qian-qi/.cache/ndu-e96-pixel-psd-ray-result-282018167c22-v1/old_result_v1/pycache",
+        "/home/qian-qi/.cache/ndu-e96-pixel-psd-ray-source-282018167c22-v1/execution_review_v1/run_ray.py",
+        "old",
+        "/home/qian-qi/.cache/ndu-e96-pixel-PSD-ray-old-282018167c22-v1_AUTH.root.json",
+        "ROOT_FILLED_AUTH_SHA256"
+      ],
+      "cwd": "/home/qian-qi/.cache",
+      "idempotency_key": "ndu-e96-pixel-PSD-ray-old-282018167c22-v1",
+      "wall_seconds": 900,
+      "cooperative_work_seconds": 840,
+      "cooperative_final_seconds": 880,
+      "memory_max_bytes": 2147483648,
+      "cpu_max_percent": 100,
+      "stage_output": "/home/qian-qi/.cache/ndu-e96-pixel-psd-ray-result-282018167c22-v1/old_result_v1",
+      "status": "not_dispatched",
+      "actual_H": null
+    },
+    {
+      "stage": "sharp_quarter",
+      "program": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "-X",
+        "pycache_prefix=/home/qian-qi/.cache/ndu-e96-pixel-psd-ray-result-282018167c22-v1/sharp_result_v1/pycache",
+        "/home/qian-qi/.cache/ndu-e96-pixel-psd-ray-source-282018167c22-v1/execution_review_v1/run_ray.py",
+        "sharp_quarter",
+        "/home/qian-qi/.cache/ndu-e96-pixel-PSD-ray-sharp-quarter-282018167c22-v1_AUTH.root.json",
+        "ROOT_FILLED_AUTH_SHA256"
+      ],
+      "cwd": "/home/qian-qi/.cache",
+      "idempotency_key": "ndu-e96-pixel-PSD-ray-sharp-quarter-282018167c22-v1",
+      "wall_seconds": 900,
+      "cooperative_work_seconds": 840,
+      "cooperative_final_seconds": 880,
+      "memory_max_bytes": 2147483648,
+      "cpu_max_percent": 100,
+      "stage_output": "/home/qian-qi/.cache/ndu-e96-pixel-psd-ray-result-282018167c22-v1/sharp_result_v1",
+      "status": "not_dispatched",
+      "actual_H": null
+    }
+  ],
+  "interpreter": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "sequence": [
+    "Root reviews complete source and independent report, materializes immutable bytes without overwriting mismatches, and publishes normal ref.",
+    "One new qualify request; Root collects complete H and all eight originals before filling actual admission.",
+    "Root independently authorizes old and sharp_quarter requests; no automatic profile switching, retry, or outcome relabeling.",
+    "Each positive saved ray still needs actual-word qualification and later fixed physical nine gates."
+  ],
+  "prohibited": [
+    "automatic H/Git ref dispatch",
+    "model/AD/LP/NPZ/exp/log",
+    "using holdout to choose directions or profiles",
+    "claiming unknown delta/B are zero"
+  ]
+}
