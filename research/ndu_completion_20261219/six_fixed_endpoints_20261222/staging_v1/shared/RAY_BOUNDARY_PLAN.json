@@ -1,0 +1,64 @@
+{
+  "schema": "ndu.fixed-training-ray.interface-plan.v1",
+  "case_names": [
+    "exact_training_widen_subnormal_and_signed_zero",
+    "wrong_training_dtype_rejected",
+    "wrong_training_shape_rejected",
+    "nonfinite_training_word_rejected",
+    "duplicate_NPZ_member_rejected",
+    "masked_nonzero_observation_rejected",
+    "duplicate_training_identifier_rejected",
+    "complete_ray_H_projection",
+    "boolean_ray_exit_rejected",
+    "other_profile_H_rejected",
+    "three_no_CE_training_inventory",
+    "three_CE_training_inventory"
+  ],
+  "cases": 12,
+  "expected": "Hand-derived binary words and exact designated ValueError strings; fixture truth is not model truth.",
+  "runtime_identity": {
+    "bytes": 27507,
+    "sha256": "990268d3a715d13303127cdc29367a21e3afb6831ece3e76ae5635d16defd50e"
+  },
+  "call_kinds": [
+    "training_decode",
+    "ray_H",
+    "inventory"
+  ],
+  "per_kind_call_cap": 16,
+  "maximum_synthetic_archives": 7,
+  "maximum_synthetic_archive_bytes": 2870000,
+  "maximum_widen_attempts": 688128,
+  "source_tree_bytes_cap": 8388608,
+  "source_members_cap": 192,
+  "source_tree_entries_cap": 512,
+  "qualifier_runs": 1,
+  "profiles": [
+    "old",
+    "sharp_quarter"
+  ],
+  "profile_source_exceptions": [
+    "RAY_DISPATCH.json",
+    "RAY_H_STATUS.json",
+    "RAY_INPUTS.json"
+  ],
+  "scope": "Both full frozen profiles first/final; shared sources equal except three exact profile input documents. Only twelve new format/interface cases. Original 32/24 not rerun.",
+  "work_deadline_seconds": 100,
+  "H_wall_seconds": 120,
+  "H_memory_bytes": 536870912,
+  "H_CPU_percent": 100,
+  "output_files": 1,
+  "output_bytes": 1048576,
+  "actual_model_AD_exp_log_LP_calls": 0,
+  "actual_training_archives_opened": 0,
+  "expected_errors": {
+    "wrong_training_dtype_rejected": "training_NPY_exact_layout",
+    "wrong_training_shape_rejected": "training_NPY_exact_layout",
+    "nonfinite_training_word_rejected": "finite_original_F32",
+    "duplicate_NPZ_member_rejected": "exact_NPZ_inventory_no_duplicates",
+    "masked_nonzero_observation_rejected": "original_training_observation_and_target_range_no_new_normalization",
+    "duplicate_training_identifier_rejected": "training_ids_and_labels",
+    "boolean_ray_exit_rejected": "same_completed_actual_ray_H_and_fixed_profile",
+    "other_profile_H_rejected": "same_completed_actual_ray_H_and_fixed_profile"
+  }
+}
