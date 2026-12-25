@@ -5,6 +5,10 @@
 mod generation;
 mod prompt_factor;
 
+/// Original Source16d projection, validation and query contracts.
+/// Its nominal types and verified wrappers remain separate from the default API.
+pub mod source16d_v1;
+
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
@@ -137,3 +141,6 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+mod source16d_profile_tests;

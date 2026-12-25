@@ -20,7 +20,7 @@ use crate::WorkControlError;
 use crate::WorkControlV1;
 
 pub(crate) const MAX_COMPATIBILITY_SAMPLES: usize = 16_384;
-const MAX_QUALIFIED_SAMPLES: usize = 65_536;
+pub(crate) const MAX_QUALIFIED_SAMPLES: usize = 65_536;
 const MAX_STATE_ACTIONS: usize = 16_384;
 const MAX_BRANCHES_PER_STATE_ACTION: usize = 1_024;
 const Q32_SCALE: u64 = 1_u64 << 32;

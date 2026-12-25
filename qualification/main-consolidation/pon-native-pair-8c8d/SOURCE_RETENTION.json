@@ -1,0 +1,117 @@
+{
+  "schema": "hepta-reviewed-historical-workflow-source-v1",
+  "source_head": "8c8d1ce2cab0ad2c4b54dcc2fb6abd555e0f1d24",
+  "source_refs": [
+    "fix/pon-priority-pressure-pair-20261008"
+  ],
+  "source_tree": "72cb4534be6d9d7758452e652ca879b1cf4fa2ea",
+  "ordered_source_parents": [
+    "5cd074f2df9f294a1e78767573eef7530ffa8967"
+  ],
+  "reviewed_target": "ec89c1ec3069a6bd7fbe30f3c152b65e84173ad1",
+  "target_tree": "698b6c1038e44955dc12403cfff656cb6368b700",
+  "all_actual_bases": [
+    "5cd074f2df9f294a1e78767573eef7530ffa8967"
+  ],
+  "introduced_commits": [
+    "8c8d1ce2cab0ad2c4b54dcc2fb6abd555e0f1d24"
+  ],
+  "original_path": ".github/workflows/hepta-pon-native-pair.yml",
+  "original_state": [
+    "100644",
+    "blob",
+    "b53b0fdda51cd1575ef0ef9ac459434993e09c78"
+  ],
+  "retained_path": "qualification/main-consolidation/pon-native-pair-8c8d/hepta-pon-native-pair.yml.source",
+  "retained_state": [
+    "100644",
+    "blob",
+    "b53b0fdda51cd1575ef0ef9ac459434993e09c78"
+  ],
+  "source_bytes": 9218,
+  "source_sha256": "e12b53ccd410e58d3e6f7188771891bda88e1383fe597afa90c54396b71591c0",
+  "original_scope": [
+    ".github/workflows/hepta-pon-native-pair.yml"
+  ],
+  "manual_review": "The full 14-line original donor diff and full 9,218-byte workflow were read. This donor changes only CHAIN_SOURCE_SHA from 3de46a75 to 628e6f8e and the two-lane HEPTA_PON_CHAIN_SOURCE pair to 628e6f8e/aaebad7c. All source/merge identity checks, required minimum selector counts, pressure/recovery commands, fault-selector expectations, timeouts and scope text remain byte-identical to the original parent workflow.",
+  "disposition": "Retain this exact historical fixed-source PoN workflow as an inert source file. The active workflow remains absent. Existing parent-family documentation states the current Agentd PoN owner/adapter and paired selectors are absent; this review does not resolve that separate runtime capability or execute the historical matrix.",
+  "additional_evidence": "GitHub immutable commit metadata confirms the new Chain source exists, its parent is the old source, and the paired merge has ordered parents [9fedf7ec,628e6f8e] and the same tree as the new source. The complete reported source-commit diff has one Python regression file (+11/-1): it mutates the admitted nested owner_record, proves the digest changes and legacy signatures remain verified, retains plan-binding/count refusals, and adds the old malformed top-level grammar refusal explicitly. No external merge was reconstructed and no external test/model/native code was run.",
+  "supporting_current_states": [
+    {
+      "path": "qualification/main-consolidation/pon-native-pair-a79-5cd/README.md",
+      "state": [
+        "100644",
+        "blob",
+        "c7fe0617f6d074628abd09ce020ba99c529ee361"
+      ],
+      "bytes": 1337,
+      "sha256": "bf4bd9b2c75a98d7b608f3d02cd78be55996d22032140f217877e93ba3137675"
+    },
+    {
+      "path": "qualification/main-consolidation/pon-native-pair-a79-5cd/SOURCE_RETENTION.json",
+      "state": [
+        "100644",
+        "blob",
+        "e0c260b1aa2904370472f9c829e5f5392b6385e5"
+      ],
+      "bytes": 8443,
+      "sha256": "a441e2dde34d2128be40e08704ee5268f0b41fce7dbed48248c759f7ed4634e3"
+    },
+    {
+      "path": "qualification/main-consolidation/pon-native-pair-a79-5cd/hepta-pon-native-pair.yml.source",
+      "state": [
+        "100644",
+        "blob",
+        "a22cd164d04ac9e6a4d84fd2f6252e51acaaef5b"
+      ],
+      "bytes": 9218,
+      "sha256": "051e72a474f9fda6523872fdccbe26b7efea7fa89e5a73f26f5bafa2204c08f9"
+    }
+  ],
+  "external_source_metadata": {
+    "commits": [
+      {
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/628e6f8eebc2132dfdceee8e81c62458f80142cf",
+        "sha": "628e6f8eebc2132dfdceee8e81c62458f80142cf",
+        "tree": "1d1b3221ec851e648f1fae84c25df11eda93b447",
+        "parents": [
+          "3de46a75222a0e304c096b4d510207b95e0b6cae"
+        ]
+      },
+      {
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/aaebad7c2f96b3424c6b0f0edcd5419380683937",
+        "sha": "aaebad7c2f96b3424c6b0f0edcd5419380683937",
+        "tree": "1d1b3221ec851e648f1fae84c25df11eda93b447",
+        "parents": [
+          "9fedf7ecbbe07177069c030592b4e03dcffebb81",
+          "628e6f8eebc2132dfdceee8e81c62458f80142cf"
+        ]
+      },
+      {
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/9fedf7ecbbe07177069c030592b4e03dcffebb81",
+        "sha": "9fedf7ecbbe07177069c030592b4e03dcffebb81",
+        "tree": "af52e79d69de2224fa709309704ba6a971453579",
+        "parents": [
+          "6cdbf9551aae1754e489773bac29bc0598e20a9b"
+        ]
+      }
+    ],
+    "source_delta": {
+      "sha": "628e6f8eebc2132dfdceee8e81c62458f80142cf",
+      "files": [
+        {
+          "filename": "formal/pon-nakamoto-v1/test_model_generation_sequence.py",
+          "status": "modified",
+          "sha": "93302220810c23bd5ade312aa604a1eff0ecae86",
+          "additions": 11,
+          "deletions": 1,
+          "changes": 12,
+          "patch": "@@ -109,12 +109,22 @@ def test_consistently_resigned_candidate_alias_cannot_replace_actual_plan(self):\n \n     def test_rehashed_plan_substitution_and_missing_plan_refuse(self):\n         case = self.case()\n-        case['run_plans'][1]['owner_record'] = identity('substituted-plan')\n+        plan = case['run_plans'][1]\n+        plan['source_registration']['owner_record'] = identity('substituted-plan')\n+        # Remain inside the admitted plan grammar so this reaches identity binding.\n+        _, changed_plan = fixtures.freeze(\n+            plan, fixtures.validate_run_plan, 'target-decoder-evaluation-run-plan-v1')\n+        self.assertNotEqual(changed_plan, case['generations'][1]['run_plan'])\n+        self.assertTrue(self.verify(case, legacy=True)['external_receipt_signatures_verified'])\n         with self.assertRaisesRegex(ValueError, 'GENERATION_SEQUENCE_PLAN_BINDING'):\n             self.verify(case)\n         case['run_plans'].pop()\n         with self.assertRaisesRegex(ValueError, 'GENERATION_SEQUENCE_PLAN_COUNT'):\n             self.verify(case)\n+        malformed = self.case()\n+        malformed['run_plans'][1]['owner_record'] = identity('unknown-top-level-field')\n+        with self.assertRaisesRegex(ValueError, 'LLM_RUN_PLAN_FIELDS'):\n+            self.verify(malformed)\n \n     def test_no_gain_and_positive_gain_owner_hold_remain_valid_no_update(self):\n         decisions = ('adopted', 'no_update', 'adopted')"
+        }
+      ]
+    },
+    "execution": false
+  },
+  "active_runtime_or_execution_qualification_claimed": false,
+  "source_history_preservation_only": true
+}

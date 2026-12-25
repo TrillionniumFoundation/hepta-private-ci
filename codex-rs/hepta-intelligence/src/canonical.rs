@@ -771,3 +771,7 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), CanonicalIntelli
 #[cfg(test)]
 #[path = "canonical_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "canonical_source16d_tests.rs"]
+mod source16d_tests;

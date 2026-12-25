@@ -3,8 +3,26 @@ load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS", "codex_rust_crate", "workspace_r
 
 codex_rust_crate(
     name = "hepta-matrix-sdk",
-    compile_data = ["src/sdk_implementation.rs"],
+    compile_data = [
+        "src/sdk_implementation.rs",
+        "src/sdk_session_publication_tests.rs",
+    ],
     crate_name = "codex_hepta_matrix_sdk",
+    integration_test_extra_srcs = {
+        "tests/source16d_original.rs": glob(["tests/source16d_v1/**/*.rs"]),
+    },
+    integration_test_library_targets = {
+        "hepta-matrix-sdk-source16d_original-test": ":hepta-matrix-sdk-source16d-v1-lib",
+    },
+    opt_in_binary_features = {
+        "source16d-v1": [],
+        "qualification-failpoints": [],
+    },
+    opt_in_feature_extra_features = {"qualification-failpoints": ["source16d-v1"]},
+    # The migration fixture uses the production encrypted-store deadline.
+    # Don't run unrelated test targets alongside its passphrase derivation.
+    test_tags = ["exclusive-if-local"],
+    unit_test_features = ["source16d-v1"],
 )
 
 # Exercise the existing marker helper directly without enabling the SDK's
@@ -32,4 +50,18 @@ workspace_root_test(
     name = "hepta-matrix-sdk-qualification-marker-test",
     test_bin = ":hepta-matrix-sdk-qualification-marker-test-bin",
     workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
+# Only the matching explicit daemon profile consumes this product variant.
+alias(
+    name = "hepta-matrix-sdk-source16d-v1",
+    actual = ":hepta-matrix-sdk-source16d-v1-lib",
+    visibility = ["//codex-rs/hepta-matrixd:__pkg__"],
+)
+
+# Qualification-only SDK variant for the explicit Source daemon and E2E.
+alias(
+    name = "hepta-matrix-sdk-source16d-v1-qualified",
+    actual = ":hepta-matrix-sdk-qualification-failpoints-lib",
+    visibility = ["//codex-rs/hepta-matrixd:__pkg__"],
 )

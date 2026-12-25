@@ -27,7 +27,7 @@ const DEFAULT_TIMEOUT: Duration = Duration::from_secs(10);
 
 #[tokio::test]
 async fn plugin_search_omits_shared_workspace_results_when_plugin_sharing_disabled() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     std::fs::write(
         codex_home.path().join("config.toml"),
@@ -138,7 +138,7 @@ plugin_sharing = false
 
 #[tokio::test]
 async fn plugin_search_only_searches_workspace_when_remote_plugin_disabled() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     std::fs::write(
         codex_home.path().join("config.toml"),
@@ -260,7 +260,7 @@ remote_plugin = false
 
 #[tokio::test]
 async fn plugin_search_stitches_local_results_into_the_first_remote_page() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     let server = MockServer::start().await;
     std::fs::create_dir_all(codex_home.path().join(".tmp"))?;
@@ -424,7 +424,7 @@ async fn plugin_search_stitches_local_results_into_the_first_remote_page() -> Re
 #[tokio::test]
 async fn plugin_search_returns_local_matches_for_api_key_auth() -> Result<()> {
     for remote_plugin_enabled in [false, true] {
-        let codex_home = TempDir::new()?;
+        let codex_home = app_test_support::create_codex_home()?;
         let repo_root = TempDir::new()?;
         let curated_root = codex_home.path().join(".tmp/plugins");
         let bundled_alpha_root = codex_home
@@ -551,7 +551,7 @@ async fn plugin_search_returns_local_matches_for_api_key_auth() -> Result<()> {
 #[tokio::test]
 async fn plugin_search_deduplicates_shared_remote_identities_while_ignoring_local_curated_plugins()
 -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     let curated_root = codex_home.path().join(".tmp/plugins");
     let server = MockServer::start().await;

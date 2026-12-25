@@ -8,17 +8,62 @@
 #![forbid(unsafe_code)]
 
 /// Logical shared encoder and private head residency accounting.
+/// Composition-aware shared encoder residency seam (qualification only).
 pub mod composition;
 
+pub mod generation_driver;
 /// Model-manifest/grant state machine for native driver implementations.
 pub mod model_worker;
 
+/// Scope-fenced admission queue over the existing Worker and FinalUse owner.
+pub mod batched_neuron;
+
+// These owners retain the original Linux process supervisor and physical receipts.
+#[cfg(target_os = "linux")]
+pub mod smollm_cognitive_host;
+#[cfg(target_os = "linux")]
+pub mod smollm_cognitive_process;
+#[cfg(target_os = "linux")]
+pub mod smollm_neural_read;
+
+mod actor_latency;
+mod actor_mailbox;
+mod actor_observation;
+mod actor_policy;
+mod actor_record_observation;
+pub mod control_actor;
+pub mod control_port;
 pub mod final_use_authorizer;
+#[cfg(feature = "experimental-local-model")]
+pub mod local_model;
 pub mod native_app_server;
+pub mod neuron_feature_intent;
 pub mod neuron_microbatch;
+pub mod neuron_worker_control;
+pub mod profiles;
 pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
+pub use actor_latency::NativeLatencySummary;
+pub use control_actor::DispatchedNativeEffect;
+pub use control_actor::NativeControlActorError;
+pub use control_actor::NativeJournalWriterActor;
+pub use control_actor::NativeJournalWriterHandle;
+pub use control_actor::NativePublishedMetrics;
+pub use control_actor::NativePublishedRecord;
+pub use control_actor::NativePublishedRecordCacheMetrics;
+pub use control_actor::NativeReconcilerActor;
+pub use control_actor::NativeWriterLimits;
+pub use control_actor::PreparedNativeEffect;
+pub use control_port::NativeControlPort;
+pub use control_port::NativeControlPortError;
+pub mod output_protection;
+pub mod unix_output_protector;
+pub use output_protection::NativeOutputProtectionFuture;
+pub use output_protection::NativeOutputProtector;
+pub use unix_output_protector::UnixOutputProtector;
+pub use unix_output_protector::UnixOutputProtectorConfig;
+pub mod private_documents;
 
 mod sequence_reader_artifact_v1;
 pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;
@@ -43,6 +88,69 @@ pub use neuron_microbatch::NeuronFeatureAcquisitionFenceErrorV2;
 pub use neuron_microbatch::SequenceReaderHostErrorV2;
 pub use neuron_microbatch::SequenceReaderHostOutcomeV2;
 pub use neuron_microbatch::SequenceReaderHostV2;
+
+// Source16d profiles retain their original nominal DTOs and input domains.
+// They do not change the default Current model/host APIs or feature activation.
+/// Explicit qualification bridge, available only with the optional legacy fixture.
+#[cfg(feature = "composition-model-driver-qualification")]
+pub mod composition_model_adapter;
+/// Registered generation backend using the explicit qualification-only legacy driver.
+#[cfg(feature = "legacy-local-model-boundary")]
+pub mod generation_driver_source16d;
+pub mod governed_app_server;
+/// Experimental signed-grant local-model boundary. It is absent from default
+/// builds and cannot be treated as production execution evidence.
+#[cfg(feature = "local-model-experimental")]
+pub mod local_model_source16d;
+/// Identity data shared by composition and the optional legacy model driver.
+pub mod model_manifest;
+/// Legacy in-memory model-driver fixture. Validation-only and never provider
+/// execution evidence.
+#[cfg(feature = "legacy-local-model-boundary")]
+pub mod model_worker_source16d;
+#[path = "source16d_host/native_app_server.rs"]
+pub mod native_app_server_source16d;
+/// Shared-feature reference neuron microbatch planning and execution.
+pub mod neuron_microbatch_source16d;
+/// Durable evidence adapter for signed terminal/usage reconciliation.
+pub mod verified_reconciliation;
+pub use neuron_microbatch_source16d::NeuronMicrobatchExecutionV1;
+pub use neuron_microbatch_source16d::NeuronMicrobatchWorkerError;
+pub use neuron_microbatch_source16d::NeuronMicrobatchWorkerV1;
+
+#[cfg(feature = "legacy-local-model-boundary")]
+mod memory_cell_driver;
+#[cfg(feature = "legacy-local-model-boundary")]
+pub use memory_cell_driver::MemoryCellBindingV1;
+#[cfg(feature = "legacy-local-model-boundary")]
+pub use memory_cell_driver::MemoryCellDriver;
+
+// Source16d classification is separate from the Current profiles registry.
+/// Closed-world public capability split for `inference.worker`.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum InferenceWorkerProfile {
+    HostedAppServerWorker,
+    LocalModelWorker,
+    LegacyReceiptBoundary,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ProfileMaturity {
+    ProductionCandidateNotActivated,
+    ExperimentalNonProduction,
+    ValidationOnly,
+}
+
+#[must_use]
+pub const fn profile_maturity(profile: InferenceWorkerProfile) -> ProfileMaturity {
+    match profile {
+        InferenceWorkerProfile::HostedAppServerWorker => {
+            ProfileMaturity::ProductionCandidateNotActivated
+        }
+        InferenceWorkerProfile::LocalModelWorker => ProfileMaturity::ExperimentalNonProduction,
+        InferenceWorkerProfile::LegacyReceiptBoundary => ProfileMaturity::ValidationOnly,
+    }
+}
 
 use std::error::Error as StdError;
 use std::fmt;
@@ -294,6 +402,9 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
     bytes.extend_from_slice(&u32::try_from(raw.len()).unwrap_or(u32::MAX).to_be_bytes());
     bytes.extend_from_slice(raw);
 }
+
+#[cfg(test)]
+mod control_actor_signed_fixture;
 
 #[cfg(test)]
 #[path = "lib_tests.rs"]

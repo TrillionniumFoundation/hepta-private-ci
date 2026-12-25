@@ -1,127 +1,149 @@
-//! Complete feature facts in the existing inference.control journal.
-//! Intents are non-authorizing. The host still owns model/source selection,
-//! live leases and independent FinalUse admission before any computation.
-//! No method dispatches a model or releases the ordinary request reservation.
+//! Durable typed observations share the control owner's file and writer lock.
+//! An intent is not proof of physical contact. Missing output never permits a
+//! second dispatch. This namespace neither issues grants nor settles quota.
+
+use std::collections::BTreeMap;
+
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
+use serde::Deserialize;
+use serde::Serialize;
 
 use super::DurableInferenceControl;
 use super::Error;
 use super::RequestRecord;
 use super::RequestState;
-use crate::NeuronFeatureObservationV1;
+use super::TerminalObservation;
+use super::complete_feature;
 use crate::NeuronFeatureReceiptV1;
 use crate::NeuronFeatureRequestV1;
+use crate::NeuronFeatureRequestViewV1;
 use crate::NeuronFeatureTerminalStatusV1;
 use crate::NeuronModelRuntimeTupleV1;
-use crate::build_neuron_feature_receipt_v1;
 use crate::neuron_feature_request_digest_v1;
-use std::collections::BTreeMap;
+use crate::verify_neuron_feature_receipt_v1;
 
 #[path = "neuron_feature_journal_codec.rs"]
 mod codec;
-use codec::Event;
-pub(super) const JOURNAL_PREFIX: &str = "neuron-feature-v1|";
-const MAX_EVENT_BYTES: usize = 64 * 1024;
+use codec::ReceiptWire;
+use codec::RequestWire;
+use codec::RuntimeWire;
 
-/// Full frozen model request and selected runtime, with an optional terminal
-/// receipt. None means unresolved, never proof that native work did not run.
+pub(super) const JOURNAL_PREFIX: &str = "neuron-feature-v1|";
+// The entire encoded event, including prefix/newline, must fit this reserve.
+const MAX_EVENT_BYTES: usize = 32 * 1024;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct NeuronFeatureJournalRecordV1 {
+pub struct NeuronFeatureDispatchV1 {
     pub request: NeuronFeatureRequestV1,
-    pub runtime: NeuronModelRuntimeTupleV1,
+    pub runtime_tuple: NeuronModelRuntimeTupleV1,
+    pub worker_id: StableId,
+    pub control_revision: u64,
+    /// Binds the original host-supplied grant; it is not an issuer signature.
+    pub resource_grant_digest: Digest32,
+    pub authority_epoch: u64,
+    pub admitted_at_ms: u64,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct NeuronFeatureRecordV1 {
+    pub dispatch: NeuronFeatureDispatchV1,
     pub receipt: Option<NeuronFeatureReceiptV1>,
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Debug, Default)]
 pub(super) struct NeuronFeatureJournal {
-    pub(super) records: BTreeMap<String, NeuronFeatureJournalRecordV1>,
+    pub(super) records: BTreeMap<String, NeuronFeatureRecordV1>,
+    pub(super) complete: complete_feature::NeuronFeatureJournal,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+enum Event {
+    Begin {
+        request: RequestWire,
+        runtime: RuntimeWire,
+        worker_id: String,
+        control_revision: u64,
+        grant_digest: String,
+        authority_epoch: u64,
+        admitted_at_ms: u64,
+    },
+    Receipt {
+        request_id: String,
+        control_revision: u64,
+        receipt: ReceiptWire,
+    },
 }
 
 impl DurableInferenceControl {
-    /// Persist before dispatch under the existing assigned request. This profile
-    /// requires its payload digest to equal the canonical feature request digest,
-    /// and its model digest to equal the selected runtime's manifest digest.
-    /// Repeated begin always conflicts: read the original record instead.
-    pub fn begin_neuron_feature(
-        &mut self,
-        now_ms: u64,
-        request: NeuronFeatureRequestV1,
-        runtime: NeuronModelRuntimeTupleV1,
-    ) -> Result<(), Error> {
-        self.require_neuron_writer()?;
-        let owner = self
-            .records
-            .get(request.request_id.as_str())
-            .ok_or(Error::RequestNotFound)?;
-        if owner.state != RequestState::Assigned
-            || now_ms >= owner.request.deadline_ms
-            || owner
-                .reservation
-                .as_ref()
-                .is_none_or(|r| now_ms >= r.valid_until_ms)
-        {
-            return Err(Error::InvalidTransition);
-        }
-        let record = NeuronFeatureJournalRecordV1 {
-            request,
-            runtime,
-            receipt: None,
-        };
-        validate_binding(&record, owner)?;
-        self.commit_neuron(Event::begin(&record))
+    /// Persist before the first physical attempt. A duplicate intent rejects;
+    /// callers must query the original record instead of attempting it again.
+    pub fn begin_neuron_feature(&mut self, dispatch: NeuronFeatureDispatchV1) -> Result<(), Error> {
+        self.require_feature_writer()?;
+        self.commit_feature(Event::Begin {
+            request: RequestWire::from(&dispatch.request),
+            runtime: RuntimeWire::from(&dispatch.runtime_tuple),
+            worker_id: dispatch.worker_id.as_str().to_string(),
+            control_revision: dispatch.control_revision,
+            grant_digest: dispatch.resource_grant_digest.to_string(),
+            authority_epoch: dispatch.authority_epoch,
+            admitted_at_ms: dispatch.admitted_at_ms,
+        })
     }
 
-    /// Build all receipt digests from the actual observed arrays/metrics with the
-    /// existing V1 builder and verifier. Caller-provided digest claims are absent.
-    /// An indeterminate observation stays pending; it cannot become a terminal
-    /// receipt or release its reserved recovery space.
-    pub fn record_neuron_feature_observation(
+    /// Save the complete validated observation before returning it. This does
+    /// not infer token/usage units or release the existing reservation.
+    pub fn record_neuron_feature_receipt(
         &mut self,
         request: &NeuronFeatureRequestV1,
-        runtime: NeuronModelRuntimeTupleV1,
-        observation: NeuronFeatureObservationV1,
-    ) -> Result<NeuronFeatureReceiptV1, Error> {
-        self.require_neuron_writer()?;
-        let record = self
+        expected_control_revision: u64,
+        receipt: &NeuronFeatureReceiptV1,
+    ) -> Result<(), Error> {
+        self.require_feature_writer()?;
+        let current = self
             .neuron_feature_record(request)?
             .ok_or(Error::RequestNotFound)?;
-        if record.runtime != runtime {
-            return Err(Error::Conflict);
-        }
-        if observation.status == NeuronFeatureTerminalStatusV1::Indeterminate {
-            return Err(Error::TerminalObservationMissing);
-        }
-        let receipt = build_neuron_feature_receipt_v1(request, runtime, observation)
-            .map_err(|_| Error::InvalidDigest("neuron observation"))?;
-        if let Some(previous) = &record.receipt {
-            return if *previous == receipt {
-                Ok(previous.clone())
+        if let Some(existing) = &current.receipt {
+            return if existing == receipt {
+                Ok(())
             } else {
                 Err(Error::Conflict)
             };
         }
-        self.commit_neuron(Event::observation(request.request_id.as_str(), &receipt))?;
-        Ok(receipt)
+        self.commit_feature(Event::Receipt {
+            request_id: request.request_id.as_str().to_string(),
+            control_revision: expected_control_revision,
+            receipt: ReceiptWire::from(receipt),
+        })
     }
 
-    /// Read only, including after process restart. An exact request is required;
-    /// no latest model selection, inference, grant, or journal append occurs.
-    pub fn neuron_feature_record(
+    /// Read only, including after the original grant or deadline expires.
+    /// None is absence of evidence, not permission to repeat physical work.
+    pub(super) fn legacy_neuron_feature_record(
         &self,
         request: &NeuronFeatureRequestV1,
-    ) -> Result<Option<&NeuronFeatureJournalRecordV1>, Error> {
-        if self.poisoned {
-            return Err(Error::WriterUnavailable);
+    ) -> Result<Option<&NeuronFeatureRecordV1>, Error> {
+        self.require_feature_writer()?;
+        neuron_feature_request_digest_v1(request).map_err(|_| Error::FeatureContract)?;
+        if self
+            .features
+            .complete
+            .records
+            .contains_key(request.request_id.as_str())
+        {
+            return Err(Error::Conflict);
         }
-        let Some(record) = self.neuron.records.get(request.request_id.as_str()) else {
+        let Some(record) = self.features.records.get(request.request_id.as_str()) else {
             return Ok(None);
         };
-        if record.request != *request {
+        if record.dispatch.request != *request {
             return Err(Error::Conflict);
         }
         Ok(Some(record))
     }
 
-    fn require_neuron_writer(&self) -> Result<(), Error> {
+    fn require_feature_writer(&self) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
@@ -129,104 +151,259 @@ impl DurableInferenceControl {
         {
             use std::os::unix::fs::PermissionsExt;
             if self.file.metadata()?.permissions().mode() & 0o077 != 0 {
-                return Err(Error::InvalidIdentity("neuron journal must be owner-only"));
+                return Err(Error::InvalidIdentity("feature journal must be owner-only"));
             }
         }
         Ok(())
     }
 
-    fn commit_neuron(&mut self, event: Event) -> Result<(), Error> {
+    fn commit_feature(&mut self, event: Event) -> Result<(), Error> {
+        let (id, next) = self.features.next_record(&event, &self.records)?;
         let encoded = format!(
             "{JOURNAL_PREFIX}{}\n",
-            serde_json::to_string(&event).map_err(|_| Error::CorruptJournal("neuron encode"))?
+            serde_json::to_string(&event).map_err(|_| Error::CorruptJournal("feature encode"))?
         );
         if encoded.len() > MAX_EVENT_BYTES {
             return Err(Error::CapacityExceeded);
         }
-        let mut next = self.neuron.clone();
-        next.apply(event, &self.records)?;
-        let reserved = self
-            .capture
-            .pending_response_bytes()
-            .checked_add(next.pending_receipt_bytes())
-            .ok_or(Error::ArithmeticOverflow)?;
-        self.append_with_reserved_bytes(&encoded, reserved)?;
-        self.neuron = next;
+        let pending = self.features.pending_response_bytes()
+            + if next.receipt.is_none() {
+                MAX_EVENT_BYTES as u64
+            } else {
+                0
+            }
+            - if self
+                .features
+                .records
+                .get(&id)
+                .is_some_and(|old| old.receipt.is_none())
+            {
+                MAX_EVENT_BYTES as u64
+            } else {
+                0
+            };
+        self.append_with_legacy_feature_budget(&encoded, pending)?;
+        self.features.records.insert(id, next);
         Ok(())
     }
 }
 
+/// The retained feature profiles and Neuron owner share a prefix. Probe only
+/// their discriminator; the selected decoder rejects duplicate and unknown fields.
+pub(super) fn is_legacy_event(json: &str) -> Result<bool, Error> {
+    #[derive(Deserialize)]
+    struct Format {
+        kind: Option<String>,
+    }
+    let format: Format =
+        serde_json::from_str(json).map_err(|_| Error::CorruptJournal("feature format"))?;
+    Ok(format.kind.is_some())
+}
+
 impl NeuronFeatureJournal {
-    pub(super) fn pending_receipt_bytes(&self) -> u64 {
+    pub(super) fn is_empty(&self) -> bool {
+        self.records.is_empty() && self.complete.records.is_empty()
+    }
+
+    pub(super) fn pending_response_bytes(&self) -> u64 {
         self.records
             .values()
-            .filter(|r| r.receipt.is_none())
+            .filter(|record| record.receipt.is_none())
             .count() as u64
             * MAX_EVENT_BYTES as u64
+            + self.complete.pending_receipt_bytes()
     }
 
     pub(super) fn replay(
         &mut self,
         json: &str,
-        owners: &BTreeMap<String, RequestRecord>,
+        controls: &BTreeMap<String, RequestRecord>,
     ) -> Result<(), Error> {
-        if json.len() > MAX_EVENT_BYTES - JOURNAL_PREFIX.len() - 1 {
+        if complete_feature::is_event(json)? {
+            return self.complete.replay(json, controls, &self.records);
+        }
+        if json.len() + JOURNAL_PREFIX.len() + 1 > MAX_EVENT_BYTES {
             return Err(Error::CapacityExceeded);
         }
-        let event =
-            serde_json::from_str(json).map_err(|_| Error::CorruptJournal("neuron decode"))?;
-        self.apply(event, owners)
+        let event: Event =
+            serde_json::from_str(json).map_err(|_| Error::CorruptJournal("feature decode"))?;
+        let (id, next) = self.next_record(&event, controls)?;
+        self.records.insert(id, next);
+        Ok(())
     }
 
-    fn apply(
-        &mut self,
-        event: Event,
-        owners: &BTreeMap<String, RequestRecord>,
-    ) -> Result<(), Error> {
+    fn next_record(
+        &self,
+        event: &Event,
+        controls: &BTreeMap<String, RequestRecord>,
+    ) -> Result<(String, NeuronFeatureRecordV1), Error> {
         match event {
-            Event::Begin { frozen } => {
-                let record = frozen.decode()?;
-                let id = record.request.request_id.as_str();
-                let owner = owners.get(id).ok_or(Error::RequestNotFound)?;
-                validate_binding(&record, owner)?;
-                if owner.state != RequestState::Assigned || self.records.contains_key(id) {
-                    return Err(Error::Conflict);
-                }
-                self.records.insert(id.to_string(), record);
-            }
-            Event::Observation {
-                request_id,
-                observed,
+            Event::Begin {
+                request,
+                runtime,
+                worker_id,
+                control_revision,
+                grant_digest,
+                authority_epoch,
+                admitted_at_ms,
             } => {
-                let record = self
-                    .records
-                    .get_mut(&request_id)
-                    .ok_or(Error::RequestNotFound)?;
-                let receipt = observed.decode(record)?;
-                if record.receipt.is_some() {
+                let dispatch = NeuronFeatureDispatchV1 {
+                    request: request.clone().decode()?,
+                    runtime_tuple: runtime.clone().decode()?,
+                    worker_id: StableId::new(worker_id.clone())
+                        .map_err(|_| Error::FeatureContract)?,
+                    control_revision: *control_revision,
+                    resource_grant_digest: grant_digest
+                        .parse()
+                        .map_err(|_| Error::FeatureContract)?,
+                    authority_epoch: *authority_epoch,
+                    admitted_at_ms: *admitted_at_ms,
+                };
+                let id = dispatch.request.request_id.as_str().to_string();
+                if self.records.contains_key(&id) || self.complete.records.contains_key(&id) {
                     return Err(Error::Conflict);
                 }
-                record.receipt = Some(receipt);
+                let control = controls.get(&id).ok_or(Error::RequestNotFound)?;
+                if control.revision != dispatch.control_revision {
+                    return Err(Error::StaleRevision);
+                }
+                if control.state != RequestState::Assigned {
+                    return Err(Error::InvalidTransition);
+                }
+                validate_dispatch(&dispatch, control)?;
+                Ok((
+                    id,
+                    NeuronFeatureRecordV1 {
+                        dispatch,
+                        receipt: None,
+                    },
+                ))
             }
+            Event::Receipt {
+                request_id,
+                control_revision,
+                receipt,
+            } => {
+                let mut next = self
+                    .records
+                    .get(request_id)
+                    .cloned()
+                    .ok_or(Error::RequestNotFound)?;
+                let control = controls.get(request_id).ok_or(Error::RequestNotFound)?;
+                if control.revision != *control_revision {
+                    return Err(Error::StaleRevision);
+                }
+                // A generic terminal record retains only an output digest claim,
+                // not the complete observation needed to reconcile new vectors.
+                if !matches!(
+                    control.state,
+                    RequestState::Assigned | RequestState::Cancelling
+                ) {
+                    return Err(Error::InvalidTransition);
+                }
+                if next.receipt.is_some() {
+                    return Err(Error::Conflict);
+                }
+                let receipt = receipt.clone().decode()?;
+                verify_neuron_feature_receipt_v1(&next.dispatch.request, &receipt)
+                    .map_err(|_| Error::FeatureContract)?;
+                if receipt.runtime_tuple != next.dispatch.runtime_tuple {
+                    return Err(Error::FeatureContract);
+                }
+                next.receipt = Some(receipt);
+                Ok((request_id.clone(), next))
+            }
+        }
+    }
+
+    pub(super) fn validate_settlement(
+        &self,
+        request_id: &str,
+        observation: &TerminalObservation,
+    ) -> Result<(), Error> {
+        if observation.request_id != request_id {
+            return Err(Error::Conflict);
+        }
+        let Some(receipt) = self
+            .records
+            .get(request_id)
+            .and_then(|record| record.receipt.as_ref())
+            .or_else(|| {
+                self.complete
+                    .records
+                    .get(request_id)
+                    .and_then(|record| record.receipt.as_ref())
+            })
+        else {
+            return Ok(());
+        };
+        let status = match receipt.status {
+            NeuronFeatureTerminalStatusV1::Succeeded => Some(RequestState::Completed),
+            NeuronFeatureTerminalStatusV1::Failed => Some(RequestState::Failed),
+            NeuronFeatureTerminalStatusV1::Cancelled => Some(RequestState::Cancelled),
+            NeuronFeatureTerminalStatusV1::Indeterminate => None,
+        };
+        let output = (receipt.status == NeuronFeatureTerminalStatusV1::Succeeded)
+            .then(|| receipt.output_digest.to_string());
+        if observation.terminal_observed != status.is_some()
+            || observation.terminal_status != status
+            || observation.output_digest != output
+        {
+            return Err(Error::Conflict);
         }
         Ok(())
     }
 }
 
-fn validate_binding(
-    record: &NeuronFeatureJournalRecordV1,
-    owner: &RequestRecord,
+fn validate_dispatch(
+    dispatch: &NeuronFeatureDispatchV1,
+    control: &RequestRecord,
 ) -> Result<(), Error> {
-    let digest = neuron_feature_request_digest_v1(&record.request)
-        .map_err(|_| Error::InvalidDigest("neuron request"))?;
-    crate::neuron_feature::validate_runtime_tuple(&(&record.request).into(), &record.runtime)
-        .map_err(|_| Error::InvalidDigest("neuron runtime"))?;
-    if owner.request.request_id != record.request.request_id.as_str()
-        || owner.request.payload_digest != digest.to_string()
-        || owner.request.model_digest != record.runtime.model_manifest_digest.to_string()
-        || owner.assignment.is_none()
-        || owner.reservation.is_none()
+    let request = &dispatch.request;
+    neuron_feature_request_digest_v1(request).map_err(|_| Error::FeatureContract)?;
+    crate::neuron_feature::validate_runtime_tuple(
+        &NeuronFeatureRequestViewV1::from(request),
+        &dispatch.runtime_tuple,
+    )
+    .map_err(|_| Error::FeatureContract)?;
+    let reservation = control
+        .reservation
+        .as_ref()
+        .ok_or(Error::ReservationMismatch)?;
+    let assignment = control
+        .assignment
+        .as_ref()
+        .ok_or(Error::AssignmentMismatch)?;
+    if dispatch.resource_grant_digest.is_zero()
+        || dispatch.authority_epoch != reservation.authority_epoch
+        || dispatch.worker_id.as_str() != assignment.worker_id
+        || request.generation.get() != assignment.worker_generation
+        || dispatch.runtime_tuple.model_manifest_digest.to_string() != control.request.model_digest
     {
+        return Err(Error::AssignmentMismatch);
+    }
+    if dispatch.admitted_at_ms >= control.request.deadline_ms
+        || dispatch.admitted_at_ms >= reservation.valid_until_ms
+    {
+        return Err(Error::InvalidTime);
+    }
+    // Exact existing worker V1 payload framing, including the full Q24 input.
+    let mut bytes = b"hepta.infer-worker.neuron-feature-request.v1".to_vec();
+    bytes.extend_from_slice(control.request.model_digest.as_bytes());
+    for digest in [
+        request.encoder_digest,
+        request.head_digest,
+        request.weights_digest,
+        request.input_digest,
+    ] {
+        bytes.extend_from_slice(digest.to_string().as_bytes());
+    }
+    bytes.extend_from_slice(&(request.feature_vector_q24.len() as u64).to_be_bytes());
+    for value in &request.feature_vector_q24 {
+        bytes.extend_from_slice(&value.to_be_bytes());
+    }
+    bytes.extend_from_slice(&(request.expected_output_width as u64).to_be_bytes());
+    if Digest32::of_bytes(&bytes).to_string() != control.request.payload_digest {
         return Err(Error::Conflict);
     }
     Ok(())

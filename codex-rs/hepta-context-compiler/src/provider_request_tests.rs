@@ -106,7 +106,7 @@ fn snapshot(
         observed_unix_ms,
         revocation_epoch,
         revoked,
-        true,
+        /*revocation_set_complete*/ true,
         predecessor,
     )
     .unwrap_or_else(|error| panic!("valid snapshot: {error}"))
@@ -114,7 +114,13 @@ fn snapshot(
 
 fn verified_snapshot() -> VerifiedAdmissionSnapshotV2 {
     verify_admission_snapshot_v2(
-        snapshot("snapshot:1", 10, 1, None, Vec::new()),
+        snapshot(
+            "snapshot:1",
+            /*observed_unix_ms*/ 10,
+            /*revocation_epoch*/ 1,
+            /*predecessor*/ None,
+            Vec::new(),
+        ),
         &AdmissionVerifier,
     )
     .unwrap_or_else(|error| panic!("verified snapshot: {error}"))
@@ -142,12 +148,12 @@ fn candidate(
             authority_domain_digest: digest("authority-domain"),
             contains_secret: false,
         },
-        1,
-        10_000,
+        /*issued_unix_ms*/ 1,
+        /*expires_unix_ms*/ 10_000,
     )
     .unwrap_or_else(|error| panic!("admission record: {error}"));
     let admission = verify_admission_v2(admission, snapshot, &AdmissionVerifier)
-        .unwrap_or_else(|error| panic!("verified admission: {error}"));
+        .unwrap_or_else(|_| panic!("verified admission"));
     (
         ContextCandidateV2 {
             item_id: item_id.clone(),
@@ -198,7 +204,7 @@ fn fixture() -> Fixture {
         candidates: vec![candidate],
         mandatory_groups: Vec::new(),
     })
-    .unwrap_or_else(|error| panic!("compile: {error}"));
+    .unwrap_or_else(|_| panic!("compile"));
     let canonical = record_canonical_serialization_v2(
         &compiled,
         &profile(),
@@ -217,8 +223,8 @@ fn fixture() -> Fixture {
     .unwrap_or_else(|error| panic!("attachment: {error}"));
     let successor_raw = snapshot(
         "snapshot:2",
-        20,
-        2,
+        /*observed_unix_ms*/ 20,
+        /*revocation_epoch*/ 2,
         Some(predecessor.snapshot_digest()),
         Vec::new(),
     );
@@ -261,7 +267,7 @@ fn exact_request_proof(fixture: &Fixture) -> ProviderFinalRequestProofV2 {
     let segments = vec![
         segment(
             final_request,
-            0,
+            /*offset*/ 0,
             selected_start,
             ProviderRequestSegmentKindV2::TypedFraming {
                 framing_type: id("responses-json-prefix"),
@@ -304,7 +310,7 @@ fn exact_request_proof(fixture: &Fixture) -> ProviderFinalRequestProofV2 {
             provider: "provider-a".to_owned(),
             model: "model-a".to_owned(),
         },
-        30,
+        /*prepared_at_unix_ms*/ 30,
     )
     .unwrap_or_else(|error| panic!("provider request proof: {error}"))
 }
@@ -393,7 +399,12 @@ fn final_request_segment_map_rejects_gaps_duplicates_and_digest_tampering() {
     };
 
     let gap = vec![
-        segment(final_request, 0, selected_start - 1, framing.clone()),
+        segment(
+            final_request,
+            /*offset*/ 0,
+            selected_start - 1,
+            framing.clone(),
+        ),
         segment(
             final_request,
             selected_start,
@@ -413,9 +424,19 @@ fn final_request_segment_map_rejects_gaps_duplicates_and_digest_tampering() {
     );
 
     let duplicate = vec![
-        segment(final_request, 0, selected_start, framing),
-        segment(final_request, selected_start, 2, selected.clone()),
-        segment(final_request, selected_start + 2, 3, selected),
+        segment(final_request, /*offset*/ 0, selected_start, framing),
+        segment(
+            final_request,
+            selected_start,
+            /*length*/ 2,
+            selected.clone(),
+        ),
+        segment(
+            final_request,
+            selected_start + 2,
+            /*length*/ 3,
+            selected,
+        ),
         segment(
             final_request,
             suffix_start,
@@ -439,7 +460,13 @@ fn final_request_segment_map_rejects_gaps_duplicates_and_digest_tampering() {
 #[test]
 fn typed_snapshot_successor_rejects_reset_and_revocation_resurrection() {
     let predecessor = verified_snapshot();
-    let reset = snapshot("snapshot:reset", 20, 2, None, Vec::new());
+    let reset = snapshot(
+        "snapshot:reset",
+        /*observed_unix_ms*/ 20,
+        /*revocation_epoch*/ 2,
+        /*predecessor*/ None,
+        Vec::new(),
+    );
     assert!(
         verify_typed_admission_snapshot_successor_v2(reset, &predecessor, &AdmissionVerifier)
             .is_err()
@@ -448,9 +475,9 @@ fn typed_snapshot_successor_rejects_reset_and_revocation_resurrection() {
     let revoked = verify_admission_snapshot_v2(
         snapshot(
             "snapshot:revoked",
-            20,
-            2,
-            None,
+            /*observed_unix_ms*/ 20,
+            /*revocation_epoch*/ 2,
+            /*predecessor*/ None,
             vec![id("admission:item:developer")],
         ),
         &AdmissionVerifier,
@@ -458,8 +485,8 @@ fn typed_snapshot_successor_rejects_reset_and_revocation_resurrection() {
     .expect("verified revoked predecessor");
     let resurrection = snapshot(
         "snapshot:resurrection",
-        30,
-        3,
+        /*observed_unix_ms*/ 30,
+        /*revocation_epoch*/ 3,
         Some(revoked.snapshot_digest()),
         Vec::new(),
     );
@@ -503,7 +530,7 @@ fn exact_final_request_identity_is_durable_and_receipt_bound() {
         ProviderBoundTerminalV2::Completed {
             terminal_evidence_digest: digest("terminal-evidence"),
         },
-        40,
+        /*observed_at_unix_ms*/ 40,
     )
     .expect("terminal receipt");
     receipt
@@ -566,4 +593,499 @@ fn final_request_receipt_changes_after_a_single_byte_mutation() {
             "length {length}"
         );
     }
+}
+
+fn proof_with_tokenizer(
+    fixture: &Fixture,
+    tokenizer: &impl ExactProviderRequestTokenizerV2,
+) -> ProviderFinalRequestProofV2 {
+    let final_request = b"prefix-alpha-suffix";
+    let selected_start = b"prefix-".len();
+    let selected_len = b"alpha".len();
+    let suffix_start = selected_start + selected_len;
+    let segments = vec![
+        segment(
+            final_request,
+            0,
+            selected_start,
+            ProviderRequestSegmentKindV2::TypedFraming {
+                framing_type: id("responses-json-prefix"),
+                framing_policy_digest: digest("responses-json-v1"),
+            },
+        ),
+        segment(
+            final_request,
+            selected_start,
+            selected_len,
+            ProviderRequestSegmentKindV2::SelectedContextItem {
+                item_id: id("item:developer"),
+                source_content_digest: digest("alpha"),
+            },
+        ),
+        segment(
+            final_request,
+            suffix_start,
+            final_request.len() - suffix_start,
+            ProviderRequestSegmentKindV2::HostCanonicalMaterial {
+                material_type: id("responses-json-suffix"),
+                semantic_digest: digest("host-request-semantics"),
+            },
+        ),
+    ];
+    ProviderFinalRequestProofV2::from_exact_request(
+        id("proof:provider-request"),
+        fixture.attachment.attachment_digest(),
+        fixture
+            .canonical
+            .serialized_context()
+            .receipt()
+            .payload_digest(),
+        fixture.canonical.coverage_digest(),
+        digest("wire-semantic-request"),
+        final_request,
+        segments,
+        &fixture.selected,
+        tokenizer,
+        30,
+    )
+    .unwrap_or_else(|error| panic!("provider request proof: {error}"))
+}
+
+fn preparation_with(
+    fixture: &Fixture,
+    proof: ProviderFinalRequestProofV2,
+) -> Result<ProviderBoundDeliveryPreparationV2, ProviderRequestProofErrorV2> {
+    prepare_provider_bound_delivery_v2(
+        &fixture.compiled,
+        fixture.canonical.serialized_context(),
+        &fixture.attachment,
+        &profile(),
+        &fixture.successor,
+        proof,
+        id("preparation:checked"),
+    )
+}
+
+#[test]
+fn canonical_serialization_rejects_duplicate_realizations() {
+    let fixture = fixture();
+    let (_, realization) = candidate(
+        "item:developer",
+        ContextRoleV2::TrustedInstruction,
+        b"alpha",
+        &fixture.predecessor,
+    );
+    assert!(
+        record_canonical_serialization_v2(
+            &fixture.compiled,
+            &profile(),
+            id("serialization:duplicate"),
+            vec![realization.clone(), realization],
+            &ByteTokenizer,
+        )
+        .is_err()
+    );
+}
+
+struct OversizedTokenCount;
+
+impl ExactProviderRequestTokenizerV2 for OversizedTokenCount {
+    fn identity(&self) -> Result<ExactTokenizerIdentityV2, ProviderRequestProofErrorV2> {
+        FinalByteTokenizer {
+            provider: "provider-a".to_owned(),
+            model: "model-a".to_owned(),
+        }
+        .identity()
+    }
+    fn count_final_request_tokens(
+        &self,
+        _bytes: &[u8],
+    ) -> Result<u64, ProviderRequestProofErrorV2> {
+        Ok(profile().maximum_context_tokens + 1)
+    }
+}
+
+#[test]
+fn provider_preparation_checks_model_identity_and_final_token_budget() {
+    let fixture = fixture();
+    for (provider, model) in [("other-provider", "model-a"), ("provider-a", "other-model")] {
+        let proof = proof_with_tokenizer(
+            &fixture,
+            &FinalByteTokenizer {
+                provider: provider.to_owned(),
+                model: model.to_owned(),
+            },
+        );
+        assert_eq!(
+            preparation_with(&fixture, proof),
+            Err(ProviderRequestProofErrorV2::Context(
+                ContextCompilerV2Error::ProviderModelProfileMismatch
+            )),
+        );
+    }
+    let proof = proof_with_tokenizer(&fixture, &OversizedTokenCount);
+    assert_eq!(
+        preparation_with(&fixture, proof),
+        Err(
+            ProviderRequestProofErrorV2::FinalRequestTokenBudgetExceeded {
+                token_count: profile().maximum_context_tokens + 1,
+                token_budget: profile().maximum_context_tokens,
+            }
+        ),
+    );
+}
+
+#[test]
+fn provider_preparation_requires_the_attachment_snapshot_successor() {
+    let fixture = fixture();
+    let other = verify_admission_snapshot_v2(
+        snapshot("snapshot:other", 11, 1, None, Vec::new()),
+        &AdmissionVerifier,
+    )
+    .expect("separate verified predecessor");
+    let successor = verify_typed_admission_snapshot_successor_v2(
+        snapshot(
+            "snapshot:other-successor",
+            21,
+            2,
+            Some(other.snapshot_digest()),
+            Vec::new(),
+        ),
+        &other,
+        &AdmissionVerifier,
+    )
+    .expect("separate verified successor");
+    assert_eq!(
+        prepare_provider_bound_delivery_v2(
+            &fixture.compiled,
+            fixture.canonical.serialized_context(),
+            &fixture.attachment,
+            &profile(),
+            &successor,
+            exact_request_proof(&fixture),
+            id("preparation:wrong-predecessor"),
+        ),
+        Err(ProviderRequestProofErrorV2::SnapshotPredecessorMismatch),
+    );
+}
+
+struct VerifiedDeliveryFixture {
+    reject: bool,
+    recorded_at_unix_ms: u64,
+}
+
+impl crate::ContextProviderDeliveryVerifierV2 for VerifiedDeliveryFixture {
+    fn verifier_digest(&self) -> Digest32 {
+        digest("delivery-verifier")
+    }
+
+    fn verify_delivery(
+        &self,
+        receipt: &codex_hepta_contracts::ProviderInvocationReceipt,
+        preparation: &crate::ContextDeliveryPreparationV2,
+    ) -> Result<crate::ContextProviderDeliveryDecisionV2, String> {
+        if self.reject {
+            return Err("fixture verifier rejected the receipt".to_owned());
+        }
+        let expected = codex_hepta_contracts::Sha256Digest::for_bytes(
+            preparation.preparation_digest().as_array(),
+        );
+        if receipt
+            .intent
+            .binding
+            .ephemeral_input_witness_sha256
+            .as_ref()
+            != Some(&expected)
+        {
+            return Err("fixture preparation witness mismatch".to_owned());
+        }
+        Ok(crate::ContextProviderDeliveryDecisionV2 {
+            evidence_digest: digest("verified-delivery-evidence"),
+            recorded_at_unix_ms: self.recorded_at_unix_ms,
+        })
+    }
+}
+
+fn provider_evidence(
+    fixture: &Fixture,
+    preparation: &ProviderBoundDeliveryPreparationV2,
+    wire: codex_hepta_contracts::Sha256Digest,
+) -> codex_hepta_contracts::ProviderInvocationReceipt {
+    use codex_hepta_contracts::PROVIDER_EVIDENCE_SCHEMA_VERSION;
+    use codex_hepta_contracts::ProviderInvocationIntent;
+    use codex_hepta_contracts::ProviderInvocationReceipt;
+    use codex_hepta_contracts::ProviderRequestBinding;
+    use codex_hepta_contracts::ProviderRequestKind;
+    use codex_hepta_contracts::ProviderTerminal;
+    use codex_hepta_contracts::ProviderTransport;
+    use codex_hepta_contracts::Sha256Digest;
+    let binding = ProviderRequestBinding {
+        schema_version: PROVIDER_EVIDENCE_SCHEMA_VERSION,
+        thread_id: "thread-1".to_owned(),
+        turn_id: "turn-1".to_owned(),
+        host_request_binding_id_sha256: Sha256Digest::for_bytes(b"host-request"),
+        request_kind: ProviderRequestKind::Turn,
+        provider_id: "provider-a".to_owned(),
+        provider_config_sha256: Sha256Digest::for_bytes(b"provider-config"),
+        model: "model-a".to_owned(),
+        transport: ProviderTransport::Http,
+        endpoint_sha256: Sha256Digest::for_bytes(b"/responses"),
+        logical_request_sha256: Sha256Digest::for_bytes(b"logical-request"),
+        wire_semantic_sha256: wire,
+        ephemeral_input_sha256: Some(Sha256Digest::for_bytes(
+            fixture.canonical.serialized_context().payload(),
+        )),
+        ephemeral_input_witness_sha256: Some(Sha256Digest::for_bytes(
+            preparation
+                .context_preparation()
+                .preparation_digest()
+                .as_array(),
+        )),
+        previous_response_id_sha256: None,
+        generate: true,
+    };
+    ProviderInvocationReceipt::new(
+        ProviderInvocationIntent::for_host_attempt_id("host-attempt-1", binding),
+        ProviderTerminal::Completed {
+            response_id_sha256: Sha256Digest::for_bytes(b"response"),
+            response_items_sha256: Sha256Digest::for_bytes(b"items"),
+            token_usage_sha256: Sha256Digest::for_bytes(b"usage"),
+            end_turn: Some(true),
+        },
+    )
+}
+
+#[test]
+fn verified_provider_delivery_binds_owner_evidence_to_the_final_request_proof() {
+    use crate::observe_provider_bound_delivery_v2;
+    use codex_hepta_contracts::Sha256Digest;
+    let fixture = fixture();
+    let preparation =
+        preparation_with(&fixture, exact_request_proof(&fixture)).expect("preparation");
+    let evidence = provider_evidence(
+        &fixture,
+        &preparation,
+        Sha256Digest::for_bytes(b"wire-semantic-request"),
+    );
+    let receipt = observe_provider_bound_delivery_v2(
+        &preparation,
+        &fixture.compiled,
+        &fixture.canonical,
+        &fixture.attachment,
+        &profile(),
+        id("delivery:verified"),
+        &evidence,
+        &VerifiedDeliveryFixture {
+            reject: false,
+            recorded_at_unix_ms: 31,
+        },
+        /*observed_unix_ms*/ 32,
+    )
+    .expect("verified provider-bound delivery");
+    receipt
+        .validate_for(
+            &preparation,
+            &fixture.compiled,
+            &fixture.canonical,
+            &fixture.attachment,
+            &profile(),
+        )
+        .expect("bound receipt");
+    assert_eq!(
+        receipt.preparation_digest(),
+        preparation.preparation_digest()
+    );
+    assert!(!receipt.authority().grants_any());
+    assert!(!receipt.receipt_digest().is_zero());
+
+    let wrong_wire = provider_evidence(
+        &fixture,
+        &preparation,
+        Sha256Digest::for_bytes(b"other-wire"),
+    );
+    assert_eq!(
+        observe_provider_bound_delivery_v2(
+            &preparation,
+            &fixture.compiled,
+            &fixture.canonical,
+            &fixture.attachment,
+            &profile(),
+            id("delivery:wrong-wire"),
+            &wrong_wire,
+            &VerifiedDeliveryFixture {
+                reject: false,
+                recorded_at_unix_ms: 31
+            },
+            /*observed_unix_ms*/ 32,
+        ),
+        Err(ProviderRequestProofErrorV2::FinalRequestMismatch),
+    );
+    assert!(
+        observe_provider_bound_delivery_v2(
+            &preparation,
+            &fixture.compiled,
+            &fixture.canonical,
+            &fixture.attachment,
+            &profile(),
+            id("delivery:rejected-evidence"),
+            &evidence,
+            &VerifiedDeliveryFixture {
+                reject: true,
+                recorded_at_unix_ms: 31
+            },
+            /*observed_unix_ms*/ 32,
+        )
+        .is_err()
+    );
+}
+
+#[test]
+fn verified_provider_delivery_rejects_owner_evidence_before_final_request_preparation() {
+    use codex_hepta_contracts::Sha256Digest;
+
+    let fixture = fixture();
+    let preparation = preparation_with(&fixture, exact_request_proof(&fixture))
+        .expect("provider-bound preparation");
+    assert_eq!(preparation.final_request_proof().prepared_at_unix_ms(), 30);
+    let evidence = provider_evidence(
+        &fixture,
+        &preparation,
+        Sha256Digest::for_bytes(b"wire-semantic-request"),
+    );
+    let verifier = VerifiedDeliveryFixture {
+        reject: false,
+        recorded_at_unix_ms: 29,
+    };
+    // This is a valid context-only receipt: its record follows the admission
+    // snapshot. The final provider request adds the later preparation boundary.
+    crate::observe_delivery(
+        preparation.context_preparation(),
+        &fixture.attachment,
+        fixture.canonical.serialized_context(),
+        &profile(),
+        id("delivery:context-only-before-request"),
+        &evidence,
+        &verifier,
+        /*observed_unix_ms*/ 32,
+    )
+    .expect("earlier context-only boundary");
+    assert_eq!(
+        crate::observe_provider_bound_delivery_v2(
+            &preparation,
+            &fixture.compiled,
+            &fixture.canonical,
+            &fixture.attachment,
+            &profile(),
+            id("delivery:owner-evidence-before-request"),
+            &evidence,
+            &verifier,
+            /*observed_unix_ms*/ 32,
+        ),
+        Err(ProviderRequestProofErrorV2::InvalidTime),
+    );
+}
+
+#[test]
+fn canonical_context_segment_map_rejects_gap_overlap_length_and_digest_mutations() {
+    let fixture = fixture();
+    let canonical = &fixture.canonical;
+    for index in 0..canonical.segments.len() {
+        let mut gap = canonical.clone();
+        gap.segments[index].offset += 1;
+        assert!(
+            gap.validate_for(&fixture.compiled, &profile()).is_err(),
+            "gap at segment {index}"
+        );
+
+        if let Some(offset) = canonical.segments[index].offset.checked_sub(1) {
+            let mut overlap = canonical.clone();
+            overlap.segments[index].offset = offset;
+            assert!(
+                overlap.validate_for(&fixture.compiled, &profile()).is_err(),
+                "overlap at segment {index}"
+            );
+        }
+
+        let mut length = canonical.clone();
+        length.segments[index].length += 1;
+        assert!(
+            length.validate_for(&fixture.compiled, &profile()).is_err(),
+            "length at segment {index}"
+        );
+
+        let mut digest_mutation = canonical.clone();
+        digest_mutation.segments[index].encoded_digest =
+            digest(&format!("segment-mutation:{index}"));
+        assert!(
+            digest_mutation
+                .validate_for(&fixture.compiled, &profile())
+                .is_err(),
+            "digest at segment {index}"
+        );
+    }
+}
+
+struct AppendingContextFixture;
+
+impl ContextSerializerV2 for AppendingContextFixture {
+    fn serializer_digest(&self) -> Digest32 {
+        profile().serializer_digest
+    }
+    fn template_digest(&self) -> Digest32 {
+        profile().template_digest
+    }
+    fn tool_schema_digest(&self) -> Digest32 {
+        profile().tool_schema_digest
+    }
+
+    fn serialize(
+        &self,
+        items: &[ContextRealizedItemV2],
+    ) -> Result<Vec<u8>, ContextCompilerV2Error> {
+        let mut payload = items
+            .iter()
+            .flat_map(|item| item.content.iter().copied())
+            .collect::<Vec<_>>();
+        payload.extend_from_slice(b"UNDECLARED");
+        Ok(payload)
+    }
+}
+
+#[test]
+fn canonical_serialization_uses_only_declared_context_items() {
+    let fixture = fixture();
+    let (_, realization) = candidate(
+        "item:developer",
+        ContextRoleV2::TrustedInstruction,
+        b"alpha",
+        &fixture.predecessor,
+    );
+    let caller_serialized = record_serialization(
+        &fixture.compiled,
+        &profile(),
+        id("serialization:caller-appended-fixture"),
+        vec![realization.clone()],
+        &AppendingContextFixture,
+        &ByteTokenizer,
+    )
+    .expect("caller-controlled serializer fixture");
+    assert!(caller_serialized.payload().ends_with(b"UNDECLARED"));
+    let canonical = record_canonical_serialization_v2(
+        &fixture.compiled,
+        &profile(),
+        id("serialization:compiler-owned-fixture"),
+        vec![realization],
+        &ByteTokenizer,
+    )
+    .expect("compiler-owned canonical serializer");
+    assert!(
+        !canonical
+            .serialized_context()
+            .payload()
+            .windows(b"UNDECLARED".len())
+            .any(|window| window == b"UNDECLARED")
+    );
+    canonical
+        .validate_for(&fixture.compiled, &profile())
+        .expect("canonical context");
 }

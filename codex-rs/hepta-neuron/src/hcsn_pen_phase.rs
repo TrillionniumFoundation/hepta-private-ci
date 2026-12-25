@@ -150,7 +150,7 @@ impl HcsnPenPhaseV1 {
         let mut output = [0_f32; WIDTH];
         let mut spike_count = 0;
         let decay = (-0.2_f64).exp() as f32;
-        for point in points.chunks_exact(2) {
+        for point in points.as_chunks::<2>().0 {
             let x = (f32::from(point[0]) - self.mean[0]) / self.sd[0];
             let y = (f32::from(point[1]) - self.mean[1]) / self.sd[1];
             for j in 0..WIDTH {

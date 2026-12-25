@@ -8,7 +8,14 @@ publish = false
 [lib]
 name = "codex_hepta_bellman_operator"
 path = "src/lib.rs"
-doctest = false
+doctest = true
+
+[features]
+default = []
+# Original source16d optional target/V2 APIs in legacy_source16d_v1.
+compatibility-api = []
+# Enables the real structural qualification API in authoritative::compatibility.
+qualification-unverified-input = []
 
 [lints]
 workspace = true
@@ -19,3 +26,7 @@ codex-hepta-types = { path = "../hepta-types" }
 
 [dev-dependencies]
 ed25519-dalek = { workspace = true }
+
+[[test]]
+name = "source16d_compatibility"
+required-features = ["compatibility-api"]

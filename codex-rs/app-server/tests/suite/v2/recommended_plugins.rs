@@ -16,7 +16,6 @@ use core_test_support::responses;
 use serde_json::Value;
 use serde_json::json;
 use std::time::Duration;
-use tempfile::TempDir;
 use tokio::time::timeout;
 use wiremock::Mock;
 use wiremock::ResponseTemplate;
@@ -79,7 +78,7 @@ async fn recommended_plugins_after_external_login(
     ]);
     let responses_mock = responses::mount_sse_once(&server, response).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_mock_responses_config_toml_with_chatgpt_base_url(
         codex_home.path(),
         &server.uri(),

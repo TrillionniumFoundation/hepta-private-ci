@@ -78,7 +78,7 @@ impl NativeDurableTerminalLearningV1 {
         let record = match control.native_capture_record(request_id) {
             Ok(Some(record)) => record.clone(),
             Ok(None) => return no_attempt("no durable capture attempt exists"),
-            Err(error) => return journal_unavailable(None, error.to_string()),
+            Err(error) => return journal_unavailable(/*attempt_id*/ None, error.to_string()),
         };
         let attempt_id = record.request.attempt_id.clone();
         match self
@@ -269,7 +269,7 @@ impl AppServerModelDriver {
             Err(error) => {
                 return Ok(NativeDurableLearningRunOutputV1 {
                     output,
-                    capture: journal_unavailable(None, error.to_string()),
+                    capture: journal_unavailable(/*attempt_id*/ None, error.to_string()),
                 });
             }
         }

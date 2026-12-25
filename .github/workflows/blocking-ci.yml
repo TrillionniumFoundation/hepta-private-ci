@@ -1,22 +1,19 @@
 name: blocking-ci
-
 on:
   pull_request: {}
   push:
-    branches: [main]
-
+    branches:
+      - main
 concurrency:
-  group: blocking-ci-${{ github.event.pull_request.head.ref || github.ref_name }}
+  group: blocking-ci::${{ github.event.pull_request.head.repo.full_name || github.repository }}::${{ github.event.pull_request.number || github.ref_name }}::${{ github.event.pull_request.head.sha || 'main' }}
   cancel-in-progress: true
-
 permissions:
   contents: read
-
 jobs:
   scope:
     name: Select blocking CI scope
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     outputs:
       inference: ${{ steps.scope.outputs.inference }}
       effects: ${{ steps.scope.outputs.effects }}
@@ -27,21 +24,30 @@ jobs:
       derived: ${{ steps.scope.outputs.derived }}
       full_repo: ${{ steps.scope.outputs.full_repo }}
       windows_wal: ${{ steps.scope.outputs.windows_wal }}
+      memory_federation: ${{ steps.scope.outputs.memory_federation }}
+      ndu_v6: ${{ steps.ndu_v6.outputs.selected }}
     steps:
       - name: Checkout exact candidate
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
           persist-credentials: false
-
       - name: Fetch exact base snapshot for dependency selection
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/hepta_ci_history.py --with-blobs --commit "$BASE_SHA"
-
+      - name: Prepare exact comparison trees
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_trees.py --base "$BASE_SHA" --head "$HEAD_SHA"
       - name: Select dependency impact
         id: scope
         env:
@@ -51,9 +57,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies
+          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.tests.test_hepta_ci_v8_selection scripts.test_hepta_ci_history scripts.tests.test_hepta_ci_trees
+          python3 -m unittest -v scripts.test_hepta_ndu_portfolio_ci
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
+          python3 scripts/hepta-ndu-source-policy.py
           python3 .github/scripts/test_hepta_blocking_ci_fanin.py
+          python3 .github/scripts/test_hepta_blocking_ci_union_fanin.py
           python3 .github/scripts/test_hepta_runner_disk.py
           python3 -m unittest discover -s qa/hepta-p0-p7-readiness -p 'test_*.py' -v
           args=(--head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT")
@@ -63,7 +72,44 @@ jobs:
             args+=(--full)
           fi
           python3 scripts/hepta_ci_scope.py "${args[@]}"
-
+      - name: Test NEU-1 model-bakeoff evidence gates (no weights)
+        shell: bash
+        run: python3 -m unittest discover -v -s qualification/neuron-model-bakeoff -p 'test_*.py'
+      - name: Select v6 rollout and native dependency changes
+        id: ndu_v6
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          NATIVE_SCOPE: ${{ steps.scope.outputs.native }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from scripts.hepta_ci_scope import changed_paths
+          native_scope = os.environ["NATIVE_SCOPE"]
+          if native_scope not in {"true", "false"}:
+              raise ValueError("native scope must be a validated boolean output")
+          prefixes = (
+              "experiments/multimodal_output_portfolio/", "codex-rs/hepta-ndu/",
+              "codex-rs/hepta-types/", "codex-rs/hepta-contracts/", "codex-rs/.cargo/",
+              "codex-rs/hepta-infer-core/", "codex-rs/hepta-infer-worker-host/",
+              "codex-rs/hepta-agentd/", "codex-rs/hepta-bellman-operator/",
+              "codex-rs/hepta-intelligence-eval/",
+          )
+          shared = {
+              "codex-rs/Cargo.toml", "codex-rs/Cargo.lock", "codex-rs/rust-toolchain.toml",
+              "justfile", "scripts/run-nextest.py", "scripts/just-shell.py",
+              "scripts/hepta_ci_exec.py", "scripts/hepta_ci_scope.py",
+              "scripts/verify_cargo_lock.py", ".github/workflows/ndu-v6.yml",
+              ".github/workflows/blocking-ci.yml",
+          }
+          selected = os.environ["EVENT_NAME"] != "pull_request" or native_scope == "true" or any(
+              path.startswith(prefixes) or path in shared
+              for path in changed_paths(os.environ["BASE_SHA"], os.environ["HEAD_SHA"])
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"selected={str(selected).lower()}\n")
+          PY
       - name: Regression-test scoped fan-in policy
         shell: bash
         run: |
@@ -76,7 +122,6 @@ jobs:
             echo "unscoped skipped dependency was incorrectly accepted" >&2
             exit 1
           fi
-
   hepta-contract-gate:
     name: Hepta contract gate
     needs: scope
@@ -85,52 +130,59 @@ jobs:
     with:
       profile: development
     secrets: inherit
-
+  memory-federation:
+    name: Memory federation qualification
+    needs: scope
+    if: needs.scope.outputs.memory_federation == 'true'
+    uses: ./.github/workflows/memory-federation-v2-final-verify.yml
   bazel:
     name: Bazel
     needs: scope
     if: needs.scope.outputs.full_repo == 'true'
     uses: ./.github/workflows/bazel.yml
     secrets: inherit
-
   blob-size-policy:
     name: Blob size policy
     uses: ./.github/workflows/blob-size-policy.yml
     secrets: inherit
-
   cargo-deny:
     name: cargo-deny
     needs: scope
     if: needs.scope.outputs.full_repo == 'true'
     uses: ./.github/workflows/cargo-deny.yml
     secrets: inherit
-
   codespell:
     name: Codespell
     uses: ./.github/workflows/codespell.yml
     secrets: inherit
-
   repo-checks:
     name: repo-checks
     needs: scope
     if: needs.scope.outputs.full_repo == 'true'
     uses: ./.github/workflows/repo-checks.yml
     secrets: inherit
-
+  granite-v3-export:
+    name: Granite V3 export source checks
+    needs: scope
+    if: needs.scope.outputs.full_repo == 'true'
+    uses: ./.github/workflows/hepta-granite-v3-export.yml
+  granite-v3-independent-review:
+    name: Granite V3 independent review source checks
+    needs: scope
+    if: needs.scope.outputs.full_repo == 'true'
+    uses: ./.github/workflows/hepta-granite-v3-independent-review.yml
   rust-ci:
     name: rust-ci
     needs: scope
     if: needs.scope.outputs.full_repo == 'true'
     uses: ./.github/workflows/rust-ci.yml
     secrets: inherit
-
   sdk:
     name: sdk
     needs: scope
     if: needs.scope.outputs.full_repo == 'true'
     uses: ./.github/workflows/sdk.yml
     secrets: inherit
-
   hepta-scoped:
     name: Hepta scoped native checks / shard ${{ matrix.shard }}
     needs: scope
@@ -140,44 +192,131 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
     runs-on: ubuntu-24.04
-    # The full-workspace fallback retains one feature-unified test run on shard 0.
-    # Allow its cold helper and test compilation without changing per-test limits.
-    timeout-minutes: ${{ matrix.shard == 0 && 120 || 40 }}
+    timeout-minutes: ${{ (github.repository == 'TrillionniumFoundation/hepta-private-ci' || matrix.shard == 0) && 120 || 75 }}
     env:
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_PROFILE_TEST_DEBUG: "0"
+      NEXTEST_TEST_THREADS: "2"
     steps:
       - name: Checkout exact candidate
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
           persist-credentials: false
-
       - name: Fetch exact base snapshot for native dependency planning
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/hepta_ci_history.py --with-blobs --commit "$BASE_SHA"
-
       - name: Reclaim unused SDKs and verify runner disk capacity
-        run: >-
-          python3 .github/scripts/hepta_runner_disk.py --phase prepare
-          --output "$RUNNER_TEMP/scoped-disk-prepare.json"
-
+        run: python3 .github/scripts/hepta_runner_disk.py --phase prepare --output "$RUNNER_TEMP/scoped-disk-prepare.json"
+      - name: Reclaim unused hosted-runner disk for exhaustive Rust reverse-consumer tests
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${GITHUB_WORKSPACE:?checkout root required}"
+          checkout_sha="$(git -C "$GITHUB_WORKSPACE" rev-parse --verify HEAD)"
+          if [[ ! "${SOURCE_SHA:-}" =~ ^[0-9a-f]{40}$ || "$checkout_sha" != "$SOURCE_SHA" ]]; then
+            echo '::error::Disk admission checkout differs from the bound exact source SHA'
+            exit 1
+          fi
+          # Reclaim only fixed SDK paths on the ephemeral hosted Linux runner.
+          # Preserve the checkout, Cargo/V8 artifacts, and exhaustive test selection.
+          printf '%s\n' 'Runner disk before native prerequisites:'
+          df -h "$GITHUB_WORKSPACE" "$RUNNER_TEMP" | tee "$RUNNER_TEMP/scoped-disk-before.txt"
+          workspace_before_kib="$(df -Pk "$GITHUB_WORKSPACE" | awk 'NR==2 {print $4}')"
+          minimum_free_kib=$((10 * 1024 * 1024))
+          if [[ "${RUNNER_ENVIRONMENT:-}" != "github-hosted" || "${RUNNER_OS:-}" != "Linux" ]]; then
+            echo "Not a GitHub-hosted Linux runner: no SDK directories removed"
+          else
+            for unused in \
+              /usr/local/lib/android \
+              /usr/share/dotnet \
+              /opt/ghc \
+              /usr/local/.ghcup \
+              /opt/hostedtoolcache/CodeQL \
+              /usr/local/share/powershell
+            do
+              if [[ ! -e "$unused" && ! -L "$unused" ]]; then
+                continue
+              fi
+              if [[ ! -d "$unused" || "$(realpath -e -- "$unused")" != "$unused" ]]; then
+                echo "::error::Refusing noncanonical hosted SDK path: $unused"
+                exit 1
+              fi
+              if mountpoint -q -- "$unused"; then
+                echo "::error::Refusing mounted hosted SDK root: $unused"
+                exit 1
+              else
+                mount_status=$?
+                if (( mount_status != 32 )); then
+                  echo "::error::Cannot determine mount status for hosted SDK root: $unused"
+                  exit 1
+                fi
+              fi
+              echo "Removing unused preinstalled non-Rust toolchain: $unused"
+              sudo du -xsh -- "$unused"
+              sudo rm -rf --one-file-system -- "$unused"
+              if [[ -e "$unused" || -L "$unused" ]]; then
+                echo "::error::Hosted SDK root remains after cleanup: $unused"
+                exit 1
+              fi
+            done
+            sudo apt-get clean
+          fi
+          printf '%s\n' 'Runner disk after reclaiming unused tools:'
+          df -h "$GITHUB_WORKSPACE" "$RUNNER_TEMP" | tee "$RUNNER_TEMP/scoped-disk-after-reclaim.txt"
+          workspace_free_kib="$(df -Pk "$GITHUB_WORKSPACE" | awk 'NR==2 {print $4}')"
+          free_kib="$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')"
+          if ! [[ "$workspace_before_kib" =~ ^[0-9]+$ && "$workspace_free_kib" =~ ^[0-9]+$ && "$free_kib" =~ ^[0-9]+$ ]]; then
+            echo '::error::Cannot determine free disk space for exact-SHA native reverse-consumer tests'
+            exit 1
+          fi
+          printf 'source=%s\nfree_before_bytes=%s\nfree_after_bytes=%s\ntemp_free_after_bytes=%s\nminimum_required_bytes=%s\n' \
+            "$checkout_sha" "$((workspace_before_kib * 1024))" \
+            "$((workspace_free_kib * 1024))" "$((free_kib * 1024))" \
+            "$((minimum_free_kib * 1024))" > "$RUNNER_TEMP/hepta-scoped-disk.txt"
+          if (( workspace_free_kib < minimum_free_kib || free_kib < minimum_free_kib )); then
+            echo '::error::Less than 10 GiB free on the checkout or temporary filesystem for exact-SHA native reverse-consumer tests'
+            exit 1
+          fi
+          # Retain the original scoped-lane toolchain survival diagnostics.
+          rustc --version --verbose
+          cargo --version
       - name: Prepare native test prerequisites before compilation
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config
-          sudo sysctl -w kernel.unprivileged_userns_clone=1
-          if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
-            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          fi
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config libdbus-1-dev
+      - name: Qualify distro AppArmor Bubblewrap userns profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          mkdir -p "$RUNNER_TEMP/hepta-owner-evidence"
+          before="$(sysctl -n kernel.apparmor_restrict_unprivileged_userns)"
+          test "$before" = 1
+          sudo apt-get install -y apparmor-profiles apparmor-utils
+          distro_profile=/usr/share/apparmor/extra-profiles/bwrap-userns-restrict
+          test -r "$distro_profile"
+          sudo install -m 0644 "$distro_profile" /etc/apparmor.d/bwrap-userns-restrict
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          test "$(sysctl -n kernel.apparmor_restrict_unprivileged_userns)" = "$before"
+          # Real user and network namespace operations, no mock or elevation
+          # of the E2E process. Fail closed before any expensive compilation.
+          bwrap --unshare-user --unshare-net --uid 0 --gid 0 \
+            --ro-bind / / --dev-bind /dev /dev --proc /proc \
+            /bin/true
+          printf 'AppArmor userns restriction remains %s; confined bwrap smoke passed\n' "$before" \
+            | tee "$RUNNER_TEMP/hepta-owner-evidence/bwrap-apparmor.log"
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
-          tool: just@1.51.0,nextest@0.9.103
+          tool: just@1.51.0,nextest@0.9.146
       - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
       - run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
       - name: Resolve verified V8 artifacts for affected host crates
@@ -185,7 +324,31 @@ jobs:
           CODEX_REPO_ROOT: ${{ github.workspace }}
           PYTHONPATH: scripts
         run: python3 scripts/hepta_ci_v8.py
-
+      - name: Build exact-source subprocess helpers required by native reverse-consumer tests
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          HEPTA_CI_LANE: source-head
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --timeout-seconds 1800 \
+            --output "$RUNNER_TEMP/impact-helper-build.json" -- \
+            python3 scripts/hepta_cell_test_helpers.py \
+              --package codex-cli \
+              --package codex-code-mode-host \
+              --package codex-rmcp-client \
+              --package codex-hepta-infer-worker-host \
+              --output-dir "$RUNNER_TEMP/impact-test-helpers" \
+              --github-env "$GITHUB_ENV"
+      - name: Reverify source and immutable helper bytes before consumer tests
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_cell_test_helpers.py \
+            --package codex-cli \
+            --package codex-code-mode-host \
+            --package codex-rmcp-client \
+            --package codex-hepta-infer-worker-host \
+            --output-dir "$RUNNER_TEMP/impact-test-helpers" --verify-only
       - name: Test this shard of the exact affected owners and reverse consumers
         env:
           SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -193,18 +356,90 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEPTA_CI_LANE: source-head
           SHARD_INDEX: ${{ matrix.shard }}
-        run: >-
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json" --
-          python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
-          --shard-count 4 --shard-index "$SHARD_INDEX"
-          --output "$RUNNER_TEMP/cargo-impact.json" --run
+        run: python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json" --timeout-seconds ${{ (github.repository == 'TrillionniumFoundation/hepta-private-ci' || matrix.shard == 0) && 6600 || 3600 }} -- python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA" --shard-count 4 --shard-index "$SHARD_INDEX" --output "$RUNNER_TEMP/cargo-impact.json" --run
+      - name: Execute both original model-worker qualification profiles
+        if: matrix.shard == 0
+        working-directory: codex-rs
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/model-worker-current.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-worker-host --lib --features composition-model-driver-qualification -E 'test(composition_model_adapter::) | test(model_worker::)' --retries 0 --no-tests fail
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/model-worker-source16d.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-worker-host --lib --features composition-model-driver-qualification -E 'test(model_worker_source16d::)' --retries 0 --no-tests fail
+          git diff --exit-code
+      - name: Verify Supervisor authority distribution and production caller
+        if: matrix.shard == 0
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked -p codex-hepta-supervisor --features qualification,production-authority --bin hepta-supervisor-production-caller
+          just test --locked -p codex-hepta-supervisor --features qualification,production-authority --lib --test authority_distribution --test production_caller --test qualification_256 --retries 0
+          git diff --exit-code
+      - name: Preserve the selected NDU native contract
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+          SHARD_INDEX: ${{ matrix.shard }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import tomllib
 
+          records = Path(os.environ["RUNNER_TEMP"])
+          plan = json.loads((records / "cargo-impact.json").read_text())
+          if plan["tested_sha"] != os.environ["TESTED_SHA"]:
+              raise SystemExit("NDU impact plan differs from the exact candidate")
+          shard = plan["execution_shard"]
+          if shard["index"] != int(os.environ["SHARD_INDEX"]) or shard["count"] != 4:
+              raise SystemExit("NDU impact plan differs from this native shard")
+          if "codex-hepta-ndu" not in shard["packages"]:
+              print("NDU is not assigned to this exact native shard")
+              raise SystemExit(0)
+
+          workspace = Path("codex-rs").resolve()
+          pin = tomllib.loads((workspace / "rust-toolchain.toml").read_text())["toolchain"]["channel"]
+          compiler = subprocess.check_output(["rustc", "--version"], cwd=workspace, text=True)
+          if compiler.split()[1] != pin:
+              raise SystemExit("NDU compiler differs from the exact repository pin")
+          runner = Path("scripts/hepta_ci_exec.py").resolve()
+          commands = (
+              ("fmt", 0, ["cargo", "fmt", "-p", "codex-hepta-ndu", "--", "--check"]),
+              ("test", 1, ["just", "test", "--locked", "-p", "codex-hepta-ndu", "--lib", "--no-tests=fail", "--retries", "0"]),
+              ("clippy", 0, ["cargo", "clippy", "--locked", "-p", "codex-hepta-ndu", "--all-targets", "--", "-D", "clippy::correctness"]),
+          )
+          for action, minimum, command in commands:
+              subprocess.run(
+                  [sys.executable, str(runner), "--output", str(records / f"impact-ndu-{action}.json"),
+                   "--minimum-tests", str(minimum), "--", *command],
+                  cwd=workspace,
+                  check=True,
+              )
+          PY
       - name: Record disk and target usage after native checks
         if: always()
-        run: >-
-          python3 .github/scripts/hepta_runner_disk.py --phase after-tests
-          --output "$RUNNER_TEMP/scoped-disk-after-tests.json"
-
+        run: python3 .github/scripts/hepta_runner_disk.py --phase after-tests --output "$RUNNER_TEMP/scoped-disk-after-tests.json"
+      - name: Record scoped native disk usage after consumer tests
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h "$GITHUB_WORKSPACE" "$RUNNER_TEMP" | tee "$RUNNER_TEMP/scoped-disk-after-tests.txt"
+          if [[ -d codex-rs/target ]]; then
+            du -sh codex-rs/target | tee "$RUNNER_TEMP/scoped-disk-target.txt" || true
+          fi
       - name: Retain dependency plan and real command output
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -213,20 +448,473 @@ jobs:
           path: |
             ${{ runner.temp }}/cargo-impact.json
             ${{ runner.temp }}/impact-test.json*
+            ${{ runner.temp }}/impact-ndu-*.json*
             ${{ runner.temp }}/scoped-disk-*.json
+            ${{ runner.temp }}/scoped-disk-*.txt
+            ${{ runner.temp }}/hepta-scoped-disk.txt
+            ${{ runner.temp }}/impact-helper-build.json*
+            ${{ runner.temp }}/impact-test-helpers
+            !${{ runner.temp }}/impact-test-helpers/bin/**
+            ${{ runner.temp }}/model-worker-*.json*
           if-no-files-found: error
           retention-days: 14
-
       - name: Verify generated projections when applicable
-        if: matrix.shard == 0 && needs.scope.outputs.derived == 'true'
+        if: needs.scope.outputs.derived == 'true'
         run: python3 scripts/hepta-module-docs.py refresh-derived --check
-
+  cognitive-schema:
+    name: Required Cognitive Schema / ${{ matrix.target }}
+    needs: scope
+    if: needs.scope.outputs.native == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            timeout: 45
+          - runner: windows-latest
+            target: x86_64-pc-windows-msvc
+            timeout: 55
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: ${{ matrix.timeout }}
+    defaults:
+      run:
+        working-directory: codex-rs
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      EXPECTED_HOST: ${{ matrix.target }}
+    steps:
+      - name: Enable Git long paths before native Windows checkout
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+      - name: Checkout exact candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Install pinned native Rust toolchain
+        uses: dtolnay/rust-toolchain@c45f46d541e3dc26a86abfd256b18729ac90892f
+        with:
+          targets: ${{ matrix.target }}
+      - name: Bind the exact native host and immutable source
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/cognitive-schema-target
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          rustc --version --verbose | tee "$RUNNER_TEMP/cognitive-schema-host.txt"
+          grep -Fx "host: $EXPECTED_HOST" "$RUNNER_TEMP/cognitive-schema-host.txt"
+          git diff --check
+          git diff --exit-code HEAD --
+          git diff --cached --exit-code HEAD --
+          test -z "$(git status --porcelain --untracked-files=normal)"
+          cargo metadata --locked --no-deps --format-version 1 > "$RUNNER_TEMP/cognitive-schema-metadata.json"
+      - name: Discover and execute the exact Linux Cognitive Schema control
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/cognitive-schema-target
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+        run: |
+          set -euo pipefail
+          schema_test="cognitive_store::schema_tests::compiled_migrations_match_schema_oracle_and_weakened_trigger_is_rejected"
+          cargo test --locked --target "$EXPECTED_HOST" -p codex-hepta-memory --lib -- --list \
+            2>&1 | tee "$RUNNER_TEMP/cognitive-schema-list.txt"
+          grep -Fx "$schema_test: test" "$RUNNER_TEMP/cognitive-schema-list.txt"
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/cognitive-schema-result.json" \
+            --minimum-tests 1 --timeout-seconds 2400 -- \
+            cargo test --locked --target "$EXPECTED_HOST" -p codex-hepta-memory --lib \
+            "$schema_test" -- --exact --test-threads=1
+      - name: Discover and execute the exact native Windows Cognitive Schema control
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/cognitive-schema-target
+        run: |
+          $ErrorActionPreference = "Stop"
+          $schemaTest = "cognitive_store::schema_tests::compiled_migrations_match_schema_oracle_and_weakened_trigger_is_rejected"
+          $schemaList = @(cargo test --locked --target $env:EXPECTED_HOST -p codex-hepta-memory --lib -- --list 2>&1 |
+            Tee-Object -FilePath (Join-Path $env:RUNNER_TEMP "cognitive-schema-list.txt"))
+          $listExit = $LASTEXITCODE
+          if ($listExit -ne 0) { exit $listExit }
+          if (-not ($schemaList -contains "$($schemaTest): test")) {
+            throw "Required Windows Cognitive Schema Rust test is not discoverable"
+          }
+          $schemaRun = @(cargo test --locked --target $env:EXPECTED_HOST -p codex-hepta-memory --lib $schemaTest -- --exact --test-threads=1 2>&1 |
+            Tee-Object -FilePath (Join-Path $env:RUNNER_TEMP "cognitive-schema-run.txt"))
+          $runExit = $LASTEXITCODE
+          if ($runExit -ne 0) { exit $runExit }
+          if (-not ($schemaRun -match '^test result: ok\. 1 passed; 0 failed; 0 ignored;')) {
+            throw "The exact Windows Cognitive Schema control must execute and pass, not be filtered or ignored"
+          }
+      - name: Confirm the tested source remained unchanged
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git diff --check
+          git diff --exit-code HEAD --
+          git diff --cached --exit-code HEAD --
+          test -z "$(git status --porcelain --untracked-files=normal)"
+      - name: Preserve schema discovery and original native command evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cognitive-schema-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/cognitive-schema-host.txt
+            ${{ runner.temp }}/cognitive-schema-metadata.json
+            ${{ runner.temp }}/cognitive-schema-list.txt
+            ${{ runner.temp }}/cognitive-schema-result.json*
+            ${{ runner.temp }}/cognitive-schema-run.txt
+          if-no-files-found: error
+          retention-days: 14
   windows-scope-wal:
     name: Native Windows scope-lane WAL
     needs: scope
     if: needs.scope.outputs.windows_wal == 'true'
     uses: ./.github/workflows/hepta-windows-scope-lane-wal.yml
-
+  ndu-v6:
+    name: NDU v6 neural rollout smoke
+    needs: scope
+    if: needs.scope.outputs.ndu_v6 == 'true'
+    uses: ./.github/workflows/ndu-v6.yml
+  learning-operator-qualification:
+    name: learning.operator qualification
+    needs: scope
+    if: needs.scope.outputs.learning == 'true' || needs.scope.outputs.full_repo == 'true'
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/learning-operator-required.yml
+    secrets: inherit
+  ledgerwriter-owner-replay:
+    name: LedgerWriter Bazel ${{ matrix.lane }} replay
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.sha == 'ac9ecb91f92e7a1928bf055c48ed0d36b68d23d5' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment:
+      name: bazel
+      deployment: false
+    strategy:
+      fail-fast: false
+      matrix:
+        lane:
+          - source-head
+          - prospective-merge
+    steps:
+      - name: Checkout exact ${{ matrix.lane }} commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ matrix.lane == 'source-head' && github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact tested commit and frozen LedgerWriter parent
+        env:
+          LANE: ${{ matrix.lane }}
+          TESTED_SHA: ${{ matrix.lane == 'source-head' && github.event.pull_request.head.sha || github.sha }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+          PARENT_SHA: d5eb0147c015dcc4ee5146a2d62208031a710d70
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TESTED_SHA"
+          git merge-base --is-ancestor "$PARENT_SHA" "$TESTED_SHA"
+          if [[ "$LANE" == "prospective-merge" ]]; then
+            git merge-base --is-ancestor "$SOURCE_SHA" "$TESTED_SHA"
+          fi
+          test "$(git diff --name-only "$PARENT_SHA" "$SOURCE_SHA")" = ".github/workflows/blocking-ci.yml"
+          printf 'LedgerWriter %s SHA: %s\n' "$LANE" "$TESTED_SHA"
+      - name: Prepare Bazel CI
+        id: prepare_bazel
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-unknown-linux-gnu
+          cache-scope: bazel-ledgerwriter-${{ matrix.lane }}
+      - name: Check rusty_v8 MODULE.bazel checksums
+        shell: bash
+        run: |
+          python3 .github/scripts/rusty_v8_bazel.py check-module-bazel
+          just test-github-scripts
+      - name: Check MODULE.bazel.lock is up to date
+        shell: bash
+        run: ./scripts/check-module-bazel-lock.sh
+      - name: Run uncached signed LedgerWriter process fixture
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+          TESTED_SHA: ${{ matrix.lane == 'source-head' && github.event.pull_request.head.sha || github.sha }}
+          CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR: ${{ runner.temp }}/bazel-execution-logs/${{ matrix.lane }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TESTED_SHA"
+          mkdir -p "$CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"
+          ./.github/scripts/run-bazel-ci.sh \
+            --print-failed-test-logs \
+            --print-failed-action-summary \
+            -- \
+            test \
+            --nocache_test_results \
+            --test_output=all \
+            --test_verbose_timeout_warnings \
+            --build_metadata=COMMIT_SHA="$TESTED_SHA" \
+            -- \
+            //codex-rs/hepta-agentd:hepta-agentd-plasticity_process_e2e-test
+      - name: Upload Bazel execution logs
+        if: always() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: bazel-execution-logs-ledgerwriter-${{ matrix.lane }}
+          path: ${{ runner.temp }}/bazel-execution-logs/${{ matrix.lane }}
+          if-no-files-found: ignore
+      - name: Save Bazel repository cache
+        if: always() && !cancelled() && steps.prepare_bazel.outputs.repository-cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7
+        with:
+          path: ${{ steps.prepare_bazel.outputs.repository-cache-path }}
+          key: ${{ steps.prepare_bazel.outputs.repository-cache-key }}
+      - name: Check for a clean worktree
+        if: always() && !cancelled()
+        uses: ./.github/actions/check-clean-worktree
+  taskflow-owner-replay:
+    name: Historical TaskFlow v1 migration ${{ matrix.lane }} replay
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.sha == '8ac3e707f4522d951a159c54eaa356903cddf2f1' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment:
+      name: bazel
+      deployment: false
+    strategy:
+      fail-fast: false
+      matrix:
+        lane:
+          - source-head
+          - prospective-merge
+    steps:
+      - name: Checkout exact ${{ matrix.lane }} commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ matrix.lane == 'source-head' && github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact tested commit and frozen TaskFlow parent
+        env:
+          LANE: ${{ matrix.lane }}
+          TESTED_SHA: ${{ matrix.lane == 'source-head' && github.event.pull_request.head.sha || github.sha }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+          PRODUCT_PARENT_SHA: f915ee92fdce3d2c4fd8e39be92dd0db04555938
+          DIFF_PARENT_SHA: 806d17a16624b90f8bd8955978296e128fa01432
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TESTED_SHA"
+          git merge-base --is-ancestor "$PRODUCT_PARENT_SHA" "$TESTED_SHA"
+          git merge-base --is-ancestor "$DIFF_PARENT_SHA" "$SOURCE_SHA"
+          if [[ "$LANE" == "prospective-merge" ]]; then
+            git merge-base --is-ancestor "$SOURCE_SHA" "$TESTED_SHA"
+          fi
+          expected_files="$(printf '%s\n' ".github/workflows/blocking-ci.yml")"
+          actual_files="$(git diff --name-only "$DIFF_PARENT_SHA" "$SOURCE_SHA")"
+          test "$actual_files" = "$expected_files"
+          printf 'TaskFlow %s SHA: %s\n' "$LANE" "$TESTED_SHA"
+      - name: Prepare Bazel CI
+        id: prepare_bazel
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-unknown-linux-gnu
+          cache-scope: bazel-taskflow-${{ matrix.lane }}
+      - name: Check rusty_v8 MODULE.bazel checksums
+        shell: bash
+        run: |
+          python3 .github/scripts/rusty_v8_bazel.py check-module-bazel
+          just test-github-scripts
+      - name: Check MODULE.bazel.lock is up to date
+        shell: bash
+        run: ./scripts/check-module-bazel-lock.sh
+      - name: Run uncached complete TaskFlow automation test target
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+          TESTED_SHA: ${{ matrix.lane == 'source-head' && github.event.pull_request.head.sha || github.sha }}
+          CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR: ${{ runner.temp }}/bazel-execution-logs/taskflow-${{ matrix.lane }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TESTED_SHA"
+          mkdir -p "$CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"
+          ./.github/scripts/run-bazel-ci.sh \
+            --print-failed-test-logs \
+            --print-failed-action-summary \
+            -- \
+            test \
+            --nocache_test_results \
+            --test_output=all \
+            --test_verbose_timeout_warnings \
+            --build_metadata=COMMIT_SHA="$TESTED_SHA" \
+            -- \
+            //codex-rs/hepta-automation:hepta-automation-automation-test
+      - name: Upload TaskFlow Bazel execution logs
+        if: always() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: bazel-execution-logs-taskflow-${{ matrix.lane }}
+          path: ${{ runner.temp }}/bazel-execution-logs/taskflow-${{ matrix.lane }}
+          if-no-files-found: ignore
+      - name: Save Bazel repository cache
+        if: always() && !cancelled() && steps.prepare_bazel.outputs.repository-cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7
+        with:
+          path: ${{ steps.prepare_bazel.outputs.repository-cache-path }}
+          key: ${{ steps.prepare_bazel.outputs.repository-cache-key }}
+      - name: Check for a clean worktree
+        if: always() && !cancelled()
+        uses: ./.github/actions/check-clean-worktree
+  taskflow-owner-current:
+    name: Current TaskFlow v1 migration ${{ matrix.lane }} replay
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment:
+      name: bazel
+      deployment: false
+    strategy:
+      fail-fast: false
+      matrix:
+        lane:
+          - source-head
+          - prospective-merge
+    steps:
+      - name: Checkout exact ${{ matrix.lane }} commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ matrix.lane == 'source-head' && github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind current TaskFlow source and prospective merge identities
+        env:
+          LANE: ${{ matrix.lane }}
+          TESTED_SHA: ${{ matrix.lane == 'source-head' && github.event.pull_request.head.sha || github.sha }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PRODUCT_PARENT_SHA: f915ee92fdce3d2c4fd8e39be92dd0db04555938
+          DIFF_PARENT_SHA: 806d17a16624b90f8bd8955978296e128fa01432
+        shell: bash
+        run: |
+          set -euo pipefail
+          for identity in "$TESTED_SHA" "$SOURCE_SHA" "$BASE_SHA" "$PRODUCT_PARENT_SHA" "$DIFF_PARENT_SHA"; do
+            [[ "$identity" =~ ^[0-9a-f]{40}$ ]]
+            git --no-replace-objects cat-file -e "$identity^{commit}"
+          done
+          case "$LANE" in
+            source-head|prospective-merge) ;;
+            *) echo "Unknown TaskFlow qualification lane" >&2; exit 1 ;;
+          esac
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$TESTED_SHA"
+          test -z "$(git --no-replace-objects status --porcelain --untracked-files=normal)"
+          git --no-replace-objects diff --check
+          git --no-replace-objects merge-base --is-ancestor "$PRODUCT_PARENT_SHA" "$TESTED_SHA"
+          git --no-replace-objects merge-base --is-ancestor "$DIFF_PARENT_SHA" "$SOURCE_SHA"
+          identity_dir="$RUNNER_TEMP/taskflow-current-identity/$LANE"
+          mkdir -p "$identity_dir"
+          if [[ "$LANE" == "source-head" ]]; then
+            test "$TESTED_SHA" = "$SOURCE_SHA"
+            expected_tree="$(git --no-replace-objects rev-parse "$SOURCE_SHA^{tree}")"
+          else
+            read -r -a parents <<< "$(git --no-replace-objects rev-list --parents --max-count=1 "$TESTED_SHA")"
+            test "${#parents[@]}" -eq 3
+            test "${parents[0]}" = "$TESTED_SHA"
+            test "${parents[1]}" = "$BASE_SHA"
+            test "${parents[2]}" = "$SOURCE_SHA"
+            merge_status=0
+            git --no-replace-objects merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA" \
+              > "$identity_dir/merge-tree.stdout" 2> "$identity_dir/merge-tree.stderr" || merge_status=$?
+            test "$merge_status" -eq 0
+            expected_tree="$(cat "$identity_dir/merge-tree.stdout")"
+          fi
+          [[ "$expected_tree" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git --no-replace-objects rev-parse "$TESTED_SHA^{tree}")" = "$expected_tree"
+          git --no-replace-objects diff --no-ext-diff --no-textconv --no-renames --name-only \
+            "$BASE_SHA" "$SOURCE_SHA" -- > "$identity_dir/changed-paths.txt"
+          git --no-replace-objects cat-file commit "$TESTED_SHA" > "$identity_dir/tested.commit"
+          printf 'lane=%s\nsource=%s\nbase=%s\ntested=%s\ntree=%s\nhistorical_workflow_only_replay=false\n' \
+            "$LANE" "$SOURCE_SHA" "$BASE_SHA" "$TESTED_SHA" "$expected_tree" > "$identity_dir/identity.txt"
+      - name: Prepare Bazel CI
+        id: prepare_bazel
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-unknown-linux-gnu
+          cache-scope: bazel-taskflow-current-${{ matrix.lane }}
+      - name: Check rusty_v8 MODULE.bazel checksums
+        shell: bash
+        run: |
+          python3 .github/scripts/rusty_v8_bazel.py check-module-bazel
+          just test-github-scripts
+      - name: Check MODULE.bazel.lock is up to date
+        shell: bash
+        run: ./scripts/check-module-bazel-lock.sh
+      - name: Run uncached complete TaskFlow automation test target
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+          TESTED_SHA: ${{ matrix.lane == 'source-head' && github.event.pull_request.head.sha || github.sha }}
+          CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR: ${{ runner.temp }}/bazel-execution-logs/taskflow-current-${{ matrix.lane }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TESTED_SHA"
+          mkdir -p "$CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"
+          ./.github/scripts/run-bazel-ci.sh \
+            --print-failed-test-logs \
+            --print-failed-action-summary \
+            -- \
+            test \
+            --nocache_test_results \
+            --test_output=all \
+            --test_verbose_timeout_warnings \
+            --build_metadata=COMMIT_SHA="$TESTED_SHA" \
+            -- \
+            //codex-rs/hepta-automation:hepta-automation-automation-test
+      - name: Upload TaskFlow Bazel execution logs
+        if: always() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: bazel-execution-logs-taskflow-current-${{ matrix.lane }}
+          path: ${{ runner.temp }}/bazel-execution-logs/taskflow-current-${{ matrix.lane }}
+          if-no-files-found: ignore
+      - name: Retain current TaskFlow candidate identity
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: taskflow-current-identity-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}
+          path: ${{ runner.temp }}/taskflow-current-identity/${{ matrix.lane }}
+          if-no-files-found: error
+      - name: Save Bazel repository cache
+        if: always() && !cancelled() && steps.prepare_bazel.outputs.repository-cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7
+        with:
+          path: ${{ steps.prepare_bazel.outputs.repository-cache-path }}
+          key: ${{ steps.prepare_bazel.outputs.repository-cache-key }}
+      - name: Check for a clean worktree
+        if: always() && !cancelled()
+        uses: ./.github/actions/check-clean-worktree
   lightweight:
     name: Lightweight prose and derived checks
     needs: scope
@@ -235,22 +923,18 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout exact candidate
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
           persist-credentials: false
-
       - name: Fetch exact comparison history for lightweight verification
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           GH_TOKEN: ${{ github.token }}
-        run: >-
-          python3 scripts/hepta_ci_history.py --full-history
-          --commit "$BASE_SHA" --commit "$HEAD_SHA"
-
+        run: python3 scripts/hepta_ci_history.py --full-history --commit "$BASE_SHA" --commit "$HEAD_SHA"
       - name: Verify lightweight repository consistency
         shell: bash
         run: |
@@ -261,7 +945,6 @@ jobs:
           python3 scripts/hepta-module-docs.py refresh-derived --check
           python3 scripts/hepta-docs.py verify --profile development
           test -z "$(git status --porcelain --untracked-files=no)"
-
   required:
     timeout-minutes: 30
     name: CI required
@@ -269,29 +952,43 @@ jobs:
     needs:
       - scope
       - hepta-contract-gate
+      - memory-federation
       - bazel
       - blob-size-policy
       - cargo-deny
       - codespell
       - repo-checks
+      - granite-v3-export
+      - granite-v3-independent-review
       - rust-ci
       - sdk
       - hepta-scoped
+      - cognitive-schema
       - windows-scope-wal
       - lightweight
-    runs-on: ubuntu-24.04-arm
+      - ndu-v6
+      - learning-operator-qualification
+      - ledgerwriter-owner-replay
+      - taskflow-owner-replay
+      - taskflow-owner-current
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-
       - name: Require successful applicable dependencies
         env:
           NEEDS: ${{ toJSON(needs) }}
+          LEARNING: ${{ needs.scope.outputs.learning }}
           NATIVE: ${{ needs.scope.outputs.native }}
           FULL_REPO: ${{ needs.scope.outputs.full_repo }}
+          NDU_V6: ${{ needs.scope.outputs.ndu_v6 }}
+          LEDGERWRITER_REPLAY_REQUESTED: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.sha == 'ac9ecb91f92e7a1928bf055c48ed0d36b68d23d5' }}
+          EVENT_NAME: ${{ github.event_name }}
+          TASKFLOW_REPLAY_REQUESTED: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.sha == '8ac3e707f4522d951a159c54eaa356903cddf2f1' }}
           WINDOWS_WAL: ${{ needs.scope.outputs.windows_wal }}
+          MEMORY_FEDERATION: ${{ needs.scope.outputs.memory_federation }}
         shell: bash
         run: |
           set -euo pipefail
-          python3 .github/scripts/hepta_blocking_ci_fanin.py
+          python3 .github/scripts/hepta_blocking_ci_union_fanin.py

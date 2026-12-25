@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.cell-edge-selection.original-evidence.v1",
+  "scientific_scope": "authored native numerical mechanism controls only",
+  "natural_trajectory_or_final_evaluation": false,
+  "stages": [
+    {
+      "pr": 7815,
+      "source": "b40cd7a556f1dbd71c8e459195ba1b9f477193a6",
+      "actual_added_lines": 370,
+      "independently_native_qualified": false
+    },
+    {
+      "pr": 7816,
+      "source": "d7891fdb5bb6c0884f2d395433b335394d25d3da",
+      "actual_added_lines": 498,
+      "independently_native_qualified": false
+    },
+    {
+      "pr": 7818,
+      "source": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "actual_added_lines": 82,
+      "actual_deleted_lines": 15,
+      "combined_native_qualified": true
+    }
+  ],
+  "attempts": [
+    {
+      "name": "first",
+      "run": 46602132711,
+      "job": 142485763761,
+      "artifact": 15464411675,
+      "source": "f36f7ba6959d63482c7d9532a6c448ba0927c7bc",
+      "tree": "e0ccb2a16a835c2f8f2455aa09d5718e5f18f0f1",
+      "conclusion": "failure",
+      "archive": {
+        "path": "FIRST_ORIGINAL.zip",
+        "git_blob": "9a802ea3d58f25254e5eba90dd617b446080232d",
+        "bytes": 2055686,
+        "sha256": "ac914d76a948857fa0485935ed256ce0180d4fcae4c501bdc1ef68c997267c67",
+        "manifest_members": 345
+      },
+      "job_log": {
+        "path": "FIRST_ORIGINAL_JOB.log",
+        "bytes": 47010,
+        "sha256": "f4b5a7a003237bf1f7dff3e874398399ba1c72b0f2a9ca325ca86a86d5b1ad3d"
+      },
+      "observed_local_readback": {
+        "path": "FIRST_READBACK.txt",
+        "process_exit": 0,
+        "chunk_id": "8378f7"
+      },
+      "compiler_errors": {
+        "code": "E0659",
+        "count": 32
+      },
+      "tests_executed": 0,
+      "source_paths": 165,
+      "source_before_equals_final": true,
+      "runner_wall_nanos": 20034874555,
+      "children_cpu_seconds": 27.351924,
+      "own_cpu_nanos": 40034723,
+      "unexecuted_partial_build_executables": {
+        "digits_kernel_router-475705d6860dfbdc": {
+          "bytes": 3009568,
+          "sha256": "8ead01ba9be73e56f7b918e269440b69e45dfb191dec4f2f52fa219436f05fe4"
+        }
+      }
+    },
+    {
+      "name": "passed",
+      "run": 46603029921,
+      "job": 142488765574,
+      "artifact": 15465150883,
+      "source": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "tree": "2045f52b8fd614991829767b5d3aaf5d37d6ced7",
+      "conclusion": "success",
+      "archive": {
+        "path": "PASSED_ORIGINAL.zip",
+        "git_blob": "03b5077c2346fed700c248df4e397dd13f124608",
+        "bytes": 4980870,
+        "sha256": "dc75d9e972f097782ae72223571f6eb8e4cde3aaea048060e59600f25f62e599",
+        "manifest_members": 515
+      },
+      "job_log": {
+        "path": "PASSED_ORIGINAL_JOB.log",
+        "bytes": 46944,
+        "sha256": "af493af5b0dbda792d95fb0a152dd516df7c3e8fc58908b6e4bca0763881b8f7"
+      },
+      "observed_local_readback": {
+        "path": "PASSED_READBACK.json",
+        "process_exit": 0,
+        "chunk_id": "1a3e07"
+      },
+      "tests": {
+        "passed": 257,
+        "skipped": 0,
+        "retries": 0,
+        "library": 250,
+        "example_harness": 7,
+        "required": [
+          "cell_edge::tests::real_cold_upstream_relu_feeds_the_original_downstream_head",
+          "cell_edge::tests::direct_path_does_not_call_the_upstream_that_would_refuse",
+          "cell_edge::tests::absent_mismatched_and_oversized_sources_refuse_before_encoding",
+          "cell_edge::tests::wrong_base_width_and_abstaining_upstream_retain_failed_call_costs",
+          "cell_edge_objective::tests::exact_objective_uses_declared_sum_units_without_hidden_normalization",
+          "cell_edge_objective::tests::zero_extra_work_and_declared_coefficient_boundaries_are_exact",
+          "cell_edge_objective::tests::unrepresentable_objective_and_out_of_budget_rows_are_refused",
+          "cell_edge::tests::selection::original_ridge_and_integer_heads_choose_both_structures_under_declared_prices",
+          "cell_edge::tests::selection::an_unused_real_edge_is_removed_by_the_declared_exact_tie_rule",
+          "cell_edge::tests::selection::missing_source_and_failed_fits_keep_all_attempts_and_never_select_partial_success",
+          "cell_edge::tests::selection::original_row_budget_and_exact_ridge_coefficient_are_checked_before_factory_work"
+        ]
+      },
+      "source_paths": 165,
+      "source_before_equals_after_equals_final": true,
+      "runner_wall_nanos": 34595173804,
+      "children_cpu_seconds": 45.935772,
+      "own_cpu_nanos": 79516651,
+      "tested_and_retained_executables": {
+        "codex_hepta_neuron-3ff8af4a72b553eb": {
+          "bytes": 8352952,
+          "sha256": "4c111f49bf5764aadd258a07adeaeaaad72185b758c0b73369d92f6a16f4baba"
+        },
+        "digits_kernel_router-475705d6860dfbdc": {
+          "bytes": 3009568,
+          "sha256": "8ead01ba9be73e56f7b918e269440b69e45dfb191dec4f2f52fa219436f05fe4"
+        }
+      }
+    }
+  ],
+  "correction": {
+    "changed_path": "codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs",
+    "added_line": "use pretty_assertions::assert_eq;",
+    "production_changed": false,
+    "test_assertions_changed": false,
+    "test_budget_changed": false
+  },
+  "cost_accounting": {
+    "each_fit_max_rows": 256,
+    "max_features": 64,
+    "successful_two_arm_base_encoder_forwards": "4 * N",
+    "two_fits": true,
+    "failed_and_unselected_attempts_retained": true,
+    "runner_times_include": "build, all crate tests, original fix/fmt and receipt work",
+    "runner_times_exclude": "checkout, tool installation, final manifest and upload",
+    "selector_microbenchmark": false
+  },
+  "custody": {
+    "archive_bytes_repacked": false,
+    "source_or_scientific_heads_moved_for_evidence": false,
+    "extra_scientific_execution": false,
+    "original_source_qualification_final_tools": "native tests -> just fix -> just fmt -> clean-source checks; no subsequent tests",
+    "evidence_package_last_local_gate_output": "unavailable: executor disappeared after final archival preparation and its truncated output was not retained; no recovered pass claimed",
+    "readback_scope": "The two preserved earlier local readback process outputs were retained before executor loss. This package preserves those exact outputs rather than claiming a newly reconstructed Python verifier ran."
+  },
+  "policy": {
+    "default_blob_limit_bytes": 512000,
+    "exact_new_asset_exceptions": [
+      "qualification/cell-edge-selection-evidence-20261201-fadf/FIRST_ORIGINAL.zip",
+      "qualification/cell-edge-selection-evidence-20261201-fadf/PASSED_ORIGINAL.zip"
+    ],
+    "checker_or_workflow_changed": false
+  }
+}

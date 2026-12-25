@@ -1,0 +1,4624 @@
+{
+  "protocol": "One dimensionless successor; original physical run remains failed",
+  "seal": {
+    "sealed_at_utc": "2026-12-05T04:21:14.713720+00:00",
+    "files": [
+      {
+        "path": "PROTOCOL.md",
+        "sha256": "15360ce0cf330609e625c41ac3b365c1ad6daa47e9050c70818e09f861a434e3",
+        "bytes": 8276,
+        "lines": 70
+      },
+      {
+        "path": "reference_v2.py",
+        "sha256": "9fd4c68006d2462e96674b9ccc0d36d8467794a9db00b51679188a011b6390b4",
+        "bytes": 14064,
+        "lines": 316
+      },
+      {
+        "path": "native_source/contract-edit/contract_edit.py",
+        "sha256": "d78b0eb9a20e67d45e4e85728e8e003f3e7bc7b165d0527e68990243101cfc6b",
+        "bytes": 6021,
+        "lines": 126
+      },
+      {
+        "path": "native_source/theory/he_xiong_reference.py",
+        "sha256": "0a82fa1bd8bd8802a5c351a9b8a2e3223b3a7ca9d50acd8f12cbd1ce9141b78d",
+        "bytes": 8738,
+        "lines": 195
+      },
+      {
+        "path": "EXECUTION_REQUEST.json",
+        "sha256": "949f12b73162f765efdcb28b20a1e71a4ff8280fe380cc6be55eb5a11fcf3b36",
+        "bytes": 677,
+        "lines": 23
+      }
+    ],
+    "producer_values_seen": false,
+    "reference_computation_started": false,
+    "old_local_successor_started": false,
+    "old_local_failed_reference_preserved_as_failed": true,
+    "old_local_bytes_copied": false,
+    "git_source_head": "b6aefd76f37c340fcec846a36ed3e5ae4d4c4769",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+  },
+  "parameters": {
+    "D": 0.004,
+    "M": 1.3,
+    "refractory": 0.05,
+    "reset": [
+      0.15,
+      0.4,
+      0.65
+    ],
+    "weights": [
+      0.25,
+      0.5,
+      0.25
+    ],
+    "inputs": [
+      0.4,
+      0.42000000000000004,
+      0.44,
+      0.46,
+      0.48000000000000004,
+      0.5,
+      0.52,
+      0.54,
+      0.56,
+      0.5800000000000001,
+      0.6000000000000001,
+      0.5054776060880155
+    ],
+    "source_names": [
+      "one",
+      "equity_fraction",
+      "loss_fraction"
+    ],
+    "contract_error": 5.551115123125783e-16,
+    "boundary": 1.0000000000000002,
+    "initial_nodes": 513,
+    "max_nodes": 20000,
+    "tol": 1e-08,
+    "bc_tol": 1e-08
+  },
+  "original_physical_reference": {
+    "accepted": false,
+    "reported_status0_rows": 5,
+    "reported_status1_rows": 7,
+    "original_bytes_copied_to_this_directory": false
+  },
+  "complete": true,
+  "all_reference_rows_accepted": true,
+  "rows": [
+    {
+      "index": 0,
+      "I": 0.4,
+      "u": 25.99999999999999,
+      "accepted": true,
+      "status": 0,
+      "success": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "niter": 6,
+      "nodes": 1132,
+      "finite": true,
+      "solver_max_rms_residual": 9.89079840014202e-09,
+      "scaled_boundary_max": 7.4823514948031465e-34,
+      "physical_boundary_max": 1.6935950717332464e-30,
+      "boundary_scaled": [
+        7.4823514948031465e-34,
+        0.0,
+        1.2333873986223006e-35,
+        0.0,
+        5.747165622499678e-35,
+        0.0,
+        -3.613697405959466e-36,
+        0.0,
+        -3.7098191126658297e-34,
+        0.0,
+        -6.346015086031071e-37,
+        0.0
+      ],
+      "boundary_physical": [
+        3.16129350655433e-31,
+        0.0,
+        1.6935950717332464e-30,
+        0.0,
+        2.4281774755061145e-32,
+        0.0,
+        -4.962058250558092e-31,
+        0.0,
+        -1.5673985751013132e-31,
+        0.0,
+        -8.713871965006414e-32,
+        0.0
+      ],
+      "scaled_residual": {
+        "aggregate_max_rms": 9.890798400142021e-09,
+        "worst_physical_interval": [
+          0.3224609375,
+          0.32373046875
+        ],
+        "largest_component_in_worst_interval": "loss_fraction:T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 1.102564572504544e-09,
+            "physical_interval": [
+              0.3224609375,
+              0.32373046875
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 9.354598300827744e-09,
+            "physical_interval": [
+              0.45830078125,
+              0.4595703125
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 5.2984826968156114e-11,
+            "physical_interval": [
+              0.3224609375,
+              0.32373046875
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 8.22110950039749e-10,
+            "physical_interval": [
+              0.41513671875,
+              0.41640625000000003
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 3.245897305238065e-10,
+            "physical_interval": [
+              0.3224609375,
+              0.32373046875
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 6.12965704364457e-09,
+            "physical_interval": [
+              1.2999529803240741,
+              1.3
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.646469366925457e-11,
+            "physical_interval": [
+              0.3224609375,
+              0.32373046875
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 1.9570503663586774e-10,
+            "physical_interval": [
+              0.41513671875,
+              0.41640625000000003
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 4.0240957661341126e-10,
+            "physical_interval": [
+              0.01015625,
+              0.0126953125
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 9.1064930349781e-09,
+            "physical_interval": [
+              0.3224609375,
+              0.32373046875
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 1.985582129877526e-11,
+            "physical_interval": [
+              0.01015625,
+              0.0126953125
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 4.166780348419462e-10,
+            "physical_interval": [
+              0.01015625,
+              0.0126953125
+            ]
+          }
+        ]
+      },
+      "physical_residual": {
+        "aggregate_max_rms": 7.8411699721342e-06,
+        "worst_physical_interval": [
+          0.36562500000000003,
+          0.366259765625
+        ],
+        "largest_component_in_worst_interval": "one:dI_T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 4.3574058526529824e-08,
+            "physical_interval": [
+              0.3224609375,
+              0.32373046875
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 8.57211625756329e-07,
+            "physical_interval": [
+              0.376416015625,
+              0.37705078125
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 1.1112103298116592e-07,
+            "physical_interval": [
+              0.5357421875,
+              0.53828125
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 7.839106476747562e-06,
+            "physical_interval": [
+              0.36562500000000003,
+              0.366259765625
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 3.865485749207549e-08,
+            "physical_interval": [
+              0.3224609375,
+              0.32373046875
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 8.482573898281544e-07,
+            "physical_interval": [
+              1.254296875,
+              1.2568359375
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.216458182209178e-07,
+            "physical_interval": [
+              0.01015625,
+              0.0126953125
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 4.898437069014031e-06,
+            "physical_interval": [
+              1.254296875,
+              1.2568359375
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 4.799456598296625e-08,
+            "physical_interval": [
+              0.523046875,
+              0.5255859375
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 6.537438683548884e-07,
+            "physical_interval": [
+              0.523046875,
+              0.5255859375
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 2.212999413504596e-07,
+            "physical_interval": [
+              0.523046875,
+              0.5255859375
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 1.8071717286437888e-06,
+            "physical_interval": [
+              0.523046875,
+              0.5255859375
+            ]
+          }
+        ]
+      },
+      "physical_rhs_conversion_max_normalized_error": 2.0694610523680012e-13,
+      "max_abs_scaled_state": [
+        0.010255602481015494,
+        0.027484833265920886,
+        0.00015022025328203923,
+        0.0007088918678609488,
+        0.003203504619370283,
+        0.007864699926338212,
+        4.300288751863081e-05,
+        0.00020940208160783022,
+        0.002635231906870273,
+        0.014909820972605275,
+        3.301118765194861e-05,
+        0.00021369050353290035
+      ],
+      "max_abs_physical_state": [
+        4.3329920482290465,
+        8.932570811424288,
+        20.62711852879001,
+        74.87670354281273,
+        1.3534807016839447,
+        2.556027476059919,
+        5.9048339924019935,
+        22.11809486982707,
+        1.1133854806526904,
+        4.845691816096714,
+        4.5328487044581935,
+        22.5710594356626
+      ],
+      "mixed_rewards": [
+        2.010761216995486,
+        0.36302845014034796,
+        0.9627262986738705
+      ],
+      "mixed_physical_I_sensitivities": [
+        11.39428583770897,
+        2.5313159102676637,
+        3.889189973411079
+      ],
+      "denominator": 2.060761216995486,
+      "output": [
+        0.02426287897289632,
+        0.17616230698946775,
+        0.46717023337497104
+      ],
+      "derivative_physical_I": [
+        -0.1341534264052121,
+        0.25431002208179615,
+        -0.6958017206006498
+      ],
+      "derivative_excitatory_u": [
+        0.0004127797735544988,
+        -0.0007824923756362958,
+        0.0021409283710789226
+      ],
+      "reset_physical_state": [
+        [
+          0.6042175457946461,
+          2.0439103627328823,
+          3.351006596721534
+        ],
+        [
+          3.4771545080128834,
+          8.672001974918935,
+          2.913606422429896
+        ],
+        [
+          2.3750209085313387,
+          12.112514181400812,
+          18.97709407950292
+        ],
+        [
+          12.106676902723642,
+          67.15711654488271,
+          8.189581236779306
+        ],
+        [
+          0.01756905482137207,
+          0.3215042635800083,
+          0.7915362185800032
+        ],
+        [
+          0.26593551597016074,
+          2.555885810516654,
+          1.3110769598381262
+        ],
+        [
+          0.0830779743181173,
+          2.5224511884091636,
+          4.99728328993421
+        ],
+        [
+          1.062131112263138,
+          21.02943385587991,
+          3.7353093674546796
+        ],
+        [
+          0.5630972768816552,
+          1.0872215109918064,
+          1.1133648958302136
+        ],
+        [
+          2.986683200182933,
+          0.6131252306415718,
+          0.0006627489809948438
+        ],
+        [
+          2.191215653258244,
+          4.416368252296891,
+          4.532807735792289
+        ],
+        [
+          10.075353405936475,
+          3.1031617420561206,
+          0.001421995412174711
+        ]
+      ],
+      "physical_residual_also_meets_old_1e_8": false,
+      "warnings": [],
+      "wall_seconds": 0.24187992996303365
+    },
+    {
+      "index": 1,
+      "I": 0.42000000000000004,
+      "u": 19.499999999999982,
+      "accepted": true,
+      "status": 0,
+      "success": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "niter": 6,
+      "nodes": 1166,
+      "finite": true,
+      "solver_max_rms_residual": 9.986491700517304e-09,
+      "scaled_boundary_max": 1.8320276787229737e-34,
+      "physical_boundary_max": 1.107457511079139e-30,
+      "boundary_scaled": [
+        2.4831810522460747e-35,
+        0.0,
+        8.065234491245438e-36,
+        0.0,
+        -5.605013711667256e-35,
+        0.0,
+        1.1413767202868454e-37,
+        0.0,
+        -1.8320276787229737e-34,
+        0.0,
+        -2.8957960846996537e-36,
+        0.0
+      ],
+      "boundary_physical": [
+        1.0491439945739667e-32,
+        0.0,
+        1.107457511079139e-30,
+        0.0,
+        -2.368118293179416e-32,
+        0.0,
+        1.5672529090438747e-32,
+        0.0,
+        -7.740316942604564e-32,
+        0.0,
+        -3.976289998803212e-31,
+        0.0
+      ],
+      "scaled_residual": {
+        "aggregate_max_rms": 9.986491700517308e-09,
+        "worst_physical_interval": [
+          1.2822265625,
+          1.2824381510416667
+        ],
+        "largest_component_in_worst_interval": "one:T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 9.381278659418415e-10,
+            "physical_interval": [
+              0.39736328125000003,
+              0.3986328125
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 9.257709536076153e-09,
+            "physical_interval": [
+              0.46718750000000003,
+              0.46845703125
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 5.4171472668032583e-11,
+            "physical_interval": [
+              0.39482421875,
+              0.39609375
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 1.2146671590009317e-09,
+            "physical_interval": [
+              0.40498046875,
+              0.40625
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 2.4816624901436904e-10,
+            "physical_interval": [
+              0.40498046875,
+              0.40625
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 5.992126070163994e-09,
+            "physical_interval": [
+              1.2944281684027779,
+              1.2944986979166668
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.5750997369262322e-11,
+            "physical_interval": [
+              0.39482421875,
+              0.39609375
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 2.731382650554329e-10,
+            "physical_interval": [
+              0.40498046875,
+              0.40625
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 3.81140848758647e-10,
+            "physical_interval": [
+              0.0380859375,
+              0.040625
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 7.457119621286296e-09,
+            "physical_interval": [
+              0.39482421875,
+              0.39609375
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 1.8161859186522736e-11,
+            "physical_interval": [
+              0.0380859375,
+              0.040625
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 3.9483242253534223e-10,
+            "physical_interval": [
+              0.0380859375,
+              0.040625
+            ]
+          }
+        ]
+      },
+      "physical_residual": {
+        "aggregate_max_rms": 9.204508987459087e-06,
+        "worst_physical_interval": [
+          0.361181640625,
+          0.36181640625
+        ],
+        "largest_component_in_worst_interval": "one:dI_T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 2.799300205101318e-08,
+            "physical_interval": [
+              0.39990234375,
+              0.401171875
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 1.1447320815731322e-06,
+            "physical_interval": [
+              0.3732421875,
+              0.373876953125
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 1.4393628006399322e-07,
+            "physical_interval": [
+              0.5281250000000001,
+              0.5306640625
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 9.202259277332019e-06,
+            "physical_interval": [
+              0.361181640625,
+              0.36181640625
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 2.3271687584642037e-08,
+            "physical_interval": [
+              0.24248046875,
+              0.24375000000000002
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 9.115393817962877e-07,
+            "physical_interval": [
+              1.270166015625,
+              1.27080078125
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.4259581393102132e-07,
+            "physical_interval": [
+              0.2310546875,
+              0.23232421875
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 3.7574190670695715e-06,
+            "physical_interval": [
+              1.2999529803240741,
+              1.3
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 5.620926342931944e-08,
+            "physical_interval": [
+              0.5205078125,
+              0.523046875
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 7.294090184597403e-07,
+            "physical_interval": [
+              0.5205078125,
+              0.523046875
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 2.7942563443912544e-07,
+            "physical_interval": [
+              0.5205078125,
+              0.523046875
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 2.1332330454941633e-06,
+            "physical_interval": [
+              0.295166015625,
+              0.29580078125000003
+            ]
+          }
+        ]
+      },
+      "physical_rhs_conversion_max_normalized_error": 2.0439801635915739e-13,
+      "max_abs_scaled_state": [
+        0.011359481611572474,
+        0.03285155954395483,
+        0.00019218909449107395,
+        0.0009872057119493635,
+        0.0035205916679695104,
+        0.009405964295117664,
+        5.5415688611778456e-05,
+        0.0002942221196391461,
+        0.0028693419457501514,
+        0.016432449631138567,
+        3.930406022058153e-05,
+        0.000256684577569052
+      ],
+      "max_abs_physical_state": [
+        4.799380980889371,
+        10.676756851785319,
+        26.389965037305593,
+        104.27360332465153,
+        1.4874499797171183,
+        3.056938395913241,
+        7.609266742504829,
+        31.077211386884812,
+        1.2122969720794392,
+        5.3405461301200345,
+        5.396938769038601,
+        27.11230850573112
+      ],
+      "mixed_rewards": [
+        2.271182645591098,
+        0.42222398468903666,
+        1.0474933128449337
+      ],
+      "mixed_physical_I_sensitivities": [
+        14.889892244463354,
+        3.459178485814766,
+        4.619630647098624
+      ],
+      "denominator": 2.3211826455910978,
+      "output": [
+        0.021540743506320383,
+        0.18190037112806165,
+        0.4512756955315706
+      ],
+      "derivative_physical_I": [
+        -0.13817928127454904,
+        0.32341339528620605,
+        -0.9046318849144197
+      ],
+      "derivative_excitatory_u": [
+        0.0004251670193063047,
+        -0.0009951181393421725,
+        0.0027834827228135992
+      ],
+      "reset_physical_state": [
+        [
+          0.6556739403306843,
+          2.3229605126726844,
+          3.7831356166883383
+        ],
+        [
+          3.7377258750167597,
+          10.22859790812675,
+          3.0868046804373765
+        ],
+        [
+          2.7867966589757325,
+          16.08066965420016,
+          24.611433010477363
+        ],
+        [
+          14.023934974803145,
+          90.00810388941345,
+          9.156371695483529
+        ],
+        [
+          0.019397599560272892,
+          0.3814073612844531,
+          0.9066836166269676
+        ],
+        [
+          0.2890495995154823,
+          3.046833010542709,
+          1.3901300008227493
+        ],
+        [
+          0.10059715442097822,
+          3.5514123147271035,
+          6.6332921593838785
+        ],
+        [
+          1.2580514333793889,
+          28.581520511409074,
+          4.182214375232332
+        ],
+        [
+          0.6105220769842803,
+          1.1835878199610799,
+          1.2122755344732947
+        ],
+        [
+          3.202817086660635,
+          0.6816777515571488,
+          0.0006924335169805789
+        ],
+        [
+          2.5657184748453292,
+          5.257954860614551,
+          5.396894392320065
+        ],
+        [
+          11.591927566358782,
+          3.7837443261167434,
+          0.0015491204597349324
+        ]
+      ],
+      "physical_residual_also_meets_old_1e_8": false,
+      "warnings": [],
+      "wall_seconds": 0.09210184903349727
+    },
+    {
+      "index": 2,
+      "I": 0.44,
+      "u": 12.999999999999995,
+      "accepted": true,
+      "status": 0,
+      "success": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "niter": 6,
+      "nodes": 1265,
+      "finite": true,
+      "solver_max_rms_residual": 9.980595936150429e-09,
+      "scaled_boundary_max": 7.08794793158178e-34,
+      "physical_boundary_max": 1.322690377310358e-30,
+      "boundary_scaled": [
+        7.08794793158178e-34,
+        0.0,
+        9.632701883006704e-36,
+        0.0,
+        7.762960716117057e-35,
+        0.0,
+        -6.66420737324787e-36,
+        0.0,
+        2.9291956001715344e-34,
+        0.0,
+        6.589563444963636e-36,
+        0.0
+      ],
+      "boundary_physical": [
+        2.9946580010933022e-31,
+        0.0,
+        1.322690377310358e-30,
+        0.0,
+        3.279850902559457e-32,
+        0.0,
+        -9.150789749390982e-31,
+        0.0,
+        1.2375851410724734e-31,
+        0.0,
+        9.048294305365692e-31,
+        0.0
+      ],
+      "scaled_residual": {
+        "aggregate_max_rms": 9.980595936150429e-09,
+        "worst_physical_interval": [
+          0.07871093750000001,
+          0.08125
+        ],
+        "largest_component_in_worst_interval": "one:T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 7.516580440854546e-10,
+            "physical_interval": [
+              0.5281250000000001,
+              0.5306640625
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 9.441436811083426e-09,
+            "physical_interval": [
+              0.340869140625,
+              0.34150390625
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 6.113307038841187e-11,
+            "physical_interval": [
+              0.51796875,
+              0.5205078125
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 9.510219609697716e-10,
+            "physical_interval": [
+              0.24628906250000002,
+              0.24755859375
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 1.8379683833508665e-10,
+            "physical_interval": [
+              0.24501953125,
+              0.24628906250000002
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 6.025081053614037e-09,
+            "physical_interval": [
+              1.2945692274305556,
+              1.2946397569444446
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.6781155682632494e-11,
+            "physical_interval": [
+              0.51796875,
+              0.5205078125
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 2.5401857239697085e-10,
+            "physical_interval": [
+              0.22089843750000002,
+              0.22216796875
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 2.939188616143708e-10,
+            "physical_interval": [
+              0.07871093750000001,
+              0.08125
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 6.614151263784401e-09,
+            "physical_interval": [
+              0.51796875,
+              0.5205078125
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 1.2719926766035013e-11,
+            "physical_interval": [
+              0.07871093750000001,
+              0.08125
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 3.1420851372294397e-10,
+            "physical_interval": [
+              0.07871093750000001,
+              0.08125
+            ]
+          }
+        ]
+      },
+      "physical_residual": {
+        "aggregate_max_rms": 9.089046504348824e-06,
+        "worst_physical_interval": [
+          0.14853515625,
+          0.1498046875
+        ],
+        "largest_component_in_worst_interval": "one:dI_T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 3.776031269290408e-08,
+            "physical_interval": [
+              0.5408203125000001,
+              0.543359375
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 1.5443220894169697e-06,
+            "physical_interval": [
+              0.36943359375,
+              0.370068359375
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 1.8985486832525427e-07,
+            "physical_interval": [
+              0.51796875,
+              0.5205078125
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 9.08376530168741e-06,
+            "physical_interval": [
+              0.14853515625,
+              0.1498046875
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 3.239446542036075e-08,
+            "physical_interval": [
+              0.23994140625000002,
+              0.2412109375
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 9.290865396255065e-07,
+            "physical_interval": [
+              1.2619140625,
+              1.26318359375
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.8772972550476505e-07,
+            "physical_interval": [
+              0.2259765625,
+              0.22724609375000002
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 4.033316421887904e-06,
+            "physical_interval": [
+              1.2619140625,
+              1.26318359375
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 6.649054528221404e-08,
+            "physical_interval": [
+              0.51796875,
+              0.5205078125
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 8.183297146946748e-07,
+            "physical_interval": [
+              0.51796875,
+              0.5205078125
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 3.567343061606317e-07,
+            "physical_interval": [
+              0.51796875,
+              0.5205078125
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 3.141030865639864e-06,
+            "physical_interval": [
+              0.297705078125,
+              0.29833984375
+            ]
+          }
+        ]
+      },
+      "physical_rhs_conversion_max_normalized_error": 2.7695779292254595e-13,
+      "max_abs_scaled_state": [
+        0.012801565116744535,
+        0.04048308637884048,
+        0.00025636595003492187,
+        0.0014420637403085314,
+        0.003938798473753224,
+        0.01162564979417407,
+        7.479575277053786e-05,
+        0.00043495400635993014,
+        0.0031506199986762857,
+        0.01827571275203853,
+        4.765692172640267e-05,
+        0.0003131244909230156
+      ],
+      "max_abs_physical_state": [
+        5.408661261824567,
+        13.157003073123157,
+        35.20224951417021,
+        152.31798257008865,
+        1.6641423551607373,
+        3.778336183106573,
+        10.270391802304479,
+        45.942016921767625,
+        1.3311369494407308,
+        5.939606644412523,
+        6.543891064556666,
+        33.073774353743524
+      ],
+      "mixed_rewards": [
+        2.6193556416974917,
+        0.5052799537720599,
+        1.149063854419531
+      ],
+      "mixed_physical_I_sensitivities": [
+        20.362273074592096,
+        4.978609189334132,
+        5.584341096288675
+      ],
+      "denominator": 2.6693556416974915,
+      "output": [
+        0.018731112190132935,
+        0.18928911003059273,
+        0.43046487941517625
+      ],
+      "derivative_physical_I": [
+        -0.14288392878356343,
+        0.4211700469143034,
+        -1.191636767201881
+      ],
+      "derivative_excitatory_u": [
+        0.0004396428577955798,
+        -0.001295907836659395,
+        0.00366657466831348
+      ],
+      "reset_physical_state": [
+        [
+          0.7164509705585098,
+          2.7027743847008514,
+          4.355422826829754
+        ],
+        [
+          4.041629320844444,
+          12.349945334684897,
+          3.281025197162006
+        ],
+        [
+          3.313323131889019,
+          22.42866760708632,
+          33.27843395230672
+        ],
+        [
+          16.472366894639816,
+          124.61509928348677,
+          10.29807551768379
+        ],
+        [
+          0.02163300663988959,
+          0.4681930455485671,
+          1.063100717351216
+        ],
+        [
+          0.3166958472385514,
+          3.7259753062812067,
+          1.478910549450174
+        ],
+        [
+          0.12416937272460118,
+          5.286505142911459,
+          9.217257098789009
+        ],
+        [
+          1.5204165597424515,
+          40.199279071333365,
+          4.7110281663317615
+        ],
+        [
+          0.6664030052406977,
+          1.2993689128944355,
+          1.3311145866485563
+        ],
+        [
+          3.4528723071863676,
+          0.7659948745543251,
+          0.000724829589987369
+        ],
+        [
+          3.0421863077844975,
+          6.37566761658649,
+          6.543842844197224
+        ],
+        [
+          13.486872514964816,
+          4.693495601996021,
+          0.0016936339608227251
+        ]
+      ],
+      "physical_residual_also_meets_old_1e_8": false,
+      "warnings": [],
+      "wall_seconds": 0.10855691798496991
+    },
+    {
+      "index": 3,
+      "I": 0.46,
+      "u": 6.499999999999988,
+      "accepted": true,
+      "status": 0,
+      "success": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "niter": 6,
+      "nodes": 1372,
+      "finite": true,
+      "solver_max_rms_residual": 9.972343052580707e-09,
+      "scaled_boundary_max": 3.0020030374245005e-34,
+      "physical_boundary_max": 1.600180811532259e-30,
+      "boundary_scaled": [
+        -8.931342527712008e-35,
+        0.0,
+        -1.0258713881594637e-35,
+        0.0,
+        -9.653054641105853e-36,
+        0.0,
+        1.1653569860954092e-35,
+        0.0,
+        -3.0020030374245005e-34,
+        0.0,
+        6.677466299952624e-36,
+        0.0
+      ],
+      "boundary_physical": [
+        -3.773492217958324e-32,
+        0.0,
+        -1.4086496498664635e-30,
+        0.0,
+        -4.078415585867223e-33,
+        0.0,
+        1.600180811532259e-30,
+        0.0,
+        -1.2683462833118517e-31,
+        0.0,
+        9.168995913122446e-31,
+        0.0
+      ],
+      "scaled_residual": {
+        "aggregate_max_rms": 9.972343052580717e-09,
+        "worst_physical_interval": [
+          1.2947102864583335,
+          1.2947808159722223
+        ],
+        "largest_component_in_worst_interval": "one:T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 1.2354629801491086e-09,
+            "physical_interval": [
+              0.5154296875000001,
+              0.51796875
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 9.495806400228933e-09,
+            "physical_interval": [
+              0.5916015625000001,
+              0.594140625
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 1.0653190705418926e-10,
+            "physical_interval": [
+              0.512890625,
+              0.5154296875000001
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 1.7348112087232208e-09,
+            "physical_interval": [
+              0.51796875,
+              0.5205078125
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 2.784876127694307e-10,
+            "physical_interval": [
+              0.23994140625000002,
+              0.2412109375
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 6.042227519569884e-09,
+            "physical_interval": [
+              1.2947102864583335,
+              1.2947808159722223
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 3.097246987695768e-11,
+            "physical_interval": [
+              0.512890625,
+              0.5154296875000001
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 4.430517541698163e-10,
+            "physical_interval": [
+              0.5255859375,
+              0.5281250000000001
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 2.7148204307588994e-10,
+            "physical_interval": [
+              0.512890625,
+              0.5154296875000001
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 8.548764454994298e-09,
+            "physical_interval": [
+              0.512890625,
+              0.5154296875000001
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 1.0434341994164572e-11,
+            "physical_interval": [
+              0.0,
+              0.00126953125
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 4.26581697309235e-10,
+            "physical_interval": [
+              0.23994140625000002,
+              0.2412109375
+            ]
+          }
+        ]
+      },
+      "physical_residual": {
+        "aggregate_max_rms": 1.0507558143260454e-05,
+        "worst_physical_interval": [
+          0.14472656250000002,
+          0.14599609375
+        ],
+        "largest_component_in_worst_interval": "one:dI_T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 5.3385661512432705e-08,
+            "physical_interval": [
+              0.5281250000000001,
+              0.5306640625
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 1.1781887067106377e-06,
+            "physical_interval": [
+              0.15742187500000002,
+              0.15869140625
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 2.552261886006653e-07,
+            "physical_interval": [
+              0.512890625,
+              0.5154296875000001
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 1.050054437595358e-05,
+            "physical_interval": [
+              0.14472656250000002,
+              0.14599609375
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 4.619569765273888e-08,
+            "physical_interval": [
+              0.23740234375,
+              0.238671875
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 8.91217971780461e-07,
+            "physical_interval": [
+              1.26953125,
+              1.270166015625
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 2.2307840885171088e-07,
+            "physical_interval": [
+              0.2310546875,
+              0.23232421875
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 3.915358401683751e-06,
+            "physical_interval": [
+              1.2517578125,
+              1.254296875
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 8.441446718024106e-08,
+            "physical_interval": [
+              0.512890625,
+              0.5154296875000001
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 9.37022017207847e-07,
+            "physical_interval": [
+              0.512890625,
+              0.5154296875000001
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 4.914771056920214e-07,
+            "physical_interval": [
+              0.512890625,
+              0.5154296875000001
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 5.368456144328106e-06,
+            "physical_interval": [
+              0.29897460937500003,
+              0.299609375
+            ]
+          }
+        ]
+      },
+      "physical_rhs_conversion_max_normalized_error": 3.0468288567477354e-13,
+      "max_abs_scaled_state": [
+        0.014778890472553746,
+        0.05192496829979239,
+        0.0003611854143953057,
+        0.002233999481128609,
+        0.004520737076501332,
+        0.015010181574141768,
+        0.00010722931496029302,
+        0.0006845121372525407,
+        0.00349555171562234,
+        0.020544633357393743,
+        5.91122087459733e-05,
+        0.0003888556628927779
+      ],
+      "max_abs_physical_state": [
+        6.244081224653958,
+        16.875614697432525,
+        49.595272214155415,
+        235.96619519420938,
+        1.9100114148218128,
+        4.878309011596075,
+        14.723925310485235,
+        72.30159449729962,
+        1.4768705998504388,
+        6.677005841152966,
+        8.116845163431458,
+        41.072879393049675
+      ],
+      "mixed_rewards": [
+        3.1099479540800843,
+        0.6288909859657343,
+        1.2731838867216325
+      ],
+      "mixed_physical_I_sensitivities": [
+        29.538784266574012,
+        7.647760831425782,
+        6.899215122109807
+      ],
+      "denominator": 3.159947954080084,
+      "output": [
+        0.01582304541928947,
+        0.199019412694351,
+        0.40291292933407774
+      ],
+      "derivative_physical_I": [
+        -0.14791177952064094,
+        0.5598096426566191,
+        -1.5830460021482113
+      ],
+      "derivative_excitatory_u": [
+        0.0004551131677558183,
+        -0.0017224912081742127,
+        0.00487091077584065
+      ],
+      "reset_physical_state": [
+        [
+          0.7892799529147785,
+          3.2498807884303353,
+          5.150750286544889
+        ],
+        [
+          4.401916062471291,
+          15.344172565115118,
+          3.5001784035478405
+        ],
+        [
+          4.001742559078355,
+          33.32359551849154,
+          47.50620347023463
+        ],
+        [
+          19.724130828665157,
+          179.0883188137283,
+          11.657832023785138
+        ],
+        [
+          0.024426267450452,
+          0.6020435545605635,
+          1.2870505672913581
+        ],
+        [
+          0.3506086499376536,
+          4.7008075219900265,
+          1.5792521312221244
+        ],
+        [
+          0.1571255076453181,
+          8.425332771959651,
+          13.583252274138509
+        ],
+        [
+          1.896268839754088,
+          58.79945236622664,
+          5.342207179299139
+        ],
+        [
+          0.7331493840393688,
+          1.4413694664121441,
+          1.476847230022873
+        ],
+        [
+          3.745766906875477,
+          0.8716317703209294,
+          0.0007603162021794759
+        ],
+        [
+          3.660310926322613,
+          7.909878487152034,
+          8.116792587812544
+        ],
+        [
+          15.905825704310065,
+          5.937342719076481,
+          0.0018587718728646473
+        ]
+      ],
+      "physical_residual_also_meets_old_1e_8": false,
+      "warnings": [],
+      "wall_seconds": 0.1246647160151042
+    },
+    {
+      "index": 4,
+      "I": 0.48000000000000004,
+      "u": -1.8041124150158794e-14,
+      "accepted": true,
+      "status": 0,
+      "success": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "niter": 6,
+      "nodes": 1444,
+      "finite": true,
+      "solver_max_rms_residual": 9.985272523122298e-09,
+      "scaled_boundary_max": 3.522882271984741e-34,
+      "physical_boundary_max": 1.0599418084977867e-30,
+      "boundary_scaled": [
+        -1.254656731475536e-34,
+        0.0,
+        -7.719193871627031e-36,
+        0.0,
+        -5.0803048457701025e-37,
+        0.0,
+        3.1546800508717984e-36,
+        0.0,
+        -3.522882271984741e-34,
+        0.0,
+        -6.345996165114885e-37,
+        0.0
+      ],
+      "boundary_physical": [
+        -5.30092469048414e-32,
+        0.0,
+        -1.0599418084977867e-30,
+        0.0,
+        -2.1464287973378685e-34,
+        0.0,
+        4.331770044853338e-31,
+        0.0,
+        -1.4884177599135532e-31,
+        0.0,
+        -8.713845984223376e-32,
+        0.0
+      ],
+      "scaled_residual": {
+        "aggregate_max_rms": 9.9852725231223e-09,
+        "worst_physical_interval": [
+          0.1599609375,
+          0.16123046875
+        ],
+        "largest_component_in_worst_interval": "one:T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 1.2706487229387513e-09,
+            "physical_interval": [
+              0.23359375000000002,
+              0.23486328125
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 9.559311712354693e-09,
+            "physical_interval": [
+              0.1599609375,
+              0.16123046875
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 9.962423487035139e-11,
+            "physical_interval": [
+              0.23359375000000002,
+              0.23486328125
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 2.069926072975046e-09,
+            "physical_interval": [
+              0.319287109375,
+              0.319921875
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 4.360111197242739e-10,
+            "physical_interval": [
+              0.23359375000000002,
+              0.23486328125
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 6.0432913192937985e-09,
+            "physical_interval": [
+              1.2948513454861112,
+              1.294921875
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 3.4516528143288904e-11,
+            "physical_interval": [
+              0.23359375000000002,
+              0.23486328125
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 5.846269282430708e-10,
+            "physical_interval": [
+              0.319287109375,
+              0.319921875
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 2.5304599618314974e-10,
+            "physical_interval": [
+              0.0,
+              0.00126953125
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 8.986483062358711e-09,
+            "physical_interval": [
+              0.23359375000000002,
+              0.23486328125
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 1.6777358466255063e-11,
+            "physical_interval": [
+              0.0,
+              0.00126953125
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 5.976432007360512e-10,
+            "physical_interval": [
+              0.23359375000000002,
+              0.23486328125
+            ]
+          }
+        ]
+      },
+      "physical_residual": {
+        "aggregate_max_rms": 1.4628900323166273e-05,
+        "worst_physical_interval": [
+          0.13837890625000002,
+          0.1396484375
+        ],
+        "largest_component_in_worst_interval": "one:dI_T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 5.4958150027631124e-08,
+            "physical_interval": [
+              0.23359375000000002,
+              0.23486328125
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 1.7729944700392126e-06,
+            "physical_interval": [
+              0.15361328125,
+              0.1548828125
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 1.4911252106016901e-07,
+            "physical_interval": [
+              0.23359375000000002,
+              0.23486328125
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 1.4621489651260347e-05,
+            "physical_interval": [
+              0.13837890625000002,
+              0.1396484375
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 6.69954302603555e-08,
+            "physical_interval": [
+              0.23359375000000002,
+              0.23486328125
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 8.342398959825752e-07,
+            "physical_interval": [
+              1.26064453125,
+              1.2619140625
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 2.1579219529933781e-07,
+            "physical_interval": [
+              0.23359375000000002,
+              0.23486328125
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 4.467195083412084e-06,
+            "physical_interval": [
+              1.2517578125,
+              1.254296875
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 2.611460867906395e-08,
+            "physical_interval": [
+              0.47607421875,
+              0.47734375
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 1.6107740673222348e-06,
+            "physical_interval": [
+              0.23359375000000002,
+              0.23486328125
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 1.5806835773002726e-07,
+            "physical_interval": [
+              0.47607421875,
+              0.47734375
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 8.9906500940379e-06,
+            "physical_interval": [
+              0.299609375,
+              0.300244140625
+            ]
+          }
+        ]
+      },
+      "physical_rhs_conversion_max_normalized_error": 2.687134565599399e-13,
+      "max_abs_scaled_state": [
+        0.017668183069582497,
+        0.07024423421111009,
+        0.0005466449933698151,
+        0.003719702581427124,
+        0.005389087661732597,
+        0.020548529636881085,
+        0.00016621765837856404,
+        0.0011630221737658065,
+        0.003929614969465019,
+        0.023392135158301724,
+        7.54782520999791e-05,
+        0.0004930630333178333
+      ],
+      "max_abs_physical_state": [
+        7.464807346898605,
+        22.829376118610778,
+        75.06119065209273,
+        392.89358516324,
+        2.2768895370820226,
+        6.678272131986353,
+        22.823762216106573,
+        122.84421710401334,
+        1.660262324598971,
+        7.6024439264480606,
+        10.36410749147838,
+        52.07978289419614
+      ],
+      "mixed_rewards": [
+        3.8500329102476796,
+        0.8269655622929333,
+        1.4286611579139852
+      ],
+      "mixed_physical_I_sensitivities": [
+        46.24380145879938,
+        12.738539195859826,
+        8.763575763135899
+      ],
+      "denominator": 3.9000329102476794,
+      "output": [
+        0.012820404635207207,
+        0.2120406625595411,
+        0.366320282621219
+      ],
+      "derivative_physical_I": [
+        -0.15201519069600425,
+        0.752037986027627,
+        -2.0965122205114337
+      ],
+      "derivative_excitatory_u": [
+        0.0004677390482953977,
+        -0.00231396303393116,
+        0.006450806832342873
+      ],
+      "reset_physical_state": [
+        [
+          0.8781015475070899,
+          4.097091779431855,
+          6.32784653461992
+        ],
+        [
+          4.83969790983915,
+          19.743929085349386,
+          3.7491663338440953
+        ],
+        [
+          4.929291228764856,
+          53.63151283367076,
+          72.78288893909117
+        ],
+        [
+          24.370693277442495,
+          268.57815392970747,
+          13.292386758142655
+        ],
+        [
+          0.028024039957174295,
+          0.8248500134529041,
+          1.6301381823087504
+        ],
+        [
+          0.3940881912424198,
+          6.160290683192453,
+          1.693459198488211
+        ],
+        [
+          0.20629121583210597,
+          14.582376135537631,
+          21.58311329653193
+        ],
+        [
+          2.511454457406444,
+          89.91955465015289,
+          6.102738912993277
+        ],
+        [
+          0.8141575847023631,
+          1.6201245960988475,
+          1.6602378547558825
+        ],
+        [
+          4.094120986511329,
+          1.0068006222760821,
+          0.000799344438348085
+        ],
+        [
+          4.480920459702685,
+          10.10466631844023,
+          10.364049955960448
+        ],
+        [
+          19.082554125909716,
+          7.681347564040903,
+          0.0020485385670178536
+        ]
+      ],
+      "physical_residual_also_meets_old_1e_8": false,
+      "warnings": [],
+      "wall_seconds": 0.12249345902819186
+    },
+    {
+      "index": 5,
+      "I": 0.5,
+      "u": -6.500000000000005,
+      "accepted": true,
+      "status": 0,
+      "success": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "niter": 6,
+      "nodes": 1577,
+      "finite": true,
+      "solver_max_rms_residual": 9.999053373965358e-09,
+      "scaled_boundary_max": 3.223082219255808e-33,
+      "physical_boundary_max": 1.8476239142526224e-29,
+      "boundary_scaled": [
+        3.223082219255808e-33,
+        0.0,
+        -1.3455613394648137e-34,
+        0.0,
+        1.0667032154684142e-34,
+        0.0,
+        2.704653140462227e-35,
+        0.0,
+        -9.240092069006832e-35,
+        0.0,
+        -2.6292269921681294e-36,
+        0.0
+      ],
+      "boundary_physical": [
+        1.3617522376355791e-30,
+        0.0,
+        -1.8476239142526224e-29,
+        0.0,
+        4.5068210853540504e-32,
+        0.0,
+        3.713826843497195e-30,
+        0.0,
+        -3.903938899155387e-32,
+        0.0,
+        -3.6102573136208626e-31,
+        0.0
+      ],
+      "scaled_residual": {
+        "aggregate_max_rms": 9.999053373965367e-09,
+        "worst_physical_interval": [
+          1.2864583333333335,
+          1.2865993923611112
+        ],
+        "largest_component_in_worst_interval": "one:T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 1.0198525003152376e-09,
+            "physical_interval": [
+              0.304052734375,
+              0.3046875
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 9.454187587720742e-09,
+            "physical_interval": [
+              0.644921875,
+              0.6474609375
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 9.943639347216063e-11,
+            "physical_interval": [
+              0.29833984375,
+              0.29897460937500003
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 3.386632171208116e-09,
+            "physical_interval": [
+              0.310400390625,
+              0.31103515625
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 3.305458794827753e-10,
+            "physical_interval": [
+              0.3072265625,
+              0.307861328125
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 6.028126610037333e-09,
+            "physical_interval": [
+              1.294992404513889,
+              1.2950629340277777
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 3.2407999233696834e-11,
+            "physical_interval": [
+              0.29833984375,
+              0.29897460937500003
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 9.990085649138832e-10,
+            "physical_interval": [
+              0.310400390625,
+              0.31103515625
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 3.210706775967571e-10,
+            "physical_interval": [
+              0.01015625,
+              0.011425781250000001
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 6.778373364474899e-09,
+            "physical_interval": [
+              0.01015625,
+              0.011425781250000001
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 2.2105958001639722e-11,
+            "physical_interval": [
+              0.01015625,
+              0.011425781250000001
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 6.443163876419132e-10,
+            "physical_interval": [
+              0.01015625,
+              0.011425781250000001
+            ]
+          }
+        ]
+      },
+      "physical_residual": {
+        "aggregate_max_rms": 3.807225783578676e-05,
+        "worst_physical_interval": [
+          0.12822265625,
+          0.1294921875
+        ],
+        "largest_component_in_worst_interval": "one:dI_T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 3.441763340492794e-08,
+            "physical_interval": [
+              0.644921875,
+              0.6474609375
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 7.392534261669385e-07,
+            "physical_interval": [
+              1.27333984375,
+              1.2737630208333335
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 1.4318385720215286e-07,
+            "physical_interval": [
+              0.644921875,
+              0.6474609375
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 3.80684793715609e-05,
+            "physical_interval": [
+              0.12822265625,
+              0.1294921875
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 1.8844517008985943e-08,
+            "physical_interval": [
+              0.644921875,
+              0.6474609375
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 7.469690245100001e-07,
+            "physical_interval": [
+              1.27333984375,
+              1.2737630208333335
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.4241831920180776e-07,
+            "physical_interval": [
+              0.13837890625000002,
+              0.1396484375
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 3.251939482294117e-06,
+            "physical_interval": [
+              1.2999529803240741,
+              1.3
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 3.3337302514364396e-08,
+            "physical_interval": [
+              0.472265625,
+              0.47353515625000003
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 1.5595404781326408e-07,
+            "physical_interval": [
+              0.49765625,
+              0.49892578125000003
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 2.04633547847361e-07,
+            "physical_interval": [
+              0.472265625,
+              0.47353515625000003
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 1.2855258689944947e-05,
+            "physical_interval": [
+              0.29897460937500003,
+              0.299609375
+            ]
+          }
+        ]
+      },
+      "physical_rhs_conversion_max_normalized_error": 3.414115979572856e-13,
+      "max_abs_scaled_state": [
+        0.02225603125063424,
+        0.10205112654784695,
+        0.0009076586366812103,
+        0.006760327967624989,
+        0.0068066960423383656,
+        0.03043354962354277,
+        0.00028454007866869245,
+        0.0021673221387370914,
+        0.004494448977892925,
+        0.027047856223003746,
+        0.0001001070899770067,
+        0.0006407119481257133
+      ],
+      "max_abs_physical_state": [
+        9.403173203392969,
+        33.16661612805026,
+        124.6328765492887,
+        714.0596415803896,
+        2.87582907788796,
+        9.8909036276514,
+        39.070909552194834,
+        228.9234009041053,
+        1.8989046931597613,
+        8.790553272476217,
+        13.745954792467733,
+        67.67519952077848
+      ],
+      "mixed_rewards": [
+        5.0685926212894525,
+        1.1746147369337163,
+        1.6297581483122758
+      ],
+      "mixed_physical_I_sensitivities": [
+        79.72555420322325,
+        23.41379976708993,
+        11.543679588183625
+      ],
+      "denominator": 5.118592621289452,
+      "output": [
+        0.00976831009993607,
+        0.2294800199664674,
+        0.3183996596122382
+      ],
+      "derivative_physical_I": [
+        -0.15214805982159968,
+        0.9999580696084344,
+        -2.704045966649515
+      ],
+      "derivative_excitatory_u": [
+        0.00046814787637415286,
+        -0.003076794060333644,
+        0.008320141435844662
+      ],
+      "reset_physical_state": [
+        [
+          0.9889820245752238,
+          5.533435878989536,
+          8.218516702603512
+        ],
+        [
+          5.396585751238039,
+          26.51162847307302,
+          4.034204206787466
+        ],
+        [
+          6.242254174797689,
+          95.26184637180978,
+          122.13626989447577
+        ],
+        [
+          32.11394152466211,
+          422.67338050811134,
+          15.277363334244276
+        ],
+        [
+          0.03290136831876619,
+          1.2312077377569486,
+          2.2031421039022026
+        ],
+        [
+          0.45537380932098526,
+          8.451939288082938,
+          1.8244617589028767
+        ],
+        [
+          0.29028555042696724,
+          27.82483933656376,
+          37.71523484480524
+        ],
+        [
+          3.8098612227618465,
+          144.5585551697692,
+          7.0287025847613585
+        ],
+        [
+          0.9143715588363656,
+          1.8528910086452894,
+          1.8988790171221586
+        ],
+        [
+          4.516777823184844,
+          1.183985335566141,
+          0.0008424549614429018
+        ],
+        [
+          5.601482205429539,
+          13.41367228478621,
+          13.74589157773254
+        ],
+        [
+          23.427839138273125,
+          10.196196332615605,
+          0.002267930430392747
+        ]
+      ],
+      "physical_residual_also_meets_old_1e_8": false,
+      "warnings": [],
+      "wall_seconds": 0.14773303002584726
+    },
+    {
+      "index": 6,
+      "I": 0.52,
+      "u": -13.00000000000001,
+      "accepted": true,
+      "status": 0,
+      "success": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "niter": 6,
+      "nodes": 1713,
+      "finite": true,
+      "solver_max_rms_residual": 9.986659737834604e-09,
+      "scaled_boundary_max": 6.097207699781688e-34,
+      "physical_boundary_max": 2.832011129084565e-29,
+      "boundary_scaled": [
+        -6.097207699781688e-34,
+        0.0,
+        2.062456898741604e-34,
+        0.0,
+        1.9632658107075055e-34,
+        0.0,
+        -3.802023897499282e-35,
+        0.0,
+        5.011177580653968e-34,
+        0.0,
+        1.7620573649539815e-35,
+        0.0
+      ],
+      "boundary_physical": [
+        -2.5760702531577633e-31,
+        0.0,
+        2.832011129084565e-29,
+        0.0,
+        8.294798050239212e-32,
+        0.0,
+        -5.220654064253702e-30,
+        0.0,
+        2.117222527826302e-31,
+        0.0,
+        2.4195250192524357e-30,
+        0.0
+      ],
+      "scaled_residual": {
+        "aggregate_max_rms": 9.9866597378346e-09,
+        "worst_physical_interval": [
+          1.2952039930555554,
+          1.2952745225694444
+        ],
+        "largest_component_in_worst_interval": "one:T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 1.7624607502156737e-09,
+            "physical_interval": [
+              0.297705078125,
+              0.29833984375
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 9.423552420240297e-09,
+            "physical_interval": [
+              0.665234375,
+              0.6677734375000001
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 2.0053150408306782e-10,
+            "physical_interval": [
+              0.295166015625,
+              0.29580078125000003
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 5.233319809135046e-09,
+            "physical_interval": [
+              0.300244140625,
+              0.30087890625
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 6.006803464595196e-10,
+            "physical_interval": [
+              0.300244140625,
+              0.30087890625
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 6.089758113589593e-09,
+            "physical_interval": [
+              1.2952039930555554,
+              1.2952745225694444
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 6.802060368952164e-11,
+            "physical_interval": [
+              0.295166015625,
+              0.29580078125000003
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 1.6604075813808652e-09,
+            "physical_interval": [
+              0.300244140625,
+              0.30087890625
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 3.035196352955887e-10,
+            "physical_interval": [
+              0.035546875,
+              0.03681640625
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 7.151850376973314e-09,
+            "physical_interval": [
+              0.300244140625,
+              0.30087890625
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 2.0581479526810225e-11,
+            "physical_interval": [
+              0.035546875,
+              0.03681640625
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 6.135260487202666e-10,
+            "physical_interval": [
+              0.035546875,
+              0.03681640625
+            ]
+          }
+        ]
+      },
+      "physical_residual": {
+        "aggregate_max_rms": 1.2624194002348167e-05,
+        "worst_physical_interval": [
+          0.2970703125,
+          0.297705078125
+        ],
+        "largest_component_in_worst_interval": "loss_fraction:dI_T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 3.3961783967524645e-08,
+            "physical_interval": [
+              0.665234375,
+              0.6677734375000001
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 7.899605753929985e-07,
+            "physical_interval": [
+              1.26826171875,
+              1.2688964843750001
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 1.4073710643527635e-07,
+            "physical_interval": [
+              0.665234375,
+              0.6677734375000001
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 1.0406429802995813e-05,
+            "physical_interval": [
+              0.11298828125,
+              0.1142578125
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 1.9145809717429247e-08,
+            "physical_interval": [
+              0.665234375,
+              0.6677734375000001
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 8.039996538269259e-07,
+            "physical_interval": [
+              1.26826171875,
+              1.2688964843750001
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.4177844921844133e-07,
+            "physical_interval": [
+              0.11298828125,
+              0.1142578125
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 3.27769111568025e-06,
+            "physical_interval": [
+              1.24921875,
+              1.2517578125
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 4.6154344531912684e-08,
+            "physical_interval": [
+              0.4646484375,
+              0.46591796875
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 2.7073719914513714e-07,
+            "physical_interval": [
+              0.28818359375,
+              0.28860677083333336
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 2.7216364091365595e-07,
+            "physical_interval": [
+              0.4646484375,
+              0.46591796875
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 1.262285941217074e-05,
+            "physical_interval": [
+              0.2970703125,
+              0.297705078125
+            ]
+          }
+        ]
+      },
+      "physical_rhs_conversion_max_normalized_error": 1.7884239599807485e-13,
+      "max_abs_scaled_state": [
+        0.030358255398802103,
+        0.16300115719547706,
+        0.0016931072888740557,
+        0.01363560959006796,
+        0.009396692988705808,
+        0.050017034530147934,
+        0.0005501767867916548,
+        0.004502478015840898,
+        0.005262953292807683,
+        0.03186933516339818,
+        0.0001397214265107818,
+        0.0008572799257207976
+      ],
+      "max_abs_physical_state": [
+        12.826362905993891,
+        52.97537608853004,
+        232.48479460351876,
+        1440.2612629509285,
+        3.9701027877282042,
+        16.25553622229808,
+        75.5461500363291,
+        475.5742404231949,
+        2.2235977662112467,
+        10.35753392810441,
+        19.18549837776173,
+        90.55019215425926
+      ],
+      "mixed_rewards": [
+        7.306291251575658,
+        1.8552353329309803,
+        1.9011983099646006
+      ],
+      "mixed_physical_I_sensitivities": [
+        154.65021128626626,
+        48.3394730124934,
+        15.96811056549358
+      ],
+      "denominator": 7.356291251575658,
+      "output": [
+        0.006796903261448547,
+        0.2521971017030632,
+        0.2584452198731772
+      ],
+      "derivative_physical_I": [
+        -0.14289028119301064,
+        1.2692724674720774,
+        -3.262581166654882
+      ],
+      "derivative_excitatory_u": [
+        0.000439662403670802,
+        -0.0039054537460679307,
+        0.010038711282015021
+      ],
+      "reset_physical_state": [
+        [
+          1.1326697012458535,
+          8.251597247450869,
+          11.58930081015504
+        ],
+        [
+          6.184612174995664,
+          37.471327412371544,
+          4.363270133599703
+        ],
+        [
+          8.312154607732689,
+          190.27721263984603,
+          229.73426525764023
+        ],
+        [
+          49.50457436830007,
+          701.9732295933487,
+          17.71497634734706
+        ],
+        [
+          0.040311307677596435,
+          2.055814029235844,
+          3.2690019655746365
+        ],
+        [
+          0.5629315354017829,
+          12.246706123229382,
+          1.976032358497602
+        ],
+        [
+          0.48299791915720375,
+          59.40892487637397,
+          74.05704437806845
+        ],
+        [
+          7.773003139216388,
+          245.64087006570668,
+          8.169029226325181
+        ],
+        [
+          1.041296541063392,
+          2.1699629683771575,
+          2.2235707620406955
+        ],
+        [
+          5.04430302640547,
+          1.4227528396098352,
+          0.0008903006828650258
+        ],
+        [
+          7.188453708033864,
+          18.749279965993587,
+          19.185428621953285
+        ],
+        [
+          29.76621367890656,
+          13.937418791758834,
+          0.0025232369597619347
+        ]
+      ],
+      "physical_residual_also_meets_old_1e_8": false,
+      "warnings": [],
+      "wall_seconds": 0.15964294696459547
+    },
+    {
+      "index": 7,
+      "I": 0.54,
+      "u": -19.500000000000018,
+      "accepted": true,
+      "status": 0,
+      "success": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "niter": 6,
+      "nodes": 2001,
+      "finite": true,
+      "solver_max_rms_residual": 9.9887749172439e-09,
+      "scaled_boundary_max": 2.7459733938556905e-33,
+      "physical_boundary_max": 3.254221382414036e-29,
+      "boundary_scaled": [
+        2.7459733938556905e-33,
+        0.0,
+        -1.4935569538097711e-34,
+        0.0,
+        -6.383793416057342e-34,
+        0.0,
+        -2.369938193838169e-34,
+        0.0,
+        8.460799154691114e-34,
+        0.0,
+        1.3725908727466474e-35,
+        0.0
+      ],
+      "boundary_physical": [
+        1.1601737589040294e-30,
+        0.0,
+        -2.050840392200042e-29,
+        0.0,
+        -2.6971527182842273e-31,
+        0.0,
+        -3.254221382414036e-29,
+        0.0,
+        3.5746876428569963e-31,
+        0.0,
+        1.88473884214024e-30,
+        0.0
+      ],
+      "scaled_residual": {
+        "aggregate_max_rms": 9.988774917243899e-09,
+        "worst_physical_interval": [
+          0.5712890625,
+          0.5725585937500001
+        ],
+        "largest_component_in_worst_interval": "one:T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 2.4267144443732523e-09,
+            "physical_interval": [
+              0.359912109375,
+              0.360546875
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 9.310882952984577e-09,
+            "physical_interval": [
+              0.5712890625,
+              0.5725585937500001
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 3.818401748876579e-10,
+            "physical_interval": [
+              0.358642578125,
+              0.35927734375000003
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 6.888740624669319e-09,
+            "physical_interval": [
+              0.359912109375,
+              0.360546875
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 8.906174767496229e-10,
+            "physical_interval": [
+              0.359912109375,
+              0.360546875
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 6.0388534030234435e-09,
+            "physical_interval": [
+              1.2953450520833332,
+              1.2954155815972221
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.3286494134571483e-10,
+            "physical_interval": [
+              0.358642578125,
+              0.35927734375000003
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 2.651436882077297e-09,
+            "physical_interval": [
+              0.359912109375,
+              0.360546875
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 1.754774878639754e-10,
+            "physical_interval": [
+              0.358642578125,
+              0.35927734375000003
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 5.557028696648935e-09,
+            "physical_interval": [
+              0.359912109375,
+              0.360546875
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 1.0910099742435364e-11,
+            "physical_interval": [
+              0.0,
+              0.000634765625
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 6.15084905165748e-10,
+            "physical_interval": [
+              0.35927734375000003,
+              0.359912109375
+            ]
+          }
+        ]
+      },
+      "physical_residual": {
+        "aggregate_max_rms": 6.1248820437620414e-06,
+        "worst_physical_interval": [
+          0.093310546875,
+          0.0939453125
+        ],
+        "largest_component_in_worst_interval": "one:dI_T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 3.3206123834381136e-08,
+            "physical_interval": [
+              0.685546875,
+              0.6880859375
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 9.438812508682567e-07,
+            "physical_interval": [
+              0.126318359375,
+              0.126953125
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 1.375218312874079e-07,
+            "physical_interval": [
+              0.685546875,
+              0.6880859375
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 6.124550958412784e-06,
+            "physical_interval": [
+              0.093310546875,
+              0.0939453125
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 2.4203400107051138e-08,
+            "physical_interval": [
+              0.199951171875,
+              0.2005859375
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 7.413257129589331e-07,
+            "physical_interval": [
+              1.267626953125,
+              1.26826171875
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.0250972993746996e-07,
+            "physical_interval": [
+              0.685546875,
+              0.6880859375
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 4.9358528932568904e-06,
+            "physical_interval": [
+              0.3194986979166667,
+              0.3197102864583334
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 1.1053823793178992e-08,
+            "physical_interval": [
+              0.358642578125,
+              0.35927734375000003
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 3.468242997364514e-07,
+            "physical_interval": [
+              0.2919921875,
+              0.29241536458333334
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 4.440115490956222e-08,
+            "physical_interval": [
+              0.45131835937500003,
+              0.451953125
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 3.593469536313066e-06,
+            "physical_interval": [
+              0.2941080729166667,
+              0.29453125
+            ]
+          }
+        ]
+      },
+      "physical_rhs_conversion_max_normalized_error": 3.859650623638568e-13,
+      "max_abs_scaled_state": [
+        0.046666891987286616,
+        0.2942509563607363,
+        0.003631929255060104,
+        0.031014830391485605,
+        0.014813139155432845,
+        0.09379666501407426,
+        0.0012269417973534706,
+        0.010582601753328936,
+        0.0063740007316604045,
+        0.038438510676611276,
+        0.00020911866848872553,
+        0.0011887425431979866
+      ],
+      "max_abs_physical_state": [
+        19.716761864628598,
+        95.63156081723929,
+        498.70928583544054,
+        3275.9414601006674,
+        6.2585512931703775,
+        30.483916129574133,
+        168.47444554909845,
+        1117.787310195369,
+        2.693015309126521,
+        12.492515969898665,
+        28.714607166858123,
+        125.56093112528735
+      ],
+      "mixed_rewards": [
+        11.988854594309547,
+        3.3679910109318136,
+        2.2896223264376285
+      ],
+      "mixed_physical_I_sensitivities": [
+        344.3633378259926,
+        113.96038100324108,
+        23.630563092120923
+      ],
+      "denominator": 12.038854594309548,
+      "output": [
+        0.004153219029959353,
+        0.27976008718668094,
+        0.19018606035161129
+      ],
+      "derivative_physical_I": [
+        -0.11880003672070762,
+        1.4636993454073324,
+        -3.4772862426898103
+      ],
+      "derivative_excitatory_u": [
+        0.0003655385745252542,
+        -0.004503690293561023,
+        0.010699342285199417
+      ],
+      "reset_physical_state": [
+        [
+          1.3352554509108148,
+          14.099186218110077,
+          18.42179049010722
+        ],
+        [
+          7.630105172339294,
+          56.262080779814156,
+          4.746743975954903
+        ],
+        [
+          12.600721205298937,
+          434.5959706928893,
+          495.66068871289286
+        ],
+        [
+          108.25730493165199,
+          1237.0173796811905,
+          20.745509509108853
+        ],
+        [
+          0.05533867299122658,
+          3.945238396681578,
+          5.526148577372873
+        ],
+        [
+          0.8463215597597147,
+          18.90914692126811,
+          2.1530954656164107
+        ],
+        [
+          1.193456399768374,
+          143.90946603761964,
+          166.82913553795672
+        ],
+        [
+          24.91680401990207,
+          443.44811167494765,
+          9.591119195004298
+        ],
+        [
+          1.20704456039902,
+          2.629228954710929,
+          2.6929868359296365
+        ],
+        [
+          5.733233805396089,
+          1.7548127069025425,
+          0.0009436766191078875
+        ],
+        [
+          9.556825408715932,
+          28.12544856517839,
+          28.714529829410978
+        ],
+        [
+          40.08137853732325,
+          19.69843594861146,
+          0.0028224510393373924
+        ]
+      ],
+      "physical_residual_also_meets_old_1e_8": false,
+      "warnings": [],
+      "wall_seconds": 0.1925521029625088
+    },
+    {
+      "index": 8,
+      "I": 0.56,
+      "u": -26.00000000000002,
+      "accepted": true,
+      "status": 0,
+      "success": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "niter": 6,
+      "nodes": 2187,
+      "finite": true,
+      "solver_max_rms_residual": 9.990271047496414e-09,
+      "scaled_boundary_max": 3.465214505492924e-33,
+      "physical_boundary_max": 6.629037794530291e-29,
+      "boundary_scaled": [
+        -3.465214505492924e-33,
+        0.0,
+        -4.348637646982467e-34,
+        0.0,
+        1.157460489169864e-33,
+        0.0,
+        4.827701625511364e-34,
+        0.0,
+        6.022324129964143e-34,
+        0.0,
+        6.793819807899336e-35,
+        0.0
+      ],
+      "boundary_physical": [
+        -1.4640531285707607e-30,
+        0.0,
+        -5.971223069012799e-29,
+        0.0,
+        4.890270566742676e-31,
+        0.0,
+        6.629037794530291e-29,
+        0.0,
+        2.5444319449098507e-31,
+        0.0,
+        9.328763823721776e-30,
+        0.0
+      ],
+      "scaled_residual": {
+        "aggregate_max_rms": 9.990271047496389e-09,
+        "worst_physical_interval": [
+          0.3931315104166666,
+          0.3935546875
+        ],
+        "largest_component_in_worst_interval": "one:T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 1.7225511297993674e-09,
+            "physical_interval": [
+              0.2801432291666667,
+              0.28056640625
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 9.24988837802637e-09,
+            "physical_interval": [
+              0.7033203125,
+              0.7058593750000001
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 3.4014994323310605e-10,
+            "physical_interval": [
+              0.27252604166666666,
+              0.27294921875
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 7.080945302066842e-09,
+            "physical_interval": [
+              0.28606770833333334,
+              0.2864908854166667
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 7.401386887194372e-10,
+            "physical_interval": [
+              0.2818359375,
+              0.2822591145833333
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 6.091308712643763e-09,
+            "physical_interval": [
+              0.26829427083333335,
+              0.2687174479166667
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.251252538772114e-10,
+            "physical_interval": [
+              0.27337239583333334,
+              0.2737955729166667
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 3.2631360086808283e-09,
+            "physical_interval": [
+              0.28606770833333334,
+              0.2864908854166667
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 2.224438525200402e-10,
+            "physical_interval": [
+              0.0,
+              0.000634765625
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 4.778502759734969e-09,
+            "physical_interval": [
+              0.0,
+              0.000634765625
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 2.0634540854706674e-11,
+            "physical_interval": [
+              0.0,
+              0.000634765625
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 7.515025313781871e-10,
+            "physical_interval": [
+              0.0,
+              0.000634765625
+            ]
+          }
+        ]
+      },
+      "physical_residual": {
+        "aggregate_max_rms": 1.0267863313831308e-05,
+        "worst_physical_interval": [
+          0.065380859375,
+          0.06601562500000001
+        ],
+        "largest_component_in_worst_interval": "one:dI_T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 3.323464424875027e-08,
+            "physical_interval": [
+              0.7033203125,
+              0.7058593750000001
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 1.325394615453545e-06,
+            "physical_interval": [
+              0.103466796875,
+              0.10410156250000001
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 1.3743363397797866e-07,
+            "physical_interval": [
+              0.7033203125,
+              0.7058593750000001
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 1.0267734857054985e-05,
+            "physical_interval": [
+              0.065380859375,
+              0.06601562500000001
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 2.6182885268207206e-08,
+            "physical_interval": [
+              0.19296875,
+              0.193603515625
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 7.969471733378472e-07,
+            "physical_interval": [
+              1.267626953125,
+              1.26826171875
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.0368226699758687e-07,
+            "physical_interval": [
+              0.7033203125,
+              0.7058593750000001
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 4.278073238765052e-06,
+            "physical_interval": [
+              1.24921875,
+              1.2517578125
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 1.282335449066111e-08,
+            "physical_interval": [
+              0.4341796875,
+              0.434814453125
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 1.3925561202135779e-07,
+            "physical_interval": [
+              0.2915690104166667,
+              0.29178059895833336
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 5.559054509619159e-08,
+            "physical_interval": [
+              0.45068359375,
+              0.45131835937500003
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 9.839152508748225e-07,
+            "physical_interval": [
+              0.28924153645833334,
+              0.28945312500000003
+            ]
+          }
+        ]
+      },
+      "physical_rhs_conversion_max_normalized_error": 2.0740136640541718e-13,
+      "max_abs_scaled_state": [
+        0.08492373753475932,
+        0.6168560179927314,
+        0.009137614936747925,
+        0.080619600343494,
+        0.028031755157836707,
+        0.20566357767478122,
+        0.003209063793818053,
+        0.0284664727670258,
+        0.00812080422837592,
+        0.047761856187230015,
+        0.00034464151983417497,
+        0.002153549204550093
+      ],
+      "max_abs_physical_state": [
+        35.880279108435815,
+        200.4782058476377,
+        1254.7087510021993,
+        8515.445286281554,
+        11.84341655418601,
+        66.8406627443039,
+        440.64457218864135,
+        3006.7711860171007,
+        3.4310397864888262,
+        15.522603260849754,
+        47.32358869223015,
+        227.46863473060358
+      ],
+      "mixed_rewards": [
+        23.367854079195475,
+        7.246332275881341,
+        2.8927279553035845
+      ],
+      "mixed_physical_I_sensitivities": [
+        895.2087497200187,
+        311.33648532080616,
+        38.43629585675386
+      ],
+      "denominator": 23.417854079195475,
+      "output": [
+        0.0021351230488885924,
+        0.3094362212427916,
+        0.12352660263066105
+      ],
+      "derivative_physical_I": [
+        -0.08162066552426041,
+        1.4658248560210903,
+        -3.0808031938971063
+      ],
+      "derivative_excitatory_u": [
+        0.00025114050930541665,
+        -0.004510230326218739,
+        0.009479394442760327
+      ],
+      "reset_physical_state": [
+        [
+          1.7012837207108802,
+          28.624614035019725,
+          34.520904526031565
+        ],
+        [
+          11.852412092425562,
+          90.55164679846712,
+          5.198330399556906
+        ],
+        [
+          27.69659020641225,
+          1150.9158697929831,
+          1251.3066690876963
+        ],
+        [
+          388.88275219401527,
+          2324.428599810271,
+          24.564711512240454
+        ],
+        [
+          0.10788184775114118,
+          8.900566897158887,
+          11.076313461456447
+        ],
+        [
+          2.018942954707511,
+          31.371929337381918,
+          2.362176250516462
+        ],
+        [
+          5.277915814249039,
+          400.6267565223418,
+          438.814512424292
+        ],
+        [
+          118.7012139081609,
+          854.3630529568676,
+          11.389391280197648
+        ],
+        [
+          1.4332806703997114,
+          3.3533107352126375,
+          3.431009680389352
+        ],
+        [
+          6.710695809191652,
+          2.2334516690646784,
+          0.0010035591668418422
+        ],
+        [
+          13.418626956215878,
+          46.5015269822009,
+          47.323502506397745
+        ],
+        [
+          60.27043925802478,
+          28.91320990943473,
+          0.0031758339558995525
+        ]
+      ],
+      "physical_residual_also_meets_old_1e_8": false,
+      "warnings": [],
+      "wall_seconds": 0.20802137395367026
+    },
+    {
+      "index": 9,
+      "I": 0.5800000000000001,
+      "u": -32.50000000000003,
+      "accepted": true,
+      "status": 0,
+      "success": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "niter": 6,
+      "nodes": 2501,
+      "finite": true,
+      "solver_max_rms_residual": 9.996877720599245e-09,
+      "scaled_boundary_max": 1.677577068568206e-32,
+      "physical_boundary_max": 9.161826258268442e-29,
+      "boundary_scaled": [
+        -1.677577068568206e-32,
+        0.0,
+        -1.5618320702510614e-34,
+        0.0,
+        -4.1222492070772656e-33,
+        0.0,
+        -6.672244885402598e-34,
+        0.0,
+        4.2836163467034275e-34,
+        0.0,
+        5.862081486785375e-35,
+        0.0
+      ],
+      "boundary_physical": [
+        -7.087763114700672e-30,
+        0.0,
+        -2.1445906614634886e-29,
+        0.0,
+        -1.741650289990145e-30,
+        0.0,
+        -9.161826258268442e-29,
+        0.0,
+        1.8098279064821983e-31,
+        0.0,
+        8.049370641542168e-30,
+        0.0
+      ],
+      "scaled_residual": {
+        "aggregate_max_rms": 9.996877720599268e-09,
+        "worst_physical_interval": [
+          0.2107421875,
+          0.21116536458333332
+        ],
+        "largest_component_in_worst_interval": "one:dI_T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 3.3093886988333133e-09,
+            "physical_interval": [
+              0.18662109375,
+              0.187255859375
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 9.238382401796508e-09,
+            "physical_interval": [
+              0.61572265625,
+              0.6169921875000001
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 9.097652245613576e-10,
+            "physical_interval": [
+              0.3330403645833334,
+              0.3334635416666667
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 7.892540276311712e-09,
+            "physical_interval": [
+              0.429736328125,
+              0.43037109375
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 1.5539036574126526e-09,
+            "physical_interval": [
+              0.27083333333333337,
+              0.2712565104166667
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 6.366141687642902e-09,
+            "physical_interval": [
+              0.3330403645833334,
+              0.3334635416666667
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 3.678163216525034e-10,
+            "physical_interval": [
+              0.3330403645833334,
+              0.3334635416666667
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 4.581733900375502e-09,
+            "physical_interval": [
+              0.34404296875,
+              0.34446614583333335
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 2.8743375166270057e-10,
+            "physical_interval": [
+              0.0126953125,
+              0.013330078125
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 6.107495052380274e-09,
+            "physical_interval": [
+              0.0126953125,
+              0.013330078125
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 2.811561429174701e-11,
+            "physical_interval": [
+              0.0126953125,
+              0.013330078125
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 1.0639731432204775e-09,
+            "physical_interval": [
+              0.0126953125,
+              0.013330078125
+            ]
+          }
+        ]
+      },
+      "physical_residual": {
+        "aggregate_max_rms": 1.641001526129771e-05,
+        "worst_physical_interval": [
+          0.037451171875,
+          0.0380859375
+        ],
+        "largest_component_in_worst_interval": "one:dI_T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 3.3155198065367126e-08,
+            "physical_interval": [
+              0.72109375,
+              0.7236328125
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 7.697861543043866e-07,
+            "physical_interval": [
+              1.25810546875,
+              1.2593750000000001
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 1.3705057966702305e-07,
+            "physical_interval": [
+              0.72109375,
+              0.7236328125
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 1.640991696915516e-05,
+            "physical_interval": [
+              0.037451171875,
+              0.0380859375
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 2.2158043297031495e-08,
+            "physical_interval": [
+              0.180908203125,
+              0.18154296875
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 7.973291612584638e-07,
+            "physical_interval": [
+              1.25810546875,
+              1.2593750000000001
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.0452485744571779e-07,
+            "physical_interval": [
+              0.72109375,
+              0.7236328125
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 3.2234381807789327e-06,
+            "physical_interval": [
+              1.25810546875,
+              1.2593750000000001
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 1.818415390755827e-08,
+            "physical_interval": [
+              0.429736328125,
+              0.43037109375
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 2.6479062682207096e-07,
+            "physical_interval": [
+              0.28860677083333336,
+              0.288818359375
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 6.421437640314627e-08,
+            "physical_interval": [
+              0.429736328125,
+              0.43037109375
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 6.1136419154529965e-06,
+            "physical_interval": [
+              0.2822591145833333,
+              0.282470703125
+            ]
+          }
+        ]
+      },
+      "physical_rhs_conversion_max_normalized_error": 4.0975701335340705e-13,
+      "max_abs_scaled_state": [
+        0.1913845628520821,
+        1.5317157491392308,
+        0.027382097654329578,
+        0.24176614105884495,
+        0.06624692987266949,
+        0.5349968076122139,
+        0.009974558766658658,
+        0.08830622687253555,
+        0.011204468222975895,
+        0.06177335183930553,
+        0.0006479143919904381,
+        0.004442097153699756
+      ],
+      "max_abs_physical_state": [
+        80.8599778050047,
+        497.80761847025,
+        3759.90428416013,
+        25536.5486493405,
+        27.989327871202864,
+        173.87396247396953,
+        1369.631600646817,
+        9327.345213411569,
+        4.733887824207316,
+        20.076339347774297,
+        88.96674495018704,
+        469.19651185953677
+      ],
+      "mixed_rewards": [
+        56.003555070627314,
+        18.89063218169519,
+        3.943362886053509
+      ],
+      "mixed_physical_I_sensitivities": [
+        2758.53984498952,
+        1000.6393232155608,
+        71.35950080044212
+      ],
+      "denominator": 56.05355507062731,
+      "output": [
+        0.0008920040831843788,
+        0.3370104208001268,
+        0.07034991591674931
+      ],
+      "derivative_physical_I": [
+        -0.043897818831599,
+        1.2663362595340866,
+        -2.1890412694247
+      ],
+      "derivative_excitatory_u": [
+        0.0001350702117895354,
+        -0.0038964192601048816,
+        0.0067355115982298455
+      ],
+      "reset_physical_state": [
+        [
+          2.8873082062319186,
+          70.84922904412062,
+          79.4284539880361
+        ],
+        [
+          31.408364478859603,
+          157.45766001568143,
+          5.736417156620204
+        ],
+        [
+          119.20292063276304,
+          3579.4391492156456,
+          3756.0781608940256
+        ],
+        [
+          2050.774700741736,
+          4677.1251448809435,
+          29.450682390470323
+        ],
+        [
+          0.42202742092839546,
+          23.97850995070732,
+          27.183481404437718
+        ],
+        [
+          8.569243199227529,
+          56.31548320785008,
+          2.612063756558989
+        ],
+        [
+          36.33724380230693,
+          1299.3197775396775,
+          1367.5804939805814
+        ],
+        [
+          714.4213966145851,
+          1763.405036942616,
+          13.698554275862179
+        ],
+        [
+          1.766944489399818,
+          4.636325580795523,
+          4.73385589322317
+        ],
+        [
+          8.341493140993098,
+          2.951803133456171,
+          0.001071158973547944
+        ],
+        [
+          20.918847182307346,
+          87.77625382969606,
+          88.96664836006904
+        ],
+        [
+          111.85214141853284,
+          44.27789199208201,
+          0.0035967039096214664
+        ]
+      ],
+      "physical_residual_also_meets_old_1e_8": false,
+      "warnings": [],
+      "wall_seconds": 0.24816910800291225
+    },
+    {
+      "index": 10,
+      "I": 0.6000000000000001,
+      "u": -39.000000000000036,
+      "accepted": true,
+      "status": 0,
+      "success": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "niter": 6,
+      "nodes": 2740,
+      "finite": true,
+      "solver_max_rms_residual": 9.99323826481196e-09,
+      "scaled_boundary_max": 1.2542093292533967e-31,
+      "physical_boundary_max": 8.738006255792522e-28,
+      "boundary_scaled": [
+        -1.2542093292533967e-31,
+        0.0,
+        -6.363591265028691e-33,
+        0.0,
+        -2.8067745291432777e-32,
+        0.0,
+        -2.837636721217933e-33,
+        0.0,
+        2.5133510211762266e-33,
+        0.0,
+        6.712270798761541e-34,
+        0.0
+      ],
+      "boundary_physical": [
+        -5.299034416095602e-29,
+        0.0,
+        -8.738006255792522e-28,
+        0.0,
+        -1.185862238563035e-29,
+        0.0,
+        -3.8964299228223743e-28,
+        0.0,
+        1.0618908064469558e-30,
+        0.0,
+        9.216786840549441e-29,
+        0.0
+      ],
+      "scaled_residual": {
+        "aggregate_max_rms": 9.993238264811992e-09,
+        "worst_physical_interval": [
+          0.042317708333333336,
+          0.04274088541666667
+        ],
+        "largest_component_in_worst_interval": "one:T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 5.77554706521274e-09,
+            "physical_interval": [
+              0.16630859375,
+              0.16694335937500002
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 9.297354066554748e-09,
+            "physical_interval": [
+              0.042317708333333336,
+              0.04274088541666667
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 2.3144412390961016e-09,
+            "physical_interval": [
+              0.32373046875,
+              0.32415364583333334
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 7.655137356719641e-09,
+            "physical_interval": [
+              0.28296440972222225,
+              0.28310546875000003
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 2.954445524900532e-09,
+            "physical_interval": [
+              0.330078125,
+              0.3305013020833334
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 6.317424452589674e-09,
+            "physical_interval": [
+              0.3038411458333334,
+              0.304052734375
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.1442455029466989e-09,
+            "physical_interval": [
+              0.32373046875,
+              0.32415364583333334
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 5.017973654657978e-09,
+            "physical_interval": [
+              0.330078125,
+              0.3305013020833334
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 3.6518800903973144e-10,
+            "physical_interval": [
+              0.325,
+              0.3254231770833334
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 4.025089302782874e-09,
+            "physical_interval": [
+              0.0,
+              0.00042317708333333335
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 4.394297376872008e-11,
+            "physical_interval": [
+              0.32373046875,
+              0.32415364583333334
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 1.301001268307543e-09,
+            "physical_interval": [
+              0.330078125,
+              0.3305013020833334
+            ]
+          }
+        ]
+      },
+      "physical_residual": {
+        "aggregate_max_rms": 6.040815125496906e-06,
+        "worst_physical_interval": [
+          0.09563802083333334,
+          0.09606119791666666
+        ],
+        "largest_component_in_worst_interval": "loss_fraction:dI_T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 3.300234199356303e-08,
+            "physical_interval": [
+              0.7388671875,
+              0.74140625
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 6.732423744536102e-07,
+            "physical_interval": [
+              1.2720703125000001,
+              1.2724934895833333
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 1.3646208463098706e-07,
+            "physical_interval": [
+              0.7388671875,
+              0.74140625
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 3.7994756704130046e-06,
+            "physical_interval": [
+              0.28296440972222225,
+              0.28310546875000003
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 2.0333428136766633e-08,
+            "physical_interval": [
+              0.7388671875,
+              0.74140625
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 6.90657839298258e-07,
+            "physical_interval": [
+              1.2720703125000001,
+              1.2724934895833333
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.0511920992744893e-07,
+            "physical_interval": [
+              0.7388671875,
+              0.74140625
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 3.283281014564907e-06,
+            "physical_interval": [
+              1.2466796875000001,
+              1.24921875
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 7.857610519780415e-09,
+            "physical_interval": [
+              0.4274088541666667,
+              0.42783203125
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 2.1124005122822975e-07,
+            "physical_interval": [
+              0.1294921875,
+              0.12991536458333336
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 2.430312853747049e-08,
+            "physical_interval": [
+              0.42952473958333337,
+              0.4299479166666667
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 6.040793297640912e-06,
+            "physical_interval": [
+              0.09563802083333334,
+              0.09606119791666666
+            ]
+          }
+        ]
+      },
+      "physical_rhs_conversion_max_normalized_error": 1.5510018002079735e-12,
+      "max_abs_scaled_state": [
+        0.5483313259709147,
+        4.543082936729345,
+        0.09926620420631609,
+        0.8415949140515011,
+        0.19896825136498947,
+        1.6571915539120063,
+        0.03738822541417469,
+        0.31747626153449876,
+        0.017573895875385475,
+        0.09814694589881738,
+        0.0014512068044317213,
+        0.010392162778142575
+      ],
+      "max_abs_physical_state": [
+        231.6699852227115,
+        1476.501954437037,
+        13630.490665079778,
+        88893.46279668981,
+        84.06408620170807,
+        538.587255021402,
+        5133.870702183863,
+        33533.430124581435,
+        7.424971007350364,
+        31.89775741711565,
+        199.26883433353075,
+        1097.6721934413097
+      ],
+      "mixed_rewards": [
+        168.44861512485954,
+        60.59687160010462,
+        6.092625422106854
+      ],
+      "mixed_physical_I_sensitivities": [
+        10273.611255462003,
+        3862.6755931109774,
+        158.88037697808744
+      ],
+      "denominator": 168.49861512485955,
+      "output": [
+        0.0002967383438905381,
+        0.35962830647125255,
+        0.03615831155402757
+      ],
+      "derivative_physical_I": [
+        -0.018092578312658272,
+        0.9970062711832555,
+        -1.2617080527595774
+      ],
+      "derivative_excitatory_u": [
+        5.566947173125622e-05,
+        -0.003067711603640786,
+        0.003882178623875623
+      ],
+      "reset_physical_state": [
+        [
+          10.31359773727239,
+          216.6619518052841,
+          230.15695915159753
+        ],
+        [
+          150.52001207309925,
+          297.5841932927911,
+          6.386113582554889
+        ],
+        [
+          885.7044062274266,
+          13291.295682268745,
+          13626.1492510831
+        ],
+        [
+          13332.14712739135,
+          10112.117331835207,
+          35.80631064891033
+        ],
+        [
+          2.990177685310734,
+          78.09134079786348,
+          83.21462711938078
+        ],
+        [
+          51.89279807814845,
+          109.91325603542512,
+          2.9148106778939047
+        ],
+        [
+          319.5333388996012,
+          4999.8086898481315,
+          5131.551653848046
+        ],
+        [
+          4941.2469727415,
+          3910.905615944112,
+          16.714653192654556
+        ],
+        [
+          2.3494705182318953,
+          7.29804707269397,
+          7.424937024807579
+        ],
+        [
+          11.956657225133306,
+          4.0796737584668765,
+          0.0011479925747634094
+        ],
+        [
+          41.31167315291266,
+          197.47055467494772,
+          199.26872540954167
+        ],
+        [
+          288.02677321286535,
+          71.07995254143043,
+          0.004102551297171965
+        ]
+      ],
+      "physical_residual_also_meets_old_1e_8": false,
+      "warnings": [],
+      "wall_seconds": 0.2753983660368249
+    },
+    {
+      "index": 11,
+      "I": 0.5054776060880155,
+      "u": -8.280221978605047,
+      "accepted": true,
+      "status": 0,
+      "success": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "niter": 6,
+      "nodes": 1618,
+      "finite": true,
+      "solver_max_rms_residual": 9.98927966402756e-09,
+      "scaled_boundary_max": 1.5253012185619347e-33,
+      "physical_boundary_max": 6.953729537135924e-30,
+      "boundary_scaled": [
+        1.5253012185619347e-33,
+        0.0,
+        -5.064163522720746e-35,
+        0.0,
+        -3.823973530844471e-34,
+        0.0,
+        -2.5765648505902406e-35,
+        0.0,
+        4.5451044290853575e-34,
+        0.0,
+        7.787991154843296e-36,
+        0.0
+      ],
+      "boundary_physical": [
+        6.444397648424175e-31,
+        0.0,
+        -6.953729537135924e-30,
+        0.0,
+        -1.615628816781789e-31,
+        0.0,
+        -3.537945610466724e-30,
+        0.0,
+        1.9203066212885639e-31,
+        0.0,
+        1.06938853544942e-30,
+        0.0
+      ],
+      "scaled_residual": {
+        "aggregate_max_rms": 9.98927966402756e-09,
+        "worst_physical_interval": [
+          0.42275390625000003,
+          0.423388671875
+        ],
+        "largest_component_in_worst_interval": "one:T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 1.1782625661567792e-09,
+            "physical_interval": [
+              0.302783203125,
+              0.30341796875
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 9.186873131940202e-09,
+            "physical_interval": [
+              0.13203125000000002,
+              0.13330078125
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 1.1975040801149843e-10,
+            "physical_interval": [
+              0.297705078125,
+              0.29833984375
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 3.879809405325376e-09,
+            "physical_interval": [
+              0.307861328125,
+              0.30849609375000003
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 3.8623217226491545e-10,
+            "physical_interval": [
+              0.30532226562500003,
+              0.30595703125
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 6.064115458956868e-09,
+            "physical_interval": [
+              1.2950629340277777,
+              1.2951334635416667
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 3.947267486634213e-11,
+            "physical_interval": [
+              0.297705078125,
+              0.29833984375
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 1.164778510243191e-09,
+            "physical_interval": [
+              0.307861328125,
+              0.30849609375000003
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 3.2037476850200967e-10,
+            "physical_interval": [
+              0.016503906250000002,
+              0.0177734375
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 6.811252979954716e-09,
+            "physical_interval": [
+              0.016503906250000002,
+              0.0177734375
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 2.2012244914386603e-11,
+            "physical_interval": [
+              0.016503906250000002,
+              0.0177734375
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 6.448414902978847e-10,
+            "physical_interval": [
+              0.016503906250000002,
+              0.0177734375
+            ]
+          }
+        ]
+      },
+      "physical_residual": {
+        "aggregate_max_rms": 4.203149331838392e-05,
+        "worst_physical_interval": [
+          0.12568359375000002,
+          0.126953125
+        ],
+        "largest_component_in_worst_interval": "one:dI_T_x",
+        "component_maxima": [
+          {
+            "component": "one:T",
+            "max_rms": 3.357411989699065e-08,
+            "physical_interval": [
+              0.6525390625,
+              0.6550781250000001
+            ]
+          },
+          {
+            "component": "one:T_x",
+            "max_rms": 7.505727486031294e-07,
+            "physical_interval": [
+              1.26826171875,
+              1.2688964843750001
+            ]
+          },
+          {
+            "component": "one:dI_T",
+            "max_rms": 1.3973412281887682e-07,
+            "physical_interval": [
+              0.6525390625,
+              0.6550781250000001
+            ]
+          },
+          {
+            "component": "one:dI_T_x",
+            "max_rms": 4.202773531957605e-05,
+            "physical_interval": [
+              0.12568359375000002,
+              0.126953125
+            ]
+          },
+          {
+            "component": "equity_fraction:T",
+            "max_rms": 1.8495487935022406e-08,
+            "physical_interval": [
+              0.6525390625,
+              0.6550781250000001
+            ]
+          },
+          {
+            "component": "equity_fraction:T_x",
+            "max_rms": 7.621229447363151e-07,
+            "physical_interval": [
+              1.26826171875,
+              1.2688964843750001
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T",
+            "max_rms": 1.435427646957985e-07,
+            "physical_interval": [
+              0.13203125000000002,
+              0.13330078125
+            ]
+          },
+          {
+            "component": "equity_fraction:dI_T_x",
+            "max_rms": 3.2186658853307617e-06,
+            "physical_interval": [
+              1.2999529803240741,
+              1.3
+            ]
+          },
+          {
+            "component": "loss_fraction:T",
+            "max_rms": 3.5913168559957195e-08,
+            "physical_interval": [
+              0.47099609375,
+              0.472265625
+            ]
+          },
+          {
+            "component": "loss_fraction:T_x",
+            "max_rms": 1.6214341687498495e-07,
+            "physical_interval": [
+              0.49765625,
+              0.49892578125000003
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T",
+            "max_rms": 2.2006847756776313e-07,
+            "physical_interval": [
+              0.47099609375,
+              0.472265625
+            ]
+          },
+          {
+            "component": "loss_fraction:dI_T_x",
+            "max_rms": 1.0571161906843512e-05,
+            "physical_interval": [
+              0.29897460937500003,
+              0.299609375
+            ]
+          }
+        ]
+      },
+      "physical_rhs_conversion_max_normalized_error": 5.703083837611345e-13,
+      "max_abs_scaled_state": [
+        0.024005342677506418,
+        0.11479945275015889,
+        0.0010631837145715557,
+        0.008102442684373462,
+        0.007357715042565168,
+        0.034470293020092656,
+        0.0003364373255297704,
+        0.0026176114563688144,
+        0.004680447474972846,
+        0.028233072930657806,
+        0.00010905031691467507,
+        0.0006917259985376828
+      ],
+      "max_abs_physical_state": [
+        10.142257281246463,
+        37.30982214380164,
+        145.98841380710672,
+        855.820508536947,
+        3.108634605483784,
+        11.202845231530112,
+        46.197050261806595,
+        276.4852100789561,
+        1.9774890581760276,
+        9.175748702463787,
+        14.97397164134632,
+        73.06355859554276
+      ],
+      "mixed_rewards": [
+        5.543972273716333,
+        1.3154830184298618,
+        1.695678715641925
+      ],
+      "mixed_physical_I_sensitivities": [
+        94.39021132153198,
+        28.207332281811055,
+        12.546977155708916
+      ],
+      "denominator": 5.593972273716333,
+      "output": [
+        0.008938192317278453,
+        0.23516080417680119,
+        0.3031260493744649
+      ],
+      "derivative_physical_I": [
+        -0.1508190996270192,
+        1.0744519255595757,
+        -2.871868846631795
+      ],
+      "derivative_excitatory_u": [
+        0.000464058768083136,
+        -0.0033060059247986945,
+        0.00883651952809783
+      ],
+      "reset_physical_state": [
+        [
+          1.0244196341717073,
+          6.103861377254547,
+          8.94374670618453
+        ],
+        [
+          5.581079723132907,
+          28.98748590149604,
+          4.119562820248151
+        ],
+        [
+          6.706557769239605,
+          113.7140822308656,
+          143.4261230551571
+        ],
+        [
+          35.37181536758808,
+          482.96737498210996,
+          15.894857163559406
+        ],
+        [
+          0.03458527732685746,
+          1.3994594995183822,
+          2.4284277973558255
+        ],
+        [
+          0.47792718321646427,
+          9.3013551553684,
+          1.8637449333334637
+        ],
+        [
+          0.3259165137372392,
+          33.84829388228428,
+          44.80682484893842
+        ],
+        [
+          4.458519069334692,
+          166.19437545190974,
+          7.317248503992531
+        ],
+        [
+          0.946074843334003,
+          1.9295884939918777,
+          1.9774630312499413
+        ],
+        [
+          4.649104194449231,
+          1.2421944215426477,
+          0.000855057422310669
+        ],
+        [
+          5.980190705381972,
+          14.616905594904583,
+          14.973906727644522
+        ],
+        [
+          24.913517401387956,
+          11.073307072098103,
+          0.0023339802477773466
+        ]
+      ],
+      "physical_residual_also_meets_old_1e_8": false,
+      "warnings": [],
+      "wall_seconds": 0.12882503698347136
+    }
+  ],
+  "exceptions": [],
+  "producer_output_seen": false,
+  "elapsed_wall_seconds": 2.7927138470113277,
+  "elapsed_cpu_seconds": 2.667607192,
+  "price_diagnostic": {
+    "minimum_raw_equity": 0.0,
+    "negative_equity_clip_cache_misses": 0,
+    "minimum_x": 0.0,
+    "maximum_x": 1.3
+  },
+  "price_cache": {
+    "hits": 1020441,
+    "misses": 22677,
+    "maxsize": 65536,
+    "currsize": 22677
+  },
+  "final_arrays": {
+    "path": "final_arrays.npz",
+    "sha256": "560d6248d8665310e358cb00af1564cbcd6f336e45c201fab9ba6e4d3ad10ddb",
+    "bytes": 5798130
+  }
+}

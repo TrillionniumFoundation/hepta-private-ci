@@ -47,6 +47,10 @@ use super::support::decision;
 use super::support::digest;
 use super::support::id;
 
+#[cfg(target_os = "linux")]
+#[path = "shared_terminal_chain_transport_tests.rs"]
+mod chain_transport;
+
 #[tokio::test]
 async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
     let mut fixture = Fixture::new(WitnessMode::Writable).await;
@@ -222,7 +226,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
     let profile = TerminalCellProfileV1 {
         artifact_id: id("native-trained-terminal"),
         producer_id: id("native-cell-producer"),
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         sensor_id: id("native-qualified-state"),
         objective_digest: digest("native-objective"),
         run_snapshot_digest: digest("native-run-snapshot"),
@@ -285,12 +289,23 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         candidate.artifact().artifact_id,
         Digest32::of_bytes(&encode_tabular_payload_v1(candidate.artifact()).expect("payload"))
     ));
+    let payload_file = File::open(payload).expect("payload");
+    #[cfg(target_os = "linux")]
+    let (payload_file, chain_transport) =
+        chain_transport::payload(payload_file, &candidate, &request, &acknowledged)
+            .await
+            .expect("explicit Chain payload transport");
+    #[cfg(not(target_os = "linux"))]
+    assert!(
+        std::env::var_os("HEPTA_TEST_CHAIN_CELL_HELPER").is_none(),
+        "the explicitly requested Chain sealed descriptor helper requires Linux"
+    );
     let Reply::Loaded(model) = fixture
         .handle
         .call(Request::Load {
             publication: published,
             snapshot: File::open(snapshot).expect("snapshot"),
-            payload: File::open(payload).expect("payload"),
+            payload: payload_file,
         })
         .await
         .expect("owner-pinned native load")
@@ -314,6 +329,12 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         prediction.authority,
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
+    #[cfg(target_os = "linux")]
+    if let Some(transport) = chain_transport {
+        transport
+            .acknowledge_load_and_prediction()
+            .expect("Chain helper acknowledged real owner load and prediction");
+    }
     let mut other = Fixture::new(WitnessMode::Writable).await;
     other.state.mark_app_server_ready().expect("other ready");
     let other_task = other.start();
@@ -477,7 +498,7 @@ fn publication_request(
         binding: digest("native-artifact-binding"),
         witness: artifacts::RegistryHeadWitnessV1 {
             registry_id: id("native-artifacts"),
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).expect("generation"),
             head_digest: staged.snapshot().head_digest,
             predecessor_head_digest: predecessor,
             authority_epoch: 1,

@@ -523,7 +523,9 @@ pub fn query_relations_with_work(
         .map_err(KnowledgeQueryAdmissionErrorV2::into_generation_error)
 }
 
-/// Bounded query for a borrowed source cut that does not retain an index.
+/// Bounded support traversal and copying for a borrowed source cut without an index.
+/// Generation validation and result hashing are separate work; this support budget
+/// is not a bound on total query CPU time or memory use.
 pub fn query_relations_external(
     generation: &KnowledgeGenerationV2,
     query: KnowledgeRelationQueryV2,
@@ -578,7 +580,7 @@ fn query_relations_impl<const MEASURE_WORK: bool>(
             }
             let mut node_is_visible = false;
             for support in &node.supports {
-                budget.charge(1)?;
+                budget.charge(/*amount*/ 1)?;
                 if MEASURE_WORK {
                     work.visibility_supports_inspected =
                         work.visibility_supports_inspected.saturating_add(1);
@@ -703,7 +705,7 @@ fn collect_relation_query_edges<'edge, const MEASURE_WORK: bool>(
             if let Some(at) = valid_at_unix_seconds {
                 let mut visible = false;
                 for support in &edge.supports {
-                    budget.charge(1)?;
+                    budget.charge(/*amount*/ 1)?;
                     if MEASURE_WORK {
                         work.relation_supports_inspected =
                             work.relation_supports_inspected.saturating_add(1);
@@ -728,13 +730,13 @@ fn collect_relation_query_edges<'edge, const MEASURE_WORK: bool>(
         let selected = if let Some(at) = valid_at_unix_seconds {
             let mut supports = Vec::new();
             for support in &edge.supports {
-                budget.charge(1)?;
+                budget.charge(/*amount*/ 1)?;
                 if MEASURE_WORK {
                     work.relation_supports_inspected =
                         work.relation_supports_inspected.saturating_add(1);
                 }
                 if support.visible_at(at) {
-                    budget.charge(1)?;
+                    budget.charge(/*amount*/ 1)?;
                     supports.push(support.clone());
                 }
             }

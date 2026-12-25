@@ -20,9 +20,19 @@ use crate::ack_only_recovery::AckOnlyRecoveryGrantV1;
 const NONCE_DOMAIN: &[u8] = b"hepta.ackonly-qualification-reserved-once.v2";
 const TARGET_DOMAIN: &[u8] = b"hepta.ackonly-qualification-event-target-once.v1";
 
+#[cfg(unix)]
+#[path = "ack_only_nonce_source16d.rs"]
+mod source16d;
+#[derive(Clone, Copy)]
+enum ReservationProfile {
+    Current,
+    #[cfg(unix)]
+    Source16dV1,
+}
 pub struct AckOnlyGrantNonceJournalV1 {
     directory: File,
     path: PathBuf,
+    profile: ReservationProfile,
 }
 
 impl AckOnlyGrantNonceJournalV1 {
@@ -74,6 +84,7 @@ impl AckOnlyGrantNonceJournalV1 {
             Ok(Self {
                 directory,
                 path: path.to_owned(),
+                profile: ReservationProfile::Current,
             })
         }
         #[cfg(windows)]
@@ -86,6 +97,7 @@ impl AckOnlyGrantNonceJournalV1 {
             Ok(Self {
                 directory,
                 path: path.to_owned(),
+                profile: ReservationProfile::Current,
             })
         }
         #[cfg(not(any(unix, windows)))]
@@ -227,7 +239,11 @@ impl AckOnlyGrantNonceJournalV1 {
         &mut self,
         grant: &AckOnlyRecoveryGrantV1,
     ) -> Result<Digest32, AckOnlyRecoveryError> {
-        self.reserve_with_hooks(grant, || {}, || {})
+        match self.profile {
+            ReservationProfile::Current => self.reserve_with_hooks(grant, || {}, || {}),
+            #[cfg(unix)]
+            ReservationProfile::Source16dV1 => self.reserve_source16d_v1(grant),
+        }
     }
 
     #[cfg(all(test, unix))]

@@ -69,7 +69,7 @@ fn facts(first_label: &str, second_key: &str) -> KgFactSetDraft {
 #[tokio::test]
 async fn product_writer_atomically_remembers_corrects_forgets_and_blocks_resurrection() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(31);
+    let owner = agent_id(/*suffix*/ 31);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
@@ -96,7 +96,7 @@ async fn product_writer_atomically_remembers_corrects_forgets_and_blocks_resurre
         .correct_with_kg(
             &access,
             &first.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &source("correct", corrected_content),
             &revision(corrected_content),
             &facts("Ada Lovelace", "bernoulli algorithm"),
@@ -124,7 +124,7 @@ async fn product_writer_atomically_remembers_corrects_forgets_and_blocks_resurre
         .correct_with_kg(
             &access,
             &first.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &source("stale-correction", stale_content),
             &revision(stale_content),
             &KgFactSetDraft::default(),
@@ -144,7 +144,7 @@ async fn product_writer_atomically_remembers_corrects_forgets_and_blocks_resurre
         .forget_with_kg(
             &access,
             &first.memory.id.memory_id,
-            2,
+            /*expected_revision*/ 2,
             &source("forget", "explicit forget"),
             &ForgetMemoryDraft {
                 scope: CognitiveScope::AgentPrivate,
@@ -187,7 +187,7 @@ async fn product_writer_atomically_remembers_corrects_forgets_and_blocks_resurre
         .correct_with_kg(
             &access,
             &first.memory.id.memory_id,
-            3,
+            /*expected_revision*/ 3,
             &source("resurrect", "Ada returns."),
             &revision("Ada returns."),
             &KgFactSetDraft::default(),
@@ -207,7 +207,7 @@ async fn product_writer_atomically_remembers_corrects_forgets_and_blocks_resurre
 #[tokio::test]
 async fn projection_scope_limit_rolls_back_new_scope_but_allows_existing_scope_generation() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(30);
+    let owner = agent_id(/*suffix*/ 30);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
@@ -343,7 +343,7 @@ async fn projection_scope_limit_rolls_back_new_scope_but_allows_existing_scope_g
         .correct_with_kg(
             &agent_access,
             &first.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &source("scope-limit-correct-source", corrected_content),
             &revision(corrected_content),
             &KgFactSetDraft::default(),
@@ -384,7 +384,7 @@ async fn projection_scope_limit_rolls_back_new_scope_but_allows_existing_scope_g
 #[tokio::test]
 async fn canonical_entity_keeps_multiple_occurrences_and_conflict_rolls_everything_back() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(32);
+    let owner = agent_id(/*suffix*/ 32);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
@@ -481,7 +481,7 @@ async fn canonical_entity_keeps_multiple_occurrences_and_conflict_rolls_everythi
 
 #[tokio::test]
 async fn canonical_fact_order_and_identity_are_bound_to_a_hard_coded_oracle() {
-    let owner = agent_id(33);
+    let owner = agent_id(/*suffix*/ 33);
     let expected_entity_id = canonical_entity_id(&owner, &CognitiveScope::AgentPrivate, "ada");
     assert_eq!(
         expected_entity_id,
@@ -550,7 +550,7 @@ async fn seeded_store(temp: &TempDir, owner: &codex_hepta_contracts::AgentId) ->
 #[tokio::test]
 async fn projection_and_fact_receipts_survive_clean_reopen() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(34);
+    let owner = agent_id(/*suffix*/ 34);
     let store = seeded_store(&temp, &owner).await;
     store.pool.close().await;
     drop(store);
@@ -578,7 +578,7 @@ async fn projection_and_fact_receipts_survive_clean_reopen() {
 #[tokio::test]
 async fn reopen_rejects_same_name_permissive_trigger_and_fts_count_tampering() {
     let trigger_temp = TempDir::new().expect("temp dir");
-    let trigger_owner = agent_id(35);
+    let trigger_owner = agent_id(/*suffix*/ 35);
     let trigger_store = seeded_store(&trigger_temp, &trigger_owner).await;
     let mut trigger_connection = trigger_store
         .pool
@@ -602,7 +602,7 @@ async fn reopen_rejects_same_name_permissive_trigger_and_fts_count_tampering() {
     ));
 
     let fts_temp = TempDir::new().expect("temp dir");
-    let fts_owner = agent_id(36);
+    let fts_owner = agent_id(/*suffix*/ 36);
     let fts_store = seeded_store(&fts_temp, &fts_owner).await;
     sqlx::query("DELETE FROM kg_revision_entity_fts")
         .execute(&fts_store.pool)
@@ -616,7 +616,7 @@ async fn reopen_rejects_same_name_permissive_trigger_and_fts_count_tampering() {
     ));
 
     let pointer_temp = TempDir::new().expect("temp dir");
-    let pointer_owner = agent_id(39);
+    let pointer_owner = agent_id(/*suffix*/ 39);
     let pointer_store = seeded_store(&pointer_temp, &pointer_owner).await;
     let monotonic_sql: String = sqlx::query_scalar(
         "SELECT sql FROM sqlite_schema WHERE name = 'kg_projection_generation_monotonic'",
@@ -667,7 +667,7 @@ async fn reopen_rejects_same_name_permissive_trigger_and_fts_count_tampering() {
 #[tokio::test]
 async fn reopen_rejects_fact_count_and_canonical_digest_tampering() {
     let count_temp = TempDir::new().expect("temp dir");
-    let count_owner = agent_id(37);
+    let count_owner = agent_id(/*suffix*/ 37);
     let count_store = seeded_store(&count_temp, &count_owner).await;
     let fact_set_trigger: String = sqlx::query_scalar(
         "SELECT sql FROM sqlite_schema WHERE name = 'kg_revision_fact_sets_no_update'",
@@ -697,7 +697,7 @@ async fn reopen_rejects_fact_count_and_canonical_digest_tampering() {
     ));
 
     let digest_temp = TempDir::new().expect("temp dir");
-    let digest_owner = agent_id(38);
+    let digest_owner = agent_id(/*suffix*/ 38);
     let digest_store = seeded_store(&digest_temp, &digest_owner).await;
     let entity_trigger: String = sqlx::query_scalar(
         "SELECT sql FROM sqlite_schema WHERE name = 'kg_revision_entities_no_update'",

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python",
+    "/workspace/scratch/c3542aaab89c/audit_hx_global_cost_phase_evidence.py",
+    "--math-root",
+    "/workspace/scratch/c3542aaab89c",
+    "--out",
+    "/workspace/scratch/c3542aaab89c/hx_global_cost_phase_independent_audit.json"
+  ],
+  "returncode": 1,
+  "wall_seconds": 0.07065024800249375,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/c3542aaab89c/audit_hx_global_cost_phase_evidence.py\", line 384, in <module>\n    main()\n  File \"/workspace/scratch/c3542aaab89c/audit_hx_global_cost_phase_evidence.py\", line 375, in main\n    report = audit(args.math_root, result, summary)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/c3542aaab89c/audit_hx_global_cost_phase_evidence.py\", line 195, in audit\n    assert term[\"gap\"] == x+n*spec[\"reset_gap\"]-(n+1)*sol[\"threshold\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "auditor_sha256": "d53769b48b00fe2ed1bd97ced4c0f9de2d2987241280720e069c6517ebb6ed9d",
+  "candidate_or_oracle_executed": false
+}

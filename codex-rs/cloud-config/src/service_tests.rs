@@ -1202,8 +1202,14 @@ async fn refresh_stops_on_replacement_or_after_the_last_loader_clone() {
     assert!(!replacement_task.is_finished());
 
     drop(replacement_loader);
-    tokio::task::yield_now().await;
-    assert!(replacement_task.is_finished());
+    let shutdown_deadline = std::time::Instant::now() + Duration::from_secs(5);
+    while !replacement_task.is_finished() {
+        assert!(
+            std::time::Instant::now() < shutdown_deadline,
+            "the replacement refresher should stop after its last loader exits"
+        );
+        tokio::task::yield_now().await;
+    }
     tokio::time::advance(CLOUD_CONFIG_BUNDLE_CACHE_REFRESH_INTERVAL + Duration::from_secs(1)).await;
     tokio::task::yield_now().await;
     assert_eq!(replacement_fetcher.request_count.load(Ordering::SeqCst), 2);

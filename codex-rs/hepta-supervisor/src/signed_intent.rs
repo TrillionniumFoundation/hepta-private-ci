@@ -37,9 +37,9 @@ pub enum SignedIntentStatus {
     Committed,
     RolledBack,
     RecoveryRequired,
-    /// Explicit operator terminalization after fencing the ambiguous effect.
-    /// This does not assert that the source release remained active; it only
-    /// records that the signed grant must not be resumed or inferred complete.
+    /// Legacy serialized label, not a verified production recovery outcome.
+    /// Loading it does not clear a signed recovery fence. Current recovery
+    /// requires a verified decision or a matching terminal owner transaction.
     Aborted,
 }
 
@@ -65,6 +65,9 @@ pub enum SignedIntentRecoveryAction {
     Abort,
 }
 
+/// Legacy digest-only request retained for inspection/audit compatibility.
+/// It has no independent signature and cannot authorize production recovery;
+/// the supervisor does not consume it to clear a signed recovery fence.
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct SignedIntentRecoveryDirective {
@@ -320,9 +323,9 @@ mod tests {
             H7H89ProductionTransition::Upgrade,
             "v1",
             "v2",
-            0,
-            1,
-            1,
+            /*expected_control_revision*/ 0,
+            /*expected_lifecycle_generation*/ 1,
+            /*authority_epoch*/ 1,
             SignedIntentStatus::Queued,
         )
         .expect("first");
@@ -334,9 +337,9 @@ mod tests {
             H7H89ProductionTransition::Upgrade,
             "v2",
             "v3",
-            1,
-            2,
-            1,
+            /*expected_control_revision*/ 1,
+            /*expected_lifecycle_generation*/ 2,
+            /*authority_epoch*/ 1,
             SignedIntentStatus::Prepared,
         )
         .expect("other");
@@ -358,9 +361,9 @@ mod tests {
             H7H89ProductionTransition::Upgrade,
             "v1",
             "v2",
-            0,
-            1,
-            1,
+            /*expected_control_revision*/ 0,
+            /*expected_lifecycle_generation*/ 1,
+            /*authority_epoch*/ 1,
             SignedIntentStatus::RecoveryRequired,
         )?;
         let directive = SignedIntentRecoveryDirective::abort(intent.intent_sha256)?;

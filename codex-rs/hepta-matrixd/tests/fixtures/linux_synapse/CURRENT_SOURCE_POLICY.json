@@ -1,0 +1,156 @@
+{
+  "schema": "hepta.synapse.current-source-policy.v1",
+  "expected_packages": [
+    {
+      "name": "anymap2",
+      "version": "0.13.0",
+      "source": "path",
+      "manifest_path": "codex-rs/third_party/anymap2-compat/Cargo.toml",
+      "required_features": []
+    },
+    {
+      "name": "anymap3",
+      "version": "1.1.0",
+      "source": "registry",
+      "manifest_path": null,
+      "required_features": []
+    },
+    {
+      "name": "aws-config",
+      "version": "1.12.0",
+      "source": "path",
+      "manifest_path": "codex-rs/third_party/aws-config-1.12.0/Cargo.toml",
+      "required_features": []
+    },
+    {
+      "name": "aws-smithy-http",
+      "version": "0.64.2",
+      "source": "registry",
+      "manifest_path": null,
+      "required_features": []
+    },
+    {
+      "name": "aws-smithy-runtime",
+      "version": "1.16.1",
+      "source": "registry",
+      "manifest_path": null,
+      "required_features": []
+    },
+    {
+      "name": "aws-smithy-types",
+      "version": "1.9.0",
+      "source": "registry",
+      "manifest_path": null,
+      "required_features": []
+    },
+    {
+      "name": "codex-keyring-store",
+      "version": "0.0.0",
+      "source": "path",
+      "manifest_path": "codex-rs/keyring-store/Cargo.toml",
+      "required_features": []
+    },
+    {
+      "name": "hyper",
+      "version": "1.11.1",
+      "source": "registry",
+      "manifest_path": null,
+      "required_features": []
+    },
+    {
+      "name": "i18n-config",
+      "version": "0.4.8",
+      "source": "path",
+      "manifest_path": "codex-rs/third_party/i18n-config-0.4.8/Cargo.toml",
+      "required_features": []
+    },
+    {
+      "name": "keyring",
+      "version": "4.2.0",
+      "source": "registry",
+      "manifest_path": null,
+      "required_features": [
+        "v1"
+      ]
+    },
+    {
+      "name": "keyring-core",
+      "version": "1.0.0",
+      "source": "registry",
+      "manifest_path": null,
+      "required_features": []
+    },
+    {
+      "name": "loom",
+      "version": "0.7.3",
+      "source": "registry",
+      "manifest_path": null,
+      "required_features": []
+    },
+    {
+      "name": "matrix-sdk",
+      "version": "0.19.1",
+      "source": "registry",
+      "manifest_path": null,
+      "required_features": [
+        "e2e-encryption",
+        "sqlite",
+        "rustls-aws-lc-rs"
+      ]
+    },
+    {
+      "name": "matrix-sdk-sqlite",
+      "version": "0.19.1",
+      "source": "path",
+      "manifest_path": "codex-rs/third_party/matrix-sdk-sqlite-0.19.1/Cargo.toml",
+      "required_features": []
+    },
+    {
+      "name": "secret-service",
+      "version": "6.0.0",
+      "source": "path",
+      "manifest_path": "codex-rs/third_party/secret-service-6.0.0/Cargo.toml",
+      "required_features": [
+        "crypto-rust"
+      ]
+    },
+    {
+      "name": "starlark",
+      "version": "0.14.2",
+      "source": "path",
+      "manifest_path": "codex-rs/third_party/starlark-0.14.2-blake3-backport/Cargo.toml",
+      "required_features": []
+    },
+    {
+      "name": "zbus",
+      "version": "6.0.0",
+      "source": "registry",
+      "manifest_path": null,
+      "required_features": []
+    },
+    {
+      "name": "zbus-secret-service-keyring-store",
+      "version": "1.0.1",
+      "source": "path",
+      "manifest_path": "codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1/Cargo.toml",
+      "required_features": [
+        "crypto-rust"
+      ]
+    }
+  ],
+  "forbidden_packages": [
+    "pin-utils",
+    "serde_yaml",
+    "serde_yml",
+    "unsafe-libyaml"
+  ],
+  "workspace_features": {
+    "codex-hepta-matrixd": [
+      "real-synapse-e2e"
+    ],
+    "codex-hepta-matrix-sdk": [
+      "qualification-failpoints"
+    ]
+  },
+  "qualification": "source_and_locked_graph_only"
+}

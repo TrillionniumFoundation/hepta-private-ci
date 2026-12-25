@@ -32,17 +32,17 @@ Let (N) be the Cell count, (P) the Stem parameter count, (h) the hidden width of
 
 Replicated models require approximately:
 
-[
+$$
 M_{copies} = N(Pb + K)
-]
+$$
 
 where (K) includes runtime state, allocator slack, KV/cache state, and per-model metadata.
 
 A shared design requires approximately:
 
-[
+$$
 M_{shared} = Pb + N(hb_h + A + K_{cell}) + K_{shared}
-]
+$$
 
 where (A) is the adapter/gate state. The savings grow with (N), but the real target is a measured resident set and tail-latency envelope on the production host. A 421M-parameter bf16 model is about 842 MB of weights before runtime overhead, so 1,000 independent copies are already roughly 842 GB of weights. This is an order-of-magnitude sizing estimate, not a capacity claim.
 
@@ -82,15 +82,15 @@ The Cell consumes the Stem latent sequence (Z), the request context (C), and a b
 
 A lightweight gate can be implemented as:
 
-[
-g_i = operatorname{softmax}(W_i operatorname{pool}(Z,C) + b_i)
-]
+$$
+g_i = \operatorname{softmax}(W_i \operatorname{pool}(Z,C) + b_i)
+$$
 
 with low-rank residuals:
 
-[
-H_i = H_0 + U_i V_i^	op
-]
+$$
+H_i = H_0 + U_i V_i^\top
+$$
 
 where (H_0) is shared and (U_i,V_i) are Cell-local. Use adapters, AdaLN-style modulation, or low-rank projections before considering a full per-Cell block.
 
@@ -159,16 +159,15 @@ Treat Neural Differential Utility as a bounded allocator and selector around the
 
 For candidate (a), evaluate an interval-valued utility:
 
-[
+$$
 U(a) =
-operatorname{LCB}[Delta task(a)]
--lambda , FLOPs(a)
--mu , latency(a)
--
-u , memory(a)
--\rho , risk(a)
--kappa , energy(a)
-]
+\operatorname{LCB}[\Delta \operatorname{task}(a)]
+-\lambda\,\operatorname{FLOPs}(a)
+-\mu\,\operatorname{latency}(a)
+-\nu\,\operatorname{memory}(a)
+-\rho\,\operatorname{risk}(a)
+-\kappa\,\operatorname{energy}(a)
+$$
 
 The lower confidence bound is deliberate: uncertain gains do not justify extra compute or authority. NDU may select among already-typed Cells, adapters, decoder settings, or System2 branches. It may request offline training or shadow evaluation. It must not change hard constraints, issue authority, claim physical effects, or write owner state.
 
@@ -316,11 +315,11 @@ A short-horizon FBSDE can be used as a bounded trajectory mechanism for System2,
 
 For a local interval, define a forward state (X_k), backward value (Y_k), control (Z_k), driver (f), diffusion (sigma), terminal condition (g), and step size (Delta t). The qualification contract in `qualification/ndu-fbsde-short-horizon-shadow-20261018` requires a local contraction load
 
-[
-H cdot \rho_{mathrm{step}} < 1
-]
+$$
+H \cdot \rho_{\mathrm{step}} < 1
+$$
 
-where (H) is the number of bounded steps and (\rho_{mathrm{step}}) is the certified per-step contraction bound. This is a sufficient local certificate shape, not a proof that a trained encoder approximates the adapted solution.
+where (H) is the number of bounded steps and $\rho_{\mathrm{step}}$ is the certified per-step contraction bound. This is a sufficient local certificate shape, not a proof that a trained encoder approximates the adapted solution.
 
 Each step binds:
 

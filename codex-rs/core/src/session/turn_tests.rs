@@ -14,19 +14,19 @@ use crate::environment_selection::TurnEnvironmentState;
 #[test]
 fn hepta_turn_recovery_blocks_only_pre_turn_auto_compaction() {
     assert!(hepta_turn_recovery_blocks_auto_compact(
-        true,
+        /*hepta_turn_recovery_enabled*/ true,
         CompactionPhase::PreTurn,
     ));
     assert!(!hepta_turn_recovery_blocks_auto_compact(
-        false,
+        /*hepta_turn_recovery_enabled*/ false,
         CompactionPhase::PreTurn,
     ));
     assert!(!hepta_turn_recovery_blocks_auto_compact(
-        true,
+        /*hepta_turn_recovery_enabled*/ true,
         CompactionPhase::MidTurn,
     ));
     assert!(!hepta_turn_recovery_blocks_auto_compact(
-        true,
+        /*hepta_turn_recovery_enabled*/ true,
         CompactionPhase::StandaloneTurn,
     ));
 }

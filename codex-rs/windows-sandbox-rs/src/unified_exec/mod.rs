@@ -52,7 +52,8 @@ enum WindowsSandboxBackend {
     Elevated,
 }
 
-/// Select the only backend that can enforce the requested filesystem policy.
+/// Historical policy-to-backend mapping, evaluated only after public level admission.
+/// RestrictedToken and Disabled requests are rejected before this mapping runs.
 ///
 /// A `WRITE_RESTRICTED` token limits ordinary write access through restricting
 /// SIDs, but Windows can authorize deletion through a parent directory's
@@ -61,11 +62,10 @@ enum WindowsSandboxBackend {
 /// declared writable roots. Explicit filesystem overrides have the same
 /// problem because their effective parent ACLs are not part of the token.
 ///
-/// Therefore the direct token backend is intentionally limited to an
-/// unrestricted-read, no-write, no-override profile. Every write-capable or
-/// path-restricted request is delegated to the elevated broker, which owns the
-/// authoritative filesystem mediation boundary. If that broker is unavailable,
-/// launch fails closed rather than falling back to the weaker backend.
+/// This mapping is retained for policy classification tests. It does not qualify
+/// the direct token backend, or authorize changing a RestrictedToken request into
+/// an Elevated one. Public admission requires the explicit Elevated level. If
+/// that broker is unavailable, launch still fails without a legacy fallback.
 fn select_windows_sandbox_backend(
     request: &WindowsSandboxSessionRequest<'_>,
 ) -> Result<WindowsSandboxBackend> {
@@ -99,6 +99,17 @@ fn select_windows_sandbox_backend(
 pub async fn spawn_windows_sandbox_session_for_level(
     request: WindowsSandboxSessionRequest<'_>,
 ) -> Result<SpawnedProcess> {
+    match request.windows_sandbox_level {
+        WindowsSandboxLevel::RestrictedToken => {
+            crate::legacy_admission::require_legacy_filesystem_isolation()?;
+        }
+        WindowsSandboxLevel::Elevated => {
+            crate::elevated_admission::require_elevated_filesystem_isolation()?;
+        }
+        WindowsSandboxLevel::Disabled => {
+            bail!("disabled Windows sandbox level cannot launch a sandbox session");
+        }
+    }
     match select_windows_sandbox_backend(&request)? {
         WindowsSandboxBackend::Elevated => {
             backends::elevated::spawn_windows_sandbox_session_elevated_for_permission_profile(
@@ -158,6 +169,7 @@ pub async fn spawn_windows_sandbox_session_legacy(
     stdin_open: bool,
     use_private_desktop: bool,
 ) -> Result<SpawnedProcess> {
+    crate::legacy_admission::require_legacy_filesystem_isolation()?;
     backends::legacy::spawn_windows_sandbox_session_legacy(
         permission_profile,
         workspace_roots,
@@ -231,3 +243,63 @@ pub(crate) use backends::windows_common::start_runner_stdin_writer;
 mod backend_selection_tests;
 #[cfg(test)]
 mod tests;
+
+// The original source classifier remains a non-admitting test profile.
+#[cfg(test)]
+/// Map a requested filesystem policy to its backend, without admitting execution.
+///
+/// A `WRITE_RESTRICTED` token limits ordinary write access through restricting
+/// SIDs, but Windows can authorize deletion through a parent directory's
+/// `FILE_DELETE_CHILD` right. That alternate authorization path means the
+/// restricted-token backend cannot prove that deletion stays inside the
+/// declared writable roots. Explicit filesystem overrides have the same
+/// problem because their effective parent ACLs are not part of the token.
+///
+/// Explicit Elevated requests map to the broker's separate provisioning path.
+/// The public entry refuses both unqualified backends before this selector,
+/// including profiles this mapping would otherwise redirect to the broker. Disabled is an
+/// invalid level for this sandbox-session API; ordinary disabled execution uses
+/// SandboxType::None outside it. Neither backend selection nor a read-only profile
+/// qualifies a deletion boundary under ambient parent rights. There is no fallback
+/// from a failed backend to unrestricted execution.
+fn select_windows_sandbox_backend_source16d(
+    request: &WindowsSandboxSessionRequest<'_>,
+) -> Result<WindowsSandboxBackend> {
+    if matches!(request.windows_sandbox_level, WindowsSandboxLevel::Elevated) {
+        return Ok(WindowsSandboxBackend::Elevated);
+    }
+    if request.proxy_enforced {
+        bail!("managed networking requires the elevated Windows sandbox backend");
+    }
+    if request.network_proxy_restricting_sid.is_some() {
+        bail!("network proxy restricting SID requires the elevated Windows sandbox backend");
+    }
+
+    let permissions =
+        ResolvedWindowsSandboxPermissions::try_from_permission_profile_for_workspace_roots(
+            request.permission_profile,
+            request.workspace_roots,
+        )?;
+    let requires_elevated_filesystem = !permissions.has_full_disk_read_access()
+        || permissions.uses_write_capabilities_for_cwd(request.cwd, &request.env_map)
+        || request.read_roots_override.is_some()
+        || request.write_roots_override.is_some()
+        || !request.deny_read_paths_override.is_empty()
+        || !request.deny_write_paths_override.is_empty();
+
+    Ok(if requires_elevated_filesystem {
+        WindowsSandboxBackend::Elevated
+    } else {
+        WindowsSandboxBackend::RestrictedToken
+    })
+}
+
+#[cfg(test)]
+#[path = "backend_selection_source16d_tests.rs"]
+mod backend_selection_source16d_tests;
+#[cfg(test)]
+#[path = "lifecycle_fixture.rs"]
+mod lifecycle_fixture;
+#[cfg(test)]
+#[path = "source16d_tests.rs"]
+mod source16d_tests;

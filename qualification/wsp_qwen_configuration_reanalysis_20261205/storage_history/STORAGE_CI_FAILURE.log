@@ -1,0 +1,40 @@
+2026-12-05T02:10:45.3367194Z ##[group]Run python3 scripts/check_blob_size.py \
+2026-12-05T02:10:45.3367598Z [36;1mpython3 scripts/check_blob_size.py \[0m
+2026-12-05T02:10:45.3367914Z [36;1m  --base "$BASE_SHA" \[0m
+2026-12-05T02:10:45.3368177Z [36;1m  --head "$HEAD_SHA" \[0m
+2026-12-05T02:10:45.3368426Z [36;1m  --max-bytes 512000 \[0m
+2026-12-05T02:10:45.3368948Z [36;1m  --allowlist .github/blob-size-allowlist.txt[0m
+2026-12-05T02:10:45.3406859Z shell: /usr/bin/bash -e {0}
+2026-12-05T02:10:45.3407107Z env:
+2026-12-05T02:10:45.3407345Z   BASE_SHA: 494689d10dde0883f9140b9ed6c42f1c97833fac
+2026-12-05T02:10:45.3407695Z   HEAD_SHA: 1381b66a5d9d210f87e809f7aedb1a01574728fe
+2026-12-05T02:10:45.3408001Z ##[endgroup]
+2026-12-05T02:10:45.5134010Z Checked 21 changed file(s) against the 512000-byte limit.
+2026-12-05T02:10:45.5135037Z - qualification/wsp_qwen_configuration_reanalysis_20261205/AUTHOR_METHODS.md: 9982 bytes (9.7 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5136510Z - qualification/wsp_qwen_configuration_reanalysis_20261205/EXECUTION_RECEIPTS.json: 34929 bytes (34.1 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5137924Z - qualification/wsp_qwen_configuration_reanalysis_20261205/LINE_SIZE_DIAGNOSTIC.json: 1977 bytes (1.9 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5139307Z - qualification/wsp_qwen_configuration_reanalysis_20261205/MANIFEST.json: 4702 bytes (4.6 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5141260Z - qualification/wsp_qwen_configuration_reanalysis_20261205/PUBLIC_EVIDENCE_MANIFEST.json: 7952 bytes (7.8 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5142553Z - qualification/wsp_qwen_configuration_reanalysis_20261205/README.md: 11769 bytes (11.5 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5143811Z - qualification/wsp_qwen_configuration_reanalysis_20261205/analysis_v1/PLAN.json: 2470 bytes (2.4 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5145217Z - qualification/wsp_qwen_configuration_reanalysis_20261205/analysis_v1/REANALYSIS_PLAN.md: 3980 bytes (3.9 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5146592Z - qualification/wsp_qwen_configuration_reanalysis_20261205/analysis_v1/RESULT.json: 1298 bytes (1.3 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5147890Z - qualification/wsp_qwen_configuration_reanalysis_20261205/analysis_v1/reanalyze.py: 18227 bytes (17.8 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5149397Z - qualification/wsp_qwen_configuration_reanalysis_20261205/analysis_v2/PER_PROBLEM.json: 20162 bytes (19.7 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5151349Z - qualification/wsp_qwen_configuration_reanalysis_20261205/analysis_v2/PLAN.json: 4622 bytes (4.5 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5152903Z - qualification/wsp_qwen_configuration_reanalysis_20261205/analysis_v2/RESOURCE_SUCCESSOR.md: 2724 bytes (2.7 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5154452Z - qualification/wsp_qwen_configuration_reanalysis_20261205/analysis_v2/RESULT.json: 12861 bytes (12.6 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5155955Z - qualification/wsp_qwen_configuration_reanalysis_20261205/analysis_v2/SOURCE_REPAIR.patch: 925 bytes (0.9 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5157327Z - qualification/wsp_qwen_configuration_reanalysis_20261205/analysis_v2/reanalyze.py: 18227 bytes (17.8 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5158789Z - qualification/wsp_qwen_configuration_reanalysis_20261205/compact_audit_v1/PLAN.json: 2644 bytes (2.6 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5160382Z - qualification/wsp_qwen_configuration_reanalysis_20261205/compact_audit_v1/RESULT.json: 2780 bytes (2.7 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5162183Z - qualification/wsp_qwen_configuration_reanalysis_20261205/compact_audit_v1/check.py: 6833 bytes (6.7 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5163826Z - qualification/wsp_qwen_configuration_reanalysis_20261205/evidence/PUBLIC_EVIDENCE_V1.zip: 996746 bytes (973.4 KiB) [binary, blocked]
+2026-12-05T02:10:45.5165354Z - qualification/wsp_qwen_configuration_reanalysis_20261205/verify_bundle.py: 2454 bytes (2.4 KiB) [non-binary, ok]
+2026-12-05T02:10:45.5166183Z 
+2026-12-05T02:10:45.5166647Z File(s) exceed the configured limit:
+2026-12-05T02:10:45.5167601Z - qualification/wsp_qwen_configuration_reanalysis_20261205/evidence/PUBLIC_EVIDENCE_V1.zip: 996746 bytes > 512000 bytes
+2026-12-05T02:10:45.5168405Z 
+2026-12-05T02:10:45.5169162Z If one of these is a real checked-in asset we want to keep, add its repo-relative path to .github/blob-size-allowlist.txt. Otherwise, shrink it or keep it out of git.
+2026-12-05T02:10:45.5227671Z ##[error]Process completed with exit code 1.
+2026-12-05T02:10:45.5398937Z Prepare all required actions

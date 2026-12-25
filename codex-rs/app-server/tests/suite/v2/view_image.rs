@@ -22,7 +22,6 @@ use codex_protocol::protocol::SessionSource;
 use codex_protocol::protocol::SubAgentSource;
 use core_test_support::responses;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 use super::mcp_tool::TEST_SERVER_NAME;
@@ -42,7 +41,7 @@ async fn fresh_context_subagent_inherits_disabled_view_image_and_mcp_tools() -> 
 
     let responses_server = responses::start_mock_server().await;
     let (mcp_server_url, mcp_server_handle) = start_mcp_server().await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses_server.uri())
         .with_model("gpt-5.4")
         .with_provider_config("supports_websockets = false")
@@ -202,7 +201,7 @@ async fn guardian_reviewer_inherits_disabled_view_image() -> Result<()> {
         create_final_assistant_message_sse_response("review complete")?,
     )
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses_server.uri())
         .with_provider_config("supports_websockets = false")
         .write(codex_home.path())?;

@@ -1,0 +1,13 @@
+# Fixed-feedback phase follow-up after the original drift diagnostic
+
+Freeze before computing new critical points, passage integrals or phase outputs. This follow-up is motivated by the preceding fixed-input diagnostic: the original I=.48 configuration had negative sampled drift and no detected equilibrium. It does not rewrite that result or select a new trained model.
+
+Use the same frozen original-price contract and force H(x)=x+.1A(x)+.6L(x)^2/(L(x)^2+.03^2). Vary only the diagnostic constant I in dx/dt=I−H(x), with diffusion set to zero for this deterministic question. Identify sign-changing H' roots using 513 fixed points of [.02,1.2]; classify them by an independently derived analytic H''. This is a numerical root search, not an exhaustive interval root count.
+
+Use every detected strict local minimum in (0,.65) as a reported candidate bottleneck; if there is not exactly one, retain that outcome and do not select a favorable one. For a unique candidate x_c, set I_c=H(x_c), kappa=H''(x_c)/2. Report all critical points, all fixed reset supports, and their relation to x_c. Check analytic H'' against a centered difference of analytic H' on 23 fixed interior points for h=1e-5 and 5e-6, with max discrepancy <1e-5.
+
+For the unique candidate, evaluate every delta in [1e-2,1e-3,1e-4,1e-5,1e-6,1e-7,1e-8], I=I_c−delta. For every fixed reset, compute tau=integral_0^reset dx/(H(x)−I) and d tau/d I=integral dx/(H(x)−I)^2, splitting at x_c when it is inside the interval. Report quadrature errors and retain warnings or failures. These computations do not change the actual noisy bridge, learned weights, or any benchmark.
+
+Use the fixed truth mixture (.25,.50,.25) and hard refractory .05. Its deterministic-drift/random-reset renewal rate is 1/(.05+sum w_k tau_k). Its derivative is −sum w_k d tau_k/d I divided by the square of the mean cycle. Report the standard saddle-node bottleneck comparison: tau_k sqrt(kappa*delta)/pi for each reset above x_c; rho*pi*sum_{reset>x_c}w/sqrt(kappa*delta); and (−rho')*2*pi*sum_{reset>x_c}w*sqrt(delta)/sqrt(kappa). Do not claim a new bifurcation theorem. Do not treat agreement as a rigorous global error certificate.
+
+No numeric success threshold is imposed on the asymptotic ratios after seeing outputs; every delta is reported. It is acceptable that nonasymptotic points differ substantially. Save exact source/input hashes, results and a plot. Explain that smooth vector fields do not guarantee uniformly bounded gradients for infinite-time rate or event-time observables near a critical point. Finite-horizon outputs, nonzero diffusion, and the trained network are separate questions.

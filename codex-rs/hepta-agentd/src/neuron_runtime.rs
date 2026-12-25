@@ -16,6 +16,11 @@ use codex_hepta_neuron::NeuronRuntimeError;
 use codex_hepta_neuron::NeuronRuntimeOutputV1;
 use codex_hepta_neuron::NeuronTickInputV1;
 
+use crate::neuron_selected_artifact::NeuronCandidateModelArtifactErrorV1;
+use crate::neuron_selected_artifact::NeuronCandidateModelArtifactV1;
+use crate::neuron_selected_artifact::NeuronModelArtifactOwnerContextV1;
+use crate::neuron_selected_artifact::read_owner_neuron_model_descriptor_v1;
+
 pub struct AgentdNeuronOwner<W, P>
 where
     W: AnchorWitnessStore,
@@ -43,6 +48,55 @@ where
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
         let mut model = InferenceControlModelPort::new(&mut self.inference_control);
         self.runtime.tick_with_inference_control(&mut model, input)
+    }
+
+    /// Read the actual bound Neuron owner's current diagnostic checkpoint.
+    /// This read grants no route, model-loading or final-use authority.
+    pub fn read_local_checkpoint_binding_v1(
+        &self,
+    ) -> Result<codex_hepta_neuron::NeuronLocalCheckpointBindingV1, NeuronRuntimeError> {
+        self.runtime.read_local_checkpoint_binding_v1()
+    }
+
+    /// Read a small Model descriptor through the live artifact owner and its
+    /// installed clock. Both owners must be serialized by the embedding host.
+    /// The result is only a diagnostic and is never an activation capability.
+    pub fn read_model_artifact_candidate_v1(
+        &self,
+        registry_snapshot: File,
+        descriptor_payload: File,
+        context: NeuronModelArtifactOwnerContextV1<'_>,
+    ) -> Result<NeuronCandidateModelArtifactV1, NeuronCandidateModelArtifactErrorV1> {
+        read_owner_neuron_model_descriptor_v1(
+            || self.read_local_checkpoint_binding_v1(),
+            registry_snapshot,
+            descriptor_payload,
+            context,
+        )
+    }
+
+    /// Re-read both owners and compare the entire fresh diagnostic. A failed
+    /// call cannot refresh the old diagnostic or fall back to its cached bytes.
+    pub fn revalidate_model_artifact_candidate_v1(
+        &self,
+        previous: &NeuronCandidateModelArtifactV1,
+        registry_snapshot: File,
+        descriptor_payload: File,
+        context: NeuronModelArtifactOwnerContextV1<'_>,
+    ) -> Result<(), NeuronCandidateModelArtifactErrorV1> {
+        if !previous.validate_integrity() {
+            return Err(NeuronCandidateModelArtifactErrorV1::Descriptor(
+                "previous candidate diagnostic integrity",
+            ));
+        }
+        let fresh =
+            self.read_model_artifact_candidate_v1(registry_snapshot, descriptor_payload, context)?;
+        if &fresh != previous {
+            return Err(NeuronCandidateModelArtifactErrorV1::Descriptor(
+                "candidate model or current artifact frontier changed",
+            ));
+        }
+        Ok(())
     }
 
     /// Inspect the runtime without providing another way to invoke a model.

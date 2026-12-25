@@ -1,4 +1,5 @@
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules/testing:source16d_client_qualification.bzl", "source16d_client_qualification_library")
 
 codex_rust_crate(
     name = "goal",
@@ -7,4 +8,12 @@ codex_rust_crate(
     ]),
     crate_name = "codex_goal_extension",
     integration_compile_data_extra = ["src/accounting.rs"],
+)
+
+source16d_client_qualification_library(
+    name = "goal",
+    compile_data = glob([
+        "templates/**",
+    ]),
+    crate_name = "codex_goal_extension",
 )

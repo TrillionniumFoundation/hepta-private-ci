@@ -39,7 +39,7 @@ pub(crate) struct AgentFixture {
 }
 
 pub(crate) struct FleetHarness {
-    _temp: tempfile::TempDir,
+    _temp: Option<tempfile::TempDir>,
     root: PathBuf,
     fleet_root: HeptaFleetRoot,
     pub(crate) registry: FleetRegistry,
@@ -47,13 +47,14 @@ pub(crate) struct FleetHarness {
     supervisor_config: SupervisorConfig,
     agent_ids: Vec<AgentId>,
     started: bool,
+    failed_control_operation: Option<(AgentId, &'static str)>,
 }
 
 impl FleetHarness {
     pub(crate) fn new() -> Result<Self> {
         // Keep macOS socket paths below SUN_LEN without shortening agent identities.
         #[cfg(target_os = "macos")]
-        let temp = tempfile::tempdir_in("/tmp")?;
+        let temp = tempfile::tempdir_in(Path::new("/tmp").canonicalize()?)?;
         #[cfg(not(target_os = "macos"))]
         let temp = tempfile::tempdir()?;
         let root = temp.path().canonicalize()?;
@@ -63,7 +64,7 @@ impl FleetHarness {
         config.health_timeout = READY_TIMEOUT;
         config.drain_timeout = Duration::from_secs(2);
         config.stop_grace = Duration::from_secs(1);
-        let driver = UnixProcessDriver::new(256)?;
+        let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)?;
         let (supervisor, recovery) =
             Supervisor::recover(registry.clone(), driver, config.clone(), Instant::now())?;
         ensure!(
@@ -72,7 +73,7 @@ impl FleetHarness {
             recovery.faults
         );
         Ok(Self {
-            _temp: temp,
+            _temp: Some(temp),
             root,
             fleet_root,
             registry,
@@ -80,7 +81,34 @@ impl FleetHarness {
             supervisor_config: config,
             agent_ids: Vec::new(),
             started: false,
+            failed_control_operation: None,
         })
+    }
+
+    /// Retain an opt-in real-provider fixture for reconciliation after an
+    /// unknown request outcome. Process cleanup still runs in Drop.
+    #[allow(dead_code)]
+    pub(crate) fn retain_fixture_root(&mut self) -> Result<PathBuf> {
+        use std::os::unix::fs::PermissionsExt;
+
+        ensure!(
+            !self.started,
+            "retain the fixture before starting any agent"
+        );
+        let metadata = std::fs::symlink_metadata(&self.root)?;
+        ensure!(
+            metadata.is_dir() && metadata.permissions().mode() & 0o7777 == 0o700,
+            "retained fixture root must be a private 0700 directory"
+        );
+        let Some(temp) = self._temp.take() else {
+            bail!("fixture root was already retained");
+        };
+        let kept = temp.keep();
+        ensure!(
+            kept.canonicalize()? == self.root,
+            "retained fixture root changed"
+        );
+        Ok(self.root.clone())
     }
 
     #[allow(dead_code)]
@@ -110,7 +138,7 @@ impl FleetHarness {
         let manifest = AgentManifest::new(agent_id.clone(), binding, resources)?;
         let record = self.registry.register(manifest)?;
         self.agent_ids.push(agent_id.clone());
-        let driver = UnixProcessDriver::new(256)?;
+        let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)?;
         let (supervisor, recovery) = Supervisor::recover(
             self.registry.clone(),
             driver,
@@ -134,6 +162,14 @@ impl FleetHarness {
     pub(crate) fn start(&mut self, agent: &AgentFixture) -> Result<()> {
         let binary = agentd_binary()?;
         let command = AgentCommand::new(binary, Vec::new())?;
+        self.start_command(agent, command)
+    }
+
+    pub(crate) fn start_command(
+        &mut self,
+        agent: &AgentFixture,
+        command: AgentCommand,
+    ) -> Result<()> {
         self.supervisor
             .start(&agent.agent_id, command, Instant::now())?;
         self.started = true;
@@ -253,6 +289,16 @@ impl FleetHarness {
         .map_err(Into::into)
     }
 
+    /// Emit already buffered diagnostics only after the ordinary cleanup path.
+    #[allow(dead_code)]
+    pub(crate) fn record_failed_control_operation(
+        &mut self,
+        agent_id: &AgentId,
+        operation: &'static str,
+    ) {
+        self.failed_control_operation = Some((agent_id.clone(), operation));
+    }
+
     pub(crate) async fn wait_ready(
         &mut self,
         agent: &AgentFixture,
@@ -361,7 +407,10 @@ impl FleetHarness {
     }
 }
 
-fn readiness_diagnostics(snapshot: Option<&AgentSupervisorSnapshot>, last_health: &str) -> String {
+pub(crate) fn readiness_diagnostics(
+    snapshot: Option<&AgentSupervisorSnapshot>,
+    last_health: &str,
+) -> String {
     let Some(snapshot) = snapshot else {
         return format!("supervisor snapshot missing; last_health={last_health}");
     };
@@ -423,6 +472,17 @@ impl Drop for FleetHarness {
                 break;
             }
             std::thread::sleep(Duration::from_millis(20));
+        }
+        if let Some((agent_id, operation)) = self.failed_control_operation.as_ref() {
+            let snapshot = self.supervisor.snapshot(agent_id);
+            let diagnostics = readiness_diagnostics(
+                snapshot.as_ref(),
+                /*last_health*/ "not resampled during failed-control cleanup",
+            );
+            eprintln!(
+                "failed control operation {operation} for {agent_id}; \
+                 available diagnostics after ordinary cleanup: {diagnostics}"
+            );
         }
     }
 }

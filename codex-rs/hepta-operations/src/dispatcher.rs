@@ -8,15 +8,15 @@ use codex_hepta_types::StableId;
 use crate::DispatchClaim;
 use crate::DispatchEffect;
 use crate::DurableOperationError;
-use crate::DurableOperationIntentV1 as OperationIntentV1;
-use crate::DurableOperationStore;
 use crate::MAX_DURABLE_CLAIM_BATCH;
+use crate::StandaloneSqliteOperationIntentV1 as OperationIntentV1;
+use crate::StandaloneSqliteOperationStore;
 
 /// Bounded source-side dispatcher. Grant resolution and the actual effect
 /// adapter remain host-owned dependencies; this type owns only polling,
 /// fencing, durable state transitions and retry/indeterminate classification.
-pub struct DurableDispatcher<'a> {
-    store: &'a DurableOperationStore,
+pub struct StandaloneSqliteDispatcher<'a> {
+    store: &'a StandaloneSqliteOperationStore,
     destination: StableId,
     worker_id: StableId,
     owner_generation: Generation,
@@ -24,9 +24,9 @@ pub struct DurableDispatcher<'a> {
     batch_limit: u32,
 }
 
-impl<'a> DurableDispatcher<'a> {
+impl<'a> StandaloneSqliteDispatcher<'a> {
     pub fn new(
-        store: &'a DurableOperationStore,
+        store: &'a StandaloneSqliteOperationStore,
         destination: StableId,
         worker_id: StableId,
         owner_generation: Generation,

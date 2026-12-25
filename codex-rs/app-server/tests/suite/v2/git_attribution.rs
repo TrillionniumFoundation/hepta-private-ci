@@ -32,7 +32,6 @@ use core_test_support::skip_if_no_network;
 use pretty_assertions::assert_eq;
 use serde::de::DeserializeOwned;
 use serde_json::json;
-use tempfile::TempDir;
 use test_case::test_case;
 use tokio::time::Duration;
 use tokio::time::timeout;
@@ -120,7 +119,7 @@ async fn git_attribution_follows_authenticated_workspace_policy() -> Result<()> 
         .mount(&server)
         .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_mock_responses_config_toml_with_chatgpt_base_url(
         codex_home.path(),
         &server.uri(),
@@ -252,7 +251,7 @@ async fn cold_resume_replaces_legacy_attribution_without_duplication(
         .mount(&server)
         .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_mock_responses_config_toml_with_chatgpt_base_url(
         codex_home.path(),
         &server.uri(),

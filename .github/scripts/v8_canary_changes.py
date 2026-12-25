@@ -33,8 +33,10 @@ CANARY_PATH_PATTERNS = {
     ".github/workflows/v8-canary.yml",
     "MODULE.bazel",
     "MODULE.bazel.lock",
-    "codex-rs/Cargo.toml",
+    # Explicit Source adapter coverage is also retained beside the package glob.
     "codex-rs/v8-poc/BUILD.bazel",
+    "codex-rs/Cargo.toml",
+    "codex-rs/v8-poc/**",
     "patches/BUILD.bazel",
     "patches/llvm_*.patch",
     "patches/rules_cc_*.patch",
@@ -151,6 +153,17 @@ def historical_v8_version(revision: str, *, root: Path = ROOT) -> str | None:
         return None
 
 
+def historical_v8_version_at_revision(
+    revision: str, *, root: Path = ROOT
+) -> str | None:
+    """Preserve the Source entrypoint through the strict historical-lock reader.
+
+    An absent or malformed historical lock forces full canaries. Git/object
+    failures still propagate, and the candidate HEAD is parsed independently.
+    """
+    return historical_v8_version(revision, root=root)
+
+
 def merge_base(base: str, head: str, *, root: Path = ROOT) -> str:
     return git_output("merge-base", base, head, root=root).decode().strip()
 
@@ -190,7 +203,9 @@ def main() -> None:
     else:
         head_version = v8_version_at_revision(args.head)
         files = changed_files(args.base, args.head)
-        base_version = historical_v8_version(merge_base(args.base, args.head))
+        base_version = historical_v8_version_at_revision(
+            merge_base(args.base, args.head)
+        )
 
         matched_canary_paths = sorted(matching_canary_paths(files))
         canary = canary_required(files, base_version, head_version)

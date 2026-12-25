@@ -579,6 +579,7 @@ fn append_matcher_groups(
                 HookHandlerConfig::McpTool {
                     server,
                     tool,
+                    allow_model_hidden,
                     input,
                     timeout_sec,
                     status_message,
@@ -607,6 +608,7 @@ fn append_matcher_groups(
                     let config = HookHandlerConfig::McpTool {
                         server: server.clone(),
                         tool: tool.clone(),
+                        allow_model_hidden,
                         input: input.clone(),
                         timeout_sec: Some(timeout_sec),
                         status_message: status_message.clone(),
@@ -616,6 +618,7 @@ fn append_matcher_groups(
                         kind: ConfiguredHandlerKind::McpTool {
                             server,
                             tool,
+                            allow_model_hidden,
                             input,
                         },
                         timeout_sec,
@@ -690,13 +693,20 @@ fn append_matcher_groups(
                 current_hash,
                 trust_status,
             });
-            if enabled
-                && (source.bypass_hook_trust
-                    || matches!(
-                        trust_status,
-                        HookTrustStatus::Managed | HookTrustStatus::Trusted
-                    ))
-            {
+            let requires_model_hidden_trust = matches!(
+                &kind,
+                ConfiguredHandlerKind::McpTool {
+                    allow_model_hidden: true,
+                    ..
+                }
+            );
+            let trusted = matches!(
+                trust_status,
+                HookTrustStatus::Managed | HookTrustStatus::Trusted
+            );
+            // A global trust bypass keeps its existing behavior for ordinary hooks,
+            // but does not grant the new model-hidden capability.
+            if enabled && (trusted || (source.bypass_hook_trust && !requires_model_hidden_trust)) {
                 handlers.push(ConfiguredHandler {
                     event_name,
                     matcher: matcher.map(ToOwned::to_owned),
@@ -903,6 +913,85 @@ mod tests {
         }
     }
 
+    fn discover_model_hidden_permission(
+        allow_model_hidden: bool,
+        trusted_hash: Option<&str>,
+        bypass_hook_trust: bool,
+    ) -> (Vec<ConfiguredHandler>, super::HookListEntry) {
+        let source_path = source_path();
+        let mut hook_states = std::collections::HashMap::new();
+        if let Some(trusted_hash) = trusted_hash {
+            hook_states.insert(
+                format!("{}:pre_tool_use:0:0", source_path.display()),
+                HookStateToml {
+                    enabled: Some(true),
+                    trusted_hash: Some(trusted_hash.to_string()),
+                },
+            );
+        }
+        let mut handlers = Vec::new();
+        let mut entries = Vec::new();
+        let mut warnings = Vec::new();
+        let mut display_order = 0;
+        append_matcher_groups(
+            &mut handlers,
+            &mut entries,
+            &mut warnings,
+            &mut display_order,
+            &mut unmanaged_hook_handler_source(&source_path, &hook_states, bypass_hook_trust),
+            HookEventName::PreToolUse,
+            vec![MatcherGroup {
+                matcher: None,
+                hooks: vec![HookHandlerConfig::McpTool {
+                    server: "notes".to_string(),
+                    tool: "thread_hint".to_string(),
+                    allow_model_hidden,
+                    input: serde_json::Map::new(),
+                    timeout_sec: None,
+                    status_message: None,
+                }],
+            }],
+        );
+        assert!(warnings.is_empty());
+        assert_eq!(entries.len(), 1);
+        (handlers, entries.remove(0))
+    }
+
+    #[test]
+    fn model_hidden_permission_requires_its_exact_normalized_trust_identity() {
+        let (ordinary, ordinary_entry) = discover_model_hidden_permission(false, None, false);
+        assert!(ordinary.is_empty());
+        assert_eq!(ordinary_entry.trust_status, HookTrustStatus::Untrusted);
+
+        let (untrusted, enabled_entry) = discover_model_hidden_permission(true, None, false);
+        assert!(untrusted.is_empty());
+        assert_eq!(enabled_entry.trust_status, HookTrustStatus::Untrusted);
+        assert_ne!(enabled_entry.current_hash, ordinary_entry.current_hash);
+
+        let (changed, changed_entry) =
+            discover_model_hidden_permission(true, Some(&ordinary_entry.current_hash), false);
+        assert!(changed.is_empty());
+        assert_eq!(changed_entry.trust_status, HookTrustStatus::Modified);
+
+        let (trusted, trusted_entry) =
+            discover_model_hidden_permission(true, Some(&enabled_entry.current_hash), false);
+        assert_eq!(trusted_entry.trust_status, HookTrustStatus::Trusted);
+        assert_eq!(trusted.len(), 1);
+        assert!(matches!(
+            trusted[0].kind,
+            ConfiguredHandlerKind::McpTool {
+                allow_model_hidden: true,
+                ..
+            }
+        ));
+
+        let (ordinary_bypass, _) = discover_model_hidden_permission(false, None, true);
+        assert_eq!(ordinary_bypass.len(), 1);
+        let (hidden_bypass, hidden_entry) = discover_model_hidden_permission(true, None, true);
+        assert!(hidden_bypass.is_empty());
+        assert_eq!(hidden_entry.trust_status, HookTrustStatus::Untrusted);
+    }
+
     #[test]
     fn composite_requirement_hook_source_uses_primary_source() {
         let source = RequirementSource::Composite {
@@ -994,6 +1083,7 @@ mod tests {
                 hooks: vec![HookHandlerConfig::McpTool {
                     server: "security".to_string(),
                     tool: "scan".to_string(),
+                    allow_model_hidden: false,
                     input,
                     timeout_sec: Some(30),
                     status_message: Some("Scanning file".to_string()),
@@ -1035,6 +1125,7 @@ mod tests {
                 hooks: vec![HookHandlerConfig::McpTool {
                     server: "security".to_string(),
                     tool: "scan".to_string(),
+                    allow_model_hidden: false,
                     input: serde_json::Map::new(),
                     timeout_sec: None,
                     status_message: None,

@@ -1,6 +1,7 @@
 use std::fs;
 use std::time::Duration;
 
+use crate::local::test_support::private_home;
 use codex_app_server_protocol::CodexErrorInfo;
 use codex_protocol::ThreadId;
 use codex_protocol::protocol::EventMsg;
@@ -24,7 +25,9 @@ use crate::local::test_support::test_config;
 
 #[tokio::test]
 async fn list_turns_pages_projected_rows_and_applies_item_views() {
-    let (_home, store, thread_id) = store_with_mode(ThreadHistoryMode::Paginated).await;
+    let (_home, store, thread_id) = store_with_mode(ThreadHistoryMode::Paginated)
+        .await
+        .expect("canonical test SQLite home");
     let db = history_db(&store).await;
     for (turn_id, ordinal, status, error, first_user, final_agent) in [
         (
@@ -121,7 +124,9 @@ async fn list_turns_pages_projected_rows_and_applies_item_views() {
 
 #[tokio::test]
 async fn list_items_pages_whole_thread_and_per_turn_rows() {
-    let (_home, store, thread_id) = store_with_mode(ThreadHistoryMode::Paginated).await;
+    let (_home, store, thread_id) = store_with_mode(ThreadHistoryMode::Paginated)
+        .await
+        .expect("canonical test SQLite home");
     let db = history_db(&store).await;
     for (turn_id, ordinal) in [("turn-1", 10), ("turn-2", 20)] {
         insert_turn(
@@ -226,7 +231,9 @@ async fn list_items_pages_whole_thread_and_per_turn_rows() {
 
 #[tokio::test]
 async fn list_items_filters_exclusive_update_ordinals_across_pages_and_turns() {
-    let (_home, store, thread_id) = store_with_mode(ThreadHistoryMode::Paginated).await;
+    let (_home, store, thread_id) = store_with_mode(ThreadHistoryMode::Paginated)
+        .await
+        .expect("canonical test SQLite home");
     let db = history_db(&store).await;
     for (turn_id, item_id, ordinal) in [
         ("turn-1", "item-1", 1),
@@ -362,7 +369,9 @@ async fn list_items_filters_exclusive_update_ordinals_across_pages_and_turns() {
 
 #[tokio::test]
 async fn list_items_rejects_update_ordinals_outside_sqlite_integer_range() {
-    let (_home, store, thread_id) = store_with_mode(ThreadHistoryMode::Paginated).await;
+    let (_home, store, thread_id) = store_with_mode(ThreadHistoryMode::Paginated)
+        .await
+        .expect("canonical test SQLite home");
 
     for sort_key in [ItemSortKey::CreatedAtOrdinal, ItemSortKey::UpdatedAtOrdinal] {
         let error = store
@@ -379,7 +388,9 @@ async fn list_items_rejects_update_ordinals_outside_sqlite_integer_range() {
 
 #[tokio::test]
 async fn list_items_update_ordinals_use_selected_rollout_id() {
-    let (home, store, thread_id) = store_with_mode(ThreadHistoryMode::Paginated).await;
+    let (home, store, thread_id) = store_with_mode(ThreadHistoryMode::Paginated)
+        .await
+        .expect("canonical test SQLite home");
     let rollout_id = ThreadId::new();
     let selected_rollout_path = home.path().join(format!(
         "sessions/2026/07/16/rollout-2026-07-16T00-00-00-{thread_id}_{rollout_id}.jsonl"
@@ -426,7 +437,9 @@ async fn list_items_update_ordinals_use_selected_rollout_id() {
 
 #[tokio::test]
 async fn list_history_keeps_legacy_threads_unsupported() {
-    let (_home, store, thread_id) = store_with_mode(ThreadHistoryMode::Legacy).await;
+    let (_home, store, thread_id) = store_with_mode(ThreadHistoryMode::Legacy)
+        .await
+        .expect("canonical test SQLite home");
 
     let error = store
         .list_turns(turn_params(
@@ -465,7 +478,9 @@ async fn list_history_keeps_legacy_threads_unsupported() {
 
 #[tokio::test]
 async fn lineage_reads_page_across_parent_and_child_segments() {
-    let (home, store, child_id) = store_with_mode(ThreadHistoryMode::Paginated).await;
+    let (home, store, child_id) = store_with_mode(ThreadHistoryMode::Paginated)
+        .await
+        .expect("canonical test SQLite home");
     let root_id = ThreadId::default();
     let root_path = rollout_path(home.path(), root_id);
     write_rollout_with_end(
@@ -675,8 +690,9 @@ async fn lineage_reads_page_across_parent_and_child_segments() {
         .expect_err("cursor cannot point to segment metadata");
     assert!(matches!(error, ThreadStoreError::InvalidRequest { .. }));
 
-    let (_other_home, other_store, other_thread_id) =
-        store_with_mode(ThreadHistoryMode::Paginated).await;
+    let (_other_home, other_store, other_thread_id) = store_with_mode(ThreadHistoryMode::Paginated)
+        .await
+        .expect("canonical test SQLite home");
     let error = other_store
         .list_items(item_params(
             other_thread_id,
@@ -692,7 +708,9 @@ async fn lineage_reads_page_across_parent_and_child_segments() {
 
 #[tokio::test]
 async fn inherited_search_excludes_turns_created_after_the_fork() {
-    let (home, store, child_id) = store_with_mode(ThreadHistoryMode::Paginated).await;
+    let (home, store, child_id) = store_with_mode(ThreadHistoryMode::Paginated)
+        .await
+        .expect("canonical test SQLite home");
     let source_id = ThreadId::default();
     let source_path = rollout_path(home.path(), source_id);
     write_rollout_with_end(
@@ -748,7 +766,9 @@ async fn inherited_search_excludes_turns_created_after_the_fork() {
 
 #[tokio::test]
 async fn lineage_reads_nested_forks() {
-    let (home, store, child_id) = store_with_mode(ThreadHistoryMode::Paginated).await;
+    let (home, store, child_id) = store_with_mode(ThreadHistoryMode::Paginated)
+        .await
+        .expect("canonical test SQLite home");
     let root_id = ThreadId::default();
     let middle_id = ThreadId::default();
     let root_path = rollout_path(home.path(), root_id);
@@ -895,9 +915,11 @@ async fn lineage_reads_nested_forks() {
     assert_eq!(turn_ids(&occurrence_turn), vec!["shared"]);
 }
 
-async fn store_with_mode(history_mode: ThreadHistoryMode) -> (TempDir, LocalThreadStore, ThreadId) {
-    let home = TempDir::new().expect("temp dir");
-    let config = test_config(home.path());
+async fn store_with_mode(
+    history_mode: ThreadHistoryMode,
+) -> std::io::Result<(TempDir, LocalThreadStore, ThreadId)> {
+    let home = private_home().expect("temp dir");
+    let config = test_config(home.path())?;
     let thread_id = ThreadId::default();
     let rollout_path = rollout_path(home.path(), thread_id);
     if history_mode == ThreadHistoryMode::Paginated {
@@ -925,7 +947,7 @@ async fn store_with_mode(history_mode: ThreadHistoryMode) -> (TempDir, LocalThre
         .await
         .expect("seed thread metadata");
     let store = LocalThreadStore::new(config, Some(runtime));
-    (home, store, thread_id)
+    Ok((home, store, thread_id))
 }
 
 fn write_rollout(

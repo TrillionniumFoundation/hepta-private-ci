@@ -106,12 +106,12 @@ fn profile_json() -> Vec<u8> {
             "axis": "evidence.confidence"
         }],
         "resources": {
-            "timeMicros": resource("time", "task", 1),
-            "tokenCount": resource("tokens", "task", 2),
-            "computeMicros": resource("compute", "environment", 3),
-            "memoryBytes": resource("memory", "environment", 4),
-            "networkBytes": resource("network", "principal", 5),
-            "externalEffectCount": resource("effects", "principal", 6)
+            "timeMicros": resource("time", "task", /*suffix*/ 1),
+            "tokenCount": resource("tokens", "task", /*suffix*/ 2),
+            "computeMicros": resource("compute", "environment", /*suffix*/ 3),
+            "memoryBytes": resource("memory", "environment", /*suffix*/ 4),
+            "networkBytes": resource("network", "principal", /*suffix*/ 5),
+            "externalEffectCount": resource("effects", "principal", /*suffix*/ 6)
         },
         "risk": risk
     }))
@@ -234,7 +234,7 @@ async fn attach_with_profile(
     let client = AgentdClient::new(
         identity.control_socket.clone(),
         identity.agent_id.clone(),
-        1,
+        /*spawn_generation*/ 1,
     )
     .unwrap();
     (client, cancellation, task)
@@ -247,7 +247,7 @@ async fn objective_input_capture_crosses_real_signed_control_and_refuses_forged_
     let owner = Arc::new(
         AgentdObjectiveInputOwnerV1::new(
             identity.agent_id.clone(),
-            1,
+            /*generation*/ 1,
             ObjectiveInputCapacityV1 {
                 maximum_records: 2,
                 maximum_objective_bytes: 1_048_576,
@@ -256,7 +256,7 @@ async fn objective_input_capture_crosses_real_signed_control_and_refuses_forged_
         .unwrap(),
     );
     let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
-    let valid = request(&fixture, 1, &["read"]);
+    let valid = request(&fixture, /*sequence*/ 1, &["read"]);
     let first = client.objective_start(valid.clone()).await.unwrap();
     let ObjectiveStartOutcome::Admitted { receipt } = first else {
         panic!("compiled input");
@@ -297,18 +297,18 @@ async fn objective_input_capture_crosses_real_signed_control_and_refuses_forged_
         Some(captured.clone())
     );
 
-    let mut tampered = request(&fixture, 2, &["read"]);
+    let mut tampered = request(&fixture, /*sequence*/ 2, &["read"]);
     tampered.body.runtime_body_digest = digest("unsigned changed body").to_string();
     assert!(client.objective_start(tampered).await.is_err());
     assert!(owner.get(&id("run.capture.2")).unwrap().is_none());
-    let mut wrong_generation = request(&fixture, 3, &["read"]);
+    let mut wrong_generation = request(&fixture, /*sequence*/ 3, &["read"]);
     wrong_generation.body.spawn_generation = 2;
     assert!(client.objective_start(wrong_generation).await.is_err());
     assert!(owner.get(&id("run.capture.3")).unwrap().is_none());
     fixture.trust(/*revoked*/ true);
     assert!(
         client
-            .objective_start(request(&fixture, 4, &["read"]))
+            .objective_start(request(&fixture, /*sequence*/ 4, &["read"]))
             .await
             .is_err()
     );
@@ -324,7 +324,7 @@ async fn objective_input_capture_bounds_before_clone_and_preserves_durable_repla
     let owner = Arc::new(
         AgentdObjectiveInputOwnerV1::new(
             fixture.state.identity().agent_id.clone(),
-            1,
+            /*generation*/ 1,
             ObjectiveInputCapacityV1 {
                 maximum_records: 1,
                 maximum_objective_bytes: 1_048_576,
@@ -334,11 +334,11 @@ async fn objective_input_capture_bounds_before_clone_and_preserves_durable_repla
     );
     let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
     client
-        .objective_start(request(&fixture, 1, &[]))
+        .objective_start(request(&fixture, /*sequence*/ 1, &[]))
         .await
         .unwrap();
     let first = owner.get(&id("run.capture.1")).unwrap().unwrap();
-    let second = request(&fixture, 2, &["read"]);
+    let second = request(&fixture, /*sequence*/ 2, &["read"]);
     let outcome = client.objective_start(second.clone()).await.unwrap();
     assert!(
         matches!(outcome, ObjectiveStartOutcome::Admitted { receipt } if receipt.disposition == "compiled")
@@ -394,7 +394,7 @@ async fn objective_input_capture_bounds_before_clone_and_preserves_durable_repla
         );
         let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
         let result = client
-            .objective_start(request(&fixture, 1, &["read"]))
+            .objective_start(request(&fixture, /*sequence*/ 1, &["read"]))
             .await;
         match fault {
             CaptureFault::Bytes => {

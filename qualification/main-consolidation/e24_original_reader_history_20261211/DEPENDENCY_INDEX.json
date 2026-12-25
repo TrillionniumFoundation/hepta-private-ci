@@ -1,0 +1,2329 @@
+{
+  "local_python_import_edges": 149,
+  "ordinary_import_edges": 146,
+  "explicit_cross_directory_imports": [
+    {
+      "caller": "qualification/shared-stem-system2-architecture/e7_independent_score.py",
+      "module": "independent_replay",
+      "target": "qualification/p0-four-stem-replay/independent_replay.py",
+      "mechanism": "Path(__file__).parents[1] plus p0-four-stem-replay; exact original sys.path insertion"
+    },
+    {
+      "caller": "qualification/shared-stem-system2-architecture/e8_parent_parity.py",
+      "module": "stitch_audit",
+      "target": "experiments/ndu_tree_fbsde_gates/stitch_audit.py",
+      "mechanism": "Path(__file__).parents[2] plus experiments/ndu_tree_fbsde_gates; exact original sys.path insertion"
+    },
+    {
+      "caller": "qualification/shared-stem-system2-architecture/test_e11_stochastic_tree.py",
+      "module": "conditional_moments",
+      "target": "experiments/ndu_tree_fbsde_gates/conditional_moments.py",
+      "mechanism": "Path(__file__).parents[2] plus experiments/ndu_tree_fbsde_gates; exact original sys.path insertion"
+    }
+  ],
+  "unresolved_primary_local_imports": [],
+  "secondary_checkout": {
+    "commit": "f8d168a7689eb3624d97c44751791badd069e521",
+    "object_present": true,
+    "raw_sha256": "eb4f720a93cb340ccf72cc047967289f09b2348516aeeb6416527458d7191095",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "declared_checkout_path": "p0-upstream",
+    "source_workflow": ".github/workflows/hepta-p0-compact-physical.yml",
+    "raw_original_parent_list": [
+      "34c1e164d1bc5f8de8dd4d646117d4176ebbda1f"
+    ],
+    "unresolved_local_imports": [],
+    "commit_already_base_ancestor": false,
+    "frozen_protected_node": false,
+    "adds_commit_as_parent": false,
+    "execution": "No original module, downloader, model or dataset executed/fetched. Exact Git source objects only.",
+    "external_optional_imports": [
+      "laya",
+      "sentence_transformers",
+      "PIL",
+      "soundfile",
+      "torchcodec.decoders"
+    ],
+    "external_optional_import_classification": "Optional original model/media branches require third-party packages and model payloads. Their source imports are retained; those external payloads are not copied or executed."
+  },
+  "secondary_git_sources": [
+    {
+      "path": "qualification/neuron-dynamic-learning/public_agnews_panel.py",
+      "checkout_relative_path": "p0-upstream/qualification/neuron-dynamic-learning/public_agnews_panel.py",
+      "commit": "f8d168a7689eb3624d97c44751791badd069e521",
+      "mode": "100644",
+      "blob": "d70aeaf3670e0f4c82b73378352716a0dffc8929",
+      "bytes": 6621,
+      "sha256": "0583f4ee57ce73882a06aba499b5c839ec943c791ed971dbb7aa051b5f8ef429",
+      "imports": [
+        {
+          "line": 130,
+          "module": "pyarrow.parquet",
+          "sibling": "qualification/neuron-dynamic-learning/pyarrow/parquet.py",
+          "sibling_present": false,
+          "external_package": true
+        }
+      ],
+      "module_docstring": "Pinned AG News cross-sectional capability control, never a future window.\n\nOnly immutable, preregistered SHA256-matched public parquet inputs may form the\njoint question/options/state task panel. No production or learning authority.",
+      "storage": {
+        "kind": "tar_xz_member",
+        "archive_path": "qualification/main-consolidation/e24_original_reader_history_20261211/dependencies/p0-upstream-f8d168a7.tar.xz",
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/public_agnews_panel.py",
+        "archive_git_blob": "42371f157d7dc81299b124549b71068dd959d51c"
+      }
+    },
+    {
+      "path": "qualification/neuron-dynamic-learning/public_agnews_source.py",
+      "checkout_relative_path": "p0-upstream/qualification/neuron-dynamic-learning/public_agnews_source.py",
+      "commit": "f8d168a7689eb3624d97c44751791badd069e521",
+      "mode": "100644",
+      "blob": "9ae59a69f8341a337672ba933c90120b59993794",
+      "bytes": 5011,
+      "sha256": "dbe9ea2167acb78621171346c2617ac2aed2d90f93040ea76c8022b30fcc68b3",
+      "imports": [
+        {
+          "line": 18,
+          "module": "public_agnews_panel",
+          "sibling": "qualification/neuron-dynamic-learning/public_agnews_panel.py",
+          "sibling_present": true
+        },
+        {
+          "line": 19,
+          "module": "public_agnews_confirmatory",
+          "sibling": "qualification/neuron-dynamic-learning/public_agnews_confirmatory.py",
+          "sibling_present": true
+        },
+        {
+          "line": 63,
+          "module": "huggingface_hub",
+          "sibling": "qualification/neuron-dynamic-learning/huggingface_hub.py",
+          "sibling_present": false,
+          "external_package": true
+        }
+      ],
+      "module_docstring": "Download exactly pinned public AG News parquet, with bounded 429 recovery.\n\nThe full upstream commit was observed in successful public source Run 38520007082,\nnot resolved from a floating branch during each new Actions job. Every copy is\nindependently SHA-256 verified against separately frozen expected source bytes.\nA 429 remains a failed run if bounded retries are exhausted; never fabricate\nsource labels, substitute a nearby revision or waive digest checks.",
+      "storage": {
+        "kind": "tar_xz_member",
+        "archive_path": "qualification/main-consolidation/e24_original_reader_history_20261211/dependencies/p0-upstream-f8d168a7.tar.xz",
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/public_agnews_source.py",
+        "archive_git_blob": "42371f157d7dc81299b124549b71068dd959d51c"
+      }
+    },
+    {
+      "path": "qualification/neuron-dynamic-learning/public_agnews_confirmatory.py",
+      "checkout_relative_path": "p0-upstream/qualification/neuron-dynamic-learning/public_agnews_confirmatory.py",
+      "commit": "f8d168a7689eb3624d97c44751791badd069e521",
+      "mode": "100644",
+      "blob": "8c9d4d2b2c650462db9b391dfc436b00086b08ca",
+      "bytes": 9969,
+      "sha256": "75f1e93daaaaa7f52e52d9520855fec6c2ee25321c243d2aad1c43a528969bc3",
+      "imports": [
+        {
+          "line": 16,
+          "module": "public_agnews_panel",
+          "sibling": "qualification/neuron-dynamic-learning/public_agnews_panel.py",
+          "sibling_present": true
+        },
+        {
+          "line": 50,
+          "module": "agnews_paired_shadow",
+          "sibling": "qualification/neuron-dynamic-learning/agnews_paired_shadow.py",
+          "sibling_present": true
+        }
+      ],
+      "module_docstring": "Source-hash-selected fresh AG News cohort, frozen before model invocation.\n\nA cross-sectional replication check on a separately SHA256-pinned val2 file\nfrom the same public dataset family. No guarantee of unseen pretraining data or chronological future.\nOnly a source-HASH based selection plan can enter this experiment: neither\nobserved predictions nor any trial score participates in cohort selection.",
+      "storage": {
+        "kind": "tar_xz_member",
+        "archive_path": "qualification/main-consolidation/e24_original_reader_history_20261211/dependencies/p0-upstream-f8d168a7.tar.xz",
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/public_agnews_confirmatory.py",
+        "archive_git_blob": "42371f157d7dc81299b124549b71068dd959d51c"
+      }
+    },
+    {
+      "path": "qualification/neuron-dynamic-learning/agnews_paired_shadow.py",
+      "checkout_relative_path": "p0-upstream/qualification/neuron-dynamic-learning/agnews_paired_shadow.py",
+      "commit": "f8d168a7689eb3624d97c44751791badd069e521",
+      "mode": "100644",
+      "blob": "ee7a23efac72f1ecca885ff537238286a9601b7c",
+      "bytes": 29294,
+      "sha256": "dbf1009158b5bb315642135b5633def323fa3696bc30b43a9fa8117e3531027f",
+      "imports": [
+        {
+          "line": 46,
+          "module": "public_agnews_panel",
+          "sibling": "qualification/neuron-dynamic-learning/public_agnews_panel.py",
+          "sibling_present": true
+        },
+        {
+          "line": 122,
+          "module": "numpy",
+          "sibling": "qualification/neuron-dynamic-learning/numpy.py",
+          "sibling_present": false,
+          "external_package": true
+        },
+        {
+          "line": 123,
+          "module": "cell_learning",
+          "sibling": "qualification/neuron-dynamic-learning/cell_learning.py",
+          "sibling_present": true
+        },
+        {
+          "line": 124,
+          "module": "embeddinggemma2_shadow",
+          "sibling": "qualification/neuron-dynamic-learning/embeddinggemma2_shadow.py",
+          "sibling_present": true
+        },
+        {
+          "line": 341,
+          "module": "public_agnews_confirmatory",
+          "sibling": "qualification/neuron-dynamic-learning/public_agnews_confirmatory.py",
+          "sibling_present": true
+        },
+        {
+          "line": 131,
+          "module": "public_agnews_confirmatory",
+          "sibling": "qualification/neuron-dynamic-learning/public_agnews_confirmatory.py",
+          "sibling_present": true
+        },
+        {
+          "line": 183,
+          "module": "sealed_cell_checkpoint",
+          "sibling": "qualification/neuron-dynamic-learning/sealed_cell_checkpoint.py",
+          "sibling_present": true
+        },
+        {
+          "line": 218,
+          "module": "public_agnews_confirmatory",
+          "sibling": "qualification/neuron-dynamic-learning/public_agnews_confirmatory.py",
+          "sibling_present": true
+        },
+        {
+          "line": 219,
+          "module": "exploratory_temperature_probe",
+          "sibling": "qualification/neuron-dynamic-learning/exploratory_temperature_probe.py",
+          "sibling_present": true
+        },
+        {
+          "line": 220,
+          "module": "historical_head_anchor",
+          "sibling": "qualification/neuron-dynamic-learning/historical_head_anchor.py",
+          "sibling_present": true
+        },
+        {
+          "line": 312,
+          "module": "public_agnews_confirmatory",
+          "sibling": "qualification/neuron-dynamic-learning/public_agnews_confirmatory.py",
+          "sibling_present": true
+        },
+        {
+          "line": 498,
+          "module": "embeddinggemma2_shadow",
+          "sibling": "qualification/neuron-dynamic-learning/embeddinggemma2_shadow.py",
+          "sibling_present": true
+        },
+        {
+          "line": 505,
+          "module": "laya",
+          "sibling": "qualification/neuron-dynamic-learning/laya.py",
+          "sibling_present": false
+        }
+      ],
+      "module_docstring": "Physical Laya421 vs frozen/learned Gemma 2 on one pinned public task panel.\n\nDiagnostic cross-sectional binary AG News only: no temporal future, owner outcome,\nfull lifecycle cost matching, independent model signature, FinalUse or promotion.",
+      "storage": {
+        "kind": "tar_xz_member",
+        "archive_path": "qualification/main-consolidation/e24_original_reader_history_20261211/dependencies/p0-upstream-f8d168a7.tar.xz",
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/agnews_paired_shadow.py",
+        "archive_git_blob": "42371f157d7dc81299b124549b71068dd959d51c"
+      }
+    },
+    {
+      "path": "qualification/neuron-dynamic-learning/cell_learning.py",
+      "checkout_relative_path": "p0-upstream/qualification/neuron-dynamic-learning/cell_learning.py",
+      "commit": "f8d168a7689eb3624d97c44751791badd069e521",
+      "mode": "100644",
+      "blob": "f235cb936e29ea5c613ce82f2817adfbbf23fdff",
+      "bytes": 16984,
+      "sha256": "c62dd7eb99e953068d348f1ab7bfcb4788cb1fd2a034e3ddfd87ee73ef6954c0",
+      "imports": [
+        {
+          "line": 13,
+          "module": "numpy",
+          "sibling": "qualification/neuron-dynamic-learning/numpy.py",
+          "sibling_present": false,
+          "external_package": true
+        }
+      ],
+      "module_docstring": "Actual NumPy SGD learning and Q24 export for the Rust dynamic Cell gate.\n\nFrozen Stem features are provided by an externally approved encoder/dataset.\nNo synthetic metric from this module may authorize model promotion.",
+      "storage": {
+        "kind": "tar_xz_member",
+        "archive_path": "qualification/main-consolidation/e24_original_reader_history_20261211/dependencies/p0-upstream-f8d168a7.tar.xz",
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/cell_learning.py",
+        "archive_git_blob": "42371f157d7dc81299b124549b71068dd959d51c"
+      }
+    },
+    {
+      "path": "qualification/neuron-dynamic-learning/embeddinggemma2_shadow.py",
+      "checkout_relative_path": "p0-upstream/qualification/neuron-dynamic-learning/embeddinggemma2_shadow.py",
+      "commit": "f8d168a7689eb3624d97c44751791badd069e521",
+      "mode": "100644",
+      "blob": "7db7ed7119f395bee43cafa52535f9045022c7f7",
+      "bytes": 21471,
+      "sha256": "89c3b3a15e1ad2f3dddca45a7aaa0c6966d59d114bfabc87e3f4daac8270f4e1",
+      "imports": [
+        {
+          "line": 20,
+          "module": "numpy",
+          "sibling": "qualification/neuron-dynamic-learning/numpy.py",
+          "sibling_present": false,
+          "external_package": true
+        },
+        {
+          "line": 22,
+          "module": "offline_stem",
+          "sibling": "qualification/neuron-dynamic-learning/offline_stem.py",
+          "sibling_present": true
+        },
+        {
+          "line": 274,
+          "module": "torch",
+          "sibling": "qualification/neuron-dynamic-learning/torch.py",
+          "sibling_present": false,
+          "external_package": true
+        },
+        {
+          "line": 275,
+          "module": "sentence_transformers",
+          "sibling": "qualification/neuron-dynamic-learning/sentence_transformers.py",
+          "sibling_present": false
+        },
+        {
+          "line": 149,
+          "module": "PIL",
+          "sibling": "qualification/neuron-dynamic-learning/PIL.py",
+          "sibling_present": false
+        },
+        {
+          "line": 158,
+          "module": "soundfile",
+          "sibling": "qualification/neuron-dynamic-learning/soundfile.py",
+          "sibling_present": false
+        },
+        {
+          "line": 167,
+          "module": "torchcodec.decoders",
+          "sibling": "qualification/neuron-dynamic-learning/torchcodec/decoders.py",
+          "sibling_present": false
+        }
+      ],
+      "module_docstring": "EmbeddingGemma 2 offline, untrusted-input-denying shadow qualifier.\n\nDoes not download models, publish cell state, train a production model, mint\nan inference receipt or authorize FinalUse. Actual model execution is optional\nand requires an independently reviewed local SHA256-complete snapshot.",
+      "storage": {
+        "kind": "tar_xz_member",
+        "archive_path": "qualification/main-consolidation/e24_original_reader_history_20261211/dependencies/p0-upstream-f8d168a7.tar.xz",
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/embeddinggemma2_shadow.py",
+        "archive_git_blob": "42371f157d7dc81299b124549b71068dd959d51c"
+      }
+    },
+    {
+      "path": "qualification/neuron-dynamic-learning/sealed_cell_checkpoint.py",
+      "checkout_relative_path": "p0-upstream/qualification/neuron-dynamic-learning/sealed_cell_checkpoint.py",
+      "commit": "f8d168a7689eb3624d97c44751791badd069e521",
+      "mode": "100644",
+      "blob": "ed7438abefb546c65b0b4d611160486300952c23",
+      "bytes": 14753,
+      "sha256": "c2b208c4468010d2602e369e797f83e5059fb462b5af230737ffaa5e4b100de7",
+      "imports": [
+        {
+          "line": 18,
+          "module": "numpy",
+          "sibling": "qualification/neuron-dynamic-learning/numpy.py",
+          "sibling_present": false,
+          "external_package": true
+        },
+        {
+          "line": 87,
+          "module": "cell_learning",
+          "sibling": "qualification/neuron-dynamic-learning/cell_learning.py",
+          "sibling_present": true
+        },
+        {
+          "line": 177,
+          "module": "cell_learning",
+          "sibling": "qualification/neuron-dynamic-learning/cell_learning.py",
+          "sibling_present": true
+        }
+      ],
+      "module_docstring": "Immutable, exact-float64 shadow Cell Head snapshot and read-only replay.\n\nThis serializes the *complete* Cell-local trainable state, not a seed, sampled\nprediction, or rounded Q24 digest. A SHA256-bound canonical JSON payload and\nindependently reconstructed Rust Q24 candidate identity must both match.\nIt is not an origin signature, CAS ownership grant, model approval or FinalUse.\nNo pickle, NumPy np.load, external reference resolution or code execution.",
+      "storage": {
+        "kind": "tar_xz_member",
+        "archive_path": "qualification/main-consolidation/e24_original_reader_history_20261211/dependencies/p0-upstream-f8d168a7.tar.xz",
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/sealed_cell_checkpoint.py",
+        "archive_git_blob": "42371f157d7dc81299b124549b71068dd959d51c"
+      }
+    },
+    {
+      "path": "qualification/neuron-dynamic-learning/exploratory_temperature_probe.py",
+      "checkout_relative_path": "p0-upstream/qualification/neuron-dynamic-learning/exploratory_temperature_probe.py",
+      "commit": "f8d168a7689eb3624d97c44751791badd069e521",
+      "mode": "100644",
+      "blob": "63b3092485a9935e982ad7f629c6c746085a8d5d",
+      "bytes": 4808,
+      "sha256": "e11564c22140885e226e087774f073d0d41288db45913f03e555d842f5bd6c70",
+      "imports": [
+        {
+          "line": 15,
+          "module": "paired_independent_audit",
+          "sibling": "qualification/neuron-dynamic-learning/paired_independent_audit.py",
+          "sibling_present": true
+        }
+      ],
+      "module_docstring": "Public AG News post-hoc temperature exploration, not qualified calibration.\n\nThe public test cases have already been examined by researchers. This is a\nhypothesis-generating, calibration-split-only fit with a descriptive test score,\nnot preregistered future-window evidence. Never changes the frozen checkpoint,\nCell Head, production policy, or recorded raw arm receipts.",
+      "storage": {
+        "kind": "tar_xz_member",
+        "archive_path": "qualification/main-consolidation/e24_original_reader_history_20261211/dependencies/p0-upstream-f8d168a7.tar.xz",
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/exploratory_temperature_probe.py",
+        "archive_git_blob": "42371f157d7dc81299b124549b71068dd959d51c"
+      }
+    },
+    {
+      "path": "qualification/neuron-dynamic-learning/historical_head_anchor.py",
+      "checkout_relative_path": "p0-upstream/qualification/neuron-dynamic-learning/historical_head_anchor.py",
+      "commit": "f8d168a7689eb3624d97c44751791badd069e521",
+      "mode": "100644",
+      "blob": "a002764bb0856d3d0bc26ac4a62965230dcad0e2",
+      "bytes": 4834,
+      "sha256": "65a0449b13dfd3b3b123517017704944b294042b1d2a065eb81cebdb118b4c16",
+      "imports": [],
+      "module_docstring": "Fail-closed identity fence for the first executed public Stem/Cell study.\n\nThe pinned values were read from the completed GitHub Actions run 38521871187\n(artifact 11875264069, commit 1f231584124e62a11cf932d937ea4a7ad2437ab2)\nbefore the new val2 holdout model evaluation. These SHA256/Q24 lineage digests\nidentify previously computed local tensors; they do NOT sign/model-authenticate\nHugging Face origin, confer FinalUse, or establish longitudinal learning.",
+      "storage": {
+        "kind": "tar_xz_member",
+        "archive_path": "qualification/main-consolidation/e24_original_reader_history_20261211/dependencies/p0-upstream-f8d168a7.tar.xz",
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/historical_head_anchor.py",
+        "archive_git_blob": "42371f157d7dc81299b124549b71068dd959d51c"
+      }
+    },
+    {
+      "path": "qualification/neuron-dynamic-learning/offline_stem.py",
+      "checkout_relative_path": "p0-upstream/qualification/neuron-dynamic-learning/offline_stem.py",
+      "commit": "f8d168a7689eb3624d97c44751791badd069e521",
+      "mode": "100644",
+      "blob": "a6e2a2f84f51c41094a41dfcdb6b87b98bd45d0f",
+      "bytes": 15036,
+      "sha256": "96ab3340a86daeebf4e308afb9ebb7f04c372df0469fd01965b46cf43b06f174",
+      "imports": [
+        {
+          "line": 194,
+          "module": "torch",
+          "sibling": "qualification/neuron-dynamic-learning/torch.py",
+          "sibling_present": false,
+          "external_package": true
+        },
+        {
+          "line": 195,
+          "module": "transformers",
+          "sibling": "qualification/neuron-dynamic-learning/transformers.py",
+          "sibling_present": false,
+          "external_package": true
+        }
+      ],
+      "module_docstring": "Offline, *real-weight* joint-input Stem batch forward for P0 qualification.\n\nNever downloads model weights or authorizes production use. A literal local\nsnapshot tree with all files SHA-256 pinned is required. Hugging Face models\nwhose architecture requires remote code fail closed. Intended targets are\nmmBERT-small and ModernBERT-base; Jina v5 has a separate reviewed adapter.",
+      "storage": {
+        "kind": "tar_xz_member",
+        "archive_path": "qualification/main-consolidation/e24_original_reader_history_20261211/dependencies/p0-upstream-f8d168a7.tar.xz",
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/offline_stem.py",
+        "archive_git_blob": "42371f157d7dc81299b124549b71068dd959d51c"
+      }
+    },
+    {
+      "path": "qualification/neuron-dynamic-learning/paired_independent_audit.py",
+      "checkout_relative_path": "p0-upstream/qualification/neuron-dynamic-learning/paired_independent_audit.py",
+      "commit": "f8d168a7689eb3624d97c44751791badd069e521",
+      "mode": "100644",
+      "blob": "9c04f5303c38202a0b9f99c167891af2983d8a5e",
+      "bytes": 14279,
+      "sha256": "694244dfa22aa4e9f8c4ac764b9a86338a70902885c9db9e9ad42a205f71e055",
+      "imports": [
+        {
+          "line": 47,
+          "module": "public_agnews_panel",
+          "sibling": "qualification/neuron-dynamic-learning/public_agnews_panel.py",
+          "sibling_present": true
+        }
+      ],
+      "module_docstring": "Independent read-only numerical review of the public Stem/Laya three-arm trial.\n\nConsumes immutable experiment artefacts after inference. Recomputes provenance\nlinkage and metrics without importing either inference runner or trainable Head.\nThe source bytes and model executions remain externally/self attested: no\nFinalUse, future-window, causal gain, equal-lifecycle-cost or release authority.",
+      "storage": {
+        "kind": "tar_xz_member",
+        "archive_path": "qualification/main-consolidation/e24_original_reader_history_20261211/dependencies/p0-upstream-f8d168a7.tar.xz",
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/paired_independent_audit.py",
+        "archive_git_blob": "42371f157d7dc81299b124549b71068dd959d51c"
+      }
+    }
+  ],
+  "external_package_references": [
+    "PIL",
+    "huggingface_hub",
+    "laya",
+    "numpy",
+    "packaging",
+    "pyarrow.parquet",
+    "safetensors",
+    "sentence_transformers",
+    "soundfile",
+    "torch",
+    "torchcodec.decoders",
+    "transformers"
+  ],
+  "external_dependency_note": "Package, model, dataset, historical Actions archive and runtime environment references are retained as source text only. No package/model/data/archive is fetched, imported or scientifically qualified. Optional secondary-module branches are conservatively copied but not executed.",
+  "all17_workflow_local_reusable_and_python_source_references_preserved": true,
+  "shared_specification_copy": {
+    "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/docs/learning/NDU_FBSDE_SPEC.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+    "bytes": 32126,
+    "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17",
+    "original_commit": "d4b9f499a994b8bb8ddc4dc7d8ad42a6827a7833",
+    "original_path": "docs/learning/NDU_FBSDE_SPEC.md",
+    "kind": "original_shared_specification"
+  },
+  "unbundled_historical_document_citation": {
+    "path": "qualification/neuron-stem/FBSDE_STUDY.md",
+    "mentioned_original_pr": 1550,
+    "source": "experiments/ndu_tree_fbsde_gates/README.md:78",
+    "present_in_original_terminal_tree": false,
+    "imported": false,
+    "meaning": "Original historical prose citation, not an imported file or a runtime dependency. The original text is preserved; no source file or qualification is invented."
+  },
+  "literal_sha256_pin_references": [
+    {
+      "literal_hex": "007420eef8999ea6096d74d390c910f0bcfb5e2ae44b3bd717a0e369d7fa2e0e",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/p0-upstream/qualification/neuron-dynamic-learning/historical_head_anchor.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "01ce78555923bd641b3c072157f89dc22f9105a070d0fe167bb945c210a429fc",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E22_REAL_ORIGINAL_BLIND_OBSERVATION_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e21_whole_question.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/89c4e87a76201ea61ea58a0c1aa7ae5c8bc2e7b0/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/ce7da7078fe7679859d8a9bd15a47b5c1a2333e5/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/c654b90e75db54d6ecd7e1edc1756686650c74f7/.github/workflows/hepta-e21-original-human-question-complete.yml"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "035d1efa3e05c4a15d1dd31456bf571f2499e53de3fd783e0ab28f0028639271",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E22_REAL_ORIGINAL_BLIND_OBSERVATION_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e21_whole_question.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/89c4e87a76201ea61ea58a0c1aa7ae5c8bc2e7b0/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/ce7da7078fe7679859d8a9bd15a47b5c1a2333e5/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/c654b90e75db54d6ecd7e1edc1756686650c74f7/.github/workflows/hepta-e21-original-human-question-complete.yml"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "06c0e9abec8d28d09e5b9e6640bfb806b0d5759916d08ed8301620038de31794",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "07c07e3367f21a50ea3ac435299d8b31db239449d40dbceca822ad6c98cd38e4",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/README.md"
+      ],
+      "exact_retained_byte_matches": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E7_INDEPENDENT_SECOND_ALGORITHM_20261015.json"
+      ],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "16ede7841f5b06d332ffeb273cbe49b2c4a9d36393b4759a24a33f0076086a70",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/paired_two_window_replay.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "1a9b485b6b1ee28c952934069b2cd4d765a17742655f3f3cb3339d3ca672ad17",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e14-original-human-multirc-fbsde.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e15-original-human-reader-crossfit.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e16-original-human-centered-reader.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e17-frozen-reader-information.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e18-real-reader-output-precision.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e19-bf16-centered-reader.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e20-original-reader-brier-and-decision.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e6-e8-physical-real-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E14_ORIGINAL_MULTIRC_FBSDE_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E15_READER_LEARNING_AND_FBSDE_VETO_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E16_MATCHED_ANSWER_CENTERED_READER_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E17_ORIGINAL_READER_INFORMATION_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E18_POST_LOGIT_PRECISION_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E19_QUESTION_CENTERED_BF16_PRECISION_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E20_OUTPUT_BRIER_AND_DECISION_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E21_WHOLE_QUESTION_ORIGINAL_HUMAN_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E22_ORIGINAL_HUMAN_ANSWER_DISCRIMINATION_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E22_REAL_ORIGINAL_BLIND_OBSERVATION_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ARCHIVED_MIXED_QUESTION_UPPER_BOUNDS_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E24_ACTUAL_ORIGINAL_HUMAN_DESCRIPTIVE_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e14_multirc_route.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e21_whole_question.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e22_answer_discrimination.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_pairwise_reader.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/89c4e87a76201ea61ea58a0c1aa7ae5c8bc2e7b0/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/ce7da7078fe7679859d8a9bd15a47b5c1a2333e5/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/c654b90e75db54d6ecd7e1edc1756686650c74f7/.github/workflows/hepta-e21-original-human-question-complete.yml"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "2599a08c78290709171242597c9bd07a262e00425c2dcd36a91a57542c08ca91",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/paired_two_window_replay.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "29bf756ee78d9c4a467151560683a3f9ae9a39e6e9fea7431a977472304f3e44",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E9_E10_REAL_ARCHIVE_CROSSFIT_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E9_INDEPENDENT_ORIGINAL_TWO_ZIP_LOCAL_20261015.json"
+      ],
+      "exact_retained_byte_matches": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E9_ORIGINAL_4FOLD_CROSSFIT_LOCAL_20261015.json"
+      ],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "2a002ff9270864b7f16a0cdf0b9da87eade1da8c3fb878044c2be8e0bad182dd",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/paired_two_window_replay.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "2a84cb7e2cf4d1fafb478eba0fe3b0111067a844bc3a71ecb68376b4762871b3",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E22_REAL_ORIGINAL_BLIND_OBSERVATION_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e21_whole_question.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/89c4e87a76201ea61ea58a0c1aa7ae5c8bc2e7b0/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/ce7da7078fe7679859d8a9bd15a47b5c1a2333e5/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/c654b90e75db54d6ecd7e1edc1756686650c74f7/.github/workflows/hepta-e21-original-human-question-complete.yml"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "2f7a013648e16b60c74614b0fcf1496aa06475f7285f215adddaa51fe29e01a4",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/P0_COMPACT_REAL_EXECUTION.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/p0_compact_paired.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/703857f121ad9e36357d23ba0c514e2642c36263/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/da60232e2d5c855676df73f19fa84c05a7c33dd5/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/40c81510fe2e80a36d4d9e68e8ee3841003f3217/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/50c20e72177e7ae86f0184c96a03cd0f7c58d8f5/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/7074ec98217a1322a700609102ac6e142f99da38/experiments/ndu_tree_fbsde_gates/P0_COMPACT_REAL_EXECUTION.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/p0-upstream/qualification/neuron-dynamic-learning/public_agnews_confirmatory.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/p0-upstream/qualification/neuron-dynamic-learning/historical_head_anchor.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "3171d3aeee227372165bb0f9e84ebf2bfaf5fc870d034f33a5fc568e7995c672",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/P0_COMPACT_REAL_EXECUTION.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/7074ec98217a1322a700609102ac6e142f99da38/experiments/ndu_tree_fbsde_gates/P0_COMPACT_REAL_EXECUTION.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/p0-upstream/qualification/neuron-dynamic-learning/public_agnews_panel.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "3a3fd807585dd09ef4f089391dc68db4b008e87b69060f68f384a07daaa9f8e4",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E17_ORIGINAL_READER_INFORMATION_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E18_POST_LOGIT_PRECISION_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e14_multirc_score.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e17_independent_review.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e18_independent_precision_review.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e19_independent_review.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "3ec4aeead850c3311b6a63d86a2851f1fff6ebfa2c3accefbcdd7467cb77981d",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/paired_two_window_replay.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "43200c383de7fa4ed873c44af008f43954ee83a95bb095d1ab31162beed25547",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E22_REAL_ORIGINAL_BLIND_OBSERVATION_20261015.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "46a16beb4561374acae88ed21e0687485c82643db6d2bad37d6c357b3f1b0ff7",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_4096_100.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "51ac20df85a61b184f0a1732c34471a2d2b1fc9815f5cf6a5d03379070df8d70",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_1024_100.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_256_100.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_4096_100.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_64_100.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/panel_audit.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "51ea52a70f2751cbd13183773186dfc833099c7a17f2664535688baa85aa68f9",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/p0-upstream/qualification/neuron-dynamic-learning/public_agnews_confirmatory.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "52eae4ed30d1ae0cfa6ad74cb7808ff78c73a90064625998b4e54ac18065135e",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_1024_100.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "54b15ef42da9943614cfee72abb84c1902004cadbf0ca475fc89563161ae2f82",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E7_INDEPENDENT_SECOND_ALGORITHM_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/README.md"
+      ],
+      "exact_retained_byte_matches": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E7_ORIGINAL_PHYSICAL_RETROSPECTIVE_20261015.json"
+      ],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "5739b50d3fed4c26ce73c2f81c4e21d4d1770902bd93964e0b6fb14791c56636",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/teacher_local_score_summary.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/teacher_utility_summary.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/cb3e33f24d13cdeb997b4b194f463d0ea2a93876/experiments/ndu_tree_fbsde_gates/observations/teacher_utility_summary.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "5df63a38378848e0dc9829b0346de23f09c462ff36657fc9c8d3b5133c192c6a",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ARCHIVED_MIXED_QUESTION_UPPER_BOUNDS_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ORIGINAL_HUMAN_MIXED_QUESTION_BOUND_20261015.md"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "5eb64893afc5af7828b2f3b41d6a4574eb7a82cbb17c86c75842f5f95f679ada",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e14-original-human-multirc-fbsde.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e15-original-human-reader-crossfit.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e16-original-human-centered-reader.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E14_ORIGINAL_MULTIRC_FBSDE_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E15_READER_LEARNING_AND_FBSDE_VETO_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E16_MATCHED_ANSWER_CENTERED_READER_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E21_WHOLE_QUESTION_ORIGINAL_HUMAN_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ARCHIVED_MIXED_QUESTION_UPPER_BOUNDS_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E24_ACTUAL_ORIGINAL_HUMAN_DESCRIPTIVE_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e14_multirc_score.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e15_reader_crossfit.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e21_whole_question.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e22_answer_discrimination.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_pairwise_reader.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/89c4e87a76201ea61ea58a0c1aa7ae5c8bc2e7b0/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/ce7da7078fe7679859d8a9bd15a47b5c1a2333e5/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/c654b90e75db54d6ecd7e1edc1756686650c74f7/.github/workflows/hepta-e21-original-human-question-complete.yml"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "63da90cb7da7f2f6ef478e44731e548a62a4b3c1a071593864f23b5896290acc",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E21_WHOLE_QUESTION_ORIGINAL_HUMAN_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ARCHIVED_MIXED_QUESTION_UPPER_BOUNDS_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ORIGINAL_HUMAN_MIXED_QUESTION_BOUND_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e21_whole_question.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e23_mixed_question_certificate.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/89c4e87a76201ea61ea58a0c1aa7ae5c8bc2e7b0/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/ce7da7078fe7679859d8a9bd15a47b5c1a2333e5/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/c654b90e75db54d6ecd7e1edc1756686650c74f7/.github/workflows/hepta-e21-original-human-question-complete.yml"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "67c4b70b017cf5fce950b2b57594a8dc3e1440d21e49ed4781cd71ba444c7017",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/p0-upstream/qualification/neuron-dynamic-learning/historical_head_anchor.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "693744f0ae7633eb029c2b202582527e7dcc1fcf91e6b82ccf5913dae7a81ae0",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e21_whole_question.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "69af0db752e6d8f4aa7b3f6ecca570d36816bcb9282fd93860561bac6834ec23",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/README.md"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "6a0df6d14eb1fb5d8ddde40b448ddeb48551f214187dc056974e771c5ca28316",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E22_REAL_ORIGINAL_BLIND_OBSERVATION_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e21_whole_question.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/89c4e87a76201ea61ea58a0c1aa7ae5c8bc2e7b0/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/ce7da7078fe7679859d8a9bd15a47b5c1a2333e5/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/c654b90e75db54d6ecd7e1edc1756686650c74f7/.github/workflows/hepta-e21-original-human-question-complete.yml"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "714598d914559b548db8534576846bc7e15533817868cf4bb855af56ee04cf33",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_64_100.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "7175432a8694e984542949719cf37d4da12544c6cd6054f1356b4ad36790c8e5",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E9_E10_REAL_ARCHIVE_CROSSFIT_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E9_INDEPENDENT_ORIGINAL_TWO_ZIP_LOCAL_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E9_ORIGINAL_4FOLD_CROSSFIT_LOCAL_20261015.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "79035bdf8a35e5192634a791575d193aae149345c5f78043dde5dc5213dfe505",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/teacher_local_score_summary.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "7e4a0dc4ff48688b1ace0640a3290ee90011487843384a30565b65d3d240e7a5",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e14_multirc_route.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e21_whole_question.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_pairwise_reader.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "8090d3b006364f3da780cea7f1bb91827e8024776e175aa99f5636597bfa644a",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/P0_COMPACT_REAL_EXECUTION.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/p0_compact_paired.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/p0-four-stem-replay/INDEPENDENT_NUMERIC_SCORE_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/p0-four-stem-replay/README.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/p0-four-stem-replay/independent_replay.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e7_archive.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e7_second_opinion.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E7_ORIGINAL_PHYSICAL_RETROSPECTIVE_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/README.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/7074ec98217a1322a700609102ac6e142f99da38/experiments/ndu_tree_fbsde_gates/P0_COMPACT_REAL_EXECUTION.md"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "8565aa2c841ad067d58e9ca04222247277de509bb4bdac38eb42e7662d13c6b2",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_pairwise_reader.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "85f304240802952b5d2909e73e4548aef23073eb348b43c33d19e1cb106ea5f8",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "8aa9f4b82a4478e9329cba5468adbea4a5a75bd9707b57358eb78a981cf0fd5e",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_pairwise_reader.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "8dc6e34ff5d70eca8d4986a87e574c1cf2a0926b6c2dcf7b972c84e1954d8b60",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "8f8ac3c4ed99b4859b9d0258d19c2afdaca1ac194a806130196b3d9980aa91a4",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "90d3a01f6ef18e617c90a52ea40aefa5dd8f5ebd6724f3e775bd76dacf18ddbc",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_64_100.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "93806e2fba327369d18c746c8c850e9f2dd3afc00bb8d631c8d3fcded742a52e",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/paired_two_window_replay.json"
+      ],
+      "exact_retained_byte_matches": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/paired_trial_prepare.py"
+      ],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "939f75a6d2fbadb535c55a53817dacefcb59d21a3fbbaedb3e6e50a855847a5f",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e21_whole_question.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "970e1e5c04cda842fb2eaced35ac87c8016a8d1e7547a794313acaf37b6d8c8c",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E8_ORIGINAL_SOURCE_PARITY_LOCAL_20261015.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "996a349f137b8ba277c7cf1ad8423e4401b84cd38a63e7bd4b313fe5efba93d7",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_256_100.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "a109a0d75f7e1fa523460d00125daddb7ae394f3f8126c01b6f65b9736abda57",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e14_multirc_route.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "a1e21a9d84ce7eea047aab6691a4dcbcb0b6db4c65db3735e427b796a2dff0aa",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_1024_100.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_256_100.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_4096_100.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_64_100.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/panel_audit.json"
+      ],
+      "exact_retained_byte_matches": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/head_only_physical.py"
+      ],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "a5d2f31698e0d5482456f5f8a91a1e7eda8df291fafb22f85c9384ee0a0a0da2",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_256_100.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "ab067963379099a6a6c8e9dcfde4367da04eacfed958219ed9ac0ff8a93d2a47",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e21_whole_question.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "afa0fc674b4608dceed8c0665efba1bc91604adb1c43de9ac155894f8f200084",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E22_REAL_ORIGINAL_BLIND_OBSERVATION_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ORIGINAL_HUMAN_MIXED_QUESTION_BOUND_20261015.md"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "b4a85de1f22d84a08559c43c02080c65a04acaf05de66ae3402f0d33df5efe2e",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e21_whole_question.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "bfa412d11045744e1c692c253824d33c716eee2c02d8b78ecde595bbe7b640ff",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/teacher_local_score_summary.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/teacher_utility_summary.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/cb3e33f24d13cdeb997b4b194f463d0ea2a93876/experiments/ndu_tree_fbsde_gates/observations/teacher_utility_summary.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "c0a7ae08d682349ce8b8ebd3bce14fcfe5203f9c636cea3944a85a10f45f4840",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E17_ORIGINAL_READER_INFORMATION_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e14_multirc_route.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "c59acb59eb450623f69b3e50eb8d3615cea0901843c6e58661036c7a14851061",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/p0-upstream/qualification/neuron-dynamic-learning/historical_head_anchor.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "c91889162b7680949ed1e0fbd6371ba1d587ce63eadba42a5e05a05caa56c4c0",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/paired_two_window_replay.json"
+      ],
+      "exact_retained_byte_matches": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/paired_trial_replay.py"
+      ],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "ca5216451304d0690812445fe4fad822962597911ff9e9af6b69f7dfd4ed55bd",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/paired_two_window_replay.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "cb303e78cbbb1c9db400591e8a372609766a91213ddbdd323acd119ae1afb976",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "cbedc87a883b34bc26447fab73f425469a3baa1f76afb35361abb0a446bda75d",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/p0-upstream/qualification/neuron-dynamic-learning/historical_head_anchor.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "cc1c13323cb8377cbd5cdfa5c806796cb85505746e8509f21432d83a1ac4fb2d",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_pairwise_reader.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "cc35afe9d5e7ff01878c9aeba08bb0bdfa16947702789530b216a580a1bc09d5",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/P0_COMPACT_REAL_EXECUTION.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/7074ec98217a1322a700609102ac6e142f99da38/experiments/ndu_tree_fbsde_gates/P0_COMPACT_REAL_EXECUTION.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/p0-upstream/qualification/neuron-dynamic-learning/public_agnews_panel.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "cca54461052673b5dc9245b1fbd4d87d2eb49bae44b13586426aff7f49af83de",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/paired_two_window_replay.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "cd24d3e05505f909ce16a569eb1110aece0c28945850d118f83dd0d14e0213c7",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E24_ACTUAL_ORIGINAL_HUMAN_DESCRIPTIVE_20261015.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "d08ec876bea5929d34beed38d93414d242d36ac0679e3ee650d060bf5546ac9d",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_4096_100.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "d17c501eb02709ede687c72e7f5c6d6a32e776d365e7f1bbd01ec4587048d4f5",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "d25c3fd649572189a87bb7c9507195bb4de319ad1d9d0d652bdd1d476e88fc62",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e14_multirc_route.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "d289627caa7cd08a4133f001be7089d3bdc55ed4fdd427cbb6d7b45ce0a259e6",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/paired_two_window_replay.json"
+      ],
+      "exact_retained_byte_matches": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/paired_continuation_evaluator.py"
+      ],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "d6289628edd52b5d848a902b3ec89d1e6483d6e4cd6871510b9c99bb9c947b5d",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/paired_two_window_replay.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "d8e2af397d7ea862245fae0337588ab491dd70e8a8a9a42879e4a7f2d4be3afa",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e13-real-task-fbsde-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e6-e8-physical-real-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e9-e10-physical-crossfit-review.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-p0-independent-four-stem-replay.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/p0-four-stem-replay/INDEPENDENT_NUMERIC_SCORE_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/p0-four-stem-replay/README.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/p0-four-stem-replay/independent_replay.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E13_REAL_TASK_ROUTE_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E6_E8_EXECUTION_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E9_E10_REAL_ARCHIVE_CROSSFIT_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e7_archive.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e7_second_opinion.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E7_INDEPENDENT_SECOND_ALGORITHM_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E7_ORIGINAL_PHYSICAL_RETROSPECTIVE_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E9_INDEPENDENT_ORIGINAL_TWO_ZIP_LOCAL_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E9_ORIGINAL_4FOLD_CROSSFIT_LOCAL_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/README.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/258446ebeb4146bc68c030682c12e8f36054ca97/qualification/shared-stem-system2-architecture/E13_REAL_TASK_ROUTE_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/937414eb3505ee5be31aeec228b2f5599c080e85/qualification/shared-stem-system2-architecture/E13_REAL_TASK_ROUTE_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/fcdc181a4302ab3faf63e8040f9d4a018870abf0/.github/workflows/hepta-e6-e8-physical-real-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/0c2363fb5d6ec0cef09b2657d06b55a30993645c/.github/workflows/hepta-e6-e8-physical-real-route.yml"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "e097d3a3bd210c1b8a84736cc6c219ea2605763c5b83b2c823dd136c00dedec5",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_pairwise_reader.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "e5d945c655112139fce51b989023abd5111c9e7ab28d9bd4e8a771b86dd95f9d",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e13-real-task-fbsde-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e6-e8-physical-real-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e9-e10-physical-crossfit-review.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-p0-independent-four-stem-replay.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/P0_COMPACT_REAL_EXECUTION.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/P0_HISTORICAL_REAL_REPLAY_20261014.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/REAL_MODEL_AND_PAIRED_CONTINUATION_20261014.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/real_model_source_replay_v2.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/p0_compact_paired.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/p0_historical_real_replay.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/real_model_artifact_replay.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/p0-four-stem-replay/INDEPENDENT_NUMERIC_SCORE_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/p0-four-stem-replay/README.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/p0-four-stem-replay/independent_replay.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E13_REAL_TASK_ROUTE_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E6_E8_EXECUTION_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E9_E10_REAL_ARCHIVE_CROSSFIT_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e7_archive.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e7_second_opinion.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E7_INDEPENDENT_SECOND_ALGORITHM_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E7_ORIGINAL_PHYSICAL_RETROSPECTIVE_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E9_INDEPENDENT_ORIGINAL_TWO_ZIP_LOCAL_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E9_ORIGINAL_4FOLD_CROSSFIT_LOCAL_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/README.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/test_e7_second_opinion.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/258446ebeb4146bc68c030682c12e8f36054ca97/qualification/shared-stem-system2-architecture/E13_REAL_TASK_ROUTE_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/937414eb3505ee5be31aeec228b2f5599c080e85/qualification/shared-stem-system2-architecture/E13_REAL_TASK_ROUTE_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/fcdc181a4302ab3faf63e8040f9d4a018870abf0/.github/workflows/hepta-e6-e8-physical-real-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/0c2363fb5d6ec0cef09b2657d06b55a30993645c/.github/workflows/hepta-e6-e8-physical-real-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/703857f121ad9e36357d23ba0c514e2642c36263/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/da60232e2d5c855676df73f19fa84c05a7c33dd5/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/40c81510fe2e80a36d4d9e68e8ee3841003f3217/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/50c20e72177e7ae86f0184c96a03cd0f7c58d8f5/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/7074ec98217a1322a700609102ac6e142f99da38/experiments/ndu_tree_fbsde_gates/P0_COMPACT_REAL_EXECUTION.md"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "e924038ad788eac097f31511d4503f0a771bd7c10d4a566762a8a45f759ca518",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/paired_two_window_replay.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "ea2a43425f9ab4749926a8e3e01623f2c3a809b6ca4562048a1ab450ddddb0ce",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/teacher_local_score_summary.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "efd3525b6c412b1681333b1f1185a6879973ae93340b12f786139eb45a3ff0f4",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ARCHIVED_MIXED_QUESTION_UPPER_BOUNDS_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ORIGINAL_HUMAN_MIXED_QUESTION_BOUND_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e23_mixed_question_certificate.py"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "f332ab92181a0e088d941dbf4c77165ab2e4c40e48e9bbda4915e8d1543aceb8",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E21_WHOLE_QUESTION_ORIGINAL_HUMAN_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ARCHIVED_MIXED_QUESTION_UPPER_BOUNDS_20261015.json",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ORIGINAL_HUMAN_MIXED_QUESTION_BOUND_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e21_whole_question.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e23_mixed_question_certificate.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_independent_review.py",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/89c4e87a76201ea61ea58a0c1aa7ae5c8bc2e7b0/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/ce7da7078fe7679859d8a9bd15a47b5c1a2333e5/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/c654b90e75db54d6ecd7e1edc1756686650c74f7/.github/workflows/hepta-e21-original-human-question-complete.yml"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "f7a6244162603c7c4dd1314af4c4ebd6e217c180a2b7f2d0793ea49e1a99ff76",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_1024_100.json"
+      ],
+      "exact_retained_byte_matches": [],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    },
+    {
+      "literal_hex": "fab60b79e69cf93e8c69044166b70b6ba4ca4b95a51b3b8aa307e27d72ade3ec",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/paired_two_window_replay.json"
+      ],
+      "exact_retained_byte_matches": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/paired_continuation.py"
+      ],
+      "interpretation": "Static literal inventory; identity values and test constants are not automatically classified as downloaded payloads."
+    }
+  ],
+  "external_url_references": [
+    {
+      "url": "https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/ARCHITECTURE_DECISION_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/11886761368/zip",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/703857f121ad9e36357d23ba0c514e2642c36263/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/da60232e2d5c855676df73f19fa84c05a7c33dd5/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/40c81510fe2e80a36d4d9e68e8ee3841003f3217/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/50c20e72177e7ae86f0184c96a03cd0f7c58d8f5/.github/workflows/hepta-p0-compact-physical.yml"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/${id}/zip",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/89c4e87a76201ea61ea58a0c1aa7ae5c8bc2e7b0/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/ce7da7078fe7679859d8a9bd15a47b5c1a2333e5/.github/workflows/hepta-e21-original-human-question-complete.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/c654b90e75db54d6ecd7e1edc1756686650c74f7/.github/workflows/hepta-e21-original-human-question-complete.yml"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/11886761368/zip",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e13-real-task-fbsde-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e6-e8-physical-real-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e9-e10-physical-crossfit-review.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-p0-independent-four-stem-replay.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/fcdc181a4302ab3faf63e8040f9d4a018870abf0/.github/workflows/hepta-e6-e8-physical-real-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/0c2363fb5d6ec0cef09b2657d06b55a30993645c/.github/workflows/hepta-e6-e8-physical-real-route.yml"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/11908591037/zip",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e13-real-task-fbsde-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e6-e8-physical-real-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e9-e10-physical-crossfit-review.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-p0-independent-four-stem-replay.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/fcdc181a4302ab3faf63e8040f9d4a018870abf0/.github/workflows/hepta-e6-e8-physical-real-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/0c2363fb5d6ec0cef09b2657d06b55a30993645c/.github/workflows/hepta-e6-e8-physical-real-route.yml"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/11946621518/zip",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e14-original-human-multirc-fbsde.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e15-original-human-reader-crossfit.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e16-original-human-centered-reader.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e17-frozen-reader-information.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e18-real-reader-output-precision.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e19-bf16-centered-reader.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e20-original-reader-brier-and-decision.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e6-e8-physical-real-route.yml"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://api.github.com/repos/{REPO}/actions/artifacts/{artifact_id}/zip",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/e24_artifact_fetch.py"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://arxiv.org/abs/1902.01599",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/ARCHITECTURE_DECISION_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://doi.org/10.1016/j.jmaa.2021.125540",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/ARCHITECTURE_DECISION_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://download.pytorch.org/whl/cpu",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e19-bf16-centered-reader.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-e6-e8-physical-real-route.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/703857f121ad9e36357d23ba0c514e2642c36263/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/da60232e2d5c855676df73f19fa84c05a7c33dd5/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/40c81510fe2e80a36d4d9e68e8ee3841003f3217/.github/workflows/hepta-p0-compact-physical.yml",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/50c20e72177e7ae86f0184c96a03cd0f7c58d8f5/.github/workflows/hepta-p0-compact-physical.yml"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/ICLR-2027/blob/6bece4950d678986ac30db2f2c1fee0387ba9902/revision_2026-09-23-r26/appendix/at_gauge_aware_field.tex",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/docs/learning/NDU_FBSDE_SPEC.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/ICLR-2027/blob/6bece4950d678986ac30db2f2c1fee0387ba9902/revision_2026-09-23-r26/appendix/p_optimizer_bridge.tex",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/docs/learning/NDU_FBSDE_SPEC.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/ICLR-2027/blob/6bece4950d678986ac30db2f2c1fee0387ba9902/revision_2026-09-23-r29/README.md",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/docs/learning/NDU_FBSDE_SPEC.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/38541658096",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/P0_HISTORICAL_REAL_REPLAY_20261014.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/README.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/REAL_MODEL_AND_PAIRED_CONTINUATION_20261014.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/p0-four-stem-replay/README.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/38570704386",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/p0-four-stem-replay/README.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/38663684650",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E14_ORIGINAL_MULTIRC_FBSDE_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E17_ORIGINAL_READER_INFORMATION_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/38663684650/artifacts/11946621518",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E16_MATCHED_ANSWER_CENTERED_READER_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/38679381761):",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ORIGINAL_HUMAN_MIXED_QUESTION_BOUND_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/1885",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/ARCHITECTURE_DECISION_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/1923",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/ARCHITECTURE_DECISION_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E9_E10_REAL_ARCHIVE_CROSSFIT_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2003",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/ARCHITECTURE_DECISION_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2014",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/ARCHITECTURE_DECISION_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2053",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/ARCHITECTURE_DECISION_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2065",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/ARCHITECTURE_DECISION_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E9_E10_REAL_ARCHIVE_CROSSFIT_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2068",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/ARCHITECTURE_DECISION_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2082",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E9_E10_REAL_ARCHIVE_CROSSFIT_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2101",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E9_E10_REAL_ARCHIVE_CROSSFIT_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2134",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E12_NONLINEAR_EXACT_CERT_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2178",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E16_MATCHED_ANSWER_CENTERED_READER_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2195",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E16_MATCHED_ANSWER_CENTERED_READER_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2252",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E22_ORIGINAL_HUMAN_ANSWER_DISCRIMINATION_20261015.md",
+        "qualification/main-consolidation/e24_original_reader_history_20261211/versions/e0ac821cf1852001f8176c9eb4c9bc1dee45a94e/qualification/shared-stem-system2-architecture/E22_ORIGINAL_HUMAN_ANSWER_DISCRIMINATION_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/2288",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ORIGINAL_HUMAN_MIXED_QUESTION_BOUND_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://github.com/ibm-granite/granite-embedding-models",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/ARCHITECTURE_DECISION_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://huggingface.co/jhu-clsp/mmBERT-small",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/ARCHITECTURE_DECISION_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    },
+    {
+      "url": "https://ssrn.com/abstract=5267854",
+      "source_files": [
+        "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/ARCHITECTURE_DECISION_20261015.md"
+      ],
+      "fetched_in_this_audit": false
+    }
+  ],
+  "json_observation_records": [
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_1024_100.json",
+      "bytes": 5877,
+      "sha256": "91aaa4c5c3f148b076c5f57709ebd212e94b3b0c444ab5749d5f87cee6121a70",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "authority",
+        "batch_cpu_raw_ns",
+        "batch_wall_p50_ns",
+        "batch_wall_p95_ns",
+        "batch_wall_p99_ns",
+        "batch_wall_raw_ns",
+        "build_cpu_ns",
+        "build_wall_ns",
+        "cells_actually_executed",
+        "declared_blas_threads",
+        "distinct_head_parameter_sets",
+        "energy_joules",
+        "execution_source_sha256",
+        "gpu_bytes",
+        "host",
+        "independent_task_utility_established",
+        "model_training_performed",
+        "output_sha256",
+        "per_cell_head_parameters",
+        "physical_batch_trials",
+        "physical_encoder_forward_count",
+        "physical_fp32_head_weight_bytes",
+        "physical_target_host_qualified",
+        "pretrained_stem_executed",
+        "production_accepted",
+        "real_multimodal_competence_established",
+        "request_level_latency_measurement",
+        "request_queue_p99_ns",
+        "rss_after_weight_load_bytes",
+        "rss_during_trials_sampled_bytes",
+        "rss_prebuild_bytes",
+        "schema",
+        "seed",
+        "source_owner_signature_verified",
+        "synthetic_feature_producer_model",
+        "synthetic_shared_feature_sha256",
+        "total_head_parameters",
+        "true_process_peak_rss_bytes",
+        "warmup_wall_ns",
+        "weights_material_sha256"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_256_100.json",
+      "bytes": 5691,
+      "sha256": "566d67bf7700ad5a3945a212c902f99aea0c5d80330240a2dcf8fb382fc4e058",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "authority",
+        "batch_cpu_raw_ns",
+        "batch_wall_p50_ns",
+        "batch_wall_p95_ns",
+        "batch_wall_p99_ns",
+        "batch_wall_raw_ns",
+        "build_cpu_ns",
+        "build_wall_ns",
+        "cells_actually_executed",
+        "declared_blas_threads",
+        "distinct_head_parameter_sets",
+        "energy_joules",
+        "execution_source_sha256",
+        "gpu_bytes",
+        "host",
+        "independent_task_utility_established",
+        "model_training_performed",
+        "output_sha256",
+        "per_cell_head_parameters",
+        "physical_batch_trials",
+        "physical_encoder_forward_count",
+        "physical_fp32_head_weight_bytes",
+        "physical_target_host_qualified",
+        "pretrained_stem_executed",
+        "production_accepted",
+        "real_multimodal_competence_established",
+        "request_level_latency_measurement",
+        "request_queue_p99_ns",
+        "rss_after_weight_load_bytes",
+        "rss_during_trials_sampled_bytes",
+        "rss_prebuild_bytes",
+        "schema",
+        "seed",
+        "source_owner_signature_verified",
+        "synthetic_feature_producer_model",
+        "synthetic_shared_feature_sha256",
+        "total_head_parameters",
+        "true_process_peak_rss_bytes",
+        "warmup_wall_ns",
+        "weights_material_sha256"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_4096_100.json",
+      "bytes": 6083,
+      "sha256": "94ffbc6d3b087cfa0b41c8220517be7288e46b2ed01be381be884775f517b1a1",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "authority",
+        "batch_cpu_raw_ns",
+        "batch_wall_p50_ns",
+        "batch_wall_p95_ns",
+        "batch_wall_p99_ns",
+        "batch_wall_raw_ns",
+        "build_cpu_ns",
+        "build_wall_ns",
+        "cells_actually_executed",
+        "declared_blas_threads",
+        "distinct_head_parameter_sets",
+        "energy_joules",
+        "execution_source_sha256",
+        "gpu_bytes",
+        "host",
+        "independent_task_utility_established",
+        "model_training_performed",
+        "output_sha256",
+        "per_cell_head_parameters",
+        "physical_batch_trials",
+        "physical_encoder_forward_count",
+        "physical_fp32_head_weight_bytes",
+        "physical_target_host_qualified",
+        "pretrained_stem_executed",
+        "production_accepted",
+        "real_multimodal_competence_established",
+        "request_level_latency_measurement",
+        "request_queue_p99_ns",
+        "rss_after_weight_load_bytes",
+        "rss_during_trials_sampled_bytes",
+        "rss_prebuild_bytes",
+        "schema",
+        "seed",
+        "source_owner_signature_verified",
+        "synthetic_feature_producer_model",
+        "synthetic_shared_feature_sha256",
+        "total_head_parameters",
+        "true_process_peak_rss_bytes",
+        "warmup_wall_ns",
+        "weights_material_sha256"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/head_64_100.json",
+      "bytes": 5663,
+      "sha256": "06adc208c5bbe2cc9c5ee348afea7cf6dd1d40469788c665fe0e299b1d63bd2b",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "authority",
+        "batch_cpu_raw_ns",
+        "batch_wall_p50_ns",
+        "batch_wall_p95_ns",
+        "batch_wall_p99_ns",
+        "batch_wall_raw_ns",
+        "build_cpu_ns",
+        "build_wall_ns",
+        "cells_actually_executed",
+        "declared_blas_threads",
+        "distinct_head_parameter_sets",
+        "energy_joules",
+        "execution_source_sha256",
+        "gpu_bytes",
+        "host",
+        "independent_task_utility_established",
+        "model_training_performed",
+        "output_sha256",
+        "per_cell_head_parameters",
+        "physical_batch_trials",
+        "physical_encoder_forward_count",
+        "physical_fp32_head_weight_bytes",
+        "physical_target_host_qualified",
+        "pretrained_stem_executed",
+        "production_accepted",
+        "real_multimodal_competence_established",
+        "request_level_latency_measurement",
+        "request_queue_p99_ns",
+        "rss_after_weight_load_bytes",
+        "rss_during_trials_sampled_bytes",
+        "rss_prebuild_bytes",
+        "schema",
+        "seed",
+        "source_owner_signature_verified",
+        "synthetic_feature_producer_model",
+        "synthetic_shared_feature_sha256",
+        "total_head_parameters",
+        "true_process_peak_rss_bytes",
+        "warmup_wall_ns",
+        "weights_material_sha256"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/paired_two_window_replay.json",
+      "bytes": 4388,
+      "sha256": "ec3ba100e7790f0f7eb729c7d24770ecc0e4b084bf5d7f5ef9294f0fc3092428",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "authority",
+        "code_file_bytes_sha256",
+        "critic_train_cpu_ns",
+        "future_input_seeds",
+        "future_world_seed_scoring_only",
+        "independent_natural_outcome_verified",
+        "matched_physical_compute_established",
+        "no_label_access_enforced_by_cryptographic_trust",
+        "p0_real_model_qualified",
+        "p3_qualified",
+        "p5_qualified",
+        "physical_work_wall_ns",
+        "predeclared_arbitrary_training_seed",
+        "production_accepted",
+        "prospective_results",
+        "real_ndu_fbsde_solved",
+        "real_pretrained_encoder_forward_count",
+        "schema",
+        "seal_sha256",
+        "source_file_bytes_sha256",
+        "source_owner_signature_verified",
+        "stage_wall_ns",
+        "train_only_critic_weights_sha256",
+        "training_pairs_actually_fitted",
+        "underlying_task"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/panel_audit.json",
+      "bytes": 1993,
+      "sha256": "3b9316243729f78defca4f524c527707d57a06bcd238129de5c6eb13db3e426c",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "all_four_head_only_scales_present",
+        "authority",
+        "complete_neuron_p1_qualified",
+        "execution_source_sha256",
+        "independent_host_attested",
+        "pretrained_stem_executed",
+        "production_accepted",
+        "rows",
+        "runtime",
+        "schema",
+        "structurally_consistent",
+        "synthetic_shared_feature_sha256"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/real_model_source_replay_v2.json",
+      "bytes": 2425,
+      "sha256": "90b342a2cd08464daab780c9ed06200bdfb9d8382711045a91d471fd969e3535",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "artifact_id",
+        "authority",
+        "independent_model_or_source_authentication",
+        "independent_numeric_and_case_replay",
+        "methodological_blocks",
+        "metrics",
+        "model_checkpoint_revision",
+        "p0_accepted",
+        "p1_accepted",
+        "paired_correctness",
+        "process_observations",
+        "production_accepted",
+        "raw_row_coverage",
+        "schema",
+        "source_cases",
+        "synthetic_fixture",
+        "verified_local_artifact_sha256",
+        "workflow_run"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/teacher_local_score_summary.json",
+      "bytes": 1489,
+      "sha256": "06902ca2c2de68db1deb5c415e45ba9684e03f6adc72ffc0258789fd95e10d41",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "actual_study_execution",
+        "authority",
+        "cheap_linear_fit_cpu_ns",
+        "external_outcome_authentication",
+        "full_p0_p6_accepted",
+        "future_file_sha256",
+        "future_natural_reasoning_efficacy",
+        "future_problems",
+        "future_seed",
+        "gated_fit_cpu_ns",
+        "head_parameter_count",
+        "head_seed",
+        "lost_vs_linear",
+        "model_weight_digest",
+        "notes",
+        "parameters_changed",
+        "production_accepted",
+        "raw_evidence_zip_bytes",
+        "raw_evidence_zip_sha256",
+        "recovered_vs_linear",
+        "schema",
+        "score_verified_after_seal_locally",
+        "sealed_prediction_file_sha256",
+        "source_code_commit",
+        "target_host_qualified",
+        "teacher_agreement",
+        "teacher_positive_cases",
+        "train_problems",
+        "train_seed",
+        "update_steps"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/experiments/ndu_tree_fbsde_gates/observations/teacher_utility_summary.json",
+      "bytes": 2605,
+      "sha256": "e799f0fa5d84ea66c1a05b50f8bcc8204671338904abb178344e695be30af626",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "all_arms_same_predeclared_public_law",
+        "arms",
+        "authority",
+        "future_source_sha256",
+        "independent_external_outcome",
+        "n",
+        "ndu_stochastic_fbsde_qualified",
+        "p3_qualified",
+        "p5_qualified",
+        "prediction_seal_sha256",
+        "production_accepted",
+        "real_pretrained_model_utility",
+        "schema"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/p0-four-stem-replay/INDEPENDENT_NUMERIC_SCORE_20261015.json",
+      "bytes": 2922,
+      "sha256": "1fbdc8f5e4794cae2a215b8f4c0877c7d4859773b504211b196d6ea06ed9023e",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "all_original_352_model_inputs_independently_recreated",
+        "authority",
+        "full_encoder_4096_cell_execution",
+        "full_four_model_equal_resource_winner",
+        "future_observation_time_verified",
+        "historical_context",
+        "input_artifact_shas",
+        "interpretation",
+        "labels_replayed_from_distinct_pinned_historical_artifact",
+        "native_neuron_checkpoint_witness",
+        "observed_source_groups",
+        "paired_new_holdout",
+        "pretrained_weight_origin_authenticated",
+        "production_accepted",
+        "publisher_label_origin_independently_authenticated",
+        "real_stem_models",
+        "schema",
+        "val2_panel_digest"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E22_REAL_ORIGINAL_BLIND_OBSERVATION_20261015.json",
+      "bytes": 3019,
+      "sha256": "0262b2afb83c314cfd7cb12c254ac7ee6556b84beb199e13ea928a015fc23ffb",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "authority_posture",
+        "candidate_accuracy_gain_established",
+        "e22_blind_source_summary_sha256",
+        "four_original_held_fold_zip_sha256",
+        "full_NDU_system2_admitted",
+        "human_labels_accessed_in_this_study",
+        "new_head_training_updates",
+        "new_pretrained_model_forwards",
+        "note",
+        "original_candidates",
+        "original_human_question_quality_verified_in_this_study",
+        "original_passages",
+        "original_prelabel_join_reconstructed_sha256",
+        "original_pretrained_zip_artifact_id",
+        "original_pretrained_zip_sha256",
+        "original_questions",
+        "per_arm_question_geometry",
+        "production_accepted",
+        "reader_sufficient_information_proven",
+        "schema",
+        "source_group_independence_certified",
+        "source_material"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E23_REAL_ARCHIVED_MIXED_QUESTION_UPPER_BOUNDS_20261015.json",
+      "bytes": 2633,
+      "sha256": "70ba8bb99ee225a2c6ee2f97fb6a18f22474d85db69490abb17cd2bf79e36bc2",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "authority_posture",
+        "conditional_on_historical_original_human_mixed_label_reports",
+        "e14_original_human_zip_sha256",
+        "e15_merge_human_zip_sha256",
+        "e15_source_human_zip_sha256",
+        "fully_uninformative_floating_representation_proven",
+        "future_task_generalization_proven",
+        "independent_external_host_signature_verified",
+        "independent_new_human_ground_truth_score",
+        "locally_executed_full_diagnostic_sha256",
+        "ndu_full_system2_admitted",
+        "new_model_forward_or_training",
+        "original_human_score_receipts_all_questions_mixed",
+        "original_human_validation_sha256",
+        "original_model_prediction_cases",
+        "original_passages",
+        "original_pretrained_source_sha256",
+        "original_questions",
+        "production_accepted",
+        "raw_human_label_parquet_reopened",
+        "reader_sufficiency_certified",
+        "schema",
+        "unchanged_policy_upper_bounds"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/E24_ACTUAL_ORIGINAL_HUMAN_DESCRIPTIVE_20261015.json",
+      "bytes": 6136,
+      "sha256": "5f0144e7bf847e9631c77c4d16ef82cf4eac7d63fa8549c69b40ee8281cad326",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "authority_posture",
+        "channel_mask_arms_are_exploratory_posthoc",
+        "channel_mask_counterfactual_reencodes_evidence",
+        "equal_full_lifecycle_compute",
+        "future_task_utility_gain_established",
+        "historical_e16_scaled_brier",
+        "historical_e16_scaled_correct",
+        "human_validation_sha256",
+        "hypothesis_confirmatory_preregistration",
+        "model_selected",
+        "ndu_system2_admitted",
+        "new_pretrained_forwards",
+        "origin_model_sha256",
+        "original-human-parquet-directly-reopened",
+        "original_passage_groups",
+        "original_pretraining_reexecuted",
+        "original_questions",
+        "original_real_5param_SGD_updates",
+        "paired_against_original_frozen",
+        "prelabel_sha256",
+        "production_accepted",
+        "reader_sufficient",
+        "results",
+        "schema",
+        "source_family_count",
+        "source_group_independence_certified",
+        "trainer_cpu_ns"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E10_EXACT_PAIRED_PARETO_LOCAL_20261015.json",
+      "bytes": 1806,
+      "sha256": "1f6d34f6e90df277ca1bca60f52aaf09dfe7cd14a712b14db68ae9eb807c5ad9",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "all_four_policies_strictly_dominated_in_registered_historical_metrics",
+        "archived_meter_proxy_is_not_live_routed_latency",
+        "authority",
+        "decision",
+        "models",
+        "n",
+        "oracle_not_deployable",
+        "original_label_oracle_upper_correct",
+        "paired_exact_tests_are_exploratory_within_one_AGNews_family",
+        "production_accepted",
+        "real_new_encoder_forwards",
+        "schema",
+        "source_family_future_time_generalization"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E7_INDEPENDENT_SECOND_ALGORITHM_20261015.json",
+      "bytes": 2082,
+      "sha256": "07c07e3367f21a50ea3ac435299d8b31db239449d40dbceca822ad6c98cd38e4",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "actual_future_time_outcomes_observed",
+        "actual_online_second_model_invocations_executed",
+        "all_predeclared_threshold_gates_lose_to_granite_only",
+        "arms",
+        "authority",
+        "model_winner_selected",
+        "observed_source_groups",
+        "original_labels_sha256",
+        "original_source_signer_independently_authenticated",
+        "paired_correctness",
+        "primary_original_review_sha256",
+        "production_accepted",
+        "real_pretrained_archive_sha256",
+        "schema"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E7_ORIGINAL_PHYSICAL_RETROSPECTIVE_20261015.json",
+      "bytes": 2223,
+      "sha256": "54b15ef42da9943614cfee72abb84c1902004cadbf0ca475fc89563161ae2f82",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "actual_future_time_outcomes_scored",
+        "actual_on_demand_encoder_calls_executed",
+        "arms",
+        "authority",
+        "costs_are_archived_single_model_proxies_not_full_serving",
+        "equal_lifecycle_cost_established",
+        "independent_historical_labels_scored",
+        "independently_authenticated_label_origin",
+        "model_selection_allowed",
+        "observed_distinct_original_groups",
+        "online_system2_win_established",
+        "original_panel_sha256",
+        "physical_archive_sha256",
+        "production_accepted",
+        "same_family_cross_sectional_not_future",
+        "schema",
+        "source_archive_sha256"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E8_ORIGINAL_SOURCE_PARITY_LOCAL_20261015.json",
+      "bytes": 1156,
+      "sha256": "f96d3c49429cd47b12c0faab7d8a89809be91595e23fc773f50b4f9c0bd16594",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "all_crosscheck_results_matched",
+        "authority",
+        "invalid_boundary_or_corrupted_path_rejections",
+        "limitations",
+        "local_stdout_sha256",
+        "production_accepted",
+        "schema",
+        "source_lineage",
+        "tested_reference",
+        "unique_regular_full_path_cases"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E9_INDEPENDENT_ORIGINAL_TWO_ZIP_LOCAL_20261015.json",
+      "bytes": 1088,
+      "sha256": "ab83e022c16d58a88100604dc094d87167511eb10f99d6fb9cf21d5ba7d3017a",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "actual_new_pretrained_forwards",
+        "authority",
+        "crossfit_Brier",
+        "crossfit_correct",
+        "crossfit_proxy_time_ns",
+        "crossfit_secondary_model_calls_hypothetical",
+        "granite_Brier",
+        "granite_correct",
+        "granite_proxy_time_ns",
+        "independently_observed_future_time_success",
+        "online_system2_gain_certified",
+        "original_128_case_predictions_and_labels_recomputed",
+        "paired_improved",
+        "paired_worsened",
+        "physical_archive_sha256",
+        "prelabel_sha256",
+        "primary_report_sha256",
+        "production_accepted",
+        "schema",
+        "selected_per_fold",
+        "source_archive_sha256",
+        "train_only_source_group_fold_choices_frozen"
+      ]
+    },
+    {
+      "path": "qualification/main-consolidation/e24_original_reader_history_20261211/source-root/qualification/shared-stem-system2-architecture/observations/E9_ORIGINAL_4FOLD_CROSSFIT_LOCAL_20261015.json",
+      "bytes": 1261,
+      "sha256": "29bf756ee78d9c4a467151560683a3f9ae9a39e6e9fea7431a977472304f3e44",
+      "duplicate_keys": [],
+      "top_level_type": "dict",
+      "top_level_keys": [
+        "authority",
+        "cross_validation_not_real_future_observation_time",
+        "fold_sizes",
+        "full_lifecycle_cost_equalized",
+        "granite_baseline",
+        "model_selection_allowed",
+        "n",
+        "physical_archive_sha256",
+        "physical_serving_routing_measured",
+        "prelabel_sha256",
+        "production_accepted",
+        "prospective_utility_accepted",
+        "real_new_pretrained_encoder_forwards",
+        "same_AGNews_source_family",
+        "schema",
+        "selected_per_fold",
+        "source_archive_sha256",
+        "source_group_disjoint_within_each_fold",
+        "source_origin_independently_signed",
+        "trained_route"
+      ]
+    }
+  ],
+  "schema": "e24-historical-source-dependency-index/v1",
+  "location_basis": "Primary paths are inside source-root. Secondary checkout paths are logical members of dependencies/p0-upstream-f8d168a7.tar.xz; after data-only inspection/unpacking their original p0-upstream layout is retained. This is not an activated workflow or installed runtime.",
+  "secondary_archive": {
+    "path": "qualification/main-consolidation/e24_original_reader_history_20261211/dependencies/p0-upstream-f8d168a7.tar.xz",
+    "git_blob": "42371f157d7dc81299b124549b71068dd959d51c",
+    "sha256": "5ff2f4b44691c3cac2ae57c43ddde7f54bab97cd18eda1453df5b7955ac240e2",
+    "members": [
+      {
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/agnews_paired_shadow.py",
+        "original_path": "qualification/neuron-dynamic-learning/agnews_paired_shadow.py",
+        "original_commit": "f8d168a7689eb3624d97c44751791badd069e521",
+        "original_git_blob": "ee7a23efac72f1ecca885ff537238286a9601b7c",
+        "original_git_mode": "100644",
+        "archive_member_mode": "0o644",
+        "bytes": 29294,
+        "sha256": "dbf1009158b5bb315642135b5633def323fa3696bc30b43a9fa8117e3531027f"
+      },
+      {
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/cell_learning.py",
+        "original_path": "qualification/neuron-dynamic-learning/cell_learning.py",
+        "original_commit": "f8d168a7689eb3624d97c44751791badd069e521",
+        "original_git_blob": "f235cb936e29ea5c613ce82f2817adfbbf23fdff",
+        "original_git_mode": "100644",
+        "archive_member_mode": "0o644",
+        "bytes": 16984,
+        "sha256": "c62dd7eb99e953068d348f1ab7bfcb4788cb1fd2a034e3ddfd87ee73ef6954c0"
+      },
+      {
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/embeddinggemma2_shadow.py",
+        "original_path": "qualification/neuron-dynamic-learning/embeddinggemma2_shadow.py",
+        "original_commit": "f8d168a7689eb3624d97c44751791badd069e521",
+        "original_git_blob": "7db7ed7119f395bee43cafa52535f9045022c7f7",
+        "original_git_mode": "100644",
+        "archive_member_mode": "0o644",
+        "bytes": 21471,
+        "sha256": "89c3b3a15e1ad2f3dddca45a7aaa0c6966d59d114bfabc87e3f4daac8270f4e1"
+      },
+      {
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/exploratory_temperature_probe.py",
+        "original_path": "qualification/neuron-dynamic-learning/exploratory_temperature_probe.py",
+        "original_commit": "f8d168a7689eb3624d97c44751791badd069e521",
+        "original_git_blob": "63b3092485a9935e982ad7f629c6c746085a8d5d",
+        "original_git_mode": "100644",
+        "archive_member_mode": "0o644",
+        "bytes": 4808,
+        "sha256": "e11564c22140885e226e087774f073d0d41288db45913f03e555d842f5bd6c70"
+      },
+      {
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/historical_head_anchor.py",
+        "original_path": "qualification/neuron-dynamic-learning/historical_head_anchor.py",
+        "original_commit": "f8d168a7689eb3624d97c44751791badd069e521",
+        "original_git_blob": "a002764bb0856d3d0bc26ac4a62965230dcad0e2",
+        "original_git_mode": "100644",
+        "archive_member_mode": "0o644",
+        "bytes": 4834,
+        "sha256": "65a0449b13dfd3b3b123517017704944b294042b1d2a065eb81cebdb118b4c16"
+      },
+      {
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/offline_stem.py",
+        "original_path": "qualification/neuron-dynamic-learning/offline_stem.py",
+        "original_commit": "f8d168a7689eb3624d97c44751791badd069e521",
+        "original_git_blob": "a6e2a2f84f51c41094a41dfcdb6b87b98bd45d0f",
+        "original_git_mode": "100644",
+        "archive_member_mode": "0o644",
+        "bytes": 15036,
+        "sha256": "96ab3340a86daeebf4e308afb9ebb7f04c372df0469fd01965b46cf43b06f174"
+      },
+      {
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/paired_independent_audit.py",
+        "original_path": "qualification/neuron-dynamic-learning/paired_independent_audit.py",
+        "original_commit": "f8d168a7689eb3624d97c44751791badd069e521",
+        "original_git_blob": "9c04f5303c38202a0b9f99c167891af2983d8a5e",
+        "original_git_mode": "100644",
+        "archive_member_mode": "0o644",
+        "bytes": 14279,
+        "sha256": "694244dfa22aa4e9f8c4ac764b9a86338a70902885c9db9e9ad42a205f71e055"
+      },
+      {
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/public_agnews_confirmatory.py",
+        "original_path": "qualification/neuron-dynamic-learning/public_agnews_confirmatory.py",
+        "original_commit": "f8d168a7689eb3624d97c44751791badd069e521",
+        "original_git_blob": "8c9d4d2b2c650462db9b391dfc436b00086b08ca",
+        "original_git_mode": "100644",
+        "archive_member_mode": "0o644",
+        "bytes": 9969,
+        "sha256": "75f1e93daaaaa7f52e52d9520855fec6c2ee25321c243d2aad1c43a528969bc3"
+      },
+      {
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/public_agnews_panel.py",
+        "original_path": "qualification/neuron-dynamic-learning/public_agnews_panel.py",
+        "original_commit": "f8d168a7689eb3624d97c44751791badd069e521",
+        "original_git_blob": "d70aeaf3670e0f4c82b73378352716a0dffc8929",
+        "original_git_mode": "100644",
+        "archive_member_mode": "0o644",
+        "bytes": 6621,
+        "sha256": "0583f4ee57ce73882a06aba499b5c839ec943c791ed971dbb7aa051b5f8ef429"
+      },
+      {
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/public_agnews_source.py",
+        "original_path": "qualification/neuron-dynamic-learning/public_agnews_source.py",
+        "original_commit": "f8d168a7689eb3624d97c44751791badd069e521",
+        "original_git_blob": "9ae59a69f8341a337672ba933c90120b59993794",
+        "original_git_mode": "100644",
+        "archive_member_mode": "0o644",
+        "bytes": 5011,
+        "sha256": "dbe9ea2167acb78621171346c2617ac2aed2d90f93040ea76c8022b30fcc68b3"
+      },
+      {
+        "member": "p0-upstream/qualification/neuron-dynamic-learning/sealed_cell_checkpoint.py",
+        "original_path": "qualification/neuron-dynamic-learning/sealed_cell_checkpoint.py",
+        "original_commit": "f8d168a7689eb3624d97c44751791badd069e521",
+        "original_git_blob": "ed7438abefb546c65b0b4d611160486300952c23",
+        "original_git_mode": "100644",
+        "archive_member_mode": "0o644",
+        "bytes": 14753,
+        "sha256": "c2b208c4468010d2602e369e797f83e5059fb462b5af230737ffaa5e4b100de7"
+      }
+    ]
+  },
+  "workflow_reference_storage_note": "References resolve in the preserved logical source tree, including the indexed secondary archive members; no claim is made that all are loose files at current checkout paths."
+}

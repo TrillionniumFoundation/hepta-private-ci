@@ -12,7 +12,6 @@ use codex_config::types::AuthCredentialsStoreMode;
 use pretty_assertions::assert_eq;
 use std::path::Path;
 use std::time::Duration;
-use tempfile::TempDir;
 use tokio::time::timeout;
 use wiremock::Mock;
 use wiremock::MockServer;
@@ -35,7 +34,7 @@ async fn account_switch_reloads_telemetry_collectors_and_preserves_trace_context
         .mount(&collector)
         .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let initial_endpoint = format!("{}/initial", collector.uri());
     write_otel_config(codex_home.path(), &initial_endpoint)?;
     write_chatgpt_auth(

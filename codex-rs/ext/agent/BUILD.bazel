@@ -1,6 +1,17 @@
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules/testing:source16d_client_qualification.bzl", "source16d_client_qualification_library")
 
 codex_rust_crate(
+    name = "agent",
+    crate_name = "codex_agent_extension",
+    extra_binaries = [
+        "//codex-rs/cli:codex",
+        "//codex-rs/code-mode-host:codex-code-mode-host",
+    ],
+    unit_test_extra_binaries = ["//codex-rs/cli:codex"],
+)
+
+source16d_client_qualification_library(
     name = "agent",
     crate_name = "codex_agent_extension",
 )

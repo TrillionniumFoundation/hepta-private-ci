@@ -1,0 +1,115 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "94b92481d4bfc481caccb269b1cf329501ed581d",
+  "source_ref": "fix/pon-holdout-preflight-20261012",
+  "original_parent": "106400a5ffc7ef969dbe0812c1cda869323b59e1",
+  "unique_history": [
+    "94b92481d4bfc481caccb269b1cf329501ed581d"
+  ],
+  "review_base": "e30a28d50b20d0bfda258c123279c09b87ace2a0",
+  "original_commit_raw_sha256": "41465895885e1e4516ee8c9b5eb71a26c0b98104010327f090293348bd94d04f",
+  "original_parent_patch_sha256": "3772c5d24764126c46e607cdd580fcc28fc48159dbbc787f949232246ad28f2d",
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-pon-native-pair.yml",
+      "original_mode": "100644",
+      "original_git_blob": "fcf45fb2302222c85f3ddf96b52d3b033b7ee03c",
+      "original_bytes": 30797,
+      "original_sha256": "8b1c1061e7ff424a13a559681928a1c3bb76552249cc6c6b88a3409028f66be6",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/94b92481d4bfc481caccb269b1cf329501ed581d/.github/workflows/hepta-pon-native-pair.yml"
+    }
+  ],
+  "rust_resolution": {
+    "production_owner": {
+      "original_source": {
+        "path": "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c083bea4873a6715df1c9df8e7759dc3b7f4899b",
+        "bytes": 36487,
+        "sha256": "a8600786d4cbcb83198e328ef25376d65429742341c82360fc793d9c2db55c9d"
+      },
+      "retained_current": {
+        "path": "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1f608fbb09f5cfa5889ed3955d199f88f837481f",
+        "bytes": 52449,
+        "sha256": "6d4af5eae2e08845782c6528f330fa366134edb75c75c7b319dc55848cfc6406"
+      },
+      "disposition": "retain existing complete canonical plan checks before provider contact and durable consumption; omit duplicate added checks"
+    },
+    "regression_tests": {
+      "original_source": {
+        "path": "codex-rs/hepta-intelligence-eval/tests/product_holdout_plan_preflight.rs",
+        "mode": "100644",
+        "type": "blob",
+        "oid": "135de348a5fbb7131bff69c7747f3f241fed48b6",
+        "bytes": 12697,
+        "sha256": "68eeef3545d655c300afaefa913049b33fb131695ad3697682a2c9da4751f83e"
+      },
+      "disposition": "Retain all four original locked-file cases through the existing original-owner single-consumption entry, with exact current cold-recovery error. All sixteen candidate and sixteen baseline mutations, provider contacts, durable anchor and byte checks remain.",
+      "retained_current": {
+        "bytes": 13010,
+        "mode": "100644",
+        "oid": "b3897be267cff77f7051a17240b47f423ed331c4",
+        "sha256": "3a56ed9719691e30623407ad38f3a218e7eb5ab54b076e66c5b47e25aa9eb8fc",
+        "type": "blob",
+        "path": "codex-rs/hepta-intelligence-eval/tests/product_holdout_plan_preflight.rs"
+      }
+    }
+  },
+  "semantic_review": {
+    "full_source_reviewed": true,
+    "findings": [
+      "The current temporal product owner already validates the frozen plan and recomputes both complete candidate and baseline canonical digests before provider contact and durable consumption.",
+      "The four original regressions cover all sixteen canonical fields for each plan, correctly rehashed substitution, and durable consume-before-provider rejection with cold recovery.",
+      "The original workflow retains the pinned historical Chain source/merge tuple, four architecture/source lanes and original full baselines, adding complete intelligence-eval and explicit four-test selectors.",
+      "Retain this workflow as exact inactive source. Git rename inference must not rewrite the already retained workflow archive from source 90ac; all existing historical source files remain unchanged."
+    ]
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": true,
+  "existing_active_workflows_changed": false,
+  "current_native_qualification": {
+    "platform": "aarch64-apple-darwin",
+    "baseline_commit": "e30a28d50b20d0bfda258c123279c09b87ace2a0",
+    "normal_tree": "9cb8d748e81023cd27305fc93141fafed5cf4794",
+    "normal_command": [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-intelligence-eval",
+      "--test",
+      "product_holdout_plan_preflight",
+      "--no-capture"
+    ],
+    "normal_result": {
+      "errors": 0,
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 4,
+      "skipped": 0,
+      "total": 4
+    },
+    "normal_retry_failures": 0,
+    "normal_report_sha256": "4f390b67be439f5397ac19baf77ab5918406240ebf71266dbe44b4aeb3aa5c8b",
+    "normal_binary_sha256": "e9130ffa94967282fecb98fe6f8601fde9e0beeb9bd77a3f4537f03cd0983c85",
+    "original_unadapted_result": {
+      "passed": 3,
+      "failed": 1,
+      "reason": "Historical test used the current replay-compatible entry but expected single-consumption rejection; the distinct original-owner entry retains that contract."
+    },
+    "production_owner_changed": false,
+    "scoped_fix_exit": 0,
+    "fmt_exit": 0,
+    "final_rust_tree": "a3bcafdd7b7c8d7deeaba0826b4e9db652cb28ed",
+    "reviewed_mechanical_delta": "One chunks_exact(2) to as_chunks::<2>().0 conversion after strict even-length validation; one rustfmt line fold.",
+    "normal_to_final_patch_sha256": "8d5e16719a930c8b3fd43dcb02ed50cfd0e6264b7b4cf809bf0ff7b3fd3139d1",
+    "handoff_sha256": "26d2fdfc5e75c139e3b2ab51bd5f4d88b3bb7d11a9171e024e03c731592f44fe",
+    "final_fmt_tree_retested": false,
+    "historical_workflow_executed": false
+  }
+}

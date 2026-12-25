@@ -34,7 +34,8 @@
       "sourcePathExists": true,
       "designOperation": "wire_v1",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "00e767ccc12e1703296f8f73ef1f53da6996922a"
     },
     {
       "operation": "wire_v2",
@@ -56,7 +57,8 @@
         "codex-rs/hepta-native-gateway/src/lib.rs",
         "codex-rs/hepta-context-compiler/src/wire.rs",
         "codex-rs/hepta-codex-adapter/src/wire.rs"
-      ]
+      ],
+      "sourceBlob": "d64a08a7b44548f120eaef607c5d99e1b7862e2f"
     },
     {
       "operation": "negotiate",
@@ -71,7 +73,8 @@
       "sourcePathExists": true,
       "designOperation": "negotiate",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "9c2365c16d1cb2d59d1e3b9cffe63aa8bc77860c"
     },
     {
       "operation": "schema_admission",
@@ -88,7 +91,8 @@
       "sourcePathExists": true,
       "designOperation": "schema_admission",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "dc06ad7a692d87404ee8d3d2bcb76e9dea984717"
     },
     {
       "operation": "stream_decode",
@@ -104,7 +108,8 @@
       "sourcePathExists": true,
       "designOperation": "stream_decode",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "cbbdfaad2e3fa9a5f91a66fefe749f513a2f9f2b"
     }
   ],
   "repositoryControlledGaps": [
@@ -149,7 +154,7 @@
     },
     {
       "path": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
-      "object": "eb197f712637f86863b93759f72f2f3893f1d4b4"
+      "object": "3941bd777f3494b819f8125bdc436013f0cc0331"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/wire.rs",
@@ -157,15 +162,19 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
-      "object": "cface04709c5dee4f6cba410e137d4df3c1c46d6"
+      "object": "923c0b2fb9fdced8baf0b18505fbf2eeffc68f9d"
     },
     {
       "path": "codex-rs/hepta-native-gateway/src/lib.rs",
-      "object": "990e07d87d1cd5c67ee18250bfcd58f2c0e6b040"
+      "object": "b0d06db2e8c78c32c882cabe4658e24fba6c95ae"
     },
     {
       "path": "codex-rs/hepta-runtime/src/lib.rs",
-      "object": "96c74d042d205ce8dfac8b495b2ecfa047e8833c"
+      "object": "6e51b54aaf73e9bd9c154012b980efa6c74c6050"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/src/source16d_v1/mod.rs",
+      "object": "e3301ef1a6d2b5d6fc2f0c007e24ad0f89c6ae2f"
     },
     {
       "path": "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
@@ -209,7 +218,7 @@
     },
     {
       "path": "codex-rs/hepta-wire/src/schema_tests.rs",
-      "object": "a317246b9a4487ae1aaee45debfa7c79553d4c31"
+      "object": "cb764c02a0b455307c73d5941a1f3202e944864f"
     },
     {
       "path": "codex-rs/hepta-wire/src/stream.rs",
@@ -231,5 +240,1460 @@
       "path": "docs/modules/platform.wire/TECHNICAL.md",
       "object": "c3a4a6fc43d5353de4dd419a2c92255947ce42ad"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+    "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-codex-adapter/src/wire.rs",
+    "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+    "codex-rs/hepta-context-compiler/src/wire.rs",
+    "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+    "codex-rs/hepta-native-gateway/src/lib.rs",
+    "codex-rs/hepta-runtime/src/lib.rs",
+    "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+    "codex-rs/hepta-wire",
+    "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs",
+    "codex-rs/hepta-wire/src/boundary_tests.rs",
+    "codex-rs/hepta-wire/src/envelope.rs",
+    "codex-rs/hepta-wire/src/envelope_tests.rs",
+    "codex-rs/hepta-wire/src/envelope_v2.rs",
+    "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
+    "codex-rs/hepta-wire/src/property_tests.rs",
+    "codex-rs/hepta-wire/src/schema.rs",
+    "codex-rs/hepta-wire/src/schema_tests.rs",
+    "codex-rs/hepta-wire/src/stream.rs",
+    "codex-rs/hepta-wire/src/stream_tests.rs",
+    "codex-rs/hepta-wire/src/version.rs",
+    "codex-rs/hepta-wire/src/version_tests.rs",
+    "docs/modules/platform.wire/TECHNICAL.md"
+  ],
+  "retainedParentDeclarations": {
+    "scope": "verbatim parsed declarations from the two original Git parents; historical source identities and execution claims retain only their original scope; these records do not assert the merged candidate is qualified",
+    "current": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "4c2fe474101d4756202edd6d44e24588de144654",
+        "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+      },
+      "laneId": "LANE-A-FOUNDATION",
+      "module": "platform.wire",
+      "owner": "kernel-contracts",
+      "deputy": "integration",
+      "technicalGuide": "docs/modules/platform.wire/TECHNICAL.md",
+      "declaredRoots": [
+        "codex-rs/hepta-wire"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-wire"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "source_composed_read_only_and_registered_port_adapters",
+      "productionWriterState": "not_established",
+      "operations": [
+        {
+          "operation": "wire_v1",
+          "nativeSymbol": "WireEnvelope",
+          "sourcePath": "codex-rs/hepta-wire/src/envelope.rs",
+          "state": "source_implemented_backward_compatible",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-wire/src/envelope_tests.rs",
+            "codex-rs/hepta-wire/src/boundary_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "wire_v1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "00e767ccc12e1703296f8f73ef1f53da6996922a"
+        },
+        {
+          "operation": "wire_v2",
+          "nativeSymbol": "WireEnvelopeV2",
+          "sourcePath": "codex-rs/hepta-wire/src/envelope_v2.rs",
+          "state": "source_implemented_source_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
+            "codex-rs/hepta-native-gateway/src/lib.rs",
+            "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+            "codex-rs/hepta-codex-adapter/src/wire_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "wire_v2",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [
+            "codex-rs/hepta-runtime/src/lib.rs",
+            "codex-rs/hepta-native-gateway/src/lib.rs",
+            "codex-rs/hepta-context-compiler/src/wire.rs",
+            "codex-rs/hepta-codex-adapter/src/wire.rs"
+          ],
+          "sourceBlob": "d64a08a7b44548f120eaef607c5d99e1b7862e2f"
+        },
+        {
+          "operation": "negotiate",
+          "nativeSymbol": "negotiate",
+          "sourcePath": "codex-rs/hepta-wire/src/version.rs",
+          "state": "source_implemented",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-wire/src/version_tests.rs",
+            "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "negotiate",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "9c2365c16d1cb2d59d1e3b9cffe63aa8bc77860c"
+        },
+        {
+          "operation": "schema_admission",
+          "nativeSymbol": "SchemaRegistry",
+          "sourcePath": "codex-rs/hepta-wire/src/schema.rs",
+          "state": "source_implemented_framework",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-wire/src/schema_tests.rs",
+            "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+            "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+            "codex-rs/hepta-codex-adapter/src/wire_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "schema_admission",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "dc06ad7a692d87404ee8d3d2bcb76e9dea984717"
+        },
+        {
+          "operation": "stream_decode",
+          "nativeSymbol": "StreamingDecoder",
+          "sourcePath": "codex-rs/hepta-wire/src/stream.rs",
+          "state": "source_implemented",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-wire/src/stream_tests.rs",
+            "codex-rs/hepta-wire/src/property_tests.rs",
+            "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "stream_decode",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "cbbdfaad2e3fa9a5f91a66fefe749f513a2f9f2b"
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Run exact-head and deterministic synthetic-merge tests for the versioned implementation and registered product source callers.",
+        "Bind HPTN negotiation and encoded HPTA frames to the selected authenticated production transport/session.",
+        "Register and qualify each additional product-domain schema codec before admitting it."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic and security review",
+        "target-host product execution and authenticated transport qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRoot": [
+        "codex-rs/hepta-wire"
+      ],
+      "productCallers": [
+        {
+          "id": "hepta-runtime.status-wire-v2",
+          "nativeSymbol": "HeptaRuntime::status_wire_v2",
+          "sourcePath": "codex-rs/hepta-runtime/src/lib.rs",
+          "state": "source_composed_read_only_product_caller",
+          "tests": [
+            "codex-rs/hepta-native-gateway/src/lib.rs"
+          ]
+        }
+      ],
+      "exactSourceEvidenceMode": "lane_a_runtime_head_tree_and_registered_callers",
+      "sourceObjects": [
+        {
+          "path": "codex-rs/hepta-codex-adapter/src/wire.rs",
+          "object": "05cb3a796f614f18ea499bd8d324772712e15a49"
+        },
+        {
+          "path": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+          "object": "eb197f712637f86863b93759f72f2f3893f1d4b4"
+        },
+        {
+          "path": "codex-rs/hepta-context-compiler/src/wire.rs",
+          "object": "d31253432fd7f378d8015651d73a2d82c547291e"
+        },
+        {
+          "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+          "object": "cface04709c5dee4f6cba410e137d4df3c1c46d6"
+        },
+        {
+          "path": "codex-rs/hepta-native-gateway/src/lib.rs",
+          "object": "dbda5b39d6ea6aa8d2efb1a866cc258aede73077"
+        },
+        {
+          "path": "codex-rs/hepta-runtime/src/lib.rs",
+          "object": "96c74d042d205ce8dfac8b495b2ecfa047e8833c"
+        },
+        {
+          "path": "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+          "object": "3d743e5a3282d48f71dd900284c7fd0dd11c4996"
+        },
+        {
+          "path": "codex-rs/hepta-wire",
+          "object": "8f4d99779dc72206859b1ac4390547b555e5c5a4"
+        },
+        {
+          "path": "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs",
+          "object": "296b03b20e2f6329304bfbc457cab487bd6bb379"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/boundary_tests.rs",
+          "object": "571a9c2abeedefb4fb8b6929a2c58abcebf0c447"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/envelope.rs",
+          "object": "00e767ccc12e1703296f8f73ef1f53da6996922a"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/envelope_tests.rs",
+          "object": "3dc33646145eb1682400dc966ecd21f06cc5b324"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/envelope_v2.rs",
+          "object": "d64a08a7b44548f120eaef607c5d99e1b7862e2f"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
+          "object": "62d061f40354b36b41b0d55c59be06959b896b06"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/property_tests.rs",
+          "object": "655fad8655de8576060f3cc0d7f61e925d66f2af"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/schema.rs",
+          "object": "dc06ad7a692d87404ee8d3d2bcb76e9dea984717"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/schema_tests.rs",
+          "object": "a317246b9a4487ae1aaee45debfa7c79553d4c31"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/stream.rs",
+          "object": "cbbdfaad2e3fa9a5f91a66fefe749f513a2f9f2b"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/stream_tests.rs",
+          "object": "6140f5a146b91d919a3b837063c9f5dc0d69b898"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/version.rs",
+          "object": "9c2365c16d1cb2d59d1e3b9cffe63aa8bc77860c"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/version_tests.rs",
+          "object": "aaca5a4586f8825f5e6d72b5e059fb6d9cb4dbc4"
+        },
+        {
+          "path": "docs/modules/platform.wire/TECHNICAL.md",
+          "object": "c3a4a6fc43d5353de4dd419a2c92255947ce42ad"
+        }
+      ],
+      "mappingSourceIdentityMode": "exact_blob",
+      "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+      "observedAtHead": {
+        "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+        "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+      },
+      "observedSourcePaths": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/hepta-codex-adapter/src/wire.rs",
+        "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+        "codex-rs/hepta-context-compiler/src/wire.rs",
+        "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+        "codex-rs/hepta-native-gateway/src/lib.rs",
+        "codex-rs/hepta-runtime/src/lib.rs",
+        "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+        "codex-rs/hepta-wire",
+        "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs",
+        "codex-rs/hepta-wire/src/boundary_tests.rs",
+        "codex-rs/hepta-wire/src/envelope.rs",
+        "codex-rs/hepta-wire/src/envelope_tests.rs",
+        "codex-rs/hepta-wire/src/envelope_v2.rs",
+        "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
+        "codex-rs/hepta-wire/src/property_tests.rs",
+        "codex-rs/hepta-wire/src/schema.rs",
+        "codex-rs/hepta-wire/src/schema_tests.rs",
+        "codex-rs/hepta-wire/src/stream.rs",
+        "codex-rs/hepta-wire/src/stream_tests.rs",
+        "codex-rs/hepta-wire/src/version.rs",
+        "codex-rs/hepta-wire/src/version_tests.rs",
+        "docs/modules/platform.wire/TECHNICAL.md"
+      ]
+    },
+    "source16d": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "de47d561266c97d8350de71ae710b650a3b61447",
+        "tree": "b1d01b56a15c87c340192289087f20c8cc571eff"
+      },
+      "laneId": "LANE-A-FOUNDATION",
+      "module": "platform.wire",
+      "owner": "kernel-contracts",
+      "deputy": "integration",
+      "technicalGuide": "docs/modules/platform.wire/TECHNICAL.md",
+      "declaredRoots": [
+        "codex-rs/hepta-wire"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-wire"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "source_composed_read_only_and_registered_port_adapters",
+      "productionWriterState": "not_established",
+      "operations": [
+        {
+          "operation": "wire_v1",
+          "nativeSymbol": "WireEnvelope",
+          "sourcePath": "codex-rs/hepta-wire/src/envelope.rs",
+          "state": "source_implemented_backward_compatible",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-wire/src/envelope_tests.rs",
+            "codex-rs/hepta-wire/src/boundary_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "wire_v1",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "00e767ccc12e1703296f8f73ef1f53da6996922a"
+        },
+        {
+          "operation": "wire_v2",
+          "nativeSymbol": "WireEnvelopeV2",
+          "sourcePath": "codex-rs/hepta-wire/src/envelope_v2.rs",
+          "state": "source_implemented_source_composed",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
+            "codex-rs/hepta-native-gateway/src/lib.rs",
+            "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+            "codex-rs/hepta-codex-adapter/src/wire_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "wire_v2",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [
+            "codex-rs/hepta-runtime/src/lib.rs",
+            "codex-rs/hepta-native-gateway/src/lib.rs",
+            "codex-rs/hepta-context-compiler/src/wire.rs",
+            "codex-rs/hepta-codex-adapter/src/wire.rs"
+          ],
+          "sourceBlob": "0195d24fca437fd458fb880e80176e4d566baced"
+        },
+        {
+          "operation": "negotiate",
+          "nativeSymbol": "negotiate",
+          "sourcePath": "codex-rs/hepta-wire/src/version.rs",
+          "state": "source_implemented",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-wire/src/version_tests.rs",
+            "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "negotiate",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "d4e9388500f674e0e9b33cf37161549379223dda"
+        },
+        {
+          "operation": "schema_admission",
+          "nativeSymbol": "SchemaRegistry",
+          "sourcePath": "codex-rs/hepta-wire/src/schema.rs",
+          "state": "source_implemented_framework",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-wire/src/schema_tests.rs",
+            "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+            "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+            "codex-rs/hepta-codex-adapter/src/wire_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "schema_admission",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "dc06ad7a692d87404ee8d3d2bcb76e9dea984717"
+        },
+        {
+          "operation": "stream_decode",
+          "nativeSymbol": "StreamingDecoder",
+          "sourcePath": "codex-rs/hepta-wire/src/stream.rs",
+          "state": "source_implemented",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-wire/src/stream_tests.rs",
+            "codex-rs/hepta-wire/src/property_tests.rs",
+            "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "stream_decode",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "6e83762934b13bf6b6e2c8d1458633d0512fa543"
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Run exact-head and deterministic synthetic-merge tests for the versioned implementation and registered product source callers.",
+        "Bind HPTN negotiation and encoded HPTA frames to the selected authenticated production transport/session.",
+        "Register and qualify each additional product-domain schema codec before admitting it."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic and security review",
+        "target-host product execution and authenticated transport qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRoot": [
+        "codex-rs/hepta-wire"
+      ],
+      "productCallers": [
+        {
+          "id": "hepta-runtime.status-wire-v2",
+          "nativeSymbol": "HeptaRuntime::status_wire_v2",
+          "sourcePath": "codex-rs/hepta-runtime/src/lib.rs",
+          "state": "source_composed_read_only_product_caller",
+          "tests": [
+            "codex-rs/hepta-native-gateway/src/lib.rs"
+          ]
+        }
+      ],
+      "exactSourceEvidenceMode": "lane_a_runtime_head_tree_and_registered_callers",
+      "sourceObjects": [
+        {
+          "path": "codex-rs/hepta-codex-adapter/src/wire.rs",
+          "object": "05cb3a796f614f18ea499bd8d324772712e15a49"
+        },
+        {
+          "path": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+          "object": "eb197f712637f86863b93759f72f2f3893f1d4b4"
+        },
+        {
+          "path": "codex-rs/hepta-context-compiler/src/wire.rs",
+          "object": "6e0583a81b064eec7ceb0b785bc9a48bd801a2f1"
+        },
+        {
+          "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+          "object": "4adcc64f926aec0e65ee1c05aebf2b67d07daadc"
+        },
+        {
+          "path": "codex-rs/hepta-native-gateway/src/lib.rs",
+          "object": "4cddfeb48b340814631d7aa2422504ddea25537b"
+        },
+        {
+          "path": "codex-rs/hepta-runtime/src/lib.rs",
+          "object": "fad18162e4bdcf621c3c4b34e6a728e6251a2deb"
+        },
+        {
+          "path": "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+          "object": "3d743e5a3282d48f71dd900284c7fd0dd11c4996"
+        },
+        {
+          "path": "codex-rs/hepta-wire",
+          "object": "d8f26171ef868d94485175b6761d185074a38e74"
+        },
+        {
+          "path": "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs",
+          "object": "296b03b20e2f6329304bfbc457cab487bd6bb379"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/boundary_tests.rs",
+          "object": "f1614bba342ab97b4782b71b8bdf9fe45a09dfc0"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/envelope.rs",
+          "object": "00e767ccc12e1703296f8f73ef1f53da6996922a"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/envelope_tests.rs",
+          "object": "b9a6e1d9a0099f94566b2295644186a94124cc57"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/envelope_v2.rs",
+          "object": "0195d24fca437fd458fb880e80176e4d566baced"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
+          "object": "dc760e52d315ddd17ee5237db064e511f5f32775"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/property_tests.rs",
+          "object": "4ee69dfc4846e38b533a6767e3c734657d019b7c"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/schema.rs",
+          "object": "dc06ad7a692d87404ee8d3d2bcb76e9dea984717"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/schema_tests.rs",
+          "object": "a317246b9a4487ae1aaee45debfa7c79553d4c31"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/stream.rs",
+          "object": "6e83762934b13bf6b6e2c8d1458633d0512fa543"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/stream_tests.rs",
+          "object": "0c5e22254047658110df7ec5541d9726617d25c0"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/version.rs",
+          "object": "d4e9388500f674e0e9b33cf37161549379223dda"
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/version_tests.rs",
+          "object": "4ae32d887c47f81dc32d20b685cf47b3d810bc8e"
+        },
+        {
+          "path": "docs/modules/platform.wire/TECHNICAL.md",
+          "object": "c3a4a6fc43d5353de4dd419a2c92255947ce42ad"
+        }
+      ],
+      "mappingSourceIdentityMode": "exact_blob",
+      "observedAtHead": {
+        "commit": "cbe6d722f7912c01f05dd9276f69d8ba61a99c81",
+        "tree": "92cffecc25eee581e127efc3e557ea277a25ac90"
+      },
+      "observedSourcePaths": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/hepta-wire"
+      ]
+    }
+  },
+  "consolidationNavigation": {
+    "schema": "hepta.module-consolidation-navigation.v1",
+    "defaultProfile": "Current",
+    "sourceParentProfile": "explicit historical profile where present; otherwise source location only, with no type-equivalence inference",
+    "profileBoundary": "Current default source behavior and all original Source declarations are retained. Shared paths identify source locations only; they do not transfer historical execution evidence or imply nominal compatibility.",
+    "finalCleanCommitObservation": {
+      "status": "pending",
+      "currentCandidateQualification": false,
+      "historicalQualificationRevalidated": false,
+      "requiredAction": "After the final clean consolidated commit, run the existing map migration and exact qualification verifier; keep all historical records scoped to their original identities."
+    },
+    "currentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "wire_v1",
+        "originalSourcePath": "codex-rs/hepta-wire/src/envelope.rs",
+        "originalNativeSymbol": "WireEnvelope",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/envelope.rs",
+            "mode": "100644",
+            "blob": "00e767ccc12e1703296f8f73ef1f53da6996922a",
+            "sha256": "3242f512996a04c453c2574b660f865049f05f07a0a183a7d6db50266f5743b5",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "WireEnvelope",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-wire/src/envelope_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/envelope_tests.rs",
+                "mode": "100644",
+                "blob": "3dc33646145eb1682400dc966ecd21f06cc5b324",
+                "sha256": "2e06f77b2b338652d409165a8c40ab981e72c2957ba3d7f00c87146a099e9a18",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-wire/src/boundary_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/boundary_tests.rs",
+                "mode": "100644",
+                "blob": "571a9c2abeedefb4fb8b6929a2c58abcebf0c447",
+                "sha256": "7a53b873ca9378b117dd7cbd835ed07dc08ef07776de3a31db674b033efde84f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/envelope.rs",
+            "mode": "100644",
+            "blob": "00e767ccc12e1703296f8f73ef1f53da6996922a",
+            "sha256": "3242f512996a04c453c2574b660f865049f05f07a0a183a7d6db50266f5743b5",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "WireEnvelope",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "wire_v2",
+        "originalSourcePath": "codex-rs/hepta-wire/src/envelope_v2.rs",
+        "originalNativeSymbol": "WireEnvelopeV2",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/envelope_v2.rs",
+            "mode": "100644",
+            "blob": "d64a08a7b44548f120eaef607c5d99e1b7862e2f",
+            "sha256": "e46dd7deff3367506e9e6ff8c1ec021fbc3eb12a2cc5a97748abc4283011cabb",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "WireEnvelopeV2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
+                "mode": "100644",
+                "blob": "62d061f40354b36b41b0d55c59be06959b896b06",
+                "sha256": "370bf3359bd74f886d8f9d4b561843762f995ecc225874d070a03d25c2387d8c",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-native-gateway/src/lib.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-native-gateway/src/lib.rs",
+                "mode": "100644",
+                "blob": "b0d06db2e8c78c32c882cabe4658e24fba6c95ae",
+                "sha256": "5f9dea6462d859ff2b83da2568d7d3c240f2f5755ff27df29181a788f0b9393b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+                "mode": "100644",
+                "blob": "923c0b2fb9fdced8baf0b18505fbf2eeffc68f9d",
+                "sha256": "add7a15cb8317a2f3d77fd45805e8db1213ed90d48a07e7c38b79f1fc2be13a5",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+                "mode": "100644",
+                "blob": "3941bd777f3494b819f8125bdc436013f0cc0331",
+                "sha256": "d6ffc56770cb4bc8d440bf3f3b626805d63ceba9f05550f7e920ceb0abd33a58",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/envelope_v2.rs",
+            "mode": "100644",
+            "blob": "d64a08a7b44548f120eaef607c5d99e1b7862e2f",
+            "sha256": "e46dd7deff3367506e9e6ff8c1ec021fbc3eb12a2cc5a97748abc4283011cabb",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "WireEnvelopeV2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "negotiate",
+        "originalSourcePath": "codex-rs/hepta-wire/src/version.rs",
+        "originalNativeSymbol": "negotiate",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/version.rs",
+            "mode": "100644",
+            "blob": "9c2365c16d1cb2d59d1e3b9cffe63aa8bc77860c",
+            "sha256": "99f97e7d19d251d33a2be43f48b39bf7f0a7fb49d943d9a1277c2c11f5fba4ea",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "negotiate",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-wire/src/version_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/version_tests.rs",
+                "mode": "100644",
+                "blob": "aaca5a4586f8825f5e6d72b5e059fb6d9cb4dbc4",
+                "sha256": "6ae11f41032633722654d84d5b1bd42231e8fbde410a1ec1194d4fa7a1affbcb",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+                "mode": "100644",
+                "blob": "3d743e5a3282d48f71dd900284c7fd0dd11c4996",
+                "sha256": "181b8e5c196d657802c947d5e53aa88d94c1b7e9d37a9e738d0604fbbe26520b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/version.rs",
+            "mode": "100644",
+            "blob": "9c2365c16d1cb2d59d1e3b9cffe63aa8bc77860c",
+            "sha256": "99f97e7d19d251d33a2be43f48b39bf7f0a7fb49d943d9a1277c2c11f5fba4ea",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "negotiate",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 3,
+        "operation": "schema_admission",
+        "originalSourcePath": "codex-rs/hepta-wire/src/schema.rs",
+        "originalNativeSymbol": "SchemaRegistry",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/schema.rs",
+            "mode": "100644",
+            "blob": "dc06ad7a692d87404ee8d3d2bcb76e9dea984717",
+            "sha256": "07bf0cbb52d67751b16e31df9e347eee532e0babb4067e8495ca391ecfceb525",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "SchemaRegistry",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-wire/src/schema_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/schema_tests.rs",
+                "mode": "100644",
+                "blob": "cb764c02a0b455307c73d5941a1f3202e944864f",
+                "sha256": "b2a0ebbac84fe313a7344a171e1e559d1dc8bebc1edcd0430f8e5d5068029553",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+                "mode": "100644",
+                "blob": "3d743e5a3282d48f71dd900284c7fd0dd11c4996",
+                "sha256": "181b8e5c196d657802c947d5e53aa88d94c1b7e9d37a9e738d0604fbbe26520b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+                "mode": "100644",
+                "blob": "923c0b2fb9fdced8baf0b18505fbf2eeffc68f9d",
+                "sha256": "add7a15cb8317a2f3d77fd45805e8db1213ed90d48a07e7c38b79f1fc2be13a5",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+                "mode": "100644",
+                "blob": "3941bd777f3494b819f8125bdc436013f0cc0331",
+                "sha256": "d6ffc56770cb4bc8d440bf3f3b626805d63ceba9f05550f7e920ceb0abd33a58",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/schema.rs",
+            "mode": "100644",
+            "blob": "dc06ad7a692d87404ee8d3d2bcb76e9dea984717",
+            "sha256": "07bf0cbb52d67751b16e31df9e347eee532e0babb4067e8495ca391ecfceb525",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "SchemaRegistry",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 4,
+        "operation": "stream_decode",
+        "originalSourcePath": "codex-rs/hepta-wire/src/stream.rs",
+        "originalNativeSymbol": "StreamingDecoder",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/stream.rs",
+            "mode": "100644",
+            "blob": "cbbdfaad2e3fa9a5f91a66fefe749f513a2f9f2b",
+            "sha256": "d02c4ffec3e9d6e2be1322c5f8f5726d3305275130f2deb93bc947391c1b5984",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "StreamingDecoder",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-wire/src/stream_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/stream_tests.rs",
+                "mode": "100644",
+                "blob": "6140f5a146b91d919a3b837063c9f5dc0d69b898",
+                "sha256": "040a5f21cedcf72b504c35cd8db3428a337fc8897031baa07feab25a58de76e6",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-wire/src/property_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/property_tests.rs",
+                "mode": "100644",
+                "blob": "655fad8655de8576060f3cc0d7f61e925d66f2af",
+                "sha256": "a58bd74bcb9215ea01436d92475c6f8a6c3692478b12cdc69b7198facecc905b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs",
+                "mode": "100644",
+                "blob": "296b03b20e2f6329304bfbc457cab487bd6bb379",
+                "sha256": "0a5759573429ef45f9f716d0524fd086f4729f562a3f4736e5ef06f495015043",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/stream.rs",
+            "mode": "100644",
+            "blob": "cbbdfaad2e3fa9a5f91a66fefe749f513a2f9f2b",
+            "sha256": "d02c4ffec3e9d6e2be1322c5f8f5726d3305275130f2deb93bc947391c1b5984",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "StreamingDecoder",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "productCallers",
+        "ordinal": 0,
+        "operation": null,
+        "originalSourcePath": "codex-rs/hepta-runtime/src/lib.rs",
+        "originalNativeSymbol": "HeptaRuntime::status_wire_v2",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-runtime/src/lib.rs",
+            "mode": "100644",
+            "blob": "6e51b54aaf73e9bd9c154012b980efa6c74c6050",
+            "sha256": "74cdc2bd8613612e600b348832cb174538191e55d6966a9febad338f103bd5c7",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "status_wire_v2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-runtime/src/source16d_v1/mod.rs",
+            "mode": "100644",
+            "blob": "e3301ef1a6d2b5d6fc2f0c007e24ad0f89c6ae2f",
+            "sha256": "b44f8818d805483b6bb2783efd5dd11fa93947d595fe60b313e5956414d2961c",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "status_wire_v2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-runtime/src/source16d_v1/mod.rs",
+            "mode": "100644",
+            "blob": "e3301ef1a6d2b5d6fc2f0c007e24ad0f89c6ae2f",
+            "sha256": "b44f8818d805483b6bb2783efd5dd11fa93947d595fe60b313e5956414d2961c",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "status_wire_v2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-native-gateway/src/lib.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-native-gateway/src/lib.rs",
+                "mode": "100644",
+                "blob": "b0d06db2e8c78c32c882cabe4658e24fba6c95ae",
+                "sha256": "5f9dea6462d859ff2b83da2568d7d3c240f2f5755ff27df29181a788f0b9393b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-runtime/src/lib.rs",
+            "mode": "100644",
+            "blob": "6e51b54aaf73e9bd9c154012b980efa6c74c6050",
+            "sha256": "74cdc2bd8613612e600b348832cb174538191e55d6966a9febad338f103bd5c7",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "status_wire_v2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      }
+    ],
+    "sourceParentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "wire_v1",
+        "originalSourcePath": "codex-rs/hepta-wire/src/envelope.rs",
+        "originalNativeSymbol": "WireEnvelope",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/envelope.rs",
+            "mode": "100644",
+            "blob": "00e767ccc12e1703296f8f73ef1f53da6996922a",
+            "sha256": "3242f512996a04c453c2574b660f865049f05f07a0a183a7d6db50266f5743b5",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "WireEnvelope",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-wire/src/envelope_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/envelope_tests.rs",
+                "mode": "100644",
+                "blob": "3dc33646145eb1682400dc966ecd21f06cc5b324",
+                "sha256": "2e06f77b2b338652d409165a8c40ab981e72c2957ba3d7f00c87146a099e9a18",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-wire/src/boundary_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/boundary_tests.rs",
+                "mode": "100644",
+                "blob": "571a9c2abeedefb4fb8b6929a2c58abcebf0c447",
+                "sha256": "7a53b873ca9378b117dd7cbd835ed07dc08ef07776de3a31db674b033efde84f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "wire_v2",
+        "originalSourcePath": "codex-rs/hepta-wire/src/envelope_v2.rs",
+        "originalNativeSymbol": "WireEnvelopeV2",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/envelope_v2.rs",
+            "mode": "100644",
+            "blob": "d64a08a7b44548f120eaef607c5d99e1b7862e2f",
+            "sha256": "e46dd7deff3367506e9e6ff8c1ec021fbc3eb12a2cc5a97748abc4283011cabb",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "WireEnvelopeV2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
+                "mode": "100644",
+                "blob": "62d061f40354b36b41b0d55c59be06959b896b06",
+                "sha256": "370bf3359bd74f886d8f9d4b561843762f995ecc225874d070a03d25c2387d8c",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-native-gateway/src/lib.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-native-gateway/src/lib.rs",
+                "mode": "100644",
+                "blob": "b0d06db2e8c78c32c882cabe4658e24fba6c95ae",
+                "sha256": "5f9dea6462d859ff2b83da2568d7d3c240f2f5755ff27df29181a788f0b9393b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+                "mode": "100644",
+                "blob": "923c0b2fb9fdced8baf0b18505fbf2eeffc68f9d",
+                "sha256": "add7a15cb8317a2f3d77fd45805e8db1213ed90d48a07e7c38b79f1fc2be13a5",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+                "mode": "100644",
+                "blob": "3941bd777f3494b819f8125bdc436013f0cc0331",
+                "sha256": "d6ffc56770cb4bc8d440bf3f3b626805d63ceba9f05550f7e920ceb0abd33a58",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "negotiate",
+        "originalSourcePath": "codex-rs/hepta-wire/src/version.rs",
+        "originalNativeSymbol": "negotiate",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/version.rs",
+            "mode": "100644",
+            "blob": "9c2365c16d1cb2d59d1e3b9cffe63aa8bc77860c",
+            "sha256": "99f97e7d19d251d33a2be43f48b39bf7f0a7fb49d943d9a1277c2c11f5fba4ea",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "negotiate",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-wire/src/version_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/version_tests.rs",
+                "mode": "100644",
+                "blob": "aaca5a4586f8825f5e6d72b5e059fb6d9cb4dbc4",
+                "sha256": "6ae11f41032633722654d84d5b1bd42231e8fbde410a1ec1194d4fa7a1affbcb",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+                "mode": "100644",
+                "blob": "3d743e5a3282d48f71dd900284c7fd0dd11c4996",
+                "sha256": "181b8e5c196d657802c947d5e53aa88d94c1b7e9d37a9e738d0604fbbe26520b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 3,
+        "operation": "schema_admission",
+        "originalSourcePath": "codex-rs/hepta-wire/src/schema.rs",
+        "originalNativeSymbol": "SchemaRegistry",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/schema.rs",
+            "mode": "100644",
+            "blob": "dc06ad7a692d87404ee8d3d2bcb76e9dea984717",
+            "sha256": "07bf0cbb52d67751b16e31df9e347eee532e0babb4067e8495ca391ecfceb525",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "SchemaRegistry",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-wire/src/schema_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/schema_tests.rs",
+                "mode": "100644",
+                "blob": "cb764c02a0b455307c73d5941a1f3202e944864f",
+                "sha256": "b2a0ebbac84fe313a7344a171e1e559d1dc8bebc1edcd0430f8e5d5068029553",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs",
+                "mode": "100644",
+                "blob": "3d743e5a3282d48f71dd900284c7fd0dd11c4996",
+                "sha256": "181b8e5c196d657802c947d5e53aa88d94c1b7e9d37a9e738d0604fbbe26520b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
+                "mode": "100644",
+                "blob": "923c0b2fb9fdced8baf0b18505fbf2eeffc68f9d",
+                "sha256": "add7a15cb8317a2f3d77fd45805e8db1213ed90d48a07e7c38b79f1fc2be13a5",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+                "mode": "100644",
+                "blob": "3941bd777f3494b819f8125bdc436013f0cc0331",
+                "sha256": "d6ffc56770cb4bc8d440bf3f3b626805d63ceba9f05550f7e920ceb0abd33a58",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 4,
+        "operation": "stream_decode",
+        "originalSourcePath": "codex-rs/hepta-wire/src/stream.rs",
+        "originalNativeSymbol": "StreamingDecoder",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-wire/src/stream.rs",
+            "mode": "100644",
+            "blob": "cbbdfaad2e3fa9a5f91a66fefe749f513a2f9f2b",
+            "sha256": "d02c4ffec3e9d6e2be1322c5f8f5726d3305275130f2deb93bc947391c1b5984",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "StreamingDecoder",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-wire/src/stream_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/stream_tests.rs",
+                "mode": "100644",
+                "blob": "6140f5a146b91d919a3b837063c9f5dc0d69b898",
+                "sha256": "040a5f21cedcf72b504c35cd8db3428a337fc8897031baa07feab25a58de76e6",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-wire/src/property_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/src/property_tests.rs",
+                "mode": "100644",
+                "blob": "655fad8655de8576060f3cc0d7f61e925d66f2af",
+                "sha256": "a58bd74bcb9215ea01436d92475c6f8a6c3692478b12cdc69b7198facecc905b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs",
+                "mode": "100644",
+                "blob": "296b03b20e2f6329304bfbc457cab487bd6bb379",
+                "sha256": "0a5759573429ef45f9f716d0524fd086f4729f562a3f4736e5ef06f495015043",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "productCallers",
+        "ordinal": 0,
+        "operation": null,
+        "originalSourcePath": "codex-rs/hepta-runtime/src/lib.rs",
+        "originalNativeSymbol": "HeptaRuntime::status_wire_v2",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-runtime/src/lib.rs",
+            "mode": "100644",
+            "blob": "6e51b54aaf73e9bd9c154012b980efa6c74c6050",
+            "sha256": "74cdc2bd8613612e600b348832cb174538191e55d6966a9febad338f103bd5c7",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "status_wire_v2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-runtime/src/source16d_v1/mod.rs",
+            "mode": "100644",
+            "blob": "e3301ef1a6d2b5d6fc2f0c007e24ad0f89c6ae2f",
+            "sha256": "b44f8818d805483b6bb2783efd5dd11fa93947d595fe60b313e5956414d2961c",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "status_wire_v2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-runtime/src/source16d_v1/mod.rs",
+            "mode": "100644",
+            "blob": "e3301ef1a6d2b5d6fc2f0c007e24ad0f89c6ae2f",
+            "sha256": "b44f8818d805483b6bb2783efd5dd11fa93947d595fe60b313e5956414d2961c",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "status_wire_v2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-native-gateway/src/lib.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-native-gateway/src/lib.rs",
+                "mode": "100644",
+                "blob": "b0d06db2e8c78c32c882cabe4658e24fba6c95ae",
+                "sha256": "5f9dea6462d859ff2b83da2568d7d3c240f2f5755ff27df29181a788f0b9393b",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      }
+    ],
+    "pendingExternalPaths": []
+  },
+  "sourceObservationRequirements": [
+    "Final clean consolidated commit observation and exact source-object verification remain pending; historical observations were not renewed by this merge."
   ]
 }

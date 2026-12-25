@@ -114,3 +114,34 @@ These child-branch source tests improve local ACK-only reliability.
 They do NOT supply the missing product-pinned global nonce authority,
 independent real Mac/X230 preappend Escrow, trusted current root cut,
 physical power-loss proof or original trade after-cost PnL.
+
+## Consolidated journal profiles
+
+The original qualification evidence above remains tied to its historical
+branch and inputs. This consolidation does not turn it into a new-head native
+pass or production authorization.
+
+The default `AckOnlyGrantNonceJournalV1::open_preexisting` retains the current
+Unix/Windows owner-held directory protocol, target-before-nonce fsync order,
+and `EventAlreadyReservedOrIndeterminate` precedence for an occupied target.
+Its original tests and current platform gates are unchanged.
+
+On Unix, the explicit `open_preexisting_source16d_v1` constructor preserves
+the source branch's `event-reservations-v2` marker, effective-UID checks,
+same-nonce error precedence, and
+`LegacyNonceReservationRequiresReconciliation` for unversioned nonce history.
+The product owner must stop other writer profiles before selecting it. It
+does not rewrite, discard, or infer the target of an existing nonce-only
+record, and an existing unversioned current reservation is also retained as
+HOLD. Original source tests use this actual constructor; subprocess selectors
+and private test-directory prefixes are relocated with the tests.
+
+Both profiles use the same complete original event/nonce bytes and require
+the unchanged root, delegation, current cut, source escrow, original Ledger,
+and Witness checks before reservation. The qualification receipt preserves
+both `reserved_event_target_and_nonce_receipt` and the source spelling
+`reserved_grant_nonce_receipt`; both contain the same two-record digest and
+neither is an authorization input. The feature remains disabled by default.
+
+The added compatibility tests and full combined package still require the
+normal native test and strict checks before this union is called qualified.

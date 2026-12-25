@@ -10,8 +10,8 @@ use crate::cognitive_test_support::workspace;
 #[tokio::test]
 async fn independent_agents_share_only_declared_use_and_current_evidence() {
     let temp = tempfile::tempdir().unwrap();
-    let owner_id = agent_id(1);
-    let consumer_id = agent_id(2);
+    let owner_id = agent_id(/*suffix*/ 1);
+    let consumer_id = agent_id(/*suffix*/ 2);
     let owner_layout = layout(&temp, &owner_id);
     let store = CognitiveStore::open(&owner_layout).await.unwrap();
     let clean = CognitiveStore::open(&layout(&temp, &consumer_id))
@@ -62,12 +62,12 @@ async fn independent_agents_share_only_declared_use_and_current_evidence() {
         expires_at_unix_seconds: now().unwrap() + 60,
     };
     let recall = store
-        .grant_shared_experience(&access, &request, 0)
+        .grant_shared_experience(&access, &request, /*expected_revision*/ 0)
         .await
         .unwrap();
     assert_eq!(
         store
-            .grant_shared_experience(&access, &request, 0)
+            .grant_shared_experience(&access, &request, /*expected_revision*/ 0)
             .await
             .unwrap(),
         recall,
@@ -77,7 +77,7 @@ async fn independent_agents_share_only_declared_use_and_current_evidence() {
     conflicting.expires_at_unix_seconds += 1;
     assert!(
         store
-            .grant_shared_experience(&access, &conflicting, 0)
+            .grant_shared_experience(&access, &conflicting, /*expected_revision*/ 0)
             .await
             .is_err()
     );
@@ -104,7 +104,7 @@ async fn independent_agents_share_only_declared_use_and_current_evidence() {
     let mut training = request.clone();
     training.purpose = replay_purpose.clone();
     let replay = store
-        .grant_shared_experience(&access, &training, 0)
+        .grant_shared_experience(&access, &training, /*expected_revision*/ 0)
         .await
         .unwrap();
     assert_eq!(
@@ -127,7 +127,7 @@ async fn independent_agents_share_only_declared_use_and_current_evidence() {
     );
     let other_recipient = SharedExperiencePurposeV1::Replay {
         parameter_scope: "domain.code-head".into(),
-        artifact_consumer: agent_id(3),
+        artifact_consumer: agent_id(/*suffix*/ 3),
     };
     assert!(
         store
@@ -140,7 +140,7 @@ async fn independent_agents_share_only_declared_use_and_current_evidence() {
             .grant_shared_experience(
                 &CognitiveAccess::agent_private(consumer_id.clone()),
                 &training,
-                0
+                /*expected_revision*/ 0
             )
             .await
             .is_err()
@@ -161,7 +161,7 @@ async fn independent_agents_share_only_declared_use_and_current_evidence() {
         .unwrap();
     assert!(
         store
-            .grant_shared_experience(&access, &training, 0)
+            .grant_shared_experience(&access, &training, /*expected_revision*/ 0)
             .await
             .is_err(),
         "replay cannot undo revocation"
@@ -171,7 +171,7 @@ async fn independent_agents_share_only_declared_use_and_current_evidence() {
         .correct_memory(
             &access,
             &memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &memory_revision(
                 CognitiveScope::AgentPrivate,
                 "corrected source applicability",
@@ -195,7 +195,7 @@ async fn independent_agents_share_only_declared_use_and_current_evidence() {
 #[tokio::test]
 async fn migration_rebuilds_exact_schema_and_source_withdrawal_never_reopens_use() {
     let temp = tempfile::tempdir().unwrap();
-    let owner = agent_id(4);
+    let owner = agent_id(/*suffix*/ 4);
     let path = layout(&temp, &owner);
     let store = CognitiveStore::open(&path).await.unwrap();
     let access = CognitiveAccess::agent_private(owner);
@@ -227,12 +227,12 @@ async fn migration_rebuilds_exact_schema_and_source_withdrawal_never_reopens_use
     let request = SharedExperienceGrantV1 {
         memory_id: memory.id.memory_id.clone(),
         memory_revision: 1,
-        consumer: FederationConsumerAccess::new(agent_id(5), workspace("clean")),
+        consumer: FederationConsumerAccess::new(agent_id(/*suffix*/ 5), workspace("clean")),
         purpose: SharedExperiencePurposeV1::Recall,
         expires_at_unix_seconds: now().unwrap() + 60,
     };
     let receipt = store
-        .grant_shared_experience(&access, &request, 0)
+        .grant_shared_experience(&access, &request, /*expected_revision*/ 0)
         .await
         .unwrap();
     let withdrawn = crate::ForgetMemoryDraft {
@@ -242,7 +242,12 @@ async fn migration_rebuilds_exact_schema_and_source_withdrawal_never_reopens_use
         citations: vec![citation],
     };
     store
-        .forget_memory(&access, &memory.id.memory_id, 1, &withdrawn)
+        .forget_memory(
+            &access,
+            &memory.id.memory_id,
+            /*expected_revision*/ 1,
+            &withdrawn,
+        )
         .await
         .unwrap();
     assert!(store.revalidate_shared_experience(&receipt).await.is_err());
@@ -257,7 +262,7 @@ async fn migration_rebuilds_exact_schema_and_source_withdrawal_never_reopens_use
     );
     assert!(
         reopened
-            .grant_shared_experience(&access, &request, 1)
+            .grant_shared_experience(&access, &request, /*expected_revision*/ 1)
             .await
             .is_err()
     );
@@ -273,7 +278,7 @@ async fn migration_rebuilds_exact_schema_and_source_withdrawal_never_reopens_use
 #[tokio::test]
 async fn last_active_revision_can_be_revoked_and_stays_revoked_after_restart() {
     let temp = tempfile::tempdir().unwrap();
-    let owner_id = agent_id(7);
+    let owner_id = agent_id(/*suffix*/ 7);
     let owner_layout = layout(&temp, &owner_id);
     let store = CognitiveStore::open(&owner_layout).await.unwrap();
     let access = CognitiveAccess::agent_private(owner_id);
@@ -305,12 +310,15 @@ async fn last_active_revision_can_be_revoked_and_stays_revoked_after_restart() {
     let request = SharedExperienceGrantV1 {
         memory_id: memory.id.memory_id,
         memory_revision: 1,
-        consumer: FederationConsumerAccess::new(agent_id(8), workspace("capacity.consumer")),
+        consumer: FederationConsumerAccess::new(
+            agent_id(/*suffix*/ 8),
+            workspace("capacity.consumer"),
+        ),
         purpose: SharedExperiencePurposeV1::Recall,
         expires_at_unix_seconds: now().unwrap() + 3600,
     };
     let initial = store
-        .grant_shared_experience(&access, &request, 0)
+        .grant_shared_experience(&access, &request, /*expected_revision*/ 0)
         .await
         .unwrap();
     // Seed the equivalent immutable renewal history once. The boundary under
@@ -367,7 +375,7 @@ async fn last_active_revision_can_be_revoked_and_stays_revoked_after_restart() {
 #[tokio::test]
 async fn observed_grant_retains_real_expiry_across_wait_and_restart() {
     let temp = tempfile::tempdir().unwrap();
-    let owner = agent_id(10);
+    let owner = agent_id(/*suffix*/ 10);
     let owner_layout = layout(&temp, &owner);
     let store = CognitiveStore::open(&owner_layout).await.unwrap();
     let access = CognitiveAccess::agent_private(owner);
@@ -399,15 +407,18 @@ async fn observed_grant_retains_real_expiry_across_wait_and_restart() {
     let request = SharedExperienceGrantV1 {
         memory_id: memory.id.memory_id,
         memory_revision: 1,
-        consumer: FederationConsumerAccess::new(agent_id(11), workspace("expiry.consumer")),
+        consumer: FederationConsumerAccess::new(
+            agent_id(/*suffix*/ 11),
+            workspace("expiry.consumer"),
+        ),
         purpose: SharedExperiencePurposeV1::Replay {
             parameter_scope: "qualification.time".into(),
-            artifact_consumer: agent_id(11),
+            artifact_consumer: agent_id(/*suffix*/ 11),
         },
         expires_at_unix_seconds: now().unwrap() + 4,
     };
     let granted = store
-        .grant_shared_experience(&access, &request, 0)
+        .grant_shared_experience(&access, &request, /*expected_revision*/ 0)
         .await
         .unwrap();
     let observed = store
@@ -460,7 +471,7 @@ async fn observed_grant_retains_real_expiry_across_wait_and_restart() {
 #[tokio::test]
 async fn time_window_check_includes_memory_expiry_but_never_substitutes_for_revocation_read() {
     let temp = tempfile::tempdir().unwrap();
-    let owner = agent_id(12);
+    let owner = agent_id(/*suffix*/ 12);
     let store = CognitiveStore::open(&layout(&temp, &owner)).await.unwrap();
     let access = CognitiveAccess::agent_private(owner);
     let citation = store
@@ -490,12 +501,15 @@ async fn time_window_check_includes_memory_expiry_but_never_substitutes_for_revo
     let request = SharedExperienceGrantV1 {
         memory_id: memory.id.memory_id,
         memory_revision: 1,
-        consumer: FederationConsumerAccess::new(agent_id(13), workspace("short-source.consumer")),
+        consumer: FederationConsumerAccess::new(
+            agent_id(/*suffix*/ 13),
+            workspace("short-source.consumer"),
+        ),
         purpose: SharedExperiencePurposeV1::Recall,
         expires_at_unix_seconds: memory_expiry + 60,
     };
     let receipt = store
-        .grant_shared_experience(&access, &request, 0)
+        .grant_shared_experience(&access, &request, /*expected_revision*/ 0)
         .await
         .unwrap();
     receipt.revalidate_time_window(memory_expiry - 1).unwrap();

@@ -212,6 +212,8 @@ struct GuardianReviewSessionReuseKey {
     zsh_path: Option<PathBuf>,
     features: ManagedFeatures,
     environment_ids: Vec<String>,
+    #[cfg(feature = "source16d-client-v1")]
+    source16d_client_v1: bool,
 }
 
 impl GuardianReviewSessionReuseKey {
@@ -250,6 +252,8 @@ impl GuardianReviewSessionReuseKey {
             zsh_path: spawn_config.zsh_path.clone(),
             features: spawn_config.features.clone(),
             environment_ids: Vec::new(),
+            #[cfg(feature = "source16d-client-v1")]
+            source16d_client_v1: spawn_config.source16d_client_v1,
         }
     }
 
@@ -947,13 +951,13 @@ async fn run_review_on_session(
     {
         return (outcome, false, analytics_result);
     }
-    if send_followup_reminder {
-        append_guardian_followup_reminder(review_session).await;
-    }
     let prompt_items = run_before_review_deadline(
         deadline,
         params.external_cancel.as_ref(),
         Box::pin(async {
+            if send_followup_reminder {
+                append_guardian_followup_reminder(review_session).await?;
+            }
             params
                 .parent_session
                 .services
@@ -1256,12 +1260,16 @@ async fn run_review_on_session(
     (outcome.0, outcome.1, analytics_result)
 }
 
-async fn append_guardian_followup_reminder(review_session: &GuardianReviewSession) {
+async fn append_guardian_followup_reminder(
+    review_session: &GuardianReviewSession,
+) -> anyhow::Result<()> {
     let reminder: ResponseItem = ContextualUserFragment::into(GuardianFollowupReviewReminder);
+    let turn_context = review_session.session.new_default_turn().await;
     review_session
         .session
-        .inject_no_new_turn(vec![reminder], /*current_turn_context*/ None)
-        .await;
+        .inject_internal_response_items(vec![reminder], turn_context.as_ref())
+        .await?;
+    Ok(())
 }
 
 async fn load_rollout_items_for_fork(
@@ -1321,9 +1329,41 @@ async fn wait_for_guardian_review(
                     }
                     Ok(event) => match event.msg {
                         EventMsg::TurnComplete(turn_complete) => {
+                            // Core emits TurnComplete before its normal finish owner retires.
+                            // Reuse must wait for this turn's history-mutation fence to clear.
+                            let finish = async {
+                                if let Some(completion) = review_session
+                                    .session
+                                    .pending_normal_turn_finish_completion(expected_turn_id)
+                                {
+                                    completion.await;
+                                }
+                            };
+                            if let Err(outcome) =
+                                run_before_review_deadline(deadline, external_cancel, finish).await
+                            {
+                                // The terminal event was consumed; do not start a second drain.
+                                return (outcome, false, false);
+                            }
                             analytics_result.time_to_first_token_ms = turn_complete
                                 .time_to_first_token_ms
                                 .and_then(|ms| u64::try_from(ms).ok());
+                            // The terminal event precedes normal finish-owner cleanup. Reuse and
+                            // fork publication must wait for that exact owner's completion.
+                            if let Some(completion) = review_session
+                                .session
+                                .pending_normal_turn_finish_completion(expected_turn_id)
+                                && let Err(outcome) = run_before_review_deadline(
+                                    deadline,
+                                    external_cancel,
+                                    completion,
+                                )
+                                .await
+                            {
+                                // This turn's terminal event is already consumed. Do not wait for
+                                // another one or reuse a trunk whose finish owner is still pending.
+                                return (outcome, false, false);
+                            }
                             if turn_complete.last_agent_message.is_none()
                                 && let Some(error) = last_error
                             {
@@ -1476,6 +1516,15 @@ async fn run_before_review_deadline<T>(
     external_cancel: Option<&CancellationToken>,
     future: impl Future<Output = T>,
 ) -> Result<T, GuardianReviewSessionOutcome> {
+    // Admission is bounded by the review deadline even if this task was not
+    // scheduled until several branches were ready.
+    if tokio::time::Instant::now() >= deadline {
+        return Err(GuardianReviewSessionOutcome::TimedOut);
+    }
+    if external_cancel.is_some_and(CancellationToken::is_cancelled) {
+        return Err(GuardianReviewSessionOutcome::Aborted);
+    }
+
     tokio::select! {
         biased;
         _ = tokio::time::sleep_until(deadline) => Err(GuardianReviewSessionOutcome::TimedOut),
@@ -1516,15 +1565,94 @@ async fn interrupt_and_drain_turn(
     review_session: &GuardianReviewSession,
     expected_turn_id: &str,
 ) -> anyhow::Result<()> {
+    #[cfg(feature = "source16d-client-v1")]
+    if review_session.reuse_key.source16d_client_v1 {
+        return interrupt_and_drain_turn_source16d_v1(review_session, expected_turn_id).await;
+    }
+
+    // Public event delivery may retain TurnComplete while this exact owner
+    // finishes cleanup. Cancellation cannot interrupt or drain that owner.
+    if review_session
+        .session
+        .pending_normal_turn_finish_completion(expected_turn_id)
+        .is_some()
+    {
+        return Err(anyhow!(
+            "guardian review normal finish owner is still pending"
+        ));
+    }
+
     let _ = review_session.io.submit(Op::Interrupt).await;
 
-    tokio::time::timeout(GUARDIAN_INTERRUPT_DRAIN_TIMEOUT, async {
+    let deadline = tokio::time::Instant::now() + GUARDIAN_INTERRUPT_DRAIN_TIMEOUT;
+    tokio::time::timeout_at(deadline, async {
         loop {
             let event = review_session.io.next_event().await?;
             if !event_matches_turn(&event, expected_turn_id) {
                 continue;
             }
             review_session.admit_node_repl_evidence(&event).await;
+            if matches!(&event.msg, EventMsg::TurnComplete(_)) {
+                // Normal owner retirement shares the original event-drain budget.
+                let finish = async {
+                    if let Some(completion) = review_session
+                        .session
+                        .pending_normal_turn_finish_completion(expected_turn_id)
+                    {
+                        completion.await;
+                    }
+                };
+                run_before_review_deadline(deadline, /*external_cancel*/ None, finish)
+                    .await
+                    .map_err(|_| {
+                        anyhow!("timed out draining guardian review session after interrupt")
+                    })?;
+            }
+            if matches!(
+                event.msg,
+                EventMsg::TurnAborted(_) | EventMsg::TurnComplete(_)
+            ) {
+                return Ok::<(), anyhow::Error>(());
+            }
+        }
+    })
+    .await
+    .map_err(|_| anyhow!("timed out draining guardian review session after interrupt"))??;
+
+    Ok(())
+}
+
+#[cfg(feature = "source16d-client-v1")]
+async fn interrupt_and_drain_turn_source16d_v1(
+    review_session: &GuardianReviewSession,
+    expected_turn_id: &str,
+) -> anyhow::Result<()> {
+    let _ = review_session.io.submit(Op::Interrupt).await;
+
+    let deadline = tokio::time::Instant::now() + GUARDIAN_INTERRUPT_DRAIN_TIMEOUT;
+    tokio::time::timeout_at(deadline, async {
+        loop {
+            let event = review_session.io.next_event().await?;
+            if !event_matches_turn(&event, expected_turn_id) {
+                continue;
+            }
+            review_session.admit_node_repl_evidence(&event).await;
+            if matches!(&event.msg, EventMsg::TurnComplete(_)) {
+                // Normal owner retirement shares the original event-drain budget.
+                let finish = async {
+                    if let Some(completion) = review_session
+                        .session
+                        .pending_normal_turn_finish_completion(expected_turn_id)
+                    {
+                        completion.await;
+                    }
+                };
+                run_before_review_deadline(deadline, /*external_cancel*/ None, finish)
+                    .await
+                    .map_err(|_| {
+                        anyhow!("timed out draining guardian review session after interrupt")
+                    })?;
+            }
             if matches!(
                 event.msg,
                 EventMsg::TurnAborted(_) | EventMsg::TurnComplete(_)
@@ -1540,6 +1668,10 @@ async fn interrupt_and_drain_turn(
 }
 
 #[cfg(test)]
+#[path = "review_session_completion_tests.rs"]
+mod completion_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use codex_protocol::openai_models::AutoReviewMessages;
@@ -1550,12 +1682,14 @@ mod tests {
     use codex_protocol::protocol::TurnAbortedEvent;
     use codex_protocol::protocol::TurnCompleteEvent;
 
-    async fn test_review_session() -> (
+    #[cfg(feature = "source16d-client-v1")]
+    pub(super) async fn test_review_session_source16d() -> (
         GuardianReviewSession,
         async_channel::Sender<Event>,
         async_channel::Receiver<Submission>,
     ) {
-        let (session, _turn, _rx) = crate::session::tests::make_session_and_context_with_rx().await;
+        let (session, _turn, _rx) =
+            crate::session::tests::make_source16d_session_and_context_with_rx().await;
         let (tx_sub, rx_sub) = async_channel::bounded(4);
         let (tx_event, rx_event) = async_channel::unbounded();
         let (_agent_status_tx, agent_status) =
@@ -1570,6 +1704,8 @@ mod tests {
             GuardianReviewSession {
                 session,
                 io: SessionIo {
+                    terminal_publications: Default::default(),
+                    event_delivery: Default::default(),
                     tx_sub,
                     rx_event,
                     agent_status,
@@ -1591,7 +1727,50 @@ mod tests {
         )
     }
 
-    fn turn_complete_event(
+    pub(super) async fn test_review_session() -> (
+        GuardianReviewSession,
+        async_channel::Sender<Event>,
+        async_channel::Receiver<Submission>,
+    ) {
+        let (session, _turn, _rx) = crate::session::tests::make_session_and_context_with_rx().await;
+        let (tx_sub, rx_sub) = async_channel::bounded(4);
+        let (tx_event, rx_event) = async_channel::unbounded();
+        let (_agent_status_tx, agent_status) =
+            tokio::sync::watch::channel(AgentStatus::PendingInit);
+        let reuse_key = GuardianReviewSessionReuseKey::from_spawn_config(
+            session.get_config().await.as_ref(),
+            session.user_instructions().await,
+            session.clone_history().await.history_version(),
+        );
+
+        (
+            GuardianReviewSession {
+                session,
+                io: SessionIo {
+                    terminal_publications: Default::default(),
+                    event_delivery: Default::default(),
+                    tx_sub,
+                    rx_event,
+                    agent_status,
+                    session_loop_termination: crate::session::completed_session_loop_termination(),
+                },
+                cancel_token: CancellationToken::new(),
+                reuse_key,
+                review_lock: Semaphore::new(/*permits*/ 1),
+                state: Mutex::new(GuardianReviewState {
+                    prior_review_count: 0,
+                    last_reviewed_transcript_cursor: None,
+                    last_admitted_node_repl_response_sequence: 0,
+                    pending_node_repl_evidence_admission: None,
+                    last_committed_fork_snapshot: None,
+                }),
+            },
+            tx_event,
+            rx_sub,
+        )
+    }
+
+    pub(super) fn turn_complete_event(
         turn_id: &str,
         last_agent_message: Option<&str>,
         time_to_first_token_ms: Option<i64>,
@@ -1623,7 +1802,7 @@ mod tests {
         }
     }
 
-    async fn test_review_params() -> GuardianReviewSessionParams {
+    pub(super) async fn test_review_params() -> GuardianReviewSessionParams {
         let (session, turn) = crate::session::tests::make_session_and_context().await;
         let model = turn.model_info.slug.clone();
         let reasoning_effort = turn.reasoning_effort.clone();
@@ -2047,6 +2226,46 @@ mod tests {
                 BUNDLED_GUARDIAN_POLICY_TEMPLATE,
             ))
         );
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn run_before_review_deadline_rejects_ready_result_after_deadline() {
+        let mut polled = false;
+        let outcome = run_before_review_deadline(
+            tokio::time::Instant::now() - Duration::from_secs(1),
+            /*external_cancel*/ None,
+            async {
+                polled = true;
+            },
+        )
+        .await;
+
+        assert!(matches!(
+            outcome,
+            Err(GuardianReviewSessionOutcome::TimedOut)
+        ));
+        assert!(!polled, "expired review work must not be polled");
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn run_before_review_deadline_aborts_before_polling_ready_result() {
+        let cancel_token = CancellationToken::new();
+        cancel_token.cancel();
+        let mut polled = false;
+        let outcome = run_before_review_deadline(
+            tokio::time::Instant::now() + Duration::from_secs(60),
+            Some(&cancel_token),
+            async {
+                polled = true;
+            },
+        )
+        .await;
+
+        assert!(matches!(
+            outcome,
+            Err(GuardianReviewSessionOutcome::Aborted)
+        ));
+        assert!(!polled, "cancelled review work must not be polled");
     }
 
     #[tokio::test(flavor = "current_thread")]
@@ -2540,3 +2759,7 @@ mod tests {
         assert!(review_session.io.rx_event.try_recv().is_err());
     }
 }
+
+#[cfg(test)]
+#[path = "review_deadline_tests.rs"]
+mod review_deadline_tests;

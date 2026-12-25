@@ -1,0 +1,14 @@
+diff --git a/codex-rs/exec-server/tests/support/session_resume.rs b/codex-rs/exec-server/tests/common/session_resume.rs
+similarity index 100%
+rename from codex-rs/exec-server/tests/support/session_resume.rs
+rename to codex-rs/exec-server/tests/common/session_resume.rs
+--- a/codex-rs/exec-server/tests/process.rs
++++ b/codex-rs/exec-server/tests/process.rs
+@@ -1,6 +1,6 @@
+ mod common;
+ 
+-#[path = "support/session_resume.rs"]
++#[path = "common/session_resume.rs"]
+ mod session_resume;
+ 
+ use std::collections::HashMap;

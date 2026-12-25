@@ -18,7 +18,10 @@ use super::RolloutLineageSegment;
 #[tokio::test]
 async fn resolves_nested_lineage_with_empty_intermediate_segments() {
     let home = TempDir::new().expect("temp dir");
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
     let root = ThreadId::default();
     let middle = ThreadId::default();
     let child = ThreadId::default();
@@ -75,7 +78,10 @@ async fn resolves_nested_lineage_with_empty_intermediate_segments() {
 #[tokio::test]
 async fn resolves_archived_ancestors() {
     let home = TempDir::new().expect("temp dir");
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
     let root = ThreadId::default();
     let child = ThreadId::default();
     let root_path = write_rollout_under(
@@ -106,7 +112,10 @@ async fn resolves_archived_ancestors() {
 #[tokio::test]
 async fn resolves_lineage_at_explicit_history_position() {
     let home = TempDir::new().expect("temp dir");
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
     let root = ThreadId::default();
     let child = ThreadId::default();
     let root_path = write_rollout(
@@ -153,7 +162,10 @@ async fn resolves_lineage_at_explicit_history_position() {
 #[tokio::test]
 async fn rejects_missing_cycles_and_out_of_bounds_offsets() {
     let home = TempDir::new().expect("temp dir");
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
     let missing_parent = ThreadId::default();
     let missing_child = ThreadId::default();
     write_rollout(

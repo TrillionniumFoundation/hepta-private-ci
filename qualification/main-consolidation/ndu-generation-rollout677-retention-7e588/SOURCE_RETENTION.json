@@ -1,0 +1,129 @@
+{
+  "schema": "ordinary-rust-ndu-rollout-source-retention/v1",
+  "original_tip": "67717aaa30e93b17896b74cf67b0d426f5037ce1",
+  "original_tree": "6b86d31aacb3f8b918f3f1b6a9dd52b5343b347a",
+  "original_parent": "f8c9419df6ddeb36ff8b522a50219981fb8d9345",
+  "reviewed_current": "b19a3cbca0eba6374c89c1e8c1691688abe78800",
+  "reviewed_current_tree": "fa20758aebb550831dd400d6cea45a61be077d91",
+  "source_decisions": [
+    {
+      "path": "codex-rs/hepta-ndu/GENERATION_ROLLOUT.md",
+      "decision": "Restore exact original protocol documentation; no model, attestation or authority claim.",
+      "original_blob": "4ca920a2ed30a8e4a67d81981aebf4bc9efb4c3c",
+      "original_sha256": "5e68a49b0a5dc60ef4d857236e7c6e49ae04fe71fa5da7db623fc74a18973dd2"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-generation-rollout.rs",
+      "decision": "Restore original bounded stdin/stdout adapter, with repository formatting only. Invoke existing policy-bound evaluator and emit authority-free advisory JSON.",
+      "original_blob": "f5fbd8fe58dfffe71ba82fe955117d1d11f39476",
+      "original_sha256": "8931035195eb25aa3e7b22302fccf7051809b471d4b57d73ea6037a4e35c6b28"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "decision": "Explicitly declare restored binary name/path for build metadata; preserve every prior manifest key and dependency. Existing Bazel macro consumes DEP_DATA binaries.",
+      "before_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "old_manifest_fields_unchanged": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+      "current_blob": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+      "decision": "Keep current implementation; original/current difference is two raw-argument comments."
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout_tests.rs",
+      "current_blob": "3573a3563a4d01de6092816b9402c446bb48f23c",
+      "decision": "Keep byte-identical original eight tests and their registration."
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "current_blob": "62c5cd7153de9d50b793e586c737519004dc7093",
+      "decision": "Keep current full library; all original modules/exports and later current features remain."
+    },
+    {
+      "path": "codex-rs/hepta-ndu/BUILD.bazel",
+      "current_blob": "61062234fe806ebb92fef76eb2f0d598295eed35",
+      "decision": "Keep existing codex_rust_crate macro unchanged."
+    }
+  ],
+  "pure_adapter_bounds": {
+    "input_bytes": 1048576,
+    "candidates": 128,
+    "utility_raw_q32": [
+      -4294967296,
+      4294967296
+    ],
+    "risk_raw_q32": [
+      0,
+      4294967296
+    ],
+    "modeled_units_max": 1000000,
+    "wall_nanoseconds_max": 86400000000000,
+    "required_modality_bits": "at least two of text/image/audio/video",
+    "authority": "DENY_ALL"
+  },
+  "review_scope": "Complete original five-path patch, both original lib versions, current five endpoints, current V2 evaluator/model/digest/Pareto, StableId/Digest32, and Bazel macro binary registration reviewed; original existing core preserved.",
+  "current_source_postimages": [
+    {
+      "path": "codex-rs/hepta-ndu/GENERATION_ROLLOUT.md",
+      "mode": "100644",
+      "blob": "4ca920a2ed30a8e4a67d81981aebf4bc9efb4c3c",
+      "bytes": 4203,
+      "sha256": "5e68a49b0a5dc60ef4d857236e7c6e49ae04fe71fa5da7db623fc74a18973dd2"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-generation-rollout.rs",
+      "mode": "100644",
+      "blob": "f5fbd8fe58dfffe71ba82fe955117d1d11f39476",
+      "bytes": 3608,
+      "sha256": "8931035195eb25aa3e7b22302fccf7051809b471d4b57d73ea6037a4e35c6b28"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "mode": "100644",
+      "blob": "c60ae101a27c04d65ecbea3766635b745938c6c6",
+      "bytes": 554,
+      "sha256": "ea3738a737f25377ac5b020972c93b4b3d7ae23049594867b80b30dfdadb8329"
+    }
+  ],
+  "retained_test_names": [
+    "completed_joint_rollout_reaches_actual_policy_bound_owner",
+    "high_utility_cannot_override_missing_required_output_or_hard_violation",
+    "modeled_units_and_physical_time_have_independent_hard_ceilings",
+    "frozen_scope_pins_and_per_row_scope_digest_reject_transplants",
+    "exact_abstain_is_required_and_cannot_be_a_hidden_generation",
+    "fabricated_zero_time_and_duplicate_support_are_not_admitted",
+    "replay_is_deterministic_but_changed_execution_changes_native_receipt",
+    "transport_rejects_ambiguous_numbers_extra_fields_and_empty_rows"
+  ],
+  "complete_original_ancestor_count": 33794,
+  "four_guard_intersections": {
+    "actual": [],
+    "pending": [],
+    "preserved": [],
+    "conservative": []
+  },
+  "normal_merge": {
+    "actual_exit": 1,
+    "tree": "3167232ebdb35b0ff8460ebed15ed9fdf358c369",
+    "resolved_tree": "6a9c076cad01e971fb82904ca027dea221ba3576",
+    "resolution": "Keep current core/tests/library; restore two missing original paths and declare the binary in Cargo."
+  },
+  "original_history_pack": {
+    "bytes": 18193,
+    "sha256": "29616d14488a36ebb52ba1483cac59cbf4548c7b4ae95615f59b0ea9574a2cc7",
+    "objects": 11,
+    "native_pack_id": "7187af9b4d96126453b7c146cba43d5f102612f8",
+    "strict_import_and_exact_verify": true
+  },
+  "qualification": {
+    "original_just_fmt_exit": 0,
+    "formatter_patch": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original_eight_tests_executed": false,
+    "build_or_bazel_producer_executed": false,
+    "model_or_effect_executed": false,
+    "current_ci_not_inherited": true
+  }
+}

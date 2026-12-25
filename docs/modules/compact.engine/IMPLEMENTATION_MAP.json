@@ -31,7 +31,8 @@
       "sourcePathExists": true,
       "designOperation": "compact",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "b274dbd32da5124aa4f2df9799b917df3f0d0c74"
     },
     {
       "operation": "build_qualified_candidate",
@@ -43,7 +44,8 @@
       "sourcePathExists": true,
       "designOperation": "build_qualified_candidate",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "1b0db3262a8190b15459a840eace34efd5d754be"
     },
     {
       "operation": "prove_compaction",
@@ -55,7 +57,8 @@
       "sourcePathExists": true,
       "designOperation": "prove_compaction",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "1b0db3262a8190b15459a840eace34efd5d754be"
     }
   ],
   "repositoryControlledGaps": [
@@ -79,5 +82,497 @@
   },
   "sourceRoot": [
     "codex-rs/hepta-compact-engine"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+    "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-compact-engine",
+    "codex-rs/hepta-compact-engine/src/lib.rs",
+    "codex-rs/hepta-compact-engine/src/qualified.rs",
+    "docs/modules/compact.engine/TECHNICAL.md"
+  ],
+  "retainedParentDeclarations": {
+    "scope": "verbatim parsed declarations from the two original Git parents; historical source identities and execution claims retain only their original scope; these records do not assert the merged candidate is qualified",
+    "current": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+        "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+      },
+      "laneId": "LANE-C-MEMORY",
+      "module": "compact.engine",
+      "owner": "cognitive-platform",
+      "deputy": "durability-kernel",
+      "technicalGuide": "docs/modules/compact.engine/TECHNICAL.md",
+      "declaredRoots": [
+        "codex-rs/hepta-compact-engine"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-compact-engine"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "not_composed",
+      "productionWriterState": "not_established",
+      "operations": [
+        {
+          "operation": "compact",
+          "nativeSymbol": "compact",
+          "sourcePath": "codex-rs/hepta-compact-engine/src/lib.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [],
+          "sourcePathExists": true,
+          "designOperation": "compact",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "161678d32c2df7e1816629b2a154fde608cc913a"
+        },
+        {
+          "operation": "build_qualified_candidate",
+          "nativeSymbol": "build_qualified_candidate",
+          "sourcePath": "codex-rs/hepta-compact-engine/src/qualified.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [],
+          "sourcePathExists": true,
+          "designOperation": "build_qualified_candidate",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "1b0db3262a8190b15459a840eace34efd5d754be"
+        },
+        {
+          "operation": "prove_compaction",
+          "nativeSymbol": "prove_compaction",
+          "sourcePath": "codex-rs/hepta-compact-engine/src/qualified.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [],
+          "sourcePathExists": true,
+          "designOperation": "prove_compaction",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "1b0db3262a8190b15459a840eace34efd5d754be"
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Bind every operation to an authenticated consumer callsite and owner store.",
+        "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic review",
+        "product execution and target-host qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRoot": [
+        "codex-rs/hepta-compact-engine"
+      ],
+      "mappingSourceIdentityMode": "exact_blob",
+      "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+      "observedAtHead": {
+        "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+        "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+      },
+      "observedSourcePaths": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/hepta-compact-engine",
+        "codex-rs/hepta-compact-engine/src/lib.rs",
+        "codex-rs/hepta-compact-engine/src/qualified.rs",
+        "docs/modules/compact.engine/TECHNICAL.md"
+      ]
+    },
+    "source16d": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "cbe6d722f7912c01f05dd9276f69d8ba61a99c81",
+        "tree": "92cffecc25eee581e127efc3e557ea277a25ac90"
+      },
+      "laneId": "LANE-C-MEMORY",
+      "module": "compact.engine",
+      "owner": "cognitive-platform",
+      "deputy": "durability-kernel",
+      "technicalGuide": "docs/modules/compact.engine/TECHNICAL.md",
+      "declaredRoots": [
+        "codex-rs/hepta-compact-engine"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-compact-engine"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "not_composed",
+      "productionWriterState": "not_established",
+      "operations": [
+        {
+          "operation": "compact",
+          "nativeSymbol": "compact",
+          "sourcePath": "codex-rs/hepta-compact-engine/src/lib.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [],
+          "sourcePathExists": true,
+          "designOperation": "compact",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "build_qualified_candidate",
+          "nativeSymbol": "build_qualified_candidate",
+          "sourcePath": "codex-rs/hepta-compact-engine/src/qualified.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [],
+          "sourcePathExists": true,
+          "designOperation": "build_qualified_candidate",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "prove_compaction",
+          "nativeSymbol": "prove_compaction",
+          "sourcePath": "codex-rs/hepta-compact-engine/src/qualified.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [],
+          "sourcePathExists": true,
+          "designOperation": "prove_compaction",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Bind every operation to an authenticated consumer callsite and owner store.",
+        "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic review",
+        "product execution and target-host qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRoot": [
+        "codex-rs/hepta-compact-engine"
+      ]
+    }
+  },
+  "consolidationNavigation": {
+    "schema": "hepta.module-consolidation-navigation.v1",
+    "defaultProfile": "Current",
+    "sourceParentProfile": "explicit historical profile where present; otherwise source location only, with no type-equivalence inference",
+    "profileBoundary": "Current default source behavior and all original Source declarations are retained. Shared paths identify source locations only; they do not transfer historical execution evidence or imply nominal compatibility.",
+    "finalCleanCommitObservation": {
+      "status": "pending",
+      "currentCandidateQualification": false,
+      "historicalQualificationRevalidated": false,
+      "requiredAction": "After the final clean consolidated commit, run the existing map migration and exact qualification verifier; keep all historical records scoped to their original identities."
+    },
+    "currentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "compact",
+        "originalSourcePath": "codex-rs/hepta-compact-engine/src/lib.rs",
+        "originalNativeSymbol": "compact",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-compact-engine/src/lib.rs",
+            "mode": "100644",
+            "blob": "b274dbd32da5124aa4f2df9799b917df3f0d0c74",
+            "sha256": "560f07aa73c1ee798b3fe8d5603bc85c7546e06304a7815afca5508ddaf001c9",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "compact",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-compact-engine/src/lib.rs",
+            "mode": "100644",
+            "blob": "b274dbd32da5124aa4f2df9799b917df3f0d0c74",
+            "sha256": "560f07aa73c1ee798b3fe8d5603bc85c7546e06304a7815afca5508ddaf001c9",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "compact",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "build_qualified_candidate",
+        "originalSourcePath": "codex-rs/hepta-compact-engine/src/qualified.rs",
+        "originalNativeSymbol": "build_qualified_candidate",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-compact-engine/src/qualified.rs",
+            "mode": "100644",
+            "blob": "1b0db3262a8190b15459a840eace34efd5d754be",
+            "sha256": "96b848a3d56121728e8169437927c868aa78cecbb92af72cce1d97c00de5d5e8",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "build_qualified_candidate",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-compact-engine/src/source16d_v1/qualified.rs",
+            "mode": "100644",
+            "blob": "d5e6fcb4594eeb5ea5e92097482f6fbc30549b54",
+            "sha256": "54bc18bb04c177c196775631bc633a410eb6e62dca084a4d511428b38fc1aaab",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "build_qualified_candidate",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-compact-engine/src/source16d_v1/qualified.rs",
+            "mode": "100644",
+            "blob": "d5e6fcb4594eeb5ea5e92097482f6fbc30549b54",
+            "sha256": "54bc18bb04c177c196775631bc633a410eb6e62dca084a4d511428b38fc1aaab",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "build_qualified_candidate",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-compact-engine/src/qualified.rs",
+            "mode": "100644",
+            "blob": "1b0db3262a8190b15459a840eace34efd5d754be",
+            "sha256": "96b848a3d56121728e8169437927c868aa78cecbb92af72cce1d97c00de5d5e8",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "build_qualified_candidate",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "prove_compaction",
+        "originalSourcePath": "codex-rs/hepta-compact-engine/src/qualified.rs",
+        "originalNativeSymbol": "prove_compaction",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-compact-engine/src/qualified.rs",
+            "mode": "100644",
+            "blob": "1b0db3262a8190b15459a840eace34efd5d754be",
+            "sha256": "96b848a3d56121728e8169437927c868aa78cecbb92af72cce1d97c00de5d5e8",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "prove_compaction",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-compact-engine/src/source16d_v1/qualified.rs",
+            "mode": "100644",
+            "blob": "d5e6fcb4594eeb5ea5e92097482f6fbc30549b54",
+            "sha256": "54bc18bb04c177c196775631bc633a410eb6e62dca084a4d511428b38fc1aaab",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "prove_compaction",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-compact-engine/src/source16d_v1/qualified.rs",
+            "mode": "100644",
+            "blob": "d5e6fcb4594eeb5ea5e92097482f6fbc30549b54",
+            "sha256": "54bc18bb04c177c196775631bc633a410eb6e62dca084a4d511428b38fc1aaab",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "prove_compaction",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-compact-engine/src/qualified.rs",
+            "mode": "100644",
+            "blob": "1b0db3262a8190b15459a840eace34efd5d754be",
+            "sha256": "96b848a3d56121728e8169437927c868aa78cecbb92af72cce1d97c00de5d5e8",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "prove_compaction",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      }
+    ],
+    "sourceParentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "compact",
+        "originalSourcePath": "codex-rs/hepta-compact-engine/src/lib.rs",
+        "originalNativeSymbol": "compact",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-compact-engine/src/lib.rs",
+            "mode": "100644",
+            "blob": "b274dbd32da5124aa4f2df9799b917df3f0d0c74",
+            "sha256": "560f07aa73c1ee798b3fe8d5603bc85c7546e06304a7815afca5508ddaf001c9",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "compact",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "build_qualified_candidate",
+        "originalSourcePath": "codex-rs/hepta-compact-engine/src/qualified.rs",
+        "originalNativeSymbol": "build_qualified_candidate",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-compact-engine/src/qualified.rs",
+            "mode": "100644",
+            "blob": "1b0db3262a8190b15459a840eace34efd5d754be",
+            "sha256": "96b848a3d56121728e8169437927c868aa78cecbb92af72cce1d97c00de5d5e8",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "build_qualified_candidate",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-compact-engine/src/source16d_v1/qualified.rs",
+            "mode": "100644",
+            "blob": "d5e6fcb4594eeb5ea5e92097482f6fbc30549b54",
+            "sha256": "54bc18bb04c177c196775631bc633a410eb6e62dca084a4d511428b38fc1aaab",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "build_qualified_candidate",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-compact-engine/src/source16d_v1/qualified.rs",
+            "mode": "100644",
+            "blob": "d5e6fcb4594eeb5ea5e92097482f6fbc30549b54",
+            "sha256": "54bc18bb04c177c196775631bc633a410eb6e62dca084a4d511428b38fc1aaab",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "build_qualified_candidate",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "prove_compaction",
+        "originalSourcePath": "codex-rs/hepta-compact-engine/src/qualified.rs",
+        "originalNativeSymbol": "prove_compaction",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-compact-engine/src/qualified.rs",
+            "mode": "100644",
+            "blob": "1b0db3262a8190b15459a840eace34efd5d754be",
+            "sha256": "96b848a3d56121728e8169437927c868aa78cecbb92af72cce1d97c00de5d5e8",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "prove_compaction",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-compact-engine/src/source16d_v1/qualified.rs",
+            "mode": "100644",
+            "blob": "d5e6fcb4594eeb5ea5e92097482f6fbc30549b54",
+            "sha256": "54bc18bb04c177c196775631bc633a410eb6e62dca084a4d511428b38fc1aaab",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "prove_compaction",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-compact-engine/src/source16d_v1/qualified.rs",
+            "mode": "100644",
+            "blob": "d5e6fcb4594eeb5ea5e92097482f6fbc30549b54",
+            "sha256": "54bc18bb04c177c196775631bc633a410eb6e62dca084a4d511428b38fc1aaab",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "prove_compaction",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      }
+    ],
+    "pendingExternalPaths": []
+  },
+  "sourceObservationRequirements": [
+    "Final clean consolidated commit observation and exact source-object verification remain pending; historical observations were not renewed by this merge."
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-compact-engine",
+      "object": "92a37a71326bde6ecb3c3d235d46487aef32cb89"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/lib.rs",
+      "object": "b274dbd32da5124aa4f2df9799b917df3f0d0c74"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/qualified.rs",
+      "object": "1b0db3262a8190b15459a840eace34efd5d754be"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/source16d_v1/qualified.rs",
+      "object": "d5e6fcb4594eeb5ea5e92097482f6fbc30549b54"
+    },
+    {
+      "path": "docs/modules/compact.engine/TECHNICAL.md",
+      "object": "c96cf37517a406cb4ce83bdcff6df5d3418cee37"
+    }
   ]
 }

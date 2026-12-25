@@ -1,0 +1,300 @@
+{
+  "schema": "hepta-d3-terminal-failure-evidence-v1",
+  "source": {
+    "commit": "31df130de5c5244cff52ffc1c8f8b22b59f30b6e",
+    "tree": "6c36332858d88deb790ae09925be02170a3c613b",
+    "product": "d124eb77381dca419a0ceba49167fe251171da82",
+    "selected_raw_sources": 553,
+    "source_pins": 76,
+    "complete_git_tree_entries": 12760,
+    "complete_git_tree_truncated": false
+  },
+  "execution": {
+    "run": 46738735141,
+    "attempt": 1,
+    "job": 142969669362,
+    "platform": "ubuntu-24.04",
+    "conclusion": "failure",
+    "artifact": 15536899472,
+    "original_zip": {
+      "bytes": 2764774,
+      "git_blob": "598ff73f9c76a90bd224ea3f07555e4b9632104d",
+      "sha256": "4590ee3cd5bb8cbf58f9ea610e6865596900e38dbc82367ec0d07a36e989c271"
+    },
+    "archive_members": 600,
+    "original_manifest_files": 597
+  },
+  "ordinary": {
+    "failed": 0,
+    "ignored": 18,
+    "inventory": 1245,
+    "passed": 1227,
+    "required_passed": 31,
+    "seconds": "  99.489s",
+    "suite_count": 43
+  },
+  "explicit": [
+    {
+      "case": "dev_owner_rpc_cross_uid_state_and_revocation",
+      "failed": 0,
+      "passed": 1
+    },
+    {
+      "case": "dev_native_memory_real_owner_serializes_writes_and_revokes",
+      "failed": 1,
+      "log": {
+        "bytes": 16952,
+        "git_blob": "c83753832e699d6f0b452c8b209bcf040bf4070a",
+        "sha256": "e07e580345fb0483cf6f8307ce8630a0aa068ff3e8a08e2f7b63b8722e8ed30e"
+      },
+      "passed": 0
+    }
+  ],
+  "not_reached": [
+    "dev_native_memory_wrong_initial_cut_stays_pending_without_write",
+    "native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory",
+    "just fix",
+    "final just fmt"
+  ],
+  "diagnostic_summary": {
+    "results_in_logical_input_order": [
+      "before_begin.host_state",
+      "after_memory_return.generation"
+    ],
+    "two_original_results_retained": true,
+    "two_original_synthetic_inputs_retained": true,
+    "owner_revision": 4,
+    "owner_phase": "Pending RememberNativeRecord",
+    "last_ack_kind": "Bootstrap",
+    "active_copy_counts": {
+      "sources": 1,
+      "memories": 1,
+      "kg_nodes": 0,
+      "kg_edges": 0
+    },
+    "observed_record": "One revision-1 Provisional Memory row has the second original input content SHA.",
+    "record_ack_confirmed": false,
+    "unknown_write_retried": false,
+    "raw_database_bytes_retained": false,
+    "raw_signed_reply_retained": false,
+    "full_canonical_cut_computed": false,
+    "previous_d2_commit_outcome": "UNKNOWN; D3 is a separate execution."
+  },
+  "binaries": {
+    "frozen": 49,
+    "initial": 6,
+    "initial_to_freeze_changed": [
+      "codex-hepta-agentd",
+      "hepta-agentd-browser",
+      "hepta-dev-memory-owner",
+      "hepta-infer-worker",
+      "test_final_use_issuer"
+    ],
+    "other_executable_bytes_retained": false,
+    "retained_issuer": {
+      "bytes": 510480,
+      "git_blob": "220b5c4577139ffd225ea8044284335bcaab5eec",
+      "sha256": "64f858c05dcbd05718e232fb48f87283e74d974b93a73410a97d7fc0746dac40"
+    },
+    "unchanged_after_each_reached_native_phase": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "just",
+        "fmt",
+        "--check",
+        "--base",
+        "674d37b241e814ec241f95dc234a355da1db7fe8"
+      ],
+      "child_cpu_seconds": 0.7062250000000001,
+      "environment_overrides": {},
+      "exit_code": 0,
+      "name": "preflight-format",
+      "wall_seconds": 1.0159499390000022
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "-p",
+        "codex-hepta-agentd",
+        "--bin",
+        "codex-hepta-agentd",
+        "--bin",
+        "hepta-agentd-browser",
+        "--bin",
+        "hepta-dev-memory-owner",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--bin",
+        "test_final_use_issuer",
+        "--bin",
+        "hepta-infer-worker"
+      ],
+      "child_cpu_seconds": 808.071134,
+      "environment_overrides": {},
+      "exit_code": 0,
+      "name": "fixture-binaries",
+      "wall_seconds": 419.286248275
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-c",
+        "import subprocess,sys; f=open(sys.argv[1],'xb'); sys.exit(subprocess.call(sys.argv[2:],stdout=f))",
+        "/home/runner/work/_temp/dev-native-owner-worker-native-e3/CARGO_METADATA.json",
+        "cargo",
+        "metadata",
+        "--locked",
+        "--no-deps",
+        "--format-version=1"
+      ],
+      "child_cpu_seconds": 0.10137000000005969,
+      "environment_overrides": {},
+      "exit_code": 0,
+      "name": "cargo-metadata",
+      "wall_seconds": 0.11428477900000189
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-c",
+        "import subprocess,sys; f=open(sys.argv[1],'xb'); sys.exit(subprocess.call(sys.argv[2:],stdout=f))",
+        "/home/runner/work/_temp/dev-native-owner-worker-native-e3/NEXTEST_INVENTORY.json",
+        "cargo",
+        "nextest",
+        "list",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-skills-extension",
+        "-p",
+        "codex-utils-pty",
+        "-p",
+        "codex-http-client",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-memory",
+        "--cargo-metadata",
+        "/home/runner/work/_temp/dev-native-owner-worker-native-e3/CARGO_METADATA.json",
+        "--message-format",
+        "json"
+      ],
+      "child_cpu_seconds": 620.274501,
+      "environment_overrides": {
+        "CODEX_REPO_ROOT": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject",
+        "JUST_SHELL": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/scripts/just-shell.py",
+        "NEXTEST_PROFILE": "local",
+        "RUST_MIN_STACK": "8388608"
+      },
+      "exit_code": 0,
+      "name": "complete-test-inventory",
+      "wall_seconds": 297.92029942799996
+    },
+    {
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-skills-extension",
+        "-p",
+        "codex-utils-pty",
+        "-p",
+        "codex-http-client",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-memory",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "child_cpu_seconds": 152.14265700000007,
+      "environment_overrides": {},
+      "exit_code": 0,
+      "name": "complete-seven-original-packages",
+      "wall_seconds": 102.07352790699997
+    },
+    {
+      "argv": [
+        "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/deps/dev_memory_owner_rpc-14a3452a7c1240dc",
+        "--exact",
+        "dev_owner_rpc_cross_uid_state_and_revocation",
+        "--ignored",
+        "--nocapture"
+      ],
+      "child_cpu_seconds": 0.2324699999997506,
+      "environment_overrides": {
+        "CARGO_BIN_EXE_codex-hepta-agentd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/codex-hepta-agentd",
+        "CARGO_BIN_EXE_hepta-agentd-browser": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/hepta-agentd-browser",
+        "CARGO_BIN_EXE_hepta-dev-memory-owner": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/hepta-dev-memory-owner",
+        "CARGO_BIN_EXE_hepta-infer-worker": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/hepta-infer-worker",
+        "CARGO_BIN_EXE_test_final_use_issuer": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/test_final_use_issuer",
+        "RUST_MIN_STACK": "8388608"
+      },
+      "exit_code": 0,
+      "name": "explicit-parent-0",
+      "wall_seconds": 0.264390896000009
+    },
+    {
+      "argv": [
+        "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/deps/dev_native_memory_owner-c05ab3dcf05c8794",
+        "--exact",
+        "dev_native_memory_real_owner_serializes_writes_and_revokes",
+        "--ignored",
+        "--nocapture"
+      ],
+      "child_cpu_seconds": 0.7881559999999581,
+      "environment_overrides": {
+        "CARGO_BIN_EXE_codex-hepta-agentd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/codex-hepta-agentd",
+        "CARGO_BIN_EXE_hepta-agentd-browser": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/hepta-agentd-browser",
+        "CARGO_BIN_EXE_hepta-dev-memory-owner": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/hepta-dev-memory-owner",
+        "CARGO_BIN_EXE_hepta-infer-worker": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/hepta-infer-worker",
+        "CARGO_BIN_EXE_test_final_use_issuer": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/test_final_use_issuer",
+        "RUST_MIN_STACK": "8388608"
+      },
+      "exit_code": 101,
+      "name": "explicit-parent-1",
+      "wall_seconds": 0.8157128400000602
+    }
+  ],
+  "wrapper_wall_seconds": 833.621052188,
+  "cost_scope": "Seven complete original packages followed by four exact same-binary privileged parents. Every active inventory case must pass once; all original and explicit privileged ignored identities retained. No filters on complete packages, zero retries, two threads, unchanged original per-test deadlines. Waited child CPU and wrapper wall exclude checkout/tool setup and are not billable useful-learning or performance evidence.",
+  "reader": {
+    "git_blob": "4cbcd7325d37d0c588bd4368d7a7cc9612a83d33",
+    "actual_exit_code": 0,
+    "first_execution_passed": true,
+    "native_qualification_passed": false,
+    "archived_code_or_native_execution": false
+  },
+  "custody": {
+    "network_reader_job": "1a233697ee3-50d7-8ec",
+    "network_reader_exit_code": 0,
+    "artifact_downloads": 1,
+    "transfer_chunks": 43,
+    "original_zip_git_blob": "598ff73f9c76a90bd224ea3f07555e4b9632104d"
+  },
+  "source_fix_scope": "Generation-domain repairs are handled by a later separate source epoch; none are included here.",
+  "blob_policy": {
+    "baseline": "9375b49c2739ae9adacfefd38ded9e88bb865541",
+    "default_limit_bytes": 512000,
+    "new_exact_exception": "qualification/dev-native-owner-d3-terminal-20261201-fadf/ORIGINAL.zip",
+    "no_checker_change": true
+  }
+}

@@ -115,6 +115,7 @@ mod unix {
         grant: SignedFinalUseGrant,
         approval: SignedFinalUseApproval,
         approver: SigningKey,
+        callback_count: Arc<AtomicU64>,
         _state: tempfile::TempDir,
     }
 
@@ -127,6 +128,14 @@ mod unix {
             Duration::from_millis(50),
         )
         .unwrap();
+        fixture_with_client(client, request_consumer, registered_consumer)
+    }
+
+    fn fixture_with_client(
+        client: BaoClient,
+        request_consumer: &str,
+        registered_consumer: &str,
+    ) -> Fixture {
         let request = BaoReadRequest {
             subject_id: "agent-one".into(),
             consumer_id: request_consumer.into(),
@@ -186,8 +195,17 @@ mod unix {
             distributor.verifying_key().to_bytes(),
         )
         .unwrap();
-        let consumer =
-            RegisteredBaoConsumer::new(registered_consumer.into(), Arc::new(|_| Ok(()))).unwrap();
+        let callback_count = Arc::new(AtomicU64::default());
+        let called = Arc::clone(&callback_count);
+        let consumer = RegisteredBaoConsumer::new(
+            registered_consumer.into(),
+            Arc::new(move |secret| {
+                assert_eq!(secret, b"expected-secret");
+                called.fetch_add(/*val*/ 1, Ordering::SeqCst);
+                Ok(())
+            }),
+        )
+        .unwrap();
         let host = BaoFinalUseHost::new(
             authority,
             approval_verifier,
@@ -230,8 +248,42 @@ mod unix {
             grant,
             approval,
             approver,
+            callback_count,
             _state: state,
         }
+    }
+
+    #[tokio::test]
+    async fn registered_current_claim_delivers_through_the_enrolled_consumer() {
+        let body = serde_json::json!({
+            "data": {"data": {"value": "expected-secret"}, "metadata": {"version": 1}}
+        })
+        .to_string();
+        let (endpoint, ca, task) = delayed_server(body, || {}).await.unwrap();
+        let client = BaoClient::new(
+            &endpoint,
+            ca.as_bytes(),
+            BaoToken::new("fixture-provider-token".into()).unwrap(),
+            Duration::from_secs(2),
+        )
+        .unwrap();
+        let fixture = fixture_with_client(client, "model-provider", "model-provider");
+        let receipt = fixture
+            .host
+            .consume_kv_v2(
+                &fixture.client,
+                &fixture.grant,
+                &fixture.approval,
+                &fixture.request,
+            )
+            .await
+            .unwrap();
+        assert_eq!(
+            receipt.secret_sha256,
+            fixture.request.expected_secret_sha256
+        );
+        assert_eq!(fixture.callback_count.load(Ordering::SeqCst), 1);
+        task.await.unwrap().unwrap();
     }
 
     #[tokio::test]
@@ -254,13 +306,14 @@ mod unix {
     #[tokio::test]
     async fn feed_expiry_during_provider_io_denies_final_consumer_entry() {
         const SECRET: &str = "registered-secret";
-        let clock = Arc::new(ManualClock::new(10_000));
+        let clock = Arc::new(ManualClock::new(/*now_unix_ms*/ 10_000));
         let advance_clock = Arc::clone(&clock);
         let body = serde_json::json!({"data":{"data":{"value":SECRET},"metadata":{"version":1}}})
             .to_string();
-        let (endpoint, ca, task) = delayed_server(body, move || advance_clock.set(11_000))
-            .await
-            .unwrap();
+        let (endpoint, ca, task) =
+            delayed_server(body, move || advance_clock.set(/*now_unix_ms*/ 11_000))
+                .await
+                .unwrap();
         let client = BaoClient::new(
             &endpoint,
             ca.as_bytes(),
@@ -351,8 +404,8 @@ mod unix {
                 revision: 2,
                 revoked_grant_ids: BTreeSet::new(),
             },
-            9_500,
-            10_500,
+            /*issued_at_unix_ms*/ 9_500,
+            /*expires_at_unix_ms*/ 10_500,
         );
         let update = SignedFinalUseRevocationUpdate {
             signature: distributor

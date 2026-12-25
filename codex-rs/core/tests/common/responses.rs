@@ -5,6 +5,7 @@ use std::sync::Arc;
 use std::sync::Mutex;
 use std::time::Duration;
 
+use anyhow::Context;
 use anyhow::Result;
 use base64::Engine;
 use codex_protocol::models::ContentItem;
@@ -35,13 +36,22 @@ use wiremock::http::HeaderValue;
 use wiremock::matchers::method;
 use wiremock::matchers::path_regex;
 
-#[derive(Debug, Clone)]
+#[cfg(test)]
+#[path = "responses_matcher_tests.rs"]
+mod matcher_tests;
+
+#[path = "responses_websocket_concurrent.rs"]
+mod websocket_concurrent;
+
+pub use websocket_concurrent::start_concurrent_websocket_server;
+
+#[derive(Debug, Clone, Default)]
 pub struct ResponseMock {
     requests: Arc<Mutex<Vec<ResponsesRequest>>>,
 }
 
 impl ResponseMock {
-    fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             requests: Arc::new(Mutex::new(Vec::new())),
         }
@@ -309,6 +319,58 @@ impl ResponsesRequest {
                             .all(|(actual, expected)| actual.as_str() == Some(*expected))
                 })
         })
+    }
+
+    /// Matches captured function and custom-tool outputs to actual persisted outputs in order.
+    /// The comparison ignores transport metadata; neither history nor captured requests is edited.
+    pub async fn durable_tool_outputs(
+        &self,
+        thread: &codex_core::CodexThread,
+    ) -> Result<Vec<Value>> {
+        thread.flush_rollout().await?;
+        let history = thread.load_history(/*include_archived*/ true).await?;
+        let mut local_outputs = Vec::new();
+        for item in history.items {
+            let persisted = serde_json::to_value(item)?;
+            if persisted["type"] == "response_item"
+                && matches!(
+                    persisted["payload"]["type"].as_str(),
+                    Some("function_call_output" | "custom_tool_call_output")
+                )
+            {
+                local_outputs.push(persisted["payload"].clone());
+            }
+        }
+        let mut cursor = 0;
+        self.input()
+            .into_iter()
+            .filter(|item| {
+                matches!(
+                    item["type"].as_str(),
+                    Some("function_call_output" | "custom_tool_call_output")
+                )
+            })
+            .enumerate()
+            .map(|(wire_index, wire)| {
+                let wire =
+                    strip_response_item_ids_from_json(strip_metadata_from_json(wire));
+                let (offset, local) = local_outputs[cursor..]
+                    .iter()
+                    .enumerate()
+                    .find(|(_, local)| {
+                        strip_response_item_ids_from_json(strip_metadata_from_json(
+                            (*local).clone(),
+                        )) == wire
+                    })
+                    .with_context(|| {
+                        format!(
+                            "request tool output {wire_index} has no ordered persisted semantic match"
+                        )
+                    })?;
+                cursor += offset + 1;
+                Ok(local.clone())
+            })
+            .collect()
     }
 
     pub fn inputs_of_type(&self, ty: &str) -> Vec<Value> {
@@ -1069,8 +1131,12 @@ pub async fn mount_response_once_match<M>(
 where
     M: wiremock::Match + Send + Sync + 'static,
 {
-    let (mock, response_mock) = base_mock();
-    mock.and(matcher)
+    let response_mock = ResponseMock::new();
+    Mock::given(method("POST"))
+        .and(path_regex(".*/responses$"))
+        .and(matcher)
+        // Record only requests accepted by every semantic matcher.
+        .and(response_mock.clone())
         .respond_with(response)
         .up_to_n_times(1)
         .mount(server)
@@ -1106,13 +1172,7 @@ pub async fn mount_sse_once_match<M>(server: &MockServer, matcher: M, body: Stri
 where
     M: wiremock::Match + Send + Sync + 'static,
 {
-    let (mock, response_mock) = base_mock();
-    mock.and(matcher)
-        .respond_with(sse_response(body))
-        .up_to_n_times(1)
-        .mount(server)
-        .await;
-    response_mock
+    mount_response_once_match(server, matcher, sse_response(body)).await
 }
 
 pub async fn mount_sse_once(server: &MockServer, body: String) -> ResponseMock {

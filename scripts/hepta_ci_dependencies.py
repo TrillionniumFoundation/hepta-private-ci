@@ -28,6 +28,14 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Iterable
 
+try:
+    from scripts.hepta_ci_module_paths import literal_module_paths
+except ModuleNotFoundError as error:
+    if error.name != "scripts":
+        raise
+    from hepta_ci_module_paths import literal_module_paths
+
+
 OID = re.compile(r"[0-9a-f]{40}\Z")
 WORKSPACE = "codex-rs"
 SHARED = {
@@ -198,9 +206,7 @@ INCLUDE_LITERAL = re.compile(
 )
 
 
-MODULE_PATH = re.compile(r"#\s*\[\s*(?:r#)?path\s*=")
 OUTLINED_MODULE = re.compile(r"\bmod\s+(?:r#)?([A-Za-z_][A-Za-z0-9_]*)\s*;")
-INLINE_MODULE = re.compile(r"\bmod\s+(?:r#)?[A-Za-z_][A-Za-z0-9_]*\s*\{")
 
 
 def module_source_inputs(path: str, text: str, tracked: set[str]):
@@ -214,15 +220,11 @@ def module_source_inputs(path: str, text: str, tracked: set[str]):
     bounded discovery, not a replacement compiler or a proof of valid Rust.
     """
     targets = set()
-    opaque = bool(INLINE_MODULE.search(text)) and bool(MODULE_PATH.search(text))
-    opaque |= bool(re.search(r"#\s*\[\s*(?:r#)?cfg_attr\b", text)) and bool(
-        re.search(r"\bpath\s*=", text)
-    )
+    literals, opaque = literal_module_paths(text)
     directory = posixpath.dirname(path)
-    for attribute in MODULE_PATH.finditer(text):
-        start = re.compile(r"\s*").match(text, attribute.end()).end()
-        literal = INCLUDE_LITERAL.match(text, start)
-        if literal is None or not re.match(r"\s*\]", text[literal.end() :]):
+    for spelling in literals:
+        literal = INCLUDE_LITERAL.fullmatch(spelling)
+        if literal is None:
             opaque = True
             continue
         try:
@@ -691,6 +693,34 @@ def plan(
     )
 
 
+def deterministic_shard(selected: dict, index: int, count: int) -> dict:
+    """Partition the complete exact-graph set without dropping any native test."""
+    if (
+        type(index) is not int
+        or type(count) is not int
+        or not 1 <= count <= 4
+        or not 0 <= index < count
+    ):
+        raise ValueError("invalid bounded Cargo impact shard")
+    packages = selected["packages"]
+    if packages != sorted(set(packages)):
+        raise ValueError("noncanonical full Cargo impact package list")
+    if selected["full_workspace"] and count != 1:
+        raise ValueError("full workspace fallback cannot be silently sharded")
+    parts = [packages[i::count] for i in range(count)]
+    if sorted(p for part in parts for p in part) != packages:
+        raise ValueError("Cargo impact shards lost or duplicated packages")
+    return {
+        "index": index,
+        "count": count,
+        "packages": parts[index],
+        "full_selected_packages": len(packages),
+        "coverage_digest": hashlib.sha256(
+            json.dumps(packages, separators=(",", ":")).encode("utf-8")
+        ).hexdigest(),
+    }
+
+
 def execution_shard(selected: dict, index: int, count: int) -> dict:
     """Partition exact Cargo owners without narrowing a full-workspace fallback."""
     if not 1 <= count <= 4 or not 0 <= index < count:
@@ -713,20 +743,37 @@ def execution_shard(selected: dict, index: int, count: int) -> dict:
     }
 
 
-def execution_command(selected: dict, action: str) -> list[str] | None:
-    """Apply one exact-revision impact plan to each native check."""
+def execution_command(
+    selected: dict, action: str, *, shard: dict | None = None
+) -> list[str] | None:
+    """Apply one exact-revision impact plan to each native check.
+
+    An explicit bounded shard retains the original Source call contract. The
+    normal whole-workspace fallback remains intact on its first execution shard.
+    """
+    if shard is not None:
+        selected = {**selected, "packages": shard["packages"]}
     if action == "plan" or not selected["packages"]:
         return None
     packages = []
     if not selected["full_workspace"]:
         for package in selected["packages"]:
             packages.extend(["-p", package])
+    # hepta_ci_v8 resolves the production sandbox-enabled native artifact.
+    # Match that ABI only when this shard actually selects the wrapper crate;
+    # its optional default must remain unchanged for the release-pair canary.
+    features = (
+        ["--features", "codex-v8-poc/sandbox"]
+        if "codex-v8-poc" in selected["packages"]
+        else []
+    )
     if action == "test":
         return [
             "just",
             "test",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
         ]
     if action == "fmt":
         return [
@@ -743,9 +790,10 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
             "--all-targets",
+            *features,
             "--",
             "-D",
-            "clippy::correctness",
+            "warnings",
         ]
     raise ValueError("unknown native check")
 
@@ -785,7 +833,11 @@ def main() -> None:
     git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
     selected = plan(args.root, args.base, args.tested, force_full=args.full)
     try:
-        shard = execution_shard(selected, args.shard_index, args.shard_count)
+        shard = (
+            execution_shard(selected, args.shard_index, args.shard_count)
+            if selected["full_workspace"]
+            else deterministic_shard(selected, args.shard_index, args.shard_count)
+        )
     except ValueError as error:
         parser.error(str(error))
     payload = {"tested_sha": args.tested, "base_sha": args.base, **selected}
@@ -816,12 +868,46 @@ def main() -> None:
     if command is not None:
         environment = None
         if binary_plan:
+            preparation_failed = False
             try:
                 artifacts = runtime.build_binaries(
                     args.root / WORKSPACE, binary_plan, args.record_output
                 )
+            except BaseException as error:
+                preparation_failed = not isinstance(
+                    error, SystemExit
+                ) or error.code not in (None, 0)
+                raise
             finally:
-                git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+                try:
+                    git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+                except (OSError, subprocess.SubprocessError) as error:
+                    source_exit = (
+                        error.returncode
+                        if isinstance(error, subprocess.CalledProcessError)
+                        else 2
+                    )
+                    print(
+                        json.dumps(
+                            {
+                                "kind": "runtime_binary_source_check",
+                                "tested_sha": args.tested,
+                                "status": "failed",
+                                "source_unchanged": False if source_exit == 1 else None,
+                                "error_type": type(error).__name__,
+                                "preparation_failed": preparation_failed,
+                            },
+                            sort_keys=True,
+                        ),
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                    # The source gate still stops the suite. A secondary check
+                    # failure must not replace the original preparation failure.
+                    if not preparation_failed:
+                        raise SystemExit(
+                            source_exit if source_exit >= 0 else 128 - source_exit
+                        ) from error
             payload["runtime_binary_artifacts"] = artifacts
             git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
             text = json.dumps(payload, sort_keys=True) + "\n"

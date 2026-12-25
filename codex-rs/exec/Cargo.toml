@@ -21,6 +21,9 @@ path = "tests/all.rs"
 [lints]
 workspace = true
 
+[features]
+source16d-client-v1 = ["codex-core/source16d-client-v1", "codex-app-server-client/source16d-client-v1"]
+
 [dependencies]
 anyhow = { workspace = true }
 clap = { workspace = true, features = ["derive"] }

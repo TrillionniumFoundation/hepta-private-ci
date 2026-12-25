@@ -222,8 +222,8 @@ fn frozen_model_and_data_produce_signed_current_generation_policy_decision() {
     let objective_class_digest = digest("objective-class:read-only-intervention");
     let policy_digest = digest("policy:intuition-fast-v1");
     let scored = [
-        ("candidate:a", score(model, 65_536, 0)),
-        ("candidate:b", score(model, 131_072, 0)),
+        ("candidate:a", score(model, /*x_q16*/ 65_536, /*y_q16*/ 0)),
+        ("candidate:b", score(model, /*x_q16*/ 131_072, /*y_q16*/ 0)),
     ];
     let candidates = scored
         .into_iter()
@@ -256,7 +256,7 @@ fn frozen_model_and_data_produce_signed_current_generation_policy_decision() {
         policy_digest,
         policy_generation: 3,
         sequence: 7,
-        minimum_confidence: probability_ppm(600_000),
+        minimum_confidence: probability_ppm(/*ppm*/ 600_000),
         maximum_ece_ppm: 400_000,
         maximum_ood_false_acceptance_ppm: 50_000,
         risk_class: RiskClass::Low,
@@ -304,7 +304,7 @@ fn frozen_model_and_data_produce_signed_current_generation_policy_decision() {
         generation: 3,
         valid_from_sequence: 1,
         expires_after_sequence: 100,
-        minimum_confidence: probability_ppm(600_000),
+        minimum_confidence: probability_ppm(/*ppm*/ 600_000),
         maximum_ece_ppm: 400_000,
         maximum_ood_false_acceptance_ppm: 50_000,
         maximum_in_domain_score: probability_ppm(maximum_in_domain_ppm),
@@ -461,7 +461,7 @@ fn frozen_model_and_data_produce_signed_current_generation_policy_decision() {
                 runtime: &tampered_runtime,
             },
             &verifier,
-            150,
+            /*now*/ 150,
         )
         .is_err()
     );
@@ -480,7 +480,7 @@ fn frozen_model_and_data_produce_signed_current_generation_policy_decision() {
                 runtime: &wrong_role_runtime,
             },
             &verifier,
-            150,
+            /*now*/ 150,
         )
         .is_err()
     );
@@ -497,7 +497,7 @@ fn frozen_model_and_data_produce_signed_current_generation_policy_decision() {
                 runtime: &runtime_evidence,
             },
             &verifier,
-            201,
+            /*now*/ 201,
         )
         .is_err()
     );
@@ -570,7 +570,7 @@ fn frozen_model_and_data_produce_signed_current_generation_policy_decision() {
                 runtime: &revoked_runtime_evidence,
             },
             &revoked_verifier,
-            150,
+            /*now*/ 150,
         )
         .is_err()
     );
@@ -586,7 +586,7 @@ fn frozen_model_and_data_produce_signed_current_generation_policy_decision() {
             runtime: &runtime_evidence,
         },
         &verifier,
-        150,
+        /*now*/ 150,
     )
     .unwrap();
     assert_eq!(

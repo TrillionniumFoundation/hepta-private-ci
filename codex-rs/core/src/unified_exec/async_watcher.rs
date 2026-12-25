@@ -452,3 +452,7 @@ async fn resolve_aggregated_output(
 #[cfg(test)]
 #[path = "async_watcher_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "async_watcher_source16d_tests.rs"]
+mod source16d_original_tests;

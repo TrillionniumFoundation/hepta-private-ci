@@ -23,6 +23,7 @@ use core_test_support::responses::ev_completed;
 use core_test_support::responses::ev_response_created;
 use core_test_support::streaming_sse::StreamingSseChunk;
 use core_test_support::streaming_sse::start_streaming_sse_server;
+use core_test_support::streaming_sse::start_streaming_sse_server_with_response_header_gates;
 use core_test_support::test_codex::local;
 use core_test_support::test_codex::test_codex;
 use core_test_support::wait_for_event;
@@ -117,23 +118,34 @@ async fn recover_turn_if_idle_requires_hepta_turn_recovery_feature() {
 
 #[tokio::test]
 async fn recover_turn_if_idle_preserves_id_and_resumes_plan_mode() {
-    let server = responses::start_mock_server().await;
-    // Withhold headers as well as the body: an HTTP header can generate a
-    // provider event, which must revoke recovery just like an SSE body event.
-    let initial_response = responses::mount_response_once(
-        &server,
-        responses::sse_response(responses::sse(vec![
-            ev_response_created("resp-interrupted"),
-            ev_completed("resp-interrupted"),
-        ]))
-        .set_delay(Duration::from_secs(30)),
+    let (first_response_release, first_response_gate) = oneshot::channel();
+    // Hold the complete first response until interruption: even response headers
+    // produce a provider event and must revoke recovery.
+    let (server, _completions) = start_streaming_sse_server_with_response_header_gates(
+        vec![
+            vec![StreamingSseChunk {
+                gate: None,
+                body: responses::sse(vec![
+                    ev_response_created("resp-interrupted"),
+                    ev_completed("resp-interrupted"),
+                ]),
+            }],
+            vec![StreamingSseChunk {
+                gate: None,
+                body: responses::sse(vec![
+                    ev_response_created("resp-recovered"),
+                    ev_completed("resp-recovered"),
+                ]),
+            }],
+        ],
+        vec![Some(first_response_gate), None],
     )
     .await;
     let test = test_codex()
         .with_config(|config| {
             let _ = config.features.enable(Feature::HeptaTurnRecovery);
         })
-        .build_with_auto_env(&server)
+        .build_with_streaming_server(&server)
         .await
         .expect("build recovered turn session");
 
@@ -148,6 +160,10 @@ async fn recover_turn_if_idle_preserves_id_and_resumes_plan_mode() {
         }),
         ..Default::default()
     };
+    let original_plan_mode = plan_settings
+        .collaboration_mode
+        .clone()
+        .expect("original Plan settings");
     let initial_submission = test
         .codex
         .start_or_steer_turn(
@@ -156,16 +172,16 @@ async fn recover_turn_if_idle_preserves_id_and_resumes_plan_mode() {
         )
         .await
         .expect("initial turn should start");
+    assert_eq!(
+        test.codex.config_snapshot().await.collaboration_mode,
+        original_plan_mode
+    );
     let TurnInputSubmission::Started { turn_id } = initial_submission else {
         panic!("initial recovery fixture turn must start: {initial_submission:?}");
     };
-    timeout(Duration::from_secs(5), async {
-        while initial_response.requests().is_empty() {
-            tokio::time::sleep(Duration::from_millis(10)).await;
-        }
-    })
-    .await
-    .expect("initial turn should reach the model");
+    timeout(Duration::from_secs(5), server.wait_for_request_count(1))
+        .await
+        .expect("initial turn should reach the model");
     let rollout_path = test.codex.rollout_path().expect("recovery rollout path");
     let (rollout_items, _, parse_errors) =
         codex_rollout::RolloutRecorder::load_rollout_items(&rollout_path)
@@ -190,6 +206,19 @@ async fn recover_turn_if_idle_preserves_id_and_resumes_plan_mode() {
             )
         })
         .expect("Ready marker must be durable before physical sampling");
+    let last_recovery_state = rollout_items.iter().rev().find_map(|item| match item {
+        codex_rollout::RolloutItem::EventMsg(EventMsg::TurnRecoveryCandidate(marker))
+            if marker.turn_id == turn_id =>
+        {
+            Some(marker.state)
+        }
+        _ => None,
+    });
+    assert_eq!(
+        last_recovery_state,
+        Some(codex_protocol::protocol::TurnRecoveryCandidateState::Ready),
+        "no response headers or body may consume Ready before the interrupt"
+    );
     assert!(
         user_index < ready_index,
         "Ready must follow the durable original input"
@@ -212,6 +241,7 @@ async fn recover_turn_if_idle_preserves_id_and_resumes_plan_mode() {
         matches!(event, EventMsg::TurnAborted(_))
     })
     .await;
+    drop(first_response_release);
     let expected_epoch = timeout(Duration::from_secs(5), async {
         loop {
             if let Some(epoch) = test.codex.recovery_epoch_if_idle(&turn_id).await {
@@ -258,14 +288,21 @@ async fn recover_turn_if_idle_preserves_id_and_resumes_plan_mode() {
             if message == "turn recovery cannot override the interrupted turn settings"
     ));
 
-    let recovered_response = responses::mount_sse_once(
-        &server,
-        responses::sse(vec![
-            ev_response_created("resp-recovered"),
-            ev_completed("resp-recovered"),
-        ]),
-    )
-    .await;
+    assert_eq!(
+        test.codex.config_snapshot().await.collaboration_mode,
+        original_plan_mode
+    );
+    assert_eq!(
+        test.codex.recovery_epoch_if_idle(&turn_id).await,
+        Some(expected_epoch)
+    );
+    let physical_requests = server.requests().await;
+    assert_eq!(
+        physical_requests.len(),
+        1,
+        "rejected recovery must not send another response request"
+    );
+
     let submission = test
         .codex
         .recover_turn_if_idle(RecoverTurnRequest {
@@ -300,12 +337,22 @@ async fn recover_turn_if_idle_preserves_id_and_resumes_plan_mode() {
     })
     .await;
 
-    assert_eq!(initial_response.requests().len(), 1);
-    let recovered_request = recovered_response.single_request().body_json().to_string();
+    assert_eq!(
+        test.codex.config_snapshot().await.collaboration_mode,
+        original_plan_mode
+    );
+    let physical_requests = server.requests().await;
+    assert_eq!(
+        physical_requests.len(),
+        2,
+        "recovery must retain exactly the original and recovered response requests"
+    );
+    let recovered_request = String::from_utf8_lossy(&physical_requests[1]);
     assert_eq!(
         recovered_request.matches("recoverable user input").count(),
         1
     );
+    server.shutdown().await;
 }
 
 /// Concurrent submissions must start exactly one turn and steer the other message.
@@ -624,3 +671,6 @@ async fn start_or_steer_turn_requires_matching_active_output_schema() {
     assert!(!second_request.contains("rejected steer"));
     server.shutdown().await;
 }
+
+#[path = "turn_input_idle_terminalization.rs"]
+mod idle_terminalization;

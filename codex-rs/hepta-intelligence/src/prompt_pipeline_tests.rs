@@ -26,9 +26,9 @@ fn fixture() -> (
     SelectedPromptPortfolioV1,
     PromptExerciseRequestV1,
 ) {
-    let temp = tempfile::tempdir().expect("tempdir");
+    let temp = tempfile::tempdir().unwrap_or_else(|error| panic!("tempdir: {error:?}"));
     let (registry, tuple, _, _, _) = admitted_registry(&temp.path().join("registry"), b"payload:a");
-    let selected = canonical_selection(&registry, &tuple, 100);
+    let selected = canonical_selection(&registry, &tuple, /*now*/ 100);
     (
         temp,
         registry,
@@ -295,7 +295,7 @@ fn revocation_after_compilation_blocks_attachment_preparation() {
     let temp = tempfile::tempdir().expect("tempdir");
     let (mut registry, tuple, authority, signing_key, now) =
         admitted_registry(&temp.path().join("registry"), b"payload:a");
-    let selected = canonical_selection(&registry, &tuple, 100);
+    let selected = canonical_selection(&registry, &tuple, /*now*/ 100);
     let prepared = compile_exercised_prompt_context_v1(
         &registry,
         &selected.portfolio,

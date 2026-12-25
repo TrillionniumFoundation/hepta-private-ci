@@ -27,7 +27,6 @@ use core_test_support::responses;
 use core_test_support::skip_if_no_network;
 use pretty_assertions::assert_eq;
 use std::collections::HashMap;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 // Bazel CI can spend tens of seconds starting app-server subprocesses or
@@ -49,7 +48,7 @@ async fn turn_start_forwards_client_metadata_to_responses_request_v2() -> Result
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_provider_config("supports_websockets = false")
         .write(codex_home.path())?;
@@ -137,7 +136,7 @@ async fn turn_start_sends_fork_lineage_in_turn_metadata_for_thread_fork_v2() -> 
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_provider_config("supports_websockets = false")
         .write(codex_home.path())?;
@@ -218,7 +217,7 @@ async fn review_start_sends_parent_lineage_in_turn_metadata_for_thread_fork_v2()
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_provider_config("supports_websockets = false")
         .write(codex_home.path())?;
@@ -307,7 +306,7 @@ async fn turn_start_sends_nested_subagent_lineage_after_cold_thread_resume_v2() 
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_provider_config("supports_websockets = false")
         .write(codex_home.path())?;
@@ -395,7 +394,7 @@ async fn turn_start_sends_nested_subagent_lineage_after_cold_thread_resume_v2() 
 async fn turn_steer_updates_client_metadata_on_follow_up_responses_request_v2() -> Result<()> {
     skip_if_no_network!(Ok(()));
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
 
     let server = responses::start_mock_server().await;
     let first_response = responses::sse_response(responses::sse(vec![
@@ -526,7 +525,7 @@ async fn turn_start_forwards_client_metadata_to_responses_websocket_request_body
     ])
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&websocket_server.uri().replacen("ws://", "http://", 1))
         .with_provider_config("supports_websockets = true")
         .write(codex_home.path())?;

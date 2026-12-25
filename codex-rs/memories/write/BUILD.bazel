@@ -1,6 +1,20 @@
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules/testing:source16d_client_qualification.bzl", "source16d_client_qualification_library")
 
 codex_rust_crate(
+    name = "write",
+    compile_data = glob([
+        "templates/**",
+    ]),
+    crate_name = "codex_memories_write",
+    extra_binaries = ["//codex-rs/cli:codex"],
+    unit_test_extra_binaries = [
+        "//codex-rs/cli:codex",
+        "//codex-rs/code-mode-host:codex-code-mode-host",
+    ],
+)
+
+source16d_client_qualification_library(
     name = "write",
     compile_data = glob([
         "templates/**",

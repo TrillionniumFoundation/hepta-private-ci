@@ -12,7 +12,7 @@ fn cell_scope_rejects_every_frozen_component_before_evaluation() {
     let mut coordinator = LearningIterationCoordinatorV1::new(request(), owners()).fixture("owner");
     for _ in 0..2 {
         coordinator
-            .record(receipt(&coordinator), 20)
+            .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
             .fixture("prefix");
     }
     let scope = FrozenLearningScopeV2::freeze(
@@ -51,10 +51,10 @@ fn cell_scope_rejects_every_frozen_component_before_evaluation() {
         // the new refusal distinct from its retained structural validation.
         let mut legacy = coordinator.clone();
         legacy
-            .record(bad.clone(), 20)
+            .record(bad.clone(), /*now_unix_seconds*/ 20)
             .fixture("legacy structurally valid");
         assert_eq!(
-            scoped.record(bad.clone(), 20),
+            scoped.record(bad.clone(), /*now_unix_seconds*/ 20),
             Err(LearningIterationError::UpdateScopeMismatch)
         );
         assert_eq!(scoped.snapshot(), &previous);
@@ -73,7 +73,9 @@ fn cell_scope_rejects_every_frozen_component_before_evaluation() {
             Some(LearningIterationError::UpdateScopeMismatch)
         );
     }
-    scoped.record(original, 20).fixture("admitted Cell update");
+    scoped
+        .record(original, /*now_unix_seconds*/ 20)
+        .fixture("admitted Cell update");
 }
 
 #[test]
@@ -81,7 +83,7 @@ fn organ_scope_preserves_cell_and_both_scopes_freeze_original_training_rule() {
     let mut coordinator = LearningIterationCoordinatorV1::new(request(), owners()).fixture("owner");
     for _ in 0..2 {
         coordinator
-            .record(receipt(&coordinator), 20)
+            .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
             .fixture("prefix");
     }
     let mut training = receipt(&coordinator);

@@ -673,12 +673,14 @@ fn map_hook_handler_to_api(handler: CoreHookHandlerConfig) -> ConfiguredHookHand
         CoreHookHandlerConfig::McpTool {
             server,
             tool,
+            allow_model_hidden,
             input,
             timeout_sec,
             status_message,
         } => ConfiguredHookHandler::McpTool {
             server,
             tool,
+            allow_model_hidden,
             input,
             timeout_sec,
             status_message,

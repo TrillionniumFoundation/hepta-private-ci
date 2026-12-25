@@ -218,10 +218,14 @@ mod tests {
     fn art_05_admission_binds_exact_withdrawal_head() {
         let registry = DatasetWithdrawalRegistry::new_scoped(scope("a"));
         let head = registry.head_digest();
-        let admission =
-            admit_manifest_at_withdrawal_head_v3(&registry, head, manifest(digest("dataset")), 20)
-                .fixture("admission succeeds");
-        validate_artifact_publication_v3(&admission, &registry, 20)
+        let admission = admit_manifest_at_withdrawal_head_v3(
+            &registry,
+            head,
+            manifest(digest("dataset")),
+            /*now*/ 20,
+        )
+        .fixture("admission succeeds");
+        validate_artifact_publication_v3(&admission, &registry, /*now*/ 20)
             .fixture("unchanged head remains valid");
         assert!(!admission.authority.grants_any());
     }
@@ -234,7 +238,7 @@ mod tests {
                 &registry,
                 registry.head_digest(),
                 manifest(digest("dataset")),
-                20,
+                /*now*/ 20,
             ),
             Err(ArtifactAdmissionError::WithdrawalScopeRequired)
         );
@@ -250,11 +254,11 @@ mod tests {
             &registry_a,
             registry_a.head_digest(),
             manifest(digest("dataset")),
-            20,
+            /*now*/ 20,
         )
         .fixture("scoped admission succeeds");
         assert_eq!(
-            validate_artifact_publication_v3(&admission, &registry_b, 20),
+            validate_artifact_publication_v3(&admission, &registry_b, /*now*/ 20),
             Err(ArtifactAdmissionError::WithdrawalScopeChanged)
         );
     }
@@ -267,7 +271,7 @@ mod tests {
             &registry,
             registry.head_digest(),
             manifest(dataset),
-            20,
+            /*now*/ 20,
         )
         .fixture("initial admission succeeds");
         registry
@@ -283,8 +287,72 @@ mod tests {
             })
             .fixture("withdrawal appends");
         assert_eq!(
-            validate_artifact_publication_v3(&admission, &registry, 21),
+            validate_artifact_publication_v3(&admission, &registry, /*now*/ 21),
             Err(ArtifactAdmissionError::WithdrawalHeadChanged)
         );
+    }
+
+    fn withdraw(registry: &mut DatasetWithdrawalRegistry, dataset: Digest32) {
+        registry
+            .append(DatasetWithdrawalNoticeV1 {
+                notice_id: id("notice"),
+                dataset_digest: dataset,
+                source_tombstone_digest: digest("tombstone"),
+                authority_id: id("authority"),
+                credential_chain_digest: digest("credential"),
+                signing_key_digest: digest("key"),
+                authority_epoch: 1,
+                issued_at: 21,
+            })
+            .fixture("withdrawal appends");
+    }
+
+    #[test]
+    fn art_13_recomputed_admission_cannot_reauthorize_withdrawn_dataset() {
+        let dataset = digest("dataset");
+        let mut registry = DatasetWithdrawalRegistry::new_scoped(scope("a"));
+        let mut admission = admit_manifest_at_withdrawal_head_v3(
+            &registry,
+            registry.head_digest(),
+            manifest(dataset),
+            20,
+        )
+        .fixture("initial admission");
+        withdraw(&mut registry, dataset);
+        admission.withdrawal_head_digest = registry.head_digest();
+        admission.admitted_at = 21;
+        admission.admission_digest = digest_admission(
+            admission.validated_manifest.manifest_digest,
+            admission.withdrawal_scope_digest,
+            admission.withdrawal_head_digest,
+            admission.admitted_at,
+        );
+        // Integrity alone still succeeds: no signer secret is needed to hash.
+        verify_artifact_admission_v3(&admission, registry.head_digest(), 21)
+            .fixture("forged value has internally consistent hashes");
+        assert!(matches!(
+            validate_artifact_publication_v3(&admission, &registry, 21),
+            Err(ArtifactAdmissionError::Manifest(_))
+        ));
+    }
+
+    #[test]
+    fn art_13_manifest_mutation_never_inherits_admission() {
+        let registry = DatasetWithdrawalRegistry::new_scoped(scope("a"));
+        let admission = admit_manifest_at_withdrawal_head_v3(
+            &registry,
+            registry.head_digest(),
+            manifest(digest("dataset")),
+            20,
+        )
+        .fixture("initial admission");
+        for replacement in ["other-dataset", "second-dataset", "third-dataset"] {
+            let mut forged = admission.clone();
+            forged.validated_manifest.manifest.source_dataset_digests = vec![digest(replacement)];
+            assert_eq!(
+                validate_artifact_publication_v3(&forged, &registry, 21),
+                Err(ArtifactAdmissionError::ManifestDigestMismatch)
+            );
+        }
     }
 }

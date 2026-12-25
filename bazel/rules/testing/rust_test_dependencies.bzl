@@ -1,10 +1,10 @@
-"""Resolve test-only workspace variants without changing external Cargo selects."""
+"""Resolve explicit workspace variants without changing external Cargo selects."""
 
 load("@crates//:data.bzl", "DEP_DATA")
 load("@crates//:defs.bzl", "all_crate_deps")
 
 def rust_test_dependencies(replacements, normal_dev = False):
-    """Keep one physical workspace crate identity throughout a test graph."""
+    """Keep one physical workspace crate identity throughout a selected graph."""
     if not replacements:
         return all_crate_deps(normal = True, normal_dev = normal_dev)
     data = DEP_DATA[native.package_name()]

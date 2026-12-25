@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "role": "Remote artifact recovery handoff, created after local executor went offline; original scientific files unchanged.",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "target_prefix": "qualification/hcsn_reset_identification_20261204/normalized_flux/",
+  "remote_host": "rog",
+  "remote_directory": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1",
+  "job_id": "1a2446818dd-e37d-d587",
+  "device": "cpu",
+  "training_steps": 0,
+  "scientific_reexecution": false,
+  "branch_or_tree_updated": false,
+  "verification": "Each original file SHA256 matched a version-pinned h binary_read and independently computed remote Git blob SHA1 matched create_blob response.",
+  "scope_notes": [
+    "PyTorch is a ROCm build, but every scientific tensor and operation used CPU; all GPU visibility variables were empty.",
+    "Runtime operator backend allowed job networking; scientific source performs no network calls or dependency installation. This is not a network-isolation attestation.",
+    "control_execution_start_receipt_parsed.json is explicitly derived from parsed acknowledgement; original runtime request.json and full request_digest preserved.",
+    "This handoff concerns the new normalized-flux task. Old local fullphase control archives are not reconstructed."
+  ],
+  "scientific_report": {
+    "input_seal": {
+      "sealed_utc": "2026-12-05T04:06:10.295535+00:00",
+      "torch_execution_performed": false,
+      "required_device": "cpu",
+      "training_steps": 0,
+      "source_math_gates_unchanged": true,
+      "files": {
+        "arrays.npz": "36192439c6d11a3162274350f906371d472e80d579c66b59bca46a01422b7fb0",
+        "build_results.json": "15c46c3cfbacdd8a491c92c9c28d806e7bc6051ad83f1653e036736ac9fa469b",
+        "SOURCE_SEAL.json": "03c6b9a21cfa71909eae86f3599c50b6eed082f4250f9d6b2a823f6432a43567",
+        "PROTOCOL.md": "8f2be4c2c411a2368a50316706d3a4181bb6ef78ddf5b0e32d7c68502fbc3735",
+        "EXECUTION_SPLIT.md": "2a368b41558d2c5c648b917ac872aa0829a97a2a3f4bc2f90d59f4ba3efc1cba",
+        "torch_adapter.py": "7f2d5c029b317a1a848d252f98d0770a394730eea6d05e1f1ac39fb97c667f20",
+        "qualify_torch.py": "f1b6079f395e239831d543f805a615662d3614da6e90b6cf068d48e5a3e09ab8",
+        "flux_operator.py": "8997a711c795b32abf8b6a83e36463aea05143425d435bf478ae00ca1237cf19",
+        "build_numpy.py": "7195c72eb3e5df80cc4aa83de0345039f82da00769d33f4c569dd01911cb3bfc"
+      }
+    },
+    "environment": {
+      "python": "3.14.4",
+      "numpy": "2.5.2",
+      "torch": "2.13.0+rocm10.0.0",
+      "device": "cpu"
+    },
+    "autograd64_maximum_absolute_difference": 1.0842021724855044e-17,
+    "autograd64_gate_pass": true,
+    "torch_numpy64_maximum_absolute_difference": 1.1102230246251565e-16,
+    "float32_maximum_absolute_difference": 4.7353803545036044e-8,
+    "float32_gate_pass": true,
+    "arrays_sha256": "46eedd57438901ce657fd246d63a5e2dbbdece23037251fd0f96110965a9af27",
+    "training_steps": 0,
+    "wall_seconds_before_result_serialization": 0.32339986198348925
+  },
+  "files": [
+    {
+      "index": 0,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/arrays.npz",
+      "blob_sha": "a9d29b1f7ca8a30165b6d053fb39774de215ca16",
+      "bytes": 18009,
+      "sha256": "36192439c6d11a3162274350f906371d472e80d579c66b59bca46a01422b7fb0",
+      "remote_version": "66306:46684066:18009:1796443958123440223:1796443958123440223",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/arrays.npz",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 18009,
+          "sha256": "36192439c6d11a3162274350f906371d472e80d579c66b59bca46a01422b7fb0"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 1,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/build_results.json",
+      "blob_sha": "d3d9c0418b7ecfd4043c7816900c885531e476a7",
+      "bytes": 3181,
+      "sha256": "15c46c3cfbacdd8a491c92c9c28d806e7bc6051ad83f1653e036736ac9fa469b",
+      "remote_version": "66306:46684067:3181:1796443958124577366:1796443958124577366",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/build_results.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 3181,
+          "sha256": "15c46c3cfbacdd8a491c92c9c28d806e7bc6051ad83f1653e036736ac9fa469b"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 2,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/SOURCE_SEAL.json",
+      "blob_sha": "ab6f3ddb6afbe1b37f8070aa8650e7039ade1db6",
+      "bytes": 1515,
+      "sha256": "03c6b9a21cfa71909eae86f3599c50b6eed082f4250f9d6b2a823f6432a43567",
+      "remote_version": "66306:46684068:1515:1796443958125624470:1796443958125624470",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/SOURCE_SEAL.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 1515,
+          "sha256": "03c6b9a21cfa71909eae86f3599c50b6eed082f4250f9d6b2a823f6432a43567"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 3,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/PROTOCOL.md",
+      "blob_sha": "6cff842e0b0d66d59691fafe24b6ace0d67c64f9",
+      "bytes": 5411,
+      "sha256": "8f2be4c2c411a2368a50316706d3a4181bb6ef78ddf5b0e32d7c68502fbc3735",
+      "remote_version": "66306:46684069:5411:1796443958126709154:1796443958126709154",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/PROTOCOL.md",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 5411,
+          "sha256": "8f2be4c2c411a2368a50316706d3a4181bb6ef78ddf5b0e32d7c68502fbc3735"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 4,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/EXECUTION_SPLIT.md",
+      "blob_sha": "9c73c03e2c7880f3cd5e5801b18568fcb9255e7e",
+      "bytes": 1139,
+      "sha256": "2a368b41558d2c5c648b917ac872aa0829a97a2a3f4bc2f90d59f4ba3efc1cba",
+      "remote_version": "66306:46684070:1139:1796443958127802105:1796443958127802105",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/EXECUTION_SPLIT.md",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 1139,
+          "sha256": "2a368b41558d2c5c648b917ac872aa0829a97a2a3f4bc2f90d59f4ba3efc1cba"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 5,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/torch_adapter.py",
+      "blob_sha": "5227241872adfd489394211291ddba2a060a177a",
+      "bytes": 971,
+      "sha256": "7f2d5c029b317a1a848d252f98d0770a394730eea6d05e1f1ac39fb97c667f20",
+      "remote_version": "66306:46684071:971:1796443958128898241:1796443958128898241",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/torch_adapter.py",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 971,
+          "sha256": "7f2d5c029b317a1a848d252f98d0770a394730eea6d05e1f1ac39fb97c667f20"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 6,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/qualify_torch.py",
+      "blob_sha": "0592a0c4a2a95eaa20cf9166771170aed22cdfd2",
+      "bytes": 3679,
+      "sha256": "f1b6079f395e239831d543f805a615662d3614da6e90b6cf068d48e5a3e09ab8",
+      "remote_version": "66306:46684072:3679:1796443958129972696:1796443958129972696",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/qualify_torch.py",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 3679,
+          "sha256": "f1b6079f395e239831d543f805a615662d3614da6e90b6cf068d48e5a3e09ab8"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 7,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/flux_operator.py",
+      "blob_sha": "9db06faf436f1360df347231ca64d14424a6b614",
+      "bytes": 4222,
+      "sha256": "8997a711c795b32abf8b6a83e36463aea05143425d435bf478ae00ca1237cf19",
+      "remote_version": "66306:46684073:4222:1796443958131454215:1796443958131454215",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/flux_operator.py",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 4222,
+          "sha256": "8997a711c795b32abf8b6a83e36463aea05143425d435bf478ae00ca1237cf19"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 8,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/build_numpy.py",
+      "blob_sha": "327433aeb1696280dcc3d54e6a35b7e7b63c5d62",
+      "bytes": 3307,
+      "sha256": "7195c72eb3e5df80cc4aa83de0345039f82da00769d33f4c569dd01911cb3bfc",
+      "remote_version": "66306:46684074:3307:1796443958132498003:1796443958132498003",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/build_numpy.py",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 3307,
+          "sha256": "7195c72eb3e5df80cc4aa83de0345039f82da00769d33f4c569dd01911cb3bfc"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 9,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/TORCH_INPUT_SEAL.json",
+      "blob_sha": "1015ad2a9c1b4d03b5c5b62972752ee529f7b268",
+      "bytes": 1019,
+      "sha256": "98b61cd83e85da780afa013af09f55f2569ea8f34258f45edd8d12a78d7da9ae",
+      "remote_version": "66306:46684075:1019:1796443958133522043:1796443958133522043",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/TORCH_INPUT_SEAL.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 1019,
+          "sha256": "98b61cd83e85da780afa013af09f55f2569ea8f34258f45edd8d12a78d7da9ae"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 10,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/torch_results.json",
+      "blob_sha": "ceb1c8601eeefb98867e00e841c88742df0858b4",
+      "bytes": 1639,
+      "sha256": "6aa505aa6ff006a404dd160786f421e56ea0a6add3e68def9499c04d3923a689",
+      "remote_version": "66306:46684123:1639:1796444004627637694:1796444004627637694",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/torch_results.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 1639,
+          "sha256": "6aa505aa6ff006a404dd160786f421e56ea0a6add3e68def9499c04d3923a689"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 11,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/torch_arrays.npz",
+      "blob_sha": "53ec89e04ff81209f667f76edccd79b4ae456692",
+      "bytes": 2388,
+      "sha256": "46eedd57438901ce657fd246d63a5e2dbbdece23037251fd0f96110965a9af27",
+      "remote_version": "66306:46684122:2388:1796444004626880093:1796444004626880093",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/torch_arrays.npz",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 2388,
+          "sha256": "46eedd57438901ce657fd246d63a5e2dbbdece23037251fd0f96110965a9af27"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 12,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/bundle.json.gz",
+      "blob_sha": "828d5bf249cc154a5daf52a280fd3c0086286503",
+      "bytes": 30563,
+      "sha256": "ca5385169b53eb99d7d7840f61e532d86a90589fcb22fc74fcf40bfed73e081b",
+      "remote_version": "66306:46683071:30563:1796443752674013200:1796443752676834937",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/bundle.json.gz",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 30563,
+          "sha256": "ca5385169b53eb99d7d7840f61e532d86a90589fcb22fc74fcf40bfed73e081b"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 13,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/unpack_manifest.json",
+      "blob_sha": "36eacb7535a3575faf1c176eb510cda38fd8013c",
+      "bytes": 1656,
+      "sha256": "dea303f4939cf182a7b5b671fccd94f8c4fe91aff81491d36704d15d676f65f6",
+      "remote_version": "66306:46684076:1656:1796443958134670608:1796443958134670608",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/unpack_manifest.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 1656,
+          "sha256": "dea303f4939cf182a7b5b671fccd94f8c4fe91aff81491d36704d15d676f65f6"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 14,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/control_unpack_request.json",
+      "blob_sha": "1b119d3e2da832415c9c2823ea8f653d8c975037",
+      "bytes": 1583,
+      "sha256": "1b4300efd3be2b39b4bf74ee2ecee66b567ca5be9d3de67ed3615e4457141986",
+      "remote_version": "66306:46684065:1583:1796443954696884687:1796443954698040999",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/control_unpack_request.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 1583,
+          "sha256": "1b4300efd3be2b39b4bf74ee2ecee66b567ca5be9d3de67ed3615e4457141986"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 15,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/control_unpack_start_receipt.json",
+      "blob_sha": "97a52be479b3a4357ee6579b962aea152d7a3778",
+      "bytes": 504,
+      "sha256": "75b0bb38c8ae951ce2484f866ed72d23ef778a13a11be642562a97375c95250b",
+      "remote_version": "66306:46684080:504:1796443960058747587:1796443960061041192",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/control_unpack_start_receipt.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 504,
+          "sha256": "75b0bb38c8ae951ce2484f866ed72d23ef778a13a11be642562a97375c95250b"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 16,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/control_unpack_terminal_receipt.json",
+      "blob_sha": "9ac071806ed94e51783eb8cfa5c181ddd92290a8",
+      "bytes": 5172,
+      "sha256": "70c3da67044f4202dc6663d72d1f986878e3a1a1fc699238211cf7f132243a67",
+      "remote_version": "66306:46684119:5172:1796443997986955438:1796443997989035937",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/control_unpack_terminal_receipt.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 5172,
+          "sha256": "70c3da67044f4202dc6663d72d1f986878e3a1a1fc699238211cf7f132243a67"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 17,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/control_execution_request.json",
+      "blob_sha": "5da458e0b6b823225db26e09a7ca3647fad6e1f3",
+      "bytes": 608,
+      "sha256": "61f6fdf8979d177d31f7382232ad324e8c2fd7b53c280513050647ec3bf5c0d4",
+      "remote_version": "66306:46684121:608:1796444000046033606:1796444000049609562",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/control_execution_request.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 608,
+          "sha256": "61f6fdf8979d177d31f7382232ad324e8c2fd7b53c280513050647ec3bf5c0d4"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 18,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/control_execution_start_receipt_parsed.json",
+      "blob_sha": "1c62bc1a8633ed657e394a35a76eb0be0ac2c716",
+      "bytes": 1568,
+      "sha256": "52209f2d54949cd634c132bb49f91e0b2efff88d20643acc9e3625ecfbff97a9",
+      "remote_version": "66306:46711937:1568:1796444386319900755:1796444386320470392",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/control_execution_start_receipt_parsed.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 1568,
+          "sha256": "52209f2d54949cd634c132bb49f91e0b2efff88d20643acc9e3625ecfbff97a9"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 19,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/control_execution_terminal_receipt_raw.json",
+      "blob_sha": "d10c7853aa2ee6657d1de89529466e942cb932bc",
+      "bytes": 731,
+      "sha256": "32aef55ebb76c9008a5124a35f65fcb65d071461b1ff0a78e3fa4a96510d0236",
+      "remote_version": "66306:46711943:731:1796444400644851147:1796444400654436126",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/control_execution_terminal_receipt_raw.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 731,
+          "sha256": "32aef55ebb76c9008a5124a35f65fcb65d071461b1ff0a78e3fa4a96510d0236"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 20,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/control_execution_process_read_receipt_raw.json",
+      "blob_sha": "0813260c72e3a6c68a5133a9264d63e2aec57b4d",
+      "bytes": 5364,
+      "sha256": "36cc30c139029c3f4000d28a213684f5e659821c158e646ff68a387a5d0628f0",
+      "remote_version": "66306:46711945:5364:1796444402552462554:1796444402554014261",
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/control_execution_process_read_receipt_raw.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 5364,
+          "sha256": "36cc30c139029c3f4000d28a213684f5e659821c158e646ff68a387a5d0628f0"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 21,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/runtime_stdout.log",
+      "blob_sha": "ceb1c8601eeefb98867e00e841c88742df0858b4",
+      "bytes": 1639,
+      "sha256": "6aa505aa6ff006a404dd160786f421e56ea0a6add3e68def9499c04d3923a689",
+      "remote_version": "66306:55712421:1639:1796444004627637694:1796444004627637694",
+      "original_remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2446818dd-e37d-d587/stdout.log",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 1639,
+          "sha256": "6aa505aa6ff006a404dd160786f421e56ea0a6add3e68def9499c04d3923a689"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 22,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/runtime_stderr.log",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "remote_version": "66306:55712422:0:1796444003457034253:1796444003457034253",
+      "original_remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2446818dd-e37d-d587/stderr.log",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 23,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/runtime_request.json",
+      "blob_sha": "1db8614ed9ebbbed92f94ad6a8a64bc09cea8c65",
+      "bytes": 1116,
+      "sha256": "3ca2dbedfbe76f7332199d40c88cd513a45f5b875b7b2fdb44fa3a8aa8cc02c9",
+      "remote_version": "66306:55712415:1116:1796444003403239467:1796444003403239467",
+      "original_remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2446818dd-e37d-d587/request.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 1116,
+          "sha256": "3ca2dbedfbe76f7332199d40c88cd513a45f5b875b7b2fdb44fa3a8aa8cc02c9"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 24,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/runtime_started.json",
+      "blob_sha": "32b09ee5b94a2c9b4143252a1aee4c3820b5b7a6",
+      "bytes": 330,
+      "sha256": "edcb4665c24edc8d1e817cc7ee05b4a11bc3562008557eb242af48f7fb2276f3",
+      "remote_version": "66306:55712420:330:1796444003456458611:1796444003456458611",
+      "original_remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2446818dd-e37d-d587/started.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 330,
+          "sha256": "edcb4665c24edc8d1e817cc7ee05b4a11bc3562008557eb242af48f7fb2276f3"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 25,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/runtime_launch.json",
+      "blob_sha": "9b5cea51fc5388e24d56a10c802833f23302a870",
+      "bytes": 96,
+      "sha256": "0835d31f87f8d601fc886f2f7d7456cff3ac67d58d149b98ee4037d004070366",
+      "remote_version": "66306:55712417:96:1796444003411727275:1796444003412034268",
+      "original_remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2446818dd-e37d-d587/launch.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 96,
+          "sha256": "0835d31f87f8d601fc886f2f7d7456cff3ac67d58d149b98ee4037d004070366"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 26,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/runtime_exit.json",
+      "blob_sha": "53bbf5e08ec918909c25288ee6f2b3910d71a3a5",
+      "bytes": 500,
+      "sha256": "03c7877d4446967466743e3a6abe877ad61541ea8ad9b40f2234a1dfaf51f9f5",
+      "remote_version": "66306:55712424:500:1796444005015033733:1796444005015033733",
+      "original_remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2446818dd-e37d-d587/exit.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 500,
+          "sha256": "03c7877d4446967466743e3a6abe877ad61541ea8ad9b40f2234a1dfaf51f9f5"
+        }
+      ],
+      "github_verified": true
+    },
+    {
+      "index": 27,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/runtime_exit.witness.json",
+      "blob_sha": "5f69fbf67a2f609b766ec41de6f95589e72ad754",
+      "bytes": 207,
+      "sha256": "83d937749604f2edee6324b94d2e4c0585bb9d15191ba5bb01c65c78661cdf1b",
+      "remote_version": "66306:55712425:207:1796444005017007130:1796444005017033732",
+      "original_remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2446818dd-e37d-d587/exit.witness.json",
+      "transmission_chunks": [
+        {
+          "offset": 0,
+          "bytes": 207,
+          "sha256": "83d937749604f2edee6324b94d2e4c0585bb9d15191ba5bb01c65c78661cdf1b"
+        }
+      ],
+      "github_verified": true
+    }
+  ],
+  "transport_errors": [
+    {
+      "index": 2,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/SOURCE_SEAL.json",
+      "stage": "read",
+      "raw": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+    },
+    {
+      "index": 10,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/torch_results.json",
+      "stage": "read",
+      "raw": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+    },
+    {
+      "index": 13,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/unpack_manifest.json",
+      "stage": "read",
+      "raw": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+    },
+    {
+      "index": 23,
+      "path": "qualification/hcsn_reset_identification_20261204/normalized_flux/remote_torch_execution/runtime_request.json",
+      "stage": "read",
+      "raw": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+    }
+  ],
+  "source_digest_receipt": {
+    "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-27ce41d592adcc50c98f9f513212481b7d816e39a1b56b9647127aa38241caad/output.log",
+    "session_id": "dpty-27ce41d592adcc50c98f9f513212481b7d816e39a1b56b9647127aa38241caad",
+    "complete": true,
+    "exit_code": 0
+  },
+  "copy_stage_unknown": {
+    "job_id": "1a2446f2a56-e37d-d650",
+    "kind": "file-copy-only staging helper; no scientific execution",
+    "state": "launch_unknown; process_status reported remote job directory missing; same-key retry returned reused=true; no experiment resubmission"
+  }
+}

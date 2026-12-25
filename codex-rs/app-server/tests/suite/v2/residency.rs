@@ -14,7 +14,6 @@ use pretty_assertions::assert_eq;
 use serde_json::Value;
 use std::path::Path;
 use std::time::Duration;
-use tempfile::TempDir;
 use test_case::test_case;
 use tokio::time::timeout;
 
@@ -99,7 +98,7 @@ async fn managed_residency_overrides_provider_headers(transport: ModelTransport)
         ModelTransport::Websocket => websocket_server.uri().replacen("ws://", "http://", 1),
     };
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_provider_config(codex_home.path(), &model_base_url, transport)?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),

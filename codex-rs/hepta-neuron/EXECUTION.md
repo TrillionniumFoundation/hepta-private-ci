@@ -110,3 +110,47 @@ The former unframed encoding could assign the same identity to different
 projection/inhibition laws. Old unframed V2 checkpoints are rejected as
 `ConfigDrift`; they require an explicit owner migration or a fresh state, with
 no implicit fallback. Numerical rules and the durable V1 profile remain intact.
+
+## Authority-free cell-state projection
+
+`CellStateSplitPlanV1` and `CellStateSplitChildV1` provide the narrow state
+projection needed by an external DecisionCell migration owner. A plan binds
+parent/child identities, child scopes, an exact successor generation and
+complete non-overlapping temporal and activation partitions. `SparseCheckpoint`
+and `PopulationSparseCheckpointV2` can project recurrent temporal state,
+activation, activity, thresholds and eligibility vectors into child payloads;
+each payload binds the parent checkpoint/config/context digests and has its own
+canonical digest. The operation is pure: it does not write a journal, advance
+a witness CAS, select artifacts, alter routes, or issue authority. Cache,
+optimizer and parameter-bundle policies remain in the semantic
+`codex-hepta-types` cell-split contract and must be executed by their owning
+migration/artifact stores.
+
+`CellStateSplitPlanV1::from_contract` binds the executable Q24 partitions to a
+validated `CellSplitV1` contract. For this kernel profile the recurrent and
+eligibility transforms must be explicit partitions, the optimizer transform
+must be an external-owner reset, and the mapping digests must equal the
+canonical Q24 partition digests. This is a migration payload boundary; it is
+not a checkpoint commit or a topology-application authority.
+`from_pre_evaluation_contract` validates the plan-level contract before final
+evaluation receipts exist; `from_contract` retains full final validation.
+
+## Fenced multi-child state migration owner
+
+`CellStateMigrationV1` wraps that projection in an owner-safe transaction. It
+requires the parent `SparseCheckpoint` to match an independently acknowledged
+`JournalAnchor`; a caller cannot start a split from an uncommitted or stale
+parent. `persist_child_state` serializes exactly the projected Q24 vectors to a
+empty regular host-owned file, rewinds it before writing, and calls `sync_all` before returning a `CellStateCasReceiptV1`. `record_payloads_durable` accepts the complete child
+set only when every operation id, parent anchor, fence, payload digest and
+encoded size matches. Construction also binds each child's successor sequence,
+parent scope, child scope, widths and complete partition to the split contract.
+
+The transition to `ChildrenCommitted` requires an external multi-file commit
+witness containing every child receipt. Only then can `acknowledge` produce a
+`CellStateMigrationReceiptV1`; callers must consume that receipt before fencing
+parent retirement or route activation. Any child failure can move the whole
+operation to `Quarantined` and then `RolledBack`, which returns the parent cell
+identity as the rollback predecessor. The module does not claim that an
+external witness, signed lease, directory sync or product route cutover exists;
+those remain target-host evidence obligations.

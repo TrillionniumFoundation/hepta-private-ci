@@ -833,10 +833,18 @@ async fn settings_update_does_not_retarget_active_turn_environment() -> Result<(
             },
         })
         .await?;
-    wait_for_event(&test.codex, |event| {
-        matches!(event, EventMsg::TurnComplete(_))
+    timeout(Duration::from_secs(10), async {
+        let turn_id = wait_for_event_match(&test.codex, |event| match event {
+            EventMsg::TurnComplete(event) => Some(event.turn_id.clone()),
+            _ => None,
+        })
+        .await;
+        if let Some(completion) = test.codex.pending_normal_turn_finish_completion(&turn_id) {
+            completion.await;
+        }
     })
-    .await;
+    .await
+    .context("the completed settings turn must finish within the original event budget")?;
     test.submit_turn("start the next turn").await?;
 
     let request_texts = response_mock
@@ -1013,10 +1021,22 @@ async fn deferred_executor_promotes_primary_environment_when_startup_completes()
 }
 
 async fn read_exec_server_json(websocket: &mut WebSocketStream<TcpStream>) -> Value {
+    read_exec_server_json_with_deadline(websocket, Some(Duration::from_secs(5))).await
+}
+
+async fn read_exec_server_json_with_deadline(
+    websocket: &mut WebSocketStream<TcpStream>,
+    frame_timeout: Option<Duration>,
+) -> Value {
     loop {
-        match timeout(Duration::from_secs(5), websocket.next())
-            .await
-            .expect("websocket read should not time out")
+        let next_frame = websocket.next();
+        let frame = match frame_timeout {
+            Some(deadline) => timeout(deadline, next_frame)
+                .await
+                .expect("websocket read should not time out"),
+            None => next_frame.await,
+        };
+        match frame
             .expect("websocket should stay open")
             .expect("websocket frame should read")
         {
@@ -1038,11 +1058,12 @@ async fn accept_initialized_exec_server(listener: TcpListener) -> WebSocketStrea
 
     let initialize = read_exec_server_json(&mut websocket).await;
     assert_eq!(initialize["method"], "initialize");
+    assert_eq!(initialize["params"]["processExitObservation"], true);
     websocket
         .send(Message::Text(
             json!({
                 "id": initialize["id"],
-                "result": { "sessionId": "test-session" }
+                "result": { "sessionId": "test-session", "processExitObservation": true }
             })
             .to_string()
             .into(),
@@ -1089,7 +1110,9 @@ async fn serve_environment_with_agents_md(
     let mut agents_md_reads = 0;
     loop {
         let request = tokio::select! {
-            request = read_exec_server_json(&mut websocket) => request,
+            // This fixture serves a long-lived connection. Only the caller
+            // decides when it has finished; waiting idle is not an RPC timeout.
+            request = read_exec_server_json_with_deadline(&mut websocket, None) => request,
             _ = &mut shutdown => return agents_md_reads,
         };
         let is_agents_md = request["params"]["path"]
@@ -1753,7 +1776,7 @@ async fn ready_before_selection_resolves_resumed_thread_capability_root_after_wa
         .await;
 
     let runtime_paths = ExecServerRuntimePaths::new(
-        std::env::current_exe()?,
+        core_test_support::test_binary_helper_exe()?,
         /*codex_linux_sandbox_exe*/ None,
     )?;
     let remote_config = RemoteEnvironmentConfig::new(
@@ -2834,7 +2857,7 @@ async fn exec_command_routes_to_selected_remote_environment() -> Result<()> {
         &server,
         "call-multi-env",
         json!({
-            "shell": "/bin/sh",
+            "shell": "bash",
             "cmd": format!("cat {remote_marker_name}"),
             "login": false,
             "yield_time_ms": 1_000,
@@ -2867,6 +2890,10 @@ async fn exec_command_routes_to_selected_remote_environment() -> Result<()> {
     Ok(())
 }
 
+#[expect(
+    clippy::print_stderr,
+    reason = "retain the original test error before mock-drop verification can mask it"
+)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn remote_exec_materializes_target_roots_before_sandbox_selection() -> Result<()> {
     skip_if_no_network!(Ok(()));
@@ -2880,7 +2907,12 @@ async fn remote_exec_materializes_target_roots_before_sandbox_selection() -> Res
     const SECRET_FILE: &str = "secret.txt";
 
     let server = start_mock_server().await;
-    let test = unified_exec_test(&server).await?;
+    let mut builder = test_codex().with_config(|config| {
+        // The selected workspace is intentionally unreadable. Project-document
+        // discovery is outside this command-sandbox test's scope.
+        config.project_doc_max_bytes = 0;
+    });
+    let test = builder.build_with_remote_and_local_env(&server).await?;
     let local_cwd = TempDir::new()?;
     let remote_cwd = PathBuf::from(format!(
         "/tmp/codex-remote-target-roots-{}",
@@ -2995,8 +3027,14 @@ async fn remote_exec_materializes_target_roots_before_sandbox_selection() -> Res
                 ..Default::default()
             }),
         )
-        .await?;
+        .await
+        .inspect_err(|error| {
+            eprintln!("remote target-roots start_or_steer_turn failed: {error:#}");
+        })?;
     wait_for_event(&test.codex, |event| {
+        if let EventMsg::Error(error) = event {
+            eprintln!("remote target-roots task error before completion: {error:?}");
+        }
         matches!(event, EventMsg::TurnComplete(_))
     })
     .await;
@@ -3117,7 +3155,7 @@ async fn remote_request_permissions_grant_unblocks_later_remote_exec() -> Result
                     "exec-call",
                     "exec_command",
                     &json!({
-                        "shell": "/bin/sh",
+                        "shell": "bash",
                         "cmd": command,
                         "login": false,
                         "yield_time_ms": 1_000,
@@ -3566,7 +3604,7 @@ async fn apply_patch_intercepted_exec_command_routes_to_selected_remote_environm
                     call_id,
                     "exec_command",
                     &serde_json::to_string(&json!({
-                        "shell": "/bin/sh",
+                        "shell": "bash",
                         "cmd": command,
                         "login": false,
                         "yield_time_ms": 5_000,

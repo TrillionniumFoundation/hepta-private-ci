@@ -111,3 +111,6 @@ pub fn compact(
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+/// Explicit original Source16d publication and owner-fence protocol.
+pub mod source16d_v1;

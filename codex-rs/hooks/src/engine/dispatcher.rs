@@ -206,6 +206,8 @@ async fn execute_handler(
         ConfiguredHandlerKind::McpTool {
             server,
             tool,
+            // The runner reads the trusted visibility mode from this exact handler.
+            allow_model_hidden: _,
             input,
         } => {
             run_mcp_tool(

@@ -1,0 +1,316 @@
+{
+  "schema": "hepta.fixed-operator-eligibility.v1",
+  "status": "frozen before first model construction or operator evaluation",
+  "source_commit": "60f4d38498221be8083edd5e7ab19b8c7fcc8de8",
+  "source_manifest_sha256": "9ccb534a877ec1475210840885d438a40955e4f59bf42607fa364ee601fe1b9c",
+  "cases": [
+    {
+      "id": "diag_ssm_ordinary_17",
+      "kind": "diag_ssm",
+      "seed": 17,
+      "data_seed": 1017,
+      "batch": 2,
+      "time": 5,
+      "input": 2,
+      "action": 2,
+      "hidden": 3,
+      "output": 4,
+      "mode": "ordinary"
+    },
+    {
+      "id": "diag_ssm_ordinary_29",
+      "kind": "diag_ssm",
+      "seed": 29,
+      "data_seed": 1029,
+      "batch": 2,
+      "time": 5,
+      "input": 2,
+      "action": 2,
+      "hidden": 3,
+      "output": 4,
+      "mode": "ordinary"
+    },
+    {
+      "id": "gru_ordinary_17",
+      "kind": "gru",
+      "seed": 17,
+      "data_seed": 1017,
+      "batch": 2,
+      "time": 5,
+      "input": 2,
+      "action": 2,
+      "hidden": 3,
+      "output": 4,
+      "mode": "ordinary"
+    },
+    {
+      "id": "gru_ordinary_29",
+      "kind": "gru",
+      "seed": 29,
+      "data_seed": 1029,
+      "batch": 2,
+      "time": 5,
+      "input": 2,
+      "action": 2,
+      "hidden": 3,
+      "output": 4,
+      "mode": "ordinary"
+    },
+    {
+      "id": "cfc_ordinary_17",
+      "kind": "cfc",
+      "seed": 17,
+      "data_seed": 1017,
+      "batch": 2,
+      "time": 5,
+      "input": 2,
+      "action": 2,
+      "hidden": 3,
+      "output": 4,
+      "mode": "ordinary"
+    },
+    {
+      "id": "cfc_ordinary_29",
+      "kind": "cfc",
+      "seed": 29,
+      "data_seed": 1029,
+      "batch": 2,
+      "time": 5,
+      "input": 2,
+      "action": 2,
+      "hidden": 3,
+      "output": 4,
+      "mode": "ordinary"
+    },
+    {
+      "id": "gru_diagonal_positive",
+      "kind": "gru",
+      "seed": 17,
+      "data_seed": 1017,
+      "batch": 2,
+      "time": 5,
+      "input": 2,
+      "action": 2,
+      "hidden": 3,
+      "output": 4,
+      "mode": "diagonal_recurrent"
+    },
+    {
+      "id": "gru_cross_two_step",
+      "kind": "gru",
+      "seed": 0,
+      "batch": 1,
+      "time": 2,
+      "input": 1,
+      "action": 1,
+      "hidden": 2,
+      "output": 3,
+      "mode": "analytic_cross",
+      "target": 1
+    },
+    {
+      "id": "gru_cross_one_step",
+      "kind": "gru",
+      "seed": 0,
+      "batch": 1,
+      "time": 1,
+      "input": 1,
+      "action": 1,
+      "hidden": 2,
+      "output": 3,
+      "mode": "analytic_cross",
+      "target": 1
+    },
+    {
+      "id": "diag_scalar_class0",
+      "kind": "diag_ssm",
+      "seed": 0,
+      "batch": 1,
+      "time": 2,
+      "input": 1,
+      "action": 1,
+      "hidden": 2,
+      "output": 3,
+      "mode": "analytic_scalar",
+      "target": 0
+    },
+    {
+      "id": "diag_scalar_class1",
+      "kind": "diag_ssm",
+      "seed": 0,
+      "batch": 1,
+      "time": 2,
+      "input": 1,
+      "action": 1,
+      "hidden": 2,
+      "output": 3,
+      "mode": "analytic_scalar",
+      "target": 1
+    }
+  ],
+  "ordinary_data": {
+    "x": "default_rng(data_seed).normal(0,0.25,[2,5,2]); replace last input column by [0,0.125,0.5,1,0.25] for every kernel",
+    "action": "same rng.normal(0,0.4,[2,2]) after x",
+    "allowed_masks": [
+      [
+        true,
+        false,
+        true,
+        false
+      ],
+      [
+        false,
+        true,
+        false,
+        false
+      ]
+    ],
+    "sample_weights": [
+      1.0,
+      2.0
+    ],
+    "input_std": 0.25,
+    "action_std": 0.4,
+    "elapsed_seconds": [
+      0,
+      0.125,
+      0.5,
+      1,
+      0.25
+    ]
+  },
+  "arms": [
+    "unchanged source BPTT",
+    "analytic dense forward sensitivities with independent terminal loss/readout derivatives",
+    "same immediate partials and terminal teacher, diagonal-only temporal transport",
+    "compressed exact diag-SSM per-parameter trace where applicable"
+  ],
+  "independent_oracle": {
+    "type": "central finite differences of independently computed coarsened NLL using actual model.forward",
+    "parameter_scope": "every encoder and head parameter",
+    "relative_steps": [
+      0.0001,
+      1e-05,
+      1e-06
+    ],
+    "coordinate_step": "relative_step * max(1, abs(parameter))",
+    "all_grids_retained": true,
+    "acceptance_aggregation": "every coordinate must satisfy frozen atol+rtol on each of all three step grids; no best-grid selection"
+  },
+  "tolerances": {
+    "analytic_vs_bptt_atol": 5e-12,
+    "analytic_vs_bptt_rtol": 5e-11,
+    "finite_difference_atol": 5e-07,
+    "finite_difference_rtol": 2e-05,
+    "analytic_control_atol": 5e-12
+  },
+  "geometry_oracle": {
+    "type": "best unconstrained rank-one SVD of two encoder-gradient columns",
+    "allow_arbitrary_common_direction": true,
+    "allow_positive_and_negative_scalars": true,
+    "expected_gram": [
+      [
+        0.5625,
+        0
+      ],
+      [
+        0,
+        0.5625
+      ]
+    ],
+    "expected_singular_values": [
+      0.75,
+      0.75
+    ],
+    "expected_relative_frobenius_residual": "1/sqrt(2)",
+    "binding_checks": "identical raw parameters, x/action/weights, and terminal exact eligibility for both labels"
+  },
+  "budget": {
+    "campaign_executions": 1,
+    "operator_cases": 11,
+    "optimizer_steps": 0,
+    "expected_parameter_coordinates_total": 696,
+    "expected_finite_difference_forward_calls": 4176,
+    "maximum_model_forward_calls": 4500,
+    "maximum_actual_step_calls": 20000,
+    "cpu_timeout_seconds": 180,
+    "source_py_maximum_bytes": 262144,
+    "single_output_file_maximum_bytes": 33554432,
+    "gpu": false,
+    "new_model_downloads": false
+  },
+  "preservation": {
+    "record_actual_call_counters": true,
+    "raw_parameters_inputs_gradients_and_trace_prefixes": true,
+    "record_attempted_completed_passed_cases_separately": true,
+    "retain_all_failed_outputs": true,
+    "no_seed_or_negative_example_reselection": true,
+    "no_runtime_or_registry_mutation": true
+  },
+  "nonclaims": [
+    "new learning advantage from gradient equivalence",
+    "official ncps runtime parity",
+    "CfC admitted by current CellSpec",
+    "general GRU local exactness",
+    "floating point map globally differentiable",
+    "scalar reward can never support learning",
+    "RSI or production qualification"
+  ],
+  "analytic": {
+    "all_parameters_zero_before_explicit_overrides": true,
+    "Wh": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "Wy": [
+      [
+        1,
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        -1
+      ]
+    ],
+    "gru_Un": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "domain": {
+    "actual_sigmoid": "exp(-logaddexp(0,-x)); no hard gate clipping",
+    "optimizer_clip": "fit_step only; never called",
+    "sigmoid_abs_envelope": 20.0,
+    "tanh_abs_envelope": 8.0,
+    "logit_span_envelope": 20.0,
+    "envelopes_are": "preregistered diagnostic margins, not actual piecewise derivative thresholds",
+    "audit_scope": "all real _step/_head calls including finite-difference perturbations",
+    "dt_derivative": "dt is fixed external input; no derivative with respect to time requested"
+  },
+  "frozen_at_utc": "2026-12-08T19:41:38.498228+00:00",
+  "compute_preference": {
+    "provider": "colab",
+    "account": "sunfo",
+    "accelerator": "cpu",
+    "numpy": "use installed version and record it; no dependency downloads",
+    "fallback": "no automatic replay or account rotation if execution becomes unknown"
+  }
+}

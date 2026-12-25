@@ -24,6 +24,7 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
         let name = if matches!(
             scenario.as_str(),
             "bazel-absent"
+                | "bazel-unrelated-declaration"
                 | "cargo-absent"
                 | "cargo-absent-manifest"
                 | "cargo-path-only"
@@ -37,7 +38,9 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
         let result = cargo_bin(name);
         match scenario.as_str() {
             "bazel-absent"
+            | "bazel-unrelated-declaration"
             | "bazel-undeclared-sibling"
+            | "bazel-undeclared-sibling-with-other-binary"
             | "cargo-absent"
             | "cargo-absent-manifest"
             | "cargo-path-only"
@@ -64,7 +67,7 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
                 let expected = if scenario == "cargo-legacy" {
                     env::current_dir()?.join(format!("{BINARY_NAME}{}", env::consts::EXE_SUFFIX))
                 } else {
-                    env::current_dir()?.join("fixture.bin")
+                    env::current_dir()?.join("fixture with spaces.bin")
                 };
                 assert!(
                     path.is_absolute(),
@@ -81,7 +84,7 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
                     "missing optional lookup must allow the next helper: {result:?}"
                 );
                 let path = cargo_bin(BINARY_NAME)?;
-                let expected = env::current_dir()?.join("fixture.bin");
+                let expected = env::current_dir()?.join("fixture with spaces.bin");
                 assert!(
                     fs::canonicalize(&path)? == fs::canonicalize(&expected)?,
                     "second helper resolved {path:?} instead of {expected:?}"
@@ -118,7 +121,10 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
     fs::create_dir(&directory)?;
     let result = (|| -> Result<(), Box<dyn Error>> {
         let directory = fs::canonicalize(&directory)?;
-        fs::write(directory.join("fixture.bin"), b"lookup fixture\n")?;
+        fs::write(
+            directory.join("fixture with spaces.bin"),
+            b"lookup fixture\n",
+        )?;
         fs::write(
             directory.join(format!("{BINARY_NAME}{}", env::consts::EXE_SUFFIX)),
             b"legacy lookup fixture\n",
@@ -137,7 +143,10 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
             manifest_bin_directory.join(format!("{ABSENT_BINARY_NAME}{}", env::consts::EXE_SUFFIX)),
         )?;
         let manifest = directory.join("MANIFEST");
-        fs::write(&manifest, "_main/cargo-bin-fixture fixture.bin\n")?;
+        fs::write(
+            &manifest,
+            "_main/cargo-bin-fixture fixture with spaces.bin\n",
+        )?;
         fs::create_dir(directory.join("deps"))?;
         let child_exe = directory
             .join("deps")
@@ -151,7 +160,7 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
         let valid_value = if manifest_resolution {
             PathBuf::from("_main/cargo-bin-fixture")
         } else {
-            directory.join("fixture.bin")
+            directory.join("fixture with spaces.bin")
         };
         let invalid_value = if manifest_resolution {
             PathBuf::from("_main/missing-fixture")
@@ -161,7 +170,9 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
 
         for scenario in [
             "bazel-absent",
+            "bazel-unrelated-declaration",
             "bazel-undeclared-sibling",
+            "bazel-undeclared-sibling-with-other-binary",
             "declared-primary",
             "declared-underscore",
             "invalid-primary",
@@ -201,12 +212,24 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
             }
             command.env(SCENARIO_ENV, scenario);
             match scenario {
-                "bazel-absent" | "bazel-undeclared-sibling" => {
+                "bazel-absent" | "bazel-unrelated-declaration" | "bazel-undeclared-sibling" => {
                     // Missing binary env must be decided before loading a
                     // manifest or probing an undeclared Cargo sibling.
                     command
                         .env("RUNFILES_MANIFEST_ONLY", "1")
                         .env("RUNFILES_MANIFEST_FILE", directory.join("absent-manifest"));
+                    if scenario == "bazel-unrelated-declaration" {
+                        command.env("CARGO_BIN_EXE_codex", "_main/codex-rs/cli/codex");
+                    }
+                }
+                "bazel-undeclared-sibling-with-other-binary" => {
+                    command
+                        .env("RUNFILES_MANIFEST_ONLY", "1")
+                        .env("RUNFILES_MANIFEST_FILE", &manifest)
+                        .env(
+                            "CARGO_BIN_EXE_codex-cargo-bin-unrelated-fixture",
+                            "_main/cargo-bin-fixture",
+                        );
                 }
                 "declared-primary" | "declared-underscore" | "invalid-primary" => {
                     if manifest_resolution {
@@ -245,7 +268,7 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
                     }
                 }
                 "cargo-next" => {
-                    command.env(PRIMARY_ENV, directory.join("fixture.bin"));
+                    command.env(PRIMARY_ENV, directory.join("fixture with spaces.bin"));
                 }
                 "cargo-legacy" | "cargo-absent" => {}
                 _ => return Err(io::Error::other("unexpected lookup scenario").into()),

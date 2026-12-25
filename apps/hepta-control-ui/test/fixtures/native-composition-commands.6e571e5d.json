@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "scope": "Only the two ordinary native Rust test command vectors from the retained historical recipe; this is not an active workflow or an execution receipt.",
+  "source_commit": "6e571e5d49fb508f1325f7a588c947040f1fb667",
+  "source_path": ".github/workflows/ui-product-foundation.yml",
+  "source_git_blob": "8e112acbb251feba73174e9616d66027de0c004c",
+  "source_sha256": "e74ccda1d922bcc24f306c4094ebf33940203a55b096249d509af44a6908040b",
+  "commands": {
+    "headless": [
+      "just",
+      "test",
+      "--locked",
+      "--manifest-path",
+      "../apps/hepta-control-ui/rust/Cargo.toml",
+      "--config-file",
+      "../apps/hepta-control-ui/rust/.config/nextest.toml",
+      "-p",
+      "hepta-robrix-ui",
+      "--no-default-features",
+      "--features",
+      "native-presentation",
+      "--lib",
+      "--profile",
+      "native-composition-headless"
+    ],
+    "native": [
+      "just",
+      "test",
+      "--locked",
+      "--manifest-path",
+      "../apps/hepta-control-ui/rust/Cargo.toml",
+      "--config-file",
+      "../apps/hepta-control-ui/rust/.config/nextest.toml",
+      "-p",
+      "hepta-robrix-ui",
+      "--features",
+      "ui,native-host,native-presentation",
+      "--lib",
+      "--profile",
+      "native-composition-native"
+    ]
+  }
+}

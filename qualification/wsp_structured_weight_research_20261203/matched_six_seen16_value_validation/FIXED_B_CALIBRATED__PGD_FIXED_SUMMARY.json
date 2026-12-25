@@ -1,0 +1,1440 @@
+{
+  "all16_worlds_retained": true,
+  "arm": "FIXED_B_CALIBRATED__PGD_FIXED",
+  "complete_result": {
+    "bytes": 445672,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/RESULT.json",
+    "sha256": "9367ed5598287b69d038fdcee7f8851d2ea914dc1cb0ce8463d93f2e235aba5a"
+  },
+  "model": {
+    "bytes": 384619,
+    "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/mechanical_recovery_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/CANDIDATE_PRIVATE.MODEL.json",
+    "sha256": "528ec6280f88b7c0121d49b7ea5d3e5933560fe62cfa18ef1091accca4812d6e"
+  },
+  "negative_state_IDs_remain_in_complete_private_archive": true,
+  "no_new_NN_DP": true,
+  "schema": "hepta.six-fixed-arms.complete-roots-safe-extract.v1",
+  "summaries": {
+    "ALL16_SEEN": {
+      "action_changes": 1409,
+      "equal_states": 6945,
+      "minimum_root_gain": {
+        "denominator_hex": "20000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-12f72466fe7a909aa6fe06bb41fb300700974ccb5bab82a3671d50c7"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "800000000000000000000000000000000000000000",
+        "numerator_hex": "-5e181dd1230a05e7c2271267c1f91e3ac0ab6ff915"
+      },
+      "negative_roots": 9,
+      "negative_states": 744,
+      "positive_roots": 3,
+      "positive_states": 999,
+      "raw_mean_gain": {
+        "denominator_hex": "400000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-95769cff2b55454a3b310c310c63d9c27900fdfaef7027078d6edf03"
+      },
+      "raw_mean_value": {
+        "denominator_hex": "400000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "5dfe1cb057b61784cfaa536c7c63733558dc3e2eed8629c0b60c47dd"
+      },
+      "reference_RN_MSE": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "214ed34daa9ab1227d22a05479480000000000000000000000000000000",
+          "numerator_hex": "78d095c1e6f8a9a4aaacffd8c50117aa9d8d1a007b23db951880d58c3"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "14d144108aa0aeb58e35a434cbcd000000000000000000000000000000000",
+          "numerator_hex": "4b61427cea7e5be99ce82d9333ef541587c27735dd1865d3c73e896da57"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "b1a466f38de3b0b7f0b8ac6d31800000000000000000000000000000000",
+          "numerator_hex": "25fcd589c6ee48836cebfea6616d78efc61681b8f09128cf0e607429b9"
+        }
+      },
+      "reference_transaction_accept_count": 0,
+      "reference_transaction_mean_gain": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "world_count": 16,
+      "worlds": [
+        "IID_000",
+        "IID_001",
+        "IID_002",
+        "IID_003",
+        "IID_004",
+        "IID_005",
+        "IID_006",
+        "IID_007",
+        "OOD_000",
+        "OOD_001",
+        "OOD_002",
+        "OOD_003",
+        "OOD_004",
+        "OOD_005",
+        "OOD_006",
+        "OOD_007"
+      ],
+      "zero_roots": 4
+    },
+    "DEV_SEEN": {
+      "action_changes": 482,
+      "equal_states": 1853,
+      "minimum_root_gain": {
+        "denominator_hex": "40000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-2115014d39cd3eca7ab1bdbf2acc6b9296b1d87de42ae2be3b1a5a71"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "10000000000000000000000000000000000000000",
+        "numerator_hex": "-b1e4f79886c98cb775eaad2273bbe1a3589e2c57"
+      },
+      "negative_roots": 3,
+      "negative_states": 278,
+      "positive_roots": 0,
+      "positive_states": 337,
+      "raw_mean_gain": {
+        "denominator_hex": "100000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-37ad60e9a62a44f72581074af7a4de437e23a3785cada183988ec4a9"
+      },
+      "raw_mean_value": {
+        "denominator_hex": "100000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "15c9cc5f9f18a46b24724f6ffdeb76425c194ccc66ece77f166814d7"
+      },
+      "reference_RN_MSE": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "84ba3016200000000000000000000000000000",
+          "numerator_hex": "2e9506f15b7062dee5e5ba79f621ff1de06a3"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "297a2f06ea00000000000000000000000000000",
+          "numerator_hex": "d0e72ca8d219f0637085dafd5d13bca66b5b9"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "6a2e8cde8000000000000000000000000000000",
+          "numerator_hex": "206ebe7a375cfda844629e6edc881deb00cc11"
+        }
+      },
+      "reference_transaction_accept_count": 0,
+      "reference_transaction_mean_gain": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "world_count": 4,
+      "worlds": [
+        "IID_006",
+        "IID_007",
+        "OOD_006",
+        "OOD_007"
+      ],
+      "zero_roots": 1
+    },
+    "IID_SEEN": {
+      "action_changes": 808,
+      "equal_states": 3721,
+      "minimum_root_gain": {
+        "denominator_hex": "20000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-12f72466fe7a909aa6fe06bb41fb300700974ccb5bab82a3671d50c7"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "800000000000000000000000000000000000000000",
+        "numerator_hex": "-5e181dd1230a05e7c2271267c1f91e3ac0ab6ff915"
+      },
+      "negative_roots": 5,
+      "negative_states": 421,
+      "positive_roots": 2,
+      "positive_states": 584,
+      "raw_mean_gain": {
+        "denominator_hex": "200000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-66e665b6f52c86307d1385a358ca0e4cba5febfa13781093838e93bb"
+      },
+      "raw_mean_value": {
+        "denominator_hex": "200000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "189a179b2344aca4637793df3bc8e98a5c514a2419c7ef6c7c716c45"
+      },
+      "reference_RN_MSE": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "1eb08ca3d45b56f980000000000000000000000000000000",
+          "numerator_hex": "5de4058b507a55e4233afa0ab7f0bc33e06f4a44c6168d"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "ae9709545d0d4f800000000000000000000000000000000",
+          "numerator_hex": "25f6405760dfbe2f29310297d3373f1d2e3fb932ac7fed"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "f584651ea2dab7cc00000000000000000000000000000000",
+          "numerator_hex": "3188df845c23d9792e2414eea2f965ba188d1a37fe18989"
+        }
+      },
+      "reference_transaction_accept_count": 0,
+      "reference_transaction_mean_gain": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "world_count": 8,
+      "worlds": [
+        "IID_000",
+        "IID_001",
+        "IID_002",
+        "IID_003",
+        "IID_004",
+        "IID_005",
+        "IID_006",
+        "IID_007"
+      ],
+      "zero_roots": 1
+    },
+    "OOD_SEEN": {
+      "action_changes": 601,
+      "equal_states": 3224,
+      "minimum_root_gain": {
+        "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-3cbcf040c644bcc7cb03782e7981b520f552bd183e0442516f5377"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "10000000000000000000000000000000000000000",
+        "numerator_hex": "-b1e4f79886c98cb775eaad2273bbe1a3589e2c57"
+      },
+      "negative_roots": 4,
+      "negative_states": 323,
+      "positive_roots": 1,
+      "positive_states": 415,
+      "raw_mean_gain": {
+        "denominator_hex": "40000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-5d206e906c517e337c3b0d1b673396eb7d422401b7f02ce813c0969"
+      },
+      "raw_mean_value": {
+        "denominator_hex": "40000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "8ac80a2a68e2d5c0d8657f1a81351355f915e815a77c74a87335b73"
+      },
+      "reference_RN_MSE": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "338d6c02bf0d680000000000000000000000000000000",
+          "numerator_hex": "d843f531906cea53d690b0d794d31f687e480710f0b"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "243f6ff1ee556d20000000000000000000000000000000",
+          "numerator_hex": "8866e5e5c8006a3f41f02356dd197104d60f5e43072b"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "1732d7013c5fa20000000000000000000000000000000",
+          "numerator_hex": "53dc4142a616ffe362c87ef3bada47aa92b340cfde5"
+        }
+      },
+      "reference_transaction_accept_count": 0,
+      "reference_transaction_mean_gain": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "world_count": 8,
+      "worlds": [
+        "OOD_000",
+        "OOD_001",
+        "OOD_002",
+        "OOD_003",
+        "OOD_004",
+        "OOD_005",
+        "OOD_006",
+        "OOD_007"
+      ],
+      "zero_roots": 3
+    },
+    "TRAIN_SEEN": {
+      "action_changes": 927,
+      "equal_states": 5092,
+      "minimum_root_gain": {
+        "denominator_hex": "20000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-12f72466fe7a909aa6fe06bb41fb300700974ccb5bab82a3671d50c7"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "800000000000000000000000000000000000000000",
+        "numerator_hex": "-5e181dd1230a05e7c2271267c1f91e3ac0ab6ff915"
+      },
+      "negative_roots": 6,
+      "negative_states": 466,
+      "positive_roots": 3,
+      "positive_states": 662,
+      "raw_mean_gain": {
+        "denominator_hex": "80000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-fa18a039631d5632e4800d1037529ea7f24e46b1875c0eb537aaf0f"
+      },
+      "raw_mean_value": {
+        "denominator_hex": "180000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "241a28285c4eb98cd59c01fe3f3bfe797e6178b1434ca120cfd21983"
+      },
+      "reference_RN_MSE": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "5a578cbb9fc8325b858a0000000000000000000000000000000",
+          "numerator_hex": "10bd14ef2f4a40f9bb2a4654220b72524eb1bb4abc8812b87d"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "6c690f478c89d6076d0c00000000000000000000000000000000",
+          "numerator_hex": "1556652e8364d724ee5042d5fbfd868ee565c5c990df94a11f3"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "10f06a632df589712909e00000000000000000000000000000000",
+          "numerator_hex": "31ae89c337608e1dc1aac0a709543bbcecd1e5f859b3529d6ff"
+        }
+      },
+      "reference_transaction_accept_count": 0,
+      "reference_transaction_mean_gain": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "world_count": 12,
+      "worlds": [
+        "IID_000",
+        "IID_001",
+        "IID_002",
+        "IID_003",
+        "IID_004",
+        "IID_005",
+        "OOD_000",
+        "OOD_001",
+        "OOD_002",
+        "OOD_003",
+        "OOD_004",
+        "OOD_005"
+      ],
+      "zero_roots": 3
+    }
+  },
+  "worlds": [
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "200000000000000000000000000000000000000000",
+        "numerator_hex": "198db746223ab929405d60faf555e7d6a7fc48c01"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "6460000000000000000000000000000000",
+          "numerator_hex": "ea5367a36551670cd3a6da93432460f1"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "191800000000000000000000000000000",
+          "numerator_hex": "4300619926d48649dec984d5e88c445"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "c8c00000000000000000000000000000",
+          "numerator_hex": "1fbca7a3e6383632661a870fd070ca3"
+        }
+      },
+      "action_changes": 150,
+      "equal_states": 620,
+      "fixed_B_root_regret": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "196bb0ce2b7e7bfe989a1ee3252cbb4414022b42a60f6928895e171"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "20000000000000000000000000000000000000000",
+        "numerator_hex": "-a017f22969c803387c39ca66bd7e23730982234d"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 88,
+      "original_archive": {
+        "bytes": 852417,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/09_IID_000.zip",
+        "sha256": "0cb89f44ea24b30ee5ec83d1b396c3a5a70e470cdb3ffb83f9e0623aaa3c7c48"
+      },
+      "positive_states": 95,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "2aecf02465a16393cfbfe3c27553469274a6c9884102f9b3883f89f"
+      },
+      "root_fees": {
+        "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "6153568acc08a93f86d6a317fe25582f4af3719f3902f9b3883f89f"
+      },
+      "root_gain": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-11293c84d4b2480548755fa68aa7383ee901b45aa80f6928895e171"
+      },
+      "root_gross": {
+        "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "2975401a8a5ce5bf052fd4fb4e336b1efaeac494a0c5551162c72db"
+      },
+      "root_gross_change": {
+        "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-19b801eeed27bc8152159ad7b5499a692f6007e25f3aaaee9d38d25"
+      },
+      "root_value": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-df7859c106af0e02069b3872bfc7b4414022b42a60f6928895e171"
+      },
+      "states": 803,
+      "values_file": {
+        "bytes": 16790,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/IID_000/VALUES_PRIVATE.json.gz",
+        "sha256": "2b084d22d8cff3bd987c050ca63e470af3d7d8cb8313bb5f2ce7bd5eabdd9031"
+      },
+      "world": "IID_000"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "8000000000000000000000000000000000000000",
+        "numerator_hex": "-2a4bed2764c06809707addff17fb62ff394585d"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "1fe00000000000000000000000000000",
+          "numerator_hex": "3b62e9973d2d478f68aa81843be9ef"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "33000000000000000000000000000000",
+          "numerator_hex": "649fb2146348a8b9472dec906a8b79"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "55000000000000000000000000000000",
+          "numerator_hex": "a43db151c3f978d6632b783449105f"
+        }
+      },
+      "action_changes": 101,
+      "equal_states": 371,
+      "fixed_B_root_regret": {
+        "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "44fcd70fcca0e2894ba765c6c97d7311825e17ab531eeb4134f5d7b"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "8000000000000000000000000000000000000000",
+        "numerator_hex": "-1a77147799a1243533a22c5a1555b62ff394585d"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 49,
+      "original_archive": {
+        "bytes": 618751,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/10_IID_001.zip",
+        "sha256": "6266e4b5b2a3e10d3a29827c5eb71a92b70434e471c3c5bb00ef2dfedb42d7d9"
+      },
+      "positive_states": 90,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "13b61849a60dafb4a524dbd92b98c76cbc66cdc87995eb24ff53d47"
+      },
+      "root_fees": {
+        "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "5b7e63a77272cd768a95655338038872f3715b8cf995eb24ff53d47"
+      },
+      "root_gain": {
+        "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-1000438f0c2b226b9b8fff8b9e6c06b19b3566f1531eeb4134f5d7b"
+      },
+      "root_gross": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "118d289cde6be782703d8281eda605585c44d0f8699dbff8f2977f3"
+      },
+      "root_gross_change": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "ed752ea678a35242653713634b302ec84c59b5c99dbff8f2977f3"
+      },
+      "root_value": {
+        "denominator_hex": "10000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-1549c133f8c32f6cc99f5b4b816b7311825e17ab531eeb4134f5d7b"
+      },
+      "states": 510,
+      "values_file": {
+        "bytes": 11964,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/IID_001/VALUES_PRIVATE.json.gz",
+        "sha256": "ff6d308bc956c7692a76fb08274e2baf9ec0998f3009c4dfc2362c0c7bf72497"
+      },
+      "world": "IID_001"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "1000000000000000000000000000000000000000000",
+        "numerator_hex": "3228bd43452e816f10abe109ede60192d9992974b9"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "2140000000000000000000000000000",
+          "numerator_hex": "1a13335c204ab47b2937c8b931891"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "63c0000000000000000000000000000",
+          "numerator_hex": "44a9126786a6c4e5456c84f28a81b"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "63c0000000000000000000000000000",
+          "numerator_hex": "406d18abea9d68d418985eb35caa7"
+        }
+      },
+      "action_changes": 21,
+      "equal_states": 357,
+      "fixed_B_root_regret": {
+        "denominator_hex": "8000000000000000000000000000",
+        "numerator_hex": "2bb9999999999925"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "10000000000000000000000000000",
+        "numerator_hex": "-170a3d70a3d6a6266666666674b9"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 15,
+      "original_archive": {
+        "bytes": 348016,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/11_IID_002.zip",
+        "sha256": "5531c6ecfbe456616d9624a0fc8ef24a223f6fc1cc1bbb8275ea227f140e8674"
+      },
+      "positive_states": 27,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_fees": {
+        "denominator_hex": "1000000000000000000000000000000000000000000",
+        "numerator_hex": "1305532617c237d4ac083126efc05902de00d1bae7"
+      },
+      "root_gain": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_gross": {
+        "denominator_hex": "80000000000000000000000000000000000000000",
+        "numerator_hex": "22970834ae785ca1de5a09186ed32d4adbccfd97d"
+      },
+      "root_gross_change": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_value": {
+        "denominator_hex": "1000000000000000000000000000000000000000000",
+        "numerator_hex": "3228bd43452e816f10abe109ede60192d9992974b9"
+      },
+      "states": 399,
+      "values_file": {
+        "bytes": 4569,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/IID_002/VALUES_PRIVATE.json.gz",
+        "sha256": "018f44bedfa262d83071fe9f1e35ff1dacd30d43547b474d82f5e0425e11e4a3"
+      },
+      "world": "IID_002"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "20000000000000000000000000000",
+        "numerator_hex": "726fd68dbf81138f29b60cd0ed11"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "a700000000000000000000000000000",
+          "numerator_hex": "1c3543d7f7357179591d18183f0bbb"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "a700000000000000000000000000000",
+          "numerator_hex": "2e5bb4974bded81d38ce5cadd03845"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "a700000000000000000000000000000",
+          "numerator_hex": "236ce78f25945e199fe676e3efede7"
+        }
+      },
+      "action_changes": 51,
+      "equal_states": 272,
+      "fixed_B_root_regret": {
+        "denominator_hex": "100000000000000000000000000000000000000000",
+        "numerator_hex": "9aad5a1487a388b6d736439d4a8a6f7909dba449"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "4000000000000000000000000000",
+        "numerator_hex": "-8990d45081de9d5915f74247419"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 27,
+      "original_archive": {
+        "bytes": 301778,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/12_IID_003.zip",
+        "sha256": "7988f082be566b82406a0b10f052999ab3215c1978840c611e512afae61ac299"
+      },
+      "positive_states": 35,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "100000000000000000000000000000000000000000",
+        "numerator_hex": "1e6a524bb658627349e6ea265da373f20227ab779"
+      },
+      "root_fees": {
+        "denominator_hex": "100000000000000000000000000000000000000000",
+        "numerator_hex": "30bd122bb2575af352c008b3f41af3f20227ab779"
+      },
+      "root_gain": {
+        "denominator_hex": "100000000000000000000000000000000000000000",
+        "numerator_hex": "258705dcffdd3199aa75730898ad9086f6245bb7"
+      },
+      "root_gross": {
+        "denominator_hex": "10000000000000000000000000000000000000000",
+        "numerator_hex": "6c4d6dd06215b7d48242664cf42e4cfa7189f133"
+      },
+      "root_gross_change": {
+        "denominator_hex": "10000000000000000000000000000000000000000",
+        "numerator_hex": "20c2c2a98656358ce48e4156e72e4cfa7189f133"
+      },
+      "root_value": {
+        "denominator_hex": "100000000000000000000000000000000000000000",
+        "numerator_hex": "3b905ba4afbe5ce12f825d99001359086f6245bb7"
+      },
+      "states": 334,
+      "values_file": {
+        "bytes": 4494,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/IID_003/VALUES_PRIVATE.json.gz",
+        "sha256": "f46488b09bbbcc1b085e1f52db5fe3f5b5760498ba887790431407bd5a6e7f3f"
+      },
+      "world": "IID_003"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "8000000000000000000000000000",
+        "numerator_hex": "222f3f91bd2254bbf4c2fc9a0135"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "11680000000000000000000000000000",
+          "numerator_hex": "291786dba60d229d9f29ffeb63b4dd"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "11680000000000000000000000000000",
+          "numerator_hex": "31542d5444d30ab3921cdebb60abc9"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "11680000000000000000000000000000",
+          "numerator_hex": "2ff51674e97b5b78e99a519f55b609"
+        }
+      },
+      "action_changes": 81,
+      "equal_states": 453,
+      "fixed_B_root_regret": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "3cc3bdb558e5cf3c8c9846e9aeea64d7c371fb0b5ce35a11c3e1c5"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "80000000000000",
+        "numerator_hex": "-1349ae929fe097"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 52,
+      "original_archive": {
+        "bytes": 613101,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/13_IID_004.zip",
+        "sha256": "6fa7beeef847114a7e6ba2c93a66ab66c724b8cf8c6dd722ec2fb872aa6f2bae"
+      },
+      "positive_states": 52,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-123d7c7f14c008f92ab3581748a2f84786a91b769f6392a97d548b"
+      },
+      "root_fees": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "9868cfb06ec05fadd8fc5fd1ca9507b87956e489609c6d5682ab75"
+      },
+      "root_gain": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "22eae40b813b95d1ad3072c2933a4ccf050b9b667ea49597a97cb"
+      },
+      "root_gross": {
+        "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "6b045e9fc3f9afbaa679d2f37f5c2b215a69e78ff221adabff50d"
+      },
+      "root_gross_change": {
+        "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-403b38f972b13e703f8143ac7dbd4dea59618700dde525400af3"
+      },
+      "root_value": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "113a8aacea1265f3cc0eaebfc32dba4ccf050b9b667ea49597a97cb"
+      },
+      "states": 557,
+      "values_file": {
+        "bytes": 10801,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/IID_004/VALUES_PRIVATE.json.gz",
+        "sha256": "885914d14359ff7325824c46f7fc6a5db8abf4e1fc819a4c1740f8c22ad4e21c"
+      },
+      "world": "IID_004"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "200000000000000000000000000000000000000000",
+        "numerator_hex": "c3dfc27f910a165e8e3a93ea7e5d2df29c3cc38dd"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "b60000000000000000000000000000000",
+          "numerator_hex": "443ad109da4cfaa334f6adb215f11371"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "33300000000000000000000000000000000",
+          "numerator_hex": "1319e06491e1f4a6132874108339e91569"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "19980000000000000000000000000000000",
+          "numerator_hex": "9450073c58e3496950a1d04654cd712c9"
+        }
+      },
+      "action_changes": 144,
+      "equal_states": 674,
+      "fixed_B_root_regret": {
+        "denominator_hex": "20000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "17ff0e685389cbe5d2b3efe26a839d27d6d380927eab82a3671d50c7"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "800000000000000000000000000000000000000000",
+        "numerator_hex": "-5e181dd1230a05e7c2271267c1f91e3ac0ab6ff915"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 59,
+      "original_archive": {
+        "bytes": 872081,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/14_IID_005.zip",
+        "sha256": "5bff08de78bd2f796c6e51c553d1429423e0e941fcfadfdaae2b18eeb9088da7"
+      },
+      "positive_states": 86,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "4163ed4b9402996a836b13f981c5576e7b0226bbe5959c9e684243"
+      },
+      "root_fees": {
+        "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "acf627755b7f3021714f0b7f38c009208e8f69e315959c9e684243"
+      },
+      "root_gain": {
+        "denominator_hex": "20000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-12f72466fe7a909aa6fe06bb41fb300700974ccb5bab82a3671d50c7"
+      },
+      "root_gross": {
+        "denominator_hex": "20000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "4163a38504e03cd58fa933b5976a36a3215760bb2add7267f66d369"
+      },
+      "root_gross_change": {
+        "denominator_hex": "20000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-ee0e592453a6703fec7557ba9deda9018e72a5f9d5228d980992c97"
+      },
+      "root_value": {
+        "denominator_hex": "20000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-6b9283f0569ef34be1a5d7c9a155d27d6d380927eab82a3671d50c7"
+      },
+      "states": 819,
+      "values_file": {
+        "bytes": 17140,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/IID_005/VALUES_PRIVATE.json.gz",
+        "sha256": "6ca02479969a96407cc2a52ab2600a1c4d0e7ea5be5ea9a7b01ac0df023af94e"
+      },
+      "world": "IID_005"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "100000000000000000000000000000000000000000",
+        "numerator_hex": "6a45b3b83e0e25ff381e203672be3bcf41429b49b"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "c84000000000000000000000000000",
+          "numerator_hex": "303206b1b54af84b443bee98e1953"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "c84000000000000000000000000000",
+          "numerator_hex": "3274857e246b5239846df191e5269"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "c84000000000000000000000000000",
+          "numerator_hex": "3235c534d31c2809a5d54cd241897"
+        }
+      },
+      "action_changes": 204,
+      "equal_states": 558,
+      "fixed_B_root_regret": {
+        "denominator_hex": "40000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "2485ce5a8f7354f373eb82749d555c9ec66131ab782ae2be3b1a5a71"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "40000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-2115014d39cd3eca7ab1bdbf2acc6b9296b1d87de42ae2be3b1a5a71"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 86,
+      "original_archive": {
+        "bytes": 756218,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/15_IID_006.zip",
+        "sha256": "749f4489b0506247df0cd5c472e42ce72d6f36ee51bb70a49970f2093785351f"
+      },
+      "positive_states": 157,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "40000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "c92e23f1fc7c3cebca8066ebf75d4ba3368d90365854bcf36a75141"
+      },
+      "root_fees": {
+        "denominator_hex": "40000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "19501e7530fc4f726f9b8512976dd788f9dd0bf179854bcf36a75141"
+      },
+      "root_gain": {
+        "denominator_hex": "40000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-2115014d39cd3eca7ab1bdbf2acc6b9296b1d87de42ae2be3b1a5a71"
+      },
+      "root_gross": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "12cc8a1606b29a27c2f14f610950faea337bda46015a6910fb8cf6d"
+      },
+      "root_gross_change": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-14821f0e1a057afbbe09b7506b5696d86348ff7a7ea596ef0473093"
+      },
+      "root_value": {
+        "denominator_hex": "40000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-683945f2a49b54aacaa35b18e1cdc9ec66131ab782ae2be3b1a5a71"
+      },
+      "states": 801,
+      "values_file": {
+        "bytes": 15350,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/IID_006/VALUES_PRIVATE.json.gz",
+        "sha256": "b20a1e845da04a8081886d5571b3cf01320c83052e8ac26be8efe0c10d8bbf3e"
+      },
+      "world": "IID_006"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "400000000000000000000000000000000000000000",
+        "numerator_hex": "1ea3f6a925de2578c071319ea876c0dd613d4f9357"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "3ee0000000000000000000000000000",
+          "numerator_hex": "12003148d6cd616d45a61636e841e3"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "3ee0000000000000000000000000000",
+          "numerator_hex": "1486313ac00f4cb580be7cc147eec9"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "3ee0000000000000000000000000000",
+          "numerator_hex": "12b5e5f3f96c899ce3df2cf992702d"
+        }
+      },
+      "action_changes": 56,
+      "equal_states": 416,
+      "fixed_B_root_regret": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "faa899ffdb40972c81562f61c9178725c50b945669da92b3b47877"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "8000000000000000000000000000",
+        "numerator_hex": "-46f5863ae1eedddc952300d7d701"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 45,
+      "original_archive": {
+        "bytes": 617127,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/16_IID_007.zip",
+        "sha256": "5053b2ee91ca59089054d2de92e88dca51cfdd16f131ad6f0430d9fdda64cb88"
+      },
+      "positive_states": 42,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "9c4d8941120b4b3f7654558323f61f152ea8b9e40a2189082ecbcf"
+      },
+      "root_fees": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "1174907d211a5b648e34d7b692e191e3b3df90e419a2189082ecbcf"
+      },
+      "root_gain": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-b72d52ea62dc5ecbd6361231cbaf94fbd8e08d8bd9da92b3b47877"
+      },
+      "root_gross": {
+        "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "494b63ef419575e1228550643d3ab2e2af1daf3d6608deca8f4a6b"
+      },
+      "root_gross_change": {
+        "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-35bf9352a1a22718bfc3795d4f72ebcd546fa74f9f7213570b595"
+      },
+      "root_value": {
+        "denominator_hex": "4000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "1331217a7fb05f8c030dd07b8bbbc78da3af46ba996256d4c4b8789"
+      },
+      "states": 503,
+      "values_file": {
+        "bytes": 11566,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/IID_007/VALUES_PRIVATE.json.gz",
+        "sha256": "d628b152ed82877d5a37d799e900a55bbb1d50f9136b2c11ca6e1bcbd2b8182e"
+      },
+      "world": "IID_007"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "800000000000000000000000000",
+        "numerator_hex": "294b1845ac0d4f5ff148c30e261"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "3f8000000000000000000000000000",
+          "numerator_hex": "85852de5580c329dfa4c128f223d"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "3f8000000000000000000000000000",
+          "numerator_hex": "d4e8df8515889371d0c009bdceb5"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "3f8000000000000000000000000000",
+          "numerator_hex": "d4e8df8515889371d0c009bdceb5"
+        }
+      },
+      "action_changes": 35,
+      "equal_states": 449,
+      "fixed_B_root_regret": {
+        "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "3210a0ddfeae5fc6a6f891ab4fd5289caeab125b6e04eb69cd18f"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-2812da9daf06f33a1d915e14aaad289caeab125b6e04eb69cd18f"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 6,
+      "original_archive": {
+        "bytes": 522377,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/17_OOD_000.zip",
+        "sha256": "e3a0eb16b05318618a491e49c7f0b53529c6aafa77bebf084c0be501e75a0122"
+      },
+      "positive_states": 53,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "80000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "24b7f046cf8c361581bfd0e080b032a6194f87db4e86845b7245"
+      },
+      "root_fees": {
+        "denominator_hex": "80000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "1c198663dccb0cd9f8ac2aee1f6b032a6194f87db4e86845b7245"
+      },
+      "root_gain": {
+        "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-2812da9daf06f33a1d915e14aaad289caeab125b6e04eb69cd18f"
+      },
+      "root_gross": {
+        "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "62b662b562a9c539b6587de3e048ddb8147ede9ffbcbe521a12fb"
+      },
+      "root_gross_change": {
+        "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-237bdc94d5156c776d5963f89a972247eb81216004341ade5ed05"
+      },
+      "root_value": {
+        "denominator_hex": "100000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "2a8355eda913ab85c5002807a172d7635154eda491fb149632e71"
+      },
+      "states": 508,
+      "values_file": {
+        "bytes": 7217,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/OOD_000/VALUES_PRIVATE.json.gz",
+        "sha256": "3a624078230f3176ae4a16ec589a8f320f9617604391698a2d355a6db25e66c9"
+      },
+      "world": "OOD_000"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "400000000000000000000000000000000000000",
+        "numerator_hex": "7b9868a33da850dcb21ed90889751da7a0b96f"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "cc8000000000000000000000000000",
+          "numerator_hex": "398d24f1048cf406fcc1488778edd"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "cc8000000000000000000000000000",
+          "numerator_hex": "28e626bb5cf8f32f29c7404e3eeaf"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "cc8000000000000000000000000000",
+          "numerator_hex": "28e626bb5cf8f32f29c7404e3eeaf"
+        }
+      },
+      "action_changes": 95,
+      "equal_states": 302,
+      "fixed_B_root_regret": {
+        "denominator_hex": "10000000000000000000000000000000000000000",
+        "numerator_hex": "d9dad346b1616ee86ba0d3a2d11bb1769a94041"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "4000000000000",
+        "numerator_hex": "-28f5c28f5c29"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 13,
+      "original_archive": {
+        "bytes": 364204,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/18_OOD_001.zip",
+        "sha256": "24765c23da4742fadde164247232937fa236eaeb0c45fe0c6a9e89ac14f6d1d3"
+      },
+      "positive_states": 94,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "8000000000000000000000000000000000000000",
+        "numerator_hex": "-b593588e9767b0b9174f481de7d205e41bc04f1"
+      },
+      "root_fees": {
+        "denominator_hex": "20000000000000000000000000000000000000000",
+        "numerator_hex": "96f0068db8c2a7f64d9d11507f4abbf42b57e0a9"
+      },
+      "root_gain": {
+        "denominator_hex": "10000000000000000000000000000000000000000",
+        "numerator_hex": "49180f90b2b9b7e01ede7d9e6310fd7eae2863ff"
+      },
+      "root_gross": {
+        "denominator_hex": "20000000000000000000000000000000000000000",
+        "numerator_hex": "166ec5a00bd0a4024e46979118a2745c558056027"
+      },
+      "root_gross_change": {
+        "denominator_hex": "10000000000000000000000000000000000000000",
+        "numerator_hex": "3265a47edfccc1c8fbf4949aa616bcc22ab05a1d"
+      },
+      "root_value": {
+        "denominator_hex": "10000000000000000000000000000000000000000",
+        "numerator_hex": "67fe29b98223cc174b6633e0856e44e89656bfbf"
+      },
+      "states": 409,
+      "values_file": {
+        "bytes": 6035,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/OOD_001/VALUES_PRIVATE.json.gz",
+        "sha256": "a25c07c2c70f85ff5258a79772caf720c867f01f2e55da1ab4e2e1de4e4382b2"
+      },
+      "world": "OOD_001"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "8000000000000",
+        "numerator_hex": "1eb9bd4d4fce1"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "fe000000000000000000000000000000",
+          "numerator_hex": "2ca4d8808d4bb5517c0e6d09e152d51"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "3f800000000000000000000000000000",
+          "numerator_hex": "32f68fcdfddc4f884497dc9e8491f7"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "2fa00000000000000000000000000000",
+          "numerator_hex": "2630562f1ee1dff88587b076d190f5"
+        }
+      },
+      "action_changes": 0,
+      "equal_states": 381,
+      "fixed_B_root_regret": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 0,
+      "original_archive": {
+        "bytes": 419568,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/19_OOD_002.zip",
+        "sha256": "5d5ef30dce134ec8ccae1018ac8ac049eec8517c84bc822c9d0beb5a428f05b4"
+      },
+      "positive_states": 0,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_fees": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_gain": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_gross": {
+        "denominator_hex": "8000000000000",
+        "numerator_hex": "1eb9bd4d4fce1"
+      },
+      "root_gross_change": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_value": {
+        "denominator_hex": "8000000000000",
+        "numerator_hex": "1eb9bd4d4fce1"
+      },
+      "states": 381,
+      "values_file": {
+        "bytes": 2355,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/OOD_002/VALUES_PRIVATE.json.gz",
+        "sha256": "f5c0236db7137c73a497bd93aae9cdde9976a8022fb9319fef850908ce55a226"
+      },
+      "world": "OOD_002"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "5cb192bdaab4ad439d9dd4cb4d57f48cc38ba9e578de3e2ca4226b"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "4c000000000000000000000000000",
+          "numerator_hex": "10142b8188ee864c2fca3d8c53c1"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "1560000000000000000000000000000",
+          "numerator_hex": "5aae9dd63edb3ebe5f6b1beaa2167"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "1560000000000000000000000000000",
+          "numerator_hex": "5aae9dd63edb3ebe5f6b1beaa2167"
+        }
+      },
+      "action_changes": 117,
+      "equal_states": 547,
+      "fixed_B_root_regret": {
+        "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "12a7e85bb4a1d1bb6ce6af000a3db71580c0e83f9bb9ee88941f91d"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "400000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-d4d81f6cdc3d19f6b8329f034d46cbc99f345bbe68fa4d6bcc371"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 79,
+      "original_archive": {
+        "bytes": 874852,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/20_OOD_003.zip",
+        "sha256": "1411215dddd08679adcdbabfffb14aaefc6aa771e79923fc2601c15105cb3c47"
+      },
+      "positive_states": 58,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "400000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "d4d81f6cdc4403343e435d1568a300fa0fac3f13ac6d5a50bb1b3"
+      },
+      "root_fees": {
+        "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "b79fa11a4a99711110f0554b23aff9001779a741182c84534d7595"
+      },
+      "root_gain": {
+        "denominator_hex": "400000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-d4d81f6cdc3d19f6b8329f034d46cbc99f345bbe68fa4d6bcc371"
+      },
+      "root_gross": {
+        "denominator_hex": "400000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "153ca48430e5f22b2a4e9b52994c90f5016d6468eb91b379416f8f"
+      },
+      "root_gross_change": {
+        "denominator_hex": "200000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "3749ec3085f090dae1a98383bf1aaa1b9867277721"
+      },
+      "root_value": {
+        "denominator_hex": "2000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-dba7cf8c369dfb7be7b7ab6594b71580c0e83f9bb9ee88941f91d"
+      },
+      "states": 684,
+      "values_file": {
+        "bytes": 13745,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/OOD_003/VALUES_PRIVATE.json.gz",
+        "sha256": "83e2d96816b41c36c1ba03c699dfa78981575ffa01dccd8811e1c20428ff997d"
+      },
+      "world": "OOD_003"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "80000000000000000000000000",
+        "numerator_hex": "479384991a8090546eb73eb67d"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "c50000000000000000000000000000",
+          "numerator_hex": "492857bbd424ed8f7198523d664fb"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "c50000000000000000000000000000",
+          "numerator_hex": "533e9a085ce912bae3e8371869223"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "628000000000000000000000000000",
+          "numerator_hex": "231c6711166fc9350acd369830001"
+        }
+      },
+      "action_changes": 73,
+      "equal_states": 314,
+      "fixed_B_root_regret": {
+        "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "3cbcf040c644bcc7cb03782e7981b520f552bd183e0442516f5377"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "40000000000000000000000000000000000000000",
+        "numerator_hex": "-211ec74231ff1864893da35d6ecf038432c4cea8f"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 14,
+      "original_archive": {
+        "bytes": 391578,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/21_OOD_004.zip",
+        "sha256": "2d2b3832677067101734f777aae177dceb42168a6fe8a19452067a8ff6691bcb"
+      },
+      "positive_states": 66,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "2a044ae85ba2e18f761e1f59d9902d49c6a30a3891fe91818f2697"
+      },
+      "root_fees": {
+        "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "4256366d7a5b57cf761e1f59e2a02d49c6a30a3891fe91818f2697"
+      },
+      "root_gain": {
+        "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-3cbcf040c644bcc7cb03782e7981b520f552bd183e0442516f5377"
+      },
+      "root_gross": {
+        "denominator_hex": "40000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "26966562e74b95ae0ce8f2f0f30f3c1468a8269029fd27980fe99"
+      },
+      "root_gross_change": {
+        "denominator_hex": "40000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-95c52ac3550ed9c2a72ac6a4ff8c3eb9757d96fd602d867f0167"
+      },
+      "root_value": {
+        "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "ad69458543bd38ca3b3c688037e4adf0aad42e7c1fbbdae90ac89"
+      },
+      "states": 394,
+      "values_file": {
+        "bytes": 7006,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/OOD_004/VALUES_PRIVATE.json.gz",
+        "sha256": "eb94b0a607d33fefce6b3fe6779fe797a607dadce5a18d663b525d6d1cbf44e4"
+      },
+      "world": "OOD_004"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "40000000000000",
+        "numerator_hex": "4968cb36659dd"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "d30000000000000000000000000000000",
+          "numerator_hex": "a5daf2d0724f95c67e1936e2dedba8d"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "34c000000000000000000000000000000",
+          "numerator_hex": "2d0556bd5912e7071a6a4d605f2f4f1"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "34c000000000000000000000000000000",
+          "numerator_hex": "2c7d3b8747327794b40170fa1fe31b1"
+        }
+      },
+      "action_changes": 59,
+      "equal_states": 352,
+      "fixed_B_root_regret": {
+        "denominator_hex": "40000000000000",
+        "numerator_hex": "3d70a3d70a3d7"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "20000000000000",
+        "numerator_hex": "-3851eb851eb85"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 64,
+      "original_archive": {
+        "bytes": 439994,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/22_OOD_005.zip",
+        "sha256": "2eebfb1bf91e1d5099444639bc36cc874c40f0875520941bc3cc70894413bab9"
+      },
+      "positive_states": 6,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_fees": {
+        "denominator_hex": "40000000000000",
+        "numerator_hex": "3d70a3d70a3d7"
+      },
+      "root_gain": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_gross": {
+        "denominator_hex": "10000000000000",
+        "numerator_hex": "21b65bc35bf6d"
+      },
+      "root_gross_change": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_value": {
+        "denominator_hex": "40000000000000",
+        "numerator_hex": "4968cb36659dd"
+      },
+      "states": 422,
+      "values_file": {
+        "bytes": 4651,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/OOD_005/VALUES_PRIVATE.json.gz",
+        "sha256": "d20ac0bfae6938b2b188b03a97a4d2dd64aa34e66c4cb373a5a819e93a4d9181"
+      },
+      "world": "OOD_005"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "10000000000000",
+        "numerator_hex": "596a142f4e07f"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "ef0000000000000000000000000000",
+          "numerator_hex": "4556a69cd600129e25bd857661111"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "ef0000000000000000000000000000",
+          "numerator_hex": "1844151580df42394029940e87881"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "ef0000000000000000000000000000",
+          "numerator_hex": "1844151580df42394029940e87881"
+        }
+      },
+      "action_changes": 2,
+      "equal_states": 237,
+      "fixed_B_root_regret": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "8000000000000",
+        "numerator_hex": "-7ae147ae147b"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 2,
+      "original_archive": {
+        "bytes": 279070,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/23_OOD_006.zip",
+        "sha256": "b4f19006a38d42c43ea3aae89e523236f4bdb1ddb533fd42549e3951ce8ddd92"
+      },
+      "positive_states": 0,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_fees": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_gain": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_gross": {
+        "denominator_hex": "10000000000000",
+        "numerator_hex": "596a142f4e07f"
+      },
+      "root_gross_change": {
+        "denominator_hex": "1",
+        "numerator_hex": "0"
+      },
+      "root_value": {
+        "denominator_hex": "10000000000000",
+        "numerator_hex": "596a142f4e07f"
+      },
+      "states": 239,
+      "values_file": {
+        "bytes": 1572,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/OOD_006/VALUES_PRIVATE.json.gz",
+        "sha256": "338f0cb6d383acb3573a052649e24a891670d4e049f9a40f535a3a2d0dda0101"
+      },
+      "world": "OOD_006"
+    },
+    {
+      "KEEP_root_value": {
+        "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-43176b38741832c890ac5e29f2bf696aea20c41fecaedfaa2124d"
+      },
+      "RN_MSE_by_teacher": {
+        "FIXED_B_CALIBRATED": {
+          "denominator_hex": "5c80000000000000000000000000000",
+          "numerator_hex": "36465db7d082e65d959c39d848336f"
+        },
+        "FIXED_B_RAW": {
+          "denominator_hex": "1ce80000000000000000000000000000",
+          "numerator_hex": "10be3bf2af73aa66dd56689a152f93d"
+        },
+        "FULL_RAW": {
+          "denominator_hex": "4a000000000000000000000000000000",
+          "numerator_hex": "2a5289ab984ee625fce03191c01e219"
+        }
+      },
+      "action_changes": 220,
+      "equal_states": 642,
+      "fixed_B_root_regret": {
+        "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "5e2fa0f692d71ab9fd4337941346e959026990857495192ee66c129"
+      },
+      "minimum_state_gain": {
+        "denominator_hex": "10000000000000000000000000000000000000000",
+        "numerator_hex": "-b1e4f79886c98cb775eaad2273bbe1a3589e2c57"
+      },
+      "native_transaction_not_executed_in_this_phase": true,
+      "negative_states": 145,
+      "original_archive": {
+        "bytes": 1186352,
+        "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/24_OOD_007.zip",
+        "sha256": "b78fb86daeb692c2ac1983777577c4cf51b831433fc4239e4aaf3448ba71d7ad"
+      },
+      "positive_states": 138,
+      "reference_transaction_gate_pass": false,
+      "root": 0,
+      "root_fee_change": {
+        "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-213ee7fe0091ad10cd893055039a20bf3738461f302e018ef9d80f"
+      },
+      "root_fees": {
+        "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "279d1274f7a70be5b619d1440aa2f7c24b2a971961b45da996dc241"
+      },
+      "root_gain": {
+        "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-164b14db8c5e807fdad7d0d1603af2c253c7844375ca2b344459c59"
+      },
+      "root_gross": {
+        "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "1a410dcbc80e1072a46e752016781cd291820d27da3e88f560e023"
+      },
+      "root_gross_change": {
+        "denominator_hex": "1000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-30be06b6d8cf36a1cf60c7ad60e9299c8e76114ad19a169a67ee8d"
+      },
+      "root_value": {
+        "denominator_hex": "8000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "-1a7c8b8f13a003ac63e296b3ff66e959026990857495192ee66c129"
+      },
+      "states": 925,
+      "values_file": {
+        "bytes": 20684,
+        "path": "/tmp/wsp-20a6-neuron/matched_head_training_v1/validation_recovery_parent_v1/actual_v1/scientific/FIXED_B_CALIBRATED__PGD_FIXED/OOD_007/VALUES_PRIVATE.json.gz",
+        "sha256": "196fcf19dcec52a1a44e0bf7061e459a183175ec5962435992c50540308d1b5e"
+      },
+      "world": "OOD_007"
+    }
+  ]
+}

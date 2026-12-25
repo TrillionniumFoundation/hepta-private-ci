@@ -6,6 +6,7 @@ use std::sync::Mutex;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
+use std::task::Poll;
 
 use codex_hepta_agentd::*;
 use codex_hepta_infer_worker_host::native_app_server::NativeRunOutput;
@@ -24,6 +25,15 @@ pub(super) enum ObserverMode {
     NeverReturns,
 }
 
+impl From<Poll<()>> for ObserverMode {
+    fn from(readiness: Poll<()>) -> Self {
+        match readiness {
+            Poll::Ready(()) => Self::Censored,
+            Poll::Pending => Self::NeverReturns,
+        }
+    }
+}
+
 pub(super) struct Observer {
     signing: Arc<Signing>,
     mode: ObserverMode,
@@ -35,10 +45,10 @@ pub(super) struct Observer {
 }
 
 impl Observer {
-    pub fn new(signing: Arc<Signing>, mode: ObserverMode) -> Arc<Self> {
+    pub fn new(signing: Arc<Signing>, mode: impl Into<ObserverMode>) -> Arc<Self> {
         Arc::new(Self {
             signing,
-            mode,
+            mode: mode.into(),
             entered: Notify::new(),
             calls: AtomicUsize::new(0),
             active: AtomicBool::new(false),

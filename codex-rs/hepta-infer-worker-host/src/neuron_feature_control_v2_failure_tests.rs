@@ -21,7 +21,7 @@ fn complete_control_fact_without_terminal_worker_metric_never_recovers_as_succes
     assert_eq!(backend.calls, 1);
     assert!(
         control
-            .neuron_feature_record(fixture.plan.request())
+            .neuron_feature_request_record(fixture.plan.request())
             .expect("record")
             .expect("intent")
             .receipt
@@ -167,7 +167,7 @@ fn legacy_grant_and_current_revocation_fail_before_intent_or_computation() {
     assert_eq!(worker.metrics.recorded_sequence(), 0);
     assert_eq!(
         control
-            .neuron_feature_record(fixture.plan.request())
+            .neuron_feature_request_record(fixture.plan.request())
             .expect("lookup"),
         None
     );

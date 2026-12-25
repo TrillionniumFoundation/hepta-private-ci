@@ -128,6 +128,14 @@ fn remote_control_auth_dot_json(account_id: Option<&str>) -> AuthDotJson {
 }
 
 async fn remote_control_state_runtime(codex_home: &TempDir) -> Arc<StateRuntime> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+
+        // This helper owns the fresh fixture home; its privacy must not depend on umask.
+        std::fs::set_permissions(codex_home.path(), std::fs::Permissions::from_mode(0o700))
+            .expect("private SQLite fixture home");
+    }
     StateRuntime::init(
         codex_state::SqliteConfig::new_for_testing(codex_home.path().abs()),
         "test-provider".to_string(),
@@ -1627,6 +1635,7 @@ async fn remote_control_http_mode_enrolls_before_connecting() {
                             codex_home: codex_home.path().abs(),
                             platform_family: "test-family".to_string(),
                             platform_os: "test-os".to_string(),
+                            process_indeterminate: false,
                         },
                     ),
                 ),
@@ -1959,7 +1968,9 @@ async fn remote_control_waits_for_account_id_before_enrolling() {
     .expect("auth with account id should save");
     auth_manager.reload().await;
 
-    let enroll_request = accept_http_request(&listener).await;
+    let enroll_request = timeout(Duration::from_millis(100), accept_http_request(&listener))
+        .await
+        .expect("auth change should wake remote control before the retry delay");
     assert_eq!(
         enroll_request.request_line,
         "POST /backend-api/wham/remote/control/server/enroll HTTP/1.1"
@@ -2555,6 +2566,7 @@ async fn remote_control_http_mode_preserves_enrollment_after_generic_websocket_4
     .expect("remote control should start");
     let mut status_rx = remote_handle.status_receiver();
 
+    eprintln!("waiting for initial remote-control token refresh request");
     let refresh_request = accept_http_request(&listener).await;
     assert_eq!(
         refresh_request.request_line,
@@ -2570,6 +2582,7 @@ async fn remote_control_http_mode_preserves_enrollment_after_generic_websocket_4
     )
     .await;
 
+    eprintln!("waiting for initial remote-control websocket upgrade request");
     let websocket_request = accept_http_request(&listener).await;
     assert_eq!(
         websocket_request.request_line,

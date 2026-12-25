@@ -56,6 +56,13 @@ impl FinalUseControlProfileV1 {
             return Err(FinalUseError::InvalidTrust);
         }
         let (issuer_keys, _) = pin_issuer_keys(issuer_keys)?;
+        let issuer_public_keys = issuer_keys
+            .iter()
+            .map(|key| match &key.key {
+                PinnedAuthorityKey::Classical(key) => Ok(key.to_bytes()),
+                PinnedAuthorityKey::MlDsa65(_) => Err(FinalUseError::InvalidTrust),
+            })
+            .collect::<Result<Vec<_>, _>>()?;
         approver_keys.sort_by(|left, right| left.key_id.cmp(&right.key_id));
         distributor_keys.sort_by(|left, right| left.key_id.cmp(&right.key_id));
         let approval =
@@ -67,9 +74,9 @@ impl FinalUseControlProfileV1 {
         )
         .map_err(|_| FinalUseError::InvalidTrust)?;
         let mut unique = BTreeSet::new();
-        for key in issuer_keys
+        for key in issuer_public_keys
             .iter()
-            .map(|key| key.key.to_bytes())
+            .copied()
             .chain(approver_keys.iter().map(|key| key.verifying_key))
             .chain(distributor_keys.iter().map(|key| key.verifying_key))
         {
@@ -83,14 +90,17 @@ impl FinalUseControlProfileV1 {
             &mut hash,
             "issuer",
             &signer_id,
-            issuer_keys.iter().map(|key| {
-                (
-                    key.key_id.as_str(),
-                    key.key.to_bytes(),
-                    key.not_before_authority_epoch,
-                    key.not_after_authority_epoch,
-                )
-            }),
+            issuer_keys
+                .iter()
+                .zip(&issuer_public_keys)
+                .map(|(key, public_key)| {
+                    (
+                        key.key_id.as_str(),
+                        *public_key,
+                        key.not_before_authority_epoch,
+                        key.not_after_authority_epoch,
+                    )
+                }),
         );
         for (role, id, keys) in [
             ("approver", &approver_id, &approver_keys),
@@ -257,7 +267,7 @@ impl VerifiedControlV1 {
 
 impl Inner {
     pub(super) fn frontier_for_state(&self, state: &State) -> FinalUseFrontier {
-        let base = frontier_for_state(state);
+        let base = frontier_for_state_with_profile(state, self.profile);
         match &self.control_profile {
             Some(profile) => profile.bind_frontier(base),
             None => base,
@@ -316,6 +326,7 @@ impl FinalUseAuthority {
         Ok(Self(Arc::new(Inner {
             signer_id: profile.signer_id.clone(),
             issuer_keys: profile.issuer_keys.clone(),
+            profile: FinalUseAuthenticationProfile::ClassicalV1,
             state: Mutex::new(state),
             active_dispatches: AtomicUsize::new(0),
             store,
@@ -338,14 +349,12 @@ impl FinalUseAuthority {
             .as_ref()
             .ok_or(FinalUseError::ControlProfileMismatch)?;
         let feed = profile.verify_feed(signed, self.now_unix_ms()?)?;
-        let mut state = self
+        let state = self
             .0
             .state
             .lock()
             .map_err(|_| FinalUseError::Unavailable)?;
-        if state.failed {
-            return Err(FinalUseError::Unavailable);
-        }
+        let mut state = self.0.ensure_live_state(state)?;
         self.apply_controlled_feed_locked(&mut state, &feed)?;
         Ok(feed.receipt)
     }

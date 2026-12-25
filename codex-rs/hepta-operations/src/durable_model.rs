@@ -19,7 +19,7 @@ pub const MAX_DURABLE_LEASE_MS: u64 = 60_000;
 /// The semantic identity deliberately excludes writer generation. Generation is
 /// a fencing property of the current owner, not part of the logical operation.
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct OperationIntentV1 {
+pub struct StandaloneSqliteOperationIntentV1 {
     pub scope_id: StableId,
     pub operation_id: StableId,
     pub expected_predecessor: Option<StableId>,
@@ -28,7 +28,7 @@ pub struct OperationIntentV1 {
     pub owner_generation: Generation,
 }
 
-impl OperationIntentV1 {
+impl StandaloneSqliteOperationIntentV1 {
     pub fn validate(&self) -> Result<(), DurableOperationError> {
         if self.payload_digest.is_zero() {
             return Err(DurableOperationError::Invalid("operation payload digest"));
@@ -121,7 +121,7 @@ impl DurableOperationState {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct DurableOperationRecord {
-    pub intent: OperationIntentV1,
+    pub intent: StandaloneSqliteOperationIntentV1,
     pub semantic_digest: Digest32,
     pub revision: u64,
     pub writer_fence: u64,
@@ -181,7 +181,7 @@ impl DurableOutboxState {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct OutboxStatusV1 {
-    pub intent: OperationIntentV1,
+    pub intent: StandaloneSqliteOperationIntentV1,
     pub state: DurableOutboxState,
     pub fence: u64,
     pub attempts: u32,
@@ -196,7 +196,7 @@ pub struct OutboxStatusV1 {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct DispatchClaim {
-    pub intent: OperationIntentV1,
+    pub intent: StandaloneSqliteOperationIntentV1,
     pub worker_id: StableId,
     pub owner_generation: Generation,
     pub fence: u64,
@@ -362,4 +362,36 @@ fn push_id(bytes: &mut Vec<u8>, id: &StableId) {
     let length = u32::try_from(value.len()).unwrap_or(u32::MAX);
     bytes.extend_from_slice(&length.to_be_bytes());
     bytes.extend_from_slice(value);
+}
+
+/// Immutable receipt for one bounded archive segment of compact tombstones.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct OperationArchiveSegment {
+    pub segment_digest: Digest32,
+    pub entry_count: u32,
+    pub retired_from_unix_ms: u64,
+    pub retired_through_unix_ms: u64,
+    pub created_at_unix_ms: u64,
+}
+
+pub(crate) fn standalone_semantic_digest(
+    scope_id: &StableId,
+    operation_id: &StableId,
+    expected_predecessor: Option<&StableId>,
+    destination: &StableId,
+    payload_digest: Digest32,
+) -> Digest32 {
+    let mut bytes = b"hepta.kernel.operations.intent.v1\0".to_vec();
+    push_id(&mut bytes, scope_id);
+    push_id(&mut bytes, operation_id);
+    match expected_predecessor {
+        Some(predecessor) => {
+            bytes.push(1);
+            push_id(&mut bytes, predecessor);
+        }
+        None => bytes.push(0),
+    }
+    push_id(&mut bytes, destination);
+    bytes.extend_from_slice(payload_digest.as_array());
+    Digest32::of_bytes(&bytes)
 }

@@ -1,0 +1,87 @@
+{
+  "schema": "hepta-official-generation-custody-observations-v1",
+  "original_executions": {
+    "e1": {
+      "run": 46661064588,
+      "job": 142690416966,
+      "source": "01e2443c7c5cc826c26dac862640ebbe3aac9d76",
+      "status": "FAILED",
+      "official_calls": 0
+    },
+    "e2": {
+      "run": 46668302645,
+      "job": 142716211739,
+      "source": "5c090077e2226d3da92eae2d91ee97da7c7cf725",
+      "status": "OFFICIAL_GENERATION_QUALIFIED_NO_TASK_EXECUTION",
+      "official_calls": 11
+    }
+  },
+  "mac_reads": [
+    {
+      "job": "1a231eb0f50-50d7-27d",
+      "artifact": 15493444502,
+      "status": "HTTP_403",
+      "cause": "UNKNOWN",
+      "retained": "limited error projection",
+      "full_http_headers_and_body_retained": false
+    },
+    {
+      "job": "1a231eba6d1-50d7-284",
+      "artifact": 15493444502,
+      "status": "SUCCEEDED_EXIT_0",
+      "readback": "E1_MAC_READBACK.json.gz"
+    },
+    {
+      "job": "1a231eeb233-50d7-297",
+      "artifact": 15494232309,
+      "status": "SUCCEEDED_EXIT_0",
+      "readback": "E1_MAC_WHEEL_READBACK.json.gz"
+    }
+  ],
+  "mac_transfer": {
+    "complete_original_zip_returned_through_h": false,
+    "verified_prefix_bytes": 131072,
+    "subsequent_read_offset": 131072,
+    "subsequent_requested_bytes": 32768,
+    "last_observed_error": "MCP request timed out",
+    "earlier_non_json_tool_error_cause": "UNKNOWN",
+    "original_full_parallel_error_payload_retained": false,
+    "not_reclassified_by_later_local_reads": true
+  },
+  "local_observations": [
+    {
+      "observation": "first transient directory",
+      "atime_reader_status": "REFUSED",
+      "atime_reader_source": "FIRST_ATIME_REFUSAL_READER.py.gz",
+      "atime_refusal_raw_log": "UNAVAILABLE_AFTER_EXECUTOR_RESET",
+      "subsequent_corrected_reader_status_observed": "SUCCESS",
+      "corrected_success_raw_report": "UNAVAILABLE_AFTER_EXECUTOR_RESET",
+      "four_originals_were_verified_before_reset": true,
+      "git_publication_before_reset": false
+    },
+    {
+      "observation": "second create-only local directory",
+      "download_receipts": "DOWNLOAD_READBACK.json.gz",
+      "download_process": "DOWNLOAD_PROCESS.log.gz",
+      "source": "PRE_CANONICAL_READER.py.gz",
+      "report": "READBACK_LOCAL_OBSERVATION_2.json.gz",
+      "status": "SUCCESS",
+      "new_generator_calls": 0
+    },
+    {
+      "observation": "canonical reader source",
+      "source_commit": "d82cbcd834782f474c29f0ec178dcee552225e92",
+      "source_git_blob": "3466dcb732e781a634bb604f5cf04bcf56a0fabe",
+      "only_source_delta_from_preceding": "remove one final LF",
+      "report": "READBACK_CANONICAL.json.gz",
+      "process": "CANONICAL_READER_PROCESS.log.gz",
+      "status": "SUCCESS",
+      "original_bytes_reused_by_hardlink": true,
+      "new_generator_calls": 0
+    }
+  ],
+  "new_task_model_docker_executions": 0,
+  "new_archive_program_executions": 0,
+  "all_original_action_outcomes_retained": true,
+  "attribution": "Later local reads are new custody observations of the same fixed original bytes. They do not turn the earlier incomplete Mac transfer into a completed transfer."
+}

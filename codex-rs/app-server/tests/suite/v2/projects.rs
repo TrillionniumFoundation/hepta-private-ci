@@ -44,13 +44,12 @@ use codex_app_server_protocol::UserInput;
 use codex_features::Feature;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use pretty_assertions::assert_eq;
-use tempfile::TempDir;
 use uuid::Uuid;
 
 #[tokio::test]
 async fn projects_persist_and_assign_threads() -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri())
         .enable_feature(Feature::Sqlite)
         .write(codex_home.path())?;
@@ -471,7 +470,7 @@ async fn projects_persist_and_assign_threads() -> Result<()> {
 #[tokio::test]
 async fn deleted_project_is_dropped_before_first_durable_thread_persistence() -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri())
         .enable_feature(Feature::Sqlite)
         .write(codex_home.path())?;
@@ -560,7 +559,7 @@ async fn deleted_project_is_dropped_before_first_durable_thread_persistence() ->
 #[tokio::test]
 async fn project_import_is_atomic_and_notifies_after_commit_in_order() -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri())
         .enable_feature(Feature::Sqlite)
         .write(codex_home.path())?;
@@ -706,7 +705,7 @@ async fn project_import_is_atomic_and_notifies_after_commit_in_order() -> Result
 #[tokio::test]
 async fn projects_validate_filters_cursors_and_sqlite_less_assignment() -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri())
         .enable_feature(Feature::Sqlite)
         .write(codex_home.path())?;
@@ -777,7 +776,7 @@ async fn projects_validate_filters_cursors_and_sqlite_less_assignment() -> Resul
         .await?;
     assert_eq!(unchanged.thread.git_info, None);
 
-    let unsupported_projects_home = TempDir::new()?;
+    let unsupported_projects_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri()).write(unsupported_projects_home.path())?;
     let store_id = Uuid::now_v7();
     std::fs::write(
@@ -830,10 +829,31 @@ async fn projects_validate_filters_cursors_and_sqlite_less_assignment() -> Resul
     Ok(())
 }
 
+// Global skill watcher updates are unrelated to a fork's response/lifecycle
+// ordering. Every other message remains visible to the original ordering guard.
+async fn read_next_message_ignoring_global_skills_changes(
+    server: &mut TestAppServer,
+) -> Result<JSONRPCMessage> {
+    loop {
+        let message = server.read_next_message().await?;
+        if !matches!(
+            &message,
+            JSONRPCMessage::Notification(notification)
+                if notification.method == "skills/changed"
+                    && matches!(
+                        notification.params.as_ref(),
+                        Some(serde_json::Value::Object(params)) if params.is_empty()
+                    )
+        ) {
+            return Ok(message);
+        }
+    }
+}
+
 #[tokio::test]
 async fn assigned_forks_inherit_projects_for_persistent_and_ephemeral_children() -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri())
         .enable_feature(Feature::Sqlite)
         .write(codex_home.path())?;
@@ -902,18 +922,13 @@ async fn read_fork_response_before_thread_started(
     server: &mut TestAppServer,
     request_id: i64,
 ) -> Result<ThreadForkResponse> {
-    loop {
-        match server.read_next_message().await? {
-            JSONRPCMessage::Response(response) => {
-                assert_eq!(response.id, RequestId::Integer(request_id));
-                return Ok(serde_json::from_value(response.result)?);
-            }
-            // The file watcher may emit an unrelated notification at any time.
-            JSONRPCMessage::Notification(notification)
-                if notification.method == "skills/changed" => {}
-            message => anyhow::bail!(
-                "thread/fork must respond before its lifecycle notifications; got {message:?}"
-            ),
+    match read_next_message_ignoring_global_skills_changes(server).await? {
+        JSONRPCMessage::Response(response) => {
+            assert_eq!(response.id, RequestId::Integer(request_id));
+            Ok(serde_json::from_value(response.result)?)
         }
+        message => anyhow::bail!(
+            "thread/fork must respond before its lifecycle notifications; got {message:?}"
+        ),
     }
 }

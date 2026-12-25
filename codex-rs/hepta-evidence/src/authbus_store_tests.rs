@@ -14,8 +14,8 @@ fn fixture(sequence: u64) -> (IssuerRegistration, SignedMessage) {
     let key = SigningKey::from_bytes(&[19; 32]);
     let issuer = IssuerRegistration {
         issuer_id: StableId::new("issuer:durable").unwrap(),
-        key_epoch: Generation::new(1).unwrap(),
-        verifying_key: key.verifying_key(),
+        key_epoch: Generation::new(/*value*/ 1).unwrap(),
+        verifying_key: key.verifying_key().into(),
         revoked: false,
     };
     let claims = SignedMessageClaims {
@@ -29,7 +29,13 @@ fn fixture(sequence: u64) -> (IssuerRegistration, SignedMessage) {
         expires_at_ms: u64::MAX,
     };
     let signature = key.sign(&claims.signing_bytes()).to_bytes();
-    (issuer, SignedMessage { claims, signature })
+    (
+        issuer,
+        SignedMessage {
+            claims,
+            signature: signature.into(),
+        },
+    )
 }
 
 fn config(temp: &TempDir) -> SqliteConfig {
@@ -67,7 +73,7 @@ async fn replay_fence_survives_reopen_and_preserves_full_unsigned_sequence() {
     let receipt = admit(&reopened, u64::MAX).await.unwrap();
     assert_eq!(receipt.sequence, u64::MAX);
     assert!(matches!(
-        admit(&reopened, 1).await,
+        admit(&reopened, /*sequence*/ 1).await,
         Err(AuthBusAdmissionError::Authentication(Error::Replay))
     ));
 }
@@ -78,7 +84,10 @@ async fn independent_database_handles_cannot_both_admit_one_sequence() {
     let sqlite = config(&temp);
     let first = HeptaEvidenceStore::open(&sqlite).await.unwrap();
     let second = HeptaEvidenceStore::open(&sqlite).await.unwrap();
-    let (left, right) = tokio::join!(admit(&first, 1), admit(&second, 1));
+    let (left, right) = tokio::join!(
+        admit(&first, /*sequence*/ 1),
+        admit(&second, /*sequence*/ 1)
+    );
     assert_eq!(usize::from(left.is_ok()) + usize::from(right.is_ok()), 1);
     let rejected = left.err().or_else(|| right.err()).unwrap();
     assert!(matches!(
@@ -91,7 +100,7 @@ async fn independent_database_handles_cannot_both_admit_one_sequence() {
 async fn rejected_authentication_does_not_consume_sequence() {
     let temp = TempDir::new().unwrap();
     let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
-    let (issuer, mut message) = fixture(1);
+    let (issuer, mut message) = fixture(/*sequence*/ 1);
     message.signature[0] ^= 1;
     let result = store
         .admit_authbus_message(
@@ -108,7 +117,7 @@ async fn rejected_authentication_does_not_consume_sequence() {
             Error::InvalidSignature
         ))
     ));
-    admit(&store, 1).await.unwrap();
+    admit(&store, /*sequence*/ 1).await.unwrap();
 }
 
 #[tokio::test]
@@ -124,7 +133,7 @@ async fn capacity_failure_does_not_burn_a_new_replay_key() {
     .await
     .unwrap();
     assert!(matches!(
-        admit(&store, 1).await,
+        admit(&store, /*sequence*/ 1).await,
         Err(AuthBusAdmissionError::Authentication(
             Error::CapacityExceeded
         ))
@@ -133,5 +142,5 @@ async fn capacity_failure_does_not_burn_a_new_replay_key() {
         .execute(&store.pool)
         .await
         .unwrap();
-    admit(&store, 1).await.unwrap();
+    admit(&store, /*sequence*/ 1).await.unwrap();
 }

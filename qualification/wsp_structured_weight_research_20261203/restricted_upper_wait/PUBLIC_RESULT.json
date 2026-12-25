@@ -1,0 +1,150 @@
+{
+  "actual_result": {
+    "bytes": 3165,
+    "path": "/tmp/wsp-20a6-neuron/restricted_upper_wait_v1/actual_v1/RESULT.json",
+    "sha256": "0265e4323fea6d1de64059e0700255227888eeb3f4e06b391b0f0be8327510f0"
+  },
+  "affected": {
+    "states": [
+      7
+    ],
+    "world": "IID_006"
+  },
+  "cost": {
+    "child_complete_cost": {
+      "bytes": 133,
+      "path": "/tmp/wsp-20a6-neuron/restricted_upper_wait_v1/actual_v1/COMPLETE_COST.json",
+      "sha256": "00fcafaf185f885b8862bbcdace767d6f6d1fcf53cf94741d85c6e77bd1057a5"
+    },
+    "child_maxrss_KiB": 204488,
+    "child_reaped": true,
+    "child_result": {
+      "bytes": 3165,
+      "path": "/tmp/wsp-20a6-neuron/restricted_upper_wait_v1/actual_v1/RESULT.json",
+      "sha256": "0265e4323fea6d1de64059e0700255227888eeb3f4e06b391b0f0be8327510f0"
+    },
+    "combined_CPU_seconds": 4.321172,
+    "complete_cost_parse_error": null,
+    "cost_scope": "whole waited child plus total owner RUSAGE_SELF through final pre-receipt measurement; wall begins after owner imports and includes prevalidation; subsequent receipt assembly/write and owner exit excluded",
+    "exit_code": 0,
+    "external_timeout": false,
+    "failure_file_exists": false,
+    "no_automatic_restart": true,
+    "owner_CPU_seconds": 0.039616,
+    "owner_phase_CPU_seconds": 0.008686804000000003,
+    "owner_pre_phase_CPU_seconds": 0.030929195999999996,
+    "parse_error": null,
+    "protocol_sha256": "09a67c038c729634652d2c617f42aa1e719db401a8edbf3dfd73bae83e590d50",
+    "result_protocol_and_source_match": true,
+    "result_status": "COMPLETE_RESTRICTED_UPPER_PROPAGATION_NO_FEASIBILITY_CLAIM",
+    "source": {
+      "bytes": 22308,
+      "path": "/tmp/wsp-20a6-neuron/restricted_upper_wait_v1/propagate_upper.py",
+      "sha256": "988bcbf09fe86e77319855f7c087f93be170af9b46c17566ae8d2444c9eb26e1"
+    },
+    "status": "COMPLETE_WITHIN_BUDGET",
+    "waited_child_CPU_seconds": 4.281556,
+    "wall_seconds": 4.329144155999529
+  },
+  "new_RN_model_solver_policy_DP": 0,
+  "new_upper_DP": 1,
+  "outcome": "NO_ADDITIONAL_NECESSARY_ROWS_BEYOND_ALREADY_PROVED_WAIT",
+  "raw_result_fields": {
+    "additional_necessary_rows": 1,
+    "additional_rows_beyond_proved_WAIT_comparison": 0,
+    "affected_states": 1,
+    "all_floors_below_restricted_upper": true,
+    "all_original16_adaptive_dev": true,
+    "all_roots_and_M_upper_unchanged": true,
+    "anchor": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b",
+    "cut_certificate": {
+      "bytes": 33704,
+      "path": "/tmp/wsp-20a6-neuron/necessary_floor_cover_v1/actual_v1/WINNER_5/CERTIFICATE_016_PRIVATE.json",
+      "sha256": "a2b936fa76c44b676aef264f3661df156c61739ac4a0b735d435eebd3e2c7043"
+    },
+    "exact_rational_values_and_equations": true,
+    "floor_model": "0ccddbd2fdd970af92edff537dd2fa638122703f6059f85e6da8f1bab0a05b8e",
+    "independent_cut_peer": {
+      "bytes": 4761,
+      "path": "/tmp/wsp-20a6-root-recovery/necessary_winner5_peer_v1/actual_v1/RESULT.json",
+      "sha256": "fd992d791e2d98df171a0c67a90143201e0c6abb8a50db9049a00ba58f52f0ae"
+    },
+    "limits": [
+      "One new upper DP, not zero DP.",
+      "Lookup-policy feasibility does not imply original-ball shared-head feasibility.",
+      "New singleton rows are necessary OUTER, not successful model edits.",
+      "All multi-action disjunctions retained; no fresh128 used."
+    ],
+    "new_shared_head_feasibility_or_infeasibility_proven": false,
+    "old_N_histogram": {
+      "1": 6557,
+      "2": 1509,
+      "3": 622
+    },
+    "old_parent_rows": 2729,
+    "phase_cost_before_final_write": {
+      "maxrss_KiB": 204488,
+      "phase_CPU_seconds": 4.183039673,
+      "phase_wall_seconds": 4.185458395993919,
+      "whole_child_CPU_seconds_so_far": 4.218819
+    },
+    "protocol_sha256": "09a67c038c729634652d2c617f42aa1e719db401a8edbf3dfd73bae83e590d50",
+    "refined_N_histogram": {
+      "1": 6558,
+      "2": 1508,
+      "3": 622
+    },
+    "refined_necessary_rows": 2730,
+    "rows": {
+      "bytes": 372429,
+      "path": "/tmp/wsp-20a6-neuron/restricted_upper_wait_v1/actual_v1/REFINED_N_SINGLETON_OUTER_PRIVATE.json.gz",
+      "sha256": "7e59fb0485d50ef6f05922d0f1d441804cd3a0d4dddddffac6c71b366935abd1"
+    },
+    "source": {
+      "bytes": 22308,
+      "path": "/tmp/wsp-20a6-neuron/restricted_upper_wait_v1/propagate_upper.py",
+      "sha256": "988bcbf09fe86e77319855f7c087f93be170af9b46c17566ae8d2444c9eb26e1"
+    },
+    "states_with_smaller_N": 1,
+    "status": "COMPLETE_RESTRICTED_UPPER_PROPAGATION_NO_FEASIBILITY_CLAIM",
+    "strictly_lowered_upper_states": 1,
+    "upper_evidence": {
+      "bytes": 151160,
+      "path": "/tmp/wsp-20a6-neuron/restricted_upper_wait_v1/actual_v1/RESTRICTED_UPPER_PRIVATE.json.gz",
+      "sha256": "b25673cb0678b4d6332ad77ce957e68efc02f00ece28436a942f2a52f515a203"
+    },
+    "work": {
+      "current_action_equations": 8688,
+      "current_edge_terms": 4134,
+      "current_stored_Bellman_states_checked": 8688,
+      "current_stored_argmax_rows_checked": 8688,
+      "lookup_policy_memberships_checked": 8688,
+      "necessary_action_equations": 14963,
+      "necessary_action_sets_constructed": 8688,
+      "necessary_edge_terms": 9449,
+      "neural_backward_calls": 0,
+      "neural_optimizer_steps": 0,
+      "new_QP_or_LP": 0,
+      "new_RN_replays": 0,
+      "new_dual_searches": 0,
+      "new_hidden_forwards": 0,
+      "new_lambda_projections": 0,
+      "new_model_forwards": 0,
+      "new_policy_value_DP": 0,
+      "new_restricted_upper_DP": 1,
+      "new_weight_candidates": 0,
+      "new_worlds": 0,
+      "old_necessary_OUTER_rows": 2729,
+      "refined_action_equations": 11440,
+      "refined_edge_terms": 5915,
+      "refined_necessary_OUTER_rows": 2730,
+      "stored_oracle_edge_terms_checked": 9449,
+      "stored_oracle_state_equations_checked": 8688,
+      "upper_action_equations": 1,
+      "upper_edge_terms": 1,
+      "upper_states_evaluated": 1,
+      "verified_cut_receipts_consumed": 1
+    }
+  },
+  "scope": "Target-conditional exact restricted upper on original16 dev; no candidate feasibility/infeasibility claim"
+}

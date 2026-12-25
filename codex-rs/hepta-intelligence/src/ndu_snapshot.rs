@@ -246,16 +246,16 @@ mod tests {
         NduSnapshotRefV1::from_lane_snapshot(
             &lane(),
             id("subject:1"),
-            7,
+            /*subject_revision*/ 7,
             digest("objective"),
             digest("fence"),
             digest("ndu-snapshot"),
-            8,
+            /*ndu_generation*/ 8,
             digest("preference"),
             digest("utility"),
             digest("risk"),
             digest("baseline"),
-            100,
+            /*valid_until_unix_ms*/ 100,
             now,
         )
         .unwrap_or_else(|error| panic!("reference: {error}"))
@@ -263,8 +263,12 @@ mod tests {
 
     #[test]
     fn binds_all_lane_fields_and_owner_digests() {
-        let value = reference(1);
-        assert!(value.validate_against_lane(&lane(), 1).is_ok());
+        let value = reference(/*now*/ 1);
+        assert!(
+            value
+                .validate_against_lane(&lane(), /*now_unix_ms*/ 1)
+                .is_ok()
+        );
         assert_eq!(
             value.lane_snapshot_digest,
             lane().digest().unwrap_or_else(|_| panic!("lane"))
@@ -274,20 +278,26 @@ mod tests {
 
     #[test]
     fn lane_drift_is_rejected() {
-        let value = reference(1);
+        let value = reference(/*now*/ 1);
         let mut drifted = lane();
         drifted.authority_epoch = 9;
         assert_eq!(
-            value.validate_against_lane(&drifted, 1),
+            value.validate_against_lane(&drifted, /*now_unix_ms*/ 1),
             Err(NduSnapshotRefError::LaneMismatch)
         );
     }
 
     #[test]
     fn expiry_and_digest_mutation_fail_closed() {
-        let mut value = reference(1);
-        assert_eq!(value.validate(100), Err(NduSnapshotRefError::Expired));
+        let mut value = reference(/*now*/ 1);
+        assert_eq!(
+            value.validate(/*now_unix_ms*/ 100),
+            Err(NduSnapshotRefError::Expired)
+        );
         value.subject_revision = 8;
-        assert_eq!(value.validate(1), Err(NduSnapshotRefError::DigestMismatch));
+        assert_eq!(
+            value.validate(/*now_unix_ms*/ 1),
+            Err(NduSnapshotRefError::DigestMismatch)
+        );
     }
 }

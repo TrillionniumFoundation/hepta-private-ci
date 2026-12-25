@@ -15,8 +15,10 @@ use codex_hepta_types::StableId;
 use crate::CrossFoldPlanReceiptV1;
 use crate::FinalHoldoutJournalError;
 use crate::FinalHoldoutJournalReceiptV1;
-use crate::FinalHoldoutJournalSnapshotV1;
-use crate::FinalHoldoutJournalV1;
+use crate::holdout_envelope::HoldoutJournalSnapshotV2;
+use crate::holdout_envelope::HoldoutJournalV2;
+use crate::holdout_envelope::PairedHoldoutJournalReceiptV1;
+use crate::paired_plan::FrozenPairedPlanV1;
 
 const MAX_RECORDS: usize = 1_000_000;
 
@@ -40,7 +42,7 @@ impl HoldoutWriterFenceV1 {
 pub struct FinalHoldoutCasRecordV1 {
     pub binding: Digest32,
     pub fence: HoldoutWriterFenceV1,
-    pub journal: FinalHoldoutJournalSnapshotV1,
+    pub journal: HoldoutJournalSnapshotV2,
     pub state_digest: Digest32,
 }
 
@@ -48,7 +50,7 @@ impl FinalHoldoutCasRecordV1 {
     pub(crate) fn new(
         binding: Digest32,
         fence: HoldoutWriterFenceV1,
-        journal: FinalHoldoutJournalSnapshotV1,
+        journal: HoldoutJournalSnapshotV2,
     ) -> Result<Self, FencedHoldoutError> {
         if binding.is_zero() {
             return Err(FencedHoldoutError::Binding);
@@ -167,13 +169,34 @@ impl HoldoutFenceIssuerV1 {
     }
 }
 
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum HoldoutOwnerProfile {
+    Current,
+    Source16dV1,
+}
+
 pub struct FencedFinalHoldoutOwnerV1<S> {
     store: S,
     binding: Digest32,
     fence: HoldoutWriterFenceV1,
-    journal: FinalHoldoutJournalV1,
+    journal: HoldoutJournalV2,
     state_digest: Digest32,
     poisoned: bool,
+    profile: HoldoutOwnerProfile,
+    read_error: Option<FinalHoldoutCasStoreError>,
+}
+
+#[cfg(any(test, feature = "qualification-file-observation"))]
+impl FencedFinalHoldoutOwnerV1<crate::LockedFileFinalHoldoutCasStoreV1> {
+    pub(crate) fn qualification_file_bytes(
+        &mut self,
+        maximum_bytes: u64,
+    ) -> Result<Vec<u8>, crate::LockedFileCasErrorV1> {
+        if self.is_poisoned() {
+            return Err(crate::LockedFileCasErrorV1::Indeterminate);
+        }
+        self.store.qualification_file_bytes(maximum_bytes)
+    }
 }
 
 impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
@@ -190,7 +213,7 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
         if store.load(binding)?.is_some() {
             return Err(FencedHoldoutError::Conflict);
         }
-        let journal = FinalHoldoutJournalV1::with_record_limit(MAX_RECORDS)
+        let journal = HoldoutJournalV2::with_record_limit(MAX_RECORDS)
             .map_err(FencedHoldoutError::Journal)?;
         let record = FinalHoldoutCasRecordV1::new(binding, fence.clone(), journal.snapshot())?;
         apply_cas(&mut store, binding, /*expected*/ None, &record)?;
@@ -201,6 +224,8 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
             journal,
             state_digest: record.state_digest,
             poisoned: false,
+            profile: HoldoutOwnerProfile::Current,
+            read_error: None,
         })
     }
 
@@ -217,11 +242,9 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
         fence.validate()?;
         let current = store.load(binding)?.ok_or(FencedHoldoutError::Missing)?;
         current.validate(binding)?;
-        let journal = FinalHoldoutJournalV1::from_snapshot_with_record_limit(
-            current.journal.clone(),
-            MAX_RECORDS,
-        )
-        .map_err(|_| FencedHoldoutError::Corrupt)?;
+        let journal =
+            HoldoutJournalV2::from_snapshot_with_record_limit(current.journal.clone(), MAX_RECORDS)
+                .map_err(|_| FencedHoldoutError::Corrupt)?;
 
         let record = if fence == current.fence {
             current
@@ -241,6 +264,8 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
             journal,
             state_digest: record.state_digest,
             poisoned: false,
+            profile: HoldoutOwnerProfile::Current,
+            read_error: None,
         })
     }
 
@@ -250,6 +275,9 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
         &mut self,
         plan: &CrossFoldPlanReceiptV1,
     ) -> Result<FinalHoldoutJournalReceiptV1, FencedHoldoutError> {
+        if self.profile == HoldoutOwnerProfile::Source16dV1 {
+            return self.consume_source16d_v1(plan);
+        }
         if self.poisoned {
             return Err(FencedHoldoutError::Poisoned);
         }
@@ -281,9 +309,115 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
         }
     }
 
+    /// A distinct engineering-only profile uses the SAME authoritative CAS journal.
+    /// No provider may release paired outcome values before this succeeds.
+    pub fn consume_paired(
+        &mut self,
+        plan: &FrozenPairedPlanV1,
+    ) -> Result<PairedHoldoutJournalReceiptV1, FencedHoldoutError> {
+        if self.profile == HoldoutOwnerProfile::Source16dV1 {
+            return self.consume_paired_source16d_v1(plan);
+        }
+        if self.poisoned {
+            return Err(FencedHoldoutError::Poisoned);
+        }
+        let mut candidate = self.journal.clone();
+        let receipt = candidate
+            .consume_paired(candidate.head_digest(), plan)
+            .map_err(FencedHoldoutError::Journal)?;
+        let next =
+            FinalHoldoutCasRecordV1::new(self.binding, self.fence.clone(), candidate.snapshot())?;
+
+        match self
+            .store
+            .compare_and_swap(self.binding, Some(self.state_digest), &next)
+        {
+            Ok(()) => {
+                self.journal = candidate;
+                self.state_digest = next.state_digest;
+                Ok(receipt)
+            }
+            Err(FinalHoldoutCasStoreError::Conflict) => {
+                self.poisoned = true;
+                Err(FencedHoldoutError::Conflict)
+            }
+            Err(FinalHoldoutCasStoreError::Rejected) => Err(FencedHoldoutError::Rejected),
+            Err(FinalHoldoutCasStoreError::Indeterminate) => {
+                self.poisoned = true;
+                Err(FencedHoldoutError::Indeterminate)
+            }
+        }
+    }
+
     #[must_use]
     pub fn fence(&self) -> &HoldoutWriterFenceV1 {
         &self.fence
+    }
+
+    /// Reconcile an original consumption without CAS, consumption or release.
+    /// The namespace and historical receipt are returned only while this exact
+    /// owner still matches the current authoritative store. A later owner may
+    /// read the same historical record after normal fenced recovery.
+    pub(crate) fn read_consumption(
+        &mut self,
+        plan: &CrossFoldPlanReceiptV1,
+    ) -> Result<(Digest32, Option<FinalHoldoutJournalReceiptV1>), FencedHoldoutError> {
+        if self.profile == HoldoutOwnerProfile::Source16dV1 {
+            return self.read_consumption_source16d_v1(plan);
+        }
+        if self.poisoned {
+            return Err(FencedHoldoutError::Poisoned);
+        }
+        let current = match self.store.load(self.binding) {
+            Ok(current) => current.ok_or(FencedHoldoutError::Missing)?,
+            Err(FinalHoldoutCasStoreError::Indeterminate) => {
+                self.poisoned = true;
+                return Err(FencedHoldoutError::Indeterminate);
+            }
+            Err(error) => return Err(FencedHoldoutError::Store(error)),
+        };
+        current.validate(self.binding)?;
+        if current.fence != self.fence {
+            self.poisoned = true;
+            return Err(FencedHoldoutError::StaleFence);
+        }
+        if current.state_digest != self.state_digest {
+            self.poisoned = true;
+            return Err(FencedHoldoutError::Conflict);
+        }
+        let journal =
+            HoldoutJournalV2::from_snapshot_with_record_limit(current.journal, MAX_RECORDS)
+                .map_err(|_| FencedHoldoutError::Corrupt)?;
+        if journal.snapshot() != self.journal.snapshot() {
+            return Err(FencedHoldoutError::Corrupt);
+        }
+        let Some(record) = journal.records().iter().find(|record| match &record.plan {
+            crate::HoldoutPlanEnvelopeV2::CrossFold(stored) => stored.plan_id == plan.plan_id,
+            crate::HoldoutPlanEnvelopeV2::Paired(stored) => stored.spec().plan_id == plan.plan_id,
+        }) else {
+            return Ok((self.binding, None));
+        };
+        let (
+            crate::HoldoutPlanEnvelopeV2::CrossFold(stored_plan),
+            crate::HoldoutUseEnvelopeV2::CrossFold(use_receipt),
+        ) = (&record.plan, &record.use_receipt)
+        else {
+            return Err(FencedHoldoutError::Binding);
+        };
+        if stored_plan.as_ref() != plan {
+            return Err(FencedHoldoutError::Binding);
+        }
+        Ok((
+            self.binding,
+            Some(FinalHoldoutJournalReceiptV1 {
+                disposition: crate::HoldoutUseDispositionV1::Recorded,
+                sequence: record.sequence,
+                record_digest: record.record_digest,
+                head_digest: record.record_digest,
+                use_receipt: use_receipt.as_ref().clone(),
+                authority: codex_hepta_types::AuthorityPosture::DENY_ALL,
+            }),
+        ))
     }
 
     #[must_use]
@@ -307,17 +441,17 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
 
     #[must_use]
     pub fn is_poisoned(&self) -> bool {
-        self.poisoned
+        self.poisoned || self.read_error.is_some()
+    }
+
+    #[cfg(test)]
+    pub(crate) fn store_for_test(&self) -> &S {
+        &self.store
     }
 
     #[must_use]
     pub fn into_store(self) -> S {
         self.store
-    }
-
-    #[cfg(test)]
-    pub(crate) fn store_mut(&mut self) -> &mut S {
-        &mut self.store
     }
 }
 
@@ -338,7 +472,7 @@ fn apply_cas<S: FinalHoldoutCasStoreV1>(
 fn digest_state(
     binding: Digest32,
     fence: &HoldoutWriterFenceV1,
-    journal: &FinalHoldoutJournalSnapshotV1,
+    journal: &HoldoutJournalSnapshotV2,
 ) -> Result<Digest32, FencedHoldoutError> {
     if journal.records.len() > MAX_RECORDS {
         return Err(FencedHoldoutError::Corrupt);
@@ -388,3 +522,38 @@ impl From<FinalHoldoutCasStoreError> for FencedHoldoutError {
 #[cfg(test)]
 #[path = "fenced_holdout_tests.rs"]
 mod tests;
+
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+impl FencedFinalHoldoutOwnerV1<crate::LockedFileFinalHoldoutCasStoreV1> {
+    pub(crate) fn protected_observer_provider(
+        &self,
+        original_cas_path: &std::path::Path,
+        original_witness_path: &std::path::Path,
+        original_cut_path: &std::path::Path,
+        registration: &crate::AuthenticatedPairedRegistrationV1,
+    ) -> Result<
+        crate::protected_paired_provider::ProtectedPairedObservationProviderV1,
+        crate::ProductProviderErrorV1,
+    > {
+        if self.is_poisoned() {
+            return Err(crate::ProductProviderErrorV1::Indeterminate);
+        }
+        crate::protected_paired_provider::ProtectedPairedObservationProviderV1::open(
+            &self.store,
+            original_cas_path,
+            original_witness_path,
+            original_cut_path,
+            registration,
+        )
+    }
+}
+
+#[path = "fenced_holdout_source16d.rs"]
+mod source16d;
+
+#[path = "fenced_paired_holdout.rs"]
+mod source16d_paired;
+
+#[cfg(test)]
+#[path = "fenced_holdout_source16d_tests.rs"]
+mod source16d_tests;

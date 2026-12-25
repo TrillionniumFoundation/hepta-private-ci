@@ -1612,6 +1612,10 @@
         },
         {
           "properties": {
+            "allow_model_hidden": {
+              "description": "Allows this trusted hook to call a permitted tool hidden from the model. Enabling this changes the hook's trust identity. Server filters and governed-thread policy still apply.",
+              "type": "boolean"
+            },
             "input": {
               "additionalProperties": true,
               "default": {},

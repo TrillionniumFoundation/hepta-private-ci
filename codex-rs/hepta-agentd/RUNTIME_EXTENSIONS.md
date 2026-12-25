@@ -12,7 +12,7 @@ A service owner must still use its canonical persistent store and its existing
 handoff protocol. Stopping a future does not transfer writer ownership.
 `AutomationStore::handoff_timer`, for example, advances the durable writer epoch
 and leaves the successor draining until explicit resume. Every schedule-creation
-path, including `create_task_from_operation`, checks that epoch inside the same
+path, including `create_task_from_standalone_qualification_operation`, checks that epoch inside the same
 SQLite write transaction as the effect. Historical dedupe receipt replay remains
 read-only after retirement. Uncommitted work cannot acquire a receipt from a
 rejected old writer.

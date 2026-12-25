@@ -1,0 +1,180 @@
+{
+  "schema": "hepta.diag-parameter-boundary.plan.v1",
+  "status": "FROZEN before first Model import/construction and before campaign",
+  "operator_sha256": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b",
+  "operator_parent_commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+  "upstream_norm_plan_sha256": "7df5ccf8979476b5b3a76ca2565a8509c060271f67e662346fadbb13b9bdce91",
+  "previous_trace_commit": "21cc4a4bfd69f7f761ebfad69e4a3a4f4d5fedb2",
+  "cases": [
+    {
+      "id": "analytic_kernel_switch",
+      "config": {
+        "kind": "diag_ssm",
+        "input_dim": 1,
+        "action_dim": 1,
+        "output_dim": 2,
+        "hidden_dim": 1,
+        "seed": 53
+      },
+      "update": "controlled_w_to_zero",
+      "training_allowed": null,
+      "encoder_bytes_equal": false,
+      "negative_contracts": true,
+      "sequence": "analytic_kernel_switch:recorded-prefix",
+      "rows": [
+        "analytic_kernel_switch:row0"
+      ],
+      "old_identity": {
+        "source_sha256": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b",
+        "model_digest": "c55b8a60200730d4c951a8b53a8da69c538317154def5a2584127f2004ba25be",
+        "layout_digest": "bec7c427e5ce27b3f4180b0225e4502dc1dc38ed85f29c93724acc3fab1a03a6"
+      },
+      "objective": {
+        "evidence_id": "parameter-boundary:v1:analytic_kernel_switch:terminal-class0",
+        "loss": "hepta_pred1.Model.coarsened_nll@bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b",
+        "action_digest": "5c1afdb26dc2b5a26cf50214a97cbc920bfa25e67dc3e8be48512b37663641ca",
+        "body_digest": "f3e2fa2ae209d8f823833cddb659c200c457703a5bdf321eb757fa015f79c43a"
+      }
+    },
+    {
+      "id": "actual_readout_only_fit",
+      "config": {
+        "kind": "diag_ssm",
+        "input_dim": 1,
+        "action_dim": 1,
+        "output_dim": 2,
+        "hidden_dim": 1,
+        "seed": 53
+      },
+      "update": "actual_fit",
+      "training_allowed": [
+        true,
+        false
+      ],
+      "encoder_bytes_equal": true,
+      "negative_contracts": false,
+      "sequence": "actual_readout_only_fit:recorded-prefix",
+      "rows": [
+        "actual_readout_only_fit:row0"
+      ],
+      "old_identity": {
+        "source_sha256": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b",
+        "model_digest": "3c03335e465aae5efabdfce2a5ff8b960d4fe9d4a358d288a8a9981ddea071a8",
+        "layout_digest": "bec7c427e5ce27b3f4180b0225e4502dc1dc38ed85f29c93724acc3fab1a03a6"
+      },
+      "objective": {
+        "evidence_id": "parameter-boundary:v1:actual_readout_only_fit:terminal-class0",
+        "loss": "hepta_pred1.Model.coarsened_nll@bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b",
+        "action_digest": "5c1afdb26dc2b5a26cf50214a97cbc920bfa25e67dc3e8be48512b37663641ca",
+        "body_digest": "f3e2fa2ae209d8f823833cddb659c200c457703a5bdf321eb757fa015f79c43a"
+      }
+    },
+    {
+      "id": "actual_full_fit",
+      "config": {
+        "kind": "diag_ssm",
+        "input_dim": 1,
+        "action_dim": 1,
+        "output_dim": 2,
+        "hidden_dim": 1,
+        "seed": 53
+      },
+      "update": "actual_fit",
+      "training_allowed": [
+        false,
+        true
+      ],
+      "encoder_bytes_equal": false,
+      "negative_contracts": false,
+      "sequence": "actual_full_fit:recorded-prefix",
+      "rows": [
+        "actual_full_fit:row0"
+      ],
+      "old_identity": {
+        "source_sha256": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b",
+        "model_digest": "c55b8a60200730d4c951a8b53a8da69c538317154def5a2584127f2004ba25be",
+        "layout_digest": "bec7c427e5ce27b3f4180b0225e4502dc1dc38ed85f29c93724acc3fab1a03a6"
+      },
+      "objective": {
+        "evidence_id": "parameter-boundary:v1:actual_full_fit:terminal-class0",
+        "loss": "hepta_pred1.Model.coarsened_nll@bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b",
+        "action_digest": "5c1afdb26dc2b5a26cf50214a97cbc920bfa25e67dc3e8be48512b37663641ca",
+        "body_digest": "f3e2fa2ae209d8f823833cddb659c200c457703a5bdf321eb757fa015f79c43a"
+      }
+    }
+  ],
+  "prefix_history_digest": "18ec299ea14ded40f13194c181593e3c25d332a7d455e54352cb0aaf471979ec",
+  "learning_rate": 0.003,
+  "gradient_cap": 5.0,
+  "finite_difference_relative_steps": [
+    0.0001,
+    1e-05,
+    1e-06
+  ],
+  "finite_difference_contract": "Every coordinate on every preselected grid must pass. Full replay always recomputes the two-step recorded history from independent zero state; detached always holds identical old h bytes fixed and only recomputes the suffix. No derivative through the optimizer update.",
+  "tolerances": {
+    "analytic_atol": 5e-12,
+    "analytic_rtol": 5e-11,
+    "fd_atol": 5e-07,
+    "fd_rtol": 2e-05
+  },
+  "readout_rebind_contract": "Actual old/new recurrent parameter, source and config/layout bytes must match; current zero encoder gradients or claimed trainability masks are insufficient. Initial Adam moments are explicitly zero in the positive control.",
+  "state_semantics": "One actual state row; one cutover per case. Detach/rebind retain old h bytes and set a new segment origin/global offset; replay creates counterfactual new-checkpoint h/e from all committed observations. Matching dimensions do not establish semantic compatibility of old memory representations.",
+  "refusal_cases": [
+    "wrong_origin_commitment",
+    "wrong_new_version",
+    "missing_boundary_mode",
+    "replay_missing_history",
+    "replay_changed_history",
+    "replay_different_prefix",
+    "readout_rebind_encoder_changed:analytic_kernel_switch",
+    "readout_rebind_encoder_changed:actual_full_fit",
+    "pending_ticket_keeps_old_version"
+  ],
+  "refusal_gate": "Exact refusal codes, unchanged origin/checkpoint and zero extra instrumented source-method calls.",
+  "budget": {
+    "campaigns": 1,
+    "synthetic_cases": 3,
+    "model_constructions": 6,
+    "actual_fit_steps": 2,
+    "finite_difference_target_evaluations": 360,
+    "source_calls": {
+      "__init__": 6,
+      "initial_state": 195,
+      "_step": 564,
+      "_head": 375,
+      "_coarsened_loss_and_gradient": 375,
+      "forward": 185,
+      "loss_and_grads": 5,
+      "fit_step": 2
+    },
+    "new_independent_tasks": 0,
+    "external_encoder_calls": 0,
+    "optimizer_searches": 0,
+    "timeout_s": 180,
+    "automatic_replay": false,
+    "gpu": false,
+    "dependency_downloads": false
+  },
+  "cost_semantics": "Full history replay adds recorded-input retention/read and prefix steps. Stop-gradient deliberately changes the target. Readout-only rebind is exact on this same fixed recorded history. Identity/source/parameter hashing and audit copying remain measured overhead; no performance-superiority claim.",
+  "preservation": "All original parameters, exact source, before/after p/m/v for both real fit calls and the analytic switch, step counters, origin/boundary/terminal snapshots, raw proposals, stale diagnostic arrays, original BPTT, each FD sign event and grid, all error prefixes and actual source call counters are retained. No threshold/case changes after execution.",
+  "nonclaims": [
+    "Production owner/custody/anti-rollback",
+    "Chained cutovers or cold recovery of this new boundary wrapper",
+    "Cross-update meta-gradient",
+    "Semantic memory usefulness on independent tasks",
+    "Current policy generating an alternative observed history",
+    "Q32 conversion",
+    "EVAL or adoption authority",
+    "RSI"
+  ],
+  "provider_preference": {
+    "provider": "colab",
+    "account": "tomas",
+    "accelerator": "cpu",
+    "installed_numpy_only": true
+  },
+  "frozen_at_utc": "2026-12-08 21:33:09 UTC",
+  "upstream_execution_gate": "Root confirmed candidate norm evidence and the single repaired original-test validation; owned Colab runtime released. This study uses the validated as-run SHA, not any later formatted replacement.",
+  "independent_review": "Architecture agent read both implementation and full campaign without executing/importing Model; separately derived every exact source-method count and found no blocking mathematical issue. Root read core and authorized one frozen campaign."
+}

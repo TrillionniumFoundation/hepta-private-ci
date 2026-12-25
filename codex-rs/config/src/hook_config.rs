@@ -173,6 +173,11 @@ pub enum HookHandlerConfig {
     McpTool {
         server: String,
         tool: String,
+        /// Allows this trusted hook to call a permitted tool hidden from the model.
+        /// Enabling this changes the hook's trust identity. Server filters and
+        /// governed-thread policy still apply.
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        allow_model_hidden: bool,
         #[serde(default, deserialize_with = "deserialize_mcp_tool_input")]
         input: serde_json::Map<String, serde_json::Value>,
         #[serde(default, rename = "timeout")]

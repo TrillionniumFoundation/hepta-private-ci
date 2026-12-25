@@ -1,0 +1,11 @@
+--- prior/run_once.py
++++ fullrow/run_once.py
+@@ -60,7 +60,7 @@
+         require(proc.returncode == 0, "checker exited unsuccessfully")
+         result = json.loads((out / "RESULT.json").read_bytes())
+         require(result["status"] == "PASS" and result["protocol"] == pin(args.protocol), "result identity/status")
+-        require(result["source"] == proto["checker"] and len(result["cases"]) == 6, "all six certificate results")
++        require(result["source"] == proto["checker"] and len(result["cases"]) == 3, "all three geometry results")
+         require(pin(sys.executable) == proto["python"] and pin(__file__) == proto["owner"], "postexecution pins")
+     except BaseException:
+         error = traceback.format_exc()

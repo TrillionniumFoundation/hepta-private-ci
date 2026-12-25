@@ -9,6 +9,7 @@ use codex_hepta_types::Digest32;
 use crate::NeuronModelRequestV1;
 use crate::SparseCheckpoint;
 use crate::SparseTick;
+use crate::cell_binding::canonical_cell_step_request_digest_v1;
 use crate::cell_binding::inference_request_id;
 use crate::cell_binding::operation_digest;
 use crate::cell_binding::semantic_request_digest;
@@ -24,8 +25,7 @@ pub fn prepare_cell_step(
     input: CellStepInputV1,
     now_micros: u64,
 ) -> Result<PreparedCellStepV1, CellExecutionError> {
-    let definition_digest = definition.semantic_digest()?;
-    let request_digest = semantic_request_digest(definition_digest, &input);
+    let request_digest = canonical_cell_step_request_digest_v1(definition, &input)?;
     if owner
         .lookup(&input.scope, &input.operation_id, request_digest)?
         .is_some()
@@ -159,7 +159,7 @@ pub fn enter_cell_step(
     input: CellStepInputV1,
     now_micros: u64,
 ) -> Result<CellStepEntryV1, CellExecutionError> {
-    let digest = semantic_request_digest(definition.semantic_digest()?, &input);
+    let digest = canonical_cell_step_request_digest_v1(definition, &input)?;
     if let Some(receipt) = owner.lookup(&input.scope, &input.operation_id, digest)? {
         return Ok(CellStepEntryV1::Replayed(Box::new(receipt)));
     }

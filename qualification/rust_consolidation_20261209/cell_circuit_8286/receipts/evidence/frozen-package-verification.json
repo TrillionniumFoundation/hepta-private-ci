@@ -1,0 +1,248 @@
+{
+  "schema": "hepta.frozen-audit-package-verification.v1",
+  "audit_commit": "5a6238abdadaac59898468ba0d4c84eebbf3e069",
+  "audit_tree": "641f12f10e369d4bca474645b06e0a0a94c81128",
+  "audited_candidate": "9f59e0e4c8f5c122941a1bfcbca45eb2bf713dca",
+  "manifest_sha256": "e682160d13c532582bacc51df6599e24af7a6ac6ed61dbb6f99df55c9e0fff75",
+  "snapshot_sha256": "c11c994c644e8ff854c6792eba19a603be4bab5e0262ecbbef158e095b8d7a95",
+  "local_roundtrip": {
+    "command": [
+      "python3",
+      "/workspace/scratch/60d150e34ecd/audit-state/branch-review/persistent-package-v1/restore_evidence.py",
+      "--out",
+      "/workspace/scratch/60d150e34ecd/audit-state/branch-review/persistent-package-v1-roundtrip"
+    ],
+    "exit_code": 0,
+    "verified_datasets": 18,
+    "verification": "All stored part hashes, complete encoded-stream hashes, original byte counts and original content SHA256 values matched."
+  },
+  "remote_blob_verification": {
+    "method": "Every GitHub create_blob response SHA matched the independently computed Git blob SHA1 of the exact recovered bytes.",
+    "count": 31,
+    "total_bytes": 5749734,
+    "maximum_file_bytes": 368640,
+    "files": [
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/MANIFEST.json",
+        "bytes": 12971,
+        "sha256": "e682160d13c532582bacc51df6599e24af7a6ac6ed61dbb6f99df55c9e0fff75",
+        "expected_git_blob": "0b57d8126578fffe8a7e51ce9705c6ba7857bc83",
+        "returned_git_blob": "0b57d8126578fffe8a7e51ce9705c6ba7857bc83"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/README.md",
+        "bytes": 6202,
+        "sha256": "4d8850318e99678094d90ffb22c088bb0a5515caddc27e06e10601f0ccffa0cc",
+        "expected_git_blob": "a91cff40e908e983413963464749df74dbccc4e0",
+        "returned_git_blob": "a91cff40e908e983413963464749df74dbccc4e0"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/inputs/frozen-heads.tsv.gz",
+        "bytes": 281051,
+        "sha256": "0a16b162afcf05ebc27356b623aff2c0ac69c8f9eb94666ead9e5597813c172b",
+        "expected_git_blob": "a7fc04ef5d07d46dd8a134c695fad188fc5e3687",
+        "returned_git_blob": "a7fc04ef5d07d46dd8a134c695fad188fc5e3687"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/inputs/previous-branch-classification.json.gz.part-001",
+        "bytes": 368640,
+        "sha256": "37415bdf5933661960243cde1dbae341dd8b9b4f0bca744fc4afeaa1f671454c",
+        "expected_git_blob": "3fc39ce4a625b4bd6dd693c3354cb24404bd4aa9",
+        "returned_git_blob": "3fc39ce4a625b4bd6dd693c3354cb24404bd4aa9"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/inputs/previous-branch-classification.json.gz.part-002",
+        "bytes": 347432,
+        "sha256": "91fb8c723b46a10c7ebdba439f3c943832dd9a1aa385beb59173a07e1562cb5c",
+        "expected_git_blob": "f4f28150e0ae24211403bfb5c4d307f69dd7e84c",
+        "returned_git_blob": "f4f28150e0ae24211403bfb5c4d307f69dd7e84c"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/direct-commit-evidence.jsonl.gz.part-001",
+        "bytes": 368640,
+        "sha256": "949fca510105133f9091957a3d6825e22b4fb9bdf44d67e32c72542c81960d29",
+        "expected_git_blob": "f188a12f5dcd903aeb9d1970fac7443a6c6d0570",
+        "returned_git_blob": "f188a12f5dcd903aeb9d1970fac7443a6c6d0570"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/direct-commit-evidence.jsonl.gz.part-002",
+        "bytes": 368640,
+        "sha256": "a99aba2445d9beefb47fe54b16d062093b37c81eadefc988469e5e3a3ad99fd1",
+        "expected_git_blob": "6a1d56c663a04db98f6d436029fd9e8e5a7d468d",
+        "returned_git_blob": "6a1d56c663a04db98f6d436029fd9e8e5a7d468d"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/direct-commit-evidence.jsonl.gz.part-003",
+        "bytes": 368640,
+        "sha256": "e40544f6d452d7982b04f8f83ea3001faad7a06cbceee37145f1411761ff55af",
+        "expected_git_blob": "11393a0e0ccc36830149e18123d12759b3d684af",
+        "returned_git_blob": "11393a0e0ccc36830149e18123d12759b3d684af"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/direct-commit-evidence.jsonl.gz.part-004",
+        "bytes": 368640,
+        "sha256": "ea42017fd88fbc81752ccd856dcad0aa3fa8b48b2738bdbdd5d65cbb4315ab0d",
+        "expected_git_blob": "7adbbe0b0eadb4a6fcf4a862bae3908b029ce24c",
+        "returned_git_blob": "7adbbe0b0eadb4a6fcf4a862bae3908b029ce24c"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/direct-commit-evidence.jsonl.gz.part-005",
+        "bytes": 300656,
+        "sha256": "9a5a78f6c1b210bca383db09fa4c338f178c5adfdb3496a5ece4165a88846b0b",
+        "expected_git_blob": "9e88f5e641925ec524b75cdd769eb8db225cbf5a",
+        "returned_git_blob": "9e88f5e641925ec524b75cdd769eb8db225cbf5a"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/exclusive-graph.txt.gz.part-001",
+        "bytes": 368640,
+        "sha256": "400177390f02aa72c5c48676fc68a6c5d642e166a5db4d0d9207ed31d6b4db94",
+        "expected_git_blob": "0a1fe72c3b997f9123ea3b690e8ab3a65914acff",
+        "returned_git_blob": "0a1fe72c3b997f9123ea3b690e8ab3a65914acff"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/exclusive-graph.txt.gz.part-002",
+        "bytes": 368640,
+        "sha256": "319e815504e29b52ebbabcf2e3eeb3daa170174e6c500debface8d60ea6ef951",
+        "expected_git_blob": "f0a6621a82c320412134d856082451f174b3cf4f",
+        "returned_git_blob": "f0a6621a82c320412134d856082451f174b3cf4f"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/exclusive-graph.txt.gz.part-003",
+        "bytes": 368640,
+        "sha256": "5da66a6e2c7eea98de192d11c7fa487b33385a23d50b9d36dbee9f9933a0142f",
+        "expected_git_blob": "f8699e38090b5fdf3470258bbaabd54cd8a073fc",
+        "returned_git_blob": "f8699e38090b5fdf3470258bbaabd54cd8a073fc"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/exclusive-graph.txt.gz.part-004",
+        "bytes": 196830,
+        "sha256": "30739760581c97336037dbe18a173896d40e1b3b89dd0c7eedad28327d13eba3",
+        "expected_git_blob": "c0955fd4cb806b98d9c67f0c74b97b7634091da2",
+        "returned_git_blob": "c0955fd4cb806b98d9c67f0c74b97b7634091da2"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/history-branch-classification.json.gz.part-001",
+        "bytes": 368640,
+        "sha256": "daf56b5e21578cc1516be62a758b47d6c07f076ad156f6938c13771abea69b86",
+        "expected_git_blob": "2225262a96fb0a1b342bc2a505c6cb0612e13cd5",
+        "returned_git_blob": "2225262a96fb0a1b342bc2a505c6cb0612e13cd5"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/history-branch-classification.json.gz.part-002",
+        "bytes": 368640,
+        "sha256": "1f773286b94b8da57e22dbca6d9b4ed16c4b4446cd22ad24cd24e2af921c6e6b",
+        "expected_git_blob": "dc373025e3eae60e759d20db7d71b4483bc2ead8",
+        "returned_git_blob": "dc373025e3eae60e759d20db7d71b4483bc2ead8"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/history-branch-classification.json.gz.part-003",
+        "bytes": 128532,
+        "sha256": "e2525525362b212f0671deb5ae00593bbb1bcd959428721d6a5912eacd4f3c7e",
+        "expected_git_blob": "1cb8e572f1744fbfaf94e2535a03710aa516b642",
+        "returned_git_blob": "1cb8e572f1744fbfaf94e2535a03710aa516b642"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/ordinary-rust-coverage-ranking.json.gz",
+        "bytes": 244463,
+        "sha256": "cb4677459b0bb3fc7950144c057998093c66eb1cd3dd3b4df2dd6c3d529a68a5",
+        "expected_git_blob": "5afd5b76f84861b16345bcff2d593356498c273d",
+        "returned_git_blob": "5afd5b76f84861b16345bcff2d593356498c273d"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/payload/protected-path-events.jsonl.gz",
+        "bytes": 252360,
+        "sha256": "264f0ffbd5c162ae8d1973824fd957b77ba2ed70687816c9cab3b5d77215fd23",
+        "expected_git_blob": "f31c0df00a679e9c6b53c5b95129298c8d859013",
+        "returned_git_blob": "f31c0df00a679e9c6b53c5b95129298c8d859013"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/records/audit-run.log",
+        "bytes": 14772,
+        "sha256": "b95ac38fe08cd7b9fd4c75e04c3c968f9ffb57ee8bd8cb7f73678384a0793039",
+        "expected_git_blob": "9223407d81961a35d742401731942c06b0f9dc4e",
+        "returned_git_blob": "9223407d81961a35d742401731942c06b0f9dc4e"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/records/candidate-reachable-branches.json",
+        "bytes": 98674,
+        "sha256": "1f2e3aa12a248989f7b0349d9a62ddb932d672b7d9ed97662b7944a13f83651b",
+        "expected_git_blob": "8e3ba5371c49e03f0da1f9a4dc7e3a5c4d15fda3",
+        "returned_git_blob": "8e3ba5371c49e03f0da1f9a4dc7e3a5c4d15fda3"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/records/diff-tree.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "returned_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/records/direct-evidence-checkpoint.json",
+        "bytes": 444,
+        "sha256": "c4464129f194709cb4e2801e3c5dc0588ebfaf5e138b1cbae88bd9e70ed0d87d",
+        "expected_git_blob": "2bae2437fa6564ac9d569725d0021341629bed71",
+        "returned_git_blob": "2bae2437fa6564ac9d569725d0021341629bed71"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/records/greedy-independent-coverage.json",
+        "bytes": 3458,
+        "sha256": "37a69758d2edb8ae51fcf495f655c9364edeba156c952d4460658e0c03ea7c65",
+        "expected_git_blob": "fc867419ef86f8301e8ed55b458e0b826019e73e",
+        "returned_git_blob": "fc867419ef86f8301e8ed55b458e0b826019e73e"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/records/history-audit-regression.log",
+        "bytes": 1871,
+        "sha256": "cc47c123685d64d1032f11d03f6e8cd9ee53a40bff6e7ed425fdca52153dff5c",
+        "expected_git_blob": "15e6f9f97866d8bd5e5a8961d758061633f56283",
+        "returned_git_blob": "15e6f9f97866d8bd5e5a8961d758061633f56283"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/records/history-audit-summary.json",
+        "bytes": 1490,
+        "sha256": "f6c9aadd5ddb8a76d11d9ca20a951c21f320839c8e029e896ffbf37d7414aed0",
+        "expected_git_blob": "ac8ed926eaa7a4971b543f72103b1011021ace25",
+        "returned_git_blob": "ac8ed926eaa7a4971b543f72103b1011021ace25"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/records/protected-branches.json",
+        "bytes": 146768,
+        "sha256": "3bdaee3c4816b116c5ce280a88d119e4180f01e2ffe891c2687ceb7307749507",
+        "expected_git_blob": "910c0681d5f247869984573889252e10ca12be84",
+        "returned_git_blob": "910c0681d5f247869984573889252e10ca12be84"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/restore_evidence.py",
+        "bytes": 2495,
+        "sha256": "0ed4226a2cc10855c200695a96625dec0b15ac8abe1d76f5b2e83e1e74b3d3ed",
+        "expected_git_blob": "e00cb513a48ef3f26446da1c3b637395f1f6353e",
+        "returned_git_blob": "e00cb513a48ef3f26446da1c3b637395f1f6353e"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/scripts/audit_history.py",
+        "bytes": 14586,
+        "sha256": "5caf94e2e94cf0c79a26e3dea258631f6f91add5e5c2024df6b86c3385393a4e",
+        "expected_git_blob": "371d395e8c9fa556fe885306e1629c4a9c6f7f34",
+        "returned_git_blob": "371d395e8c9fa556fe885306e1629c4a9c6f7f34"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/scripts/previous-inventory-branches.py",
+        "bytes": 2726,
+        "sha256": "1798cf92791f9bae8b7ba1dc0c32f60d4f56a669befb69d883cc18813cb8606f",
+        "expected_git_blob": "0d842312453ad6a9fb8bf3bd03aed8d27d61b9e4",
+        "returned_git_blob": "0d842312453ad6a9fb8bf3bd03aed8d27d61b9e4"
+      },
+      {
+        "path": "qualification/rust_consolidation_20261209/history_audit/scripts/test_audit_history.py",
+        "bytes": 5553,
+        "sha256": "40132566bb6ba8ee727cd9d83a80dd2f7dbd8e8b8a35ca4d526b6104f914d75f",
+        "expected_git_blob": "1effc5872410942389ffbb82a9effb8ec433be8a",
+        "returned_git_blob": "1effc5872410942389ffbb82a9effb8ec433be8a"
+      }
+    ]
+  },
+  "limitations": [
+    "Original audit candidate remains 9f59; this package does not advance ancestry coverage to later commits.",
+    "Ancestry coverage does not establish semantic source retention."
+  ]
+}

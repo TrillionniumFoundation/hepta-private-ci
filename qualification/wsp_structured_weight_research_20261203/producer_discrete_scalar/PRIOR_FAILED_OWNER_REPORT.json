@@ -1,0 +1,20 @@
+{
+  "frozen_protocol_sha256": "6ae8dc240588f7f1a7a3d7891ecda09aafc914d1d12c07aba82e85d0d559f2fe",
+  "full_failed_owner_CPU_seconds": null,
+  "full_failed_owner_CPU_status": "UNAVAILABLE; final owner receipt failed. Do not assume zero or substitute scientific time.",
+  "next_step": "Reviewed source-audited single-child owner version; no procfs/subreaper-family completeness claim; scientific source byte-identical; original failure preserved.",
+  "no_scientific_launch_evidence": "Frozen control flow opens STDOUT.raw and STDERR.raw before Popen. Owner directory is empty; scientific output absent. Independent peer confirms.",
+  "observed_exit_code": 1,
+  "observed_terminal_error": "FileNotFoundError: /proc/self/task/2/children during final remaining_children read; pre-launch exception did not get serialized.",
+  "owner_output_exists": true,
+  "owner_output_files": [],
+  "owner_sha256": "4ca50f58c3340cfe56ca96889decd660c709957c37ed88edf03a652b15da4e3d",
+  "readonly_capability_files": [
+    "/tmp/wsp-20a6-root-recovery/producer_discrete_scalar_replay_v1/LOCAL_CAPABILITY_AFTER_FAILED_OWNER.json",
+    "/tmp/wsp-20a6-root-recovery/producer_discrete_scalar_replay_v1/PROC_TASK_IDENTITY_OBSERVATION.json"
+  ],
+  "schema": "hepta.producer.owner-precondition-failure.v1",
+  "science_output_exists": false,
+  "scientific_launches": 0,
+  "status": "FAILED_BEFORE_SCIENTIFIC_CHILD_LAUNCH"
+}

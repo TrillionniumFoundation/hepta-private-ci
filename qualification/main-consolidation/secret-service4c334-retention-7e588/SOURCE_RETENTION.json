@@ -1,0 +1,191 @@
+{
+  "schema": "ordinary-library-source-retention/4c334/v1",
+  "scope": {
+    "original_tip": "4c3344ec5aa24c49a446714888af715223da09c2",
+    "original_parents": [
+      "f768d30dbd79d5d56923770ba3becb8018230e27"
+    ],
+    "original_tree": "3e3f55132cc4c9fda85ca1edf89c4f20004501d6",
+    "original_raw_sha256": "4942b2b3fdc5c1bf7ebe49a95716f5cfc6d4c7153a7c28061e9245251f268016",
+    "composition_base": "e119cff73a6e6808e86f957d667b24f5e9b9e4cf",
+    "composition_base_tree": "2b2776937cd2353fcbc960f2f05bde35eda34de7",
+    "new_original_nodes": [
+      "4c3344ec5aa24c49a446714888af715223da09c2"
+    ],
+    "original_ancestor_count": 33917,
+    "changed_paths": 50,
+    "unique_native_source_versions": 78,
+    "unique_source_bytes": 447881
+  },
+  "source_disposition": {
+    "active_source_changes": 0,
+    "current_exact_original_postimages": 23,
+    "explicit_current_retention_paths": 27,
+    "all_original_paths_present_in_current": true,
+    "locks_workflows_unchanged": true,
+    "normal_merge_exit": 1,
+    "normal_merge_conflicts": 27,
+    "normal_source_tree": "2efed9c56710af27620517bbcc12716762764801",
+    "resolution": "Each of the 27 normal merge conflict paths retains its reviewed current mode/blob. The other 23 original paths already equal current. After resolution the entire source tree must equal the fixed composition base before this index is added.",
+    "rebind": "All 50 original changed paths and 11 explicit caller/build/lock context pins match reviewed 5ea exactly at canonical e119."
+  },
+  "semantic_groups": [
+    {
+      "id": "workspace_and_keyring",
+      "paths": 2,
+      "scope": "codex-rs/Cargo.toml; codex-rs/keyring-store/tests/store_contract.rs",
+      "original_behavior": [
+        "Original root manifest adds the three exact local crates-io patch paths while preserving the existing keyring v1 feature route; original excluded-vendor workspace arrangement is historical.",
+        "Two original mock contracts exercise round-trip/delete idempotence and distinguish backend errors from an absent credential."
+      ],
+      "current_disposition": [
+        "All three local patch paths remain in current Cargo.toml. Keep the complete newer workspace/member/lint/profile/other-patch configuration, including the absence of the old three-entry exclude list; do not restore the old whole manifest.",
+        "The 1,544-byte original mock fixture is an exact prefix of current store_contract.rs. Keep its appended default_store_contract module registration.",
+        "Current DefaultKeyringStore delegates to keyring Entry after default-store initialization; only NoEntry from read/delete becomes None/false. Other backend errors propagate. The separate current default-store fixture verifies the wrapper and full service/account identity against a process-local injected store.",
+        "Mock/default-store fixtures do not establish a working OS keychain or encrypted DBus session. The original account-only mock is not upgraded into such evidence."
+      ]
+    },
+    {
+      "id": "i18n",
+      "paths": 10,
+      "scope": "codex-rs/third_party/i18n-config-0.4.8",
+      "original_behavior": [
+        "Maintained TOML deserialization retains the public configuration DTOs, file-path-carrying errors, Fluent/Gettext defaults, crate manifest reading and parent/localization selection.",
+        "Original three parser controls remain; two library return signatures now spell the same elided Crate lifetime explicitly as Crate<'_>."
+      ],
+      "current_disposition": [
+        "Preserve current executable Bazel codex_rust_crate target and version alias; the old alias-only BUILD would discard the current local target.",
+        "Keep exact pretty_assertions 1.4.1 constraint and current import formatting. One original test body has formatting-only differences, with its expressions, expectations and attributes retained.",
+        "Keep three additional current in-crate parser tests and the separately registered six current public-entry tests in codex-secrets. These are additional current controls, not six controls introduced by this original node.",
+        "The historical source pointer to third_party/.../config_tests.rs is provenance for a migrated fixture; that path is absent in current HEAD and the actual current registration is in secrets/src/lib.rs.",
+        "Preserve current HEPTA provenance additions and all unchanged README/CHANGELOG/license text. No runtime or parser-qualification result is transferred."
+      ]
+    },
+    {
+      "id": "secret_service",
+      "paths": 24,
+      "scope": "codex-rs/third_party/secret-service-6.0.0",
+      "original_behavior": [
+        "Version 6.0.0 async and blocking Secret Service APIs use real zbus session/collection/item/prompt proxies and owned object paths. Lock/unlock/create/delete/search/read/write operations retain their Result paths.",
+        "Session setup preserves explicit Plain versus DH selection. The existing DH/shared-key/HKDF/AES-CBC implementation and crypto-rust/OpenSSL cfg boundaries remain unchanged; this review makes no cryptographic strength, service-availability or atomic-transaction claim.",
+        "Prompt handling subscribes to completion before invoking the prompt and preserves dismissal/disconnection errors; missing/locked object behavior remains represented by the original error contracts.",
+        "Seventy-six original test declarations remain, with all original attributes, ignores and environment gates unchanged."
+      ],
+      "current_disposition": [
+        "Every changed production/example Rust body is exact after verified import-tree regrouping; local encrypt/decrypt use statements are likewise equivalent expanded imports. No production operation or error path was removed.",
+        "Preserve unchanged manifest feature names and zbus6/zruntime dependency requirements, both licenses, changelog, README and port notes.",
+        "The example explicitly chooses Plain and writes/reads/deletes a demonstration item; it was read as source and was not invoked.",
+        "HEPTA.md historical private-cloud/DBus success claims remain historical claims. The corresponding cloud logs, external upstream archives and live service behavior are not validated or inherited here."
+      ]
+    },
+    {
+      "id": "zbus_keyring_store",
+      "paths": 14,
+      "scope": "codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1",
+      "original_behavior": [
+        "Store owns Arc<Service>; Service owns a Mutex around the actual blocking SecretService initialized with EncryptionType::Dh. Each operation acquires the lock and uses real DBus objects.",
+        "Specifier retains service/user/optional-target lookup, duplicate-match ambiguity, create-on-NoEntry behavior, controlled attribute restrictions and owned-path credential wrappers.",
+        "Locked/NoResult/Prompt errors map to NoStorageAccess; other errors remain PlatformFailure. Optional get_specifiers metadata fallback and collection-label scanning behavior are retained, not described as universal error propagation.",
+        "Twenty-one original test declarations retain their exact signatures, bodies and attributes. They include real DBus, concurrency, deletion and persistence scenarios, all unexecuted in this review."
+      ],
+      "current_disposition": [
+        "Production files and examples differ only by equivalent imports; preserve current sources.",
+        "Two non-test assertion helpers preserve the same &str/String and &[u8]/Vec equality predicates, using as_str/as_slice. Current diagnostics omit the actual password/secret values. These are explicit diagnostic changes, not formatting and not weakened equality.",
+        "Preserve all original guarded/error behavior and unchanged manifest/runtime/crypto features, licenses and README.",
+        "The cleanup example can delete matching credentials and the example modifies default/custom collections. Neither is executed; source retention grants no service or credential access.",
+        "The Mutex is in-process/per-operation coordination, not an OS-global lock, transaction or rollback guarantee. README runtime naming is historical documentation and is not used to override the actual Cargo feature names."
+      ]
+    }
+  ],
+  "control_retention": {
+    "original_test_declarations": 102,
+    "same_original_signatures_and_attributes": 102,
+    "byte_exact_original_test_bodies": 101,
+    "one_formatting_only_original_test": "i18n-config::crate_manifest_and_parent_localization_still_resolve",
+    "additional_current_in_crate_parser_tests": 3,
+    "extra_current_consumers": "The registered default keyring wrapper fixture and six public i18n tests remain current; neither is attributed to the original node.",
+    "two_zbus_helpers": "String/byte-slice equality is retained; current diagnostics omit password/secret values.",
+    "none_executed": true
+  },
+  "dependency_boundary": {
+    "patches": [
+      "codex-rs/third_party/i18n-config-0.4.8",
+      "codex-rs/third_party/secret-service-6.0.0",
+      "codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1"
+    ],
+    "keyring": "Current keyring v1 feature metadata retains the platform-specific zbus store with crypto-rust; Store explicitly chooses DH. No operating-system service was contacted.",
+    "i18n": "Current age/i18n-embed dependency edges plus codex-secrets public-entry registration remain. Current toml1.1.8 and API errors/defaults are retained.",
+    "bazel": "Current MODULE/defs and retained Cargo lock remain unchanged. Registry facts are metadata, not an evaluated platform graph or build."
+  },
+  "protected_history": {
+    "frozen_actual_count": 784,
+    "frozen_pending_count": 101,
+    "frozen_preserved_count": 1213,
+    "frozen_conservative_count": 1825,
+    "original_new_node_hits": {
+      "actual": 0,
+      "pending": 0,
+      "preserved": 0,
+      "conservative": 0
+    },
+    "all_original_ancestor_hits": {
+      "actual": 0,
+      "pending": 0,
+      "preserved": 0,
+      "conservative": 0
+    },
+    "input_sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221",
+    "protection_or_refs_changed": false
+  },
+  "evidence": {
+    "complete_review": {
+      "basename": "complete-static-retention-review.json",
+      "bytes": 64679,
+      "sha256": "61d01ba859046f2141712af346f193419d52487b0a386b5857744cff95ea94bd"
+    },
+    "native_source_versions": {
+      "basename": "complete-native-source-inventory.json",
+      "bytes": 165693,
+      "sha256": "d1d8e89492ff36c171f995dbac7f955eaa8bb135745836ff2f62794c8c6c14a7"
+    },
+    "body_control_proof": {
+      "basename": "complete-control-and-body-proof.json",
+      "bytes": 258392,
+      "sha256": "f41730efba5a1be74e20ed2142a8d64be2f7036d68d41abce0127a40cd838e7b"
+    },
+    "normal_merge": {
+      "basename": "normal-merge-preflight.json",
+      "bytes": 34630,
+      "sha256": "cd0c8394577269ba3e62fada0ba015a22e48f9d4775e8941df72b4e9de967a9b"
+    },
+    "current_rebind": {
+      "basename": "complete-current-rebind-and-dependency-proof.json",
+      "bytes": 37404,
+      "sha256": "a1b01a72e80e912980bb7d685ef05086582da9574700d30213863099647ace40"
+    }
+  },
+  "reconstruction": {
+    "original_parent_edge": [
+      "git",
+      "diff-tree",
+      "-r",
+      "--raw",
+      "--no-renames",
+      "f768d30dbd79d5d56923770ba3becb8018230e27",
+      "4c3344ec5aa24c49a446714888af715223da09c2"
+    ],
+    "original_file": "git show <original_tip>:<path from original parent-edge diff>",
+    "retained_file": "git show <composition_base>:<same path>",
+    "original_test_roster": "Original Rust files and their attributes are retained in the genuine original commit; static per-function hashes and explicit diagnostic differences are in the full evidence, not implied by this compact index."
+  },
+  "limits": [
+    "Native source/parent/blob closure and semantic retention are distinct from runtime qualification.",
+    "No Cargo/Bazel dependency resolution, compilation, lint, formatter, tests, old negative/fault controls, model, service, browser, DBus session or credential access was run.",
+    "No actual keychain availability, prompt behavior, encryption strength, cross-process coordination, atomic rollback or multi-platform coverage is established.",
+    "README/HEPTA upstream archive hashes, external URLs and private-cloud successes are retained claims unless independently bound by this review's native object evidence; no external archive was downloaded.",
+    "Current stronger assertions, current dependency pins, runtime feature selection, error handling and test registration remain unchanged.",
+    "Original ancestry is retained only through its exact native commit/parent and four frozen guard intersections; no HIA scope or protected ref is modified.",
+    "The original two mock tests are not evidence that the actual backend works. The extra current public wrapper tests are also unexecuted here.",
+    "Source-only approval applies to this one original node and its 50-path/78-version scope; no unreviewed descendants are approved by reachability."
+  ]
+}

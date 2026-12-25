@@ -9,6 +9,12 @@ publish = false
 # Normal workers retain the Agentd product profile. Agentd's own development
 # dependency disables this forwarding to preserve its explicit read-only build.
 default = ["codex-hepta-agentd/default"]
+# This driver boundary is not part of the default product runtime.
+experimental-local-model = []
+# Keep the incoming model profiles explicit and opt-in.
+local-model-experimental = []
+legacy-local-model-boundary = []
+composition-model-driver-qualification = ["legacy-local-model-boundary"]
 
 [lib]
 name = "codex_hepta_infer_worker_host"
@@ -19,17 +25,24 @@ doctest = false
 name = "test_final_use_issuer"
 path = "src/bin/test_final_use_issuer.rs"
 
+[[bin]]
+name = "hepta-granite-v3-shadow"
+path = "src/bin/hepta-granite-v3-shadow.rs"
+
 [lints]
 workspace = true
 
 [dependencies]
+codex-hepta-learning-artifacts = { path = "../hepta-learning-artifacts" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-app-server-client = { workspace = true }
 codex-app-server-protocol = { workspace = true }
 codex-hepta-agentd = { path = "../hepta-agentd", default-features = false }
 codex-hepta-codex-adapter = { path = "../hepta-codex-adapter" }
 codex-hepta-contracts = { workspace = true }
+codex-hepta-memory = { workspace = true }
 codex-hepta-neuron = { path = "../hepta-neuron" }
+codex-hepta-ndu = { path = "../hepta-ndu" }
 codex-utils-absolute-path = { workspace = true }
 ed25519-dalek = { workspace = true }
 libc = { workspace = true }
@@ -37,14 +50,33 @@ rustix = { workspace = true, features = ["process"] }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 tempfile = { workspace = true }
-tokio = { workspace = true, features = ["io-std", "io-util", "macros", "net", "rt-multi-thread", "signal", "time"] }
+tokio = { workspace = true, features = ["io-std", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 tokio-util = { workspace = true }
 codex-hepta-infer-core = { path = "../hepta-infer-core" }
 sha2 = { workspace = true }
 
 [dev-dependencies]
+codex-hepta-infer-core = { path = "../hepta-infer-core", features = ["qualification-owned-file-read"] }
+codex-arg0 = { workspace = true }
+codex-utils-home-dir = { workspace = true }
+codex-hepta-fleet = { workspace = true }
+pretty_assertions = { workspace = true }
+codex-hepta-paths = { path = "../hepta-paths" }
 codex-utils-cargo-bin = { workspace = true }
 core_test_support = { workspace = true }
 tokio = { workspace = true, features = ["process"] }
 
 codex-app-server-client = { workspace = true, features = ["test-support"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+codex-utils-path = { workspace = true }
+
+[[test]]
+name = "generation_owner_source16d_execution"
+path = "tests/generation_owner_source16d_execution.rs"
+required-features = ["composition-model-driver-qualification"]
+
+[[example]]
+name = "memory_cell_owner"
+path = "examples/memory_cell_owner.rs"
+required-features = ["legacy-local-model-boundary"]

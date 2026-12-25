@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.robrix-ui.source-disposition.v1",
+  "publicationParent": "711859f23b73ad89af4d23e75fe0ed4a461e7979",
+  "nativeInput": {
+    "pr": 1321,
+    "commit": "711859f23b73ad89af4d23e75fe0ed4a461e7979",
+    "disposition": "Native owner/recovery/platform implementation preserved; egui host is compatibility only."
+  },
+  "controlInput": {
+    "pr": 1322,
+    "commit": "0063323c884d4ac0abb0605dce9c8ca914fbd86a",
+    "disposition": "Reuse existing Rust control core/contracts and explicit semantic-DOM compatibility tests; no old chat renderer in default artifact."
+  },
+  "localSupersededCheckpoint": "6a94f019ae",
+  "supersededRendererDisposition": "Not published in commit ancestry. EgUI chat modules/snapshots/CPU renderer and DOM chat modules/tests removed from final tree; native and DOM host files restored to pre-prototype source. Old chat CSS projection removed.",
+  "retainedPrototypeWork": [
+    "Authority-free ChatWorkspace, keyed history/stream projection, per-principal isolation and tests",
+    "Typed default-denied owner admission/recovery correlation and tests",
+    "Explicit compile-time fixture data reused through actual Makepad widgets"
+  ],
+  "canonicalRenderer": "robrix-ui/src/robrix/*; exact upstream source hashes in UPSTREAM.json",
+  "remainingComposition": [
+    "Console operation widgets",
+    "Production principal/signer and browser owner bridge",
+    "Desktop installation/package integration",
+    "Actual host accessibility, IME and mobile Web input qualification",
+    "Light-theme and final visual qualification"
+  ],
+  "sourceBranch": "integration/r3-repairs-and-locks-20261106",
+  "sourceCommit": "17c6b903a5d5d470b72035f95bb6e087291d7e04",
+  "integrationBase": "5efbc3b5ef1fee295db0b300fb5d32ebd149cdc1",
+  "scope": "Add the reviewed Robrix-derived Rust package to the current control UI workspace. Preserve the current core/web implementation and all existing dependency versions.",
+  "retainedImplementation": [
+    "Authority-free ChatWorkspace, bounded timeline projection, per-principal isolation and typed owner admission remain in hepta-control-core.",
+    "Original Robrix-derived Rust widgets, IME routing and native observation adapters are copied from the identified source revision.",
+    "The current web controller, authentication, transport, tests and npm commands remain available.",
+    "The existing native owner/recovery/platform history and historical renderer disposition fields remain intact below their original identities."
+  ],
+  "dependencies": {
+    "makepadRevision": "337566c8b25d47f7e4fff6a202157b65bf183330",
+    "fontManifest": "resources/fonts/MANIFEST.json",
+    "upstreamAttribution": "UPSTREAM.json"
+  },
+  "adaptations": [
+    "Add the package without reverting current workspace dependency pins.",
+    "Use Rust 1.99.0 for the standalone desktop launcher, consistent with the integration toolchain.",
+    "Prepare hash-verified CJK resources outside tracked source and stage each desktop invocation independently.",
+    "Preserve both shared-chat public types and the existing robrix_chat namespace as the same renderer model.",
+    "Retain repository-relative shared compiler inputs in both owned browser and desktop staging.",
+    "Keep the previous UI workflow archived; explicit new source/merge validation is required."
+  ],
+  "qualificationBoundary": "This source import does not transfer historical browser, native rendering, physical IME or platform acceptance results. Current validation is recorded separately by exact source revision. The old automatic UI workflow remains archived; this source union does not activate it."
+}

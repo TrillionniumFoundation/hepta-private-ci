@@ -40,7 +40,8 @@
           "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
           "symbol": "canonical_generation_from_projection"
         }
-      ]
+      ],
+      "sourceBlob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b"
     },
     {
       "operation": "apply_incremental_delta",
@@ -55,7 +56,8 @@
       "sourcePathExists": true,
       "designOperation": "apply_incremental_delta",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b"
     },
     {
       "operation": "publish_generation",
@@ -74,6 +76,10 @@
         {
           "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
           "symbol": "qualification_knowledge_graph_capacity_receipt"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs",
+          "symbol": "qualification_kg_history_reopen_no_resurrection"
         }
       ],
       "sourcePathExists": true,
@@ -84,7 +90,8 @@
           "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
           "symbol": "refresh_scope_projection_tx"
         }
-      ]
+      ],
+      "sourceBlob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b"
     },
     {
       "operation": "query_relations",
@@ -101,7 +108,19 @@
           "symbol": "qualification_knowledge_graph_capacity_receipt"
         },
         "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
-        "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs"
+        "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+        {
+          "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+          "symbol": "generation_validation_rejects_conflicting_support_identity_with_valid_digest"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+          "symbol": "indexed_relation_queries_preserve_full_scan_receipts_and_request_errors"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+          "symbol": "sparse_indexed_queries_only_inspect_incident_edges_and_their_endpoints"
+        }
       ],
       "sourcePathExists": true,
       "designOperation": "query_relations",
@@ -115,7 +134,8 @@
           "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
           "symbol": "optimize_with_factor_graph"
         }
-      ]
+      ],
+      "sourceBlob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b"
     },
     {
       "operation": "build_prompt_factor_projection_v1",
@@ -143,7 +163,8 @@
           "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
           "symbol": "optimize_with_factor_graph"
         }
-      ]
+      ],
+      "sourceBlob": "415a128dfc1c5b9897f81a02d518b147b4ed3a8d"
     }
   ],
   "repositoryControlledGaps": [
@@ -200,12 +221,15 @@
     "codex-rs/hepta-prompt-optimizer/Cargo.toml",
     "codex-rs/hepta-prompt-optimizer/src/lib.rs",
     "codex-rs/hepta-prompt-optimizer/src/graph.rs",
-    "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs"
+    "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+    "codex-rs/hepta-kg/src/indexed_query.rs",
+    "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+    "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs"
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "4433bcef845fd4dbc649aada0ba3a3a0150fa37f",
+    "tree": "d68e9c81003b4cb2a66e668603376839d4c19c80"
   },
   "observedSourcePaths": [
     ".github/workflows/hepta-knowledge-graph-qualification.yml",
@@ -223,6 +247,10 @@
     "codex-rs/hepta-contracts/CALLERS.toml",
     "codex-rs/hepta-contracts/src/callers_manifest_tests.rs",
     "codex-rs/hepta-kg",
+    "codex-rs/hepta-kg/src/generation.rs",
+    "codex-rs/hepta-kg/src/generation_tests.rs",
+    "codex-rs/hepta-kg/src/prompt_factor.rs",
+    "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
     "codex-rs/hepta-memory/Cargo.toml",
     "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
     "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
@@ -239,7 +267,8 @@
     "codex-rs/hepta-prompt-optimizer/src/lib.rs",
     "codex-rs/hepta-prompt-registry/Cargo.toml",
     "codex-rs/hepta-prompt-registry/src/lib.rs",
-    "codex-rs/hepta-prompt-registry/src/lib_tests.rs"
+    "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+    "docs/modules/knowledge.graph/TECHNICAL.md"
   ],
   "productCallers": [
     {
@@ -256,35 +285,59 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
-      "object": "f8c0ab649059308c6abb72be7a68b4d805075b1f"
+      "object": "8baf90afa5b4b17402029bfa9e733ba0447eb34c"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/cognitive_product_e2e_source16d.rs",
+      "object": "32539dc0432b6d6918f7d5fcf831d8706dfe580a"
     },
     {
       "path": "codex-rs/hepta-kg",
-      "object": "5809ac7ca1dd993e1b2601bf5ce8c34cd1b22ffd"
+      "object": "735e0e0e7bde049813dbc99c6e0ad47fe3b64b10"
     },
     {
       "path": "codex-rs/hepta-kg/src/generation.rs",
-      "object": "bf4d5b20681df6c25da83d09a819a9ec1a37f978"
+      "object": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b"
     },
     {
       "path": "codex-rs/hepta-kg/src/generation_tests.rs",
-      "object": "a5d1916619229701e1e004ed54b4c3724870fb15"
+      "object": "16034ba717851f61901bfb6b5d43913b92e2d9a7"
     },
     {
       "path": "codex-rs/hepta-kg/src/prompt_factor.rs",
-      "object": "7b2b4468dc1095a257d2d910569d12c9d282d420"
+      "object": "415a128dfc1c5b9897f81a02d518b147b4ed3a8d"
     },
     {
       "path": "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
-      "object": "017fe5d9983a0e7a984948d66ac2c91a16b26279"
+      "object": "2f30f3e748220f72c59fb344ffc536f56d615f82"
+    },
+    {
+      "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+      "object": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6"
+    },
+    {
+      "path": "codex-rs/hepta-kg/src/source16d_v1/generation_tests.rs",
+      "object": "602c24997709dea26c97f3b0053d48776b4c3516"
+    },
+    {
+      "path": "codex-rs/hepta-kg/src/source16d_v1/prompt_factor.rs",
+      "object": "d17d0f1d872da3fe42bcad3529196e6b3ee356de"
+    },
+    {
+      "path": "codex-rs/hepta-kg/src/source16d_v1/prompt_factor_tests.rs",
+      "object": "61148a2534c24c8ad04b3ca904439193caf98d65"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
-      "object": "44ef4b5f7357123fa6a3f4e2c12025508aab01a1"
+      "object": "9d685c6a311c084c9b2087f35abadac58ded487a"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs",
+      "object": "d5c6f2bdf1a6016fa17156e0c09fd3c722723d0c"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
-      "object": "2298a8a467918d0f484618a803019e38ed6ae358"
+      "object": "60860b1c38f31a353898447bfd6ed620f230e97d"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
@@ -292,31 +345,2198 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
-      "object": "1daace7420ef08e8b28a44a273df104e6d6a4a00"
+      "object": "a74316b143aef4796286200dcd2e7a3969e823a2"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
-      "object": "97ee5e63a5e382f515a00515fc1f4fb0380a6384"
+      "object": "94e776c2d78bfd73072ab1310083329278fb4cff"
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
-      "object": "ead1df5ef6ec164fdeb4815694a7fdf690b3ddc5"
+      "object": "6ed131307391fe3465bf6a122b85bad5eb9d7211"
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
-      "object": "5092031531b4a035cefed0c55955c57abdb8fc4a"
+      "object": "c65f610022f4b2a5759a8a305854196092f57098"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/source16d_v1/graph.rs",
+      "object": "f7388ac91b2787d151d6b6c8646750968bea02cb"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/source16d_v1/graph_tests.rs",
+      "object": "50e68491aabfa5fe2b566e965a583b33c9984122"
     },
     {
       "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
-      "object": "7bc4b136d70a1c0757e1998e0c8f62d0ea40e054"
+      "object": "140ece70b3f6795fef644bd33f46c005fc7d91aa"
     },
     {
       "path": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
-      "object": "7dec1d918cdbce1c4bef99f3f4de76e1528ce793"
+      "object": "5a5d68ed73ddb65f0c2c89a0a862812d3e87fb30"
     },
     {
       "path": "docs/modules/knowledge.graph/TECHNICAL.md",
-      "object": "2e65ace60cd8f19c28b3b77605d7d5cbf7c75fbd"
+      "object": "a21128b0b1e1f7eee380b80a2c39d22ecf4a39bd"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "retainedParentDeclarations": {
+    "scope": "verbatim parsed declarations from the two original Git parents; historical source identities and execution claims retain only their original scope; these records do not assert the merged candidate is qualified",
+    "current": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
+        "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+      },
+      "laneId": "LANE-C-MEMORY",
+      "module": "knowledge.graph",
+      "owner": "knowledge-graph",
+      "deputy": "cognitive-platform",
+      "technicalGuide": "docs/modules/knowledge.graph/TECHNICAL.md",
+      "declaredRoots": [
+        "codex-rs/hepta-kg"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-kg"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "composed_cognitive_read_default_agentd_write_and_prompt_optimizer_pending_exact_head",
+      "productionWriterState": "candidate_agentd_default_fail_closed_pending_exact_head",
+      "operations": [
+        {
+          "operation": "build_complete_generation",
+          "nativeSymbol": "build_complete_generation",
+          "sourcePath": "codex-rs/hepta-kg/src/generation.rs",
+          "state": "product_composed_via_cognitive_sqlite_owner",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-kg/src/generation_tests.rs",
+            "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "build_complete_generation",
+          "mappingClass": "owner_native_with_cognitive_owner_adapter",
+          "delegatedCallees": [
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+              "symbol": "canonical_generation_from_projection"
+            }
+          ],
+          "sourceBlob": "76e596e9a0ac29e3abe59e81485f669512f3f45f"
+        },
+        {
+          "operation": "apply_incremental_delta",
+          "nativeSymbol": "apply_incremental_delta",
+          "sourcePath": "codex-rs/hepta-kg/src/generation.rs",
+          "state": "source_implemented_oracle_composed_not_runtime_selected",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-kg/src/generation_tests.rs",
+            "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "apply_incremental_delta",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "76e596e9a0ac29e3abe59e81485f669512f3f45f"
+        },
+        {
+          "operation": "publish_generation",
+          "nativeSymbol": "publish_generation",
+          "sourcePath": "codex-rs/hepta-kg/src/generation.rs",
+          "state": "product_composed_same_sqlite_transaction",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-kg/src/generation_tests.rs",
+            "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+              "symbol": "qualification_kg_projection_crash_windows_restore_exact_predecessor"
+            },
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+              "symbol": "qualification_knowledge_graph_capacity_receipt"
+            },
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs",
+              "symbol": "qualification_kg_history_reopen_no_resurrection"
+            }
+          ],
+          "sourcePathExists": true,
+          "designOperation": "publish_generation",
+          "mappingClass": "owner_native_with_cognitive_owner_adapter",
+          "delegatedCallees": [
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+              "symbol": "refresh_scope_projection_tx"
+            }
+          ],
+          "sourceBlob": "76e596e9a0ac29e3abe59e81485f669512f3f45f"
+        },
+        {
+          "operation": "query_relations",
+          "nativeSymbol": "query_relations",
+          "sourcePath": "codex-rs/hepta-kg/src/generation.rs",
+          "state": "product_composed_cognitive_graph_one_hop",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-kg/src/generation_tests.rs",
+            "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+              "symbol": "qualification_knowledge_graph_capacity_receipt"
+            },
+            "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+            "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+            {
+              "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+              "symbol": "generation_validation_rejects_conflicting_support_identity_with_valid_digest"
+            },
+            {
+              "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+              "symbol": "indexed_relation_queries_preserve_full_scan_receipts_and_request_errors"
+            },
+            {
+              "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+              "symbol": "sparse_indexed_queries_only_inspect_incident_edges_and_their_endpoints"
+            }
+          ],
+          "sourcePathExists": true,
+          "designOperation": "query_relations",
+          "mappingClass": "owner_native_with_cognitive_read_adapter",
+          "delegatedCallees": [
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+              "symbol": "graph_channel_tx"
+            },
+            {
+              "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+              "symbol": "optimize_with_factor_graph"
+            }
+          ],
+          "sourceBlob": "76e596e9a0ac29e3abe59e81485f669512f3f45f"
+        },
+        {
+          "operation": "build_prompt_factor_projection_v1",
+          "nativeSymbol": "build_prompt_factor_projection_v1",
+          "sourcePath": "codex-rs/hepta-kg/src/prompt_factor.rs",
+          "state": "source_composed_prompt_registry_owner_to_prompt_optimizer_consumer_pending_exact_head",
+          "authority": "none",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+              "symbol": "governed_factor_relations_are_owner_bound_and_rebuildable"
+            },
+            "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+            "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "build_prompt_factor_projection",
+          "mappingClass": "owner_native_with_prompt_registry_source_and_optimizer_consumer",
+          "delegatedCallees": [
+            {
+              "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+              "symbol": "PromptRegistry::factor_graph_source_v1"
+            },
+            {
+              "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+              "symbol": "optimize_with_factor_graph"
+            }
+          ],
+          "sourceBlob": "7b2b4468dc1095a257d2d910569d12c9d282d420"
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Current exact-head and deterministic synthetic-merge knowledge.graph qualification receipts must both be green before productionImplementation or productExecutionProved can change.",
+        "The durable cognitive writer currently selects complete bounded generation rebuild per logical mutation. PERF-LIBRARY and target-host results decide whether the already-qualified incremental algorithm should become the runtime writer; no host-independent latency threshold is claimed.",
+        "The prompt-factor source/projection/optimizer chain is source-composed and owner-sealed here, but prompt.registry durability/activation remains that module's separate gate and is not self-certified by knowledge.graph."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic review",
+        "product execution and target-host qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRoot": [
+        "codex-rs/hepta-kg"
+      ],
+      "compositionRoots": [
+        "codex-rs/Cargo.toml",
+        ".github/workflows/hepta-knowledge-graph-qualification.yml",
+        "codex-rs/Cargo.lock",
+        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/tools.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/tools_tests.rs",
+        "codex-rs/hepta-agentd/Cargo.toml",
+        "codex-rs/hepta-agentd/src/app_runtime.rs",
+        "codex-rs/hepta-agentd/src/error.rs",
+        "codex-rs/hepta-agentd/src/runtime.rs",
+        "codex-rs/hepta-agentd/src/runtime_tests.rs",
+        "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+        "codex-rs/hepta-contracts/CALLERS.toml",
+        "codex-rs/hepta-contracts/src/callers_manifest_tests.rs",
+        "codex-rs/hepta-memory/Cargo.toml",
+        "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
+        "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+        "codex-rs/hepta-memory/src/cognitive_model.rs",
+        "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+        "codex-rs/hepta-memory/src/cognitive_store.rs",
+        "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+        "codex-rs/hepta-memory/src/lib.rs",
+        "codex-rs/hepta-prompt-registry/Cargo.toml",
+        "codex-rs/hepta-prompt-registry/src/lib.rs",
+        "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+        "codex-rs/hepta-prompt-optimizer/Cargo.toml",
+        "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+        "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+        "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+        "codex-rs/hepta-kg/src/indexed_query.rs",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+        "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs"
+      ],
+      "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+      "observedAtHead": {
+        "commit": "4433bcef845fd4dbc649aada0ba3a3a0150fa37f",
+        "tree": "d68e9c81003b4cb2a66e668603376839d4c19c80"
+      },
+      "observedSourcePaths": [
+        ".github/workflows/hepta-knowledge-graph-qualification.yml",
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/tools.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/tools_tests.rs",
+        "codex-rs/hepta-agentd/Cargo.toml",
+        "codex-rs/hepta-agentd/src/app_runtime.rs",
+        "codex-rs/hepta-agentd/src/error.rs",
+        "codex-rs/hepta-agentd/src/runtime.rs",
+        "codex-rs/hepta-agentd/src/runtime_tests.rs",
+        "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+        "codex-rs/hepta-contracts/CALLERS.toml",
+        "codex-rs/hepta-contracts/src/callers_manifest_tests.rs",
+        "codex-rs/hepta-kg",
+        "codex-rs/hepta-kg/src/generation.rs",
+        "codex-rs/hepta-kg/src/generation_tests.rs",
+        "codex-rs/hepta-kg/src/prompt_factor.rs",
+        "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+        "codex-rs/hepta-memory/Cargo.toml",
+        "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
+        "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+        "codex-rs/hepta-memory/src/cognitive_model.rs",
+        "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+        "codex-rs/hepta-memory/src/cognitive_store.rs",
+        "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+        "codex-rs/hepta-memory/src/lib.rs",
+        "codex-rs/hepta-prompt-optimizer/Cargo.toml",
+        "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+        "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+        "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+        "codex-rs/hepta-prompt-registry/Cargo.toml",
+        "codex-rs/hepta-prompt-registry/src/lib.rs",
+        "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+        "docs/modules/knowledge.graph/TECHNICAL.md"
+      ],
+      "productCallers": [
+        {
+          "sourcePath": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+          "nativeSymbol": "relation_channel_tx",
+          "state": "bounded_owner_retrieval_graph_projection"
+        },
+        {
+          "sourcePath": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+          "nativeSymbol": "optimize_with_factor_graph",
+          "state": "explicit_prompt_factor_graph_consumer"
+        }
+      ],
+      "sourceObjects": [
+        {
+          "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+          "object": "91415937a8b97313a27086ecf91a2d26ff8c880e"
+        },
+        {
+          "path": "codex-rs/hepta-kg",
+          "object": "735e0e0e7bde049813dbc99c6e0ad47fe3b64b10"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/generation.rs",
+          "object": "76e596e9a0ac29e3abe59e81485f669512f3f45f"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+          "object": "7c3cf563f5a1f6ae4e8853bdf2763bff90e8eb20"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/prompt_factor.rs",
+          "object": "7b2b4468dc1095a257d2d910569d12c9d282d420"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+          "object": "017fe5d9983a0e7a984948d66ac2c91a16b26279"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+          "object": "70178865e24972b97eb125512fb0e1c4e1d1ae33"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs",
+          "object": "6c25e1a74eb7e83751b2019ee1a04bf389f9a9b6"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+          "object": "2298a8a467918d0f484618a803019e38ed6ae358"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+          "object": "4504ee3dea914b558a262df110342ac76bd88f53"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+          "object": "506a55aae283f856d7b2af3daae6c9a0592932a4"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+          "object": "c10a83d37a3a8af9a5f233d3ef5f87aa8ae6d1c6"
+        },
+        {
+          "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+          "object": "04cd05a0d16fb797291f6bdb4fc9473eca529d75"
+        },
+        {
+          "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+          "object": "5092031531b4a035cefed0c55955c57abdb8fc4a"
+        },
+        {
+          "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+          "object": "f8e5fdc822a2d0f4573549178d9766ae3487b791"
+        },
+        {
+          "path": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+          "object": "7dec1d918cdbce1c4bef99f3f4de76e1528ce793"
+        },
+        {
+          "path": "docs/modules/knowledge.graph/TECHNICAL.md",
+          "object": "a21128b0b1e1f7eee380b80a2c39d22ecf4a39bd"
+        }
+      ],
+      "mappingSourceIdentityMode": "exact_blob"
+    },
+    "source16d": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "fd6d8d3fcd9aee36711381adf74b6ba7162cda1b",
+        "tree": "755e3264fb49a7fedf56a4d2a77befca7af8c384"
+      },
+      "laneId": "LANE-C-MEMORY",
+      "module": "knowledge.graph",
+      "owner": "knowledge-graph",
+      "deputy": "cognitive-platform",
+      "technicalGuide": "docs/modules/knowledge.graph/TECHNICAL.md",
+      "declaredRoots": [
+        "codex-rs/hepta-kg"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-kg"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "composed_cognitive_read_default_agentd_write_and_prompt_optimizer_pending_exact_head",
+      "productionWriterState": "candidate_agentd_default_fail_closed_pending_exact_head",
+      "operations": [
+        {
+          "operation": "build_complete_generation",
+          "nativeSymbol": "build_complete_generation",
+          "sourcePath": "codex-rs/hepta-kg/src/generation.rs",
+          "state": "product_composed_via_cognitive_sqlite_owner",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-kg/src/generation_tests.rs",
+            "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "build_complete_generation",
+          "mappingClass": "owner_native_with_cognitive_owner_adapter",
+          "delegatedCallees": [
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+              "symbol": "canonical_generation_from_projection"
+            }
+          ],
+          "sourceBlob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6"
+        },
+        {
+          "operation": "apply_incremental_delta",
+          "nativeSymbol": "apply_incremental_delta",
+          "sourcePath": "codex-rs/hepta-kg/src/generation.rs",
+          "state": "source_implemented_oracle_composed_not_runtime_selected",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-kg/src/generation_tests.rs",
+            "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "apply_incremental_delta",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6"
+        },
+        {
+          "operation": "publish_generation",
+          "nativeSymbol": "publish_generation",
+          "sourcePath": "codex-rs/hepta-kg/src/generation.rs",
+          "state": "product_composed_same_sqlite_transaction",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-kg/src/generation_tests.rs",
+            "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+              "symbol": "qualification_kg_projection_crash_windows_restore_exact_predecessor"
+            },
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+              "symbol": "qualification_knowledge_graph_capacity_receipt"
+            }
+          ],
+          "sourcePathExists": true,
+          "designOperation": "publish_generation",
+          "mappingClass": "owner_native_with_cognitive_owner_adapter",
+          "delegatedCallees": [
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+              "symbol": "refresh_scope_projection_tx"
+            }
+          ],
+          "sourceBlob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6"
+        },
+        {
+          "operation": "query_relations",
+          "nativeSymbol": "query_relations",
+          "sourcePath": "codex-rs/hepta-kg/src/generation.rs",
+          "state": "product_composed_cognitive_graph_one_hop",
+          "authority": "none",
+          "tests": [
+            "codex-rs/hepta-kg/src/generation_tests.rs",
+            "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+              "symbol": "qualification_knowledge_graph_capacity_receipt"
+            },
+            "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+            "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "query_relations",
+          "mappingClass": "owner_native_with_cognitive_read_adapter",
+          "delegatedCallees": [
+            {
+              "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+              "symbol": "graph_channel_tx"
+            },
+            {
+              "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+              "symbol": "optimize_with_factor_graph"
+            }
+          ],
+          "sourceBlob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6"
+        },
+        {
+          "operation": "build_prompt_factor_projection_v1",
+          "nativeSymbol": "build_prompt_factor_projection_v1",
+          "sourcePath": "codex-rs/hepta-kg/src/prompt_factor.rs",
+          "state": "source_composed_prompt_registry_owner_to_prompt_optimizer_consumer_pending_exact_head",
+          "authority": "none",
+          "tests": [
+            {
+              "path": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+              "symbol": "governed_factor_relations_are_owner_bound_and_rebuildable"
+            },
+            "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+            "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs"
+          ],
+          "sourcePathExists": true,
+          "designOperation": "build_prompt_factor_projection",
+          "mappingClass": "owner_native_with_prompt_registry_source_and_optimizer_consumer",
+          "delegatedCallees": [
+            {
+              "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+              "symbol": "PromptRegistry::factor_graph_source_v1"
+            },
+            {
+              "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+              "symbol": "optimize_with_factor_graph"
+            }
+          ],
+          "sourceBlob": "7b2b4468dc1095a257d2d910569d12c9d282d420"
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Current exact-head and deterministic synthetic-merge knowledge.graph qualification receipts must both be green before productionImplementation or productExecutionProved can change.",
+        "The durable cognitive writer currently selects complete bounded generation rebuild per logical mutation. PERF-LIBRARY and target-host results decide whether the already-qualified incremental algorithm should become the runtime writer; no host-independent latency threshold is claimed.",
+        "The prompt-factor source/projection/optimizer chain is source-composed and owner-sealed here, but prompt.registry durability/activation remains that module's separate gate and is not self-certified by knowledge.graph."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic review",
+        "product execution and target-host qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRoot": [
+        "codex-rs/hepta-kg"
+      ],
+      "compositionRoots": [
+        "codex-rs/Cargo.toml",
+        ".github/workflows/hepta-knowledge-graph-qualification.yml",
+        "codex-rs/Cargo.lock",
+        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/tools.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/tools_tests.rs",
+        "codex-rs/hepta-agentd/Cargo.toml",
+        "codex-rs/hepta-agentd/src/app_runtime.rs",
+        "codex-rs/hepta-agentd/src/error.rs",
+        "codex-rs/hepta-agentd/src/runtime.rs",
+        "codex-rs/hepta-agentd/src/runtime_tests.rs",
+        "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+        "codex-rs/hepta-contracts/CALLERS.toml",
+        "codex-rs/hepta-contracts/src/callers_manifest_tests.rs",
+        "codex-rs/hepta-memory/Cargo.toml",
+        "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
+        "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+        "codex-rs/hepta-memory/src/cognitive_model.rs",
+        "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+        "codex-rs/hepta-memory/src/cognitive_store.rs",
+        "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+        "codex-rs/hepta-memory/src/lib.rs",
+        "codex-rs/hepta-prompt-registry/Cargo.toml",
+        "codex-rs/hepta-prompt-registry/src/lib.rs",
+        "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+        "codex-rs/hepta-prompt-optimizer/Cargo.toml",
+        "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+        "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+        "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs"
+      ],
+      "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+      "observedAtHead": {
+        "commit": "cbe6d722f7912c01f05dd9276f69d8ba61a99c81",
+        "tree": "92cffecc25eee581e127efc3e557ea277a25ac90"
+      },
+      "observedSourcePaths": [
+        ".github/workflows/hepta-knowledge-graph-qualification.yml",
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/tools.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/tools_tests.rs",
+        "codex-rs/hepta-agentd/Cargo.toml",
+        "codex-rs/hepta-agentd/src/app_runtime.rs",
+        "codex-rs/hepta-agentd/src/error.rs",
+        "codex-rs/hepta-agentd/src/runtime.rs",
+        "codex-rs/hepta-agentd/src/runtime_tests.rs",
+        "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+        "codex-rs/hepta-contracts/CALLERS.toml",
+        "codex-rs/hepta-contracts/src/callers_manifest_tests.rs",
+        "codex-rs/hepta-kg",
+        "codex-rs/hepta-memory/Cargo.toml",
+        "codex-rs/hepta-memory/migrations/0013_kg_generation_semantics.sql",
+        "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+        "codex-rs/hepta-memory/src/cognitive_model.rs",
+        "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+        "codex-rs/hepta-memory/src/cognitive_store.rs",
+        "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+        "codex-rs/hepta-memory/src/lib.rs",
+        "codex-rs/hepta-prompt-optimizer/Cargo.toml",
+        "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+        "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+        "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+        "codex-rs/hepta-prompt-registry/Cargo.toml",
+        "codex-rs/hepta-prompt-registry/src/lib.rs",
+        "codex-rs/hepta-prompt-registry/src/lib_tests.rs"
+      ],
+      "productCallers": [
+        {
+          "sourcePath": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+          "nativeSymbol": "relation_channel_tx",
+          "state": "bounded_owner_retrieval_graph_projection"
+        },
+        {
+          "sourcePath": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+          "nativeSymbol": "optimize_with_factor_graph",
+          "state": "explicit_prompt_factor_graph_consumer"
+        }
+      ],
+      "sourceObjects": [
+        {
+          "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+          "object": "40205c5e6d3c7fa70d29a69ba46f46a9eeba8ba2"
+        },
+        {
+          "path": "codex-rs/hepta-kg",
+          "object": "044cd97b402e8c1eb96f14ce672bdc27ced3a934"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/generation.rs",
+          "object": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+          "object": "602c24997709dea26c97f3b0053d48776b4c3516"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/prompt_factor.rs",
+          "object": "7b2b4468dc1095a257d2d910569d12c9d282d420"
+        },
+        {
+          "path": "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+          "object": "017fe5d9983a0e7a984948d66ac2c91a16b26279"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+          "object": "1dd4154ec4fc6c0767d84ad902e4f2fbdc9c7482"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+          "object": "2298a8a467918d0f484618a803019e38ed6ae358"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+          "object": "14702d68d7f9e5c25ac76d2605bdb958cecc0803"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+          "object": "ba54a1ac38abae2c291a817ef9a4f05b6d7c131b"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+          "object": "fc891c5544e33b891febd62bb20464cf2c978e79"
+        },
+        {
+          "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+          "object": "ead1df5ef6ec164fdeb4815694a7fdf690b3ddc5"
+        },
+        {
+          "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+          "object": "5092031531b4a035cefed0c55955c57abdb8fc4a"
+        },
+        {
+          "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+          "object": "dcad4ab66bc88db8b7afc3a34fcab7946be9425f"
+        },
+        {
+          "path": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+          "object": "7dec1d918cdbce1c4bef99f3f4de76e1528ce793"
+        },
+        {
+          "path": "docs/modules/knowledge.graph/TECHNICAL.md",
+          "object": "2e65ace60cd8f19c28b3b77605d7d5cbf7c75fbd"
+        }
+      ],
+      "sourceObservationRebind": {
+        "ledger": "qualification/module-execution-dossiers/SOURCE_OBSERVATION_REBIND_20261027.json",
+        "record": "knowledge.graph",
+        "previousMapBlob": "6f19021fa142d34f0bac40f1a8874766fba01c4e",
+        "scope": "source_navigation_only_no_execution_evidence_transferred"
+      },
+      "mappingSourceIdentityMode": "exact_blob"
+    }
+  },
+  "consolidationNavigation": {
+    "schema": "hepta.module-consolidation-navigation.v1",
+    "defaultProfile": "Current",
+    "sourceParentProfile": "explicit historical profile where present; otherwise source location only, with no type-equivalence inference",
+    "profileBoundary": "Current validation and query budget behavior remain default. Source validator/query/verified profile retains its distinct ordering, shape limits and constructors. Raw field similarity does not authorize conversion of verified values.",
+    "finalCleanCommitObservation": {
+      "status": "pending",
+      "currentCandidateQualification": false,
+      "historicalQualificationRevalidated": false,
+      "requiredAction": "After the final clean consolidated commit, run the existing map migration and exact qualification verifier; keep all historical records scoped to their original identities."
+    },
+    "currentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "build_complete_generation",
+        "originalSourcePath": "codex-rs/hepta-kg/src/generation.rs",
+        "originalNativeSymbol": "build_complete_generation",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/generation.rs",
+            "mode": "100644",
+            "blob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b",
+            "sha256": "de0bf68fd06aaa2bb1f2a2da69feaf919103d364783ab44341e1babbef9315e6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "build_complete_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "build_complete_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "build_complete_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-kg/src/generation_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+                "mode": "100644",
+                "blob": "16034ba717851f61901bfb6b5d43913b92e2d9a7",
+                "sha256": "02968ce9756b21ab0e775211ba15f3fb72da1d8698813b8c952e09523e70902f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/generation_tests.rs",
+                "mode": "100644",
+                "blob": "602c24997709dea26c97f3b0053d48776b4c3516",
+                "sha256": "681e61cc7836173adc68cd1ae0c05fa017ad8e0d07f8672e92751a6036be8595",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+                "mode": "100644",
+                "blob": "60860b1c38f31a353898447bfd6ed620f230e97d",
+                "sha256": "6171070e70744c74d62a202bad03219a36d7fd444ca1163b4058e764f8933c6f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+                "mode": "100644",
+                "blob": "8baf90afa5b4b17402029bfa9e733ba0447eb34c",
+                "sha256": "a7a9c82d7c47558bf467740955ca79da07787d2c633738b71ebef66247a6b494",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/generation.rs",
+            "mode": "100644",
+            "blob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b",
+            "sha256": "de0bf68fd06aaa2bb1f2a2da69feaf919103d364783ab44341e1babbef9315e6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "build_complete_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "apply_incremental_delta",
+        "originalSourcePath": "codex-rs/hepta-kg/src/generation.rs",
+        "originalNativeSymbol": "apply_incremental_delta",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/generation.rs",
+            "mode": "100644",
+            "blob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b",
+            "sha256": "de0bf68fd06aaa2bb1f2a2da69feaf919103d364783ab44341e1babbef9315e6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "apply_incremental_delta",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "apply_incremental_delta",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "apply_incremental_delta",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-kg/src/generation_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+                "mode": "100644",
+                "blob": "16034ba717851f61901bfb6b5d43913b92e2d9a7",
+                "sha256": "02968ce9756b21ab0e775211ba15f3fb72da1d8698813b8c952e09523e70902f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/generation_tests.rs",
+                "mode": "100644",
+                "blob": "602c24997709dea26c97f3b0053d48776b4c3516",
+                "sha256": "681e61cc7836173adc68cd1ae0c05fa017ad8e0d07f8672e92751a6036be8595",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+                "mode": "100644",
+                "blob": "60860b1c38f31a353898447bfd6ed620f230e97d",
+                "sha256": "6171070e70744c74d62a202bad03219a36d7fd444ca1163b4058e764f8933c6f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/generation.rs",
+            "mode": "100644",
+            "blob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b",
+            "sha256": "de0bf68fd06aaa2bb1f2a2da69feaf919103d364783ab44341e1babbef9315e6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "apply_incremental_delta",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "publish_generation",
+        "originalSourcePath": "codex-rs/hepta-kg/src/generation.rs",
+        "originalNativeSymbol": "publish_generation",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/generation.rs",
+            "mode": "100644",
+            "blob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b",
+            "sha256": "de0bf68fd06aaa2bb1f2a2da69feaf919103d364783ab44341e1babbef9315e6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "publish_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "publish_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "publish_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-kg/src/generation_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+                "mode": "100644",
+                "blob": "16034ba717851f61901bfb6b5d43913b92e2d9a7",
+                "sha256": "02968ce9756b21ab0e775211ba15f3fb72da1d8698813b8c952e09523e70902f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/generation_tests.rs",
+                "mode": "100644",
+                "blob": "602c24997709dea26c97f3b0053d48776b4c3516",
+                "sha256": "681e61cc7836173adc68cd1ae0c05fa017ad8e0d07f8672e92751a6036be8595",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+                "mode": "100644",
+                "blob": "60860b1c38f31a353898447bfd6ed620f230e97d",
+                "sha256": "6171070e70744c74d62a202bad03219a36d7fd444ca1163b4058e764f8933c6f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+                "mode": "100644",
+                "blob": "94e776c2d78bfd73072ab1310083329278fb4cff",
+                "sha256": "428c24964ed4022f8f8023f4c64dd144b1677b758ae84828041eae40645c1abb",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+                "mode": "100644",
+                "blob": "94e776c2d78bfd73072ab1310083329278fb4cff",
+                "sha256": "428c24964ed4022f8f8023f4c64dd144b1677b758ae84828041eae40645c1abb",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+                "mode": "100644",
+                "blob": "9d685c6a311c084c9b2087f35abadac58ded487a",
+                "sha256": "42c20313602c5e00871b0d5ac1993989e4925c78f1ab6335ab0bfee1bdf9c7ca",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs",
+                "mode": "100644",
+                "blob": "d5c6f2bdf1a6016fa17156e0c09fd3c722723d0c",
+                "sha256": "d91e0a0e4a7ca362e8425afb50dfda22109ccd2e618eb557e0d3ff1a84d362f1",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/generation.rs",
+            "mode": "100644",
+            "blob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b",
+            "sha256": "de0bf68fd06aaa2bb1f2a2da69feaf919103d364783ab44341e1babbef9315e6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "publish_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 3,
+        "operation": "query_relations",
+        "originalSourcePath": "codex-rs/hepta-kg/src/generation.rs",
+        "originalNativeSymbol": "query_relations",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/generation.rs",
+            "mode": "100644",
+            "blob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b",
+            "sha256": "de0bf68fd06aaa2bb1f2a2da69feaf919103d364783ab44341e1babbef9315e6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "query_relations",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "query_relations",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "query_relations",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-kg/src/generation_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+                "mode": "100644",
+                "blob": "16034ba717851f61901bfb6b5d43913b92e2d9a7",
+                "sha256": "02968ce9756b21ab0e775211ba15f3fb72da1d8698813b8c952e09523e70902f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/generation_tests.rs",
+                "mode": "100644",
+                "blob": "602c24997709dea26c97f3b0053d48776b4c3516",
+                "sha256": "681e61cc7836173adc68cd1ae0c05fa017ad8e0d07f8672e92751a6036be8595",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+                "mode": "100644",
+                "blob": "60860b1c38f31a353898447bfd6ed620f230e97d",
+                "sha256": "6171070e70744c74d62a202bad03219a36d7fd444ca1163b4058e764f8933c6f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+                "mode": "100644",
+                "blob": "8baf90afa5b4b17402029bfa9e733ba0447eb34c",
+                "sha256": "a7a9c82d7c47558bf467740955ca79da07787d2c633738b71ebef66247a6b494",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+                "mode": "100644",
+                "blob": "9d685c6a311c084c9b2087f35abadac58ded487a",
+                "sha256": "42c20313602c5e00871b0d5ac1993989e4925c78f1ab6335ab0bfee1bdf9c7ca",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+                "mode": "100644",
+                "blob": "2f30f3e748220f72c59fb344ffc536f56d615f82",
+                "sha256": "015065b7ff2c7791d67c959c27c5963a2a1ff9a41d6a4a23ed9de413bfaf8523",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/prompt_factor_tests.rs",
+                "mode": "100644",
+                "blob": "61148a2534c24c8ad04b3ca904439193caf98d65",
+                "sha256": "42523e3862bdaaa324d860d1bd8dba001e8ac1238a25c91db67119f04efcaf41",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+                "mode": "100644",
+                "blob": "c65f610022f4b2a5759a8a305854196092f57098",
+                "sha256": "a044cdf10645bfd49796918c1c50de9358dfcfa3c4eb6d17bc887608a65d2ffb",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-prompt-optimizer/src/source16d_v1/graph_tests.rs",
+                "mode": "100644",
+                "blob": "50e68491aabfa5fe2b566e965a583b33c9984122",
+                "sha256": "06f5c02dce4069809ff7a2c755a6ecd10448e89fa1496d00ab6cdb8d9f283216",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-kg/src/generation_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+                "mode": "100644",
+                "blob": "16034ba717851f61901bfb6b5d43913b92e2d9a7",
+                "sha256": "02968ce9756b21ab0e775211ba15f3fb72da1d8698813b8c952e09523e70902f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/generation_tests.rs",
+                "mode": "100644",
+                "blob": "602c24997709dea26c97f3b0053d48776b4c3516",
+                "sha256": "681e61cc7836173adc68cd1ae0c05fa017ad8e0d07f8672e92751a6036be8595",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-kg/src/generation_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+                "mode": "100644",
+                "blob": "16034ba717851f61901bfb6b5d43913b92e2d9a7",
+                "sha256": "02968ce9756b21ab0e775211ba15f3fb72da1d8698813b8c952e09523e70902f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/generation_tests.rs",
+                "mode": "100644",
+                "blob": "602c24997709dea26c97f3b0053d48776b4c3516",
+                "sha256": "681e61cc7836173adc68cd1ae0c05fa017ad8e0d07f8672e92751a6036be8595",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-kg/src/generation_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+                "mode": "100644",
+                "blob": "16034ba717851f61901bfb6b5d43913b92e2d9a7",
+                "sha256": "02968ce9756b21ab0e775211ba15f3fb72da1d8698813b8c952e09523e70902f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/generation_tests.rs",
+                "mode": "100644",
+                "blob": "602c24997709dea26c97f3b0053d48776b4c3516",
+                "sha256": "681e61cc7836173adc68cd1ae0c05fa017ad8e0d07f8672e92751a6036be8595",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/generation.rs",
+            "mode": "100644",
+            "blob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b",
+            "sha256": "de0bf68fd06aaa2bb1f2a2da69feaf919103d364783ab44341e1babbef9315e6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "query_relations",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 4,
+        "operation": "build_prompt_factor_projection_v1",
+        "originalSourcePath": "codex-rs/hepta-kg/src/prompt_factor.rs",
+        "originalNativeSymbol": "build_prompt_factor_projection_v1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/prompt_factor.rs",
+            "mode": "100644",
+            "blob": "415a128dfc1c5b9897f81a02d518b147b4ed3a8d",
+            "sha256": "8e46a34bf7ea17c8cbef6528de32001315bb3de0abd38e168bf0f9e16023034a",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "build_prompt_factor_projection_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/prompt_factor.rs",
+            "mode": "100644",
+            "blob": "d17d0f1d872da3fe42bcad3529196e6b3ee356de",
+            "sha256": "412714f5e858b6bb3916d839047bf79f3bcd2e18dfe70fc85ab195950b414c17",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "build_prompt_factor_projection_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/prompt_factor.rs",
+            "mode": "100644",
+            "blob": "d17d0f1d872da3fe42bcad3529196e6b3ee356de",
+            "sha256": "412714f5e858b6bb3916d839047bf79f3bcd2e18dfe70fc85ab195950b414c17",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "build_prompt_factor_projection_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+                "mode": "100644",
+                "blob": "5a5d68ed73ddb65f0c2c89a0a862812d3e87fb30",
+                "sha256": "7d53f125b3c29819a6b75c8f4c92641184d2dc6007c908eae4e23bfebee6bf98",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+                "mode": "100644",
+                "blob": "2f30f3e748220f72c59fb344ffc536f56d615f82",
+                "sha256": "015065b7ff2c7791d67c959c27c5963a2a1ff9a41d6a4a23ed9de413bfaf8523",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/prompt_factor_tests.rs",
+                "mode": "100644",
+                "blob": "61148a2534c24c8ad04b3ca904439193caf98d65",
+                "sha256": "42523e3862bdaaa324d860d1bd8dba001e8ac1238a25c91db67119f04efcaf41",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+                "mode": "100644",
+                "blob": "c65f610022f4b2a5759a8a305854196092f57098",
+                "sha256": "a044cdf10645bfd49796918c1c50de9358dfcfa3c4eb6d17bc887608a65d2ffb",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-prompt-optimizer/src/source16d_v1/graph_tests.rs",
+                "mode": "100644",
+                "blob": "50e68491aabfa5fe2b566e965a583b33c9984122",
+                "sha256": "06f5c02dce4069809ff7a2c755a6ecd10448e89fa1496d00ab6cdb8d9f283216",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/prompt_factor.rs",
+            "mode": "100644",
+            "blob": "415a128dfc1c5b9897f81a02d518b147b4ed3a8d",
+            "sha256": "8e46a34bf7ea17c8cbef6528de32001315bb3de0abd38e168bf0f9e16023034a",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "build_prompt_factor_projection_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "productCallers",
+        "ordinal": 0,
+        "operation": null,
+        "originalSourcePath": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+        "originalNativeSymbol": "relation_channel_tx",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+            "mode": "100644",
+            "blob": "a74316b143aef4796286200dcd2e7a3969e823a2",
+            "sha256": "7d6c33acf35cd48a9cdebce82d0eafa6de96abd34f12fcd897f85deeb95c695e",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "relation_channel_tx",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+            "mode": "100644",
+            "blob": "a74316b143aef4796286200dcd2e7a3969e823a2",
+            "sha256": "7d6c33acf35cd48a9cdebce82d0eafa6de96abd34f12fcd897f85deeb95c695e",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "relation_channel_tx",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "productCallers",
+        "ordinal": 1,
+        "operation": null,
+        "originalSourcePath": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+        "originalNativeSymbol": "optimize_with_factor_graph",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+            "mode": "100644",
+            "blob": "6ed131307391fe3465bf6a122b85bad5eb9d7211",
+            "sha256": "cf4d6f917119d094193808371dc31d240b42435810b9520f75e58d42805718ec",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "optimize_with_factor_graph",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-prompt-optimizer/src/source16d_v1/graph.rs",
+            "mode": "100644",
+            "blob": "f7388ac91b2787d151d6b6c8646750968bea02cb",
+            "sha256": "94c6b5f10989cae7286a10a7a219c25512345b7319048953f2f7babc4753d7e4",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "optimize_with_factor_graph",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-optimizer/src/source16d_v1/graph.rs",
+            "mode": "100644",
+            "blob": "f7388ac91b2787d151d6b6c8646750968bea02cb",
+            "sha256": "94c6b5f10989cae7286a10a7a219c25512345b7319048953f2f7babc4753d7e4",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "optimize_with_factor_graph",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+            "mode": "100644",
+            "blob": "6ed131307391fe3465bf6a122b85bad5eb9d7211",
+            "sha256": "cf4d6f917119d094193808371dc31d240b42435810b9520f75e58d42805718ec",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "optimize_with_factor_graph",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      }
+    ],
+    "sourceParentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "build_complete_generation",
+        "originalSourcePath": "codex-rs/hepta-kg/src/generation.rs",
+        "originalNativeSymbol": "build_complete_generation",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/generation.rs",
+            "mode": "100644",
+            "blob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b",
+            "sha256": "de0bf68fd06aaa2bb1f2a2da69feaf919103d364783ab44341e1babbef9315e6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "build_complete_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "build_complete_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "build_complete_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-kg/src/generation_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+                "mode": "100644",
+                "blob": "16034ba717851f61901bfb6b5d43913b92e2d9a7",
+                "sha256": "02968ce9756b21ab0e775211ba15f3fb72da1d8698813b8c952e09523e70902f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/generation_tests.rs",
+                "mode": "100644",
+                "blob": "602c24997709dea26c97f3b0053d48776b4c3516",
+                "sha256": "681e61cc7836173adc68cd1ae0c05fa017ad8e0d07f8672e92751a6036be8595",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+                "mode": "100644",
+                "blob": "60860b1c38f31a353898447bfd6ed620f230e97d",
+                "sha256": "6171070e70744c74d62a202bad03219a36d7fd444ca1163b4058e764f8933c6f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-agentd/tests/support/cognitive_product_e2e_source16d.rs",
+                "mode": "100644",
+                "blob": "32539dc0432b6d6918f7d5fcf831d8706dfe580a",
+                "sha256": "77be53fdab780f7d56eaeb72f6378637a35bbaf2059c1d404ae4c81896e398f2",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "apply_incremental_delta",
+        "originalSourcePath": "codex-rs/hepta-kg/src/generation.rs",
+        "originalNativeSymbol": "apply_incremental_delta",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/generation.rs",
+            "mode": "100644",
+            "blob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b",
+            "sha256": "de0bf68fd06aaa2bb1f2a2da69feaf919103d364783ab44341e1babbef9315e6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "apply_incremental_delta",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "apply_incremental_delta",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "apply_incremental_delta",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-kg/src/generation_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+                "mode": "100644",
+                "blob": "16034ba717851f61901bfb6b5d43913b92e2d9a7",
+                "sha256": "02968ce9756b21ab0e775211ba15f3fb72da1d8698813b8c952e09523e70902f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/generation_tests.rs",
+                "mode": "100644",
+                "blob": "602c24997709dea26c97f3b0053d48776b4c3516",
+                "sha256": "681e61cc7836173adc68cd1ae0c05fa017ad8e0d07f8672e92751a6036be8595",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+                "mode": "100644",
+                "blob": "60860b1c38f31a353898447bfd6ed620f230e97d",
+                "sha256": "6171070e70744c74d62a202bad03219a36d7fd444ca1163b4058e764f8933c6f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "publish_generation",
+        "originalSourcePath": "codex-rs/hepta-kg/src/generation.rs",
+        "originalNativeSymbol": "publish_generation",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/generation.rs",
+            "mode": "100644",
+            "blob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b",
+            "sha256": "de0bf68fd06aaa2bb1f2a2da69feaf919103d364783ab44341e1babbef9315e6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "publish_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "publish_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "publish_generation",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-kg/src/generation_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+                "mode": "100644",
+                "blob": "16034ba717851f61901bfb6b5d43913b92e2d9a7",
+                "sha256": "02968ce9756b21ab0e775211ba15f3fb72da1d8698813b8c952e09523e70902f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/generation_tests.rs",
+                "mode": "100644",
+                "blob": "602c24997709dea26c97f3b0053d48776b4c3516",
+                "sha256": "681e61cc7836173adc68cd1ae0c05fa017ad8e0d07f8672e92751a6036be8595",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+                "mode": "100644",
+                "blob": "60860b1c38f31a353898447bfd6ed620f230e97d",
+                "sha256": "6171070e70744c74d62a202bad03219a36d7fd444ca1163b4058e764f8933c6f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+                "mode": "100644",
+                "blob": "94e776c2d78bfd73072ab1310083329278fb4cff",
+                "sha256": "428c24964ed4022f8f8023f4c64dd144b1677b758ae84828041eae40645c1abb",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+                "mode": "100644",
+                "blob": "94e776c2d78bfd73072ab1310083329278fb4cff",
+                "sha256": "428c24964ed4022f8f8023f4c64dd144b1677b758ae84828041eae40645c1abb",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+                "mode": "100644",
+                "blob": "9d685c6a311c084c9b2087f35abadac58ded487a",
+                "sha256": "42c20313602c5e00871b0d5ac1993989e4925c78f1ab6335ab0bfee1bdf9c7ca",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 3,
+        "operation": "query_relations",
+        "originalSourcePath": "codex-rs/hepta-kg/src/generation.rs",
+        "originalNativeSymbol": "query_relations",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/generation.rs",
+            "mode": "100644",
+            "blob": "d9ad6c37280d7b3fb389ae777b4f5c17e69bf39b",
+            "sha256": "de0bf68fd06aaa2bb1f2a2da69feaf919103d364783ab44341e1babbef9315e6",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "query_relations",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "query_relations",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/generation.rs",
+            "mode": "100644",
+            "blob": "45d21f8e54ffc799347ca151fbdd6660fa3f24e6",
+            "sha256": "5d05f02d05d25869ea7d5631fd75a0c018aed91a884a5b591e834c299a9df425",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "query_relations",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-kg/src/generation_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+                "mode": "100644",
+                "blob": "16034ba717851f61901bfb6b5d43913b92e2d9a7",
+                "sha256": "02968ce9756b21ab0e775211ba15f3fb72da1d8698813b8c952e09523e70902f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/generation_tests.rs",
+                "mode": "100644",
+                "blob": "602c24997709dea26c97f3b0053d48776b4c3516",
+                "sha256": "681e61cc7836173adc68cd1ae0c05fa017ad8e0d07f8672e92751a6036be8595",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+                "mode": "100644",
+                "blob": "60860b1c38f31a353898447bfd6ed620f230e97d",
+                "sha256": "6171070e70744c74d62a202bad03219a36d7fd444ca1163b4058e764f8933c6f",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-agentd/tests/support/cognitive_product_e2e_source16d.rs",
+                "mode": "100644",
+                "blob": "32539dc0432b6d6918f7d5fcf831d8706dfe580a",
+                "sha256": "77be53fdab780f7d56eaeb72f6378637a35bbaf2059c1d404ae4c81896e398f2",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+                "mode": "100644",
+                "blob": "9d685c6a311c084c9b2087f35abadac58ded487a",
+                "sha256": "42c20313602c5e00871b0d5ac1993989e4925c78f1ab6335ab0bfee1bdf9c7ca",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+                "mode": "100644",
+                "blob": "2f30f3e748220f72c59fb344ffc536f56d615f82",
+                "sha256": "015065b7ff2c7791d67c959c27c5963a2a1ff9a41d6a4a23ed9de413bfaf8523",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/prompt_factor_tests.rs",
+                "mode": "100644",
+                "blob": "61148a2534c24c8ad04b3ca904439193caf98d65",
+                "sha256": "42523e3862bdaaa324d860d1bd8dba001e8ac1238a25c91db67119f04efcaf41",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+                "mode": "100644",
+                "blob": "c65f610022f4b2a5759a8a305854196092f57098",
+                "sha256": "a044cdf10645bfd49796918c1c50de9358dfcfa3c4eb6d17bc887608a65d2ffb",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-prompt-optimizer/src/source16d_v1/graph_tests.rs",
+                "mode": "100644",
+                "blob": "50e68491aabfa5fe2b566e965a583b33c9984122",
+                "sha256": "06f5c02dce4069809ff7a2c755a6ecd10448e89fa1496d00ab6cdb8d9f283216",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 4,
+        "operation": "build_prompt_factor_projection_v1",
+        "originalSourcePath": "codex-rs/hepta-kg/src/prompt_factor.rs",
+        "originalNativeSymbol": "build_prompt_factor_projection_v1",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/prompt_factor.rs",
+            "mode": "100644",
+            "blob": "415a128dfc1c5b9897f81a02d518b147b4ed3a8d",
+            "sha256": "8e46a34bf7ea17c8cbef6528de32001315bb3de0abd38e168bf0f9e16023034a",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "build_prompt_factor_projection_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/prompt_factor.rs",
+            "mode": "100644",
+            "blob": "d17d0f1d872da3fe42bcad3529196e6b3ee356de",
+            "sha256": "412714f5e858b6bb3916d839047bf79f3bcd2e18dfe70fc85ab195950b414c17",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "build_prompt_factor_projection_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-kg/src/source16d_v1/prompt_factor.rs",
+            "mode": "100644",
+            "blob": "d17d0f1d872da3fe42bcad3529196e6b3ee356de",
+            "sha256": "412714f5e858b6bb3916d839047bf79f3bcd2e18dfe70fc85ab195950b414c17",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "build_prompt_factor_projection_v1",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+                "mode": "100644",
+                "blob": "5a5d68ed73ddb65f0c2c89a0a862812d3e87fb30",
+                "sha256": "7d53f125b3c29819a6b75c8f4c92641184d2dc6007c908eae4e23bfebee6bf98",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-kg/src/prompt_factor_tests.rs",
+                "mode": "100644",
+                "blob": "2f30f3e748220f72c59fb344ffc536f56d615f82",
+                "sha256": "015065b7ff2c7791d67c959c27c5963a2a1ff9a41d6a4a23ed9de413bfaf8523",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-kg/src/source16d_v1/prompt_factor_tests.rs",
+                "mode": "100644",
+                "blob": "61148a2534c24c8ad04b3ca904439193caf98d65",
+                "sha256": "42523e3862bdaaa324d860d1bd8dba001e8ac1238a25c91db67119f04efcaf41",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          },
+          {
+            "original": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+                "mode": "100644",
+                "blob": "c65f610022f4b2a5759a8a305854196092f57098",
+                "sha256": "a044cdf10645bfd49796918c1c50de9358dfcfa3c4eb6d17bc887608a65d2ffb",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-prompt-optimizer/src/source16d_v1/graph_tests.rs",
+                "mode": "100644",
+                "blob": "50e68491aabfa5fe2b566e965a583b33c9984122",
+                "sha256": "06f5c02dce4069809ff7a2c755a6ecd10448e89fa1496d00ab6cdb8d9f283216",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "productCallers",
+        "ordinal": 0,
+        "operation": null,
+        "originalSourcePath": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+        "originalNativeSymbol": "relation_channel_tx",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+            "mode": "100644",
+            "blob": "a74316b143aef4796286200dcd2e7a3969e823a2",
+            "sha256": "7d6c33acf35cd48a9cdebce82d0eafa6de96abd34f12fcd897f85deeb95c695e",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "relation_channel_tx",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "productCallers",
+        "ordinal": 1,
+        "operation": null,
+        "originalSourcePath": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+        "originalNativeSymbol": "optimize_with_factor_graph",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+            "mode": "100644",
+            "blob": "6ed131307391fe3465bf6a122b85bad5eb9d7211",
+            "sha256": "cf4d6f917119d094193808371dc31d240b42435810b9520f75e58d42805718ec",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "optimize_with_factor_graph",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-prompt-optimizer/src/source16d_v1/graph.rs",
+            "mode": "100644",
+            "blob": "f7388ac91b2787d151d6b6c8646750968bea02cb",
+            "sha256": "94c6b5f10989cae7286a10a7a219c25512345b7319048953f2f7babc4753d7e4",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "optimize_with_factor_graph",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-optimizer/src/source16d_v1/graph.rs",
+            "mode": "100644",
+            "blob": "f7388ac91b2787d151d6b6c8646750968bea02cb",
+            "sha256": "94c6b5f10989cae7286a10a7a219c25512345b7319048953f2f7babc4753d7e4",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "optimize_with_factor_graph",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      }
+    ],
+    "pendingExternalPaths": []
+  },
+  "sourceObservationRequirements": [
+    "Final clean consolidated commit observation and exact source-object verification remain pending; historical observations were not renewed by this merge."
   ]
 }

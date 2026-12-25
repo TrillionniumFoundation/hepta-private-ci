@@ -1,0 +1,8 @@
+# Deep-stop sensitivity, quadrature and relative-error comparisons
+
+Use only the group whose individual stationary boundaries are averaged after solving, as in dual_review/crossing. Keep the same frozen controller, independent fixed bias, alpha=1.5, beta=6 and observer depth .02 below the deterministic contact. Test standardized depths 4, 8, 12, 20, 30, 40, 80 and 160. No physical parameters or observational labels are trained here. All timing claims are excluded.
+
+For the absolute input derivative and absolute beta derivative compare the following. Standard Monte Carlo with Gaussian draws. Weighted exponential overshoots above the contact face. Gamma importance sampling with shape two for the input derivative and three for the beta derivative. Generalized Gauss-Laguerre with orders four, eight, sixteen, thirty-two, and reference order ninety-six. Preserve multiplicative errors in log space when the physical signal is too small to represent. For Monte Carlo use 128 blocks of 64 draws each and record relative root-mean-square error and the count of zero blocks. Store only aggregates and deterministic seeds. Use a separate high-precision audit on the deep observations. Compute the positive displacement from the stopping plateau via a survival-function integral of the derivative to avoid subtraction from the raw boundary. Resolve what happens to logarithmic input and shape sensitivities.
+
+Distinguish low variance of the estimator from the size of the actual physical derivative and from practical task training. No generic claim about a fitted network or Brownian trajectory. All numeric work must stay on CPU 0.
+

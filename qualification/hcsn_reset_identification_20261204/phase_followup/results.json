@@ -1,0 +1,314 @@
+{
+  "source_seal": {
+    "frozen_utc": "2026-12-05T03:25:13.579110+00:00",
+    "followup_executed": false,
+    "files": {
+      "phase_followup/study.py": "7639b2827c5e120970568743fc98d485ccf1c6b6dfb71048c46c7e93cd4e552e",
+      "phase_followup/PROTOCOL.md": "f2fc7ae5f07d74468c5720ca7cf52b8a6caa166f6aa0d943434895ba74b2297d",
+      "drift_diagnostic/results.json": "e74a79c9c989ff26fcd83d4cb1836acb2661f0d19ccbeeccf97de285968032fa",
+      "hx_reset_bridge/study.py": "3e362cceeda9164d729ad2f782f448cc783a1c5e258b0035973ef02b8d1cf7de",
+      "hx_reset_bridge/native_source/contract-edit/contract_edit.py": "d78b0eb9a20e67d45e4e85728e8e003f3e7bc7b165d0527e68990243101cfc6b",
+      "hx_reset_bridge/native_source/theory/he_xiong_reference.py": "0a82fa1bd8bd8802a5c351a9b8a2e3223b3a7ca9d50acd8f12cbd1ce9141b78d"
+    },
+    "serialization_correction": "See diagnostics/serialization_failure; numerical source changed only by casting a JSON Boolean."
+  },
+  "diagnostic_only": true,
+  "actual_noisy_bridge_modified": false,
+  "critical_points": [
+    {
+      "x": 0.17848046773781287,
+      "force": 0.6898985617688272,
+      "curvature": -11.768110417859987,
+      "first_derivative_residual": -7.771561172376096e-15,
+      "kind": "local_maximum"
+    },
+    {
+      "x": 0.4040690554094781,
+      "force": 0.5054776060880155,
+      "curvature": 16.615015190238957,
+      "first_derivative_residual": -2.0650148258027912e-14,
+      "kind": "local_minimum"
+    }
+  ],
+  "second_derivative_differences": {
+    "1e-05": 1.0766419578089881e-07,
+    "5e-06": 2.717302649557496e-08
+  },
+  "second_derivative_check_pass": true,
+  "unique_detected_minimum": true,
+  "rows": [
+    {
+      "delta": 0.01,
+      "I": 0.4954776060880155,
+      "active_times": [
+        1.0782995632930072,
+        5.8630992220263085,
+        11.906270785866536
+      ],
+      "active_time_derivatives": [
+        8.166956013981022,
+        236.65489062194527,
+        569.6111367413868
+      ],
+      "quadrature_errors": [
+        [
+          1.197153002611148e-14,
+          1.5797841352518818e-13
+        ],
+        [
+          7.741448508216433e-13,
+          8.513169338176868e-10
+        ],
+        [
+          2.1720309836355694e-11,
+          6.207197460042014e-09
+        ]
+      ],
+      "cycle_mean": 6.22769219830304,
+      "renewal_rate": 0.1605731253501074,
+      "rate_derivative": -6.7752411154669,
+      "crossing_time_asymptotic_ratios": [
+        1.092348599863759
+      ],
+      "rate_asymptotic_ratio": 0.4375496777287301,
+      "rate_derivative_asymptotic_ratio": 0.36924043922584104
+    },
+    {
+      "delta": 0.001,
+      "I": 0.5044776060880155,
+      "active_times": [
+        1.157518292123562,
+        14.057658645381633,
+        35.79897622922808
+      ],
+      "active_time_derivatives": [
+        9.489545515052267,
+        4785.459352554952,
+        17304.382371714677
+      ],
+      "quadrature_errors": [
+        [
+          1.2851034593403665e-14,
+          1.3260772694295147e-12
+        ],
+        [
+          2.692138620193348e-10,
+          4.287969873811859e-06
+        ],
+        [
+          1.4932563276446773e-08,
+          3.603503121417384e-08
+        ]
+      ],
+      "cycle_mean": 16.317952953028726,
+      "renewal_rate": 0.061282196540123804,
+      "rate_derivative": -25.241508962564087,
+      "crossing_time_asymptotic_ratios": [
+        1.0386186285253451
+      ],
+      "rate_asymptotic_ratio": 0.5280667602529044,
+      "rate_derivative_asymptotic_ratio": 0.43501057776311025
+    },
+    {
+      "delta": 0.0001,
+      "I": 0.5053776060880155,
+      "active_times": [
+        1.1661264354391025,
+        24.98687440995012,
+        110.42158636981125
+      ],
+      "active_time_derivatives": [
+        9.64029111027586,
+        36009.825762020264,
+        545194.2183470288
+      ],
+      "quadrature_errors": [
+        [
+          1.2946604182485527e-14,
+          1.6544813795039179e-12
+        ],
+        [
+          1.9543524971881157e-10,
+          1.719590652549119e-05
+        ],
+        [
+          1.7485309899373876e-08,
+          5.606528122470509e-05
+        ]
+      ],
+      "cycle_mean": 40.44036540628765,
+      "renewal_rate": 0.024727768652765946,
+      "rate_derivative": -94.35226421053487,
+      "crossing_time_asymptotic_ratios": [
+        1.013070065641211
+      ],
+      "rate_asymptotic_ratio": 0.6738130793292861,
+      "rate_derivative_asymptotic_ratio": 0.5142056332064526
+    },
+    {
+      "delta": 1e-05,
+      "I": 0.5054676060880156,
+      "active_times": [
+        1.1669947491160202,
+        29.282509438109077,
+        346.1316425226708
+      ],
+      "active_time_derivatives": [
+        9.655574792206481,
+        64223.48279012134,
+        17234584.163463015
+      ],
+      "quadrature_errors": [
+        [
+          1.2956244400852637e-14,
+          1.6916825405600367e-12
+        ],
+        [
+          2.7206630721368034e-09,
+          4.362019175203902e-08
+        ],
+        [
+          1.8326207147478797e-09,
+          0.0017967263585799698
+        ]
+      ],
+      "cycle_mean": 101.51591403700124,
+      "renewal_rate": 0.009850672276225705,
+      "rate_derivative": -421.2088964338937,
+      "crossing_time_asymptotic_ratios": [
+        1.0042152310283348
+      ],
+      "rate_asymptotic_ratio": 0.8488293319926588,
+      "rate_derivative_asymptotic_ratio": 0.7259087626988575
+    },
+    {
+      "delta": 1e-06,
+      "I": 0.5054766060880155,
+      "active_times": [
+        1.1670816561760506,
+        29.88257165008224,
+        1091.4316028504609
+      ],
+      "active_time_derivatives": [
+        9.65710527898816,
+        69235.54327506514,
+        544986974.1972457
+      ],
+      "quadrature_errors": [
+        [
+          1.2957209263043119e-14,
+          1.695428687847158e-12
+        ],
+        [
+          1.2999654240795095e-12,
+          8.358133193747674e-07
+        ],
+        [
+          3.845915687612518e-07,
+          0.015244579520402368
+        ]
+      ],
+      "cycle_mean": 288.1409569517004,
+      "renewal_rate": 0.0034705236304453063,
+      "rate_derivative": -1641.4455558002903,
+      "crossing_time_asymptotic_ratios": [
+        1.0013410619183976
+      ],
+      "rate_asymptotic_ratio": 0.9456915612375048,
+      "rate_derivative_asymptotic_ratio": 0.8945631124557207
+    },
+    {
+      "delta": 1e-07,
+      "I": 0.5054775060880156,
+      "active_times": [
+        1.1670903476396834,
+        29.94512590112341,
+        3448.2519134701947
+      ],
+      "active_time_derivatives": [
+        9.657258348879946,
+        69775.14904203695,
+        17233943498.41723
+      ],
+      "quadrature_errors": [
+        [
+          1.2957305757673548e-14,
+          1.6958366927396791e-12
+        ],
+        [
+          1.5190335296845519e-12,
+          1.058535370482283e-06
+        ],
+        [
+          4.6914376819375946e-07,
+          6.415114111643646
+        ]
+      ],
+      "cycle_mean": 877.3773139050203,
+      "renewal_rate": 0.0011397604931784847,
+      "rate_derivative": -5597.00105495778,
+      "crossing_time_asymptotic_ratios": [
+        1.0004248865235035
+      ],
+      "rate_asymptotic_ratio": 0.9821280324097845,
+      "rate_derivative_asymptotic_ratio": 0.96458364128267
+    },
+    {
+      "delta": 1e-08,
+      "I": 0.5054775960880155,
+      "active_times": [
+        1.167091216793623,
+        29.951408110760564,
+        10901.16419226424
+      ],
+      "active_time_derivatives": [
+        9.65727365608127,
+        69829.52231535145,
+        544984955609.22034
+      ],
+      "quadrature_errors": [
+        [
+          1.2957315407220704e-14,
+          1.6958822478706573e-12
+        ],
+        [
+          1.540262926902804e-12,
+          1.0834694092742847e-06
+        ],
+        [
+          6.669872417562573e-06,
+          13488.752429238293
+        ]
+      ],
+      "cycle_mean": 2740.608524925639,
+      "renewal_rate": 0.00036488246712548377,
+      "rate_derivative": -18139.72191787412,
+      "crossing_time_asymptotic_ratios": [
+        1.0001344381013197
+      ],
+      "rate_asymptotic_ratio": 0.9942772525073268,
+      "rate_derivative_asymptotic_ratio": 0.9885875313131026
+    }
+  ],
+  "warnings": [
+    {
+      "delta": 1e-08,
+      "message": "The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated."
+    }
+  ],
+  "x_c": 0.4040690554094781,
+  "I_c": 0.5054776060880155,
+  "kappa": 8.307507595119478,
+  "crossing_reset_mass": 0.25,
+  "reset_support": [
+    0.15,
+    0.4,
+    0.65
+  ],
+  "weights": [
+    0.25,
+    0.5,
+    0.25
+  ],
+  "wall_seconds_before_result_serialization": 1.0636053950001951
+}

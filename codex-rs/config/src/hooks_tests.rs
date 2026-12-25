@@ -81,6 +81,7 @@ fn hooks_file_deserializes_mcp_tool_handler_with_json_inputs() {
     assert_eq!(
         parsed.hooks.post_tool_use[0].hooks,
         vec![HookHandlerConfig::McpTool {
+            allow_model_hidden: false,
             server: "security".to_string(),
             tool: "scan".to_string(),
             input: serde_json::Map::from_iter([
@@ -360,4 +361,70 @@ fn hook_handler_omits_unset_additional_context_limit() {
     let serialized = serde_json::to_value(handler).expect("hook handler should serialize");
 
     assert_eq!(serialized.get("additionalContextLimit"), None);
+}
+
+#[test]
+fn mcp_model_hidden_permission_defaults_to_legacy_serialization() {
+    let legacy = serde_json::json!({
+        "type": "mcp_tool",
+        "server": "notes",
+        "tool": "thread_hint",
+        "input": {},
+        "timeout": null,
+        "statusMessage": null,
+    });
+    let omitted: HookHandlerConfig =
+        serde_json::from_value(legacy.clone()).expect("legacy MCP hook");
+    let mut explicit_false = legacy.clone();
+    explicit_false["allow_model_hidden"] = serde_json::json!(false);
+    let disabled: HookHandlerConfig =
+        serde_json::from_value(explicit_false).expect("explicit default permission");
+
+    assert_eq!(omitted, disabled);
+    assert_eq!(
+        serde_json::to_value(&omitted).expect("serialize legacy MCP hook"),
+        legacy,
+    );
+    assert!(
+        toml::Value::try_from(&omitted)
+            .expect("legacy trust input")
+            .get("allow_model_hidden")
+            .is_none()
+    );
+
+    let mut enabled = legacy;
+    enabled["allow_model_hidden"] = serde_json::json!(true);
+    let enabled: HookHandlerConfig =
+        serde_json::from_value(enabled).expect("explicit model-hidden permission");
+    assert_ne!(enabled, omitted);
+    assert_eq!(
+        serde_json::to_value(&enabled).expect("serialize enabled hook")["allow_model_hidden"],
+        serde_json::json!(true),
+    );
+    assert_eq!(
+        toml::Value::try_from(&enabled)
+            .expect("enabled trust input")
+            .get("allow_model_hidden"),
+        Some(&toml::Value::Boolean(true)),
+    );
+}
+
+#[test]
+fn mcp_model_hidden_permission_rejects_non_boolean_configuration() {
+    for invalid in [
+        serde_json::Value::Null,
+        serde_json::json!("true"),
+        serde_json::json!(1),
+        serde_json::json!([]),
+    ] {
+        assert!(
+            serde_json::from_value::<HookHandlerConfig>(serde_json::json!({
+                "type": "mcp_tool",
+                "server": "notes",
+                "tool": "thread_hint",
+                "allow_model_hidden": invalid,
+            }))
+            .is_err()
+        );
+    }
 }

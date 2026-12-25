@@ -140,13 +140,15 @@ async fn policy_resolution_retries_after_auth_refresh() {
         .send(())
         .expect("first settings response is still pending");
 
-    assert!(
-        resolve
-            .await
-            .expect("policy task should complete")
-            .expect("policy resolution should not time out")
-            .expect("policy should resolve after refresh")
-            .enabled
+    let policy = resolve
+        .await
+        .expect("policy task should complete")
+        .expect("policy resolution should not time out")
+        .expect("policy should resolve after refresh");
+    assert!(policy.enabled);
+    assert_eq!(
+        policy.auth_generation,
+        *auth_manager.auth_change_receiver().borrow()
     );
     server.verify().await;
 }

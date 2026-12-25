@@ -1,0 +1,34 @@
+{
+  "representation": "New serialization of an original parsed plan-failure record retained in controller memory. Original output bytes for this plan are not recovered here.",
+  "parsed_record": {
+    "error": {
+      "code": "NO_READY_ACCOUNT",
+      "details": {
+        "evaluation": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "qiqian",
+              "authenticated": false,
+              "blockers": [
+                "ACCOUNT_OR_REQUEST_BUSY"
+              ],
+              "completed_at": "2026-12-05T03:53:28.712526+00:00",
+              "observed_at": "2026-12-05T03:53:28.712350+00:00",
+              "provider": "kaggle",
+              "ready": false,
+              "resource": {
+                "accelerator": "T4"
+              }
+            }
+          ],
+          "elapsed_seconds": 0.001,
+          "observed_at": "2026-12-05T03:53:28.712622+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      }
+    },
+    "ok": false
+  }
+}

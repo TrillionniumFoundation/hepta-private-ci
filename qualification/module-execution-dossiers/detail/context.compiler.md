@@ -1,34 +1,134 @@
-# context.compiler: implementation design
+<!-- GENERATED FILE: edit MODULE_MANIFEST.json and run scripts/generate_context_compiler_module_docs.py --write. -->
+# Execution dossier: `context.compiler`
 
-Parent: `docs/modules/context.compiler/TECHNICAL.md`. Lane: `LANE-C-MEMORY`.
-Status: verified V2 admission, exact final-payload tokenization, attach/pre-dispatch revocation revalidation, canonical mandatory-group provenance, opaque dispatch preparation and canonical provider-invocation evidence validation are implemented in native source. The compiler does not perform provider/model/network effects. Production caller composition, authoritative verifier qualification, runtime provider-owner authority wiring and independent acceptance remain separate and are listed in section 8. Common requirements: `../EXECUTION_SEMANTICS.md` and `../TECHNICAL.md`. Canonical ownership and package predecessors are unchanged.
+## 1. Evidence identity
 
-## 1. Source and work envelope
+- Reviewed base: `78ad401a54d2da53a27ac9190553244e3d76caf4`
+- Working branch: `integration/context-compiler-six-heads-20261210`
+- Manifest SHA-256: `74abe29872b59b2b5eb7e18ca7a28c192acff2374703235ad58a6f8074a26749`
+- Generator: `scripts/generate_context_compiler_module_docs.py`
+- Qualification workflow: `.github/workflows/context-compiler-qualification.yml`
+- Receipt artifact: `context-compiler-qualification-receipt`
 
-Roots: `codex-rs/hepta-context-compiler`.
-Packages: `CTX-1-CONTEXT-COMPILER`.
+## 2. Current truth matrix
 
-Operation signatures below describe the target contract. Section 8 identifies the implemented native subset and remaining integration; names in section 2 are not automatically native API symbols. Preserve existing stores and APIs; do not create another authority or execution spine.
+| Dimension | State | Evidence-based interpretation |
+|---|---|---|
+| Core implementation | **complete** | V2 compilation, verified admission, canonical byte coverage, typed snapshot successor, attachment, delivery preparation and provider evidence observation are implemented. |
+| Product composition | **partial** | The registry/intelligence/Agentd path, durable stage owner, exact encoded-body observer, signed-source compiler and explicitly selected runtime callbacks are connected in source. These separate contracts are not yet one default serving and terminal path. |
+| V2 provider closure | **incomplete** | Core enforces the exact encoded-body callback, while the explicit developer-payload runtime has its own identity and lifecycle. A host-pinned authority, qualified concrete tokenizer and sole-path full-request preparation/terminal composition remain open. |
+| Current-head qualification | **absent** | No immutable qualification receipt for the exact branch head may be claimed before the qualification workflow completes. |
 
-## 2. Public operations and contract details
+This dossier does not infer release qualification from source presence or a historical workflow.
+Only a successful receipt whose `headSha` equals the reviewed commit may change the fourth state.
 
-Normative V2 native flow: `verify_admission_snapshot_v2(snapshot, verifier) -> VerifiedAdmissionSnapshotV2`; `verify_admission_snapshot_successor_v2(snapshot, predecessor, verifier) -> VerifiedAdmissionSnapshotV2`; `verify_admission_v2(record, verified_snapshot, verifier) -> VerifiedAdmissionV2`; `compile_v2(request) -> CompiledContextV2`; `record_serialization(compiled, model_profile, realizations, serializer, tokenizer) -> SerializedContextV2`; `build_attachment(compiled, serialization, model_profile, current_snapshot) -> ContextAttachmentV2`; `prepare_delivery_v2(compiled, serialization, attachment, model_profile, current_snapshot) -> ContextDeliveryPreparationV2`; runtime/provider owner consumes current final-use authority and sends the exact payload through the canonical `ProviderRequestBinding`, whose provider-owned exact-attempt witness is authenticated against the current preparation by the independent delivery verifier; `observe_delivery(preparation, attachment, serialization, model_profile, provider_receipt, delivery_verifier) -> ContextDeliveryReceiptV2`. Admission snapshots are scope- and authority-domain-bound, verifier-authenticated complete cumulative revocation sets; successor verification binds the predecessor and forbids revocation resurrection. The compilation receipt binds candidate/admission/model/group/truncation provenance. Serialization binds actual selected bytes, final payload bytes and exact tokenizer count. Attachment and preparation each revalidate current admission/revocation state. Delivery observation validates canonical provider request/attempt/terminal evidence without granting this compiler provider authority. V1 compilation entrypoints remain compatibility surfaces; compilation alone is never physical delivery. The verified V2 compiler-to-runtime path is an in-process typed Rust handoff. The registered wire-V2 context receipt carries legacy V1 semantics only and enforces canonical producer `context.compiler`; it is not a serialization of the verified V2 proof chain.
+## 3. Implemented controls
 
-## 3. State records and transaction design
+- Verified admission records and complete revocation snapshots.
+- Deterministic context selection with mandatory trusted/schema floors.
+- Compiler-owned canonical serialization and complete byte coverage.
+- Typed snapshot succession for the immediate pre-dispatch recheck.
+- Exact provider-request coverage with one canonical context segment and approved typed framing.
+- Tokenizer attestation bound to provider, model, binary, version, vocabulary and normalization.
+- Existing provider-receipt validation and terminal disposition mapping.
+- Deny-all authority on every newly minted proof.
 
-No authoritative store or model-call handle. `VerifiedAdmissionV2` is produced only through the verifier boundary and binds item id, role, content/source/generation digests, request scope, verifier-authenticated secret classification, verifier identity, expiry and the snapshot/revocation epoch at verification. Secret classification has no candidate-side override: a record classified as secret is rejected during admission verification. `SerializedContextV2` contains the actual final payload bytes plus a receipt binding the realization manifest, serializer/template/tool-schema identity and exact tokenizer result. `ContextAttachmentV2` binds the current verified admission snapshot used for attachment. `ContextDeliveryPreparationV2` binds the exact payload, provider/model profile and current pre-dispatch admission snapshot. `ContextDeliveryReceiptV2` binds that preparation to a validated `ProviderInvocationReceipt`, provider request/attempt/terminal digests and independently verified provider evidence. Raw assets are realized only after digest/admission checks; every compiler-owned proof object remains deny-all. The physical provider effect belongs to the runtime/provider owner and must consume its own current final-use authority.
+## 4. Product composition finding
 
-## 4. Deterministic algorithm and scheduling
+The source product path is real rather than hypothetical: prompt registry compilation feeds
+`hepta-intelligence`, Agentd owns durable staging, and Core now observes the exact encoded body before
+transport. Composition remains **partial** because the authoritative admission owner, qualified
+concrete tokenizer and sole-path V2 terminal persistence are not yet all active in one effect-bound
+ceremony. The strict API fails closed rather than falling back to registry token costs.
 
-Verify the admission snapshot and every admission record through one request-bound verifier identity; reserve non-tradable instruction/schema/evidence floors; canonicalize and digest mandatory groups; select optional evidence by deterministic value-per-token with stable ties; stop before the candidate budget is exceeded. Then verify the actual bytes for every selected item, serialize them through the exact profile-bound serializer, run the exact tokenizer over the final serialized payload bytes, and fail closed if framing/template/tool overhead exceeds the token budget. Revalidate current admission/revocation state at attachment and again when issuing the pre-dispatch witness. The runtime/provider owner must carry the exact payload digest into its provider invocation before the effect call and derive its normal provider-owned exact-attempt witness. The independent delivery verifier must authenticate that witness against the current preparation. If mandatory floors cannot fit, any realized bytes drift, current revocation is newer, the provider input binding differs, provider witness/preparation authentication fails, or provider/model identity differs, refuse rather than truncate authority or fabricate delivery. Record the heuristic and lack of global optimality.
+## 5. Byte-identity audit
 
-## 5. Capacity and performance profile
+| Object | Owner | Exact material | Digest / witness | Security meaning |
+|---|---|---|---|---|
+| canonical context bundle | context.compiler | Selected realized context items plus canonical envelope and item headers. | `CanonicalContextCoverageV2.payload_digest` | Every byte is covered; selected item bytes are exact and framing is compiler-owned. |
+| prompt fragments | hepta-intelligence / ext.hepta-prompt | Developer-policy fragments projected from the canonical context for host composition. | `PromptRuntimeAttachmentV1.source_binding_digest` | Binds the product projection, but is not itself the complete provider request. |
+| provider final request | provider host | Exact bytes submitted after all provider/model framing and request construction. | `VerifiedProviderRequestV2.request_digest` | Exact-tokenizer input; must contain one canonical context segment and only approved typed framing. |
+| provider wire semantic digest | core model-provider policy | Secret-free canonical semantics of the physical provider send, excluding credentials and timing. | `ModelProviderInvocationInput.wire_semantic_sha256` | Binds transport semantics; it is not interchangeable with the final-request byte digest. |
 
-Pilot product targets remain <=128 prompt factors and <=512 evidence candidates, but native verified-V2 safety ceilings are 4096 candidates, 256 mandatory groups, 4096 aggregate mandatory references, 4096 cumulative revoked admission ids, 1 MiB raw bytes per item, 16 MiB aggregate realized bytes, 1,000,000 tokens and 16 MiB final serialized payload. Exceeding a native ceiling fails closed. At most one tokenizer pass per immutable segment plus bounded composition overhead. Measure final token count, truncation, placement, allocations and p99 compilation.
+The acceptance criterion is byte identity, not merely semantic similarity. The provider send must
+consume the request represented by `VerifiedProviderRequestV2`; rebuilding from fragments after
+tokenization invalidates the attestation.
 
-Pilot ceilings are design targets, not measurements. Stricter canonical limits prevail. Bind actual schema/migration, host and measurements before composition; stateless modules prove absence rather than inventing state.
+## 6. Required execution order
 
-## 6. Concrete verification cases
+```mermaid
+flowchart TD
+    N0["authoritative registry/admission snapshot"]
+    N1["verify_admission_snapshot_v2 + verify_admission_v2"]
+    N0 --> N1
+    N2["compile_v2"]
+    N1 --> N2
+    N3["compiler-owned canonical serialization over realized bytes"]
+    N2 --> N3
+    N4["exact tokenizer over canonical context"]
+    N3 --> N4
+    N5["build_attachment"]
+    N4 --> N5
+    N6["typed current snapshot successor"]
+    N5 --> N6
+    N7["prepare_delivery_from_successor_v2"]
+    N6 --> N7
+    N8["host materializes and byte-covers the provider request"]
+    N7 --> N8
+    N9["exact tokenizer over final provider request bytes"]
+    N8 --> N9
+    N10["Core observes the exact encoded body"]
+    N9 --> N10
+    N11["durable dispatch claim before transport"]
+    N10 --> N11
+    N12["physical provider effect"]
+    N11 --> N12
+    N13["canonical provider terminal receipt"]
+    N12 --> N13
+    N14["independent delivery verifier + observe_provider_bound_delivery_v2"]
+    N13 --> N14
+    N15["durable ContextDeliveryReceiptV2"]
+    N14 --> N15
+```
+
+## 7. Test evidence expected from the exact head
+
+The qualification receipt must show successful formatting, focused compilation, strict clippy,
+unit/adversarial/generated-corpus tests, cargo-deny, Bazel and repository source/readiness checks.
+The workflow records failures instead of deleting or rewriting them and uploads the receipt with
+`if: always()` semantics.
+
+## 8. Remaining closure items
+
+1. Move admission issuance and current revocation snapshots to a construction-closed registry authority owner.
+2. Select and independently qualify the concrete provider/model tokenizer executable and artifacts.
+3. Run prepare_delivery_from_successor_v2 from the exact-body pre-transport callback, not only before staging.
+4. Make ContextDeliveryReceiptV2 the sole durable terminal accounting path and reconcile Indeterminate attempts.
+5. Feature-gate the V1 runtime path after strict-path product qualification.
+6. Produce exact-head, synthetic-merge, target-host benchmark and independent security-review evidence.
+
+## 9. Reviewer decision
+
+The core design is complete and materially stronger than the prior trusted-serializer/registered-
+count path. Product release remains blocked on host exact-tokenizer composition, sole-path durable
+V2 terminal accounting and an all-green receipt for the exact reviewed SHA.
+
+## 10. Native V2 contract and original source verification cases
+
+The design inherited from source commit
+`16d1daa65192b152b232d3536f0a87d1fea7b11f` remains part of this dossier.
+Its operation descriptions are contracts, not a claim that every conceptual name
+is a native function or that a source test has run on the combined head.
+The current generated truth matrix and exact-head qualification requirements above
+remain in force.
+
+The compiler owns no authoritative store or model-call handle. Admission records
+bind item role, content, source generation, request scope, secret classification,
+verifier identity and expiry. Verified snapshots retain the complete cumulative
+revocation frontier; successors cannot reset that frontier. Mandatory instruction,
+schema and evidence groups are non-tradable floors. If a floor, exact serialized
+payload or final provider request cannot fit, the applicable API refuses instead
+of treating approximate registered costs as exact-tokenizer evidence.
 
 - CTX-01: a well-formed admission record is insufficient unless the configured verifier accepts it; role/content/source/generation, request scope and secret classification cannot be rewritten after verification, cross-scope reuse is rejected, and a verifier-authenticated secret admission is rejected before compilation.
 - CTX-02: a tiny context budget preserves mandatory fields or explicitly refuses compilation; final serializer framing overhead is also checked against the real token budget.
@@ -38,20 +138,54 @@ Pilot ceilings are design targets, not measurements. Stricter canonical limits p
 - CTX-06: a delivered receipt requires a valid canonical provider invocation/terminal receipt, independent provider-evidence verification, exact provider/model identity, exact payload binding, and provider-owned `ephemeral_input_witness_sha256` authenticated against the current pre-dispatch preparation. `Delivered` does not mean exactly-once external execution.
 - CTX-07: revocation ids, mandatory references and raw candidate/realization bytes exceeding their native ceilings fail closed before packing or serialization.
 
-Native unit tests exercise these source-level oracles. Product execution, concrete adapter authenticity and independent target-host evidence remain separate qualification requirements.
+These seven original oracles are retained with the source test suite. They are
+source-level consistency checks, not measurements of the pilot target or a new
+independent provider-owner qualification. Pilot capacities and latency targets
+remain unmeasured until a target-host receipt records them. Native bounded arrays,
+byte limits and checked arithmetic continue to enforce their declared ceilings.
 
-## 7. Integration, rollback and capability ceiling
+## 11. Distinct proof formats in the 16d source union
 
-Native Codex attachment is the consumer contract; no direct provider path. C1 tests stale citation and contradiction preservation under maximum context pressure. Rollback restores compatible profiles and invalidates caches instead of reusing a stale compiled prompt.
+Cargo and Bazel use `src/lib.rs`; the removed `src/root.rs` was a wrapper.
+The public contracts below have separate byte layouts and receipt identities:
 
-Use all eighteen dossier receipt fields. Immediate revocation/stop remains effective across frozen snapshots. Preserve every applicable external gate; no generator self-acceptance, self-merge or self-release.
+| Entry or namespace | Actual role and preserved boundary |
+|---|---|
+| Crate-root provider-request APIs | Preserve `CanonicalSerializedContextV2`, exact final request coverage, duplicate-realization rejection and detailed final-token-budget errors. |
+| `provider_bound` | Preserve the current canonical-payload proof format and its existing Intelligence and Agentd callers. |
+| `qualified_codec` | Preserve the current explicitly identified serializer/tokenizer codec contract. |
+| `provider_bundle_v2` | Preserve the incoming canonical-bundle format, including its additional per-item content-digest field and original tokenizer, successor and receipt identities. It is not the root request format even where a textual format tag is shared. |
+| `provider_request_compat_v2` | Preserve the source attachment-first error order and legacy `InvalidTokenCount` result for over-budget requests. Successful preparation delegates to the current validator; the root API retains its detailed budget error. |
+| `CanonicalContextSourceV3` | A sealed, borrowed metadata view over validated root V2 canonical bytes. It is not a new payload format, a raw-byte decoder, delivery evidence or dispatch authority. |
 
-## 8. Current native implementation
+No format is an interchangeable alias for another. The V3 constructor validates
+the compilation and profile before bounded parsing; its original wrong-format,
+ordering, overflow, content and redacted-Debug cases remain registered.
+The source grouped `ContextDeliveryRequestV2` enters through
+`observe_delivery_request_v2`, which delegates to the current independently
+verified delivery observation. The compiler still performs no provider effect.
 
-- **Normative V2 entrypoints:** `verify_admission_snapshot_v2`, `verify_admission_snapshot_successor_v2`, `verify_admission_v2`, `compile_v2`, `record_serialization`, `build_attachment`, `prepare_delivery_v2` and `observe_delivery` in [codex-rs/hepta-context-compiler/src/v2.rs](../../../codex-rs/hepta-context-compiler/src/v2.rs). V2 requires verifier-produced typed admission evidence for every candidate, exact-byte tokenization receipts, canonical mandatory-group provenance, selected-byte realization checks, final-payload exact tokenization, attachment/pre-dispatch revocation revalidation, and canonical provider-invocation evidence validation. Compilation, serialization, attachment, preparation and delivery proof artifacts are construction-closed to external callers. The provider owner must bind the exact payload SHA-256 into `ProviderRequestBinding.ephemeral_input_sha256` and derive its normal exact-attempt `ephemeral_input_witness_sha256`; `observe_delivery` rejects payload/provider/model drift and requires the independent provider-evidence verifier to authenticate the provider-owned witness against the current preparation. No V2 entrypoint performs a provider/model/network effect.
-- **Compatibility entrypoints:** `compile` in [src/lib.rs](../../../codex-rs/hepta-context-compiler/src/lib.rs), `compile_with_requirements` in [src/requirements.rs](../../../codex-rs/hepta-context-compiler/src/requirements.rs), and `compile_candidate_bound` in [src/candidate_bound.rs](../../../codex-rs/hepta-context-compiler/src/candidate_bound.rs). These preserve earlier source consumers but are not the normative V2 proof chain.
-- **State and recovery:** The compiler remains stateless. Authenticity and current revocation are represented by verifier-authenticated, scope/authority-domain-bound complete cumulative snapshots. Successor verification binds predecessor identity and rejects revocation resurrection; bounded snapshot overflow fails closed. Serialization retains actual payload bytes only in the caller-owned in-memory object; preparation/delivery receipts retain digests, current snapshot lineage and provider evidence. Any stale/expired/revoked admission, realization drift, final token overflow, provider-input drift, provider witness/preparation authentication failure or provider/model mismatch fails closed.
-- **Trusted adapter boundary:** `ContextAdmissionVerifierV2`, `ExactTokenizerV2`, `ContextSerializerV2` and `ContextProviderDeliveryVerifierV2` are explicit integration trust seams. Their identities are digest-bound into the request/receipts, but this library does not independently prove a malicious adapter honest. Product qualification must bind concrete implementations to the authoritative admission service, exact provider tokenizer/serializer/template/tool schema and persisted/authenticated provider evidence. The actual runtime/provider adapter is a separate authority boundary and must consume the repository-standard final-use token immediately before physical dispatch.
-- **Source tests:** [src/v2_tests.rs](../../../codex-rs/hepta-context-compiler/src/v2_tests.rs), [src/requirements_tests.rs](../../../codex-rs/hepta-context-compiler/src/requirements_tests.rs), and [src/candidate_bound_tests.rs](../../../codex-rs/hepta-context-compiler/src/candidate_bound_tests.rs). V2 tests cover verifier rejection, scope/authority-domain binding, cumulative no-resurrection snapshots, revocation/mandatory/raw-byte ceilings, role binding, revocation TOCTOU, mandatory-group provenance, realization-byte drift, exact final token counts, serializer overhead overflow, provider payload/witness/provider-model mismatch, independent provider-evidence rejection, indeterminate terminal preservation and revocation after attachment.
-- **Implementation and operating references:** [codex-rs/hepta-context-compiler/MANDATORY_CONTEXT.md](../../../codex-rs/hepta-context-compiler/MANDATORY_CONTEXT.md), [docs/modules/context.compiler/TECHNICAL.md](../../../docs/modules/context.compiler/TECHNICAL.md), and [docs/readiness/LANE_B_NATIVE_HOST.md](../../../docs/readiness/LANE_B_NATIVE_HOST.md).
-- **Remaining work:** Compose and qualify the concrete product caller plus authoritative admission verifier, exact provider tokenizer/serializer and runtime provider adapter; make that adapter consume current `VerifiedUseToken`, bind the exact serialized payload into the canonical provider request, and expose authenticated provider evidence that links its provider-owned exact-attempt witness to the compiler preparation; qualify the independent provider-evidence resolver/store; collect exact-head/synthetic-merge and independent target-host evidence; then separately perform activation, operator acceptance, promotion and release. A source-level delivery receipt proves consistency with authenticated provider evidence, not exactly-once external execution.
+The incoming 54 direct test items and one complete property-test macro are
+preserved, including eight bundle cases, nine V3 cases, four compatibility error
+cases, 25 grouped-delivery cases and three delivery-evidence cases. This is a
+static source mapping for the merge. The original combined package, strict checks
+and concrete host acceptance must still complete for the actual final head.
+
+## 12. Recovery, adapter ownership and acceptance
+
+`ContextDeliveryPreparationV2::reopen_canonical_archive` is registered through
+the existing preparation-archive module. It rejects unknown fields, a wrong
+schema, invalid identities and mismatched restaged attachment, serialization or
+profile. A reopened archive remains historical preparation evidence with deny-all
+authority; it does not renew admission or manufacture a current provider receipt.
+
+Admission, tokenizer, serializer and delivery-verifier implementations remain
+explicit host trust boundaries. The runtime/provider owner consumes its own
+current final-use authority immediately before physical dispatch and preserves
+authenticated exact-attempt evidence for the independent verifier. A consistent
+`Delivered` receipt is not a claim of exactly-once external execution.
+
+Rollback restores compatible profiles and invalidates stale compiled state.
+Immediate revocation and stop, all applicable external gates, operator acceptance,
+independent activation, promotion and release remain separate requirements.
+Neither this generator nor the static union review accepts its own product release.

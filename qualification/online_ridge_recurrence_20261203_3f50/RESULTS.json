@@ -1,0 +1,386 @@
+{
+  "arithmetic": "Exact fractions.Fraction; no random sampling or tolerance",
+  "checks": {
+    "exact_admitted_rank_one_downdate_recovers_initial_solution": true,
+    "exact_gain_preserves_nonzero_old_normal_residual": true,
+    "explicit_q24_rounding_error_within_half_unit": true,
+    "fixed_prior_rank_one_matches_fresh_direct_solve": true,
+    "fixed_regularizer_decay_requires_diagonal_and_rhs_terms": true,
+    "gain_error_and_rounding_residual_identity_is_exact": true,
+    "gain_has_exact_normal_equation_identity": true,
+    "moving_prior_needs_additional_rhs_correction": true,
+    "old_residual_is_not_automatically_repaired": true,
+    "positive_downdate_can_amplify_inverse_by_2_to_24": true,
+    "preserved_residual_has_nonincreasing_fixed_prior_gap": true,
+    "six_append_orders_match_one_batch_objective": true,
+    "updated_inverse_is_exact_on_both_sides": true,
+    "zero_and_negative_downdate_denominators_refused": true
+  },
+  "decay": {
+    "fixed_regularizer_W": [
+      [
+        "316/1983",
+        "-5093/7932",
+        "12035/7932"
+      ],
+      [
+        "527/1983",
+        "15911/7932",
+        "-9743/7932"
+      ]
+    ],
+    "gamma": "2/3",
+    "naive_error_squared": "4577377279/240797649204"
+  },
+  "downdate": {
+    "admitted_denominator": "30/73",
+    "near_boundary_denominator": "1/16777216",
+    "near_boundary_inverse": [
+      [
+        "16777216",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "refusals": [
+      {
+        "reason": "nonpositive rank-one denominator",
+        "weight": "-1"
+      },
+      {
+        "reason": "nonpositive rank-one denominator",
+        "weight": "-2"
+      }
+    ]
+  },
+  "evidence_class": "mathematical_toy_validation",
+  "helper_sha256": "0061b463c204ea60c21b3a739e7d4b40bba3a0726f2b01d13a2707bf680829e3",
+  "incoming": [
+    [
+      "3/4",
+      [
+        [
+          "2"
+        ],
+        [
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "3/2"
+        ],
+        [
+          "-2"
+        ]
+      ]
+    ],
+    [
+      "1",
+      [
+        [
+          "0"
+        ],
+        [
+          "3"
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "1"
+        ],
+        [
+          "2"
+        ]
+      ]
+    ],
+    [
+      "2/3",
+      [
+        [
+          "1"
+        ],
+        [
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "-2"
+        ],
+        [
+          "0"
+        ]
+      ]
+    ]
+  ],
+  "initial_A": [
+    [
+      "4",
+      "-4",
+      "-3/2"
+    ],
+    [
+      "-4",
+      "19/2",
+      "4"
+    ],
+    [
+      "-3/2",
+      "4",
+      "4"
+    ]
+  ],
+  "initial_B": [
+    [
+      "5/2",
+      "-3/2",
+      "4"
+    ],
+    [
+      "-13/2",
+      "57/4",
+      "5/2"
+    ]
+  ],
+  "initial_W": [
+    [
+      "88/135",
+      "-19/27",
+      "263/135"
+    ],
+    [
+      "-13/135",
+      "113/54",
+      "-203/135"
+    ]
+  ],
+  "limits": [
+    "No Rust learner, current permission, durable row membership, provider or model is executed.",
+    "This exact-arithmetic oracle does not qualify FP64 stability, production Q24 artifacts or throughput.",
+    "The Q24 fixture rounds exact rational coefficients halfway away from zero; it does not simulate FP64 solve error.",
+    "These checks do not rerun or extend the count of the prior 13 compatibility fixtures."
+  ],
+  "moving_prior": {
+    "corrected_W": [
+      [
+        "88/219",
+        "-107/219",
+        "619/438"
+      ],
+      [
+        "109/2628",
+        "2339/1314",
+        "-610/657"
+      ]
+    ],
+    "delta": [
+      [
+        "1/2",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1/2",
+        "1/4"
+      ]
+    ],
+    "uncorrected_error_squared": "645851/2302128"
+  },
+  "old_observations": [
+    [
+      "1/2",
+      [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "2"
+        ],
+        [
+          "-1"
+        ]
+      ]
+    ],
+    [
+      "2",
+      [
+        [
+          "-1"
+        ],
+        [
+          "2"
+        ],
+        [
+          "1"
+        ]
+      ],
+      [
+        [
+          "0"
+        ],
+        [
+          "3"
+        ]
+      ]
+    ]
+  ],
+  "permutations": [
+    {
+      "exact_batch_match": true,
+      "order": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "exact_batch_match": true,
+      "order": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "exact_batch_match": true,
+      "order": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "exact_batch_match": true,
+      "order": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "exact_batch_match": true,
+      "order": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "exact_batch_match": true,
+      "order": [
+        2,
+        1,
+        0
+      ]
+    }
+  ],
+  "prior": [
+    [
+      "1",
+      "-1",
+      "2"
+    ],
+    [
+      "0",
+      "3/2",
+      "-2"
+    ]
+  ],
+  "rank_one_W": [
+    [
+      "223/1314",
+      "-851/1314",
+      "1000/657"
+    ],
+    [
+      "335/1314",
+      "1348/657",
+      "-784/657"
+    ]
+  ],
+  "rank_one_denominator": "73/30",
+  "residual_case": {
+    "actual_combined_residual": [
+      [
+        "-231307/33554432",
+        "784737/67108864",
+        "163423/67108864"
+      ],
+      [
+        "316927/33554432",
+        "-503753/33554432",
+        "-63995/16777216"
+      ]
+    ],
+    "after_exact_gain": [
+      [
+        "1/256",
+        "-1/256",
+        "-3/2048"
+      ],
+      [
+        "13/8192",
+        "-15/4096",
+        "-1/1024"
+      ]
+    ],
+    "before": [
+      [
+        "1/256",
+        "-1/256",
+        "-3/2048"
+      ],
+      [
+        "13/8192",
+        "-15/4096",
+        "-1/1024"
+      ]
+    ],
+    "gain_residual": [
+      [
+        "9/2048",
+        "-13/2048",
+        "-13/8192"
+      ]
+    ],
+    "gap_after": "135/33554432",
+    "gap_before": "45/8388608",
+    "q24_rounding_error": [
+      [
+        "-7/18371051520",
+        "449/18371051520",
+        "59/2755657728"
+      ],
+      [
+        "39/6123683840",
+        "-103/6123683840",
+        "-305/11022630912"
+      ]
+    ]
+  },
+  "ridge": "3/2",
+  "schema": "exact-online-ridge-recurrence-v1",
+  "script_sha256": "25e28acf2ba2e0f24723668ef118bb186d1e9046962752d52eefb95ab60090f6"
+}

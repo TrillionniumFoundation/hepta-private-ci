@@ -9,7 +9,9 @@
 // Compatibility exports of the sole server-side extension implementation.
 use codex_hepta_prompt_extension as runtime_prompt;
 mod execution_contract;
+mod execution_core;
 mod wire;
+pub use execution_core::canonical_codex_intent_v1;
 
 /// Owner-bound, bounded HMI attachment to an existing App Server thread.
 pub mod hmi;
@@ -40,6 +42,7 @@ pub use wire::CODEX_OPERATION_INTENT_WIRE_PRODUCER_V2;
 
 pub use execution_contract::CellExecutionIntentV1;
 pub use execution_contract::CodexTurnBindingV1;
+pub use execution_contract::EXECUTION_CONTRACT_VERSION_V1;
 pub use execution_contract::ExecutionContractError;
 pub use execution_contract::ExecutionIntentKindV1;
 pub use execution_contract::ExecutionReceiptV1;
@@ -52,6 +55,19 @@ pub use execution_contract::RuntimeExecutionError;
 pub use execution_contract::RuntimeReceiptV1;
 pub use execution_contract::RuntimeToolIntentV1;
 pub use execution_contract::ToolOutcomeV1;
+pub use execution_contract::execute_native_tool_intent;
+pub use runtime_prompt::ContextCompilerRuntimeAttachmentMetadataV2;
+pub use runtime_prompt::ContextCompilerRuntimeAttachmentV2;
+pub use runtime_prompt::ContextCompilerRuntimeDispatchFutureV2;
+pub use runtime_prompt::ContextCompilerRuntimeDispatchV2;
+pub use runtime_prompt::ContextCompilerRuntimeFinalUseFutureV2;
+pub use runtime_prompt::ContextCompilerRuntimeFinalUseV2;
+pub use runtime_prompt::ContextCompilerRuntimeHostErrorV2;
+pub use runtime_prompt::ContextCompilerRuntimeHostV2;
+pub use runtime_prompt::ContextCompilerRuntimePrepareFutureV2;
+pub use runtime_prompt::ContextCompilerRuntimePrepareRequestV2;
+pub use runtime_prompt::ContextCompilerRuntimeRecordFutureV2;
+pub use runtime_prompt::ContextCompilerRuntimeTerminalV2;
 pub use runtime_prompt::PromptRuntimeAttachmentV1;
 pub use runtime_prompt::PromptRuntimeDeveloperFragmentV1;
 pub use runtime_prompt::PromptRuntimeDispatchFuture;
@@ -59,6 +75,7 @@ pub use runtime_prompt::PromptRuntimeDispatchRecordV1;
 pub use runtime_prompt::PromptRuntimeError;
 pub use runtime_prompt::PromptRuntimeHost;
 pub use runtime_prompt::PromptRuntimeHostError;
+pub use runtime_prompt::PromptRuntimeMode;
 pub use runtime_prompt::PromptRuntimePrepareFuture;
 pub use runtime_prompt::PromptRuntimePrepareRequest;
 pub use runtime_prompt::PromptRuntimeRecordFuture;
@@ -73,8 +90,9 @@ pub use wire::codex_operation_intent_wire_schema_v2;
 pub use wire::decode_codex_operation_intent_wire_v2;
 pub use wire::encode_codex_operation_intent_wire_v2;
 
-const MAX_APP_SERVER_VERSION_BYTES: usize = 128;
-pub const APP_SERVER_V2_PROTOCOL_ID: &str = "codex.app-server.v2";
+const MAX_APP_SERVER_VERSION_BYTES: usize =
+    codex_hepta_types::MAX_CODEX_APP_SERVER_VERSION_BYTES_V1;
+pub const APP_SERVER_V2_PROTOCOL_ID: &str = codex_hepta_types::CODEX_APP_SERVER_V2_PROTOCOL_ID_V1;
 pub const TURN_START_METHOD_ID: &str = "turn.start";
 pub const TURN_START_RPC_METHOD: &str = "turn/start";
 pub const THREAD_READ_RPC_METHOD: &str = "thread/read";
@@ -288,11 +306,11 @@ pub fn adapt_request(
     Ok(receipt(
         &intent,
         request_digest,
-        None,
-        None,
+        /*turn_id*/ None,
+        /*correlation_digest*/ None,
         AdapterStatus::Indeterminate,
         RetryPosture::ReconcileSameOperation,
-        None,
+        /*response_digest*/ None,
     ))
 }
 
@@ -349,8 +367,8 @@ pub fn adapt_observed_server_rejection(
     Ok(receipt(
         intent,
         request_digest,
-        None,
-        None,
+        /*turn_id*/ None,
+        /*correlation_digest*/ None,
         status,
         retry_posture,
         Some(response_digest),

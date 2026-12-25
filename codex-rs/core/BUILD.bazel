@@ -32,6 +32,7 @@ codex_rust_crate(
     ),
     crate_name = "codex_core",
     extra_binaries = [
+        "//codex-rs/test-binary-support:codex-test-helper",
         "//codex-rs/bwrap:bwrap",
         "//codex-rs/code-mode-host:codex-code-mode-host",
         "//codex-rs/linux-sandbox:codex-linux-sandbox",
@@ -41,8 +42,25 @@ codex_rust_crate(
         "//codex-rs/windows-sandbox-rs:codex-command-runner",
         "//codex-rs/windows-sandbox-rs:codex-windows-sandbox-setup",
     ],
+    extra_binaries_non_windows = [
+        "//codex-rs/shell-escalation:codex-execve-wrapper",
+    ],
     integration_compile_data_extra = ["src/guardian/node_repl_policy.md"],
+    integration_test_dependency_replacements_by_test = {
+        "source16d_client_original": {
+            "//codex-rs/core/tests/common:common": "//codex-rs/core/tests/common:common-source16d-client-v1",
+        },
+    },
+    integration_test_extra_binaries = {
+        "source16d_client_original": ["//codex-rs/cli:codex-source16d-qualification"],
+    },
+    integration_test_library_targets = {
+        "core-source16d_client_original-test": ":core-source16d-client-v1-lib",
+    },
     integration_test_timeout = "long",
+    opt_in_binary_features = {
+        "source16d-client-v1": [],
+    },
     run_tests_with_wine_exec = True,
     rustc_env = {
         # Keep manifest-root path lookups inside the Bazel execroot for code
@@ -79,6 +97,15 @@ codex_rust_crate(
         "@platforms//os:macos": 1,
         "//conditions:default": 0,
     }),
+    unit_test_dependency_replacements = {
+        "//codex-rs/core/tests/common:common": "//codex-rs/core/tests/common:common-source16d-client-v1",
+    },
+    # Keep source-built helpers available to the unit-test executable.
+    unit_test_extra_binaries = [
+        "//codex-rs/cli:codex",
+        "//codex-rs/code-mode-host:codex-code-mode-host",
+    ],
+    unit_test_features = ["source16d-client-v1"],
     unit_test_timeout = "long",
 )
 
@@ -89,4 +116,33 @@ exports_files(
         "src/thread_manager_tests.rs",
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
+)
+
+# Nominal test support must consume the same explicit own-library variant.
+alias(
+    name = "core-source16d-client-v1",
+    actual = ":core-source16d-client-v1-lib",
+    visibility = [
+        "//codex-rs/app-server:__pkg__",
+        "//codex-rs/app-server-client:__pkg__",
+        "//codex-rs/app-server-transport:__pkg__",
+        "//codex-rs/chatgpt:__pkg__",
+        "//codex-rs/cloud-config:__pkg__",
+        "//codex-rs/core/tests/common:__pkg__",
+        "//codex-rs/exec:__pkg__",
+        "//codex-rs/ext/agent:__pkg__",
+        "//codex-rs/ext/goal:__pkg__",
+        "//codex-rs/ext/guardian-v2:__pkg__",
+        "//codex-rs/ext/history-notes:__pkg__",
+        "//codex-rs/ext/image-generation:__pkg__",
+        "//codex-rs/ext/mcp:__pkg__",
+        "//codex-rs/ext/memories:__pkg__",
+        "//codex-rs/ext/queue:__pkg__",
+        "//codex-rs/ext/web-search:__pkg__",
+        "//codex-rs/external-agent-migration:__pkg__",
+        "//codex-rs/lmstudio:__pkg__",
+        "//codex-rs/memories/write:__pkg__",
+        "//codex-rs/ollama:__pkg__",
+        "//codex-rs/utils/oss:__pkg__",
+    ],
 )

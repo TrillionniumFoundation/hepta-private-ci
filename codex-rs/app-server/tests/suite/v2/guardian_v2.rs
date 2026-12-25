@@ -41,7 +41,6 @@ use core_test_support::skip_if_no_network;
 use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
-use tempfile::TempDir;
 use test_case::test_case;
 use tokio::net::TcpListener;
 use tokio::sync::Notify;
@@ -406,7 +405,7 @@ async fn guardian_v2_routes_scoped_tool_approvals(
     });
     let (mcp_server_url, mcp_server_handle) = start_mcp_server().await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let (reviewer_config, requested_reviewer) = match requirement {
         ModelReviewRequirement::Optional => (
             "approvals_reviewer = \"auto_review\"",

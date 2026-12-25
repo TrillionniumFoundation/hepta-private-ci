@@ -34,8 +34,8 @@ fn plan() -> CellSplitPlanV1 {
         no_change_baseline_digest: digest(b"frozen no-change"),
         evaluation_dataset_digest: digest(b"held-out dataset"),
         minimum_future_window_micros: 1_000_000,
-        predecessor_generation: generation(7),
-        child_generation: generation(8),
+        predecessor_generation: generation(/*value*/ 7),
+        child_generation: generation(/*value*/ 8),
         predecessor_artifact_digest: digest(b"old artifact"),
         child_artifact_digest: digest(b"new artifact"),
         state_migration_digest: digest(b"migration"),
@@ -754,3 +754,6 @@ fn recovery_rejects_oversized_journal_without_mutating_it() {
         MAX_LEDGER_SIZE as u64 + 1
     );
 }
+
+#[path = "cell_split_owner_source16d_corruption_tests.rs"]
+mod source16d_corruption;

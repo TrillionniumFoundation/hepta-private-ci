@@ -1,0 +1,1154 @@
+{
+  "passed": true,
+  "verifier_sha256": "e9567e19a20218719c598313f57c43ddeb6cd661c8fed64161cea4cd42f716a7",
+  "generation_or_fitting_performed": false,
+  "scope": "Saved feature integrity/sharing and independently implemented head arithmetic; no independent PDE replay.",
+  "fp32_envelope": {
+    "unit_roundoff": 5.960464477539063e-08,
+    "gamma128_plus_fp64_gamma128": 7.62945275356586e-06,
+    "assumptions": "IEEE FP32 normal arithmetic or gradual underflow, no overflow; finite archive values."
+  },
+  "source_count": 23,
+  "fit_heads": 54,
+  "fit_scalar_predictions": 124416,
+  "candidate_seal_sha256": "c94c888de1a9ea202e26c33ed3474a8e41c77fddff15fa090160b2107ea5198b",
+  "fit_checks": [
+    {
+      "seed": 860201,
+      "arm": "hcsn",
+      "coefficient_norm": 707.1061131790447,
+      "conditional_raw_slope_max": 891.3056336160153,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 5.820558945934806e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.0057065979063341465,
+          "maximum_envelope_fraction": 0.00010248877377929584
+        },
+        {
+          "maximum_reference_error": 5.249562191611545e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.0057039350518560275,
+          "maximum_envelope_fraction": 9.282952040265326e-05
+        }
+      ]
+    },
+    {
+      "seed": 860201,
+      "arm": "financial_polynomial",
+      "coefficient_norm": 707.1060996744136,
+      "conditional_raw_slope_max": 849.2431803192712,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 5.52904883210914e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.012120753162544724,
+          "maximum_envelope_fraction": 4.563965313221778e-05
+        },
+        {
+          "maximum_reference_error": 4.972484748400063e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.012120084415439136,
+          "maximum_envelope_fraction": 4.106648369748954e-05
+        }
+      ]
+    },
+    {
+      "seed": 860201,
+      "arm": "generic_financial",
+      "coefficient_norm": 707.1061081635735,
+      "conditional_raw_slope_max": 896.8576343959585,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 7.720922132747887e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.014448398771457602,
+          "maximum_envelope_fraction": 5.349245547610909e-05
+        },
+        {
+          "maximum_reference_error": 7.321950458161197e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.014445892677675263,
+          "maximum_envelope_fraction": 5.07656889561072e-05
+        }
+      ]
+    },
+    {
+      "seed": 860201,
+      "arm": "generic_polynomial",
+      "coefficient_norm": 707.106106640697,
+      "conditional_raw_slope_max": 967.635542837255,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 7.248586193497886e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.017514204549162367,
+          "maximum_envelope_fraction": 4.141173371000833e-05
+        },
+        {
+          "maximum_reference_error": 6.512641368416894e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.017514145794766903,
+          "maximum_envelope_fraction": 3.719755283449599e-05
+        }
+      ]
+    },
+    {
+      "seed": 860201,
+      "arm": "affine_financial",
+      "coefficient_norm": 707.1060968746219,
+      "conditional_raw_slope_max": 883.1146238361421,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 1.601781225435417e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.02128661790814325,
+          "maximum_envelope_fraction": 7.646753299349539e-05
+        },
+        {
+          "maximum_reference_error": 1.1860599804514038e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.02128598334517314,
+          "maximum_envelope_fraction": 5.598733298130057e-05
+        }
+      ]
+    },
+    {
+      "seed": 860201,
+      "arm": "affine_polynomial",
+      "coefficient_norm": 707.1067793056383,
+      "conditional_raw_slope_max": 925.4940774291181,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 9.369913149814835e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.009950495435161563,
+          "maximum_envelope_fraction": 9.431290463671335e-05
+        },
+        {
+          "maximum_reference_error": 8.14274039750984e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.009950060196372146,
+          "maximum_envelope_fraction": 8.207009101705768e-05
+        }
+      ]
+    },
+    {
+      "seed": 860201,
+      "arm": "quadratic_financial",
+      "coefficient_norm": 707.1067770474594,
+      "conditional_raw_slope_max": 884.3215049112978,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 6.63758996433117e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.008392698851689884,
+          "maximum_envelope_fraction": 7.919532238534069e-05
+        },
+        {
+          "maximum_reference_error": 6.919636343916125e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.008392228516292713,
+          "maximum_envelope_fraction": 8.270219260290793e-05
+        }
+      ]
+    },
+    {
+      "seed": 860201,
+      "arm": "quadratic_polynomial",
+      "coefficient_norm": 707.1061112988247,
+      "conditional_raw_slope_max": 914.3201262636804,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 7.44976484057247e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.012726740217504256,
+          "maximum_envelope_fraction": 5.92222292104059e-05
+        },
+        {
+          "maximum_reference_error": 6.503365594934252e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.012726558543592436,
+          "maximum_envelope_fraction": 5.1129252419487775e-05
+        }
+      ]
+    },
+    {
+      "seed": 860201,
+      "arm": "tanh",
+      "coefficient_norm": 707.1067730919193,
+      "conditional_raw_slope_max": 871.9010237041485,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 3.4949918212845432e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.010335884019235228,
+          "maximum_envelope_fraction": 0.0003391108232596282
+        },
+        {
+          "maximum_reference_error": 3.3832264367816833e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01033479049277432,
+          "maximum_envelope_fraction": 0.00032796356328582984
+        }
+      ]
+    },
+    {
+      "seed": 860203,
+      "arm": "hcsn",
+      "coefficient_norm": 707.1061090527378,
+      "conditional_raw_slope_max": 770.3834559822828,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 8.971401848079097e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.006540747628074982,
+          "maximum_envelope_fraction": 0.00013838484652388798
+        },
+        {
+          "maximum_reference_error": 1.087787146136776e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.0065412201159526975,
+          "maximum_envelope_fraction": 0.00016785927211688485
+        }
+      ]
+    },
+    {
+      "seed": 860203,
+      "arm": "financial_polynomial",
+      "coefficient_norm": 707.1061137352768,
+      "conditional_raw_slope_max": 787.8872082654734,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 6.02458746445933e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.013156426237424258,
+          "maximum_envelope_fraction": 4.58093176470814e-05
+        },
+        {
+          "maximum_reference_error": 5.805072627040886e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.013155229056943206,
+          "maximum_envelope_fraction": 4.415516205987959e-05
+        }
+      ]
+    },
+    {
+      "seed": 860203,
+      "arm": "generic_financial",
+      "coefficient_norm": 707.1067776002301,
+      "conditional_raw_slope_max": 761.765909863426,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 6.976430673155676e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01495403455247922,
+          "maximum_envelope_fraction": 4.683899650859688e-05
+        },
+        {
+          "maximum_reference_error": 6.07508942929158e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.0149546978377264,
+          "maximum_envelope_fraction": 4.082209877584683e-05
+        }
+      ]
+    },
+    {
+      "seed": 860203,
+      "arm": "generic_polynomial",
+      "coefficient_norm": 707.1061168010516,
+      "conditional_raw_slope_max": 816.3970122388706,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 4.623777000167806e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01766813816196335,
+          "maximum_envelope_fraction": 2.6203064732428137e-05
+        },
+        {
+          "maximum_reference_error": 4.2899314633970675e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.017667900169869143,
+          "maximum_envelope_fraction": 2.4282620795371705e-05
+        }
+      ]
+    },
+    {
+      "seed": 860203,
+      "arm": "affine_financial",
+      "coefficient_norm": 707.1067787725758,
+      "conditional_raw_slope_max": 720.9923739044934,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 7.6413990424129e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01763546009899891,
+          "maximum_envelope_fraction": 4.344865465536429e-05
+        },
+        {
+          "maximum_reference_error": 7.856833486030723e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.017636318050850953,
+          "maximum_envelope_fraction": 4.465122998771138e-05
+        }
+      ]
+    },
+    {
+      "seed": 860203,
+      "arm": "affine_polynomial",
+      "coefficient_norm": 707.1061023848513,
+      "conditional_raw_slope_max": 837.0604241102832,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 4.5835657158654897e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.007919140009517774,
+          "maximum_envelope_fraction": 5.7990399382290814e-05
+        },
+        {
+          "maximum_reference_error": 4.7041241169054615e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.007919659085565326,
+          "maximum_envelope_fraction": 5.953810840204906e-05
+        }
+      ]
+    },
+    {
+      "seed": 860203,
+      "arm": "quadratic_financial",
+      "coefficient_norm": 707.1061057877533,
+      "conditional_raw_slope_max": 877.9228101389817,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 1.035626766565656e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.008903822650184036,
+          "maximum_envelope_fraction": 0.00011814630081918379
+        },
+        {
+          "maximum_reference_error": 9.11688425198065e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.008903365780784791,
+          "maximum_envelope_fraction": 0.00010256259290341736
+        }
+      ]
+    },
+    {
+      "seed": 860203,
+      "arm": "quadratic_polynomial",
+      "coefficient_norm": 707.106102576829,
+      "conditional_raw_slope_max": 864.7063815547884,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 7.146473453012447e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.011404589244932881,
+          "maximum_envelope_fraction": 6.283907595770127e-05
+        },
+        {
+          "maximum_reference_error": 5.940716552021996e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01140342884134745,
+          "maximum_envelope_fraction": 5.213863552656427e-05
+        }
+      ]
+    },
+    {
+      "seed": 860203,
+      "arm": "tanh",
+      "coefficient_norm": 707.1061099506237,
+      "conditional_raw_slope_max": 793.2603288707235,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 1.384365534207177e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.008414285081719411,
+          "maximum_envelope_fraction": 0.00016661112628230793
+        },
+        {
+          "maximum_reference_error": 1.2456562448193154e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.008410482690732307,
+          "maximum_envelope_fraction": 0.0001503481792787075
+        }
+      ]
+    },
+    {
+      "seed": 860209,
+      "arm": "hcsn",
+      "coefficient_norm": 707.106778036994,
+      "conditional_raw_slope_max": 858.9690042514691,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 4.853343420485601e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.006288793109875895,
+          "maximum_envelope_fraction": 7.739529114741306e-05
+        },
+        {
+          "maximum_reference_error": 6.838625612459737e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.006287387953999316,
+          "maximum_envelope_fraction": 0.00010886391774076841
+        }
+      ]
+    },
+    {
+      "seed": 860209,
+      "arm": "financial_polynomial",
+      "coefficient_norm": 707.1061099858589,
+      "conditional_raw_slope_max": 876.5505736763123,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 4.559993482811109e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01249049299796581,
+          "maximum_envelope_fraction": 3.6523634258030905e-05
+        },
+        {
+          "maximum_reference_error": 3.987758749879333e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01249108396790773,
+          "maximum_envelope_fraction": 3.197335455308202e-05
+        }
+      ]
+    },
+    {
+      "seed": 860209,
+      "arm": "generic_financial",
+      "coefficient_norm": 707.1061069558988,
+      "conditional_raw_slope_max": 802.5095258146399,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 4.806377991162236e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.015042105247634599,
+          "maximum_envelope_fraction": 3.1968892028933164e-05
+        },
+        {
+          "maximum_reference_error": 4.852051174175642e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.015042524654271106,
+          "maximum_envelope_fraction": 3.23954305900025e-05
+        }
+      ]
+    },
+    {
+      "seed": 860209,
+      "arm": "generic_polynomial",
+      "coefficient_norm": 707.1067802998106,
+      "conditional_raw_slope_max": 853.8137216399374,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 4.926170826813348e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.019401879052429242,
+          "maximum_envelope_fraction": 2.5400302057571285e-05
+        },
+        {
+          "maximum_reference_error": 4.865177705148938e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.019400867194827823,
+          "maximum_envelope_fraction": 2.5091033189032734e-05
+        }
+      ]
+    },
+    {
+      "seed": 860209,
+      "arm": "affine_financial",
+      "coefficient_norm": 707.1061071292582,
+      "conditional_raw_slope_max": 743.1259574507136,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 6.980237463594108e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01629359441871692,
+          "maximum_envelope_fraction": 4.339089498425814e-05
+        },
+        {
+          "maximum_reference_error": 6.677122065257279e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.016295346626758942,
+          "maximum_envelope_fraction": 4.150180941347017e-05
+        }
+      ]
+    },
+    {
+      "seed": 860209,
+      "arm": "affine_polynomial",
+      "coefficient_norm": 707.1067780223715,
+      "conditional_raw_slope_max": 718.3422004649283,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 4.5885226152009295e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.010441917583705865,
+          "maximum_envelope_fraction": 4.4110396689872766e-05
+        },
+        {
+          "maximum_reference_error": 4.811817246874739e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01044175759717542,
+          "maximum_envelope_fraction": 4.608860150584889e-05
+        }
+      ]
+    },
+    {
+      "seed": 860209,
+      "arm": "quadratic_financial",
+      "coefficient_norm": 707.1067792357574,
+      "conditional_raw_slope_max": 861.500540036738,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 5.629663890616143e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.009577299408339722,
+          "maximum_envelope_fraction": 5.896014941576852e-05
+        },
+        {
+          "maximum_reference_error": 6.479525556102317e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.009573971851424123,
+          "maximum_envelope_fraction": 6.774488346358513e-05
+        }
+      ]
+    },
+    {
+      "seed": 860209,
+      "arm": "quadratic_polynomial",
+      "coefficient_norm": 707.1067791553027,
+      "conditional_raw_slope_max": 872.8368777722555,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 5.300915004724516e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.011740998169946821,
+          "maximum_envelope_fraction": 4.5157360815337374e-05
+        },
+        {
+          "maximum_reference_error": 4.874825698664154e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.0117395314815062,
+          "maximum_envelope_fraction": 4.165906522948284e-05
+        }
+      ]
+    },
+    {
+      "seed": 860209,
+      "arm": "tanh",
+      "coefficient_norm": 707.1067739036614,
+      "conditional_raw_slope_max": 894.809785920475,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 1.0568793022969203e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.008221227896784977,
+          "maximum_envelope_fraction": 0.00012991297250174847
+        },
+        {
+          "maximum_reference_error": 8.470714654151834e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.00821740388650923,
+          "maximum_envelope_fraction": 0.00010372951950300684
+        }
+      ]
+    },
+    {
+      "seed": 860213,
+      "arm": "hcsn",
+      "coefficient_norm": 707.1061006846808,
+      "conditional_raw_slope_max": 798.1491841378104,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 6.423238603225911e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.006779764333299673,
+          "maximum_envelope_fraction": 9.599269942056939e-05
+        },
+        {
+          "maximum_reference_error": 7.285323131434041e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.006782122452162757,
+          "maximum_envelope_fraction": 0.00010871590660347471
+        }
+      ]
+    },
+    {
+      "seed": 860213,
+      "arm": "financial_polynomial",
+      "coefficient_norm": 707.1067801423773,
+      "conditional_raw_slope_max": 844.6650004136372,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 6.201866837862724e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.012017474891661476,
+          "maximum_envelope_fraction": 5.198410390171134e-05
+        },
+        {
+          "maximum_reference_error": 4.932805459656464e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01201869764093281,
+          "maximum_envelope_fraction": 4.130598493280347e-05
+        }
+      ]
+    },
+    {
+      "seed": 860213,
+      "arm": "generic_financial",
+      "coefficient_norm": 707.106113887249,
+      "conditional_raw_slope_max": 789.688563149907,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 4.582996577795484e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.014742170303921057,
+          "maximum_envelope_fraction": 3.110223480726816e-05
+        },
+        {
+          "maximum_reference_error": 4.4754617745113023e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.014742856809865292,
+          "maximum_envelope_fraction": 3.038740478866768e-05
+        }
+      ]
+    },
+    {
+      "seed": 860213,
+      "arm": "generic_polynomial",
+      "coefficient_norm": 707.1067806036837,
+      "conditional_raw_slope_max": 938.0679389512942,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 3.3092615359109345e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01671564344222631,
+          "maximum_envelope_fraction": 1.9830320685317546e-05
+        },
+        {
+          "maximum_reference_error": 2.745812009985471e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.016714498264748544,
+          "maximum_envelope_fraction": 1.644104113969729e-05
+        }
+      ]
+    },
+    {
+      "seed": 860213,
+      "arm": "affine_financial",
+      "coefficient_norm": 707.1061003457587,
+      "conditional_raw_slope_max": 866.2503852416469,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 8.283465726677264e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.017574023992681327,
+          "maximum_envelope_fraction": 4.741314136643849e-05
+        },
+        {
+          "maximum_reference_error": 8.113725327163479e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01757144245847888,
+          "maximum_envelope_fraction": 4.643762135729147e-05
+        }
+      ]
+    },
+    {
+      "seed": 860213,
+      "arm": "affine_polynomial",
+      "coefficient_norm": 707.1061002455184,
+      "conditional_raw_slope_max": 937.3248064821895,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 6.420254228256539e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.009794651544996919,
+          "maximum_envelope_fraction": 6.63764069160233e-05
+        },
+        {
+          "maximum_reference_error": 5.375977278898603e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.009794489080675877,
+          "maximum_envelope_fraction": 5.557949229500904e-05
+        }
+      ]
+    },
+    {
+      "seed": 860213,
+      "arm": "quadratic_financial",
+      "coefficient_norm": 707.1060992348642,
+      "conditional_raw_slope_max": 817.0030521060306,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 6.072627083408833e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.00820937521507466,
+          "maximum_envelope_fraction": 7.410281746975628e-05
+        },
+        {
+          "maximum_reference_error": 6.585467871023098e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.008211288644290202,
+          "maximum_envelope_fraction": 8.075528488259104e-05
+        }
+      ]
+    },
+    {
+      "seed": 860213,
+      "arm": "quadratic_polynomial",
+      "coefficient_norm": 707.1067796535398,
+      "conditional_raw_slope_max": 744.7893714942142,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 6.44960619133883e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.013710409470546784,
+          "maximum_envelope_fraction": 4.7172939954167935e-05
+        },
+        {
+          "maximum_reference_error": 4.740977683770353e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.013712148497236022,
+          "maximum_envelope_fraction": 3.467313427279435e-05
+        }
+      ]
+    },
+    {
+      "seed": 860213,
+      "arm": "tanh",
+      "coefficient_norm": 707.1067790875163,
+      "conditional_raw_slope_max": 977.00520391702,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 2.873988143470285e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.00872249887334139,
+          "maximum_envelope_fraction": 0.00036036910124423937
+        },
+        {
+          "maximum_reference_error": 2.5474794647095678e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.008720232351890468,
+          "maximum_envelope_fraction": 0.00029711563359546795
+        }
+      ]
+    },
+    {
+      "seed": 860221,
+      "arm": "hcsn",
+      "coefficient_norm": 707.1061060035199,
+      "conditional_raw_slope_max": 831.1301952346754,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 7.729914601739551e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.006152621942758429,
+          "maximum_envelope_fraction": 0.0001258380547223389
+        },
+        {
+          "maximum_reference_error": 8.152985051523842e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.006151554575138669,
+          "maximum_envelope_fraction": 0.00013274629493845427
+        }
+      ]
+    },
+    {
+      "seed": 860221,
+      "arm": "financial_polynomial",
+      "coefficient_norm": 707.106780662056,
+      "conditional_raw_slope_max": 821.8031877195983,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 9.278190188366509e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.012747239823948382,
+          "maximum_envelope_fraction": 7.284034073425513e-05
+        },
+        {
+          "maximum_reference_error": 8.816274239542565e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01274523208761497,
+          "maximum_envelope_fraction": 6.930294219439113e-05
+        }
+      ]
+    },
+    {
+      "seed": 860221,
+      "arm": "generic_financial",
+      "coefficient_norm": 707.1061158973874,
+      "conditional_raw_slope_max": 777.3753224840335,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 9.532857653260507e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.014633166303543272,
+          "maximum_envelope_fraction": 6.519615074258652e-05
+        },
+        {
+          "maximum_reference_error": 8.824010900854162e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.014631308080154781,
+          "maximum_envelope_fraction": 6.031733272567405e-05
+        }
+      ]
+    },
+    {
+      "seed": 860221,
+      "arm": "generic_polynomial",
+      "coefficient_norm": 707.1060963785294,
+      "conditional_raw_slope_max": 756.7133487490034,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 5.38316587750387e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.018036970914099008,
+          "maximum_envelope_fraction": 2.994972144128909e-05
+        },
+        {
+          "maximum_reference_error": 5.440234092102259e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.018036112388590365,
+          "maximum_envelope_fraction": 3.0287137046497817e-05
+        }
+      ]
+    },
+    {
+      "seed": 860221,
+      "arm": "affine_financial",
+      "coefficient_norm": 707.106114187817,
+      "conditional_raw_slope_max": 747.2151537003585,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 7.792493716962667e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01985074611105449,
+          "maximum_envelope_fraction": 3.9511475754079824e-05
+        },
+        {
+          "maximum_reference_error": 9.402009961689828e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.019852475237237613,
+          "maximum_envelope_fraction": 4.755794686602682e-05
+        }
+      ]
+    },
+    {
+      "seed": 860221,
+      "arm": "affine_polynomial",
+      "coefficient_norm": 707.1067790915453,
+      "conditional_raw_slope_max": 721.281156893288,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 6.3548025264204e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.008619698288125806,
+          "maximum_envelope_fraction": 7.379032143423147e-05
+        },
+        {
+          "maximum_reference_error": 4.944732467926372e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.008619383139423007,
+          "maximum_envelope_fraction": 5.751814693271524e-05
+        }
+      ]
+    },
+    {
+      "seed": 860221,
+      "arm": "quadratic_financial",
+      "coefficient_norm": 707.106107596592,
+      "conditional_raw_slope_max": 775.7213201903267,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 8.078440592029779e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.00947894637611018,
+          "maximum_envelope_fraction": 8.552610839062763e-05
+        },
+        {
+          "maximum_reference_error": 6.765157949395473e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.009478810410973005,
+          "maximum_envelope_fraction": 7.169639558833288e-05
+        }
+      ]
+    },
+    {
+      "seed": 860221,
+      "arm": "quadratic_polynomial",
+      "coefficient_norm": 707.106104256414,
+      "conditional_raw_slope_max": 790.20760969031,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 4.5981063978572934e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.013991925128013371,
+          "maximum_envelope_fraction": 3.297188377484848e-05
+        },
+        {
+          "maximum_reference_error": 4.428190721883496e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.013990798176378787,
+          "maximum_envelope_fraction": 3.178817722179788e-05
+        }
+      ]
+    },
+    {
+      "seed": 860221,
+      "arm": "tanh",
+      "coefficient_norm": 707.1067761615286,
+      "conditional_raw_slope_max": 765.3014842916402,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 3.327918538964525e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.008691566017483984,
+          "maximum_envelope_fraction": 0.00038367428439199034
+        },
+        {
+          "maximum_reference_error": 2.6528067866848914e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.008694510025410523,
+          "maximum_envelope_fraction": 0.0003255956378512496
+        }
+      ]
+    },
+    {
+      "seed": 860239,
+      "arm": "hcsn",
+      "coefficient_norm": 707.1061158139916,
+      "conditional_raw_slope_max": 957.3296099023571,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 3.233139107550187e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.005923097894518619,
+          "maximum_envelope_fraction": 5.4618765026267675e-05
+        },
+        {
+          "maximum_reference_error": 2.968436038086608e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.005923460622252209,
+          "maximum_envelope_fraction": 5.01886000443797e-05
+        }
+      ]
+    },
+    {
+      "seed": 860239,
+      "arm": "financial_polynomial",
+      "coefficient_norm": 707.106104597786,
+      "conditional_raw_slope_max": 932.0264616090363,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 2.857744729745093e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.011471643811038077,
+          "maximum_envelope_fraction": 2.4977155652821248e-05
+        },
+        {
+          "maximum_reference_error": 2.5616894516744537e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.011471546395108032,
+          "maximum_envelope_fraction": 2.2383063237539888e-05
+        }
+      ]
+    },
+    {
+      "seed": 860239,
+      "arm": "generic_financial",
+      "coefficient_norm": 707.1067789564543,
+      "conditional_raw_slope_max": 951.1375587362261,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 3.425021364300562e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.016147620599232245,
+          "maximum_envelope_fraction": 2.1370280368638608e-05
+        },
+        {
+          "maximum_reference_error": 3.998943898242402e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01614847176859558,
+          "maximum_envelope_fraction": 2.4957962592429416e-05
+        }
+      ]
+    },
+    {
+      "seed": 860239,
+      "arm": "generic_polynomial",
+      "coefficient_norm": 707.1061067621622,
+      "conditional_raw_slope_max": 967.710239204226,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 4.939215130228547e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.018766479717992765,
+          "maximum_envelope_fraction": 2.639070357726822e-05
+        },
+        {
+          "maximum_reference_error": 3.129946155588925e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.018767079473761657,
+          "maximum_envelope_fraction": 1.672306877305224e-05
+        }
+      ]
+    },
+    {
+      "seed": 860239,
+      "arm": "affine_financial",
+      "coefficient_norm": 707.1060943762828,
+      "conditional_raw_slope_max": 941.9469302519717,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 6.090240726175367e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.019391245417233586,
+          "maximum_envelope_fraction": 3.1445679671640774e-05
+        },
+        {
+          "maximum_reference_error": 4.350752751403064e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.019390527083682774,
+          "maximum_envelope_fraction": 2.249800845113525e-05
+        }
+      ]
+    },
+    {
+      "seed": 860239,
+      "arm": "affine_polynomial",
+      "coefficient_norm": 707.1061158416668,
+      "conditional_raw_slope_max": 937.3747156415029,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 4.2637615704776977e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.0069729138972400035,
+          "maximum_envelope_fraction": 6.123823341609496e-05
+        },
+        {
+          "maximum_reference_error": 4.284142770538679e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.006972857100740298,
+          "maximum_envelope_fraction": 6.155536171131643e-05
+        }
+      ]
+    },
+    {
+      "seed": 860239,
+      "arm": "quadratic_financial",
+      "coefficient_norm": 707.1061066899973,
+      "conditional_raw_slope_max": 912.5956429288469,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 5.179701081381438e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.009066227286385292,
+          "maximum_envelope_fraction": 5.744987606649082e-05
+        },
+        {
+          "maximum_reference_error": 4.5600819742475096e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.009066722694167344,
+          "maximum_envelope_fraction": 5.054070366433973e-05
+        }
+      ]
+    },
+    {
+      "seed": 860239,
+      "arm": "quadratic_polynomial",
+      "coefficient_norm": 707.1067780038023,
+      "conditional_raw_slope_max": 953.0813430948617,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 3.822630781913361e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.01374246158734547,
+          "maximum_envelope_fraction": 2.7897352651555728e-05
+        },
+        {
+          "maximum_reference_error": 3.2144766004549297e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.013742937243717309,
+          "maximum_envelope_fraction": 2.3475461134918e-05
+        }
+      ]
+    },
+    {
+      "seed": 860239,
+      "arm": "tanh",
+      "coefficient_norm": 707.1067811032325,
+      "conditional_raw_slope_max": 856.9096693294649,
+      "exact_rational_budget_pass": true,
+      "prediction_checks": [
+        {
+          "maximum_reference_error": 1.2346747644276235e-06,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.011086081725962935,
+          "maximum_envelope_fraction": 0.00011248301183948317
+        },
+        {
+          "maximum_reference_error": 9.470831502378374e-07,
+          "maximum_replay_error": 0.0,
+          "maximum_rounding_envelope": 0.011079942623970796,
+          "maximum_envelope_fraction": 8.621652817949568e-05
+        }
+      ]
+    }
+  ],
+  "solver_scope": "Recorded pre-cast KKT residual checked for admission; unrounded optimizer not archived or refitted.",
+  "phase": "fit_only",
+  "fresh_holdout_loaded": false
+}

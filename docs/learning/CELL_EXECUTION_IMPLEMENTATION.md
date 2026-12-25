@@ -35,6 +35,8 @@ Required fixtures are:
 
 1. shared-encoder output equals the duplicated-encoder output for the same frozen snapshot;
 2. zero-delta adapter output is byte-identical to the no-update baseline;
+   nonzero per-cell parameter deltas must create an exact successor generation;
+   no updated head can run against a predecessor feature snapshot;
 3. state migration preserves a cell's bounded hidden-state digest and generation;
 4. routing is deterministic for a fixed topology snapshot and request digest;
 5. queue admission is bounded and fair across cell scopes;
@@ -43,6 +45,16 @@ Required fixtures are:
 Only after these fixtures pass should the host add feature batching, activation
 batching, reusable immutable buffers, a compatible-model second index, per-scope
 worker lanes and group-commit metrics.
+
+The current `SharedWorkerPoolV1::drain` only increments
+`groups_drained` and `activations_drained`. The original API names
+`groups_prepared` and `activations_prepared` mirror those same scheduling
+counts. It does **not** claim successful
+worker execution, durable metric publication, or a verified external effect.
+`groups_committed` and `activations_committed` remain zero until an
+independently observed production worker commit path is wired. Queue removal
+is not a receipt, and these staging counters do not close the P2 production
+group-commit blocker.
 
 ## P3 — native hepta-runtime fast path
 

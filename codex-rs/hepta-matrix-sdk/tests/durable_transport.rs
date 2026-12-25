@@ -59,6 +59,8 @@ use codex_hepta_matrix_sdk::MatrixRawSendSeal;
 use codex_hepta_matrix_sdk::MatrixSdkPaths;
 use codex_hepta_matrix_sdk::MatrixSendFuture;
 use codex_hepta_matrix_sdk::MatrixSidecarConfig;
+#[cfg(unix)]
+use codex_hepta_matrix_sdk::MatrixSidecarConfigError;
 use codex_hepta_matrix_sdk::MatrixTimelineEvent;
 use codex_hepta_matrix_sdk::MatrixTransportError;
 use codex_hepta_matrix_sdk::OutboxDispatchConfig;
@@ -195,7 +197,7 @@ async fn enqueue_final(
 ) -> TestResult<OutboxRecord> {
     let room_id = room(ALLOWED_ROOM)?;
     let logical_outbox_id = outbox_id(agent_id, &room_id, "thread-1", "turn-1", "item-1", "final");
-    let txn_id = transaction_id(&logical_outbox_id, 1)?;
+    let txn_id = transaction_id(&logical_outbox_id, /*revision*/ 1)?;
     let disposition = store
         .enqueue_outbox(&OutboxDraft {
             logical_outbox_id,
@@ -495,7 +497,7 @@ async fn duplicate_sync_event_is_exactly_idempotent() -> TestResult {
         IngressDisposition::Accepted
     );
     assert_eq!(ingress.ingest(event).await?, IngressDisposition::Duplicate);
-    assert_eq!(store.pending_inbox(10).await?.len(), 1);
+    assert_eq!(store.pending_inbox(/*limit*/ 10).await?.len(), 1);
     assert_eq!(ingress.metrics().accepted, 1);
     assert_eq!(ingress.metrics().duplicate, 1);
     store.close().await;
@@ -543,7 +545,7 @@ async fn exact_room_sender_and_mention_gate_precedes_persistence() -> TestResult
             .await?,
         IngressDisposition::Ignored(IngressIgnoredReason::MissingExplicitMention)
     );
-    assert!(store.pending_inbox(10).await?.is_empty());
+    assert!(store.pending_inbox(/*limit*/ 10).await?.is_empty());
     assert_eq!(ingress.metrics().ignored, 3);
     store.close().await;
     Ok(())
@@ -575,7 +577,7 @@ async fn malformed_remote_event_is_nonfatal_and_does_not_block_the_next_event() 
             .await?,
         IngressDisposition::Accepted
     );
-    assert_eq!(store.pending_inbox(10).await?.len(), 1);
+    assert_eq!(store.pending_inbox(/*limit*/ 10).await?.len(), 1);
     assert!(!ingress.fatal());
     store.close().await;
     Ok(())
@@ -589,8 +591,10 @@ async fn expired_crash_lease_reuses_the_stable_transaction_after_reopen() -> Tes
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
-    let claimed = store.claim_outbox(10, 20, 1).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
+    let claimed = store
+        .claim_outbox(/*now_ms*/ 10, /*lease_ms*/ 20, /*limit*/ 1)
+        .await?;
     assert_eq!(claimed.len(), 1);
     assert_eq!(claimed[0].stable_txn_id, original.stable_txn_id);
     store.close().await;
@@ -611,7 +615,7 @@ async fn expired_crash_lease_reuses_the_stable_transaction_after_reopen() -> Tes
             idle_poll: Duration::from_millis(10),
         },
         &CancellationToken::new(),
-        31,
+        /*now_ms*/ 31,
     )
     .await?;
     assert_eq!(stats.sent, 0);
@@ -656,7 +660,7 @@ async fn retry_preserves_stable_transaction_and_shutdown_is_bounded() -> TestRes
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let transport = FakeTransport::new([
         Err(MatrixTransportError::Retryable),
         Ok(event("$sent-after-retry")?),
@@ -672,9 +676,16 @@ async fn retry_preserves_stable_transaction_and_shutdown_is_bounded() -> TestRes
     let cancel = CancellationToken::new();
 
     assert_eq!(
-        dispatch_outbox_once(&store, &transport, &authorizer, &config, &cancel, 10)
-            .await?
-            .retry_scheduled,
+        dispatch_outbox_once(
+            &store,
+            &transport,
+            &authorizer,
+            &config,
+            &cancel,
+            /*now_ms*/ 10
+        )
+        .await?
+        .retry_scheduled,
         1
     );
     let retry_at = store
@@ -733,7 +744,7 @@ async fn post_send_ack_loss_reuses_txn_and_commits_same_synapse_event_id() -> Te
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let accepted_event_id = event("$synapse-accepted-before-ack-loss")?;
     let transport = PostSendAckLossTransport::new(accepted_event_id.clone());
     let config = OutboxDispatchConfig {
@@ -746,7 +757,15 @@ async fn post_send_ack_loss_reuses_txn_and_commits_same_synapse_event_id() -> Te
     };
     let cancel = CancellationToken::new();
 
-    let first = dispatch_outbox_once(&store, &transport, &authorizer, &config, &cancel, 10).await?;
+    let first = dispatch_outbox_once(
+        &store,
+        &transport,
+        &authorizer,
+        &config,
+        &cancel,
+        /*now_ms*/ 10,
+    )
+    .await?;
     assert_eq!(first.retry_scheduled, 1);
     let after_response_loss = store
         .outbox_for_txn(&original.stable_txn_id)
@@ -775,11 +794,11 @@ async fn post_send_ack_loss_reuses_txn_and_commits_same_synapse_event_id() -> Te
     assert_eq!(accepted.attempts, 2);
     assert_eq!(accepted.sent_event_id, None);
     let first_claim = store
-        .dispatch_authority_claim(&original.stable_txn_id, 1)
+        .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 1)
         .await?
         .ok_or("first authority claim disappeared")?;
     let second_claim = store
-        .dispatch_authority_claim(&original.stable_txn_id, 2)
+        .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 2)
         .await?
         .ok_or("second authority claim disappeared")?;
     assert_ne!(first_claim.grant_id, second_claim.grant_id);
@@ -807,11 +826,11 @@ async fn post_send_ack_loss_reuses_txn_and_commits_same_synapse_event_id() -> Te
 
     let reopened = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
     let reopened_first = reopened
-        .dispatch_authority_claim(&original.stable_txn_id, 1)
+        .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 1)
         .await?
         .ok_or("first authority claim did not survive reopen")?;
     let reopened_second = reopened
-        .dispatch_authority_claim(&original.stable_txn_id, 2)
+        .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 2)
         .await?
         .ok_or("second authority claim did not survive reopen")?;
     assert_eq!(reopened_first.grant_id, first_claim.grant_id);
@@ -828,7 +847,7 @@ async fn sync_echo_after_retry_claim_uses_prior_entered_proof() -> TestResult {
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let transport = FakeTransport::new([Err(MatrixTransportError::ResponseLost)]);
     let config = OutboxDispatchConfig {
         lease_ms: 5_000,
@@ -845,7 +864,7 @@ async fn sync_echo_after_retry_claim_uses_prior_entered_proof() -> TestResult {
         &authorizer,
         &config,
         &CancellationToken::new(),
-        10,
+        /*now_ms*/ 10,
     )
     .await?;
     assert_eq!(first.retry_scheduled, 1);
@@ -859,7 +878,7 @@ async fn sync_echo_after_retry_claim_uses_prior_entered_proof() -> TestResult {
     );
     assert!(
         store
-            .dispatch_authority_claim(&original.stable_txn_id, 1)
+            .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 1)
             .await?
             .is_some(),
         "attempt one must retain its qualified entered-use lineage",
@@ -873,13 +892,15 @@ async fn sync_echo_after_retry_claim_uses_prior_entered_proof() -> TestResult {
         .await?
         .ok_or("scheduled retry disappeared")?
         .next_attempt_at_ms;
-    let retry_claim = store.claim_outbox(retry_at, config.lease_ms, 1).await?;
+    let retry_claim = store
+        .claim_outbox(retry_at, config.lease_ms, /*limit*/ 1)
+        .await?;
     assert_eq!(retry_claim.len(), 1);
     assert_eq!(retry_claim[0].stable_txn_id, original.stable_txn_id);
     assert_eq!(retry_claim[0].attempts, 2);
     assert!(
         store
-            .dispatch_authority_claim(&original.stable_txn_id, 2)
+            .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 2)
             .await?
             .is_none(),
         "attempt two has not crossed final-use verification",
@@ -934,7 +955,7 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let accepted_event_id = event("$after-pre-io-crashes")?;
     let transport = FakeTransport::new([Ok(accepted_event_id)]);
     let config = OutboxDispatchConfig {
@@ -948,10 +969,16 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
 
     // Cut 1: the sender has pinned immutable content/scope and consumed the
     // grant nonce, but Matrix has not recorded authority or entered transport.
-    let mut first = store.claim_outbox_fenced(10, config.lease_ms, 1).await?;
+    let mut first = store
+        .claim_outbox_fenced(/*now_ms*/ 10, config.lease_ms, /*limit*/ 1)
+        .await?;
     let first = first.pop().ok_or("missing first crash-cut claim")?;
-    let prepared = store.prepare_outbox_dispatch(first.record(), 10).await?;
-    store.record_outbox_prepared(&first, 11).await?;
+    let prepared = store
+        .prepare_outbox_dispatch(first.record(), /*now_ms*/ 10)
+        .await?;
+    store
+        .record_outbox_prepared(&first, /*recorded_at_ms*/ 11)
+        .await?;
     let request = build_matrix_final_use_request(
         agent_id.as_str(),
         &prepared,
@@ -959,7 +986,12 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
         &fake_outbound_identity(),
     )?;
     store
-        .pin_outbox_content(&first, &request.payload_digest, &request.scope_digest, 12)
+        .pin_outbox_content(
+            &first,
+            &request.payload_digest,
+            &request.scope_digest,
+            /*recorded_at_ms*/ 12,
+        )
         .await?;
     let signed = authorizer.signed_grant(&request).await?;
     authorizer.refresh_revocations()?;
@@ -984,12 +1016,16 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
     // marked dispatching, but has not crossed kernel entry and has not created
     // or polled the lazy transport future.
     let store = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
-    let mut second = store.claim_outbox_fenced(5_011, config.lease_ms, 1).await?;
+    let mut second = store
+        .claim_outbox_fenced(/*now_ms*/ 5_011, config.lease_ms, /*limit*/ 1)
+        .await?;
     let second = second.pop().ok_or("missing second crash-cut claim")?;
     let prepared = store
-        .prepare_outbox_dispatch(second.record(), 5_011)
+        .prepare_outbox_dispatch(second.record(), /*now_ms*/ 5_011)
         .await?;
-    store.record_outbox_prepared(&second, 5_012).await?;
+    store
+        .record_outbox_prepared(&second, /*recorded_at_ms*/ 5_012)
+        .await?;
     let request = build_matrix_final_use_request(
         agent_id.as_str(),
         &prepared,
@@ -1001,7 +1037,7 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
             &second,
             &request.payload_digest,
             &request.scope_digest,
-            5_013,
+            /*recorded_at_ms*/ 5_013,
         )
         .await?;
     let signed = authorizer.signed_grant(&request).await?;
@@ -1015,7 +1051,7 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
         revocation_head_sha256: hex_digest(token.claimed_revocation_head_sha256()),
     };
     store
-        .record_outbox_authorized(&second, &witness, 5_014)
+        .record_outbox_authorized(&second, &witness, /*recorded_at_ms*/ 5_014)
         .await?;
     store
         .record_dispatch_authority_claim(
@@ -1040,7 +1076,9 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
             },
         )
         .await?;
-    store.record_outbox_dispatching(&second, 5_015).await?;
+    store
+        .record_outbox_dispatching(&second, /*recorded_at_ms*/ 5_015)
+        .await?;
     assert!(transport.txn_ids()?.is_empty());
     let durable_second = store
         .dispatch_authority_claim(&original.stable_txn_id, second.record().attempts)
@@ -1057,7 +1095,7 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
         &authorizer,
         &config,
         &CancellationToken::new(),
-        10_012,
+        /*now_ms*/ 10_012,
     )
     .await?;
     assert_eq!(stats.transport_accepted, 1);
@@ -1083,7 +1121,7 @@ async fn revoked_grant_never_enters_the_physical_matrix_adapter() -> TestResult 
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let transport = FakeTransport::new([Ok(event("$must-not-send")?)]);
     let config = OutboxDispatchConfig {
         lease_ms: 5_000,
@@ -1100,7 +1138,7 @@ async fn revoked_grant_never_enters_the_physical_matrix_adapter() -> TestResult 
         &authorizer,
         &config,
         &CancellationToken::new(),
-        10,
+        /*now_ms*/ 10,
     )
     .await;
     assert!(matches!(
@@ -1110,7 +1148,7 @@ async fn revoked_grant_never_enters_the_physical_matrix_adapter() -> TestResult 
     assert!(transport.txn_ids()?.is_empty());
     assert!(
         store
-            .dispatch_authority_claim(&original.stable_txn_id, 1)
+            .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 1)
             .await?
             .is_none()
     );
@@ -1126,15 +1164,19 @@ async fn revocation_after_claim_before_adapter_entry_never_crosses_network() -> 
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let transport = FakeTransport::new([Ok(event("$must-not-send-revocation-race")?)]);
 
-    let claimed = store.claim_outbox(10, 20, 1).await?;
+    let claimed = store
+        .claim_outbox(/*now_ms*/ 10, /*lease_ms*/ 20, /*limit*/ 1)
+        .await?;
     let claimed = claimed
         .first()
         .ok_or("missing revocation-race claim")?
         .clone();
-    let prepared = store.prepare_outbox_dispatch(&claimed, 10).await?;
+    let prepared = store
+        .prepare_outbox_dispatch(&claimed, /*now_ms*/ 10)
+        .await?;
     let request = build_matrix_final_use_request(
         agent_id.as_str(),
         &prepared,
@@ -1182,7 +1224,7 @@ async fn wrong_signer_grant_never_enters_the_physical_matrix_adapter() -> TestRe
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let transport = FakeTransport::new([Ok(event("$must-not-send-wrong-signer")?)]);
     let config = OutboxDispatchConfig {
         lease_ms: 5_000,
@@ -1199,7 +1241,7 @@ async fn wrong_signer_grant_never_enters_the_physical_matrix_adapter() -> TestRe
         &authorizer,
         &config,
         &CancellationToken::new(),
-        10,
+        /*now_ms*/ 10,
     )
     .await;
     assert!(matches!(
@@ -1209,7 +1251,7 @@ async fn wrong_signer_grant_never_enters_the_physical_matrix_adapter() -> TestRe
     assert!(transport.txn_ids()?.is_empty());
     assert!(
         store
-            .dispatch_authority_claim(&original.stable_txn_id, 1)
+            .dispatch_authority_claim(&original.stable_txn_id, /*attempt*/ 1)
             .await?
             .is_none()
     );
@@ -1224,7 +1266,7 @@ async fn later_permanent_rejection_cannot_erase_prior_transport_acceptance() -> 
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let accepted_event_id = event("$accepted-before-later-rejection")?;
     let transport = FakeTransport::new([
         Ok(accepted_event_id.clone()),
@@ -1240,8 +1282,15 @@ async fn later_permanent_rejection_cannot_erase_prior_transport_acceptance() -> 
     };
     let cancel = CancellationToken::new();
 
-    let accepted =
-        dispatch_outbox_once(&store, &transport, &authorizer, &config, &cancel, 10).await?;
+    let accepted = dispatch_outbox_once(
+        &store,
+        &transport,
+        &authorizer,
+        &config,
+        &cancel,
+        /*now_ms*/ 10,
+    )
+    .await?;
     assert_eq!(accepted.transport_accepted, 1);
     assert_eq!(accepted.sent, 0);
     let retry_at = store
@@ -1293,7 +1342,7 @@ async fn transient_failures_use_bounded_backoff_and_then_park_for_reconciliation
     let agent_id = agent(FIRST_AGENT)?;
     let layout = layout(&temp, &agent_id)?;
     let store = prepared_store(&layout).await?;
-    let original = enqueue_final(&store, &agent_id, 10).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
     let transport = FakeTransport::new([
         Err(MatrixTransportError::Retryable),
         Err(MatrixTransportError::Retryable),
@@ -1310,9 +1359,16 @@ async fn transient_failures_use_bounded_backoff_and_then_park_for_reconciliation
     let cancel = CancellationToken::new();
 
     assert_eq!(
-        dispatch_outbox_once(&store, &transport, &authorizer, &config, &cancel, 10)
-            .await?
-            .retry_scheduled,
+        dispatch_outbox_once(
+            &store,
+            &transport,
+            &authorizer,
+            &config,
+            &cancel,
+            /*now_ms*/ 10
+        )
+        .await?
+        .retry_scheduled,
         1
     );
     let first_retry = store
@@ -1414,3 +1470,729 @@ fn sdk_store_paths_are_private_and_per_agent() -> TestResult {
     }
     Ok(())
 }
+
+#[cfg(unix)]
+#[test]
+fn sdk_store_directory_links_cannot_redirect_creation_or_permissions() -> TestResult {
+    use std::os::unix::fs::PermissionsExt;
+    use std::os::unix::fs::symlink;
+
+    for component in ["matrix", "matrix-sdk-0.18", "state", "cache"] {
+        let temp = TempDir::new()?;
+        let owner = agent(FIRST_AGENT)?;
+        let agent_layout = layout(&temp, &owner)?;
+        let sdk_root = agent_layout.matrix_root().join("matrix-sdk-0.18");
+        let blocked = match component {
+            "matrix" => agent_layout.matrix_root().to_path_buf(),
+            "matrix-sdk-0.18" => sdk_root,
+            "state" | "cache" => sdk_root.join(component),
+            _ => unreachable!(),
+        };
+        fs::create_dir_all(blocked.parent().ok_or("missing parent")?)?;
+        let outside = temp.path().join("other-agent-store");
+        fs::create_dir(&outside)?;
+        fs::set_permissions(&outside, fs::Permissions::from_mode(/*mode*/ 0o755))?;
+        fs::write(outside.join("sentinel"), b"other Agent state")?;
+        symlink(&outside, &blocked)?;
+
+        assert_eq!(
+            MatrixSdkPaths::prepare(&agent_layout, &sidecar_config(&owner)?),
+            Err(MatrixSidecarConfigError::Unavailable),
+            "must reject linked {component} before creating or chmodding targets"
+        );
+        assert_eq!(
+            (
+                fs::read(outside.join("sentinel"))?,
+                fs::read_dir(&outside)?.count(),
+                fs::metadata(&outside)?.permissions().mode() & 0o777
+            ),
+            (b"other Agent state".to_vec(), 1, 0o755)
+        );
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn sdk_database_and_journal_links_are_rejected_before_sqlite_open() -> TestResult {
+    use std::os::unix::fs::symlink;
+
+    for (directory, database) in [
+        ("state", "matrix-sdk-state.sqlite3"),
+        ("state", "matrix-sdk-crypto.sqlite3"),
+        ("cache", "matrix-sdk-event-cache.sqlite3"),
+    ] {
+        for suffix in ["", "-wal", "-shm", "-journal"] {
+            for hard_link in [false, true] {
+                let temp = TempDir::new()?;
+                let owner = agent(FIRST_AGENT)?;
+                let agent_layout = layout(&temp, &owner)?;
+                let config = sidecar_config(&owner)?;
+                let paths = MatrixSdkPaths::prepare(&agent_layout, &config)?;
+                let outside = temp.path().join("other-agent.sqlite3");
+                fs::write(&outside, b"other Agent database")?;
+                let blocked = paths
+                    .root()
+                    .join(directory)
+                    .join(format!("{database}{suffix}"));
+                if hard_link {
+                    fs::hard_link(&outside, &blocked)?;
+                } else {
+                    symlink(&outside, &blocked)?;
+                }
+                assert_eq!(
+                    MatrixSdkPaths::prepare(&agent_layout, &config),
+                    Err(MatrixSidecarConfigError::Unavailable),
+                    "linked database/journal must not enter SQLite"
+                );
+                assert_eq!(fs::read(&outside)?, b"other Agent database");
+            }
+        }
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+#[path = "support/outbound_attempt_budget.rs"]
+mod outbound_attempt_budget;
+
+// These regressions preserve the removed in-memory observer's terminality
+// matrices through the current durable public APIs. Qualified rows are reached
+// only through the real SDK dispatcher and final-use authority, never by filling
+// a claim struct. The legacy path stays explicitly ObservedUnqualified.
+#[cfg(unix)]
+struct ObserverReplayFixture {
+    _temp: TempDir,
+    _authorizer: Option<TestAuthorizer>,
+    layout: HeptaAgentLayout,
+    store: MatrixDurableStore,
+    txn_id: MatrixTransactionId,
+    observation: MatrixSyncMutationV2,
+    terminal: codex_hepta_matrix_store::MatrixDispatchRecord,
+    outbox: OutboxRecord,
+    authority_claim: Option<MatrixDispatchAuthorityClaim>,
+}
+
+#[cfg(unix)]
+fn observer_replay_config() -> OutboxDispatchConfig {
+    OutboxDispatchConfig {
+        lease_ms: 5_000,
+        retry_delay_ms: 10,
+        max_retry_delay_ms: 40,
+        max_attempts: 3,
+        claim_limit: 1,
+        idle_poll: Duration::from_millis(10),
+    }
+}
+
+#[cfg(unix)]
+fn observer_replay_observation(
+    txn_id: &MatrixTransactionId,
+    observed_at_ms: u64,
+) -> TestResult<MatrixSyncMutationV2> {
+    Ok(MatrixSyncMutationV2 {
+        source_event_id: event("$observer-replay-outbound")?,
+        room_id: room(ALLOWED_ROOM)?,
+        sender: user(AGENT_MXID)?,
+        transaction_id: Some(txn_id.clone()),
+        binding_revision: 1,
+        generation: 1,
+        origin_server_ts_ms: observed_at_ms,
+        received_at_ms: observed_at_ms,
+        body: MatrixSyncMutationBodyV2::Timeline {
+            event_type: "m.room.message".to_string(),
+            payload: br#"{"msgtype":"m.text","body":"observed outbound"}"#.to_vec(),
+        },
+    })
+}
+
+#[cfg(unix)]
+fn observer_replay_decision(
+    expected_next_batch: Option<&str>,
+    next_batch: &str,
+    mutation: MatrixSyncMutationV2,
+) -> MatrixSyncDecisionV2 {
+    MatrixSyncDecisionV2::Commit {
+        batch: MatrixSyncBatchV2 {
+            schema_version: 2,
+            operation_id: format!("observer-replay-{next_batch}"),
+            checkpoint_revision: 1,
+            checkpoint_generation: 1,
+            expected_next_batch: expected_next_batch.map(ToOwned::to_owned),
+            next_batch: next_batch.to_string(),
+            observed_at_ms: mutation.received_at_ms,
+            mutations: vec![mutation],
+        },
+    }
+}
+
+#[cfg(unix)]
+impl ObserverReplayFixture {
+    async fn observed(qualified: bool) -> TestResult<Self> {
+        let temp = TempDir::new()?;
+        let agent_id = agent(FIRST_AGENT)?;
+        let layout = layout(&temp, &agent_id)?;
+        let store = prepared_store(&layout).await?;
+        let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
+        let event_id = event("$observer-replay-outbound")?;
+        let authorizer = if qualified {
+            let authorizer = TestAuthorizer::new()?;
+            let transport = FakeTransport::new([Ok(event_id.clone())]);
+            let result = dispatch_outbox_once(
+                &store,
+                &transport,
+                &authorizer,
+                &observer_replay_config(),
+                &CancellationToken::new(),
+                /*now_ms*/ 10,
+            )
+            .await?;
+            assert_eq!(result.transport_accepted, 1);
+            assert_eq!(result.sent, 0);
+            assert_eq!(
+                transport.txn_ids()?.as_slice(),
+                std::slice::from_ref(&original.stable_txn_id)
+            );
+            Some(authorizer)
+        } else {
+            let claims = store
+                .claim_outbox(/*now_ms*/ 10, /*lease_ms*/ 100, /*limit*/ 1)
+                .await?;
+            assert_eq!(claims.len(), 1);
+            store
+                .prepare_outbox_dispatch(&claims[0], /*now_ms*/ 11)
+                .await?;
+            store
+                .record_outbox_transport_accepted(
+                    &original.stable_txn_id,
+                    claims[0].attempts,
+                    &event_id,
+                    /*now_ms*/ 12,
+                )
+                .await?;
+            None
+        };
+        let accepted = store
+            .dispatch_for_txn(&original.stable_txn_id)
+            .await?
+            .ok_or("accepted observer replay row missing")?;
+        assert_eq!(accepted.state, MatrixDispatchState::Accepted);
+        let observed_at_ms = accepted
+            .updated_at_ms
+            .checked_add(1)
+            .ok_or("observation time overflow")?;
+        let observation = observer_replay_observation(&original.stable_txn_id, observed_at_ms)?;
+        assert!(matches!(
+            store
+                .apply_sync_decision_v2(&observer_replay_decision(
+                    /*expected_next_batch*/ None,
+                    "terminal-1",
+                    observation.clone(),
+                ))
+                .await?,
+            MatrixSyncResultV2::Committed { .. }
+        ));
+        let terminal = store
+            .dispatch_for_txn(&original.stable_txn_id)
+            .await?
+            .ok_or("terminal observer replay row missing")?;
+        assert_eq!(
+            terminal.state,
+            if qualified {
+                MatrixDispatchState::Succeeded
+            } else {
+                MatrixDispatchState::ObservedUnqualified
+            }
+        );
+        assert_eq!(terminal.accepted_event_id, Some(event_id.clone()));
+        assert_eq!(terminal.terminal_event_id, Some(event_id));
+        assert!(terminal.transport_observation_digest.is_some());
+        assert!(terminal.send_observation_digest.is_some());
+        assert!(terminal.redaction_observation_digest.is_none());
+        let authority_claim = store
+            .dispatch_authority_claim(&original.stable_txn_id, terminal.attempts)
+            .await?;
+        assert_eq!(authority_claim.is_some(), qualified);
+        let outbox = store
+            .outbox_for_txn(&original.stable_txn_id)
+            .await?
+            .ok_or("terminal outbox missing")?;
+        assert_eq!(outbox.state, OutboxState::Sent);
+        Ok(Self {
+            _temp: temp,
+            _authorizer: authorizer,
+            layout,
+            store,
+            txn_id: original.stable_txn_id,
+            observation,
+            terminal,
+            outbox,
+            authority_claim,
+        })
+    }
+
+    async fn assert_unchanged(
+        &self,
+        expected: &codex_hepta_matrix_store::MatrixDispatchRecord,
+    ) -> TestResult {
+        assert_eq!(
+            self.store.dispatch_for_txn(&self.txn_id).await?,
+            Some(expected.clone())
+        );
+        assert_eq!(
+            self.store.outbox_for_txn(&self.txn_id).await?,
+            Some(self.outbox.clone())
+        );
+        assert_eq!(
+            self.store
+                .dispatch_authority_claim(&self.txn_id, expected.attempts)
+                .await?,
+            self.authority_claim
+        );
+        let now = expected
+            .updated_at_ms
+            .checked_add(10_000)
+            .ok_or("claim time overflow")?;
+        assert!(
+            self.store
+                .claim_outbox(now, /*lease_ms*/ 100, /*limit*/ 1)
+                .await?
+                .is_empty()
+        );
+        assert_eq!(self.store.unresolved_dispatch_count().await?, 0);
+        Ok(())
+    }
+
+    async fn assert_reopen_unchanged(
+        &self,
+        expected: &codex_hepta_matrix_store::MatrixDispatchRecord,
+    ) -> TestResult {
+        self.store.close().await;
+        let reopened =
+            MatrixDurableStore::open(&self.layout, MatrixDurableConfig::default()).await?;
+        assert_eq!(
+            reopened.dispatch_for_txn(&self.txn_id).await?,
+            Some(expected.clone())
+        );
+        assert_eq!(
+            reopened.outbox_for_txn(&self.txn_id).await?,
+            Some(self.outbox.clone())
+        );
+        assert_eq!(
+            reopened
+                .dispatch_authority_claim(&self.txn_id, expected.attempts)
+                .await?,
+            self.authority_claim
+        );
+        let now = expected
+            .updated_at_ms
+            .checked_add(10_000)
+            .ok_or("reopen claim time overflow")?;
+        assert!(
+            reopened
+                .claim_outbox(now, /*lease_ms*/ 100, /*limit*/ 1)
+                .await?
+                .is_empty()
+        );
+        assert_eq!(reopened.unresolved_dispatch_count().await?, 0);
+        reopened.close().await;
+        Ok(())
+    }
+
+    fn redaction(&self) -> TestResult<MatrixSyncMutationV2> {
+        let now = self
+            .terminal
+            .updated_at_ms
+            .checked_add(1)
+            .ok_or("redaction time overflow")?;
+        Ok(MatrixSyncMutationV2 {
+            source_event_id: event("$observer-replay-redaction")?,
+            room_id: room(ALLOWED_ROOM)?,
+            sender: user("@moderator:example.test")?,
+            transaction_id: None,
+            binding_revision: 1,
+            generation: 1,
+            origin_server_ts_ms: now,
+            received_at_ms: now,
+            body: MatrixSyncMutationBodyV2::Redaction {
+                target_event_id: self.observation.source_event_id.clone(),
+            },
+        })
+    }
+
+    async fn redact(
+        &self,
+        mutation: MatrixSyncMutationV2,
+    ) -> TestResult<codex_hepta_matrix_store::MatrixDispatchRecord> {
+        assert!(matches!(
+            self.store
+                .apply_sync_decision_v2(&observer_replay_decision(
+                    Some("terminal-1"),
+                    "redaction-1",
+                    mutation,
+                ))
+                .await?,
+            MatrixSyncResultV2::Committed { .. }
+        ));
+        let redacted = self
+            .store
+            .dispatch_for_txn(&self.txn_id)
+            .await?
+            .ok_or("redacted row missing")?;
+        assert_eq!(
+            redacted.state,
+            if self.authority_claim.is_some() {
+                MatrixDispatchState::Redacted
+            } else {
+                MatrixDispatchState::ObservedUnqualified
+            }
+        );
+        assert_eq!(
+            redacted.send_observation_digest,
+            self.terminal.send_observation_digest
+        );
+        assert_eq!(
+            redacted.transport_observation_digest,
+            self.terminal.transport_observation_digest
+        );
+        assert_eq!(redacted.terminal_event_id, self.terminal.terminal_event_id);
+        assert!(redacted.redaction_observation_digest.is_some());
+        assert_ne!(
+            redacted.redaction_observation_digest,
+            redacted.send_observation_digest
+        );
+        self.assert_unchanged(&redacted).await?;
+        Ok(redacted)
+    }
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn failed_send_replays_preserve_original_durable_terminal() -> TestResult {
+    let authorizer = TestAuthorizer::new()?;
+    let temp = TempDir::new()?;
+    let agent_id = agent(FIRST_AGENT)?;
+    let layout = layout(&temp, &agent_id)?;
+    let store = prepared_store(&layout).await?;
+    let original = enqueue_final(&store, &agent_id, /*created_at_ms*/ 10).await?;
+    let transport = FakeTransport::new([Err(MatrixTransportError::Permanent)]);
+    let result = dispatch_outbox_once(
+        &store,
+        &transport,
+        &authorizer,
+        &observer_replay_config(),
+        &CancellationToken::new(),
+        /*now_ms*/ 10,
+    )
+    .await?;
+    assert_eq!(result.permanent_failure, 1);
+    let terminal = store
+        .dispatch_for_txn(&original.stable_txn_id)
+        .await?
+        .ok_or("failed terminal missing")?;
+    assert_eq!(terminal.state, MatrixDispatchState::Failed);
+    assert!(terminal.transport_observation_digest.is_some());
+    assert!(terminal.send_observation_digest.is_none());
+    assert!(terminal.redaction_observation_digest.is_none());
+    assert!(terminal.accepted_event_id.is_none());
+    assert!(terminal.terminal_event_id.is_none());
+    let authority_claim = store
+        .dispatch_authority_claim(&original.stable_txn_id, terminal.attempts)
+        .await?;
+    assert!(authority_claim.is_some());
+    let outbox = store
+        .outbox_for_txn(&original.stable_txn_id)
+        .await?
+        .ok_or("failed outbox missing")?;
+    let now = terminal
+        .updated_at_ms
+        .checked_add(1)
+        .ok_or("failure replay time overflow")?;
+    let observation = observer_replay_observation(&original.stable_txn_id, now)?;
+    let fixture = ObserverReplayFixture {
+        _temp: temp,
+        _authorizer: Some(authorizer),
+        layout,
+        store,
+        txn_id: original.stable_txn_id,
+        observation,
+        terminal: terminal.clone(),
+        outbox,
+        authority_claim,
+    };
+    for replay_at in [terminal.updated_at_ms, now] {
+        assert_eq!(
+            fixture
+                .store
+                .record_outbox_transport_rejected(&fixture.txn_id, terminal.attempts, replay_at)
+                .await?,
+            terminal
+        );
+        fixture.assert_unchanged(&terminal).await?;
+    }
+    // The current API may record a late transport observation while returning
+    // the original terminal row. It must never replace its original evidence.
+    assert_eq!(
+        fixture
+            .store
+            .record_outbox_transport_indeterminate(&fixture.txn_id, terminal.attempts, now)
+            .await?,
+        terminal
+    );
+    assert_eq!(
+        fixture
+            .store
+            .record_outbox_transport_accepted(
+                &fixture.txn_id,
+                terminal.attempts,
+                &fixture.observation.source_event_id,
+                now
+            )
+            .await,
+        Err(codex_hepta_matrix_store::MatrixDurableError::Conflict)
+    );
+    assert_eq!(
+        fixture
+            .store
+            .apply_sync_decision_v2(&observer_replay_decision(
+                /*expected_next_batch*/ None,
+                "failed-echo",
+                fixture.observation.clone(),
+            ))
+            .await,
+        Err(codex_hepta_matrix_store::MatrixDurableError::Conflict)
+    );
+    assert!(
+        fixture
+            .store
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?
+            .is_none()
+    );
+    fixture.assert_unchanged(&terminal).await?;
+    fixture.assert_reopen_unchanged(&terminal).await
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn successful_send_replay_binds_outcome_event_and_terminal_observation() -> TestResult {
+    for qualified in [false, true] {
+        let fixture = ObserverReplayFixture::observed(qualified).await?;
+        let mut replay = fixture.observation.clone();
+        replay.received_at_ms = replay
+            .received_at_ms
+            .checked_add(1)
+            .ok_or("replay time overflow")?;
+        assert!(matches!(
+            fixture
+                .store
+                .apply_sync_decision_v2(&observer_replay_decision(
+                    Some("terminal-1"),
+                    "terminal-2",
+                    replay.clone(),
+                ))
+                .await?,
+            MatrixSyncResultV2::Committed { .. }
+        ));
+        fixture.assert_unchanged(&fixture.terminal).await?;
+        let checkpoint = fixture
+            .store
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?;
+        assert_eq!(
+            fixture
+                .store
+                .record_outbox_transport_rejected(
+                    &fixture.txn_id,
+                    fixture.terminal.attempts,
+                    replay.received_at_ms
+                )
+                .await,
+            Err(codex_hepta_matrix_store::MatrixDurableError::Conflict)
+        );
+        assert_eq!(
+            fixture
+                .store
+                .record_outbox_transport_indeterminate(
+                    &fixture.txn_id,
+                    fixture.terminal.attempts,
+                    replay.received_at_ms
+                )
+                .await?,
+            fixture.terminal
+        );
+        let mut changed_event = replay.clone();
+        changed_event.source_event_id = event("$observer-replay-different-event")?;
+        let mut changed_digest = replay;
+        changed_digest.body = MatrixSyncMutationBodyV2::Timeline {
+            event_type: "m.room.message".to_string(),
+            payload: br#"{"msgtype":"m.text","body":"changed observation"}"#.to_vec(),
+        };
+        for changed in [changed_event, changed_digest] {
+            assert_eq!(
+                fixture
+                    .store
+                    .apply_sync_decision_v2(&observer_replay_decision(
+                        Some("terminal-2"),
+                        "rejected-terminal-change",
+                        changed,
+                    ))
+                    .await,
+                Err(codex_hepta_matrix_store::MatrixDurableError::Conflict)
+            );
+            assert_eq!(
+                fixture
+                    .store
+                    .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+                    .await?,
+                checkpoint
+            );
+            fixture.assert_unchanged(&fixture.terminal).await?;
+        }
+        fixture.assert_reopen_unchanged(&fixture.terminal).await?;
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn redacted_send_cannot_be_resurrected_by_delayed_observations() -> TestResult {
+    for qualified in [false, true] {
+        let fixture = ObserverReplayFixture::observed(qualified).await?;
+        let redacted = fixture.redact(fixture.redaction()?).await?;
+        let mut delayed = fixture.observation.clone();
+        delayed.received_at_ms = redacted
+            .updated_at_ms
+            .checked_add(1)
+            .ok_or("delayed observation overflow")?;
+        assert!(matches!(
+            fixture
+                .store
+                .apply_sync_decision_v2(&observer_replay_decision(
+                    Some("redaction-1"),
+                    "delayed-echo",
+                    delayed.clone(),
+                ))
+                .await?,
+            MatrixSyncResultV2::Committed { .. }
+        ));
+        assert_eq!(
+            fixture
+                .store
+                .record_outbox_transport_accepted(
+                    &fixture.txn_id,
+                    redacted.attempts,
+                    &delayed.source_event_id,
+                    delayed.received_at_ms
+                )
+                .await?,
+            redacted
+        );
+        assert_eq!(
+            fixture
+                .store
+                .record_outbox_transport_indeterminate(
+                    &fixture.txn_id,
+                    redacted.attempts,
+                    delayed.received_at_ms
+                )
+                .await?,
+            redacted
+        );
+        fixture.assert_unchanged(&redacted).await?;
+        delayed.body = MatrixSyncMutationBodyV2::Timeline {
+            event_type: "m.room.message".to_string(),
+            payload: br#"{"msgtype":"m.text","body":"attempted resurrection"}"#.to_vec(),
+        };
+        let checkpoint = fixture
+            .store
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?;
+        assert_eq!(
+            fixture
+                .store
+                .apply_sync_decision_v2(&observer_replay_decision(
+                    Some("delayed-echo"),
+                    "rejected-resurrection",
+                    delayed,
+                ))
+                .await,
+            Err(codex_hepta_matrix_store::MatrixDurableError::Conflict)
+        );
+        assert_eq!(
+            fixture
+                .store
+                .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+                .await?,
+            checkpoint
+        );
+        fixture.assert_unchanged(&redacted).await?;
+        fixture.assert_reopen_unchanged(&redacted).await?;
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn redaction_replay_is_idempotent_without_replacing_original_evidence() -> TestResult {
+    for qualified in [false, true] {
+        let fixture = ObserverReplayFixture::observed(qualified).await?;
+        let redaction = fixture.redaction()?;
+        let redacted = fixture.redact(redaction.clone()).await?;
+        let mut replay = redaction;
+        replay.received_at_ms = replay
+            .received_at_ms
+            .checked_add(1)
+            .ok_or("redaction replay time overflow")?;
+        assert!(matches!(
+            fixture
+                .store
+                .apply_sync_decision_v2(&observer_replay_decision(
+                    Some("redaction-1"),
+                    "redaction-2",
+                    replay.clone(),
+                ))
+                .await?,
+            MatrixSyncResultV2::Committed { .. }
+        ));
+        fixture.assert_unchanged(&redacted).await?;
+        let checkpoint = fixture
+            .store
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?;
+        let mut changed_semantics = replay.clone();
+        changed_semantics.origin_server_ts_ms = changed_semantics
+            .origin_server_ts_ms
+            .checked_add(1)
+            .ok_or("redaction identity overflow")?;
+        let mut changed_evidence = replay;
+        changed_evidence.source_event_id = event("$observer-replay-other-redaction")?;
+        for changed in [changed_semantics, changed_evidence] {
+            assert_eq!(
+                fixture
+                    .store
+                    .apply_sync_decision_v2(&observer_replay_decision(
+                        Some("redaction-2"),
+                        "rejected-redaction-change",
+                        changed,
+                    ))
+                    .await,
+                Err(codex_hepta_matrix_store::MatrixDurableError::Conflict)
+            );
+            assert_eq!(
+                fixture
+                    .store
+                    .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+                    .await?,
+                checkpoint
+            );
+            fixture.assert_unchanged(&redacted).await?;
+        }
+        fixture.assert_reopen_unchanged(&redacted).await?;
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+#[path = "support/reconciliation_budget.rs"]
+mod reconciliation_budget;

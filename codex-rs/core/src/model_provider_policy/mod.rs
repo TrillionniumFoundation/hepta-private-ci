@@ -47,3 +47,13 @@ pub(crate) use transport::logical_responses_request;
 pub(crate) use transport::provider_websocket_wire_payload;
 pub(crate) use transport::responses_lite_from_http_header;
 pub(crate) use transport::responses_lite_from_ws_metadata;
+
+mod client_profile;
+pub(crate) use client_profile::ProviderClientProfile;
+
+#[cfg(feature = "source16d-client-v1")]
+#[path = "binding_v2.rs"]
+mod binding_source16d_v1;
+
+#[cfg(feature = "source16d-client-v1")]
+mod ephemeral_input_source16d_v1;

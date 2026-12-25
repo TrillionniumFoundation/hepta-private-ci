@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "86b3f716a8158085e982f88b02a9b949c3b18541",
+    "tree": "5999d012c9092f1408b1dbf7623101549fba8a77"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "runtime.fleet",
@@ -38,7 +38,8 @@
       "operation": "admit_host",
       "nativeSymbol": "pub fn admit_host(",
       "sourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "52ed38e94b47eb60d310d6a483ef8ede7bea5310"
     },
     {
       "designOperation": "allocate",
@@ -61,7 +62,8 @@
       "operation": "allocate",
       "nativeSymbol": "pub fn issue(",
       "sourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "52ed38e94b47eb60d310d6a483ef8ede7bea5310"
     },
     {
       "designOperation": "renew_or_revoke",
@@ -84,7 +86,8 @@
       "operation": "renew_or_revoke",
       "nativeSymbol": "pub fn renew_or_revoke(",
       "sourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "52ed38e94b47eb60d310d6a483ef8ede7bea5310"
     }
   ],
   "repositoryControlledGaps": [
@@ -120,5 +123,608 @@
   "technicalGuide": "docs/modules/runtime.fleet/TECHNICAL.md",
   "sourceRoot": [
     "codex-rs/hepta-fleet"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+    "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-fleet",
+    "codex-rs/hepta-fleet/src/lease_ledger.rs",
+    "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+    "docs/modules/runtime.fleet/TECHNICAL.md"
+  ],
+  "retainedParentDeclarations": {
+    "scope": "verbatim parsed declarations from the two original Git parents; historical source identities and execution claims retain only their original scope; these records do not assert the merged candidate is qualified",
+    "current": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "86b3f716a8158085e982f88b02a9b949c3b18541",
+        "tree": "5999d012c9092f1408b1dbf7623101549fba8a77"
+      },
+      "laneId": "LANE-B-RUNTIME",
+      "module": "runtime.fleet",
+      "sourceMaturity": "native_ledger_and_allocator",
+      "declaredRoots": [
+        "codex-rs/hepta-fleet"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-fleet"
+      ],
+      "stateOwnerDisposition": "Owns coherent host enrollment and allocation-lease records; consumers enforce grants locally.",
+      "terminalObserverDisposition": "Current-fence reconciliation records the observed holder disposition; pure allocation arithmetic cannot self-attest use.",
+      "operations": [
+        {
+          "designOperation": "admit_host",
+          "mappingClass": "owner_native",
+          "ownerEntrypoint": {
+            "role": "owner_entrypoint",
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "symbol": "pub fn admit_host(",
+            "buildTarget": "codex-hepta-fleet::lease_ledger"
+          },
+          "delegatedCallees": [],
+          "tests": [
+            {
+              "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+              "kind": "native_unit",
+              "command": "just test -p codex-hepta-fleet --lib"
+            }
+          ],
+          "sourceSemantics": "Admits an explicitly enrolled host with generation, capacity, epoch, and failure-domain identity.",
+          "operation": "admit_host",
+          "nativeSymbol": "pub fn admit_host(",
+          "sourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+          "sourcePathExists": true,
+          "sourceBlob": "2b70c835242e817fd51ba6eba9d3f1b812483254"
+        },
+        {
+          "designOperation": "allocate",
+          "mappingClass": "owner_native",
+          "ownerEntrypoint": {
+            "role": "owner_entrypoint",
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "symbol": "pub fn issue(",
+            "buildTarget": "codex-hepta-fleet::lease_ledger"
+          },
+          "delegatedCallees": [],
+          "tests": [
+            {
+              "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+              "kind": "conservation_and_fencing",
+              "command": "just test -p codex-hepta-fleet --lib"
+            }
+          ],
+          "sourceSemantics": "Issues bounded allocation leases only after capacity, floors, freshness, and generation checks.",
+          "operation": "allocate",
+          "nativeSymbol": "pub fn issue(",
+          "sourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+          "sourcePathExists": true,
+          "sourceBlob": "2b70c835242e817fd51ba6eba9d3f1b812483254"
+        },
+        {
+          "designOperation": "renew_or_revoke",
+          "mappingClass": "owner_native",
+          "ownerEntrypoint": {
+            "role": "owner_entrypoint",
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "symbol": "pub fn renew_or_revoke(",
+            "buildTarget": "codex-hepta-fleet::lease_ledger"
+          },
+          "delegatedCallees": [],
+          "tests": [
+            {
+              "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+              "kind": "lease_recovery",
+              "command": "just test -p codex-hepta-fleet --lib"
+            }
+          ],
+          "sourceSemantics": "Renews, revokes, or quarantines a lease under current epoch and holder reconciliation.",
+          "operation": "renew_or_revoke",
+          "nativeSymbol": "pub fn renew_or_revoke(",
+          "sourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+          "sourcePathExists": true,
+          "sourceBlob": "2b70c835242e817fd51ba6eba9d3f1b812483254"
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Connect the in-memory lease component to supervisor-owned durable FleetRegistry grants, fences, and a real capacity observer."
+      ],
+      "externalEvidenceGates": [
+        "real enrolled host capacity observation",
+        "non-test local grant enforcement",
+        "partition and lease-expiry target qualification"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "repositoryControlledDocumentationGapsClosed": true,
+        "repositoryControlledMappingGapsClosed": true,
+        "repositoryControlledSourceBoundaryGapsClosed": false,
+        "productExecutionComplete": false,
+        "deploymentQualificationComplete": false,
+        "independentAcceptanceComplete": false,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "not_composed",
+      "productionWriterState": "not_established",
+      "owner": "fleet-runtime",
+      "deputy": "runtime-control",
+      "technicalGuide": "docs/modules/runtime.fleet/TECHNICAL.md",
+      "sourceRoot": [
+        "codex-rs/hepta-fleet"
+      ],
+      "mappingSourceIdentityMode": "exact_blob",
+      "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+      "observedAtHead": {
+        "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+        "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+      },
+      "observedSourcePaths": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/hepta-fleet",
+        "codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+        "docs/modules/runtime.fleet/TECHNICAL.md"
+      ]
+    },
+    "source16d": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "de47d561266c97d8350de71ae710b650a3b61447",
+        "tree": "b1d01b56a15c87c340192289087f20c8cc571eff"
+      },
+      "laneId": "LANE-B-RUNTIME",
+      "module": "runtime.fleet",
+      "sourceMaturity": "native_ledger_and_allocator",
+      "declaredRoots": [
+        "codex-rs/hepta-fleet"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-fleet"
+      ],
+      "stateOwnerDisposition": "Owns coherent host enrollment and allocation-lease records; consumers enforce grants locally.",
+      "terminalObserverDisposition": "Current-fence reconciliation records the observed holder disposition; pure allocation arithmetic cannot self-attest use.",
+      "operations": [
+        {
+          "designOperation": "admit_host",
+          "mappingClass": "owner_native",
+          "ownerEntrypoint": {
+            "role": "owner_entrypoint",
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "symbol": "pub fn admit_host(",
+            "buildTarget": "codex-hepta-fleet::lease_ledger"
+          },
+          "delegatedCallees": [],
+          "tests": [
+            {
+              "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+              "kind": "native_unit",
+              "command": "just test -p codex-hepta-fleet --lib"
+            }
+          ],
+          "sourceSemantics": "Admits an explicitly enrolled host with generation, capacity, epoch, and failure-domain identity.",
+          "operation": "admit_host",
+          "nativeSymbol": "pub fn admit_host(",
+          "sourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+          "sourcePathExists": true,
+          "sourceBlob": "2b70c835242e817fd51ba6eba9d3f1b812483254"
+        },
+        {
+          "designOperation": "allocate",
+          "mappingClass": "owner_native",
+          "ownerEntrypoint": {
+            "role": "owner_entrypoint",
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "symbol": "pub fn issue(",
+            "buildTarget": "codex-hepta-fleet::lease_ledger"
+          },
+          "delegatedCallees": [],
+          "tests": [
+            {
+              "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+              "kind": "conservation_and_fencing",
+              "command": "just test -p codex-hepta-fleet --lib"
+            }
+          ],
+          "sourceSemantics": "Issues bounded allocation leases only after capacity, floors, freshness, and generation checks.",
+          "operation": "allocate",
+          "nativeSymbol": "pub fn issue(",
+          "sourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+          "sourcePathExists": true,
+          "sourceBlob": "2b70c835242e817fd51ba6eba9d3f1b812483254"
+        },
+        {
+          "designOperation": "renew_or_revoke",
+          "mappingClass": "owner_native",
+          "ownerEntrypoint": {
+            "role": "owner_entrypoint",
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "symbol": "pub fn renew_or_revoke(",
+            "buildTarget": "codex-hepta-fleet::lease_ledger"
+          },
+          "delegatedCallees": [],
+          "tests": [
+            {
+              "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+              "kind": "lease_recovery",
+              "command": "just test -p codex-hepta-fleet --lib"
+            }
+          ],
+          "sourceSemantics": "Renews, revokes, or quarantines a lease under current epoch and holder reconciliation.",
+          "operation": "renew_or_revoke",
+          "nativeSymbol": "pub fn renew_or_revoke(",
+          "sourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+          "sourcePathExists": true,
+          "sourceBlob": "2b70c835242e817fd51ba6eba9d3f1b812483254"
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Connect the in-memory lease component to supervisor-owned durable FleetRegistry grants, fences, and a real capacity observer."
+      ],
+      "externalEvidenceGates": [
+        "real enrolled host capacity observation",
+        "non-test local grant enforcement",
+        "partition and lease-expiry target qualification"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "repositoryControlledDocumentationGapsClosed": true,
+        "repositoryControlledMappingGapsClosed": true,
+        "repositoryControlledSourceBoundaryGapsClosed": false,
+        "productExecutionComplete": false,
+        "deploymentQualificationComplete": false,
+        "independentAcceptanceComplete": false,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "not_composed",
+      "productionWriterState": "not_established",
+      "owner": "fleet-runtime",
+      "deputy": "runtime-control",
+      "technicalGuide": "docs/modules/runtime.fleet/TECHNICAL.md",
+      "sourceRoot": [
+        "codex-rs/hepta-fleet"
+      ],
+      "mappingSourceIdentityMode": "exact_blob",
+      "observedAtHead": {
+        "commit": "cbe6d722f7912c01f05dd9276f69d8ba61a99c81",
+        "tree": "92cffecc25eee581e127efc3e557ea277a25ac90"
+      },
+      "observedSourcePaths": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/hepta-fleet"
+      ]
+    }
+  },
+  "consolidationNavigation": {
+    "schema": "hepta.module-consolidation-navigation.v1",
+    "defaultProfile": "Current",
+    "sourceParentProfile": "explicit historical profile where present; otherwise source location only, with no type-equivalence inference",
+    "profileBoundary": "Current default source behavior and all original Source declarations are retained. Shared paths identify source locations only; they do not transfer historical execution evidence or imply nominal compatibility.",
+    "finalCleanCommitObservation": {
+      "status": "pending",
+      "currentCandidateQualification": false,
+      "historicalQualificationRevalidated": false,
+      "requiredAction": "After the final clean consolidated commit, run the existing map migration and exact qualification verifier; keep all historical records scoped to their original identities."
+    },
+    "currentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "admit_host",
+        "originalSourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "originalNativeSymbol": "pub fn admit_host(",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "mode": "100644",
+            "blob": "52ed38e94b47eb60d310d6a483ef8ede7bea5310",
+            "sha256": "86eb90a562d3996719b4309c70c13d9b09f0153c11c0088c7d14e9b5c2879467",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "admit_host",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+                "mode": "100644",
+                "blob": "fb1a2768af442509c55fa8f62fbcf533847b1e64",
+                "sha256": "d8f2fa7394d5d2219af6c7bd384984b9af3d5a8e5f3e07f23cba941340e179f3",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "mode": "100644",
+            "blob": "52ed38e94b47eb60d310d6a483ef8ede7bea5310",
+            "sha256": "86eb90a562d3996719b4309c70c13d9b09f0153c11c0088c7d14e9b5c2879467",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "admit_host",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "allocate",
+        "originalSourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "originalNativeSymbol": "pub fn issue(",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "mode": "100644",
+            "blob": "52ed38e94b47eb60d310d6a483ef8ede7bea5310",
+            "sha256": "86eb90a562d3996719b4309c70c13d9b09f0153c11c0088c7d14e9b5c2879467",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "issue",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+                "mode": "100644",
+                "blob": "fb1a2768af442509c55fa8f62fbcf533847b1e64",
+                "sha256": "d8f2fa7394d5d2219af6c7bd384984b9af3d5a8e5f3e07f23cba941340e179f3",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "mode": "100644",
+            "blob": "52ed38e94b47eb60d310d6a483ef8ede7bea5310",
+            "sha256": "86eb90a562d3996719b4309c70c13d9b09f0153c11c0088c7d14e9b5c2879467",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "issue",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "renew_or_revoke",
+        "originalSourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "originalNativeSymbol": "pub fn renew_or_revoke(",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "mode": "100644",
+            "blob": "52ed38e94b47eb60d310d6a483ef8ede7bea5310",
+            "sha256": "86eb90a562d3996719b4309c70c13d9b09f0153c11c0088c7d14e9b5c2879467",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "renew_or_revoke",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+                "mode": "100644",
+                "blob": "fb1a2768af442509c55fa8f62fbcf533847b1e64",
+                "sha256": "d8f2fa7394d5d2219af6c7bd384984b9af3d5a8e5f3e07f23cba941340e179f3",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "mode": "100644",
+            "blob": "52ed38e94b47eb60d310d6a483ef8ede7bea5310",
+            "sha256": "86eb90a562d3996719b4309c70c13d9b09f0153c11c0088c7d14e9b5c2879467",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "renew_or_revoke",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      }
+    ],
+    "sourceParentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "admit_host",
+        "originalSourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "originalNativeSymbol": "pub fn admit_host(",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "mode": "100644",
+            "blob": "52ed38e94b47eb60d310d6a483ef8ede7bea5310",
+            "sha256": "86eb90a562d3996719b4309c70c13d9b09f0153c11c0088c7d14e9b5c2879467",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "admit_host",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+                "mode": "100644",
+                "blob": "fb1a2768af442509c55fa8f62fbcf533847b1e64",
+                "sha256": "d8f2fa7394d5d2219af6c7bd384984b9af3d5a8e5f3e07f23cba941340e179f3",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "allocate",
+        "originalSourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "originalNativeSymbol": "pub fn issue(",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "mode": "100644",
+            "blob": "52ed38e94b47eb60d310d6a483ef8ede7bea5310",
+            "sha256": "86eb90a562d3996719b4309c70c13d9b09f0153c11c0088c7d14e9b5c2879467",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "issue",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+                "mode": "100644",
+                "blob": "fb1a2768af442509c55fa8f62fbcf533847b1e64",
+                "sha256": "d8f2fa7394d5d2219af6c7bd384984b9af3d5a8e5f3e07f23cba941340e179f3",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "renew_or_revoke",
+        "originalSourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+        "originalNativeSymbol": "pub fn renew_or_revoke(",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+            "mode": "100644",
+            "blob": "52ed38e94b47eb60d310d6a483ef8ede7bea5310",
+            "sha256": "86eb90a562d3996719b4309c70c13d9b09f0153c11c0088c7d14e9b5c2879467",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "renew_or_revoke",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+                "mode": "100644",
+                "blob": "fb1a2768af442509c55fa8f62fbcf533847b1e64",
+                "sha256": "d8f2fa7394d5d2219af6c7bd384984b9af3d5a8e5f3e07f23cba941340e179f3",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      }
+    ],
+    "pendingExternalPaths": []
+  },
+  "sourceObservationRequirements": [
+    "Final clean consolidated commit observation and exact source-object verification remain pending; historical observations were not renewed by this merge."
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-fleet",
+      "object": "aac652f685381c113690a974214095e7d9c41c2a"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+      "object": "52ed38e94b47eb60d310d6a483ef8ede7bea5310"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+      "object": "fb1a2768af442509c55fa8f62fbcf533847b1e64"
+    },
+    {
+      "path": "docs/modules/runtime.fleet/TECHNICAL.md",
+      "object": "926fdb98dcf37ab879bf5227aed6109c16048ffe"
+    }
   ]
 }

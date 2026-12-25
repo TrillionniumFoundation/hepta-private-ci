@@ -1,7 +1,7 @@
 mod common;
 
 use std::collections::HashMap;
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;
 
@@ -167,10 +167,15 @@ async fn shell_snapshot_v2_filters_profile_exports_and_stays_in_memory(
     } else {
         "unset() { exit 41; }\nbuiltin() { :; }\n"
     };
+    let capture_count_script = if use_sandbox {
+        ""
+    } else {
+        "printf x >> \"$HOME/captures\"\n"
+    };
     std::fs::write(
         &profile_path,
         format!(
-            "printf x >> \"$HOME/captures\"\nexport PATH=\"$HOME/profile-bin:/usr/bin:/bin\"\nexport PROFILE_ALLOWED=profile\nexport PROFILE_SECRET=secret\nexport PROFILE_DENIED=denied\nprofile_helper() {{ printf helper; }}\n{shadowed_builtins}{padding}"
+            "{capture_count_script}export PATH=\"$HOME/profile-bin:/usr/bin:/bin\"\nexport PROFILE_ALLOWED=profile\nexport PROFILE_SECRET=secret\nexport PROFILE_DENIED=denied\nprofile_helper() {{ printf helper; }}\n{shadowed_builtins}{padding}"
         ),
     )?;
     if shell_name == "zsh" && automatic_startup {
@@ -242,7 +247,7 @@ async fn shell_snapshot_v2_filters_profile_exports_and_stays_in_memory(
                 tty,
                 pipe_stdin: false,
                 arg0: None,
-                sandbox: (use_sandbox && attempt == 0).then(|| {
+                sandbox: use_sandbox.then(|| {
                     FileSystemSandboxContext::from_permission_profile_with_cwd(
                         PermissionProfile::read_only(),
                         cwd.clone(),
@@ -259,9 +264,19 @@ async fn shell_snapshot_v2_filters_profile_exports_and_stays_in_memory(
             (stdout, stderr, status, closed),
             (expected_stdout.clone(), String::new(), Some(0), true,)
         );
+        if use_sandbox && attempt == 0 {
+            // A second capture would source this profile and fall back. Reusing
+            // the same read-only cache key must preserve the full result above.
+            std::fs::write(&profile_path, "exit 42\n")?;
+            eprintln!("shell_snapshot_readonly_phase: first_result_verified_profile_poisoned");
+        }
     }
 
-    assert_eq!(std::fs::read_to_string(home.path().join("captures"))?, "x");
+    if use_sandbox {
+        assert!(!home.path().join("captures").try_exists()?);
+    } else {
+        assert_eq!(std::fs::read_to_string(home.path().join("captures"))?, "x");
+    }
     if let Some(server) = context._server {
         assert!(!server.codex_home().join("shell_snapshots").exists());
     }
@@ -385,7 +400,7 @@ async fn shell_snapshot_v2_capture_failure_falls_back_and_retries(
         "zsh" => ("/bin/zsh".to_string(), ".zshrc"),
         name => anyhow::bail!("unsupported test shell {name}"),
     };
-    #[cfg(target_os = "linux")]
+    #[cfg(unix)]
     let shell_path = if shell_name == "bash" {
         // Keep the login invocation and fixture .bashrc while preventing
         // the host's system profiles from adding unrelated sandbox output.
@@ -729,30 +744,59 @@ async fn remote_tty_process_uses_configured_sandbox_helper_with_hostile_path() -
 
 #[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[serial_test::serial(remote_exec_server)]
 async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
     if let Some(warning) = codex_sandboxing::system_bwrap_warning(&PermissionProfile::read_only()) {
         eprintln!("skipping bwrap test: {warning}");
         return Ok(());
     }
 
-    let context = create_process_context(/*use_remote*/ true).await?;
+    let started = std::time::Instant::now();
+    let phase = |label| {
+        use std::io::Write as _;
+        let _ = writeln!(
+            std::io::stderr().lock(),
+            "exec_deadline_phase case=empty-workspace phase={label} pid={} elapsed_us={}",
+            std::process::id(),
+            started.elapsed().as_micros(),
+        );
+    };
+    phase("context-begin");
+    let mut context = create_process_context(/*use_remote*/ true)
+        .await
+        .context("start the remote exec-server fixture")?;
+    phase("context-ready");
     let tmp = TempDir::new()?;
+    let sandbox_tmp = TempDir::new()?;
     let file = tmp.path().join("withheld.txt");
     std::fs::write(&file, b"excluded")?;
-    let cwd = PathUri::from_host_native_path(tmp.path())?;
-    let policy = FileSystemSandboxPolicy::restricted(vec![FileSystemSandboxEntry {
-        path: FileSystemPath::Special {
-            value: FileSystemSpecialPath::project_roots(/*subpath*/ None),
+    // Keep the command and its working directory runnable independently
+    // of project roots. An accidental fallback to this cwd would expose the
+    // file; a failure to launch cat must not count as a successful denial.
+    let cwd = PathUri::from_host_native_path(std::path::Path::new("/"))?;
+    let policy = FileSystemSandboxPolicy::restricted(vec![
+        FileSystemSandboxEntry {
+            path: FileSystemPath::Special {
+                value: FileSystemSpecialPath::Minimal,
+            },
+            access: FileSystemAccessMode::Read,
+            missing_path_behavior: None,
         },
-        access: FileSystemAccessMode::Read,
-        missing_path_behavior: None,
-    }]);
+        FileSystemSandboxEntry {
+            path: FileSystemPath::Special {
+                value: FileSystemSpecialPath::project_roots(/*subpath*/ None),
+            },
+            access: FileSystemAccessMode::Read,
+            missing_path_behavior: None,
+        },
+    ]);
     let mut sandbox = FileSystemSandboxContext::from_permission_profile_with_cwd(
         PermissionProfile::from_runtime_permissions(&policy, NetworkSandboxPolicy::Restricted),
         cwd.clone(),
     );
     sandbox.workspace_roots.clear();
 
+    phase("process-start-begin");
     let session = context
         .backend
         .start(ExecParams {
@@ -761,7 +805,13 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
             cwd,
             shell_snapshot: None,
             env_policy: None,
-            env: HashMap::new(),
+            env: HashMap::from([
+                ("PATH".to_string(), "/usr/bin:/bin".to_string()),
+                (
+                    "TMPDIR".to_string(),
+                    sandbox_tmp.path().to_string_lossy().into_owned(),
+                ),
+            ]),
             tty: false,
             pipe_stdin: false,
             arg0: None,
@@ -770,15 +820,33 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
             managed_network: None,
             network_proxy: None,
         })
-        .await?;
-    // A denied command can exit before the event receiver attaches. Read
-    // the retained process state rather than relying on live notifications.
+        .await
+        .context("launch the empty-workspace-roots sandbox")?;
+    phase("process-start-returned");
+    // Read retained state as well as wake notifications: exit may precede subscription.
     let wake_rx = session.process.subscribe_wake();
-    let (output, exit_code, closed) =
-        collect_process_output_from_reads(session.process, wake_rx).await?;
+    phase("read-loop-begin");
+    let result = collect_process_output_from_reads(session.process, wake_rx).await;
+    phase(if result.is_ok() {
+        "read-loop-ok"
+    } else {
+        "read-loop-error"
+    });
+    let (output, exit_code, closed) = result.with_context(|| {
+        let server_status = context
+            ._server
+            .as_mut()
+            .map(ExecServerHarness::child_status)
+            .unwrap_or_else(|| "no remote server".to_string());
+        format!("read the child from the remote process journal; exec-server {server_status}")
+    })?;
 
     assert!(!output.contains("excluded"), "unexpected output: {output}");
-    assert_ne!(exit_code, Some(0));
+    assert!(
+        output.contains("withheld.txt"),
+        "expected cat error: {output}"
+    );
+    assert_eq!(exit_code, Some(1));
     assert!(closed);
     Ok(())
 }
@@ -795,7 +863,27 @@ async fn read_process_until_change(
         return Ok(response);
     }
 
-    timeout(Duration::from_secs(2), wake_rx.changed()).await??;
+    let wait_result = timeout(Duration::from_secs(2), wake_rx.changed()).await;
+    if !matches!(&wait_result, Ok(Ok(()))) {
+        // Record only state/counts, never process output, failure text, or paths.
+        use std::io::Write as _;
+        let _ = writeln!(
+            std::io::stderr().lock(),
+            "exec_deadline_wait phase={} pid={} after_seq={after_seq:?} next_seq={} exited={} closed={} chunks={} failure_present={}",
+            if wait_result.is_err() {
+                "wake-timeout"
+            } else {
+                "wake-channel-closed"
+            },
+            std::process::id(),
+            response.next_seq,
+            response.exited,
+            response.closed,
+            response.chunks.len(),
+            response.failure.is_some(),
+        );
+    }
+    wait_result??;
     session
         .read(after_seq, /*max_bytes*/ None, /*wait_ms*/ Some(0))
         .await
@@ -838,8 +926,29 @@ async fn collect_process_output_from_events(
     let mut stdout = String::new();
     let mut stderr = String::new();
     let mut exit_code = None;
+    let mut events_seen = 0_usize;
     loop {
-        match timeout(Duration::from_secs(2), events.recv()).await?? {
+        let event = timeout(Duration::from_secs(2), events.recv())
+            .await
+            .with_context(|| {
+                let phase = if exit_code.is_some() {
+                    "waiting for Closed after Exited"
+                } else if events_seen == 0 {
+                    "waiting for first event"
+                } else {
+                    "waiting for output or Exited"
+                };
+                let process_id = session.process_id();
+                let stdout_len = stdout.len();
+                let stderr_len = stderr.len();
+                let stderr_prefix: String = stderr.chars().take(/*n*/ 2048).collect();
+                format!(
+                    "process {process_id}: {phase}; events_seen={events_seen}; exit_code={exit_code:?}; stdout_len={stdout_len}; stderr_len={stderr_len}; stderr_prefix={stderr_prefix:?}"
+                )
+            })?
+            .context("process event subscription closed or lagged")?;
+        events_seen += 1;
+        match event {
             ExecProcessEvent::Output(chunk) => match chunk.stream {
                 ExecOutputStream::Stdout | ExecOutputStream::Pty => {
                     stdout.push_str(&String::from_utf8_lossy(&chunk.chunk.into_inner()));
@@ -1207,7 +1316,7 @@ async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
     // Capability-only tokens must opt into the isolated desktop.
     sandbox.windows_sandbox_private_desktop = true;
 
-    let session = match context
+    let error = match context
         .backend
         .start(ExecParams {
             process_id: ProcessId::from("proc-windows-sandbox-stdin"),
@@ -1222,7 +1331,7 @@ async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
                     blocked_file.display()
                 ),
             ],
-            cwd,
+            cwd: cwd.clone(),
             shell_snapshot: None,
             env_policy: /*env_policy*/ None,
             env: Default::default(),
@@ -1236,9 +1345,52 @@ async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
         })
         .await
     {
-        Ok(session) => session,
-        Err(err) => return Err(err.into()),
+        Ok(_) => anyhow::bail!(
+            "unqualified legacy sandbox unexpectedly admitted the original stdin request"
+        ),
+        Err(error) => error,
     };
+
+    assert!(
+        error
+            .to_string()
+            .contains("legacy Windows sandbox isolation is unavailable"),
+        "unexpected original sandbox refusal: {error}"
+    );
+    assert!(
+        !blocked_file.exists(),
+        "refusal must precede child creation"
+    );
+
+    // Preserve the original stdin/output/exit mechanics in the existing ordinary
+    // process route. No sandbox permission is requested or granted in this stage.
+    // The old simultaneous successful-launch/write-denial contract has no
+    // qualified backend in either parent; it is preserved in the merge evidence.
+    let session = context
+        .backend
+        .start(ExecParams {
+            process_id: ProcessId::from("proc-windows-ordinary-stdin"),
+            argv: vec![
+                r"C:\Windows\System32\cmd.exe".to_string(),
+                "/D".to_string(),
+                "/V:ON".to_string(),
+                "/S".to_string(),
+                "/C".to_string(),
+                "set /P line= & echo from-stdin:!line!".to_string(),
+            ],
+            cwd,
+            shell_snapshot: None,
+            env_policy: None,
+            env: Default::default(),
+            tty: false,
+            pipe_stdin: true,
+            arg0: None,
+            sandbox: None,
+            enforce_managed_network: false,
+            managed_network: None,
+            network_proxy: None,
+        })
+        .await?;
 
     let write_response = session.process.write(b"hello\n".to_vec()).await?;
     assert_eq!(write_response.status, WriteStatus::Accepted);
@@ -1697,4 +1849,63 @@ async fn exec_process_signal_terminates_on_windows(use_remote: bool) -> Result<(
 #[serial_test::serial(remote_exec_server)]
 async fn exec_process_preserves_queued_events_before_subscribe(use_remote: bool) -> Result<()> {
     assert_exec_process_preserves_queued_events_before_subscribe(use_remote).await
+}
+
+async fn assert_remote_windows_sandbox_rejects_unqualified_legacy_policy() -> Result<()> {
+    let context = create_process_context(/*use_remote*/ true).await?;
+    let workspace = TempDir::new()?;
+    let unexpected_child = workspace.path().join("unexpected-child.txt");
+    let cwd = PathUri::from_host_native_path(workspace.path())?;
+    let mut sandbox = FileSystemSandboxContext::from_legacy_sandbox_policy(
+        SandboxPolicy::new_read_only_policy(),
+        cwd.clone(),
+    )?;
+    // Exercise the unavailable legacy backend and verify refusal before child creation.
+    sandbox.windows_sandbox_level = WindowsSandboxLevel::RestrictedToken;
+
+    let error = match context
+        .backend
+        .start(ExecParams {
+            process_id: ProcessId::from("proc-windows-unqualified-legacy-sandbox"),
+            argv: vec![
+                r"C:\Windows\System32\cmd.exe".to_string(),
+                "/D".to_string(),
+                "/S".to_string(),
+                "/C".to_string(),
+                format!("echo launched > \"{}\"", unexpected_child.display()),
+            ],
+            cwd,
+            shell_snapshot: None,
+            env_policy: /*env_policy*/ None,
+            env: Default::default(),
+            tty: false,
+            pipe_stdin: false,
+            arg0: None,
+            sandbox: Some(sandbox),
+            enforce_managed_network: false,
+            managed_network: None,
+            network_proxy: None,
+        })
+        .await
+    {
+        Ok(_) => {
+            anyhow::bail!("unqualified legacy Windows sandbox unexpectedly admitted a process")
+        }
+        Err(error) => error,
+    };
+    assert!(
+        error
+            .to_string()
+            .contains("legacy Windows sandbox isolation is unavailable"),
+        "unexpected rejection: {error}"
+    );
+    assert!(!unexpected_child.exists());
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[cfg_attr(not(windows), ignore = "Windows-only exec-server sandbox process test")]
+#[serial_test::serial(remote_exec_server)]
+async fn remote_windows_sandbox_rejects_unqualified_legacy_policy() -> Result<()> {
+    assert_remote_windows_sandbox_rejects_unqualified_legacy_policy().await
 }

@@ -4,6 +4,23 @@ use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
+// Read through the owning handle so Windows file locks remain in force.
+// Restore its cursor before returning to the live journal writer.
+fn journal_bytes(mut file: &std::fs::File) -> std::io::Result<Vec<u8>> {
+    use std::io::Read;
+    use std::io::Seek;
+    use std::io::SeekFrom;
+
+    let position = file.stream_position()?;
+    file.rewind()?;
+    let mut bytes = Vec::new();
+    let read_result = file.read_to_end(&mut bytes);
+    let restore_result = file.seek(SeekFrom::Start(position));
+    read_result?;
+    restore_result?;
+    Ok(bytes)
+}
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 struct Fixture(PathBuf);
@@ -96,7 +113,7 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
     );
     assert_eq!(writer.completed_execution_count(), 2);
     assert!(writer.contains_committed_plan(legacy.plan_digest));
-    let bytes = std::fs::read(&fixture.0).expect("bytes");
+    let bytes = journal_bytes(&writer.file).expect("bytes");
     drop(writer);
     let writer = fixture.open();
     assert_eq!(
@@ -112,7 +129,7 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
         expected_dispatched
     );
     assert_eq!(writer.recorded_sequence(), 3);
-    assert_eq!(std::fs::read(&fixture.0).expect("bytes"), bytes);
+    assert_eq!(journal_bytes(&writer.file).expect("bytes"), bytes);
 }
 
 #[test]

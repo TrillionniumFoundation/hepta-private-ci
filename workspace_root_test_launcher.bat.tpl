@@ -21,30 +21,82 @@ if not defined test_bin (
 
 __WORKSPACE_ROOT_SETUP__
 
+set "CODEX_TEST_SANDBOX_BUNDLE_DIR="
+__WINDOWS_SANDBOX_BUNDLE_SETUP__
+
 set "TOTAL_SHARDS=%RULES_RUST_TEST_TOTAL_SHARDS%"
 if not defined TOTAL_SHARDS set "TOTAL_SHARDS=%TEST_TOTAL_SHARDS%"
+if defined CODEX_BAZEL_REQUIRED_TEST_NAMESPACES (
+  call :run_selected_libtest %*
+  set "launcher_test_exit=!ERRORLEVEL!"
+  goto :finish_test
+)
 if defined TESTBRIDGE_TEST_ONLY if "%~1"=="" (
   "%test_bin%" "%TESTBRIDGE_TEST_ONLY%"
-  exit /b !ERRORLEVEL!
+  set "launcher_test_exit=!ERRORLEVEL!"
+  goto :finish_test
 )
 if defined CODEX_BAZEL_TEST_SKIP_FILTERS (
   call :run_selected_libtest %*
-  exit /b !ERRORLEVEL!
+  set "launcher_test_exit=!ERRORLEVEL!"
+  goto :finish_test
 )
 if defined TOTAL_SHARDS if not "%TOTAL_SHARDS%"=="0" (
   call :run_selected_libtest %*
-  exit /b !ERRORLEVEL!
+  set "launcher_test_exit=!ERRORLEVEL!"
+  goto :finish_test
 )
 
 "%test_bin%" %*
-exit /b %ERRORLEVEL%
+set "launcher_test_exit=%ERRORLEVEL%"
+
+:finish_test
+if defined CODEX_TEST_SANDBOX_BUNDLE_DIR (
+  rmdir /s /q "!CODEX_TEST_SANDBOX_BUNDLE_DIR!" 2>nul
+  if exist "!CODEX_TEST_SANDBOX_BUNDLE_DIR!" (
+    >&2 echo failed to remove the owned Windows sandbox test bundle
+    if "!launcher_test_exit!"=="0" set "launcher_test_exit=1"
+  )
+)
+exit /b !launcher_test_exit!
+
+:stage_windows_sandbox_helpers
+rem The original test binary and both declared runfiles remain immutable.
+rem Run this same executable from a private installed layout so current_exe()
+rem finds the real sandbox helpers, including for in-process native sessions.
+set "CODEX_TEST_SANDBOX_TEMP_ROOT=%TEST_TMPDIR%"
+if not defined CODEX_TEST_SANDBOX_TEMP_ROOT set "CODEX_TEST_SANDBOX_TEMP_ROOT=%TEMP%"
+if not defined CODEX_TEST_SANDBOX_TEMP_ROOT (
+  >&2 echo Windows sandbox tests require TEST_TMPDIR or TEMP
+  exit /b 1
+)
+set "CODEX_TEST_SANDBOX_CANDIDATE_DIR=!CODEX_TEST_SANDBOX_TEMP_ROOT!\codex_test_windows_bundle_!RANDOM!_!RANDOM!_!RANDOM!_!RANDOM!"
+mkdir "!CODEX_TEST_SANDBOX_CANDIDATE_DIR!" 2>nul
+if errorlevel 1 (
+  >&2 echo failed to create a private Windows sandbox test bundle
+  exit /b 1
+)
+set "CODEX_TEST_SANDBOX_BUNDLE_DIR=!CODEX_TEST_SANDBOX_CANDIDATE_DIR!"
+powershell.exe -NoProfile -NonInteractive -Command ^
+  "$ErrorActionPreference = 'Stop';" ^
+  "$entries = @(@{ Source = $env:test_bin; Name = [IO.Path]::GetFileName($env:test_bin) }, @{ Source = [Environment]::GetEnvironmentVariable('CARGO_BIN_EXE_codex-command-runner'); Name = 'codex-command-runner.exe' }, @{ Source = [Environment]::GetEnvironmentVariable('CARGO_BIN_EXE_codex-windows-sandbox-setup'); Name = 'codex-windows-sandbox-setup.exe' });" ^
+  "foreach ($entry in $entries) { if (-not [IO.File]::Exists($entry.Source)) { throw ('missing declared sandbox test executable: ' + $entry.Name) } };" ^
+  "foreach ($entry in $entries) { $destination = [IO.Path]::Combine($env:CODEX_TEST_SANDBOX_BUNDLE_DIR, $entry.Name); try { New-Item -ItemType HardLink -Path $destination -Value $entry.Source -ErrorAction Stop | Out-Null } catch { [IO.File]::Copy($entry.Source, $destination, $false) } };" ^
+  "exit 0"
+if errorlevel 1 (
+  rmdir /s /q "!CODEX_TEST_SANDBOX_BUNDLE_DIR!" 2>nul
+  set "CODEX_TEST_SANDBOX_BUNDLE_DIR="
+  exit /b 1
+)
+for %%I in ("%test_bin%") do set "test_bin=!CODEX_TEST_SANDBOX_BUNDLE_DIR!\%%~nxI"
+exit /b 0
 
 :run_selected_libtest
 if defined TEST_SHARD_STATUS_FILE if defined TEST_TOTAL_SHARDS if not "%TEST_TOTAL_SHARDS%"=="0" (
   type nul > "%TEST_SHARD_STATUS_FILE%"
 )
 
-if not "%~1"=="" (
+if not defined CODEX_BAZEL_REQUIRED_TEST_NAMESPACES if not "%~1"=="" (
   "%test_bin%" %*
   exit /b !ERRORLEVEL!
 )
@@ -53,6 +105,10 @@ set "SHARD_INDEX=%RULES_RUST_TEST_SHARD_INDEX%"
 if not defined SHARD_INDEX set "SHARD_INDEX=%TEST_SHARD_INDEX%"
 set "HAS_SHARDS="
 if defined TOTAL_SHARDS if not "%TOTAL_SHARDS%"=="0" set "HAS_SHARDS=1"
+if defined CODEX_BAZEL_REQUIRED_TEST_NAMESPACES (
+  if not "%~1"=="" set "HAS_SHARDS="
+  if defined TESTBRIDGE_TEST_ONLY set "HAS_SHARDS="
+)
 if defined HAS_SHARDS if not defined SHARD_INDEX (
   >&2 echo TEST_SHARD_INDEX or RULES_RUST_TEST_SHARD_INDEX must be set when sharding is enabled
   exit /b 1
@@ -78,6 +134,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ^
   "$ErrorActionPreference = 'Stop';" ^
   "$tests = @(Get-Content -LiteralPath $env:TEMP_LIST | Where-Object { $_.EndsWith(': test') } | ForEach-Object { $_.Substring(0, $_.Length - 6) });" ^
   "[Array]::Sort($tests, [StringComparer]::Ordinal);" ^
+  "if (-not [string]::IsNullOrEmpty($env:CODEX_BAZEL_REQUIRED_TEST_NAMESPACES)) { foreach ($namespace in @($env:CODEX_BAZEL_REQUIRED_TEST_NAMESPACES -split ',')) { if ([string]::IsNullOrWhiteSpace($namespace) -or -not $namespace.EndsWith('::', [StringComparison]::Ordinal)) { throw 'Invalid required Windows test namespace' }; if (@($tests | Where-Object { $_.StartsWith($namespace, [StringComparison]::Ordinal) }).Count -eq 0) { throw ('Required Windows test namespace has no discovered tests: ' + $namespace) } } };" ^
   "$hasShards = -not [string]::IsNullOrEmpty($env:HAS_SHARDS);" ^
   "$skipFilters = @();" ^
   "if (-not [string]::IsNullOrEmpty($env:CODEX_BAZEL_TEST_SKIP_FILTERS)) { $skipFilters = @($env:CODEX_BAZEL_TEST_SKIP_FILTERS -split ',' | Where-Object { $_ -ne '' }) };" ^
@@ -90,6 +147,19 @@ if errorlevel 1 (
   exit /b 1
 )
 
+if defined CODEX_BAZEL_REQUIRED_TEST_NAMESPACES (
+  if not "%~1"=="" (
+    "%test_bin%" %*
+    set "TEST_EXIT=!ERRORLEVEL!"
+    goto :selected_tests_complete
+  )
+  if defined TESTBRIDGE_TEST_ONLY (
+    "%test_bin%" "%TESTBRIDGE_TEST_ONLY%"
+    set "TEST_EXIT=!ERRORLEVEL!"
+    goto :selected_tests_complete
+  )
+)
+
 powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ^
   "$ErrorActionPreference = 'Stop';" ^
   "$testBin = $env:test_bin;" ^
@@ -100,6 +170,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ^
   "Invoke-TestBatch; if ($failed) { exit 1 }"
 set "TEST_EXIT=%ERRORLEVEL%"
 
+:selected_tests_complete
 rmdir /s /q "!TEMP_DIR!" 2>nul
 exit /b !TEST_EXIT!
 

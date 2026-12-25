@@ -23,7 +23,7 @@ fn fixture() -> (
         scope_id: id("scope-A"),
         principal_id: id("principal-A"),
         stem_model_id: id("jina-v5-text-nano"),
-        stem_generation: generation(7),
+        stem_generation: generation(/*n*/ 7),
         authority_epoch: 15,
         lease_expires_at_ms: 1000,
         stem_weights_digest: digest(b"stem"),
@@ -38,7 +38,7 @@ fn fixture() -> (
     let access = StemAccessContextV1 {
         scope_id: id("scope-A"),
         principal_id: id("principal-A"),
-        stem_generation: generation(7),
+        stem_generation: generation(/*n*/ 7),
         authority_epoch: 15,
         now_ms: 900,
         revocation_observed: false,
@@ -49,7 +49,7 @@ fn fixture() -> (
         head_digest: digest(b"head-config"),
         head_weights_digest: digest(b"head-weights"),
         required_stem_model_id: id("jina-v5-text-nano"),
-        required_stem_generation: generation(7),
+        required_stem_generation: generation(/*n*/ 7),
         required_encoder_digest: stem_encoder_pipeline_digest_v1(&source)
             .expect("valid Stem width"),
         required_tokenizer_digest: digest(b"tokenizer"),
@@ -73,7 +73,7 @@ fn builds_only_denied_authority_and_exact_existing_neuron_request() {
             .to_string(),
         "148ae0b91ab97729f72d745e989ac7b03614438cc6030edb2f79748049c70b59"
     );
-    assert_eq!(result.request.generation, generation(7));
+    assert_eq!(result.request.generation, generation(/*n*/ 7));
     assert_eq!(
         result.request.encoder_digest.to_string(),
         "67d4c68e2092bcde7fdccca0386fb39442deac2a0ecb8ff8d98a5510067f5504"
@@ -97,12 +97,12 @@ fn stale_scope_principal_generation_epoch_or_lease_fails_closed() {
         Err(StemFeatureBindingError::PrincipalMismatch)
     );
     access.principal_id = id("principal-A");
-    access.stem_generation = generation(8);
+    access.stem_generation = generation(/*n*/ 8);
     assert_eq!(
         bind_stem_feature_request_v1(&source, &access, head.clone(), &values),
         Err(StemFeatureBindingError::GenerationMismatch)
     );
-    access.stem_generation = generation(7);
+    access.stem_generation = generation(/*n*/ 7);
     access.authority_epoch += 1;
     assert_eq!(
         bind_stem_feature_request_v1(&source, &access, head.clone(), &values),

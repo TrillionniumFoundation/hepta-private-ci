@@ -244,6 +244,40 @@ fn exec_stderr_env_filter() -> EnvFilter {
 }
 
 pub async fn run_main(cli: Cli, arg0_paths: Arg0DispatchPaths) -> anyhow::Result<()> {
+    run_main_with_client_profile(cli, arg0_paths, ExecClientProfile::Current).await
+}
+
+/// Qualification entry for the original Source16d client contract.
+/// Ordinary CLI entry points always call run_main, including all-features builds.
+#[cfg(feature = "source16d-client-v1")]
+pub async fn run_main_source16d_v1(cli: Cli, arg0_paths: Arg0DispatchPaths) -> anyhow::Result<()> {
+    run_main_with_client_profile(cli, arg0_paths, ExecClientProfile::Source16dV1).await
+}
+
+enum ExecClientProfile {
+    Current,
+    #[cfg(feature = "source16d-client-v1")]
+    Source16dV1,
+}
+
+impl ExecClientProfile {
+    fn apply(self, config: &mut Config) {
+        #[cfg(feature = "source16d-client-v1")]
+        {
+            config.source16d_client_v1 = matches!(self, Self::Source16dV1);
+        }
+        #[cfg(not(feature = "source16d-client-v1"))]
+        {
+            let _ = (self, config);
+        }
+    }
+}
+
+async fn run_main_with_client_profile(
+    cli: Cli,
+    arg0_paths: Arg0DispatchPaths,
+    client_profile: ExecClientProfile,
+) -> anyhow::Result<()> {
     if let Err(err) = set_default_originator("codex_exec".to_string()) {
         tracing::warn!(?err, "Failed to set codex exec originator override {err:?}");
     }
@@ -445,7 +479,7 @@ pub async fn run_main(cli: Cli, arg0_paths: Arg0DispatchPaths) -> anyhow::Result
             .cloud_config_bundle(cloud_config_bundle.clone())
             .build()
     };
-    let config = build_exec_config(
+    let mut config = build_exec_config(
         overrides,
         dangerously_bypass_approvals_and_sandbox,
         build_config,
@@ -526,7 +560,7 @@ pub async fn run_main(cli: Cli, arg0_paths: Arg0DispatchPaths) -> anyhow::Result
         arg0_paths.codex_self_exe.clone(),
         arg0_paths.codex_linux_sandbox_exe.clone(),
     )?;
-    let state_db = codex_core::init_state_db(&config).await;
+    let state_db = codex_core::init_state_db(&mut config).await;
     let environment_manager = if run_loader_overrides.ignore_user_config {
         EnvironmentManager::from_env(Some(local_runtime_paths), config.http_client_factory())
             .await?
@@ -538,6 +572,7 @@ pub async fn run_main(cli: Cli, arg0_paths: Arg0DispatchPaths) -> anyhow::Result
         )
         .await?
     };
+    client_profile.apply(&mut config);
     let in_process_start_args = InProcessClientStartArgs {
         arg0_paths,
         config: std::sync::Arc::new(config.clone()),
@@ -2027,7 +2062,9 @@ fn decode_utf16(
     }
 
     let units: Vec<u16> = input
-        .chunks_exact(2)
+        .as_chunks::<2>()
+        .0
+        .iter()
         .map(|chunk| decode_unit([chunk[0], chunk[1]]))
         .collect();
 

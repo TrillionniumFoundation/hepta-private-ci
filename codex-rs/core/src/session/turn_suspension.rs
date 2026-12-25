@@ -37,7 +37,7 @@ pub(super) async fn suspend_turn_and_shutdown_for_test(
 ) -> CodexResult<SuspendTurnOutcome> {
     // Unit fixtures do not own a ThreadManager; skip only the descendant
     // inventory snapshot so the post-claim handoff itself is exercised.
-    suspend_turn_and_shutdown_inner(session, submission_id, false).await
+    suspend_turn_and_shutdown_inner(session, submission_id, /*check_descendants*/ false).await
 }
 
 async fn suspend_turn_and_shutdown_inner(

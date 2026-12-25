@@ -76,6 +76,7 @@
       "source": [
         "codex-rs/hepta-operations/src/durable_model.rs",
         "codex-rs/hepta-operations/src/durable_store.rs",
+        "codex-rs/hepta-operations/src/durable_dispatch.rs",
         "codex-rs/hepta-operations/src/dispatcher.rs",
         "codex-rs/hepta-operations/src/destination_dedupe.rs",
         "codex-rs/hepta-operations/migrations/0001_durable_operations.sql"
@@ -92,7 +93,9 @@
         "the retained in-memory reference model is an oracle and grants no production authority",
         "source implementation does not grant product activation operator acceptance promotion or release"
       ],
-      "legacyProtocolId": "hepta.kernel.operations.reference-model.v1"
+      "legacyProtocolId": "hepta.kernel.operations.reference-model.v1",
+      "owner": "codex-rs/hepta-operations",
+      "scope": "standalone_source_evidence"
     },
     {
       "protocolId": "hepta.kernel.operations.durable-owner.v1",
@@ -113,7 +116,9 @@
         "final-use authority is consumed immediately before destination entry",
         "destination predecessor mismatch is deterministic not-applied inside the destination transaction",
         "transport acknowledgement is not terminality and lost acknowledgement reconciles through an independent destination observer"
-      ]
+      ],
+      "owner": "codex-rs/hepta-memory",
+      "scope": "product_current_contract"
     },
     {
       "protocolId": "hepta.kernel.evidence.sqlite-lineage.v1",
@@ -125,7 +130,7 @@
         "docs/lane-a-foundation/kernel.evidence/STORE_V1.md"
       ],
       "invariants": [
-        "migration lineage is exactly 0001 through 0009",
+        "migration lineage is exactly these 17 files in version order: 0001_governance.sql, 0002_provider_evidence.sql, 0003_provider_host_binding.sql, 0004_memory_mutation_shadow.sql, 0005_channel_ingress_evidence.sql, 0006_provider_ephemeral_input.sql, 0007_provider_effect_evidence.sql, 0008_provider_effect_ack_source.sql, 0009_authbus_replay.sql, 0010_authbus_outbox.sql, 0011_qualification_evidence.sql, 0012_authbus_recovery.sql, 0013_authbus_pq_profile.sql, 0014_authbus_issuer_floor.sql, 0015_authbus_owner_policy.sql, 0018_authbus_time_floor.sql, 0019_seed_authbus_time_floor.sql",
         "unknown incomplete failed or checksum-mismatched migration rows fail closed",
         "same identity and equal content is idempotent",
         "same identity and different content conflicts",

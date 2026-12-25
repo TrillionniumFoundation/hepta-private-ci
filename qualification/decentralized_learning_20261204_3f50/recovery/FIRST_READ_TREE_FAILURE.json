@@ -1,0 +1,8 @@
+{
+  "schema": "source-recovery-local-command-failure-v1",
+  "command": ["git", "read-tree", "-i", "f010b20ff99b2600bdbf49d87ff76e8dcfa03933"],
+  "exit_code": 128,
+  "stderr": "fatal: -i is meaningless without -m, --reset, or --prefix\n",
+  "stage": "Tree objects and exact base commit reconstructed; index loading not completed; no GitHub write or test run.",
+  "correction": "Remove the inapplicable -i flag and resume only the remaining index/readback steps in this new isolated repository."
+}

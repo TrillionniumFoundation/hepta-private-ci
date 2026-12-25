@@ -1,0 +1,262 @@
+{
+  "schema": "rust-consolidation-historical-ci-source/v2",
+  "source_commit": "cac0cf5c02ad80e6a7798a31fbe46334d2cf14fb",
+  "source_tree": "79301693dc4e32aa719cc8757a996e4c7a8f2ebd",
+  "source_refs": [
+    "dot/bazel-lock-sync-20261021"
+  ],
+  "original_execution_binding": {
+    "sha": "cac0cf5c02ad80e6a7798a31fbe46334d2cf14fb",
+    "kind": "historical lock regeneration authoring",
+    "pins": {
+      "authoring_parent": "fae4d88dc2428c65db77a6c4ccd75a8574d5a8e5",
+      "workflow_commit": "4a7c9e252c62666a47a76b6d673001db0fbbbe11",
+      "generated_lock_commit": "cac0cf5c02ad80e6a7798a31fbe46334d2cf14fb"
+    },
+    "workflow_dispatch": true,
+    "checkout_pin": "event ref, no fixed commit",
+    "write_scope": "git commit and git push to GITHUB_REF_NAME with contents:write",
+    "summary": "The old workflow regenerates and pushes a lock on the selected event ref, including manual dispatch. All eight original lock-fact changes are already present in the active current lock."
+  },
+  "preserved_files": [
+    {
+      "original_path": ".github/workflows/hepta-bazel-lock-sync.yml",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/cac0cf5c02ad80e6a7798a31fbe46334d2cf14fb/.github/workflows/hepta-bazel-lock-sync.yml",
+      "mode": "100644",
+      "blob_oid": "990fb6aefaaf6f8dcaa301f0bf85856e8bfc2934",
+      "bytes": 1413,
+      "sha256": "5b66649ea68d517163b858f919b71192e09ba291d4d7003cb3f6f7c463fdbc78"
+    },
+    {
+      "original_path": "MODULE.bazel.lock",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/cac0cf5c02ad80e6a7798a31fbe46334d2cf14fb/MODULE.bazel.lock.gz",
+      "mode": "100644",
+      "blob_oid": "42c81bc19e21627d642c88fa753d530aa27eab4b",
+      "bytes": 1658174,
+      "sha256": "1fa8234aa094436e6f645a73d692c1346d1ccea858676b56c5026aa5baeff75f",
+      "archive_encoding": "gzip",
+      "archive_blob_oid": "715ec6ca9048234f7778b0038c2927c5ed4ce70f",
+      "archive_bytes": 217852,
+      "archive_sha256": "ff6a3ef28ff02741dee60bfa9e45b4011ebf7360adb0c78505f4ad698c4f2183"
+    }
+  ],
+  "original_commits": [
+    {
+      "sha": "cac0cf5c02ad80e6a7798a31fbe46334d2cf14fb",
+      "parents": [
+        "4a7c9e252c62666a47a76b6d673001db0fbbbe11"
+      ],
+      "raw_bytes": 337,
+      "raw_sha256": "a653e2b0a274521590d2d470a5b85514e865bb81351e491180e2da83922f5210",
+      "raw_utf8": "tree 79301693dc4e32aa719cc8757a996e4c7a8f2ebd\nparent 4a7c9e252c62666a47a76b6d673001db0fbbbe11\nauthor hepta-bazel-lock-bot <hepta-bazel-lock-bot@users.noreply.github.com> 1792638582 +0000\ncommitter hepta-bazel-lock-bot <hepta-bazel-lock-bot@users.noreply.github.com> 1792638582 +0000\n\nbuild: regenerate Bazel lock for current Cargo graph\n",
+      "parent_deltas": [
+        {
+          "parent": "4a7c9e252c62666a47a76b6d673001db0fbbbe11",
+          "paths": [
+            "MODULE.bazel.lock"
+          ],
+          "patch_bytes": 28091,
+          "patch_sha256": "d08dd0df44f1ade0c7f1e18f4ec077eea89f88e125e030c6b2f583f5b6c5ab7a"
+        }
+      ]
+    },
+    {
+      "sha": "4a7c9e252c62666a47a76b6d673001db0fbbbe11",
+      "parents": [
+        "fae4d88dc2428c65db77a6c4ccd75a8574d5a8e5"
+      ],
+      "raw_bytes": 315,
+      "raw_sha256": "8e4fad48c7ec24e37f7d43c3824ec2684b559db493198000d2bb8672aa9ddaf4",
+      "raw_utf8": "tree f705aa145db61f525100a42c2345b62aebaa55a5\nparent fae4d88dc2428c65db77a6c4ccd75a8574d5a8e5\nauthor Qian QI <102159240+ProfHepta@users.noreply.github.com> 1792637975 -0400\ncommitter Qian QI <102159240+ProfHepta@users.noreply.github.com> 1792637975 -0400\n\nci: isolate Bazel lockfile regeneration on throwaway branch",
+      "parent_deltas": [
+        {
+          "parent": "fae4d88dc2428c65db77a6c4ccd75a8574d5a8e5",
+          "paths": [
+            ".github/workflows/hepta-bazel-lock-sync.yml"
+          ],
+          "patch_bytes": 1756,
+          "patch_sha256": "0621bbde37525f30831d7a886e0e5d98c107b234ef24bf1b15be4131a6d9ee02"
+        }
+      ]
+    }
+  ],
+  "review_base": {
+    "commit": "a9f37eb002ea9c00435f08cd7df5aeb75a0aa955",
+    "tree": "54b137048e89aedcdb857d67b50b10335ad6d85b",
+    "original_source_audit_commit": "8d32185e7422832ab46be638109ba8de7e8d46e6"
+  },
+  "guard": {
+    "tips": 1650,
+    "guard_sha256": "1dc6918ae1c6a22fd1a6c632c4b10ce22c345d13f39f01c52ac22ff64e7c48f6",
+    "main_exclusion": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+    "combined_source_ancestry_intersection": []
+  },
+  "disposition": {
+    "historical_source_preservation": true,
+    "active_workflow_installed": false,
+    "original_workflow_executed": false,
+    "remote_writes_performed_by_review": false,
+    "current_qualification_granted": false,
+    "active_gate_states_preserved": [
+      {
+        "path": ".github/workflows/Dockerfile.bazel",
+        "state": [
+          "100644",
+          "blob",
+          "51c199dcc3d8928d742e6b9a75ed55c7cee7aa25"
+        ]
+      },
+      {
+        "path": ".github/workflows/bazel.yml",
+        "state": [
+          "100644",
+          "blob",
+          "f5def0a018571fe53f7db2b2a71510a81943f1e8"
+        ]
+      },
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "state": [
+          "100644",
+          "blob",
+          "9c5b43d5e906e1be601a1f4bb8ea26fe5fbe57ce"
+        ]
+      },
+      {
+        "path": ".github/workflows/hepta-architecture-convergence.yml",
+        "state": [
+          "100644",
+          "blob",
+          "aadb637de4d5e402213eba45815bfab08d771449"
+        ]
+      }
+    ]
+  },
+  "original_lock_and_current_correspondence": {
+    "original_parent": "4a7c9e252c62666a47a76b6d673001db0fbbbe11",
+    "source": "cac0cf5c02ad80e6a7798a31fbe46334d2cf14fb",
+    "current": "a9f37eb002ea9c00435f08cd7df5aeb75a0aa955",
+    "source_blob": "42c81bc19e21627d642c88fa753d530aa27eab4b",
+    "current_blob": "ecd68d2a3c41b392cd249aa9a12dbc3703a05294",
+    "semantic_delta": [
+      {
+        "path": [
+          "facts",
+          "@@rules_rs+//rs:extensions.bzl%crate",
+          "rustls-webpki_0.103.15"
+        ],
+        "before_present": true,
+        "after_present": false,
+        "before": "{\"dependencies\":[{\"default_features\":false,\"name\":\"aws-lc-rs\",\"optional\":true,\"req\":\"^1.18\"},{\"kind\":\"dev\",\"name\":\"base64\",\"req\":\"^0.23\"},{\"kind\":\"dev\",\"name\":\"bencher\",\"req\":\"^0.1.5\"},{\"kind\":\"dev\",\"name\":\"bzip2\",\"req\":\"^0.6\"},{\"kind\":\"dev\",\"name\":\"once_cell\",\"req\":\"^1.17.2\"},{\"default_features\":false,\"name\":\"pki-types\",\"package\":\"rustls-pki-types\",\"req\":\"^1.12\"},{\"default_features\":false,\"features\":[\"aws_lc_rs\"],\"kind\":\"dev\",\"name\":\"rcgen\",\"req\":\"^0.14.2\"},{\"default_features\":false,\"name\":\"ring\",\"optional\":true,\"req\":\"^0.17\"},{\"features\":[\"derive\"],\"kind\":\"dev\",\"name\":\"serde\",\"req\":\"^1.0\"},{\"kind\":\"dev\",\"name\":\"serde_json\",\"req\":\"^1.0\"},{\"name\":\"untrusted\",\"req\":\"^0.9\"},{\"kind\":\"dev\",\"name\":\"x509-parser\",\"req\":\"^0.18.1\"}],\"features\":{\"alloc\":[\"ring?/alloc\",\"pki-types/alloc\"],\"aws-lc-rs\":[\"dep:aws-lc-rs\",\"aws-lc-rs/aws-lc-sys\",\"aws-lc-rs/prebuilt-nasm\"],\"aws-lc-rs-fips\":[\"dep:aws-lc-rs\",\"aws-lc-rs/fips\"],\"aws-lc-rs-unstable\":[\"aws-lc-rs\"],\"default\":[\"std\"],\"ring\":[\"dep:ring\"],\"std\":[\"alloc\",\"pki-types/std\"]}}",
+        "after": null,
+        "current_present": false,
+        "current": null,
+        "current_matches_source_delta": true
+      },
+      {
+        "path": [
+          "facts",
+          "@@rules_rs+//rs:extensions.bzl%crate",
+          "rustls-webpki_0.103.16"
+        ],
+        "before_present": false,
+        "after_present": true,
+        "before": null,
+        "after": "{\"dependencies\":[{\"default_features\":false,\"name\":\"aws-lc-rs\",\"optional\":true,\"req\":\"^1.18\"},{\"kind\":\"dev\",\"name\":\"base64\",\"req\":\"^0.23\"},{\"kind\":\"dev\",\"name\":\"bencher\",\"req\":\"^0.1.5\"},{\"kind\":\"dev\",\"name\":\"bzip2\",\"req\":\"^0.6\"},{\"kind\":\"dev\",\"name\":\"once_cell\",\"req\":\"^1.17.2\"},{\"default_features\":false,\"name\":\"pki-types\",\"package\":\"rustls-pki-types\",\"req\":\"^1.12\"},{\"default_features\":false,\"features\":[\"aws_lc_rs\"],\"kind\":\"dev\",\"name\":\"rcgen\",\"req\":\"^0.14.2\"},{\"default_features\":false,\"name\":\"ring\",\"optional\":true,\"req\":\"^0.17\"},{\"features\":[\"derive\"],\"kind\":\"dev\",\"name\":\"serde\",\"req\":\"^1.0\"},{\"kind\":\"dev\",\"name\":\"serde_json\",\"req\":\"^1.0\"},{\"name\":\"untrusted\",\"req\":\"^0.9\"},{\"kind\":\"dev\",\"name\":\"x509-parser\",\"req\":\"^0.18.1\"}],\"features\":{\"alloc\":[\"ring?/alloc\",\"pki-types/alloc\"],\"aws-lc-rs\":[\"dep:aws-lc-rs\",\"aws-lc-rs/aws-lc-sys\",\"aws-lc-rs/prebuilt-nasm\"],\"aws-lc-rs-fips\":[\"dep:aws-lc-rs\",\"aws-lc-rs/fips\"],\"aws-lc-rs-unstable\":[\"aws-lc-rs\"],\"default\":[\"std\"],\"ring\":[\"dep:ring\"],\"std\":[\"alloc\",\"pki-types/std\"]}}",
+        "current_present": true,
+        "current": "{\"dependencies\":[{\"default_features\":false,\"name\":\"aws-lc-rs\",\"optional\":true,\"req\":\"^1.18\"},{\"kind\":\"dev\",\"name\":\"base64\",\"req\":\"^0.23\"},{\"kind\":\"dev\",\"name\":\"bencher\",\"req\":\"^0.1.5\"},{\"kind\":\"dev\",\"name\":\"bzip2\",\"req\":\"^0.6\"},{\"kind\":\"dev\",\"name\":\"once_cell\",\"req\":\"^1.17.2\"},{\"default_features\":false,\"name\":\"pki-types\",\"package\":\"rustls-pki-types\",\"req\":\"^1.12\"},{\"default_features\":false,\"features\":[\"aws_lc_rs\"],\"kind\":\"dev\",\"name\":\"rcgen\",\"req\":\"^0.14.2\"},{\"default_features\":false,\"name\":\"ring\",\"optional\":true,\"req\":\"^0.17\"},{\"features\":[\"derive\"],\"kind\":\"dev\",\"name\":\"serde\",\"req\":\"^1.0\"},{\"kind\":\"dev\",\"name\":\"serde_json\",\"req\":\"^1.0\"},{\"name\":\"untrusted\",\"req\":\"^0.9\"},{\"kind\":\"dev\",\"name\":\"x509-parser\",\"req\":\"^0.18.1\"}],\"features\":{\"alloc\":[\"ring?/alloc\",\"pki-types/alloc\"],\"aws-lc-rs\":[\"dep:aws-lc-rs\",\"aws-lc-rs/aws-lc-sys\",\"aws-lc-rs/prebuilt-nasm\"],\"aws-lc-rs-fips\":[\"dep:aws-lc-rs\",\"aws-lc-rs/fips\"],\"aws-lc-rs-unstable\":[\"aws-lc-rs\"],\"default\":[\"std\"],\"ring\":[\"dep:ring\"],\"std\":[\"alloc\",\"pki-types/std\"]}}",
+        "current_matches_source_delta": true
+      },
+      {
+        "path": [
+          "facts",
+          "@@rules_rs+//rs:extensions.bzl%crate",
+          "rustls_0.23.45"
+        ],
+        "before_present": true,
+        "after_present": false,
+        "before": "{\"dependencies\":[{\"default_features\":false,\"name\":\"aws-lc-rs\",\"optional\":true,\"req\":\"^1.18\"},{\"kind\":\"dev\",\"name\":\"base64\",\"req\":\"^0.22\"},{\"kind\":\"dev\",\"name\":\"bencher\",\"req\":\"^0.1.5\"},{\"default_features\":false,\"features\":[\"std\"],\"name\":\"brotli\",\"optional\":true,\"req\":\"^8\"},{\"name\":\"brotli-decompressor\",\"optional\":true,\"req\":\"^5.0.0\"},{\"kind\":\"dev\",\"name\":\"env_logger\",\"req\":\"^0.11\"},{\"default_features\":false,\"features\":[\"default-hasher\",\"inline-more\"],\"name\":\"hashbrown\",\"optional\":true,\"req\":\"^0.15\"},{\"kind\":\"dev\",\"name\":\"hex\",\"req\":\"^0.4\"},{\"name\":\"log\",\"optional\":true,\"req\":\"^0.4.8\"},{\"kind\":\"dev\",\"name\":\"log\",\"req\":\"^0.4.8\"},{\"kind\":\"dev\",\"name\":\"macro_rules_attribute\",\"req\":\"^0.2\"},{\"kind\":\"dev\",\"name\":\"num-bigint\",\"req\":\"^0.4.4\"},{\"default_features\":false,\"features\":[\"alloc\",\"race\"],\"name\":\"once_cell\",\"req\":\"^1.16\"},{\"features\":[\"alloc\"],\"name\":\"pki-types\",\"package\":\"rustls-pki-types\",\"req\":\"^1.12\"},{\"default_features\":false,\"features\":[\"pem\",\"aws_lc_rs\"],\"kind\":\"dev\",\"name\":\"rcgen\",\"req\":\"^0.14\"},{\"name\":\"ring\",\"optional\":true,\"req\":\"^0.17\"},{\"kind\":\"build\",\"name\":\"rustversion\",\"optional\":true,\"req\":\"^1.0.6\"},{\"features\":[\"derive\"],\"kind\":\"dev\",\"name\":\"serde\",\"req\":\"^1\"},{\"kind\":\"dev\",\"name\":\"serde_json\",\"req\":\"^1\"},{\"default_features\":false,\"name\":\"subtle\",\"req\":\"^2.5.0\"},{\"default_features\":false,\"kind\":\"dev\",\"name\":\"time\",\"req\":\"^0.3.6\"},{\"default_features\":false,\"features\":[\"alloc\"],\"name\":\"webpki\",\"package\":\"rustls-webpki\",\"req\":\"^0.103.14\"},{\"kind\":\"dev\",\"name\":\"webpki-roots\",\"req\":\"^1\"},{\"kind\":\"dev\",\"name\":\"x509-parser\",\"req\":\"^0.17\"},{\"name\":\"zeroize\",\"req\":\"^1.8\"},{\"name\":\"zlib-rs\",\"optional\":true,\"req\":\"^0.6\"}],\"features\":{\"aws-lc-rs\":[\"aws_lc_rs\"],\"aws_lc_rs\":[\"dep:aws-lc-rs\",\"webpki/aws-lc-rs\",\"aws-lc-rs/aws-lc-sys\",\"aws-lc-rs/prebuilt-nasm\"],\"brotli\":[\"dep:brotli\",\"dep:brotli-decompressor\",\"std\"],\"custom-provider\":[],\"default\":[\"aws_lc_rs\",\"logging\",\"prefer-post-quantum\",\"std\",\"tls12\"],\"fips\":[\"aws_lc_rs\",\"aws-lc-rs?/fips\",\"webpki/aws-lc-rs-fips\"],\"logging\":[\"log\"],\"prefer-post-quantum\":[\"aws_lc_rs\"],\"read_buf\":[\"rustversion\",\"std\"],\"ring\":[\"dep:ring\",\"webpki/ring\"],\"std\":[\"webpki/std\",\"pki-types/std\",\"once_cell/std\"],\"tls12\":[],\"zlib\":[\"dep:zlib-rs\"]}}",
+        "after": null,
+        "current_present": false,
+        "current": null,
+        "current_matches_source_delta": true
+      },
+      {
+        "path": [
+          "facts",
+          "@@rules_rs+//rs:extensions.bzl%crate",
+          "rustls_0.23.46"
+        ],
+        "before_present": false,
+        "after_present": true,
+        "before": null,
+        "after": "{\"dependencies\":[{\"default_features\":false,\"name\":\"aws-lc-rs\",\"optional\":true,\"req\":\"^1.18\"},{\"kind\":\"dev\",\"name\":\"base64\",\"req\":\"^0.22\"},{\"kind\":\"dev\",\"name\":\"bencher\",\"req\":\"^0.1.5\"},{\"default_features\":false,\"features\":[\"std\"],\"name\":\"brotli\",\"optional\":true,\"req\":\"^8\"},{\"name\":\"brotli-decompressor\",\"optional\":true,\"req\":\"^5.0.0\"},{\"kind\":\"dev\",\"name\":\"env_logger\",\"req\":\"^0.11\"},{\"default_features\":false,\"features\":[\"default-hasher\",\"inline-more\"],\"name\":\"hashbrown\",\"optional\":true,\"req\":\"^0.15\"},{\"kind\":\"dev\",\"name\":\"hex\",\"req\":\"^0.4\"},{\"name\":\"log\",\"optional\":true,\"req\":\"^0.4.8\"},{\"kind\":\"dev\",\"name\":\"log\",\"req\":\"^0.4.8\"},{\"kind\":\"dev\",\"name\":\"macro_rules_attribute\",\"req\":\"^0.2\"},{\"kind\":\"dev\",\"name\":\"num-bigint\",\"req\":\"^0.4.4\"},{\"default_features\":false,\"features\":[\"alloc\",\"race\"],\"name\":\"once_cell\",\"req\":\"^1.16\"},{\"features\":[\"alloc\"],\"name\":\"pki-types\",\"package\":\"rustls-pki-types\",\"req\":\"^1.12\"},{\"default_features\":false,\"features\":[\"pem\",\"aws_lc_rs\"],\"kind\":\"dev\",\"name\":\"rcgen\",\"req\":\"^0.14\"},{\"name\":\"ring\",\"optional\":true,\"req\":\"^0.17\"},{\"kind\":\"build\",\"name\":\"rustversion\",\"optional\":true,\"req\":\"^1.0.6\"},{\"features\":[\"derive\"],\"kind\":\"dev\",\"name\":\"serde\",\"req\":\"^1\"},{\"kind\":\"dev\",\"name\":\"serde_json\",\"req\":\"^1\"},{\"default_features\":false,\"name\":\"subtle\",\"req\":\"^2.5.0\"},{\"default_features\":false,\"kind\":\"dev\",\"name\":\"time\",\"req\":\"^0.3.6\"},{\"default_features\":false,\"features\":[\"alloc\"],\"name\":\"webpki\",\"package\":\"rustls-webpki\",\"req\":\"^0.103.14\"},{\"kind\":\"dev\",\"name\":\"webpki-roots\",\"req\":\"^1\"},{\"kind\":\"dev\",\"name\":\"x509-parser\",\"req\":\"^0.17\"},{\"name\":\"zeroize\",\"req\":\"^1.8\"},{\"name\":\"zlib-rs\",\"optional\":true,\"req\":\"^0.6\"}],\"features\":{\"aws-lc-rs\":[\"aws_lc_rs\"],\"aws_lc_rs\":[\"dep:aws-lc-rs\",\"webpki/aws-lc-rs\",\"aws-lc-rs/aws-lc-sys\",\"aws-lc-rs/prebuilt-nasm\"],\"brotli\":[\"dep:brotli\",\"dep:brotli-decompressor\",\"std\"],\"custom-provider\":[],\"default\":[\"aws_lc_rs\",\"logging\",\"prefer-post-quantum\",\"std\",\"tls12\"],\"fips\":[\"aws_lc_rs\",\"aws-lc-rs?/fips\",\"webpki/aws-lc-rs-fips\"],\"logging\":[\"log\"],\"prefer-post-quantum\":[\"aws_lc_rs\"],\"read_buf\":[\"rustversion\",\"std\"],\"ring\":[\"dep:ring\",\"webpki/ring\"],\"std\":[\"webpki/std\",\"pki-types/std\",\"once_cell/std\"],\"tls12\":[],\"zlib\":[\"dep:zlib-rs\"]}}",
+        "current_present": true,
+        "current": "{\"dependencies\":[{\"default_features\":false,\"name\":\"aws-lc-rs\",\"optional\":true,\"req\":\"^1.18\"},{\"kind\":\"dev\",\"name\":\"base64\",\"req\":\"^0.22\"},{\"kind\":\"dev\",\"name\":\"bencher\",\"req\":\"^0.1.5\"},{\"default_features\":false,\"features\":[\"std\"],\"name\":\"brotli\",\"optional\":true,\"req\":\"^8\"},{\"name\":\"brotli-decompressor\",\"optional\":true,\"req\":\"^5.0.0\"},{\"kind\":\"dev\",\"name\":\"env_logger\",\"req\":\"^0.11\"},{\"default_features\":false,\"features\":[\"default-hasher\",\"inline-more\"],\"name\":\"hashbrown\",\"optional\":true,\"req\":\"^0.15\"},{\"kind\":\"dev\",\"name\":\"hex\",\"req\":\"^0.4\"},{\"name\":\"log\",\"optional\":true,\"req\":\"^0.4.8\"},{\"kind\":\"dev\",\"name\":\"log\",\"req\":\"^0.4.8\"},{\"kind\":\"dev\",\"name\":\"macro_rules_attribute\",\"req\":\"^0.2\"},{\"kind\":\"dev\",\"name\":\"num-bigint\",\"req\":\"^0.4.4\"},{\"default_features\":false,\"features\":[\"alloc\",\"race\"],\"name\":\"once_cell\",\"req\":\"^1.16\"},{\"features\":[\"alloc\"],\"name\":\"pki-types\",\"package\":\"rustls-pki-types\",\"req\":\"^1.12\"},{\"default_features\":false,\"features\":[\"pem\",\"aws_lc_rs\"],\"kind\":\"dev\",\"name\":\"rcgen\",\"req\":\"^0.14\"},{\"name\":\"ring\",\"optional\":true,\"req\":\"^0.17\"},{\"kind\":\"build\",\"name\":\"rustversion\",\"optional\":true,\"req\":\"^1.0.6\"},{\"features\":[\"derive\"],\"kind\":\"dev\",\"name\":\"serde\",\"req\":\"^1\"},{\"kind\":\"dev\",\"name\":\"serde_json\",\"req\":\"^1\"},{\"default_features\":false,\"name\":\"subtle\",\"req\":\"^2.5.0\"},{\"default_features\":false,\"kind\":\"dev\",\"name\":\"time\",\"req\":\"^0.3.6\"},{\"default_features\":false,\"features\":[\"alloc\"],\"name\":\"webpki\",\"package\":\"rustls-webpki\",\"req\":\"^0.103.14\"},{\"kind\":\"dev\",\"name\":\"webpki-roots\",\"req\":\"^1\"},{\"kind\":\"dev\",\"name\":\"x509-parser\",\"req\":\"^0.17\"},{\"name\":\"zeroize\",\"req\":\"^1.8\"},{\"name\":\"zlib-rs\",\"optional\":true,\"req\":\"^0.6\"}],\"features\":{\"aws-lc-rs\":[\"aws_lc_rs\"],\"aws_lc_rs\":[\"dep:aws-lc-rs\",\"webpki/aws-lc-rs\",\"aws-lc-rs/aws-lc-sys\",\"aws-lc-rs/prebuilt-nasm\"],\"brotli\":[\"dep:brotli\",\"dep:brotli-decompressor\",\"std\"],\"custom-provider\":[],\"default\":[\"aws_lc_rs\",\"logging\",\"prefer-post-quantum\",\"std\",\"tls12\"],\"fips\":[\"aws_lc_rs\",\"aws-lc-rs?/fips\",\"webpki/aws-lc-rs-fips\"],\"logging\":[\"log\"],\"prefer-post-quantum\":[\"aws_lc_rs\"],\"read_buf\":[\"rustversion\",\"std\"],\"ring\":[\"dep:ring\",\"webpki/ring\"],\"std\":[\"webpki/std\",\"pki-types/std\",\"once_cell/std\"],\"tls12\":[],\"zlib\":[\"dep:zlib-rs\"]}}",
+        "current_matches_source_delta": true
+      },
+      {
+        "path": [
+          "facts",
+          "@@rules_rs+//rs:extensions.bzl%crate",
+          "webpki-root-certs_1.0.10"
+        ],
+        "before_present": false,
+        "after_present": true,
+        "before": null,
+        "after": "{\"dependencies\":[{\"kind\":\"dev\",\"name\":\"aws-lc-rs\",\"req\":\"^1.15.2\"},{\"kind\":\"dev\",\"name\":\"hex\",\"req\":\"^0.4.3\"},{\"kind\":\"dev\",\"name\":\"percent-encoding\",\"req\":\"^2.3\"},{\"default_features\":false,\"name\":\"pki-types\",\"package\":\"rustls-pki-types\",\"req\":\"^1.8\"},{\"features\":[\"macros\",\"rt-multi-thread\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1\"},{\"features\":[\"alloc\"],\"kind\":\"dev\",\"name\":\"webpki\",\"package\":\"rustls-webpki\",\"req\":\"^0.103\"},{\"kind\":\"dev\",\"name\":\"x509-parser\",\"req\":\"^0.18\"}],\"features\":{}}",
+        "current_present": true,
+        "current": "{\"dependencies\":[{\"kind\":\"dev\",\"name\":\"aws-lc-rs\",\"req\":\"^1.15.2\"},{\"kind\":\"dev\",\"name\":\"hex\",\"req\":\"^0.4.3\"},{\"kind\":\"dev\",\"name\":\"percent-encoding\",\"req\":\"^2.3\"},{\"default_features\":false,\"name\":\"pki-types\",\"package\":\"rustls-pki-types\",\"req\":\"^1.8\"},{\"features\":[\"macros\",\"rt-multi-thread\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1\"},{\"features\":[\"alloc\"],\"kind\":\"dev\",\"name\":\"webpki\",\"package\":\"rustls-webpki\",\"req\":\"^0.103\"},{\"kind\":\"dev\",\"name\":\"x509-parser\",\"req\":\"^0.18\"}],\"features\":{}}",
+        "current_matches_source_delta": true
+      },
+      {
+        "path": [
+          "facts",
+          "@@rules_rs+//rs:extensions.bzl%crate",
+          "webpki-root-certs_1.0.5"
+        ],
+        "before_present": true,
+        "after_present": false,
+        "before": "{\"dependencies\":[{\"kind\":\"dev\",\"name\":\"hex\",\"req\":\"^0.4.3\"},{\"kind\":\"dev\",\"name\":\"percent-encoding\",\"req\":\"^2.3\"},{\"default_features\":false,\"name\":\"pki-types\",\"package\":\"rustls-pki-types\",\"req\":\"^1.8\"},{\"kind\":\"dev\",\"name\":\"ring\",\"req\":\"^0.17.0\"},{\"features\":[\"macros\",\"rt-multi-thread\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1\"},{\"features\":[\"alloc\"],\"kind\":\"dev\",\"name\":\"webpki\",\"package\":\"rustls-webpki\",\"req\":\"^0.103\"},{\"kind\":\"dev\",\"name\":\"x509-parser\",\"req\":\"^0.17.0\"}],\"features\":{}}",
+        "after": null,
+        "current_present": false,
+        "current": null,
+        "current_matches_source_delta": true
+      },
+      {
+        "path": [
+          "facts",
+          "@@rules_rs+//rs:extensions.bzl%crate",
+          "webpki-roots_1.0.10"
+        ],
+        "before_present": false,
+        "after_present": true,
+        "before": null,
+        "after": "{\"dependencies\":[{\"kind\":\"dev\",\"name\":\"aws-lc-rs\",\"req\":\"^1.15.2\"},{\"kind\":\"dev\",\"name\":\"hex\",\"req\":\"^0.4.3\"},{\"kind\":\"dev\",\"name\":\"percent-encoding\",\"req\":\"^2.3\"},{\"default_features\":false,\"name\":\"pki-types\",\"package\":\"rustls-pki-types\",\"req\":\"^1.8\"},{\"kind\":\"dev\",\"name\":\"rcgen\",\"req\":\"^0.14.3\"},{\"kind\":\"dev\",\"name\":\"rustls\",\"req\":\"^0.23\"},{\"features\":[\"macros\",\"rt-multi-thread\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1\"},{\"features\":[\"alloc\"],\"kind\":\"dev\",\"name\":\"webpki\",\"package\":\"rustls-webpki\",\"req\":\"^0.103\"},{\"kind\":\"dev\",\"name\":\"x509-parser\",\"req\":\"^0.18\"},{\"kind\":\"dev\",\"name\":\"yasna\",\"req\":\"^0.6\"}],\"features\":{}}",
+        "current_present": true,
+        "current": "{\"dependencies\":[{\"kind\":\"dev\",\"name\":\"aws-lc-rs\",\"req\":\"^1.15.2\"},{\"kind\":\"dev\",\"name\":\"hex\",\"req\":\"^0.4.3\"},{\"kind\":\"dev\",\"name\":\"percent-encoding\",\"req\":\"^2.3\"},{\"default_features\":false,\"name\":\"pki-types\",\"package\":\"rustls-pki-types\",\"req\":\"^1.8\"},{\"kind\":\"dev\",\"name\":\"rcgen\",\"req\":\"^0.14.3\"},{\"kind\":\"dev\",\"name\":\"rustls\",\"req\":\"^0.23\"},{\"features\":[\"macros\",\"rt-multi-thread\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1\"},{\"features\":[\"alloc\"],\"kind\":\"dev\",\"name\":\"webpki\",\"package\":\"rustls-webpki\",\"req\":\"^0.103\"},{\"kind\":\"dev\",\"name\":\"x509-parser\",\"req\":\"^0.18\"},{\"kind\":\"dev\",\"name\":\"yasna\",\"req\":\"^0.6\"}],\"features\":{}}",
+        "current_matches_source_delta": true
+      },
+      {
+        "path": [
+          "facts",
+          "@@rules_rs+//rs:extensions.bzl%crate",
+          "webpki-roots_1.0.9"
+        ],
+        "before_present": true,
+        "after_present": false,
+        "before": "{\"dependencies\":[{\"kind\":\"dev\",\"name\":\"aws-lc-rs\",\"req\":\"^1.15.2\"},{\"kind\":\"dev\",\"name\":\"hex\",\"req\":\"^0.4.3\"},{\"kind\":\"dev\",\"name\":\"percent-encoding\",\"req\":\"^2.3\"},{\"default_features\":false,\"name\":\"pki-types\",\"package\":\"rustls-pki-types\",\"req\":\"^1.8\"},{\"kind\":\"dev\",\"name\":\"rcgen\",\"req\":\"^0.14.3\"},{\"kind\":\"dev\",\"name\":\"rustls\",\"req\":\"^0.23\"},{\"features\":[\"macros\",\"rt-multi-thread\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1\"},{\"features\":[\"alloc\"],\"kind\":\"dev\",\"name\":\"webpki\",\"package\":\"rustls-webpki\",\"req\":\"^0.103\"},{\"kind\":\"dev\",\"name\":\"x509-parser\",\"req\":\"^0.18\"},{\"kind\":\"dev\",\"name\":\"yasna\",\"req\":\"^0.6\"}],\"features\":{}}",
+        "after": null,
+        "current_present": false,
+        "current": null,
+        "current_matches_source_delta": true
+      }
+    ],
+    "all_source_changed_facts_current": true,
+    "comparison_originally_computed_on": "8d32185e7422832ab46be638109ba8de7e8d46e6",
+    "current8d_and_currenta9_active_lock_blob_equal": true,
+    "active_lock_replaced": false,
+    "whole_original_lock_archived": true,
+    "whole_original_lock_equals_current": false
+  }
+}

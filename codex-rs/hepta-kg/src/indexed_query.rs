@@ -96,6 +96,8 @@ impl VerifiedKnowledgeGenerationV2 {
 
     /// Budgeted external query. Exhaustion returns no partial receipt.
     /// Generation validation and index construction remain separate owner work.
+    /// Result hashing is also separate; the support budget does not bound total CPU
+    /// time or memory use.
     pub fn query_relations_external(
         &self,
         query: KnowledgeRelationQueryV2,
@@ -157,7 +159,7 @@ impl VerifiedKnowledgeGenerationV2 {
                             let mut visible = false;
                             if let Ok(index) = nodes.binary_search_by(|node| node.node_id.cmp(id)) {
                                 for support in &nodes[index].supports {
-                                    budget.charge(1)?;
+                                    budget.charge(/*amount*/ 1)?;
                                     if MEASURE_WORK {
                                         work.visibility_supports_inspected =
                                             work.visibility_supports_inspected.saturating_add(1);

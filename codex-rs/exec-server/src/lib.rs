@@ -4,6 +4,10 @@ mod capability_discovery;
 mod capability_discovery_cache;
 mod client;
 mod client_api;
+#[cfg(test)]
+mod client_stdio_fixture;
+#[cfg(test)]
+mod client_stdio_tests;
 mod client_transport;
 mod connection;
 mod environment;
@@ -17,6 +21,8 @@ mod forward;
 mod fs_helper;
 mod fs_helper_main;
 mod fs_sandbox;
+#[cfg(target_os = "linux")]
+mod linux_authorized_read;
 mod local_file_system;
 mod local_process;
 mod network_policy_decisions;
@@ -25,6 +31,9 @@ mod noise_channel;
 mod noise_relay;
 mod process;
 mod process_sandbox;
+#[cfg(all(test, target_os = "linux"))]
+#[path = "read_delegation_guard_tests.rs"]
+mod read_delegation_guard_tests;
 mod regular_file;
 mod relay;
 mod relay_proto;
@@ -43,6 +52,8 @@ mod shell_snapshot;
 mod telemetry;
 mod trace_context;
 mod websocket_pong_watchdog;
+#[cfg(windows)]
+mod windows_restricted_write;
 
 use codex_exec_server_protocol as protocol;
 

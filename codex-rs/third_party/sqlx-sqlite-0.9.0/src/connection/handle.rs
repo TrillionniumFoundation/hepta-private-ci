@@ -6,6 +6,7 @@ use std::ptr;
 use std::ptr::NonNull;
 
 use crate::error::Error;
+use crate::options::ConnectionLifetimeGuard;
 use libsqlite3_sys::sqlite3;
 use libsqlite3_sys::sqlite3_close;
 use libsqlite3_sys::sqlite3_exec;
@@ -20,7 +21,10 @@ use crate::SqliteError;
 /// Managed SQLite3 database handle.
 /// The database handle will be closed when this is dropped.
 #[derive(Debug)]
-pub(crate) struct ConnectionHandle(NonNull<sqlite3>);
+pub(crate) struct ConnectionHandle {
+    raw: NonNull<sqlite3>,
+    lifetime_guards: Vec<ConnectionLifetimeGuard>,
+}
 
 // A SQLite3 handle is safe to send between threads, provided not more than
 // one is accessing it at the same time. This is upheld as long as [SQLITE_CONFIG_MULTITHREAD] is
@@ -33,7 +37,11 @@ pub(crate) struct ConnectionHandle(NonNull<sqlite3>);
 unsafe impl Send for ConnectionHandle {}
 
 impl ConnectionHandle {
-    pub(crate) fn open(filename: &CStr, flags: c_int) -> Result<Self, Error> {
+    pub(crate) fn open(
+        filename: &CStr,
+        flags: c_int,
+        lifetime_guards: Vec<ConnectionLifetimeGuard>,
+    ) -> Result<Self, Error> {
         let mut handle = ptr::null_mut();
 
         // <https://www.sqlite.org/c3ref/open.html>
@@ -41,12 +49,15 @@ impl ConnectionHandle {
 
         // SAFETY: the database is still initialized as long as the pointer is not `NULL`.
         // We need to close it even if there's an error.
-        let mut handle = Self(NonNull::new(handle).ok_or_else(|| {
-            Error::Io(io::Error::new(
-                io::ErrorKind::OutOfMemory,
-                "SQLite is unable to allocate memory to hold the sqlite3 object",
-            ))
-        })?);
+        let mut handle = Self {
+            raw: NonNull::new(handle).ok_or_else(|| {
+                Error::Io(io::Error::new(
+                    io::ErrorKind::OutOfMemory,
+                    "SQLite is unable to allocate memory to hold the sqlite3 object",
+                ))
+            })?,
+            lifetime_guards,
+        };
 
         if status != SQLITE_OK {
             return Err(Error::Database(Box::new(handle.expect_error())));
@@ -67,11 +78,11 @@ impl ConnectionHandle {
 
     #[inline]
     pub(crate) fn as_ptr(&self) -> *mut sqlite3 {
-        self.0.as_ptr()
+        self.raw.as_ptr()
     }
 
     pub(crate) fn as_non_null_ptr(&self) -> NonNull<sqlite3> {
-        self.0
+        self.raw
     }
 
     pub(crate) fn call_with_result(
@@ -147,11 +158,14 @@ impl Drop for ConnectionHandle {
     fn drop(&mut self) {
         unsafe {
             // https://sqlite.org/c3ref/close.html
-            let status = sqlite3_close(self.0.as_ptr());
+            let status = sqlite3_close(self.raw.as_ptr());
             if status != SQLITE_OK {
                 // this should *only* happen due to an internal bug in SQLite where we left
                 // SQLite handles open
-                panic!("{}", SqliteError::new(self.0.as_ptr()));
+                // SQLite still owns the unclosed handle. Releasing resources here
+                // would let their lifetime end while SQLite can still use them.
+                std::mem::forget(std::mem::take(&mut self.lifetime_guards));
+                panic!("{}", SqliteError::new(self.raw.as_ptr()));
             }
         }
     }

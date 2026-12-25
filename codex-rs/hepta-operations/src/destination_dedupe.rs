@@ -12,7 +12,7 @@ use crate::DestinationApplyDisposition;
 use crate::DestinationApplyReceipt;
 use crate::DestinationOperationIdentity;
 use crate::DurableOperationError;
-use crate::MAX_DURABLE_PENDING_OPERATIONS;
+use crate::schema_manifest::verify_destination_schema;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
@@ -77,36 +77,43 @@ impl DestinationDedupeStore {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(sqlx_error)?;
-        if let Some(row) = sqlx::query(
-            "SELECT destination, scope_id, operation_id, semantic_digest, payload_digest,
+        let admission: Result<Option<DestinationApplyReceipt>, DurableOperationError> = async {
+            if let Some(row) = sqlx::query(
+                "SELECT destination, scope_id, operation_id, semantic_digest, payload_digest,
                     outcome_digest, applied_at_ms
              FROM destination_operation_dedupe
              WHERE destination = ? AND scope_id = ? AND operation_id = ?",
-        )
-        .bind(identity.destination.as_str())
-        .bind(identity.scope_id.as_str())
-        .bind(identity.operation_id.as_str())
-        .fetch_optional(&mut *tx)
-        .await
-        .map_err(sqlx_error)?
-        {
-            let receipt = decode_receipt(&row)?;
-            if receipt.semantic_digest != semantic_digest
-                || receipt.identity.payload_digest != identity.payload_digest
+            )
+            .bind(identity.destination.as_str())
+            .bind(identity.scope_id.as_str())
+            .bind(identity.operation_id.as_str())
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(sqlx_error)?
             {
-                return Err(DurableOperationError::Conflict(
-                    identity.operation_id.clone(),
-                ));
+                let receipt = decode_receipt(&row)?;
+                if receipt.semantic_digest != semantic_digest
+                    || receipt.identity.payload_digest != identity.payload_digest
+                {
+                    return Err(DurableOperationError::Conflict(
+                        identity.operation_id.clone(),
+                    ));
+                }
+                return Ok(Some(receipt));
             }
+            Ok(None)
+        }
+        .await;
+        let receipt = match admission {
+            Ok(receipt) => receipt,
+            Err(error) => {
+                tx.rollback().await.map_err(sqlx_error)?;
+                return Err(error);
+            }
+        };
+        if let Some(receipt) = receipt {
             tx.commit().await.map_err(sqlx_error)?;
             return Ok(DestinationApplyStart::AlreadyApplied(receipt));
-        }
-        let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM destination_operation_dedupe")
-            .fetch_one(&mut *tx)
-            .await
-            .map_err(sqlx_error)?;
-        if count >= MAX_DURABLE_PENDING_OPERATIONS {
-            return Err(DurableOperationError::Capacity);
         }
         Ok(DestinationApplyStart::Apply(DestinationApplyTransaction {
             tx: Some(tx),
@@ -189,16 +196,24 @@ impl DestinationApplyTransaction {
         mut self,
         outcome_digest: Digest32,
     ) -> Result<DestinationApplyReceipt, DurableOperationError> {
-        if outcome_digest.is_zero() {
-            return Err(DurableOperationError::Invalid("destination outcome digest"));
-        }
-        let applied_at = now_millis()?;
+        let preparation = if outcome_digest.is_zero() {
+            Err(DurableOperationError::Invalid("destination outcome digest"))
+        } else {
+            now_millis()
+        };
+        let applied_at = match preparation {
+            Ok(applied_at) => applied_at,
+            Err(error) => {
+                self.rollback().await?;
+                return Err(error);
+            }
+        };
         let mut tx = self.tx.take().ok_or_else(|| {
             DurableOperationError::Unavailable(
                 "destination transaction already completed".to_owned(),
             )
         })?;
-        sqlx::query(
+        let inserted = sqlx::query(
             "INSERT INTO destination_operation_dedupe (
                 destination, scope_id, operation_id, semantic_digest, payload_digest,
                 outcome_digest, applied_at_ms
@@ -212,8 +227,12 @@ impl DestinationApplyTransaction {
         .bind(outcome_digest.as_array().as_slice())
         .bind(applied_at)
         .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
+        .await;
+        if let Err(error) = inserted {
+            let error = sqlx_error(error);
+            tx.rollback().await.map_err(sqlx_error)?;
+            return Err(error);
+        }
         tx.commit().await.map_err(sqlx_error)?;
         Ok(DestinationApplyReceipt {
             identity: self.identity,
@@ -255,7 +274,62 @@ async fn verify_table(pool: &SqlitePool) -> Result<(), DurableOperationError> {
             quick.join("; ")
         )));
     }
-    Ok(())
+    let foreign_key_row = sqlx::query("PRAGMA foreign_key_check")
+        .fetch_optional(pool)
+        .await
+        .map_err(sqlx_error)?;
+    if foreign_key_row.is_some() {
+        return Err(DurableOperationError::Corrupt(
+            "destination foreign key check failed".to_owned(),
+        ));
+    }
+    verify_destination_schema(pool).await?;
+    verify_all_receipts(pool).await
+}
+
+async fn verify_all_receipts(pool: &SqlitePool) -> Result<(), DurableOperationError> {
+    // Keep one read snapshot for every page so concurrent appends cannot move
+    // the validation boundary while the store is being opened.
+    let mut tx = pool.begin().await.map_err(sqlx_error)?;
+    let mut first_page = true;
+    let mut destination = String::new();
+    let mut scope = String::new();
+    let mut operation = String::new();
+    loop {
+        let rows = sqlx::query(
+            "SELECT destination, scope_id, operation_id, semantic_digest, payload_digest,
+                    outcome_digest, applied_at_ms
+             FROM destination_operation_dedupe
+             WHERE ? OR destination > ?
+                OR (destination = ? AND scope_id > ?)
+                OR (destination = ? AND scope_id = ? AND operation_id > ?)
+             ORDER BY destination, scope_id, operation_id
+             LIMIT 256",
+        )
+        // The first page includes every key, including invalid empty IDs that
+        // a cursor initialized to empty strings would otherwise skip.
+        .bind(first_page)
+        .bind(&destination)
+        .bind(&destination)
+        .bind(&scope)
+        .bind(&destination)
+        .bind(&scope)
+        .bind(&operation)
+        .fetch_all(&mut *tx)
+        .await
+        .map_err(sqlx_error)?;
+        for row in &rows {
+            let receipt = decode_receipt(row)?;
+            destination = receipt.identity.destination.as_str().to_owned();
+            scope = receipt.identity.scope_id.as_str().to_owned();
+            operation = receipt.identity.operation_id.as_str().to_owned();
+        }
+        if rows.len() < 256 {
+            break;
+        }
+        first_page = false;
+    }
+    tx.commit().await.map_err(sqlx_error)
 }
 
 fn decode_receipt(

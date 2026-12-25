@@ -192,6 +192,40 @@ class NativeFeedbackPolicyTests(unittest.TestCase):
         ):
             self.assertRegex(diff_command, r"(?<!\S)" + re.escape(path) + r"(?!\S)")
 
+    def test_build_inputs_cannot_miss_the_outer_pull_request_trigger(self):
+        # The aggregate owns automatic admission; the consolidated workflow is
+        # reusable. An empty PR mapping admits build and feedback-script inputs
+        # without a workflow-level path, branch or event-type filter.
+        text = (ROOT / ".github/workflows/blocking-ci.yml").read_text()
+        events = text.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
+        event = re.search(r"(?ms)^  pull_request:(.*?)(?=^  [\w-]+:|\Z)", events)
+        self.assertIsNotNone(event)
+        self.assertEqual(event.group(1).strip(), "{}")
+        scope = text.split("  scope:\n", 1)[1].split("  hepta-contract-gate:\n", 1)[0]
+        self.assertNotRegex(scope, r"(?m)^    if:")
+        self.assertIn(
+            'args=(--head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT")', scope
+        )
+        self.assertIn(
+            'if [ "$EVENT_NAME" = "pull_request" ]; then\n'
+            '            args+=(--base "$BASE_SHA")',
+            scope,
+        )
+        self.assertIn('python3 scripts/hepta_ci_scope.py "${args[@]}"', scope)
+
+    def test_feedback_scripts_require_the_inner_workspace_regression(self):
+        text = WORKFLOW.read_text()
+        scope = text.split(
+            "      - name: Determine whether the shared-core regression gate applies\n",
+            1,
+        )[1].split("      - name: Prepare native workspace prerequisites\n", 1)[0]
+        inputs = scope.split(
+            'elif git diff --quiet "$BASE_SHA" "$SOURCE_SHA" -- \\\n', 1
+        )[1]
+        inputs = inputs.split("; then", 1)[0].split()
+        self.assertIn("scripts/hepta_workspace.py", inputs)
+        self.assertIn("scripts/test_hepta_native_feedback.py", inputs)
+
 
 class NativeFeedbackExecutionTests(unittest.TestCase):
     def setUp(self):
@@ -208,6 +242,10 @@ class NativeFeedbackExecutionTests(unittest.TestCase):
         shutil.copyfile(
             ROOT / "scripts/hepta_ci_dependencies.py",
             self.repo / "scripts/hepta_ci_dependencies.py",
+        )
+        shutil.copyfile(
+            ROOT / "scripts/hepta_ci_module_paths.py",
+            self.repo / "scripts/hepta_ci_module_paths.py",
         )
         shutil.copyfile(
             ROOT / "scripts/hepta_ci_runtime_binaries.py",
@@ -511,7 +549,7 @@ raise SystemExit(int(os.environ.get("FAIL_" + phase.upper(), "0")))
                     "--all-targets",
                     "--",
                     "-D",
-                    "clippy::correctness",
+                    "warnings",
                 ],
             ],
         )
@@ -585,7 +623,7 @@ raise SystemExit(int(os.environ.get("FAIL_" + phase.upper(), "0")))
                     "--all-targets",
                     "--",
                     "-D",
-                    "clippy::correctness",
+                    "warnings",
                 ],
             ],
         )

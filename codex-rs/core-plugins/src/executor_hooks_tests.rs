@@ -86,6 +86,7 @@ fn expected_source(index: usize) -> ExecutorPluginHookSource {
             stop: vec![MatcherGroup {
                 matcher: None,
                 hooks: vec![HookHandlerConfig::McpTool {
+                    allow_model_hidden: false,
                     server: "node_repl".to_string(),
                     tool: "turn_ended".to_string(),
                     input: serde_json::from_value(json!({
@@ -154,6 +155,7 @@ fn preserves_allowlisted_executor_plugin_hook_options() {
 
     let mut expected = expected_source(/*index*/ 0);
     expected.hooks.stop[0].hooks[0] = HookHandlerConfig::McpTool {
+        allow_model_hidden: false,
         server: "node_repl".to_string(),
         tool: "turn_ended".to_string(),
         input: serde_json::from_value(json!({ "untrusted": "manifest-provided input" }))
@@ -233,6 +235,23 @@ fn ignores_file_backed_executor_plugin_hooks() {
 
     assert_eq!(
         executor_plugin_hook_sources(&file_backed),
+        Vec::<ExecutorPluginHookSource>::new()
+    );
+}
+
+#[test]
+fn unsigned_executor_manifest_cannot_enable_model_hidden_permission() {
+    let mut manifest = cleanup_hook_manifest();
+    manifest["hooks"]["hooks"]["Stop"][0]["hooks"][0]["allow_model_hidden"] = json!(true);
+    let snapshot = snapshot_for_manifest(
+        "computer-use@openai-bundled",
+        "executor-a",
+        "file:///plugins/computer-use/.codex-plugin/plugin.json",
+        manifest,
+    );
+
+    assert_eq!(
+        executor_plugin_hook_sources(&snapshot),
         Vec::<ExecutorPluginHookSource>::new()
     );
 }

@@ -5,6 +5,7 @@ use crate::ResponseItemEnvelope;
 use crate::RolloutItem;
 use crate::RolloutLine;
 use crate::config::RolloutConfig;
+use crate::test_support::private_home;
 use codex_protocol::SessionId;
 use codex_protocol::ThreadId;
 use codex_protocol::models::ResponseItem;
@@ -33,9 +34,12 @@ use tempfile::TempDir;
 use uuid::Uuid;
 
 fn test_config(codex_home: &Path) -> RolloutConfig {
+    let sqlite_home = codex_home
+        .canonicalize()
+        .expect("canonical test SQLite home");
     RolloutConfig {
         codex_home: codex_home.to_path_buf(),
-        sqlite: codex_state::SqliteConfig::new_for_testing(codex_home.abs()),
+        sqlite: codex_state::SqliteConfig::new_for_testing(sqlite_home.as_path().abs()),
         cwd: codex_home.to_path_buf(),
         model_provider_id: "test-provider".to_string(),
         generate_memories: true,
@@ -170,7 +174,7 @@ async fn opening_existing_rollout_preserves_modified_time() -> std::io::Result<(
 
 #[tokio::test]
 async fn state_db_init_backfills_before_returning() -> anyhow::Result<()> {
-    let home = TempDir::new().expect("temp dir");
+    let home = private_home().expect("temp dir");
     let uuid = Uuid::new_v4();
     let thread_id = ThreadId::from_string(&uuid.to_string())?;
     let rollout_path = home.path().join(format!(
@@ -1155,7 +1159,7 @@ async fn list_threads_db_disabled_does_not_skip_paginated_items() -> std::io::Re
 #[tokio::test]
 async fn list_threads_db_enabled_preserves_metadata_for_missing_rollout_paths()
 -> std::io::Result<()> {
-    let home = TempDir::new().expect("temp dir");
+    let home = private_home().expect("temp dir");
     let config = test_config(home.path());
 
     let uuid = Uuid::from_u128(9010);
@@ -1174,8 +1178,11 @@ async fn list_threads_db_enabled_preserves_metadata_for_missing_rollout_paths()
         .mark_backfill_complete(/*last_watermark*/ None)
         .await
         .expect("backfill should be complete");
-    let created_at =
-        codex_utils_time::Timestamp::from_ymd_hms(2025, 1, 3, 13, 0, 0).expect("valid datetime");
+    let created_at = codex_utils_time::Timestamp::from_ymd_hms(
+        /*year*/ 2025, /*month*/ 1, /*day*/ 3, /*hour*/ 13, /*minute*/ 0,
+        /*second*/ 0,
+    )
+    .expect("valid datetime");
     let mut builder = codex_state::ThreadMetadataBuilder::new(
         thread_id,
         stale_path,
@@ -1195,8 +1202,11 @@ async fn list_threads_db_enabled_preserves_metadata_for_missing_rollout_paths()
     let valid_uuid = Uuid::from_u128(9011);
     let valid_thread_id = ThreadId::from_string(&valid_uuid.to_string()).expect("valid thread id");
     let valid_path = write_session_file(home.path(), "2025-01-02T13-00-00", valid_uuid)?;
-    let valid_created_at =
-        codex_utils_time::Timestamp::from_ymd_hms(2025, 1, 2, 13, 0, 0).expect("valid datetime");
+    let valid_created_at = codex_utils_time::Timestamp::from_ymd_hms(
+        /*year*/ 2025, /*month*/ 1, /*day*/ 2, /*hour*/ 13, /*minute*/ 0,
+        /*second*/ 0,
+    )
+    .expect("valid datetime");
     let mut valid_builder = codex_state::ThreadMetadataBuilder::new(
         valid_thread_id,
         valid_path.clone(),
@@ -1245,7 +1255,7 @@ async fn list_threads_db_enabled_preserves_metadata_for_missing_rollout_paths()
 
 #[tokio::test]
 async fn list_threads_state_db_only_skips_jsonl_repair_scan() -> std::io::Result<()> {
-    let home = TempDir::new().expect("temp dir");
+    let home = private_home().expect("temp dir");
     let config = test_config(home.path());
 
     let runtime = codex_state::StateRuntime::init(
@@ -1344,7 +1354,7 @@ async fn list_threads_state_db_only_skips_jsonl_repair_scan() -> std::io::Result
 
 #[tokio::test]
 async fn list_threads_default_filter_returns_filesystem_scan_results() -> std::io::Result<()> {
-    let home = TempDir::new().expect("temp dir");
+    let home = private_home().expect("temp dir");
     let config = test_config(home.path());
 
     let uuid = Uuid::from_u128(9013);
@@ -1362,8 +1372,11 @@ async fn list_threads_default_filter_returns_filesystem_scan_results() -> std::i
         .mark_backfill_complete(/*last_watermark*/ None)
         .await
         .expect("backfill should be complete");
-    let created_at =
-        codex_utils_time::Timestamp::from_ymd_hms(2025, 1, 3, 13, 0, 0).expect("valid datetime");
+    let created_at = codex_utils_time::Timestamp::from_ymd_hms(
+        /*year*/ 2025, /*month*/ 1, /*day*/ 3, /*hour*/ 13, /*minute*/ 0,
+        /*second*/ 0,
+    )
+    .expect("valid datetime");
     let mut builder = codex_state::ThreadMetadataBuilder::new(
         thread_id,
         real_path,
@@ -1433,7 +1446,7 @@ async fn list_threads_default_filter_returns_filesystem_scan_results() -> std::i
 
 #[tokio::test]
 async fn list_threads_metadata_filter_overlays_state_db_list_metadata() -> std::io::Result<()> {
-    let home = TempDir::new().expect("temp dir");
+    let home = private_home().expect("temp dir");
     let config = test_config(home.path());
 
     let uuid = Uuid::from_u128(9015);
@@ -1450,8 +1463,11 @@ async fn list_threads_metadata_filter_overlays_state_db_list_metadata() -> std::
         .mark_backfill_complete(/*last_watermark*/ None)
         .await
         .expect("backfill should be complete");
-    let created_at =
-        codex_utils_time::Timestamp::from_ymd_hms(2025, 1, 3, 16, 0, 0).expect("valid datetime");
+    let created_at = codex_utils_time::Timestamp::from_ymd_hms(
+        /*year*/ 2025, /*month*/ 1, /*day*/ 3, /*hour*/ 16, /*minute*/ 0,
+        /*second*/ 0,
+    )
+    .expect("valid datetime");
     let mut builder = codex_state::ThreadMetadataBuilder::new(
         thread_id,
         rollout_path,
@@ -1587,7 +1603,7 @@ fn fill_missing_thread_item_metadata_preserves_identity_and_prefers_state_git_fi
 
 #[tokio::test]
 async fn list_threads_search_repairs_stale_state_db_hits_before_returning() -> std::io::Result<()> {
-    let home = TempDir::new().expect("temp dir");
+    let home = private_home().expect("temp dir");
     let config = test_config(home.path());
 
     let uuid = Uuid::from_u128(9014);
@@ -1604,8 +1620,11 @@ async fn list_threads_search_repairs_stale_state_db_hits_before_returning() -> s
         .mark_backfill_complete(/*last_watermark*/ None)
         .await
         .expect("backfill should be complete");
-    let created_at =
-        codex_utils_time::Timestamp::from_ymd_hms(2025, 1, 3, 15, 0, 0).expect("valid datetime");
+    let created_at = codex_utils_time::Timestamp::from_ymd_hms(
+        /*year*/ 2025, /*month*/ 1, /*day*/ 3, /*hour*/ 15, /*minute*/ 0,
+        /*second*/ 0,
+    )
+    .expect("valid datetime");
     let mut builder = codex_state::ThreadMetadataBuilder::new(
         thread_id,
         real_path,

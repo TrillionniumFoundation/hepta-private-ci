@@ -1,3 +1,4 @@
+use std::num::NonZeroUsize;
 use std::sync::Arc;
 
 use anyhow::Result;
@@ -163,6 +164,8 @@ const EXECUTOR_OMITTING_CONTEXT_WINDOW: i64 = 2_000;
 const HOST_OMITTING_CONTEXT_WINDOW: i64 = 2_000;
 const MIXED_EXECUTOR_OMITTING_CONTEXT_WINDOW: i64 = 2_000;
 const MIXED_HOST_OMITTING_CONTEXT_WINDOW: i64 = 6_000;
+// The fixed omission windows include a short host alias root of up to 128 bytes.
+const HOST_OMISSION_ROOT_BASELINE_TOKENS: usize = 32;
 const HOST_CATALOG: [(&str, &str); 4] = [
     (
         "host-alpha",
@@ -408,6 +411,25 @@ async fn rendered_catalogs(
         executor_skills,
         context_window,
         /*turn_count*/ 1,
+        /*adjust_host_root_budget*/ false,
+    )
+    .await
+}
+
+async fn rendered_host_omission_catalogs(
+    executor_skills: &[(&str, &str)],
+    turn_count: usize,
+) -> Result<(Vec<String>, Vec<String>)> {
+    rendered_catalogs_for_turns(
+        &HOST_CATALOG,
+        executor_skills,
+        if executor_skills.is_empty() {
+            HOST_OMITTING_CONTEXT_WINDOW
+        } else {
+            MIXED_HOST_OMITTING_CONTEXT_WINDOW
+        },
+        turn_count,
+        /*adjust_host_root_budget*/ true,
     )
     .await
 }
@@ -417,6 +439,7 @@ async fn rendered_catalogs_for_turns(
     executor_skills: &[(&str, &str)],
     context_window: i64,
     turn_count: usize,
+    adjust_host_root_budget: bool,
 ) -> Result<(Vec<String>, Vec<String>)> {
     let server = responses::start_mock_server().await;
     let response = responses::mount_sse_sequence(
@@ -445,7 +468,23 @@ async fn rendered_catalogs_for_turns(
             model_info.context_window = Some(context_window);
             model_info.max_context_window = None;
         })
-        .with_config(configure_catalog_test);
+        .with_config(move |config| {
+            configure_catalog_test(config);
+            if adjust_host_root_budget {
+                // Host aliases retain one full root path. Keep the original metadata
+                // pressure when a runner's temporary directory exceeds the short-path
+                // allowance; a 50-token model-window increment buys one metadata token.
+                let root = config.codex_home.join("skills");
+                let root = root.to_string_lossy().replace('\\', "/");
+                let extra_root_tokens =
+                    approx_token_count(&root).saturating_sub(HOST_OMISSION_ROOT_BASELINE_TOKENS);
+                config.model_context_window = Some(
+                    context_window
+                        + 50 * i64::try_from(extra_root_tokens)
+                            .expect("temporary skill root token count fits in i64"),
+                );
+            }
+        });
     let test = builder.build_with_auto_env(&server).await?;
 
     let mut client_warning_messages = Vec::new();
@@ -1815,6 +1854,10 @@ async fn production_turn_preserves_host_alias_root_order_across_turns() -> Resul
     }
     let first_root = AbsolutePathBuf::try_from(std::fs::canonicalize(&first_root_path)?)?;
     let second_root = AbsolutePathBuf::try_from(std::fs::canonicalize(&second_root_path)?)?;
+    // Root aliases contain the full temporary paths. Preserve the catalog's
+    // existing 240-token allowance in addition to those path-dependent tokens.
+    let alias_root_tokens = approx_token_count(&first_root.to_string_lossy())
+        + approx_token_count(&second_root.to_string_lossy());
     let (extensions, _) =
         catalog_extensions(SkillCatalog::default(), /*include_host_provider*/ true);
     let mut builder = test_codex()
@@ -1824,7 +1867,10 @@ async fn production_turn_preserves_host_alias_root_order_across_turns() -> Resul
             model_info.context_window = Some(SHORTENING_CONTEXT_WINDOW);
             model_info.max_context_window = None;
         })
-        .with_config(configure_catalog_test);
+        .with_config(move |config| {
+            configure_catalog_test(config);
+            config.skill_max_context_tokens = NonZeroUsize::new(240 + alias_root_tokens);
+        });
     let test = builder.build_with_auto_env(&server).await?;
     test.thread_manager
         .skills_service()
@@ -2359,7 +2405,7 @@ async fn production_turn_keeps_full_host_and_executor_catalogs_when_they_fit() -
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn production_turn_omits_host_skills_under_extreme_host_only_pressure() -> Result<()> {
     let (developer_texts, warning_messages) =
-        rendered_catalogs(&HOST_CATALOG, &[], HOST_OMITTING_CONTEXT_WINDOW).await?;
+        rendered_host_omission_catalogs(&[], /*turn_count*/ 1).await?;
     let host_lines = skill_lines(catalog_text(&developer_texts, "host"), "host");
 
     assert_eq!(
@@ -2410,13 +2456,7 @@ async fn production_turn_preserves_empty_core_compatible_host_fragment() -> Resu
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn successive_turns_do_not_repeat_unchanged_host_budget_warning() -> Result<()> {
-    let (_, warning_messages) = rendered_catalogs_for_turns(
-        &HOST_CATALOG,
-        &[],
-        HOST_OMITTING_CONTEXT_WINDOW,
-        /*turn_count*/ 2,
-    )
-    .await?;
+    let (_, warning_messages) = rendered_host_omission_catalogs(&[], /*turn_count*/ 2).await?;
     let expected_warning = "Exceeded skills context budget. All skill descriptions were removed and 1 additional skill was not included in the model-visible skills list.";
 
     assert_eq!(
@@ -2473,12 +2513,8 @@ async fn production_turn_omits_executor_skills_after_host_skills_under_extreme_p
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn production_turn_omits_host_skills_before_executor_skills_under_extreme_mixed_pressure()
 -> Result<()> {
-    let (developer_texts, warning_messages) = rendered_catalogs(
-        &HOST_CATALOG,
-        &EXECUTOR_CATALOG,
-        MIXED_HOST_OMITTING_CONTEXT_WINDOW,
-    )
-    .await?;
+    let (developer_texts, warning_messages) =
+        rendered_host_omission_catalogs(&EXECUTOR_CATALOG, /*turn_count*/ 1).await?;
     let host_lines = skill_lines(catalog_text(&developer_texts, "host"), "host");
     let executor_lines = skill_lines(catalog_text(&developer_texts, "exec"), "exec");
 

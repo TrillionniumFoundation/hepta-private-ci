@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "86b3f716a8158085e982f88b02a9b949c3b18541",
+    "tree": "5999d012c9092f1408b1dbf7623101549fba8a77"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "channel.matrix",
@@ -40,7 +40,8 @@
       "operation": "admit_event",
       "nativeSymbol": "pub async fn process_event(",
       "sourcePath": "codex-rs/hepta-matrixd/src/runtime.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "a61e6b73a77c40807e1c9f1ef70fa3e6ce70bec4"
     },
     {
       "designOperation": "prepare_send",
@@ -63,7 +64,8 @@
       "operation": "prepare_send",
       "nativeSymbol": "pub async fn dispatch_outbox_once<",
       "sourcePath": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "142bf27e9d451dba4ce02ab68593c03fd2a9594a"
     },
     {
       "designOperation": "observe_send",
@@ -86,7 +88,8 @@
       "operation": "observe_send",
       "nativeSymbol": "pub async fn commit_response(",
       "sourcePath": "codex-rs/hepta-matrix-sdk/src/sync.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "a75031edf9ebffd4bf0b805e9846b40632ba06a1"
     }
   ],
   "repositoryControlledGaps": [
@@ -123,5 +126,799 @@
   "sourceRoot": [
     "codex-rs/hepta-matrix-sdk",
     "codex-rs/hepta-matrixd"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+    "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-matrix-sdk",
+    "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+    "codex-rs/hepta-matrix-sdk/src/sync.rs",
+    "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
+    "codex-rs/hepta-matrixd",
+    "codex-rs/hepta-matrixd/src/runtime.rs",
+    "codex-rs/hepta-matrixd/src/tests.rs",
+    "docs/modules/channel.matrix/TECHNICAL.md"
+  ],
+  "retainedParentDeclarations": {
+    "scope": "verbatim parsed declarations from the two original Git parents; historical source identities and execution claims retain only their original scope; these records do not assert the merged candidate is qualified",
+    "current": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "86b3f716a8158085e982f88b02a9b949c3b18541",
+        "tree": "5999d012c9092f1408b1dbf7623101549fba8a77"
+      },
+      "laneId": "LANE-B-RUNTIME",
+      "module": "channel.matrix",
+      "sourceMaturity": "native_durable_channel_runtime",
+      "declaredRoots": [
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrixd"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrixd"
+      ],
+      "stateOwnerDisposition": "Owns Matrix ingress projection, sync frontier, dispatch ledger, outbox, and transaction identities.",
+      "terminalObserverDisposition": "A homeserver event observation settles send terminality; App Server turn completion and HTTP acceptance cannot substitute.",
+      "operations": [
+        {
+          "designOperation": "admit_event",
+          "mappingClass": "owner_native",
+          "ownerEntrypoint": {
+            "role": "owner_entrypoint",
+            "path": "codex-rs/hepta-matrixd/src/runtime.rs",
+            "symbol": "pub async fn process_event(",
+            "buildTarget": "codex-hepta-matrixd"
+          },
+          "delegatedCallees": [],
+          "tests": [
+            {
+              "path": "codex-rs/hepta-matrixd/src/tests.rs",
+              "kind": "runtime_ingress",
+              "command": "just test -p codex-hepta-matrixd --lib"
+            }
+          ],
+          "sourceSemantics": "Deduplicates enrolled-room events and advances the durable sync frontier with correction/redaction handling.",
+          "operation": "admit_event",
+          "nativeSymbol": "pub async fn process_event(",
+          "sourcePath": "codex-rs/hepta-matrixd/src/runtime.rs",
+          "sourcePathExists": true,
+          "sourceBlob": "b30b443ad0041b2cc2b9f787c197b122f4c4fd6c"
+        },
+        {
+          "designOperation": "prepare_send",
+          "mappingClass": "owner_native",
+          "ownerEntrypoint": {
+            "role": "owner_entrypoint",
+            "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+            "symbol": "pub async fn dispatch_outbox_once<",
+            "buildTarget": "codex-hepta-matrix-sdk::outbound_v2"
+          },
+          "delegatedCallees": [],
+          "tests": [
+            {
+              "path": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
+              "kind": "send_identity",
+              "command": "just test -p codex-hepta-matrix-sdk --test final_poll_regressions"
+            }
+          ],
+          "sourceSemantics": "Claims a durable outbox attempt and binds Matrix identity, content, and final-use authority before its first transport poll.",
+          "operation": "prepare_send",
+          "nativeSymbol": "pub async fn dispatch_outbox_once<",
+          "sourcePath": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+          "sourcePathExists": true,
+          "sourceBlob": "6ec2fff5685d41c853bcf28f5b5ce5cccc773fbc"
+        },
+        {
+          "designOperation": "observe_send",
+          "mappingClass": "owner_native",
+          "ownerEntrypoint": {
+            "role": "owner_entrypoint",
+            "path": "codex-rs/hepta-matrix-sdk/src/sync.rs",
+            "symbol": "pub async fn commit_response(",
+            "buildTarget": "codex-hepta-matrix-sdk::sync"
+          },
+          "delegatedCallees": [],
+          "tests": [
+            {
+              "path": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
+              "kind": "acknowledgement_and_reconciliation",
+              "command": "just test -p codex-hepta-matrix-sdk --test final_poll_regressions"
+            }
+          ],
+          "sourceSemantics": "Commits the homeserver sync decision to the durable store. Transport acceptance alone remains unconfirmed; an indeterminate attempt retains its Matrix transaction for reconciliation.",
+          "operation": "observe_send",
+          "nativeSymbol": "pub async fn commit_response(",
+          "sourcePath": "codex-rs/hepta-matrix-sdk/src/sync.rs",
+          "sourcePathExists": true,
+          "sourceBlob": "a75031edf9ebffd4bf0b805e9846b40632ba06a1"
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Integrate any new send-observer state with the existing MatrixDurableStore transaction identity; the component alone is not a second durable sender."
+      ],
+      "externalEvidenceGates": [
+        "real enrolled homeserver/user/device/encryption identity",
+        "live sync and send transport callsites",
+        "rate-limit/reconnect/redaction/restore target qualification"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "repositoryControlledDocumentationGapsClosed": true,
+        "repositoryControlledMappingGapsClosed": true,
+        "repositoryControlledSourceBoundaryGapsClosed": false,
+        "productExecutionComplete": false,
+        "deploymentQualificationComplete": false,
+        "independentAcceptanceComplete": false,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "not_composed",
+      "productionWriterState": "not_established",
+      "owner": "channels-platform",
+      "deputy": "security-authority",
+      "technicalGuide": "docs/modules/channel.matrix/TECHNICAL.md",
+      "sourceRoot": [
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrixd"
+      ],
+      "mappingSourceIdentityMode": "exact_blob",
+      "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+      "observedAtHead": {
+        "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+        "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+      },
+      "observedSourcePaths": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+        "codex-rs/hepta-matrix-sdk/src/sync.rs",
+        "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
+        "codex-rs/hepta-matrixd",
+        "codex-rs/hepta-matrixd/src/runtime.rs",
+        "codex-rs/hepta-matrixd/src/tests.rs",
+        "docs/modules/channel.matrix/TECHNICAL.md"
+      ]
+    },
+    "source16d": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "cbe6d722f7912c01f05dd9276f69d8ba61a99c81",
+        "tree": "92cffecc25eee581e127efc3e557ea277a25ac90"
+      },
+      "laneId": "LANE-B-RUNTIME",
+      "module": "channel.matrix",
+      "sourceMaturity": "native_durable_channel_runtime",
+      "declaredRoots": [
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrixd"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrixd"
+      ],
+      "stateOwnerDisposition": "Owns Matrix ingress projection, sync frontier, dispatch ledger, outbox, and transaction identities.",
+      "terminalObserverDisposition": "A homeserver event observation settles send terminality; App Server turn completion and HTTP acceptance cannot substitute.",
+      "operations": [
+        {
+          "designOperation": "admit_event",
+          "mappingClass": "owner_native",
+          "ownerEntrypoint": {
+            "role": "owner_entrypoint",
+            "path": "codex-rs/hepta-matrixd/src/runtime.rs",
+            "symbol": "pub async fn process_event(",
+            "buildTarget": "codex-hepta-matrixd"
+          },
+          "delegatedCallees": [],
+          "tests": [
+            {
+              "path": "codex-rs/hepta-matrixd/src/tests.rs",
+              "kind": "runtime_ingress",
+              "command": "just test -p codex-hepta-matrixd --lib"
+            }
+          ],
+          "sourceSemantics": "Deduplicates enrolled-room events and advances the durable sync frontier with correction/redaction handling.",
+          "operation": "admit_event",
+          "nativeSymbol": "pub async fn process_event(",
+          "sourcePath": "codex-rs/hepta-matrixd/src/runtime.rs",
+          "sourcePathExists": true
+        },
+        {
+          "designOperation": "prepare_send",
+          "mappingClass": "owner_native",
+          "ownerEntrypoint": {
+            "role": "owner_entrypoint",
+            "path": "codex-rs/hepta-matrixd/src/send_observer.rs",
+            "symbol": "pub fn prepare_send(",
+            "buildTarget": "codex-hepta-matrixd::send_observer"
+          },
+          "delegatedCallees": [],
+          "tests": [
+            {
+              "path": "codex-rs/hepta-matrixd/src/send_observer_tests.rs",
+              "kind": "send_identity",
+              "command": "just test -p codex-hepta-matrixd --lib"
+            }
+          ],
+          "sourceSemantics": "Binds room, session, payload, authority epoch, and one Matrix transaction identity before dispatch.",
+          "operation": "prepare_send",
+          "nativeSymbol": "pub fn prepare_send(",
+          "sourcePath": "codex-rs/hepta-matrixd/src/send_observer.rs",
+          "sourcePathExists": true
+        },
+        {
+          "designOperation": "observe_send",
+          "mappingClass": "owner_native",
+          "ownerEntrypoint": {
+            "role": "owner_entrypoint",
+            "path": "codex-rs/hepta-matrixd/src/send_observer.rs",
+            "symbol": "pub fn observe_send(",
+            "buildTarget": "codex-hepta-matrixd::send_observer"
+          },
+          "delegatedCallees": [],
+          "tests": [
+            {
+              "path": "codex-rs/hepta-matrixd/src/send_observer_tests.rs",
+              "kind": "acknowledgement_and_reconciliation",
+              "command": "just test -p codex-hepta-matrixd --lib"
+            }
+          ],
+          "sourceSemantics": "Records trusted server-event acknowledgement or preserves the same transaction as indeterminate for reconciliation.",
+          "operation": "observe_send",
+          "nativeSymbol": "pub fn observe_send(",
+          "sourcePath": "codex-rs/hepta-matrixd/src/send_observer.rs",
+          "sourcePathExists": true
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Integrate any new send-observer state with the existing MatrixDurableStore transaction identity; the component alone is not a second durable sender."
+      ],
+      "externalEvidenceGates": [
+        "real enrolled homeserver/user/device/encryption identity",
+        "live sync and send transport callsites",
+        "rate-limit/reconnect/redaction/restore target qualification"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "repositoryControlledDocumentationGapsClosed": true,
+        "repositoryControlledMappingGapsClosed": true,
+        "repositoryControlledSourceBoundaryGapsClosed": false,
+        "productExecutionComplete": false,
+        "deploymentQualificationComplete": false,
+        "independentAcceptanceComplete": false,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "not_composed",
+      "productionWriterState": "not_established",
+      "owner": "channels-platform",
+      "deputy": "security-authority",
+      "technicalGuide": "docs/modules/channel.matrix/TECHNICAL.md",
+      "sourceRoot": [
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrixd"
+      ]
+    }
+  },
+  "consolidationNavigation": {
+    "schema": "hepta.module-consolidation-navigation.v1",
+    "defaultProfile": "Current",
+    "sourceParentProfile": "explicit historical profile where present; otherwise source location only, with no type-equivalence inference",
+    "profileBoundary": "Current sealed/final-use SDK and daemon routes remain the default. Source raw/observer behavior belongs only to explicit source16d_v1 modules; same method names do not bridge their authority contracts.",
+    "finalCleanCommitObservation": {
+      "status": "pending",
+      "currentCandidateQualification": false,
+      "historicalQualificationRevalidated": false,
+      "requiredAction": "After the final clean consolidated commit, run the existing map migration and exact qualification verifier; keep all historical records scoped to their original identities."
+    },
+    "currentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "admit_event",
+        "originalSourcePath": "codex-rs/hepta-matrixd/src/runtime.rs",
+        "originalNativeSymbol": "pub async fn process_event(",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-matrixd/src/runtime.rs",
+            "mode": "100644",
+            "blob": "a61e6b73a77c40807e1c9f1ef70fa3e6ce70bec4",
+            "sha256": "d7c1c33ed73d0beebbd240ec933932fe8f2bee05bb597b5eaf9c080964eacc76",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "process_event",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-matrixd/src/source16d_v1/runtime.rs",
+            "mode": "100644",
+            "blob": "40b478a8159585b9adf1584ed6a1248fff38fd86",
+            "sha256": "71bf4ea61f3b972c05497a536f9a66d8b10c6894986ac1095e91d867ed345527",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "process_event",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-matrixd/src/source16d_v1/runtime.rs",
+            "mode": "100644",
+            "blob": "40b478a8159585b9adf1584ed6a1248fff38fd86",
+            "sha256": "71bf4ea61f3b972c05497a536f9a66d8b10c6894986ac1095e91d867ed345527",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "process_event",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-matrixd/src/tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-matrixd/src/source16d_v1/config/tests.rs",
+                "mode": "100644",
+                "blob": "14cc8ce6aa955912dc9a876ee1077edf302e9121",
+                "sha256": "c3c0a0f76e1e3c627cdcbb2447c1a3af1a54d492cb17a52361fa5c4148e382b1",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-matrixd/src/source16d_v1/runtime/tests.rs",
+                "mode": "100644",
+                "blob": "6f494074a90f4161d0b57b61c72d85e5adf745b7",
+                "sha256": "d1b4e86a077259222b4f892b761b0f0a4a634679d80ec1e8f36b8413674b4129",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-matrixd/src/source16d_v1/tests.rs",
+                "mode": "100644",
+                "blob": "ca4cc29b6e20808e8820b0fbcadebf4283ac7b8c",
+                "sha256": "e48d62d9f19a51d1cb36b96351da8f299ef51a8ae48bfc33c12d773340befd24",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-matrixd/src/tests.rs",
+                "mode": "100644",
+                "blob": "b2a3bcca48ef781050af21ac12aa579fc3df2398",
+                "sha256": "3848102befb3893b085eb0916c8dc318131dee53cee4552d920e852783761cf0",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-matrixd/src/runtime.rs",
+            "mode": "100644",
+            "blob": "a61e6b73a77c40807e1c9f1ef70fa3e6ce70bec4",
+            "sha256": "d7c1c33ed73d0beebbd240ec933932fe8f2bee05bb597b5eaf9c080964eacc76",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "process_event",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "prepare_send",
+        "originalSourcePath": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+        "originalNativeSymbol": "pub async fn dispatch_outbox_once<",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+            "mode": "100644",
+            "blob": "142bf27e9d451dba4ce02ab68593c03fd2a9594a",
+            "sha256": "68407128b0607ecc933db5addd87cb7bfae2d294037c1c7d2ab3bc9d74b1989b",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "dispatch_outbox_once",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-matrix-sdk/src/source16d_v1/mod.rs",
+            "mode": "100644",
+            "blob": "35b644e33e8756c5d780bba1004e73d0b84d0e97",
+            "sha256": "51bf5d740b78c624da911874396c9d43a078090c998377bc5c7f068ac096d25f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "dispatch_outbox_once",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-matrix-sdk/src/source16d_v1/mod.rs",
+            "mode": "100644",
+            "blob": "35b644e33e8756c5d780bba1004e73d0b84d0e97",
+            "sha256": "51bf5d740b78c624da911874396c9d43a078090c998377bc5c7f068ac096d25f",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "dispatch_outbox_once",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
+                "mode": "100644",
+                "blob": "03cbe1de85190b5cd46d122bdcb98c2a8b4570e8",
+                "sha256": "4fd8cf3e59ef205825aaa7d99afd5a22a475c308b16dc55b4570142d4e825bae",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+            "mode": "100644",
+            "blob": "142bf27e9d451dba4ce02ab68593c03fd2a9594a",
+            "sha256": "68407128b0607ecc933db5addd87cb7bfae2d294037c1c7d2ab3bc9d74b1989b",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "dispatch_outbox_once",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "observe_send",
+        "originalSourcePath": "codex-rs/hepta-matrix-sdk/src/sync.rs",
+        "originalNativeSymbol": "pub async fn commit_response(",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-matrix-sdk/src/source16d_v1/sync.rs",
+            "mode": "100644",
+            "blob": "4b9f4cbf6a758aa8f296c339493727e59a6e9266",
+            "sha256": "1394787909d05d180ea7fbd8a12c4c4aacaf04c4ae12c76be2b9075ba945852e",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "commit_response",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-matrix-sdk/src/sync.rs",
+            "mode": "100644",
+            "blob": "a75031edf9ebffd4bf0b805e9846b40632ba06a1",
+            "sha256": "32f2405a1fa3343f349188ee4dcae7bf8ecb3e9ed3f3483e68ead4ed9b40de83",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "commit_response",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-matrix-sdk/src/source16d_v1/sync.rs",
+            "mode": "100644",
+            "blob": "4b9f4cbf6a758aa8f296c339493727e59a6e9266",
+            "sha256": "1394787909d05d180ea7fbd8a12c4c4aacaf04c4ae12c76be2b9075ba945852e",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "commit_response",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
+                "mode": "100644",
+                "blob": "03cbe1de85190b5cd46d122bdcb98c2a8b4570e8",
+                "sha256": "4fd8cf3e59ef205825aaa7d99afd5a22a475c308b16dc55b4570142d4e825bae",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-matrix-sdk/src/sync.rs",
+            "mode": "100644",
+            "blob": "a75031edf9ebffd4bf0b805e9846b40632ba06a1",
+            "sha256": "32f2405a1fa3343f349188ee4dcae7bf8ecb3e9ed3f3483e68ead4ed9b40de83",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "commit_response",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      }
+    ],
+    "sourceParentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "admit_event",
+        "originalSourcePath": "codex-rs/hepta-matrixd/src/runtime.rs",
+        "originalNativeSymbol": "pub async fn process_event(",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-matrixd/src/runtime.rs",
+            "mode": "100644",
+            "blob": "a61e6b73a77c40807e1c9f1ef70fa3e6ce70bec4",
+            "sha256": "d7c1c33ed73d0beebbd240ec933932fe8f2bee05bb597b5eaf9c080964eacc76",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "process_event",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          },
+          {
+            "path": "codex-rs/hepta-matrixd/src/source16d_v1/runtime.rs",
+            "mode": "100644",
+            "blob": "40b478a8159585b9adf1584ed6a1248fff38fd86",
+            "sha256": "71bf4ea61f3b972c05497a536f9a66d8b10c6894986ac1095e91d867ed345527",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "process_event",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-matrixd/src/source16d_v1/runtime.rs",
+            "mode": "100644",
+            "blob": "40b478a8159585b9adf1584ed6a1248fff38fd86",
+            "sha256": "71bf4ea61f3b972c05497a536f9a66d8b10c6894986ac1095e91d867ed345527",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "process_event",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-matrixd/src/tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-matrixd/src/source16d_v1/config/tests.rs",
+                "mode": "100644",
+                "blob": "14cc8ce6aa955912dc9a876ee1077edf302e9121",
+                "sha256": "c3c0a0f76e1e3c627cdcbb2447c1a3af1a54d492cb17a52361fa5c4148e382b1",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-matrixd/src/source16d_v1/runtime/tests.rs",
+                "mode": "100644",
+                "blob": "6f494074a90f4161d0b57b61c72d85e5adf745b7",
+                "sha256": "d1b4e86a077259222b4f892b761b0f0a4a634679d80ec1e8f36b8413674b4129",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-matrixd/src/source16d_v1/tests.rs",
+                "mode": "100644",
+                "blob": "ca4cc29b6e20808e8820b0fbcadebf4283ac7b8c",
+                "sha256": "e48d62d9f19a51d1cb36b96351da8f299ef51a8ae48bfc33c12d773340befd24",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              },
+              {
+                "path": "codex-rs/hepta-matrixd/src/tests.rs",
+                "mode": "100644",
+                "blob": "b2a3bcca48ef781050af21ac12aa579fc3df2398",
+                "sha256": "3848102befb3893b085eb0916c8dc318131dee53cee4552d920e852783761cf0",
+                "explicitHistoricalProfile": false,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "prepare_send",
+        "originalSourcePath": "codex-rs/hepta-matrixd/src/send_observer.rs",
+        "originalNativeSymbol": "pub fn prepare_send(",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-matrixd/src/source16d_v1/send_observer.rs",
+            "mode": "100644",
+            "blob": "5328df068f07e323c8e3515a4fda6fdf4db9ff4c",
+            "sha256": "27940e318233ab122a0076ab0e1f3a42522654e483034e8671bdca8becfa5d3e",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "prepare_send",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-matrixd/src/source16d_v1/send_observer.rs",
+            "mode": "100644",
+            "blob": "5328df068f07e323c8e3515a4fda6fdf4db9ff4c",
+            "sha256": "27940e318233ab122a0076ab0e1f3a42522654e483034e8671bdca8becfa5d3e",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "prepare_send",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-matrixd/src/send_observer_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-matrixd/src/source16d_v1/send_observer_tests.rs",
+                "mode": "100644",
+                "blob": "d56b8e5d801d0959a841ca765d18ad1d284d0d32",
+                "sha256": "c48417ace128ebd58b246466886283571a2d5cda7e6f90af122330ca496aab04",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "observe_send",
+        "originalSourcePath": "codex-rs/hepta-matrixd/src/send_observer.rs",
+        "originalNativeSymbol": "pub fn observe_send(",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-matrixd/src/source16d_v1/send_observer.rs",
+            "mode": "100644",
+            "blob": "5328df068f07e323c8e3515a4fda6fdf4db9ff4c",
+            "sha256": "27940e318233ab122a0076ab0e1f3a42522654e483034e8671bdca8becfa5d3e",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "observe_send",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [
+          {
+            "path": "codex-rs/hepta-matrixd/src/source16d_v1/send_observer.rs",
+            "mode": "100644",
+            "blob": "5328df068f07e323c8e3515a4fda6fdf4db9ff4c",
+            "sha256": "27940e318233ab122a0076ab0e1f3a42522654e483034e8671bdca8becfa5d3e",
+            "explicitHistoricalProfile": true,
+            "symbolToken": "observe_send",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [
+          {
+            "original": "codex-rs/hepta-matrixd/src/send_observer_tests.rs",
+            "actualLocations": [
+              {
+                "path": "codex-rs/hepta-matrixd/src/source16d_v1/send_observer_tests.rs",
+                "mode": "100644",
+                "blob": "d56b8e5d801d0959a841ca765d18ad1d284d0d32",
+                "sha256": "c48417ace128ebd58b246466886283571a2d5cda7e6f90af122330ca496aab04",
+                "explicitHistoricalProfile": true,
+                "symbolToken": null,
+                "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+              }
+            ],
+            "pendingStages": null
+          }
+        ],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      }
+    ],
+    "pendingExternalPaths": []
+  },
+  "sourceObservationRequirements": [
+    "Final clean consolidated commit observation and exact source-object verification remain pending; historical observations were not renewed by this merge."
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-matrix-sdk",
+      "object": "4975a9c8a1d923ee27210e894ba4f60839cf1dad"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+      "object": "142bf27e9d451dba4ce02ab68593c03fd2a9594a"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/src/sync.rs",
+      "object": "a75031edf9ebffd4bf0b805e9846b40632ba06a1"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
+      "object": "03cbe1de85190b5cd46d122bdcb98c2a8b4570e8"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd",
+      "object": "25b54eaef3190fc5513d1b349406225cfbbf9c88"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/runtime.rs",
+      "object": "a61e6b73a77c40807e1c9f1ef70fa3e6ce70bec4"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/source16d_v1/config/tests.rs",
+      "object": "14cc8ce6aa955912dc9a876ee1077edf302e9121"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/source16d_v1/runtime.rs",
+      "object": "40b478a8159585b9adf1584ed6a1248fff38fd86"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/source16d_v1/runtime/tests.rs",
+      "object": "6f494074a90f4161d0b57b61c72d85e5adf745b7"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/source16d_v1/send_observer.rs",
+      "object": "5328df068f07e323c8e3515a4fda6fdf4db9ff4c"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/source16d_v1/send_observer_tests.rs",
+      "object": "d56b8e5d801d0959a841ca765d18ad1d284d0d32"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/source16d_v1/tests.rs",
+      "object": "ca4cc29b6e20808e8820b0fbcadebf4283ac7b8c"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/tests.rs",
+      "object": "b2a3bcca48ef781050af21ac12aa579fc3df2398"
+    },
+    {
+      "path": "docs/modules/channel.matrix/TECHNICAL.md",
+      "object": "e6baef80b1f7439d050dfcf6c0aa96b804d402e8"
+    }
   ]
 }

@@ -15,13 +15,19 @@ use codex_core::config::Config;
 use codex_extension_api::ExtensionRegistryBuilder;
 use codex_extension_api::ToolPolicyContributor;
 use codex_features::Feature;
+use codex_protocol::config_types::CollaborationMode;
+use codex_protocol::config_types::ModeKind;
+use codex_protocol::config_types::Settings;
 use codex_protocol::models::PermissionProfile;
 use codex_protocol::protocol::AskForApproval;
 use codex_protocol::protocol::EventMsg;
 use codex_protocol::protocol::HookEventName;
 use codex_protocol::protocol::HookOutputEntryKind;
 use codex_protocol::protocol::HookRunStatus;
+use codex_protocol::protocol::ThreadSettingsOverrides;
 use codex_protocol::user_input::UserInput;
+use core_test_support::PathExt;
+use core_test_support::first_party::FirstPartyMockServer;
 use core_test_support::hooks::trust_discovered_hooks;
 use core_test_support::responses::ev_assistant_message;
 use core_test_support::responses::ev_completed;
@@ -34,8 +40,12 @@ use core_test_support::responses::start_mock_server;
 use core_test_support::skip_if_no_network;
 use core_test_support::skip_if_wine_exec;
 use core_test_support::stdio_server_bin;
+use core_test_support::test_codex::local_selections;
 use core_test_support::test_codex::test_codex;
+use core_test_support::test_codex::turn_permission_fields;
 use core_test_support::wait_for_event;
+use core_test_support::wait_for_event_match;
+use core_test_support::wait_for_event_with_timeout;
 use core_test_support::wait_for_mcp_server;
 use pretty_assertions::assert_eq;
 use serde_json::Value;
@@ -447,12 +457,50 @@ async fn run_mcp_permission_request_hook_test(outcome: PermissionRequestHookOutc
     )
     .await;
 
-    test.submit_turn_with_approval_and_permission_profile(
-        "call the rmcp echo tool with the MCP permission request hook",
-        AskForApproval::OnRequest,
-        PermissionProfile::Disabled,
+    // Command hooks run on the host; the stdio MCP server keeps its selected environment.
+    let local_cwd = test.cwd.path().abs();
+    let mut environments = local_selections(local_cwd.clone());
+    let mcp_environment = test.executor_environment().selection().clone();
+    if mcp_environment.environment_id != environments.environments[0].environment_id {
+        environments.environments.push(mcp_environment);
+    }
+    let (sandbox_policy, permission_profile) =
+        turn_permission_fields(PermissionProfile::Disabled, local_cwd.as_path());
+    test.codex
+        .start_or_steer_turn(
+            TurnInputRequest::user_input(vec![UserInput::Text {
+                text: "call the rmcp echo tool with the MCP permission request hook".to_string(),
+                text_elements: Vec::new(),
+            }])
+            .with_thread_settings(ThreadSettingsOverrides {
+                environments: Some(environments),
+                approval_policy: Some(AskForApproval::OnRequest),
+                sandbox_policy: Some(sandbox_policy),
+                permission_profile,
+                collaboration_mode: Some(CollaborationMode {
+                    mode: ModeKind::Default,
+                    settings: Settings {
+                        model: test.session_configured.model.clone(),
+                        reasoning_effort: None,
+                        developer_instructions: None,
+                    },
+                }),
+                ..Default::default()
+            }),
+        )
+        .await?;
+    let turn_id = wait_for_event_match(&test.codex, |event| match event {
+        EventMsg::TurnStarted(event) => Some(event.turn_id.clone()),
+        _ => None,
+    })
+    .await;
+    wait_for_event_with_timeout(
+        &test.codex,
+        |event| matches!(event, EventMsg::TurnComplete(event) if event.turn_id == turn_id),
+        // Keep TestCodex::submit_turn_with_context's existing completion budget.
+        Duration::from_secs(30),
     )
-    .await?;
+    .await;
 
     let requests = responses.requests();
     assert_eq!(requests.len(), 2);
@@ -504,20 +552,32 @@ async fn run_mcp_permission_request_hook_test(outcome: PermissionRequestHookOutc
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn hepta_feature_disables_mcp_tool_hooks_before_transport() -> Result<()> {
-    run_governed_mcp_tool_hook_guard_test(/*enable_hepta*/ true, /*active_policy*/ false).await
+    run_governed_mcp_tool_hook_guard_test(
+        /*enable_hepta*/ true, /*active_policy*/ false, /*allow_model_hidden*/ false,
+    )
+    .await
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn active_tool_policy_disables_mcp_tool_hooks_before_transport() -> Result<()> {
-    run_governed_mcp_tool_hook_guard_test(/*enable_hepta*/ false, /*active_policy*/ true).await
+    run_governed_mcp_tool_hook_guard_test(
+        /*enable_hepta*/ false, /*active_policy*/ true, /*allow_model_hidden*/ false,
+    )
+    .await
 }
 
 async fn run_governed_mcp_tool_hook_guard_test(
     enable_hepta: bool,
     active_policy: bool,
+    allow_model_hidden: bool,
 ) -> Result<()> {
     skip_if_no_network!(Ok(()));
 
+    let server_name = if allow_model_hidden {
+        RMCP_SERVER
+    } else {
+        NOTES_SERVER
+    };
     let server = start_mock_server().await;
     let response = mount_sse_once(
         &server,
@@ -533,9 +593,19 @@ async fn run_governed_mcp_tool_hook_guard_test(
     let marker_file_env = marker_file.to_string_lossy().into_owned();
     let rmcp_test_server_bin = stdio_server_bin()?;
     let mut builder = test_codex()
-        .with_pre_build_hook(|home| {
-            write_thread_hint_mcp_tool_hook(home, NOTES_SERVER)
+        .with_pre_build_hook(move |home| {
+            write_thread_hint_mcp_tool_hook(home, server_name)
                 .expect("write governed MCP tool hook fixture");
+            if allow_model_hidden {
+                let path = home.join("hooks.json");
+                let mut hooks: Value = serde_json::from_str(
+                    &fs::read_to_string(&path).expect("read governed hook fixture"),
+                )
+                .expect("parse governed hook fixture");
+                hooks["hooks"]["UserPromptSubmit"][0]["hooks"][0]["allow_model_hidden"] =
+                    json!(true);
+                fs::write(path, hooks.to_string()).expect("write explicit hook permission");
+            }
         })
         .with_config(move |config| {
             enable_hooks_and_rmcp_server(
@@ -544,7 +614,7 @@ async fn run_governed_mcp_tool_hook_guard_test(
                 AppToolApproval::Prompt,
                 /*prefix_mcp_tool_names*/ true,
             );
-            configure_thread_hint_server(config, NOTES_SERVER, marker_file_env);
+            configure_thread_hint_server(config, server_name, marker_file_env);
             if enable_hepta {
                 config
                     .features
@@ -558,7 +628,7 @@ async fn run_governed_mcp_tool_hook_guard_test(
         builder = builder.with_extensions(Arc::new(extensions.build()));
     }
     let test = builder.build(&server).await?;
-    wait_for_mcp_server(&test.codex, NOTES_SERVER).await?;
+    wait_for_mcp_server(&test.codex, server_name).await?;
 
     test.codex
         .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
@@ -724,6 +794,94 @@ async fn assert_hidden_thread_hint_hook(server_name: &'static str, can_read: boo
         "the hook tool must remain hidden from the model"
     );
 
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn mcp_tool_hook_cannot_call_tools_excluded_by_server_filters() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    for (enabled_tools, disabled_tools) in [
+        (Some(vec!["echo".to_string()]), None),
+        (None, Some(vec!["thread_hint".to_string()])),
+    ] {
+        let server = start_mock_server().await;
+        let response = mount_sse_once(
+            &server,
+            sse(vec![
+                ev_response_created("resp-filtered-hook"),
+                ev_assistant_message("msg-filtered-hook", "continued without the MCP hook"),
+                ev_completed("resp-filtered-hook"),
+            ]),
+        )
+        .await;
+        let marker_dir = TempDir::new()?;
+        let marker_file = marker_dir.path().join("thread_hint_called");
+        let marker_file_env = marker_file.to_string_lossy().into_owned();
+        let rmcp_test_server_bin = stdio_server_bin()?;
+        let test = test_codex()
+            .with_pre_build_hook(|home| {
+                write_thread_hint_mcp_tool_hook(home, NOTES_SERVER)
+                    .expect("write filtered MCP hook fixture");
+            })
+            .with_config(move |config| {
+                enable_hooks_and_rmcp_server(
+                    config,
+                    rmcp_test_server_bin,
+                    AppToolApproval::Prompt,
+                    /*prefix_mcp_tool_names*/ true,
+                );
+                configure_thread_hint_server(config, NOTES_SERVER, marker_file_env);
+                let mut servers = config.mcp_servers.get().clone();
+                let server = servers
+                    .get_mut(NOTES_SERVER)
+                    .expect("configured MCP server");
+                server.enabled_tools = enabled_tools;
+                server.disabled_tools = disabled_tools;
+                config
+                    .mcp_servers
+                    .set(servers)
+                    .expect("filtered MCP config");
+            })
+            .build(&server)
+            .await?;
+        wait_for_mcp_server(&test.codex, NOTES_SERVER).await?;
+        test.codex
+            .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
+                text: "continue without calling an excluded hook tool".to_string(),
+                text_elements: Vec::new(),
+            }]))
+            .await?;
+        let mut completed = None;
+        loop {
+            match wait_for_event(&test.codex, |_| true).await {
+                EventMsg::HookCompleted(event)
+                    if event.run.event_name == HookEventName::UserPromptSubmit =>
+                {
+                    completed = Some(event);
+                }
+                EventMsg::TurnComplete(_) => break,
+                _ => {}
+            }
+        }
+        let completed = completed.context("expected excluded MCP hook completion")?;
+        assert_eq!(completed.run.status, HookRunStatus::Failed);
+        assert!(completed.run.entries.iter().any(|entry| {
+            entry.kind == HookOutputEntryKind::Error
+                && entry.text.contains("not connected and available")
+        }));
+        assert!(
+            !marker_file.exists(),
+            "an excluded hook tool must not reach the MCP transport"
+        );
+        assert!(
+            !response
+                .single_request()
+                .message_input_texts("developer")
+                .iter()
+                .any(|message| message.contains("manual history hint"))
+        );
+    }
     Ok(())
 }
 
@@ -920,7 +1078,7 @@ async fn pre_tool_use_blocks_mcp_tool_before_execution(
 ) -> Result<()> {
     skip_if_no_network!(Ok(()));
 
-    let server = start_mock_server().await;
+    let server = FirstPartyMockServer::start().await?;
     let call_id = "pretooluse-rmcp-echo";
     let arguments = json!({ "message": RMCP_ECHO_MESSAGE }).to_string();
     let responses = mount_sse_sequence(
@@ -942,7 +1100,8 @@ async fn pre_tool_use_blocks_mcp_tool_before_execution(
 
     let block_reason = "blocked mcp pre hook";
     let rmcp_test_server_bin = stdio_server_bin()?;
-    let test = test_codex()
+    let test = server
+        .test_codex()
         .with_pre_build_hook(move |home| {
             write_pre_tool_use_hook(home, block_reason)
                 .expect("failed to write MCP pre tool use hook fixture");
@@ -973,6 +1132,25 @@ async fn pre_tool_use_blocks_mcp_tool_before_execution(
             "arguments": { "message": RMCP_ECHO_MESSAGE },
         }]),
         "a blocked MCP request must still retain the original model-attempted call",
+    );
+    let local_outputs = requests[1].durable_tool_outputs(&test.codex).await?;
+    let local_output = local_outputs
+        .iter()
+        .find(|item| item["type"] == "function_call_output" && item["call_id"] == call_id)
+        .context("blocked MCP call output must be persisted locally")?;
+    let local_output = serde_json::from_value(local_output.clone())?;
+    let retained_calls = codex_core::test_support::retained_executed_tool_calls_for_output(
+        &test.codex,
+        &local_output,
+    )
+    .context("actual prompt output must retain its attempted calls")?;
+    assert_eq!(
+        serde_json::to_value(retained_calls)?,
+        json!([{
+            "name": format!("{mcp_namespace}__echo"),
+            "arguments": { "message": RMCP_ECHO_MESSAGE },
+        }]),
+        "a blocked MCP call must also retain the original model-attempted call locally",
     );
     let output = output_item
         .get("output")
@@ -1210,4 +1388,88 @@ async fn post_tool_use_records_mcp_tool_payload_and_context(
     call_mock.single_request();
 
     Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn mcp_tool_hook_passes_thread_metadata_to_model_hidden_tools() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = start_mock_server().await;
+    let response = mount_sse_once(
+        &server,
+        sse(vec![
+            ev_response_created("resp-1"),
+            ev_assistant_message("msg-1", "thread context received"),
+            ev_completed("resp-1"),
+        ]),
+    )
+    .await;
+    let rmcp_test_server_bin = stdio_server_bin()?;
+    let test = test_codex()
+        .with_pre_build_hook(|home| {
+            let hooks = json!({
+                "hooks": {
+                    "UserPromptSubmit": [{
+                        "hooks": [{
+                            "type": "mcp_tool",
+                            "server": RMCP_SERVER,
+                            "tool": "thread_hint",
+                            "allow_model_hidden": true,
+                            "input": {},
+                            "timeout": 5,
+                        }],
+                    }],
+                },
+            });
+            fs::write(home.join("hooks.json"), hooks.to_string())
+                .expect("write model-hidden MCP tool hook config");
+        })
+        .with_config(move |config| {
+            enable_hooks_and_rmcp_server(
+                config,
+                rmcp_test_server_bin,
+                AppToolApproval::Prompt,
+                /*prefix_mcp_tool_names*/ true,
+            );
+        })
+        .build(&server)
+        .await?;
+    wait_for_mcp_server(&test.codex, RMCP_SERVER).await?;
+
+    test.submit_turn("load thread context").await?;
+
+    let request = response.single_request();
+    let expected_context = format!(
+        "manual history hint for thread {}\nunstructured notes/thread_hint fixture result",
+        test.session_configured.thread_id,
+    );
+    assert!(
+        request
+            .message_input_texts("developer")
+            .contains(&expected_context)
+    );
+    assert!(
+        request
+            .tool_by_name(RMCP_PREFIXED_NAMESPACE, "thread_hint")
+            .is_none(),
+        "the hook tool must remain hidden from the model"
+    );
+
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn hepta_feature_disables_explicit_model_hidden_hooks_before_transport() -> Result<()> {
+    run_governed_mcp_tool_hook_guard_test(
+        /*enable_hepta*/ true, /*active_policy*/ false, /*allow_model_hidden*/ true,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn active_tool_policy_disables_explicit_model_hidden_hooks_before_transport() -> Result<()> {
+    run_governed_mcp_tool_hook_guard_test(
+        /*enable_hepta*/ false, /*active_policy*/ true, /*allow_model_hidden*/ true,
+    )
+    .await
 }

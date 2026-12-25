@@ -21,8 +21,8 @@ fn fixture(sequence: u64, expiry: u64) -> (IssuerRegistration, SignedMessage) {
     let key = SigningKey::from_bytes(&[37; 32]);
     let issuer = IssuerRegistration {
         issuer_id: StableId::new("issuer:queue").unwrap(),
-        key_epoch: Generation::new(1).unwrap(),
-        verifying_key: key.verifying_key(),
+        key_epoch: Generation::new(/*value*/ 1).unwrap(),
+        verifying_key: key.verifying_key().into(),
         revoked: false,
     };
     let claims = SignedMessageClaims {
@@ -36,7 +36,13 @@ fn fixture(sequence: u64, expiry: u64) -> (IssuerRegistration, SignedMessage) {
         expires_at_ms: expiry,
     };
     let signature = key.sign(&claims.signing_bytes()).to_bytes();
-    (issuer, SignedMessage { claims, signature })
+    (
+        issuer,
+        SignedMessage {
+            claims,
+            signature: signature.into(),
+        },
+    )
 }
 
 fn config(path: &std::path::Path) -> SqliteConfig {
@@ -62,7 +68,7 @@ async fn claim(
     id: Digest32,
     lease_ms: i64,
 ) -> Result<AuthBusDelivery, AuthBusOutboxError> {
-    let (issuer, message) = fixture(1, u64::MAX);
+    let (issuer, message) = fixture(/*sequence*/ 1, u64::MAX);
     let worker = StableId::new("worker:queue").unwrap();
     store
         .claim_authbus_delivery(
@@ -90,12 +96,18 @@ async fn enqueue_commit_response_loss_is_idempotent_across_reopen() {
     let (issuer, message) = fixture(u64::MAX, u64::MAX);
     assert_eq!(
         second
-            .pending_authbus_deliveries(&message.claims.subject_id, message.claims.scope_digest, 10)
+            .pending_authbus_deliveries(
+                &message.claims.subject_id,
+                message.claims.scope_digest,
+                /*limit*/ 10
+            )
             .await
             .unwrap(),
         vec![status.clone()]
     );
-    let delivery = claim(&second, status.delivery_id, 60_000).await.unwrap();
+    let delivery = claim(&second, status.delivery_id, /*lease_ms*/ 60_000)
+        .await
+        .unwrap();
     assert_eq!(delivery.message.claims, message.claims);
     assert_eq!(delivery.payload, b"payload");
     let ack = Digest32::of_bytes(b"consumer receipt");
@@ -103,6 +115,26 @@ async fn enqueue_commit_response_loss_is_idempotent_across_reopen() {
         .ack_authbus_delivery(&issuer, &delivery.lease, ack)
         .await
         .unwrap();
+    let before = second
+        .authbus_delivery_status(status.delivery_id)
+        .await
+        .unwrap();
+    let observed = second
+        .retained_authbus_delivery(status.delivery_id)
+        .await
+        .unwrap();
+    assert_eq!(observed.message.claims, message.claims);
+    assert_eq!(observed.message.signature, message.signature);
+    assert_eq!(observed.payload, b"payload");
+    assert_eq!(observed.status, before);
+    assert_eq!(
+        second
+            .authbus_delivery_status(status.delivery_id)
+            .await
+            .unwrap(),
+        before,
+        "retained observation must not claim, renew, acknowledge or requeue delivery"
+    );
     assert!(matches!(
         second
             .ack_authbus_delivery(&issuer, &delivery.lease, ack)
@@ -120,7 +152,7 @@ async fn enqueue_commit_response_loss_is_idempotent_across_reopen() {
         (AuthBusDeliveryState::Acked, Some(ack))
     );
     assert!(matches!(
-        claim(&reopened, status.delivery_id, 60_000).await,
+        claim(&reopened, status.delivery_id, /*lease_ms*/ 60_000).await,
         Err(AuthBusOutboxError::Unavailable)
     ));
 }
@@ -138,7 +170,7 @@ async fn failed_insert_rolls_back_replay_and_direct_admission_cannot_be_upgraded
     .execute(&store.pool)
     .await
     .unwrap();
-    let (issuer, message) = fixture(1, u64::MAX);
+    let (issuer, message) = fixture(/*sequence*/ 1, u64::MAX);
     assert!(
         store
             .enqueue_authbus_message(
@@ -155,8 +187,8 @@ async fn failed_insert_rolls_back_replay_and_direct_admission_cannot_be_upgraded
         .execute(&store.pool)
         .await
         .unwrap();
-    enqueue(&store, 1).await;
-    let (issuer, message) = fixture(2, u64::MAX);
+    enqueue(&store, /*sequence*/ 1).await;
+    let (issuer, message) = fixture(/*sequence*/ 2, u64::MAX);
     store
         .admit_authbus_message(
             &issuer,
@@ -189,7 +221,7 @@ async fn payload_route_and_retained_message_identity_cannot_be_substituted() {
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let (issuer, message) = fixture(1, u64::MAX);
+    let (issuer, message) = fixture(/*sequence*/ 1, u64::MAX);
     for payload in [b"different".as_slice(), &[0; 16_385]] {
         assert!(
             store
@@ -217,12 +249,13 @@ async fn payload_route_and_retained_message_identity_cannot_be_substituted() {
             .await
             .is_err()
     );
-    enqueue(&store, 1).await;
-    let (_, mut replacement) = fixture(2, u64::MAX);
+    enqueue(&store, /*sequence*/ 1).await;
+    let (_, mut replacement) = fixture(/*sequence*/ 2, u64::MAX);
     replacement.claims.message_id = message.claims.message_id;
     replacement.signature = SigningKey::from_bytes(&[37; 32])
         .sign(&replacement.claims.signing_bytes())
-        .to_bytes();
+        .to_bytes()
+        .into();
     assert!(matches!(
         store
             .enqueue_authbus_message(
@@ -237,7 +270,7 @@ async fn payload_route_and_retained_message_identity_cannot_be_substituted() {
             EvidenceError::IdempotencyConflict { .. }
         ))
     ));
-    enqueue(&store, 2).await;
+    enqueue(&store, /*sequence*/ 2).await;
 }
 
 #[tokio::test]
@@ -246,28 +279,35 @@ async fn two_handles_serialize_claim_and_every_new_fence_rejects_old_worker() {
     let sqlite = config(temp.path());
     let first = HeptaEvidenceStore::open(&sqlite).await.unwrap();
     let second = HeptaEvidenceStore::open(&sqlite).await.unwrap();
-    let id = enqueue(&first, 1).await.delivery_id;
-    let (left, right) = tokio::join!(claim(&first, id, 60_000), claim(&second, id, 60_000));
+    let id = enqueue(&first, /*sequence*/ 1).await.delivery_id;
+    let (left, right) = tokio::join!(
+        claim(&first, id, /*lease_ms*/ 60_000),
+        claim(&second, id, /*lease_ms*/ 60_000)
+    );
     assert_eq!(usize::from(left.is_ok()) + usize::from(right.is_ok()), 1);
     let original = left.ok().or_else(|| right.ok()).unwrap().lease;
-    let (issuer, _) = fixture(1, u64::MAX);
+    let (issuer, _) = fixture(/*sequence*/ 1, u64::MAX);
     let renewed = second
-        .renew_authbus_delivery(&issuer, &original, 60_000)
+        .renew_authbus_delivery(&issuer, &original, /*lease_ms*/ 60_000)
         .await
         .unwrap();
     for stale in [&original, &renewed] {
         if stale.fence == renewed.fence {
             second
-                .retry_authbus_delivery(&issuer, &renewed, 0)
+                .retry_authbus_delivery(&issuer, &renewed, /*delay_ms*/ 0)
                 .await
                 .unwrap();
         }
         assert!(matches!(
-            first.renew_authbus_delivery(&issuer, stale, 60_000).await,
+            first
+                .renew_authbus_delivery(&issuer, stale, /*lease_ms*/ 60_000)
+                .await,
             Err(AuthBusOutboxError::StaleLease)
         ));
         assert!(matches!(
-            first.retry_authbus_delivery(&issuer, stale, 0).await,
+            first
+                .retry_authbus_delivery(&issuer, stale, /*delay_ms*/ 0)
+                .await,
             Err(AuthBusOutboxError::StaleLease)
         ));
         assert!(matches!(
@@ -277,7 +317,7 @@ async fn two_handles_serialize_claim_and_every_new_fence_rejects_old_worker() {
             Err(AuthBusOutboxError::StaleLease)
         ));
     }
-    let recovered = claim(&first, id, 60_000).await.unwrap();
+    let recovered = claim(&first, id, /*lease_ms*/ 60_000).await.unwrap();
     assert!(recovered.lease.fence > renewed.fence);
     second
         .ack_authbus_delivery(&issuer, &recovered.lease, Digest32::of_bytes(b"ack"))
@@ -291,9 +331,9 @@ async fn expiry_and_current_revocation_are_terminal_and_never_acknowledged() {
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let (mut issuer, message) = fixture(1, u64::MAX);
-    let id = enqueue(&store, 1).await.delivery_id;
-    let delivery = claim(&store, id, 60_000).await.unwrap();
+    let (mut issuer, message) = fixture(/*sequence*/ 1, u64::MAX);
+    let id = enqueue(&store, /*sequence*/ 1).await.delivery_id;
+    let delivery = claim(&store, id, /*lease_ms*/ 60_000).await.unwrap();
     issuer.revoked = true;
     assert!(
         store
@@ -305,13 +345,13 @@ async fn expiry_and_current_revocation_are_terminal_and_never_acknowledged() {
         store.authbus_delivery_status(id).await.unwrap().state,
         AuthBusDeliveryState::Quarantined
     );
-    let next = enqueue(&store, 2).await.delivery_id;
+    let next = enqueue(&store, /*sequence*/ 2).await.delivery_id;
     assert_eq!(store.quarantine_authbus_issuer(&issuer).await.unwrap(), 1);
     assert_eq!(
         store.authbus_delivery_status(next).await.unwrap().state,
         AuthBusDeliveryState::Quarantined
     );
-    let (issuer, expiring) = fixture(3, (now_millis().unwrap() + 1000) as u64);
+    let (issuer, expiring) = fixture(/*sequence*/ 3, (now_millis().unwrap() + 1000) as u64);
     let id = store
         .enqueue_authbus_message(
             &issuer,
@@ -332,7 +372,7 @@ async fn expiry_and_current_revocation_are_terminal_and_never_acknowledged() {
         store.authbus_delivery_status(id).await.unwrap().state,
         AuthBusDeliveryState::Expired
     );
-    assert!(claim(&store, id, 60_000).await.is_err());
+    assert!(claim(&store, id, /*lease_ms*/ 60_000).await.is_err());
 }
 
 #[tokio::test]
@@ -341,19 +381,19 @@ async fn expired_lease_cannot_renew_retry_or_ack_before_or_after_reclaim() {
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let (issuer, _) = fixture(1, u64::MAX);
-    let id = enqueue(&store, 1).await.delivery_id;
-    let original = claim(&store, id, 1).await.unwrap();
+    let (issuer, _) = fixture(/*sequence*/ 1, u64::MAX);
+    let id = enqueue(&store, /*sequence*/ 1).await.delivery_id;
+    let original = claim(&store, id, /*lease_ms*/ 1).await.unwrap();
     tokio::time::sleep(Duration::from_millis(3)).await;
     assert!(matches!(
         store
-            .renew_authbus_delivery(&issuer, &original.lease, 60_000)
+            .renew_authbus_delivery(&issuer, &original.lease, /*lease_ms*/ 60_000)
             .await,
         Err(AuthBusOutboxError::StaleLease)
     ));
     assert!(matches!(
         store
-            .retry_authbus_delivery(&issuer, &original.lease, 0)
+            .retry_authbus_delivery(&issuer, &original.lease, /*delay_ms*/ 0)
             .await,
         Err(AuthBusOutboxError::StaleLease)
     ));
@@ -363,7 +403,7 @@ async fn expired_lease_cannot_renew_retry_or_ack_before_or_after_reclaim() {
             .await,
         Err(AuthBusOutboxError::StaleLease)
     ));
-    let recovered = claim(&store, id, 60_000).await.unwrap();
+    let recovered = claim(&store, id, /*lease_ms*/ 60_000).await.unwrap();
     assert_eq!(recovered.lease.fence, original.lease.fence + 1);
     assert!(matches!(
         store
@@ -383,12 +423,12 @@ async fn delivery_attempt_budget_quarantines_without_resending_forever() {
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let (issuer, _) = fixture(1, u64::MAX);
-    let id = enqueue(&store, 1).await.delivery_id;
+    let (issuer, _) = fixture(/*sequence*/ 1, u64::MAX);
+    let id = enqueue(&store, /*sequence*/ 1).await.delivery_id;
     for _ in 0..AUTHBUS_OUTBOX_MAX_ATTEMPTS {
-        let delivery = claim(&store, id, 60_000).await.unwrap();
+        let delivery = claim(&store, id, /*lease_ms*/ 60_000).await.unwrap();
         store
-            .retry_authbus_delivery(&issuer, &delivery.lease, 0)
+            .retry_authbus_delivery(&issuer, &delivery.lease, /*delay_ms*/ 0)
             .await
             .unwrap();
     }
@@ -397,7 +437,7 @@ async fn delivery_attempt_budget_quarantines_without_resending_forever() {
         (status.state, status.attempts),
         (AuthBusDeliveryState::Quarantined, 16)
     );
-    assert!(claim(&store, id, 60_000).await.is_err());
+    assert!(claim(&store, id, /*lease_ms*/ 60_000).await.is_err());
 }
 
 #[tokio::test]
@@ -406,7 +446,7 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let id = enqueue(&store, 1).await.delivery_id;
+    let id = enqueue(&store, /*sequence*/ 1).await.delivery_id;
     // Fill global capacity while respecting the independent per-issuer limit.
     // These SQL-only fixture rows cannot be delivered; actual signatures and
     // replay handling are covered by the signed enqueue/claim paths below.
@@ -420,7 +460,7 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
          INSERT INTO authbus_outbox
          SELECT randomblob(32), 'issuer:synthetic:' || ((x - 1) / ?),
                 key_epoch, 'fixture:' || x, subject_id, scope_digest,
-                payload_digest, sequence, expires_at_ms, signature, payload,
+                payload_digest, sequence, expires_at_ms, auth_version, signature, payload,
                 state, fence, attempts, worker_id, lease_until_ms, available_at_ms,
                 created_at_ms, updated_at_ms, terminal_at_ms, acknowledgement
          FROM authbus_outbox, n WHERE delivery_id = ?",
@@ -431,6 +471,11 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
     .execute(&store.pool)
     .await
     .unwrap();
+    let global_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM authbus_outbox")
+        .fetch_one(&store.pool)
+        .await
+        .unwrap();
+    assert_eq!(global_count, AUTHBUS_OUTBOX_MAX_ROWS);
     let global_active: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM authbus_outbox WHERE state IN ('queued', 'leased')",
     )
@@ -448,7 +493,7 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
     .await
     .unwrap();
     assert_eq!(per_issuer_peak, AUTHBUS_OUTBOX_MAX_ACTIVE_PER_ISSUER);
-    let (issuer, message) = fixture(2, u64::MAX);
+    let (issuer, message) = fixture(/*sequence*/ 2, u64::MAX);
     let issuer_active: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM authbus_outbox
          WHERE issuer_id = ? AND state IN ('queued', 'leased')",
@@ -477,17 +522,17 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
             .await
             .is_err()
     );
-    let delivery = claim(&store, id, 60_000).await.unwrap();
+    let delivery = claim(&store, id, /*lease_ms*/ 60_000).await.unwrap();
     store
         .ack_authbus_delivery(&issuer, &delivery.lease, Digest32::of_bytes(b"ack"))
         .await
         .unwrap();
-    enqueue(&store, 2).await;
+    enqueue(&store, /*sequence*/ 2).await;
     assert!(matches!(
         store.authbus_delivery_status(id).await,
         Err(AuthBusOutboxError::NotFound)
     ));
-    let (issuer, old) = fixture(1, u64::MAX);
+    let (issuer, old) = fixture(/*sequence*/ 1, u64::MAX);
     assert!(matches!(
         store
             .enqueue_authbus_message(
@@ -526,7 +571,7 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
     // Retire synthetic issuers through the same original owner API, rather
     // than deleting active rows or weakening the per-issuer capacity guard.
     for index in 0..synthetic_issuer_count {
-        let (registered, _) = fixture(1, u64::MAX);
+        let (registered, _) = fixture(/*sequence*/ 1, u64::MAX);
         let synthetic = IssuerRegistration {
             issuer_id: StableId::new(format!("issuer:synthetic:{index}")).unwrap(),
             revoked: true,
@@ -539,7 +584,7 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
         .await
         .unwrap();
     tx.commit().await.unwrap();
-    let (issuer, old) = fixture(1, u64::MAX);
+    let (issuer, old) = fixture(/*sequence*/ 1, u64::MAX);
     assert!(matches!(
         store
             .enqueue_authbus_message(
@@ -554,7 +599,7 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
             AuthBusAdmissionError::Authentication(Error::Replay)
         ))
     ));
-    enqueue(&store, 3).await;
+    enqueue(&store, /*sequence*/ 3).await;
 }
 
 #[tokio::test]
@@ -562,8 +607,8 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
 async fn crash_delivery_child() {
     let home = std::path::PathBuf::from(std::env::var_os("HEPTA_AUTHBUS_CRASH_HOME").unwrap());
     let store = HeptaEvidenceStore::open(&config(&home)).await.unwrap();
-    let id = enqueue(&store, 1).await.delivery_id;
-    let delivery = claim(&store, id, 1).await.unwrap();
+    let id = enqueue(&store, /*sequence*/ 1).await.delivery_id;
+    let delivery = claim(&store, id, /*lease_ms*/ 1).await.unwrap();
     std::fs::write(
         home.join("delivered-id"),
         delivery.lease.delivery_id().to_string(),
@@ -594,11 +639,11 @@ async fn actual_process_crash_after_send_before_ack_redelivers_same_id() {
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let delivery = claim(&store, id, 60_000).await.unwrap();
+    let delivery = claim(&store, id, /*lease_ms*/ 60_000).await.unwrap();
     assert_eq!(delivery.lease.delivery_id(), id);
     assert_eq!(delivery.lease.fence, 2);
     assert_eq!(store.authbus_delivery_status(id).await.unwrap().attempts, 2);
-    let (issuer, _) = fixture(1, u64::MAX);
+    let (issuer, _) = fixture(/*sequence*/ 1, u64::MAX);
     store
         .ack_authbus_delivery(
             &issuer,
@@ -631,7 +676,7 @@ async fn one_issuer_cannot_exhaust_the_global_active_outbox_across_epochs() {
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let first = enqueue(&store, 1).await;
+    let first = enqueue(&store, /*sequence*/ 1).await;
     sqlx::query(
         "WITH RECURSIVE n(x) AS (
             SELECT 1 UNION ALL SELECT x + 1 FROM n WHERE x < ?
@@ -640,7 +685,7 @@ async fn one_issuer_cannot_exhaust_the_global_active_outbox_across_epochs() {
          SELECT randomblob(32), issuer_id,
                 randomblob(8),
                 'issuer-cap:' || x, subject_id, scope_digest, payload_digest,
-                sequence, expires_at_ms, signature, payload, state, fence, attempts,
+                sequence, expires_at_ms, auth_version, signature, payload, state, fence, attempts,
                 worker_id, lease_until_ms, available_at_ms, created_at_ms,
                 updated_at_ms, terminal_at_ms, acknowledgement
          FROM authbus_outbox, n
@@ -661,7 +706,7 @@ async fn one_issuer_cannot_exhaust_the_global_active_outbox_across_epochs() {
     .unwrap();
     assert_eq!(active, AUTHBUS_OUTBOX_MAX_ACTIVE_PER_ISSUER);
 
-    let (issuer, message) = fixture(2, u64::MAX);
+    let (issuer, message) = fixture(/*sequence*/ 2, u64::MAX);
     assert!(matches!(
         store
             .enqueue_authbus_message(

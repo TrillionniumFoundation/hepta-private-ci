@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.root.strict-mechanical-continuation-review.v2",
+  "reviewed_at_utc": "2026-12-03T07:08:00Z",
+  "status": "APPROVED_ONE_FROZEN_MECHANICAL_CONTINUATION",
+  "original_failed_job": "1a23aaf8c43-e37d-2f91",
+  "original_receipt_unchanged": true,
+  "original_partial_cost_and_cleanup_fields_retained": true,
+  "review": [
+    "Read complete owner/protocol mechanical diff and complete probe result.",
+    "Independently compared reference, helpers, derivation sources and every frozen input file; unchanged.",
+    "Protocol top-level differences confined to owner source pin, status, prior cost record, mechanical-continuation explanation and resource CPU pair.",
+    "Observed probe parent soft22/hard25 and child soft25/hard25, full AS/file/nofile/core limits, reaped child and empty remaining children."
+  ],
+  "owner_sha256": "805c6ea0f84f3cbd7899a01176c24908b779c68373de7eaf5ffb1fd5fd6a3730",
+  "reference_sha256": "bdc729455ebfaa4566c8bdbf5a98ecdb7164da0d6ca6abf7a914022e3407f74e",
+  "probe_result_sha256": "ec55eed8dffa205fabce776384c907ed0170ac3f2436e3a182aa94956ae7ba38",
+  "unchanged_success_budgets": {
+    "owner_cpu": 20,
+    "combined_cpu": 65,
+    "main_wall": 100
+  },
+  "explicit_resource_change": {
+    "owner_cpu_soft": 22,
+    "owner_cpu_hard_before": 22,
+    "owner_cpu_hard_after": 25,
+    "child_cpu_hard": 25
+  },
+  "authorized": "Freeze and persist v2 protocol and review before one new known isolated job on the original two graphs, same executable/reference/target/math/threshold/input bytes. Preserve all failures and costs. No target retry or threshold relaxation.",
+  "nonclaims": [
+    "Old failure does not establish model performance.",
+    "Unknown old receipt tails are not assigned zero cost.",
+    "This is not production activation or authorization to use a foreign compute owner."
+  ]
+}

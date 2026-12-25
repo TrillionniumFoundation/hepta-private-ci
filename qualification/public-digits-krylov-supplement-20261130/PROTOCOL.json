@@ -1,0 +1,200 @@
+{
+  "arms": [
+    "ridge",
+    "cg",
+    "pcg"
+  ],
+  "base_commit": "168f2c9aa87749614cc785654cc31369d0aa02f0",
+  "common_gates": {
+    "decoded_q24_residual_maximum": 1e-07,
+    "dev_accuracy_minimum": 0.9,
+    "heldout_accuracy_minimum": 0.8,
+    "maximum_parameter_delta_q24": 268435456,
+    "native_parameter_and_output_validity": "required; no clipping; frozen uncertainty must remain zero",
+    "pair_accuracy_difference_maximum_each_set": 0.01,
+    "pair_relative_mse_difference_to_ridge_maximum_each_set": 0.01,
+    "quality_matched_cost_claim": "only for a CG/ridge or PCG/ridge pair that meets all own and pair gates, whose7 measured native artifacts reproduce qualification, with every child completed successfully",
+    "residual_formula": "max_abs(H theta-b) / max(1, norm_inf(H)*max_abs(theta)+max_abs(b)); maxima across all11 outputs, matrix infinity norm is max absolute row sum",
+    "retention_drop_maximum": 0.05,
+    "supplemental_changes_from_original": "original GD pre-freeze residual threshold is retained; dev>=0.90 replaces dependence on the observed ridge dev score; decoded-Q24 residual<=1e-7 is now an additional common gate, originally diagnostic only"
+  },
+  "dataset": {
+    "counts": {
+      "adapt": 250,
+      "dev": 100,
+      "heldout": 250,
+      "parent": 125,
+      "retention": 200
+    },
+    "doi": "https://doi.org/10.24432/C50P49",
+    "license": "CC BY 4.0; Alpaydin and Kaynak (1998)",
+    "source": "https://github.com/scikit-learn/scikit-learn/blob/1.8.0/sklearn/datasets/data/digits.csv.gz",
+    "split": "reuse exact old frozen rows and split indices; no resampling"
+  },
+  "frozen_at_utc": "2026-11-30T10:43:18.560626+00:00",
+  "krylov": {
+    "breakdown": "nonfinite state, nonpositive rho/curvature, native invalidity or IO failure terminates that arm; persist prior checkpoints and the failure; no extra budget",
+    "checkpoint_cost": "all earlier unsuccessful steps, true-residual recomputation, Q24 freeze, artifact write+sync, cold decode, dev features/evaluation and attempt journaling remain inside complete-child and fit/search costs",
+    "checkpoints": [
+      16,
+      32,
+      65,
+      130
+    ],
+    "maximum_steps_per_rhs": 130,
+    "method": "11 independent standard CG solves, or diagonal preconditioned CG solves, for the same 65x65 SPD H; not global shared-alpha CG or block CG",
+    "normal_equations": "H=sum(z z^T)+I; b_k=sum(z y_k)+theta_parent,k; r0=b-H theta_parent",
+    "preconditioner": {
+      "cg": "identity",
+      "pcg": "fixed diagonal of the exact same H; z_i=r_i/H_ii"
+    },
+    "recurrence": "rho=r^T z; p=z initially; alpha=rho/(p^T H p); theta+=alpha p; r-=alpha H p; z=M^-1 r; beta=rho_next/rho; p=z+beta p",
+    "reference": "https://www.netlib.org/templates/templates.html (CG and Jacobi preconditioning)",
+    "selection": "first fixed checkpoint passing true recomputed pre-freeze residual <=1e-7, decoded Q24 residual <=1e-7, native dev accuracy >=0.90 and native parameter bounds; fail after130 if none",
+    "trajectory": "cumulative iteration, retaining the same state across checkpoints; no restart, residual replacement, reorthogonalization, adaptive preconditioner, step tuning or fallback",
+    "zero_rhs": "only an exactly zero residual vector is inactive; a nonzero vector whose dot product underflows to zero is a recorded numerical failure"
+  },
+  "limits": [
+    "supplemental, already examined public split; no new blind or independent validation",
+    "native ridge retains additional condition/inverse diagnostics that iterative experiment arms do not duplicate; common quality gates do not make admission contracts identical",
+    "shared identity encoder and small affine head; no foundation-model/backpropagation speed claim",
+    "no production owner, grant, adoption, payment or activation is represented"
+  ],
+  "model": {
+    "affine_width": 65,
+    "candidate_generation": 3,
+    "features": 64,
+    "features_and_targets": "original pixel/16 Q24 identity SharedEncoderOwner; ten one-hot actions and zero value target",
+    "frozen_uncertainty_rows": 1,
+    "initialization": "every arm starts from the identical cold-loaded parent; no zero restart, Cholesky warm start or oracle fallback",
+    "parent_generation": 2,
+    "trainable_coordinates": 715,
+    "trainable_output_rows": 11
+  },
+  "objective": "SUM_i ||Theta z_i - y_i||_2^2 + 1.0 ||Theta - Theta_parent||_F^2, z=[pixel/16,1]; all bias coordinates are regularized",
+  "original_base_commit": "d28e19fb275915ec6336ca8c0e2a4d87ad871975",
+  "original_elf_sha256": "c47939cac76c3972348a24233436bb601f07da6c45044d73c8ac14d56a3f2279",
+  "original_example_sha256": "8b67fe6d75a8dc9642e70f3794f1167be7b5ea699c7a2ab10af522e284e80789",
+  "original_input_files": [
+    {
+      "bytes": 244928,
+      "path": "frozen_rows.json",
+      "sha256": "6a8a3d1b174f9e9a771e4c4b8ef80402aa40285352f0a5f0bc38cff50eb435b8"
+    },
+    {
+      "bytes": 4131,
+      "path": "split_indices.json",
+      "sha256": "c3f7d6e2c236cbbbc27e71aac83b7964f04e8950056c04c39246e0edd3d7fb41"
+    },
+    {
+      "bytes": 57523,
+      "path": "digits.csv.gz",
+      "sha256": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22"
+    },
+    {
+      "bytes": 3682,
+      "path": "qualification/parent/artifact.json",
+      "sha256": "070f829890b891f75bef3238f06969914f500be206b23b46e7ff6af624214087"
+    },
+    {
+      "bytes": 490,
+      "path": "preparation-measurement/child-cost.json",
+      "sha256": "82e0f0e904dc1d685e47e8a275eecc3ae04c828711437e679d1579a8a27acdf4"
+    },
+    {
+      "bytes": 615,
+      "path": "qualification/parent/child-cost.json",
+      "sha256": "977c0fa73a51df61e0bf5da29f9705e0684f4ef19c00806558462b4be403d60f"
+    },
+    {
+      "bytes": 4368,
+      "path": "PROTOCOL.json",
+      "sha256": "ec1198d88585f9df3df181c3946c2fb6f52b6454162480e64040ce995d4a268f"
+    },
+    {
+      "bytes": 353,
+      "path": "FREEZE.json",
+      "sha256": "997a571c0636a54a4fbe5e4b26ac179585460da62c4ecda518dabbf800f5156b"
+    },
+    {
+      "bytes": 1718,
+      "path": "NATIVE_SOURCE.json",
+      "sha256": "7fb11768360d45328d6b05e23862a07c0ca910c5377c0027045ff698b5a77705"
+    },
+    {
+      "bytes": 11640,
+      "path": "RESULTS.json",
+      "sha256": "1c01888676d791ba1d2f8c2941b3bd884ea2d7a06c12d482d9c8022d3fed821e"
+    }
+  ],
+  "ridge": {
+    "implementation": "unchanged native fit_cell_head_ridge; original condition estimate/inverse check/row residual gates remain charged",
+    "pre_freeze_residual": "original native maximum per-output scaled backward residual <= 1e-10; stronger than the common global 1e-7 criterion but numerically a different diagnostic"
+  },
+  "schema": "hepta.public-digits.krylov-supplement.v1",
+  "scope": "Stronger iterative baselines on the already examined public digits split. Original experiment, ELF, results and source archive remain unchanged. No statement about large-model BP, production authority, users, adoption or useful-work acceptance.",
+  "status": "frozen-before-supplemental-compilation-training-or-predictions",
+  "supplemental_not_blind": true,
+  "timing": {
+    "balance": "first6 groups enumerate all6 permutations; each arm appears twice in each position. With7 groups exact3-way positional balance is impossible; the seventh order is fixed before execution, giving each arm position counts2/2/3.",
+    "build": "one new native Rust release ELF for all3 arms; original workspace Cargo profiles and lockfile; no new dependencies or profile override",
+    "cold_scope": "fresh artifact file read and native decode in tmpfs; no OS cache flush",
+    "common_diagnostic_gram": "each arm independently rebuilds the identical H,b once after fitting solely for reporting/quality checks; this extra diagnostic construction is charged equally and never reused to initialize or accelerate any solver",
+    "cpu_affinity": [
+      0
+    ],
+    "fixed_orders": [
+      [
+        "ridge",
+        "cg",
+        "pcg"
+      ],
+      [
+        "cg",
+        "pcg",
+        "ridge"
+      ],
+      [
+        "pcg",
+        "ridge",
+        "cg"
+      ],
+      [
+        "pcg",
+        "cg",
+        "ridge"
+      ],
+      [
+        "cg",
+        "ridge",
+        "pcg"
+      ],
+      [
+        "ridge",
+        "pcg",
+        "cg"
+      ],
+      [
+        "ridge",
+        "cg",
+        "pcg"
+      ]
+    ],
+    "functional_qualification_runs_per_arm": 1,
+    "measurement_children": 21,
+    "measurement_groups": 7,
+    "measurement_phase": "all: full fit/search, serialization, real artifact cold decode, fresh native features and train/dev/heldout/retention evaluation in each child",
+    "no_repetition_after_failure": "retain every completed or failed child; no retries, schedule extensions, selective removal, checkpoint tuning or replacement of original evidence",
+    "qualification": "one fit/search per arm, then persist selection, then separate same-ELF evaluations for successful candidates and the existing parent. Heldout has already been seen in the original study; this order does not create a new blind experiment.",
+    "reported": [
+      "complete native child wall/CPU including failures",
+      "per-stage monotonic wall",
+      "fit/search inclusive wall",
+      "all qualification/measurement attempts",
+      "shared historical data-preparation/parent cost separately",
+      "quality, exact artifact/input identity, chosen checkpoint, actual per-RHS iteration counts"
+    ],
+    "shared_accounting": "reuse exact old frozen parent, no parent retraining in measurements. Report original data-preparation/parent cost as historical accounting separately; no hidden ridge-reference cost is needed by CG/PCG. New common parent evaluation is reported, not mistaken for construction.",
+    "threads": 1
+  }
+}

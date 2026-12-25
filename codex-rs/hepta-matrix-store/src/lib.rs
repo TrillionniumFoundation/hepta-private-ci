@@ -9,8 +9,10 @@
 mod claim;
 mod dispatch;
 mod model;
+mod quarantine;
 mod rand;
 mod store;
+mod turn_recovery;
 
 pub use claim::MatrixAttemptFailureClass;
 pub use claim::MatrixDispatchAttemptEvent;
@@ -56,6 +58,7 @@ pub use model::RoomBinding;
 pub use model::RoomBindingDraft;
 pub use model::RoomThreadBinding;
 pub use model::RoomThreadBindingDraft;
+pub use quarantine::MatrixRedactionQuarantine;
 pub use store::MatrixDurableError;
 pub use store::MatrixDurableStore;
 pub use store::MatrixRecoveryDisposition;
@@ -66,3 +69,6 @@ pub use store::MatrixRecoveryPurpose;
 pub use store::MatrixSyncUnchangedRequestV1;
 #[doc(hidden)]
 pub use store::MatrixSyncUnchangedResultV1;
+
+/// Original Source16d queue semantics with an independent five-migration history.
+pub mod source16d_v1;

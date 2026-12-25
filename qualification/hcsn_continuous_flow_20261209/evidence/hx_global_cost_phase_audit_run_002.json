@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "/workspace/scratch/c3542aaab89c/audit_hx_global_cost_phase_evidence.py",
+    "--math-root",
+    "/workspace/scratch/c3542aaab89c",
+    "--out",
+    "/workspace/scratch/c3542aaab89c/hx_global_cost_phase_independent_audit.json"
+  ],
+  "returncode": 0,
+  "wall_seconds": 0.18851539900060743,
+  "stdout": "{\n  \"passed\": true,\n  \"audited_source_count\": 25,\n  \"cases\": 60,\n  \"numeric_gates\": 1797,\n  \"representation_gates\": 955,\n  \"semantic_gates\": 368,\n  \"reconstructed_saved_central_difference_values\": 384,\n  \"audit_wall_seconds\": 0.1418548629990255\n}\n",
+  "stderr": "",
+  "auditor_sha256": "d85224992ef23bd70bb5fff8ac5d974f32f7b075892bddecb9273551dd6e7cf1",
+  "candidate_or_oracle_executed": false,
+  "prior_auditor_correction": "Use the saved solver compensated sum for gap geometry; naive left associative float addition differed by 1 ULP."
+}

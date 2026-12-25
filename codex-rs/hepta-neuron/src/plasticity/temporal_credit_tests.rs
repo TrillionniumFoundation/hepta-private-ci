@@ -183,88 +183,8 @@ fn withheld_future_does_not_change_numerical_candidate() {
     ));
     assert_eq!(result.matched_feedback_count, 0);
     assert_eq!(result.withheld_future_feedback_count, 2);
+    assert_eq!(result.unobserved_action_count, 2);
     assert!(result.group_deltas.iter().all(|group| group.delta_q24 == 0));
-}
-
-#[test]
-fn future_labels_neither_observe_past_actions_nor_change_frozen_training_digest() {
-    let mut context = contract();
-    context.cutoff_sequence = 2;
-    let actions = actions();
-    let groups = groups();
-    let absent = good(credit(
-        &actions,
-        &[],
-        &groups,
-        context,
-        TemporalCreditArmV1::Routed,
-    ));
-    let supplied = good(credit(
-        &actions,
-        &feedback(),
-        &groups,
-        context,
-        TemporalCreditArmV1::Routed,
-    ));
-    assert_eq!(supplied.withheld_future_feedback_count, 2);
-    assert_eq!(supplied.unobserved_action_count, 2);
-    assert_eq!(absent.unobserved_action_count, 2);
-    assert_eq!(
-        supplied.causal_training_digest,
-        absent.causal_training_digest
-    );
-    assert_ne!(supplied.transcript_digest, absent.transcript_digest);
-
-    let mut later_labels = feedback();
-    later_labels[0].modulator_q24 = vec![-Q, 0];
-    later_labels[1].modulator_q24 = vec![Q, 0];
-    later_labels[0].feedback_receipt_digest = hash(b"different-future-receipt-1");
-    later_labels[1].feedback_receipt_digest = hash(b"different-future-receipt-2");
-    let changed = good(credit(
-        &actions,
-        &later_labels,
-        &groups,
-        context,
-        TemporalCreditArmV1::Routed,
-    ));
-    assert_eq!(
-        changed.causal_training_digest,
-        absent.causal_training_digest
-    );
-    assert_eq!(changed.group_deltas, absent.group_deltas);
-    assert_ne!(changed.transcript_digest, supplied.transcript_digest);
-    assert!(!changed.authority.grants_any());
-
-    // Once the cutoff advances, real available feedback must change the
-    // prefix key; a forged post-cutoff event must not influence an earlier key.
-    let current = good(credit(
-        &actions,
-        &feedback(),
-        &groups,
-        contract(),
-        TemporalCreditArmV1::Routed,
-    ));
-    assert_ne!(
-        current.causal_training_digest,
-        absent.causal_training_digest
-    );
-    assert_eq!(current.unobserved_action_count, 0);
-}
-
-#[test]
-fn expired_but_available_feedback_counts_as_observed_without_training_credit() {
-    let mut context = contract();
-    context.maximum_feedback_lag = 1;
-    let result = good(credit(
-        &actions(),
-        &feedback(),
-        &groups(),
-        context,
-        TemporalCreditArmV1::Routed,
-    ));
-    assert_eq!(result.expired_feedback_count, 2);
-    assert_eq!(result.unobserved_action_count, 0);
-    assert_eq!(result.matched_feedback_count, 0);
 }
 
 #[test]
@@ -543,6 +463,186 @@ fn scalar_projection_is_declared_different_from_matched_shuffled_control() {
     assert_eq!(scalar.group_deltas[0].delta_q24, Q / 16);
     assert_eq!(scalar.group_deltas[1].delta_q24, Q / 16);
     assert_ne!(scalar, routed);
+}
+
+#[test]
+fn online_prefix_denies_future_receipt_even_though_retrospective_math_is_zero() {
+    let mut cutoff = contract();
+    cutoff.cutoff_sequence = 2;
+    let a = actions();
+    let f = feedback();
+    let g = groups();
+    let retrospect = good(credit(&a, &f, &g, cutoff, TemporalCreditArmV1::Routed));
+    assert_eq!(retrospect.withheld_future_feedback_count, 2);
+    assert_eq!(retrospect.matched_feedback_count, 0);
+    assert!(
+        retrospect
+            .group_deltas
+            .iter()
+            .all(|delta| delta.delta_q24 == 0)
+    );
+
+    // This receipt can NOT be passed into the online training path at t=2.
+    assert_eq!(
+        accumulate_temporal_credit_q24_online_prefix(
+            &a,
+            &f,
+            &g,
+            cutoff,
+            TemporalCreditArmV1::Routed,
+        ),
+        Err(TemporalCreditError::FutureFeedbackNotAvailable)
+    );
+
+    // No observed feedback at t=2 is an explicit no-update numerical input.
+    let prefix = good(accumulate_temporal_credit_q24_online_prefix(
+        &a,
+        &[],
+        &g,
+        cutoff,
+        TemporalCreditArmV1::Routed,
+    ));
+    assert_eq!(prefix.matched_feedback_count, 0);
+    assert_eq!(prefix.unobserved_action_count, a.len() as u32);
+    assert_eq!(prefix.withheld_future_feedback_count, 0);
+    assert!(prefix.group_deltas.iter().all(|delta| delta.delta_q24 == 0));
+    assert!(!prefix.authority.grants_any());
+    assert_ne!(prefix.transcript_digest, retrospect.transcript_digest);
+}
+
+#[test]
+fn online_prefix_has_exact_parity_for_already_available_training_feedback() {
+    let a = actions();
+    let f = feedback();
+    let g = groups();
+    let contract = contract();
+    for arm in [
+        TemporalCreditArmV1::Routed,
+        TemporalCreditArmV1::Shuffled,
+        TemporalCreditArmV1::Scalar,
+        TemporalCreditArmV1::NoEligibility,
+    ] {
+        let online = good(accumulate_temporal_credit_q24_online_prefix(
+            &a, &f, &g, contract, arm,
+        ));
+        let retrospective = good(credit(&a, &f, &g, contract, arm));
+        assert_eq!(online, retrospective);
+        assert!(!online.authority.grants_any());
+    }
+}
+
+#[test]
+fn online_prefix_denies_single_future_receipt_mixed_with_valid_earlier_data() {
+    let a = actions();
+    let mut f = feedback();
+    let g = groups();
+    // First action was observed on time; second has not yet arrived.
+    let mut cutoff = contract();
+    cutoff.cutoff_sequence = 4;
+    assert_eq!(
+        accumulate_temporal_credit_q24_online_prefix(
+            &a,
+            &f,
+            &g,
+            cutoff,
+            TemporalCreditArmV1::Routed,
+        ),
+        Err(TemporalCreditError::FutureFeedbackNotAvailable)
+    );
+    f.retain(|receipt| receipt.available_sequence <= cutoff.cutoff_sequence);
+    let prefix = good(accumulate_temporal_credit_q24_online_prefix(
+        &a,
+        &f,
+        &g,
+        cutoff,
+        TemporalCreditArmV1::Routed,
+    ));
+    assert_eq!(prefix.matched_feedback_count, 1);
+    assert_eq!(prefix.unobserved_action_count, 1);
+    assert_eq!(prefix.group_deltas[0].delta_q24, Q / 8);
+    assert_eq!(prefix.group_deltas[1].delta_q24, 0);
+    assert!(!prefix.authority.grants_any());
+}
+
+#[test]
+fn future_labels_neither_observe_past_actions_nor_change_frozen_training_digest() {
+    let mut context = contract();
+    context.cutoff_sequence = 2;
+    let actions = actions();
+    let groups = groups();
+    let absent = good(credit(
+        &actions,
+        &[],
+        &groups,
+        context,
+        TemporalCreditArmV1::Routed,
+    ));
+    let supplied = good(credit(
+        &actions,
+        &feedback(),
+        &groups,
+        context,
+        TemporalCreditArmV1::Routed,
+    ));
+    assert_eq!(supplied.withheld_future_feedback_count, 2);
+    assert_eq!(supplied.unobserved_action_count, 2);
+    assert_eq!(absent.unobserved_action_count, 2);
+    assert_eq!(
+        supplied.causal_training_digest,
+        absent.causal_training_digest
+    );
+    assert_ne!(supplied.transcript_digest, absent.transcript_digest);
+
+    let mut later_labels = feedback();
+    later_labels[0].modulator_q24 = vec![-Q, 0];
+    later_labels[1].modulator_q24 = vec![Q, 0];
+    later_labels[0].feedback_receipt_digest = hash(b"different-future-receipt-1");
+    later_labels[1].feedback_receipt_digest = hash(b"different-future-receipt-2");
+    let changed = good(credit(
+        &actions,
+        &later_labels,
+        &groups,
+        context,
+        TemporalCreditArmV1::Routed,
+    ));
+    assert_eq!(
+        changed.causal_training_digest,
+        absent.causal_training_digest
+    );
+    assert_eq!(changed.group_deltas, absent.group_deltas);
+    assert_ne!(changed.transcript_digest, supplied.transcript_digest);
+    assert!(!changed.authority.grants_any());
+
+    // Once the cutoff advances, real available feedback must change the
+    // prefix key; a forged post-cutoff event must not influence an earlier key.
+    let current = good(credit(
+        &actions,
+        &feedback(),
+        &groups,
+        contract(),
+        TemporalCreditArmV1::Routed,
+    ));
+    assert_ne!(
+        current.causal_training_digest,
+        absent.causal_training_digest
+    );
+    assert_eq!(current.unobserved_action_count, 0);
+}
+
+#[test]
+fn expired_but_available_feedback_counts_as_observed_without_training_credit() {
+    let mut context = contract();
+    context.maximum_feedback_lag = 1;
+    let result = good(credit(
+        &actions(),
+        &feedback(),
+        &groups(),
+        context,
+        TemporalCreditArmV1::Routed,
+    ));
+    assert_eq!(result.expired_feedback_count, 2);
+    assert_eq!(result.unobserved_action_count, 0);
+    assert_eq!(result.matched_feedback_count, 0);
 }
 
 #[test]

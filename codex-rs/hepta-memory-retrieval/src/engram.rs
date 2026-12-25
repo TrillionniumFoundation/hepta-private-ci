@@ -222,7 +222,7 @@ impl EngramSnapshotV1 {
         }
         if self
             .nodes
-            .windows(2)
+            .windows(/*size*/ 2)
             .any(|pair| pair[0].node_id >= pair[1].node_id)
         {
             return Err(EngramErrorV1::NonCanonical("nodes"));

@@ -1,0 +1,99 @@
+name: Native Windows Bazel process environment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-bazel-process-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native:
+    name: Original Bazel Git and queue process controls
+    runs-on: windows-latest
+    timeout-minutes: 120
+    environment:
+      name: bazel
+      deployment: false
+    env:
+      CANDIDATE_SHA: ${{ github.sha }}
+      PYTHONIOENCODING: "utf-8"
+    steps:
+      - name: Enable long paths before checkout
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+
+      - name: Prepare Bazel CI
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-pc-windows-msvc
+          cache-scope: bazel-test
+
+      - name: Record exact source and fresh evidence paths
+        shell: bash
+        run: python .github/scripts/collect_windows_process_evidence.py prepare
+
+      - name: Run both original suites once
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$(cygpath -m "${RUNNER_TEMP}")/bazel-process-evidence"
+          invocation="$(cat "${evidence}/invocation-id.txt")"
+          events="$(cygpath -m "${RUNNER_TEMP}")/bazel-process-events.jsonl"
+          set +e
+          ./.github/scripts/run-bazel-ci.sh \
+            --print-failed-action-summary \
+            --print-failed-test-logs \
+            --windows-msvc-host-platform \
+            --remote-download-toplevel \
+            -- \
+            test \
+            --platforms=//:windows_x86_64_msvc \
+            --test_tag_filters=-argument-comment-lint \
+            --test_verbose_timeout_warnings \
+            --nocache_test_results \
+            --runs_per_test=1 \
+            --flaky_test_attempts=1 \
+            --strategy=TestRunner=local \
+            --test_env=RUST_TEST_THREADS=2 \
+            --invocation_id="${invocation}" \
+            --build_event_json_file="${events}" \
+            --nobuild_event_json_file_path_conversion \
+            --build_metadata=COMMIT_SHA="${CANDIDATE_SHA}" \
+            -- \
+            //codex-rs/git-utils:git-utils-unit-tests \
+            //codex-rs/ext/queue:queue-queue_service-test
+          status=$?
+          set -e
+          printf '%s\n' "${status}" > "${evidence}/bazel-exit-code.txt"
+          exit "${status}"
+
+      - name: Require fresh native execution and four original artifacts
+        if: always() && !cancelled()
+        shell: bash
+        run: python .github/scripts/collect_windows_process_evidence.py verify
+
+      - name: Upload original process evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: windows-bazel-process-${{ env.CANDIDATE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/bazel-process-evidence
+            ${{ runner.temp }}/bazel-execution-logs
+          if-no-files-found: error
+
+      - name: Check for a clean worktree
+        if: always() && !cancelled()
+        uses: ./.github/actions/check-clean-worktree

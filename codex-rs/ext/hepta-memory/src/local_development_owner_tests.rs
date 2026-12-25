@@ -25,7 +25,13 @@ use tempfile::TempDir;
 use super::*;
 
 fn fence() -> CompactFence {
-    CompactFence::new(3, 4, 1, "e19-owner-fence").expect("fence")
+    CompactFence::new(
+        /*authority_epoch*/ 3,
+        /*owner_epoch*/ 4,
+        /*generation*/ 1,
+        "e19-owner-fence",
+    )
+    .expect("fence")
 }
 
 fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
@@ -34,9 +40,9 @@ fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
         CompactLease::from_snapshot(
             CompactParentSnapshot::new(
                 "ctx:e19-owner",
-                1,
-                2,
-                3,
+                /*parent_event_start*/ 1,
+                /*parent_event_end*/ 2,
+                /*expected_parent_revision*/ 3,
                 Sha256Digest::for_bytes(b"state:e19-owner"),
                 fence,
             )
@@ -48,8 +54,14 @@ fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
             Sha256Digest::for_bytes(b"model:e19-owner"),
             Sha256Digest::for_bytes(b"policy:e19-owner"),
         ),
-        CompactLossReport::new(Vec::new(), 0, Vec::new(), 0).expect("loss report"),
-        0,
+        CompactLossReport::new(
+            Vec::new(),
+            /*omitted_span_count*/ 0,
+            Vec::new(),
+            /*semantic_loss_score_ppm*/ 0,
+        )
+        .expect("loss report"),
+        /*checkpoint_revision*/ 0,
     )
     .expect("checkpoint")
 }
@@ -64,7 +76,13 @@ async fn prepared_owner_inputs() -> (
 ) {
     let temp = TempDir::new().expect("temp");
     let fleet_root = temp.path().join("fleet");
+    #[cfg(windows)]
+    drop(
+        codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root"),
+    );
     fs::create_dir_all(&fleet_root).expect("fleet root");
+    let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
     let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
     let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000919").expect("owner id");
     let store = CognitiveStore::open(&fleet.layout().agent(&owner_id))
@@ -150,7 +168,7 @@ async fn explicit_owner_writes_bound_witness_and_replays_without_registration() 
             "turn:e19-owner",
             &turn_store,
             "operation:e19-owner",
-            0,
+            /*expected_revision*/ 0,
             &checkpoint,
             &lease,
             &executor,
@@ -204,7 +222,7 @@ async fn explicit_owner_writes_bound_witness_and_replays_without_registration() 
             &executor,
             "operation:e19-owner",
             &checkpoint,
-            0,
+            /*expected_revision*/ 0,
         )
         .await
         .expect("core replay"),
@@ -217,8 +235,191 @@ async fn explicit_owner_writes_bound_witness_and_replays_without_registration() 
 async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
     let temp = TempDir::new().expect("temp");
     let fleet_root = temp.path().join("fleet");
+    #[cfg(windows)]
+    drop(
+        codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root"),
+    );
     fs::create_dir_all(&fleet_root).expect("fleet root");
+    let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
     let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
+    let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000920").expect("owner id");
+    let (store, clock) =
+        CognitiveStore::open_new_with_qualification_lease_clock(&fleet.layout().agent(&owner_id))
+            .await
+            .expect("fresh qualification store");
+    let current_fence = CompactFence::new(
+        /*authority_epoch*/ 7,
+        /*owner_epoch*/ 8,
+        /*generation*/ 1,
+        "e21-owner-fence",
+    )
+    .expect("fence");
+    let checkpoint = checkpoint(current_fence.clone());
+    let other_temp = TempDir::new().expect("other temp");
+    let other_root = other_temp.path().join("fleet");
+    #[cfg(windows)]
+    drop(
+        codex_utils_path::open_private_state_directory(&other_root)
+            .expect("private fixture other fleet root"),
+    );
+    fs::create_dir_all(&other_root).expect("other fleet root");
+    let other_root = fs::canonicalize(&other_root).expect("canonical other fleet root");
+    let other_fleet = HeptaFleetRoot::parse(other_root).expect("other fleet");
+    let other_store = CognitiveStore::open(&other_fleet.layout().agent(&owner_id))
+        .await
+        .expect("other store");
+
+    let expires_at = clock.now_unix_seconds().expect("clock") + 1;
+    let lease = match store
+        .acquire_local_lease_bound(
+            "lease:e21-owner",
+            current_fence.authority_epoch,
+            current_fence.owner_epoch,
+            current_fence.generation,
+            current_fence.fencing_token.clone(),
+            expires_at,
+        )
+        .await
+        .expect("bound lease")
+    {
+        LocalLeaseAcquire::Acquired(lease) | LocalLeaseAcquire::Replay(lease) => lease,
+    };
+    let executor = store
+        .open_local_compact_executor_bound("journal:e21-owner", current_fence, &lease)
+        .await
+        .expect("bound executor");
+    let current = checkpoint.lease.snapshot.clone();
+    executor
+        .append_intent("operation:e21-owner", &checkpoint, &current)
+        .await
+        .expect("intent");
+
+    let owner = HeptaLocalDevelopmentLifecycleOwner::qualification_only();
+    assert!(!owner.runtime_registered());
+    assert!(!owner.production_caller());
+    assert!(matches!(
+        owner.expire_local_lease(&other_store, &lease).await,
+        Err(HeptaLocalDevelopmentLifecycleOwnerError::StoreBindingMismatch)
+    ));
+
+    // Advance only after the live lease, executor and wrong-store checks pass.
+    clock
+        .advance_to(expires_at)
+        .expect("advance to lease expiry");
+    assert!(
+        clock.now_unix_seconds().expect("clock") >= expires_at,
+        "test lease did not expire"
+    );
+
+    assert!(matches!(
+        lease
+            .admit("occurrence:e21-expired-before-owner", "topic", "payload")
+            .await,
+        Err(codex_hepta_memory::LocalLeaseOutboxError::StaleFence(message))
+            if message.contains("has expired")
+    ));
+
+    let terminal = owner
+        .expire_local_lease(&store, &lease)
+        .await
+        .expect("owner timeout terminalization");
+    assert_eq!(terminal.state, LocalLeaseState::RolledBack);
+    let replay = owner
+        .expire_local_lease(&store, &lease)
+        .await
+        .expect("owner timeout replay");
+    assert_eq!(replay, terminal);
+    let persisted = match store.inspect_local_lease_head("lease:e21-owner").await {
+        Ok(persisted) => persisted,
+        Err(error) => panic!("persisted terminal head: {error}"),
+    };
+    assert_eq!(persisted.head, Some(terminal.clone()));
+    assert_eq!(
+        persisted.disposition,
+        codex_hepta_memory::LocalLeaseHeadDisposition::RolledBack
+    );
+
+    assert!(matches!(
+        executor
+            .append_intent("operation:e21-after-expiry", &checkpoint, &current)
+            .await,
+        Err(codex_hepta_memory::LocalCompactExecutorError::Lease(
+            codex_hepta_memory::LocalLeaseOutboxError::StaleFence(_)
+        ))
+    ));
+    assert!(matches!(
+        lease
+            .admit("occurrence:e21-after-expiry", "topic", "payload")
+            .await,
+        Err(codex_hepta_memory::LocalLeaseOutboxError::StaleFence(_))
+    ));
+
+    let next_expires_at = clock.now_unix_seconds().expect("clock") + 3_600;
+    let next = match store
+        .acquire_local_lease_after_head_bound(
+            "lease:e21-owner",
+            terminal,
+            /*authority_epoch*/ 7,
+            /*owner_epoch*/ 8,
+            /*generation*/ 2,
+            "e21-owner-fence-2",
+            next_expires_at,
+        )
+        .await
+        .expect("next generation")
+    {
+        LocalLeaseAcquire::Acquired(lease) | LocalLeaseAcquire::Replay(lease) => lease,
+    };
+    assert_eq!(next.generation(), 2);
+    assert!(next.is_explicitly_bound());
+}
+
+#[tokio::test]
+async fn explicit_owner_rejects_unbound_lease_expiry() {
+    let temp = TempDir::new().expect("temp");
+    let fleet_root = temp.path().join("fleet");
+    #[cfg(windows)]
+    drop(
+        codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root"),
+    );
+    fs::create_dir_all(&fleet_root).expect("fleet root");
+    let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
+    let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
+    let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000921").expect("owner id");
+    let store = CognitiveStore::open(&fleet.layout().agent(&owner_id))
+        .await
+        .expect("store");
+    let lease = match store
+        .acquire_local_lease(
+            "lease:e21-unbound",
+            /*generation*/ 1,
+            "e21-unbound-fence",
+        )
+        .await
+        .expect("unbound lease")
+    {
+        LocalLeaseAcquire::Acquired(lease) | LocalLeaseAcquire::Replay(lease) => lease,
+    };
+    let owner = HeptaLocalDevelopmentLifecycleOwner::qualification_only();
+    assert!(matches!(
+        owner.expire_local_lease(&store, &lease).await,
+        Err(HeptaLocalDevelopmentLifecycleOwnerError::Lease(
+            LocalLeaseOutboxError::Invalid(message)
+        )) if message.contains("explicit authority/owner/expiry binding")
+    ));
+}
+
+#[tokio::test]
+async fn explicit_owner_expires_bound_lease_with_wall_clock_and_fences_old_admission() {
+    let temp = TempDir::new().expect("temp");
+    let fleet_root = temp.path().join("fleet");
+    #[cfg(windows)]
+    drop(codex_utils_path::open_private_state_directory(&fleet_root).expect("private fleet root"));
+    fs::create_dir_all(&fleet_root).expect("fleet root");
+    let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet root"))
+        .expect("fleet");
     let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000920").expect("owner id");
     let store = CognitiveStore::open(&fleet.layout().agent(&owner_id))
         .await
@@ -227,8 +428,15 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
     let checkpoint = checkpoint(current_fence.clone());
     let other_temp = TempDir::new().expect("other temp");
     let other_root = other_temp.path().join("fleet");
+    #[cfg(windows)]
+    drop(codex_utils_path::open_private_state_directory(&other_root).expect("private fleet root"));
     fs::create_dir_all(&other_root).expect("other fleet root");
-    let other_fleet = HeptaFleetRoot::parse(other_root).expect("other fleet");
+    let other_fleet = HeptaFleetRoot::parse(
+        other_root
+            .canonicalize()
+            .expect("canonical other fleet root"),
+    )
+    .expect("other fleet");
     let other_store = CognitiveStore::open(&other_fleet.layout().agent(&owner_id))
         .await
         .expect("other store");
@@ -369,27 +577,131 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
 }
 
 #[tokio::test]
-async fn explicit_owner_rejects_unbound_lease_expiry() {
+async fn explicit_owner_expires_bound_lease_and_fences_old_witness() {
     let temp = TempDir::new().expect("temp");
     let fleet_root = temp.path().join("fleet");
+    #[cfg(windows)]
+    drop(
+        codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root"),
+    );
     fs::create_dir_all(&fleet_root).expect("fleet root");
-    let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
-    let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000921").expect("owner id");
-    let store = CognitiveStore::open(&fleet.layout().agent(&owner_id))
-        .await
-        .expect("store");
+    let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet root"))
+        .expect("fleet");
+    let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000920").expect("owner id");
+    let (store, clock) =
+        CognitiveStore::open_new_with_qualification_lease_clock(&fleet.layout().agent(&owner_id))
+            .await
+            .expect("fresh qualification store");
+    let current_fence = CompactFence::new(7, 8, 1, "e21-owner-fence").expect("fence");
+    let checkpoint = checkpoint(current_fence.clone());
+    let expires_at = clock.now_unix_seconds().expect("clock") + 1;
     let lease = match store
-        .acquire_local_lease("lease:e21-unbound", 1, "e21-unbound-fence")
+        .acquire_local_lease_bound(
+            "lease:e21-owner",
+            current_fence.authority_epoch,
+            current_fence.owner_epoch,
+            current_fence.generation,
+            current_fence.fencing_token.clone(),
+            expires_at,
+        )
         .await
-        .expect("unbound lease")
+        .expect("bound lease")
     {
         LocalLeaseAcquire::Acquired(lease) | LocalLeaseAcquire::Replay(lease) => lease,
     };
+    let executor = store
+        .open_local_compact_executor_bound("journal:e21-owner", current_fence, &lease)
+        .await
+        .expect("bound executor");
+    let current = checkpoint.lease.snapshot.clone();
+    executor
+        .append_intent("operation:e21-owner", &checkpoint, &current)
+        .await
+        .expect("intent");
+
+    let other_temp = TempDir::new().expect("other temp");
+    let other_root = other_temp.path().join("fleet");
+    #[cfg(windows)]
+    drop(
+        codex_utils_path::open_private_state_directory(&other_root)
+            .expect("private fixture other fleet root"),
+    );
+    fs::create_dir_all(&other_root).expect("other fleet root");
+    let other_fleet = HeptaFleetRoot::parse(
+        other_root
+            .canonicalize()
+            .expect("canonical other fleet root"),
+    )
+    .expect("other fleet");
+    let other_store = CognitiveStore::open(&other_fleet.layout().agent(&owner_id))
+        .await
+        .expect("other store");
     let owner = HeptaLocalDevelopmentLifecycleOwner::qualification_only();
+    assert!(!owner.runtime_registered());
+    assert!(!owner.production_caller());
     assert!(matches!(
-        owner.expire_local_lease(&store, &lease).await,
-        Err(HeptaLocalDevelopmentLifecycleOwnerError::Lease(
-            LocalLeaseOutboxError::Invalid(message)
-        )) if message.contains("explicit authority/owner/expiry binding")
+        owner.expire_local_lease(&other_store, &lease).await,
+        Err(HeptaLocalDevelopmentLifecycleOwnerError::StoreBindingMismatch)
     ));
+
+    // Advance only after the live lease, executor and wrong-store checks pass.
+    clock
+        .advance_to(expires_at)
+        .expect("advance to lease expiry");
+    for _ in 0..120 {
+        if clock.now_unix_seconds().expect("clock") >= expires_at {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(25)).await;
+    }
+    assert!(
+        clock.now_unix_seconds().expect("clock") >= expires_at,
+        "test lease did not expire"
+    );
+
+    let terminal = owner
+        .expire_local_lease(&store, &lease)
+        .await
+        .expect("owner timeout terminalization");
+    assert_eq!(terminal.state, LocalLeaseState::RolledBack);
+    let replay = owner
+        .expire_local_lease(&store, &lease)
+        .await
+        .expect("owner timeout replay");
+    assert_eq!(replay, terminal);
+
+    assert!(matches!(
+        executor
+            .append_intent("operation:e21-after-expiry", &checkpoint, &current)
+            .await,
+        Err(codex_hepta_memory::LocalCompactExecutorError::Lease(
+            codex_hepta_memory::LocalLeaseOutboxError::StaleFence(_)
+        ))
+    ));
+    assert!(matches!(
+        lease
+            .admit("occurrence:e21-after-expiry", "topic", "payload")
+            .await,
+        Err(codex_hepta_memory::LocalLeaseOutboxError::StaleFence(_))
+    ));
+
+    let next_expires_at = clock.now_unix_seconds().expect("clock") + 3_600;
+    let next = match store
+        .acquire_local_lease_after_head_bound(
+            "lease:e21-owner",
+            terminal,
+            7,
+            8,
+            2,
+            "e21-owner-fence-2",
+            next_expires_at,
+        )
+        .await
+        .expect("next generation")
+    {
+        LocalLeaseAcquire::Acquired(lease) | LocalLeaseAcquire::Replay(lease) => lease,
+    };
+    assert_eq!(next.generation(), 2);
+    assert!(next.is_explicitly_bound());
 }

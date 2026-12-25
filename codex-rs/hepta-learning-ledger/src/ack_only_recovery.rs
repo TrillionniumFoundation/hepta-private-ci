@@ -152,6 +152,10 @@ pub struct AckOnlyTestReceiptV1 {
     /// reservations under one owner-pinned directory, completed BEFORE
     /// the independent Witness was allowed to advance.
     pub reserved_event_target_and_nonce_receipt: Digest32,
+    /// Source16d spelling of the same immutable two-record receipt above.
+    /// This qualification output grants no authority and is never an input
+    /// to reservation or Witness admission.
+    pub reserved_grant_nonce_receipt: Digest32,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -171,6 +175,7 @@ pub enum AckOnlyRecoveryError {
     NonceStoreUnavailable,
     NonceAlreadyReservedOrIndeterminate,
     EventAlreadyReservedOrIndeterminate,
+    LegacyNonceReservationRequiresReconciliation,
 }
 
 impl fmt::Display for AckOnlyRecoveryError {
@@ -581,9 +586,14 @@ pub fn reconcile_one_existing_ack_qualification(
         ledger_record_count_unchanged: true,
         qualification_only_no_product_authority: true,
         reserved_event_target_and_nonce_receipt: nonce_receipt,
+        reserved_grant_nonce_receipt: nonce_receipt,
     })
 }
 
 #[cfg(test)]
 #[path = "ack_only_recovery_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "ack_only_source16d_tests.rs"]
+mod source16d_tests;

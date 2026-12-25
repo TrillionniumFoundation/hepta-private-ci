@@ -204,7 +204,7 @@ pub fn accumulate_frozen_real_time_credit_q24(
     }
     let mut ordered_groups: Vec<_> = groups.iter().collect();
     ordered_groups.sort_by(|a, b| a.group_id.cmp(&b.group_id));
-    let map_digest = group_map_digest(&ordered_groups);
+    let map_digest = group_map_digest(ordered_groups.iter().copied());
     let mut index = BTreeMap::new();
     let mut native_actions = Vec::with_capacity(actions.len());
     for item in actions {

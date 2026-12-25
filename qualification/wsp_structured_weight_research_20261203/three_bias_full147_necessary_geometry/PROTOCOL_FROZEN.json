@@ -1,0 +1,72 @@
+{
+  "authorization": "Root explicitly requested the three zero-clearance saved cycles full147-row sum, Cauchy lower bound and exact ray-dual without new optimization or NN/DP. Original six-case peer already complete and unchanged.",
+  "automatic_retry": false,
+  "budget": {
+    "automatic_retry": false,
+    "single_child_alarm_seconds": 12,
+    "successful_combined_CPU_through_final_snapshot": 5,
+    "successful_entry_wall_through_final_snapshot": 10
+  },
+  "checker": {
+    "bytes": 6924,
+    "sha256": "2352dbc5b74edd5b0932d7372f7f2e8ed03a3b95f09127069b0f62f720b6a0e3"
+  },
+  "checker_path": "/tmp/wsp-20a6-neuron/three_bias_fullrow_lower_bound_v1/derive_bound.py",
+  "fixed_cases": [
+    [
+      "IID_000",
+      0
+    ],
+    [
+      "IID_001",
+      2
+    ],
+    [
+      "BOTH_ORIGINAL_GOALS",
+      4
+    ]
+  ],
+  "formulas": {
+    "full_direction": "g=sum_i old_multiplier_i*A_i including all147 original coefficients",
+    "norm_bound": "||delta||^2 >= c^2/||g||^2 when g!=0",
+    "positive_rhs": "c=sum_i old_multiplier_i*b_i > 0",
+    "ray_dual": "lambda_i=(c/||g||^2)*old_multiplier_i; 2*b^Tlambda-||A^Tlambda||^2=c^2/||g||^2"
+  },
+  "inputs": {
+    "/tmp/wsp-20a6-neuron/three_bias_cycle_peer_v1/actual_v1/RESULT.json": {
+      "bytes": 8828,
+      "sha256": "7886faf41a5404eaadcdc0f41fab0e807732f60f7890d8527d305d47f08d2241"
+    },
+    "/tmp/wsp-20a6-runtime/qualification/wsp_transaction_integration_20261203/strict_improvement_plan_v1/actual_strict_complete_v2/IID_000.COMPILED.private.hnplan": {
+      "bytes": 303120,
+      "sha256": "8ed5a75af55661a5cb6cd97fbb119733822d32e4e3c7e3c075d575db3a09b679"
+    },
+    "/tmp/wsp-20a6-runtime/qualification/wsp_transaction_integration_20261203/strict_improvement_plan_v1/actual_strict_complete_v2/IID_001.COMPILED.private.hnplan": {
+      "bytes": 198928,
+      "sha256": "ad7b56f7ae7d3ef8ea631e6a0a87098319841351e9a893532649907b6c5e1aa4"
+    },
+    "/tmp/wsp-20a6-runtime/qualification/wsp_transaction_integration_20261203/strict_improvement_plan_v1/actual_strict_two_graphs_v2/inputs/ORIGINAL.MODEL.json": {
+      "bytes": 384628,
+      "sha256": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b"
+    }
+  },
+  "model_path": "/tmp/wsp-20a6-runtime/qualification/wsp_transaction_integration_20261203/strict_improvement_plan_v1/actual_strict_two_graphs_v2/inputs/ORIGINAL.MODEL.json",
+  "new_parameter_or_policy": false,
+  "original_radius": "sum(q0[147]^2)/4 exact interpretation of stored original words",
+  "owner": {
+    "bytes": 5609,
+    "sha256": "cca73867b9043738cb56da5e5d6a38ec3e11915860b1b47e6d249e2862eda49a"
+  },
+  "python": {
+    "bytes": 31028464,
+    "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+  },
+  "schema": "hepta.three-bias.full-row-lower-bound.protocol.v1",
+  "scope": "Necessary for the saved compiled sufficient INNER systems only. Not a constructive feasible edit or general policy impossibility.",
+  "status": "FROZEN_ROOT_AUTHORIZED",
+  "verified_cycle_result": "/tmp/wsp-20a6-neuron/three_bias_cycle_peer_v1/actual_v1/RESULT.json",
+  "world_wires": {
+    "IID_000": "/tmp/wsp-20a6-runtime/qualification/wsp_transaction_integration_20261203/strict_improvement_plan_v1/actual_strict_complete_v2/IID_000.COMPILED.private.hnplan",
+    "IID_001": "/tmp/wsp-20a6-runtime/qualification/wsp_transaction_integration_20261203/strict_improvement_plan_v1/actual_strict_complete_v2/IID_001.COMPILED.private.hnplan"
+  }
+}

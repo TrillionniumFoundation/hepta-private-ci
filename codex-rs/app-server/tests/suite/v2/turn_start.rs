@@ -68,6 +68,11 @@ use codex_app_server_protocol::TurnSteerParams;
 use codex_app_server_protocol::UserInput as V2UserInput;
 use codex_app_server_protocol::WarningNotification;
 use codex_core::test_support::all_model_presets;
+use codex_exec_server::CODEX_EXEC_SERVER_NOISE_AUTH_TOKEN_ENV_VAR;
+use codex_exec_server::CODEX_EXEC_SERVER_NOISE_CHATGPT_ACCOUNT_ID_ENV_VAR;
+use codex_exec_server::CODEX_EXEC_SERVER_NOISE_ENVIRONMENT_ID_ENV_VAR;
+use codex_exec_server::CODEX_EXEC_SERVER_NOISE_REGISTRY_URL_ENV_VAR;
+use codex_exec_server::CODEX_EXEC_SERVER_URL_ENV_VAR;
 use codex_exec_server::LOCAL_ENVIRONMENT_ID;
 use codex_features::Feature;
 use codex_protocol::config_types::CollaborationMode;
@@ -133,7 +138,7 @@ async fn run_local_image_turn(detail: Option<ImageDetail>) -> Result<Vec<Value>>
     // cover image-bearing request payloads.
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -239,7 +244,7 @@ async fn memory_enabled_turn_start_steer_returns_exact_admitted_turn_id() -> Res
         }]);
     }
     let (server, _response_completions) = start_streaming_sse_server(response_streams).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(server.uri())
         .enable_feature(Feature::MemoryTool)
         .write(codex_home.path())?;
@@ -316,7 +321,7 @@ async fn turn_start_with_empty_input_runs_model_request() -> Result<()> {
     let responses = vec![create_final_assistant_message_sse_response("Done")?];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -419,7 +424,7 @@ async fn turn_start_steers_active_turn_and_returns_active_turn_id() -> Result<()
         }],
     ])
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(server.uri()).write(codex_home.path())?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -484,7 +489,7 @@ async fn turn_start_additional_context_flows_to_model_input() -> Result<()> {
     let responses = vec![create_final_assistant_message_sse_response("Done")?];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -550,7 +555,7 @@ async fn turn_start_sends_originator_header() -> Result<()> {
     let responses = vec![create_final_assistant_message_sse_response("Done")?];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::Personality)
         .write(codex_home.path())?;
@@ -619,7 +624,7 @@ async fn turn_start_emits_user_message_item_with_text_elements() -> Result<()> {
     let responses = vec![create_final_assistant_message_sse_response("Done")?];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::Personality)
         .write(codex_home.path())?;
@@ -697,7 +702,7 @@ async fn turn_start_emits_thread_scoped_warning_notification_for_trimmed_skills(
     let responses = vec![create_final_assistant_message_sse_response("Done")?];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::Personality)
         .write(codex_home.path())?;
@@ -796,7 +801,7 @@ async fn turn_start_sends_service_tier_id_to_model_request() -> Result<()> {
     ]);
     let response_mock = responses::mount_sse_once(&server, body).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     write_models_cache(codex_home.path())?;
     let service_tier_model = all_model_presets()
@@ -867,7 +872,7 @@ async fn turn_start_emits_raw_response_completed_with_upstream_usage() -> Result
     ]);
     responses::mount_sse_once(&server, body).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     write_models_cache(codex_home.path())?;
 
@@ -939,7 +944,7 @@ async fn thread_start_omits_empty_instruction_overrides_from_model_request() -> 
     ]);
     let response_mock = responses::mount_sse_once(&server, body).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1026,7 +1031,7 @@ async fn turn_start_tracks_thread_originator_in_analytics() -> Result<()> {
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_mock_responses_config_toml_with_chatgpt_base_url(
         codex_home.path(),
         &server.uri(),
@@ -1168,7 +1173,7 @@ async fn code_mode_exec_emits_correlated_production_analytics() -> Result<()> {
         ],
     )
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::CodeModeOnly)
         .with_root_config(&format!("chatgpt_base_url = \"{}\"", server.uri()))
@@ -1253,7 +1258,7 @@ async fn turn_profile_tracks_blocking_tool_and_follow_up_sampling() -> Result<()
     responses.push(create_final_assistant_message_sse_response("Done")?);
     let server = create_mock_responses_server_sequence(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::Goals)
         .with_root_config(&format!("chatgpt_base_url = \"{}\"", server.uri()))
@@ -1422,7 +1427,7 @@ async fn turn_start_accepts_text_at_limit_with_mention_item() -> Result<()> {
     let responses = vec![create_final_assistant_message_sse_response("Done")?];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::Personality)
         .write(codex_home.path())?;
@@ -1472,7 +1477,7 @@ async fn turn_start_accepts_text_at_limit_with_mention_item() -> Result<()> {
 
 #[tokio::test]
 async fn turn_start_rejects_combined_oversized_text_input() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new("http://localhost/unused")
         .enable_feature(Feature::Personality)
         .write(codex_home.path())?;
@@ -1541,7 +1546,7 @@ async fn turn_start_rejects_combined_oversized_text_input() -> Result<()> {
 
 #[tokio::test]
 async fn turn_start_rejects_invalid_permission_selection_before_starting_turn() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new("http://localhost/unused")
         .enable_feature(Feature::Personality)
         .write(codex_home.path())?;
@@ -1612,7 +1617,7 @@ async fn turn_start_accepts_managed_network_profile_from_requirements() -> Resul
     let responses = vec![create_final_assistant_message_sse_response("Done")?];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::NetworkProxy)
         .write(codex_home.path())?;
@@ -1687,7 +1692,7 @@ allow_local_binding = false
 #[tokio::test]
 async fn turn_start_rejects_unknown_environment_before_starting_turn() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1754,7 +1759,7 @@ async fn turn_start_emits_notifications_and_accepts_model_override() -> Result<(
     ];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::Personality)
         .write(codex_home.path())?;
@@ -1862,7 +1867,7 @@ async fn turn_start_accepts_collaboration_mode_override_v2() -> Result<()> {
     ]);
     let response_mock = responses::mount_sse_once(&server, body).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1936,7 +1941,7 @@ async fn turn_start_uses_thread_feature_overrides_for_request_user_input_tool_de
     ]);
     let response_mock = responses::mount_sse_once(&server, body).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -2009,7 +2014,7 @@ async fn turn_start_accepts_personality_override_v2() -> Result<()> {
     ]);
     let response_mock = responses::mount_sse_once(&server, body).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::Personality)
         .write(codex_home.path())?;
@@ -2076,7 +2081,7 @@ async fn turn_start_ignores_deprecated_multi_agent_mode() -> Result<()> {
     ]);
     let response_mock = responses::mount_sse_once(&server, body).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::MultiAgentV2)
         .write(codex_home.path())?;
@@ -2143,7 +2148,7 @@ async fn thread_start_ignores_deprecated_multi_agent_mode() -> Result<()> {
     ]);
     let response_mock = responses::mount_sse_once(&server, body).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::MultiAgentV2)
         .write(codex_home.path())?;
@@ -2221,7 +2226,7 @@ async fn turn_start_change_personality_mid_thread_v2() -> Result<()> {
     ]);
     let response_mock = responses::mount_sse_sequence(&server, vec![sse1, sse2]).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::Personality)
         .write(codex_home.path())?;
@@ -2339,7 +2344,7 @@ async fn turn_start_exec_approval_toggle_v2() -> Result<()> {
     );
     skip_if_no_network!(Ok(()));
 
-    let tmp = TempDir::new()?;
+    let tmp = app_test_support::create_codex_home()?;
     let codex_home = tmp.path().to_path_buf();
     let bearer_token = "example_bearer_token_1234567890";
     let first_shell_command = vec![
@@ -2580,7 +2585,7 @@ async fn run_turn_start_exec_approval_rejection_v2(
     );
     skip_if_no_network!(Ok(()));
 
-    let tmp = TempDir::new()?;
+    let tmp = app_test_support::create_codex_home()?;
     let codex_home = tmp.path().to_path_buf();
     let bearer_token = "example_bearer_token_1234567890";
     let shell_command = vec![
@@ -2741,7 +2746,7 @@ async fn turn_start_explicit_local_environment_updates_legacy_cwd_between_turns(
 
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
     let rules_dir = codex_home.join("rules");
     std::fs::create_dir(&rules_dir)?;
     std::fs::write(
@@ -2918,7 +2923,7 @@ async fn turn_start_permission_profile_rebinds_runtime_workspace_roots_between_t
 
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
     let old_root = tmp.path().join("old-root");
     let new_root = tmp.path().join("new-root");
     std::fs::create_dir(&old_root)?;
@@ -3061,7 +3066,7 @@ stream_max_retries = 0
 async fn turn_start_resolves_sticky_thread_local_environment_and_turn_overrides() -> Result<()> {
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
     let workspace = tmp.path().join("workspace");
     std::fs::create_dir(&workspace)?;
 
@@ -3202,7 +3207,7 @@ async fn turn_start_file_change_approval_v2() -> Result<()> {
 
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
     let workspace = tmp.path().join("workspace");
     std::fs::create_dir(&workspace)?;
 
@@ -3379,7 +3384,7 @@ async fn turn_start_does_not_stream_apply_patch_change_updates_without_feature_v
 
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
     let workspace = tmp.path().join("workspace");
     std::fs::create_dir(&workspace)?;
 
@@ -3476,7 +3481,7 @@ async fn turn_start_streams_apply_patch_change_updates_v2() -> Result<()> {
 
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
     let workspace = tmp.path().join("workspace");
     std::fs::create_dir(&workspace)?;
 
@@ -3665,7 +3670,7 @@ async fn turn_start_emits_spawn_agent_item_with_model_metadata_v2() -> Result<()
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::Collab)
         .write(codex_home.path())?;
@@ -3866,7 +3871,7 @@ async fn direct_input_to_multi_agent_v2_subagent_is_rejected(
         ]),
     )
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::MultiAgentV2)
         .enable_feature(Feature::Goals)
@@ -4263,7 +4268,7 @@ async fn turn_start_emits_spawn_agent_item_with_effective_role_model_metadata_v2
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::Collab)
         .write(codex_home.path())?;
@@ -4389,7 +4394,7 @@ async fn turn_start_file_change_approval_accept_for_session_persists_v2() -> Res
 
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
     let workspace = tmp.path().join("workspace");
     std::fs::create_dir(&workspace)?;
 
@@ -4418,10 +4423,10 @@ async fn turn_start_file_change_approval_accept_for_session_persists_v2() -> Res
         .with_sandbox_mode("read-only")
         .write(&codex_home)?;
 
-    let mut mcp = TestAppServer::builder()
-        .with_codex_home(&codex_home)
-        .build_initialized()
-        .await?;
+    let builder = TestAppServer::builder().with_codex_home(&codex_home);
+    #[cfg(windows)]
+    let builder = builder.with_args(&["-c", "windows.sandbox=\"unelevated\""]);
+    let mut mcp = builder.build_initialized().await?;
 
     let ThreadStartResponse { thread, .. } = mcp
         .start_thread(ThreadStartParams {
@@ -4540,52 +4545,130 @@ async fn turn_start_file_change_approval_accept_for_session_persists_v2() -> Res
         })
         .await?;
 
-    let started_file_change_2 = timeout(DEFAULT_READ_TIMEOUT, async {
-        loop {
-            let started: ItemStartedNotification = mcp.read_notification("item/started").await?;
-            if let ThreadItem::FileChange { .. } = started.item {
-                return Ok::<ThreadItem, anyhow::Error>(started.item);
-            }
-        }
-    })
-    .await??;
-    let ThreadItem::FileChange { id, status, .. } = started_file_change_2 else {
-        unreachable!("loop ensures we break on file change items");
-    };
-    assert_eq!(id, "patch-call-2");
-    assert_eq!(status, PatchApplyStatus::InProgress);
-
-    let completed_file_change = timeout(DEFAULT_READ_TIMEOUT, async {
-        loop {
-            match mcp.read_next_message().await? {
-                JSONRPCMessage::Request(request) => {
-                    anyhow::bail!("unexpected approval request for session-approved patch: {request:?}");
-                }
-                JSONRPCMessage::Notification(notification)
-                    if notification.method == "item/completed" =>
-                {
-                    let completed: ItemCompletedNotification = serde_json::from_value(
-                        notification.params.expect("item/completed params"),
-                    )?;
-                    if matches!(completed.item, ThreadItem::FileChange { ref id, .. } if id == "patch-call-2")
-                    {
-                        return Ok::<ItemCompletedNotification, anyhow::Error>(completed);
+    #[cfg(windows)]
+    {
+        let completed = timeout(DEFAULT_READ_TIMEOUT, async {
+            loop {
+                match mcp.read_next_message().await? {
+                    JSONRPCMessage::Request(request) => {
+                        anyhow::bail!(
+                            "unexpected approval request for session-approved patch: {request:?}"
+                        );
                     }
+                    JSONRPCMessage::Notification(notification)
+                        if matches!(
+                            notification.method.as_str(),
+                            "item/started" | "item/completed"
+                        ) =>
+                    {
+                        let params = notification.params.expect("item notification params");
+                        assert_ne!(
+                            params["item"]["id"].as_str().expect("item notification id"),
+                            "patch-call-2",
+                            "legacy isolation refusal must precede patch execution"
+                        );
+                    }
+                    JSONRPCMessage::Notification(notification)
+                        if notification.method == "turn/completed" =>
+                    {
+                        return Ok::<TurnCompletedNotification, anyhow::Error>(
+                            serde_json::from_value(
+                                notification.params.expect("turn/completed params"),
+                            )?,
+                        );
+                    }
+                    _ => {}
                 }
-                _ => {}
             }
-        }
-    })
-    .await??;
-    assert_eq!(completed_file_change.thread_id, thread.id);
-    assert_eq!(completed_file_change.turn_id, turn_2.id);
-    timeout(
-        DEFAULT_READ_TIMEOUT,
-        mcp.read_stream_until_notification_message("turn/completed"),
-    )
-    .await??;
+        })
+        .await??;
+        assert_eq!(completed.thread_id, thread.id);
+        assert_eq!(completed.turn.id, turn_2.id);
+        assert_eq!(completed.turn.status, TurnStatus::Completed);
 
-    assert_eq!(std::fs::read_to_string(readme_path)?, "updated line\n");
+        let requests = server
+            .received_requests()
+            .await
+            .expect("read model requests");
+        let model_requests: Vec<_> = requests
+            .iter()
+            .filter(|request| {
+                request.method.as_str() == "POST" && request.url.path().ends_with("/responses")
+            })
+            .collect();
+        assert_eq!(model_requests.len(), 4);
+        let body = model_requests
+            .last()
+            .expect("final model request")
+            .body_json::<serde_json::Value>()?;
+        let output = body["input"]
+            .as_array()
+            .expect("model input")
+            .iter()
+            .find(|item| {
+                item["type"] == "function_call_output" && item["call_id"] == "patch-call-2"
+            })
+            .and_then(|item| item["output"].as_str())
+            .expect("second patch tool result");
+        assert!(
+            output.contains(
+                &codex_windows_sandbox::LegacyWindowsSandboxIsolationUnavailable.to_string()
+            ),
+            "the second patch must report the exact unavailable legacy isolation"
+        );
+        assert_eq!(std::fs::read_to_string(&readme_path)?, "new line\n");
+    }
+
+    #[cfg(not(windows))]
+    {
+        let started_file_change_2 = timeout(DEFAULT_READ_TIMEOUT, async {
+            loop {
+                let started: ItemStartedNotification =
+                    mcp.read_notification("item/started").await?;
+                if let ThreadItem::FileChange { .. } = started.item {
+                    return Ok::<ThreadItem, anyhow::Error>(started.item);
+                }
+            }
+        })
+        .await??;
+        let ThreadItem::FileChange { id, status, .. } = started_file_change_2 else {
+            unreachable!("loop ensures we break on file change items");
+        };
+        assert_eq!(id, "patch-call-2");
+        assert_eq!(status, PatchApplyStatus::InProgress);
+
+        let completed_file_change = timeout(DEFAULT_READ_TIMEOUT, async {
+            loop {
+                match mcp.read_next_message().await? {
+                    JSONRPCMessage::Request(request) => {
+                        anyhow::bail!("unexpected approval request for session-approved patch: {request:?}");
+                    }
+                    JSONRPCMessage::Notification(notification)
+                        if notification.method == "item/completed" =>
+                    {
+                        let completed: ItemCompletedNotification = serde_json::from_value(
+                            notification.params.expect("item/completed params"),
+                        )?;
+                        if matches!(completed.item, ThreadItem::FileChange { ref id, .. } if id == "patch-call-2")
+                        {
+                            return Ok::<ItemCompletedNotification, anyhow::Error>(completed);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        })
+        .await??;
+        assert_eq!(completed_file_change.thread_id, thread.id);
+        assert_eq!(completed_file_change.turn_id, turn_2.id);
+        timeout(
+            DEFAULT_READ_TIMEOUT,
+            mcp.read_stream_until_notification_message("turn/completed"),
+        )
+        .await??;
+
+        assert_eq!(std::fs::read_to_string(readme_path)?, "updated line\n");
+    }
     let status = timeout(DEFAULT_READ_TIMEOUT, mcp.shutdown_gracefully()).await??;
     anyhow::ensure!(
         status.success(),
@@ -4628,7 +4711,7 @@ async fn run_turn_start_file_change_approval_rejection_v2(
 
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
     let workspace = tmp.path().join("workspace");
     std::fs::create_dir(&workspace)?;
 
@@ -4777,7 +4860,7 @@ async fn command_execution_notifications_include_process_id() -> Result<()> {
         create_final_assistant_message_sse_response("done")?,
     ];
     let server = create_mock_responses_server_sequence(responses).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_sandbox_mode("danger-full-access")
         .enable_feature(Feature::UnifiedExec)
@@ -4886,7 +4969,7 @@ async fn command_execution_notifications_include_trusted_plugin_id() -> Result<(
     skip_if_no_network!(Ok(()));
     skip_if_wine_exec!(Ok(()), "plugin attribution fixture is Unix-only");
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let curated_sha = "0123456789abcdef0123456789abcdef01234567";
     let plugin_root = codex_home
         .path()
@@ -4945,12 +5028,25 @@ async fn command_execution_notifications_include_trusted_plugin_id() -> Result<(
 
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
+        // This fixture installs a trusted plugin in the host's CODEX_HOME.
+        .without_auto_env()
+        .with_env_overrides(&[
+            (CODEX_EXEC_SERVER_URL_ENV_VAR, None),
+            (CODEX_EXEC_SERVER_NOISE_REGISTRY_URL_ENV_VAR, None),
+            (CODEX_EXEC_SERVER_NOISE_ENVIRONMENT_ID_ENV_VAR, None),
+            (CODEX_EXEC_SERVER_NOISE_AUTH_TOKEN_ENV_VAR, None),
+            (CODEX_EXEC_SERVER_NOISE_CHATGPT_ACCOUNT_ID_ENV_VAR, None),
+        ])
         .build_initialized()
         .await?;
     let ThreadStartResponse { thread, .. } = mcp
-        .start_thread(ThreadStartParams {
-            model: Some("mock-model".to_string()),
-            ..Default::default()
+        .request(|request_id| ClientRequest::ThreadStart {
+            request_id,
+            params: ThreadStartParams {
+                model: Some("mock-model".to_string()),
+                cwd: Some(codex_home.path().display().to_string()),
+                ..Default::default()
+            },
         })
         .await?;
     let _: TurnStartResponse = mcp
@@ -5018,7 +5114,7 @@ async fn turn_start_with_elevated_override_does_not_persist_project_trust() -> R
     let responses = vec![create_final_assistant_message_sse_response("Done")?];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .enable_feature(Feature::Personality)
         .write(codex_home.path())?;
@@ -5082,7 +5178,7 @@ async fn normal_turn_completed_allows_immediate_next_start_without_retry() -> Re
         create_final_assistant_message_sse_response("third")?,
     ];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())

@@ -1,13 +1,17 @@
 use crate::logging;
+#[path = "desktop_capability.rs"]
+mod capability;
 use crate::token::get_current_token_for_restriction;
 use crate::token::get_logon_sid_bytes;
 use crate::winutil::format_last_error;
 use crate::winutil::to_wide;
 use anyhow::Result;
-use rand::Rng;
-use rand::SeedableRng;
-use rand::rngs::SmallRng;
-use std::ffi::c_void;
+pub use capability::DesktopCapability;
+use rand::RngCore;
+use rand::rngs::OsRng;
+#[path = "desktop_acl.rs"]
+mod native_acl;
+use native_acl::DesktopAcl;
 use std::path::Path;
 use std::ptr;
 use windows_sys::Win32::Foundation::CloseHandle;
@@ -17,15 +21,8 @@ use windows_sys::Win32::Foundation::HANDLE;
 use windows_sys::Win32::Foundation::HLOCAL;
 use windows_sys::Win32::Foundation::LocalFree;
 use windows_sys::Win32::Security::AccessCheck;
-use windows_sys::Win32::Security::Authorization::EXPLICIT_ACCESS_W;
-use windows_sys::Win32::Security::Authorization::GRANT_ACCESS;
 use windows_sys::Win32::Security::Authorization::GetSecurityInfo;
 use windows_sys::Win32::Security::Authorization::SE_WINDOW_OBJECT;
-use windows_sys::Win32::Security::Authorization::SetEntriesInAclW;
-use windows_sys::Win32::Security::Authorization::SetSecurityInfo;
-use windows_sys::Win32::Security::Authorization::TRUSTEE_IS_SID;
-use windows_sys::Win32::Security::Authorization::TRUSTEE_IS_UNKNOWN;
-use windows_sys::Win32::Security::Authorization::TRUSTEE_W;
 use windows_sys::Win32::Security::CopySid;
 use windows_sys::Win32::Security::DACL_SECURITY_INFORMATION;
 use windows_sys::Win32::Security::DuplicateToken;
@@ -76,12 +73,47 @@ const DESKTOP_ALL_ACCESS: u32 = DESKTOP_READOBJECTS
     | DESKTOP_WRITE_DAC
     | DESKTOP_WRITE_OWNER;
 
+const DESKTOP_PROCESS_ACCESS: u32 = DESKTOP_READOBJECTS
+    | DESKTOP_CREATEWINDOW
+    | DESKTOP_CREATEMENU
+    | DESKTOP_ENUMERATE
+    | DESKTOP_WRITEOBJECTS
+    | DESKTOP_READ_CONTROL;
+
 pub struct LaunchDesktop {
     _private_desktop: Option<PrivateDesktop>,
     startup_name: Vec<u16>,
 }
 
 impl LaunchDesktop {
+    /// Requires the exact independent session role in the actual restricted
+    /// token. Filesystem SIDs are never promoted into desktop authority.
+    pub(crate) fn prepare_for_capability(
+        h_token: HANDLE,
+        capability: &DesktopCapability,
+        logs_base_dir: Option<&Path>,
+    ) -> Result<Self> {
+        let subjects = unsafe { private_desktop_restricting_sids(h_token)? };
+        let sid = capability.as_sid();
+        let length = unsafe { GetLengthSid(sid.as_ptr()) } as usize;
+        let bytes = unsafe { std::slice::from_raw_parts(sid.as_ptr().cast::<u8>(), length) };
+        anyhow::ensure!(
+            subjects.iter().any(|subject| subject == bytes),
+            "token lacks this launch's independent desktop capability"
+        );
+        let ordinary_logon = unsafe { get_logon_sid_bytes(h_token)? };
+        let station = current_window_station_name()?;
+        let private_desktop = PrivateDesktop::create_with_subjects(
+            vec![bytes.to_vec(), ordinary_logon],
+            DESKTOP_PROCESS_ACCESS,
+            logs_base_dir,
+        )?;
+        Ok(Self {
+            startup_name: to_wide(format!("{station}\\{}", private_desktop.name)),
+            _private_desktop: Some(private_desktop),
+        })
+    }
+
     pub fn prepare(
         h_token: HANDLE,
         use_private_desktop: bool,
@@ -133,6 +165,98 @@ impl LaunchDesktop {
         unsafe { CloseHandle(impersonation_token) };
         format!("launch token access masks: station={station:?}; private desktop={desktop:?}")
     }
+}
+
+struct PrivateDesktop {
+    handle: isize,
+    name: String,
+}
+
+impl PrivateDesktop {
+    fn create(restricting_sids: Vec<Vec<u8>>, logs_base_dir: Option<&Path>) -> Result<Self> {
+        let token = unsafe { get_current_token_for_restriction()? };
+        let logon_sid = unsafe { get_logon_sid_bytes(token) };
+        unsafe { CloseHandle(token) };
+        let mut subjects = restricting_sids;
+        subjects.push(logon_sid?);
+        Self::create_with_subjects(subjects, DESKTOP_ALL_ACCESS, logs_base_dir)
+    }
+
+    fn create_with_subjects(
+        subjects: Vec<Vec<u8>>,
+        subject_access: u32,
+        logs_base_dir: Option<&Path>,
+    ) -> Result<Self> {
+        let mut bytes = [0u8; 16];
+        OsRng.try_fill_bytes(&mut bytes)?;
+        let name = format!("CodexSandboxDesktop-{:032x}", u128::from_le_bytes(bytes));
+        let mut acl = DesktopAcl::new(subjects, subject_access)?;
+        let attributes = acl.attributes();
+        let name_wide = to_wide(&name);
+        let handle = unsafe {
+            CreateDesktopW(
+                name_wide.as_ptr(),
+                ptr::null(),
+                ptr::null_mut(),
+                0,
+                subject_access,
+                &attributes,
+            )
+        };
+        if handle == 0 {
+            let err = unsafe { GetLastError() } as i32;
+            logging::debug_log(
+                &format!(
+                    "CreateDesktopW failed for {name}: {} ({})",
+                    err,
+                    format_last_error(err),
+                ),
+                logs_base_dir,
+            );
+            return Err(anyhow::anyhow!("CreateDesktopW failed: {err}"));
+        }
+
+        if let Err(error) = acl.verify(handle) {
+            unsafe { CloseDesktop(handle) };
+            return Err(error);
+        }
+
+        Ok(Self { handle, name })
+    }
+}
+
+fn current_window_station_name() -> Result<String> {
+    // CreateDesktopW creates the desktop in the process's actual window
+    // station, which need not be the interactive station on service hosts.
+    let station = unsafe { GetProcessWindowStation() };
+    if station == 0 {
+        return Err(std::io::Error::last_os_error().into());
+    }
+    let mut name_bytes = 0;
+    unsafe {
+        GetUserObjectInformationW(station, UOI_NAME, ptr::null_mut(), 0, &mut name_bytes);
+    }
+    if name_bytes == 0 {
+        return Err(std::io::Error::last_os_error().into());
+    }
+    let mut name = vec![0u16; (name_bytes as usize).div_ceil(size_of::<u16>())];
+    if unsafe {
+        GetUserObjectInformationW(
+            station,
+            UOI_NAME,
+            name.as_mut_ptr().cast(),
+            name_bytes,
+            &mut name_bytes,
+        )
+    } == 0
+    {
+        return Err(std::io::Error::last_os_error().into());
+    }
+    let name_end = name
+        .iter()
+        .position(|unit| *unit == 0)
+        .unwrap_or(name.len());
+    Ok(String::from_utf16(&name[..name_end])?)
 }
 
 fn window_object_access(object: HANDLE, impersonation_token: HANDLE) -> Result<u32, u32> {
@@ -187,84 +311,6 @@ fn window_object_access(object: HANDLE, impersonation_token: HANDLE) -> Result<u
     }
 }
 
-fn current_window_station_name() -> Result<String> {
-    // CreateDesktopW creates the desktop in the process's actual window
-    // station, which need not be the interactive station on service hosts.
-    let station = unsafe { GetProcessWindowStation() };
-    if station == 0 {
-        return Err(std::io::Error::last_os_error().into());
-    }
-    let mut name_bytes = 0;
-    unsafe {
-        GetUserObjectInformationW(station, UOI_NAME, ptr::null_mut(), 0, &mut name_bytes);
-    }
-    if name_bytes == 0 {
-        return Err(std::io::Error::last_os_error().into());
-    }
-    let mut name = vec![0u16; (name_bytes as usize).div_ceil(size_of::<u16>())];
-    if unsafe {
-        GetUserObjectInformationW(
-            station,
-            UOI_NAME,
-            name.as_mut_ptr().cast(),
-            name_bytes,
-            &mut name_bytes,
-        )
-    } == 0
-    {
-        return Err(std::io::Error::last_os_error().into());
-    }
-    let name_end = name
-        .iter()
-        .position(|unit| *unit == 0)
-        .unwrap_or(name.len());
-    Ok(String::from_utf16(&name[..name_end])?)
-}
-
-struct PrivateDesktop {
-    handle: isize,
-    name: String,
-}
-
-impl PrivateDesktop {
-    fn create(restricting_sids: Vec<Vec<u8>>, logs_base_dir: Option<&Path>) -> Result<Self> {
-        let mut rng = SmallRng::from_entropy();
-        let name = format!("CodexSandboxDesktop-{:x}", rng.r#gen::<u128>());
-        let name_wide = to_wide(&name);
-        let handle = unsafe {
-            CreateDesktopW(
-                name_wide.as_ptr(),
-                ptr::null(),
-                ptr::null_mut(),
-                0,
-                DESKTOP_ALL_ACCESS,
-                ptr::null_mut(),
-            )
-        };
-        if handle == 0 {
-            let err = unsafe { GetLastError() } as i32;
-            logging::debug_log(
-                &format!(
-                    "CreateDesktopW failed for {name}: {} ({})",
-                    err,
-                    format_last_error(err),
-                ),
-                logs_base_dir,
-            );
-            return Err(anyhow::anyhow!("CreateDesktopW failed: {err}"));
-        }
-
-        unsafe {
-            if let Err(err) = grant_desktop_access(handle, restricting_sids, logs_base_dir) {
-                let _ = CloseDesktop(handle);
-                return Err(err);
-            }
-        }
-
-        Ok(Self { handle, name })
-    }
-}
-
 // Old readonly/elevated tokens can use their own Logon SID for the second access
 // check. Only capability-only workspace tokens need additional private-object
 // grants. Never copy the old token's World/route identity entries to a desktop.
@@ -278,7 +324,7 @@ unsafe fn private_desktop_restricting_sids(h_token: HANDLE) -> Result<Vec<Vec<u8
         0,
         &mut needed,
     );
-    if needed < std::mem::size_of::<TOKEN_GROUPS>() as u32 {
+    if needed < std::mem::size_of::<TOKEN_GROUPS>() as u32 || needed > 16 * 1024 {
         anyhow::bail!(
             "GetTokenInformation(TokenRestrictedSids) size query failed: {}",
             GetLastError()
@@ -300,9 +346,10 @@ unsafe fn private_desktop_restricting_sids(h_token: HANDLE) -> Result<Vec<Vec<u8
         );
     }
     let groups = &*buffer.as_ptr().cast::<TOKEN_GROUPS>();
-    if groups.GroupCount == 0 {
-        anyhow::bail!("sandbox token has no restricting SIDs");
-    }
+    anyhow::ensure!(
+        groups.GroupCount > 0 && groups.GroupCount <= 128,
+        "sandbox token restricting SID count exceeds launch bound"
+    );
     let entries = std::slice::from_raw_parts(groups.Groups.as_ptr(), groups.GroupCount as usize);
     if entries
         .iter()
@@ -321,74 +368,6 @@ unsafe fn private_desktop_restricting_sids(h_token: HANDLE) -> Result<Vec<Vec<u8
             Ok(sid)
         })
         .collect()
-}
-
-unsafe fn grant_desktop_access(
-    handle: isize,
-    mut restricting_sids: Vec<Vec<u8>>,
-    logs_base_dir: Option<&Path>,
-) -> Result<()> {
-    let token = get_current_token_for_restriction()?;
-    let logon_sid = get_logon_sid_bytes(token);
-    CloseHandle(token);
-    restricting_sids.push(logon_sid?);
-
-    let entries: Vec<EXPLICIT_ACCESS_W> = restricting_sids
-        .iter_mut()
-        .map(|sid| EXPLICIT_ACCESS_W {
-            grfAccessPermissions: DESKTOP_ALL_ACCESS,
-            grfAccessMode: GRANT_ACCESS,
-            grfInheritance: 0,
-            Trustee: TRUSTEE_W {
-                pMultipleTrustee: ptr::null_mut(),
-                MultipleTrusteeOperation: 0,
-                TrusteeForm: TRUSTEE_IS_SID,
-                TrusteeType: TRUSTEE_IS_UNKNOWN,
-                ptstrName: sid.as_mut_ptr() as *mut c_void as *mut u16,
-            },
-        })
-        .collect();
-
-    let mut updated_dacl = ptr::null_mut();
-    let set_entries_code = SetEntriesInAclW(
-        entries.len() as u32,
-        entries.as_ptr(),
-        ptr::null_mut(),
-        &mut updated_dacl,
-    );
-    if set_entries_code != ERROR_SUCCESS {
-        logging::debug_log(
-            &format!("SetEntriesInAclW failed for private desktop: {set_entries_code}"),
-            logs_base_dir,
-        );
-        return Err(anyhow::anyhow!(
-            "SetEntriesInAclW failed for private desktop: {set_entries_code}"
-        ));
-    }
-
-    let set_security_code = SetSecurityInfo(
-        handle,
-        SE_WINDOW_OBJECT,
-        DACL_SECURITY_INFORMATION,
-        ptr::null_mut(),
-        ptr::null_mut(),
-        updated_dacl,
-        ptr::null_mut(),
-    );
-    if !updated_dacl.is_null() {
-        LocalFree(updated_dacl as HLOCAL);
-    }
-    if set_security_code != ERROR_SUCCESS {
-        logging::debug_log(
-            &format!("SetSecurityInfo failed for private desktop: {set_security_code}"),
-            logs_base_dir,
-        );
-        return Err(anyhow::anyhow!(
-            "SetSecurityInfo failed for private desktop: {set_security_code}"
-        ));
-    }
-
-    Ok(())
 }
 
 impl Drop for PrivateDesktop {

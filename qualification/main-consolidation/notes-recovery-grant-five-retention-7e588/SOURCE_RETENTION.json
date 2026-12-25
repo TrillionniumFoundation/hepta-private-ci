@@ -1,0 +1,1933 @@
+{
+  "schema": "ordinary-notes-recovery-grant-five-source-retention/root-integration-v4",
+  "status": "Reviewed source integrated and locally checked; required hosted CI, main admission and branch retirement remain separate.",
+  "base_commit": "faca0fa9009d4d5b747c0cd44a01d26ff860f7cc",
+  "base_tree": "9b63d60c15a436f5fa6233b621523b9205758f7d",
+  "source_tree": "0314d3ca8873f2e3a056028b2772c2a577bedb95",
+  "intended_real_parents": [
+    "faca0fa9009d4d5b747c0cd44a01d26ff860f7cc",
+    "507b46749dea0cece820c4997208f20464362d75",
+    "774d1b4cb130cc48f559ecf415fd17ec9a919996",
+    "5805e37161390382d94de5012ebb58112a19cfae"
+  ],
+  "original_nodes": [
+    {
+      "commit": "0adaca4375fdfefe0fbae7f1cb7f25c437360c6e",
+      "parents": [
+        "6d6097da843f5831dfaf9cee3530da512d072a15"
+      ],
+      "changed_paths": 17,
+      "raw_sha256": "44e6570d90e3e1cb4a7e9c8f8f418274d9491f35419ce9edae922150f25e7548",
+      "raw_bytes": 275,
+      "original_patch_sha256": "98de0538f1395d0c62d99e85b5ce1a59b097fb748cb2e1563c88de45d01d2e86",
+      "original_patch_bytes": 92789
+    },
+    {
+      "commit": "6934408f898f411290be2932e8c2923dfaef9504",
+      "parents": [
+        "0adaca4375fdfefe0fbae7f1cb7f25c437360c6e"
+      ],
+      "changed_paths": 4,
+      "raw_sha256": "64684374e18359e404e54d21b341e2bb27ea5c74f0629a468c5d542df9e8eef7",
+      "raw_bytes": 503,
+      "original_patch_sha256": "fcd557eed2ee34c35f388598ff733650fc78c10e9fc055b0423e1b4cc5a104ef",
+      "original_patch_bytes": 7835
+    },
+    {
+      "commit": "2ef1e31b06f60cc74899befffaa3b80927d9349e",
+      "parents": [
+        "6934408f898f411290be2932e8c2923dfaef9504"
+      ],
+      "changed_paths": 6,
+      "raw_sha256": "0f04dbf1fcac0ab704195122db340cef6b6c039a2a20e9bf91d3306922f460d6",
+      "raw_bytes": 648,
+      "original_patch_sha256": "2c002cb392a2cf0efc8748fcb2c5bc1c63820c821178c990315986adbe28e4bf",
+      "original_patch_bytes": 30573
+    },
+    {
+      "commit": "507b46749dea0cece820c4997208f20464362d75",
+      "parents": [
+        "2ef1e31b06f60cc74899befffaa3b80927d9349e"
+      ],
+      "changed_paths": 5,
+      "raw_sha256": "adb528add33e09802aa8a7555b0fc15bafca91e71152d1d0f423bcfd460560c2",
+      "raw_bytes": 301,
+      "original_patch_sha256": "6053e2952f50a65bfce0a97f71ea2d0380f4273fb31605ee26cc20d8041a30df",
+      "original_patch_bytes": 51739
+    },
+    {
+      "commit": "774d1b4cb130cc48f559ecf415fd17ec9a919996",
+      "parents": [
+        "0adaca4375fdfefe0fbae7f1cb7f25c437360c6e"
+      ],
+      "changed_paths": 1,
+      "raw_sha256": "1b3c43e920e46098c4a1febfe9953fa848f53c3d1218f3ca5471bf71bbaec2a1",
+      "raw_bytes": 289,
+      "original_patch_sha256": "e148e1c14a211ac1ae5c2ea6ca55a390c5808f9366db1222023db0648715a761",
+      "original_patch_bytes": 38003
+    }
+  ],
+  "scope": {
+    "original_commits": 5,
+    "original_paths": 31,
+    "original_parent_edge_versions": 49,
+    "older_inventory_context_versions": 14,
+    "union_disposition_paths": 32,
+    "active_source_paths": 27,
+    "extra_current_compatibility_paths": 1,
+    "history_only_files": 5,
+    "original_ancestors": 33928,
+    "base_ancestors": 59488,
+    "union_ancestors": 59493
+  },
+  "paths": [
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "group": "build",
+      "disposition": "active-current-compatible-source",
+      "decision": "Add only V2 bootstrap compile data; keep V1 and every current selector/runfile registration.",
+      "before": {
+        "mode": "100644",
+        "blob": "55aadfa2e6fe8868ab7b0b4771b01850b560a703",
+        "bytes": 7541,
+        "sha256": "ab2d85315eaaf6dd2b88834ff02fb921bdcf1945815a00784facac4917a06c81"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "7773d02609a7f972b9dcf6e39806b4825abcc9e2",
+        "bytes": 7587,
+        "sha256": "03a8048b79ce0c51a44e61f832c2adb97c29772facf0c33e50d7d361f4cf4188"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/FINAL_USE_ISSUER_PORT.md",
+      "group": "issuer",
+      "disposition": "active-current-compatible-source",
+      "decision": "Preserve protocol/deployment inputs; correct deadline and qualification wording, and state mandatory three-role ControlRequired.",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "f010e08df6d44d4f9344fefa1e461c56a175ab30",
+        "bytes": 6568,
+        "sha256": "9ee3b57d9609c651061e972064e5d4d11037a6051dad5b0d5ca792ea9ab4223e"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/examples/native_lifecycle.rs",
+      "group": "manual_example",
+      "disposition": "active-current-compatible-source",
+      "decision": "Keep full manual example with current Drain write-half posture; all 44 ensure and 5 bail expressions remain exact. Root integration: Use the existing codex-state read-only SQLite shim; retain explicit query-only and 5000 ms busy timeout on one acquired connection, all assertions and close error propagation. Then apply rustfmt.",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "763f2b4f6556c8022795d97715220f8a398f7e67",
+        "bytes": 37287,
+        "sha256": "158c6203fe2ff374d6705cd3e910ccbdb05792992af6903b7ae43def88372050"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/final_use_issuer.rs",
+      "group": "issuer",
+      "disposition": "active-current-compatible-source",
+      "decision": "Exact original production bytes; private pinned-peer transport is not a signer or authorization authority.",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "01ccc1398e49fdd01cfdb48cff2b62b4d25e8119",
+        "bytes": 9312,
+        "sha256": "4a4c14308918a753087e0adc97ce4cd7f494a873a77ac214bb5bc5c369773380"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/final_use_issuer_tests.rs",
+      "group": "issuer_controls",
+      "disposition": "active-current-compatible-source",
+      "decision": "Keep seven controls and all predicates; Result helpers replace helper unwraps, with one explicitly mapped parse-operand change.",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "6292243a01503a7ef96bb23b172e33dc9d2b6bf2",
+        "bytes": 10847,
+        "sha256": "08e240d8823a23fbae087463e4acef493d1edc41ee363c2c7810c975148b8920"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/grant_provider_worker.rs",
+      "group": "worker",
+      "disposition": "active-current-compatible-source",
+      "decision": "Exact original one-slot worker retains capacity inside the blocking operation across waiter cancellation.",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "074e3fa53b1ba0bb4523dc827eef02ad8a5bfaa4",
+        "bytes": 1680,
+        "sha256": "df0550f88a57cc2899eed33dc3bfa38a46871bd9849ace01db4e9c210f365388"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/grant_provider_worker_tests.rs",
+      "group": "worker_controls",
+      "disposition": "active-current-compatible-source",
+      "decision": "Keep all three original assertions and ordering; return fixture mutex poison as AgentdError.",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "705fa16946d83a375c5407ac877df6f14fc9214c",
+        "bytes": 2272,
+        "sha256": "5d91a65e8c9f877d7bc7da38419b9c435299ad51bb8b1a19b640dd3f41ffcf29"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "group": "registration",
+      "disposition": "active-current-compatible-source",
+      "decision": "Preserve all existing modules/exports, adding private worker and Linux-gated issuer types only.",
+      "before": {
+        "mode": "100644",
+        "blob": "da12f0074c366c6ac046453564bce6ed038d4cb0",
+        "bytes": 20858,
+        "sha256": "49b11e95dcfa347e899557d639f9ece7e15ba087fe448017c8d3ae197d160342"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "573665ddce70e12e0f60859ee8c1e564f6d6eb59",
+        "bytes": 21183,
+        "sha256": "c7ab2db1ec7c4846a8b198c620c0df4486371873c9ba999ae12f7bfcc8f843a0"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/notes_bootstrap.rs",
+      "group": "notes_v2",
+      "disposition": "active-current-compatible-source",
+      "decision": "Exact original V2 two-descriptor bootstrap; no V1 fallback or completion inference.",
+      "before": {
+        "mode": "100644",
+        "blob": "5698242cfae51506f81b5135ee1e7c414efd4a9a",
+        "bytes": 14169,
+        "sha256": "ad5ec9f3ae8fb02ba2e3c7e1946be48b9cab8d2ea9273dc73557d0a6ad40811d"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "e13ac3e92726f57e52ef63876f623b8b3b60ab32",
+        "bytes": 16679,
+        "sha256": "c0f71f999c24afc7d98c580a891a32811939d9d064d0a39c1d9e0c95e0ef7c69"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/notes_bootstrap_tests.rs",
+      "group": "bootstrap_controls",
+      "disposition": "active-current-compatible-source",
+      "decision": "Keep five original controls and all assertions; only fallible fixture JSON parsing propagates.",
+      "before": {
+        "mode": "100644",
+        "blob": "9e78e3bbb5ec435390b709cfe9487c47718385f6",
+        "bytes": 7130,
+        "sha256": "6847fa9f7981f7a5eba9c5e3d68e2386a35b9f95e7dce3f44a222f09547d17d3"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "e8964f9ba253cf49d5866392031a55ef63bd8499",
+        "bytes": 7615,
+        "sha256": "ce2c43227c52ad843fad9f2d31389cfde545231335721a0c24cd91044598776b"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/notes_channel.rs",
+      "group": "notes_v2",
+      "disposition": "active-current-compatible-source",
+      "decision": "Exact original effect/recovery lane separation, correlation, bounded reads and permanent uncertain-effect fencing.",
+      "before": {
+        "mode": "100644",
+        "blob": "8a4b4e2dfef924693b4f3ef301137d647b3a4abe",
+        "bytes": 7026,
+        "sha256": "aeef8c1b2b5ba5589b19b118e467375815fd13e27ac6318a33802b71338c7a08"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "94a59d32bea34cb0abb036ddff2adebeb576b267",
+        "bytes": 12320,
+        "sha256": "41d03feca021d58ce8b826a1646094311b961019fe3e437fca577fb8176d40fc"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/notes_channel_tests.rs",
+      "group": "channel_controls",
+      "disposition": "active-current-compatible-source",
+      "decision": "Exact original full source; socket/fault/timeout controls are not executed.",
+      "before": {
+        "mode": "100644",
+        "blob": "60732f21bcb4e8d9e5b4f96f6038d5d1b6c63ff9",
+        "bytes": 3289,
+        "sha256": "ff3fd0170418813a798a8dc6ad4a104bd2be37abedef73d0549706065b900815"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "73cda02534250d69395f7a2014574ee422538ce9",
+        "bytes": 7104,
+        "sha256": "858ebd21653c536899be80953a2dad2589ec9e5d7d4eb95e7b81d92afcfc6ccd"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/production_notes_gui_tests.rs",
+      "group": "gui_controls",
+      "disposition": "active-current-compatible-source",
+      "decision": "Exact original full source with ignored external-GUI boundary retained; no GUI execution.",
+      "before": {
+        "mode": "100644",
+        "blob": "bdec5b170573deb317d02d921ed54b889bf293be",
+        "bytes": 12539,
+        "sha256": "09844fea861cf658f1200c4467ce4e2042b676228eff2ad03707b3dc754fd6a1"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "b18629d9d0849e17806d315a91ff2b298c379267",
+        "bytes": 23981,
+        "sha256": "040397566e755393d5d3e90f813ea50f3423179dcb8f094ff8b2f2b9ba616a69"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/production_notes_host_tests.rs",
+      "group": "host_controls",
+      "disposition": "active-current-compatible-source",
+      "decision": "Exact original host controls including recovery without resend; current qualification_ selector does not select notes_tests.",
+      "before": {
+        "mode": "100644",
+        "blob": "f5c0149d79a4770372da3647ce45f463496b1ea9",
+        "bytes": 13798,
+        "sha256": "08163cb8ea941dd8201cff3f7bdcdecd3d1707cb6815f66e64d422ea639d9ece"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "98817a51a365f1d1b97fd44d8afb28052f2d4e14",
+        "bytes": 16785,
+        "sha256": "e09749a55c6f9109b8be268b384932a62c7d75bee4563489990135e9eb2ab4e9"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+      "group": "worker_integration",
+      "disposition": "active-current-compatible-source",
+      "decision": "Keep current owner/anchor/capability/FinalUse/HOS2 path; insert one shared worker at the two actual grant sites and Linux transport trait implementation.",
+      "before": {
+        "mode": "100644",
+        "blob": "b5e99d4260103046f0961a2f3c7e49e9731a8b8d",
+        "bytes": 24782,
+        "sha256": "0a0d2b3fcd059346d1e33ad0877ae6af3da82745ade026f6e63eaf57c663751f"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "04c012d503b3a7bb27f7f959e440296f3ffcba0b",
+        "bytes": 25385,
+        "sha256": "094b96c2285cb0bb061588b2b657ad5e02ffbcea95df4b3e58d5f151bd3c7e43"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/fixtures/notes-bootstrap-v2.json",
+      "group": "fixture",
+      "disposition": "active-current-compatible-source",
+      "decision": "Exact original V2 wire bytes, alongside retained V1; compile input only.",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "45f9d4aa2a9856d2432b97b2ea5b87bd4e777a21",
+        "bytes": 1219,
+        "sha256": "740396286f1b6db8e2bc49904a9a4d3cdea6db05bd348c5985059b2c158cdcc5"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-memory/BUILD.bazel",
+      "group": "build",
+      "disposition": "active-current-compatible-source",
+      "decision": "Keep current migrations and notes-target fixture, add notes-recovery fixture only; no dependency or lock edits.",
+      "before": {
+        "mode": "100644",
+        "blob": "ee683c46dfd3ff825205d02efc569d9e8df41f6b",
+        "bytes": 616,
+        "sha256": "933d9dc726112dfc577387b065adea83ceadceac6da303777e2132ad0ee2a0e4"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "cd9b3fe42f3c66c9bea37339e671df3463d17ade",
+        "bytes": 680,
+        "sha256": "4fbfea600530dc16216724d9455aa1f2d6be8f486d26784619e6dadf547ce20e"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/lib.rs",
+      "group": "registration",
+      "disposition": "active-current-compatible-source",
+      "decision": "Add only opaque non-serializable NotesRetirementPermit export beside current HOS2 permit.",
+      "before": {
+        "mode": "100644",
+        "blob": "76a572051a9879fd391b6923d0e930a3d71e496a",
+        "bytes": 26005,
+        "sha256": "baf3bf4e672c309d2e861c956ce1e558eb16894a3bc951f5b47cbdeaf76ba9ee"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "db6be96c59576662eee39613bdd0d83aa2c13a73",
+        "bytes": 26055,
+        "sha256": "aab3467630d56713bb1e4d009f921493aa8c08a693fd5ca6a666617b8daf71b7"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "group": "durable_settlement",
+      "disposition": "active-current-compatible-source",
+      "decision": "Add private Notes evidence/entry while preserving full existing transaction/fence/event/outbox/ledger/HOS2 checks and bounds. Root integration: Reviewed rustfmt layout changes only.",
+      "before": {
+        "mode": "100644",
+        "blob": "9248abe36ad1926d3a653904e524207d7a8b06d9",
+        "bytes": 212543,
+        "sha256": "ae058bd95d3a908a08493a104661547031305a4b44d5504b600bb0f54bfb7c80"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "2fc342b33db5787701fbf3fd200ccec5318cd4cd",
+        "bytes": 213881,
+        "sha256": "696472f8417136bb144024f16ad09c6371d371651fdc47f80c0b1a3a756335a6"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_notes.rs",
+      "group": "notes_v2",
+      "disposition": "active-current-compatible-source",
+      "decision": "Exact original strict target and recovery/ACK protocol; Unknown stays unresolved and ACK cannot redispatch text.",
+      "before": {
+        "mode": "100644",
+        "blob": "b70593785f90b6669315e38769406e05eabbdb5a",
+        "bytes": 13300,
+        "sha256": "7ca8f39b9f658de93f2e32e78086cc7a68b8c8704c430369b95c9b3626ef24f4"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "0e8525af97039711f715fccc1afead7fa3121ef2",
+        "bytes": 18137,
+        "sha256": "d24bf172b50d6eee456fde1f39d2e7d72932e4ae4c34978d5543281f85464ca2"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_notes_owner.rs",
+      "group": "notes_owner",
+      "disposition": "active-current-compatible-source",
+      "decision": "Use current full typed terminal envelope, exact selected ledger row in the verified snapshot, retained historical digest and final synchronous live verifier before metadata ACK. Root integration: Reviewed rustfmt layout changes only.",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "4a2b529516fee5e030fca4ff83e17ac1efe6d811",
+        "bytes": 8238,
+        "sha256": "aa76d1f1342ee42a1dac03294da4a11fba76f6b22cae81ed69479196fcf4b163"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_notes_owner_tests.rs",
+      "group": "owner_controls",
+      "disposition": "active-current-compatible-source",
+      "decision": "Keep original assertions/API intent via current typed envelope; add one source-only four-assertion historical-digest codec fixture.",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "0e4ea3aa0a44b5351e3d7ba1c7b6570f3d2c6b0b",
+        "bytes": 12264,
+        "sha256": "e31cb5446b774b13f9a966939633eab960c33d4dc786b0139460f303144e8a51"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_notes_tests.rs",
+      "group": "target_controls",
+      "disposition": "active-current-compatible-source",
+      "decision": "Keep original target/observation predicates; only fixture JSON and mock mutex errors propagate.",
+      "before": {
+        "mode": "100644",
+        "blob": "40a94527d4b54c3a27fd735d14a9e1c10790b125",
+        "bytes": 12044,
+        "sha256": "0fcfdaa21d1d4eaffe1f71f1e030f0fb84042d90ebe036447155e52d7ac431c2"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "35274f949d19ea1cffbb83118bb93291d0521f06",
+        "bytes": 13770,
+        "sha256": "9bae50acfc8964b6b07be448154a40af586ac79b5f1fed6d9bdb300b685bffcd"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_terminal_journal.rs",
+      "group": "current_compatibility",
+      "disposition": "active-current-compatible-source",
+      "decision": "Additional path absent from donor: preserve original encoder fields/serialization/bounds and generic settle checks; decode only complete strict committed envelopes. Root integration: Reviewed rustfmt layout changes only.",
+      "before": {
+        "mode": "100644",
+        "blob": "79cb42ae0624695a87f7c5770adfdfcb327eaeb4",
+        "bytes": 3496,
+        "sha256": "d6b8bbc55ad86453699fcf8a564530aeba3c9d0316ae54667f524613cab311bd"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "79cd087424b857ab13be4430171762bd5ea627f3",
+        "bytes": 6541,
+        "sha256": "3fa19e9b07a4b868827281cbb14e600de4bf52e291bb5f2eae113e8fbe4b1bab"
+      },
+      "additional_current_compatibility": true
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "group": "writer_integration",
+      "disposition": "active-current-compatible-source",
+      "decision": "Keep fair cursor, HOS2 proof/quarantine, current claims and full typed observations; insert Notes settlement branches and metadata-only retry after durable outcome.",
+      "before": {
+        "mode": "100644",
+        "blob": "9bfecfd27cec3ae37712628cf5fc09f9c9c275b8",
+        "bytes": 171264,
+        "sha256": "bd9824a1f251ea0ce2ffd7cf836f5488f80dd5a9c012cf39c4a42ee894e2b86a"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "51057f5cd8476ec66ee5ceb5493135d68d898bf4",
+        "bytes": 173740,
+        "sha256": "1cd8fc4d8feb3ea0f70531cf0e21b376b3f75c45fc376a424489ef81f2b121c2"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "codex-rs/hepta-memory/tests/fixtures/notes-recovery-v1.json",
+      "group": "fixture",
+      "disposition": "active-current-compatible-source",
+      "decision": "Exact original recovery/ACK golden bytes, registered only as compile data.",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "d4a4b1cd9cbfc8520213b39f61edd3ab3107a3c2",
+        "bytes": 1776,
+        "sha256": "e08ec8f070ba551d4d51a295e189a7f834bd83800194b806e5ed1918a9462f85"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "docs/modules/runtime.agentd/TECHNICAL.md",
+      "group": "documentation",
+      "disposition": "active-current-compatible-source",
+      "decision": "Five exact current documentation updates for V2/worker/issuer/typed recovery; preserve mandatory-control and independent qualification limits.",
+      "before": {
+        "mode": "100644",
+        "blob": "47011633ba3797ce678717a45c449fd66bf9f317",
+        "bytes": 45235,
+        "sha256": "cf7ac97035dc48894cb3af8d126f7356dacab3644f5023a69722e92d32be0639"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "7292006066006db72b9b152e2f6a4045ab6506dc",
+        "bytes": 47458,
+        "sha256": "e3b56839bf21f9ad82aaf8f4d58ad1a70a72aac7b32aa5533aa0736374b4c11c"
+      },
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "docs/modules/runtime.agentd/evidence/2026-10-23-final-use-issuer/README.md",
+      "group": "historical_evidence",
+      "disposition": "genuine-history-only; absent in HEAD",
+      "decision": "Retain exact original 507b bytes in true history only; original isolated receipts/lock/profile claims are not current execution or authority.",
+      "before": null,
+      "after": null,
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "docs/modules/runtime.agentd/evidence/2026-10-23-final-use-issuer/final-bytes-execution-manifest.json",
+      "group": "historical_evidence",
+      "disposition": "genuine-history-only; absent in HEAD",
+      "decision": "Retain exact original 507b bytes in true history only; original isolated receipts/lock/profile claims are not current execution or authority.",
+      "before": null,
+      "after": null,
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "docs/modules/runtime.agentd/evidence/2026-10-23-final-use-issuer/isolated-harness-lock.json",
+      "group": "historical_evidence",
+      "disposition": "genuine-history-only; absent in HEAD",
+      "decision": "Retain exact original 507b bytes in true history only; original isolated receipts/lock/profile claims are not current execution or authority.",
+      "before": null,
+      "after": null,
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "docs/modules/runtime.agentd/evidence/2026-10-23-final-use-issuer/issuer-final-bytes-clippy.json",
+      "group": "historical_evidence",
+      "disposition": "genuine-history-only; absent in HEAD",
+      "decision": "Retain exact original 507b bytes in true history only; original isolated receipts/lock/profile claims are not current execution or authority.",
+      "before": null,
+      "after": null,
+      "additional_current_compatibility": false
+    },
+    {
+      "path": "docs/modules/runtime.agentd/evidence/2026-10-23-final-use-issuer/issuer-final-bytes-tests.json",
+      "group": "historical_evidence",
+      "disposition": "genuine-history-only; absent in HEAD",
+      "decision": "Retain exact original 507b bytes in true history only; original isolated receipts/lock/profile claims are not current execution or authority.",
+      "before": null,
+      "after": null,
+      "additional_current_compatibility": false
+    }
+  ],
+  "original_version_columns": [
+    "path_index",
+    "mode",
+    "blob",
+    "bytes",
+    "sha256",
+    "occurrences"
+  ],
+  "original_occurrence_columns": [
+    "original_node_index",
+    "side"
+  ],
+  "original_versions": [
+    [
+      0,
+      "100644",
+      "626549fc9d150c609f52b20bc9f6d9172cf920a8",
+      5559,
+      "93c3d70593eced34feb951b097adebe196cfd50230533133cfbac9ece41a6ef8",
+      [
+        [
+          0,
+          "before"
+        ]
+      ]
+    ],
+    [
+      0,
+      "100644",
+      "cc242a56f8073b3c7cb416498a92492e68fdadff",
+      5559,
+      "61b593cd41b57b88f958205a5c9fcc2b3b171d95b05b52b4f002ef47aa7f7795",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      8,
+      "100644",
+      "5698242cfae51506f81b5135ee1e7c414efd4a9a",
+      14169,
+      "ad5ec9f3ae8fb02ba2e3c7e1946be48b9cab8d2ea9273dc73557d0a6ad40811d",
+      [
+        [
+          0,
+          "before"
+        ]
+      ]
+    ],
+    [
+      8,
+      "100644",
+      "e13ac3e92726f57e52ef63876f623b8b3b60ab32",
+      16679,
+      "c0f71f999c24afc7d98c580a891a32811939d9d064d0a39c1d9e0c95e0ef7c69",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      9,
+      "100644",
+      "9e78e3bbb5ec435390b709cfe9487c47718385f6",
+      7130,
+      "6847fa9f7981f7a5eba9c5e3d68e2386a35b9f95e7dce3f44a222f09547d17d3",
+      [
+        [
+          0,
+          "before"
+        ]
+      ]
+    ],
+    [
+      9,
+      "100644",
+      "21239bf450fc12ac58a8b02dbcd1b081f6cd6de4",
+      7627,
+      "3789f61083223892e1083ecca10848b42083a4bccf0b2a6fe5349cf5dbe48263",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      10,
+      "100644",
+      "8a4b4e2dfef924693b4f3ef301137d647b3a4abe",
+      7026,
+      "aeef8c1b2b5ba5589b19b118e467375815fd13e27ac6318a33802b71338c7a08",
+      [
+        [
+          0,
+          "before"
+        ]
+      ]
+    ],
+    [
+      10,
+      "100644",
+      "94a59d32bea34cb0abb036ddff2adebeb576b267",
+      12320,
+      "41d03feca021d58ce8b826a1646094311b961019fe3e437fca577fb8176d40fc",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      11,
+      "100644",
+      "60732f21bcb4e8d9e5b4f96f6038d5d1b6c63ff9",
+      3289,
+      "ff3fd0170418813a798a8dc6ad4a104bd2be37abedef73d0549706065b900815",
+      [
+        [
+          0,
+          "before"
+        ]
+      ]
+    ],
+    [
+      11,
+      "100644",
+      "73cda02534250d69395f7a2014574ee422538ce9",
+      7104,
+      "858ebd21653c536899be80953a2dad2589ec9e5d7d4eb95e7b81d92afcfc6ccd",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      12,
+      "100644",
+      "bdec5b170573deb317d02d921ed54b889bf293be",
+      12539,
+      "09844fea861cf658f1200c4467ce4e2042b676228eff2ad03707b3dc754fd6a1",
+      [
+        [
+          0,
+          "before"
+        ]
+      ]
+    ],
+    [
+      12,
+      "100644",
+      "b18629d9d0849e17806d315a91ff2b298c379267",
+      23981,
+      "040397566e755393d5d3e90f813ea50f3423179dcb8f094ff8b2f2b9ba616a69",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      13,
+      "100644",
+      "f5c0149d79a4770372da3647ce45f463496b1ea9",
+      13798,
+      "08163cb8ea941dd8201cff3f7bdcdecd3d1707cb6815f66e64d422ea639d9ece",
+      [
+        [
+          0,
+          "before"
+        ]
+      ]
+    ],
+    [
+      13,
+      "100644",
+      "98817a51a365f1d1b97fd44d8afb28052f2d4e14",
+      16785,
+      "e09749a55c6f9109b8be268b384932a62c7d75bee4563489990135e9eb2ab4e9",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      15,
+      "100644",
+      "45f9d4aa2a9856d2432b97b2ea5b87bd4e777a21",
+      1219,
+      "740396286f1b6db8e2bc49904a9a4d3cdea6db05bd348c5985059b2c158cdcc5",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      16,
+      "100644",
+      "96c8509cb1985bc1e3b66834230538f76b426fa0",
+      404,
+      "d687c8164bcd8ee87b760508a869c3da3428dcfbac2da84a0eabf75f5740c755",
+      [
+        [
+          0,
+          "before"
+        ]
+      ]
+    ],
+    [
+      16,
+      "100644",
+      "75dda822f4ef6eac1e15366974f722edf5332781",
+      468,
+      "854978f8b89813ce1f9ddf45a06adc1f14fe00f2c989b2465e4e3ece73600ed0",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      17,
+      "100644",
+      "6a2b57232edb2b3b2f934c312b3b3a9b71146caf",
+      24654,
+      "5c300b4400b2e8afa14e1f6b4d87e20aa64bdcffc83dded1178cd3a9e3bdbf12",
+      [
+        [
+          0,
+          "before"
+        ]
+      ]
+    ],
+    [
+      17,
+      "100644",
+      "40c5e4ce5280bd427570e9c428dd554cfe8a211e",
+      24704,
+      "6cf6abae772b50f2cbd4ac158c0df787a8242464bc667cd151b27224c6911c90",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      18,
+      "100644",
+      "9118df09f1ec2f569b037aa1dda18131c7ae1fe0",
+      211244,
+      "d6b5943a4476ae634badbcd8cca72d75faea08e12a5c86ca8fc06c88cb2ddc8c",
+      [
+        [
+          0,
+          "before"
+        ]
+      ]
+    ],
+    [
+      18,
+      "100644",
+      "9b07241f5940e018f02fb5c12e0073777785e977",
+      212548,
+      "ace59570e1b1005a1f649231e5f51ea9e9715ad077e92368d55ee071014ea201",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      19,
+      "100644",
+      "b70593785f90b6669315e38769406e05eabbdb5a",
+      13300,
+      "7ca8f39b9f658de93f2e32e78086cc7a68b8c8704c430369b95c9b3626ef24f4",
+      [
+        [
+          0,
+          "before"
+        ]
+      ]
+    ],
+    [
+      19,
+      "100644",
+      "0e8525af97039711f715fccc1afead7fa3121ef2",
+      18137,
+      "d24bf172b50d6eee456fde1f39d2e7d72932e4ae4c34978d5543281f85464ca2",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      20,
+      "100644",
+      "1e2b49fba38bdf10a0a451c7f241522178bbe369",
+      6056,
+      "5f9af75b787fae99397c0dfdb14af2d055e3fc7e92a51019d8143b36ef8eab48",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      21,
+      "100644",
+      "2a86e30aa6fecbded24256acca791c1b9383457d",
+      9889,
+      "b8ef4c7a767e69058b9d0249250d5982305dc7cf33c4fb0bcb76022c358c02f0",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      22,
+      "100644",
+      "40a94527d4b54c3a27fd735d14a9e1c10790b125",
+      12044,
+      "0fcfdaa21d1d4eaffe1f71f1e030f0fb84042d90ebe036447155e52d7ac431c2",
+      [
+        [
+          0,
+          "before"
+        ]
+      ]
+    ],
+    [
+      22,
+      "100644",
+      "3e811dc1581203486dd9f3fa319c68a3713df9d0",
+      13726,
+      "e77c0f2c564381b279c30b4f635ce47f39c2d1eca3498ec4f2954b4371f494c1",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      24,
+      "100644",
+      "067843e6494e600f7fab1dc96dfdb331933d1bb8",
+      158550,
+      "92de217c6e9db789ddf65e969bd04bbc6d6995c5883f4b194d1d84b202763a3b",
+      [
+        [
+          0,
+          "before"
+        ]
+      ]
+    ],
+    [
+      24,
+      "100644",
+      "ecc00a86a8c60b70ad6da9678a247966846c5861",
+      161017,
+      "51b68a06d59519f7e99f53eb3919a8abb5086fce1468ae5cf1f22d2ee8b97f2e",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      25,
+      "100644",
+      "d4a4b1cd9cbfc8520213b39f61edd3ab3107a3c2",
+      1776,
+      "e08ec8f070ba551d4d51a295e189a7f834bd83800194b806e5ed1918a9462f85",
+      [
+        [
+          0,
+          "after"
+        ]
+      ]
+    ],
+    [
+      5,
+      "100644",
+      "074e3fa53b1ba0bb4523dc827eef02ad8a5bfaa4",
+      1680,
+      "df0550f88a57cc2899eed33dc3bfa38a46871bd9849ace01db4e9c210f365388",
+      [
+        [
+          1,
+          "after"
+        ]
+      ]
+    ],
+    [
+      6,
+      "100644",
+      "0e8f726f7fa560b685c94480d7d65724f5f27177",
+      2200,
+      "6ee0b6b8d70ef4922cf16cb1d5f002cb4646b7aad307d7e78886b94f7c283398",
+      [
+        [
+          1,
+          "after"
+        ]
+      ]
+    ],
+    [
+      7,
+      "100644",
+      "8780d98cfebd3b1f2b6061c843b7cbe7fcf30dc0",
+      12917,
+      "bc233db96502f18d8d97fc12c63ba6ef9e7c1f7be7b4c78bd987ca65b1b1b54a",
+      [
+        [
+          1,
+          "before"
+        ]
+      ]
+    ],
+    [
+      7,
+      "100644",
+      "d902324e03b972ce2251fcb4aef63ae648406d53",
+      12944,
+      "8be363db42ad8acda59d31deba342daded33679c985f7fae08305c0c4c53f0d8",
+      [
+        [
+          1,
+          "after"
+        ],
+        [
+          2,
+          "before"
+        ]
+      ]
+    ],
+    [
+      14,
+      "100644",
+      "103f90126b00a9c192afab8e3484020daef998d9",
+      23836,
+      "9e10f8cdbc54f16145cd411949fdada13199f9fbf12e8e02a7f0412feb3441bf",
+      [
+        [
+          1,
+          "before"
+        ]
+      ]
+    ],
+    [
+      14,
+      "100644",
+      "6a8b323060976af2a8953ea2db899a6f0386250a",
+      24088,
+      "4e2470b3dc1665be65e72d46cadc0feb45fe0298cd21590c1b9f2cf7e34cd65e",
+      [
+        [
+          1,
+          "after"
+        ],
+        [
+          2,
+          "before"
+        ]
+      ]
+    ],
+    [
+      1,
+      "100644",
+      "ccf7eb69d0d33850b47a816192b66f5700f337f4",
+      5911,
+      "510cdc6d1bb9685fea7c2f94d79b0962e240cf8efd19cdbc382068b51078e295",
+      [
+        [
+          2,
+          "after"
+        ]
+      ]
+    ],
+    [
+      3,
+      "100644",
+      "01ccc1398e49fdd01cfdb48cff2b62b4d25e8119",
+      9312,
+      "4a4c14308918a753087e0adc97ce4cd7f494a873a77ac214bb5bc5c369773380",
+      [
+        [
+          2,
+          "after"
+        ]
+      ]
+    ],
+    [
+      4,
+      "100644",
+      "9e73c4490e844b5ddabd5194db11f94f7b26b0a1",
+      10660,
+      "47fed7be86fe1a5a33d9cca142217b66d1b33d7d2345b02b01569bf4b4390ffd",
+      [
+        [
+          2,
+          "after"
+        ]
+      ]
+    ],
+    [
+      7,
+      "100644",
+      "009729cba4eaa6483fce0e1ae2f4ff637ac28ea8",
+      13242,
+      "6f426236095fc94beaef485698100d27e738123e810bf18876b18d136322d197",
+      [
+        [
+          2,
+          "after"
+        ]
+      ]
+    ],
+    [
+      14,
+      "100644",
+      "f881d7c4d20a189d781977da09237f8c82dc4012",
+      24439,
+      "9cbf7ebd1be6c93bbee336c56a020861f85e295778683a729aa8eceaddbd1ecb",
+      [
+        [
+          2,
+          "after"
+        ]
+      ]
+    ],
+    [
+      26,
+      "100644",
+      "c4240443046f5f951905863ee7296da8d4c40485",
+      44120,
+      "ad9dcd54a1ead4ff4213b3e82bb1e3bdbf2210b8a7a5e4190c8da2cc46074394",
+      [
+        [
+          2,
+          "before"
+        ]
+      ]
+    ],
+    [
+      26,
+      "100644",
+      "7f4cc1f1b19379e7907fb689200c6f4348b40d76",
+      44429,
+      "858c8a75e98ac9abc3180bc07f9b31a22dc0b3619de7094ee1e7e2cb4ed12c63",
+      [
+        [
+          2,
+          "after"
+        ]
+      ]
+    ],
+    [
+      27,
+      "100644",
+      "009edb130fe90c37a5009c85e6e10becb24dbd16",
+      1422,
+      "9565bc951de6c6513c10e9debe2338817845c05ad06fbeb411d2a0b9f81241ad",
+      [
+        [
+          3,
+          "after"
+        ]
+      ]
+    ],
+    [
+      28,
+      "100644",
+      "bd6135c4020130fe363890b7ccf3a546c0bb54f2",
+      23669,
+      "692e00940ad77b95db40ab52b05ba71d3a238f7fb3d9d912cc80c4d0d4535b6c",
+      [
+        [
+          3,
+          "after"
+        ]
+      ]
+    ],
+    [
+      29,
+      "100644",
+      "298d8312088c08ec675af6e211365e7ee3b53c99",
+      20070,
+      "997a3608fd636f77a46f516e94b505fb04c8e6f996dd4d54d1d9bae38e5a7428",
+      [
+        [
+          3,
+          "after"
+        ]
+      ]
+    ],
+    [
+      30,
+      "100644",
+      "1c5fbbc3efbca1fb584e133199261102f1dc8227",
+      386,
+      "85097e55af0a847f9e92753c0717bb0f03230015c9acefe0ecbfc9f4f2e1779a",
+      [
+        [
+          3,
+          "after"
+        ]
+      ]
+    ],
+    [
+      31,
+      "100644",
+      "fc961b19b91ee59a223a16159a66b57cca6d96f7",
+      3455,
+      "11fb05e2db41f2274027bc5f743f5edadd729ef32f41669c1319de14cd01c5f5",
+      [
+        [
+          3,
+          "after"
+        ]
+      ]
+    ],
+    [
+      2,
+      "100644",
+      "a3d477851e9b3e60817e1cb626e865ed55ffd7c4",
+      36857,
+      "d9fecb6dcf7896541727573b564c697223ec06e4fa082d7c1e3336f32a1fa9fe",
+      [
+        [
+          4,
+          "after"
+        ]
+      ]
+    ]
+  ],
+  "reconstruction": {
+    "paths": "Path indices refer to this document's paths array. Occurrence node indices refer to original_nodes. For after, revision is that original commit; for before, revision is the listed original parent.",
+    "file_bytes": "git show <revision>:<path>; confirm git hash-object equals the recorded blob, byte count and SHA256.",
+    "object_bytes": "git cat-file blob <blob> reconstructs original_versions and final paths[].after bytes retained by the genuine original parents and integrated tree. Intermediate private review bytes are evidence inputs, not additional publication ancestors.",
+    "current_source": "source_tree pins the 27 final source paths plus the separately reviewed A79 inert retention index, before this Notes index. Every paths[].after pin names the actual integrated source. The source-review tree and its intermediate afterimages are separately identified in root_integration.",
+    "complete_review": "This index records source/history disposition and root qualification separately. Complete reports are pinned below; root changes do not rewrite the frozen review results."
+  },
+  "original_terminal_controls": {
+    "helper_paths": 4,
+    "helper_edit_records": 20,
+    "helper_occurrences": 45,
+    "original_test_files": 8,
+    "original_test_functions": 32,
+    "final_test_functions": 33,
+    "original_assertions": 172,
+    "final_assertions": 176,
+    "literal_assertion_operand_changes": 1,
+    "manual_ensure": 44,
+    "manual_bail": 5,
+    "current_edits": 26,
+    "execution": false
+  },
+  "original_control_lineage": {
+    "all_original_versions": 49,
+    "control_versions": 14,
+    "parent_edge_control_deltas": 9,
+    "full_report_sha256": "ecf6b210623889502deee2c211419a702e5ff92914d67cde2d694292fa5dfc37",
+    "full_report_bytes": 119368,
+    "V1_V2_expectations_not_equated": true
+  },
+  "normal_merge": {
+    "steps": [
+      {
+        "exit_code": 1,
+        "normal_tree": "8cec1ce249488e2c97525e336981a76a376db53c",
+        "resolved_tree": "0ef2276372bcbfc2c55998d216d0ca44e0dcb857",
+        "conflicts": [
+          "codex-rs/hepta-agentd/BUILD.bazel",
+          "codex-rs/hepta-memory/src/local_lease_outbox.rs"
+        ],
+        "all_path_disposition_count": 31,
+        "actual_resolution_count": 19
+      },
+      {
+        "exit_code": 0,
+        "normal_tree": "4d203a489d1a4e35b59815e2449fa4ab5a2528b9",
+        "resolved_tree": "2179760baf03e76860ad4d7fde963a967869aacf",
+        "conflicts": [],
+        "all_path_disposition_count": 1,
+        "actual_resolution_count": 1
+      }
+    ],
+    "all_path_dispositions": 32,
+    "actual_resolution_count": 20,
+    "private_preview_not_a_publication_parent": true
+  },
+  "frozen_guard_input": {
+    "file": "exact-frozen-guard-sets.json",
+    "bytes": 256390,
+    "sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221"
+  },
+  "guards": {
+    "actual": {
+      "original_ancestor_hits": 0,
+      "new_original_hits": 0,
+      "base_inherited_hits": 5,
+      "union_inherited_hits": 5,
+      "full_inherited_hit_sets_unchanged": true
+    },
+    "pending": {
+      "original_ancestor_hits": 0,
+      "new_original_hits": 0,
+      "base_inherited_hits": 7,
+      "union_inherited_hits": 7,
+      "full_inherited_hit_sets_unchanged": true
+    },
+    "preserved": {
+      "original_ancestor_hits": 0,
+      "new_original_hits": 0,
+      "base_inherited_hits": 4,
+      "union_inherited_hits": 4,
+      "full_inherited_hit_sets_unchanged": true
+    },
+    "conservative": {
+      "original_ancestor_hits": 0,
+      "new_original_hits": 0,
+      "base_inherited_hits": 15,
+      "union_inherited_hits": 15,
+      "full_inherited_hit_sets_unchanged": true
+    }
+  },
+  "superseded_findings": [
+    "The earlier owner query lacked an explicit selected-operation join in the verified snapshot. The adopted peer supplement adds that exact join without rewriting the historical operation_digest or requiring an old fence to equal a new owner's fence.",
+    "Four original fixture helper files now propagate helper errors, with one mapped JSON parse operand change. Original control predicates remain; no lint allow or skipped control was added.",
+    "Prior static/source receipts and original failure receipts remain immutable. Root's later formatting or compilation cannot be backdated into this source-only proposal."
+  ],
+  "retained_failure_boundaries": [
+    "The first private normal-merge setup failed before source writes because a bare private index used force-remove; the failure receipt remains. A separate corrected native normal merge preserved actual exit 1 for the two original content conflicts.",
+    "An earlier transform-input serialization artifact had trailing literal escape text. Original postimages were unchanged; the corrected input and erratum are separate pinned evidence.",
+    "Original 507b reported isolated test/Clippy results and harness lock differences are historical only. No current execution or authority is inferred.",
+    "The root's first explicit native_lifecycle Clippy invocation failed with actual 101 for direct SQLx Connection::connect_with. The final source routes the same read-only observation through the existing shim and compiles without a lint exemption."
+  ],
+  "complete_evidence": [
+    {
+      "id": 0,
+      "file": "complete-semantic-review.json",
+      "bytes": 57262,
+      "sha256": "6efeb4f8cf66c4595ff6f8abda0f2bece904c5f3ada54f6c9aecebbfb956f2b2"
+    },
+    {
+      "id": 1,
+      "file": "complete-original49-version-to-semantic-disposition.json",
+      "bytes": 37104,
+      "sha256": "c1da23938bd7ff1d203cd453b5d8c2fcf9b67078fdfedb44145dc156303eacbd"
+    },
+    {
+      "id": 2,
+      "file": "complete27-source-pre-and-postimage-bindings.json",
+      "bytes": 21447,
+      "sha256": "eb0fb96eb87220414af08bdf399365bf23db03aa26eede9292a33bc07c27a27c"
+    },
+    {
+      "id": 3,
+      "file": "complete-final-source-and-normal-proof.json",
+      "bytes": 30784,
+      "sha256": "927faf3c2285eb260b42cecdec428104bf43711a88c2d91c2432b2b276fbe86a"
+    },
+    {
+      "id": 4,
+      "file": "complete-currentfaca-source.patch",
+      "bytes": 190231,
+      "sha256": "7793edd87db925b8a8803e1bdc0490598d0b401e6973e6681f97ab4eadb5a3e8"
+    },
+    {
+      "id": 5,
+      "file": "five-original-history.pack",
+      "bytes": 196624,
+      "sha256": "2a53fa4ed70ab9b884d6bc7f22b8947986d320ff8b9fc88329695f96d6936d9d"
+    },
+    {
+      "id": 6,
+      "file": "complete-control-source-and-inverse-proof.json",
+      "bytes": 109386,
+      "sha256": "57a00c4671445fb1bfe36f8eaa29e5fb92591f3d44cc2fd92190057b354b5280"
+    },
+    {
+      "id": 7,
+      "file": "complete-original-control-versions-and-parent-edge-deltas.json",
+      "bytes": 119368,
+      "sha256": "ecf6b210623889502deee2c211419a702e5ff92914d67cde2d694292fa5dfc37"
+    },
+    {
+      "id": 8,
+      "file": "complete-defensive-static-peer-review.json",
+      "bytes": 61141,
+      "sha256": "a775a92690c1862082a2a40579c58d29ad77e657ccaeddfabc16c9322192aa2c"
+    },
+    {
+      "id": 9,
+      "file": "complete-native-patch-proof.json",
+      "bytes": 23033,
+      "sha256": "282339e181e0d08670086d39c3edc9a8caea0b0ebc1208f9110b0bf09a284d2d"
+    }
+  ],
+  "registration_boundary": {
+    "cargo_manifests_and_locks_unchanged": true,
+    "BUILD_changes": "Only the two exact Notes JSON compile-data entries are added; current registrations and V1 data remain.",
+    "manual_example_explicit_bazel_target": false,
+    "existing_qualification_runner_selects_notes_host_tests": false
+  },
+  "current_owner_boundary": {
+    "mandatory_three_role_ControlRequired_retained": true,
+    "new_controlled_envelope_route": false,
+    "new_production_issuer": false,
+    "new_signing_authority": false,
+    "legacy_unbound_terminal_events_upgraded": false,
+    "metadata_ack_is_effect_execution": false
+  },
+  "source_review_semantic_groups": {
+    "notes_v2": {
+      "original_commit": "0adaca4375fdfefe0fbae7f1cb7f25c437360c6e",
+      "capability": "Recover the exact Notes application receipt through the original durable writer, without resending the effect. V2 bootstrap transfers an anonymous effect stream and a separate recovery datagram in one validated two-descriptor offer; attachment acknowledgement is not application completion.",
+      "current_adaptation": "The current fair reconciliation cursor, HOS2 owner route, dispatch claims, protected authority validation, complete typed terminal journal and active-effect FinalUse guard remain. Notes settlement uses the current transaction and full terminal envelope; the original bare receipt journal is not restored.",
+      "owner_snapshot": "After immutable request construction, the owner opens one transaction and verifies current lease, complete event chain, outbox pairing and ledger rows. Its selected terminal query additionally joins the exact operation row with destination, semantic digest and payload digest in that same snapshot. After the final database awaits, the original live authority verifier runs synchronously immediately before metadata-only ACK.",
+      "historical_digest": "The retained event's historical operation_digest is parsed and preserved. It is not replaced by a recovered owner's digest or described as a new dispatch claim. A full current committed envelope and exact Applied receipt are required; a bare legacy applied payload is not upgraded into retirement permission.",
+      "limits": [
+        "Unknown and incomplete recovery remain unresolved; loss of a response never permits redispatch.",
+        "Receipt ACK failure does not undo a committed source result, and ACK retries only metadata for the latest applicable exact incarnation.",
+        "The current signed-grant route returns ControlRequired for a mandatory three-role owner before nonce or revocation mutation; no new controlled-envelope route or production issuer is supplied.",
+        "Socket timeouts are remaining I/O budgets, not guaranteed Tokio cancellation or a hard total return instant.",
+        "GUI and mixed/fault/timeout controls are retained as source and have not run."
+      ]
+    },
+    "worker": {
+      "original_commit": "6934408f898f411290be2932e8c2923dfaef9504",
+      "capability": "Keep the one owned semaphore permit inside the blocking grant-provider closure. Cancelling an async waiter cannot make capacity reusable while the original synchronous provider still runs.",
+      "current_adaptation": "One shared worker is installed on the existing host and used at both existing grant request sites. Recovered source anchor, identity, lease, generation, capability, reauthorization and FinalUse entry remain; provider cancellation or new authority is not introduced.",
+      "limits": [
+        "The provider must independently bound synchronous work.",
+        "The historical isolated issuer harness did not execute the worker cancellation control.",
+        "The worker control is source-only in this review."
+      ]
+    },
+    "issuer": {
+      "original_commit": "2ef1e31b06f60cc74899befffaa3b80927d9349e",
+      "capability": "Linux-only bounded transport over a host-supplied already connected private UnixStream with exact independently pinned UID/PID. The constructor validates peer and bounded timeout; request/response framing is limited to 16 KiB/64 KiB and one try-locked exchange.",
+      "failure_semantics": "Malformed, partial, mismatched or uncertain exchange permanently closes that channel; no discovery, connection, reconnect or retry is added. A complete denial leaves the channel usable. Unsigned reply revocations are not applied.",
+      "authority_boundary": "A matching body and signature shape are not authority. The existing FinalUse owner still validates signature, time, binding, nonce, revocation and admission. No signing key, trusted clock, durable frontier, production issuer, billing meter, CLI default or legacy-domain authorization is fabricated.",
+      "controls": "Seven original controls remain. Four fallible helpers propagate errors; only calls inside existing test functions assert those results. One JSON parse operand changes unwrap() to ?, with the complete expected request and size check unchanged."
+    },
+    "historical_evidence": {
+      "original_commit": "507b46749dea0cece820c4997208f20464362d75",
+      "disposition": "All five original evidence files remain only in genuine original history, reconstructible by commit/path/blob. They are not copied into the current qualification tree.",
+      "independent_bindings": "Eight original source pins and 34 Contracts pins were statically bound. The isolated harness lock contains 77 registry identities; 32 exact identity/checksum differences from the original workspace are retained. This is not resolver execution or lock equivalence.",
+      "limits": [
+        "Original seven-test and Clippy zero statuses remain original reported receipts, not current validation.",
+        "Unprovided isolated harness input bytes remain external/hash-only; static digests do not fabricate missing artifacts.",
+        "No historical program, generator, test, network fixture, model or issuer was executed."
+      ]
+    },
+    "manual_example": {
+      "original_commit": "774d1b4cb130cc48f559ecf415fd17ec9a919996",
+      "capability": "Retain the complete opt-in manual native lifecycle example using actual current FleetRegistry, Supervisor and Agentd APIs, lease/generation owners and real process handles.",
+      "adaptation": "The current Drain route keeps the write half open while reading its complete response. Remove only the original writer.shutdown().await? and add explanatory comments; retain all 44 ensure expressions, five bail expressions, 2-second timeout, frame bound, identity and lifecycle event checks.",
+      "limits": [
+        "No explicit current Bazel example target exists; earlier gate results do not prove compilation of this example.",
+        "No example or process/socket fixture was run.",
+        "Linux pidfd and Darwin audit-token/kqueue boundaries were read; no raw PID fallback is added."
+      ]
+    }
+  },
+  "source_review_semantics_and_qualification_limits": [
+    "Static source/history proof only: no Rust compile, formatter, lint, test, GUI, model, device, race, fault, socket or timeout control ran in this review.",
+    "The true family has five original commits, 31 changed paths and 49 original parent-edge path/mode/blob versions. The older 63 inventory count includes 14 current/context versions.",
+    "Current signed-grant Notes entry still returns ControlRequired for a mandatory three-role owner before nonce or revocation mutation. No controlled-envelope route or default producer is added.",
+    "A production issuer, trusted keyring, protected clock, durable external frontier and authenticated current recovery/revocation state remain independent host inputs.",
+    "Recovery observes or acknowledges receipt metadata only. Unknown stays unresolved; an ambiguous effect remains fenced and is not retried.",
+    "Retirement requires a full current committed terminal envelope. A bare legacy applied-event payload is not upgraded to permission or success.",
+    "The original observation operation_digest is retained as historical evidence; it is not a new recovered-owner grant or reauthorization.",
+    "The selected operation and terminal event are bound in the same verified SQLite snapshot. After all DB awaits, a required synchronous live-authority check precedes metadata ACK. No FinalUse read guard or atomic exclusion of revocation during ACK is claimed.",
+    "The source commit and external metadata ACK are not one distributed transaction; failed ACK leaves the durable Committed result intact for a metadata-only retry.",
+    "Remaining socket I/O budgets are not hard async cancellation. Cancelling a worker waiter does not stop the synchronous provider and cannot release its occupied permit.",
+    "Existing Bazel runtime::tests::qualification_ selection does not select the Notes host tests. Compile-data/module registration and earlier gate PASS do not prove Notes runtime qualification.",
+    "External GUI controls remain ignored as originally declared. The manual example has no explicit current Bazel target; neither execution nor compilation is claimed.",
+    "507b isolated test/Clippy receipts remain original source-profile claims. The isolated lock's 77 registry identities have 32 recorded differences from the original workspace; no current lock equivalence is claimed.",
+    "All 172 terminal-original assertion predicates/order remain; one helper JSON parse operand changes unwrap() to ? explicitly. The additional codec fixture contributes four assertions and remains unexecuted.",
+    "The original V2 change alters earlier V1 descriptor assumptions and lost-reply expectations. All 14 original control versions/9 parent edges remain, without claiming old and new expectations are equivalent.",
+    "Current Cargo manifests and Cargo/Bazel locks are unchanged. No branch cleanup or protected-ref action is part of this proposal.",
+    "Inherited base guard hits remain 5 actual / 7 pending / 4 preserved / 15 conservative. The original 33,928-ancestor family and five new nodes have zero hits; inherited protection is not released."
+  ],
+  "source_review_execution": {
+    "git_and_static_text_hash_only": true,
+    "source_programs_executed": false,
+    "formatter": false,
+    "compiler": false,
+    "tests": false,
+    "fixtures": false,
+    "models": false,
+    "devices": false,
+    "shared_worktrees_or_refs_changed": false
+  },
+  "root_integration": {
+    "source_review": {
+      "index": {
+        "file": "SOURCE_RETENTION.json",
+        "bytes": 54139,
+        "sha256": "858fc0ccb71f38a065b29d01cd1ab48c4c608ed65ce40f897ee57f63a7dbe2e6",
+        "blob": "a0b962232f5a14ff34164d272dca2b70688abff0",
+        "mode": "100644",
+        "repo_path": "qualification/main-consolidation/notes-recovery-grant-five-retention-7e588/SOURCE_RETENTION.json"
+      },
+      "frozen_source_tree": "2179760baf03e76860ad4d7fde963a967869aacf",
+      "semantic_report": {
+        "file": "complete-semantic-review.json",
+        "bytes": 57262,
+        "sha256": "6efeb4f8cf66c4595ff6f8abda0f2bece904c5f3ada54f6c9aecebbfb956f2b2"
+      },
+      "native_report": {
+        "file": "complete-publication-native-proof.json",
+        "bytes": 27774,
+        "sha256": "d806423d4f367df15c32fc9ecc1b99f30cb214a9b6b067f3f856df5d2a005fa0"
+      },
+      "meaning": "The preceding source_review_* fields and normal_merge describe this frozen static phase. They do not assert that later root compilation or the benign codec test was absent."
+    },
+    "combined_publication": {
+      "base_commit": "faca0fa9009d4d5b747c0cd44a01d26ff860f7cc",
+      "qualified_source_tree": "0314d3ca8873f2e3a056028b2772c2a577bedb95",
+      "ordered_real_parents": [
+        "faca0fa9009d4d5b747c0cd44a01d26ff860f7cc",
+        "507b46749dea0cece820c4997208f20464362d75",
+        "774d1b4cb130cc48f559ecf415fd17ec9a919996",
+        "5805e37161390382d94de5012ebb58112a19cfae"
+      ],
+      "new_originals": [
+        "0adaca4375fdfefe0fbae7f1cb7f25c437360c6e",
+        "1078ad4e68db15221888fed6628d70febf52f183",
+        "1a5bbeda7804ed2f30df8fd65b40d9a97b423135",
+        "2ef1e31b06f60cc74899befffaa3b80927d9349e",
+        "507b46749dea0cece820c4997208f20464362d75",
+        "5805e37161390382d94de5012ebb58112a19cfae",
+        "6934408f898f411290be2932e8c2923dfaef9504",
+        "774d1b4cb130cc48f559ecf415fd17ec9a919996",
+        "a79fff2db17d659db912cf2aa0f29b935e8ee20a"
+      ],
+      "original_count": 9,
+      "base_ancestors": 59488,
+      "parent_union_ancestors": 59497,
+      "source_paths": 27,
+      "inert_indices": 2,
+      "notes_family_scope": "scope and original_nodes describe the five Notes originals only; the other four originals belong to the separate supervisor-abort retention index."
+    },
+    "source_adjustments": [
+      {
+        "path": "codex-rs/hepta-agentd/examples/native_lifecycle.rs",
+        "reviewed_after": {
+          "mode": "100644",
+          "blob": "d5af3310ac48c962d3284010e4e94f894e29a641",
+          "bytes": 36988,
+          "sha256": "0ab35d5c1040b373de00bca8657d7aaaea0e21a00885406772fbd45f6704eda5"
+        },
+        "final_after": {
+          "mode": "100644",
+          "blob": "763f2b4f6556c8022795d97715220f8a398f7e67",
+          "bytes": 37287,
+          "sha256": "158c6203fe2ff374d6705cd3e910ccbdb05792992af6903b7ae43def88372050"
+        },
+        "reason": "Use the existing codex-state read-only SQLite shim; retain explicit query-only and 5000 ms busy timeout on one acquired connection, all assertions and close error propagation. Then apply rustfmt."
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+        "reviewed_after": {
+          "mode": "100644",
+          "blob": "b96fbd1dc3fa527148aacf88baa55d15b77f77ca",
+          "bytes": 213897,
+          "sha256": "b98e652282023aeff8e0bb9773a5085d3fcbbb9a7df352c321b971bdf361e862"
+        },
+        "final_after": {
+          "mode": "100644",
+          "blob": "2fc342b33db5787701fbf3fd200ccec5318cd4cd",
+          "bytes": 213881,
+          "sha256": "696472f8417136bb144024f16ad09c6371d371651fdc47f80c0b1a3a756335a6"
+        },
+        "reason": "Reviewed rustfmt layout changes only."
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_notes_owner.rs",
+        "reviewed_after": {
+          "mode": "100644",
+          "blob": "8c156341bde86e0a794f04ca607c2635b58b9774",
+          "bytes": 8250,
+          "sha256": "5b0c101a5be7e9d5477e1fb8c08c385e4c8c8e4da05346a46aef48a89d1d962c"
+        },
+        "final_after": {
+          "mode": "100644",
+          "blob": "4a2b529516fee5e030fca4ff83e17ac1efe6d811",
+          "bytes": 8238,
+          "sha256": "aa76d1f1342ee42a1dac03294da4a11fba76f6b22cae81ed69479196fcf4b163"
+        },
+        "reason": "Reviewed rustfmt layout changes only."
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_terminal_journal.rs",
+        "reviewed_after": {
+          "mode": "100644",
+          "blob": "2803b2417a790cd3501b73e8b65601c581b6b167",
+          "bytes": 6589,
+          "sha256": "f12f178683d3d6bf478c3722259cc92a4e519349de9436b80e97a216dbdb90f6"
+        },
+        "final_after": {
+          "mode": "100644",
+          "blob": "79cd087424b857ab13be4430171762bd5ea627f3",
+          "bytes": 6541,
+          "sha256": "3fa19e9b07a4b868827281cbb14e600de4bf52e291bb5f2eae113e8fbe4b1bab"
+        },
+        "reason": "Reviewed rustfmt layout changes only."
+      }
+    ],
+    "initial_compilation": {
+      "source_tree": "13927e0acba297a98ea90823aa977761ea19573c",
+      "platform": "aarch64-apple-darwin",
+      "commands": [
+        {
+          "name": "fmt",
+          "argv": [
+            "just",
+            "fmt"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 0.668,
+          "stdout": {
+            "file": "fmt.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "file": "fmt.stderr",
+            "bytes": 163,
+            "sha256": "6eebe5496b2bb872728334383135f400a478fd4b76f64d9b1fecfe45be4b9fd4"
+          },
+          "source_changes": {
+            "file": "fmt-source-changes.patch",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "clippy-fix",
+          "argv": [
+            "just",
+            "fix",
+            "--locked",
+            "-p",
+            "codex-hepta-memory",
+            "-p",
+            "codex-hepta-agentd",
+            "--",
+            "-D",
+            "clippy::correctness",
+            "-D",
+            "clippy::await_holding_lock",
+            "-D",
+            "clippy::await_holding_invalid_type"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 72.453,
+          "stdout": {
+            "file": "clippy-fix.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "file": "clippy-fix.stderr",
+            "bytes": 74769,
+            "sha256": "45352857f0da14a7954116516a09223b6a64fdc9b16678e09f1c140ceef5bf3e"
+          },
+          "source_changes": {
+            "file": "clippy-fix-source-changes.patch",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "clippy-nonfix-repository-policy",
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "--tests",
+            "-p",
+            "codex-hepta-memory",
+            "-p",
+            "codex-hepta-agentd",
+            "--",
+            "-D",
+            "clippy::correctness",
+            "-D",
+            "clippy::await_holding_lock",
+            "-D",
+            "clippy::await_holding_invalid_type"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 75.022,
+          "stdout": {
+            "file": "clippy-nonfix-repository-policy.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "file": "clippy-nonfix-repository-policy.stderr",
+            "bytes": 86364,
+            "sha256": "b0731f3eda08d566f7969ae645ae98203c2096ba95b2de7e4a8b07b974d97b5f"
+          },
+          "source_changes": {
+            "file": "clippy-nonfix-repository-policy-source-changes.patch",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "native-lifecycle-example-compile",
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "-p",
+            "codex-hepta-agentd",
+            "--example",
+            "native_lifecycle",
+            "--",
+            "-D",
+            "clippy::correctness",
+            "-D",
+            "clippy::await_holding_lock",
+            "-D",
+            "clippy::await_holding_invalid_type"
+          ],
+          "exit_code": 101,
+          "duration_seconds": 1.671,
+          "stdout": {
+            "file": "native-lifecycle-example-compile.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "file": "native-lifecycle-example-compile.stderr",
+            "bytes": 54091,
+            "sha256": "2f223bd97a6f54306e9042b242f7dd8d5324986b4f9191678e907bbe8a034e2c"
+          },
+          "source_changes": {
+            "file": "native-lifecycle-example-compile-source-changes.patch",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ],
+      "receipt": {
+        "file": "root-notes-nine-history-after-format-compile-v3185/receipt.json",
+        "bytes": 5320,
+        "sha256": "ff2c37ff58ff6326b4096766c05a8b96f86ef355b32e6dc612cfbbb4860dae8c"
+      },
+      "result": "The first three commands passed. The example then failed with actual 101 on the prohibited direct SQLx connection; this failure is retained."
+    },
+    "final_compilation": {
+      "source_tree": "0314d3ca8873f2e3a056028b2772c2a577bedb95",
+      "platform": "aarch64-apple-darwin",
+      "commands": [
+        {
+          "name": "fmt",
+          "argv": [
+            "just",
+            "fmt"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 0.645,
+          "stdout": {
+            "file": "fmt.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "file": "fmt.stderr",
+            "bytes": 163,
+            "sha256": "6eebe5496b2bb872728334383135f400a478fd4b76f64d9b1fecfe45be4b9fd4"
+          },
+          "source_changes": {
+            "file": "fmt-source-changes.patch",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "clippy-fix",
+          "argv": [
+            "just",
+            "fix",
+            "--locked",
+            "-p",
+            "codex-hepta-agentd",
+            "--",
+            "-D",
+            "clippy::correctness",
+            "-D",
+            "clippy::await_holding_lock",
+            "-D",
+            "clippy::await_holding_invalid_type"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 70.175,
+          "stdout": {
+            "file": "clippy-fix.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "file": "clippy-fix.stderr",
+            "bytes": 74769,
+            "sha256": "42669d0414ebab529255616901363fb207bd0edbe92be3d157473d3a70cdc29e"
+          },
+          "source_changes": {
+            "file": "clippy-fix-source-changes.patch",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "native-lifecycle-example-compile",
+          "argv": [
+            "cargo",
+            "clippy",
+            "--locked",
+            "-p",
+            "codex-hepta-agentd",
+            "--example",
+            "native_lifecycle",
+            "--",
+            "-D",
+            "clippy::correctness",
+            "-D",
+            "clippy::await_holding_lock",
+            "-D",
+            "clippy::await_holding_invalid_type"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 66.729,
+          "stdout": {
+            "file": "native-lifecycle-example-compile.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "file": "native-lifecycle-example-compile.stderr",
+            "bytes": 76546,
+            "sha256": "64ca0bb9900735d5e039b8ae91db02e75f9e165e0beda7c88362e8e913e91300"
+          },
+          "source_changes": {
+            "file": "native-lifecycle-example-compile-source-changes.patch",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ],
+      "receipt": {
+        "file": "receipt.json",
+        "bytes": 3867,
+        "sha256": "d960fab0e3455a861cfd13433f772e64bd83ba1c951796571dcc6e8b0c4eea88"
+      },
+      "all_pass": true,
+      "source_changes": false,
+      "lockfiles_unchanged": true,
+      "reuse": "Only native_lifecycle.rs changes between the initial and final checked source trees. The earlier non-fix memory/agentd test-code check retains identical other source and dependency inputs; the changed example is compiled separately at the final tree."
+    },
+    "benign_test": {
+      "source_tree": "0314d3ca8873f2e3a056028b2772c2a577bedb95",
+      "command": {
+        "argv": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--lib",
+          "-E",
+          "test(=production_writer::notes_owner::tests::committed_notes_observation_keeps_historical_grant_binding)"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 58.731,
+        "stdout": {
+          "file": "test.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "file": "test.stderr",
+          "bytes": 35171,
+          "sha256": "9434e6ba280819561a07d3b2f5749c759fba977eeb628c39a93692712268515d"
+        }
+      },
+      "receipt": {
+        "file": "receipt.json",
+        "bytes": 1350,
+        "sha256": "e95a515508c4d82591529dd9e5ce7ec5e72ea9804dce8134db83a2e32bf9fe15"
+      },
+      "summary": [
+        "     Summary [   0.023s] 1 test run: 1 passed, 353 skipped"
+      ],
+      "one_selected_passed": true,
+      "other_tests_skipped": 353,
+      "source_unchanged": true,
+      "lockfiles_unchanged": true,
+      "scope": "Pure in-memory terminal codec only: retained historical operation digest survives a recovered owner's different current digest. No writer, grant, destination, GUI, socket or lifecycle fixture was executed."
+    },
+    "limits": [
+      "Local checks ran on aarch64-apple-darwin; Linux-only issuer/bootstrap paths remain outside this local compilation.",
+      "Warnings remain; no lint exemption, workflow, dependency or lockfile changed.",
+      "The manual lifecycle example was compiled and was not executed.",
+      "The other Notes owner, GUI, recovery, race, fault, timeout, model and device fixtures were not executed.",
+      "Current required hosted CI must pass for the actual published head. No local result substitutes for those checks.",
+      "The metadata-only Notes index is the sole change after the qualified source tree; native export verifies this before publication.",
+      "Original parent chains and frozen guard intersections remain checked. Inherited protection is not released; no HIA refs are changed."
+    ]
+  }
+}

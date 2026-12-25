@@ -234,3 +234,6 @@ fn normalize_runfile_path(path: &Path) -> PathBuf {
             acc
         })
 }
+
+/// Original Source16d lookup contract, selected explicitly by its callers.
+pub mod source16d_v1;

@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.research.r19-frozen-dependency-restoration.v1",
+  "scope": "Exact four-file dependency restoration for the r19 import and source-freeze path; not a new experiment or a full restoration of the r18 standalone campaign.",
+  "metadata_source_commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+  "metadata_source_directory": "experiments/hcsn_unknown_generator_r19_20261101",
+  "metadata_files": [
+    "DEPENDENCY_IDENTITIES.json",
+    "SOURCE_FREEZE.json",
+    "EVIDENCE_TRANSPORT.json"
+  ],
+  "source_publication_commit_declared_by_r19": "7ea3a2ef04a8f8d3a8e9805304e9c0707780e0fd",
+  "archive_gzip_sha256": "7dfd24e0577b4ca4936846bdbe08dc606f8b8edfe6fc0f4fcbe4eefb4e9a7783",
+  "archive_tar_sha256": "84a2c4e291f955a002f92f1a6ef859fea5dd5ffc9cb990a175b079398ea30464",
+  "archive_objects_verified": 97,
+  "archive_relation": "Each imported_dependencies historical payload equals the exact original Git blob plus one trailing LF byte. Restored files use the exact original bytes.",
+  "files": [
+    {
+      "target_path": "experiments/hcsn_unknown_generator_r18_20261101/campaign.py",
+      "source_git_blob_sha": "22c9c035b9ccbe8d9a8fa1a2404247c189782088",
+      "bytes": 11979,
+      "sha256": "707983a0c5aeec2e58a2d56e06a20a7227f1ca7034de0fbab1da4d97a1edfdbc",
+      "archived_path": "ENGINEERING_PREPARE_V1/imported_dependencies/campaign.py",
+      "archived_sha256": "a9c30617378b8de6eb2bd781953ff61fc993b288160dea2d53a1f8d88546a0f3",
+      "archived_bytes": 11980
+    },
+    {
+      "target_path": "experiments/hcsn_unknown_generator_r18_20261101/fit.py",
+      "source_git_blob_sha": "f29ea6772fea6140c47d47b2c3a3c67e7a067d29",
+      "bytes": 1363,
+      "sha256": "1f646a8b1100c42329eee1ea6bd7d0dc6fe27f1f720ad7561164afd11edc2f6d",
+      "archived_path": "ENGINEERING_PREPARE_V1/imported_dependencies/fit.py",
+      "archived_sha256": "94b135532985907ab98a371dac17ae5d5b1bd3ed74b10994b334f835b9bc7914",
+      "archived_bytes": 1364
+    },
+    {
+      "target_path": "experiments/hcsn_unknown_generator_r18_20261101/posterior.py",
+      "source_git_blob_sha": "f88002bdddf198245d6dc1bbf52d600f687b5166",
+      "bytes": 7321,
+      "sha256": "2dd83628b521f56b2753084ac87a59433251ce00843e7985706aa43de2a133bc",
+      "archived_path": "ENGINEERING_PREPARE_V1/imported_dependencies/posterior.py",
+      "archived_sha256": "26662223ada4bb532d154b8cb3c5468a4749ee052a27f24233c910ca08060642",
+      "archived_bytes": 7322
+    },
+    {
+      "target_path": "experiments/hcsn_unknown_generator_r18_20261101/world.py",
+      "source_git_blob_sha": "58de0664b67d119c17fda52bb791904f606ba918",
+      "bytes": 3013,
+      "sha256": "14c46e7c4129c566e448918955b1c977bcde18c42604b35325b1022692f9ed92",
+      "archived_path": "ENGINEERING_PREPARE_V1/imported_dependencies/world.py",
+      "archived_sha256": "2bbade1994b8f5659fb0072e2fd2e1fe00fa603fc13ea21adef850f829b62df0",
+      "archived_bytes": 3014
+    }
+  ],
+  "verification": {
+    "exact_blob_and_sha256": true,
+    "source_freeze_entries_checked": 8,
+    "r18_r19_modules_imported": 7,
+    "scientific_campaign_executed": false
+  },
+  "remaining_scope": "The original r18 confirm() path additionally needs its statistics.py and its own protocol/freeze/publication files; r19 does not execute that path."
+}

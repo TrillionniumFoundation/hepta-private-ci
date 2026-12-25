@@ -1,0 +1,218 @@
+{
+  "actual_checkpoint_calls": 0,
+  "actual_graph_qualification_calls": 0,
+  "aggregate_child_cpu_seconds": 17.497718,
+  "aggregate_wall_seconds": 19.05073189130053,
+  "automatic_retry": false,
+  "cleanup_incomplete": false,
+  "combined_cpu_seconds": 17.554299999999998,
+  "commands": [
+    {
+      "adopted_children_reaped": [],
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "hepta-exact-core",
+        "--lib",
+        "graph::safe_improvement::tests::"
+      ],
+      "child_cpu_seconds": 0.662634,
+      "child_reaped": true,
+      "cleanup_incomplete": false,
+      "cost_partial": false,
+      "cwd": "crates/weight-program-native",
+      "exact_filtered_test_count_verified": 26,
+      "exact_test_count_verified": 5,
+      "exit_code": 0,
+      "index": 0,
+      "live_children_after_cleanup": [],
+      "stderr": {
+        "bytes": 755,
+        "path": "00.stderr",
+        "sha256": "e68ced2a2d0b8461460730d7676a991a3485b810164db4fbbb3ce86b7887e974"
+      },
+      "stdout": {
+        "bytes": 646,
+        "path": "00.stdout",
+        "sha256": "4f838f79486c9ccfa3c40b9eb2db735ae5cdbfef027120cf998ecd456578cca9"
+      },
+      "timed_out": false,
+      "wall_seconds": 1.5684887268580496
+    },
+    {
+      "adopted_children_reaped": [],
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "hepta-weight-program-native",
+        "--lib",
+        "full_network::strict::"
+      ],
+      "child_cpu_seconds": 5.892065,
+      "child_reaped": true,
+      "cleanup_incomplete": false,
+      "cost_partial": false,
+      "cwd": "crates/weight-program-native",
+      "exact_filtered_test_count_verified": 64,
+      "exact_test_count_verified": 11,
+      "exit_code": 0,
+      "index": 1,
+      "live_children_after_cleanup": [],
+      "stderr": {
+        "bytes": 1605,
+        "path": "01.stderr",
+        "sha256": "298344772f17de8b775f8c3801682a52ceb08e041baa4ba91a92141bd99b8b69"
+      },
+      "stdout": {
+        "bytes": 1320,
+        "path": "01.stdout",
+        "sha256": "ffc3bed98f793de9f0a21ccfc862c01e6ab8ff2ad4e878b5b7276510810bedac"
+      },
+      "timed_out": false,
+      "wall_seconds": 6.124313049018383
+    },
+    {
+      "adopted_children_reaped": [],
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--lib",
+        "strict::tests::"
+      ],
+      "child_cpu_seconds": 7.301959,
+      "child_reaped": true,
+      "cleanup_incomplete": false,
+      "cost_partial": false,
+      "cwd": "qualification/owner_strict",
+      "exact_filtered_test_count_verified": 19,
+      "exact_test_count_verified": 5,
+      "exit_code": 0,
+      "index": 2,
+      "live_children_after_cleanup": [],
+      "stderr": {
+        "bytes": 1425,
+        "path": "02.stderr",
+        "sha256": "b7efb3e5966661055c6ab87419bbe882dcdfc61f19f58b36ae3bbc48fa0fe9c9"
+      },
+      "stdout": {
+        "bytes": 620,
+        "path": "02.stdout",
+        "sha256": "819622e7108ea9eed1fc8ae1b4ee4cab78ed7cfb379da73c39ebf36d4c17867a"
+      },
+      "timed_out": false,
+      "wall_seconds": 7.175738024991006
+    },
+    {
+      "adopted_children_reaped": [],
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "child_cpu_seconds": 3.6410599999999995,
+      "child_reaped": true,
+      "cleanup_incomplete": false,
+      "cost_partial": false,
+      "cwd": "crates/weight-program-native",
+      "exit_code": 101,
+      "index": 3,
+      "live_children_after_cleanup": [],
+      "stderr": {
+        "bytes": 2781,
+        "path": "03.stderr",
+        "sha256": "6edce25b1f134609f01da778fe2d096309fa2bb938a3f97aaf479b59f7903b42"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "03.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 4.121240672655404
+    }
+  ],
+  "cost_partial": false,
+  "current_native_delta_verified_byte_exactly": {
+    "after_sha256": "ee7baf0224839ac161a851779e5c720ff7901e17fa38232a37d77ab96d109ce8",
+    "before_sha256": "f691ca3a698df9fe9658dfe5b1543ecccea5c0d29e19c791108fe6a600fcc34d",
+    "new_span": "\t\t\tfor (action, advantage) in action_advantages[state].iter().enumerate() {\n\t\t\t\tif let Some(advantage) = advantage {",
+    "old_span": "\t\t\tfor action in 0..6 {\n\t\t\t\tif let Some(advantage) = &action_advantages[state][action] {",
+    "path": "kernels/exact/src/graph_safe_improvement.rs",
+    "previous_source_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v1/source/crates/weight-program-native",
+    "scope": "Fixed [Option<ExactValue>;6] row enumerated in identical order. No numeric/target/QR or predicate change; no lint allowance. Historical155 gate is not relabeled as full final-source rerun."
+  },
+  "error": "AssertionError: failed gate; preserve output",
+  "final_adopted_children": [],
+  "final_aggregate_budget_gate_passed": true,
+  "full_owner_cpu_seconds": 0.05658199999999999,
+  "full_runtime_build_claimed": false,
+  "historical_native_tests_are_not_full_final_source_reexecution": true,
+  "including_prior_failed_build_combined_cpu_seconds": 78.522684,
+  "live_children_after_final_cleanup": [],
+  "measurement_scope": "Full waited children and owner process CPU including imports; wall begins at main entry. Source verification, commands, logs and binary copy included. Final receipt serialization/output excluded. Per-process CPU rlimit is not a process-tree CPU meter; complete aggregate acceptance is separate.",
+  "native_named_manifest_sha256": "5926f179051f311f8ac88d30edb12663b2923abe185ceb870c1b87c9ffced16b",
+  "plan_sha256": "410263e4a450b8996ca168a580dfc8c15432f7f9678ee31a7250ee9c017cb18b",
+  "python": {
+    "executable": "/usr/bin/python3",
+    "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "realpath": "/usr/bin/python3.14",
+    "version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "receipt_reserve_allocated_bytes": 1048576,
+  "receipt_reserve_bytes": 1048576,
+  "receipt_reserve_fsync_and_complete_readback_verified": true,
+  "receipt_reserve_released_before_final_cost_snapshot": true,
+  "receipt_reserve_sha256": "8a113378489654e550e9729d05d1b1d49695f2ae60d2755dcfd19d7007a72915",
+  "reused_native_test_evidence": {
+    "job_id": "1a23a7b4952-e37d-2b88",
+    "native_source_manifest_sha256": "667eee58466e32c2ec6a8f1a7d4c7ad0a844740b537d229a4361f8bf31c6b518",
+    "result_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v1/build_v1/RESULT.json",
+    "result_sha256": "a2aaba1d83997092faea69636d3c7316b0a57d54ed3276bc996b4217c80f23ac",
+    "scope": "Native gate only; overall v1 remains FAILED. Native complete named sources unchanged, all155 tests reused not rerun.",
+    "stdout_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v1/build_v1/02.stdout",
+    "stdout_sha256": "940e43ab12756c1cd3a2c735f128845b5f10ac04ef568096fb214f1449f958f5",
+    "tests_passed": 155
+  },
+  "reused_native_tests_not_reexecuted": 155,
+  "rustc_executable": {
+    "bytes": 644784,
+    "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+  },
+  "schema": "hepta.wsp.strict-offline-build-result.v3",
+  "source_manifest_sha256": "d5868b12602be63a9c569f1eb9a45c5682dd29c07fac73bfc2dba5adbbacee96",
+  "status": "FAILED_PRESERVED_NO_RETRY",
+  "synthetic_unit_arithmetic_is_nonzero": true,
+  "volumes": [
+    {
+      "device": 66306,
+      "free_bytes": 281778810880,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-strict-transaction-build-v3",
+      "role": "source_and_output"
+    },
+    {
+      "device": 66306,
+      "free_bytes": 281778810880,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-hidden-reuse/target",
+      "role": "cargo_target"
+    }
+  ]
+}

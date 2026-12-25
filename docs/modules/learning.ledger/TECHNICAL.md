@@ -211,6 +211,10 @@ Use the error/recovery path linked by the [current native implementation](../../
 
 Semantic rejection writes no bytes. Ledger I/O uncertainty poisons the backend. If the ledger frame is durable but independent witness persistence is uncertain, `LedgerWriter` returns `IndeterminateAfterLedgerCommit`; reconciliation reuses the original identity, predecessor and digest. A failed anchored recovery never falls back to an unanchored open. A verified rebuildable index may accelerate lookup, but mismatch discards the index and falls back to canonical replay.
 
+The read-only `historical_decision_receipt` and `historical_outcome_receipt` methods compare the complete original event, predecessor and signed-evidence commitment against the already verified ledger and independent witness. They distinguish witnessed acknowledgement from a ledger commit still ahead of the witness. They do not write, advance the witness, refresh authority or authorize another append. A poisoned owner must first recover through its existing file lifecycle.
+
+Agentd's configured policy caller shares this same writer with the inference sink. Its durable outbox preserves physical-commit uncertainty separately from a known commit awaiting witness acknowledgement. Operational and index-invariant errors remain typed failures and cannot turn an uncertain or committed fact into a terminal semantic rejection. A full current prepared proof and RunStart admission are still required for every attempted policy append; historical presence is not permission.
+
 Logical revocation and `UnlearningLineageEventV1` preserve audit bytes while excluding the source and causal descendants from the active projection. Production unlearning verifies that the exact historical `DatasetSnapshotReceiptV3` contains the canonical source event and persists both source-event and dataset digests so replay detects substitution. The event's `artifact_id` is a cross-owner handoff identity, not proof of artifact-registry membership: `learning.artifacts` owns dataset→artifact fanout and descendant revocation. They do not prove physical erasure, backup deletion or parameter unlearning. A source library or fixture cannot stand in for host-owned physical durability, backup erasure or external reconciliation.
 
 [Shared failure, recovery and rollback requirements](../README.md#shared-failure-and-recovery) remain mandatory.
@@ -259,6 +263,7 @@ Current focused test sources (source references, not pass receipts):
 - [codex-rs/hepta-learning-ledger/src/ledger_tests.rs](../../../codex-rs/hepta-learning-ledger/src/ledger_tests.rs); correction-head, atomic-credit and unlearning non-resurrection invariants.
 - [codex-rs/hepta-learning-ledger/src/production_tests.rs](../../../codex-rs/hepta-learning-ledger/src/production_tests.rs); signed production writer, independent witness, lost-ack/process-death reconciliation, directory durability, ledger-derived dataset freeze and final-use revalidation.
 - [codex-rs/hepta-intelligence/src/outcome_credit_v2.rs](../../../codex-rs/hepta-intelligence/src/outcome_credit_v2.rs); source-composed authenticated terminal Outcome/correction/CreditBatch closure and partial-commit reconciliation.
+- [codex-rs/hepta-learning-ledger/src/historical_append_tests.rs](../../../codex-rs/hepta-learning-ledger/src/historical_append_tests.rs): exact retained Decision/Outcome binding and acknowledgement-versus-commit knowledge, without renewed authority.
 - [codex-rs/hepta-learning-ledger/src/witness_tests.rs](../../../codex-rs/hepta-learning-ledger/src/witness_tests.rs); independent witness recovery and monotonic frontier checks.
 - [codex-rs/hepta-learning-ledger/src/trust_distribution_tests.rs](../../../codex-rs/hepta-learning-ledger/src/trust_distribution_tests.rs); monotonic signer-distribution rotation.
 - [codex-rs/hepta-learning-ledger/src/protocol_tests.rs](../../../codex-rs/hepta-learning-ledger/src/protocol_tests.rs); registered protocol round trips and deny-unknown decoding.
@@ -486,3 +491,48 @@ The bootstrap source-location obligation for `learning.ledger` is implemented by
 - `codex-rs/hepta-learning-ledger`
 
 The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. This receipt is source implementation evidence only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+### 2026-11-05 candidate: committed acknowledgement and witness recovery sync
+
+The source candidate adds `LedgerWriter::reconcile_committed_append` in
+`codex-rs/hepta-learning-ledger/src/production_reconciliation.rs`. Its
+`CommittedLearningAppendV1` reference binds the ledger, exact record ID, event
+digest and predecessor chain digest. The writer resolves an existing canonical
+authenticated DecisionV2 or OutcomeV2 and replays that stored event through its
+existing commit path. A missing or mismatched reference cannot append a new
+event. Poison, predecessor and independent-witness checks remain active; a
+one-record witness lag permits only the exact tail replay.
+
+This operation recovers historical acknowledgement after the original signing
+proof expires. It does not renew append authority, restore a revoked decision,
+admit a new event body or establish current-use authority. Ordinary signed
+append remains subject to current evidence validity. Default daemon
+Decision/Outcome composition and durable pending-intent recovery remain open.
+
+The same candidate makes `LedgerWitnessStore::recover` sync recovered data
+before exposing a frontier, including a complete frame whose prior owner's sync
+was not confirmed. A failed recovery sync returns `Indeterminate` without
+returning an owner. The recovery fixture uses a real witness file; a private
+test-only fault hook models the failed witness write while retaining the
+original file and lock. This is distinct from physical power-loss qualification.
+
+| Regression boundary | Required native observation |
+| --- | --- |
+| Committed Decision/Outcome ACK | Ordinary expired-proof append still rejects; exact historical replay completes the witness without adding ledger records. |
+| Exact identity and inactive history | Missing/mismatched references, poison, disallowed event kinds and non-tail witness lag reject; a revoked decision remains inactive after historical ACK recovery. |
+| Complete-frame recovery sync | An injected recovery-sync failure returns no owner; a later real sync recovers the same frontier without adding a frame. |
+
+The fixture sources are `production_reconciliation_tests.rs` and
+`witness_tests.rs` under the ledger crate. Their presence and this source review
+are not execution receipts. Native RED/GREEN and full-suite results are recorded
+separately under their actual execution commit/tree, command, terminal status and
+raw artifacts; this addendum does not assert an execution result. Existing historical
+source pins and qualification records remain at their original identities;
+`productionImplementation`, product execution, activation and release claims
+remain false. This addendum also grants no segmented-backend or target-host
+power-loss qualification.
+
+The sourceReviewAddendum reviewedPostimages entries retain the bytes inspected
+during the pre-format review and its historical integration base. They are not
+final candidate or execution hashes; current source-object observations and
+execution receipts are bound separately.

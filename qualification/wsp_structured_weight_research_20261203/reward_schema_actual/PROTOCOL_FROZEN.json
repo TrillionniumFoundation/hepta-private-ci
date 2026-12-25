@@ -1,0 +1,176 @@
+{
+  "schema": "hepta.reward-materialized-readonly.protocol.v1",
+  "review_status": "APPROVED_FIXED_METHOD",
+  "no_episode_data_read_by_this_method_yet": true,
+  "source": {
+    "path": "/tmp/wsp-20a6-neuron-recovery-20261203/reward_schema_plan_v1/read_rewards.py",
+    "bytes": 14752,
+    "sha256": "e66903b3b2411cfcabe8abd67525133001bc2c143e372446e476abbb32636325"
+  },
+  "owner": {
+    "path": "/tmp/wsp-20a6-neuron-recovery-20261203/reward_schema_plan_v1/run_once.py",
+    "bytes": 9196,
+    "sha256": "33452f48270b1895c7b1001775736b27ecc5926ac70d51bd887864617202ffd9"
+  },
+  "source_authority_scope": "Original ACT08082 job-pinned deployed modules. Their observed content contract is not itself proof of the current supervisor process identity.",
+  "source_authorities": {
+    "resident.py": {
+      "path": "/tmp/wsp-20a6-neuron-recovery-20261203/reward_schema_plan_v1/resident.py",
+      "bytes": 53781,
+      "sha256": "d22c7401fc4f22e350eb38f2334f1f8f7db690e2ebd3d9091e2adb80c8a546c7"
+    },
+    "resident_store.py": {
+      "path": "/tmp/wsp-20a6-neuron-recovery-20261203/reward_schema_plan_v1/resident_store.py",
+      "bytes": 3943,
+      "sha256": "24a0d6acab5de43ae63143447fb1c4bfb52f5cfda5d2c357170cfbbbe005cae4"
+    },
+    "resident_reward_cache.py": {
+      "path": "/tmp/wsp-20a6-neuron-recovery-20261203/reward_schema_plan_v1/resident_reward_cache.py",
+      "bytes": 15002,
+      "sha256": "37bb64b9bd3364d3ae2553974ec6529d0b791f660b60775dea1d7ad3ba996007"
+    },
+    "financial_value_data.py": {
+      "path": "/tmp/wsp-20a6-neuron-recovery-20261203/reward_schema_plan_v1/financial_value_data.py",
+      "bytes": 8169,
+      "sha256": "a04888a21dfb4340ae3113923eab08a0816d42536b4ac786f8d584ef8f454314"
+    },
+    "integrity.py": {
+      "path": "/tmp/wsp-20a6-neuron-recovery-20261203/reward_schema_plan_v1/integrity.py",
+      "bytes": 7283,
+      "sha256": "85b038abf31b281a6972d48ac2ed96c2124353f47c17316dcdb10b331de01694"
+    },
+    "resident_rewards.py": {
+      "path": "/tmp/wsp-20a6-neuron-recovery-20261203/reward_contract_materialized_v1/audited_source/resident_rewards.py",
+      "bytes": 10887,
+      "sha256": "711dbc8ab1b89edd3c7d141da769e876b6bcec591692a272c7e8f428143e8365"
+    },
+    "financial_value_train.py": {
+      "path": "/tmp/wsp-20a6-neuron-recovery-20261203/reward_contract_materialized_v1/audited_source/financial_value_train.py",
+      "bytes": 12916,
+      "sha256": "785958e293e0b522f4f3b1db98b3f18b382176d67fca1f76d6d9649bf286d74f"
+    },
+    "ACTUAL_JOB.private.json": {
+      "path": "/tmp/wsp-20a6-neuron-recovery-20261203/reward_contract_materialized_v1/audited_source/ACTUAL_JOB.private.json",
+      "bytes": 33745,
+      "sha256": "6aa613e66402422a3a3e8061d5d4b64543579e4823518dd39cccd2d39131b5a5"
+    }
+  },
+  "known_status_prior": {
+    "pin": {
+      "path": "/workspace/scratch/20a6b66edb68/root_recovery_20261203_0840/root_reviews_and_status_0846/pocket4_0844/control_status.json",
+      "bytes": 24976,
+      "sha256": "6924bd8550daf43090c3db6a4c80e96ca459df6c02adb9f8514e7c73a80db3cb"
+    },
+    "at_ms": 1796287478233,
+    "reward_sync_at_ms": 1796287472085,
+    "active_execution_reward_count": 5,
+    "active_pnl_reward_count": 2,
+    "historical_confirmed_pnl_rewards": 460,
+    "counts_are_prior_observations_not_sample_selection_gates": true
+  },
+  "remote": {
+    "host": "pocket4",
+    "root": "/home/alex/.local/state/hepta-compute/wsp-20a6-reward-readonly-v1",
+    "python": "/usr/bin/python3",
+    "argv": [
+      "-I",
+      "-B",
+      "-S",
+      "run_once.py"
+    ],
+    "environment_scope": "stdlib only; actual sys.version/executable recorded, no Torch/producer import"
+  },
+  "fixed_paths": {
+    "control_status": "/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/control/status.json",
+    "reward_status": "/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/control/rewards-status.json",
+    "period": "/home/alex/.config/heptatrader/pnl-period.json",
+    "immutable_reward_directory": "/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/control/execution-rewards",
+    "dynamic_file_rule": "Exactly every observed execution_rewards reward_id after strict lowercase 64hex admission, suffix .json, no external path is followed."
+  },
+  "per_file_bytes": {
+    "control_status": 65536,
+    "reward_status": 524288,
+    "period": 65536,
+    "one_immutable_reward": 262144
+  },
+  "limits": {
+    "combined_CPU_seconds": 10,
+    "whole_wall_seconds": 30,
+    "data_bytes": 5242880,
+    "episodes": 16,
+    "child_CPU_soft_hard": [
+      8,
+      9
+    ],
+    "owner_setup_and_wait_deadline_seconds": 25
+  },
+  "other_bounded_domains": {
+    "executions_per_episode": 2048,
+    "decimal_text_chars": 512,
+    "absolute_decimal_exponent": 512,
+    "numeric_integer_bits": 2048,
+    "raw_stdout_bytes": 10485760,
+    "new_private_output_free_bytes": 33554432,
+    "child_address_space_bytes": 201326592
+  },
+  "consistency": {
+    "atomic_cross_file_snapshot": false,
+    "single_file": "lstat/open O_RDONLY|O_NOFOLLOW|O_NONBLOCK/fstat/read/fstat/lstat identities; reject short or changed read and preserve its actual prefix",
+    "after_read": "One final independent path identity check for every observed file, no retry.",
+    "cross_file": "Report exact sync clocks. Compare active counts only if control reward_sync_at_ms equals reward-status at_ms; a mismatch is retained as different observations.",
+    "database_connections": 0,
+    "SQL_statements": [],
+    "not_run_SQL_explanation": "Original scheduler.sqlite has rewards/execution_rewards/meta; histories use SELECT count(*) FROM rewards, but this plan does not open SQLite or repeat that COUNT.",
+    "original_data_write_operations": 0
+  },
+  "checks": [
+    "Full canonical reward_id and episode_id from the exact original JSON byte definition; duplicate keys/nonfinite JSON rejected.",
+    "All current observed execution rewards retained; eligible rewards exact content subset and equal to the declared eligible set.",
+    "Every materialized immutable reward copy must equal its snapshot reward by original canonical bytes.",
+    "Exact rational recomputation of stored quantity/price/fee scalars, closed position, gross, reported fees, net, ordered command/execution IDs. Decimal-context disagreement is explicitly a mismatch, never rounded away.",
+    "Period ID and original configured period hash are separately reported, not assumed.",
+    "All scalar stored time fields and behavior/input/forecast/prefix identity claims retained privately; no timestamps invented.",
+    "No upstream OMS, request prefix, settlement proof, current producer-process identity, ACT40 join or causal policy effect is certified by these checks."
+  ],
+  "completion_and_claims": {
+    "COMPLETE_READONLY_OBSERVATION": "Complete bounded read plus retained bytes and costs; internal consistency and independent-version stability remain separate booleans, including false outcomes.",
+    "historical_460": "Only an already observed/current reported counter, not an independently repeated database count and not 460 independent on-policy samples.",
+    "original_same_job_reconcile_only": true,
+    "max_launches": 1,
+    "automatic_retry": false,
+    "failure_behavior": "Retain raw prefixes, exception, waited child CPU, full owner CPU, original outer exit and final stdout; no expanded cap, resampling, narrower selection, or rerun.",
+    "process_scope": "One source-audited child; no process creation in reader. Wait4 and owned PGID cleanup only. No assertion about arbitrary unknown descendant families.",
+    "cost_scope": "Complete waited child plus full owner CPU; final post-persistence summary and authoritative outer exit. Source recovery/staging cost is separate."
+  },
+  "private_evidence": "All raw monetary/execution/behavior records and any attribution paths remain in the complete private archive. Publish only code/schema/counts, non-causal limitations, pins and aggregate binding gaps.",
+  "forbidden_work": [
+    "SQLite connection",
+    "OMS or request-prefix replay",
+    "original producer invocation",
+    "model load/forward/backward",
+    "training",
+    "weight edit",
+    "guard or service modification",
+    "order execution",
+    "new entropy or graph",
+    "reward subset selection"
+  ],
+  "method_note": {
+    "file": "SOURCE_AND_TYPED_BINDING_ZH.md",
+    "bytes": 7199,
+    "sha256": "d9bc80222ec56b228e876b912bfff101d8184e87ce80df7100d7b02ddd5fd444"
+  },
+  "execution_authorization": {
+    "schema": "hepta.root-authorized-fixed-readonly.v1",
+    "root_authorization": "Parent explicitly authorized this bounded read-only scope and delegated final source review to runtime_wsp; upon PASS, freeze/persist and execute exactly once without another approval round.",
+    "parent_review_message": "你在等runtime读reward期间；runtime审查PASS并确认源码/协议冻结身份，即可自己唯一执行并原job核终态。",
+    "peer": {
+      "file": "INDEPENDENT_STATIC_PEER.json",
+      "bytes": 3756,
+      "sha256": "215f41a852bc740b7e1004475864e105e1cc49d93783e3726fbb542b6cd9a6e2"
+    },
+    "scientific_execution_before_freeze": 0,
+    "episode_data_read_before_freeze": 0,
+    "scope_unchanged": true
+  }
+}

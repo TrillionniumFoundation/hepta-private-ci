@@ -16,8 +16,10 @@ use std::sync::Mutex;
 use std::thread;
 use std::time::Duration;
 
+use codex_hepta_automation::AuthorizedEffectDispatchRequest;
 use codex_hepta_automation::AuthorizedEffectDriver;
 use codex_hepta_automation::AuthorizedEffectDriverError;
+use codex_hepta_automation::AuthorizedEffectExecutionRequest;
 use codex_hepta_automation::AuthorizedEffectIntent;
 use codex_hepta_automation::AuthorizedEffectOutcome;
 use codex_hepta_automation::AuthorizedEffectPending;
@@ -51,16 +53,111 @@ use serde::Deserialize;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 
+#[path = "automation_effect_host_pon_adapter.rs"]
+mod pon_adapter;
+#[path = "automation_effect_host_pon_config.rs"]
+mod pon_config;
+#[path = "automation_effect_host_pon_executable.rs"]
+mod pon_executable;
+#[path = "automation_effect_host_pon_observation.rs"]
+mod pon_observation;
+#[path = "automation_effect_host_pon_process.rs"]
+mod pon_process;
+#[path = "automation_effect_host_provider_adapter.rs"]
+mod provider_adapter;
+use pon_config::AUTOMATION_EFFECT_HOST_PON_SCHEMA_VERSION;
+use pon_config::AutomationEffectHostFileV3;
+use provider_adapter::AgentdProviderEffectAdapter;
+
+#[cfg(all(test, unix))]
+use pon_adapter::MAX_PON_PROCESS_OUTPUT_BYTES;
+#[cfg(all(test, unix))]
+use pon_adapter::PonInvocation;
+#[cfg(all(test, unix))]
+use pon_adapter::PonLocalProviderEffectAdapter;
+#[cfg(all(test, unix))]
+use pon_observation::parse_pon_chain_observation;
+#[cfg(all(test, unix))]
+use serde_json::Value;
+#[cfg(all(test, unix))]
+use std::time::Instant;
+
+#[cfg(all(test, unix))]
+#[path = "automation_effect_host_config_tests.rs"]
+mod config_tests;
+#[cfg(all(test, unix))]
+#[path = "automation_effect_host_pon_tests.rs"]
+mod pon_lifecycle_tests;
+#[cfg(test)]
+#[path = "automation_effect_host_pon_observation_tests.rs"]
+mod pon_observation_tests;
+
+#[path = "automation_hcsn_host.rs"]
+mod hcsn;
+
+#[cfg(target_os = "linux")]
+#[path = "automation_hcsn_pq.rs"]
+mod hcsn_pq;
+
+#[cfg(target_os = "linux")]
+#[path = "automation_hcsn_source.rs"]
+mod hcsn_source;
+
+#[cfg(all(test, unix))]
+#[path = "automation_effect_recovery_tests.rs"]
+mod recovery_tests;
+
+#[cfg(all(test, unix))]
+#[path = "automation_effect_host_source16d_tests.rs"]
+pub(crate) mod source16d_tests;
+
+#[derive(Clone, Debug)]
+enum EffectProvider {
+    Standard(AgentdProviderEffectAdapter),
+    Hcsn(hcsn::HcsnProvider),
+}
+
+enum AutomationEffectHostFile {
+    Http(AutomationEffectHostFileV1),
+    Pon(AutomationEffectHostFileV3),
+    Hcsn(Box<hcsn::HcsnHostFileV2>),
+    #[cfg(target_os = "linux")]
+    HcsnPq(Box<hcsn_pq::HcsnPqHostFileV3>),
+}
+
 const AUTOMATION_EFFECT_HOST_SCHEMA_VERSION: u32 = 1;
 const MAX_AUTOMATION_EFFECT_HOST_FILE_BYTES: u64 = 64 * 1024;
+const MAX_HCSN_EFFECT_HOST_FILE_BYTES: u64 = 256 * 1024;
 const MAX_AUTOMATION_EFFECT_REVOCATIONS_FILE_BYTES: u64 = 4 * 1024 * 1024;
 const MAX_PROVIDER_HEADERS: usize = 64;
 
 #[derive(Clone, Debug)]
 pub(crate) enum AgentdAutomationEffectReconcileOutcome {
     Observed(Box<TaskFlowStepReceipt>),
+    ObservedWithChain(Box<AgentdAutomationEffectObservedChain>),
     Indeterminate,
     ProvenAbsent,
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct AgentdAutomationEffectObservedChain {
+    pub(crate) receipt: TaskFlowStepReceipt,
+    pub(crate) chain: crate::AutomationEffectChainObservation,
+}
+
+impl AgentdAutomationEffectReconcileOutcome {
+    fn observed(
+        receipt: Box<TaskFlowStepReceipt>,
+        chain: Option<crate::AutomationEffectChainObservation>,
+    ) -> Self {
+        match chain {
+            Some(chain) => Self::ObservedWithChain(Box::new(AgentdAutomationEffectObservedChain {
+                receipt: *receipt,
+                chain,
+            })),
+            None => Self::Observed(receipt),
+        }
+    }
 }
 
 #[cfg(test)]
@@ -80,7 +177,11 @@ pub(crate) struct AgentdAutomationEffectHost {
     revocations_file: PathBuf,
     // Serialize refreshes; the durable authority owns the trusted head.
     revocation_refresh: Arc<Mutex<()>>,
-    adapter: HttpProviderEffectAdapter,
+    #[cfg(target_os = "linux")]
+    pq_gate: Option<Arc<crate::pq_final_use::PqFinalUseGate>>,
+    #[cfg(all(test, unix))]
+    retain_predispatch_fixture: bool,
+    adapter: EffectProvider,
 }
 
 impl std::fmt::Debug for AgentdAutomationEffectHost {
@@ -120,7 +221,15 @@ struct AutomationEffectHostFileV1 {
 
 impl AgentdAutomationEffectHost {
     pub(crate) fn open(identity: &AgentdIdentity, path: &Path) -> Result<Self, AgentdError> {
-        let config = read_host_file(path)?;
+        let config = match read_host_file(path)? {
+            AutomationEffectHostFile::Http(config) => config,
+            AutomationEffectHostFile::Pon(config) => return Self::open_pon(identity, config),
+            AutomationEffectHostFile::Hcsn(config) => return Self::open_hcsn(identity, *config),
+            #[cfg(target_os = "linux")]
+            AutomationEffectHostFile::HcsnPq(config) => {
+                return Self::open_hcsn_pq(identity, *config);
+            }
+        };
         if config.schema_version != AUTOMATION_EFFECT_HOST_SCHEMA_VERSION {
             return Err(AgentdError::Invalid(
                 "unsupported automation effect host schema".to_string(),
@@ -221,8 +330,31 @@ impl AgentdAutomationEffectHost {
             authority,
             revocations_file: config.final_use_revocations_file,
             revocation_refresh: Arc::new(Mutex::new(())),
-            adapter,
+            #[cfg(target_os = "linux")]
+            pq_gate: None,
+            #[cfg(all(test, unix))]
+            retain_predispatch_fixture: false,
+            adapter: EffectProvider::Standard(AgentdProviderEffectAdapter::Http(adapter)),
         })
+    }
+
+    #[cfg(all(test, unix))]
+    pub(crate) fn enable_predispatch_shadow_fixture(&mut self) {
+        self.retain_predispatch_fixture = true;
+    }
+
+    fn open_final_use_authority(
+        authority_root: &Path,
+        signer_id: String,
+        verifying_key: [u8; 32],
+        revocations: FinalUseRevocations,
+    ) -> Result<FinalUseAuthority, AgentdError> {
+        FinalUseAuthority::open_state_dir(authority_root, signer_id, verifying_key, revocations)
+            .map_err(|error| {
+                AgentdError::Protocol(format!(
+                    "open automation final-use authority state: {error}"
+                ))
+            })
     }
 
     pub(crate) async fn execute(
@@ -235,7 +367,12 @@ impl AgentdAutomationEffectHost {
         now_ms: u64,
     ) -> Result<TaskFlowStepReceipt, AgentdError> {
         self.validate_intent(intent, wire_payload)?;
-        self.refresh_revocations()?;
+        // Ordinary transports retain their existing live-feed check. HCSN's
+        // historical terminal read is independent of an expired or lost feed;
+        // any new HCSN attempt still refreshes below before claiming authority.
+        if matches!(&self.adapter, EffectProvider::Standard(_)) {
+            self.refresh_revocations()?;
+        }
         if let Some(receipt) = store
             .read_authorized_taskflow_effect_receipt(intent, command_id)
             .await
@@ -244,6 +381,9 @@ impl AgentdAutomationEffectHost {
             })?
         {
             return Ok(receipt);
+        }
+        if matches!(&self.adapter, EffectProvider::Hcsn(_)) {
+            self.refresh_revocations()?;
         }
         let run = store
             .taskflow_run(&intent.run_id)
@@ -256,27 +396,95 @@ impl AgentdAutomationEffectHost {
         let binding = intent
             .final_use_binding()
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
-        let mut driver = HttpAuthorizedEffectDriver {
-            adapter: self.adapter.clone(),
+        let adapter = match &self.adapter {
+            EffectProvider::Standard(adapter) => adapter.clone(),
+            EffectProvider::Hcsn(provider) => {
+                let mut driver = provider.driver(&intent.operation_id)?;
+                #[cfg(target_os = "linux")]
+                if let Some(gate) = &self.pq_gate {
+                    let lease = gate
+                        .authenticate(&self.authority, &self.revocations_file, signed_grant)
+                        .map_err(|error| AgentdError::GenerationFenced(error.to_string()))?;
+                    driver = provider.driver_with_lease(
+                        &intent.operation_id,
+                        lease,
+                        Arc::clone(gate),
+                        self.authority.clone(),
+                        self.revocations_file.clone(),
+                        signed_grant.clone(),
+                    )?;
+                }
+                return store
+                    .execute_authorized_taskflow_effect_dispatch(
+                        &self.authority,
+                        &mut driver,
+                        AuthorizedEffectDispatchRequest {
+                            intent,
+                            wire_payload,
+                            fence: &fence,
+                            signed_grant,
+                            expected_binding: &binding,
+                            command_id,
+                            now_ms,
+                        },
+                    )
+                    .await
+                    .map_err(|error| {
+                        AgentdError::Protocol(format!(
+                            "automation HCSN authorized effect dispatch: {error}"
+                        ))
+                    });
+            }
+        };
+        #[cfg(all(test, unix))]
+        if self.retain_predispatch_fixture {
+            crate::automation_predispatch_export::observe(store, intent, &fence, now_ms).await;
+        }
+        let mut driver = AgentdAuthorizedEffectDriver {
+            adapter: adapter.clone(),
             provider_scope: self.provider_scope.clone(),
             destination_id: self.destination_id.clone(),
         };
-        store
-            .execute_authorized_taskflow_effect(
-                &self.authority,
-                &mut driver,
-                intent,
-                wire_payload,
-                &fence,
-                signed_grant,
-                &binding,
-                command_id,
-                now_ms,
-            )
-            .await
-            .map_err(|error| {
-                AgentdError::Protocol(format!("automation authorized effect dispatch: {error}"))
-            })
+        let request = AuthorizedEffectExecutionRequest {
+            intent,
+            wire_payload,
+            fence: &fence,
+            command_id,
+            now_ms,
+        };
+        let result = match &adapter {
+            AgentdProviderEffectAdapter::Http(_) => {
+                store
+                    .execute_authorized_taskflow_effect_dispatch(
+                        &self.authority,
+                        &mut driver,
+                        AuthorizedEffectDispatchRequest {
+                            intent: request.intent,
+                            wire_payload: request.wire_payload,
+                            fence: request.fence,
+                            signed_grant,
+                            expected_binding: &binding,
+                            command_id: request.command_id,
+                            now_ms: request.now_ms,
+                        },
+                    )
+                    .await
+            }
+            AgentdProviderEffectAdapter::Pon(_) => {
+                store
+                    .execute_authorized_taskflow_effect_retaining_wire(
+                        &self.authority,
+                        &mut driver,
+                        request,
+                        signed_grant,
+                        &binding,
+                    )
+                    .await
+            }
+        };
+        result.map_err(|error| {
+            AgentdError::Protocol(format!("automation authorized effect dispatch: {error}"))
+        })
     }
 
     pub(crate) async fn reconcile(
@@ -322,6 +530,20 @@ impl AgentdAutomationEffectHost {
             return Ok(AgentdAutomationEffectReconcileOutcome::ProvenAbsent);
         }
         let fence = self.current_fence(&run, now_ms)?;
+        let adapter = match &self.adapter {
+            EffectProvider::Standard(adapter) => adapter,
+            EffectProvider::Hcsn(provider) => {
+                return self
+                    .reconcile_hcsn(store, provider, &pending, &fence, now_ms)
+                    .await;
+            }
+        };
+        let retained_wire = store
+            .authorized_taskflow_effect_wire_payload(&pending)
+            .await
+            .map_err(|error| {
+                AgentdError::Protocol(format!("read exact effect recovery payload: {error}"))
+            })?;
         if let Some(local) = store
             .settle_authorized_taskflow_effect_observation(run_id, step_id, attempt, &fence)
             .await
@@ -333,9 +555,20 @@ impl AgentdAutomationEffectHost {
         {
             match local {
                 AuthorizedEffectRecoveryResult::Observed(receipt)
-                    if receipt.observation != Some(TaskFlowStepObservation::Indeterminate) =>
+                    if receipt.final_outcome.is_some()
+                        || receipt.observation != Some(TaskFlowStepObservation::Indeterminate) =>
                 {
-                    return Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt));
+                    let chain = if matches!(adapter, AgentdProviderEffectAdapter::Pon(_)) {
+                        let intent = self.provider_intent(&pending)?;
+                        adapter
+                            .current_chain_observation(&intent, retained_wire.as_deref())
+                            .await
+                    } else {
+                        None
+                    };
+                    return Ok(AgentdAutomationEffectReconcileOutcome::observed(
+                        receipt, chain,
+                    ));
                 }
                 AuthorizedEffectRecoveryResult::ProvenAbsent => {
                     return Ok(AgentdAutomationEffectReconcileOutcome::ProvenAbsent);
@@ -344,7 +577,10 @@ impl AgentdAutomationEffectHost {
             }
         }
         let provider_intent = self.provider_intent(&pending)?;
-        match self.adapter.lookup_for_intent(&provider_intent).await {
+        match adapter
+            .lookup_for_reconciliation(&provider_intent, retained_wire.as_deref())
+            .await
+        {
             ProviderEffectLookup::Ack(ack) => {
                 let Some(receipt) = terminal_receipt_from_ack(&ack) else {
                     return Ok(AgentdAutomationEffectReconcileOutcome::Indeterminate);
@@ -365,7 +601,12 @@ impl AgentdAutomationEffectHost {
                         ))
                     })? {
                     AuthorizedEffectRecoveryResult::Observed(receipt) => {
-                        Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt))
+                        let chain = adapter
+                            .current_chain_observation(&provider_intent, retained_wire.as_deref())
+                            .await;
+                        Ok(AgentdAutomationEffectReconcileOutcome::observed(
+                            receipt, chain,
+                        ))
                     }
                     AuthorizedEffectRecoveryResult::ProvenAbsent => Err(AgentdError::Protocol(
                         "status lookup cannot manufacture provider absence".to_string(),
@@ -381,6 +622,92 @@ impl AgentdAutomationEffectHost {
         }
     }
 
+    async fn reconcile_hcsn(
+        &self,
+        store: &AutomationStore,
+        provider: &hcsn::HcsnProvider,
+        pending: &AuthorizedEffectPending,
+        fence: &TaskFlowFence,
+        now_ms: u64,
+    ) -> Result<AgentdAutomationEffectReconcileOutcome, AgentdError> {
+        let run_id = pending.run_id.as_str();
+        let step_id = pending.step_id.as_str();
+        let attempt = pending.attempt;
+        if let Some(local) = store
+            .settle_authorized_taskflow_effect_observation(run_id, step_id, attempt, fence)
+            .await
+            .map_err(|error| {
+                AgentdError::Protocol(format!(
+                    "settle durable authorized effect observation: {error}"
+                ))
+            })?
+        {
+            match local {
+                AuthorizedEffectRecoveryResult::Observed(receipt)
+                    if receipt.final_outcome.is_some()
+                        || receipt.observation != Some(TaskFlowStepObservation::Indeterminate) =>
+                {
+                    return Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt));
+                }
+                AuthorizedEffectRecoveryResult::ProvenAbsent => {
+                    return Ok(AgentdAutomationEffectReconcileOutcome::ProvenAbsent);
+                }
+                AuthorizedEffectRecoveryResult::Observed(_) => {}
+            }
+        }
+        let terminal = {
+            #[cfg(target_os = "linux")]
+            let trust = self
+                .pq_gate
+                .clone()
+                .map(|gate| (gate, self.authority.clone(), self.revocations_file.clone()));
+            let lookup = provider.lookup(pending, move || {
+                #[cfg(target_os = "linux")]
+                if let Some((gate, authority, path)) = &trust {
+                    gate.refresh(authority, path)
+                        .map_err(|_| codex_hepta_automation::HcsnSupervisorError::BeforeContact)?;
+                }
+                Ok(())
+            });
+            match lookup {
+                codex_hepta_automation::AuthorizedProviderEffectLookup::Observed(receipt) => {
+                    Some(receipt)
+                }
+                codex_hepta_automation::AuthorizedProviderEffectLookup::Unresolved => None,
+                codex_hepta_automation::AuthorizedProviderEffectLookup::ProvenAbsent { .. } => {
+                    return Err(AgentdError::Protocol(
+                        "HCSN lookup cannot prove absence".to_string(),
+                    ));
+                }
+            }
+        };
+        let Some(receipt) = terminal else {
+            return Ok(AgentdAutomationEffectReconcileOutcome::Indeterminate);
+        };
+        match store
+            .recover_authorized_taskflow_effect(
+                run_id,
+                step_id,
+                attempt,
+                fence,
+                AuthorizedEffectRecovery::Observed(receipt),
+                now_ms,
+            )
+            .await
+            .map_err(|error| {
+                AgentdError::Protocol(format!(
+                    "reconcile authorized effect terminal observation: {error}"
+                ))
+            })? {
+            AuthorizedEffectRecoveryResult::Observed(receipt) => {
+                Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt))
+            }
+            AuthorizedEffectRecoveryResult::ProvenAbsent => Err(AgentdError::Protocol(
+                "status lookup cannot manufacture provider absence".to_string(),
+            )),
+        }
+    }
+
     fn refresh_revocations(&self) -> Result<(), AgentdError> {
         // A numeric (epoch, revision) cache cannot detect same-head content
         // drift or a head advanced through another clone of the authority.
@@ -390,6 +717,12 @@ impl AgentdAutomationEffectHost {
                 "automation effect revocation refresh lock is poisoned".to_string(),
             )
         })?;
+        #[cfg(target_os = "linux")]
+        if let Some(gate) = &self.pq_gate {
+            return gate
+                .refresh(&self.authority, &self.revocations_file)
+                .map_err(|error| AgentdError::GenerationFenced(error.to_string()));
+        }
         let head = read_revocations_file(&self.revocations_file)?;
         let current = self.authority.revocation_head().map_err(|error| {
             AgentdError::GenerationFenced(format!(
@@ -431,6 +764,11 @@ impl AgentdAutomationEffectHost {
         if Sha256Digest::for_bytes(wire_payload) != intent.payload_digest {
             return Err(AgentdError::Invalid(
                 "automation effect wire payload digest mismatch".to_string(),
+            ));
+        }
+        if crate::automation_effect_payload::requires_action_skill_host(wire_payload) {
+            return Err(AgentdError::Invalid(
+                "action skill invocation requires a registered goal-checking host".to_string(),
             ));
         }
         Ok(())
@@ -498,13 +836,24 @@ impl AgentdAutomationEffectHost {
     }
 }
 
-struct HttpAuthorizedEffectDriver {
-    adapter: HttpProviderEffectAdapter,
+struct AgentdAuthorizedEffectDriver {
+    adapter: AgentdProviderEffectAdapter,
     provider_scope: String,
     destination_id: String,
 }
 
-impl AuthorizedEffectDriver for HttpAuthorizedEffectDriver {
+impl AuthorizedEffectDriver for AgentdAuthorizedEffectDriver {
+    fn recovery_key(
+        &self,
+        intent: &AuthorizedEffectIntent,
+    ) -> Result<ProviderEffectKey, AuthorizedEffectDriverError> {
+        if intent.destination_id != self.destination_id {
+            return Err(AuthorizedEffectDriverError::BeforeProviderContact);
+        }
+        ProviderEffectKey::for_operation(&self.provider_scope, &intent.run_id, &intent.step_id)
+            .map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact)
+    }
+
     fn provider_effect_key(
         &self,
         intent: &AuthorizedEffectIntent,
@@ -614,13 +963,81 @@ fn serialized_observation_digest(domain: &[u8], value: &impl serde::Serialize) -
     Sha256Digest::for_bytes(&bytes)
 }
 
-fn read_host_file(path: &Path) -> Result<AutomationEffectHostFileV1, AgentdError> {
+fn read_host_file(path: &Path) -> Result<AutomationEffectHostFile, AgentdError> {
     let bytes = read_protected_file(
         path,
-        MAX_AUTOMATION_EFFECT_HOST_FILE_BYTES,
+        MAX_HCSN_EFFECT_HOST_FILE_BYTES,
         "automation effect host file",
     )?;
-    Ok(serde_json::from_slice(&bytes)?)
+    let value: serde_json::Value = serde_json::from_slice(&bytes)?;
+    let schema = value
+        .get("schema_version")
+        .and_then(serde_json::Value::as_u64);
+    match schema {
+        Some(version) if version == AUTOMATION_EFFECT_HOST_SCHEMA_VERSION as u64 => {
+            validate_standard_host_size(&bytes)?;
+            Ok(AutomationEffectHostFile::Http(serde_json::from_slice(
+                &bytes,
+            )?))
+        }
+        Some(2) => {
+            validate_hcsn_host_observation(path, &bytes)?;
+            Ok(AutomationEffectHostFile::Hcsn(serde_json::from_slice(
+                &bytes,
+            )?))
+        }
+        Some(version) if version == AUTOMATION_EFFECT_HOST_PON_SCHEMA_VERSION as u64 => {
+            match (value.get("provider_kind"), value.get("provider")) {
+                (Some(_), None) => {
+                    validate_standard_host_size(&bytes)?;
+                    Ok(AutomationEffectHostFile::Pon(serde_json::from_slice(
+                        &bytes,
+                    )?))
+                }
+                #[cfg(target_os = "linux")]
+                (None, Some(_)) => {
+                    validate_hcsn_host_observation(path, &bytes)?;
+                    Ok(AutomationEffectHostFile::HcsnPq(serde_json::from_slice(
+                        &bytes,
+                    )?))
+                }
+                _ => Err(AgentdError::Invalid(
+                    "automation effect schema 3 requires exactly one explicit provider profile"
+                        .to_string(),
+                )),
+            }
+        }
+        _ => Err(AgentdError::Invalid(
+            "unsupported automation effect host schema".to_string(),
+        )),
+    }
+}
+
+fn validate_standard_host_size(bytes: &[u8]) -> Result<(), AgentdError> {
+    if bytes.len() as u64 > MAX_AUTOMATION_EFFECT_HOST_FILE_BYTES {
+        return Err(AgentdError::Invalid(
+            "automation effect host file is too large".to_string(),
+        ));
+    }
+    Ok(())
+}
+
+fn validate_hcsn_host_observation(path: &Path, observed: &[u8]) -> Result<(), AgentdError> {
+    #[cfg(target_os = "linux")]
+    {
+        // Preserve source HCSN's owner, parent, hard-link and descriptor checks.
+        // The routing observation grants no authority and must match the
+        // independently opened protected bytes before typed deserialization.
+        let protected = crate::protected_file::read(path, MAX_HCSN_EFFECT_HOST_FILE_BYTES)?;
+        if protected != observed {
+            return Err(AgentdError::Invalid(
+                "HCSN host changed while routing its profile".to_string(),
+            ));
+        }
+    }
+    #[cfg(not(target_os = "linux"))]
+    let _ = (path, observed);
+    Ok(())
 }
 
 fn read_revocations_file(path: &Path) -> Result<FinalUseRevocations, AgentdError> {
@@ -764,7 +1181,7 @@ fn decode_hex_array<const N: usize>(value: &str, label: &str) -> Result<[u8; N],
         )));
     }
     let mut output = [0_u8; N];
-    for (index, pair) in value.as_bytes().chunks_exact(2).enumerate() {
+    for (index, pair) in value.as_bytes().as_chunks::<2>().0.iter().enumerate() {
         let high = hex_nibble(pair[0])
             .ok_or_else(|| AgentdError::Invalid(format!("{label} contains non-hex data")))?;
         let low = hex_nibble(pair[1])
@@ -884,7 +1301,7 @@ mod tests {
     fn definition() -> anyhow::Result<TaskFlowDefinition> {
         TaskFlowDefinition::new(
             "agentd-product-effect",
-            1,
+            /*version*/ 1,
             "effect",
             vec![
                 TaskFlowNodeSpec::effect("effect", "provider.deliver", "provider-key-v1"),
@@ -927,8 +1344,8 @@ mod tests {
         let fence = TaskFlowFence::new(
             fixture.identity.agent_id.clone(),
             "agentd-product-effect-owner",
-            1,
-            1,
+            /*owner_epoch*/ 1,
+            /*generation*/ 1,
             "agentd-product-effect-fence",
         )
         .context("fence")?;
@@ -951,7 +1368,12 @@ mod tests {
             .context("create run")?;
         let claimed = fixture
             .store
-            .claim_taskflow_run(&intent.run_id, &fence, now_ms + 1, 60_000)
+            .claim_taskflow_run(
+                &intent.run_id,
+                &fence,
+                now_ms + 1,
+                /*lease_duration_ms*/ 60_000,
+            )
             .await
             .context("claim run")?;
         fixture
@@ -1056,14 +1478,17 @@ mod tests {
         let file = root.join("config.json");
         fs::write(&file, b"data")?;
         fs::set_permissions(&file, fs::Permissions::from_mode(0o600))?;
-        assert_eq!(super::read_protected_file(&file, 4, "config")?, b"data");
-        assert!(super::read_protected_file(&file, 3, "config").is_err());
-        assert!(super::read_protected_file(&root, 4, "config").is_err());
+        assert_eq!(
+            super::read_protected_file(&file, /*max_bytes*/ 4, "config")?,
+            b"data"
+        );
+        assert!(super::read_protected_file(&file, /*max_bytes*/ 3, "config").is_err());
+        assert!(super::read_protected_file(&root, /*max_bytes*/ 4, "config").is_err());
         let link = root.join("link.json");
         std::os::unix::fs::symlink(&file, &link)?;
-        assert!(super::read_protected_file(&link, 4, "config").is_err());
+        assert!(super::read_protected_file(&link, /*max_bytes*/ 4, "config").is_err());
         fs::set_permissions(&file, fs::Permissions::from_mode(0o640))?;
-        assert!(super::read_protected_file(&file, 4, "config").is_err());
+        assert!(super::read_protected_file(&file, /*max_bytes*/ 4, "config").is_err());
         Ok(())
     }
 
@@ -1123,7 +1548,7 @@ mod tests {
         let statement = HttpProviderEffectContractAttestation::statement_for(
             "agentd-product-effect-contract",
             &contract_digest,
-            1,
+            /*authority_epoch*/ 1,
         );
         let contract_signature = contract_signer.sign(&statement).to_bytes();
         let revocations_file = fixture
@@ -1414,16 +1839,18 @@ mod tests {
         assert!(matches!(
             fixture
                 .store
-                .execute_authorized_taskflow_effect(
+                .execute_authorized_taskflow_effect_request(
                     &host.authority,
                     &mut NoProviderContact,
-                    &absent,
-                    WIRE,
-                    &fence,
+                    AuthorizedEffectExecutionRequest {
+                        intent: &absent,
+                        wire_payload: WIRE,
+                        fence: &fence,
+                        command_id: "settled-absent-dispatch",
+                        now_ms: now_ms + 25,
+                    },
                     &absent_grant,
                     &binding,
-                    "settled-absent-dispatch",
-                    now_ms + 25,
                 )
                 .await,
             Err(AuthorizedEffectError::Driver(

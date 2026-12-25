@@ -44,9 +44,9 @@ fn encoded(d: u16, hidden: u16, bits: u16, weights: &[i16]) -> Vec<u8> {
 
 fn artifact_bytes() -> Vec<u8> {
     encoded(
-        2,
-        2,
-        2,
+        /*d*/ 2,
+        /*hidden*/ 2,
+        /*bits*/ 2,
         &[4_096, 0, 0, 4_096, 0, 0, 4_096, -4_096, 0, 4_096, -2_048, 0],
     )
 }
@@ -141,9 +141,9 @@ fn exact_integer_bits_and_negative_half_rounding() {
     );
     assert_eq!(checked(artifact.predict_q12(&[0, 4_096])).value, 2);
     let half = checked(MemoryCellArtifactV1::from_bytes(&encoded(
-        1,
-        1,
-        1,
+        /*d*/ 1,
+        /*hidden*/ 1,
+        /*bits*/ 1,
         &[2_048, 0, 1, 0],
     )));
     assert_eq!(
@@ -185,7 +185,7 @@ fn malformed_shapes_trailing_payload_and_out_of_range_features_are_rejected() {
         Err(MemoryCellModelError::InvalidInput)
     );
     let wide = checked(MemoryCellArtifactV1::from_bytes(&encoded(
-        1, 1, 32, &[0; 66],
+        /*d*/ 1, /*hidden*/ 1, /*bits*/ 32, &[0; 66],
     )));
     assert_eq!(checked(wide.predict_q12(&[0])).value, u32::MAX);
 }
@@ -285,7 +285,7 @@ fn actual_memory_port_commits_and_recovers_with_durable_independent_witness() {
         config.clone(),
         witness,
     ));
-    let first = checked(owner.tick(&mut port, input(1, Digest32::ZERO, [Q24, 0])));
+    let first = checked(owner.tick(&mut port, input(/*sequence*/ 1, Digest32::ZERO, [Q24, 0])));
     assert_eq!(first.model_runtime.weights_digest, artifact.digest());
     assert!(first.tick.abstain);
     assert!(!first.signal.authority.grants_any());
@@ -310,18 +310,28 @@ fn actual_memory_port_commits_and_recovers_with_durable_independent_witness() {
     let mut port = checked(MemoryCellModelPortV1::from_bytes(
         &bytes, &manifest, &config,
     ));
-    let second = checked(owner.tick(&mut port, input(2, anchor.checkpoint_digest, [0, Q24])));
+    let second = checked(owner.tick(
+        &mut port,
+        input(/*sequence*/ 2, anchor.checkpoint_digest, [0, Q24]),
+    ));
     assert_eq!(second.tick.checkpoint_before, anchor.checkpoint_digest);
     assert_ne!(second.tick.checkpoint_after, anchor.checkpoint_digest);
     assert_eq!(
         checked(checked(owner.current_anchor()).ok_or("second model read")).sequence,
         2
     );
-    let mut stale =
-        checked(owner.model_request(&input(3, second.tick.checkpoint_after, [Q24, Q24])));
+    let mut stale = checked(owner.model_request(&input(
+        /*sequence*/ 3,
+        second.tick.checkpoint_after,
+        [Q24, Q24],
+    )));
     stale.generation = checked(Generation::new(/*value*/ 2));
     assert_eq!(port.execute(&stale), Err(NeuronModelError::Rejected));
-    let invalid = input(3, second.tick.checkpoint_after, [2 * Q24, 0]);
+    let invalid = input(
+        /*sequence*/ 3,
+        second.tick.checkpoint_after,
+        [2 * Q24, 0],
+    );
     assert_eq!(
         owner.tick(&mut port, invalid),
         Err(NeuronRuntimeError::Model(NeuronModelError::Rejected))

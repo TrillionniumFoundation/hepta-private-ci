@@ -75,7 +75,7 @@ impl ProcThreadAttributeList {
         unsafe {
             self.update(
                 PROC_THREAD_ATTRIBUTE_PSEUDOCONSOLE,
-                con,
+                con.cast(),
                 mem::size_of::<HPCON>(),
             )
         }
@@ -105,7 +105,7 @@ impl ProcThreadAttributeList {
                 self.as_mut_ptr(),
                 0,
                 attribute,
-                value,
+                value.cast(),
                 size,
                 ptr::null_mut(),
                 ptr::null_mut(),
@@ -127,19 +127,5 @@ impl Drop for ProcThreadAttributeList {
 }
 
 #[cfg(test)]
-mod winapi_handle_type_tests {
-    use super::*;
-
-    #[test]
-    fn winapi_attribute_payload_signature() {
-        // Compile-only regression: the Win32 ABI expects winapi's c_void.
-        let _update: unsafe fn(
-            &mut ProcThreadAttributeList,
-            usize,
-            *mut c_void,
-            usize,
-        ) -> Result<(), Error> = ProcThreadAttributeList::update;
-        let _set_pty: fn(&mut ProcThreadAttributeList, HPCON) -> Result<(), Error> =
-            ProcThreadAttributeList::set_pty;
-    }
-}
+#[path = "procthreadattr_handle_type_tests.rs"]
+mod winapi_handle_type_tests;

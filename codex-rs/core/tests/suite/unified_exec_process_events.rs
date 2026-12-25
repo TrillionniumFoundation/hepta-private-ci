@@ -46,6 +46,7 @@ use std::time::Duration;
 use test_case::test_case;
 use tokio::net::TcpListener;
 use tokio::net::TcpStream;
+use tokio::sync::oneshot;
 use tokio::time::timeout;
 use tokio_tungstenite::WebSocketStream;
 use tokio_tungstenite::accept_async;
@@ -113,11 +114,12 @@ async fn accept_initialized_exec_server(listener: TcpListener) -> WebSocketStrea
 
     let initialize = read_exec_server_json(&mut websocket).await;
     assert_eq!(initialize["method"], "initialize");
+    assert_eq!(initialize["params"]["processExitObservation"], true);
     send_exec_server_json(
         &mut websocket,
         json!({
             "id": initialize["id"],
-            "result": { "sessionId": "test-session" }
+            "result": { "sessionId": "test-session", "processExitObservation": true }
         }),
     )
     .await;
@@ -162,6 +164,7 @@ async fn respond_environment_info(
 async fn serve_exec_with_pushed_events(
     listener: TcpListener,
     scenario: PushedExecScenario,
+    mut turn_completed: oneshot::Receiver<()>,
 ) -> PushedExecServerResult {
     let unrestricted_patch = matches!(
         scenario,
@@ -421,7 +424,13 @@ async fn serve_exec_with_pushed_events(
 
     let mut process_read_requests = 0;
     loop {
-        let request = read_exec_server_json(&mut websocket).await;
+        let request = tokio::select! {
+            completed = &mut turn_completed => {
+                completed.expect("the test must observe completion before closing the fixture");
+                return PushedExecServerResult { process_read_requests, process_start };
+            }
+            request = read_exec_server_json(&mut websocket) => request,
+        };
         match request["method"].as_str() {
             Some("process/read") => {
                 process_read_requests += 1;
@@ -554,6 +563,7 @@ async fn exec_command_consumes_pushed_remote_process_events(
     policy_callbacks: bool,
     foreign_cwd: bool,
 ) -> Result<()> {
+    let diagnostic_started = std::time::Instant::now();
     let listener = TcpListener::bind("127.0.0.1:0").await?;
     let server = start_mock_server().await;
     let tool_call = match scenario {
@@ -599,7 +609,10 @@ async fn exec_command_consumes_pushed_remote_process_events(
     )
     .await;
     let exec_server_url = format!("ws://{}", listener.local_addr()?);
-    let exec_server = tokio::spawn(serve_exec_with_pushed_events(listener, scenario));
+    let (turn_completed, completion) = oneshot::channel();
+    let exec_server = tokio::spawn(serve_exec_with_pushed_events(
+        listener, scenario, completion,
+    ));
     let mut builder = test_codex().with_exec_server_url(exec_server_url);
     if managed_network {
         let cloud_config_bundle = if policy_callbacks {
@@ -660,9 +673,11 @@ timeout = 900
             config.bypass_hook_trust = true;
         }
     });
-    let test = timeout(Duration::from_secs(5), builder.build(&server))
-        .await
-        .context("thread startup should connect to the fake exec-server")??;
+    let test = observe_pushed_startup_result(
+        diagnostic_started,
+        timeout(Duration::from_secs(5), builder.build(&server)).await,
+    )
+    .context("thread startup should connect to the fake exec-server")??;
 
     let turn_permission_profile = if managed_network {
         test.session_configured.permission_profile.clone()
@@ -891,6 +906,20 @@ timeout = 900
         );
         return Ok(());
     }
+    if managed_network {
+        timeout(Duration::from_secs(5), async {
+            while response_mock.requests().len() < 2 {
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+        })
+        .await
+        .context("model should receive the remote exec output")?;
+    }
+    // The fixture has sent the actual exit events, and the turn consumed the
+    // output. An already observed exit does not require a new termination RPC.
+    // The receiver may have finished earlier after a real termination request;
+    // its join result below still verifies that path and every read count.
+    let _ = turn_completed.send(());
     let cleanup_timeout = if managed_network {
         Duration::from_secs(15)
     } else {
@@ -898,7 +927,7 @@ timeout = 900
     };
     let exec_server_result = timeout(cleanup_timeout, exec_server)
         .await
-        .context("fake exec-server should observe process cleanup")??;
+        .context("fake exec-server should finish after observed turn completion")??;
     if foreign_cwd {
         let params = &exec_server_result.process_start["params"];
         assert_eq!(params["cwd"], "file:///C:/workspace");
@@ -932,13 +961,6 @@ timeout = 900
         );
         assert_eq!(params["networkProxy"]["environmentId"], "remote");
         assert!(params["networkProxy"]["executionId"].as_str().is_some());
-        timeout(Duration::from_secs(5), async {
-            while response_mock.requests().len() < 2 {
-                tokio::time::sleep(Duration::from_millis(10)).await;
-            }
-        })
-        .await
-        .context("model should receive the remote exec output")?;
         return Ok(());
     }
     let request = response_mock
@@ -987,4 +1009,29 @@ timeout = 900
     }
 
     Ok(())
+}
+
+#[expect(
+    clippy::print_stderr,
+    reason = "record the original startup result before mock-drop assertions can obscure it"
+)]
+fn observe_pushed_startup_result<T>(
+    started: std::time::Instant,
+    result: Result<anyhow::Result<T>, tokio::time::error::Elapsed>,
+) -> Result<anyhow::Result<T>, tokio::time::error::Elapsed> {
+    match &result {
+        Ok(Ok(_)) => eprintln!(
+            "pushed-events startup=ready elapsed_ms={}",
+            started.elapsed().as_millis()
+        ),
+        Ok(Err(error)) => eprintln!(
+            "pushed-events startup=error elapsed_ms={} error={error:#}",
+            started.elapsed().as_millis()
+        ),
+        Err(error) => eprintln!(
+            "pushed-events startup=timeout elapsed_ms={} error={error}",
+            started.elapsed().as_millis()
+        ),
+    }
+    result
 }

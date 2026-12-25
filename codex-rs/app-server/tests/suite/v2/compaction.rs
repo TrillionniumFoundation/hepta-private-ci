@@ -32,7 +32,6 @@ use codex_protocol::models::ResponseItem;
 use core_test_support::responses;
 use core_test_support::skip_if_no_network;
 use pretty_assertions::assert_eq;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 // macOS and Windows Bazel CI can spend tens of seconds starting app-server
@@ -68,7 +67,7 @@ async fn auto_compaction_local_emits_started_and_completed_items() -> Result<()>
     ]);
     responses::mount_sse_sequence(&server, vec![sse1, sse2, sse3, sse4]).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     compaction_config(&server.uri(), AUTO_COMPACT_LIMIT).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -140,7 +139,7 @@ async fn auto_compaction_remote_emits_started_and_completed_items() -> Result<()
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     compaction_config(&server.uri(), REMOTE_AUTO_COMPACT_LIMIT)
         .disable_feature(Feature::RemoteCompactionV2)
         .with_provider_name("OpenAI")
@@ -250,7 +249,7 @@ async fn thread_compact_start_triggers_compaction_and_returns_empty_response() -
     ]);
     responses::mount_sse_sequence(&server, vec![sse]).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     compaction_config(&server.uri(), AUTO_COMPACT_LIMIT).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -319,7 +318,7 @@ async fn thread_compact_start_rejects_invalid_thread_id() -> Result<()> {
     skip_if_no_network!(Ok(()));
 
     let server = responses::start_mock_server().await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     compaction_config(&server.uri(), AUTO_COMPACT_LIMIT).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -349,7 +348,7 @@ async fn thread_compact_start_rejects_unknown_thread_id() -> Result<()> {
     skip_if_no_network!(Ok(()));
 
     let server = responses::start_mock_server().await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     compaction_config(&server.uri(), AUTO_COMPACT_LIMIT).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()

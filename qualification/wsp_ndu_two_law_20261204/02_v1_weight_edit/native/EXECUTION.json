@@ -1,0 +1,55 @@
+{
+  "binary_sha256": "449a86b3614b6222f75219370a46efe484af1134a1ec22516a10ca333eb1e751",
+  "build_steps": [
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "+1.95.0",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "stage": "rustc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+      "wall_seconds": 0.09018867101985961
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "1"
+      ],
+      "exit_code": 0,
+      "stage": "build",
+      "stderr_sha256": "0956af03f6f5596882125ca5d960541663afaea982d55d0542afaf824b2bfd72",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 14.283573999011423
+    }
+  ],
+  "candidate_sha256": "78de5a8e2d3ff38a5e75b53039804c54deeb788c3a095824061dae317d867695",
+  "exit_code": 0,
+  "input_unchanged": true,
+  "linear_quality_accepted": true,
+  "native_process_invocations": 1,
+  "native_reported_wall_seconds": 0.045119857,
+  "prior_failed_attempt": "v1 missing historical compiled executable; no model executed",
+  "production_adoption": false,
+  "request_sha256": "2191c5a9d760db23f0e34c63b1e8aa3a36963b312c0c8e5090480cff6097a297",
+  "response_bytes": 1279617,
+  "response_gzip_sha256": "a92be607eff616ab8cbc6c46a597dd18c45467b5d381774881a0006a431ab994",
+  "response_sha256": "4c5ae9ee62b78517f7c161b884a1b3d68e238225b47d1830f8b876f6e3baf418",
+  "schema": "hepta.ndu-retention-native-execution.v2",
+  "source_unchanged": true,
+  "training_steps": 0,
+  "wall_seconds": 0.05017329001566395,
+  "world_states": [
+    442,
+    350
+  ]
+}

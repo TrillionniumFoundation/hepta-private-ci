@@ -79,3 +79,6 @@ const fn disposition_name(disposition: ContextDeliveryDispositionV2) -> &'static
         ContextDeliveryDispositionV2::Indeterminate => "indeterminate",
     }
 }
+#[cfg(test)]
+#[path = "delivery_evidence_tests.rs"]
+mod tests;

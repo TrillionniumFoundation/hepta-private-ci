@@ -60,7 +60,7 @@ fn physical(owner: &mut DurableInferenceControl, id: &str) -> TestResult<NativeR
             model: "fixture-model".to_string(),
             payload_digest: digest("payload").to_string(),
         },
-        1,
+        /*maximum_in_flight*/ 1,
     )?;
     owner.dispatch_native(
         id,
@@ -120,7 +120,7 @@ fn pending_and_response_survive_reopen_without_mutating_physical_work() -> TestR
     let native;
     let original;
     {
-        let mut owner = DurableInferenceControl::open(directory.path(), 2)?;
+        let mut owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 2)?;
         native = physical(&mut owner, "one")?;
         original = request(&native)?;
         let pending = owner.begin_native_capture(original.clone())?;
@@ -128,7 +128,7 @@ fn pending_and_response_survive_reopen_without_mutating_physical_work() -> TestR
         assert_eq!(owner.native_record("one"), Some(&native));
     }
     {
-        let mut owner = DurableInferenceControl::open(directory.path(), 2)?;
+        let mut owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 2)?;
         let pending = owner
             .native_capture_record("one")?
             .ok_or("missing pending attempt")?
@@ -143,7 +143,7 @@ fn pending_and_response_survive_reopen_without_mutating_physical_work() -> TestR
         )?;
         assert_eq!(owner.native_record("one"), Some(&native));
     }
-    let owner = DurableInferenceControl::open(directory.path(), 2)?;
+    let owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 2)?;
     let recovered = owner
         .native_capture_record("one")?
         .ok_or("missing response")?;
@@ -162,7 +162,7 @@ fn pending_and_response_survive_reopen_without_mutating_physical_work() -> TestR
 #[test]
 fn exact_retries_are_read_only_and_conflicting_attempts_are_rejected() -> TestResult {
     let directory = Directory::new()?;
-    let mut owner = DurableInferenceControl::open(directory.path(), 2)?;
+    let mut owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 2)?;
     let native = physical(&mut owner, "one")?;
     let original = request(&native)?;
     let first = owner.begin_native_capture(original.clone())?;
@@ -207,7 +207,7 @@ fn exact_retries_are_read_only_and_conflicting_attempts_are_rejected() -> TestRe
 #[test]
 fn identity_drift_and_nonterminal_records_cannot_start_capture() -> TestResult {
     let directory = Directory::new()?;
-    let mut owner = DurableInferenceControl::open(directory.path(), 3)?;
+    let mut owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 3)?;
     let native = physical(&mut owner, "one")?;
     let bytes = owner.file.metadata()?.len();
     let mut changed = native.clone();
@@ -235,7 +235,7 @@ fn identity_drift_and_nonterminal_records_cannot_start_capture() -> TestResult {
             model: "fixture-model".to_string(),
             payload_digest: digest("payload").to_string(),
         },
-        1,
+        /*maximum_in_flight*/ 1,
     )?;
     assert!(request(&reserved).is_err());
     assert_eq!(owner.native_capture_record("pending")?, None);
@@ -245,7 +245,7 @@ fn identity_drift_and_nonterminal_records_cannot_start_capture() -> TestResult {
 #[test]
 fn pending_captures_keep_space_for_their_own_responses() -> TestResult {
     let directory = Directory::new()?;
-    let mut owner = DurableInferenceControl::open(directory.path(), 3)?;
+    let mut owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 3)?;
     let first = request(&physical(&mut owner, "one")?)?;
     let second = request(&physical(&mut owner, "two")?)?;
     owner.begin_native_capture(first.clone())?;
@@ -271,7 +271,7 @@ fn pending_captures_keep_space_for_their_own_responses() -> TestResult {
         payload_digest: digest("payload").to_string(),
     };
     assert_eq!(
-        owner.reserve_native(unrelated, 1),
+        owner.reserve_native(unrelated, /*maximum_in_flight*/ 1),
         Err(Error::CapacityExceeded)
     );
     assert_eq!(owner.file.metadata()?.len(), initial_length);
@@ -290,7 +290,7 @@ fn pending_captures_keep_space_for_their_own_responses() -> TestResult {
 #[test]
 fn oversized_invalid_and_wrong_attempt_responses_never_append() -> TestResult {
     let directory = Directory::new()?;
-    let mut owner = DurableInferenceControl::open(directory.path(), 1)?;
+    let mut owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 1)?;
     let native = physical(&mut owner, "one")?;
     let bytes = owner.file.metadata()?.len();
     assert!(
@@ -348,7 +348,7 @@ fn oversized_invalid_and_wrong_attempt_responses_never_append() -> TestResult {
 fn replay_rejects_changed_response_bytes_and_unknown_fields() -> TestResult {
     let directory = Directory::new()?;
     {
-        let mut owner = DurableInferenceControl::open(directory.path(), 1)?;
+        let mut owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 1)?;
         let native = physical(&mut owner, "one")?;
         let original = request(&native)?;
         owner.begin_native_capture(original.clone())?;
@@ -364,7 +364,7 @@ fn replay_rejects_changed_response_bytes_and_unknown_fields() -> TestResult {
     let changed = original.replace("fixture-response", "changed-response");
     assert_ne!(original, changed);
     fs::write(directory.path(), changed)?;
-    assert!(DurableInferenceControl::open(directory.path(), 1).is_err());
+    assert!(DurableInferenceControl::open(directory.path(), /*capacity*/ 1).is_err());
     fs::write(directory.path(), original)?;
     let mut file = OpenOptions::new().append(true).open(directory.path())?;
     writeln!(
@@ -373,7 +373,7 @@ fn replay_rejects_changed_response_bytes_and_unknown_fields() -> TestResult {
     )?;
     file.sync_all()?;
     drop(file);
-    assert!(DurableInferenceControl::open(directory.path(), 1).is_err());
+    assert!(DurableInferenceControl::open(directory.path(), /*capacity*/ 1).is_err());
     Ok(())
 }
 
@@ -382,7 +382,7 @@ fn uncertain_append_poison_fences_both_query_and_further_capture() -> TestResult
     let directory = Directory::new()?;
     let original;
     {
-        let mut owner = DurableInferenceControl::open(directory.path(), 1)?;
+        let mut owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 1)?;
         let native = physical(&mut owner, "one")?;
         original = request(&native)?;
         owner.begin_native_capture(original.clone())?;
@@ -423,7 +423,7 @@ fn uncertain_append_poison_fences_both_query_and_further_capture() -> TestResult
         drop(owner);
         drop(locked);
     }
-    let owner = DurableInferenceControl::open(directory.path(), 1)?;
+    let owner = DurableInferenceControl::open(directory.path(), /*capacity*/ 1)?;
     let recovered = owner
         .native_capture_record("one")?
         .ok_or("missing persisted request")?;

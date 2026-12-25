@@ -1,8 +1,14 @@
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules/testing:source16d_client_qualification.bzl", "source16d_client_qualification_library")
 
 codex_rust_crate(
     name = "queue",
     crate_name = "codex_queue_extension",
+    extra_binaries = [
+        "//codex-rs/cli:codex",
+        "//codex-rs/code-mode-host:codex-code-mode-host",
+    ],
+    unit_test_extra_binaries = ["//codex-rs/cli:codex"],
 )
 
 # Caller evidence inspected by the Hepta contracts tests.
@@ -12,4 +18,9 @@ exports_files(
         "tests/queue_service.rs",
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
+)
+
+source16d_client_qualification_library(
+    name = "queue",
+    crate_name = "codex_queue_extension",
 )

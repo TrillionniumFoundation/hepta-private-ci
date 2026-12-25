@@ -32,7 +32,6 @@ use codex_skills::system_cache_root_dir;
 use core_test_support::responses;
 use pretty_assertions::assert_eq;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
@@ -42,7 +41,7 @@ const COLLIDING_REVIEW_SKILL_MARKER: &str = "COLLIDING_REVIEW_SKILL_MARKER";
 #[tokio::test]
 async fn review_start_rejects_detached_delivery_for_paginated_parent() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -105,7 +104,7 @@ async fn review_start_runs_review_turn_and_emits_code_review_item() -> Result<()
     .to_string();
     let server = create_mock_responses_server_repeating_assistant(&review_payload).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -209,7 +208,7 @@ async fn review_start_exec_approval_item_id_matches_command_execution_item() -> 
     ];
     let server = create_mock_responses_server_sequence(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_provider_name("Mock provider")
         .with_approval_policy("on-request")
@@ -288,7 +287,7 @@ async fn review_start_exec_approval_item_id_matches_command_execution_item() -> 
 #[tokio::test]
 async fn review_start_rejects_empty_base_branch() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -342,7 +341,7 @@ async fn review_start_with_detached_delivery_returns_new_thread_id() -> Result<(
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
     let colliding_skill_dir = codex_home.path().join("skills/review-agent-collision");
     std::fs::create_dir_all(&colliding_skill_dir)?;
@@ -453,7 +452,7 @@ async fn review_start_with_detached_delivery_returns_new_thread_id() -> Result<(
 #[tokio::test]
 async fn review_start_rejects_empty_commit_sha() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -490,7 +489,7 @@ async fn review_start_rejects_empty_commit_sha() -> Result<()> {
 #[tokio::test]
 async fn review_start_rejects_empty_custom_instructions() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()

@@ -5,6 +5,73 @@
 slow-timeout = { period = "30s", terminate-after = 2 }
 retries = 1
 
+[[profile.default.overrides]]
+# This opt-in qualification performs 1025 original-owner SQLite/journal
+# transactions to prove the bounded read floor rejects only after the exact cap.
+# Preserve every transaction and assertion; give the complete capacity workload
+# its own bounded watchdog and never rerun a killed partial history automatically.
+filter = 'package(codex-hepta-memory) & test(notes_document_floor_history_cap_refuses_without_ignoring_later_commits)'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 12 }
+retries = 0
+
+[[profile.default.overrides]]
+# One new opt-in whole-cold case retains the original pidfds while the actual
+# 60s/300s writer leases retire, then bounds a new read-only phase to <=120s.
+# This eight-minute harness does not renew product deadlines or old signatures.
+filter = 'package(codex-hepta-agentd) & test(=neuron_generation_current::initial_root_tests::ordinary::cold_process::ordinary_main_cold_recovers_completed_c_after_actual_daemon_and_root_retirement)'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 16 }
+retries = 0
+
+[[profile.default.overrides]]
+# A separate evaluated-NoUpdate cold case completes real B evaluation,
+# retained-model CURRENT and C before the original lease retirement/read-only path.
+# This exact eight-minute harness changes no product deadline or signed window.
+filter = 'package(codex-hepta-agentd) & test(=neuron_generation_current::initial_root_tests::ordinary::cold_process::ordinary_main_cold_recovers_evaluated_no_update_c_after_actual_daemon_and_root_retirement)'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 16 }
+retries = 0
+
+[[profile.default.overrides]]
+# This opt-in qualification starts real companion windows and performs several
+# original SQLite writer close/reopen and acknowledged receipt transactions.
+# Keep every operation deadline and assertion; bound the complete durable run
+# separately from the ordinary 60-second unit-test watchdog. Never retry a
+# killed lifecycle automatically, because it owns real child processes.
+filter = 'package(codex-hepta-agentd) & test(notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart)'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 8 }
+retries = 0
+
+# These scenarios install and verify real release binaries, then run multiple
+# separately bounded lifecycle phases. Serialize the complete scenarios and
+# bound their total workload independently of each original operation deadline.
+# A killed lifecycle owns child processes and must never retry automatically.
+[[profile.default.overrides]]
+filter = 'package(codex-hepta-supervisor) & (test(=five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash) | test(=two_real_pairs_restart_one_without_peer_pid_churn))'
+test-group = "hepta_durable_capacity"
+slow-timeout = { period = "30s", terminate-after = 12 }
+retries = 0
+
+# These two opt-in ordinary-main qualifications first wait for A's original
+# 60-second writer lease to retire, then execute the separately bounded post-A
+# learning and C lifecycles. The complete harness needs more than the default
+# 60-second watchdog; original product deadlines, evidence windows and request
+# limits remain unchanged. Serialize actual children and never retry a killed
+# lifecycle. This budget declares workload, not a qualification result.
+[[profile.default.overrides]]
+filter = 'package(codex-hepta-agentd) & (test(=neuron_generation_current::initial_root_tests::ordinary::post_a_process::ordinary_main_adopts_after_independent_b_and_executes_original_c) | test(=neuron_generation_current::initial_root_tests::ordinary::post_a_process::ordinary_main_retains_after_completed_independent_b_and_executes_original_c))'
+test-group = "hepta_durable_capacity"
+slow-timeout = { period = "30s", terminate-after = 12 }
+retries = 0
+
+[[profile.default.overrides]]
+# Every delta in this correctness case commits with FULL synchronous durability.
+# Reserve the nextest pool while 10,000 commits use the shared test filesystem.
+filter = 'package(=codex-hepta-matrix-store) & binary(=durable_core) & test(=ten_thousand_deltas_are_bounded_and_final_is_exact)'
+threads-required = "num-test-threads"
+
 [profile.default.junit]
 path = "junit.xml"
 
@@ -13,6 +80,15 @@ inherits = "default"
 
 [profile.local.junit]
 path = "junit.xml"
+
+# Explicit real-model campaign only: three sequential five-arm rounds plus
+# original ordinary Agentd reads. Each original worker/phase deadline remains
+# unchanged. Never retry a failed campaign with partially written evidence.
+[profile.hepta-public-initial-v2]
+inherits = "local"
+slow-timeout = { period = "60s", terminate-after = 180 }
+retries = 0
+test-threads = 1
 
 [test-groups.app_server_protocol_codegen]
 max-threads = 1
@@ -25,6 +101,9 @@ max-threads = 1
 [test-groups.app_server_integration_local]
 max-threads = 4
 
+[test-groups.login_callback_port]
+max-threads = 1
+
 [test-groups.core_apply_patch_cli_integration]
 max-threads = 1
 
@@ -33,6 +112,12 @@ max-threads = 1
 
 [test-groups.windows_process_heavy]
 max-threads = 2
+
+[[profile.default.overrides]]
+# Production keeps its encrypted-store startup deadline. Run the real
+# passphrase migration without competing with unrelated workspace tests.
+filter = 'package(codex-hepta-matrix-sdk) & test(=sdk::store_version_migration_tests::encrypted_state_identity_session_and_queues_survive_restart)'
+threads-required = 'num-test-threads'
 
 [[profile.default.overrides]]
 # Do not add new tests here
@@ -48,10 +133,22 @@ filter = 'package(codex-app-server-protocol) & (test(typescript_schema_fixtures_
 test-group = 'app_server_protocol_codegen'
 
 [[profile.default.overrides]]
+# These cases share OAuth callback ports across separate nextest processes.
+# Keep their existing deadlines and assertions while preventing mutual cancellation.
+filter = '(binary_id(=codex-app-server::all) & (test(=suite::v2::account::login_account_chatgpt_start_can_be_cancelled) | test(=suite::v2::account::login_account_chatgpt_uses_debug_oauth_overrides) | test(=suite::v2::account::login_account_chatgpt_redirects_to_hosted_success_page) | test(=suite::v2::account::set_auth_token_cancels_active_chatgpt_login) | test(=suite::v2::account::login_account_chatgpt_includes_forced_workspace_query_param) | test(=suite::v2::account::login_account_chatgpt_includes_forced_workspace_allowlist_query_param))) | (binary_id(=codex-login::all) & test(=suite::login_server_e2e::falls_back_to_registered_fallback_port_when_default_port_is_in_use))'
+test-group = 'login_callback_port'
+
+[[profile.default.overrides]]
 # These integration tests spawn a fresh app-server subprocess per case.
 # Keep the library unit tests parallel.
 filter = 'package(codex-app-server) & kind(test)'
 test-group = 'app_server_integration'
+
+[[profile.local.overrides]]
+# These cases share OAuth callback ports across separate nextest processes.
+# Keep their existing deadlines and assertions while preventing mutual cancellation.
+filter = '(binary_id(=codex-app-server::all) & (test(=suite::v2::account::login_account_chatgpt_start_can_be_cancelled) | test(=suite::v2::account::login_account_chatgpt_uses_debug_oauth_overrides) | test(=suite::v2::account::login_account_chatgpt_redirects_to_hosted_success_page) | test(=suite::v2::account::set_auth_token_cancels_active_chatgpt_login) | test(=suite::v2::account::login_account_chatgpt_includes_forced_workspace_query_param) | test(=suite::v2::account::login_account_chatgpt_includes_forced_workspace_allowlist_query_param))) | (binary_id(=codex-login::all) & test(=suite::login_server_e2e::falls_back_to_registered_fallback_port_when_default_port_is_in_use))'
+test-group = 'login_callback_port'
 
 [[profile.local.overrides]]
 # Use up to four app-server subprocesses locally. The global nextest pool still
@@ -127,3 +224,21 @@ retries = 0
 filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 6 }
+
+# The rolling-upgrade fixture serializes these two real fleets in-process.
+# Nextest gives each case its own process, so carry the same exclusion here.
+[test-groups.hepta_agentd_rolling_fleet]
+max-threads = 1
+
+[[profile.default.overrides]]
+filter = 'binary_id(=codex-hepta-agentd::five_agent_rolling_upgrade) & (test(=five_real_agentd_processes_roll_one_agent_without_stopping_peers) | test(=six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated))'
+test-group = 'hepta_agentd_rolling_fleet'
+
+# Isolated c01cc macOS release qualification; existing profiles unchanged.
+# nextest 0.9.103 custom profiles automatically layer over profile.default.
+[profile.macos-release]
+retries = 0
+
+[profile.macos-release.junit]
+path = "junit.xml"
+report-name = "macos-release"

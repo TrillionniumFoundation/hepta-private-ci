@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "524bf29626461d6a5887c17499c3a7aa100f86aa",
+    "tree": "a1f73570222dbea1a516cf455b449b976d15fa83"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "prompt.registry",
@@ -31,7 +31,8 @@
       "sourcePathExists": true,
       "designOperation": "promptregistry",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "140ece70b3f6795fef644bd33f46c005fc7d91aa"
     },
     {
       "operation": "register_realization_v2",
@@ -43,7 +44,8 @@
       "sourcePathExists": true,
       "designOperation": "register_realization_v2",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2"
     },
     {
       "operation": "read_compatible_v2",
@@ -55,7 +57,8 @@
       "sourcePathExists": true,
       "designOperation": "read_compatible_v2",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2"
     }
   ],
   "repositoryControlledGaps": [
@@ -79,5 +82,417 @@
   },
   "sourceRoot": [
     "codex-rs/hepta-prompt-registry"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+    "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-prompt-registry",
+    "codex-rs/hepta-prompt-registry/src/lib.rs",
+    "codex-rs/hepta-prompt-registry/src/v2.rs",
+    "docs/modules/prompt.registry/TECHNICAL.md"
+  ],
+  "retainedParentDeclarations": {
+    "scope": "verbatim parsed declarations from the two original Git parents; historical source identities and execution claims retain only their original scope; these records do not assert the merged candidate is qualified",
+    "current": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "524bf29626461d6a5887c17499c3a7aa100f86aa",
+        "tree": "a1f73570222dbea1a516cf455b449b976d15fa83"
+      },
+      "laneId": "LANE-C-MEMORY",
+      "module": "prompt.registry",
+      "owner": "intelligence-platform",
+      "deputy": "cognitive-platform",
+      "technicalGuide": "docs/modules/prompt.registry/TECHNICAL.md",
+      "declaredRoots": [
+        "codex-rs/hepta-prompt-registry"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-prompt-registry"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "not_composed",
+      "productionWriterState": "not_established",
+      "operations": [
+        {
+          "operation": "promptregistry",
+          "nativeSymbol": "PromptRegistry",
+          "sourcePath": "codex-rs/hepta-prompt-registry/src/lib.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [],
+          "sourcePathExists": true,
+          "designOperation": "promptregistry",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "f8e5fdc822a2d0f4573549178d9766ae3487b791"
+        },
+        {
+          "operation": "register_realization_v2",
+          "nativeSymbol": "register_realization_v2",
+          "sourcePath": "codex-rs/hepta-prompt-registry/src/v2.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [],
+          "sourcePathExists": true,
+          "designOperation": "register_realization_v2",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2"
+        },
+        {
+          "operation": "read_compatible_v2",
+          "nativeSymbol": "read_compatible_v2",
+          "sourcePath": "codex-rs/hepta-prompt-registry/src/v2.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [],
+          "sourcePathExists": true,
+          "designOperation": "read_compatible_v2",
+          "mappingClass": "owner_native",
+          "delegatedCallees": [],
+          "sourceBlob": "975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2"
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Bind every operation to an authenticated consumer callsite and owner store.",
+        "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic review",
+        "product execution and target-host qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRoot": [
+        "codex-rs/hepta-prompt-registry"
+      ],
+      "mappingSourceIdentityMode": "exact_blob",
+      "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+      "observedAtHead": {
+        "commit": "0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2",
+        "tree": "0973488be9cbda2bb489fe2f27c4513c005db02a"
+      },
+      "observedSourcePaths": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/hepta-prompt-registry",
+        "codex-rs/hepta-prompt-registry/src/lib.rs",
+        "codex-rs/hepta-prompt-registry/src/v2.rs",
+        "docs/modules/prompt.registry/TECHNICAL.md"
+      ]
+    },
+    "source16d": {
+      "schema": "hepta.module-implementation-map.v3",
+      "schemaVersion": 3,
+      "sourceBase": {
+        "commit": "cbe6d722f7912c01f05dd9276f69d8ba61a99c81",
+        "tree": "92cffecc25eee581e127efc3e557ea277a25ac90"
+      },
+      "laneId": "LANE-C-MEMORY",
+      "module": "prompt.registry",
+      "owner": "intelligence-platform",
+      "deputy": "cognitive-platform",
+      "technicalGuide": "docs/modules/prompt.registry/TECHNICAL.md",
+      "declaredRoots": [
+        "codex-rs/hepta-prompt-registry"
+      ],
+      "resolvedRoots": [
+        "codex-rs/hepta-prompt-registry"
+      ],
+      "sourceRootPresent": true,
+      "productionImplementation": false,
+      "productCallerState": "not_composed",
+      "productionWriterState": "not_established",
+      "operations": [
+        {
+          "operation": "promptregistry",
+          "nativeSymbol": "PromptRegistry",
+          "sourcePath": "codex-rs/hepta-prompt-registry/src/lib.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [],
+          "sourcePathExists": true,
+          "designOperation": "promptregistry",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "register_realization_v2",
+          "nativeSymbol": "register_realization_v2",
+          "sourcePath": "codex-rs/hepta-prompt-registry/src/v2.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [],
+          "sourcePathExists": true,
+          "designOperation": "register_realization_v2",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        },
+        {
+          "operation": "read_compatible_v2",
+          "nativeSymbol": "read_compatible_v2",
+          "sourcePath": "codex-rs/hepta-prompt-registry/src/v2.rs",
+          "state": "source_implemented_not_product_composed",
+          "authority": "none",
+          "tests": [],
+          "sourcePathExists": true,
+          "designOperation": "read_compatible_v2",
+          "mappingClass": "owner_native",
+          "delegatedCallees": []
+        }
+      ],
+      "repositoryControlledGaps": [
+        "Bind every operation to an authenticated consumer callsite and owner store.",
+        "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+      ],
+      "externalEvidenceGates": [
+        "independent semantic review",
+        "product execution and target-host qualification",
+        "operator acceptance, canary, promotion and release"
+      ],
+      "claimBoundary": {
+        "nativeSourceMappingComplete": true,
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productExecutionProved": false,
+        "independentAcceptance": false,
+        "activation": false,
+        "release": false,
+        "implementedOperationMappingComplete": true
+      },
+      "sourceRoot": [
+        "codex-rs/hepta-prompt-registry"
+      ]
+    }
+  },
+  "consolidationNavigation": {
+    "schema": "hepta.module-consolidation-navigation.v1",
+    "defaultProfile": "Current",
+    "sourceParentProfile": "explicit historical profile where present; otherwise source location only, with no type-equivalence inference",
+    "profileBoundary": "Current default source behavior and all original Source declarations are retained. Shared paths identify source locations only; they do not transfer historical execution evidence or imply nominal compatibility.",
+    "finalCleanCommitObservation": {
+      "status": "pending",
+      "currentCandidateQualification": false,
+      "historicalQualificationRevalidated": false,
+      "requiredAction": "After the final clean consolidated commit, run the existing map migration and exact qualification verifier; keep all historical records scoped to their original identities."
+    },
+    "currentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "promptregistry",
+        "originalSourcePath": "codex-rs/hepta-prompt-registry/src/lib.rs",
+        "originalNativeSymbol": "PromptRegistry",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+            "mode": "100644",
+            "blob": "140ece70b3f6795fef644bd33f46c005fc7d91aa",
+            "sha256": "4587f79a45d83bd1a1da3ba6e3bc8012c7a879927901b9fc7ddeb6184b4d5d87",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "PromptRegistry",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+            "mode": "100644",
+            "blob": "140ece70b3f6795fef644bd33f46c005fc7d91aa",
+            "sha256": "4587f79a45d83bd1a1da3ba6e3bc8012c7a879927901b9fc7ddeb6184b4d5d87",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "PromptRegistry",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "register_realization_v2",
+        "originalSourcePath": "codex-rs/hepta-prompt-registry/src/v2.rs",
+        "originalNativeSymbol": "register_realization_v2",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-registry/src/v2.rs",
+            "mode": "100644",
+            "blob": "975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2",
+            "sha256": "5818d08ff36379addf79d5694c0a891ad72d58eb714817200b8a949e067c4139",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "register_realization_v2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-registry/src/v2.rs",
+            "mode": "100644",
+            "blob": "975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2",
+            "sha256": "5818d08ff36379addf79d5694c0a891ad72d58eb714817200b8a949e067c4139",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "register_realization_v2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "read_compatible_v2",
+        "originalSourcePath": "codex-rs/hepta-prompt-registry/src/v2.rs",
+        "originalNativeSymbol": "read_compatible_v2",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-registry/src/v2.rs",
+            "mode": "100644",
+            "blob": "975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2",
+            "sha256": "5818d08ff36379addf79d5694c0a891ad72d58eb714817200b8a949e067c4139",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "read_compatible_v2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim",
+        "currentDefaultLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-registry/src/v2.rs",
+            "mode": "100644",
+            "blob": "975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2",
+            "sha256": "5818d08ff36379addf79d5694c0a891ad72d58eb714817200b8a949e067c4139",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "read_compatible_v2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "noFallbackToHistoricalProfile": true
+      }
+    ],
+    "sourceParentOperations": [
+      {
+        "group": "operations",
+        "ordinal": 0,
+        "operation": "promptregistry",
+        "originalSourcePath": "codex-rs/hepta-prompt-registry/src/lib.rs",
+        "originalNativeSymbol": "PromptRegistry",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+            "mode": "100644",
+            "blob": "140ece70b3f6795fef644bd33f46c005fc7d91aa",
+            "sha256": "4587f79a45d83bd1a1da3ba6e3bc8012c7a879927901b9fc7ddeb6184b4d5d87",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "PromptRegistry",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 1,
+        "operation": "register_realization_v2",
+        "originalSourcePath": "codex-rs/hepta-prompt-registry/src/v2.rs",
+        "originalNativeSymbol": "register_realization_v2",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-registry/src/v2.rs",
+            "mode": "100644",
+            "blob": "975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2",
+            "sha256": "5818d08ff36379addf79d5694c0a891ad72d58eb714817200b8a949e067c4139",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "register_realization_v2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      },
+      {
+        "group": "operations",
+        "ordinal": 2,
+        "operation": "read_compatible_v2",
+        "originalSourcePath": "codex-rs/hepta-prompt-registry/src/v2.rs",
+        "originalNativeSymbol": "read_compatible_v2",
+        "actualLocations": [
+          {
+            "path": "codex-rs/hepta-prompt-registry/src/v2.rs",
+            "mode": "100644",
+            "blob": "975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2",
+            "sha256": "5818d08ff36379addf79d5694c0a891ad72d58eb714817200b8a949e067c4139",
+            "explicitHistoricalProfile": false,
+            "symbolToken": "read_compatible_v2",
+            "symbolCheck": "literal_source_token_only_not_type_equivalence_or_execution"
+          }
+        ],
+        "preferredHistoricalProfileLocations": [],
+        "samePathIsNotProtocolEquivalence": true,
+        "legacyDeclarationCorrection": null,
+        "tests": [],
+        "scope": "source navigation only; original declarations retained separately; no conversion, execution or acceptance claim"
+      }
+    ],
+    "pendingExternalPaths": []
+  },
+  "sourceObservationRequirements": [
+    "Final clean consolidated commit observation and exact source-object verification remain pending; historical observations were not renewed by this merge."
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-prompt-registry",
+      "object": "4189450c6d303dd7ea7c16beeedb688d5b4252c0"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+      "object": "140ece70b3f6795fef644bd33f46c005fc7d91aa"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-registry/src/v2.rs",
+      "object": "975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2"
+    },
+    {
+      "path": "docs/modules/prompt.registry/TECHNICAL.md",
+      "object": "e2db8af5d6ae47b2c370d37503db2e974024e8df"
+    }
   ]
 }

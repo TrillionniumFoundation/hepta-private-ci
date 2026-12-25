@@ -1,0 +1,29 @@
+{
+  "cpu_cap_seconds": 60,
+  "disk_cap_bytes": 134217728,
+  "inputs": [
+    {
+      "name": "wsp-check-prereg-v1.0.zip",
+      "sha256": "7c8b8e0e6cb6959b06bfa14bdd49ccb58697ad31937c2a7b69a83f8eaaace085",
+      "size": 460146,
+      "url": "https://files.osf.io/v1/resources/3r9vq/providers/osfstorage/6aedceeb022370e2ddca3532"
+    },
+    {
+      "name": "wsp-check-exploratory-addendum-1.md",
+      "sha256": "fe5ffb6085e2780af86d6a08a3a458d541c90b3ff0cb2a3b9f29699907be0abd",
+      "size": 3318,
+      "url": "https://files.osf.io/v1/resources/3r9vq/providers/osfstorage/6aee84db8bc175dbcfe2c1e3"
+    },
+    {
+      "name": "wsp-check-outputs-v1.zip",
+      "sha256": "14a7ddc7882661c53824f06fcf796434e1e7fbb9ebc222050f079e87a9d748d1",
+      "size": 62150462,
+      "url": "https://files.osf.io/v1/resources/3r9vq/providers/osfstorage/6aefc5bdd7a8cc0e81e2c17c"
+    }
+  ],
+  "purpose": "bounded final download attempt of public author archive; no metrics, training, or model inference",
+  "reason": "known terminal v1 HTTP503; v2 manifest hash verified but source ZIP read timed out30s; change only HTTP read timeout to120s and two independent file downloads",
+  "schema": "hepta.public-author-material-capture.v3",
+  "wall_cap_seconds": 150,
+  "workers": 2
+}

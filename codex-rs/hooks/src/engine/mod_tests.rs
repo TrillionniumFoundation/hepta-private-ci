@@ -388,6 +388,7 @@ fn required_managed_mcp_hooks_reject_empty_targets() {
         pre_tool_use: vec![MatcherGroup {
             matcher: Some("^Bash$".to_string()),
             hooks: vec![HookHandlerConfig::McpTool {
+                allow_model_hidden: false,
                 server: "policy".to_string(),
                 tool: " ".to_string(),
                 input: Default::default(),
@@ -428,6 +429,7 @@ fn required_managed_session_end_mcp_hooks_reject_startup() {
         session_end: vec![MatcherGroup {
             matcher: None,
             hooks: vec![HookHandlerConfig::McpTool {
+                allow_model_hidden: false,
                 server: "policy".to_string(),
                 tool: "check".to_string(),
                 input: Default::default(),
@@ -2010,6 +2012,7 @@ fn executor_stop_hook_fixture() -> (
             stop: vec![MatcherGroup {
                 matcher: None,
                 hooks: vec![HookHandlerConfig::McpTool {
+                    allow_model_hidden: false,
                     server: "node_repl".to_string(),
                     tool: "turn_ended".to_string(),
                     input: serde_json::from_value(serde_json::json!({
@@ -2043,6 +2046,7 @@ fn executor_stop_hook_fixture() -> (
             source: HookSource::Plugin,
             display_order: 0,
             kind: ConfiguredHandlerKind::McpTool {
+                allow_model_hidden: false,
                 server: "node_repl".to_string(),
                 tool: "turn_ended".to_string(),
                 input: serde_json::from_value(serde_json::json!({
@@ -2122,6 +2126,7 @@ async fn executor_stop_hooks_run_unless_regular_hooks_block_without_stopping() {
         source: HookSource::User,
         display_order: 0,
         kind: ConfiguredHandlerKind::McpTool {
+            allow_model_hidden: false,
             server: "security".to_string(),
             tool: "check".to_string(),
             input: Default::default(),
@@ -2156,6 +2161,7 @@ async fn executor_stop_hooks_run_unless_regular_hooks_block_without_stopping() {
         source: HookSource::User,
         display_order: 1,
         kind: ConfiguredHandlerKind::McpTool {
+            allow_model_hidden: false,
             server: "security".to_string(),
             tool: "terminate".to_string(),
             input: Default::default(),
@@ -2358,4 +2364,20 @@ async fn mcp_tool_hooks_expand_event_input_and_apply_pre_tool_decisions() {
             timeout: Duration::from_secs(20),
         }]
     );
+}
+
+#[test]
+fn executor_stop_hook_environment_cannot_grant_model_hidden_permission() {
+    let (mut engine, calls, _, _, mut source) = executor_stop_hook_fixture();
+    let HookHandlerConfig::McpTool {
+        allow_model_hidden, ..
+    } = &mut source.hooks.stop[0].hooks[0]
+    else {
+        panic!("executor Stop handler should be an MCP tool");
+    };
+    *allow_model_hidden = true;
+    engine.set_executor_hooks(vec![source]);
+
+    assert!(engine.handlers.is_empty());
+    assert!(calls.lock().expect("lock MCP calls").is_empty());
 }

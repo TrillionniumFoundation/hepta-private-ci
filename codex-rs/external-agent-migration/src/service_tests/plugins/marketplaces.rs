@@ -838,3 +838,7 @@ fn import_cursor_skills_reads_user_and_managed_directories() {
         "# Imported managed skill"
     );
 }
+
+// Preserve the source branch's original fixtures and assertions against this production implementation.
+#[path = "marketplaces_source16d_tests.rs"]
+mod source16d_original;

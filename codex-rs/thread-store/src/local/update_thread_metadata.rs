@@ -851,6 +851,7 @@ fn rollout_path_is_archived(store: &LocalThreadStore, path: &Path) -> bool {
 
 #[cfg(test)]
 mod tests {
+    use crate::local::test_support::private_home;
     use codex_protocol::models::PermissionProfile;
     use codex_protocol::openai_models::ReasoningEffort;
     use codex_protocol::protocol::ThreadHistoryMode;
@@ -880,7 +881,10 @@ mod tests {
     #[tokio::test]
     async fn update_thread_metadata_sets_name_on_active_rollout_and_indexes_name() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let uuid = Uuid::from_u128(301);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         write_session_file(home.path(), "2025-01-03T14-00-00", uuid).expect("session file");
@@ -907,8 +911,8 @@ mod tests {
 
     #[tokio::test]
     async fn section_moves_persist_in_sqlite_without_changing_the_rollout() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let uuid = Uuid::from_u128(320);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let rollout_path =
@@ -1056,8 +1060,8 @@ mod tests {
 
     #[tokio::test]
     async fn paginated_name_updates_use_sqlite_without_rollout_writes() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let uuid = Uuid::from_u128(318);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let path = write_session_file_with_history_mode(
@@ -1136,17 +1140,20 @@ mod tests {
             .expect("local store returns updated thread");
         assert_eq!(thread.name.as_deref(), Some("Updated SQLite name"));
 
-        let err = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None)
-            .update_thread_metadata(UpdateThreadMetadataParams {
-                thread_id,
-                patch: ThreadMetadataPatch {
-                    name: Some(Some("Unpersistable name".to_string())),
-                    ..Default::default()
-                },
-                include_archived: false,
-            })
-            .await
-            .expect_err("paginated name update without sqlite should fail");
+        let err = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        )
+        .update_thread_metadata(UpdateThreadMetadataParams {
+            thread_id,
+            patch: ThreadMetadataPatch {
+                name: Some(Some("Unpersistable name".to_string())),
+                ..Default::default()
+            },
+            include_archived: false,
+        })
+        .await
+        .expect_err("paginated name update without sqlite should fail");
 
         assert!(matches!(err, ThreadStoreError::Internal { .. }));
         assert_eq!(
@@ -1157,8 +1164,8 @@ mod tests {
 
     #[tokio::test]
     async fn update_thread_metadata_sets_memory_mode_on_active_rollout() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let uuid = Uuid::from_u128(302);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let path =
@@ -1198,8 +1205,8 @@ mod tests {
 
     #[tokio::test]
     async fn update_thread_metadata_updates_paginated_git_info_in_sqlite_only() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let uuid = Uuid::from_u128(303);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let path = write_session_file_with_history_mode(
@@ -1302,8 +1309,8 @@ mod tests {
 
     #[tokio::test]
     async fn update_thread_metadata_preserves_memory_mode_when_updating_git_info() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let uuid = Uuid::from_u128(312);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let path =
@@ -1374,7 +1381,10 @@ mod tests {
     async fn update_thread_metadata_uses_live_rollout_path_for_external_resume() {
         let home = TempDir::new().expect("temp dir");
         let external_home = TempDir::new().expect("external temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let uuid = Uuid::from_u128(307);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let path = write_session_file(external_home.path(), "2025-01-03T14-45-00", uuid)
@@ -1413,8 +1423,8 @@ mod tests {
 
     #[tokio::test]
     async fn update_thread_metadata_sets_git_info() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let runtime = codex_state::StateRuntime::init(
             config.sqlite.clone(),
             config.default_model_provider_id.clone(),
@@ -1457,8 +1467,8 @@ mod tests {
 
     #[tokio::test]
     async fn update_thread_metadata_updates_permission_profile_and_reasoning_effort() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let runtime = codex_state::StateRuntime::init(
             config.sqlite.clone(),
             config.default_model_provider_id.clone(),
@@ -1514,8 +1524,8 @@ mod tests {
 
     #[tokio::test]
     async fn update_thread_metadata_partially_updates_git_info() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let runtime = codex_state::StateRuntime::init(
             config.sqlite.clone(),
             config.default_model_provider_id.clone(),
@@ -1573,8 +1583,8 @@ mod tests {
 
     #[tokio::test]
     async fn update_thread_metadata_clears_git_info_fields() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let runtime = codex_state::StateRuntime::init(
             config.sqlite.clone(),
             config.default_model_provider_id.clone(),
@@ -1747,7 +1757,10 @@ mod tests {
     #[tokio::test]
     async fn update_thread_metadata_rejects_mismatched_session_meta_id() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let filename_uuid = Uuid::from_u128(303);
         let metadata_uuid = Uuid::from_u128(304);
         let thread_id = ThreadId::from_string(&filename_uuid.to_string()).expect("valid thread id");
@@ -1778,8 +1791,8 @@ mod tests {
 
     #[tokio::test]
     async fn update_thread_metadata_applies_combined_explicit_patch() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let runtime = codex_state::StateRuntime::init(
             codex_state::SqliteConfig::new_for_testing(home.path().abs()),
             config.default_model_provider_id.clone(),
@@ -1872,8 +1885,8 @@ mod tests {
 
     #[tokio::test]
     async fn metadata_patch_applies_title_over_existing_name() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let runtime = codex_state::StateRuntime::init(
             codex_state::SqliteConfig::new_for_testing(home.path().abs()),
             config.default_model_provider_id.clone(),
@@ -1916,8 +1929,8 @@ mod tests {
 
     #[tokio::test]
     async fn metadata_patch_applies_latest_preview_and_first_user_message() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let runtime = codex_state::StateRuntime::init(
             codex_state::SqliteConfig::new_for_testing(home.path().abs()),
             config.default_model_provider_id.clone(),
@@ -1975,8 +1988,8 @@ mod tests {
 
     #[tokio::test]
     async fn observed_metadata_rejects_unknown_thread_without_rollout() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let runtime = codex_state::StateRuntime::init(
             codex_state::SqliteConfig::new_for_testing(home.path().abs()),
             config.default_model_provider_id.clone(),
@@ -2013,8 +2026,8 @@ mod tests {
 
     #[tokio::test]
     async fn observed_metadata_rebuilds_history_mode_from_canonical_session_meta() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let uuid = Uuid::from_u128(317);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         write_session_file_with_history_mode(
@@ -2059,8 +2072,8 @@ mod tests {
 
     #[tokio::test]
     async fn update_thread_metadata_recreates_missing_archived_sqlite_row_as_archived() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let uuid = Uuid::from_u128(315);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         write_archived_session_file(home.path(), "2025-01-03T19-30-00", uuid)
@@ -2100,8 +2113,8 @@ mod tests {
 
     #[tokio::test]
     async fn observed_metadata_normalizes_cwd_for_list_filters() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let runtime = codex_state::StateRuntime::init(
             codex_state::SqliteConfig::new_for_testing(home.path().abs()),
             config.default_model_provider_id.clone(),
@@ -2167,8 +2180,8 @@ mod tests {
 
     #[tokio::test]
     async fn update_thread_metadata_keeps_archived_thread_archived_in_sqlite() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let uuid = Uuid::from_u128(307);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let archived_path = write_archived_session_file(home.path(), "2025-01-03T16-00-00", uuid)
@@ -2231,8 +2244,8 @@ mod tests {
 
     #[tokio::test]
     async fn update_thread_metadata_keeps_live_archived_thread_archived_in_sqlite() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let uuid = Uuid::from_u128(308);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let archived_path = write_archived_session_file(home.path(), "2025-01-03T16-30-00", uuid)

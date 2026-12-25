@@ -86,18 +86,29 @@ fn duplicate_delivery_and_conflicting_payload_survive_reopen() {
 #[test]
 fn two_processes_cannot_commit_one_checkpoint_twice() {
     let f = Fixture::new("cas");
-    let mut a = worker(&f.0, "publish~op1~1~0~a~r1~-", "never")
+    // Prepare both fallible process descriptions before either child is live.
+    let mut a_command = worker(&f.0, "publish~op1~1~0~a~r1~-", "never");
+    let mut b_command = worker(&f.0, "publish~op2~1~0~b~r2~-", "never");
+    let mut a = a_command
         .spawn()
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
-    let mut b = worker(&f.0, "publish~op2~1~0~b~r2~-", "never")
-        .spawn()
-        .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
+    let mut b = match b_command.spawn() {
+        Ok(child) => child,
+        Err(error) => {
+            let _ = a.kill();
+            let _ = a.wait();
+            panic!("memory-cell fixture failed: {error}");
+        }
+    };
+    // Preserve the source fixture's two waits even if the first wait fails.
+    let a_status = a.wait();
+    let b_status = b.wait();
     let successes = usize::from(
-        a.wait()
+        a_status
             .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"))
             .success(),
     ) + usize::from(
-        b.wait()
+        b_status
             .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"))
             .success(),
     );
@@ -167,7 +178,7 @@ fn revocation_between_prepare_and_commit_blocks_update_and_stale_restore() {
     let backup = fs::read(f.0.join("snapshot"))
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     f.node()
-        .revoke(1, "r1")
+        .revoke(/*expected_epoch*/ 1, "r1")
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     assert!(!run(&f.0, "commit-split~op3~1~2~-~-~-", "never").success());
     assert!(f.node().read().is_err());
@@ -193,7 +204,7 @@ fn descendant_union_prevents_distillation_from_severing_revocation() {
         3
     );
     f.node()
-        .revoke(1, "r1")
+        .revoke(/*expected_epoch*/ 1, "r1")
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     assert!(f.node().read().is_err());
 }
@@ -205,14 +216,14 @@ fn migration_fences_offline_writer_and_interrupted_handoff_fails_closed() {
     let backup = fs::read(f.0.join("snapshot"))
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     f.node()
-        .migrate(1)
+        .migrate(/*expected_epoch*/ 1)
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     assert!(!run(&f.0, "publish~op2~1~1~b~r2~-", "never").success());
     fs::write(f.0.join("snapshot"), backup)
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     assert!(f.node().read().is_err());
     f.node()
-        .reconcile_migration(2)
+        .reconcile_migration(/*expected_epoch*/ 2)
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     assert!(run(&f.0, "publish~op2~2~1~b~r2~-", "never").success());
     assert_eq!(

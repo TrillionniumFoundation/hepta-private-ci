@@ -28,6 +28,16 @@ pub(crate) async fn is_tombstoned_tx(
     binding_revision: u64,
     generation: u64,
 ) -> Result<bool, MatrixDurableError> {
+    if crate::quarantine::is_scope_quarantined_tx(
+        transaction,
+        room_id,
+        binding_revision,
+        generation,
+    )
+    .await?
+    {
+        return Ok(true);
+    }
     let blocked: i64 = sqlx::query_scalar(
         "SELECT EXISTS(
             SELECT 1 FROM matrix_sync_mutations_v2
@@ -56,6 +66,9 @@ pub(crate) async fn is_room_tombstoned_tx(
     binding_revision: u64,
     generation: u64,
 ) -> Result<bool, MatrixDurableError> {
+    super::admission_diagnostics::set_step(
+        super::admission_diagnostics::AdmissionStep::RoomTombstone,
+    );
     let blocked: i64 = sqlx::query_scalar(
         "SELECT EXISTS(
             SELECT 1 FROM matrix_sync_mutations_v2
@@ -92,7 +105,7 @@ pub(crate) async fn is_room_replaced_tx(
     Ok(replaced == 1)
 }
 
-pub(crate) async fn active_dispatch_exists_tx(
+pub(crate) async fn dispatched_source_exists_tx(
     transaction: &mut Transaction<'_, Sqlite>,
     mutation: &MatrixSyncMutationV2,
 ) -> Result<bool, MatrixDurableError> {
@@ -104,10 +117,10 @@ pub(crate) async fn active_dispatch_exists_tx(
     };
     let exists: i64 = sqlx::query_scalar(
         "SELECT EXISTS(
-            SELECT 1 FROM matrix_actionable_inbox_dispatches_v2
+            SELECT 1 FROM inbox_dispatches
             WHERE event_id = ? AND room_id = ?
               AND binding_revision = ? AND generation = ?
-              AND state IN ('begun', 'queued', 'admitted')
+              AND state IN ('begun', 'queued', 'admitted', 'completed')
          )",
     )
     .bind(target_event_id.as_str())
@@ -621,6 +634,7 @@ fn to_usize(value: i64) -> Result<usize, MatrixDurableError> {
     usize::try_from(value).map_err(|_| MatrixDurableError::Corrupt)
 }
 
-fn unavailable(_: sqlx::Error) -> MatrixDurableError {
+fn unavailable(error: sqlx::Error) -> MatrixDurableError {
+    super::admission_diagnostics::observe(&error);
     MatrixDurableError::Unavailable
 }

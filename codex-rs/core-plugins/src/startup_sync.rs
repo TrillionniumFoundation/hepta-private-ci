@@ -1062,10 +1062,10 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
 
     for index in 0..archive.len() {
         // Check the central-directory metadata before opening a decoder.
-        let method = archive
+        let entry_data = archive
             .by_index_data(index)
-            .map_err(|err| format!("failed to read curated plugins zip entry: {err}"))?
-            .compression();
+            .map_err(|err| format!("failed to read curated plugins zip entry: {err}"))?;
+        let method = entry_data.compression();
         if !matches!(
             method,
             CompressionMethod::Stored | CompressionMethod::Deflated
@@ -1073,6 +1073,15 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
             return Err(format!(
                 "curated plugins zip entry uses unsupported compression: {method:?}"
             ));
+        }
+        // The ZIP language-encoding flag requires valid UTF-8 filename bytes.
+        if entry_data.flags().as_u16() & 0x0800 != 0
+            && std::str::from_utf8(entry_data.name_raw()).is_err()
+        {
+            return Err(
+                "curated plugins zip entry declares UTF-8 but has invalid filename bytes"
+                    .to_string(),
+            );
         }
         let mut entry = archive
             .by_index(index)
@@ -1126,8 +1135,13 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
                     let needs_directory = checked_path != output_path || is_directory;
                     if metadata.file_type().is_symlink() || (needs_directory && !metadata.is_dir())
                     {
+                        let symlink_detail = if metadata.file_type().is_symlink() {
+                            ": traverses a symbolic link"
+                        } else {
+                            ""
+                        };
                         return Err(format!(
-                            "curated plugins zip path {} is not a usable extraction path",
+                            "curated plugins zip path {} is not a usable extraction path{symlink_detail}",
                             checked_path.display()
                         ));
                     }
@@ -1224,3 +1238,7 @@ fn apply_zip_permissions(
 #[cfg(test)]
 #[path = "startup_sync_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "startup_sync_zip_tests.rs"]
+mod zip_tests;

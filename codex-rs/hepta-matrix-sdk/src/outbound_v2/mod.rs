@@ -31,6 +31,7 @@ mod retry;
 mod settlement;
 mod telemetry;
 use admission::Admission;
+use admission::AdmissionContext;
 use admission::admit_claim;
 use clock::DispatchClock;
 use gate::FinalSendGate;
@@ -266,6 +267,10 @@ async fn dispatch_pass<
         return Err(OutboxDispatchError::Invalid);
     }
     let clock = DispatchClock::new(now_ms);
+    let admission_context = AdmissionContext {
+        max_attempts: config.max_attempts,
+        clock: &clock,
+    };
     for _ in 0..config.claim_limit {
         if cancel.is_cancelled() {
             stats.cancelled = true;
@@ -283,8 +288,21 @@ async fn dispatch_pass<
             break;
         };
         stats.claimed += 1;
-        match admit_claim(store, transport, authorizer, claim, &clock, cancel, stats).await {
+        match admit_claim(
+            store,
+            transport,
+            authorizer,
+            claim,
+            &admission_context,
+            cancel,
+            stats,
+        )
+        .await
+        {
             Ok(Admission::AlreadyTerminal) => {}
+            Ok(Admission::ParkedForReconciliation) => {
+                stats.indeterminate += 1;
+            }
             Ok(Admission::Entered(entered)) => {
                 // No pre-entry cleanup is reachable from this arm. In
                 // particular, a failed timestamp or outcome write leaves the

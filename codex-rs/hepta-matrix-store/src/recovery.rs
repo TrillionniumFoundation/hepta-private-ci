@@ -46,7 +46,7 @@ impl MatrixDurableStore {
     ) -> Result<Vec<MatrixEventId>, MatrixDurableError> {
         validate_limit(limit)?;
         let ids: Vec<String> = sqlx::query_scalar(
-            "SELECT i.event_id FROM matrix_visible_inbox_events_v2 i
+            "SELECT i.event_id FROM matrix_unquarantined_inbox_events_v2 i
              LEFT JOIN matrix_inbox_recovery r ON r.event_id = i.event_id
              WHERE i.state = 'pending' AND (r.event_id IS NULL OR
                    (r.outcome != 'quarantined' AND r.next_attempt_at_ms <= ?))
@@ -63,8 +63,8 @@ impl MatrixDurableStore {
     }
 
     /// Target only existing dispatches bound to this exact current thread.
-    /// Quarantine is deliberately included in this inventory so the projector
-    /// cannot confuse blocked reconciliation with an unrelated/ignorable turn.
+    /// Event-recovery quarantine remains in this inventory; a separately
+    /// quarantined room scope is excluded from all new reconciliation.
     pub async fn inbox_recovery_for_thread(
         &self,
         thread_id: &str,
@@ -73,8 +73,8 @@ impl MatrixDurableStore {
         validate_local_identity(thread_id)?;
         validate_limit(limit)?;
         let ids: Vec<String> = sqlx::query_scalar(
-            "SELECT i.event_id FROM matrix_visible_inbox_events_v2 i
-             JOIN matrix_actionable_inbox_dispatches_v2 d ON d.event_id = i.event_id
+            "SELECT i.event_id FROM matrix_unquarantined_inbox_events_v2 i
+             JOIN matrix_unquarantined_inbox_dispatches_v2 d ON d.event_id = i.event_id
              JOIN room_threads t ON t.room_id = i.room_id
                AND t.binding_revision = i.binding_revision AND t.generation = i.generation
              LEFT JOIN matrix_inbox_recovery r ON r.event_id = i.event_id
@@ -110,7 +110,7 @@ impl MatrixDurableStore {
             .await
             .map_err(unavailable)?;
         let visible: bool = sqlx::query_scalar(
-            "SELECT EXISTS(SELECT 1 FROM matrix_visible_inbox_events_v2
+            "SELECT EXISTS(SELECT 1 FROM matrix_unquarantined_inbox_events_v2
              WHERE event_id = ? AND state = 'pending')",
         )
         .bind(event_id.as_str())

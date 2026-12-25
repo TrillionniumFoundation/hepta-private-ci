@@ -1,0 +1,382 @@
+{
+  "current_parent": "beaa1060ea8ec2b69f2f17cc8b028a7c46c1fcf5",
+  "current_pull_request_scope_unchanged": true,
+  "hosted_runs_executed": false,
+  "limits": "These files describe dedicated PR1452 work. They do not provide a general main/reusable/manual workflow. Custody does not qualify their old model runs or independently migrate them to a new campaign.",
+  "records": [
+    {
+      "all_original_bytes_exact": true,
+      "all_source_jobs_restricted_to_pr": 1452,
+      "carrier_path": "archive/branch-convergence-20261113/retained-16d-branch-workflows/originals/.github/workflows/hepta-memory-adjudication-handoff.yml",
+      "current_active_path_absent": true,
+      "disposition": "preserve_current_absence_with_exact_historical_source",
+      "job_constraints": [
+        {
+          "all_steps_dominated": true,
+          "if": "github.event.pull_request.number == 1452 && github.event.pull_request.head.repo.full_name == github.repository",
+          "job": "complete-transfer",
+          "matrix": null,
+          "needs": [],
+          "parent": null,
+          "restriction": "exact_pr1452_guard"
+        }
+      ],
+      "manual_or_reusable_entrypoint": false,
+      "original_path": ".github/workflows/hepta-memory-adjudication-handoff.yml",
+      "sha256": "65bd20afdd72a458a7411ced45b9e8f5be79db56c2039ae9187f9d4591cb4c62",
+      "size": 3893,
+      "source_blob": "47605a0a1fc65d0e9157d106f3bb33c700d66ab9",
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "source_events": ["pull_request"],
+      "source_mode": "100644"
+    },
+    {
+      "all_original_bytes_exact": true,
+      "all_source_jobs_restricted_to_pr": 1452,
+      "carrier_path": "archive/branch-convergence-20261113/retained-16d-branch-workflows/originals/.github/workflows/hepta-memory-evidence-preference.yml",
+      "current_active_path_absent": true,
+      "disposition": "preserve_current_absence_with_exact_historical_source",
+      "job_constraints": [
+        {
+          "all_steps_dominated": true,
+          "if": "github.event.pull_request.number == 1452 && github.event.pull_request.head.repo.full_name == github.repository",
+          "job": "locked-reader",
+          "matrix": null,
+          "needs": [],
+          "parent": null,
+          "restriction": "exact_pr1452_guard"
+        }
+      ],
+      "manual_or_reusable_entrypoint": false,
+      "original_path": ".github/workflows/hepta-memory-evidence-preference.yml",
+      "sha256": "1429002e14d513d45c160a42c5c50acb50aabb35fd267fe920eaf5712b2363f0",
+      "size": 6664,
+      "source_blob": "2ed8404ee30487b04aef5ccd286646019399dc75",
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "source_events": ["pull_request"],
+      "source_mode": "100644"
+    },
+    {
+      "all_original_bytes_exact": true,
+      "all_source_jobs_restricted_to_pr": 1452,
+      "carrier_path": "archive/branch-convergence-20261113/retained-16d-branch-workflows/originals/.github/workflows/hepta-memory-grounded-development.yml",
+      "current_active_path_absent": true,
+      "disposition": "preserve_current_absence_with_exact_historical_source",
+      "job_constraints": [
+        {
+          "all_steps_dominated": true,
+          "if": "github.event.pull_request.number == 1452 && github.event.pull_request.head.repo.full_name == github.repository",
+          "job": "compare",
+          "matrix": {
+            "fail-fast": "false",
+            "matrix": {
+              "kind": ["locomo", "longmemeval"]
+            },
+            "max-parallel": "2"
+          },
+          "needs": [],
+          "parent": null,
+          "restriction": "exact_pr1452_guard"
+        }
+      ],
+      "manual_or_reusable_entrypoint": false,
+      "original_path": ".github/workflows/hepta-memory-grounded-development.yml",
+      "sha256": "fd8469499fcc2f11271a1fdc11e8bfdc90a90b12dfec9df8b61f23400f45d759",
+      "size": 4484,
+      "source_blob": "28adf7237fa24f514672d25b12395fbbb0e087fe",
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "source_events": ["pull_request"],
+      "source_mode": "100644"
+    },
+    {
+      "all_original_bytes_exact": true,
+      "all_source_jobs_restricted_to_pr": 1452,
+      "carrier_path": "archive/branch-convergence-20261113/retained-16d-branch-workflows/originals/.github/workflows/hepta-memory-masked-span.yml",
+      "current_active_path_absent": true,
+      "disposition": "preserve_current_absence_with_exact_historical_source",
+      "job_constraints": [
+        {
+          "all_steps_dominated": true,
+          "if": "github.event.pull_request.number == 1452 && github.event.pull_request.head.repo.full_name == github.repository",
+          "job": "locked-execution",
+          "matrix": null,
+          "needs": [],
+          "parent": null,
+          "restriction": "exact_pr1452_guard"
+        }
+      ],
+      "manual_or_reusable_entrypoint": false,
+      "original_path": ".github/workflows/hepta-memory-masked-span.yml",
+      "sha256": "e4ca3fe1e6663ca971c8b590d35da5de49c0f082cd0c4cdf41477d4e4fbe97bf",
+      "size": 8317,
+      "source_blob": "3b35b4f280c5a283f25ec4d5dd917ce20e800577",
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "source_events": ["pull_request"],
+      "source_mode": "100644"
+    },
+    {
+      "all_original_bytes_exact": true,
+      "all_source_jobs_restricted_to_pr": 1452,
+      "carrier_path": "archive/branch-convergence-20261113/retained-16d-branch-workflows/originals/.github/workflows/hepta-memory-preference-receipt.yml",
+      "current_active_path_absent": true,
+      "disposition": "preserve_current_absence_with_exact_historical_source",
+      "job_constraints": [
+        {
+          "all_steps_dominated": true,
+          "if": "github.event.pull_request.number == 1452 && github.event.pull_request.head.repo.full_name == github.repository",
+          "job": "receipt",
+          "matrix": null,
+          "needs": [],
+          "parent": null,
+          "restriction": "exact_pr1452_guard"
+        }
+      ],
+      "manual_or_reusable_entrypoint": false,
+      "original_path": ".github/workflows/hepta-memory-preference-receipt.yml",
+      "sha256": "4079ffd8d9f369675754a1105ea51e256b5629084637e1d5b83c100924b9dd8b",
+      "size": 11521,
+      "source_blob": "9c05fee5d6e57f0e381df9cb79bdb57c704fa235",
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "source_events": ["pull_request"],
+      "source_mode": "100644"
+    },
+    {
+      "all_original_bytes_exact": true,
+      "all_source_jobs_restricted_to_pr": 1452,
+      "carrier_path": "archive/branch-convergence-20261113/retained-16d-branch-workflows/originals/.github/workflows/hepta-memory-read-path.yml",
+      "current_active_path_absent": true,
+      "disposition": "preserve_current_absence_with_exact_historical_source",
+      "job_constraints": [
+        {
+          "all_steps_dominated": true,
+          "if": "github.event.pull_request.number == 1452 && github.event.pull_request.head.repo.full_name == github.repository",
+          "job": "source-evidence",
+          "matrix": null,
+          "needs": [],
+          "parent": null,
+          "restriction": "exact_pr1452_guard"
+        },
+        {
+          "all_steps_dominated": true,
+          "if": "github.event.pull_request.number == 1452 && github.event.pull_request.head.repo.full_name == github.repository",
+          "job": "verify",
+          "matrix": null,
+          "needs": [],
+          "parent": null,
+          "restriction": "exact_pr1452_guard"
+        }
+      ],
+      "manual_or_reusable_entrypoint": false,
+      "original_path": ".github/workflows/hepta-memory-read-path.yml",
+      "sha256": "75c40b9b3a878b63bcdebafa06e3b687f1065cec83a2a8cbaae252fa65a68956",
+      "size": 5873,
+      "source_blob": "67d393a7c4b86905692a83b7d6513cae01518b1d",
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "source_events": ["pull_request"],
+      "source_mode": "100644"
+    },
+    {
+      "all_original_bytes_exact": true,
+      "all_source_jobs_restricted_to_pr": 1452,
+      "carrier_path": "archive/branch-convergence-20261113/retained-16d-branch-workflows/originals/.github/workflows/hepta-memory-relevance-development.yml",
+      "current_active_path_absent": true,
+      "disposition": "preserve_current_absence_with_exact_historical_source",
+      "job_constraints": [
+        {
+          "all_steps_dominated": true,
+          "if": "github.event.pull_request.number == 1452 && github.event.pull_request.head.repo.full_name == github.repository",
+          "job": "train-and-compare",
+          "matrix": null,
+          "needs": [],
+          "parent": null,
+          "restriction": "exact_pr1452_guard"
+        }
+      ],
+      "manual_or_reusable_entrypoint": false,
+      "original_path": ".github/workflows/hepta-memory-relevance-development.yml",
+      "sha256": "674e7bdbca514146cf07b460d290d0c5a58623d8d11d5b14a292eae53c047815",
+      "size": 4448,
+      "source_blob": "d26c66d76cb2bd150efc5dc7e471c4c581e5e9c9",
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "source_events": ["pull_request"],
+      "source_mode": "100644"
+    },
+    {
+      "all_original_bytes_exact": true,
+      "all_source_jobs_restricted_to_pr": 1452,
+      "carrier_path": "archive/branch-convergence-20261113/retained-16d-branch-workflows/originals/.github/workflows/hepta-memory-selector-development.yml",
+      "current_active_path_absent": true,
+      "disposition": "preserve_current_absence_with_exact_historical_source",
+      "job_constraints": [
+        {
+          "all_steps_dominated": true,
+          "if": "github.event.pull_request.number == 1452 && github.event.pull_request.head.repo.full_name == github.repository",
+          "job": "paired-selector",
+          "matrix": null,
+          "needs": [],
+          "parent": null,
+          "restriction": "exact_pr1452_guard"
+        }
+      ],
+      "manual_or_reusable_entrypoint": false,
+      "original_path": ".github/workflows/hepta-memory-selector-development.yml",
+      "sha256": "365a04958a7bfc3959335b723c7e3bfe0f1b056f07a68a065e333f29290f71e5",
+      "size": 4666,
+      "source_blob": "0e181ebfdc87a3fd53827487fe950d03038a0265",
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "source_events": ["pull_request"],
+      "source_mode": "100644"
+    },
+    {
+      "all_original_bytes_exact": true,
+      "all_source_jobs_restricted_to_pr": 1452,
+      "carrier_path": "archive/branch-convergence-20261113/retained-16d-branch-workflows/originals/.github/workflows/hepta-memory-span-e2e.yml",
+      "current_active_path_absent": true,
+      "disposition": "preserve_current_absence_with_exact_historical_source",
+      "job_constraints": [
+        {
+          "all_steps_dominated": true,
+          "if": "github.event.pull_request.number == 1452 && github.event.pull_request.head.repo.full_name == github.repository",
+          "job": "paired-answers",
+          "matrix": null,
+          "needs": [],
+          "parent": null,
+          "restriction": "exact_pr1452_guard"
+        }
+      ],
+      "manual_or_reusable_entrypoint": false,
+      "original_path": ".github/workflows/hepta-memory-span-e2e.yml",
+      "sha256": "e96d793ad36240b1689cbbe2903993f498ec86c803be311eea283d6b200a74df",
+      "size": 5758,
+      "source_blob": "7dff15fa3df40ab5cbf3f98ef2035d6e700d33cd",
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "source_events": ["pull_request"],
+      "source_mode": "100644"
+    },
+    {
+      "all_original_bytes_exact": true,
+      "all_source_jobs_restricted_to_pr": 1452,
+      "carrier_path": "archive/branch-convergence-20261113/retained-16d-branch-workflows/originals/.github/workflows/hepta-memory-token-task.yml",
+      "current_active_path_absent": true,
+      "disposition": "preserve_current_absence_with_exact_historical_source",
+      "job_constraints": [
+        {
+          "all_steps_dominated": true,
+          "if": "github.event.pull_request.number == 1452 && github.event.pull_request.head.repo.full_name == github.repository",
+          "job": "factorial",
+          "matrix": null,
+          "needs": [],
+          "parent": null,
+          "restriction": "exact_pr1452_guard"
+        }
+      ],
+      "manual_or_reusable_entrypoint": false,
+      "original_path": ".github/workflows/hepta-memory-token-task.yml",
+      "sha256": "967b5915914b2395d5ab7ff65fd4baab8d12256def746f3a15584d7809579c99",
+      "size": 6858,
+      "source_blob": "0e001a688f7e77ee1c9e32bfb9e759ec3952fbbb",
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "source_events": ["pull_request"],
+      "source_mode": "100644"
+    },
+    {
+      "all_original_bytes_exact": true,
+      "all_source_jobs_restricted_to_pr": 1452,
+      "carrier_path": "archive/branch-convergence-20261113/retained-16d-branch-workflows/originals/.github/workflows/hepta-memory-bundle-diagnostic.yml",
+      "current_active_path_absent": true,
+      "disposition": "preserve_current_absence_with_exact_historical_source",
+      "job_constraints": [
+        {
+          "all_steps_dominated": true,
+          "if": "github.event.pull_request.number == 1452 && github.event.pull_request.head.repo.full_name == github.repository",
+          "job": "plan",
+          "matrix": null,
+          "needs": [],
+          "parent": null,
+          "restriction": "exact_pr1452_guard"
+        },
+        {
+          "all_steps_dominated": true,
+          "if": null,
+          "job": "reader",
+          "matrix": {
+            "fail-fast": "false",
+            "matrix": {
+              "tier": ["135M", "360M", "1.7B"]
+            }
+          },
+          "needs": ["plan"],
+          "parent": ["plan"],
+          "restriction": "implicit_success_dependency"
+        },
+        {
+          "all_steps_dominated": true,
+          "if": null,
+          "job": "compare",
+          "matrix": null,
+          "needs": ["reader"],
+          "parent": ["reader"],
+          "restriction": "implicit_success_dependency"
+        }
+      ],
+      "manual_or_reusable_entrypoint": false,
+      "original_path": ".github/workflows/hepta-memory-bundle-diagnostic.yml",
+      "sha256": "493352cf4e97437669279ab5b1f51a375dd96b2304b5a87a17bf50dd6037962f",
+      "size": 8467,
+      "source_blob": "826dd23c26a3cf8378f45913bacdf22f8a9bca75",
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "source_events": ["pull_request"],
+      "source_mode": "100644"
+    },
+    {
+      "all_original_bytes_exact": true,
+      "all_source_jobs_restricted_to_pr": 1452,
+      "carrier_path": "archive/branch-convergence-20261113/retained-16d-branch-workflows/originals/.github/workflows/hepta-memory-cell-preserved-benchmark.yml",
+      "current_active_path_absent": true,
+      "disposition": "preserve_current_absence_with_exact_historical_source",
+      "job_constraints": [
+        {
+          "all_steps_dominated": true,
+          "if": "github.event.pull_request.number == 1452 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/memory-cell-evidence-20261008' && github.event.label.name == 'memory-cell-preserved-native'",
+          "job": "preregister",
+          "matrix": null,
+          "needs": [],
+          "parent": null,
+          "restriction": "exact_pr1452_branch_label_guard"
+        },
+        {
+          "all_steps_dominated": true,
+          "if": null,
+          "job": "execute",
+          "matrix": {
+            "fail-fast": "false",
+            "matrix": "${{ fromJSON(needs.preregister.outputs.matrix) }}",
+            "max-parallel": "8"
+          },
+          "needs": ["preregister"],
+          "parent": ["preregister"],
+          "restriction": "implicit_success_dependency"
+        },
+        {
+          "all_steps_dominated": true,
+          "if": "always() && !cancelled() && needs.preregister.result == 'success'",
+          "job": "complete-review",
+          "matrix": null,
+          "needs": ["preregister", "execute"],
+          "parent": ["preregister", "execute"],
+          "restriction": "explicit_successful_pr1452_preregister"
+        }
+      ],
+      "manual_or_reusable_entrypoint": false,
+      "original_path": ".github/workflows/hepta-memory-cell-preserved-benchmark.yml",
+      "sha256": "8415f0875940754889c5ce61351a3bbdd099cb85c562cff20aef345af4c80f52",
+      "size": 10286,
+      "source_blob": "5ff68627bfc21e5e8fe8bb8d23fe33e75018b15e",
+      "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+      "source_events": ["pull_request"],
+      "source_mode": "100644"
+    }
+  ],
+  "schema": "hepta-memory-pr1452-original-workflows-v1",
+  "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f"
+}

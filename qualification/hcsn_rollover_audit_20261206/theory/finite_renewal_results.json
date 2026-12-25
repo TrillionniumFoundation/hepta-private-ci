@@ -1,0 +1,528 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "source_sha256": {
+    "FINITE_RENEWAL.md": "c1ff866b3ded0aaaf80c7126543c096badc6266106d3914584d7baa938083b6c",
+    "FINITE_RENEWAL_PROTOCOL.md": "fb57ea74b57b9a63743b92d734e16796eef9c49079df026545801084d5de6579",
+    "finite_renewal.py": "a68cb040935ef8d77661a7892bb1f8eb56c4a134a4ccdd957cf3dcc6a114185e",
+    "test_finite_renewal.py": "f0ccdfda068c47476f204e7f419e61616e7607d46ffe0700fb334851d4a0f3ce"
+  },
+  "first_passage": {
+    "cdf_rows": [
+      {
+        "time": 0.05,
+        "margin": 0.3,
+        "mu": -0.4,
+        "sigma": 0.7,
+        "cdf": 0.0702042491525792,
+        "integrated_density": 0.07020424915257911,
+        "absolute_error": 8.326672684688674e-17
+      },
+      {
+        "time": 1.0,
+        "margin": 0.4,
+        "mu": 0.0,
+        "sigma": 1.0,
+        "cdf": 0.6891565167793515,
+        "integrated_density": 0.6891565167793517,
+        "absolute_error": 2.220446049250313e-16
+      },
+      {
+        "time": 3.0,
+        "margin": 1.0,
+        "mu": 0.5,
+        "sigma": 0.6,
+        "cdf": 0.05065001772257596,
+        "integrated_density": 0.05065001772257597,
+        "absolute_error": 6.938893903907228e-18
+      },
+      {
+        "time": 0.0001,
+        "margin": 0.01,
+        "mu": -0.2,
+        "sigma": 0.7,
+        "cdf": 0.15375333523807488,
+        "integrated_density": 0.15375333523807483,
+        "absolute_error": 5.551115123125783e-17
+      },
+      {
+        "time": 2.0,
+        "margin": 0.0001,
+        "mu": -0.3,
+        "sigma": 0.7,
+        "cdf": 0.9999662571650673,
+        "integrated_density": 0.9999662571650458,
+        "absolute_error": 2.142730437526552e-14
+      },
+      {
+        "time": 0.1,
+        "margin": 2.0,
+        "mu": 0.4,
+        "sigma": 0.2,
+        "cdf": 3.0317281137834714e-228,
+        "integrated_density": 3.0317281117902045e-228,
+        "absolute_error": 1.9932669531969927e-237
+      },
+      {
+        "time": 0.03,
+        "margin": 0.03,
+        "mu": -12.0,
+        "sigma": 0.04,
+        "cdf": 1.0,
+        "integrated_density": 0.9999999999999993,
+        "absolute_error": 6.661338147750939e-16
+      }
+    ],
+    "laplace_rows": [
+      {
+        "mu": -0.45,
+        "discount": 0.2,
+        "integral": 0.8624532469097305,
+        "expected": 0.8624532469097305,
+        "absolute_error": 0.0
+      },
+      {
+        "mu": -0.45,
+        "discount": 0.9,
+        "integral": 0.6170717096435442,
+        "expected": 0.6170717096435436,
+        "absolute_error": 5.551115123125783e-16
+      },
+      {
+        "mu": 0.0,
+        "discount": 0.2,
+        "integral": 0.6966980602393876,
+        "expected": 0.6966980602393875,
+        "absolute_error": 1.1102230246251565e-16
+      },
+      {
+        "mu": 0.0,
+        "discount": 0.9,
+        "integral": 0.4645658906202425,
+        "expected": 0.46456589062024495,
+        "absolute_error": 2.4424906541753444e-15
+      },
+      {
+        "mu": 0.35,
+        "discount": 0.2,
+        "integral": 0.4740631546642116,
+        "expected": 0.47406315466421156,
+        "absolute_error": 5.551115123125783e-17
+      },
+      {
+        "mu": 0.35,
+        "discount": 0.9,
+        "integral": 0.3315835419036697,
+        "expected": 0.3315835419036698,
+        "absolute_error": 1.1102230246251565e-16
+      }
+    ]
+  },
+  "active_density": {
+    "convolution_max_abs": 1.0176304243714185e-12,
+    "component_mass_max_abs": 2.220446049250313e-16,
+    "full_mass_rows": [
+      {
+        "mu": -0.45,
+        "time": 0.1,
+        "integrated_active": 0.8993304345616108,
+        "refractory": 0.10066956543838917,
+        "mass_error": 0.0
+      },
+      {
+        "mu": -0.45,
+        "time": 0.3,
+        "integrated_active": 0.7831547489084493,
+        "refractory": 0.21684525109155078,
+        "mass_error": 0.0
+      },
+      {
+        "mu": -0.45,
+        "time": 0.7,
+        "integrated_active": 0.8622219950111989,
+        "refractory": 0.13777800498880116,
+        "mass_error": 0.0
+      },
+      {
+        "mu": -0.45,
+        "time": 1.4,
+        "integrated_active": 0.8814356174783862,
+        "refractory": 0.11856438252161344,
+        "mass_error": 4.440892098500626e-16
+      },
+      {
+        "mu": -0.45,
+        "time": 3.0,
+        "integrated_active": 0.8927444924299388,
+        "refractory": 0.10725550757006114,
+        "mass_error": 0.0
+      },
+      {
+        "mu": 0.0,
+        "time": 0.1,
+        "integrated_active": 0.9292401851969428,
+        "refractory": 0.07075981480305732,
+        "mass_error": 2.220446049250313e-16
+      },
+      {
+        "mu": 0.0,
+        "time": 0.3,
+        "integrated_active": 0.8430553929591823,
+        "refractory": 0.15694460704081795,
+        "mass_error": 2.220446049250313e-16
+      },
+      {
+        "mu": 0.0,
+        "time": 0.7,
+        "integrated_active": 0.9159127359972145,
+        "refractory": 0.08408726400278525,
+        "mass_error": 3.3306690738754696e-16
+      },
+      {
+        "mu": 0.0,
+        "time": 1.4,
+        "integrated_active": 0.9408676318708225,
+        "refractory": 0.05913236812917749,
+        "mass_error": 0.0
+      },
+      {
+        "mu": 0.0,
+        "time": 3.0,
+        "integrated_active": 0.9596718401738201,
+        "refractory": 0.04032815982617993,
+        "mass_error": 0.0
+      },
+      {
+        "mu": 0.35,
+        "time": 0.1,
+        "integrated_active": 0.9472994785121136,
+        "refractory": 0.05270052148788644,
+        "mass_error": 0.0
+      },
+      {
+        "mu": 0.35,
+        "time": 0.3,
+        "integrated_active": 0.8852952126415115,
+        "refractory": 0.11470478735848855,
+        "mass_error": 0.0
+      },
+      {
+        "mu": 0.35,
+        "time": 0.7,
+        "integrated_active": 0.9487116885214388,
+        "refractory": 0.05128831147856101,
+        "mass_error": 1.1102230246251565e-16
+      },
+      {
+        "mu": 0.35,
+        "time": 1.4,
+        "integrated_active": 0.9724089672428781,
+        "refractory": 0.027591032757121995,
+        "mass_error": 0.0
+      },
+      {
+        "mu": 0.35,
+        "time": 3.0,
+        "integrated_active": 0.9882166998357329,
+        "refractory": 0.01178330016426672,
+        "mass_error": 3.3306690738754696e-16
+      }
+    ]
+  },
+  "state_composition": {
+    "split": 0.31,
+    "continuation": 0.11,
+    "composed_count": 0.43149268996868567,
+    "direct_count": 0.43149268996893675,
+    "count_error": 2.5107693701897915e-13,
+    "density_rows": [
+      {
+        "position": 0.2,
+        "composed": 0.6833065253653864,
+        "direct": 0.6833065250487534,
+        "absolute_error": 3.1663294208783554e-10
+      },
+      {
+        "position": 0.65,
+        "composed": 1.1786453512741217,
+        "direct": 1.1786453512738009,
+        "absolute_error": 3.2085445411667024e-13
+      },
+      {
+        "position": 1.1,
+        "composed": 0.11941563956085584,
+        "direct": 0.11941563956071925,
+        "absolute_error": 1.3658518760450988e-13
+      }
+    ]
+  },
+  "initial_ages": {
+    "mixture_active": 0.735646157197701,
+    "mixture_refractory": 0.26435384280229907,
+    "mixture_mass_error": 0.0,
+    "age_density_plus_atoms_error": 0.0,
+    "retained_age_atoms": [
+      {
+        "age": 0.14,
+        "mass": 0.15
+      }
+    ],
+    "waiting_refractory": 1.0,
+    "released_active_atoms": [
+      {
+        "position": 0.6,
+        "mass": 1.0
+      }
+    ],
+    "released_age_atoms": [],
+    "released_regular_density_max": 0.0,
+    "release_event_count": 0.0
+  },
+  "monte_carlo": [
+    {
+      "mu": -0.45,
+      "mixed_initial_law": false,
+      "paths": 100000,
+      "times": [
+        0.1,
+        0.3,
+        0.7,
+        1.4,
+        3.0
+      ],
+      "count_mean": [
+        0.10059,
+        0.41399,
+        0.79831,
+        1.37582,
+        2.56304
+      ],
+      "count_se": [
+        0.0009511706294118118,
+        0.001561040411863727,
+        0.002029766646323263,
+        0.0028479596880475406,
+        0.004412601760247908
+      ],
+      "analytic_count": [
+        0.10066956543838917,
+        0.41508704183066497,
+        0.7997071610237757,
+        1.379246544474564,
+        2.563444971192526
+      ],
+      "refractory_fraction": [
+        0.10059,
+        0.21669,
+        0.13608,
+        0.11619,
+        0.10712
+      ],
+      "refractory_se": [
+        0.0009511658735467753,
+        0.001302825559697076,
+        0.0010842611936244884,
+        0.0010133601723967644,
+        0.0009779841798311464
+      ],
+      "analytic_refractory": [
+        0.10066956543838917,
+        0.21684525109155078,
+        0.13777800498880116,
+        0.11856438252161344,
+        0.10725550757006114
+      ],
+      "count_tolerance_fraction": 0.2324688826958459,
+      "refractory_tolerance_fraction": 0.42652550009976287
+    },
+    {
+      "mu": 0.0,
+      "mixed_initial_law": false,
+      "paths": 100000,
+      "times": [
+        0.1,
+        0.3,
+        0.7,
+        1.4,
+        3.0
+      ],
+      "count_mean": [
+        0.07092,
+        0.29887,
+        0.55164,
+        0.86354,
+        1.36919
+      ],
+      "count_se": [
+        0.0008117327916877887,
+        0.001448961085013072,
+        0.0018895419571123783,
+        0.0025439833730812834,
+        0.003674455395732074
+      ],
+      "analytic_count": [
+        0.07075981480305732,
+        0.29704367029129786,
+        0.5489847961934731,
+        0.8610469214564719,
+        1.3632737999019369
+      ],
+      "refractory_fraction": [
+        0.07092,
+        0.1588,
+        0.08513,
+        0.06009,
+        0.04194
+      ],
+      "refractory_se": [
+        0.0008117287330136836,
+        0.0011557792176709182,
+        0.0008825127936749698,
+        0.000751526392750115,
+        0.000633885134705019
+      ],
+      "analytic_refractory": [
+        0.07075981480305732,
+        0.15694460704081795,
+        0.08408726400278525,
+        0.05913236812917749,
+        0.04032815982617993
+      ],
+      "count_tolerance_fraction": 0.3134862902209798,
+      "refractory_tolerance_fraction": 0.4392622489806762
+    },
+    {
+      "mu": 0.35,
+      "mixed_initial_law": false,
+      "paths": 100000,
+      "times": [
+        0.1,
+        0.3,
+        0.7,
+        1.4,
+        3.0
+      ],
+      "count_mean": [
+        0.05216,
+        0.21932,
+        0.38516,
+        0.54617,
+        0.73073
+      ],
+      "count_se": [
+        0.0007031346158331843,
+        0.0013094290824803075,
+        0.0016951538217709903,
+        0.002144744579266516,
+        0.002745343701637447
+      ],
+      "analytic_count": [
+        0.05270052148788644,
+        0.21870626682040284,
+        0.3840600048085742,
+        0.5464407516827325,
+        0.7301470151486856
+      ],
+      "refractory_fraction": [
+        0.05216,
+        0.11591,
+        0.05104,
+        0.02687,
+        0.01153
+      ],
+      "refractory_se": [
+        0.000703131100151316,
+        0.0010122987301187333,
+        0.0006959519983447135,
+        0.0005113511816745905,
+        0.0003375953065432042
+      ],
+      "analytic_refractory": [
+        0.05270052148788644,
+        0.11470478735848855,
+        0.05128831147856101,
+        0.027591032757121995,
+        0.01178330016426672
+      ],
+      "count_tolerance_fraction": 0.1346029612546824,
+      "refractory_tolerance_fraction": 0.2358816924658483
+    },
+    {
+      "mu": -0.45,
+      "mixed_initial_law": true,
+      "paths": 100000,
+      "times": [
+        0.1,
+        0.3,
+        0.7,
+        1.4,
+        3.0
+      ],
+      "count_mean": [
+        0.11366,
+        0.32598,
+        0.68015,
+        1.23409,
+        2.40733
+      ],
+      "count_se": [
+        0.0010037051948860194,
+        0.0014892926428092498,
+        0.0020672451499580548,
+        0.002915236474977124,
+        0.004472194396068574
+      ],
+      "analytic_count": [
+        0.11435384280229906,
+        0.3263699819033751,
+        0.6797499733813208,
+        1.2384922852951181,
+        2.408652506227128
+      ],
+      "refractory_fraction": [
+        0.26422,
+        0.14904,
+        0.13015,
+        0.11551,
+        0.10684
+      ],
+      "refractory_se": [
+        0.0013943019457778865,
+        0.001126175290085873,
+        0.0010640064731945948,
+        0.0010107791049482572,
+        0.0009768583029283213
+      ],
+      "analytic_refractory": [
+        0.26435384280229907,
+        0.1486931084308698,
+        0.12870896922111102,
+        0.11570199410130269,
+        0.10657976215203695
+      ],
+      "count_tolerance_fraction": 0.2920026559543137,
+      "refractory_tolerance_fraction": 0.24759841325178894
+    }
+  ],
+  "second_event_support": {
+    "by_delay": 0.0,
+    "by_delay_plus_point02": 0.07709987174354177,
+    "delay": 0.2,
+    "extra_numerical_delay": 0.0
+  },
+  "warnings": [],
+  "gates": {
+    "cdf": true,
+    "laplace": true,
+    "density_convolution": true,
+    "total_mass": true,
+    "state_composition": true,
+    "initial_ages": true,
+    "release_atom": true,
+    "monte_carlo": true,
+    "no_added_tick": true
+  },
+  "all_pass": true,
+  "seconds": 3.9670469999982743
+}

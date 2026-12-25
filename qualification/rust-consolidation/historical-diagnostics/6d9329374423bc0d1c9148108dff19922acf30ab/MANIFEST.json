@@ -1,0 +1,125 @@
+{
+  "schema": "rust-consolidation-historical-ci-source/v1",
+  "source_commit": "6d9329374423bc0d1c9148108dff19922acf30ab",
+  "source_tree": "567bdec1448fc805406e5a3f37811709ab4d4ac1",
+  "source_refs": [
+    "ci/pon-baseline-format-source-20261012"
+  ],
+  "original_execution_binding": {
+    "sha": "6d9329374423bc0d1c9148108dff19922acf30ab",
+    "kind": "fixed-source formatter export with host transition",
+    "pins": {
+      "initial_source": "106400a5ffc7ef969dbe0812c1cda869323b59e1",
+      "final_source": "0872a3e514da0d9bd23b0daeccc82a43b4b7abdd"
+    },
+    "original_runners": {
+      "initial": "ubuntu-24.04",
+      "final": "macos-15"
+    },
+    "tool_pin": "uv 0.11.3 with frozen source-locked Ruff",
+    "write_scope": "Local formatting and Actions artifact upload",
+    "summary": "The two original commits change an isolated formatter job from Linux/source106400a5 to macOS/source0872 and add the third old lock-check fixture to its AST-preserving format scope. No execution result from either historical job is reused."
+  },
+  "preserved_files": [
+    {
+      "original_path": ".github/workflows/pon-baseline-format-source.yml",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/6d9329374423bc0d1c9148108dff19922acf30ab/.github/workflows/pon-baseline-format-source.yml",
+      "mode": "100644",
+      "blob_oid": "dca092ae845379c40d70719802638f3bece82f0b",
+      "bytes": 2371,
+      "sha256": "8ad3ef9f0bf6bbe7f334f4190253e83a2d03ce3498c2f0f56300481e62115f6c"
+    }
+  ],
+  "original_commits": [
+    {
+      "sha": "6d9329374423bc0d1c9148108dff19922acf30ab",
+      "parents": [
+        "009cf7c04452464e143eac2b11194085a5eab428"
+      ],
+      "raw_bytes": 569,
+      "raw_sha256": "a422ef338b0ffbee5f69c5c7e8c949fdb0e15c728f54486efee7d1e5a98bb9cd",
+      "raw_utf8": "tree 567bdec1448fc805406e5a3f37811709ab4d4ac1\nparent 009cf7c04452464e143eac2b11194085a5eab428\nauthor Franksudoman <sunfocapital@gmail.com> 1791816414 +0800\ncommitter Franksudoman <sunfocapital@gmail.com> 1791816414 +0800\n\nci(pon): use an alternate formatter host and include the additive lock-check controls\n\nThe earlier Linux observation remains queued and unpassed, not cancelled. Use the same locked Ruff and AST checks on the now-published0872 source, including the new shell-fixture tests. This read-only tool preparation is excluded from the final product source.",
+      "parent_deltas": [
+        {
+          "parent": "009cf7c04452464e143eac2b11194085a5eab428",
+          "paths": [
+            ".github/workflows/pon-baseline-format-source.yml"
+          ],
+          "patch_bytes": 3491,
+          "patch_sha256": "3654eb5bf57f112741bcc032bae90ed83222839eb2a56fa81311ca9166ebc678"
+        }
+      ]
+    },
+    {
+      "sha": "009cf7c04452464e143eac2b11194085a5eab428",
+      "parents": [
+        "106400a5ffc7ef969dbe0812c1cda869323b59e1"
+      ],
+      "raw_bytes": 697,
+      "raw_sha256": "d2b44bbc3b14a0ac766efa47df9afd248d0c5dbb1b445e8afc6f10dcc977bc67",
+      "raw_utf8": "tree 73da5a56ca16918d278f9545d3543aab7f5aff13\nparent 106400a5ffc7ef969dbe0812c1cda869323b59e1\nauthor Franksudoman <sunfocapital@gmail.com> 1791815024 +0800\ncommitter Franksudoman <sunfocapital@gmail.com> 1791815024 +0800\n\nci(pon): recover exact locked formatter output for observed baseline failure\n\nRead-only source preparation at fixed 106400a5. Preserve all product files, tests, paired Chain715a and baseline requirements. Generate only the two actual Ruff formatting changes, assert AST equivalence and retain the pinned tool and patch for replay. No production qualification or branch publication is granted by this diagnostic; this workflow will not be included in the product continuation.",
+      "parent_deltas": [
+        {
+          "parent": "106400a5ffc7ef969dbe0812c1cda869323b59e1",
+          "paths": [
+            ".github/workflows/pon-baseline-format-source.yml"
+          ],
+          "patch_bytes": 2806,
+          "patch_sha256": "04b679f1ab0780abe387d2891ea437bc5b88b28f03ced8a8d0d40fe0b9ba927f"
+        }
+      ]
+    }
+  ],
+  "review_base": {
+    "commit": "07241ccd86d4b7bd8960ddcf8ab8df0decaa4b26",
+    "tree": "f4c6afaa8f4c4a340cb4ce91d906295bcb95d6a9",
+    "original_source_audit_commit": "8d32185e7422832ab46be638109ba8de7e8d46e6"
+  },
+  "guard": {
+    "tips": 1650,
+    "guard_sha256": "1dc6918ae1c6a22fd1a6c632c4b10ce22c345d13f39f01c52ac22ff64e7c48f6",
+    "main_exclusion": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+    "combined_source_ancestry_intersection": []
+  },
+  "disposition": {
+    "historical_source_preservation": true,
+    "active_workflow_installed": false,
+    "original_workflow_executed": false,
+    "remote_writes_performed_by_review": false,
+    "current_qualification_granted": false,
+    "active_gate_states_preserved": [
+      {
+        "path": ".github/workflows/Dockerfile.bazel",
+        "state": [
+          "100644",
+          "blob",
+          "51c199dcc3d8928d742e6b9a75ed55c7cee7aa25"
+        ]
+      },
+      {
+        "path": ".github/workflows/bazel.yml",
+        "state": [
+          "100644",
+          "blob",
+          "f5def0a018571fe53f7db2b2a71510a81943f1e8"
+        ]
+      },
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "state": [
+          "100644",
+          "blob",
+          "9c5b43d5e906e1be601a1f4bb8ea26fe5fbe57ce"
+        ]
+      },
+      {
+        "path": ".github/workflows/hepta-architecture-convergence.yml",
+        "state": [
+          "100644",
+          "blob",
+          "aadb637de4d5e402213eba45815bfab08d771449"
+        ]
+      }
+    ]
+  }
+}

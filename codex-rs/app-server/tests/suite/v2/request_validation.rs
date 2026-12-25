@@ -18,7 +18,6 @@ use codex_protocol::models::ResponseItem;
 use pretty_assertions::assert_eq;
 use serde_json::json;
 use std::time::Duration;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 const DEFAULT_READ_TIMEOUT: Duration = Duration::from_secs(10);
@@ -27,7 +26,7 @@ const REMOTE_IMAGE_URL_ERROR: &str =
 
 #[tokio::test]
 async fn legacy_permission_profile_requests_fail_closed() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
@@ -114,7 +113,7 @@ async fn legacy_permission_profile_requests_fail_closed() -> Result<()> {
 
 #[tokio::test]
 async fn thread_start_keeps_unknown_field_compatibility_with_named_permissions() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
@@ -148,7 +147,7 @@ async fn thread_start_keeps_unknown_field_compatibility_with_named_permissions()
 
 #[tokio::test]
 async fn request_handlers_reject_remote_image_urls() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_mock_responses_config_toml_with_chatgpt_base_url(
         codex_home.path(),
         "http://localhost/unused",

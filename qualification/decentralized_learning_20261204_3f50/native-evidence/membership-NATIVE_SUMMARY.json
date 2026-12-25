@@ -1,0 +1,188 @@
+{
+  "control_version_history": "Initial original format used v3; full test/fix/final format used v4. The source and packet are unchanged; v4 only normalizes ANSI before bounded incremental progress matching.",
+  "dependency_graph_reused_with_256_exact_unchanged_inputs_not_newly_measured": true,
+  "derived_baseline": "c1d71672eb18404eb2a20564e75161d9fab9e6fe",
+  "early_stop_triggered": false,
+  "final_source_identical_to_tested_source": true,
+  "full_neuron_suite": {
+    "all_raw_indices_1_through_319_verified": true,
+    "distinct_raw_pass_names": 319,
+    "each_required_function_appears_once": true,
+    "passed": 319,
+    "required_new_tests": [
+      "first_repeated_input_and_request_error_precedence_are_preserved",
+      "maximum_cell_batch_is_shared_once_and_overflow_precedes_duplicates",
+      "unordered_cells_preserve_order_and_share_one_feature_allocation"
+    ],
+    "required_retained_test_count": 122,
+    "skipped": 0,
+    "tests_run": 319
+  },
+  "native_packet_sha256": "58bf3a0c5fd5e443ab8aa4444ed97822c87368dffd33d23c1d07b15fc1876fe7",
+  "no_tests_after_fix_or_final_format": true,
+  "phase_results": [
+    {
+      "cgroup_after": {
+        "cpu.stat": "usage_usec 1304151\nuser_usec 946663\nsystem_usec 357488\nnice_usec 903000\ncore_sched.force_idle_usec 0\nnr_periods 401\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "60465152",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "78352384"
+      },
+      "cgroup_before": {
+        "cpu.stat": "usage_usec 756580\nuser_usec 539952\nsystem_usec 216627\nnice_usec 501000\ncore_sched.force_idle_usec 0\nnr_periods 347\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "52875264",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "53325824"
+      },
+      "changed_paths": [],
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "c1d71672eb18404eb2a20564e75161d9fab9e6fe"
+      ],
+      "elapsed_seconds": 5.806069261860102,
+      "exit_code": 0,
+      "input_digest_before_after": "118450d58dfbb6201479d82e63cb2c868681fcee890facc74ff66dca34cb9dc3",
+      "log_sha256": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "phase": "fmt-initial",
+      "qualification_script_sha256": {
+        "native_common.py": "771e4f2f4ec2845aa1df9cc47166ad98f894f9493a90d8ea7c12833bf209d51b",
+        "native_runner.py": "70e8e6365b07fe3e4a1e979c20faf20e3466924e07478e2d7343edd5bf3d8b12",
+        "transition.py": "bd99c98071a8af1518eeef44801f9060089ffe8f24c153d995afdbb593a4b6b3",
+        "wait_control.py": "4e28c2066125309b06d1a1719a18d3246cc289e7bddd0dd7a907bfae2ff4a382"
+      },
+      "receipt_sha256": "d1bf550121652726309225e666ca1ae6fe55bd2fda05da65d409b397fad53c4d",
+      "run": "01-fmt-initial"
+    },
+    {
+      "cgroup_after": {
+        "cpu.stat": "usage_usec 57538301\nuser_usec 49589141\nsystem_usec 7949160\nnice_usec 49663000\ncore_sched.force_idle_usec 0\nnr_periods 1029\nnr_throttled 452\nthrottled_usec 38275045\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "371507200",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "1009831936"
+      },
+      "cgroup_before": {
+        "cpu.stat": "usage_usec 603199\nuser_usec 433485\nsystem_usec 169713\nnice_usec 424000\ncore_sched.force_idle_usec 0\nnr_periods 23\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "50163712",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "50610176"
+      },
+      "changed_paths": [],
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "elapsed_seconds": 100.59981666295789,
+      "exit_code": 0,
+      "input_digest_before_after": "118450d58dfbb6201479d82e63cb2c868681fcee890facc74ff66dca34cb9dc3",
+      "log_sha256": {
+        "stderr.log": "3d1fac4f5a97c619324a1388499d01b346b7f565540a28712dd995af82d16b72",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "phase": "test-neuron",
+      "qualification_script_sha256": {
+        "native_common.py": "771e4f2f4ec2845aa1df9cc47166ad98f894f9493a90d8ea7c12833bf209d51b",
+        "native_runner.py": "70e8e6365b07fe3e4a1e979c20faf20e3466924e07478e2d7343edd5bf3d8b12",
+        "transition.py": "bd99c98071a8af1518eeef44801f9060089ffe8f24c153d995afdbb593a4b6b3",
+        "wait_control.py": "44fb0a6ee4d4b7d767feb9813587d695eef5aef42d7d1ce49b8aa08b85fb6449"
+      },
+      "receipt_sha256": "d1acbebfe9294fd208937422260d29952fe02f667725488a197a8e6489ea2134",
+      "run": "02-test-neuron"
+    },
+    {
+      "cgroup_after": {
+        "cpu.stat": "usage_usec 20775969\nuser_usec 18724046\nsystem_usec 2051922\nnice_usec 18670000\ncore_sched.force_idle_usec 0\nnr_periods 235\nnr_throttled 56\nthrottled_usec 1998997\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "176836608",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "711192576"
+      },
+      "cgroup_before": {
+        "cpu.stat": "usage_usec 391897\nuser_usec 292212\nsystem_usec 99684\nnice_usec 299000\ncore_sched.force_idle_usec 0\nnr_periods 9\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "40550400",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "40992768"
+      },
+      "changed_paths": [],
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline"
+      ],
+      "elapsed_seconds": 22.65646121511236,
+      "exit_code": 0,
+      "input_digest_before_after": "118450d58dfbb6201479d82e63cb2c868681fcee890facc74ff66dca34cb9dc3",
+      "log_sha256": {
+        "stderr.log": "7604d073295b490f40944be3dabd8da3e6a5e47bd5c7ee6765d4278416155aac",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "phase": "fix",
+      "qualification_script_sha256": {
+        "native_common.py": "771e4f2f4ec2845aa1df9cc47166ad98f894f9493a90d8ea7c12833bf209d51b",
+        "native_runner.py": "70e8e6365b07fe3e4a1e979c20faf20e3466924e07478e2d7343edd5bf3d8b12",
+        "transition.py": "bd99c98071a8af1518eeef44801f9060089ffe8f24c153d995afdbb593a4b6b3",
+        "wait_control.py": "44fb0a6ee4d4b7d767feb9813587d695eef5aef42d7d1ce49b8aa08b85fb6449"
+      },
+      "receipt_sha256": "9f3420b6178752eb25357abe353c2e8885ac5de42960fdeefca256ac739acb2f",
+      "run": "03-fix"
+    },
+    {
+      "cgroup_after": {
+        "cpu.stat": "usage_usec 1096811\nuser_usec 858640\nsystem_usec 238170\nnice_usec 840000\ncore_sched.force_idle_usec 0\nnr_periods 136\nnr_throttled 1\nthrottled_usec 852\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "25636864",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "44576768"
+      },
+      "cgroup_before": {
+        "cpu.stat": "usage_usec 582940\nuser_usec 465513\nsystem_usec 117426\nnice_usec 444000\ncore_sched.force_idle_usec 0\nnr_periods 113\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "24772608",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "30093312"
+      },
+      "changed_paths": [],
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "c1d71672eb18404eb2a20564e75161d9fab9e6fe"
+      ],
+      "elapsed_seconds": 2.2033167551271617,
+      "exit_code": 0,
+      "input_digest_before_after": "118450d58dfbb6201479d82e63cb2c868681fcee890facc74ff66dca34cb9dc3",
+      "log_sha256": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "phase": "fmt-final",
+      "qualification_script_sha256": {
+        "native_common.py": "771e4f2f4ec2845aa1df9cc47166ad98f894f9493a90d8ea7c12833bf209d51b",
+        "native_runner.py": "70e8e6365b07fe3e4a1e979c20faf20e3466924e07478e2d7343edd5bf3d8b12",
+        "transition.py": "bd99c98071a8af1518eeef44801f9060089ffe8f24c153d995afdbb593a4b6b3",
+        "wait_control.py": "44fb0a6ee4d4b7d767feb9813587d695eef5aef42d7d1ce49b8aa08b85fb6449"
+      },
+      "receipt_sha256": "7c299aed608bbb0a3cf4b1b8690da24444e43fc604cfc67a588f2874d1c12d41",
+      "run": "04-fmt-final"
+    }
+  ],
+  "preserved_prepare_failure": "v1 control asserted an outdated two-line Git discovery exclude before source mutation/Cargo; v2 retained and bound actual prior six-file whitelist.",
+  "qualified_input_count": 407,
+  "qualified_input_digest": "118450d58dfbb6201479d82e63cb2c868681fcee890facc74ff66dca34cb9dc3",
+  "schema": "shared-cell-membership-native-qualification-summary-v1",
+  "scope": "Component tests of bounded shared-cell membership and retained Neuron semantics. No teacher/model experiment, daemon deployment, durable training-row owner, network-wide PoUW or foundation-model capability claim.",
+  "source": "/home/qian-qi/hepta-main-cell-journal-3f50-source",
+  "source_or_target_cache_copied": false,
+  "target": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+  "upstream_base_reference": "e3b801afa2f6d8db3bdef847a99c1c5fa012a3cb",
+  "upstream_candidate_commit_claimed": false,
+  "worker9930_not_modified_or_qualified": true
+}

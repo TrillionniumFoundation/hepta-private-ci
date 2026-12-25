@@ -10,12 +10,32 @@ use uuid::Uuid;
 
 use super::LocalThreadStoreConfig;
 
-pub(super) fn test_config(codex_home: &Path) -> LocalThreadStoreConfig {
-    LocalThreadStoreConfig {
-        codex_home: codex_home.to_path_buf(),
-        sqlite: codex_state::SqliteConfig::new_for_testing(codex_home.abs()),
-        default_model_provider_id: "test-provider".to_string(),
+/// Create a fresh test home with explicit custody before SQLite opens it.
+pub(super) fn private_home() -> std::io::Result<tempfile::TempDir> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let mut builder = tempfile::Builder::new();
+        builder.permissions(std::fs::Permissions::from_mode(0o700));
+        #[cfg(target_os = "macos")]
+        {
+            // Keep fresh fixture paths in the same physical namespace retained by State.
+            builder.tempdir_in(std::env::temp_dir().canonicalize()?)
+        }
+        #[cfg(not(target_os = "macos"))]
+        builder.tempdir()
     }
+    #[cfg(not(unix))]
+    tempfile::tempdir()
+}
+
+pub(super) fn test_config(codex_home: &Path) -> std::io::Result<LocalThreadStoreConfig> {
+    let sqlite_home = codex_home.canonicalize()?;
+    Ok(LocalThreadStoreConfig {
+        codex_home: codex_home.to_path_buf(),
+        sqlite: codex_state::SqliteConfig::new_for_testing(sqlite_home.as_path().abs()),
+        default_model_provider_id: "test-provider".to_string(),
+    })
 }
 
 pub(super) fn write_session_file(root: &Path, ts: &str, uuid: Uuid) -> std::io::Result<PathBuf> {

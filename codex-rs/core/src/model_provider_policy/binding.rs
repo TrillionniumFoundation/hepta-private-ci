@@ -1,4 +1,10 @@
 use std::path::PathBuf;
+use std::sync::Arc;
+
+use codex_extension_api::MODEL_PROVIDER_EXACT_TOKENIZER_SCHEMA_VERSION;
+use codex_extension_api::ModelProviderExactTokenizationState;
+use codex_extension_api::ModelProviderExactTokenizerHost;
+use codex_extension_api::ModelProviderExactTokenizerRequest;
 
 use codex_extension_api::ExtensionData;
 use codex_extension_api::ExtensionRegistry;
@@ -54,9 +60,21 @@ pub(crate) struct ModelProviderAttemptEnvelope {
     base_logical_request_sha256: ModelProviderSha256Digest,
     previous_response_id_sha256: Option<ModelProviderSha256Digest>,
     generate: bool,
+    exact_tokenization: Option<(
+        Arc<ModelProviderExactTokenizerHost>,
+        Arc<ModelProviderExactTokenizationState>,
+    )>,
 }
 
 impl ModelProviderAttemptEnvelope {
+    // Source16d owns the one exact-tokenizer call in its outer envelope.
+    // This is private to the explicit profile; the default constructor is unchanged.
+    #[cfg(feature = "source16d-client-v1")]
+    pub(super) fn without_integrated_source16d_tokenizer(mut self) -> Self {
+        self.exact_tokenization = None;
+        self
+    }
+
     pub(super) fn attempt_id(&self) -> &str {
         &self.attempt_id
     }
@@ -100,7 +118,8 @@ impl ModelProviderAttemptEnvelope {
         ephemeral_input: Option<EphemeralModelInputBinding>,
     ) -> Result<PreparedModelProviderPolicy, ModelProviderPolicyError> {
         let logical_request_sha256 = canonical_sha256(effective_logical_request)?;
-        let wire_semantic_sha256 = canonical_sha256(effective_wire_semantic)?;
+        let canonical_wire_semantic = canonical_json_bytes(effective_wire_semantic)?;
+        let wire_semantic_sha256 = bytes_sha256(&canonical_wire_semantic)?;
         if ephemeral_input.is_some() != (logical_request_sha256 != self.base_logical_request_sha256)
         {
             return Err(ModelProviderPolicyError::new(
@@ -126,6 +145,18 @@ impl ModelProviderAttemptEnvelope {
             }
             None => (None, None),
         };
+
+        if let Some((host, state)) = &self.exact_tokenization {
+            let receipt = host.tokenize(ModelProviderExactTokenizerRequest {
+                schema_version: MODEL_PROVIDER_EXACT_TOKENIZER_SCHEMA_VERSION,
+                attempt_id: &self.attempt_id,
+                provider_id: &self.provider_id,
+                model: &self.model,
+                wire_semantic_sha256: &wire_semantic_sha256,
+                canonical_final_request: &canonical_wire_semantic,
+            })?;
+            state.record(receipt)?;
+        }
 
         Ok(PreparedModelProviderPolicy {
             attempt_id: self.attempt_id,
@@ -343,6 +374,25 @@ pub(crate) fn prepare_model_provider_attempt<L: Serialize>(
         base_logical_request_sha256,
         previous_response_id_sha256,
         generate,
+        exact_tokenization: context
+            .turn_store
+            .get::<ModelProviderExactTokenizerHost>()
+            .or_else(|| {
+                context
+                    .thread_store
+                    .get::<ModelProviderExactTokenizerHost>()
+            })
+            .or_else(|| {
+                context
+                    .session_store
+                    .get::<ModelProviderExactTokenizerHost>()
+            })
+            .map(|host| {
+                let state = context
+                    .turn_store
+                    .get_or_init(ModelProviderExactTokenizationState::default);
+                (host, state)
+            }),
     })
 }
 
@@ -383,6 +433,10 @@ fn ephemeral_input_witness_sha256(
 pub(crate) fn canonical_sha256<T: Serialize>(
     value: &T,
 ) -> Result<ModelProviderSha256Digest, ModelProviderPolicyError> {
+    bytes_sha256(&canonical_json_bytes(value)?)
+}
+
+fn canonical_json_bytes<T: Serialize>(value: &T) -> Result<Vec<u8>, ModelProviderPolicyError> {
     let value = serde_json::to_value(value).map_err(|error| {
         ModelProviderPolicyError::new(
             "model_provider_policy_serialization_failed",
@@ -396,7 +450,7 @@ pub(crate) fn canonical_sha256<T: Serialize>(
             format!("failed to encode provider semantic material: {error}"),
         )
     })?;
-    bytes_sha256(&bytes)
+    Ok(bytes)
 }
 
 pub(crate) fn bytes_sha256(
@@ -431,7 +485,7 @@ fn digest_parts<'a>(parts: impl IntoIterator<Item = &'a str>) -> String {
     format!("{:x}", hasher.finalize())
 }
 
-pub(super) fn digest_parts_sha256<'a>(
+pub(crate) fn digest_parts_sha256<'a>(
     parts: impl IntoIterator<Item = &'a str>,
 ) -> Result<ModelProviderSha256Digest, ModelProviderPolicyError> {
     ModelProviderSha256Digest::parse(digest_parts(parts))
@@ -700,3 +754,7 @@ const fn transport_name(transport: ModelProviderTransport) -> &'static str {
 #[cfg(test)]
 #[path = "binding_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "provider_tokenizer_tests.rs"]
+mod provider_tokenizer_tests;

@@ -1,0 +1,70 @@
+--- qualified_strict_actual_owner.py
++++ clearance_actual_owner.py
+@@ -77,7 +77,7 @@
+     base = protocol_path.parent
+     output = Path(args.output)
+     output.mkdir(parents=True, exist_ok=False)
+-    result = {'schema': 'hepta.wsp.strict-actual-two-world-qualification.v1', 'status': 'STARTED',
++    result = {'schema': 'hepta.wsp.clearance-actual-two-world-qualification.v1', 'status': 'STARTED',
+               'automatic_retry': False, 'live_pointer_changed': False, 'production_eligible': False,
+               'full_runtime_auth_or_seccomp_executed': False, 'shipping_durable_store_executed': False,
+               'new_training_steps': 0, 'new_worlds': 0, 'native_dispatches': [], 'owner_semantic_replays': [],
+@@ -332,6 +332,31 @@
+         request_control('captured_x_word_corrupted',lambda r:r['gate'].__setitem__('feature_f64_le_hex',('1' if r['gate']['feature_f64_le_hex'][0]!='1' else '2')+r['gate']['feature_f64_le_hex'][1:]),'strict captured gate request binding differs')
+         request_control('captured_state_order_corrupted',lambda r:r['gate']['state_ids'].__setitem__(-1,'f'*64),'strict captured gate request binding differs')
+         request_control('caller_teacher_injection',lambda r:r.__setitem__('summary',{}),'unknown field')
++        report_control('numerical_profile_substituted',lambda r:r.__setitem__('numerical_profile','unregistered-clearance'),
++                       'strict numerical profile differs')
++        report_control('solver_reads_semantic_instead_of_numerical',
++                       lambda r:r['composed']['planning']['solver'].__setitem__('input_problem_sha256',r['numerical_planning']['semantic_problem_sha256']),
++                       'strict semantic acceptance and actual numerical solve problem identities differ')
++        def mutate_numerical_word(report, rhs):
++            n=report['numerical_planning']
++            raw=bytearray.fromhex(n['numerical_problem_wire_hex'])
++            if rhs:
++                word=int.from_bytes(raw[16:24],'little')
++                previous=((1<<63)|1) if word & ((1<<63)-1)==0 else (word+1 if word>>63 else word-1)
++                raw[16:24]=previous.to_bytes(8,'little')
++                n['relation_rows'][0]['numerical_rhs_word']=format(previous,'016x')
++            else:
++                replacement=0x3fe0000000000000
++                if int.from_bytes(raw[24:32],'little')==replacement:
++                    replacement=0x3fd0000000000000
++                raw[24:32]=replacement.to_bytes(8,'little')
++            n['numerical_problem_wire_hex']=raw.hex()
++            n['numerical_problem_sha256']=sha(raw)
++            n['relation_rows'][0]['numerical_row_sha256']=sha(raw[16:16+148*8])
++        report_control('numerical_rhs_not_least_upward',lambda r:mutate_numerical_word(r,True),
++                       'strict P+ RHS is not the least finite F64')
++        report_control('numerical_coefficient_substituted',lambda r:mutate_numerical_word(r,False),
++                       'strict numerical row commitment differs')
+         need([name for name,_,_,_ in owner_controls]==protocol['owner_refusal_controls'],'registered pure owner controls')
+         # Deliberately forged reports are only inputs to the pure semantic
+         # checker; they are not authenticated worker frames or new model edits.
+@@ -343,7 +368,7 @@
+             error_text=err.read_text()
+             need(call['exit_code']==1 and expected in error_text,'normal typed semantic refusal at registered boundary, not panic/signal: '+name)
+             call['registered_mutation_refused']=True;call['expected_error_fragment']=expected;call['error_text']=error_text
+-        need(len(result['native_dispatches'])==8 and len(result['owner_semantic_replays'])==14,'exact complete call counts')
++        need(len(result['native_dispatches'])==8 and len(result['owner_semantic_replays'])==18,'exact complete call counts')
+         need({str(p.relative_to(base/'inputs')):pin(p) for p in sorted((base/'inputs').rglob('*')) if p.is_file()}==protocol['inputs'],'complete immutable input file set unchanged, including no pycache')
+         for name,expected in protocol['sources'].items():
+             need(pin(base/name)==expected,'source remained frozen: '+name)
+@@ -362,7 +387,7 @@
+                       total_native_head_rows=sum(w['native_head_rows'] for w in result['worlds']),
+                       total_native_exact_DP_calls=sum(w['native_exact_DP_calls'] for w in result['worlds']),
+                       total_native_QR_calls=sum(w['native_QR_invocations'] for w in result['worlds']),
+-                      independent_work=total_work,semantic_controls_verified=12,pre_qr_native_controls_verified=6,
++                      independent_work=total_work,semantic_controls_verified=16,pre_qr_native_controls_verified=6,
+                       abstract_sufficient_family_is_not_global_feasibility=True,
+                       actual_accepted_branch_verified=any(w['accepted'] for w in result['worlds']),
+                       no_reselection_after_abstention_or_rejection=True)
+@@ -388,7 +413,7 @@
+                          if p.is_file() and p.name != 'JOURNAL.jsonl'}
+         bulk_manifest_pin = save(output/'BULK_MANIFEST.json', encode(bulk_manifest))
+         cost = totals()
+-        cost.update(schema='hepta.wsp.strict-actual-complete-cost.v1', cost_partial=result['cost_partial'],
++        cost.update(schema='hepta.wsp.clearance-actual-complete-cost.v1', cost_partial=result['cost_partial'],
+                     cleanup_incomplete=result['cleanup_incomplete'],
+                     measurement_scope='Whole owner process CPU including imports plus all waited descendant CPU; wall starts at main entry, excludes process startup before main. Source/input verification, physical reserve write/fsync/readback/release, request-control construction, references, logs, cleanup and complete bulk-output manifest hashing/readback included. Only bounded final COST/RESULT/JOURNAL/manifest metadata serialization/output excluded; no bulk artifact is reread after the snapshot.',
+                     hard_aggregate_tree_limit_claimed=False,

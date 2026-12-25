@@ -33,7 +33,7 @@ jobs:
       - name: Install repository test runner
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
-          tool: just@1.51.0,nextest@0.9.103
+          tool: just@1.51.0,nextest@0.9.146
 
       - name: Install evaluator coverage tool
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
@@ -41,9 +41,9 @@ jobs:
           tool: cargo-llvm-cov@0.9.0
 
       - name: Install pinned Rust toolchain
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input
         with:
-          toolchain: 1.96.0
+          toolchain: "1.99.0"
           components: clippy,rustfmt,llvm-tools-preview
 
       - name: Bind exact source
@@ -57,7 +57,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest -v scripts.test_hepta_lane_e_registry
+          python3 -m unittest discover -s scripts -p 'test_hepta_lane_e*.py' -v
           python3 scripts/hepta-lane-e-closure.py self-test
           python3 scripts/hepta-lane-e-closure.py verify
 
@@ -240,12 +240,12 @@ jobs:
       - name: Install repository test runner
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
-          tool: just@1.51.0,nextest@0.9.103
+          tool: just@1.51.0,nextest@0.9.146
 
       - name: Install pinned Rust toolchain
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input
         with:
-          toolchain: 1.96.0
+          toolchain: "1.99.0"
           components: clippy,rustfmt
 
       - name: Materialize ordered-parent synthetic merge
@@ -402,12 +402,12 @@ jobs:
       - name: Install qualification tools
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
-          tool: just@1.51.0,nextest@0.9.103,cargo-llvm-cov@0.9.1
+          tool: just@1.51.0,nextest@0.9.146,cargo-llvm-cov@0.9.1
 
       - name: Install pinned Rust toolchain
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input
         with:
-          toolchain: 1.96.0
+          toolchain: "1.99.0"
           components: llvm-tools-preview
 
       - name: Bind exact source and production surface
@@ -539,7 +539,7 @@ jobs:
               },
               "tooling": {
                   "cargoLlvmCov": "0.9.1",
-                  "rust": "1.96.0",
+                  "rust": "1.99.0",
               },
               "coverage": {
                   "report": ".hepta-evidence/learning-eval/coverage.json",

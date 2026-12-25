@@ -77,6 +77,10 @@ jobs:
           set -euo pipefail
           python3 scripts/hepta-implementation-maps.py verify --profile development
 
+      - name: Self-test target-host evidence harness
+        shell: bash
+        run: python3 scripts/hepta-knowledge-graph-target-measure.py --self-test
+
       - name: Observe repository-wide detailed-design health
         continue-on-error: true
         shell: bash
@@ -101,7 +105,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config libdbus-1-dev
           sudo sysctl -w kernel.unprivileged_userns_clone=1
           if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
@@ -160,6 +164,13 @@ jobs:
             --features qualification-cognitive-write \
             --test cognitive_product_e2e -- --nocapture --test-threads=1
 
+      - name: Exercise bounded history growth and deletion across reopen
+        working-directory: codex-rs
+        run: |
+          cargo test --locked -p codex-hepta-memory --lib \
+            cognitive_kg_benchmark_tests::history::qualification_kg_history_reopen_no_resurrection \
+            -- --ignored --exact --nocapture --test-threads=1
+
       - name: Strict KG lint
         working-directory: codex-rs
         run: |
@@ -168,7 +179,7 @@ jobs:
             -p codex-hepta-kg -p codex-hepta-prompt-registry \
             -p codex-hepta-prompt-optimizer -p codex-hepta-memory -p codex-hepta-agentd \
             --no-deps --all-targets --features codex-hepta-agentd/qualification-cognitive-write \
-            -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
+            -- -D warnings
 
       - name: Preserve exact tracked source
         if: always()

@@ -1,4 +1,5 @@
 use super::compact::allow_echo_commands;
+use core_test_support::first_party::FirstPartyMockServer;
 use core_test_support::test_codex::local_selections;
 use std::fs;
 use std::path::Path;
@@ -70,6 +71,7 @@ use core_test_support::test_path_buf;
 use core_test_support::wait_for_event;
 use core_test_support::wait_for_event_match;
 use core_test_support::wait_for_event_with_timeout;
+use image::ImageEncoder;
 use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
@@ -1360,13 +1362,21 @@ async fn remote_compact_v2_charges_retained_images_to_token_budget(
                 /*height*/ 3200,
                 image::Luma([number as u8]),
             );
-            let mut bytes = std::io::Cursor::new(Vec::new());
-            image.write_to(&mut bytes, image::ImageFormat::Png)?;
+            let mut bytes = Vec::new();
+            // These fixtures exercise retained-image budgets, not adaptive PNG filters.
+            image::codecs::png::PngEncoder::new_with_quality(
+                &mut bytes,
+                image::codecs::png::CompressionType::Fast,
+                image::codecs::png::FilterType::Sub,
+            )
+            .write_image(
+                image.as_raw(),
+                image.width(),
+                image.height(),
+                image::ColorType::L8.into(),
+            )?;
             Ok(UserInput::Image {
-                image_url: format!(
-                    "data:image/png;base64,{}",
-                    BASE64_STANDARD.encode(bytes.get_ref())
-                ),
+                image_url: format!("data:image/png;base64,{}", BASE64_STANDARD.encode(&bytes)),
                 detail: Some(codex_protocol::models::ImageDetail::Original),
             })
         })
@@ -1476,14 +1486,17 @@ async fn remote_compact_v2_charges_retained_images_to_token_budget(
 async fn remote_compact_v2_reuses_compaction_trigger_for_followups() -> Result<()> {
     skip_if_no_network!(Ok(()));
 
-    let harness = TestCodexHarness::with_builder(
-        test_codex()
-            .with_auth(CodexAuth::create_dummy_chatgpt_auth_for_testing())
-            .with_config(|config| {
-                let _ = config.features.enable(Feature::RemoteCompactionV2);
-            }),
-    )
-    .await?;
+    let server = FirstPartyMockServer::start().await?;
+    let test = server
+        .attach(
+            test_codex()
+                .with_auth(CodexAuth::create_dummy_chatgpt_auth_for_testing())
+                .with_config(|config| {
+                    let _ = config.features.enable(Feature::RemoteCompactionV2);
+                }),
+        )
+        .build(&server)
+        .await?;
     let image_url = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=";
     let user_notice = "<image_resize_notice>retained user image</image_resize_notice>";
     let tool_notice = "<image_resize_notice>discarded tool image</image_resize_notice>";
@@ -1525,18 +1538,17 @@ async fn remote_compact_v2_reuses_compaction_trigger_for_followups() -> Result<(
             .map(|item| RolloutItem::ResponseItem(item.into()))
     })
     .collect::<serde_json::Result<Vec<_>>>()?;
-    let codex = harness
-        .test()
+    let codex = test
         .thread_manager
         .start_thread(StartThreadOptions {
             initial_history: InitialHistory::Forked(initial_history),
-            ..StartThreadOptions::new(harness.test().config.clone())
+            ..StartThreadOptions::new(test.config.clone())
         })
         .await?
         .thread;
 
     let responses_mock = responses::mount_sse_sequence(
-        harness.server(),
+        &server,
         vec![
             responses::sse(vec![
                 responses::ev_assistant_message("m1", "FIRST_REMOTE_REPLY"),

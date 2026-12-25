@@ -2,7 +2,25 @@
 //! A reservation is one local in-flight slot, not a token or payment grant.
 //! Unknown execution retains that slot; unknown token usage remains `None`.
 
+use crate::control_contracts::OutputStorageMode;
+use crate::control_contracts::ProtectedOutput;
+use crate::control_contracts::ReconciledTerminalStatus;
+use crate::control_contracts::VerifiedExecutionPlan;
+use crate::control_contracts::VerifiedReconciliationReceipt;
+use crate::control_contracts::VerifiedRetirement;
+use sha2::Digest;
+use sha2::Sha256;
 use std::collections::BTreeMap;
+use std::ffi::OsString;
+use std::fs;
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::io::Write;
+use std::path::Path;
+use std::path::PathBuf;
+use std::sync::Arc;
+use std::time::SystemTime;
+use std::time::UNIX_EPOCH;
 
 use serde::Deserialize;
 use serde::Serialize;
@@ -12,7 +30,27 @@ use super::Error;
 use super::validate_digest;
 use super::validate_identity;
 
+#[path = "native_prepared_input_v2.rs"]
+mod prepared_input_v2;
+pub use prepared_input_v2::NativeIntelligenceInputBindingV2;
+pub use prepared_input_v2::NativePreparedInputV2;
+pub use prepared_input_v2::NativeRunSnapshotV2;
+
+#[path = "native_checkpoint.rs"]
+mod checkpoint;
+use checkpoint::record_headroom;
+
 pub(super) const JOURNAL_PREFIX: &str = "native-v1|";
+pub(super) const CHECKPOINT_PREFIX: &str = "native-checkpoint-v2|";
+pub(super) const LEGACY_CHECKPOINT_PREFIX: &str = "native-checkpoint-v1|";
+const MAX_NATIVE_OUTPUT_BYTES: usize = 1024 * 1024;
+const MAX_NATIVE_REASON_BYTES: usize = 4096;
+// Compact JSON expands each accepted UTF-8 byte by at most six bytes. The
+// remaining output fields, both bounded reasons, keys and event framing fit
+// within 64 KiB; dispatch/start/cancel keep their separate metadata allowance.
+const MAX_NATIVE_OBSERVATION_LINE_BYTES: u64 = 6 * MAX_NATIVE_OUTPUT_BYTES as u64 + 64 * 1024;
+const USAGE_HEADROOM_BYTES: u64 = 4 * 1024;
+const TERMINAL_HEADROOM_BYTES: u64 = MAX_NATIVE_OBSERVATION_LINE_BYTES + 128 * 1024;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -166,11 +204,13 @@ pub struct NativeDispatch {
 /// In-memory proof that this live process has durably prepared one dispatch but
 /// has not crossed the external App Server effect boundary.
 ///
-/// The token is deliberately non-cloneable and non-serializable. Recovery can
-/// never recreate it, so a recovered Dispatching record remains reconcile-only.
+/// The token is deliberately non-cloneable and non-serializable. It belongs to
+/// the exact live journal instance that prepared the dispatch. Reopening a
+/// journal cannot reuse an old token, so recovery remains reconcile-only.
 pub struct NativePreEffectAbortToken {
     request_id: String,
     dispatch_revision: u64,
+    journal_instance: Arc<()>,
 }
 
 impl std::fmt::Debug for NativePreEffectAbortToken {
@@ -202,6 +242,10 @@ pub struct NativeDispatchRejection {
 #[serde(deny_unknown_fields)]
 pub struct NativeRunRecord {
     pub request: NativeRequest,
+    /// Explicit original input saved in the reservation event. Digest-only
+    /// historical records remain absent; no later caller can backfill them.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prepared_input_v2: Option<NativePreparedInputV2>,
     pub revision: u64,
     pub state: NativeReservationState,
     pub dispatch: Option<NativeDispatch>,
@@ -213,11 +257,24 @@ pub struct NativeRunRecord {
     #[serde(default)]
     pub dispatch_rejection: Option<NativeDispatchRejection>,
     pub observation: Option<NativeRunOutput>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub execution_binding: Option<NativeExecutionBinding>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub protected_output: Option<ProtectedOutput>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reconciliation: Option<NativeReconciliationAudit>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub retirement: Option<NativeRetirementAudit>,
 }
 
 #[derive(Clone, Debug, Default)]
 pub(super) struct NativeJournal {
+    instance: Arc<()>,
     maximum_in_flight: Option<usize>,
+    active_reservations: usize,
+    checkpoint_generation: u64,
+    archive_chain_digest: Option<String>,
+    checkpoint_digest: Option<String>,
     pub(super) records: BTreeMap<String, NativeRunRecord>,
 }
 
@@ -227,6 +284,11 @@ enum Event {
     Reserve {
         request: NativeRequest,
         maximum_in_flight: usize,
+    },
+    ReservePreparedV2 {
+        request: NativeRequest,
+        maximum_in_flight: usize,
+        input: Box<NativePreparedInputV2>,
     },
     Dispatch {
         request_id: String,
@@ -254,7 +316,58 @@ enum Event {
     Observe {
         request_id: String,
         output: NativeRunOutput,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        protected_output: Option<ProtectedOutput>,
     },
+    // Immutable terminal bodies need not be journaled again for usage alone.
+    RefineUsage {
+        request_id: String,
+        expected_revision: u64,
+        observed_output_tokens: u64,
+    },
+
+    BindExecution {
+        request_id: String,
+        binding: NativeExecutionBinding,
+    },
+    Reconcile {
+        request_id: String,
+        output: NativeRunOutput,
+        audit: NativeReconciliationAudit,
+    },
+    Retire {
+        request_id: String,
+        audit: NativeRetirementAudit,
+    },
+    CheckpointReference {
+        generation: u64,
+        checkpoint_path: String,
+        checkpoint_digest: String,
+        archive_segment_digest: String,
+        archive_chain_digest: String,
+    },
+}
+
+impl Event {
+    fn request_id(&self) -> Option<&str> {
+        match self {
+            Self::Reserve { request, .. } | Self::ReservePreparedV2 { request, .. } => {
+                Some(&request.request_id)
+            }
+            Self::BindExecution { request_id, .. }
+            | Self::Reconcile { request_id, .. }
+            | Self::Retire { request_id, .. }
+            | Self::Dispatch { request_id, .. }
+            | Self::Started { request_id, .. }
+            | Self::RejectBeforeStart { request_id, .. }
+            | Self::Cancel { request_id }
+            | Self::Stop { request_id, .. }
+            | Self::AbortBeforeEffect { request_id, .. }
+            | Self::Observe { request_id, .. }
+            | Self::RefineUsage { request_id, .. } => Some(request_id),
+            Self::CheckpointReference { .. } => None,
+        }
+    }
 }
 
 impl DurableInferenceControl {
@@ -264,6 +377,29 @@ impl DurableInferenceControl {
         &mut self,
         request: NativeRequest,
         maximum_in_flight: usize,
+    ) -> Result<NativeRunRecord, Error> {
+        self.reserve_native_with_input(request, maximum_in_flight, /*input*/ None)
+    }
+
+    /// Reserves using explicitly supplied original input whose format and
+    /// payload digest match the request. This preserves the existing local
+    /// admission checks; it does not establish current execution authority.
+    /// An existing digest-only reservation is returned without input backfill.
+    pub fn reserve_native_prepared_v2(
+        &mut self,
+        request: NativeRequest,
+        maximum_in_flight: usize,
+        input: NativePreparedInputV2,
+    ) -> Result<NativeRunRecord, Error> {
+        input.validate_request(&request)?;
+        self.reserve_native_with_input(request, maximum_in_flight, Some(input))
+    }
+
+    fn reserve_native_with_input(
+        &mut self,
+        request: NativeRequest,
+        maximum_in_flight: usize,
+        input: Option<NativePreparedInputV2>,
     ) -> Result<NativeRunRecord, Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
@@ -280,28 +416,54 @@ impl DurableInferenceControl {
             .maximum_in_flight
             .is_some_and(|limit| limit != maximum_in_flight)
             || self.records.contains_key(&request.request_id)
+            || self.neuron.records.contains_key(&request.request_id)
+            || self.generation.records.contains_key(&request.request_id)
         {
             return Err(Error::Conflict);
         }
         if let Some(record) = self.native.records.get(&request.request_id) {
-            return if record.request == request {
+            return if record.request == request
+                && !matches!(
+                    (&record.prepared_input_v2, &input),
+                    (Some(original), Some(retry)) if original != retry
+                ) {
                 Ok(record.clone())
             } else {
                 Err(Error::Conflict)
             };
         }
-        if self.records.len() + self.native.records.len() >= self.capacity {
+        if self.records.len()
+            + self.native.records.len()
+            + self.neuron.records.len()
+            + self.generation.records.len()
+            >= self.capacity
+        {
             return Err(Error::CapacityExceeded);
         }
-        self.ensure_native_dispatch_space()?;
+        // New work must fund its bounded terminal liability alongside every
+        // retained family's existing reserve. commit_native also charges the
+        // exact encoded reservation before any state or file change.
+        let committed_and_reserved = self
+            .journal_bytes
+            .checked_add(self.all_reserved_bytes()?)
+            .and_then(|bytes| bytes.checked_add(TERMINAL_HEADROOM_BYTES))
+            .ok_or(Error::ArithmeticOverflow)?;
+        if committed_and_reserved > super::MAX_JOURNAL_BYTES {
+            return Err(Error::CapacityExceeded);
+        }
         let id = request.request_id.clone();
-        self.commit_native(
-            &id,
-            Event::Reserve {
+        let event = match input {
+            Some(input) => Event::ReservePreparedV2 {
+                request,
+                maximum_in_flight,
+                input: Box::new(input),
+            },
+            None => Event::Reserve {
                 request,
                 maximum_in_flight,
             },
-        )
+        };
+        self.commit_native(&id, event)
     }
 
     /// Must commit before `turn/start`, including before awaiting its response.
@@ -310,7 +472,22 @@ impl DurableInferenceControl {
         request_id: &str,
         dispatch: NativeDispatch,
     ) -> Result<NativeRunRecord, Error> {
-        self.ensure_native_dispatch_space()?;
+        // A fully funded existing reservation already owns this transition's
+        // metadata. Its append still checks every family's remaining liability.
+        // Unfunded historical records keep the original dispatch gate.
+        let owns_dispatch_reserve = self
+            .native
+            .records
+            .get(request_id)
+            .is_some_and(|record| record.state == NativeReservationState::Reserved)
+            && self
+                .journal_bytes
+                .checked_add(self.all_reserved_bytes()?)
+                .ok_or(Error::ArithmeticOverflow)?
+                <= super::MAX_JOURNAL_BYTES;
+        if !owns_dispatch_reserve {
+            self.ensure_native_dispatch_space()?;
+        }
         self.commit_native(
             request_id,
             Event::Dispatch {
@@ -327,24 +504,57 @@ impl DurableInferenceControl {
         request_id: &str,
         dispatch: NativeDispatch,
     ) -> Result<(NativeRunRecord, NativePreEffectAbortToken), Error> {
+        if let Some(binding) = self
+            .native
+            .records
+            .get(request_id)
+            .and_then(|record| record.execution_binding.as_ref())
+        {
+            let now_unix_ms: u64 = SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .map_err(|_| Error::InvalidTime)?
+                .as_millis()
+                .try_into()
+                .map_err(|_| Error::ArithmeticOverflow)?;
+            let request = &self
+                .native
+                .records
+                .get(request_id)
+                .ok_or(Error::RequestNotFound)?
+                .request;
+            if binding.valid_until_unix_ms <= now_unix_ms
+                || binding.provider_id != dispatch.model_provider
+                || binding.worker_generation != request.worker_generation
+                || binding.model_id != request.model
+            {
+                return Err(Error::AssignmentMismatch);
+            }
+        }
         let record = self.dispatch_native(request_id, dispatch)?;
         Ok((
             record.clone(),
             NativePreEffectAbortToken {
                 request_id: request_id.to_string(),
                 dispatch_revision: record.revision,
+                journal_instance: Arc::clone(&self.native.instance),
             },
         ))
     }
 
-    /// Release a prepared dispatch only while the same live process still owns
-    /// the exact one-shot pre-effect proof. If the process died, this proof is
-    /// gone and recovery must reconcile instead of declaring the effect unsent.
+    /// Release a prepared dispatch only while the same live journal instance
+    /// owns the exact one-shot pre-effect proof. A different owner or reopened
+    /// journal must reconcile instead of declaring the effect unsent.
     pub fn abort_native_before_effect(
         &mut self,
         token: NativePreEffectAbortToken,
         reason: String,
     ) -> Result<NativeRunRecord, Error> {
+        if self.poisoned {
+            return Err(Error::WriterUnavailable);
+        }
+        if !Arc::ptr_eq(&self.native.instance, &token.journal_instance) {
+            return Err(Error::AssignmentMismatch);
+        }
         let record = self
             .native
             .records
@@ -448,7 +658,7 @@ impl DurableInferenceControl {
     pub fn settle_native(
         &mut self,
         request_id: &str,
-        output: NativeRunOutput,
+        mut output: NativeRunOutput,
     ) -> Result<NativeRunRecord, Error> {
         let record = self
             .native
@@ -458,11 +668,42 @@ impl DurableInferenceControl {
         if record.observation.as_ref() == Some(&output) {
             return Ok(record.clone());
         }
+        // Every bound terminal or content-bearing refinement uses the authorized
+        // entrypoint. The qualified compact usage event must not bypass the
+        // incoming output policy or durable economic limits.
+        if record.execution_binding.is_some()
+            && (!output.output.is_empty() || output.terminal_observed)
+        {
+            if record.dispatch_rejection.is_some() {
+                return Err(Error::InvalidTransition);
+            }
+            return Err(Error::InvalidIdentity("native protected output"));
+        }
+        if let Some(previous) = &record.observation
+            && previous.terminal_observed
+            && let Some(tokens) = output.observed_output_tokens
+        {
+            // Compare every non-usage field without cloning the output body.
+            output.observed_output_tokens = previous.observed_output_tokens;
+            let usage_only = previous == &output;
+            output.observed_output_tokens = Some(tokens);
+            if usage_only {
+                return self.commit_native(
+                    request_id,
+                    Event::RefineUsage {
+                        request_id: request_id.to_string(),
+                        expected_revision: record.revision,
+                        observed_output_tokens: tokens,
+                    },
+                );
+            }
+        }
         self.commit_native(
             request_id,
             Event::Observe {
                 request_id: request_id.to_string(),
                 output,
+                protected_output: None,
             },
         )
     }
@@ -475,20 +716,47 @@ impl DurableInferenceControl {
         // This exclusive owner serializes active calls. Leave room for bounded
         // dispatch/cancel metadata and the next maximal observed output before
         // admitting a new external execution. This is not an archival policy.
-        if self.journal_bytes > super::MAX_JOURNAL_BYTES - 2 * super::MAX_JOURNAL_LINE_BYTES as u64
-        {
+        let generation_reserved = self.generation.reserved_bytes()?;
+        let committed_and_reserved = self
+            .journal_bytes
+            .checked_add(self.capture.pending_response_bytes())
+            .and_then(|bytes| bytes.checked_add(self.features.pending_response_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.neuron.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(generation_reserved))
+            .ok_or(Error::ArithmeticOverflow)?;
+        if committed_and_reserved > super::MAX_JOURNAL_BYTES - COMPACTION_HEADROOM_BYTES {
             return Err(Error::CapacityExceeded);
         }
         Ok(())
     }
 
     fn commit_native(&mut self, request_id: &str, event: Event) -> Result<NativeRunRecord, Error> {
-        let mut next = self.native.clone();
+        if self.poisoned {
+            return Err(Error::WriterUnavailable);
+        }
+        if event.request_id() != Some(request_id) {
+            return Err(Error::AssignmentMismatch);
+        }
+        // Stage only the affected record. The admission count still covers
+        // every record owned by this journal, including uncertain executions.
+        let mut next = NativeJournal {
+            instance: Arc::clone(&self.native.instance),
+            maximum_in_flight: self.native.maximum_in_flight,
+            active_reservations: self.native.active_reservations,
+            checkpoint_generation: self.native.checkpoint_generation,
+            archive_chain_digest: self.native.archive_chain_digest.clone(),
+            checkpoint_digest: self.native.checkpoint_digest.clone(),
+            records: BTreeMap::new(),
+        };
+        if let Some(previous) = self.native.records.get(request_id) {
+            next.records
+                .insert(request_id.to_string(), previous.clone());
+        }
         next.apply(event.clone())?;
         let updated = next
             .records
-            .get(request_id)
-            .cloned()
+            .remove(request_id)
             .ok_or(Error::RequestNotFound)?;
         // Retries may repeat the provider's raw boundary status even after
         // the owner has normalized it. Do not grow the journal for that no-op.
@@ -497,25 +765,77 @@ impl DurableInferenceControl {
             && previous.state == updated.state
             && previous.turn_id == updated.turn_id
             && previous.observation == updated.observation
+            && previous.protected_output == updated.protected_output
         {
             return Ok(previous.clone());
         }
         let json =
             serde_json::to_string(&event).map_err(|_| Error::CorruptJournal("native encode"))?;
-        self.append(&format!("{JOURNAL_PREFIX}{json}\n"))?;
-        self.native = next;
+        let previous_headroom = self
+            .native
+            .records
+            .get(request_id)
+            .map_or(/*default*/ 0, record_headroom);
+        let headroom_after = super::maintenance::replace_headroom(
+            self.reserved_headroom_bytes,
+            previous_headroom,
+            record_headroom(&updated),
+        )?;
+        self.append_preserving_headroom(&format!("{JOURNAL_PREFIX}{json}\n"), headroom_after)?;
+        self.reserved_headroom_bytes = headroom_after;
+        self.native.maximum_in_flight = next.maximum_in_flight;
+        self.native.active_reservations = next.active_reservations;
+        self.native
+            .records
+            .insert(request_id.to_string(), updated.clone());
         Ok(updated)
     }
 }
 
 impl NativeJournal {
-    pub(super) fn replay(&mut self, json: &str) -> Result<(), Error> {
-        let event =
+    pub(super) fn replay(&mut self, json: &str) -> Result<Option<String>, Error> {
+        let event: Event =
             serde_json::from_str(json).map_err(|_| Error::CorruptJournal("native decode"))?;
-        self.apply(event)
+        let request_id = event.request_id().map(str::to_string);
+        self.apply(event)?;
+        Ok(request_id)
     }
 
     fn apply(&mut self, event: Event) -> Result<(), Error> {
+        if let Event::CheckpointReference {
+            generation,
+            checkpoint_path,
+            checkpoint_digest,
+            archive_segment_digest,
+            archive_chain_digest,
+        } = event
+        {
+            return self.apply_checkpoint_reference(
+                generation,
+                &checkpoint_path,
+                &checkpoint_digest,
+                &archive_segment_digest,
+                &archive_chain_digest,
+            );
+        }
+        if let Event::ReservePreparedV2 {
+            request,
+            maximum_in_flight,
+            input,
+        } = event
+        {
+            input.validate_request(&request)?;
+            let request_id = request.request_id.clone();
+            self.apply(Event::Reserve {
+                request,
+                maximum_in_flight,
+            })?;
+            self.records
+                .get_mut(&request_id)
+                .ok_or(Error::RequestNotFound)?
+                .prepared_input_v2 = Some(*input);
+            return Ok(());
+        }
         if let Event::Reserve {
             request,
             maximum_in_flight,
@@ -540,20 +860,19 @@ impl NativeJournal {
             {
                 return Err(Error::Conflict);
             }
-            if self
-                .records
-                .values()
-                .filter(|record| record.state != NativeReservationState::Released)
-                .count()
-                >= maximum_in_flight
-            {
+            if self.active_reservations >= maximum_in_flight {
                 return Err(Error::CapacityExceeded);
             }
+            let active_reservations = self
+                .active_reservations
+                .checked_add(/*rhs*/ 1)
+                .ok_or(Error::ArithmeticOverflow)?;
             self.maximum_in_flight = Some(maximum_in_flight);
             self.records.insert(
                 request.request_id.clone(),
                 NativeRunRecord {
                     request,
+                    prepared_input_v2: None,
                     revision: 1,
                     state: NativeReservationState::Reserved,
                     dispatch: None,
@@ -562,23 +881,50 @@ impl NativeJournal {
                     pre_dispatch_stop: None,
                     dispatch_rejection: None,
                     observation: None,
+                    execution_binding: None,
+                    protected_output: None,
+                    reconciliation: None,
+                    retirement: None,
                 },
             );
+            self.active_reservations = active_reservations;
             return Ok(());
         }
         let id = match &event {
-            Event::Reserve { .. } => return Err(Error::InvalidTransition),
-            Event::Dispatch { request_id, .. }
+            Event::Reserve { .. }
+            | Event::ReservePreparedV2 { .. }
+            | Event::CheckpointReference { .. } => {
+                return Err(Error::InvalidTransition);
+            }
+            Event::BindExecution { request_id, .. }
+            | Event::Reconcile { request_id, .. }
+            | Event::Retire { request_id, .. }
+            | Event::Dispatch { request_id, .. }
             | Event::Started { request_id, .. }
             | Event::RejectBeforeStart { request_id, .. }
             | Event::Cancel { request_id }
             | Event::Stop { request_id, .. }
             | Event::AbortBeforeEffect { request_id, .. }
-            | Event::Observe { request_id, .. } => request_id,
+            | Event::Observe { request_id, .. }
+            | Event::RefineUsage { request_id, .. } => request_id,
         };
         let record = self.records.get_mut(id).ok_or(Error::RequestNotFound)?;
+        let was_active = record.state != NativeReservationState::Released;
         match event {
-            Event::Reserve { .. } => return Err(Error::InvalidTransition),
+            Event::Reserve { .. }
+            | Event::ReservePreparedV2 { .. }
+            | Event::CheckpointReference { .. } => {
+                return Err(Error::InvalidTransition);
+            }
+            Event::BindExecution { binding, .. } => {
+                if record.state != NativeReservationState::Reserved
+                    || record.execution_binding.is_some()
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                validate_execution_binding(record, &binding)?;
+                record.execution_binding = Some(binding);
+            }
             Event::Dispatch { dispatch, .. } => {
                 if record.state != NativeReservationState::Reserved {
                     return Err(Error::InvalidTransition);
@@ -672,6 +1018,11 @@ impl NativeJournal {
                 if let Some(digest) = &dispatch.codex_authority_witness_sha256 {
                     validate_digest(digest, "native codex authority witness")?;
                 }
+                if let Some(binding) = &record.execution_binding
+                    && dispatch.model_provider != binding.provider_id
+                {
+                    return Err(Error::AssignmentMismatch);
+                }
                 record.dispatch = Some(dispatch);
                 record.state = NativeReservationState::Dispatching;
             }
@@ -690,7 +1041,7 @@ impl NativeJournal {
                     || record.turn_id.is_some()
                     || record.observation.is_some()
                     || rejection.reason.is_empty()
-                    || rejection.reason.len() > 4096
+                    || rejection.reason.len() > MAX_NATIVE_REASON_BYTES
                 {
                     return Err(Error::InvalidTransition);
                 }
@@ -725,7 +1076,7 @@ impl NativeJournal {
                 if record.state != NativeReservationState::Reserved
                     || record.turn_id.is_some()
                     || reason.is_empty()
-                    || reason.len() > 4096
+                    || reason.len() > MAX_NATIVE_REASON_BYTES
                 {
                     return Err(Error::InvalidTransition);
                 }
@@ -739,24 +1090,139 @@ impl NativeJournal {
                     || record.dispatch_rejection.is_some()
                     || record.cancel_requested
                     || reason.is_empty()
-                    || reason.len() > 4096
+                    || reason.len() > MAX_NATIVE_REASON_BYTES
                 {
                     return Err(Error::InvalidTransition);
                 }
                 record.pre_dispatch_stop = Some(reason);
                 record.state = NativeReservationState::Released;
             }
-            Event::Observe { output, .. } => {
-                if record.dispatch_rejection.is_some() {
+            Event::RefineUsage {
+                expected_revision,
+                observed_output_tokens,
+                ..
+            } => {
+                if record.state != NativeReservationState::Released
+                    || record.revision != expected_revision
+                {
+                    return Err(Error::Conflict);
+                }
+                let observation = record
+                    .observation
+                    .as_mut()
+                    .ok_or(Error::TerminalObservationMissing)?;
+                if !observation.terminal_observed
+                    || observation
+                        .observed_output_tokens
+                        .is_some_and(|previous| observed_output_tokens <= previous)
+                {
+                    return Err(Error::Conflict);
+                }
+                observation.observed_output_tokens = Some(observed_output_tokens);
+            }
+            Event::Observe {
+                output,
+                protected_output,
+                ..
+            } => {
+                // A proven pre-admission refusal cannot later acquire a turn.
+                // Uncertain dispatch retains its rejection evidence while the
+                // ordinary observation checks reconcile what actually happened.
+                if record
+                    .dispatch_rejection
+                    .as_ref()
+                    .is_some_and(|rejection| rejection.retry_safe_before_admission)
+                {
                     return Err(Error::InvalidTransition);
                 }
+                // Bound content must retain the policy-derived metadata.
+                // Keep the qualified reconciliation of uncertain dispatch refusals.
+                if record.execution_binding.is_some()
+                    && protected_output.is_none()
+                    && !output.output.is_empty()
+                {
+                    return Err(Error::InvalidIdentity("native protected output"));
+                }
+                if let Some(protected) = &protected_output {
+                    validate_protected_output_metadata(protected)?;
+                    if record.execution_binding.is_none()
+                        || protected
+                            .journal_marker()
+                            .map_err(|_| Error::InvalidIdentity("native protected output"))?
+                            != output.output
+                    {
+                        return Err(Error::InvalidIdentity("native protected output"));
+                    }
+                }
                 apply_observation(record, output)?;
+                record.protected_output = protected_output;
+            }
+            Event::Reconcile { output, audit, .. } => {
+                if !matches!(
+                    record.state,
+                    NativeReservationState::Dispatching
+                        | NativeReservationState::Running
+                        | NativeReservationState::Cancelling
+                        | NativeReservationState::Indeterminate
+                ) || record.execution_binding.is_none()
+                    || record.dispatch_rejection.is_some()
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                validate_digest(&audit.receipt_digest, "native reconciliation receipt")?;
+                validate_identity(&audit.authenticated_key_id, "native reconciliation key")?;
+                if audit.terminal_sequence == 0 {
+                    return Err(Error::InvalidIdentity(
+                        "native reconciliation terminal sequence",
+                    ));
+                }
+                if let Some(digest) = &audit.output_digest {
+                    validate_digest(digest, "native reconciliation output")?;
+                }
+                apply_observation(record, output)?;
+                record.reconciliation = Some(audit);
+            }
+            Event::Retire { audit, .. } => {
+                if record.execution_binding.is_none()
+                    || record.state != NativeReservationState::Indeterminate
+                    || record.retirement.is_some()
+                    || audit.reason.is_empty()
+                    || audit.reason.len() > 4096
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                validate_digest(&audit.retirement_digest, "native retirement")?;
+                validate_identity(&audit.operator_ids[0], "native retirement operator")?;
+                validate_identity(&audit.operator_ids[1], "native retirement operator")?;
+                validate_identity(&audit.key_ids[0], "native retirement key")?;
+                validate_identity(&audit.key_ids[1], "native retirement key")?;
+                if audit.operator_ids[0] == audit.operator_ids[1]
+                    || audit.key_ids[0] == audit.key_ids[1]
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                record.retirement = Some(audit);
+                record.state = NativeReservationState::Released;
             }
         }
         record.revision = record
             .revision
             .checked_add(1)
             .ok_or(Error::ArithmeticOverflow)?;
+        let is_active = record.state != NativeReservationState::Released;
+        self.active_reservations = match (was_active, is_active) {
+            (true, false) => self
+                .active_reservations
+                .checked_sub(/*rhs*/ 1)
+                .ok_or(Error::ArithmeticOverflow)?,
+            // A later observation can restore uncertainty after a local stop.
+            // Retain that truth even when it exceeds the admission limit.
+            (false, true) => self
+                .active_reservations
+                .checked_add(/*rhs*/ 1)
+                .ok_or(Error::ArithmeticOverflow)?,
+            _ => self.active_reservations,
+        };
         Ok(())
     }
 }
@@ -776,11 +1242,11 @@ fn apply_observation(
     {
         return Err(Error::AssignmentMismatch);
     }
-    if output.output.len() > 1024 * 1024
+    if output.output.len() > MAX_NATIVE_OUTPUT_BYTES
         || output
             .stop_reason
             .as_ref()
-            .is_some_and(|reason| reason.len() > 4096)
+            .is_some_and(|reason| reason.len() > MAX_NATIVE_REASON_BYTES)
     {
         return Err(Error::CapacityExceeded);
     }
@@ -820,7 +1286,7 @@ fn apply_observation(
         return Err(Error::TerminalObservationMissing);
     }
     if let NativeOwnerAuthority::Lost { reason } = &output.owner_authority
-        && (reason.is_empty() || reason.len() > 4096)
+        && (reason.is_empty() || reason.len() > MAX_NATIVE_REASON_BYTES)
     {
         return Err(Error::InvalidIdentity("owner authority loss reason"));
     }
@@ -873,6 +1339,23 @@ fn apply_observation(
     record.observation = Some(output);
     Ok(())
 }
+
+include!("native_control_v2_types.rs");
+include!("native_control_v2_control_a.rs");
+include!("native_control_v2_control_b.rs");
+include!("native_control_v2_control_c.rs");
+include!("native_control_v2_host.rs");
+include!("native_control_v2_recovery.rs");
+include!("native_control_v2_journal.rs");
+include!("native_control_v2_helpers.rs");
+
+#[cfg(test)]
+#[path = "native_control_v2_tests.rs"]
+mod v2_tests;
+
+#[cfg(test)]
+#[path = "native_control_v2_economic_tests.rs"]
+mod economic_tests;
 
 #[cfg(test)]
 #[path = "native_control_tests.rs"]

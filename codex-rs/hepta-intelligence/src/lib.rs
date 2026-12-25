@@ -89,6 +89,7 @@ pub use plasticity_product::AnchoredPlasticityWriterErrorV1;
 pub use plasticity_product::AnchoredPlasticityWriterV1;
 pub use plasticity_product::CandidateEvaluationAdmissionV1;
 pub use plasticity_product::ParameterPlasticityDispositionV1;
+pub use plasticity_product::ParameterPlasticityProductBindingV1;
 pub use plasticity_product::ParameterPlasticityProductErrorV1;
 pub use plasticity_product::ParameterPlasticityProductReceiptV1;
 pub use plasticity_product::ParameterPlasticityProductRequestV1;
@@ -98,6 +99,8 @@ pub use plasticity_product::PlasticityWriterStateV1;
 pub use plasticity_product::no_change_disposition_signing_payload_v1;
 pub use plasticity_product::plasticity_admission_signing_payload_v1;
 pub use plasticity_product::propose_authenticated_parameter_plasticity_v1;
+pub use plasticity_product::replay_authenticated_parameter_plasticity_v1;
+pub use plasticity_product::validate_authenticated_parameter_plasticity_v1;
 
 mod topology_canary_product;
 mod topology_product;
@@ -148,6 +151,7 @@ pub use capability_snapshot::CapabilitySnapshotRequestV2;
 pub use capability_snapshot::CapabilitySnapshotV2;
 
 mod prompt_pipeline;
+mod prompt_product_v3;
 
 pub use prompt_pipeline::PreparedPromptContextV1;
 pub use prompt_pipeline::PreparedPromptDeliveryV1;
@@ -165,6 +169,7 @@ mod ndu_snapshot;
 mod pipeline_v2;
 mod pipeline_v3;
 mod prompt_delivery;
+mod provider_bound_prompt;
 
 pub use ndu_snapshot::NduSnapshotRefError;
 pub use ndu_snapshot::NduSnapshotRefV1;
@@ -180,6 +185,23 @@ pub use prompt_delivery::PromptRegistryCompilationErrorV2;
 pub use prompt_delivery::PromptRegistryCompilationRequestV2;
 pub use prompt_delivery::PromptRegistryCompiledContextV2;
 pub use prompt_delivery::compile_prompt_registry_v2;
+pub use provider_bound_prompt::PreparedProviderBoundPromptV2;
+pub use provider_bound_prompt::ProviderBoundPromptErrorV2;
+pub use provider_bound_prompt::ProviderBoundPromptPrepareRequestV2;
+pub use provider_bound_prompt::ProviderRequestBuilderV2;
+pub use provider_bound_prompt::ProviderRequestMaterializationV2;
+pub use provider_bound_prompt::prepare_provider_bound_prompt_v2;
+
+pub use prompt_product_v3::PreparedPromptDeliveryV3;
+pub use prompt_product_v3::PromptExactTokenizerV3;
+pub use prompt_product_v3::PromptExecutionProfileV3;
+pub use prompt_product_v3::PromptProductV3Error;
+pub use prompt_product_v3::PromptRegistryCompilationRequestV3;
+pub use prompt_product_v3::PromptRegistryCompiledContextV3;
+pub use prompt_product_v3::PromptTokenizerIdentityV3;
+pub use prompt_product_v3::compile_prompt_registry_v3;
+pub use prompt_product_v3::observe_prompt_delivery_v3;
+pub use prompt_product_v3::prepare_prompt_delivery_v3;
 
 mod pipeline;
 
@@ -359,3 +381,63 @@ mod vertical_tests;
 #[cfg(test)]
 #[path = "plasticity_product_tests.rs"]
 mod plasticity_product_tests;
+
+// Retained Source16d capabilities use explicit nominal profiles where protocols differ.
+mod cell_ndu_selection;
+#[cfg(test)]
+mod directory_test_support;
+mod generation_episode;
+#[cfg(test)]
+pub(crate) mod generation_episode_test_support;
+mod learning_decision;
+mod learning_decision_types;
+
+pub use cell_ndu_selection::CellNduCandidateEvidenceV1;
+pub use cell_ndu_selection::CellNduEvaluationReceiptV1;
+pub use cell_ndu_selection::CellNduEvaluationRequestV1;
+pub use cell_ndu_selection::CellNduExecutionReceiptV1;
+pub use cell_ndu_selection::CellNduSelectionDecisionV1;
+pub use cell_ndu_selection::CellNduSelectionErrorV1;
+pub use cell_ndu_selection::CellSelectionTokenV1;
+pub use cell_ndu_selection::evaluate_cell_ndu_v1;
+pub use cell_ndu_selection::execute_cell_ndu_v1;
+pub use cell_ndu_selection::select_cell_ndu_v1;
+
+pub use generation_episode::FrozenGenerationEpisodeInputV1;
+pub use generation_episode::FrozenGenerationEpisodeV1;
+pub use generation_episode::GenerationEpisodeErrorV1;
+pub use generation_episode::GenerationEpisodeEvidenceV1;
+pub use generation_episode::append_generation_outcome_credit_v1;
+pub use generation_episode::append_generation_outcome_v1;
+
+pub use learning_decision::complete_authenticated_learning_decision_v1;
+pub use learning_decision::learning_decision_inventory_v1;
+pub use learning_decision::learning_decision_plan_digest_v1;
+pub use learning_decision::learning_decision_signing_payload_v1;
+
+pub use learning_decision_types::LearningAttemptPhaseV1;
+pub use learning_decision_types::LearningAttemptStatusV1;
+pub use learning_decision_types::LearningAttemptV1;
+pub use learning_decision_types::LearningCandidateResultV1;
+pub use learning_decision_types::LearningCycleDispositionV1;
+pub use learning_decision_types::LearningDecisionAttestationsV1;
+pub use learning_decision_types::LearningDecisionErrorV1;
+pub use learning_decision_types::LearningDecisionInputV1;
+pub use learning_decision_types::LearningDecisionPinsV1;
+pub use learning_decision_types::LearningDecisionPlanV1;
+pub use learning_decision_types::LearningDecisionReceiptV1;
+pub use learning_decision_types::LearningDecisionSummaryV1;
+pub use learning_decision_types::LearningStopV1;
+
+pub mod evaluated_shadow_source16d_v1;
+pub mod intuition_qualification_source16d_v1;
+pub mod neuron_runtime_source16d_v1;
+pub mod plasticity_product_source16d_v1;
+pub mod prompt_source16d_v1;
+
+// Original independently authenticated Source16d V3 compiler, with its own nominal outputs.
+#[path = "prompt_delivery_v3.rs"]
+pub mod authenticated_prompt_source16d_v1;
+
+// Explicit Source16d numeric receipts retain their own admission types.
+pub mod ndu_stochastic_source16d_v1;

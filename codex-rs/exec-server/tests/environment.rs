@@ -209,6 +209,10 @@ async fn run_capability_discovery_proxy(
                             {
                                 let attempt = proxy_discovery_attempts.fetch_add(1, Ordering::SeqCst);
                                 if attempt == 0 {
+                                    // Retire the proxy's upstream WebSocket before cutting the
+                                    // client leg. Dropping both TCP streams leaves old-session
+                                    // detachment dependent on the platform's socket cleanup.
+                                    upstream.close(None).await.context("close interrupted upstream")?;
                                     break;
                                 }
                                 sleep(Duration::from_secs(9)).await;

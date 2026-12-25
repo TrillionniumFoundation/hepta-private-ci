@@ -40,3 +40,28 @@ schema before processing them.
 No target host, hardware attestation, fault injector, observer/evaluator, or
 production owner is connected in this repository checkout. Therefore no
 production evidence or activation claim is emitted here.
+
+## Supervisor monotonic RPC source owner
+
+The independent read-only CellSplitMonotonicRpcServiceV1 retains a bounded
+process-local high-water for each journal domain. It rejects authority-epoch,
+revision and original durable-sequence regressions, and rejects changed store
+or checkpoint identities at an unchanged frontier. A forward frontier requires
+a new durable sequence and changed store and checkpoint identities. The service
+refuses new domains after 4,096 entries; it never evicts or resets a retained
+floor to resume signing.
+
+Three verified durable-source reads precede signing. The service retains the
+signed floor immediately, then checks the source again before sending. A failed
+final read or socket write keeps that floor. Each source read requires a fresh
+challenge to the independently pinned custody owner. One request deadline covers
+registry and custody reads, signing and response delivery; deployment-managed
+cancellation remains necessary for a backend call that does not return.
+
+The process-local floor is defense in depth. Process replacement, restored
+storage and compromised source reads require the separately administered,
+rollback-resistant original registry and independent signer custody. Source
+tests use local registry and custody fixtures and do not establish independent
+deployment custody, physical recovery or cross-owner atomicity. A signed
+response does not grant a split, activation or promotion; current NDU/Selector
+admission and external host/observer evidence remain separate requirements.

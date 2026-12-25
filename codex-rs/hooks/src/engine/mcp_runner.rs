@@ -8,6 +8,7 @@ use serde_json::Map;
 use serde_json::Value;
 
 use super::ConfiguredHandler;
+use super::ConfiguredHandlerKind;
 use super::HandlerRunResult;
 use super::HandlerSourcePath;
 use crate::mcp::HookMcpCall;
@@ -39,21 +40,30 @@ pub(crate) async fn run_mcp_tool(
         let hook_event: Value =
             serde_json::from_str(hook_event_json).context("failed to parse hook event input")?;
         let input = expand_mcp_argument_template(argument_template, &hook_event)?;
-        executor
-            .execute(HookMcpCall {
-                server: server.to_string(),
-                tool: tool.to_string(),
-                environment_id: match &handler.source_path {
-                    HandlerSourcePath::Local(_) => None,
-                    HandlerSourcePath::ExecutorScoped { environment_id, .. } => {
-                        Some(environment_id.clone())
-                    }
-                },
-                metadata: metadata.cloned(),
-                input,
-                timeout: Duration::from_secs(handler.timeout_sec),
-            })
-            .await
+        let call = HookMcpCall {
+            server: server.to_string(),
+            tool: tool.to_string(),
+            environment_id: match &handler.source_path {
+                HandlerSourcePath::Local(_) => None,
+                HandlerSourcePath::ExecutorScoped { environment_id, .. } => {
+                    Some(environment_id.clone())
+                }
+            },
+            metadata: metadata.cloned(),
+            input,
+            timeout: Duration::from_secs(handler.timeout_sec),
+        };
+        if matches!(
+            &handler.kind,
+            ConfiguredHandlerKind::McpTool {
+                allow_model_hidden: true,
+                ..
+            }
+        ) {
+            executor.execute_allowing_model_hidden(call).await
+        } else {
+            executor.execute(call).await
+        }
     }
     .await;
 

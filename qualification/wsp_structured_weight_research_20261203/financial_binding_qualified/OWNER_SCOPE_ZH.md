@@ -1,0 +1,13 @@
+# 一次metadata测试执行器范围
+
+此执行器尚未运行。原Rust库/24测试源保持root已审原字节，只有一个固定Cargo命令。没有依赖下载、原NDU25-call重复、模型、NN、Q147、policy DP、交易或reward读取。
+
+完整源码和Python/Cargo/rustc三可执行文件在前后各逐字核验。全新target/private CARGO_HOME；原source树恰四件文件；父路径Cargo配置若存在则在编译前明确失败，不能悄然受另一项目配置影响。cargo/rustc均直接用原已观察1.95绝对路径，避免private CARGO_HOME下rustc找不到的历史问题。
+
+预算固定10combinedCPU/30entrywall；Rust地址空间采用原已成功4GiB，外层实际memory cap1GiB、CPUQuota100、单job/thread。384MiB仅旧未执行源稿提议，未冒充曾成功运行的编译范围。
+
+在真实Linux先证没有启动前子进程，再设subreaper。只有本次Popen PGID或隔离后adopted descendants可清理；任何正常退出残存后代永久失败。父完整RUSAGE_SELF与本次RUSAGE_CHILDREN增量合计；不复用绝对children=0门，不把cleanup后的失败转成功。
+
+正常setup/command核验受27秒alarm约束；失败仅额外至多2秒回收，然后尽可能保存完整失败。30秒门在全部ZIP/fsync/读回后仍强制，最后小cost/stdout有再次成本快照，外部35秒超时/exit0是必要终态。该分层不能被写成所有任意磁盘故障必成功保存。
+
+RESULT只记录观察到的metadata断言与前段成本；整次通过还必须COMPLETE_COST、最终stdout预算门和完整外层exit0同时成立。成功态不代表模型改善或经济作用。失败无自动重试。

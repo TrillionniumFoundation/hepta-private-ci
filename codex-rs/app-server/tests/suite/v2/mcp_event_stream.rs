@@ -32,7 +32,6 @@ use futures::stream;
 use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::net::TcpListener;
 use tokio::sync::Notify;
 use tokio::sync::mpsc;
@@ -121,7 +120,7 @@ async fn mcp_event_stream_waits_for_activation_forwards_events_and_cancels() -> 
     );
     let mcp_server = tokio::spawn(async move { axum::serve(listener, router).await });
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses_server.uri())
         .with_root_config(&format!("chatgpt_base_url = \"{apps_url}\""))
         .enable_feature(Feature::Apps)

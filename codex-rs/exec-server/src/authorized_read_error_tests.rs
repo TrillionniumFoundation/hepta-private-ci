@@ -71,3 +71,16 @@ fn recognized_metadata_requires_matching_legacy_error_code() {
         }
     }
 }
+
+// This native capability assertion belongs to the macOS ARM owner. The frozen
+// diagnostic also checks its host and exact test census before qualification.
+#[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+#[test]
+fn diagnostic_macos_arm_stable_handle_capability_is_required() {
+    assert!(cfg!(all(target_os = "macos", target_arch = "aarch64")));
+    assert!(
+        crate::local_environment_info()
+            .capabilities
+            .stable_handle_authorized_read
+    );
+}

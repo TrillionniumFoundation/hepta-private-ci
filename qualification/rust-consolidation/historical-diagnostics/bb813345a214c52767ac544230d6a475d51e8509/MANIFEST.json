@@ -1,0 +1,63 @@
+{
+  "active_retention": [],
+  "all_parent_patch_sha256": [
+    "4369aa20848677e64c2cec185ac5d1f5156c11510fd49350c3bb06e3a41252d4"
+  ],
+  "archive_behavior": {
+    "archive_file_mode": "100644",
+    "old_expected_pass_counts_are_current_results": false,
+    "old_workflow_executed_in_consolidation": false,
+    "original_file_bytes_preserved": true,
+    "original_modes_recorded": true,
+    "recognized_active_workflow": false
+  },
+  "classification": "historical fixed-source ordinary controls and Exec ABI/runfile metadata diagnostic",
+  "original_commit_sha256": "10d789af9a5e9c85380b5f37d22fefb421d19140c3fc67b9dce9811ea83561d7",
+  "original_parents": [
+    "103e4bcb3a6fbce57943a0c7c339d1d48808ce69"
+  ],
+  "preserved_original_files": [
+    {
+      "archive_mode": "100644",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/bb813345a214c52767ac544230d6a475d51e8509/.github/workflows/hepta-pinned-normal-musl-helper.yml",
+      "byte_identical": true,
+      "bytes": 115861,
+      "mode": "100644",
+      "oid": "a520fa227ea555660107b61e52dfdd8b940757a0",
+      "path": ".github/workflows/hepta-pinned-normal-musl-helper.yml",
+      "sha256": "9dcf16372805fa13840875e396da579f16236c6f32524465eca4425d2a4bfe24"
+    }
+  ],
+  "schema": "rust-consolidation-inert-diagnostic-source/v1",
+  "source_commit": "bb813345a214c52767ac544230d6a475d51e8509",
+  "source_ref": "test/hepta-musl-helper-normal-20261103",
+  "source_review": {
+    "classification": "historical fixed-source ordinary controls and Exec ABI/runfile metadata diagnostic",
+    "permissions": {
+      "actions": "read",
+      "contents": "read"
+    },
+    "pins": {
+      "base": "3a81000aae08c658276958d678874aca4db5eedd",
+      "bazel": "9.3.0",
+      "dependency_artifact": "13245890316",
+      "dependency_declaration": "dc69725d957c79d8737eb5fbedfe6f213252317a",
+      "dependency_run": "41664243615",
+      "dependency_workflow": "4a78bf9314197ef5a8ea97f67134fdac6795589f",
+      "head": "103e4bcb3a6fbce57943a0c7c339d1d48808ce69",
+      "original_native_runner_sha256": "ac157b9d9d3b336bff896e7525ba12b3d706af53e2854bf7a783047a4736deec",
+      "prospective_merge": "68c36639d609033334785b347273899f5abab500",
+      "strict_rustc_parser_sha256": "67a5fa23b072ef9250b94020ab1d59c2062c25cdfa1ffb43d12cb8f7a66de187",
+      "tested_tree": "73d6f50dd52b5e30b536758335dbc82385f63ab3"
+    },
+    "qualification_boundary": "All native cases, probes and reader imports in the archived workflow remain unexecuted by this consolidation review. Authored PASS checks, timeout boundaries and expected hashes do not grant current qualification.",
+    "ref": "test/hepta-musl-helper-normal-20261103",
+    "scope": "Two groups per pinned head/prospective-merge and GNU/musl cell: seven configured Agentd roots and six feature controls; 29 remaining original native entries (Infer25, Exec1+1, Supervisord2). An additional metadata-only pre/post reader binds the ordinary Exec helper ABI, codegen profile, configured output/runfile and ELF identity.",
+    "source": "bb813345a214c52767ac544230d6a475d51e8509",
+    "summary": "The complete 115861-byte workflow has been read. It retains original case lists and budgets and adds configured aquery/cquery inspection of the Exec helper. The metadata reader verifies the exact original reader hashes, parses Rustc arguments, checks helper versus libtest roles, declared non-inherited runfile environment, target ABI/profile, stable configured ELF bytes and the native reader's recorded binary identity. It does not itself build or invoke test/helper binaries. Each metadata phase is bounded to 300 seconds, with 45 seconds reserved to stop only its own query client group and write receipts.",
+    "write_scope": "Runner-local Bazel analysis/test outputs, read-only ELF inspection, metadata receipts, private query-client lifecycle and Actions artifact upload. No Git ref publication command."
+  },
+  "unique_history": [
+    "bb813345a214c52767ac544230d6a475d51e8509"
+  ]
+}

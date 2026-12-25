@@ -631,6 +631,11 @@ pub struct Config {
     /// Info needed to make an API request to the model.
     pub model_provider: ModelProviderInfo,
 
+    /// Explicit programmatic selection of the historical client contract.
+    /// No TOML or CLI setting enables this profile; normal loading defaults to false.
+    #[cfg(feature = "source16d-client-v1")]
+    pub source16d_client_v1: bool,
+
     /// Optionally specify the personality of the model
     pub personality: Option<Personality>,
 
@@ -4109,6 +4114,8 @@ impl Config {
                 .unwrap_or_default(),
             model_provider_id,
             model_provider,
+            #[cfg(feature = "source16d-client-v1")]
+            source16d_client_v1: false,
             cwd: resolved_cwd,
             workspace_roots: workspace_roots.clone(),
             workspace_roots_explicit,

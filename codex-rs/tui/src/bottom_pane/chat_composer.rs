@@ -67,12 +67,18 @@
 //! `ChatWidget` merges the draft with any existing initial prompt and attachments, rebasing cursor
 //! and placeholder positions while preserving both composers' contents. The draft remains deferred
 //! until protected views close, input is enabled, and required sandbox setup completes.
+//! Text-element rebasing uses checked signed offsets and discards ranges that underflow, overflow,
+//! or are empty.
 //!
 //! # Submission and Prompt Expansion
 //!
 //! `Enter` submits immediately. `Tab` requests queuing while a task is running; if no task is
 //! running, `Tab` submits just like Enter so input is never dropped.
 //! `Tab` does not submit when entering a `!` shell command.
+//!
+//! Shell mode keeps the leading `!` in prompt state, outside the editable textarea. Imports subtract
+//! one byte from element ranges; exports add it back. Empty, reversed, or unrepresentable ranges are
+//! discarded.
 //!
 //! On submit/queue paths, the composer:
 //!
@@ -1835,6 +1841,13 @@ impl ChatComposer {
     /// ASCII char for flicker suppression.
     pub(crate) fn is_in_paste_burst(&self) -> bool {
         self.draft.paste_burst.is_active()
+    }
+
+    #[cfg(test)]
+    pub(super) fn buffer_paste_burst_for_test(&mut self, text: &str) {
+        self.draft
+            .paste_burst
+            .begin_with_retro_grabbed(text.to_string(), Instant::now());
     }
 
     /// Returns a delay that reliably exceeds the paste-burst timing threshold.
@@ -3608,6 +3621,11 @@ impl ChatComposer {
         self.handle_input_basic_with_time(input, Instant::now())
     }
 
+    #[cfg(test)]
+    pub(crate) fn handle_input_basic_with_time_for_test(&mut self, input: KeyEvent, now: Instant) {
+        let _ = self.handle_input_basic_with_time(input, now);
+    }
+
     fn handle_input_basic_with_time(
         &mut self,
         input: KeyEvent,
@@ -4961,6 +4979,10 @@ mod effort_tests;
 #[cfg(test)]
 #[path = "chat_composer_element_shift_tests.rs"]
 mod element_shift_tests;
+
+#[cfg(test)]
+#[path = "chat_composer_shift_tests.rs"]
+mod shift_tests;
 
 #[cfg(test)]
 mod tests {

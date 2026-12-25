@@ -3,4 +3,9 @@ load("//:defs.bzl", "codex_rust_crate")
 codex_rust_crate(
     name = "hepta-ndu",
     crate_name = "codex_hepta_ndu",
+    integration_test_extra_srcs = {
+        "tests/public_api_compat.rs": [
+            "tests/support/source16d_public_api_compat.rs",
+        ],
+    },
 )

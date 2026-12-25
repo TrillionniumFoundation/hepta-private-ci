@@ -1,0 +1,193 @@
+{
+  "schema": "hepta.ordinary-source-history-retention.v1",
+  "integration_baseline": "be78b0a116683b02897542d0c78648c84d594fde",
+  "retained_original_tip": "3e10c1b503a945490883678e35253bb6ad011db6",
+  "original_nodes": [
+    {
+      "sha": "501fc5fa266ca4c218b9dd5e5d6c607b05fb81e0",
+      "tree": "75d425c85de5e14a662067933c06b71e088080d5",
+      "parents": [
+        "7a963c4a45de196a311b7b35e03fd0ec8268a5d7"
+      ],
+      "raw_bytes": 315,
+      "raw_sha256": "b3493afe9b2101dc7f26a1c3ecc08d8048bae4d162f84f7119c6c72bfafc8ca4"
+    },
+    {
+      "sha": "d4d979815122a669f9c862c1da32b4afef940be2",
+      "tree": "f376400aa5ccf833babc975abf4a43d90b1878fc",
+      "parents": [
+        "501fc5fa266ca4c218b9dd5e5d6c607b05fb81e0"
+      ],
+      "raw_bytes": 333,
+      "raw_sha256": "2268197b584aef567527c34c74f5ee74192b7b6e3c77ef9df28f35e2ac4c6aaa"
+    },
+    {
+      "sha": "34b3589893f850bba58df06486b77c005c941b8c",
+      "tree": "6e57a4229cab5a4fdeb20cd79dcc7584427c0058",
+      "parents": [
+        "d4d979815122a669f9c862c1da32b4afef940be2"
+      ],
+      "raw_bytes": 325,
+      "raw_sha256": "cfd755703d7e2569579ea750ac85d2d8dc465caa49148cf7d4e42b026fe3004c"
+    },
+    {
+      "sha": "1e99431e401a081b487fa81dba9dec5eb545dab8",
+      "tree": "c821c0b5dde04393f9c97c67e296a86b781f7996",
+      "parents": [
+        "34b3589893f850bba58df06486b77c005c941b8c"
+      ],
+      "raw_bytes": 505,
+      "raw_sha256": "8a8c7309e33de06f115d73c78620ee1348ae555b133ddb8138a812d1470effe7"
+    },
+    {
+      "sha": "bbd94e6cd503cfd77fd276272e6e4f21e14ae87d",
+      "tree": "628a5dd2a0cc17acffdaf6e4295bb259eb795741",
+      "parents": [
+        "1e99431e401a081b487fa81dba9dec5eb545dab8"
+      ],
+      "raw_bytes": 337,
+      "raw_sha256": "a4b61f1800fac2e17a0cc135456c01c7ee8d18a41c9603a4e0cf19ff854e5978"
+    },
+    {
+      "sha": "2f393197ec7e4e76f5405f66c3f6e478421a35f4",
+      "tree": "e078ac5a3d2b88f952e6641ba2c0d91d2c37e064",
+      "parents": [
+        "bbd94e6cd503cfd77fd276272e6e4f21e14ae87d"
+      ],
+      "raw_bytes": 339,
+      "raw_sha256": "913158459375bc3cbcb7f82e4c50597673be3d004b6a1f21910a7352b2aa638d"
+    },
+    {
+      "sha": "089d851810bac4d368aa91c6d2636994f5c215bc",
+      "tree": "38097b5b5dc4e21d6379837ee008f141e1008dff",
+      "parents": [
+        "2f393197ec7e4e76f5405f66c3f6e478421a35f4"
+      ],
+      "raw_bytes": 321,
+      "raw_sha256": "b21075baf336705a0954e7f76eb07918652fa533bfdaaf7a8f68ef49d3f0470f"
+    },
+    {
+      "sha": "3e10c1b503a945490883678e35253bb6ad011db6",
+      "tree": "7c467f0a60e3328ec9ffe2964def3e481710b7a6",
+      "parents": [
+        "089d851810bac4d368aa91c6d2636994f5c215bc"
+      ],
+      "raw_bytes": 331,
+      "raw_sha256": "6b94b651fdb8ac8b372e43f785e25e953b68f2d056a23104d91db1abbc4d16e4"
+    }
+  ],
+  "original_boundary_parent": [
+    "7a963c4a45de196a311b7b35e03fd0ec8268a5d7"
+  ],
+  "source_dispositions": [
+    {
+      "path": "codex-rs/http-client/src/route_aware_client_pool_tests.rs",
+      "classification": "KEEP_CURRENT_EQUIVALENT_AND_STRONGER_FIXTURE",
+      "original_change": "Accepted socket returns to blocking mode with a two-second read timeout.",
+      "current_retention": "Current redirect test calls spawn_response_server, which applies the same blocking/read timeout and reads a complete HTTP message. Two-hop GET sequence, 200 status and final URL assertions remain. Current redacted logging diagnostic remains.",
+      "action": "Keep current entire blob; resolve textual conflict to current shared helper.",
+      "execution": "None; mixed/network tests unselected."
+    },
+    {
+      "path": "codex-rs/core/tests/responses_headers.rs",
+      "classification": "KEEP_CURRENT_IDENTITY_BOUND_ADMISSION",
+      "original_change": "Observe previous admission-fence retirement before the next user turn.",
+      "current_retention": "Current test uses start_turn_if_idle under an outer 30-second bound, retries only explicit NotSubmitted/NotIdle replies, rejects other declines, waits for the accepted exact turn ID and asserts metadata matches it. All original workspace/metadata assertions remain. Routing requests are queued to Core; NotSubmitted is not accepted input for a model turn.",
+      "action": "Keep current entire blob, including exact admitted identity. Do not restore older observe-then-submit.",
+      "execution": "None; mock-model/command test unselected."
+    },
+    {
+      "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
+      "classification": "KEEP_CURRENT_EXPLICIT_ROOTS_AND_PROFILE_BINDING",
+      "original_change": "Consume raw config.workspace_roots, parse absolute paths and reject conflicts before applying persisted settings.",
+      "current_retention": "Current cold resume already consumes raw roots, normalizes both representations, rejects invalid/conflicting overrides and sets the typed field before persistence. Persisted roots require no explicit roots/permissions and matching active permission profiles before/after reload.",
+      "action": "Keep current entire blob. Normal merge adds a redundant second removal of the already-consumed raw field; reject this duplicate without changing current authority or policy."
+    },
+    {
+      "path": "codex-rs/app-server/tests/suite/v2/thread_rollback.rs",
+      "classification": "EXACT_CURRENT_BLOB_ALREADY_CONTAINS_FIX",
+      "original_change": "Wait for exact started thread/turn identity and Completed status before rollback.",
+      "current_retention": "Donor/current exact blob 69e1d2b37a8e0a9690663959080f5fb996acc613; original rollback/session/item assertions remain.",
+      "action": "No change."
+    },
+    {
+      "path": "codex-rs/windows-sandbox-rs/src/token_delete_diagnostics_tests.rs",
+      "classification": "HISTORY_ONLY_NOT_REGISTERED_NOT_FULLY_REPLACED",
+      "original_change": "Collect all original native permission-route observations before unchanged fail-closed assertions.",
+      "current_retention": "Native current tree has no such file. token.rs registers token_tests.rs; its three restricting-SID metadata tests do not establish the historical permission matrix.",
+      "action": "Preserve original source and failure receipt through original Git parents. Resolve modify/delete to existing current absence. No registration, adaptation, execution or pass claim for the old harness.",
+      "limitation": "Historical receipt records failures/no qualification; runtime observations were not independently reproduced."
+    }
+  ],
+  "original_receipts": [
+    {
+      "path": "qualification/ci/p41-five-delete-routes-20261028/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "99b33e07b0729f25a94c2a087a2e3a07577e3329",
+      "bytes": 1944,
+      "sha256": "7a025696e2022e16633f5e7ec8df8ca2b8b1d233a441029f8851f2ef885cb64a"
+    },
+    {
+      "path": "qualification/ci/p41-macos-http-redirect-20261027/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "fa662b7b6e5101baebfe45803b55bbe77bfaf4cb",
+      "bytes": 1855,
+      "sha256": "63e53f61528b1084db76faa1f7ed49d6bd79f5c2e6ea6d8021a719c6fde39c61"
+    },
+    {
+      "path": "qualification/ci/p41-raw-workspace-roots-20261027/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "493f0a0821d33cf0fd2a1ab11402acef4acf3844",
+      "bytes": 2097,
+      "sha256": "d49af63580511b11644d3defcd6bff9933894c10bf473059e10a09f42295f7f2"
+    },
+    {
+      "path": "qualification/ci/p41-windows-core-turn-admission-20261027/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "219c69ab5210a4166574ee2c41cd1892b02784a9",
+      "bytes": 1209,
+      "sha256": "2e70aa6688e9bcddd8edcdd91b07db3c400dbe81ff709b4c5a67ea22ad8d6443"
+    }
+  ],
+  "frozen_guard_input_sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221",
+  "frozen_guard_results": {
+    "actual": {
+      "frozen_count": 784,
+      "new_hits": [],
+      "full_tip_hits": []
+    },
+    "pending": {
+      "frozen_count": 101,
+      "new_hits": [],
+      "full_tip_hits": []
+    },
+    "preserved": {
+      "frozen_count": 1213,
+      "new_hits": [],
+      "full_tip_hits": []
+    },
+    "conservative": {
+      "frozen_count": 1825,
+      "new_hits": [],
+      "full_tip_hits": []
+    }
+  },
+  "qualification_boundary": {
+    "original_failure_pending_claims_preserved": true,
+    "historical_receipt_is_current_pass": false,
+    "source_review_is_runtime_pass": false,
+    "new_runtime_authority": false,
+    "hia_scope_widened": false,
+    "ref_retirement_authorized": false,
+    "execution_selected": []
+  },
+  "coverage_note": "Static semantic audit of changed source and specified helper closure. Historical receipts remain original observations, not qualification of this or any new head.",
+  "normal_merge_resolution_note": "Two content conflicts and one modify/delete require explicit current-source retention. An automatically inserted duplicate raw-roots parser is also removed by retaining the current complete file.",
+  "new_executable_source_paths": [],
+  "old_windows_matrix_activated": false,
+  "source_inventory_sha256": "bb4f100e8c46c2829a261cf7988bab02ac995e39e31da19921e7976d3fa3cc73"
+}

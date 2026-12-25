@@ -1,21 +1,25 @@
+// Retained Current standalone SQLite qualification host.
+// The default Agentd product owner remains CognitiveStore/ProductionDurableWriter.
+// This module is available only through qualification-standalone-operations.
+
 use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 
-use codex_hepta_automation::AUTOMATION_OPERATION_DESTINATION;
 use codex_hepta_automation::AutomationError;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_automation::AutomationTask;
 use codex_hepta_automation::AutomationTaskDraft;
-use codex_hepta_automation::automation_task_operation_intent;
+use codex_hepta_automation::STANDALONE_AUTOMATION_OPERATION_DESTINATION;
+use codex_hepta_automation::standalone_automation_task_operation_intent;
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::SignedFinalUseGrant;
-use codex_hepta_operations::DispatchEffect;
 use codex_hepta_operations::DurableOperationError;
-use codex_hepta_operations::DurableOperationStore;
-use codex_hepta_operations::OperationIntentV1;
 use codex_hepta_operations::ReconciliationOutcome;
-use codex_hepta_operations::ReconciliationReceiptV1;
+use codex_hepta_operations::standalone_sqlite_qualification::DispatchEffect;
+use codex_hepta_operations::standalone_sqlite_qualification::ReconciliationReceiptV1;
+use codex_hepta_operations::standalone_sqlite_qualification::StandaloneSqliteOperationIntentV1;
+use codex_hepta_operations::standalone_sqlite_qualification::StandaloneSqliteOperationStore;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -33,15 +37,15 @@ const QUARANTINE_DOMAIN: &[u8] = b"hepta.agentd.automation-owner-queue-quarantin
 /// Independent grant source. Implementations may talk to an external issuer or
 /// consume an already authenticated owner channel, but agentd never receives a
 /// signing key and never self-mints the grant it consumes.
-pub trait AutomationGrantProvider: Send + Sync {
+pub trait StandaloneAutomationGrantProviderV1: Send + Sync {
     fn signed_grant(
         &self,
-        intent: &OperationIntentV1,
-    ) -> Result<SignedFinalUseGrant, AgentdOperationsError>;
+        intent: &StandaloneSqliteOperationIntentV1,
+    ) -> Result<SignedFinalUseGrant, StandaloneAutomationHostErrorV1>;
 }
 
 #[derive(Debug, thiserror::Error)]
-pub enum AgentdOperationsError {
+pub enum StandaloneAutomationHostErrorV1 {
     #[error("automation final-use grant unavailable: {0}")]
     Grant(String),
     #[error("durable operation failure: {0}")]
@@ -57,11 +61,11 @@ pub enum AgentdOperationsError {
 }
 
 #[derive(Clone)]
-pub struct AgentdOperationsHost {
-    source: DurableOperationStore,
+pub struct StandaloneAutomationHostV1 {
+    source: StandaloneSqliteOperationStore,
     automation: AutomationStore,
     authority: FinalUseAuthority,
-    grants: Arc<dyn AutomationGrantProvider>,
+    grants: Arc<dyn StandaloneAutomationGrantProviderV1>,
     sender: mpsc::Sender<AutomationApplyRequest>,
     generation: Generation,
     worker_id: StableId,
@@ -69,24 +73,24 @@ pub struct AgentdOperationsHost {
 }
 
 struct AutomationApplyRequest {
-    operation: OperationIntentV1,
+    operation: StandaloneSqliteOperationIntentV1,
     draft: AutomationTaskDraft,
-    response: oneshot::Sender<Result<AutomationTask, AgentdOperationsError>>,
+    response: oneshot::Sender<Result<AutomationTask, StandaloneAutomationHostErrorV1>>,
 }
 
-impl AgentdOperationsHost {
+impl StandaloneAutomationHostV1 {
     pub async fn open(
         path: &Path,
         automation: AutomationStore,
         authority: FinalUseAuthority,
-        grants: Arc<dyn AutomationGrantProvider>,
+        grants: Arc<dyn StandaloneAutomationGrantProviderV1>,
         generation: Generation,
-    ) -> Result<Self, AgentdOperationsError> {
-        let source = DurableOperationStore::open(path).await?;
+    ) -> Result<Self, StandaloneAutomationHostErrorV1> {
+        let source = StandaloneSqliteOperationStore::open(path).await?;
         let worker_id = StableId::new("agentd:automation-owner-queue")
-            .map_err(|error| AgentdOperationsError::Grant(error.to_string()))?;
+            .map_err(|error| StandaloneAutomationHostErrorV1::Grant(error.to_string()))?;
         let observer_id = StableId::new("agentd:automation-terminal-observer")
-            .map_err(|error| AgentdOperationsError::Grant(error.to_string()))?;
+            .map_err(|error| StandaloneAutomationHostErrorV1::Grant(error.to_string()))?;
         reconcile_reopened_operations(&source, &automation, &observer_id, generation).await?;
         let (sender, receiver) = mpsc::channel(OWNER_QUEUE_CAPACITY);
         tokio::spawn(run_destination_worker(
@@ -108,7 +112,7 @@ impl AgentdOperationsHost {
         })
     }
 
-    pub fn source_store(&self) -> &DurableOperationStore {
+    pub fn source_store(&self) -> &StandaloneSqliteOperationStore {
         &self.source
     }
 
@@ -119,15 +123,19 @@ impl AgentdOperationsHost {
     pub async fn create_automation_task(
         &self,
         draft: AutomationTaskDraft,
-    ) -> Result<AutomationTask, AgentdOperationsError> {
-        let intent = automation_task_operation_intent(
+    ) -> Result<AutomationTask, StandaloneAutomationHostErrorV1> {
+        let intent = standalone_automation_task_operation_intent(
             self.automation.owner_agent_id(),
             &draft,
             self.generation,
         )?;
         self.source.prepare_intent(&intent).await?;
 
-        if let Some(receipt) = self.automation.observe_task_operation(&intent).await? {
+        if let Some(receipt) = self
+            .automation
+            .observe_standalone_qualification_operation(&intent)
+            .await?
+        {
             self.source
                 .reconcile_destination_receipt(&receipt, self.observer_id.clone(), self.generation)
                 .await?;
@@ -135,7 +143,7 @@ impl AgentdOperationsHost {
                 .automation
                 .task(draft.task_id)
                 .await?
-                .ok_or(AgentdOperationsError::ResponseDropped);
+                .ok_or(StandaloneAutomationHostErrorV1::ResponseDropped);
         }
 
         let signed = self.grants.signed_grant(&intent)?;
@@ -149,7 +157,7 @@ impl AgentdOperationsHost {
                 CLAIM_LEASE,
             )
             .await?
-            .ok_or(AgentdOperationsError::NotClaimable)?;
+            .ok_or(StandaloneAutomationHostErrorV1::NotClaimable)?;
         let authorized = self
             .source
             .authorize_dispatch(&self.authority, &signed, &claim)
@@ -188,12 +196,12 @@ impl AgentdOperationsHost {
             .await?;
         response_rx
             .await
-            .map_err(|_| AgentdOperationsError::ResponseDropped)?
+            .map_err(|_| StandaloneAutomationHostErrorV1::ResponseDropped)?
     }
 }
 
 async fn run_destination_worker(
-    source: DurableOperationStore,
+    source: StandaloneSqliteOperationStore,
     automation: AutomationStore,
     observer_id: StableId,
     generation: Generation,
@@ -214,15 +222,15 @@ async fn run_destination_worker(
 }
 
 async fn apply_and_reconcile(
-    source: &DurableOperationStore,
+    source: &StandaloneSqliteOperationStore,
     automation: &AutomationStore,
     observer_id: &StableId,
     generation: Generation,
-    operation: &OperationIntentV1,
+    operation: &StandaloneSqliteOperationIntentV1,
     draft: &AutomationTaskDraft,
-) -> Result<AutomationTask, AgentdOperationsError> {
+) -> Result<AutomationTask, StandaloneAutomationHostErrorV1> {
     match automation
-        .create_task_from_operation(operation, draft)
+        .create_task_from_standalone_qualification_operation(operation, draft)
         .await
     {
         Ok(receipt) => {
@@ -236,7 +244,10 @@ async fn apply_and_reconcile(
             Ok(receipt.task)
         }
         Err(error) => {
-            match automation.observe_task_operation(operation).await {
+            match automation
+                .observe_standalone_qualification_operation(operation)
+                .await
+            {
                 Ok(Some(receipt)) => {
                     source
                         .reconcile_destination_receipt(&receipt, observer_id.clone(), generation)
@@ -288,13 +299,13 @@ async fn apply_and_reconcile(
 }
 
 async fn reconcile_reopened_operations(
-    source: &DurableOperationStore,
+    source: &StandaloneSqliteOperationStore,
     automation: &AutomationStore,
     observer_id: &StableId,
     generation: Generation,
-) -> Result<(), AgentdOperationsError> {
-    let destination = StableId::new(AUTOMATION_OPERATION_DESTINATION)
-        .map_err(|error| AgentdOperationsError::Grant(error.to_string()))?;
+) -> Result<(), StandaloneAutomationHostErrorV1> {
+    let destination = StableId::new(STANDALONE_AUTOMATION_OPERATION_DESTINATION)
+        .map_err(|error| StandaloneAutomationHostErrorV1::Grant(error.to_string()))?;
     loop {
         let unsettled = source.unsettled_operations(&destination, 256).await?;
         if unsettled.is_empty() {
@@ -308,7 +319,10 @@ async fn reconcile_reopened_operations(
                     generation,
                 )
                 .await?;
-            match automation.observe_task_operation(&record.intent).await? {
+            match automation
+                .observe_standalone_qualification_operation(&record.intent)
+                .await?
+            {
                 Some(receipt) => {
                     source
                         .reconcile_destination_receipt(&receipt, observer_id.clone(), generation)
@@ -336,7 +350,7 @@ async fn reconcile_reopened_operations(
     }
 }
 
-fn queue_digest(domain: &[u8], intent: &OperationIntentV1, fence: u64) -> Digest32 {
+fn queue_digest(domain: &[u8], intent: &StandaloneSqliteOperationIntentV1, fence: u64) -> Digest32 {
     let mut bytes = domain.to_vec();
     bytes.extend_from_slice(intent.semantic_digest().as_array());
     bytes.extend_from_slice(&fence.to_be_bytes());
@@ -344,7 +358,7 @@ fn queue_digest(domain: &[u8], intent: &OperationIntentV1, fence: u64) -> Digest
 }
 
 fn task_id_from_operation(
-    operation: &OperationIntentV1,
+    operation: &StandaloneSqliteOperationIntentV1,
 ) -> Option<codex_hepta_automation::AutomationTaskId> {
     let value = operation.operation_id.as_str();
     let raw = value.strip_prefix("automation.task.create:")?;
@@ -352,5 +366,9 @@ fn task_id_from_operation(
 }
 
 #[cfg(test)]
-#[path = "operations_host_tests.rs"]
+#[path = "operations_host_current_qualification_tests.rs"]
 mod tests;
+
+// Retain the Source missing-receipt/quarantine protocol as a distinct host type.
+#[path = "operations_host_source16d_v1.rs"]
+pub mod source16d_v1;

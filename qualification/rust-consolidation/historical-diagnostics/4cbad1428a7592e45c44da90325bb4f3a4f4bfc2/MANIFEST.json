@@ -1,0 +1,101 @@
+{
+  "schema": "rust-consolidation-historical-ci-source/v1",
+  "source_commit": "4cbad1428a7592e45c44da90325bb4f3a4f4bfc2",
+  "source_tree": "25fb24029109b8a1476a90c0925fbb95444bc841",
+  "source_refs": [
+    "ci/pon-final-source-tooling-20261012-r2"
+  ],
+  "original_execution_binding": {
+    "sha": "4cbad1428a7592e45c44da90325bb4f3a4f4bfc2",
+    "kind": "fixed-source formatter and lock proposal export",
+    "pins": {
+      "hepta": "106400a5ffc7ef969dbe0812c1cda869323b59e1"
+    },
+    "tool_pin": "source-locked Ruff through frozen uv project",
+    "write_scope": "Local formatter and Bazel lock changes; Actions artifact upload",
+    "summary": "Exports two formatter changes and a Bazel lock proposal from fixed source 106400a5. It checks Python AST identity and runs the old receipt tests. The recorded old commands are preserved as source only."
+  },
+  "preserved_files": [
+    {
+      "original_path": ".github/workflows/pon-final-source-tooling-stage.yml",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/4cbad1428a7592e45c44da90325bb4f3a4f4bfc2/.github/workflows/pon-final-source-tooling-stage.yml",
+      "mode": "100644",
+      "blob_oid": "7189f55dbbdf76f55070284a8f0554e40e44c494",
+      "bytes": 4740,
+      "sha256": "9942ac587665d90235f7d62eb6b877a7d8c2b7c41b0dd268b4438c90cf5ddd8b"
+    }
+  ],
+  "original_commits": [
+    {
+      "sha": "4cbad1428a7592e45c44da90325bb4f3a4f4bfc2",
+      "parents": [
+        "106400a5ffc7ef969dbe0812c1cda869323b59e1"
+      ],
+      "raw_bytes": 791,
+      "raw_sha256": "2a98e84257ab7b9b54f5c9615c18794ce4348520d383c1b8ad1565ea4500ec25",
+      "raw_utf8": "tree 25fb24029109b8a1476a90c0925fbb95444bc841\nparent 106400a5ffc7ef969dbe0812c1cda869323b59e1\nauthor Franksudoman <sunfocapital@gmail.com> 1791821197 +0800\ncommitter Franksudoman <sunfocapital@gmail.com> 1791821197 +0800\n\nci(pon): export exact formatter and Bazel lock repairs from current paired source\n\nRead-only isolated tooling stage for106400a5. No canonical source/CI gate change, no repository write credential, no model or deployment permission. Retain failing formatter observation, compare full Python AST, execute complete original receipt suites and export actual pinned Ruff output. Independently execute the original Bazel lock generation/check and retain failures. Product continuation must exclude this staging workflow and undergo its own entire original pair and baselines.",
+      "parent_deltas": [
+        {
+          "parent": "106400a5ffc7ef969dbe0812c1cda869323b59e1",
+          "paths": [
+            ".github/workflows/pon-final-source-tooling-stage.yml"
+          ],
+          "patch_bytes": 5163,
+          "patch_sha256": "d8cda63f46e1a7940b339236ca0165231ec32345932db4718bf9ecd386788e1d"
+        }
+      ]
+    }
+  ],
+  "review_base": {
+    "commit": "07241ccd86d4b7bd8960ddcf8ab8df0decaa4b26",
+    "tree": "f4c6afaa8f4c4a340cb4ce91d906295bcb95d6a9",
+    "original_source_audit_commit": "8d32185e7422832ab46be638109ba8de7e8d46e6"
+  },
+  "guard": {
+    "tips": 1650,
+    "guard_sha256": "1dc6918ae1c6a22fd1a6c632c4b10ce22c345d13f39f01c52ac22ff64e7c48f6",
+    "main_exclusion": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+    "combined_source_ancestry_intersection": []
+  },
+  "disposition": {
+    "historical_source_preservation": true,
+    "active_workflow_installed": false,
+    "original_workflow_executed": false,
+    "remote_writes_performed_by_review": false,
+    "current_qualification_granted": false,
+    "active_gate_states_preserved": [
+      {
+        "path": ".github/workflows/Dockerfile.bazel",
+        "state": [
+          "100644",
+          "blob",
+          "51c199dcc3d8928d742e6b9a75ed55c7cee7aa25"
+        ]
+      },
+      {
+        "path": ".github/workflows/bazel.yml",
+        "state": [
+          "100644",
+          "blob",
+          "f5def0a018571fe53f7db2b2a71510a81943f1e8"
+        ]
+      },
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "state": [
+          "100644",
+          "blob",
+          "9c5b43d5e906e1be601a1f4bb8ea26fe5fbe57ce"
+        ]
+      },
+      {
+        "path": ".github/workflows/hepta-architecture-convergence.yml",
+        "state": [
+          "100644",
+          "blob",
+          "aadb637de4d5e402213eba45815bfab08d771449"
+        ]
+      }
+    ]
+  }
+}

@@ -253,7 +253,9 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
         self.calls += 1;
         let began = std::time::Instant::now();
         let mut drive = WEIGHTS
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .map(|row| {
                 row.iter()
                     .zip(&request.feature_vector_q24)

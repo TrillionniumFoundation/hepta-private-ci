@@ -104,6 +104,25 @@ pub(crate) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> TestResult<(LedgerWriter, Signing)> {
+    learning_with_witness(
+        path,
+        |writable, binding| match mode {
+            WitnessMode::Writable => Ok(writable),
+            WitnessMode::ReadOnly => {
+                drop(writable);
+                LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)
+                    .map_err(Into::into)
+            }
+        },
+        now,
+    )
+}
+
+pub(crate) fn learning_with_witness(
+    path: &Path,
+    configure_witness: impl FnOnce(LedgerWitnessStore, Digest32) -> TestResult<LedgerWitnessStore>,
+    now: u64,
+) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
@@ -172,7 +191,7 @@ pub(crate) fn learning(
         signature: [0; 64],
     };
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
-    let activated = activate_learning_trust(&root, distribution, None, now)?;
+    let activated = activate_learning_trust(&root, distribution, /*previous*/ None, now)?;
     let verifier = Arc::new(activated.verifier().clone());
     let create = |name: &str| {
         OpenOptions::new()
@@ -182,15 +201,9 @@ pub(crate) fn learning(
             .open(path.join(name))
     };
     let binding = digest("native-ledger-binding");
-    let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
+    let ledger = DurableLedger::create(create("ledger")?, binding, /*max_records*/ 64)?;
     let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
-    let witness = match mode {
-        WitnessMode::Writable => writable,
-        WitnessMode::ReadOnly => {
-            drop(writable);
-            LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)?
-        }
-    };
+    let witness = configure_witness(writable, binding)?;
     let parent = open_directory(path)?;
     let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
     Ok((
@@ -225,7 +238,7 @@ pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifa
     let trust = ArtifactOwnerTrustV1 {
         registry_id: id("native-artifacts")?,
         withdrawal_scope_digest: scope,
-        minimum_registry_generation: Generation::new(1)?,
+        minimum_registry_generation: Generation::new(/*value*/ 1)?,
         genesis_predecessor_head_digest: Digest32::ZERO,
         minimum_authority_epoch: 1,
         writer_signers: vec![signer.clone()],

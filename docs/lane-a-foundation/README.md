@@ -46,6 +46,13 @@ would otherwise survive document-only validation:
   required exports and module ownership must match the current paths, while the
   manifest's historical hashes remain non-authoritative provenance.
 
+Product capability coverage is exactly 42. The five standalone operations
+entries in `kernel.operations/CAPABILITY_EVIDENCE_V2.json` form a separate source
+evidence layer with zero contribution to that count and no product qualification.
+Both layers must pass their own owner, state and source/test checks; they cannot
+compensate for each other's missing evidence. The protocol index retains eight
+ordered identities across the seven modules, including both operations owners.
+
 ## Closure boundary
 
 Repository-controlled current-contract documentation, source/test traceability
@@ -54,7 +61,9 @@ pass for the exact source and synthetic merge candidate.
 
 This package deliberately does **not** claim completion of target-only
 implementations, production activation, operator acceptance, promotion, release,
-distributed anti-rollback, durable operations, durable AuthBus policy/quota, or
-any external effect not proven by an exact-candidate receipt. Remaining
+distributed anti-rollback or any external effect not proven by an exact-candidate
+receipt. The standalone and integrated durable Operations owners and durable
+AuthBus policy/quota source are documented current implementations; that source
+does not establish their enrollment, native qualification or external effects. Remaining
 implementation and external gates are listed in
 [`REMAINING_GATES.md`](REMAINING_GATES.md).

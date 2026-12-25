@@ -1,0 +1,124 @@
+{
+  "schema": "ordinary-supervisor-351113-source-retention/v1",
+  "status": "Static source retention and genuine original ancestry proposal. No runtime qualification or canonical integration claimed.",
+  "original": {
+    "tip": "35111325904e5639743baf64b96a5fd864aad461",
+    "parents": [
+      "dbd070e98e35a5634836d2d2501762e36283b50e"
+    ],
+    "tree": "4a7885534922afea4d57f8be7022065a885d80eb",
+    "new_original_nodes": [
+      "35111325904e5639743baf64b96a5fd864aad461"
+    ],
+    "complete_ancestor_count": 33816,
+    "path": "codex-rs/hepta-supervisor/tests/signed_intent_recovery.rs",
+    "versions": {
+      "parent": {
+        "commit": "dbd070e98e35a5634836d2d2501762e36283b50e",
+        "mode": "100644",
+        "oid": "fe819a589a0e575849186de8b839793670dd1c99",
+        "bytes": 6110,
+        "sha256": "50f637adc44c5cbb4a39d61379a4ce0e6a96adbfd1b5457cabff555fed0d9a38"
+      },
+      "donor": {
+        "commit": "35111325904e5639743baf64b96a5fd864aad461",
+        "mode": "100644",
+        "oid": "d161e0dff2516e8cb93870ef906a01989253b7ed",
+        "bytes": 6062,
+        "sha256": "03b70dd9a58f980d7082f21e1a0160965882733ae79544013d14a8e414641a9a"
+      },
+      "current": {
+        "commit": "b19a3cbca0eba6374c89c1e8c1691688abe78800",
+        "mode": "100644",
+        "oid": "ad2074e83cc8761787749684a3e1c3d9fed81ff1",
+        "bytes": 9229,
+        "sha256": "58f8511c983378f26a60abcf89cdf714fd6def4105bc32bec5ad19bd9e71057b"
+      }
+    }
+  },
+  "current": {
+    "base": "b19a3cbca0eba6374c89c1e8c1691688abe78800",
+    "tree": "fa20758aebb550831dd400d6cea45a61be077d91",
+    "retained_test_blob": "ad2074e83cc8761787749684a3e1c3d9fed81ff1",
+    "retained_test_sha256": "58f8511c983378f26a60abcf89cdf714fd6def4105bc32bec5ad19bd9e71057b",
+    "active_product_or_test_edits": 0
+  },
+  "original_behavior": "Replace the former overall SignedIntentRecoveryRequired error expectation with successful recovery of a quarantined Supervisor. The old parent error assertion remains only in native history.",
+  "retention": [
+    "Retain current successful recover and per-Agent quarantine assertion, with current variable naming.",
+    "Retain current exact read-back unresolved intent digest binding rather than restoring the older pre-recovery value.",
+    "Keep all original final faults-empty, Aborted and target-release assertions.",
+    "Keep added current global/per-Agent status checks, durable terminal second-recover checks and stale-directive isolation.",
+    "Keep current source helpers and mock no-process driver. Explicit donor drop differs from current value lifetime; do not claim identical complete test functions or concurrent real daemon ownership.",
+    "Keep current recover hydration, exact clean pre-adoption cut, transaction binding, pending-restart completion and signed-mutation admission protections unchanged."
+  ],
+  "control_mapping": {
+    "original_functions": 1,
+    "current_functions": 2,
+    "donor_assertions": 4,
+    "current_assertions": 15,
+    "all_donor_assertions_matched": true,
+    "allowed_mapping_normalization": "whitespace and local recovered -> quarantined name for the first query",
+    "unchanged_helper_prefix": true,
+    "all_current_source_bytes_retained": true,
+    "executed": false
+  },
+  "registration": "Existing tests/signed_intent_recovery.rs is conventionally discovered by Cargo and current codex_rust_crate native.glob tests/*.rs. Existing Bazel integration target hepta-supervisor-signed_intent_recovery-test retained. No manifest, lock, gate, workflow or test selector change.",
+  "normal_merge": {
+    "base": "b19a3cbca0eba6374c89c1e8c1691688abe78800",
+    "tip": "35111325904e5639743baf64b96a5fd864aad461",
+    "actual_exit": 1,
+    "tree": "4afeb0070553a90b3fdec397d0744d2e7ae1a936",
+    "changed_paths": [
+      "codex-rs/hepta-supervisor/tests/signed_intent_recovery.rs"
+    ],
+    "explicit_resolution": "Retain exact current signed_intent_recovery.rs and every other current mode/blob.",
+    "resolved_product_tree": "fa20758aebb550831dd400d6cea45a61be077d91",
+    "stdout_sha256": "8f75b6f822bf8119b5da743fb4377fd09ec29599513f86afca5e3bca19eb3602",
+    "stderr_sha256": "e3fdd385ac6727e4640f91032ccb1527cbfce7014137a8080b08da3bb438e59a"
+  },
+  "guard": {
+    "input_sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221",
+    "actual": [],
+    "pending": [],
+    "preserved": [],
+    "conservative": [],
+    "scope": "All 33,816 original ancestors; frozen scope only. Existing main inherited guards are not reclassified.",
+    "protected_ref_changes": 0
+  },
+  "evidence": {
+    "complete_static_review": {
+      "bytes": 13016,
+      "sha256": "a948bf49b3633cd5f17ca68a75357b1fd5404cc96832a8a2b1c8c1356fdf360e"
+    },
+    "complete_original_source_inventory": {
+      "bytes": 5819,
+      "sha256": "15036ac8640cfa44154df21db04c75ad516459814998812acc682526165ffdb4"
+    },
+    "control_mapping": {
+      "bytes": 13277,
+      "sha256": "8c06182526c1488dff94c44698e96a3f4b3fc6c2d1c0ce3e32f7a2d76d231328"
+    },
+    "current_functions": {
+      "bytes": 20644,
+      "sha256": "ac37ddaa4aedf8fe3af88cc92df211d2c57f7aa0c66f4c8920f5b8128c483ea2"
+    },
+    "normal_merge_proof": {
+      "bytes": 1504,
+      "sha256": "7d4833dbebb84ca606637354d26a69f690abb6733c212c33ebb492cb1b0411d1"
+    },
+    "guard_proof": {
+      "bytes": 1231,
+      "sha256": "2894aed2b246b4e6a6919d31734bdb9db6077b8aa364e835416f809ac2d9402b"
+    }
+  },
+  "reconstruction": "Read the complete original file via git show <original tip>:<path>, the parent file via the recorded parent, and the exact retained file at the current base. The full original diff and complete donor/current diff reconstruct every source version. This compact record points to complete review evidence by hash; it is not itself a new runtime acceptance.",
+  "limits": [
+    "No build, formatter, test, OS fault/race, model or historical program executed in this audit.",
+    "The fixture supplies a synthetic grant digest and raw initial journal; digest binding does not establish external signature/production authority.",
+    "An exact Abort is a terminal rejection of one grant, not proof of source-release availability, rollback, successful effect or process death.",
+    "Status queries inspect the recovered in-memory state; no claim of global multi-process revocation or durable read-on-every-query.",
+    "199 frozen dependent heads / 233 names are reachability scope only, not audited descendants or deletable refs.",
+    "No protected scope, shared worktree/index or remote ref is changed by this proposal."
+  ]
+}

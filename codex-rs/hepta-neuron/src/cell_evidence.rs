@@ -11,8 +11,10 @@ use crate::NeuronRuntimeOutputV1;
 
 const PPM_LIMIT_V1: u32 = 1_000_000;
 
-/// Diagnostic binding of one per-Cell head output to a local runtime receipt
-/// and its calibration and resource measurements. It is not an attestation.
+/// Canonical evidence binding a supplied per-Cell head output to a supplied
+/// local runtime receipt and its calibrated/OOD/resource measurements.
+/// These public values are not authentication tokens: their producer and the
+/// originating runtime must be checked independently by the consuming owner.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CellEvidenceV1 {
     pub cell_id: StableId,
@@ -49,12 +51,12 @@ impl fmt::Display for CellEvidenceError {
 
 impl StdError for CellEvidenceError {}
 
-/// Bind a deterministic CellHead output to a real NeuronRuntime output.
+/// Bind the supplied CellHead output to the supplied NeuronRuntime output.
 ///
-/// The receipt shape and its semantic digest are checked; neither input is
-/// authenticated by this function. Callers must establish provenance before
-/// making any production claim. This binding cannot grant authority or mutate
-/// the runtime or Cell state.
+/// The runtime receipt's structural digest is validated independently, and
+/// the supplied model binding digest is retained as evidence. This does not
+/// authenticate execution or reconstruct the head output's source features.
+/// The function grants no authority and never mutates runtime or Cell state.
 pub fn bind_cell_evidence_v1(
     head: &CellHeadV1,
     output: &CellHeadOutputV1,

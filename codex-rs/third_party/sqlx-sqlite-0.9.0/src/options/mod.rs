@@ -3,6 +3,7 @@ use std::path::Path;
 mod auto_vacuum;
 mod connect;
 mod journal_mode;
+mod lifetime;
 mod locking_mode;
 mod parse;
 mod synchronous;
@@ -10,6 +11,7 @@ mod synchronous;
 use crate::connection::LogSettings;
 pub use auto_vacuum::SqliteAutoVacuum;
 pub use journal_mode::SqliteJournalMode;
+pub(crate) use lifetime::ConnectionLifetimeGuard;
 pub use locking_mode::SqliteLockingMode;
 use std::borrow::Cow;
 use std::cmp::Ordering;
@@ -86,6 +88,7 @@ pub struct SqliteConnectOptions {
     pub(crate) row_channel_size: usize,
 
     pub(crate) collations: Vec<Collation>,
+    pub(crate) lifetime_guards: Vec<ConnectionLifetimeGuard>,
 
     pub(crate) serialized: bool,
     pub(crate) thread_name: Arc<DebugFn<dyn Fn(u64) -> String + Send + Sync + 'static>>,
@@ -210,6 +213,7 @@ impl SqliteConnectOptions {
             #[cfg(feature = "load-extension")]
             extensions: Default::default(),
             collations: Default::default(),
+            lifetime_guards: Vec::new(),
             serialized: false,
             thread_name: Arc::new(DebugFn(|id| format!("sqlx-sqlite-worker-{id}"))),
             command_channel_size: 50,

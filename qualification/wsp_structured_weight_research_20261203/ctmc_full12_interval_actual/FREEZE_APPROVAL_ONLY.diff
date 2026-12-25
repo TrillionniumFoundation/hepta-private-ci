@@ -1,0 +1,27 @@
+--- review698bb974
++++ approved_frozen
+@@ -206,8 +206,8 @@
+     "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+   },
+   "resource_priority": {
+-    "decision": "root full source/protocol review required before unique execution",
+-    "execution_not_yet_approved": true,
++    "decision": "APPROVED_BY_ROOT_FOR_THIS_SINGLE_BOUNDED_LOCAL_CPU_METHOD; prior cloud owners remain untouched.",
++    "execution_not_yet_approved": false,
+     "existing_cloud_owner_states": "Do not modify or restart prior UNKNOWN/403 Kaggle or foreign-owner Colab work; root holds current receipts",
+     "preferred": "existing HeptaRuntime Colab/Kaggle when qualified and available",
+     "proposed_local_scope": "bounded standard-library CPU arithmetic, no GPU or environment installation"
+@@ -237,7 +237,12 @@
+     "storage_device": 41,
+     "storage_root": "/home/agent/wsp-20a6-storage"
+   },
+-  "review_status": "FOR_REVIEW_NOT_APPROVED",
++  "review_status": "APPROVED_FIXED_METHOD",
++  "root_approval": {
++    "bytes": 1791,
++    "path": "/tmp/wsp-20a6-neuron/ctmc_physical_chain_v1/ROOT_APPROVAL_FULL12.json",
++    "sha256": "145bf471445f018f64fbc530e4eb14811c2ca2f2f7a2b4248cb1b4e142cff3b9"
++  },
+   "schema": "ctmc-original-full12-interval-protocol-v1",
+   "science_source": {
+     "bytes": 32115,

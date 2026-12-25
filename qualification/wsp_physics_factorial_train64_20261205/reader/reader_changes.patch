@@ -1,0 +1,484 @@
+--- prior/src/mcp/weight_semantic/policy_physics.rs
++++ physics/src/mcp/weight_semantic/policy_physics.rs
+@@ -0,0 +1,227 @@
++// Copyright 2026 TrillionniumFoundation
++// SPDX-License-Identifier: Apache-2.0
++//! Isolated, read-only physical-program qualification. Not a production owner.
++
++use super::*;
++
++pub const PHYSICS_PROFILE: &str = "hepta.fit53-physics-factorial-train64-reader.v1";
++const ORIGINAL_SHA: &str =
++    "608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937";
++const MENU: &str = include_str!(
++    "../../../qualification/fit53-fixed-reference-20261204/reader/physics_menu.json"
++);
++
++fn physical_scope(original: Value, candidate: Value) -> Result<Program> {
++    // Reuse all legacy network/layout validation on the immutable original.
++    let baseline = admit(original.clone(), original.clone())?;
++    let proposed: Checkpoint =
++        serde_json::from_value(candidate.clone()).context("physics candidate checkpoint")?;
++    let after = b49::parameters(&proposed.network);
++    ensure!(same_words(&baseline.before, &after), "physics changes a protected neural word");
++    let mut restored = candidate;
++    for field in ["raw", "physical", "generators", "tables"] {
++        restored["core"][field] = original["core"][field].clone();
++    }
++    ensure!(
++        serde_json::to_vec(&restored)? == serde_json::to_vec(&original)?,
++        "physics changes data outside its four compiled core fields"
++    );
++    ensure!(
++        proposed.core.tables.len() == baseline.model.core.tables.len(),
++        "physics transition key count"
++    );
++    for (a, b) in proposed.core.tables.iter().zip(&baseline.model.core.tables) {
++        ensure!(a.dt.to_bits() == b.dt.to_bits() && a.drive == b.drive,
++                "physics changes scheduled transition keys");
++        ensure!(matrix_ok(&a.matrix, N, N) && a.matrix.iter().flatten().all(|x| *x >= 0.),
++                "physics transition shape/finite/nonnegative domain");
++    }
++    b49::numerical_admission(&proposed)?;
++    Ok(Program {
++        model: baseline.model,
++        candidate: Candidate::Physics(Box::new(proposed)),
++        before: baseline.before,
++        after,
++    })
++}
++
++pub fn admit_physics(original_json: &str, candidate_json: &str, arm: &str) -> Result<Program> {
++    ensure!(sha(original_json.as_bytes()) == ORIGINAL_SHA,
++            "physics requires true trained original bytes");
++    let menu: Value = serde_json::from_str(MENU)?;
++    ensure!(menu["schema"] == "hepta.fit53.physics-factorial-menu.v1"
++            && menu["original_sha256"] == ORIGINAL_SHA
++            && menu["environment_reference_sha256"] == super::super::policy_reference::PACKET_SHA256,
++            "physics compiled menu contract");
++    let candidates = menu["candidates"].as_array().context("physics menu candidates")?;
++    ensure!(candidates.len() == 5, "physics finite menu length");
++    let found: Vec<_> = candidates.iter().filter(|c| c["arm"] == arm).collect();
++    ensure!(found.len() == 1, "physics candidate is absent/duplicated in compiled menu");
++    let entry = found[0];
++    ensure!(entry["sha256"] == sha(candidate_json.as_bytes())
++            && entry["bytes"].as_u64() == Some(candidate_json.len() as u64),
++            "physics candidate bytes differ from compiled menu");
++    let original: Value = serde_json::from_str(original_json)?;
++    let candidate: Value = serde_json::from_str(candidate_json)?;
++    let raw: Result<Vec<f64>> = candidate["core"]["raw"].as_array()
++        .context("physics eight raw coordinates")?.iter()
++        .map(|x| x.as_f64().context("physics raw F64")).collect();
++    let raw = raw?;
++    ensure!(raw.len() == 8 && raw.iter().all(|x| x.is_finite())
++            && entry["raw_f64le_hex"] == words(&raw), "physics raw-word menu binding");
++    let program = physical_scope(original, candidate)?;
++    ensure!(menu["network_f64le_sha256"] == sha(&program.before.iter()
++            .flat_map(|x| x.to_le_bytes()).collect::<Vec<_>>()),
++            "physics immutable network-word identity");
++    Ok(program)
++}
++
++pub fn admit_physics_schedule_pair(worlds: &[(String, String)]) -> Result<()> {
++    ensure!(worlds.len() == 2, "physics requires one predefined TRAIN pair");
++    let menu: Value = serde_json::from_str(MENU)?;
++    let train = menu["train_schedules"].as_array().context("physics TRAIN menu")?;
++    ensure!(train.len() == 64, "physics complete TRAIN64 menu");
++    let mut positions = Vec::new();
++    for (public, pin) in worlds {
++        ensure!(sha(public.as_bytes()) == *pin, "physics public bytes differ");
++        let found: Vec<_> = train.iter().filter(|item|
++            item["sha256"] == *pin && item["bytes"].as_u64() == Some(public.len() as u64)).collect();
++        ensure!(found.len() == 1, "physics public schedule outside pinned TRAIN64");
++        positions.push(found[0]["ordinal"].as_u64().context("physics TRAIN ordinal")?);
++    }
++    ensure!(positions[0] % 2 == 0 && positions[1] == positions[0]+1,
++            "physics pair differs from fixed TRAIN order");
++    Ok(())
++}
++
++fn label(result: &mut Value) {
++    result["profile"] = json!(PHYSICS_PROFILE);
++    result["policy_feature_law"] = json!("source-pinned raw-block physical programs; each actual policy uses its own compiled raw T for mass/bank; 4324 neural words unchanged");
++    result["changed_network_words"] = json!(0);
++    result["physics_menu_sha256"] = json!(sha(MENU.as_bytes()));
++    result["environment_changed_by_candidate"] = json!(false);
++    result["production_eligible"] = json!(false);
++    result["effect_authorized"] = json!(false);
++    result["incumbent_adoption"] = json!(false);
++    result["actual_priced_net_claimed"] = json!(false);
++    result["net_fields_are_zero_cost_research_arithmetic_only"] = json!(true);
++}
++
++pub fn compare_physics(
++    program: &Program,
++    reference: &ReferenceLaw,
++    worlds: &[(String, String)],
++    deadline: Instant,
++) -> Result<Value> {
++    ensure!(matches!(program.candidate, Candidate::Physics(_)), "physics program required");
++    admit_physics_schedule_pair(worlds)?;
++    let mut result = compare_law(program, worlds, 0., 0., deadline, true, Some(reference))?;
++    label(&mut result);
++    Ok(result)
++}
++
++pub fn replay_physics(
++    program: &Program,
++    reference: &ReferenceLaw,
++    public_json: &str,
++    expected_public_sha256: &str,
++    deadline: Instant,
++) -> Result<Value> {
++    ensure!(public_json.len() <= 16*1024 && sha(public_json.as_bytes()) == expected_public_sha256,
++            "physics public schedule identity");
++    let candidate = match &program.candidate {
++        Candidate::Physics(model) => model,
++        _ => bail!("physics program required"),
++    };
++    let public: Public = serde_json::from_str(public_json)?;
++    let (nodes, law) = nodes(program, public.clone(), deadline, b49::MAX_WORLD_STATES,
++                             true, Some(reference), AuditRetention::Omit)?;
++    let graph_sha = reference_graph_sha256(&nodes)?;
++    let mut baseline = Engine::new(program.model.clone(), public.clone(), deadline)?;
++    let mut proposed = Engine::new((**candidate).clone(), public.clone(), deadline)?;
++    let rows: Result<Vec<_>> = nodes.into_iter().enumerate().map(|(index,node)| {
++        let before = baseline.encode_prediction(&node.state)?;
++        let after = proposed.encode_prediction(&node.state)?;
++        ensure!(same_words(&scores(&before), &node.before_scores)
++                && same_words(&scores(&after), &node.after_scores),
++                "physics exported feature scores differ from native graph node");
++        ensure!(same_words(&before.public_features, &after.public_features),
++                "physics changes public feature words");
++        let key = b49::full_key(&node.state)?;
++        let mut branches = Vec::new();
++        for (action, edges) in node.edges.iter().enumerate() {
++            for edge in edges {
++                branches.push(json!({"action":action+1,"next_native_state_index":edge.next,
++                    "normalized_probability_f64_le_hex":words(&[edge.mass.lo,edge.mass.hi]),
++                    "fee_f64_le_hex":words(&[edge.fee])}));
++            }
++        }
++        Ok(json!({"state":node.state,"native_state_index":index,
++            "state_key_hex":hex(&key),"state_sha256":sha(&key),"legal":legal(&public,&node.state),
++            "baseline_scores_f64_le_hex":words(&node.before_scores),
++            "candidate_scores_f64_le_hex":words(&node.after_scores),
++            "baseline_action":node.before_action,"candidate_action":node.after_action,
++            "baseline_policy_endpoint_f64_le_hex":words(&[node.endpoint]),
++            "candidate_policy_endpoint_f64_le_hex":words(&[after.bank[7]]),
++            "reference_endpoint_f64_le_hex":words(&[node.endpoint_band.lo,node.endpoint_band.hi]),
++            "branches":branches,
++            "feature_public_f64_le_hex":words(&before.public_features),
++            "feature_mass_f64_le_hex":words(&before.mass),
++            "feature_bank_f64_le_hex":words(&before.bank),
++            "feature_hidden_f64_le_hex":words(&before.hidden),
++            "feature_out_f64_le_hex":words(&before.out),
++            "candidate_mass_f64_le_hex":words(&after.mass),
++            "candidate_bank_f64_le_hex":words(&after.bank),
++            "candidate_hidden_f64_le_hex":words(&after.hidden),
++            "candidate_out_f64_le_hex":words(&after.out),
++            "feature_scores_bit_identical_to_native_node":true,
++            "candidate_feature_scores_bit_identical_to_native_node":true}))
++    }).collect();
++    let mut result = json!({"world_id":public.id,"public_sha256":expected_public_sha256,
++        "environment_graph_sha256":graph_sha,"evaluated_law":law,"rows":rows?});
++    label(&mut result);
++    Ok(result)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    const ORIGINAL: &str = include_str!("../../../qualification/fit53-fixed-reference-20261204/reader/physics_inputs/original.json");
++    const RESET: &str = include_str!("../../../qualification/fit53-fixed-reference-20261204/reader/physics_inputs/LR.json");
++
++    #[test]
++    fn physics_fixed_menu_accepts_original_and_reset() {
++        admit_physics(ORIGINAL, ORIGINAL, "original").unwrap();
++        let program = admit_physics(ORIGINAL, RESET, "LR").unwrap();
++        assert!(same_words(&program.before, &program.after));
++    }
++
++    #[test]
++    fn legacy_network_admission_still_rejects_physical_edit() {
++        assert!(admit(serde_json::from_str(ORIGINAL).unwrap(), serde_json::from_str(RESET).unwrap()).is_err());
++    }
++
++    #[test]
++    fn physics_scope_rejects_neural_confusion_and_other_field_mutations() {
++        let original: Value = serde_json::from_str(ORIGINAL).unwrap();
++        for field in ["network", "confusion", "coordinates", "target"] {
++            let mut mutated: Value = serde_json::from_str(RESET).unwrap();
++            match field {
++                "network" => mutated[field]["b1"][0] = json!(0.123456789),
++                "confusion" => mutated[field][0][0] = json!(0.123456789),
++                "coordinates" => mutated[field][0] = json!(0.123456789),
++                _ => mutated[field] = json!("arbitrary"),
++            }
++            assert!(physical_scope(original.clone(), mutated).is_err());
++        }
++    }
++
++    #[test]
++    fn physics_menu_rejects_wrong_arm_and_modified_table() {
++        assert!(admit_physics(ORIGINAL, RESET, "LL").is_err());
++        assert!(admit_physics(ORIGINAL, RESET, "missing").is_err());
++        let mut changed: Value = serde_json::from_str(RESET).unwrap();
++        changed["core"]["tables"][0]["matrix"][0][0] = json!(0.25);
++        assert!(admit_physics(ORIGINAL, &serde_json::to_string(&changed).unwrap(), "LR").is_err());
++    }
++}
+--- prior/qualification/fit53-fixed-reference-20261204/reader/physics_menu.json
++++ physics/qualification/fit53-fixed-reference-20261204/reader/physics_menu.json
+@@ -0,0 +1 @@
++{"candidates":[{"arm":"original","bytes":384440,"raw_f64le_hex":"c717ae6f7f0cb63fcf15498e1211c4bf6cb376f330cdce3f4e7945eb0d77b33f86b19489eeb7cc3f7747790ebfffc7bfca298f2ac1ded5bf362a6296103efd3f","sha256":"608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937"},{"arm":"LL","bytes":384474,"raw_f64le_hex":"c717ae6f7f0cb63fcf15498e1211c4bf6cb376f330cdce3f4e7945eb0d77b33f86b19489eeb7cc3f7747790ebfffc7bfca298f2ac1ded5bf362a6296103efd3f","sha256":"9b034b3057b8bef6cbe6a702e662aa1e40b7bf9173a473dfc50f1be66d76144b"},{"arm":"LR","bytes":384643,"raw_f64le_hex":"c717ae6f7f0cb63fcf15498e1211c4bf6cb376f330cdce3f4e7945eb0d77b33fcdccccccccccdc3fcdccccccccccdcbf9a9999999999c9bf9a9999999999c93f","sha256":"791b6e824a1181982afaf9303936138e408400c2a889cdf519198a23312566b2"},{"arm":"RL","bytes":384566,"raw_f64le_hex":"9a9999999999b93f333333333333c3bf000000000000d03f9a9999999999b93f86b19489eeb7cc3f7747790ebfffc7bfca298f2ac1ded5bf362a6296103efd3f","sha256":"db64cd4093c34a63b37bd6ab2f579729b3a3924ce76b61d2f514ce7119787d81"},{"arm":"RR","bytes":384845,"raw_f64le_hex":"9a9999999999b93f333333333333c3bf000000000000d03f9a9999999999b93fcdccccccccccdc3fcdccccccccccdcbf9a9999999999c9bf9a9999999999c93f","sha256":"6266822753662340bffaf3a6211b5834ea21b7ee046c63f2c8b698d71851da93"}],"environment_reference_sha256":"776d8403bf00e8ed36c9b9d64a4826818e8f37c455b6f364b40ecdc87edcb6b7","network_f64le_sha256":"89c64b9ec7c08a1e0d64febfbcdde8da59ae95a4c0578cd903fcc13242c088af","network_word_order":"w1 row-major, b1, w2 row-major, b2; b49::parameters","original_sha256":"608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937","proposal_plan_sha256":"8da6404666ba81aa9ec48dc23d5b0c205096ad386d905bc76dfc1683286cf37b","schema":"hepta.fit53.physics-factorial-menu.v1","train_schedules":[{"bytes":1232,"ordinal":0,"sha256":"45c2340622e5f70f1510305b6b712ba14b9e7948bec743e3fc2e168b07d81af0"},{"bytes":1232,"ordinal":1,"sha256":"56e3030cd162881f0c3c740aff5aa8e51544797cc6581a7ac044c0818e3fc90d"},{"bytes":1234,"ordinal":2,"sha256":"5908880236c270775ed522205a9f7d859b6bcb467318ae4f739637aa553cef13"},{"bytes":1235,"ordinal":3,"sha256":"0827af39c2c6c787cc97f5d0ce9081bbdb33551e03103f7ab95c18e99660ba9e"},{"bytes":1232,"ordinal":4,"sha256":"52cd706c49bde649c516419efcb9920d2871969440af09bfe4cd4d3183399ba2"},{"bytes":1234,"ordinal":5,"sha256":"9b068aa4ea0e0e98c783494f816ae35f864eaaf80a8e91b859ade8ffd00cc3b0"},{"bytes":1235,"ordinal":6,"sha256":"15be629619e53ef4099767b7574ecf31ec833f23ed278668ecbddad70b4b51ad"},{"bytes":1235,"ordinal":7,"sha256":"a9156bb2c3f34d9f9921bb8ae644da5ee32738c6c01b968ea0c10ef1f744884c"},{"bytes":1234,"ordinal":8,"sha256":"fb638f59332b4acdc1c6e63003ac5c04ab3e10643ebb1f8985445511a210437d"},{"bytes":1234,"ordinal":9,"sha256":"13b1ea4067d0c457a4c6374a228a9aef0f29f081efa379dd755fe761bc83880d"},{"bytes":1234,"ordinal":10,"sha256":"5c8678124d72afd2c2d0350d92b8bdc694aadb264e71c8ce5ab86913d55e64a0"},{"bytes":1233,"ordinal":11,"sha256":"15c3c4b1905d3f559ab0ef834f102f454f9e7eadb4164f0b38b82e70257ea38e"},{"bytes":1237,"ordinal":12,"sha256":"4996d7ba6133389d3f8a9976d109e6b4bf88c2f607e81b0a607cfc2d6fef6030"},{"bytes":1232,"ordinal":13,"sha256":"a0e1dc2ed503cf89bd155815ef664c2a5573449a90163040d8095ae64144ca4e"},{"bytes":1231,"ordinal":14,"sha256":"00e792a034fe5d797561e25ad13d5eca0e4dd9a4cb7b7e73f3b153d1a24d405c"},{"bytes":1233,"ordinal":15,"sha256":"b5f0aa5cfc2b1eaa80050c38d9238e100f05b2600be2428acd27143f00777bf3"},{"bytes":1233,"ordinal":16,"sha256":"147c6a36163ea283b24e66b921c7a841a6d97bfbb884e5211c05283b398d56cd"},{"bytes":1234,"ordinal":17,"sha256":"ea2506b9dc1032a5fb0f5d0d81ac46d475ef324b24ea9bbdf970954b37088400"},{"bytes":1237,"ordinal":18,"sha256":"be38397b04d314eec1b74219b297a6889b7d8bb95c1597e7c2326b789e4a1679"},{"bytes":1234,"ordinal":19,"sha256":"73b3715488946e806d2b051c7bacf38ff19a160a1f1ad6122c35cd57e4da67a0"},{"bytes":1236,"ordinal":20,"sha256":"6d8baf58cdf83aacbda0fa7918674ddf52445b16c1d2aa755fe86fc8ecc14a5f"},{"bytes":1234,"ordinal":21,"sha256":"f8825b39004a31e468f190db4386b1ded0d9150670353e231cfc0580f50dbaf8"},{"bytes":1232,"ordinal":22,"sha256":"604c796110741bd040cec62fcef40018d4e9314fa01855c9c061107160920f70"},{"bytes":1233,"ordinal":23,"sha256":"6df7cb9fc47ff6aeeebc3994696b0a5ef04741f1ebb8cf7d690a9ea8144c9806"},{"bytes":1233,"ordinal":24,"sha256":"16fb77142e40f3883226be43fb17e6fab00b7ebde2efc7b7214a15804343ba73"},{"bytes":1231,"ordinal":25,"sha256":"821796e063724156006fb0823d19f8d88fdd3ce6ec7e993aef20074bfbf82bd7"},{"bytes":1232,"ordinal":26,"sha256":"f647e21ed1805dce0e31f7332c9f5b4739763dc5a9931bd4184f12a86b2b10de"},{"bytes":1235,"ordinal":27,"sha256":"0eaa1df6ab48e72f56002d8ed4a8806907e98909e56415b899442ebbcac727aa"},{"bytes":1237,"ordinal":28,"sha256":"78c0061b9b031e1163a344f92cb5ddd2570ea14bab297319a871e2264cfd36a2"},{"bytes":1235,"ordinal":29,"sha256":"5fe0cdb2c820a79748e189e844111ceaa058ff9be179d353e15d64503dace6dd"},{"bytes":1235,"ordinal":30,"sha256":"1879ac53646d37eeb1e050bf8b9675f986fad1e8f4d26aecefec7483bfe5c950"},{"bytes":1236,"ordinal":31,"sha256":"12ae90ef5283e1c8983201b60d1eb6308551d4e7fbfcb5c41dc6495c9260060d"},{"bytes":1236,"ordinal":32,"sha256":"e1c6c8f6fc2b5a2c95023d22a98e0291ace94af0729ad6f5d90039eddc3adb93"},{"bytes":1234,"ordinal":33,"sha256":"839304c24b341abadd3144f06b0cce63fc15d7a23e9d3206d240203799c178d7"},{"bytes":1232,"ordinal":34,"sha256":"3f7eb0715d4f016d3bac949a0fd9d607643f2552df34fb54e0ec7b090d3bce27"},{"bytes":1233,"ordinal":35,"sha256":"8724f7b74096e939cb70338bd9b53d4f554e20c8fc164fed70fb81b3e921dd9c"},{"bytes":1233,"ordinal":36,"sha256":"7f980cb6ea6e1e927de8cbd4fb2b8bd1dfddbcebf148952edaa910ed6977af32"},{"bytes":1234,"ordinal":37,"sha256":"187fdc369068eef9109186b6ea4dd62d2112653fd709495d14702748aa320173"},{"bytes":1231,"ordinal":38,"sha256":"297860dee1354261bc8a64968e9c3f33754d7091b855078d98a1e7d9cebdea45"},{"bytes":1231,"ordinal":39,"sha256":"b1ab13f7882d928326ee554488bbfacfbda1c581fed3270f20abb9d895c85ba9"},{"bytes":1232,"ordinal":40,"sha256":"c3f12a05d62aac4518ab119f0e7e48e316e0a393acb7a5a1ad9984cfcf8db564"},{"bytes":1238,"ordinal":41,"sha256":"7e446a3c0bb77c34829d6b3985bd6b8a225490800fe412f2ffe40a70004a0818"},{"bytes":1232,"ordinal":42,"sha256":"1d52e0a62886ffcd241bb06db6e4c5e9283393503ccab9e0abf172f330ef322e"},{"bytes":1232,"ordinal":43,"sha256":"bca89a1d764e1c4f694b6f95f6129331edc4faf1e86569ceae9083be246e4de3"},{"bytes":1232,"ordinal":44,"sha256":"35000dd5d9ea716054dbc24a96d40d7d6e10bcfa896e17a0b4d9de4d065f85f5"},{"bytes":1234,"ordinal":45,"sha256":"f12719336812d2bc1bbcbdf6b02820c7da1ab5576c2ecd743b84e9964b251bc3"},{"bytes":1232,"ordinal":46,"sha256":"61b6e4787f0a8c97189e21a382e6dd6d101b16a4c44cf231c9124379d21a33b7"},{"bytes":1233,"ordinal":47,"sha256":"633b939d597c5701282f2d3aa79443201fbe56e16e7dcc97cf9e499765abb31d"},{"bytes":1234,"ordinal":48,"sha256":"b4558f8b5b0977e2e6ea2dfde0572c2bacb2c7fcf092c1d91ba51f800a6bfdd3"},{"bytes":1233,"ordinal":49,"sha256":"ad54cf0359de19446d25946383b127da2537d7282a17aeb3f9a40a5ef184e3b1"},{"bytes":1232,"ordinal":50,"sha256":"119e5e83dabb8ab4aa242f55e5063d2b85984898edaf1a29211bef49584eb6aa"},{"bytes":1237,"ordinal":51,"sha256":"eb18abed1053cc36d0992ab0e132eca4abb0be30d6275ce6b0f1d8c792ae39a5"},{"bytes":1232,"ordinal":52,"sha256":"880a7a5500019495ce5ccf42f505efa60437ce287fbe0e43ed73d0d00d3ba2f0"},{"bytes":1235,"ordinal":53,"sha256":"4edb2f954403a3ca9833893846172f9482855195a85f1aabcff42adb78731301"},{"bytes":1233,"ordinal":54,"sha256":"eee5911dde1338039651d787e7d2ca2958357734c7222bed4e73e12a4c672bd1"},{"bytes":1232,"ordinal":55,"sha256":"bbd3b9259e5e44f53a35bf6df419e189ebcac692a0ffaf4c5a8638b0d379eac6"},{"bytes":1233,"ordinal":56,"sha256":"8c1b5552a548575d5db58c943303a1c27b8dd1359c97bc3cb1542e10295e90c2"},{"bytes":1233,"ordinal":57,"sha256":"e96f9839878aa48c8f8a93e9f4a8e8fc0ed757cd8813d208bb800b821621cc9e"},{"bytes":1234,"ordinal":58,"sha256":"c486a3c7cdca18904963426e55b3c4d8a6cce840c93a61a80d8fed6c491a0530"},{"bytes":1236,"ordinal":59,"sha256":"e8d03c41bed4555b3d60c6e05fc565ff489ec2c936ccf6ebd9ef4958dc5e53c1"},{"bytes":1233,"ordinal":60,"sha256":"f43327da9a81929c7df730c3202d5cf33b5b742921aba4a4180d271f3bf48ad2"},{"bytes":1234,"ordinal":61,"sha256":"30364168deaae38889836fa4e95f2d7521efb40c8d4ea7c2468b63bcdd98f713"},{"bytes":1235,"ordinal":62,"sha256":"b95612b55c17c114e6990e1ae0bfebc97667771e97fd546274d0665f3f3b3eb7"},{"bytes":1234,"ordinal":63,"sha256":"44346cc9d98d8324f74019fe3d83e38e94a532607bdb8c86ad1a4551fb2b3fa8"}]}
+--- prior/src/mcp/weight_semantic/policy.rs
++++ physics/src/mcp/weight_semantic/policy.rs
+@@ -19,6 +19,9 @@
+ mod reference_replay;
+ use reference_replay::reference_graph_sha256;
+ pub use reference_replay::{compare_reference, replay_reference_network};
++#[path = "policy_physics.rs"]
++mod physics;
++pub use physics::{admit_physics, admit_physics_schedule_pair, compare_physics, replay_physics, PHYSICS_PROFILE};
+ 
+ pub const PROFILE: &str = "hepta.joint-renewal.full-policy-delta-guard.v1";
+ pub const NORMALIZED_PROFILE: &str = "hepta.joint-renewal.normalized-policy-delta-guard.v1";
+@@ -26,12 +29,14 @@
+ 
+ enum Candidate {
+     Network(Box<Checkpoint>),
++    Physics(Box<Checkpoint>),
+     ConfidenceGauge(Box<[f64; 49]>),
+     TerminalPermutation,
+ }
+ 
+ enum Evaluator {
+     Network(Box<Engine>),
++    Physics(Box<Engine>),
+     ConfidenceGauge(Box<[f64; 49]>),
+     TerminalPermutation,
+ }
+@@ -176,10 +181,12 @@
+     reference: Option<&ReferenceLaw>,
+     retention: AuditRetention,
+ ) -> Result<(Vec<Node>, Option<Value>)> {
++    ensure!(!matches!(program.candidate, Candidate::Physics(_)) || reference.is_some(),
++        "physical research program requires separately fixed environment");
+     let mut engine = Engine::new(program.model.clone(), public.clone(), deadline)?;
+     ensure!(
+         reference.is_none()
+-            || (normalized_requested && matches!(program.candidate, Candidate::Network(_))),
++            || (normalized_requested && matches!(program.candidate, Candidate::Network(_) | Candidate::Physics(_))),
+         "fixed reference admits network policies only, without a same-law permutation proof"
+     );
+     let mut environment = reference
+@@ -190,6 +197,9 @@
+             (**candidate).clone(),
+             public,
+             deadline,
++        )?)),
++        Candidate::Physics(candidate) => Evaluator::Physics(Box::new(Engine::new(
++            (**candidate).clone(), public, deadline,
+         )?)),
+         Candidate::ConfidenceGauge(head) => Evaluator::ConfidenceGauge(head.clone()),
+         Candidate::TerminalPermutation => {
+@@ -293,6 +303,12 @@
+                         && same_words(&before.bank, &after.bank),
+                     "candidate changes the internally reconstructed physical input"
+                 );
++                (scores(&after), None)
++            }
++            Evaluator::Physics(engine) => {
++                let after = engine.encode_prediction(&state)?;
++                ensure!(same_words(&before.public_features, &after.public_features),
++                    "physical program changes public input words");
+                 (scores(&after), None)
+             }
+             Evaluator::ConfidenceGauge(head) => {
+--- prior/qualification/fit53-fixed-reference-20261204/reader/src/main.rs
++++ physics/qualification/fit53-fixed-reference-20261204/reader/src/main.rs
+@@ -1,17 +1,14 @@
+-// Copyright 2026 Muvon Un Limited
+ // Copyright 2026 TrillionniumFoundation
+ // SPDX-License-Identifier: Apache-2.0
+-//! Standalone read-only qualification of the fixed reference-law core.
++//! Source-pinned read-only physical-factorial qualification; never an owner.
+ 
+ use anyhow::{ensure, Result};
+ use serde::Deserialize;
+ use serde_json::json;
+-use sha2::{Digest, Sha256};
+-use std::io::{Read, Write};
+-use std::time::{Duration, Instant};
++use sha2::{Digest,Sha256};
++use std::io::{Read,Write};
++use std::time::{Duration,Instant};
+ 
+-// The complete original core also exposes unrelated replay and structural APIs.
+-// They remain compiled, but this standalone reader does not invoke all of them.
+ #[allow(dead_code)]
+ #[path = "../../../../src/mcp/weight_semantic/lib.rs"]
+ mod core;
+@@ -19,16 +16,14 @@
+ 
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+-struct World {
+-    public_json: String,
+-    expected_public_sha256: String,
+-}
++struct World { public_json: String, expected_public_sha256: String }
+ 
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+ struct Request {
+     profile: String,
+     expected_implementation_sha256: String,
++    arm: String,
+     original_json: String,
+     expected_original_sha256: String,
+     candidate_json: String,
+@@ -39,92 +34,48 @@
+ }
+ 
+ fn sha(bytes: &[u8]) -> String {
+-    Sha256::digest(bytes)
+-        .iter()
+-        .map(|v| format!("{v:02x}"))
+-        .collect()
++    Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect()
+ }
+ 
+ fn main() -> Result<()> {
+     let start = Instant::now();
+-    let deadline = start + Duration::from_secs(30);
++    let deadline = start+Duration::from_secs(30);
+     let mut bytes = Vec::new();
+-    std::io::stdin()
+-        .lock()
+-        .take(4 * 1024 * 1024 + 1)
+-        .read_to_end(&mut bytes)?;
+-    ensure!(
+-        bytes.len() <= 4 * 1024 * 1024,
+-        "reference reader request byte budget"
+-    );
++    std::io::stdin().lock().take(4*1024*1024+1).read_to_end(&mut bytes)?;
++    ensure!(bytes.len() <= 4*1024*1024, "physics request byte budget");
+     let request: Request = serde_json::from_slice(&bytes)?;
+     let source = source_identity::identity();
+-    ensure!(
+-        request.profile == "hepta.fit53-train64-feature-reader.v1"
++    ensure!(request.profile == core::policy::PHYSICS_PROFILE
+             && request.expected_implementation_sha256 == source["implementation_sha256"],
+-        "reference reader profile or compiled source identity"
+-    );
+-    ensure!(
+-        request.original_json.len() <= 1024 * 1024
+-            && request.candidate_json.len() <= 1024 * 1024
++            "physics profile/source identity");
++    ensure!(request.original_json.len() <= 1024*1024 && request.candidate_json.len() <= 1024*1024
+             && sha(request.original_json.as_bytes()) == request.expected_original_sha256
+             && sha(request.candidate_json.as_bytes()) == request.expected_candidate_sha256,
+-        "reference reader checkpoint identity or length"
+-    );
+-    ensure!(
+-        request.worlds.len() == 2,
+-        "fixed two-schedule qualification reader"
+-    );
++            "physics checkpoint byte identity");
++    ensure!(request.worlds.len() == 2, "physics fixed two-schedule request");
+     let reference = core::policy_reference::ReferenceLaw::admit(
+-        &request.environment_reference_json,
+-        &request.expected_environment_reference_sha256,
+-    )?;
+-    let program = core::policy::admit(
+-        serde_json::from_str(&request.original_json)?,
+-        serde_json::from_str(&request.candidate_json)?,
+-    )?;
+-    ensure!(
+-        request.expected_original_sha256
+-            == "608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937"
+-            && request.original_json == request.candidate_json,
+-        "feature extraction requires the true training-final checkpoint twice"
+-    );
+-    let schedules: Vec<_> = request
+-        .worlds
+-        .iter()
+-        .map(|world| {
+-            (
+-                world.public_json.clone(),
+-                world.expected_public_sha256.clone(),
+-            )
+-        })
+-        .collect();
+-    let quality =
+-        core::policy::compare_reference(&program, &reference, &schedules, 0., 0., deadline)?;
+-    let mut audits = Vec::new();
++        &request.environment_reference_json, &request.expected_environment_reference_sha256)?;
++    let program = core::policy::admit_physics(&request.original_json, &request.candidate_json, &request.arm)?;
++    let schedules: Vec<_> = request.worlds.iter().map(|w|
++        (w.public_json.clone(),w.expected_public_sha256.clone())).collect();
++    core::policy::admit_physics_schedule_pair(&schedules)?;
++    let quality = core::policy::compare_physics(&program, &reference, &schedules, deadline)?;
++    let mut worlds = Vec::new();
+     for world in &request.worlds {
+-        audits.push(core::policy::replay_reference_network(
+-            &program,
+-            &reference,
+-            &world.public_json,
+-            &world.expected_public_sha256,
+-            deadline,
+-        )?);
++        worlds.push(core::policy::replay_physics(&program, &reference, &world.public_json,
++                                               &world.expected_public_sha256, deadline)?);
+     }
+-    let result = json!({"schema":"hepta.fit53-train64-feature-reader.v1",
+-		"profile":request.profile,"source_identity":source,"request_sha256":sha(&bytes),
+-		"original_sha256":request.expected_original_sha256,
+-		"candidate_sha256":request.expected_candidate_sha256,
+-		"environment_reference_sha256":request.expected_environment_reference_sha256,
+-		"quality":quality,"worlds":audits,
+-		"new_worlds_drawn":0,"optimizer_calls":0,"artifacts_published":false,
+-		"production_eligible":false,"effect_authorized":false,"incumbent_adoption":false,
+-		"actual_priced_net_claimed":false,"wall_seconds":start.elapsed().as_secs_f64()});
++    let result = json!({"schema":"hepta.fit53-physics-factorial-train64-reader.v1",
++        "profile":request.profile,"source_identity":source,"request_sha256":sha(&bytes),
++        "arm":request.arm,"original_sha256":request.expected_original_sha256,
++        "candidate_sha256":request.expected_candidate_sha256,
++        "environment_reference_sha256":request.expected_environment_reference_sha256,
++        "quality":quality,"worlds":worlds,"changed_network_words":0,
++        "new_worlds_drawn":0,"optimizer_calls":0,"artifacts_published":false,
++        "production_eligible":false,"effect_authorized":false,"incumbent_adoption":false,
++        "actual_priced_net_claimed":false,"wall_seconds":start.elapsed().as_secs_f64()});
+     let output = serde_json::to_vec(&result)?;
+-    ensure!(
+-        output.len() <= 16 * 1024 * 1024,
+-        "reference reader output byte budget"
+-    );
++    ensure!(output.len() <= 16*1024*1024, "physics response byte budget");
+     std::io::stdout().lock().write_all(&output)?;
+     std::io::stdout().write_all(b"\n")?;
+     Ok(())
+--- prior/qualification/fit53-fixed-reference-20261204/reader/src/source_identity.rs
++++ physics/qualification/fit53-fixed-reference-20261204/reader/src/source_identity.rs
+@@ -5,6 +5,10 @@
+ use serde_json::{json, Value};
+ use sha2::{Digest, Sha256};
+ const SOURCES: &[(&str, &[u8])] = &[
++    ("src/mcp/weight_semantic/policy_physics.rs",
++     include_bytes!("../../../../src/mcp/weight_semantic/policy_physics.rs")),
++    ("qualification/fit53-fixed-reference-20261204/reader/physics_menu.json",
++     include_bytes!("../physics_menu.json")),
+     (
+         "src/mcp/weight_semantic/lib.rs",
+         include_bytes!("../../../../src/mcp/weight_semantic/lib.rs"),
+@@ -64,7 +68,7 @@
+ ];
+ pub fn identity() -> Value {
+     let mut hash = Sha256::new();
+-    hash.update(b"hepta.fit53-train64-feature-reader-source.v1\0");
++    hash.update(b"hepta.fit53-physics-factorial-reader-source.v1\0");
+     let mut files = Vec::new();
+     for (path, bytes) in SOURCES {
+         hash.update((path.len() as u64).to_le_bytes());

@@ -27,6 +27,7 @@ use codex_protocol::protocol::SubAgentSource;
 use codex_protocol::protocol::ThreadHistoryMode;
 use codex_protocol::protocol::ThreadSettingsOverrides;
 use codex_protocol::user_input::UserInput;
+use core_test_support::first_party::FirstPartyMockServer;
 use core_test_support::hooks::trust_discovered_hooks;
 use core_test_support::responses::ResponsesRequest;
 use core_test_support::responses::assert_parent_turn;
@@ -379,6 +380,31 @@ async fn wait_for_requests(
     }
 }
 
+// ResponseMock records requests before the caller's matcher is evaluated.
+// Wait until the request for this child phase has been observed.
+async fn wait_for_subagent_request(
+    mock: &core_test_support::responses::ResponseMock,
+    prompt: &str,
+) -> Result<Vec<ResponsesRequest>> {
+    let deadline = Instant::now() + Duration::from_secs(2);
+    loop {
+        let requests = mock
+            .requests()
+            .into_iter()
+            .filter(|request| {
+                request.body_contains_text(prompt) && !request.body_contains_text(SPAWN_CALL_ID)
+            })
+            .collect::<Vec<_>>();
+        if !requests.is_empty() {
+            return Ok(requests);
+        }
+        if Instant::now() >= deadline {
+            anyhow::bail!("expected a subagent request containing {prompt:?}, got none");
+        }
+        sleep(Duration::from_millis(10)).await;
+    }
+}
+
 async fn wait_for_request_with_model(
     mock: &core_test_support::responses::ResponseMock,
     model: &str,
@@ -397,23 +423,6 @@ async fn wait_for_request_with_model(
         }
         sleep(Duration::from_millis(10)).await;
     }
-}
-
-async fn setup_turn_one_with_spawned_child(
-    server: &MockServer,
-    child_response_delay: Option<Duration>,
-) -> Result<(TestCodex, String)> {
-    let (test, spawned_id, _child_request_log) = setup_turn_one_with_custom_spawned_child(
-        server,
-        json!({
-            "message": CHILD_PROMPT,
-        }),
-        child_response_delay,
-        /*wait_for_parent_notification*/ true,
-        |builder| builder,
-    )
-    .await?;
-    Ok((test, spawned_id))
 }
 
 async fn setup_turn_one_with_custom_spawned_child(
@@ -764,8 +773,17 @@ async fn subagent_stop_replaces_stop_and_skips_internal_subagents() -> Result<()
         .await?;
 
     test.submit_turn(TURN_1_PROMPT).await?;
-    let _ = wait_for_requests(&first_child_request).await?;
-    let _ = wait_for_requests(&second_child_request).await?;
+    let _ = wait_for_subagent_request(&first_child_request, CHILD_PROMPT).await?;
+    let _ = wait_for_subagent_request(&second_child_request, SUBAGENT_STOP_CONTINUATION).await?;
+
+    let child_id = ThreadId::from_string(&wait_for_spawned_thread_id(&test).await?)?;
+    let child_thread = test.thread_manager.get_thread(child_id).await?;
+    // The second response resumes the same turn after SubagentStop. Wait for
+    // that turn's finish owner before inspecting its final hook invocation.
+    wait_for_event(child_thread.as_ref(), |event| {
+        matches!(event, EventMsg::TurnComplete(_))
+    })
+    .await;
 
     let subagent_stop_inputs = wait_for_hook_log(
         test.codex_home_path(),
@@ -854,7 +872,7 @@ async fn subagent_stop_replaces_stop_and_skips_internal_subagents() -> Result<()
         _ => None,
     })
     .await;
-    let requests = wait_for_requests(&internal_request).await?;
+    let requests = wait_for_subagent_request(&internal_request, INTERNAL_SUBAGENT_PROMPT).await?;
     assert_eq!(requests.len(), 1);
 
     let subagent_stop_inputs_after_internal =
@@ -871,9 +889,15 @@ async fn subagent_stop_replaces_stop_and_skips_internal_subagents() -> Result<()
 async fn subagent_notification_is_included_without_wait() -> Result<()> {
     skip_if_no_network!(Ok(()));
 
-    let server = start_mock_server().await;
-    let (test, _spawned_id) =
-        setup_turn_one_with_spawned_child(&server, /*child_response_delay*/ None).await?;
+    let server = FirstPartyMockServer::start().await?;
+    let (test, _spawned_id, _child_requests) = setup_turn_one_with_custom_spawned_child(
+        &server,
+        json!({"message": CHILD_PROMPT}),
+        /*child_response_delay*/ None,
+        /*wait_for_parent_notification*/ true,
+        |builder| server.attach(builder),
+    )
+    .await?;
 
     let turn2 = mount_sse_once_match(
         &server,
@@ -1088,7 +1112,7 @@ async fn spawned_full_history_v2_child_uses_model_precedence_without_dropping_co
 ) -> Result<()> {
     skip_if_no_network!(Ok(()));
 
-    let server = start_mock_server().await;
+    let server = FirstPartyMockServer::start().await?;
     let seed_turn = mount_sse_once_match(
         &server,
         |req: &wiremock::Request| body_contains(req, TURN_0_FORK_PROMPT),
@@ -1191,7 +1215,7 @@ async fn spawned_full_history_v2_child_uses_model_precedence_without_dropping_co
         ]),
     )
     .await;
-    let mut builder = test_codex().with_config(move |config| {
+    let mut builder = server.test_codex().with_config(move |config| {
         config
             .features
             .enable(Feature::Collab)
@@ -1725,7 +1749,7 @@ async fn spawned_multi_agent_v2_child_inherits_parent_developer_context() -> Res
             ev_response_created("resp-turn1-1"),
             ev_function_call_with_namespace(
                 SPAWN_CALL_ID,
-                MULTI_AGENT_V1_NAMESPACE,
+                MULTI_AGENT_V2_NAMESPACE,
                 "spawn_agent",
                 &spawn_args,
             ),
@@ -1737,7 +1761,7 @@ async fn spawned_multi_agent_v2_child_inherits_parent_developer_context() -> Res
     let child_request_log = mount_sse_once_match(
         &server,
         |req: &wiremock::Request| {
-            body_contains(req, CHILD_PROMPT) && !body_contains(req, SPAWN_CALL_ID)
+            body_contains(req, CHILD_PROMPT) && request_has_input_type(req, "agent_message")
         },
         sse(vec![
             ev_response_created("resp-child-1"),
@@ -1748,7 +1772,9 @@ async fn spawned_multi_agent_v2_child_inherits_parent_developer_context() -> Res
 
     let _turn1_followup = mount_sse_once_match(
         &server,
-        |req: &wiremock::Request| body_contains(req, SPAWN_CALL_ID),
+        |req: &wiremock::Request| {
+            body_contains(req, SPAWN_CALL_ID) && !request_has_input_type(req, "agent_message")
+        },
         sse(vec![
             ev_response_created("resp-turn1-2"),
             ev_assistant_message("msg-turn1-2", "parent done"),
@@ -1797,6 +1823,12 @@ async fn multi_agent_v2_spawn_sends_agent_message_to_child(
         .with_max_level(Level::INFO)
         .with_writer(MockWriter::new(output))
         .finish();
+    // Keep two live dispatches while capturing. With only one scoped dispatch,
+    // tracing-core's callsite fast path consults the first caller's thread-local
+    // subscriber. A parallel untraced test can otherwise cache these shared
+    // communication callsites as disabled for this test as well.
+    let _callsite_registry_guard =
+        tracing::Dispatch::new(tracing::subscriber::NoSubscriber::default());
     let _guard = tracing::subscriber::set_default(subscriber);
 
     let server = start_mock_server().await;
@@ -1877,8 +1909,7 @@ async fn multi_agent_v2_spawn_sends_agent_message_to_child(
 
     test.submit_turn(TURN_1_PROMPT).await?;
 
-    // The response mock records candidate requests before its request matcher runs, so wait for
-    // the child request instead of assuming the latest recorded request is already it.
+    // V2 spawn starts the child asynchronously; wait for its first agent-message request.
     let deadline = Instant::now() + Duration::from_secs(2);
     let child_request = loop {
         if let Some(request) = child_request_log
@@ -1952,34 +1983,37 @@ async fn multi_agent_v2_spawn_sends_agent_message_to_child(
         .into_iter()
         .find(|thread_id| *thread_id != root_thread_id)
         .expect("child thread ID");
-    let logs = tokio::time::timeout(Duration::from_secs(5), async {
+    let sender_field = format!("sender_thread_id={root_thread_id}");
+    let receiver_field = format!("receiver_thread_id={child_thread_id}");
+    let logged_message = if plaintext { "[plaintext]" } else { message };
+    let message_field = format!("content=\"{logged_message}\"");
+    timeout(Duration::from_secs(5), async {
         loop {
             let logs = String::from_utf8(output.lock().expect("buffer lock").clone())
                 .expect("logs should be UTF-8");
-            if logs.contains("kind=\"spawn\"") && logs.contains("state=\"receive\"") {
-                break logs;
+            let communication_id = logs.lines().find_map(|line| {
+                (line.contains("kind=\"spawn\"")
+                    && line.contains("state=\"send\"")
+                    && line.contains(&sender_field)
+                    && line.contains(&receiver_field)
+                    && line.contains(&message_field))
+                .then(|| log_field(line, "communication_id"))
+                .flatten()
+            });
+            if communication_id.is_some_and(|id| {
+                logs.lines().any(|line| {
+                    line.contains("event.name=\"codex.agent_communication\"")
+                        && line.contains("state=\"receive\"")
+                        && log_field(line, "communication_id") == Some(id)
+                })
+            }) {
+                break;
             }
-            tokio::time::sleep(Duration::from_millis(10)).await;
+            sleep(Duration::from_millis(10)).await;
         }
     })
     .await
-    .expect("spawn communication logs should be emitted");
-    let send = logs
-        .lines()
-        .find(|line| line.contains("kind=\"spawn\"") && line.contains("state=\"send\""))
-        .expect("spawn send event");
-    assert!(send.contains(&format!("sender_thread_id={root_thread_id}")));
-    assert!(send.contains(&format!("receiver_thread_id={child_thread_id}")));
-    let logged_message = if plaintext { "[plaintext]" } else { message };
-    assert!(send.contains(&format!("content=\"{logged_message}\"")));
-
-    let communication_id = log_field(send, "communication_id").expect("communication ID");
-    logs.lines()
-        .find(|line| {
-            line.contains("state=\"receive\"")
-                && log_field(line, "communication_id") == Some(communication_id)
-        })
-        .expect("correlated receive event");
+    .expect("bound spawn send and its correlated receive should both be logged");
 
     Ok(())
 }
@@ -2640,7 +2674,7 @@ async fn skills_toggle_skips_instructions_for_parent_and_spawned_child() -> Resu
             ev_response_created("resp-turn1-1"),
             ev_function_call_with_namespace(
                 SPAWN_CALL_ID,
-                MULTI_AGENT_V1_NAMESPACE,
+                MULTI_AGENT_V2_NAMESPACE,
                 "spawn_agent",
                 &spawn_args,
             ),
@@ -2652,7 +2686,7 @@ async fn skills_toggle_skips_instructions_for_parent_and_spawned_child() -> Resu
     let child_request_log = mount_sse_once_match(
         &server,
         |req: &wiremock::Request| {
-            body_contains(req, CHILD_PROMPT) && !body_contains(req, SPAWN_CALL_ID)
+            body_contains(req, CHILD_PROMPT) && request_has_input_type(req, "agent_message")
         },
         sse(vec![
             ev_response_created("resp-child-1"),
@@ -2663,7 +2697,9 @@ async fn skills_toggle_skips_instructions_for_parent_and_spawned_child() -> Resu
 
     let _turn1_followup = mount_sse_once_match(
         &server,
-        |req: &wiremock::Request| body_contains(req, SPAWN_CALL_ID),
+        |req: &wiremock::Request| {
+            body_contains(req, SPAWN_CALL_ID) && !request_has_input_type(req, "agent_message")
+        },
         sse(vec![
             ev_response_created("resp-turn1-2"),
             ev_assistant_message("msg-turn1-2", "parent done"),

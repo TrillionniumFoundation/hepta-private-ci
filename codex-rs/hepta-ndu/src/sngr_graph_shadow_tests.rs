@@ -36,7 +36,7 @@ fn test_graph() -> SngrGraphShadowV1 {
                     ],
                 },
             ),
-            ("guess".to_owned(), terminal(1.0)),
+            ("guess".to_owned(), terminal(/*utility*/ 1.0)),
             (
                 "chance".to_owned(),
                 SngrGraphNodeShadowV1::Chance {
@@ -46,8 +46,8 @@ fn test_graph() -> SngrGraphShadowV1 {
                     ],
                 },
             ),
-            ("good".to_owned(), terminal(5.0)),
-            ("bad".to_owned(), terminal(1.0)),
+            ("good".to_owned(), terminal(/*utility*/ 5.0)),
+            ("bad".to_owned(), terminal(/*utility*/ 1.0)),
         ]),
         legal_actions: BTreeSet::from(["guess".to_owned(), "inspect".to_owned()]),
     }
@@ -90,8 +90,8 @@ fn tie_breaks_by_name_even_when_edge_order_reverses() {
                     ],
                 },
             ),
-            ("a".to_owned(), terminal(2.0)),
-            ("b".to_owned(), terminal(2.0)),
+            ("a".to_owned(), terminal(/*utility*/ 2.0)),
+            ("b".to_owned(), terminal(/*utility*/ 2.0)),
         ]),
         legal_actions: BTreeSet::from(["a".to_owned(), "b".to_owned()]),
     };
@@ -130,7 +130,7 @@ fn exact_dag_sharing_memoizes_one_descendant() {
                     actions: vec![action("a", "shared", /*cost*/ 0.4)],
                 },
             ),
-            ("shared".to_owned(), terminal(3.0)),
+            ("shared".to_owned(), terminal(/*utility*/ 3.0)),
         ]),
         legal_actions: BTreeSet::from(["a".to_owned()]),
     };
@@ -219,7 +219,9 @@ fn reject_missing_root_broken_edges_and_node_limit() {
     );
     let mut graph = test_graph();
     for i in 0..257 {
-        graph.nodes.insert(format!("extra-{i}"), terminal(0.0));
+        graph
+            .nodes
+            .insert(format!("extra-{i}"), terminal(/*utility*/ 0.0));
     }
     assert_eq!(
         evaluate_sngr_graph_shadow(&graph),
@@ -245,7 +247,7 @@ fn value_graph_depth_is_explicitly_bounded() {
     for i in 0..67 {
         let next = i + 1;
         let node = if i == 66 {
-            terminal(1.0)
+            terminal(/*utility*/ 1.0)
         } else {
             SngrGraphNodeShadowV1::Chance {
                 outcomes: vec![chance(&format!("node-{next}"), /*probability*/ 1.0)],
@@ -268,7 +270,9 @@ fn value_graph_depth_is_explicitly_bounded() {
 fn cached_unreachable_branches_still_count_towards_the_depth_limit() {
     let mut graph = test_graph();
     let last = format!("detached-{MAX_SNG_GRAPH_DEPTH:03}");
-    graph.nodes.insert("detached-000".to_owned(), terminal(0.0));
+    graph
+        .nodes
+        .insert("detached-000".to_owned(), terminal(/*utility*/ 0.0));
     for depth in 1..=MAX_SNG_GRAPH_DEPTH {
         let successor = format!("detached-{:03}", depth - 1);
         graph.nodes.insert(
@@ -288,5 +292,103 @@ fn cached_unreachable_branches_still_count_towards_the_depth_limit() {
     assert_eq!(
         evaluate_sngr_graph_shadow(&graph),
         Err(SngrGraphShadowError::Depth)
+    );
+}
+
+#[test]
+fn memoized_shared_descendants_preserve_graph_depth_limit() {
+    for maximum_depth in [64_usize, 65] {
+        for reverse in [false, true] {
+            let mut nodes = BTreeMap::new();
+            for index in 0..maximum_depth {
+                let node = if index == 0 {
+                    terminal(/*utility*/ 1.0)
+                } else {
+                    SngrGraphNodeShadowV1::Chance {
+                        outcomes: vec![chance(
+                            &format!("node-{:03}", index - 1),
+                            /*probability*/ 1.0,
+                        )],
+                    }
+                };
+                nodes.insert(format!("node-{index:03}"), node);
+            }
+            let mut outcomes: Vec<_> = (0..maximum_depth)
+                .map(|index| chance(&format!("node-{index:03}"), 1.0 / maximum_depth as f64))
+                .collect();
+            if reverse {
+                outcomes.reverse();
+            }
+            nodes.insert(
+                "root".to_owned(),
+                SngrGraphNodeShadowV1::Chance { outcomes },
+            );
+            let graph = SngrGraphShadowV1 {
+                root: "root".to_owned(),
+                nodes,
+                legal_actions: BTreeSet::new(),
+            };
+            let result = evaluate_sngr_graph_shadow(&graph);
+            if maximum_depth == 64 {
+                assert!(result.is_ok(), "maximum allowed depth, reverse={reverse}");
+            } else {
+                pretty_assertions::assert_eq!(result, Err(SngrGraphShadowError::Depth));
+            }
+        }
+    }
+}
+
+#[test]
+fn memoized_shared_tail_cannot_hide_excessive_graph_depth() {
+    // The first legal route has 64 edges; the second has 65. A cache hit on
+    // the shared tail must not make the second route pass the depth bound.
+    let mut nodes = BTreeMap::new();
+    for index in 0..64 {
+        let next = index + 1;
+        let node = if index == 63 {
+            terminal(1.0)
+        } else {
+            SngrGraphNodeShadowV1::Chance {
+                outcomes: vec![chance(&format!("a-{next:02}"), /*probability*/ 1.0)],
+            }
+        };
+        nodes.insert(format!("a-{index:02}"), node);
+    }
+    nodes.insert(
+        "z-long".to_owned(),
+        SngrGraphNodeShadowV1::Chance {
+            outcomes: vec![chance("a-00", /*probability*/ 1.0)],
+        },
+    );
+    nodes.insert(
+        "z-root".to_owned(),
+        SngrGraphNodeShadowV1::Chance {
+            outcomes: vec![
+                chance("a-00", /*probability*/ 0.5),
+                chance("z-long", /*probability*/ 0.5),
+            ],
+        },
+    );
+    let graph = SngrGraphShadowV1 {
+        root: "z-root".to_owned(),
+        nodes,
+        legal_actions: BTreeSet::new(),
+    };
+    assert_eq!(
+        evaluate_sngr_graph_shadow(&graph),
+        Err(SngrGraphShadowError::Depth)
+    );
+}
+
+#[test]
+fn unused_legal_action_mask_cannot_exceed_graph_resource_bound() {
+    let graph = SngrGraphShadowV1 {
+        root: "root".to_owned(),
+        nodes: BTreeMap::from([("root".to_owned(), terminal(0.0))]),
+        legal_actions: (0..1025).map(|index| format!("unused-{index}")).collect(),
+    };
+    assert_eq!(
+        evaluate_sngr_graph_shadow(&graph),
+        Err(SngrGraphShadowError::GraphSize)
     );
 }

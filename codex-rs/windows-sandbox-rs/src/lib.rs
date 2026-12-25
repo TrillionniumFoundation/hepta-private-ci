@@ -71,6 +71,11 @@ mod hide_users;
 #[cfg(target_os = "windows")]
 mod identity;
 #[cfg(target_os = "windows")]
+mod legacy_admission;
+#[cfg(all(test, target_os = "windows"))]
+#[path = "legacy_admission_tests.rs"]
+mod legacy_admission_tests;
+#[cfg(target_os = "windows")]
 mod logging;
 #[cfg(target_os = "windows")]
 mod path_normalization;
@@ -108,6 +113,17 @@ mod sandbox_utils;
 
 #[cfg(target_os = "windows")]
 mod setup;
+
+#[cfg(target_os = "windows")]
+mod setup_mutex;
+
+#[cfg(all(target_os = "windows", test))]
+#[path = "setup_mutex_tests.rs"]
+mod setup_mutex_tests;
+
+#[cfg(all(target_os = "windows", test))]
+#[path = "setup_mutex_split_token_tests.rs"]
+mod setup_mutex_split_token_tests;
 
 #[cfg(target_os = "windows")]
 mod setup_error;
@@ -228,6 +244,8 @@ pub use ipc_framed::encode_bytes;
 pub use ipc_framed::read_frame;
 #[cfg(target_os = "windows")]
 pub use ipc_framed::write_frame;
+#[cfg(target_os = "windows")]
+pub use legacy_admission::LegacyWindowsSandboxIsolationUnavailable;
 #[cfg(target_os = "windows")]
 pub use logging::current_log_file_path;
 #[cfg(target_os = "windows")]
@@ -360,6 +378,93 @@ pub use stub::CaptureResult;
 pub use stub::run_windows_sandbox_capture;
 #[cfg(not(target_os = "windows"))]
 pub use stub::run_windows_sandbox_legacy_preflight;
+
+#[cfg(all(test, target_os = "windows"))]
+#[path = "private_state_native_probe_tests.rs"]
+mod private_state_native_probe;
+/// Existing broker termination grace, shared with its native exit observer.
+#[cfg(target_os = "windows")]
+pub const RUNNER_TERMINATION_WAIT_MS: u32 = 5_000;
+#[cfg(any(target_os = "windows", test))]
+mod capability_plan;
+#[cfg(any(target_os = "windows", test))]
+mod capability_registry;
+#[cfg(all(test, target_os = "windows"))]
+#[path = "delete_permission_control_tests.rs"]
+mod delete_permission_control;
+#[cfg(all(test, target_os = "windows"))]
+#[path = "delete_permission_matrix_tests.rs"]
+mod delete_permission_matrix;
+#[cfg(target_os = "windows")]
+mod elevated_admission;
+#[cfg(all(target_os = "windows", test))]
+#[path = "elevated_admission_tests.rs"]
+mod elevated_admission_tests;
+#[cfg(target_os = "windows")]
+mod filesystem_read_acl;
+#[cfg(target_os = "windows")]
+mod legacy_boundary;
+#[cfg(any(target_os = "windows", test))]
+mod managed_token_policy;
+#[cfg(any(target_os = "windows", test))]
+mod permission_binding;
+#[cfg(target_os = "windows")]
+mod prepared_filesystem;
+#[cfg(target_os = "windows")]
+mod read_acl_query;
+#[cfg(any(target_os = "windows", test))]
+mod read_role_descriptor;
+#[cfg(target_os = "windows")]
+pub use cap::filesystem_capability_plan;
+#[cfg(target_os = "windows")]
+pub use cap::require_fresh_filesystem_namespace;
+#[cfg(target_os = "windows")]
+pub use cap::validate_filesystem_capability_plan;
+#[cfg(target_os = "windows")]
+pub use cap::validate_filesystem_capability_plan_roots;
+#[cfg(target_os = "windows")]
+pub use capability_plan::FilesystemCapabilityPlan;
+#[cfg(target_os = "windows")]
+pub use capability_plan::FilesystemCapabilityRole;
+#[cfg(target_os = "windows")]
+pub use capability_plan::RootResolutionContext;
+#[cfg(target_os = "windows")]
+pub use elevated::runner_client::RunnerCleanupReconciliation;
+#[cfg(target_os = "windows")]
+pub use elevated::runner_client::reconcile_runner_cleanup;
+#[cfg(target_os = "windows")]
+pub use elevated_admission::ElevatedWindowsSandboxIsolationUnavailable;
+#[cfg(target_os = "windows")]
+pub use elevated_admission::require_elevated_filesystem_isolation;
+#[cfg(target_os = "windows")]
+pub use filesystem_read_acl::HeldFilesystemReadAcl;
+#[cfg(target_os = "windows")]
+pub use filesystem_read_acl::observe_filesystem_read_acl;
+#[cfg(target_os = "windows")]
+pub use legacy_boundary::LegacyFilesystemIsolationUnavailable;
+#[cfg(target_os = "windows")]
+pub use legacy_boundary::WindowsFilesystemIsolationUnavailable;
+#[cfg(target_os = "windows")]
+#[doc(hidden)]
+pub use legacy_boundary::require_qualified_windows_filesystem;
+#[cfg(target_os = "windows")]
+pub use setup::sandbox_users_path;
+#[cfg(target_os = "windows")]
+pub use setup::setup_marker_path;
+#[cfg(target_os = "windows")]
+pub use setup::validate_filesystem_plan_for_request;
+#[cfg(target_os = "windows")]
+pub use setup::validate_filesystem_plan_marker;
+#[cfg(target_os = "windows")]
+pub use token::UnqualifiedFullRestrictionToken;
+
+#[cfg(not(target_os = "windows"))]
+pub use stub::run_windows_sandbox_legacy_preflight as run_windows_sandbox_legacy_preflight_source16d;
+#[cfg(target_os = "windows")]
+pub use windows_impl::run_windows_sandbox_legacy_preflight_source16d;
+#[cfg(all(test, target_os = "windows"))]
+#[path = "legacy_preflight_source16d_tests.rs"]
+mod legacy_preflight_source16d_tests;
 
 #[cfg(target_os = "windows")]
 mod windows_impl {
@@ -520,6 +625,7 @@ mod windows_impl {
         additional_deny_write_paths: &[AbsolutePathBuf],
         use_private_desktop: bool,
     ) -> Result<CaptureResult> {
+        crate::legacy_admission::require_legacy_filesystem_isolation()?;
         let additional_deny_read_paths = additional_deny_read_paths
             .iter()
             .map(AbsolutePathBuf::to_path_buf)
@@ -553,6 +659,9 @@ mod windows_impl {
         // backend cannot make capability-SID deny-read ACLs authoritative.
         if !additional_deny_read_paths.is_empty() {
             anyhow::bail!("deny-read overrides require the elevated Windows sandbox backend");
+        }
+        if !additional_deny_write_paths.is_empty() {
+            anyhow::bail!("deny-write overrides require the elevated Windows sandbox backend");
         }
         let capability_roots =
             legacy_session_capability_roots(&permissions, &current_dir, &env_map, codex_home);
@@ -741,12 +850,55 @@ mod windows_impl {
         cwd: &Path,
         env_map: &HashMap<String, String>,
     ) -> Result<()> {
+        crate::legacy_admission::require_legacy_filesystem_isolation()?;
         let Ok(permissions) = super::resolved_permissions::ResolvedWindowsSandboxPermissions::try_from_permission_profile_for_workspace_roots(
             permission_profile,
             workspace_roots,
         ) else {
             return Ok(());
         };
+        if !permissions.uses_write_capabilities_for_cwd(cwd, env_map) {
+            return Ok(());
+        }
+
+        ensure_codex_home_exists(codex_home)?;
+        let current_dir = cwd.to_path_buf();
+        let capability_roots =
+            legacy_session_capability_roots(&permissions, &current_dir, env_map, codex_home);
+        let write_root_sids = root_capability_sids(codex_home, cwd, capability_roots)?;
+        apply_legacy_session_acl_rules(
+            &permissions,
+            codex_home,
+            &current_dir,
+            env_map,
+            &[],
+            &[],
+            LegacyAclSids {
+                readonly_sid: None,
+                readonly_sid_str: None,
+                write_root_sids: &write_root_sids,
+            },
+        )?;
+
+        Ok(())
+    }
+
+    pub fn run_windows_sandbox_legacy_preflight_source16d(
+        permission_profile: &PermissionProfile,
+        workspace_roots: &[AbsolutePathBuf],
+        codex_home: &Path,
+        cwd: &Path,
+        env_map: &HashMap<String, String>,
+    ) -> Result<()> {
+        match permission_profile {
+            PermissionProfile::Disabled | PermissionProfile::External { .. } => return Ok(()),
+            PermissionProfile::Managed { .. } => {}
+        }
+        super::legacy_admission::require_legacy_filesystem_isolation()?;
+        let permissions = super::resolved_permissions::ResolvedWindowsSandboxPermissions::try_from_permission_profile_for_workspace_roots(
+            permission_profile,
+            workspace_roots,
+        )?;
         if !permissions.uses_write_capabilities_for_cwd(cwd, env_map) {
             return Ok(());
         }
@@ -819,21 +971,22 @@ mod windows_impl {
         }
 
         #[test]
-        fn legacy_preflight_skips_profiles_without_managed_filesystem_permissions() {
+        fn legacy_preflight_rejects_profiles_without_managed_filesystem_permissions() {
             for permission_profile in [
                 PermissionProfile::Disabled,
                 PermissionProfile::External {
                     network: NetworkSandboxPolicy::Restricted,
                 },
             ] {
-                super::run_windows_sandbox_legacy_preflight(
-                    &permission_profile,
-                    &[],
-                    Path::new("."),
-                    Path::new("."),
-                    &HashMap::new(),
-                )
-                .expect("unsupported profiles do not need ACL preflight");
+                crate::legacy_admission_tests::assert_unavailable(
+                    super::run_windows_sandbox_legacy_preflight(
+                        &permission_profile,
+                        &[],
+                        Path::new("."),
+                        Path::new("."),
+                        &HashMap::new(),
+                    ),
+                );
             }
         }
     }

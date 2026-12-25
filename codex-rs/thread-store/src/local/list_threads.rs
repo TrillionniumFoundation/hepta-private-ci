@@ -352,6 +352,7 @@ pub(super) async fn list_rollout_threads(
 
 #[cfg(test)]
 mod tests {
+    use crate::local::test_support::private_home;
     use codex_protocol::ThreadId;
     use codex_protocol::protocol::SessionSource;
     use codex_protocol::protocol::ThreadHistoryMode;
@@ -374,7 +375,10 @@ mod tests {
     #[tokio::test]
     async fn list_threads_uses_default_provider_when_rollout_omits_provider() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         write_session_file_with(
             home.path(),
             home.path().join("sessions/2025/01/03"),
@@ -411,8 +415,8 @@ mod tests {
 
     #[tokio::test]
     async fn list_threads_preserves_sqlite_title_search_results() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let uuid = Uuid::from_u128(103);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let rollout_path = home.path().join("rollout-title-search.jsonl");
@@ -481,8 +485,8 @@ mod tests {
 
     #[tokio::test]
     async fn list_paginated_threads_uses_sqlite_name_over_legacy_compatibility() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let uuid = Uuid::from_u128(104);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let rollout_path = home.path().join("rollout-paginated-name-search.jsonl");
@@ -552,7 +556,10 @@ mod tests {
     #[tokio::test]
     async fn list_threads_selects_active_or_archived_collection() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let active_uuid = Uuid::from_u128(105);
         let archived_uuid = Uuid::from_u128(106);
         write_session_file(home.path(), "2025-01-03T12-00-00", active_uuid)
@@ -626,7 +633,7 @@ mod tests {
     #[tokio::test]
     async fn list_threads_returns_local_rollout_summary() {
         let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let store = LocalThreadStore::new(config, /*state_db*/ None);
         let uuid = Uuid::from_u128(101);
         let path =
@@ -668,8 +675,8 @@ mod tests {
 
     #[tokio::test]
     async fn section_listing_uses_sqlite_metadata_without_reading_rollouts() {
-        let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let home = private_home().expect("temp dir");
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let state = codex_state::StateRuntime::init(
             config.sqlite.clone(),
             config.default_model_provider_id.clone(),
@@ -763,7 +770,10 @@ mod tests {
     #[tokio::test]
     async fn list_threads_rejects_invalid_cursor() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
 
         let err = store
             .list_threads(ListThreadsParams {

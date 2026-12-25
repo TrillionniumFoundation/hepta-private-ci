@@ -1,0 +1,3055 @@
+{
+  "schema": "hepta.fit53-q147-ablation-summary.v1",
+  "source_result_sha256": "a5eb00a699dd575ede739b9468d381c5fb23b16b370d8a27efaa61b0fac1c1a0",
+  "plan_sha256": "6e1cbd69764f3435d69941aaa0dc64a159dfafc4d79141ecb3ffa4ce100178a7",
+  "native_calls": 62,
+  "returned_state_rows": 49104,
+  "wall_seconds": 5.638496942992788,
+  "child_cpu_seconds": 3.237113,
+  "all_inputs_unchanged": true,
+  "variants": [
+    {
+      "name": "original",
+      "restore_original_word_indices": [],
+      "candidate_sha256": "d64fe724e54a73aed5ae4bb638e8b2f0ffd2168668016b038cfd57d5b72b8f0c",
+      "response_sha256": "a77d1e6762847bb86aaf5b19f8a3aafa16cf4d12860662c10d8191bc09c1938e",
+      "target_mismatches": 322,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 792,
+      "cohort_complete": true,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.0,
+          0.0
+        ],
+        "hi": "0",
+        "lo": "0"
+      },
+      "root_gains": [
+        {
+          "hi": 0.0,
+          "lo": 0.0
+        },
+        {
+          "hi": 0.0,
+          "lo": 0.0
+        }
+      ],
+      "negative_states": [
+        0,
+        0
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        true,
+        true
+      ],
+      "changed_actions": [
+        0,
+        0
+      ],
+      "elapsed_seconds": 0.05035404197406024,
+      "native_wall_seconds": 0.04004506
+    },
+    {
+      "name": "belief_only",
+      "restore_original_word_indices": [],
+      "candidate_sha256": "be7bdcc10f14e755ec68b3223bdd78fe5774c375ae2d1cc9f38f96075fc42fae",
+      "response_sha256": "5ed7a2fad27dbd2552e87389be95265aab8b5e343720ea9bbfd4d7b949f4435e",
+      "target_mismatches": 267,
+      "cohort_accepted": true,
+      "cohort_states_enumerated": 792,
+      "cohort_complete": true,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.023685525047062887,
+          0.0236855250496324
+        ],
+        "hi": "3413443897203169/144115188075855872",
+        "lo": "3413443896832863/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.0,
+          "lo": 0.0
+        },
+        {
+          "hi": 0.0473710500992648,
+          "lo": 0.047371050094125774
+        }
+      ],
+      "negative_states": [
+        0,
+        0
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        true,
+        true
+      ],
+      "changed_actions": [
+        2,
+        88
+      ],
+      "elapsed_seconds": 0.04818478302331641,
+      "native_wall_seconds": 0.040840238
+    },
+    {
+      "name": "q_only",
+      "restore_original_word_indices": [
+        4272,
+        4273,
+        4281,
+        4282,
+        4292,
+        4297,
+        4299,
+        4300,
+        4305,
+        4306,
+        4313,
+        4315
+      ],
+      "candidate_sha256": "6bf7c6bc42dac5e3ee43b031b28720bbc5314a79f26538d776d243a0b1f50fd9",
+      "response_sha256": "fdda91d1fb79131ee5426b1b729745f1ea082699765b69dd925cf1bceb1e3482",
+      "target_mismatches": 147,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 792,
+      "cohort_complete": true,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.09706508098377022,
+          -0.09706508097936639
+        ],
+        "hi": "-223816838415033081/2305843009213693952",
+        "lo": "-223816838425187613/2305843009213693952"
+      },
+      "root_gains": [
+        {
+          "hi": 0.005869838038697595,
+          "lo": 0.0058698380350292205
+        },
+        {
+          "hi": -0.19999999999743037,
+          "lo": -0.20000000000256965
+        }
+      ],
+      "negative_states": [
+        0,
+        35
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        true,
+        false
+      ],
+      "changed_actions": [
+        148,
+        82
+      ],
+      "elapsed_seconds": 0.0503321309806779,
+      "native_wall_seconds": 0.040592625
+    },
+    {
+      "name": "combined",
+      "restore_original_word_indices": [],
+      "candidate_sha256": "1ef287f2a0bbe286116d85167541371377b3e17a6e18846c4447d5e9d9d109f7",
+      "response_sha256": "4906920f91b22406d7eff313b6130460479f546edd5e96947c612bdefbb23ead",
+      "target_mismatches": 0,
+      "cohort_accepted": true,
+      "cohort_states_enumerated": 792,
+      "cohort_complete": true,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.254917978087915,
+          0.2549179780959409
+        ],
+        "hi": "146950209428853719/576460752303423488",
+        "lo": "36737552356056775/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        0,
+        0
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        true,
+        true
+      ],
+      "changed_actions": [
+        168,
+        154
+      ],
+      "elapsed_seconds": 0.050390309013891965,
+      "native_wall_seconds": 0.041033319
+    },
+    {
+      "name": "leave_out_4128",
+      "restore_original_word_indices": [
+        4128
+      ],
+      "candidate_sha256": "bdf99eade366a79aa40b1cdb13cd55c005dae50531d08ea5b117745a7a4c7fa2",
+      "response_sha256": "1d1e35280c3a96036ceab8f1afe6bdd94eac045fbb294e243893b57b915837fd",
+      "target_mismatches": 117,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.25210289710569783,
+          0.25210289711502143
+        ],
+        "hi": "290654851457595651/1152921504606846976",
+        "lo": "1162619405787385051/4611686018427387904"
+      },
+      "root_gains": [
+        {
+          "hi": 0.0036396760770710575,
+          "lo": 0.0036396760703824977
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        4,
+        63
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        149,
+        187
+      ],
+      "elapsed_seconds": 0.07113373803440481,
+      "native_wall_seconds": 0.056208588
+    },
+    {
+      "name": "leave_out_4130",
+      "restore_original_word_indices": [
+        4130
+      ],
+      "candidate_sha256": "41ca15b3b59fc109b3f5955677e47ef44a27988be881c65bdd98b5b43eb85b56",
+      "response_sha256": "b486eeec776bc191656726db146705f6d76e28b9c6cbc7a8b335a13ad7b748fb",
+      "target_mismatches": 363,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.1552741409169735,
+          -0.1552741409104738
+        ],
+        "hi": "-2797170252578735/18014398509481984",
+        "lo": "-2797170252695823/18014398509481984"
+      },
+      "root_gains": [
+        {
+          "hi": -0.10791933192021255,
+          "lo": -0.10791933192807265
+        },
+        {
+          "hi": -0.20262894990073507,
+          "lo": -0.20262894990587435
+        }
+      ],
+      "negative_states": [
+        65,
+        136
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        101,
+        225
+      ],
+      "elapsed_seconds": 0.07025958300800994,
+      "native_wall_seconds": 0.05811199
+    },
+    {
+      "name": "leave_out_4131",
+      "restore_original_word_indices": [
+        4131
+      ],
+      "candidate_sha256": "5e854e23e6f1363ac01a88669e6261bfc7fe06276e37e40d45c962c8aefe2e7e",
+      "response_sha256": "5a9cd14cf9db66c8860c40ba4636dc0b739850ba61882237e6422cff713dec2d",
+      "target_mismatches": 364,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.1552741409169735,
+          -0.1552741409104738
+        ],
+        "hi": "-2797170252578735/18014398509481984",
+        "lo": "-2797170252695823/18014398509481984"
+      },
+      "root_gains": [
+        {
+          "hi": -0.10791933192021255,
+          "lo": -0.10791933192807265
+        },
+        {
+          "hi": -0.20262894990073507,
+          "lo": -0.20262894990587435
+        }
+      ],
+      "negative_states": [
+        62,
+        139
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        99,
+        228
+      ],
+      "elapsed_seconds": 0.07230704399989918,
+      "native_wall_seconds": 0.057244337
+    },
+    {
+      "name": "leave_out_4133",
+      "restore_original_word_indices": [
+        4133
+      ],
+      "candidate_sha256": "e9f34ff553e7481512c83d7a30b829817310fc49b76e9137e20c054662270dc6",
+      "response_sha256": "f4818109a418c89d8f40612a97452025819c8340fc75945a1e74287706148eae",
+      "target_mismatches": 80,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.005274140916973449,
+          -0.005274140910473821
+        ],
+        "hi": "-1520167618503001/288230376151711744",
+        "lo": "-1520167620376391/288230376151711744"
+      },
+      "root_gains": [
+        {
+          "hi": -0.057919331920212445,
+          "lo": -0.05791933192807267
+        },
+        {
+          "hi": 0.0473710500992648,
+          "lo": 0.047371050094125774
+        }
+      ],
+      "negative_states": [
+        8,
+        15
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        190,
+        125
+      ],
+      "elapsed_seconds": 0.07209748198511079,
+      "native_wall_seconds": 0.057523799
+    },
+    {
+      "name": "leave_out_4136",
+      "restore_original_word_indices": [
+        4136
+      ],
+      "candidate_sha256": "2eca545b6b4e3cf7e07e5012ebfdff25cc9dd9ea43425f5cdef5a9863f291026",
+      "response_sha256": "81c7e903db4d3efb869ae5502d43f707306f411510913509fd3fa35e941bd565",
+      "target_mismatches": 143,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.254917978087915,
+          0.2549179780959409
+        ],
+        "hi": "146950209428853719/576460752303423488",
+        "lo": "36737552356056775/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        1,
+        119
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        153,
+        214
+      ],
+      "elapsed_seconds": 0.07189248903887346,
+      "native_wall_seconds": 0.056390057
+    },
+    {
+      "name": "leave_out_4137",
+      "restore_original_word_indices": [
+        4137
+      ],
+      "candidate_sha256": "4cd8547b50ada5b2151aa8fcd51eeb66f5dcdeccac5ac487657337c76ece7d9b",
+      "response_sha256": "71149f8b80a45e8f6e217f33f5783165032e63a1434abe16bcdb4245f42e82de",
+      "target_mismatches": 255,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.1552741409169735,
+          -0.1552741409104738
+        ],
+        "hi": "-2797170252578735/18014398509481984",
+        "lo": "-2797170252695823/18014398509481984"
+      },
+      "root_gains": [
+        {
+          "hi": -0.10791933192021255,
+          "lo": -0.10791933192807265
+        },
+        {
+          "hi": -0.20262894990073507,
+          "lo": -0.20262894990587435
+        }
+      ],
+      "negative_states": [
+        18,
+        125
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        100,
+        214
+      ],
+      "elapsed_seconds": 0.07744352699955925,
+      "native_wall_seconds": 0.063680391
+    },
+    {
+      "name": "leave_out_4139",
+      "restore_original_word_indices": [
+        4139
+      ],
+      "candidate_sha256": "673ec6808a1470c8238676881fb1ecfc16e9cd4c8a84c6ab4dde32cbd4671e83",
+      "response_sha256": "ed18f470b3da897ae8c890ee47ed3517dbf9f023c8c98185668d82a09efb4dac",
+      "target_mismatches": 79,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.005274140916973449,
+          -0.005274140910473821
+        ],
+        "hi": "-1520167618503001/288230376151711744",
+        "lo": "-1520167620376391/288230376151711744"
+      },
+      "root_gains": [
+        {
+          "hi": -0.057919331920212445,
+          "lo": -0.05791933192807267
+        },
+        {
+          "hi": 0.0473710500992648,
+          "lo": 0.047371050094125774
+        }
+      ],
+      "negative_states": [
+        8,
+        16
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        190,
+        125
+      ],
+      "elapsed_seconds": 0.07189396099420264,
+      "native_wall_seconds": 0.059050386
+    },
+    {
+      "name": "leave_out_4141",
+      "restore_original_word_indices": [
+        4141
+      ],
+      "candidate_sha256": "f86f0dbcb06dd70a751f93a1e831f78bc8e4617a40147f279db3b41033c487c1",
+      "response_sha256": "9e05387c4b0dd7f00205ee6ee7d504b1ec3217e8b107b85d924cc8e1b3293fc5",
+      "target_mismatches": 63,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.06949463691774592,
+          -0.06949463691183203
+        ],
+        "hi": "-80121861350495901/1152921504606846976",
+        "lo": "-320487445429256613/4611686018427387904"
+      },
+      "root_gains": [
+        {
+          "hi": 0.0036396760770710575,
+          "lo": 0.0036396760703824977
+        },
+        {
+          "hi": -0.1426289499007351,
+          "lo": -0.14262894990587432
+        }
+      ],
+      "negative_states": [
+        3,
+        24
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        159,
+        147
+      ],
+      "elapsed_seconds": 0.07391132600605488,
+      "native_wall_seconds": 0.058460061
+    },
+    {
+      "name": "leave_out_4143",
+      "restore_original_word_indices": [
+        4143
+      ],
+      "candidate_sha256": "6a7bcbc35df7b8eb4dbc805a15a3ecd97d205fef94fc7e077ba8cadd84e7465c",
+      "response_sha256": "d38b2bfe6eb1e114338e38a2d6d6442e086cbc7f9d1433dfe01a2c2bd6277ca5",
+      "target_mismatches": 335,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.1552741409169735,
+          -0.1552741409104738
+        ],
+        "hi": "-2797170252578735/18014398509481984",
+        "lo": "-2797170252695823/18014398509481984"
+      },
+      "root_gains": [
+        {
+          "hi": -0.10791933192021255,
+          "lo": -0.10791933192807265
+        },
+        {
+          "hi": -0.20262894990073507,
+          "lo": -0.20262894990587435
+        }
+      ],
+      "negative_states": [
+        63,
+        116
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        99,
+        194
+      ],
+      "elapsed_seconds": 0.06745452398899943,
+      "native_wall_seconds": 0.056144958
+    },
+    {
+      "name": "leave_out_4145",
+      "restore_original_word_indices": [
+        4145
+      ],
+      "candidate_sha256": "2275421102736ae72b744ca4adfe028312492ae52b7b785f0950007e5f7616a2",
+      "response_sha256": "782ce8cccc233cdf1f3a9589b4e14dc886432f64068bf7d073959341198e9320",
+      "target_mismatches": 266,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.19632339310647023,
+          0.19632339311637964
+        ],
+        "hi": "14146591361328619/72057594037927936",
+        "lo": "14146591360614573/72057594037927936"
+      },
+      "root_gains": [
+        {
+          "hi": -0.10791933192021255,
+          "lo": -0.10791933192807265
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        34,
+        64
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        78,
+        169
+      ],
+      "elapsed_seconds": 0.07145875704009086,
+      "native_wall_seconds": 0.056224588
+    },
+    {
+      "name": "leave_out_4146",
+      "restore_original_word_indices": [
+        4146
+      ],
+      "candidate_sha256": "e6b0ebb98ddc3f48fcddd6c415b856d0540e78032270be1d2722c4a58585dcd3",
+      "response_sha256": "55a266e6c03fdacf88c90a54a13184f9a7e905ac46a85b2ca2bba5bcb51457db",
+      "target_mismatches": 239,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.1396491409169735,
+          -0.13964914091047378
+        ],
+        "hi": "-20125562206944629/144115188075855872",
+        "lo": "-20125562207881335/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": -0.07666933192021251,
+          "lo": -0.07666933192807264
+        },
+        {
+          "hi": -0.20262894990073507,
+          "lo": -0.20262894990587435
+        }
+      ],
+      "negative_states": [
+        34,
+        125
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        168,
+        209
+      ],
+      "elapsed_seconds": 0.07324792502913624,
+      "native_wall_seconds": 0.057848727
+    },
+    {
+      "name": "leave_out_4147",
+      "restore_original_word_indices": [
+        4147
+      ],
+      "candidate_sha256": "5100219d962516f238326bc6bc01cbfb6542a4b8ec599345555174dc460ce76e",
+      "response_sha256": "448b16143bf72f56b3b94b371bb9c6dbf040997da8db3806f13f8fd2e387c058",
+      "target_mismatches": 120,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.22132339310647023,
+          0.2213233931163797
+        ],
+        "hi": "63792124849107285/288230376151711744",
+        "lo": "63792124846251083/288230376151711744"
+      },
+      "root_gains": [
+        {
+          "hi": -0.057919331920212445,
+          "lo": -0.05791933192807267
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        8,
+        87
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        190,
+        200
+      ],
+      "elapsed_seconds": 0.07283476204611361,
+      "native_wall_seconds": 0.057378097
+    },
+    {
+      "name": "leave_out_4149",
+      "restore_original_word_indices": [
+        4149
+      ],
+      "candidate_sha256": "54058ff179e20eb59cea926c94761e632d1b50312c94425ac458b63a5bc6b786",
+      "response_sha256": "895ec12fee9af8f7a8772344a1a00ece96ba801d7806550cbe56c1434c705a82",
+      "target_mismatches": 181,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.1396491409169735,
+          -0.13964914091047378
+        ],
+        "hi": "-20125562206944629/144115188075855872",
+        "lo": "-20125562207881335/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": -0.07666933192021251,
+          "lo": -0.07666933192807264
+        },
+        {
+          "hi": -0.20262894990073507,
+          "lo": -0.20262894990587435
+        }
+      ],
+      "negative_states": [
+        14,
+        132
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        168,
+        221
+      ],
+      "elapsed_seconds": 0.06947366200620309,
+      "native_wall_seconds": 0.057092943
+    },
+    {
+      "name": "leave_out_4150",
+      "restore_original_word_indices": [
+        4150
+      ],
+      "candidate_sha256": "eb0515d759573183f35b1d9d368dd767f2ad15c6f398b8c136499e7938b329bc",
+      "response_sha256": "64d30937b4e0a0b80300b55e4dfddbf649d9628d7891c7c5cb366e103f53ebf4",
+      "target_mismatches": 94,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.06949463691774592,
+          -0.06949463691183203
+        ],
+        "hi": "-80121861350495901/1152921504606846976",
+        "lo": "-320487445429256613/4611686018427387904"
+      },
+      "root_gains": [
+        {
+          "hi": 0.0036396760770710575,
+          "lo": 0.0036396760703824977
+        },
+        {
+          "hi": -0.1426289499007351,
+          "lo": -0.14262894990587432
+        }
+      ],
+      "negative_states": [
+        7,
+        26
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        151,
+        128
+      ],
+      "elapsed_seconds": 0.07212669699219987,
+      "native_wall_seconds": 0.057029164
+    },
+    {
+      "name": "leave_out_4151",
+      "restore_original_word_indices": [
+        4151
+      ],
+      "candidate_sha256": "72ccfbf3d2fed736ff7f68a0d89f97f169d5b28716f002782b7a0d7166531453",
+      "response_sha256": "9216a193ff0ff93f28c1cd46a61b1e8f0f46eefa4844518d64c48ff903c424e7",
+      "target_mismatches": 69,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 792,
+      "cohort_complete": true,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.07382178907517437,
+          -0.07382178907020659
+        ],
+        "hi": "-42555364063795937/576460752303423488",
+        "lo": "-10638841016664917/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": -0.15691341617932317,
+          "lo": -0.15691341618516558
+        }
+      ],
+      "negative_states": [
+        0,
+        24
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        true,
+        false
+      ],
+      "changed_actions": [
+        140,
+        157
+      ],
+      "elapsed_seconds": 0.0754022269975394,
+      "native_wall_seconds": 0.063090878
+    },
+    {
+      "name": "leave_out_4153",
+      "restore_original_word_indices": [
+        4153
+      ],
+      "candidate_sha256": "6ff9dc2ef4511dc246e07a6a4aa1f0fd5dd60aea43229b000e1efd636031443e",
+      "response_sha256": "ccb205dc9a33f5c81e38f3ae974a99eb4c887475ee719b45919187302db05df5",
+      "target_mismatches": 120,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.21819839310647024,
+          0.21819839311637967
+        ],
+        "hi": "31445702461816591/144115188075855872",
+        "lo": "31445702460388493/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": -0.06416933192021247,
+          "lo": -0.06416933192807266
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        5,
+        51
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        170,
+        168
+      ],
+      "elapsed_seconds": 0.07263888604938984,
+      "native_wall_seconds": 0.057051485
+    },
+    {
+      "name": "leave_out_4154",
+      "restore_original_word_indices": [
+        4154
+      ],
+      "candidate_sha256": "8c289e34264f80903a17d42f43321823bba7096aa2e48f85e5ece3a7baad71bb",
+      "response_sha256": "ed0eebe39be082ab7e8d5265b37f5dfa2809f4db8dab9ba4642af88917f36786",
+      "target_mismatches": 254,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.1552741409169735,
+          -0.1552741409104738
+        ],
+        "hi": "-2797170252578735/18014398509481984",
+        "lo": "-2797170252695823/18014398509481984"
+      },
+      "root_gains": [
+        {
+          "hi": -0.10791933192021255,
+          "lo": -0.10791933192807265
+        },
+        {
+          "hi": -0.20262894990073507,
+          "lo": -0.20262894990587435
+        }
+      ],
+      "negative_states": [
+        32,
+        96
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        113,
+        206
+      ],
+      "elapsed_seconds": 0.07604514999547973,
+      "native_wall_seconds": 0.060182515
+    },
+    {
+      "name": "leave_out_4159",
+      "restore_original_word_indices": [
+        4159
+      ],
+      "candidate_sha256": "6765e28cb12edfe068a8dbdd46def979a9a9fe0daedce290d251d5f1666c6f9e",
+      "response_sha256": "c6c7c6a55219070a0490dad5286d7b30564e649d25248f7c7b183ad690c2615f",
+      "target_mismatches": 250,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.09961447495304337,
+          -0.09961447495026134
+        ],
+        "hi": "-229695340680552749/2305843009213693952",
+        "lo": "-459390681373935331/4611686018427387904"
+      },
+      "root_gains": [
+        {
+          "hi": 0.0034000000002123885,
+          "lo": 0.0033999999997876133
+        },
+        {
+          "hi": -0.20262894990073507,
+          "lo": -0.20262894990587435
+        }
+      ],
+      "negative_states": [
+        30,
+        138
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        124,
+        227
+      ],
+      "elapsed_seconds": 0.07784585002809763,
+      "native_wall_seconds": 0.061543592
+    },
+    {
+      "name": "leave_out_4160",
+      "restore_original_word_indices": [
+        4160
+      ],
+      "candidate_sha256": "ada1dbf14fd9195e600c6ce019ccd258bc85c725ab2cacd8222874c9ebd4f0b7",
+      "response_sha256": "92af1c4d231f445e43e6d5933e8b9ae1fbef7ee6b7f1e29cd1daab361b7f56f8",
+      "target_mismatches": 76,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.05027414091697345,
+          -0.050274140910473816
+        ],
+        "hi": "-3622633636332507/72057594037927936",
+        "lo": "-3622633636800855/72057594037927936"
+      },
+      "root_gains": [
+        {
+          "hi": -0.057919331920212445,
+          "lo": -0.05791933192807267
+        },
+        {
+          "hi": -0.04262894990073519,
+          "lo": -0.04262894990587423
+        }
+      ],
+      "negative_states": [
+        8,
+        19
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        190,
+        125
+      ],
+      "elapsed_seconds": 0.050524249963928014,
+      "native_wall_seconds": 0.040955464
+    },
+    {
+      "name": "leave_out_4161",
+      "restore_original_word_indices": [
+        4161
+      ],
+      "candidate_sha256": "efedabe02f3b900322553806cf216e0220b08beed6190dd3f2cf77cdc097d3fa",
+      "response_sha256": "970f25f5ad79c47ce1f3294c9ef0c7dc96e10e465eb98c0efd797de18c83dbfa",
+      "target_mismatches": 74,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.05027414091697345,
+          -0.050274140910473816
+        ],
+        "hi": "-3622633636332507/72057594037927936",
+        "lo": "-3622633636800855/72057594037927936"
+      },
+      "root_gains": [
+        {
+          "hi": -0.057919331920212445,
+          "lo": -0.05791933192807267
+        },
+        {
+          "hi": -0.04262894990073519,
+          "lo": -0.04262894990587423
+        }
+      ],
+      "negative_states": [
+        8,
+        20
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        190,
+        125
+      ],
+      "elapsed_seconds": 0.05582755501382053,
+      "native_wall_seconds": 0.041289729
+    },
+    {
+      "name": "leave_out_4164",
+      "restore_original_word_indices": [
+        4164
+      ],
+      "candidate_sha256": "ec9b3c9f0c8a154bdceaf5eb3a73c1c2e0fd2e03153357dac1535b262b042fa9",
+      "response_sha256": "2f9fd2673296414bbe6449ce8a379967107c84682bd7e1cd11ad89ef723fa9fd",
+      "target_mismatches": 71,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.1002741409169735,
+          -0.10027414091047378
+        ],
+        "hi": "-28902053352915603/288230376151711744",
+        "lo": "-28902053354789021/288230376151711744"
+      },
+      "root_gains": [
+        {
+          "hi": -0.057919331920212445,
+          "lo": -0.05791933192807267
+        },
+        {
+          "hi": -0.1426289499007351,
+          "lo": -0.14262894990587432
+        }
+      ],
+      "negative_states": [
+        8,
+        23
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        190,
+        125
+      ],
+      "elapsed_seconds": 0.0742223389679566,
+      "native_wall_seconds": 0.061079463
+    },
+    {
+      "name": "leave_out_4165",
+      "restore_original_word_indices": [
+        4165
+      ],
+      "candidate_sha256": "083056c122681280efe70982f9d654c59aca3139de98b29c756130c19cab4649",
+      "response_sha256": "f74035fe984d4ed3dab3f7fe479d21427baddcdd35ab17d04186da4a13d2fa2f",
+      "target_mismatches": 80,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.005274140916973449,
+          -0.005274140910473821
+        ],
+        "hi": "-1520167618503001/288230376151711744",
+        "lo": "-1520167620376391/288230376151711744"
+      },
+      "root_gains": [
+        {
+          "hi": -0.057919331920212445,
+          "lo": -0.05791933192807267
+        },
+        {
+          "hi": 0.0473710500992648,
+          "lo": 0.047371050094125774
+        }
+      ],
+      "negative_states": [
+        8,
+        15
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        190,
+        125
+      ],
+      "elapsed_seconds": 0.07468085701111704,
+      "native_wall_seconds": 0.057878123
+    },
+    {
+      "name": "leave_out_4167",
+      "restore_original_word_indices": [
+        4167
+      ],
+      "candidate_sha256": "0d39eef3e2d5b251e4ef59894e8262b09a9381b16ae818a4aa01821b0be40ef0",
+      "response_sha256": "951348b08478448e030e0626ce1ebe3163a9582197aa62110668a75600ca7c72",
+      "target_mismatches": 71,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.1033991409169735,
+          -0.10339914091047378
+        ],
+        "hi": "-14901386639194853/144115188075855872",
+        "lo": "-14901386640131559/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": -0.06416933192021247,
+          "lo": -0.06416933192807266
+        },
+        {
+          "hi": -0.1426289499007351,
+          "lo": -0.14262894990587432
+        }
+      ],
+      "negative_states": [
+        8,
+        23
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        189,
+        130
+      ],
+      "elapsed_seconds": 0.07578145700972527,
+      "native_wall_seconds": 0.059990345
+    },
+    {
+      "name": "leave_out_4168",
+      "restore_original_word_indices": [
+        4168
+      ],
+      "candidate_sha256": "a975c19159ac25500d01eda0ccd441bd284a589f9b883112fe29bb2aefce3113",
+      "response_sha256": "2cb9f3bbd8bd4962705ae268cf78fd47538c00edf21ed49fb7960011348f713c",
+      "target_mismatches": 176,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.12527414091697348,
+          -0.12527414091047384
+        ],
+        "hi": "-9026953189177103/72057594037927936",
+        "lo": "-9026953189645453/72057594037927936"
+      },
+      "root_gains": [
+        {
+          "hi": -0.10791933192021255,
+          "lo": -0.10791933192807265
+        },
+        {
+          "hi": -0.1426289499007351,
+          "lo": -0.14262894990587432
+        }
+      ],
+      "negative_states": [
+        32,
+        55
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        122,
+        156
+      ],
+      "elapsed_seconds": 0.06409386399900541,
+      "native_wall_seconds": 0.04928447
+    },
+    {
+      "name": "leave_out_4169",
+      "restore_original_word_indices": [
+        4169
+      ],
+      "candidate_sha256": "ca15294879423e3563b33494b43479f6ef0c3a56ec72365eb6d53e1ff081458b",
+      "response_sha256": "3ca1d53bc20a18cf602193a5a90592713b634a7354c3a54ec3950c841bd55031",
+      "target_mismatches": 366,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.1552741409169735,
+          -0.1552741409104738
+        ],
+        "hi": "-2797170252578735/18014398509481984",
+        "lo": "-2797170252695823/18014398509481984"
+      },
+      "root_gains": [
+        {
+          "hi": -0.10791933192021255,
+          "lo": -0.10791933192807265
+        },
+        {
+          "hi": -0.20262894990073507,
+          "lo": -0.20262894990587435
+        }
+      ],
+      "negative_states": [
+        65,
+        139
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        101,
+        228
+      ],
+      "elapsed_seconds": 0.0627235000138171,
+      "native_wall_seconds": 0.049389617
+    },
+    {
+      "name": "leave_out_4171",
+      "restore_original_word_indices": [
+        4171
+      ],
+      "candidate_sha256": "11493dbdb8e40b5346ff05f3fa409be7fbd97282c637095fc27cbcc05983a45a",
+      "response_sha256": "e0feffd6ca34cde83925e06764602344f4b44b4d4bcc65eefd48be56823d96fe",
+      "target_mismatches": 78,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.020274140916973445,
+          -0.020274140910473824
+        ],
+        "hi": "-11687246521557355/576460752303423488",
+        "lo": "-11687246525304133/576460752303423488"
+      },
+      "root_gains": [
+        {
+          "hi": -0.057919331920212445,
+          "lo": -0.05791933192807267
+        },
+        {
+          "hi": 0.0173710500992648,
+          "lo": 0.01737105009412578
+        }
+      ],
+      "negative_states": [
+        8,
+        16
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        190,
+        125
+      ],
+      "elapsed_seconds": 0.05097473302157596,
+      "native_wall_seconds": 0.037882372
+    },
+    {
+      "name": "leave_out_4172",
+      "restore_original_word_indices": [
+        4172
+      ],
+      "candidate_sha256": "575f9a8aac95727b742e1b6718a36c490028034b2172f8363112adaf43e73778",
+      "response_sha256": "d7e32d681580cc123db09ba0c71ce587e4811f1601c963bbc80c084caca00fd8",
+      "target_mismatches": 142,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.1052741409169735,
+          -0.10527414091047378
+        ],
+        "hi": "-30343205233674163/288230376151711744",
+        "lo": "-30343205235547581/288230376151711744"
+      },
+      "root_gains": [
+        {
+          "hi": -0.057919331920212445,
+          "lo": -0.05791933192807267
+        },
+        {
+          "hi": -0.1526289499007351,
+          "lo": -0.15262894990587433
+        }
+      ],
+      "negative_states": [
+        8,
+        96
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        190,
+        189
+      ],
+      "elapsed_seconds": 0.05021840805420652,
+      "native_wall_seconds": 0.038983994
+    },
+    {
+      "name": "leave_out_4175",
+      "restore_original_word_indices": [
+        4175
+      ],
+      "candidate_sha256": "7467961b10bda918083fee0e6cc2f7288c6b9af6245cbf3912621fca961aa127",
+      "response_sha256": "c8a1244c2ff6256b231b265a172ed8dc7f6eedfd850bda6fb8c5c022a617b591",
+      "target_mismatches": 80,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.005274140916973449,
+          -0.005274140910473821
+        ],
+        "hi": "-1520167618503001/288230376151711744",
+        "lo": "-1520167620376391/288230376151711744"
+      },
+      "root_gains": [
+        {
+          "hi": -0.057919331920212445,
+          "lo": -0.05791933192807267
+        },
+        {
+          "hi": 0.0473710500992648,
+          "lo": 0.047371050094125774
+        }
+      ],
+      "negative_states": [
+        8,
+        15
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        190,
+        125
+      ],
+      "elapsed_seconds": 0.04995208902982995,
+      "native_wall_seconds": 0.038071847
+    },
+    {
+      "name": "leave_out_4176",
+      "restore_original_word_indices": [
+        4176
+      ],
+      "candidate_sha256": "a5e609149a26cc4ff35a09c3f064df237597eaabd15920973a451b1360d703b4",
+      "response_sha256": "d133313aa6dc688acb56659899bded185dc1ba5629bf5d924df48310da945872",
+      "target_mismatches": 39,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.20569839310647028,
+          0.2056983931163796
+        ],
+        "hi": "29644262610868385/144115188075855872",
+        "lo": "29644262609440299/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": -0.08916933192021258,
+          "lo": -0.0891693319280726
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        8,
+        17
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        171,
+        147
+      ],
+      "elapsed_seconds": 0.05010139895603061,
+      "native_wall_seconds": 0.038525767
+    },
+    {
+      "name": "leave_out_4179",
+      "restore_original_word_indices": [
+        4179
+      ],
+      "candidate_sha256": "a2395d81162cdff02b842e324d532ed29441edf45527aeb1a84b9c4b0bf31d38",
+      "response_sha256": "8555c75fb5539319b814d3b118495b1a5fa4b0d7018c3dd7a6992f56211d3681",
+      "target_mismatches": 39,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.13061712273596962,
+          -0.1306171227273598
+        ],
+        "hi": "-9411955603890303/72057594037927936",
+        "lo": "-4705977802255353/36028797018963968"
+      },
+      "root_gains": [
+        {
+          "hi": -0.1186052955539845,
+          "lo": -0.11860529556606492
+        },
+        {
+          "hi": -0.1426289499007351,
+          "lo": -0.14262894990587432
+        }
+      ],
+      "negative_states": [
+        14,
+        22
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        180,
+        154
+      ],
+      "elapsed_seconds": 0.049817227001767606,
+      "native_wall_seconds": 0.03804127
+    },
+    {
+      "name": "leave_out_4192",
+      "restore_original_word_indices": [
+        4192
+      ],
+      "candidate_sha256": "38d5806c3c117ab783c2b5a173446851b5b4e5bc8caf52d8664c4ec0bcaf9123",
+      "response_sha256": "748c4e9c7c4e92bea00fa3afadb4f49795627b687a9b91e415c9baeff4ea9d91",
+      "target_mismatches": 50,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.11089914091697345,
+          -0.11089914091047384
+        ],
+        "hi": "-15982250549763779/144115188075855872",
+        "lo": "-15982250550700473/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": -0.08916933192021258,
+          "lo": -0.0891693319280726
+        },
+        {
+          "hi": -0.1326289499007351,
+          "lo": -0.13262894990587432
+        }
+      ],
+      "negative_states": [
+        9,
+        23
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        171,
+        140
+      ],
+      "elapsed_seconds": 0.053577454993501306,
+      "native_wall_seconds": 0.040666032
+    },
+    {
+      "name": "leave_out_4197",
+      "restore_original_word_indices": [
+        4197
+      ],
+      "candidate_sha256": "686d9723470f77a39b506114c5c5b3c163c337678286d22ef01a4d1686497af2",
+      "response_sha256": "ff2dccb6eebcd5065f1ccd290b92f89512d9b5320dae7176cd51a9df65d3165c",
+      "target_mismatches": 20,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.06667955593552874,
+          -0.06667955593091256
+        ],
+        "hi": "-38438146975192057/576460752303423488",
+        "lo": "-9609536744463277/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": -0.1426289499007351,
+          "lo": -0.14262894990587432
+        }
+      ],
+      "negative_states": [
+        1,
+        13
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        172,
+        154
+      ],
+      "elapsed_seconds": 0.05035692703677341,
+      "native_wall_seconds": 0.038700273
+    },
+    {
+      "name": "leave_out_4204",
+      "restore_original_word_indices": [
+        4204
+      ],
+      "candidate_sha256": "97c266cee7dae2843faed2d8c9062ce786704dc53d9d39227eed3b4012737dcc",
+      "response_sha256": "8a9541fe430a633e1242269a3fd95c9d9f9266c05b1617a6725adf1494cd003c",
+      "target_mismatches": 26,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.20569839310647028,
+          0.2056983931163796
+        ],
+        "hi": "29644262610868385/144115188075855872",
+        "lo": "29644262609440299/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": -0.08916933192021258,
+          "lo": -0.0891693319280726
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        6,
+        10
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        169,
+        144
+      ],
+      "elapsed_seconds": 0.04881600302178413,
+      "native_wall_seconds": 0.037831127
+    },
+    {
+      "name": "leave_out_4208",
+      "restore_original_word_indices": [
+        4208
+      ],
+      "candidate_sha256": "d22f61cc9d47b1231424bcd7846c9f08fd648ec7d395774fb2531ff2e6e44e9d",
+      "response_sha256": "4a8ce3aff79b8151d332585220ddfa91a3abc8dcc731e6abd6303ac7a88ff46e",
+      "target_mismatches": 38,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.09890288129023005,
+          -0.09890288127966337
+        ],
+        "hi": "-28506814673725463/288230376151711744",
+        "lo": "-28506814676771101/288230376151711744"
+      },
+      "root_gains": [
+        {
+          "hi": -0.054343414891665574,
+          "lo": -0.05434341490508752
+        },
+        {
+          "hi": -0.14346234766766117,
+          "lo": -0.14346234767537258
+        }
+      ],
+      "negative_states": [
+        14,
+        17
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        183,
+        154
+      ],
+      "elapsed_seconds": 0.0529049759497866,
+      "native_wall_seconds": 0.041167981
+    },
+    {
+      "name": "leave_out_4212",
+      "restore_original_word_indices": [
+        4212
+      ],
+      "candidate_sha256": "2bd888c2284d324a636f9fc3c7e4685971487f0f2a7b0bf3b577e54c0f11ef61",
+      "response_sha256": "aa2edd5ff00479067d194f4a78d9c9e2a08561c4f2ffa641865bc0a21526b385",
+      "target_mismatches": 27,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.13061712273596962,
+          -0.1306171227273598
+        ],
+        "hi": "-9411955603890303/72057594037927936",
+        "lo": "-4705977802255353/36028797018963968"
+      },
+      "root_gains": [
+        {
+          "hi": -0.1186052955539845,
+          "lo": -0.11860529556606492
+        },
+        {
+          "hi": -0.1426289499007351,
+          "lo": -0.14262894990587432
+        }
+      ],
+      "negative_states": [
+        10,
+        13
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        180,
+        154
+      ],
+      "elapsed_seconds": 0.05025401496095583,
+      "native_wall_seconds": 0.03918491
+    },
+    {
+      "name": "leave_out_4217",
+      "restore_original_word_indices": [
+        4217
+      ],
+      "candidate_sha256": "d4b3f34e5e11ff510d230963b766578fdf8e62500925d9ff9dcceaf3da6629d4",
+      "response_sha256": "50cb344ddee130e8684b998aacba39e7461cd6151deee77b57af044134fbb65f",
+      "target_mismatches": 32,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.13061712273596962,
+          -0.1306171227273598
+        ],
+        "hi": "-9411955603890303/72057594037927936",
+        "lo": "-4705977802255353/36028797018963968"
+      },
+      "root_gains": [
+        {
+          "hi": -0.1186052955539845,
+          "lo": -0.11860529556606492
+        },
+        {
+          "hi": -0.1426289499007351,
+          "lo": -0.14262894990587432
+        }
+      ],
+      "negative_states": [
+        14,
+        15
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        180,
+        154
+      ],
+      "elapsed_seconds": 0.04679856798611581,
+      "native_wall_seconds": 0.03818566
+    },
+    {
+      "name": "leave_out_4219",
+      "restore_original_word_indices": [
+        4219
+      ],
+      "candidate_sha256": "bf7e86d874bef2eb40a425271c444a6301138338b2acfe27fd5eb667938c8478",
+      "response_sha256": "fdf7eb4cdb2d41320a48963fb629611ba00e8c1db59a367030dacf576538822f",
+      "target_mismatches": 44,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.11089914091697345,
+          -0.11089914091047384
+        ],
+        "hi": "-15982250549763779/144115188075855872",
+        "lo": "-15982250550700473/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": -0.08916933192021258,
+          "lo": -0.0891693319280726
+        },
+        {
+          "hi": -0.1326289499007351,
+          "lo": -0.13262894990587432
+        }
+      ],
+      "negative_states": [
+        6,
+        23
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        169,
+        140
+      ],
+      "elapsed_seconds": 0.05069911800092086,
+      "native_wall_seconds": 0.038918331
+    },
+    {
+      "name": "leave_out_4224",
+      "restore_original_word_indices": [
+        4224
+      ],
+      "candidate_sha256": "3afe9a5aa0afa1602b274eec243808169e06ca08afa5e41f3525240edbb9eea0",
+      "response_sha256": "23678fe550a3884103803f39566501bca4a7a28b8d25a8316a163ce5eedf1583",
+      "target_mismatches": 49,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.2532179780880212,
+          0.2532179780958347
+        ],
+        "hi": "583880904599506727/2305843009213693952",
+        "lo": "583880904581489987/2305843009213693952"
+      },
+      "root_gains": [
+        {
+          "hi": 0.005869838038697595,
+          "lo": 0.0058698380350292205
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        1,
+        0
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        true
+      ],
+      "changed_actions": [
+        131,
+        143
+      ],
+      "elapsed_seconds": 0.04969773400807753,
+      "native_wall_seconds": 0.036843658
+    },
+    {
+      "name": "leave_out_4236",
+      "restore_original_word_indices": [
+        4236
+      ],
+      "candidate_sha256": "265850d0ce10b68420867001b84a9db883627b198b263d4de673a15d7fb54930",
+      "response_sha256": "d3797a9e08f372fb2f2a58e40502fc6a625f7dc5ef5296a07bc0d65fb7fcc1db",
+      "target_mismatches": 26,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.254917978087915,
+          0.2549179780959409
+        ],
+        "hi": "146950209428853719/576460752303423488",
+        "lo": "36737552356056775/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        2,
+        0
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        true
+      ],
+      "changed_actions": [
+        158,
+        140
+      ],
+      "elapsed_seconds": 0.048141791950911283,
+      "native_wall_seconds": 0.037216486
+    },
+    {
+      "name": "leave_out_4237",
+      "restore_original_word_indices": [
+        4237
+      ],
+      "candidate_sha256": "9bf2faee55928c6f09f707f45ec9bb66acb7f87f432752a3b056b8edd9e6f135",
+      "response_sha256": "074883fbc930510534053aad241f28f7a7ecaba4fa8bd7315815ea0ef1f90fad",
+      "target_mismatches": 21,
+      "cohort_accepted": true,
+      "cohort_states_enumerated": 792,
+      "cohort_complete": true,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.254917978087915,
+          0.2549179780959409
+        ],
+        "hi": "146950209428853719/576460752303423488",
+        "lo": "36737552356056775/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        0,
+        0
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        true,
+        true
+      ],
+      "changed_actions": [
+        155,
+        161
+      ],
+      "elapsed_seconds": 0.05024764302652329,
+      "native_wall_seconds": 0.039850355
+    },
+    {
+      "name": "leave_out_4240",
+      "restore_original_word_indices": [
+        4240
+      ],
+      "candidate_sha256": "d22915b0b67c9bd351f0363c4138ece3198571da6799aeb10e4a56a4fc728120",
+      "response_sha256": "a8717afad120e2ff741dc82ce583da15bda9127c424eb89740e94f1e801dd55e",
+      "target_mismatches": 78,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.2532179780880212,
+          0.2532179780958347
+        ],
+        "hi": "583880904599506727/2305843009213693952",
+        "lo": "583880904581489987/2305843009213693952"
+      },
+      "root_gains": [
+        {
+          "hi": 0.005869838038697595,
+          "lo": 0.0058698380350292205
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        24,
+        0
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        true
+      ],
+      "changed_actions": [
+        142,
+        132
+      ],
+      "elapsed_seconds": 0.04427752998890355,
+      "native_wall_seconds": 0.036727782
+    },
+    {
+      "name": "leave_out_4243",
+      "restore_original_word_indices": [
+        4243
+      ],
+      "candidate_sha256": "ed13cf08b8733a8fdaf2f215b74fbaff6ba159e50a801e20071337868f6be107",
+      "response_sha256": "b1857e335f507865479175a3f565a5e3290b48bda5a3f3632dd58eb5df996b29",
+      "target_mismatches": 22,
+      "cohort_accepted": true,
+      "cohort_states_enumerated": 792,
+      "cohort_complete": true,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.254917978087915,
+          0.2549179780959409
+        ],
+        "hi": "146950209428853719/576460752303423488",
+        "lo": "36737552356056775/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        0,
+        0
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        true,
+        true
+      ],
+      "changed_actions": [
+        171,
+        136
+      ],
+      "elapsed_seconds": 0.05341495998436585,
+      "native_wall_seconds": 0.042142946
+    },
+    {
+      "name": "leave_out_4249",
+      "restore_original_word_indices": [
+        4249
+      ],
+      "candidate_sha256": "98ca3c770e266108aa022e58fb00e432b9b3cd7f9ff2059300466e3209621c0e",
+      "response_sha256": "d0f521117059fa6b17fb6eb38bf569fb486d1715970b7d9507e2539c4ba4dcd5",
+      "target_mismatches": 40,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.254917978087915,
+          0.2549179780959409
+        ],
+        "hi": "146950209428853719/576460752303423488",
+        "lo": "36737552356056775/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        13,
+        0
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        true
+      ],
+      "changed_actions": [
+        164,
+        136
+      ],
+      "elapsed_seconds": 0.04755318001843989,
+      "native_wall_seconds": 0.037031591
+    },
+    {
+      "name": "leave_out_4251",
+      "restore_original_word_indices": [
+        4251
+      ],
+      "candidate_sha256": "f72c10d94b54c95f7bb3d86b1634cf0a7da75ec0b8c76ff1fe7ebdc6293a2036",
+      "response_sha256": "21dc7682e6872c442ef7b7d064d637c7db9645df30c859539b407acf292f109d",
+      "target_mismatches": 28,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.254917978087915,
+          0.2549179780959409
+        ],
+        "hi": "146950209428853719/576460752303423488",
+        "lo": "36737552356056775/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        17,
+        0
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        true
+      ],
+      "changed_actions": [
+        174,
+        159
+      ],
+      "elapsed_seconds": 0.043668459984473884,
+      "native_wall_seconds": 0.036488054
+    },
+    {
+      "name": "leave_out_4255",
+      "restore_original_word_indices": [
+        4255
+      ],
+      "candidate_sha256": "c0ee6c9f0035cebb5e7a4d965db7f75be37836b88aaaa7bcd57fd7815327bca9",
+      "response_sha256": "6fba36e25d93c06cc4bba88ebf5876a8a7206c2dad8784fb1e7850c4d106d84b",
+      "target_mismatches": 10,
+      "cohort_accepted": true,
+      "cohort_states_enumerated": 792,
+      "cohort_complete": true,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.254917978087915,
+          0.2549179780959409
+        ],
+        "hi": "146950209428853719/576460752303423488",
+        "lo": "36737552356056775/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        0,
+        0
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        true,
+        true
+      ],
+      "changed_actions": [
+        167,
+        160
+      ],
+      "elapsed_seconds": 0.047252527030650526,
+      "native_wall_seconds": 0.040016717
+    },
+    {
+      "name": "leave_out_4258",
+      "restore_original_word_indices": [
+        4258
+      ],
+      "candidate_sha256": "d6dc87a7f25181cb536b82d38a326957472051dd33fcaf57f6a5815bae8129b3",
+      "response_sha256": "ef94f1c6f8efc1cc175fcb0d151996746cb8368d27ffe84664b66490c8f47652",
+      "target_mismatches": 78,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.2532179780880212,
+          0.2532179780958347
+        ],
+        "hi": "583880904599506727/2305843009213693952",
+        "lo": "583880904581489987/2305843009213693952"
+      },
+      "root_gains": [
+        {
+          "hi": 0.005869838038697595,
+          "lo": 0.0058698380350292205
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        24,
+        0
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        true
+      ],
+      "changed_actions": [
+        142,
+        132
+      ],
+      "elapsed_seconds": 0.04747284000040963,
+      "native_wall_seconds": 0.036664894
+    },
+    {
+      "name": "leave_out_4272",
+      "restore_original_word_indices": [
+        4272
+      ],
+      "candidate_sha256": "710cacaa012f528f863fedcfee5f297b33e3cf4b36c57712be42f591a30298a6",
+      "response_sha256": "cf216c4a917a3915aebe3ec6e6404f7f0ae8ca964dd4459338aefeae3c6a5bb0",
+      "target_mismatches": 88,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.07167955593552874,
+          -0.07167955593091256
+        ],
+        "hi": "-41320450736709177/576460752303423488",
+        "lo": "-10330112684842557/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": -0.1526289499007351,
+          "lo": -0.15262894990587433
+        }
+      ],
+      "negative_states": [
+        11,
+        53
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        172,
+        172
+      ],
+      "elapsed_seconds": 0.04428636695956811,
+      "native_wall_seconds": 0.0366364
+    },
+    {
+      "name": "leave_out_4273",
+      "restore_original_word_indices": [
+        4273
+      ],
+      "candidate_sha256": "1c4d773ae521bab7fdac8e00ed0b70939da578976a438e361a29c9b876900efc",
+      "response_sha256": "d905561c3644c9ec99e71e0ae81bae4f4be3be924701c3d85063fcc2322d4cbf",
+      "target_mismatches": 33,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 792,
+      "cohort_complete": true,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.254917978087915,
+          0.2549179780959409
+        ],
+        "hi": "146950209428853719/576460752303423488",
+        "lo": "36737552356056775/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        0,
+        14
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        true,
+        false
+      ],
+      "changed_actions": [
+        158,
+        165
+      ],
+      "elapsed_seconds": 0.05213674803962931,
+      "native_wall_seconds": 0.042416127
+    },
+    {
+      "name": "leave_out_4281",
+      "restore_original_word_indices": [
+        4281
+      ],
+      "candidate_sha256": "6542889ed4004b293705ae0aa09ccf62a0a83c2c06f87cd276f4dd66753a4951",
+      "response_sha256": "31a94431af310144ab5692641bc675ff4e14bedf98c271d0122b6646bfe22fa8",
+      "target_mismatches": 91,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.24942829408028563,
+          0.249428294088099
+        ],
+        "hi": "575142488223140391/2305843009213693952",
+        "lo": "575142488205124035/2305843009213693952"
+      },
+      "root_gains": [
+        {
+          "hi": 0.005869838038697595,
+          "lo": 0.0058698380350292205
+        },
+        {
+          "hi": 0.4929867501375004,
+          "lo": 0.49298675012554205
+        }
+      ],
+      "negative_states": [
+        16,
+        24
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        157,
+        137
+      ],
+      "elapsed_seconds": 0.04509664297802374,
+      "native_wall_seconds": 0.037605134
+    },
+    {
+      "name": "leave_out_4282",
+      "restore_original_word_indices": [
+        4282
+      ],
+      "candidate_sha256": "09079604daf23c9527fdd3ec08e72dda46ef24073b8fb39a90f8d402e23cccc8",
+      "response_sha256": "0a2fd64b5a48a712e773653ef12d9240ac9db92e3deafbf8e17974881f77f399",
+      "target_mismatches": 92,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.25112829408017945,
+          0.2511282940882052
+        ],
+        "hi": "144765605334762135/576460752303423488",
+        "lo": "36191401332533903/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": 0.4929867501375004,
+          "lo": 0.49298675012554205
+        }
+      ],
+      "negative_states": [
+        1,
+        32
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        169,
+        136
+      ],
+      "elapsed_seconds": 0.04773589299293235,
+      "native_wall_seconds": 0.037077616
+    },
+    {
+      "name": "leave_out_4292",
+      "restore_original_word_indices": [
+        4292
+      ],
+      "candidate_sha256": "537e22e13862f986e848da8012a2334616dc516eb78c0d5f28a1cdfc86b07f28",
+      "response_sha256": "83e8f7cba1dc63f9d43527cefd8c184b1da624d64761d385fa6d926c8e8c6bec",
+      "target_mismatches": 130,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.2532179780880212,
+          0.2532179780958347
+        ],
+        "hi": "583880904599506727/2305843009213693952",
+        "lo": "583880904581489987/2305843009213693952"
+      },
+      "root_gains": [
+        {
+          "hi": 0.005869838038697595,
+          "lo": 0.0058698380350292205
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        47,
+        30
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        163,
+        182
+      ],
+      "elapsed_seconds": 0.047910909983329475,
+      "native_wall_seconds": 0.037019799
+    },
+    {
+      "name": "leave_out_4297",
+      "restore_original_word_indices": [
+        4297
+      ],
+      "candidate_sha256": "1f00e386f8a4fb19c34ba235a9a9828012cb1d01bb653e848d6993ab888e6b29",
+      "response_sha256": "0544fb3171496d6845c9d74ce9df7e5b916a5d634d2ee3b9a0199716672d5023",
+      "target_mismatches": 57,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.254917978087915,
+          0.2549179780959409
+        ],
+        "hi": "146950209428853719/576460752303423488",
+        "lo": "36737552356056775/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        9,
+        8
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        171,
+        137
+      ],
+      "elapsed_seconds": 0.04829755402170122,
+      "native_wall_seconds": 0.037051648
+    },
+    {
+      "name": "leave_out_4299",
+      "restore_original_word_indices": [
+        4299
+      ],
+      "candidate_sha256": "4e2365412ad85e66aa3125fe563a8215ad74d2735c1a3aa244956a0599ad7474",
+      "response_sha256": "96dd8ce2ecddec07842d0a6a2ca1c25da0f85ffcb84f2b8ca5498280c2031b46",
+      "target_mismatches": 134,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.20190870909873473,
+          0.2019087091086439
+        ],
+        "hi": "29098111587345489/144115188075855872",
+        "lo": "29098111585917427/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": -0.08916933192021258,
+          "lo": -0.0891693319280726
+        },
+        {
+          "hi": 0.4929867501375004,
+          "lo": 0.49298675012554205
+        }
+      ],
+      "negative_states": [
+        11,
+        10
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        169,
+        88
+      ],
+      "elapsed_seconds": 0.04726158402627334,
+      "native_wall_seconds": 0.036710279
+    },
+    {
+      "name": "leave_out_4300",
+      "restore_original_word_indices": [
+        4300
+      ],
+      "candidate_sha256": "d5a38214d65bff6c24b92959a41fd887e00b860ff4a0ba131b6869520e5f62be",
+      "response_sha256": "4a6694053ef3fbfa987d0c08f9d5b6a6ce06c10cc92f69475e0672c10cb15589",
+      "target_mismatches": 58,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 792,
+      "cohort_complete": true,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.254917978087915,
+          0.2549179780959409
+        ],
+        "hi": "146950209428853719/576460752303423488",
+        "lo": "36737552356056775/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": 0.5005661181529718,
+          "lo": 0.5005661181410131
+        }
+      ],
+      "negative_states": [
+        0,
+        27
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        true,
+        false
+      ],
+      "changed_actions": [
+        170,
+        156
+      ],
+      "elapsed_seconds": 0.05173111899057403,
+      "native_wall_seconds": 0.040528103
+    },
+    {
+      "name": "leave_out_4305",
+      "restore_original_word_indices": [
+        4305
+      ],
+      "candidate_sha256": "f10dcdb4e5dc4a075dcf7823e24ae9b7bee971b4b3e1697b6db18cc8fb0392a8",
+      "response_sha256": "e293ef49b1eb6c0bfffb49ac1c95ded7b3a15ad9a34546558bb9dc3d7657cdf9",
+      "target_mismatches": 156,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.08964914091697346,
+          -0.08964914091047382
+        ],
+        "hi": "-403743837598495/4503599627370496",
+        "lo": "-1614975350511067/18014398509481984"
+      },
+      "root_gains": [
+        {
+          "hi": -0.07666933192021251,
+          "lo": -0.07666933192807264
+        },
+        {
+          "hi": -0.10262894990073514,
+          "lo": -0.10262894990587428
+        }
+      ],
+      "negative_states": [
+        39,
+        34
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        197,
+        166
+      ],
+      "elapsed_seconds": 0.046906159026548266,
+      "native_wall_seconds": 0.036594032
+    },
+    {
+      "name": "leave_out_4306",
+      "restore_original_word_indices": [
+        4306
+      ],
+      "candidate_sha256": "92cc61d45053a4320b1f19f21fa57f8f03750ba2e16d03152192da8a6d4f2f87",
+      "response_sha256": "ac52a49ed7b1e777dc6cac5f48691e63d3046818a8ee4513074ec6904006f4cf",
+      "target_mismatches": 112,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.24942829408028563,
+          0.249428294088099
+        ],
+        "hi": "575142488223140391/2305843009213693952",
+        "lo": "575142488205124035/2305843009213693952"
+      },
+      "root_gains": [
+        {
+          "hi": 0.005869838038697595,
+          "lo": 0.0058698380350292205
+        },
+        {
+          "hi": 0.4929867501375004,
+          "lo": 0.49298675012554205
+        }
+      ],
+      "negative_states": [
+        16,
+        29
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        158,
+        129
+      ],
+      "elapsed_seconds": 0.0500326799810864,
+      "native_wall_seconds": 0.036887991
+    },
+    {
+      "name": "leave_out_4313",
+      "restore_original_word_indices": [
+        4313
+      ],
+      "candidate_sha256": "b5cb7f2175b64d1762fb7fae9a2123b21d0b1e7d6c39be8cb9189555a51ee5b5",
+      "response_sha256": "333224f770d173bf84b3b280b3ed129bde7cce8f18e5cd1eed5fc6628c1f1853",
+      "target_mismatches": 57,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          0.25112829408017945,
+          0.2511282940882052
+        ],
+        "hi": "144765605334762135/576460752303423488",
+        "lo": "36191401332533903/144115188075855872"
+      },
+      "root_gains": [
+        {
+          "hi": 0.009269838038909985,
+          "lo": 0.009269838034816832
+        },
+        {
+          "hi": 0.4929867501375004,
+          "lo": 0.49298675012554205
+        }
+      ],
+      "negative_states": [
+        5,
+        15
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        154,
+        147
+      ],
+      "elapsed_seconds": 0.04771846899529919,
+      "native_wall_seconds": 0.037028214
+    },
+    {
+      "name": "leave_out_4315",
+      "restore_original_word_indices": [
+        4315
+      ],
+      "candidate_sha256": "74324abb9fba17dd270e4fa4468fd0301cf6c5f99b1e206f7168d8106aeb9777",
+      "response_sha256": "cf64188403de9174db1c0a50f38fbba9678eef5e6a48ae206197cbf2f7abf8ce",
+      "target_mismatches": 219,
+      "cohort_accepted": false,
+      "cohort_states_enumerated": 442,
+      "cohort_complete": false,
+      "full_row_count": 792,
+      "diagnostic_mean_gain": {
+        "display": [
+          -0.09706508098377022,
+          -0.09706508097936639
+        ],
+        "hi": "-223816838415033081/2305843009213693952",
+        "lo": "-223816838425187613/2305843009213693952"
+      },
+      "root_gains": [
+        {
+          "hi": 0.005869838038697595,
+          "lo": 0.0058698380350292205
+        },
+        {
+          "hi": -0.19999999999743037,
+          "lo": -0.20000000000256965
+        }
+      ],
+      "negative_states": [
+        52,
+        32
+      ],
+      "unresolved_states": [
+        0,
+        0
+      ],
+      "all_state_noninferiority": [
+        false,
+        false
+      ],
+      "changed_actions": [
+        163,
+        94
+      ],
+      "elapsed_seconds": 0.04690172098344192,
+      "native_wall_seconds": 0.036638384
+    }
+  ]
+}

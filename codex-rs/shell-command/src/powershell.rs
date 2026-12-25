@@ -130,10 +130,14 @@ pub fn try_find_pwsh_executable_blocking() -> Option<AbsolutePathBuf> {
 
 fn try_find_powershellish_executable_in_path(candidates: &[&str]) -> Option<AbsolutePathBuf> {
     for candidate in candidates {
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE executable_lookup_begin");
         let Ok(resolved_path) = which::which(candidate) else {
             continue;
         };
 
+        #[cfg(all(test, windows))]
+        eprintln!("POWERSHELL_TEST_PHASE executable_lookup_returned");
         if !is_powershellish_executable_available(&resolved_path) {
             continue;
         }
@@ -150,11 +154,16 @@ fn try_find_powershellish_executable_in_path(candidates: &[&str]) -> Option<Abso
 
 fn is_powershellish_executable_available(powershell_or_pwsh_exe: &std::path::Path) -> bool {
     // This test works for both powershell.exe and pwsh.exe.
-    std::process::Command::new(powershell_or_pwsh_exe)
+    #[cfg(all(test, windows))]
+    eprintln!("POWERSHELL_TEST_PHASE executable_probe_begin");
+    let available = std::process::Command::new(powershell_or_pwsh_exe)
         .args(["-NoLogo", "-NoProfile", "-Command", "Write-Output ok"])
         .output()
         .map(|output| output.status.success())
-        .unwrap_or(false)
+        .unwrap_or(false);
+    #[cfg(all(test, windows))]
+    eprintln!("POWERSHELL_TEST_PHASE executable_probe_returned");
+    available
 }
 
 #[cfg(test)]

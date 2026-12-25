@@ -1,0 +1,97 @@
+{
+  "base_commit": "3a001eaa79bdfc149d42afbd3120a327c80a1939",
+  "scope": "Literal symbol scans of every tracked codex-rs file at fixed HEAD; absence of a literal is not proof of absence of semantically equivalent behavior.",
+  "matches": {
+    "CellHeadActionOnlySourceSetV1": {
+      "exit_code": 0,
+      "matches": [
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set.rs:37:pub struct CellHeadActionOnlySourceSetV1 {",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set.rs:45:impl CellHeadActionOnlySourceSetV1 {",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set_tests.rs:30:    let set = CellHeadActionOnlySourceSetV1::from_contributions(&[a.clone(), b.clone()])?;",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set_tests.rs:31:    let reverse = CellHeadActionOnlySourceSetV1::from_contributions(&[b.clone(), a.clone()])?;",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set_tests.rs:32:    let reshards = CellHeadActionOnlySourceSetV1::from_contributions(&[",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set_tests.rs:101:        CellHeadActionOnlySourceSetV1::from_contributions(&[",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set_tests.rs:158:            CellHeadActionOnlySourceSetV1::from_contributions(&contributions),",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set_tests.rs:176:        CellHeadActionOnlySourceSetV1::from_contributions(&[a, b]),",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set_tests.rs:191:    assert!(CellHeadActionOnlySourceSetV1::from_contributions(&contributions[..16]).is_ok());",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set_tests.rs:193:        CellHeadActionOnlySourceSetV1::from_contributions(&contributions),",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set_tests.rs:200:    assert!(CellHeadActionOnlySourceSetV1::from_contributions(std::slice::from_ref(&a)).is_ok());",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set_tests.rs:203:        CellHeadActionOnlySourceSetV1::from_contributions(&[a, extra]),",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set_tests.rs:207:        CellHeadActionOnlySourceSetV1::from_contributions(&[]),",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set_tests.rs:217:    let set = CellHeadActionOnlySourceSetV1::from_contributions(&[",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_source_set_tests.rs:260:    let set = CellHeadActionOnlySourceSetV1::from_contributions(&[",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs:34:pub use source_set::CellHeadActionOnlySourceSetV1;",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_ridge.rs:38:pub use statistics::CellHeadActionOnlySourceSetV1;",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs:27:pub use action_only::CellHeadActionOnlySourceSetV1;",
+        "HEAD:codex-rs/hepta-neuron/src/lib.rs:151:pub use cell_head_ridge::CellHeadActionOnlySourceSetV1;"
+      ]
+    },
+    "CellHeadUpdateLearnerV1": {
+      "exit_code": 0,
+      "matches": [
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update.rs:71:pub struct CellHeadUpdateLearnerV1<'a> {",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update.rs:87:impl CellHeadUpdateLearnerV1<'_> {",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update.rs:280:impl CellUpdatePortV1 for CellHeadUpdateLearnerV1<'_> {",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_action.rs:60:impl<'a> CellHeadUpdateLearnerV1<'a> {",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_action_only_tests.rs:78:        CellHeadUpdateLearnerV1::new_for_action_head(",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_action_only_tests.rs:87:    let mut learner = CellHeadUpdateLearnerV1::new_for_action_only(",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_action_only_tests.rs:192:        CellHeadUpdateLearnerV1::new_for_action_only(",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_action_only_tests.rs:240:    let mut learner = CellHeadUpdateLearnerV1::new_for_action_only(",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_action_tests.rs:155:    let mut learner = CellHeadUpdateLearnerV1::new_for_action_head(",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_action_tests.rs:228:            CellHeadUpdateLearnerV1::new_for_action_head(",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_action_tests.rs:240:    let mut first = CellHeadUpdateLearnerV1::new_for_action_head(",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_action_tests.rs:247:    let second = CellHeadUpdateLearnerV1::new_for_action_head(",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_data.rs:51:impl<'a> CellHeadUpdateLearnerV1<'a> {",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_statistics.rs:9:impl<'a> CellHeadUpdateLearnerV1<'a> {",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs:20:) -> Result<CellHeadUpdateLearnerV1<'a>, CellExecutionError> {",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs:21:    CellHeadUpdateLearnerV1::new_for_action_only_statistics(",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs:33:    learner: &CellHeadUpdateLearnerV1<'_>,",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs:51:        CellHeadUpdateLearnerV1::new_for_action_only(",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs:121:    let mut per_row = CellHeadUpdateLearnerV1::new_for_action_only(",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_tests.rs:137:    fn learner(&self) -> TestResult<CellHeadUpdateLearnerV1<'_>> {",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_tests.rs:138:        Ok(CellHeadUpdateLearnerV1::new(",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_tests.rs:146:    fn request(&self, learner: &CellHeadUpdateLearnerV1<'_>) -> TestResult<CellUpdateRequestV1> {",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_tests.rs:180:        CellHeadUpdateLearnerV1::new(&f.definition, &f.parent, &f.data, &f.plan),",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_tests.rs:221:                CellHeadUpdateLearnerV1::new(&f.definition, &f.parent, &f.data, &f.plan),",
+        "HEAD:codex-rs/hepta-neuron/src/lib.rs:171:pub use cell_head_update::CellHeadUpdateLearnerV1;"
+      ]
+    },
+    "new_for_action_only_statistics": {
+      "exit_code": 0,
+      "matches": [
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_statistics.rs:21:    pub fn new_for_action_only_statistics(",
+        "HEAD:codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs:21:    CellHeadUpdateLearnerV1::new_for_action_only_statistics("
+      ]
+    },
+    "SharedExperiencePurposeV1::Replay": {
+      "exit_code": 0,
+      "matches": [
+        "HEAD:codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs:202:                purpose: SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/src/cross_owner_terminal_validation.rs:41:    let SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/src/cross_owner_terminal_validation.rs:48:    let SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/src/hcsn_pen_model.rs:64:        let SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/src/hcsn_pen_runtime_test_support.rs:124:                purpose: SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/src/native_terminal_capture.rs:197:    let SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/src/native_terminal_capture_test_support.rs:98:            purpose: SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/src/objective_input_replay.rs:143:            || !matches!(purpose, SharedExperiencePurposeV1::Replay { artifact_consumer, .. }",
+        "HEAD:codex-rs/hepta-agentd/src/objective_input_replay_tests.rs:29:    SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/src/objective_input_replay_tests.rs:257:        let wrong_purpose = SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/src/shared_terminal_cell.rs:196:            purpose: SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs:98:        purpose: SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs:76:        let SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/tests/decision_replay_binding.rs:90:        purpose: SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/tests/decision_replay_binding.rs:340:    other_scope.purpose = SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs:405:                purpose: SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-agentd/tests/terminal_cell_owner.rs:509:    replay_request.purpose = SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-memory/src/shared_experience_tests.rs:84:    let replay_purpose = SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-memory/src/shared_experience_tests.rs:118:    let other_target = SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-memory/src/shared_experience_tests.rs:128:    let other_recipient = SharedExperiencePurposeV1::Replay {",
+        "HEAD:codex-rs/hepta-memory/src/shared_experience_tests.rs:403:        purpose: SharedExperiencePurposeV1::Replay {"
+      ]
+    },
+    "ModelUpdate": {
+      "exit_code": 1,
+      "matches": []
+    }
+  }
+}

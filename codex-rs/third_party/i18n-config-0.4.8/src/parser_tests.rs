@@ -84,7 +84,152 @@ fn invalid_toml_keeps_the_original_error_boundary_and_path() {
             assert_eq!(observed_path, path);
             assert!(!error.to_string().is_empty());
         }
-        other => panic!("malformed TOML did not preserve the parse boundary: {other:?}"),
+        other => panic!(
+            "malformed TOML did not preserve the parse boundary: {:?}",
+            other
+        ),
+    }
+}
+
+#[test]
+fn reads_crate_and_fluent_configuration_from_files() {
+    let directory = tempdir().expect("create crate directory");
+    std::fs::write(
+        directory.path().join("Cargo.toml"),
+        "[package]\nname = 'localized-app'\nversion = '0.4.0'\n",
+    )
+    .expect("write Cargo manifest");
+    std::fs::write(
+        directory.path().join("i18n.toml"),
+        "fallback_language = 'en-US'\nsubcrates = ['child']\n[fluent]\nassets_dir = 'i18n/语言'\ndomain = 'messages'\n",
+    )
+    .expect("write Fluent configuration");
+
+    let krate = Crate::from(directory.path(), /*parent*/ None, "i18n.toml")
+        .expect("load crate and localization");
+    let config = krate.config_or_err().expect("read active configuration");
+    let fluent = config.fluent.as_ref().expect("read Fluent configuration");
+
+    assert_eq!(
+        (
+            krate.name.as_str(),
+            krate.version.as_str(),
+            krate.module_name(),
+            krate.path.as_path(),
+            krate.config_file_path.as_path(),
+            krate.parent.is_none(),
+            config.fallback_language.to_string(),
+            config.subcrates.clone(),
+            config.gettext.is_none(),
+            fluent.assets_dir.clone(),
+            fluent.domain.clone(),
+        ),
+        (
+            "localized-app",
+            "0.4.0",
+            "localized_app".to_string(),
+            directory.path(),
+            std::path::Path::new("i18n.toml"),
+            true,
+            "en-US".to_string(),
+            vec![PathBuf::from("child")],
+            true,
+            PathBuf::from("i18n/语言"),
+            Some("messages".to_string()),
+        )
+    );
+}
+
+#[test]
+fn absent_localization_configuration_remains_optional() -> Result<(), Box<dyn std::error::Error>> {
+    let directory = tempdir()?;
+    std::fs::write(
+        directory.path().join("Cargo.toml"),
+        "[package]\nname = \"plain-app\"\nversion = \"0.1.0\"\n",
+    )?;
+
+    let krate = Crate::from(directory.path(), /*parent*/ None, "i18n.toml")?;
+    assert!(krate.i18n_config.is_none());
+    assert!(krate.active_config()?.is_none());
+    assert!(matches!(
+        krate.config_or_err(),
+        Err(I18nConfigError::NoI18nConfig(_))
+    ));
+    Ok(())
+}
+
+#[test]
+fn malformed_cargo_manifest_preserves_the_error_path() -> Result<(), Box<dyn std::error::Error>> {
+    let directory = tempdir()?;
+    let path = directory.path().join("Cargo.toml");
+    std::fs::write(&path, "[package]\nname = [\n")?;
+
+    match Crate::from(directory.path(), /*parent*/ None, "i18n.toml") {
+        Err(I18nConfigError::CannotDeserializeToml(actual, error)) => {
+            assert_eq!(actual, path);
+            assert!(!error.to_string().is_empty());
+        }
+        other => panic!("expected a Cargo TOML parsing failure, got {:?}", other),
+    }
+    Ok(())
+}
+
+#[test]
+fn reads_gettext_options_and_default_output_paths() {
+    let directory = tempdir().expect("create configuration directory");
+    let path = directory.path().join("i18n.toml");
+    std::fs::write(
+        &path,
+        "fallback_language = 'en'\n[gettext]\ntarget_languages = ['fr', 'zh-CN']\noutput_dir = 'locale'\nadd_location = 'file'\nuse_fuzzy = true\n",
+    )
+    .expect("write gettext configuration");
+
+    let config = I18nConfig::from_file(&path).expect("read gettext configuration");
+    let gettext = config.gettext.expect("read gettext settings");
+
+    assert_eq!(
+        (
+            gettext.target_languages.clone(),
+            gettext.pot_dir(),
+            gettext.po_dir(),
+            gettext.mo_dir(),
+            gettext.add_location.to_str(),
+            gettext.use_fuzzy,
+            gettext.extract_to_parent,
+        ),
+        (
+            vec!["fr".to_string(), "zh-CN".to_string()],
+            PathBuf::from("locale/pot"),
+            PathBuf::from("locale/po"),
+            PathBuf::from("locale/mo"),
+            "file",
+            true,
+            false,
+        )
+    );
+}
+
+#[test]
+fn malformed_configuration_preserves_source_path_in_error() {
+    let directory = tempdir().expect("create configuration directory");
+    let path = directory.path().join("i18n.toml");
+    for contents in [
+        "fallback_language = [unterminated",
+        "fallback_language = 'en'\nfallback_language = 'fr'\n",
+        "[fluent]\nassets_dir = 'locales'\n",
+        "fallback_language = 'en-US'\nsubcrates = 7\n",
+    ] {
+        std::fs::write(&path, contents).expect("write invalid configuration");
+
+        let error = I18nConfig::from_file(&path).expect_err("reject invalid TOML");
+
+        match error {
+            I18nConfigError::CannotDeserializeToml(actual, source) => {
+                assert_eq!(actual, path);
+                assert!(!source.to_string().is_empty());
+            }
+            other => panic!("unexpected parse error: {}", other),
+        }
     }
 }
 

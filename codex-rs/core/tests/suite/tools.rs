@@ -387,6 +387,20 @@ async fn namespaced_custom_tool_call_preserves_namespace_through_dispatch_and_re
     )
     .await?;
 
+    let retained_calls = |items: &[Value], output_call_id: &str| -> Result<Value> {
+        let output = items
+            .iter()
+            .find(|item| {
+                item["type"] == "custom_tool_call_output" && item["call_id"] == output_call_id
+            })
+            .context("custom tool output must be persisted locally")?;
+        let output = serde_json::from_value(output.clone())?;
+        let calls =
+            codex_core::test_support::retained_executed_tool_calls_for_output(&test.codex, &output)
+                .context("actual prompt output must retain its attempted calls")?;
+        Ok(serde_json::to_value(calls)?)
+    };
+
     let request = mock.single_request();
     let custom_tool_calls = request.inputs_of_type("custom_tool_call");
     let turn_id = custom_tool_calls
@@ -430,6 +444,14 @@ async fn namespaced_custom_tool_call_preserves_namespace_through_dispatch_and_re
                 },
             }),
         )
+    );
+    let local_outputs = request.durable_tool_outputs(&test.codex).await?;
+    assert_eq!(
+        retained_calls(&local_outputs, call_id)?,
+        json!([{
+            "name": format!("{namespace}__{tool_name}"),
+            "arguments": input,
+        }]),
     );
     let escaped_call_id = "custom-namespaced-escaped";
     let escaped_input = "\\".repeat(4_096);
@@ -485,6 +507,19 @@ async fn namespaced_custom_tool_call_preserves_namespace_through_dispatch_and_re
         expected_escaped_calls,
     );
 
+    let escaped_local_outputs = escaped_request.durable_tool_outputs(&test.codex).await?;
+    assert_eq!(
+        retained_calls(&escaped_local_outputs, call_id)?,
+        json!([{
+            "name": format!("{namespace}__{tool_name}"),
+            "arguments": input,
+        }]),
+    );
+    assert_eq!(
+        retained_calls(&escaped_local_outputs, escaped_call_id)?,
+        expected_escaped_calls,
+    );
+
     let direct_exec_call_id = "custom-direct-exec";
     mount_sse_once(
         &server,
@@ -536,6 +571,27 @@ async fn namespaced_custom_tool_call_preserves_namespace_through_dispatch_and_re
     );
     assert_eq!(
         direct_exec_output["internal_chat_message_metadata_passthrough"]["executed_tool_calls"],
+        json!([{
+            "name": codex_code_mode::PUBLIC_TOOL_NAME,
+            "arguments": input,
+        }]),
+    );
+    let direct_exec_local_outputs = direct_exec_request
+        .durable_tool_outputs(&test.codex)
+        .await?;
+    assert_eq!(
+        retained_calls(&direct_exec_local_outputs, call_id)?,
+        json!([{
+            "name": format!("{namespace}__{tool_name}"),
+            "arguments": input,
+        }]),
+    );
+    assert_eq!(
+        retained_calls(&direct_exec_local_outputs, escaped_call_id)?,
+        expected_escaped_calls,
+    );
+    assert_eq!(
+        retained_calls(&direct_exec_local_outputs, direct_exec_call_id)?,
         json!([{
             "name": codex_code_mode::PUBLIC_TOOL_NAME,
             "arguments": input,
@@ -662,7 +718,7 @@ async fn sandbox_denied_exec_command_returns_original_output() -> Result<()> {
         "printf {sentinel:?} >&2; printf {content:?} > {path:?}",
         sentinel = format!("{sentinel}\n"),
         content = "sandbox denied",
-        path = &target_path
+        path = target_path
     );
     let args = json!({
         "cmd": command,

@@ -10,7 +10,6 @@ use codex_app_server_protocol::TurnStartParams;
 use codex_app_server_protocol::UserInput;
 use codex_config::types::AuthCredentialsStoreMode;
 use core_test_support::responses;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 #[tokio::test]
@@ -26,7 +25,7 @@ async fn app_server_registers_history_and_notes_tools_for_token_budget_threads()
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_model_provider("openai-custom")
         .with_provider_name("OpenAI")

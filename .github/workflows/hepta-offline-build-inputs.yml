@@ -26,10 +26,10 @@ jobs:
       - name: Resolve the exact locked dependency sources
         working-directory: codex-rs
         env:
-          RUSTUP_TOOLCHAIN: 1.96.0
+          RUSTUP_TOOLCHAIN: 1.99.0
         run: |
           set -euo pipefail
-          rustup toolchain install 1.96.0 --profile minimal --component rustfmt --component clippy
+          rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy
           mkdir -p "$RUNNER_TEMP/hepta-offline-inputs"
           cargo vendor --locked --versioned-dirs "$RUNNER_TEMP/hepta-offline-inputs/vendor" > "$RUNNER_TEMP/hepta-offline-inputs/offline-config.toml"
           sha256sum Cargo.lock > "$RUNNER_TEMP/hepta-offline-inputs/lock.sha256"
@@ -38,7 +38,7 @@ jobs:
       - name: Diagnose failed resolution in a separate non-qualifying worktree
         if: failure()
         env:
-          RUSTUP_TOOLCHAIN: 1.96.0
+          RUSTUP_TOOLCHAIN: 1.99.0
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -85,17 +85,17 @@ jobs:
       - name: Package the pinned host compiler and repository test entry points
         run: |
           set -euo pipefail
-          rustup toolchain install 1.96.0-x86_64-unknown-linux-gnu --force-non-host --profile minimal --component rustfmt --component clippy
-          tar -C "$HOME/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu" -czf "$RUNNER_TEMP/hepta-offline-inputs/compiler.tar.gz" .
+          rustup toolchain install 1.99.0-x86_64-unknown-linux-gnu --force-non-host --profile minimal --component rustfmt --component clippy
+          tar -C "$HOME/.rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu" -czf "$RUNNER_TEMP/hepta-offline-inputs/compiler.tar.gz" .
           mkdir -p "$RUNNER_TEMP/hepta-offline-inputs/bin"
           cd "$RUNNER_TEMP/hepta-offline-inputs"
           curl --fail --location --retry 3 --max-time 120 --output just.tar.gz \
             https://github.com/casey/just/releases/download/1.51.0/just-1.51.0-x86_64-unknown-linux-musl.tar.gz
           curl --fail --location --retry 3 --max-time 120 --output nextest.tar.gz \
-            https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.103/cargo-nextest-0.9.103-x86_64-unknown-linux-gnu.tar.gz
+            https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.146/cargo-nextest-0.9.146-x86_64-unknown-linux-gnu.tar.gz
           printf '%s\n' \
             'c8f085ca3e885723c341d06243fc291b5abfdc8bbe3b2c076b117de490387b59  just.tar.gz' \
-            'b6b5daad02ddef2d0e1f1114c4cd708f2960fd421a415693f995cef3bef90036  nextest.tar.gz' | sha256sum --check
+            '682c21b777c333e96fd532e114d3a5a894e0729ab88d94c0a9f20f8419695428  nextest.tar.gz' | sha256sum --check
           tar -xOzf just.tar.gz just > bin/just
           tar -xOzf nextest.tar.gz cargo-nextest > bin/cargo-nextest
           chmod 0755 bin/just bin/cargo-nextest

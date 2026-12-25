@@ -17,7 +17,6 @@ use codex_app_server_protocol::JSONRPCResponse;
 use codex_app_server_protocol::RequestId;
 use codex_core::test_support::builtin_collaboration_mode_presets;
 use pretty_assertions::assert_eq;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 // Bazel CI can spend tens of seconds starting app-server subprocesses or
@@ -27,7 +26,7 @@ const DEFAULT_TIMEOUT: Duration = Duration::from_secs(60);
 /// Confirms the server returns the default collaboration mode presets in a stable order.
 #[tokio::test]
 async fn list_collaboration_modes_returns_presets() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .without_auto_env()

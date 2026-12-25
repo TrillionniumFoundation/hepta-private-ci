@@ -31,6 +31,17 @@ fn readonly_source_is_copied_synced_and_preserved_on_duplicate_install()
         assert_eq!(std::fs::read(path)?, content);
         validate_immutable_regular_file(path, /*executable*/ true)?;
     }
+    // A final catalog name alone must not admit a root that is not sealed.
+    set_mode(&release_root, /*mode*/ 0o755)?;
+    assert!(matches!(
+        resolve_catalog_release(registry.layout().releases_root(), &release_id),
+        Err(FleetRegistryError::Corrupt(_))
+    ));
+    set_mode(&release_root, /*mode*/ 0o555)?;
+    assert_eq!(
+        resolve_catalog_release(registry.layout().releases_root(), &release_id)?,
+        installed
+    );
     let reopened = FleetRegistry::open_existing(root)?;
     assert!(matches!(
         reopened.install_release(release_id, &source, Vec::new()),

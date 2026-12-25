@@ -52,6 +52,7 @@ impl Drop for ExecServerHarness {
 pub(crate) struct TestCodexHelperPaths {
     pub(crate) codex_exe: PathBuf,
     pub(crate) codex_linux_sandbox_exe: Option<PathBuf>,
+    _helper_directory: Option<TempDir>,
 }
 
 pub(crate) struct DisconnectableWebSocketProxy {
@@ -70,9 +71,14 @@ impl Drop for DisconnectableWebSocketProxy {
 
 pub(crate) fn test_codex_helper_paths() -> anyhow::Result<TestCodexHelperPaths> {
     let (helper_binary, codex_linux_sandbox_exe) = super::current_test_binary_helper_paths()?;
+    #[cfg(windows)]
+    let (helper_binary, helper_directory) = super::windows_helpers::stage(&helper_binary)?;
+    #[cfg(not(windows))]
+    let helper_directory = None;
     Ok(TestCodexHelperPaths {
         codex_exe: helper_binary,
         codex_linux_sandbox_exe,
+        _helper_directory: helper_directory,
     })
 }
 
@@ -121,6 +127,14 @@ impl ExecServerHarness {
 
     pub(crate) fn websocket_url(&self) -> &str {
         &self.websocket_url
+    }
+
+    pub(crate) fn child_status(&mut self) -> String {
+        match self.child.try_wait() {
+            Ok(Some(status)) => format!("exited with {status}"),
+            Ok(None) => "still running".to_string(),
+            Err(error) => format!("status unavailable: {error}"),
+        }
     }
 
     pub(crate) async fn disconnect_websocket(&mut self) -> anyhow::Result<()> {

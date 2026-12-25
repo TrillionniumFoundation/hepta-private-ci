@@ -1,0 +1,478 @@
+{
+  "schema": "hcsn-fullphase-inputs-v1",
+  "archive_sha256": "1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64",
+  "previous_fixture_sha256": "0675ecbfd171ebe6aa6f49ded21aa1a537939fe45c7f6d5c16ba6392844be967",
+  "previous_split_reused_without_reselection": true,
+  "seeds": [
+    65003,
+    65017,
+    65029
+  ],
+  "constants": {
+    "token_duration": 1.1107207345395915,
+    "native_rate": 0.9411729963487588,
+    "rk4_steps": 23,
+    "reference_drive": 0.5,
+    "reference_rotations": 2
+  },
+  "preparation_seconds": {
+    "verify_and_read_prior_data": 0.005930022000029567,
+    "table_and_inverse_construction": 0.7215765960008866,
+    "independent_reference_arrays": 0.3496972809989529,
+    "fixture_packing": 0.02806225899985293
+  },
+  "fixtures": {
+    "train_fixture.npz": {
+      "bytes": 209126,
+      "sha256": "42ed87db71c9c3442e6593af3ddc327375003026c9c6cfe57167b3b74cc9434d",
+      "arrays": {
+        "train_raw": {
+          "shape": [
+            7494,
+            16
+          ],
+          "dtype": "uint8",
+          "sha256": "68bf6e1cbd803ae871abfbc06c76cef5b7b89c44a5f294852fd8135d61a56f35"
+        },
+        "train_label": {
+          "shape": [
+            7494
+          ],
+          "dtype": "uint8",
+          "sha256": "05ba508605b9900deff899fc2589107537449f7f4c091cbdf868cf77725603b7"
+        },
+        "test_raw": {
+          "shape": [
+            3498,
+            16
+          ],
+          "dtype": "uint8",
+          "sha256": "bfd62bc6ad99807ff62d55b9a70c89a301f663dc99a433dd80fdbc190f8d0a54"
+        },
+        "test_label": {
+          "shape": [
+            3498
+          ],
+          "dtype": "uint8",
+          "sha256": "d7e93d40cd885e86e38e52c18499fb2395f5eb870f49e91b56ab48a0e73c6bb1"
+        },
+        "fit_index": {
+          "shape": [
+            6744
+          ],
+          "dtype": "int32",
+          "sha256": "cf6b23906a6e48eb50af499cb546849ccce1193db3814b7bc124c4ada325382f"
+        },
+        "val_index": {
+          "shape": [
+            750
+          ],
+          "dtype": "int32",
+          "sha256": "444584ab9a5a6905b2b27dd3110dff8f0e8583b96ed529b5f221d6675e4ac9d0"
+        },
+        "mean": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "2b42f00e975d5e6ed98d9c3bbaf1a1432097f7aecb069d8b9aa31688d55cce65"
+        },
+        "std": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "d17b1c6ff846610d1034ceae1596656ff081478d63872d2c2aee98d362a8e455"
+        },
+        "native_coeff32": {
+          "shape": [
+            1024,
+            2,
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "60af2b71ff1370b5e6370d5a4fed102fd27b289ac3a106a28620765954e3e0ad"
+        },
+        "inverse_coeff32": {
+          "shape": [
+            1024,
+            1,
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "627974f00f55a1a85b9c5d04b1f2127ea0c0303d2027c82996d8c0250cbb4bf4"
+        }
+      }
+    },
+    "torch_math_fixture.npz": {
+      "bytes": 196319,
+      "sha256": "f8f62d588a2d72c0fb5913e0118ebb5a1fa643cd78097496a0e840855d5e0b57",
+      "arrays": {
+        "native_coeff64": {
+          "shape": [
+            1024,
+            2,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "53f4d579b056ae66a69ac5105640fe37378e50fd433f08bdc3631666812dd63d"
+        },
+        "native_coeff32": {
+          "shape": [
+            1024,
+            2,
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "60af2b71ff1370b5e6370d5a4fed102fd27b289ac3a106a28620765954e3e0ad"
+        },
+        "inverse_coeff64": {
+          "shape": [
+            1024,
+            1,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "3c641bb620de5875457c3cb280accf78c2ce8352e81cc5709182472cc93ab063"
+        },
+        "inverse_coeff32": {
+          "shape": [
+            1024,
+            1,
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "627974f00f55a1a85b9c5d04b1f2127ea0c0303d2027c82996d8c0250cbb4bf4"
+        },
+        "native_x": {
+          "shape": [
+            771
+          ],
+          "dtype": "float64",
+          "sha256": "88ed167d3ea026992ab63537ca5b5e2dd212a0e7609446fbaef0786d97715652"
+        },
+        "native_gold": {
+          "shape": [
+            771,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "9997f66b4501a36e52c7933ac3c51a66af3d71813c95a3bf45fe602e158866cd"
+        },
+        "inverse_z": {
+          "shape": [
+            517
+          ],
+          "dtype": "float64",
+          "sha256": "0574ae11ac6563c6b5ca8ad71a5ec3ad81bcc88cfa196d5d840bd2a74c9e6966"
+        },
+        "inverse_gold": {
+          "shape": [
+            517,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "acbfd62a766ae282d56040ebd9d735a08ce9587af441276fc0c9d3c72f4968fb"
+        },
+        "phase": {
+          "shape": [
+            210
+          ],
+          "dtype": "float64",
+          "sha256": "d2f710ee2df49aa8a449261dc0af8378d60c33322a92a797b12e15e222e467c7"
+        },
+        "drive": {
+          "shape": [
+            210
+          ],
+          "dtype": "float64",
+          "sha256": "64bed1280c5547079da355f578b94f8d5ebecd2c64f81fe4a5804b50ccd92bba"
+        },
+        "state": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "70f0e23e5263619dd252d664d314f3435dcfc73f8205e055ad98bb36fab8e9ee"
+        },
+        "exact_long": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "5d3c2c49a3235f0126be4ebe239140382a3003920807bca6dd863344dc90c14a"
+        },
+        "exact_d_long": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "817deaaf012651ed3ec169189edecca05897221ee3a7548dd8fdf0a2a2c5ccc1"
+        },
+        "price_long": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "0b017cf48c6ee8035b0e2a8c7abea1e33ea97e7fb2dff46c8c98b8d9006bb35f"
+        },
+        "price_d_long": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "6ded19c3b878be12fd881058c39a002289eab57ae16ec55838107768189f1d2b"
+        },
+        "exact_short": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "08057ad5cd219bab1d67449372d38a815a51c319e8e969c1923a7c0277a9cf20"
+        },
+        "exact_d_short": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "ee15a1c34603e26df27ec723083790328f77f633e3dd052b7f098852578375a8"
+        },
+        "price_short": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "94cfbb58e6592971ab6b956c7888224047a0ba69878926b12dca49d64ff3099f"
+        },
+        "price_d_short": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "6d62a919830bb541166b4e26e4d99e331d9efb26dc71b1bb96eadaa7b83714f5"
+        },
+        "plain_rk4_23": {
+          "shape": [
+            210
+          ],
+          "dtype": "float64",
+          "sha256": "d3e9bf71fa2931d96c75fa5ee72b04782d6563fbd34a9f491a01bce4af523c79"
+        },
+        "native_rk4_23": {
+          "shape": [
+            210
+          ],
+          "dtype": "float64",
+          "sha256": "ca4901c4f2af47fa6fb2ba7937a95b5442c02cde73363bec636136da9fb78763"
+        }
+      }
+    },
+    "gpu_math_fixture.npz": {
+      "bytes": 111515,
+      "sha256": "e99a3a0c0737cc3e417e2795e4ce7bf98be5c047ec52525e88c59c60acc6229a",
+      "arrays": {
+        "native_coeff32": {
+          "shape": [
+            1024,
+            2,
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "60af2b71ff1370b5e6370d5a4fed102fd27b289ac3a106a28620765954e3e0ad"
+        },
+        "inverse_coeff32": {
+          "shape": [
+            1024,
+            1,
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "627974f00f55a1a85b9c5d04b1f2127ea0c0303d2027c82996d8c0250cbb4bf4"
+        },
+        "native_x": {
+          "shape": [
+            771
+          ],
+          "dtype": "float64",
+          "sha256": "88ed167d3ea026992ab63537ca5b5e2dd212a0e7609446fbaef0786d97715652"
+        },
+        "native_gold": {
+          "shape": [
+            771,
+            4
+          ],
+          "dtype": "float64",
+          "sha256": "9997f66b4501a36e52c7933ac3c51a66af3d71813c95a3bf45fe602e158866cd"
+        },
+        "inverse_z": {
+          "shape": [
+            517
+          ],
+          "dtype": "float64",
+          "sha256": "0574ae11ac6563c6b5ca8ad71a5ec3ad81bcc88cfa196d5d840bd2a74c9e6966"
+        },
+        "inverse_gold": {
+          "shape": [
+            517,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "acbfd62a766ae282d56040ebd9d735a08ce9587af441276fc0c9d3c72f4968fb"
+        },
+        "phase": {
+          "shape": [
+            210
+          ],
+          "dtype": "float64",
+          "sha256": "d2f710ee2df49aa8a449261dc0af8378d60c33322a92a797b12e15e222e467c7"
+        },
+        "drive": {
+          "shape": [
+            210
+          ],
+          "dtype": "float64",
+          "sha256": "64bed1280c5547079da355f578b94f8d5ebecd2c64f81fe4a5804b50ccd92bba"
+        },
+        "state": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "70f0e23e5263619dd252d664d314f3435dcfc73f8205e055ad98bb36fab8e9ee"
+        },
+        "exact_long": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "5d3c2c49a3235f0126be4ebe239140382a3003920807bca6dd863344dc90c14a"
+        },
+        "exact_d_long": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "817deaaf012651ed3ec169189edecca05897221ee3a7548dd8fdf0a2a2c5ccc1"
+        },
+        "price_long": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "0b017cf48c6ee8035b0e2a8c7abea1e33ea97e7fb2dff46c8c98b8d9006bb35f"
+        },
+        "price_d_long": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "6ded19c3b878be12fd881058c39a002289eab57ae16ec55838107768189f1d2b"
+        },
+        "exact_short": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "08057ad5cd219bab1d67449372d38a815a51c319e8e969c1923a7c0277a9cf20"
+        },
+        "exact_d_short": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "ee15a1c34603e26df27ec723083790328f77f633e3dd052b7f098852578375a8"
+        },
+        "price_short": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "94cfbb58e6592971ab6b956c7888224047a0ba69878926b12dca49d64ff3099f"
+        },
+        "price_d_short": {
+          "shape": [
+            210,
+            2
+          ],
+          "dtype": "float64",
+          "sha256": "6d62a919830bb541166b4e26e4d99e331d9efb26dc71b1bb96eadaa7b83714f5"
+        },
+        "plain_rk4_23": {
+          "shape": [
+            210
+          ],
+          "dtype": "float64",
+          "sha256": "d3e9bf71fa2931d96c75fa5ee72b04782d6563fbd34a9f491a01bce4af523c79"
+        },
+        "native_rk4_23": {
+          "shape": [
+            210
+          ],
+          "dtype": "float64",
+          "sha256": "ca4901c4f2af47fa6fb2ba7937a95b5442c02cde73363bec636136da9fb78763"
+        }
+      }
+    }
+  },
+  "preparation_source_sha256": {
+    "qualification/hcsn_boundary_telemetry_20261201/smooth_phase/followup_run/build.py": "35b9b0e7d1f14b8b4c4a6a4f8b5f254a47276e32678ddc865f1c6eb8377b46ff",
+    "qualification/hcsn_boundary_telemetry_20261201/smooth_phase/followup_run/PROTOCOL.zh.md": "8fcfd3eb6f2a2ffaa0f8a4d40f879e21c6d0c0ec75614069669dc76f1649e584",
+    "qualification/hcsn_boundary_telemetry_20261201/smooth_phase/scalar.py": "33779e2a9f211067364430dbfddfdac647096990debfac89bb9b4877c182c692",
+    "qualification/hcsn_boundary_telemetry_20261201/smooth_phase/conjugate_flow/flow.py": "c80458bd2fc08fb483864a81088d70de4be377a3ee64e0ba61543e95560a76ef",
+    "qualification/hcsn_stopped_voltage_20261201/deep-native-direct/native_graph.py": "512e99e76287eb5b24c2d588036696d63db8c35f0e922040a74b0daadbb3d63b",
+    "qualification/hcsn_stopped_voltage_20261201/deep-native-direct/native_contract.py": "ae1671e741e1aa070e6bcd964c093972b08b6da12b2c912379d6d599634d42ef"
+  },
+  "module_sha256": {
+    "operators": "8c5e07782716837038598b03a749b9a6e254f4304e5853b77c5a6e041ba67f73",
+    "preflight": "3c745c9e8ba26217b368598988408cf99366ea434fe39a4683a7429fe9bfc13d",
+    "experiment": "ef19004d815599c218a5b999a22a9e9e533fdf2d10e49af20bb7bc1ec1fde77f"
+  },
+  "protocol_sha256": "8fcfd3eb6f2a2ffaa0f8a4d40f879e21c6d0c0ec75614069669dc76f1649e584",
+  "preflight_evidence": {
+    "NUMPY_PREFLIGHT_PROTOCOL.zh.md": {
+      "bytes": 1775,
+      "sha256": "b2622283b6e807c69c3563aff2e50c67c493a9559949f365e2ae2460d156109d"
+    },
+    "numpy_preflight.py": {
+      "bytes": 9786,
+      "sha256": "5a206fd14d42a61bfdd06d79fa633a2babd3bf81619bc1506c25a27a7d350436"
+    },
+    "numpy_preflight_results.json": {
+      "bytes": 3162,
+      "sha256": "40fb9ae8b28f1b101a4e593ed73452d0529bfbb477ab9ee2db7d70b6f1b661e5"
+    },
+    "math_fixture.npz": {
+      "bytes": 319503,
+      "sha256": "1c3c502c8efa14e97071a47d09f7f911904535d110108175565417b3325c1300"
+    },
+    "torch_cpu_preflight.json": {
+      "bytes": 10246,
+      "sha256": "10b8926d6af299fc2a0a277aace9de75090f8331957bfa93e2610348726074b7"
+    },
+    "driver_smoke_results.json": {
+      "bytes": 32299,
+      "sha256": "e63c23113e83750fe902a359cdfc38a2bc38f17b3140a5c292271312349a0e94"
+    },
+    "fixture_collision.json": {
+      "bytes": 1042,
+      "sha256": "5fdedfede265088310f263022985ec4eb0694d1e036f6c8a2fd1fd308a606954"
+    }
+  }
+}

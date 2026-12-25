@@ -3,6 +3,8 @@
 use anyhow::Context as _;
 use anyhow::ensure;
 use codex_arg0::Arg0PathEntryGuard;
+use codex_test_binary_support::arg0_dispatch_for_test_binary;
+pub use codex_test_binary_support::test_binary_helper_exe;
 use codex_utils_cargo_bin::CargoBinError;
 use ctor::ctor;
 use std::sync::OnceLock;
@@ -26,6 +28,7 @@ use std::path::PathBuf;
 
 pub mod apps_test_server;
 pub mod context_snapshot;
+pub mod first_party;
 pub mod hooks;
 pub mod process;
 pub mod responses;
@@ -56,7 +59,7 @@ fn enable_deterministic_unified_exec_process_ids_for_tests() {
 
 #[ctor]
 fn configure_arg0_dispatch_for_test_binaries() {
-    let _ = TEST_ARG0_PATH_ENTRY.get_or_init(codex_arg0::arg0_dispatch);
+    let _ = TEST_ARG0_PATH_ENTRY.get_or_init(arg0_dispatch_for_test_binary);
 }
 
 #[ctor]
@@ -252,6 +255,7 @@ pub fn find_codex_linux_sandbox_exe() -> Result<PathBuf, CargoBinError> {
         return Ok(path);
     }
 
+    #[cfg(not(all(target_os = "linux", target_env = "musl")))]
     if let Ok(path) = std::env::current_exe() {
         return Ok(path);
     }
@@ -346,24 +350,28 @@ where
 {
     use codex_protocol::protocol::EventMsg;
     use tokio::time::Duration;
-    use tokio::time::timeout;
-
-    // Allow for async startup work such as config I/O and tool discovery.
-    let wait_time = wait_time.max(Duration::from_secs(10));
+    use tokio::time::Instant;
+    use tokio::time::timeout_at;
     loop {
-        let ev = timeout(wait_time, codex.next_event())
+        // Allow a bit more time to accommodate async startup work (e.g. config IO, tool discovery)
+        let deadline = Instant::now() + wait_time.max(Duration::from_secs(10));
+        let ev = timeout_at(deadline, codex.next_event())
             .await
             .expect("timeout waiting for event")
             .expect("stream ended unexpectedly");
         if predicate(&ev.msg) {
-            // The raw event precedes durable terminalization. Wait on this
-            // exact normal turn before callers submit their next operation.
-            if let EventMsg::TurnComplete(turn) = &ev.msg
-                && let Some(completion) = codex.pending_normal_turn_finish_completion(&turn.turn_id)
+            // Sequential fixtures may start work after this helper returns.
+            // TurnComplete is delivered before its exact finish owner retires;
+            // observe that owner using the same event budget. Raw-event timing
+            // tests can use next_event directly. Never wait by an aborted turn
+            // ID, which recovery may reuse for a different attempt.
+            if let EventMsg::TurnComplete(completed) = &ev.msg
+                && let Some(completion) =
+                    codex.pending_normal_turn_finish_completion(&completed.turn_id)
             {
-                timeout(wait_time, completion)
+                timeout_at(deadline, completion)
                     .await
-                    .expect("timeout waiting for normal turn terminalization");
+                    .expect("timeout waiting for observed normal turn finish owner");
             }
             return ev.msg;
         }

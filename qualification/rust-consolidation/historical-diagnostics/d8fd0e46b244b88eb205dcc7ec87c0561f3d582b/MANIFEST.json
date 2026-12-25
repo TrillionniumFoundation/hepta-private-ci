@@ -1,0 +1,111 @@
+{
+  "schema": "rust-consolidation-historical-ci-source/v1",
+  "source_commit": "d8fd0e46b244b88eb205dcc7ec87c0561f3d582b",
+  "source_tree": "c4002581ad0ad2ebc267a0fd38c473e4badc8ef4",
+  "source_refs": [
+    "ci/pon-five-track-source-repair-20261012"
+  ],
+  "original_execution_binding": {
+    "sha": "d8fd0e46b244b88eb205dcc7ec87c0561f3d582b",
+    "kind": "fixed-source formatter branch authoring and Windows diagnostics",
+    "pins": {
+      "source": "d8717cd0f5ef84b0488ac3d0c589278274e09730",
+      "source_tree": "3516caa6b35be85054c6e8061a901003c341ca53",
+      "original_test_blob": "9034d208ae1649f77b627387291870ce792c1ce3",
+      "formatted_test_blob": "7a0e862ff77c214444ac911ddab2afe09a87f369"
+    },
+    "run_pins": [
+      38153650435
+    ],
+    "job_pins": [
+      114519936111,
+      114519936100
+    ],
+    "tool_pin": "ruff 0.11.13",
+    "write_scope": "Local git commit and creation of refs/heads/fix/pon-five-track-format-20261012 using contents:write; separate read-only old log fetches",
+    "summary": "Formats one old Python test file with an AST equality check, runs original wrapper controls, and creates an old fixed repair branch. Its separate diagnostic job reads two fixed failed Windows jobs. This authoring workflow remains inactive."
+  },
+  "preserved_files": [
+    {
+      "original_path": ".github/workflows/pon-five-track-source-repair.yml",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/d8fd0e46b244b88eb205dcc7ec87c0561f3d582b/.github/workflows/pon-five-track-source-repair.yml",
+      "mode": "100644",
+      "blob_oid": "543971a5b9fdc9028bac01e72c171ceef46a2472",
+      "bytes": 6777,
+      "sha256": "9e15ddf8a49037b773102a15739a1a90de7be87cc4a555a01c9a6e2c1cc34a13"
+    }
+  ],
+  "original_commits": [
+    {
+      "sha": "d8fd0e46b244b88eb205dcc7ec87c0561f3d582b",
+      "parents": [
+        "d8717cd0f5ef84b0488ac3d0c589278274e09730"
+      ],
+      "raw_bytes": 668,
+      "raw_sha256": "bc4cd5ef075d912a4f583089853ea3f8395657947834e2e27e6e2b9148d38ea9",
+      "raw_utf8": "tree c4002581ad0ad2ebc267a0fd38c473e4badc8ef4\nparent d8717cd0f5ef84b0488ac3d0c589278274e09730\nauthor Franksudoman <sunfocapital@gmail.com> 1791765823 +0800\ncommitter Franksudoman <sunfocapital@gmail.com> 1791765823 +0800\n\nci(pon): isolate exact formatting repair and retain original Windows failure logs\n\nCheck out only PR1557 source for pinned Ruff, AST identity and all Bazel wrapper tests. Source publication creates a new branch only after checks. Independent read-only diagnostic job retains exact failed d871 Windows logs. No original gate, source branch, model permission or readiness flag changes; this authoring workflow is excluded from the delivered source.",
+      "parent_deltas": [
+        {
+          "parent": "d8717cd0f5ef84b0488ac3d0c589278274e09730",
+          "paths": [
+            ".github/workflows/pon-five-track-source-repair.yml"
+          ],
+          "patch_bytes": 7222,
+          "patch_sha256": "df669cc06aa4bb329ee1348bab8ab7edf10560186b98de2dabb62875f0c96702"
+        }
+      ]
+    }
+  ],
+  "review_base": {
+    "commit": "07241ccd86d4b7bd8960ddcf8ab8df0decaa4b26",
+    "tree": "f4c6afaa8f4c4a340cb4ce91d906295bcb95d6a9",
+    "original_source_audit_commit": "8d32185e7422832ab46be638109ba8de7e8d46e6"
+  },
+  "guard": {
+    "tips": 1650,
+    "guard_sha256": "1dc6918ae1c6a22fd1a6c632c4b10ce22c345d13f39f01c52ac22ff64e7c48f6",
+    "main_exclusion": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+    "combined_source_ancestry_intersection": []
+  },
+  "disposition": {
+    "historical_source_preservation": true,
+    "active_workflow_installed": false,
+    "original_workflow_executed": false,
+    "remote_writes_performed_by_review": false,
+    "current_qualification_granted": false,
+    "active_gate_states_preserved": [
+      {
+        "path": ".github/workflows/Dockerfile.bazel",
+        "state": [
+          "100644",
+          "blob",
+          "51c199dcc3d8928d742e6b9a75ed55c7cee7aa25"
+        ]
+      },
+      {
+        "path": ".github/workflows/bazel.yml",
+        "state": [
+          "100644",
+          "blob",
+          "f5def0a018571fe53f7db2b2a71510a81943f1e8"
+        ]
+      },
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "state": [
+          "100644",
+          "blob",
+          "9c5b43d5e906e1be601a1f4bb8ea26fe5fbe57ce"
+        ]
+      },
+      {
+        "path": ".github/workflows/hepta-architecture-convergence.yml",
+        "state": [
+          "100644",
+          "blob",
+          "aadb637de4d5e402213eba45815bfab08d771449"
+        ]
+      }
+    ]
+  }
+}

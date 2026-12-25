@@ -1,0 +1,108 @@
+{
+  "schema": "rust-consolidation-historical-ci-source/v1",
+  "source_commit": "2e7fc56684345b6ea66900117258bc031eeb2d7f",
+  "source_tree": "b5b72d73408df22c77ecda809971e85328ffa2b4",
+  "source_refs": [
+    "ci/pon-bazel-lock-object-20261013"
+  ],
+  "original_execution_binding": {
+    "sha": "2e7fc56684345b6ea66900117258bc031eeb2d7f",
+    "kind": "fixed-artifact native lock transport",
+    "pins": {
+      "source": "363b9b3d842e02003c4f418ab79f6b81785bb50c",
+      "tree": "739e630b85eaadb1623bf7e148444544d1417d2a",
+      "generated_tree": "ee9186bed3e3fe700b553630a3bea956a1ef1138",
+      "generated_lock_blob": "d9742cc4aa24cf9fd5379839f69e4b3b4b61e2a2"
+    },
+    "artifact": {
+      "id": 11783813019,
+      "zip_sha256": "0ac69b9070c1b6b6859851c0baa947059e93de928815ce78a02f0e32f6794410",
+      "generated_lock_sha256": "d99ac01b4923a280a03a75a4ab3b6a54e9dd3fea25b32312174e60ccc5651553"
+    },
+    "write_scope": "GitHub Git blob POST",
+    "summary": "Authenticates one old native artifact and checks its two removed and six added YAML dependency facts on fixed source 363b9b3."
+  },
+  "preserved_files": [
+    {
+      "original_path": ".github/workflows/pon-bazel-lock-object-transport.yml",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/2e7fc56684345b6ea66900117258bc031eeb2d7f/.github/workflows/pon-bazel-lock-object-transport.yml",
+      "mode": "100644",
+      "blob_oid": "371d11656806f8ddb0cba6b17b44376c601b3012",
+      "bytes": 7701,
+      "sha256": "cfd287adab7b15f9170ff55d929e53f88121ac6dbed8491d2f00f61c30f14917"
+    }
+  ],
+  "original_commits": [
+    {
+      "sha": "2e7fc56684345b6ea66900117258bc031eeb2d7f",
+      "parents": [
+        "363b9b3d842e02003c4f418ab79f6b81785bb50c"
+      ],
+      "raw_bytes": 707,
+      "raw_sha256": "800f792565ee19a46cb7fee10a29c821713b11add7dcdcb8bc889c0a4b73ce75",
+      "raw_utf8": "tree b5b72d73408df22c77ecda809971e85328ffa2b4\nparent 363b9b3d842e02003c4f418ab79f6b81785bb50c\nauthor Franksudoman <sunfocapital@gmail.com> 1791858958 +0800\ncommitter Franksudoman <sunfocapital@gmail.com> 1791858958 +0800\n\nci(pon): transport exact native Bazel lock blob after strict parity checks\n\nIsolated authoring branch only. Read fixed source363b and native artifact11783813019; authenticate original/new bytes and the two-removed/six-added YAML facts. Execute the original strict Bazel lock check and verify exact one-path candidate tree. Publish only the fixed Git blob; no branch movement, product gate waiver, deployment or authority change. This authoring workflow must not enter the product tree.",
+      "parent_deltas": [
+        {
+          "parent": "363b9b3d842e02003c4f418ab79f6b81785bb50c",
+          "paths": [
+            ".github/workflows/pon-bazel-lock-object-transport.yml"
+          ],
+          "patch_bytes": 8169,
+          "patch_sha256": "a24b61db2d29cd9850c873dd6630ba3b2667b5cea17f8076f93841ff2e7eb6dc"
+        }
+      ]
+    }
+  ],
+  "review_base": {
+    "commit": "a9f37eb002ea9c00435f08cd7df5aeb75a0aa955",
+    "tree": "54b137048e89aedcdb857d67b50b10335ad6d85b",
+    "original_source_audit_commit": "8d32185e7422832ab46be638109ba8de7e8d46e6"
+  },
+  "guard": {
+    "tips": 1650,
+    "guard_sha256": "1dc6918ae1c6a22fd1a6c632c4b10ce22c345d13f39f01c52ac22ff64e7c48f6",
+    "main_exclusion": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+    "combined_source_ancestry_intersection": []
+  },
+  "disposition": {
+    "historical_source_preservation": true,
+    "active_workflow_installed": false,
+    "original_workflow_executed": false,
+    "remote_writes_performed_by_review": false,
+    "current_qualification_granted": false,
+    "active_gate_states_preserved": [
+      {
+        "path": ".github/workflows/Dockerfile.bazel",
+        "state": [
+          "100644",
+          "blob",
+          "51c199dcc3d8928d742e6b9a75ed55c7cee7aa25"
+        ]
+      },
+      {
+        "path": ".github/workflows/bazel.yml",
+        "state": [
+          "100644",
+          "blob",
+          "f5def0a018571fe53f7db2b2a71510a81943f1e8"
+        ]
+      },
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "state": [
+          "100644",
+          "blob",
+          "9c5b43d5e906e1be601a1f4bb8ea26fe5fbe57ce"
+        ]
+      },
+      {
+        "path": ".github/workflows/hepta-architecture-convergence.yml",
+        "state": [
+          "100644",
+          "blob",
+          "aadb637de4d5e402213eba45815bfab08d771449"
+        ]
+      }
+    ]
+  }
+}

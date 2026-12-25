@@ -30,6 +30,13 @@ use std::sync::Mutex;
 #[path = "authority_lease_windows.rs"]
 mod windows;
 
+#[path = "authority_lease_revoke.rs"]
+mod revoke;
+
+#[path = "authority_lease_pair_boundary.rs"]
+mod pair_boundary;
+pub use pair_boundary::AuthorityLeaseRetirement;
+
 const LEASE_SCHEMA_VERSION: u32 = 1;
 const STORE_SCHEMA_VERSION: u32 = 2;
 pub const MAX_AUTHORITY_LEASES: usize = 16_384;
@@ -366,7 +373,8 @@ impl AuthorityLeaseRegistry {
     /// Create or replace one lease using owner CAS. New leases use
     /// `expected_revision == 0` and `lease.revision == 1`. Replacements must
     /// advance the existing lease revision by exactly one. Revoked lease IDs
-    /// cannot be resurrected inside the same authority epoch.
+    /// cannot be resurrected inside the same authority epoch. Identical retries
+    /// must retain the original expected predecessor revision.
     pub fn put_lease(
         &self,
         lease: AuthorityLease,
@@ -397,13 +405,16 @@ impl AuthorityLeaseRegistry {
             }
             Some(current) => {
                 if current == &lease {
+                    if lease.revision.checked_sub(/*rhs*/ 1) != Some(expected_revision) {
+                        return Err(AuthorityLeaseError::RevisionMismatch);
+                    }
                     return Ok(AuthorityLeaseReadV1 {
                         lease,
                         store_revision: state.store_revision,
                     });
                 }
                 if current.revision != expected_revision
-                    || lease.revision != expected_revision.saturating_add(1)
+                    || expected_revision.checked_add(/*rhs*/ 1) != Some(lease.revision)
                 {
                     return Err(AuthorityLeaseError::RevisionMismatch);
                 }
@@ -461,52 +472,14 @@ impl AuthorityLeaseRegistry {
         expected_revision: u64,
         reason_sha256: [u8; 32],
     ) -> Result<RevocationReceipt, AuthorityLeaseError> {
-        if !identifier(lease_id) || reason_sha256 == [0; 32] {
-            return Err(AuthorityLeaseError::InvalidRevocation);
-        }
-        let revoked_at_unix_ms = self.0.clock.now_unix_ms().map_err(map_trust_error)?;
-        if revoked_at_unix_ms == 0 {
-            return Err(AuthorityLeaseError::InvalidRevocation);
-        }
-        let mut state = self.lock_state()?;
-        if let Some(existing) = state.revocations.get(lease_id) {
-            if existing.lease_revision == expected_revision.saturating_add(1)
-                && existing.reason_sha256 == reason_sha256
-            {
-                return Ok(receipt(existing, expected_revision));
-            }
-            return Err(AuthorityLeaseError::Revoked);
-        }
-        if state.revocations.len() >= MAX_CAPABILITY_REVOCATIONS {
-            return Err(AuthorityLeaseError::CapacityExceeded);
-        }
-        let current = state
-            .leases
-            .get(lease_id)
-            .cloned()
-            .ok_or(AuthorityLeaseError::LeaseNotFound)?;
-        if current.revision != expected_revision {
-            return Err(AuthorityLeaseError::RevisionMismatch);
-        }
-        let lease_revision = next_revision(current.revision)?;
-        let mut next = state.clone();
-        next.store_revision = next_revision(next.store_revision)?;
-        let mut revoked_lease = current;
-        revoked_lease.revision = lease_revision;
-        next.leases.insert(lease_id.to_owned(), revoked_lease);
-        let revocation = CapabilityRevocation {
-            schema_version: LEASE_SCHEMA_VERSION,
-            lease_id: lease_id.to_owned(),
-            authority_epoch: next.authority_epoch,
-            lease_revision,
-            store_revision: next.store_revision,
+        revoke::selected(
+            self,
+            lease_id,
+            expected_revision,
             reason_sha256,
-            revoked_at_unix_ms,
-        };
-        next.revocations
-            .insert(lease_id.to_owned(), revocation.clone());
-        self.persist_or_fence(&mut state, next)?;
-        Ok(receipt(&revocation, expected_revision))
+            revoke::Deadline::Unbounded,
+            /*expected_original*/ None,
+        )
     }
 
     /// Remove expired, unrevoked leases in a bounded online batch. Revocation
@@ -1120,6 +1093,8 @@ fn open_private(directory: &File, name: &str, access: Access) -> Result<File, Au
         Access::Read => OFlags::RDONLY,
         Access::Create => OFlags::RDWR | OFlags::CREATE,
     } | OFlags::NOFOLLOW
+        // Reject non-regular endpoints at the descriptor check without blocking.
+        | OFlags::NONBLOCK
         | OFlags::CLOEXEC;
     let file: File = rustix::fs::openat(directory, name, flags, Mode::RUSR | Mode::WUSR)
         .map_err(|_| AuthorityLeaseError::Unavailable)?
@@ -1280,7 +1255,7 @@ mod tests {
         let registry = AuthorityLeaseRegistry::open_state_dir_with_clock(
             directory.path(),
             "security-authority".into(),
-            AuthorityLeaseFrontier::for_empty_epoch(7).unwrap(),
+            AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 7).unwrap(),
             Arc::new(FixedClock(2_000)),
         )
         .unwrap();
@@ -1312,14 +1287,22 @@ mod tests {
     #[test]
     fn lease_is_durable_verified_and_cas_revoked() {
         let (registry, directory) = fixture();
-        registry.put_lease(lease(), 0).unwrap();
+        registry
+            .put_lease(lease(), /*expected_revision*/ 0)
+            .unwrap();
         let verifier = registry.verifier();
-        let token = verifier.verify_use("lease-one", 1, &binding()).unwrap();
+        let token = verifier
+            .verify_use("lease-one", /*expected_revision*/ 1, &binding())
+            .unwrap();
         assert_eq!(verifier.with_verified_use(token, &binding(), || 7), Ok(7));
-        let receipt = registry.revoke("lease-one", 1, [9; 32]).unwrap();
+        let receipt = registry
+            .revoke("lease-one", /*expected_revision*/ 1, [9; 32])
+            .unwrap();
         assert_eq!(receipt.lease_revision, 2);
         assert_eq!(
-            verifier.verify_use("lease-one", 2, &binding()).unwrap_err(),
+            verifier
+                .verify_use("lease-one", /*expected_revision*/ 2, &binding())
+                .unwrap_err(),
             AuthorityLeaseError::Revoked
         );
         let frontier = registry.frontier().unwrap();
@@ -1337,9 +1320,13 @@ mod tests {
     #[test]
     fn verified_use_witness_binds_current_lease_and_store_revision() {
         let (registry, _directory) = fixture();
-        let written = registry.put_lease(lease(), 0).unwrap();
+        let written = registry
+            .put_lease(lease(), /*expected_revision*/ 0)
+            .unwrap();
         let verifier = registry.verifier();
-        let token = verifier.verify_use("lease-one", 1, &binding()).unwrap();
+        let token = verifier
+            .verify_use("lease-one", /*expected_revision*/ 1, &binding())
+            .unwrap();
         let (value, witness) =
             deliver_authority_lease_with_witness(&verifier, token, &binding(), || 13).unwrap();
         assert_eq!(value, 13);
@@ -1361,14 +1348,20 @@ mod tests {
     #[test]
     fn verified_use_releases_owner_lock_before_consumer_code() {
         let (registry, _directory) = fixture();
-        registry.put_lease(lease(), 0).unwrap();
+        registry
+            .put_lease(lease(), /*expected_revision*/ 0)
+            .unwrap();
         let verifier = registry.verifier();
-        let token = verifier.verify_use("lease-one", 1, &binding()).unwrap();
+        let token = verifier
+            .verify_use("lease-one", /*expected_revision*/ 1, &binding())
+            .unwrap();
         let (tx, rx) = mpsc::channel();
         let expected = binding();
         std::thread::spawn(move || {
             let result = verifier.with_verified_use(token, &expected, || {
-                registry.revoke("lease-one", 1, [8; 32]).unwrap();
+                registry
+                    .revoke("lease-one", /*expected_revision*/ 1, [8; 32])
+                    .unwrap();
                 7
             });
             let _ = tx.send(result);
@@ -1383,14 +1376,18 @@ mod tests {
     #[test]
     fn dispatch_boundary_serializes_revocation_until_local_entry_returns() {
         let (registry, _directory) = fixture();
-        registry.put_lease(lease(), 0).unwrap();
+        registry
+            .put_lease(lease(), /*expected_revision*/ 0)
+            .unwrap();
         let verifier = registry.verifier();
-        let token = verifier.verify_use("lease-one", 1, &binding()).unwrap();
+        let token = verifier
+            .verify_use("lease-one", /*expected_revision*/ 1, &binding())
+            .unwrap();
         let (entered_tx, entered_rx) = mpsc::channel();
         let (revoked_tx, revoked_rx) = mpsc::channel();
         std::thread::spawn(move || {
             entered_rx.recv().unwrap();
-            let result = registry.revoke("lease-one", 1, [8; 32]);
+            let result = registry.revoke("lease-one", /*expected_revision*/ 1, [8; 32]);
             let _ = revoked_tx.send(result);
         });
 
@@ -1417,11 +1414,15 @@ mod tests {
     #[test]
     fn stale_cas_and_binding_drift_fail_closed() {
         let (registry, _directory) = fixture();
-        registry.put_lease(lease(), 0).unwrap();
+        registry
+            .put_lease(lease(), /*expected_revision*/ 0)
+            .unwrap();
         let mut replacement = lease();
         replacement.revision = 2;
         assert_eq!(
-            registry.put_lease(replacement, 99).unwrap_err(),
+            registry
+                .put_lease(replacement, /*expected_revision*/ 99)
+                .unwrap_err(),
             AuthorityLeaseError::RevisionMismatch
         );
         let mut wrong = binding();
@@ -1429,7 +1430,7 @@ mod tests {
         assert_eq!(
             registry
                 .verifier()
-                .verify_use("lease-one", 1, &wrong)
+                .verify_use("lease-one", /*expected_revision*/ 1, &wrong)
                 .unwrap_err(),
             AuthorityLeaseError::BindingMismatch
         );
@@ -1438,13 +1439,19 @@ mod tests {
     #[test]
     fn token_is_invalidated_by_lease_replacement() {
         let (registry, _directory) = fixture();
-        registry.put_lease(lease(), 0).unwrap();
+        registry
+            .put_lease(lease(), /*expected_revision*/ 0)
+            .unwrap();
         let verifier = registry.verifier();
-        let token = verifier.verify_use("lease-one", 1, &binding()).unwrap();
+        let token = verifier
+            .verify_use("lease-one", /*expected_revision*/ 1, &binding())
+            .unwrap();
         let mut replacement = lease();
         replacement.revision = 2;
         replacement.expires_at_unix_ms = 40_000;
-        registry.put_lease(replacement, 1).unwrap();
+        registry
+            .put_lease(replacement, /*expected_revision*/ 1)
+            .unwrap();
         assert_eq!(
             verifier
                 .with_verified_use(token, &binding(), || ())
@@ -1456,13 +1463,21 @@ mod tests {
     #[test]
     fn revoke_retry_reuses_server_owned_timestamp() {
         let (registry, _directory) = fixture();
-        registry.put_lease(lease(), 0).unwrap();
-        let first = registry.revoke("lease-one", 1, [9; 32]).unwrap();
-        let retry = registry.revoke("lease-one", 1, [9; 32]).unwrap();
+        registry
+            .put_lease(lease(), /*expected_revision*/ 0)
+            .unwrap();
+        let first = registry
+            .revoke("lease-one", /*expected_revision*/ 1, [9; 32])
+            .unwrap();
+        let retry = registry
+            .revoke("lease-one", /*expected_revision*/ 1, [9; 32])
+            .unwrap();
         assert_eq!(first, retry);
         assert_eq!(first.revoked_at_unix_ms, 2_000);
         assert_eq!(
-            registry.revoke("lease-one", 1, [10; 32]).unwrap_err(),
+            registry
+                .revoke("lease-one", /*expected_revision*/ 1, [10; 32])
+                .unwrap_err(),
             AuthorityLeaseError::Revoked
         );
     }
@@ -1472,8 +1487,10 @@ mod tests {
         let (registry, _directory) = fixture();
         let mut expired = lease();
         expired.expires_at_unix_ms = 1_500;
-        registry.put_lease(expired, 0).unwrap();
-        assert_eq!(registry.prune_expired_leases(1), Ok(1));
+        registry
+            .put_lease(expired, /*expected_revision*/ 0)
+            .unwrap();
+        assert_eq!(registry.prune_expired_leases(/*max_to_prune*/ 1), Ok(1));
         assert!(
             registry
                 .verifier()
@@ -1491,29 +1508,35 @@ mod tests {
         let (registry, _directory) = fixture();
         let mut expired = lease();
         expired.expires_at_unix_ms = 1_500;
-        registry.put_lease(expired, 0).unwrap();
-        assert_eq!(registry.prune_expired_leases(1), Ok(1));
+        registry
+            .put_lease(expired, /*expected_revision*/ 0)
+            .unwrap();
+        assert_eq!(registry.prune_expired_leases(/*max_to_prune*/ 1), Ok(1));
 
         let stale = lease();
         assert_eq!(
-            registry.put_lease(stale, 0).unwrap_err(),
+            registry
+                .put_lease(stale, /*expected_revision*/ 0)
+                .unwrap_err(),
             AuthorityLeaseError::RevisionMismatch
         );
 
         let mut successor = lease();
         successor.revision = 2;
-        registry.put_lease(successor, 1).unwrap();
+        registry
+            .put_lease(successor, /*expected_revision*/ 1)
+            .unwrap();
         assert_eq!(
             registry
                 .verifier()
-                .verify_use("lease-one", 1, &binding())
+                .verify_use("lease-one", /*expected_revision*/ 1, &binding())
                 .unwrap_err(),
             AuthorityLeaseError::RevisionMismatch
         );
         assert!(
             registry
                 .verifier()
-                .verify_use("lease-one", 2, &binding())
+                .verify_use("lease-one", /*expected_revision*/ 2, &binding())
                 .is_ok()
         );
     }
@@ -1523,22 +1546,26 @@ mod tests {
         let (registry, _directory) = fixture();
         let mut expired = lease();
         expired.expires_at_unix_ms = 1_500;
-        registry.put_lease(expired, 0).unwrap();
-        assert_eq!(registry.prune_expired_leases(1), Ok(1));
+        registry
+            .put_lease(expired, /*expected_revision*/ 0)
+            .unwrap();
+        assert_eq!(registry.prune_expired_leases(/*max_to_prune*/ 1), Ok(1));
 
         let before = registry.frontier().unwrap();
-        registry.advance_epoch(before.store_revision, 8).unwrap();
+        registry
+            .advance_epoch(before.store_revision, /*new_authority_epoch*/ 8)
+            .unwrap();
 
         let mut fresh = lease();
         fresh.authority_epoch = 8;
         fresh.revision = 1;
         fresh.issued_at_unix_ms = 1_000;
         fresh.expires_at_unix_ms = 30_000;
-        registry.put_lease(fresh, 0).unwrap();
+        registry.put_lease(fresh, /*expected_revision*/ 0).unwrap();
         assert!(
             registry
                 .verifier()
-                .verify_use("lease-one", 1, &binding())
+                .verify_use("lease-one", /*expected_revision*/ 1, &binding())
                 .is_ok()
         );
     }
@@ -1620,7 +1647,7 @@ mod tests {
         let directory = tempfile::tempdir().unwrap();
         std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700)).unwrap();
         let frontier_store = Arc::new(MemoryFrontierStore(Mutex::new(
-            AuthorityLeaseFrontier::for_empty_epoch(7).unwrap(),
+            AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 7).unwrap(),
         )));
         let registry = AuthorityLeaseRegistry::open_state_dir_with_trust(
             directory.path(),
@@ -1630,7 +1657,9 @@ mod tests {
         )
         .unwrap();
         let initial = std::fs::read(directory.path().join("authority-leases.json")).unwrap();
-        registry.put_lease(lease(), 0).unwrap();
+        registry
+            .put_lease(lease(), /*expected_revision*/ 0)
+            .unwrap();
         assert_eq!(
             frontier_store.load("security-authority").unwrap(),
             registry.frontier().unwrap()
@@ -1654,7 +1683,7 @@ mod tests {
         let directory = tempfile::tempdir().unwrap();
         std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700)).unwrap();
         let frontier_store = Arc::new(MemoryFrontierStore(Mutex::new(
-            AuthorityLeaseFrontier::for_empty_epoch(7).unwrap(),
+            AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 7).unwrap(),
         )));
         let registry = AuthorityLeaseRegistry::open_state_dir_with_trust(
             directory.path(),
@@ -1666,7 +1695,9 @@ mod tests {
 
         std::fs::create_dir(directory.path().join("authority-leases.next")).unwrap();
         assert_eq!(
-            registry.put_lease(lease(), 0).unwrap_err(),
+            registry
+                .put_lease(lease(), /*expected_revision*/ 0)
+                .unwrap_err(),
             AuthorityLeaseError::Unavailable
         );
         assert_eq!(
@@ -1693,7 +1724,9 @@ mod tests {
     #[test]
     fn external_frontier_detects_old_snapshot_and_missing_store_reset() {
         let (registry, directory) = fixture();
-        registry.put_lease(lease(), 0).unwrap();
+        registry
+            .put_lease(lease(), /*expected_revision*/ 0)
+            .unwrap();
         let frontier = registry.frontier().unwrap();
         drop(registry);
         let bytes = std::fs::read(directory.path().join("authority-leases.json")).unwrap();
@@ -1727,9 +1760,13 @@ mod tests {
     #[test]
     fn epoch_rollover_is_durable_and_clears_bounded_history() {
         let (registry, _directory) = fixture();
-        registry.put_lease(lease(), 0).unwrap();
+        registry
+            .put_lease(lease(), /*expected_revision*/ 0)
+            .unwrap();
         let before = registry.frontier().unwrap();
-        let after = registry.advance_epoch(before.store_revision, 8).unwrap();
+        let after = registry
+            .advance_epoch(before.store_revision, /*new_authority_epoch*/ 8)
+            .unwrap();
         assert_eq!(after.authority_epoch, 8);
         assert!(registry.read_lease("lease-one").unwrap().is_none());
         assert_eq!(registry.capacity().unwrap().leases, 0);
@@ -1739,3 +1776,11 @@ mod tests {
 #[cfg(all(test, any(unix, windows)))]
 #[path = "authority_lease_entry_clock_tests.rs"]
 mod entry_clock_tests;
+
+#[cfg(all(test, any(unix, windows)))]
+#[path = "authority_lease_cas_retry_tests.rs"]
+mod cas_retry_tests;
+
+#[cfg(all(test, unix))]
+#[path = "authority_lease_storage_tests.rs"]
+mod storage_tests;

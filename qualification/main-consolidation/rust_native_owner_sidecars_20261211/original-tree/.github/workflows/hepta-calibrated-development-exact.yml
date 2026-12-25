@@ -1,0 +1,125 @@
+name: Exact calibrated router development qualification
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/hepta-calibrated-development-exact.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-calibrated-development-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  native-development:
+    if: github.head_ref == 'research/continuous-router-development-ci-20261201-d965'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_SOURCE: "30d4f13e517ffad9e72efd46b8f63c6517e74250"
+      WORKFLOW_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Checkout the fixed qualified source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 30d4f13e517ffad9e72efd46b8f63c6517e74250
+          path: source
+          fetch-depth: 12
+          persist-credentials: false
+      - name: Checkout the original published experiment
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 544d1246e1835ca5a9ed9cc5aacbc2d056fd32b4
+          path: evidence
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: qualification/digits-cauchy-results-20261201
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+          components: rustfmt,clippy
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0,nextest@0.9.152
+      - name: Verify every original archived execution and prediction relation
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,shutil,subprocess,time
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"hepta-calibrated-development-preparation"
+          root.mkdir(exist_ok=False)
+          workspace=pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          source=workspace/"source"
+          evidence=workspace/"evidence"
+          source_head=subprocess.check_output(["git","rev-parse","HEAD"],cwd=source,text=True).strip()
+          evidence_head=subprocess.check_output(["git","rev-parse","HEAD"],cwd=evidence,text=True).strip()
+          if source_head!="30d4f13e517ffad9e72efd46b8f63c6517e74250" or evidence_head!="544d1246e1835ca5a9ed9cc5aacbc2d056fd32b4":
+              raise RuntimeError("exact source/evidence checkout")
+          if subprocess.check_output(["git","status","--porcelain"],cwd=source):
+              raise RuntimeError("qualification source dirty")
+          directory=evidence/"qualification/digits-cauchy-results-20261201"
+          archive=directory/"complete-kernel-router-evidence.tar.xz"
+          raw=archive.read_bytes()
+          digest=hashlib.sha256(raw).hexdigest()
+          if len(raw)!=3170924 or digest!="bc5dcff3d1933ca6b22327bae5ec2bf0624d49dd1b7fc7abde4c9393369e8442":
+              raise RuntimeError("original whole archive identity")
+          for name in ["PACKAGING.json","recover_verify.py"]:
+              shutil.copyfile(directory/name,root/name)
+          binding=dict(qualified_source=source_head,evidence_source=evidence_head,
+              workflow_head=os.environ["WORKFLOW_HEAD"],workflow_run=os.environ["GITHUB_RUN_ID"],
+              workflow_attempt=os.environ["GITHUB_RUN_ATTEMPT"],archive_sha256=digest,archive_bytes=len(raw),
+              separate_host_execution=True,unknown_desktop_launch_not_reclassified=True,final_source_read=False)
+          (root/"BINDING.json").write_text(json.dumps(binding,indent=2)+"\n")
+          started=time.perf_counter()
+          with (root/"RECOVERY.log").open("xb") as log:
+              result=subprocess.run(["python3","-B",str(directory/"recover_verify.py"),str(archive),
+                  str(directory/"PACKAGING.json"),str(pathlib.Path(os.environ["RUNNER_TEMP"])/"hepta-calibrated-prior-recovered")],
+                  stdout=log,stderr=subprocess.STDOUT,timeout=60)
+          (root/"RECOVERY_RECEIPT.json").write_text(json.dumps(dict(exit_code=result.returncode,
+              wall_seconds=time.perf_counter()-started,native_model_executed=False,final_source_read=False),indent=2)+"\n")
+          print((root/"RECOVERY.log").read_text(),flush=True)
+          result.check_returncode()
+          PY
+      - name: Run original native controls and development-only calibration
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/hepta-calibrated-native-target
+        working-directory: source
+        run: >-
+          python3 -B qualification/dense-calibrated-router-20261201/run_qualification.py
+          --stage development
+          --prior-execution "$RUNNER_TEMP/hepta-calibrated-prior-recovered/local/EXECUTION"
+          --output "$RUNNER_TEMP/hepta-calibrated-development"
+      - name: Preserve the actual compiled executable
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,shutil
+          temporary=pathlib.Path(os.environ["RUNNER_TEMP"])
+          root=temporary/"hepta-calibrated-development-preparation"
+          root.mkdir(exist_ok=True)
+          binary=temporary/"hepta-calibrated-native-target/release/examples/digits_kernel_router"
+          if binary.is_file():
+              raw=binary.read_bytes()
+              if len(raw)>128*1024*1024:
+                  raise RuntimeError("native ELF bound")
+              destination=root/"native";destination.mkdir(exist_ok=True)
+              shutil.copyfile(binary,destination/"digits_kernel_router")
+              (root/"PRESERVED_ELF.json").write_text(json.dumps(dict(bytes=len(raw),
+                  sha256=hashlib.sha256(raw).hexdigest(),qualified_source="30d4f13e517ffad9e72efd46b8f63c6517e74250"),indent=2)+"\n")
+          PY
+      - name: Preserve complete source, failures, costs, native outputs and executable
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-calibrated-development-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hepta-calibrated-development/
+            ${{ runner.temp }}/hepta-calibrated-development-preparation/
+          if-no-files-found: error
+          retention-days: 30

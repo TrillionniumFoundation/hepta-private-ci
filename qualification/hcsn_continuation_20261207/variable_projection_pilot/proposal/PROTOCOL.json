@@ -1,0 +1,94 @@
+{
+  "name": "raw-cap complete-law variable projection pilot",
+  "version": 1,
+  "source_sha256": {
+    "model.py": "b647e64307c545197bc5ce32c0d48fce6e2df900aacb5b7f23e296a1a3b0c353",
+    "geometry.npz": "ef269b1af65d381b9471a59d25712c07478d3bc70ab553ef46c34c8fbe0af1a7"
+  },
+  "training_program_sha256": "e492fe07a191ec9948de8f44b27cb671b6c751bd374f631df44370550c214676",
+  "arms": [
+    "moving_boundary",
+    "current_control"
+  ],
+  "methods": [
+    "varpro",
+    "joint"
+  ],
+  "initialization_seeds": [
+    972211,
+    972217,
+    972223
+  ],
+  "train_seeds": [
+    973211,
+    973217,
+    973223
+  ],
+  "validation_seeds": [
+    974211,
+    974217,
+    974223
+  ],
+  "test_population_seeds": [
+    975509,
+    975521
+  ],
+  "qualification_seed": 972099,
+  "train_latent_examples": 128,
+  "validation_latent_examples": 64,
+  "test_latent_examples_per_population": 256,
+  "views": [
+    "id",
+    "amplitude",
+    "timing",
+    "noise",
+    "half_step",
+    "quarter_step"
+  ],
+  "time_steps": [
+    0.025,
+    0.025,
+    0.025,
+    0.025,
+    0.0125,
+    0.00625
+  ],
+  "views_are_independent_labels": false,
+  "B": 1000.0,
+  "raw_ridge": 1e-10,
+  "epochs": 80,
+  "objective": "0.5 mean squared error over six equally weighted views + 0.5 raw_ridge ||raw_head||^2",
+  "normalization": "Fixed initial six-view training mean only; unit scale; no learned feature scaling",
+  "head_initialization": "Same exact constrained training solve for both methods",
+  "joint_head_coordinates": "v=raw_head/B; projected unit ball after each Adam step",
+  "hidden_optimizer": {
+    "method": "Adam",
+    "rate": 0.003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08,
+    "group_norm_clip": 1.0
+  },
+  "joint_head_optimizer": "Same Adam settings, independent v/offset group clipping",
+  "checkpoints": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80
+  ],
+  "selection": "Earliest minimum of worst six-view validation NMSE; no test selection",
+  "quality_target": "Worst validation NMSE <= 0.40; report first checkpoint time or not reached",
+  "readout_dimension": 12,
+  "hidden_parameters": 148,
+  "total_parameters_joint": 161,
+  "explicit_query_feature_expansion": false,
+  "qualification": "Readout KKT and active/inactive caps; full-law envelope directional differences with re-solved inner heads; feasible joint projection",
+  "costs": "Feature passes, SVD/secular solves, complete forward+adjoint, optimizer, checkpoint/diagnostic work and whole wall time retained",
+  "failure_policy": "All twelve attempts retained; failed qualification blocks fitting; no silent retry",
+  "fit_or_holdout_generated_by_sealing": false
+}

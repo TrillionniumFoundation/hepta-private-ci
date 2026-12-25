@@ -1,0 +1,34 @@
+--- v1/analyze_once.py
++++ v2/analyze_once.py
+@@ -245,13 +245,14 @@
+     children = resource.getrusage(resource.RUSAGE_CHILDREN)
+     cpu = usage.ru_utime + usage.ru_stime
+     wall = time.monotonic() - start
+-    need(cpu <= 5 and wall <= 10 and children.ru_utime + children.ru_stime == 0,
+-         'successful whole-process CPU snapshot and no children')
++    cost_passes = cpu <= 5 and wall <= 10 and children.ru_utime + children.ru_stime == 0
+     result = {'schema': 'hepta.three-q-bias.exact-restricted-family.v1',
+-              'status': 'COMPLETE_ALL_SIX_FIXED_EXACT_CASES', 'cases': cases,
++              'status': 'COMPLETE_ALL_SIX_FIXED_EXACT_CASES' if cost_passes else 'COMPLETE_CASES_RESOURCE_GATE_FAILED', 'cases': cases,
+               'work': work, 'source': protocol['source'], 'protocol': protocol_identity,
+               'inputs': inputs, 'CPU_seconds_through_snapshot': cpu,
+               'main_wall_seconds_through_snapshot': wall,
++              'children_CPU_seconds_through_snapshot': children.ru_utime + children.ru_stime,
++              'successful_cost_gate_passed': cost_passes,
+               'cost_scope': 'CPU includes interpreter imports; main-entry wall excludes startup; final bounded JSON/readback/fsync only excluded.',
+               'new_NN_DP_QR_gradient_entropy': 0, 'new_checkpoints_created': 0,
+               'all_graphs_previously_seen_development': True,
+@@ -262,9 +263,11 @@
+     os.close(directory)
+     signal.alarm(0)
+     print(json.dumps({'status': result['status'], 'result': pin(output / 'RESULT.json'),
+-                      'cost_CPU_snapshot': cpu, 'work': work,
++                      'cost_CPU_snapshot': cpu, 'cost_main_wall_snapshot': wall,
++                      'cost_children_CPU_snapshot': children.ru_utime + children.ru_stime, 'work': work,
+                       'case_statuses': [{'name': x['name'], 'clearance': x['clearance'], 'status': x['status']}
+-                                        for x in cases]}))
++                                        for x in cases]}), flush=True)
++    need(cost_passes, 'same successful resource gate failed; all six results and observed costs preserved')
+ 
+ 
+ if __name__ == '__main__':

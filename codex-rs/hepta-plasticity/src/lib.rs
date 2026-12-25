@@ -12,9 +12,19 @@ mod cell_split;
 mod cell_split_candidate;
 mod cell_split_topology;
 pub mod coverage_v1;
+mod differentiation_demand;
+mod differentiation_observations;
+mod differentiation_plan;
+mod differentiation_study;
+mod differentiation_topology;
+mod differentiation_types;
 mod durable_registry;
+/// Original Source16d generator and exact-policy coverage protocol.
+/// Its nominal types are separate from the default Current generator.
+pub mod generator_source16d_v3;
 mod generator_v3;
 mod legacy;
+mod memory_budget;
 mod parameter_mutation_policy_v1;
 mod parameter_v2;
 mod registry;
@@ -53,6 +63,37 @@ pub use cell_split_candidate::propose_cell_split_candidate_v1;
 pub use cell_split_candidate::verify_cell_split_candidate_v1;
 pub use cell_split_topology::CellSplitTopologyCandidateErrorV1;
 pub use cell_split_topology::CellSplitTopologyCandidateV1;
+pub use differentiation_demand::DifferentiationDemandAssessmentV1;
+pub use differentiation_demand::DifferentiationDemandCaseV1;
+pub use differentiation_demand::DifferentiationDemandWindowV1;
+pub use differentiation_demand::assess_differentiation_demand_v1;
+pub use differentiation_observations::DifferentiationArmObservationV1;
+pub use differentiation_observations::DifferentiationCandidateV1;
+pub use differentiation_observations::DifferentiationCostReadingV1;
+pub use differentiation_observations::DifferentiationCostsV1;
+pub use differentiation_observations::DifferentiationMigrationObservationV1;
+pub use differentiation_observations::DifferentiationStudyObservationV1;
+pub use differentiation_observations::DifferentiationTaskObservationV1;
+pub use differentiation_observations::DifferentiationTaskStatusV1;
+pub use differentiation_plan::freeze_differentiation_plan_v1;
+pub use differentiation_study::DifferentiationStudyReceiptV1;
+pub use differentiation_study::evaluate_differentiation_study_v1;
+pub use differentiation_topology::propose_differentiation_topology_v1;
+pub use differentiation_topology::validate_differentiation_topology_binding_v1;
+pub use differentiation_types::DifferentiationActorV1;
+pub use differentiation_types::DifferentiationActorsV1;
+pub use differentiation_types::DifferentiationArmV1;
+pub use differentiation_types::DifferentiationConclusionV1;
+pub use differentiation_types::DifferentiationDemandPolicyV1;
+pub use differentiation_types::DifferentiationDiagnosisV1;
+pub use differentiation_types::DifferentiationErrorV1;
+pub use differentiation_types::DifferentiationHoldReasonV1;
+pub use differentiation_types::DifferentiationParentV1;
+pub use differentiation_types::DifferentiationPlanRequestV1;
+pub use differentiation_types::DifferentiationPlanV1;
+pub use differentiation_types::DifferentiationRetentionPanelV1;
+pub use differentiation_types::DifferentiationStudyPolicyV1;
+pub use differentiation_types::DifferentiationTriggerV1;
 pub use durable_registry::DurableProposalAppendReceiptV1;
 pub use durable_registry::DurableProposalRegistry;
 pub use durable_registry::DurableProposalRegistryError;
@@ -71,6 +112,15 @@ pub use generator_v3::generator_coverage_signing_payload_v1;
 pub use generator_v3::parameter_generator_signing_payload_v3;
 pub use generator_v3::verify_generated_parameter_candidates_v3;
 pub use generator_v3::verify_generator_coverage_receipt_v1;
+pub use memory_budget::MemoryStructureBudgetErrorV1;
+pub use memory_budget::MemoryStructureBudgetV1;
+pub use memory_budget::MemoryStructureCostV1;
+pub use memory_budget::MemoryStructureDecisionV1;
+pub use memory_budget::MemoryStructureKeepReasonV1;
+pub use memory_budget::MemoryStructureMeasurementV1;
+pub use memory_budget::MemoryStructureRoleV1;
+pub use memory_budget::evaluate_memory_structure_v1;
+pub use memory_budget::propose_memory_structure_v1;
 pub use parameter_mutation_policy_v1::ParameterMutationPolicyErrorV1;
 pub use parameter_mutation_policy_v1::ParameterMutationPolicyV1;
 pub use parameter_mutation_policy_v1::ParameterMutationRuleV1;
@@ -208,3 +258,33 @@ mod tests;
 #[cfg(test)]
 #[path = "cell_split_topology_tests.rs"]
 mod cell_split_topology_tests;
+
+#[cfg(test)]
+mod robustness_tests;
+
+mod parameter_admission_v1;
+mod parameter_material_wire;
+mod parameter_materials;
+mod parameter_profile_wire_v3;
+pub use parameter_admission_v1::PlasticityAdmissionEvidenceV1;
+pub use parameter_admission_v1::no_change_disposition_signing_payload_v1;
+pub use parameter_admission_v1::plasticity_admission_signing_payload_v1;
+pub use parameter_material_wire::ParameterMaterialCodecErrorV1;
+pub use parameter_materials::MAX_PARAMETER_ROLE_MATERIAL_BYTES_V1;
+pub use parameter_materials::decode_parameter_generator_profile_body_prefix_v3;
+pub use parameter_materials::decode_plasticity_admission_body_prefix_v1;
+pub use parameter_materials::decode_untrusted_parameter_generator_profile_v3;
+pub use parameter_materials::decode_untrusted_plasticity_admission_v1;
+pub use parameter_materials::encode_parameter_generator_profile_body_v3;
+pub use parameter_materials::encode_plasticity_admission_body_v1;
+pub use parameter_materials::encode_untrusted_parameter_generator_profile_v3;
+pub use parameter_materials::encode_untrusted_plasticity_admission_v1;
+
+pub use parameter_admission_v1::ParameterAdmissionBindingErrorV1;
+pub use parameter_admission_v1::validate_parameter_admission_binding_v1;
+
+#[cfg(test)]
+mod differentiation_test_support;
+
+#[cfg(test)]
+mod generator_source_profile_tests;

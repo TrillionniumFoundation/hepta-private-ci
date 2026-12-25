@@ -1908,6 +1908,12 @@ impl ContextDeliveryReceiptV2 {
         self.revocation_epoch
     }
 
+    /// Time attested by the provider delivery verifier.
+    #[must_use]
+    pub const fn provider_recorded_at_unix_ms(&self) -> u64 {
+        self.provider_recorded_at_unix_ms
+    }
+
     #[must_use]
     pub const fn disposition(&self) -> ContextDeliveryDispositionV2 {
         self.disposition
@@ -2371,6 +2377,11 @@ pub enum ContextCompilerV2Error {
     TokenizationItemMismatch(String),
     TokenizerMismatch(String),
     TokenizerProfileMismatch,
+    // Explicit failures from independently pinned tokenizer processes.
+    TokenizerArtifactMismatch,
+    TokenizerTimedOut,
+    TokenizerProtocolInvalid,
+    TokenizerUnavailable,
     ValueOutOfRange(String),
     SecretRejected(String),
     InvalidAdmissionTime(String),
@@ -2495,3 +2506,50 @@ const fn delivery_disposition_code(disposition: ContextDeliveryDispositionV2) ->
 #[cfg(test)]
 #[path = "v2_tests.rs"]
 mod tests;
+
+/// Evidence bindings for one provider delivery observation. Constructing the
+/// request grants no authority; `observe_delivery` validates each binding and
+/// authenticates the receipt through the independently supplied verifier.
+#[derive(Debug)]
+pub struct ContextDeliveryRequestV2<'a> {
+    pub preparation: &'a ContextDeliveryPreparationV2,
+    pub attachment: &'a ContextAttachmentV2,
+    pub serialization: &'a SerializedContextV2,
+    pub profile: &'a ContextModelProfileV2,
+    pub delivery_id: StableId,
+    pub provider_receipt: &'a ProviderInvocationReceipt,
+    pub observed_unix_ms: u64,
+}
+
+/// Observe a grouped delivery request using the current independent verifier.
+/// This adapter changes argument grouping only; it does not create authority.
+pub fn observe_delivery_request_v2(
+    request: ContextDeliveryRequestV2<'_>,
+    delivery_verifier: &impl ContextProviderDeliveryVerifierV2,
+) -> Result<ContextDeliveryReceiptV2, ContextCompilerV2Error> {
+    let ContextDeliveryRequestV2 {
+        preparation,
+        attachment,
+        serialization,
+        profile,
+        delivery_id,
+        provider_receipt,
+        observed_unix_ms,
+    } = request;
+    observe_delivery_with_stamp(
+        preparation,
+        attachment,
+        serialization,
+        profile,
+        ContextDeliveryStampV2 {
+            delivery_id,
+            observed_unix_ms,
+        },
+        provider_receipt,
+        delivery_verifier,
+    )
+}
+
+#[cfg(test)]
+#[path = "v2_source_request_tests.rs"]
+mod source_request_tests;

@@ -1,325 +1,506 @@
 use super::super::Assignment;
 use super::super::InferenceRequest;
 use super::super::Reservation;
+use super::super::neuron::NeuronFeatureBindingV1;
+use super::super::neuron::NeuronFeatureOwnerContextV1;
 use super::*;
-use crate::NeuronFeatureTerminalStatusV1;
-use crate::verify_neuron_feature_receipt_v1;
-use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
-use codex_hepta_types::StableId;
 use std::fs;
+use std::io::Write;
 use std::path::PathBuf;
-use std::sync::atomic::AtomicU64;
-use std::sync::atomic::Ordering;
 
-static NEXT: AtomicU64 = AtomicU64::new(0);
-const Q: i64 = 1 << 24;
-
-fn checked<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
-    result.unwrap_or_else(|error| panic!("{error:?}"))
+struct Fixture {
+    directory: PathBuf,
+    path: PathBuf,
+    dispatch: NeuronFeatureDispatchV1,
+    request: InferenceRequest,
 }
-
-fn d(value: &str) -> Digest32 {
-    Digest32::of_bytes(value.as_bytes())
-}
-
-struct Fixture(PathBuf);
 
 impl Fixture {
     fn new() -> Self {
-        let serial = NEXT.fetch_add(1, Ordering::Relaxed);
-        let path = std::env::temp_dir().join(format!(
-            "hepta-feature-journal-{}-{serial}",
+        let nonce = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .expect("time")
+            .as_nanos();
+        let directory = std::env::temp_dir().join(format!(
+            "hepta-legacy-feature-{}-{nonce}",
             std::process::id()
         ));
-        checked(fs::create_dir(&path));
-        Self(path.join("control"))
+        fs::create_dir(&directory).expect("private fixture directory");
+        let path = directory.join("control.wal");
+        let digest = Digest32::of_bytes;
+        let request = NeuronFeatureRequestV1 {
+            request_id: StableId::new("legacy.feature.1").expect("id"),
+            generation: Generation::new(/*value*/ 3).expect("generation"),
+            model_id: StableId::new("model.1").expect("id"),
+            encoder_digest: digest(b"encoder"),
+            head_digest: digest(b"head"),
+            weights_digest: digest(b"weights"),
+            input_digest: digest(b"input"),
+            feature_vector_q24: vec![1 << 20, -(1 << 19)],
+            expected_output_width: 2,
+        };
+        let runtime_tuple = NeuronModelRuntimeTupleV1 {
+            model_id: request.model_id.clone(),
+            model_manifest_digest: digest(b"manifest"),
+            weights_digest: request.weights_digest,
+            tokenizer_digest: digest(b"tokenizer"),
+            preprocessor_digest: digest(b"preprocessor"),
+            quantization_digest: digest(b"quantization"),
+            runtime_digest: digest(b"runtime"),
+            device_digest: digest(b"device"),
+        };
+        let model_digest = runtime_tuple.model_manifest_digest.to_string();
+        let mut bytes = b"hepta.infer-worker.neuron-feature-request.v1".to_vec();
+        bytes.extend_from_slice(model_digest.as_bytes());
+        for value in [
+            request.encoder_digest,
+            request.head_digest,
+            request.weights_digest,
+            request.input_digest,
+        ] {
+            bytes.extend_from_slice(value.to_string().as_bytes());
+        }
+        bytes.extend_from_slice(&(request.feature_vector_q24.len() as u64).to_be_bytes());
+        for value in &request.feature_vector_q24 {
+            bytes.extend_from_slice(&value.to_be_bytes());
+        }
+        bytes.extend_from_slice(&(request.expected_output_width as u64).to_be_bytes());
+        let control_request = InferenceRequest {
+            request_id: request.request_id.to_string(),
+            principal_id: "principal.1".into(),
+            model_digest,
+            payload_digest: digest(&bytes).to_string(),
+            maximum_tokens: 128,
+            deadline_ms: 10_000,
+            semantic_digest: digest(b"semantic").to_string(),
+        };
+        Self {
+            directory,
+            path,
+            dispatch: NeuronFeatureDispatchV1 {
+                request,
+                runtime_tuple,
+                worker_id: StableId::new("worker.1").expect("id"),
+                control_revision: 3,
+                resource_grant_digest: digest(b"grant"),
+                authority_epoch: 4,
+                admitted_at_ms: 100,
+            },
+            request: control_request,
+        }
     }
 
-    fn open(&self) -> DurableInferenceControl {
-        checked(DurableInferenceControl::open(
-            &self.0, /*capacity*/ 2048,
-        ))
+    fn owner(&self) -> DurableInferenceControl {
+        let mut control = DurableInferenceControl::open(&self.path, /*capacity*/ 32).expect("open");
+        // The older empty prefix is reclaimable; the dependent suffix is not.
+        control
+            .append(&"\n".repeat(8192))
+            .expect("historical padding");
+        control
+            .submit(/*now_ms*/ 100, self.request.clone())
+            .expect("submit");
+        control
+            .reserve(
+                /*now_ms*/ 100,
+                &self.request.request_id,
+                /*expected_revision*/ 1,
+                Reservation {
+                    reservation_id: "reservation.1".into(),
+                    quota_units: 100,
+                    maximum_tokens: 128,
+                    authority_epoch: 4,
+                    valid_until_ms: 11_000,
+                },
+            )
+            .expect("reserve");
+        control
+            .assign(
+                &self.request.request_id,
+                /*expected_revision*/ 2,
+                Assignment {
+                    worker_id: "worker.1".into(),
+                    worker_generation: 3,
+                    assignment_digest: Digest32::of_bytes(b"assignment").to_string(),
+                },
+            )
+            .expect("assign");
+        control
+    }
+
+    fn receipt(&self) -> NeuronFeatureReceiptV1 {
+        crate::build_neuron_feature_receipt_v1(
+            &self.dispatch.request,
+            self.dispatch.runtime_tuple.clone(),
+            crate::NeuronFeatureObservationV1 {
+                encoder_digest: self.dispatch.request.encoder_digest,
+                head_digest: self.dispatch.request.head_digest,
+                drive_q24: vec![1 << 21, 0],
+                prediction_q24: vec![0, 0],
+                observed_memory_bytes: 4096,
+                transient_allocation_bytes: 2048,
+                queue_age_micros: 7,
+                latency_micros: 23,
+                status: NeuronFeatureTerminalStatusV1::Succeeded,
+            },
+        )
+        .expect("observed receipt")
+    }
+
+    fn observation(&self, receipt: &NeuronFeatureReceiptV1) -> TerminalObservation {
+        TerminalObservation {
+            request_id: self.request.request_id.clone(),
+            reservation_id: "reservation.1".into(),
+            worker_id: "worker.1".into(),
+            worker_generation: 3,
+            model_digest: self.request.model_digest.clone(),
+            payload_digest: self.request.payload_digest.clone(),
+            terminal_observed: true,
+            terminal_status: Some(RequestState::Completed),
+            output_digest: Some(receipt.output_digest.to_string()),
+            consumed_tokens: 2,
+            usage_units: 1,
+        }
+    }
+
+    fn append_raw(&self, json: serde_json::Value) {
+        let mut file = fs::OpenOptions::new()
+            .append(true)
+            .open(&self.path)
+            .expect("append history");
+        writeln!(file, "{JOURNAL_PREFIX}{json}").expect("historical frame");
+        file.sync_all().expect("sync");
+    }
+
+    fn legacy_begin(&self) -> serde_json::Value {
+        let request = &self.dispatch.request;
+        let runtime = &self.dispatch.runtime_tuple;
+        serde_json::json!({
+            "kind": "begin",
+            "request": { "request_id": request.request_id.to_string(), "generation": 3,
+                "model_id": request.model_id.to_string(),
+                "digests": [request.encoder_digest.to_string(), request.head_digest.to_string(),
+                    request.weights_digest.to_string(), request.input_digest.to_string()],
+                "features_q24": request.feature_vector_q24, "output_width": 2 },
+            "runtime": { "model_id": runtime.model_id.to_string(),
+                "digests": [runtime.model_manifest_digest.to_string(), runtime.weights_digest.to_string(),
+                    runtime.tokenizer_digest.to_string(), runtime.preprocessor_digest.to_string(),
+                    runtime.quantization_digest.to_string(), runtime.runtime_digest.to_string(), runtime.device_digest.to_string()] },
+            "worker_id": "worker.1", "control_revision": 3,
+            "grant_digest": self.dispatch.resource_grant_digest.to_string(),
+            "authority_epoch": 4, "admitted_at_ms": 100,
+        })
     }
 }
 
 impl Drop for Fixture {
     fn drop(&mut self) {
-        let _ = fs::remove_dir_all(self.0.parent().expect("fixture parent"));
+        fs::remove_dir_all(&self.directory).expect("remove owned fixture");
     }
-}
-
-fn request(name: &str) -> NeuronFeatureRequestV1 {
-    NeuronFeatureRequestV1 {
-        request_id: checked(StableId::new(name)),
-        generation: checked(Generation::new(/*value*/ 1)),
-        model_id: checked(StableId::new("selected-model")),
-        encoder_digest: d("encoder"),
-        head_digest: d("head"),
-        weights_digest: d("weights"),
-        input_digest: d("source-bound-input"),
-        feature_vector_q24: vec![Q, Q / 2],
-        expected_output_width: 2,
-    }
-}
-
-fn runtime() -> NeuronModelRuntimeTupleV1 {
-    NeuronModelRuntimeTupleV1 {
-        model_id: checked(StableId::new("selected-model")),
-        model_manifest_digest: d("manifest"),
-        weights_digest: d("weights"),
-        tokenizer_digest: d("tokenizer"),
-        preprocessor_digest: d("preprocessor"),
-        quantization_digest: d("quantization"),
-        runtime_digest: d("runtime"),
-        device_digest: d("device"),
-    }
-}
-
-fn observation(request: &NeuronFeatureRequestV1) -> NeuronFeatureObservationV1 {
-    NeuronFeatureObservationV1 {
-        encoder_digest: request.encoder_digest,
-        head_digest: request.head_digest,
-        drive_q24: request.feature_vector_q24.iter().map(|x| x / 2).collect(),
-        prediction_q24: vec![0; 2],
-        observed_memory_bytes: 4096,
-        transient_allocation_bytes: 64,
-        queue_age_micros: 7,
-        latency_micros: 19,
-        status: NeuronFeatureTerminalStatusV1::Succeeded,
-    }
-}
-
-fn assign(
-    control: &mut DurableInferenceControl,
-    request: &NeuronFeatureRequestV1,
-) -> Result<(), Error> {
-    let id = request.request_id.as_str();
-    let submitted = control.submit(
-        /*now_ms*/ 10,
-        InferenceRequest {
-            request_id: id.to_string(),
-            principal_id: "principal".into(),
-            model_digest: runtime().model_manifest_digest.to_string(),
-            payload_digest: checked(neuron_feature_request_digest_v1(request)).to_string(),
-            maximum_tokens: 1,
-            deadline_ms: 100,
-            semantic_digest: d(id).to_string(),
-        },
-    )?;
-    let reserved = control.reserve(
-        /*now_ms*/ 10,
-        id,
-        submitted.revision,
-        Reservation {
-            reservation_id: format!("reservation:{id}"),
-            quota_units: 1,
-            maximum_tokens: 1,
-            authority_epoch: 1,
-            valid_until_ms: 100,
-        },
-    )?;
-    control.assign(
-        id,
-        reserved.revision,
-        Assignment {
-            worker_id: "worker".into(),
-            worker_generation: 1,
-            assignment_digest: d("assignment").to_string(),
-        },
-    )?;
-    Ok(())
 }
 
 #[test]
-fn existing_journal_reopens_exact_full_numeric_receipt_without_changing_reservation() {
+fn original_begin_wire_replays_and_full_receipt_survives_compaction() {
     let fixture = Fixture::new();
-    let req = request("run");
-    let mut control = fixture.open();
-    checked(assign(&mut control, &req));
-    let legacy = control.get("run").cloned();
-    drop(control);
-    let mut control = fixture.open();
-    assert_eq!(control.get("run").cloned(), legacy);
-    checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
-    let receipt =
-        checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req)));
-    checked(verify_neuron_feature_receipt_v1(&req, &receipt));
-    assert_eq!(receipt.drive_q24, vec![Q / 2, Q / 4]);
-    let bytes = checked(fs::read(&fixture.0));
+    drop(fixture.owner());
+    fixture.append_raw(fixture.legacy_begin());
+    let mut control =
+        DurableInferenceControl::open(&fixture.path, /*capacity*/ 32).expect("old V1 replay");
     assert_eq!(
-        checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req))),
-        receipt
-    );
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
-    drop(control);
-    let control = fixture.open();
-    assert_eq!(
-        checked(control.neuron_feature_record(&req)),
-        Some(&NeuronFeatureJournalRecordV1 {
-            request: req.clone(),
-            runtime: runtime(),
-            receipt: Some(receipt),
+        control
+            .neuron_feature_record(&fixture.dispatch.request)
+            .expect("readback"),
+        Some(&NeuronFeatureRecordV1 {
+            dispatch: fixture.dispatch.clone(),
+            receipt: None
         })
     );
-    assert_eq!(control.get("run").cloned(), legacy);
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
-}
-
-#[test]
-fn pending_reopen_and_changed_identity_cannot_create_a_second_intent() {
-    let fixture = Fixture::new();
-    let req = request("pending");
-    let mut control = fixture.open();
-    checked(assign(&mut control, &req));
-    checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
-    assert!(DurableInferenceControl::open(&fixture.0, /*capacity*/ 2048).is_err());
+    let receipt = fixture.receipt();
+    control
+        .record_neuron_feature_receipt(
+            &fixture.dispatch.request,
+            /*expected_control_revision*/ 3,
+            &receipt,
+        )
+        .expect("complete original receipt");
+    control
+        .settle(
+            &fixture.request.request_id,
+            /*expected_revision*/ 3,
+            Digest32::of_bytes(b"observed").to_string(),
+            fixture.observation(&receipt),
+        )
+        .expect("settle");
     drop(control);
-    let mut control = fixture.open();
-    let bytes = checked(fs::read(&fixture.0));
-    assert_eq!(
-        control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()),
-        Err(Error::Conflict)
-    );
-    let mut changed = req.clone();
-    changed.weights_digest = d("latest");
-    assert_eq!(
-        control.neuron_feature_record(&changed),
-        Err(Error::Conflict)
-    );
-    let mut unknown = observation(&req);
-    unknown.status = NeuronFeatureTerminalStatusV1::Indeterminate;
-    assert_eq!(
-        control.record_neuron_feature_observation(&req, runtime(), unknown),
-        Err(Error::TerminalObservationMissing)
-    );
-    assert_eq!(
-        checked(control.neuron_feature_record(&req))
-            .expect("pending")
-            .receipt,
-        None
-    );
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
-}
-
-#[test]
-fn mismatched_binding_or_actual_output_fails_before_append() {
-    let fixture = Fixture::new();
-    let req = request("bound");
-    let mut control = fixture.open();
-    checked(assign(&mut control, &req));
-    let bytes = checked(fs::read(&fixture.0));
-    let mut changed = req.clone();
-    changed.feature_vector_q24[0] += 1;
-    assert_eq!(
-        control.begin_neuron_feature(/*now_ms*/ 10, changed, runtime()),
-        Err(Error::Conflict)
-    );
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
-    checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
-    let bytes = checked(fs::read(&fixture.0));
-    let mut wrong_runtime = runtime();
-    wrong_runtime.device_digest = d("different-device");
-    assert_eq!(
-        control.record_neuron_feature_observation(&req, wrong_runtime, observation(&req)),
-        Err(Error::Conflict)
-    );
-    let mut invalid = observation(&req);
-    invalid.drive_q24[0] = 8 * Q + 1;
+    let before = fs::read(&fixture.path).expect("journal");
+    let offset = before
+        .windows(JOURNAL_PREFIX.len())
+        .position(|value| value == JOURNAL_PREFIX.as_bytes())
+        .expect("dependent suffix");
+    let mut control =
+        DurableInferenceControl::open(&fixture.path, /*capacity*/ 32).expect("reopen settled");
+    control.compact_journal().expect("compact prefix");
+    drop(control);
     assert!(
+        fs::read(&fixture.path)
+            .expect("compacted")
+            .ends_with(&before[offset..])
+    );
+    let control =
+        DurableInferenceControl::open(&fixture.path, /*capacity*/ 32).expect("reopen compacted");
+    assert_eq!(
         control
-            .record_neuron_feature_observation(&req, runtime(), invalid)
-            .is_err()
+            .neuron_feature_record(&fixture.dispatch.request)
+            .expect("readback"),
+        Some(&NeuronFeatureRecordV1 {
+            dispatch: fixture.dispatch.clone(),
+            receipt: Some(receipt)
+        })
     );
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
 }
 
 #[test]
-fn cold_replay_rebuilds_the_receipt_and_rejects_a_changed_digest_or_partial_tail() {
+fn original_api_rejects_repeated_dispatch_and_inconsistent_settlement() {
     let fixture = Fixture::new();
-    let req = request("verified");
-    let mut control = fixture.open();
-    checked(assign(&mut control, &req));
-    checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
-    let receipt =
-        checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req)));
+    let mut control = fixture.owner();
+    control
+        .begin_neuron_feature(fixture.dispatch.clone())
+        .expect("intent");
+    let retained_bytes = control.journal_bytes;
+    assert_eq!(
+        control.begin_neuron_feature(fixture.dispatch.clone()),
+        Err(Error::Conflict)
+    );
+    assert_eq!(control.journal_bytes, retained_bytes);
+    let mut different = fixture.dispatch.request.clone();
+    different.feature_vector_q24[0] += 1;
+    assert_eq!(
+        control.neuron_feature_record(&different),
+        Err(Error::Conflict)
+    );
+    let receipt = fixture.receipt();
+    control
+        .record_neuron_feature_receipt(
+            &fixture.dispatch.request,
+            /*expected_control_revision*/ 3,
+            &receipt,
+        )
+        .expect("receipt");
+    let retained_bytes = control.journal_bytes;
+    control
+        .record_neuron_feature_receipt(
+            &fixture.dispatch.request,
+            /*expected_control_revision*/ 99,
+            &receipt,
+        )
+        .expect("exact retry");
+    assert_eq!(control.journal_bytes, retained_bytes);
+    let mut wrong = fixture.observation(&receipt);
+    wrong.output_digest = Some(Digest32::of_bytes(b"foreign output").to_string());
+    assert_eq!(
+        control.settle(
+            &fixture.request.request_id,
+            /*expected_revision*/ 3,
+            Digest32::of_bytes(b"observed").to_string(),
+            wrong.clone()
+        ),
+        Err(Error::Conflict)
+    );
+    // Bypass the live API to test an inconsistent historical generic settlement.
+    let encoded = super::super::encode_event(&super::super::Event::Settle {
+        request_id: fixture.request.request_id.clone(),
+        expected_revision: 3,
+        observation_digest: Digest32::of_bytes(b"observed").to_string(),
+        observation: wrong,
+    });
     drop(control);
-    let text = checked(fs::read_to_string(&fixture.0));
-    checked(fs::write(
-        &fixture.0,
-        text.replace(&receipt.receipt_digest.to_string(), &d("wrong").to_string()),
+    writeln!(
+        fs::OpenOptions::new()
+            .append(true)
+            .open(&fixture.path)
+            .expect("history"),
+        "{encoded}"
+    )
+    .expect("settlement frame");
+    assert!(matches!(
+        DurableInferenceControl::open(&fixture.path, /*capacity*/ 32),
+        Err(Error::Conflict)
     ));
-    assert!(DurableInferenceControl::open(&fixture.0, /*capacity*/ 2048).is_err());
-    checked(fs::write(&fixture.0, format!("{text}{JOURNAL_PREFIX}{{")));
-    assert!(DurableInferenceControl::open(&fixture.0, /*capacity*/ 2048).is_err());
-}
-
-#[test]
-fn pending_receipt_budget_is_protected_from_other_appends_and_released_by_result() {
-    let fixture = Fixture::new();
-    let mut control = fixture.open();
-    let mut pending = 0;
-    for index in 0..2048 {
-        let req = request(&format!("budget:{index}"));
-        match assign(&mut control, &req) {
-            Ok(()) => (),
-            Err(Error::CapacityExceeded) => break,
-            Err(error) => panic!("{error:?}"),
-        }
-        match control.begin_neuron_feature(/*now_ms*/ 10, req, runtime()) {
-            Ok(()) => pending += 1,
-            Err(Error::CapacityExceeded) => break,
-            Err(error) => panic!("{error:?}"),
-        }
-    }
-    assert!(pending > 0 && pending < 2048);
-    let bytes = checked(fs::read(&fixture.0));
-    // Blank lines are valid legacy journal content. The common append path must
-    // reject their growth while complete pending receipts own this space.
-    let remaining = super::super::MAX_JOURNAL_BYTES
-        - control.journal_bytes
-        - control.neuron.pending_receipt_bytes();
-    let growth = "\n".repeat(remaining as usize + 1);
-    assert_eq!(control.append(&growth), Err(Error::CapacityExceeded));
-    assert_eq!(checked(fs::read(&fixture.0)), bytes);
-    let req = request("budget:0");
-    checked(control.record_neuron_feature_observation(&req, runtime(), observation(&req)));
-    checked(control.append(&growth));
-    drop(control);
-    let reopened = fixture.open();
-    assert!(
-        checked(reopened.neuron_feature_record(&req))
-            .expect("record")
-            .receipt
-            .is_some()
-    );
 }
 
 #[cfg(unix)]
 #[test]
-fn failed_real_file_write_poison_fences_readback_until_reopen() {
+fn both_query_forms_coexist_and_do_not_reuse_legacy_identity() {
     let fixture = Fixture::new();
-    let req = request("uncertain");
-    let mut control = fixture.open();
-    checked(assign(&mut control, &req));
-    checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
-    control.file = checked(std::fs::File::open(&fixture.0));
-    checked(control.file.try_lock());
-    assert!(
-        control
-            .record_neuron_feature_observation(&req, runtime(), observation(&req))
-            .is_err()
+    let mut control = fixture.owner();
+    control
+        .begin_neuron_feature(fixture.dispatch.clone())
+        .expect("legacy intent");
+    let context = NeuronFeatureOwnerContextV1 {
+        reservation_id: "reservation.new".into(),
+        principal_id: "principal.1".into(),
+        owner_revision: 3,
+        worker_id: "worker.1".into(),
+        worker_generation: 3,
+        scope_digest: Digest32::of_bytes(b"scope").to_string(),
+        ndu_snapshot_digest: Digest32::of_bytes(b"ndu").to_string(),
+        authority_epoch: 4,
+        maximum_tokens: 128,
+        quota_units: 100,
+        deadline_ms: 10_000,
+        reservation_valid_until_ms: 11_000,
+    };
+    let binding = NeuronFeatureBindingV1::new(
+        &fixture.dispatch.request,
+        &fixture.dispatch.runtime_tuple,
+        context.clone(),
+    )
+    .expect("binding");
+    assert_eq!(
+        control.reserve_neuron_feature(/*now_ms*/ 100, binding),
+        Err(Error::Conflict)
+    );
+    let mut request = fixture.dispatch.request.clone();
+    request.request_id = StableId::new("new.feature.1").expect("id");
+    let binding = NeuronFeatureBindingV1::new(&request, &fixture.dispatch.runtime_tuple, context)
+        .expect("binding");
+    let modern = control
+        .reserve_neuron_feature(/*now_ms*/ 100, binding)
+        .expect("new reservation");
+    let key = request.request_id.to_string();
+    assert_eq!(
+        control.neuron_feature_record(&key).expect("String lookup"),
+        Some(&modern)
     );
     assert_eq!(
-        control.neuron_feature_record(&req),
-        Err(Error::WriterUnavailable)
+        control
+            .neuron_feature_record(key.as_str())
+            .expect("str lookup"),
+        Some(&modern)
+    );
+    let reserved = control.journal_capacity_status().reserved_headroom_bytes;
+    control
+        .compact_journal()
+        .expect("compact mixed pending history");
+    assert_eq!(
+        control.journal_capacity_status().reserved_headroom_bytes,
+        reserved
     );
     drop(control);
-    let reopened = fixture.open();
+    let mut control =
+        DurableInferenceControl::open(&fixture.path, /*capacity*/ 32).expect("mixed replay");
     assert_eq!(
-        checked(reopened.neuron_feature_record(&req))
-            .expect("pending")
-            .receipt,
-        None
+        control.neuron_feature_record(&key).expect("modern replay"),
+        Some(&modern)
+    );
+    assert_eq!(
+        control
+            .neuron_feature_record(&fixture.dispatch.request)
+            .expect("legacy replay"),
+        Some(&NeuronFeatureRecordV1 {
+            dispatch: fixture.dispatch.clone(),
+            receipt: None
+        })
+    );
+    let receipt = fixture.receipt();
+    control
+        .record_neuron_feature_receipt(
+            &fixture.dispatch.request,
+            /*expected_control_revision*/ 3,
+            &receipt,
+        )
+        .expect("finish retained legacy work");
+    assert_eq!(
+        control.journal_capacity_status().reserved_headroom_bytes,
+        reserved - MAX_EVENT_BYTES as u64
+    );
+    assert_eq!(
+        control
+            .neuron_feature_record(&key)
+            .expect("modern reserve unchanged"),
+        Some(&modern)
+    );
+}
+
+#[test]
+fn legacy_unknown_fields_and_duplicate_discriminators_reject() {
+    let fixture = Fixture::new();
+    drop(fixture.owner());
+    let before = fs::read(&fixture.path).expect("prefix");
+    for key in ["unexpected", "Admit"] {
+        let mut frame = fixture.legacy_begin();
+        frame[key] = serde_json::json!({});
+        fixture.append_raw(frame);
+        assert!(matches!(
+            DurableInferenceControl::open(&fixture.path, /*capacity*/ 32),
+            Err(Error::CorruptJournal(_))
+        ));
+        fs::write(&fixture.path, &before).expect("restore fixture prefix");
+    }
+    let frame = fixture
+        .legacy_begin()
+        .to_string()
+        .replacen('{', "{\"kind\":\"begin\",", 1);
+    writeln!(
+        fs::OpenOptions::new()
+            .append(true)
+            .open(&fixture.path)
+            .expect("history"),
+        "{JOURNAL_PREFIX}{frame}"
+    )
+    .expect("duplicate frame");
+    assert!(matches!(
+        DurableInferenceControl::open(&fixture.path, /*capacity*/ 32),
+        Err(Error::CorruptJournal(_))
+    ));
+}
+
+#[test]
+fn legacy_completion_reserve_is_included_with_empty_history_at_eof() {
+    let fixture = Fixture::new();
+    let mut control = fixture.owner();
+    let before = control.journal_capacity_status().reserved_headroom_bytes;
+    control
+        .begin_neuron_feature(fixture.dispatch.clone())
+        .expect("intent");
+    assert_eq!(
+        control.journal_capacity_status().reserved_headroom_bytes,
+        before + MAX_EVENT_BYTES as u64
+    );
+    let physical = control.journal_bytes;
+    drop(control);
+    let mut file = fs::OpenOptions::new()
+        .append(true)
+        .open(&fixture.path)
+        .expect("history");
+    let mut remaining = super::super::MAX_JOURNAL_BYTES - physical - 1;
+    let blanks = [b'\n'; 64 * 1024];
+    while remaining > 0 {
+        let count = remaining.min(blanks.len() as u64) as usize;
+        file.write_all(&blanks[..count]).expect("old empty lines");
+        remaining -= count as u64;
+    }
+    drop(file);
+    assert!(matches!(
+        DurableInferenceControl::open(&fixture.path, /*capacity*/ 32),
+        Err(Error::CapacityExceeded)
+    ));
+}
+
+#[test]
+fn poisoned_owner_never_turns_either_readback_into_missing_history() {
+    let fixture = Fixture::new();
+    let mut control = fixture.owner();
+    control
+        .begin_neuron_feature(fixture.dispatch.clone())
+        .expect("intent");
+    control.poisoned = true;
+    assert_eq!(
+        control.neuron_feature_record(&fixture.dispatch.request),
+        Err(Error::WriterUnavailable)
+    );
+    assert_eq!(
+        control.neuron_feature_record("new.feature.1"),
+        Err(Error::WriterUnavailable)
     );
 }

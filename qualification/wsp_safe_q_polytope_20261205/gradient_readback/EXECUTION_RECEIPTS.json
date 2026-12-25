@@ -1,0 +1,35 @@
+{
+  "gradient_patch_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import base64,hashlib,io,json,os,pathlib,runpy,sys,tarfile\\ns=json.load(sys.stdin);b=base64.b64decode(s['base64'],validate=True)\\nassert len(b)==s['bytes'] and hashlib.sha256(b).hexdigest()==s['sha256']\\np=pathlib.Path(s['remote']);os.umask(0o077);p.mkdir(mode=0o700,exist_ok=False)\\nwith tarfile.open(fileobj=io.BytesIO(b),mode='r:gz')as a:\\n ms=a.getmembers();assert len(ms)==len(s['files']) and {m.name for m in ms}==set(s['files'])\\n for m in ms:\\n  assert m.isfile() and '/' not in m.name and m.name not in ('.','..')\\n  with(p/m.name).open('xb')as f:f.write(a.extractfile(m).read());f.flush();os.fsync(f.fileno())\\nassert hashlib.sha256((p/'PLAN.json').read_bytes()).hexdigest()==s['plan_sha256']\\nos.chdir(p);sys.path.insert(0,str(p));sys.argv=['collect_gradient.py'];runpy.run_path(str(p/'collect_gradient.py'),run_name='__main__')\\n\"\n    ],\n    \"created_unix_ms\": 1796433742838,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a243cb8bf6-e37d-c9d2\",\n    \"idempotency_key\": \"wsp-safe-q-gradient-patch-readback-20261204-v1-once\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a243cb8bf6-e37d-c9d2\",\n    \"request_digest\": \"702c7d15e9cb7ee45371f7df297dc8a908395ee344b53c380fd914372f71163c\",\n    \"request_fingerprint\": 8082972964293410532,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a243cb8bf6-e37d-c9d2\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a243cb8bf6-e37d-c9d2\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "gradient_patch_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a243cb8bf6-e37d-c9d2\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22737461747573223a202250415353222c2022726573756c74223a207b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f7773702d736166652d712d6772616469656e742d70617463682d726561646261636b2d32303236313230342d76312f6f75747075742f524553554c542e6a736f6e222c20226279746573223a20313037302c2022736861323536223a202262366330376637383639303134363533396333323937326161323965326231303966636439623366373735316364613864373239353162613731656430393461227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 228,\n    \"offset\": 0,\n    \"size\": 228,\n    \"text\": \"{\\\"status\\\": \\\"PASS\\\", \\\"result\\\": {\\\"path\\\": \\\"/home/qian-qi/.local/state/wsp-safe-q-gradient-patch-readback-20261204-v1/output/RESULT.json\\\", \\\"bytes\\\": 1070, \\\"sha256\\\": \\\"b6c07f78690146539c32972aa29e2b109fcd9b3f7751cda8d72951ba71ed094a\\\"}}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "gradient_patch_final_0": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796433743782,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a243cb8bf6-e37d-c9d2\",\n  \"launch_nonce\": \"84bb46046ef995f19efd4299fc5f5611\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 228,\n      \"stored\": 228\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}

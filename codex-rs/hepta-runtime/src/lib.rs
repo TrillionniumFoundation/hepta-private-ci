@@ -7,8 +7,21 @@
 
 #![forbid(unsafe_code)]
 
+mod cell_lifecycle;
+mod cell_lifecycle_journal;
+mod cell_lifecycle_recovery;
+mod cell_lifecycle_transition;
 mod cell_split;
+mod cell_split_bundle_owner;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+mod cell_split_cns_runtime_port;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+mod cell_split_control_highwater_unix;
+mod cell_split_wire;
+mod execution_port;
 mod organs;
+/// Source16d runtime and V1 candidate journal with its original public admission hold.
+pub mod source16d_v1;
 mod topology_execution;
 
 use std::fmt;
@@ -49,6 +62,19 @@ use sqlx::SqliteConnection;
 use sqlx::sqlite::SqliteConnectOptions;
 use zeroize::Zeroizing;
 
+pub use cell_lifecycle::RuntimeCellLifecycleError;
+pub use cell_lifecycle::RuntimeCellLifecycleIntentV1;
+pub use cell_lifecycle::RuntimeCellLifecycleNativeOutcomeV1;
+pub use cell_lifecycle::RuntimeCellLifecycleObservationV1;
+pub use cell_lifecycle::RuntimeCellLifecycleObserverV1;
+pub use cell_lifecycle::RuntimeCellLifecyclePlanV1;
+pub use cell_lifecycle::RuntimeCellLifecycleSnapshotV1;
+pub use cell_lifecycle::RuntimeCellLifecycleStageV1;
+pub use cell_lifecycle::RuntimeCellStructuralChangeV1;
+pub use cell_lifecycle_journal::RuntimeCellLifecycleAnchorStoreV1;
+pub use cell_lifecycle_journal::RuntimeCellLifecycleAnchorV1;
+pub use cell_lifecycle_journal::RuntimeCellLifecycleJournalV1;
+pub use cell_lifecycle_journal::runtime_cell_lifecycle_journal_scope_v1;
 pub use cell_split::CellSplitCheckpointV1;
 pub use cell_split::CellSplitChildInputV1;
 pub use cell_split::CellSplitChildMigrationV1;
@@ -62,6 +88,37 @@ pub use cell_split::CellSplitMigrationOwnerV1;
 pub use cell_split::CellSplitParentStateV1;
 pub use cell_split::CellSplitPhaseV1;
 pub use cell_split::CellSplitPlanV1;
+pub use cell_split_bundle_owner::CellSplitParameterBundleSetMigrationOwnerV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::CELL_SPLIT_SIGNED_CONTROL_HIGHWATER_SCHEMA_V1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::CellSplitCnsKernelRuntimePortV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::CellSplitCnsKernelWitnessV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::CellSplitIndependentControlObserverV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::CellSplitSignedControlHighwaterV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::cell_split_cns_live_route_signing_bytes_v1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::cell_split_control_highwater_signing_bytes_v1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_control_highwater_unix::CELL_SPLIT_CONTROL_HIGHWATER_RPC_SCHEMA_V1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_control_highwater_unix::CellSplitControlHighwaterRpcRequestV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_control_highwater_unix::CellSplitControlHighwaterRpcResponseV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_control_highwater_unix::CellSplitControlHighwaterUnixPortV1;
+pub use cell_split_wire::CELL_SPLIT_SNAPSHOT_WIRE_PRODUCER_V1;
+pub use cell_split_wire::CELL_SPLIT_SNAPSHOT_WIRE_SCHEMA_V1;
+pub use cell_split_wire::CellSplitSnapshotWireV1;
+pub use cell_split_wire::CellSplitWireErrorV1;
+pub use cell_split_wire::decode_cell_split_snapshot_wire_v1;
+pub use cell_split_wire::encode_cell_split_snapshot_wire_v1;
+pub use execution_port::RuntimeCutoverStageV1;
+pub use execution_port::RuntimeExecutionPortV1;
 pub use topology_execution::RuntimeTopologyApplyReceiptV1;
 pub use topology_execution::RuntimeTopologyApplyRequestV1;
 pub use topology_execution::RuntimeTopologyExecutionError;
@@ -663,7 +720,7 @@ fn read_integrity_key(path: &Path, description: &str) -> Result<IntegrityKey> {
         _ => anyhow::bail!("{description} must contain 64 lowercase hex bytes"),
     };
     let mut key = [0_u8; 32];
-    for (index, pair) in encoded.chunks_exact(2).enumerate() {
+    for (index, pair) in encoded.as_chunks::<2>().0.iter().enumerate() {
         key[index] = (decode_hex_nibble(pair[0], description)? << 4)
             | decode_hex_nibble(pair[1], description)?;
     }
@@ -756,7 +813,7 @@ fn decode_hex_32(encoded: &str) -> Option<[u8; 32]> {
         return None;
     }
     let mut decoded = [0_u8; 32];
-    for (index, pair) in encoded.as_bytes().chunks_exact(2).enumerate() {
+    for (index, pair) in encoded.as_bytes().as_chunks::<2>().0.iter().enumerate() {
         let high = decode_hex_nibble_option(pair[0])?;
         let low = decode_hex_nibble_option(pair[1])?;
         decoded[index] = (high << 4) | low;

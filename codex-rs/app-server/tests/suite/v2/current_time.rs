@@ -14,7 +14,6 @@ use codex_app_server_protocol::UserInput;
 use core_test_support::responses;
 use core_test_support::skip_if_no_network;
 use pretty_assertions::assert_eq;
-use tempfile::TempDir;
 use tokio::time::Duration;
 use tokio::time::timeout;
 
@@ -36,7 +35,7 @@ async fn current_time_read_round_trip_adds_reminder_to_model_input() -> Result<(
         create_final_assistant_message_sse_response("Done")?,
     )
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_extra_config(
             r#"[features.current_time_reminder]
@@ -110,9 +109,10 @@ clock_source = "external"
             .iter()
             .any(|text| text == CURRENT_TIME_REMINDER)
     );
-    let current_date = codex_utils_time::Timestamp::from_timestamp(CURRENT_TIME_AT, 0)
-        .expect("test timestamp should be valid")
-        .format_local(codex_utils_time::LocalFormat::Date);
+    let current_date =
+        codex_utils_time::Timestamp::from_timestamp(CURRENT_TIME_AT, /*nanoseconds*/ 0)
+            .expect("test timestamp should be valid")
+            .format_local(codex_utils_time::LocalFormat::Date);
     assert!(request.message_input_texts("user").iter().any(|text| {
         text.contains("<environment_context>")
             && text.contains(&format!("<current_date>{current_date}</current_date>"))

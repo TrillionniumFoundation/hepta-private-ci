@@ -4,6 +4,7 @@ use std::path::Path;
 use std::path::PathBuf;
 use std::time::Duration;
 
+use crate::local::test_support::private_home;
 use codex_protocol::ThreadId;
 use codex_protocol::protocol::EventMsg;
 use codex_protocol::protocol::SessionMeta;
@@ -16,7 +17,6 @@ use codex_rollout::RolloutItem;
 use codex_rollout::RolloutLine;
 use codex_rollout::RolloutRecorder;
 use pretty_assertions::assert_eq;
-use tempfile::TempDir;
 
 use super::super::publish::migration_journal_path;
 use super::super::publish::write_migration_journal;
@@ -93,8 +93,8 @@ fn move_to_timestamp(
     moved_path
 }
 
-async fn indexed_store(home: &Path) -> LocalThreadStore {
-    let config = test_config(home);
+async fn indexed_store(home: &Path) -> std::io::Result<LocalThreadStore> {
+    let config = test_config(home)?;
     let rollout_config = RolloutConfig {
         codex_home: config.codex_home.clone(),
         sqlite: config.sqlite.clone(),
@@ -105,15 +105,17 @@ async fn indexed_store(home: &Path) -> LocalThreadStore {
     let state_db = codex_rollout::state_db::try_init(&rollout_config)
         .await
         .expect("backfill legacy thread metadata");
-    LocalThreadStore::new(config, Some(state_db))
+    Ok(LocalThreadStore::new(config, Some(state_db)))
 }
 
 #[tokio::test]
 async fn records_and_advances_checked_thread() {
-    let home = TempDir::new().expect("create Codex home");
+    let home = private_home().expect("create Codex home");
     let legacy_thread_id = ThreadId::new();
     let legacy_path = write_rollout(home.path(), legacy_thread_id, ThreadHistoryMode::Legacy);
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts_on_startup()
@@ -159,7 +161,7 @@ async fn records_and_advances_checked_thread() {
 
 #[tokio::test]
 async fn checks_rollouts_within_the_cursor_lookback() {
-    let home = TempDir::new().expect("create Codex home");
+    let home = private_home().expect("create Codex home");
     let older_thread_id = ThreadId::new();
     let older_path = move_to_timestamp(
         home.path(),
@@ -173,7 +175,9 @@ async fn checks_rollouts_within_the_cursor_lookback() {
         "2025/01/03",
         "2025-01-03T12-00-00",
     );
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
     let cursor = super::thread_creation_cursor(&newer_path).expect("newer rollout cursor");
     store
         .state_db()
@@ -200,10 +204,12 @@ async fn checks_rollouts_within_the_cursor_lookback() {
 
 #[tokio::test]
 async fn recovers_pending_migrations_behind_the_checked_thread() {
-    let home = TempDir::new().expect("create Codex home");
+    let home = private_home().expect("create Codex home");
     let thread_id = ThreadId::new();
     let path = write_rollout(home.path(), thread_id, ThreadHistoryMode::Legacy);
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts_on_startup()
@@ -241,10 +247,12 @@ async fn recovers_pending_migrations_behind_the_checked_thread() {
 
 #[tokio::test]
 async fn waits_for_a_live_writer_before_migrating() {
-    let home = TempDir::new().expect("create Codex home");
+    let home = private_home().expect("create Codex home");
     let thread_id = ThreadId::new();
     let path = write_rollout(home.path(), thread_id, ThreadHistoryMode::Legacy);
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
     let live_writer_guard = store.live_writer_locks.lock(thread_id).await;
     let migration_store = store.clone();
     let mut migration = tokio::spawn(async move {
@@ -275,7 +283,7 @@ async fn waits_for_a_live_writer_before_migrating() {
 
 #[tokio::test]
 async fn rechecks_changed_empty_rollouts() {
-    let home = TempDir::new().expect("create Codex home");
+    let home = private_home().expect("create Codex home");
     write_rollout(home.path(), ThreadId::new(), ThreadHistoryMode::Legacy);
     let empty_thread_id = ThreadId::new();
     let empty_path = move_to_timestamp(
@@ -286,7 +294,9 @@ async fn rechecks_changed_empty_rollouts() {
     );
     let restored_contents = fs::read(&empty_path).expect("read rollout before emptying");
     fs::write(&empty_path, []).expect("empty rollout");
-    let store = indexed_store(home.path()).await;
+    let store = indexed_store(home.path())
+        .await
+        .expect("canonical test SQLite home");
 
     store
         .migrate_rollouts_on_startup()

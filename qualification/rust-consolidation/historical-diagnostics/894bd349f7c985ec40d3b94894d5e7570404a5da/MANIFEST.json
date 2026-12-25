@@ -1,0 +1,35 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "894bd349f7c985ec40d3b94894d5e7570404a5da",
+  "source_ref": "test/hepta-normal-core-cache-consumer-20261103",
+  "original_parent": "103e4bcb3a6fbce57943a0c7c339d1d48808ce69",
+  "unique_history": [
+    "894bd349f7c985ec40d3b94894d5e7570404a5da"
+  ],
+  "review_base": "c82644c7f94f63512cb3123c2a3565181d7e90e5",
+  "original_commit_raw_sha256": "1c9cac1ed3ed68202be73715b43f97f926dcf0e52ade4e52ce600c1012d4bff4",
+  "original_parent_patch_sha256": "eb44a3e90b48e99d33c27f158269e9b9a96f05e734dab35b105205fffaf9d73a",
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-pinned-core-cache-consumer.yml",
+      "original_mode": "100644",
+      "original_git_blob": "8e869b8d618ce7711b2e566fb1aa32d96e8d83a9",
+      "original_bytes": 77622,
+      "original_sha256": "51368ae051666a1212ff36dbe6b16d10e31e49a5cdb27cae51ab74beb50d518d",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/894bd349f7c985ec40d3b94894d5e7570404a5da/.github/workflows/hepta-pinned-core-cache-consumer.yml"
+    }
+  ],
+  "semantic_review": {
+    "full_source_reviewed": true,
+    "findings": [
+      "Head/prospective-merge and GNU/musl lanes bind exact source, tree, dependency and producer artifact identities. GitHub API authentication is not forwarded to signed artifact storage.",
+      "Downloaded ZIP and every tar member are validated before and during exclusive installation into a private ac/cas cache; the complete set, hashes, paths, file kinds and compressed trailers are checked.",
+      "The consumer must complete its own original Core target build before the authored full-four native gate can run. Cache producer completion never supplies native qualification.",
+      "The authored native gate requires exactly four original unfiltered cases, one uncached attempt, unchanged 900-second target and 10/30-second internal deadlines, exact test binary and source before/after. No such historical run was executed for this consolidation."
+    ]
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false
+}

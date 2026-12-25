@@ -1,0 +1,1141 @@
+{
+  "hashes": {
+    "reset_review/ten/WEIGHTS.npz": "d5cb93e611136602f22ed528ccc9f82e6eaad9cf42423f12e5062b98ecb1c24b",
+    "reset_review/ten/run.py": "698f0767ff42474b3b35afd3025d8f3bf4281e8215030d1e9a49d7e538ea9851",
+    "reset_review/ten/paths.c": "e7fa697b26aadb1f9a789df623e477a289e05f558dd6a3fc6dca41b5eaffc01e",
+    "reset_review/path_gradient/train/run.py": "503947c9da610b909bb25c37487ef267ecf8238d7fb0efdd6e8d291c6c8562cc",
+    "reset_review/ten/PROTOCOL.md": "81306dccc0725cf795c1d2e8ba65a3f681bc2677cf3db40021f304fa42051e84",
+    "reset_review/ten/replay.py": "54dd3b9b7d7a053a742b28599cb11d45f506231d97080ec9dbf100634fe590a6"
+  },
+  "manifest": "f2013d7f981340b1e8bc102970303f849d6be6a131d354cc9ef40b3705e229c1",
+  "build": 0.11738827599998558,
+  "setup": 1.7567339400000037,
+  "table_bytes": 5002400,
+  "draws": 142993920,
+  "tails": 0,
+  "check": {
+    "sampled": {
+      "0.0001": 1.3870351811551274e-09,
+      "1e-05": 8.807424234369421e-11,
+      "direct_loss": 3.211981791650942e-10,
+      "direct_feature": 1.3123182540653033e-08,
+      "direct_output": 4.520122054429976e-09,
+      "direct_gradient": 1.139982330755629e-09
+    },
+    "blend": {
+      "0.0001": 1.4190634778366018e-11,
+      "1e-05": 1.448265257719683e-10,
+      "direct_loss": 4.403766240557161e-11,
+      "direct_feature": 1.6403989278046538e-09,
+      "direct_output": 6.818412501274906e-10,
+      "direct_gradient": 9.626702213161309e-11
+    },
+    "expected": {
+      "0.0001": 8.960258750245753e-12,
+      "1e-05": 7.728687134722634e-11,
+      "direct_loss": 0.0,
+      "direct_feature": 0.0,
+      "direct_output": 0.0,
+      "direct_gradient": 1.3877787807814457e-17
+    },
+    "scaled_tanh": {
+      "0.0001": 1.1280483491749038e-11,
+      "1e-05": 4.867155636856246e-11
+    },
+    "tanh": {
+      "0.0001": 1.4499037387372127e-11,
+      "1e-05": 4.767344852218969e-11
+    }
+  },
+  "rows": {
+    "147_sampled": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 1.351109835,
+      "wall": 1.4093333440000038,
+      "max_error": 6.894707027527147e-12,
+      "l2_error": 3.50590918651034e-11,
+      "train": {
+        "correct": 1481,
+        "count": 5995,
+        "ce": 2.1946504152551665,
+        "conditional_variance": 36.37879251821834,
+        "cpu": 0.16546655700000024,
+        "wall": 0.165483327000004,
+        "hash": "6cebb3a97d95f72792cf47293e2c7592d76014b5900b8c5b66976d75cc40ebc1",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1481,
+        "retrained_ce": 2.194650415255013
+      },
+      "calibration": {
+        "correct": 373,
+        "count": 1499,
+        "ce": 2.193827350749146,
+        "conditional_variance": 36.443560974049866,
+        "cpu": 0.034328101999999916,
+        "wall": 0.034330676000024596,
+        "hash": "024588b3990b4576c621b88966b694c17fe208fc4024829498364aef5ba30d77",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 373,
+        "retrained_ce": 2.1938273507493573
+      },
+      "public": {
+        "correct": 800,
+        "count": 3498,
+        "ce": 2.244014021505676,
+        "conditional_variance": 36.37758870431949,
+        "cpu": 0.07740604200000156,
+        "wall": 0.07740819699995427,
+        "hash": "6bf11c0d45faf8957762cd58f7f45c031d63dd51756fbdb57b6244fb02f01528",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 800,
+        "retrained_ce": 2.244014021505533
+      },
+      "8": {
+        "correct": 672,
+        "count": 3498,
+        "ce": 2.2439179650622356,
+        "conditional_variance": 36.37744796747735,
+        "cpu": 0.13004119300000028,
+        "wall": 0.13004398199996103,
+        "hash": "0cc434f7f416e2ca9ad7c28e7db33a0c79c304adbf48cebc28e39b63ec7acfc8",
+        "ties": 2643,
+        "flips": 1749
+      },
+      "12": {
+        "correct": 770,
+        "count": 3498,
+        "ce": 2.2440146091794593,
+        "conditional_variance": 36.37757852530069,
+        "cpu": 0.07740335699999967,
+        "wall": 0.07741464800000131,
+        "hash": "1988fd9baa5598cb5a5484d7221c3d1f1e67ceec7e9d8f0f6836d189eca796aa",
+        "ties": 1196,
+        "flips": 684
+      },
+      "paths32": {
+        "correct": 1622,
+        "count": 3498,
+        "ce": 1.8888297239530323,
+        "conditional_variance": 4.539714987606881,
+        "cpu": 0.42525108199999906,
+        "wall": 0.4252481990000092,
+        "hash": "6f14e063a2e7264a36abdfd3e274d10cd8dafb02e518e6a09504e6416442ec99",
+        "ties": 0,
+        "shared_prefix": false
+      },
+      "mean": {
+        "correct": 2242,
+        "count": 3498,
+        "ce": 1.8594510022903268,
+        "conditional_variance": null,
+        "cpu": 0.02545895699999967,
+        "wall": 0.025462624999988748,
+        "hash": "c2c93f361ababc490cadeafe2b7210eb1ee8044a80712aedcdf25dfc8d7e4b25",
+        "ties": 0
+      }
+    },
+    "147_blend": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 1.527981424,
+      "wall": 1.6932584180000276,
+      "max_error": 8.211209490127658e-13,
+      "l2_error": 2.964682485002943e-12,
+      "train": {
+        "correct": 5578,
+        "count": 5995,
+        "ce": 0.40116729330752837,
+        "conditional_variance": 0.5699598291968304,
+        "cpu": 0.14879034299999994,
+        "wall": 0.1487983260000192,
+        "hash": "b1a1ed79562137713f588366b1587cdc905496ce480a2c003d4b4ab7289fe29f",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 5578,
+        "retrained_ce": 0.40116729330752654
+      },
+      "calibration": {
+        "correct": 1377,
+        "count": 1499,
+        "ce": 0.43399927394621746,
+        "conditional_variance": 0.5708598204467161,
+        "cpu": 0.03962783400000092,
+        "wall": 0.03962999100002662,
+        "hash": "9b5807fbe674d246427d52b411b45ba82f8ac1fa95c313c1495b66a4b3e4bff0",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1377,
+        "retrained_ce": 0.4339992739462177
+      },
+      "public": {
+        "correct": 3104,
+        "count": 3498,
+        "ce": 0.5118765330942584,
+        "conditional_variance": 0.5704130866287747,
+        "cpu": 0.09137707099999659,
+        "wall": 0.0913793489999648,
+        "hash": "8e9ba6cd37d1b7d0b394119a75d9a765183d7dbc74bb21ce2d0767d4566f4903",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 3104,
+        "retrained_ce": 0.5118765330942543
+      },
+      "8": {
+        "correct": 3108,
+        "count": 3498,
+        "ce": 0.5116788162625148,
+        "conditional_variance": 0.5704109468937222,
+        "cpu": 0.08975135800000089,
+        "wall": 0.08975341899997602,
+        "hash": "aa278aa122cfead607c65c00cad4904db0aacc903b79f2ffa9c101a9f3b8da77",
+        "ties": 18,
+        "flips": 12
+      },
+      "12": {
+        "correct": 3104,
+        "count": 3498,
+        "ce": 0.5118629474018821,
+        "conditional_variance": 0.5704129843037102,
+        "cpu": 0.08769706,
+        "wall": 0.08769868800004588,
+        "hash": "8e9ba6cd37d1b7d0b394119a75d9a765183d7dbc74bb21ce2d0767d4566f4903",
+        "ties": 0,
+        "flips": 0
+      },
+      "paths32": {
+        "correct": 3235,
+        "count": 3498,
+        "ce": 0.3690418980964956,
+        "conditional_variance": 0.0712012483879561,
+        "cpu": 0.4865573259999998,
+        "wall": 0.487592439000025,
+        "hash": "2a66cfc4cb602bdb3a54ef0997014f18489b519f313fd83236c4e7d08c5b5155",
+        "ties": 0,
+        "shared_prefix": false
+      },
+      "mean": {
+        "correct": 3252,
+        "count": 3498,
+        "ce": 0.3544966278807758,
+        "conditional_variance": null,
+        "cpu": 0.0295514319999981,
+        "wall": 0.029554654000037317,
+        "hash": "36ca685b77165ba66f0dcdedd00aadb7a257978b99b6283e6853e76cfa38a435",
+        "ties": 0
+      }
+    },
+    "147_expected": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 0.6763697820000001,
+      "wall": 0.6822295260000146,
+      "max_error": 2.0872192862952943e-14,
+      "l2_error": 1.14768519889122e-13,
+      "train": {
+        "correct": 5889,
+        "count": 5995,
+        "ce": 0.20017038272055798,
+        "conditional_variance": null,
+        "cpu": 0.050051720000002575,
+        "wall": 0.05005477100002054,
+        "hash": "aaadd83f109c56c70ad54dcb5fa5413f1babb00233abb19c88df5c55bf7c5205",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 5889,
+        "retrained_ce": 0.20017038272055782
+      },
+      "calibration": {
+        "correct": 1458,
+        "count": 1499,
+        "ce": 0.23513672079836975,
+        "conditional_variance": null,
+        "cpu": 0.015168677999998437,
+        "wall": 0.015172862999975223,
+        "hash": "8f783be45c448d5225830dfe850a0d774291ad96f8850077603a155fe8755bf2",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1458,
+        "retrained_ce": 0.23513672079836961
+      },
+      "public": {
+        "correct": 3330,
+        "count": 3498,
+        "ce": 0.2944479496909636,
+        "conditional_variance": null,
+        "cpu": 0.06411851000000013,
+        "wall": 0.06413174200002913,
+        "hash": "ecac0268fa61f5f335decc10e815ce5f3b10b8bd7bc0a91b979ee1db4a35b3c6",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 3330,
+        "retrained_ce": 0.294447949690963
+      },
+      "8": {
+        "correct": 3329,
+        "count": 3498,
+        "ce": 0.2943451234686641,
+        "conditional_variance": null,
+        "cpu": 0.030885490999999377,
+        "wall": 0.030889111000021785,
+        "hash": "e8b686dab551ab123ec6c89bb20534d1ba63ba71f98eb4c72a23b2cf754ea63b",
+        "ties": 1,
+        "flips": 3
+      },
+      "12": {
+        "correct": 3330,
+        "count": 3498,
+        "ce": 0.29444927569401175,
+        "conditional_variance": null,
+        "cpu": 0.028726908000002993,
+        "wall": 0.028728507999971953,
+        "hash": "ecac0268fa61f5f335decc10e815ce5f3b10b8bd7bc0a91b979ee1db4a35b3c6",
+        "ties": 0,
+        "flips": 0
+      }
+    },
+    "147_scaled_tanh": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 0.14375572099999978,
+      "wall": 0.17850097399997367,
+      "max_error": 0.0,
+      "l2_error": 0.0,
+      "train": {
+        "correct": 5880,
+        "count": 5995,
+        "ce": 0.22487222015414862,
+        "conditional_variance": null,
+        "cpu": 0.0028169519999998727,
+        "wall": 0.002820134999979018,
+        "hash": "baf285b6ce8326a64cd0380cc5f4480ab5702b1d130881ce5e8f19536753906e",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 5880,
+        "retrained_ce": 0.22487222015414862
+      },
+      "calibration": {
+        "correct": 1454,
+        "count": 1499,
+        "ce": 0.2583912032497768,
+        "conditional_variance": null,
+        "cpu": 0.0008596089999990397,
+        "wall": 0.0008626530000128696,
+        "hash": "9ea424a2d89f849e9ba2f12f25be4bd7fe075d308d03a7c2a8b98e896f33bef9",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1454,
+        "retrained_ce": 0.2583912032497768
+      },
+      "public": {
+        "correct": 3320,
+        "count": 3498,
+        "ce": 0.3186788042261836,
+        "conditional_variance": null,
+        "cpu": 0.0016541729999985932,
+        "wall": 0.0016574229999832824,
+        "hash": "f6050d8f4a952095dc7bded576cb94c07aa5cf7f98a7dd8c8278d39ed8628f89",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 3320,
+        "retrained_ce": 0.3186788042261836
+      }
+    },
+    "147_tanh": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 0.13566948699999948,
+      "wall": 0.13567015099999935,
+      "max_error": 0.0,
+      "l2_error": 0.0,
+      "train": {
+        "correct": 5889,
+        "count": 5995,
+        "ce": 0.056131227590841166,
+        "conditional_variance": null,
+        "cpu": 0.0024500819999992984,
+        "wall": 0.002453397000010682,
+        "hash": "d260d5ce872dcae7512d69d29446e2d4f0fd0b72210764780f671f581f190ed5",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 5889,
+        "retrained_ce": 0.056131227590841166
+      },
+      "calibration": {
+        "correct": 1448,
+        "count": 1499,
+        "ce": 0.10317388070597167,
+        "conditional_variance": null,
+        "cpu": 0.0007701349999997831,
+        "wall": 0.0007736880000379642,
+        "hash": "812ad792357b7b4c0b0b8c94ae3c1a65d3677539c5b01f1153a4cef624d3d3d1",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1448,
+        "retrained_ce": 0.10317388070597167
+      },
+      "public": {
+        "correct": 3280,
+        "count": 3498,
+        "ce": 0.27285543023599607,
+        "conditional_variance": null,
+        "cpu": 0.0015919199999991918,
+        "wall": 0.001594062999970447,
+        "hash": "d2a6a0dce4dccd61ecb798b2255fc62ed2b59ac4145a1cb59e51bcbcc003ae47",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 3280,
+        "retrained_ce": 0.27285543023599607
+      }
+    },
+    "258_expected": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 0.7500512349999999,
+      "wall": 0.751564511999959,
+      "max_error": 2.0650148258027912e-14,
+      "l2_error": 1.0551623648329482e-13,
+      "train": {
+        "correct": 5912,
+        "count": 5995,
+        "ce": 0.18159643935503814,
+        "conditional_variance": null,
+        "cpu": 0.05095266999999737,
+        "wall": 0.05229419800002688,
+        "hash": "cef39369d8b6fdae82e188c5754c47d155d63f35729e3eced821e45ae604257d",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 5912,
+        "retrained_ce": 0.1815964393550381
+      },
+      "calibration": {
+        "correct": 1467,
+        "count": 1499,
+        "ce": 0.21527090430116988,
+        "conditional_variance": null,
+        "cpu": 0.012991475999999835,
+        "wall": 0.012995681999996123,
+        "hash": "8e9025ca0c9727a0c17ca2e7d58875d74a6a92fdf8f2d28073c7b91ae17ea2d4",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1467,
+        "retrained_ce": 0.21527090430117002
+      },
+      "public": {
+        "correct": 3334,
+        "count": 3498,
+        "ce": 0.29393409222383315,
+        "conditional_variance": null,
+        "cpu": 0.02918158900000023,
+        "wall": 0.029184447000034197,
+        "hash": "37ba500dc1d1f79d603fffd56a5277023996483344a378faf0cc06111bf17da4",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 3334,
+        "retrained_ce": 0.2939340922238333
+      },
+      "8": {
+        "correct": 3335,
+        "count": 3498,
+        "ce": 0.29376574241053544,
+        "conditional_variance": null,
+        "cpu": 0.029046558000001,
+        "wall": 0.029049614000030033,
+        "hash": "9fdcb1da58194e99b61167aa245ebb0af92593b220674d375fa3863923df0827",
+        "ties": 3,
+        "flips": 3
+      },
+      "12": {
+        "correct": 3334,
+        "count": 3498,
+        "ce": 0.29392638199123955,
+        "conditional_variance": null,
+        "cpu": 0.02937472600000035,
+        "wall": 0.02937667600002669,
+        "hash": "37ba500dc1d1f79d603fffd56a5277023996483344a378faf0cc06111bf17da4",
+        "ties": 0,
+        "flips": 0
+      }
+    },
+    "258_scaled_tanh": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 0.1367854770000001,
+      "wall": 0.13678683300003058,
+      "max_error": 0.0,
+      "l2_error": 0.0,
+      "train": {
+        "correct": 5910,
+        "count": 5995,
+        "ce": 0.2072012844553795,
+        "conditional_variance": null,
+        "cpu": 0.002938553999999982,
+        "wall": 0.002942754999992303,
+        "hash": "3124b62fe425d0eac557b7363102d3e54f8a725d5c96b78fbc8d5a49d4740da0",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 5910,
+        "retrained_ce": 0.2072012844553795
+      },
+      "calibration": {
+        "correct": 1462,
+        "count": 1499,
+        "ce": 0.2420660957819043,
+        "conditional_variance": null,
+        "cpu": 0.0008591039999998884,
+        "wall": 0.0008624900000313573,
+        "hash": "dcaf6bb717e002dad07af3d379bce55c1a0de0732eb1a0279255d8f529f730ed",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1462,
+        "retrained_ce": 0.2420660957819043
+      },
+      "public": {
+        "correct": 3333,
+        "count": 3498,
+        "ce": 0.3172166617018754,
+        "conditional_variance": null,
+        "cpu": 0.0015973010000003285,
+        "wall": 0.0016008690000148817,
+        "hash": "be396f9fb618918bb67a85abd8a8ac8b37fd7f743f2cbd9a3c53ff510b6995fc",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 3333,
+        "retrained_ce": 0.3172166617018754
+      }
+    },
+    "258_tanh": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 0.1302775029999994,
+      "wall": 0.1302783279999744,
+      "max_error": 0.0,
+      "l2_error": 0.0,
+      "train": {
+        "correct": 5944,
+        "count": 5995,
+        "ce": 0.03648708152114717,
+        "conditional_variance": null,
+        "cpu": 0.0024884009999972534,
+        "wall": 0.002491314999986116,
+        "hash": "d5010237ac670bc6eb80f244ec8f1d1da7f95ce76541e0c1c82b0d2b8b1874b5",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 5944,
+        "retrained_ce": 0.03648708152114717
+      },
+      "calibration": {
+        "correct": 1461,
+        "count": 1499,
+        "ce": 0.07924664705047252,
+        "conditional_variance": null,
+        "cpu": 0.0007156530000003158,
+        "wall": 0.0007192830000235517,
+        "hash": "0aceb30c2e31365997f6a26657c2582b69ea98ae8c431ef95f5fba0b9e1dcc64",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1461,
+        "retrained_ce": 0.07924664705047252
+      },
+      "public": {
+        "correct": 3362,
+        "count": 3498,
+        "ce": 0.21238565004102652,
+        "conditional_variance": null,
+        "cpu": 0.0015269199999998762,
+        "wall": 0.0015300769999839758,
+        "hash": "634f0d44a8fda827332f087daf69cb4bb2aec13e512df4ba3350c73f4a54b404",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 3362,
+        "retrained_ce": 0.21238565004102652
+      }
+    },
+    "258_sampled": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 1.4814696500000002,
+      "wall": 1.4853153750000274,
+      "max_error": 3.7237934957801144e-11,
+      "l2_error": 1.9381549674407387e-10,
+      "train": {
+        "correct": 1357,
+        "count": 5995,
+        "ce": 2.2643635310275245,
+        "conditional_variance": 36.39605867676761,
+        "cpu": 0.1569205120000028,
+        "wall": 0.15692109499997287,
+        "hash": "4a5df346376e54501a79fd8dba2db18d6e499983f9c98b5fc21a99b56398a12b",
+        "ties": 1,
+        "retrained_flips": 0,
+        "retrained_correct": 1357,
+        "retrained_ce": 2.26436353102535
+      },
+      "calibration": {
+        "correct": 315,
+        "count": 1499,
+        "ce": 2.2932931233368574,
+        "conditional_variance": 36.259600496581385,
+        "cpu": 0.03827395200000083,
+        "wall": 0.03827743900001224,
+        "hash": "056050feb012a78cb4d668ff2055c7d0fdab257ed9502e168d52271e3a28e458",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 315,
+        "retrained_ce": 2.293293123336756
+      },
+      "public": {
+        "correct": 744,
+        "count": 3498,
+        "ce": 2.2941959307721826,
+        "conditional_variance": 36.32689588360671,
+        "cpu": 0.08597637300000116,
+        "wall": 0.08597891200003005,
+        "hash": "bd256bf3314a04a299e3e4497d14e8629582f4ecddb1536ead29c9eb7b1e82d1",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 744,
+        "retrained_ce": 2.294195930772467
+      },
+      "8": {
+        "correct": 632,
+        "count": 3498,
+        "ce": 2.2941800284336633,
+        "conditional_variance": 36.32677412749676,
+        "cpu": 0.09020570399999883,
+        "wall": 0.09020785400002751,
+        "hash": "dbead2911cb0d07a0a840598667e20773ddec46bd6ee1f0d9cb1d91dc60bde5b",
+        "ties": 2229,
+        "flips": 1760
+      },
+      "12": {
+        "correct": 685,
+        "count": 3498,
+        "ce": 2.2941919538481,
+        "conditional_variance": 36.32688810855619,
+        "cpu": 0.08819072400000039,
+        "wall": 0.08819257699997252,
+        "hash": "501627bed231861163420785428fbc542f518d301def7ce9958f863d97ddd8cf",
+        "ties": 1638,
+        "flips": 1252
+      },
+      "paths32": {
+        "correct": 1432,
+        "count": 3498,
+        "ce": 1.8420452787261035,
+        "conditional_variance": 4.550225894447228,
+        "cpu": 0.48398114900000166,
+        "wall": 0.48831233999999313,
+        "hash": "a5532e64dee887f7611a16b9b23a30337cf4bc965e99f6bb18fdf62f37f668a0",
+        "ties": 0,
+        "shared_prefix": false
+      },
+      "mean": {
+        "correct": 1901,
+        "count": 3498,
+        "ce": 1.81131287488619,
+        "conditional_variance": null,
+        "cpu": 0.028481986000002735,
+        "wall": 0.028485065999973358,
+        "hash": "05484baef1b1299b0f40e608f012db243da5ba40b59fef2fc1268a16d811b36c",
+        "ties": 0
+      }
+    },
+    "258_blend": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 1.5042963819999997,
+      "wall": 1.5774578219999853,
+      "max_error": 1.744382416291046e-12,
+      "l2_error": 5.2928771333808166e-12,
+      "train": {
+        "correct": 5549,
+        "count": 5995,
+        "ce": 0.405952359201821,
+        "conditional_variance": 0.5692481754607062,
+        "cpu": 0.1543324239999997,
+        "wall": 0.1543417860000318,
+        "hash": "b6e6ac26e7a27b88cfe31e4d9919c0b9aefbf19ae1fc6e6994c243b4d7c8d06f",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 5549,
+        "retrained_ce": 0.4059523592018097
+      },
+      "calibration": {
+        "correct": 1368,
+        "count": 1499,
+        "ce": 0.42495542586320206,
+        "conditional_variance": 0.5672255790208637,
+        "cpu": 0.049443664999998305,
+        "wall": 0.04944848900004217,
+        "hash": "d4ec10d3a53b5fd8b1b3436bdba2a6a5305131707b1aa4fa96f2f371d7c75b0a",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1368,
+        "retrained_ce": 0.424955425863198
+      },
+      "public": {
+        "correct": 3043,
+        "count": 3498,
+        "ce": 0.561302836496172,
+        "conditional_variance": 0.5680756465297085,
+        "cpu": 0.13821589400000178,
+        "wall": 0.14075150000002168,
+        "hash": "4c025ec564b57bd53beed06fd4c159eb5549039d0375758a2c4ab6806bf12923",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 3043,
+        "retrained_ce": 0.5613028364961591
+      },
+      "8": {
+        "correct": 3044,
+        "count": 3498,
+        "ce": 0.5612360369257836,
+        "conditional_variance": 0.5680734583152801,
+        "cpu": 0.08945160300000055,
+        "wall": 0.09020589800002199,
+        "hash": "497a8c99eee67104872e4d8436baf7584ec36a8c1e9c9599447f594e1d10fbf4",
+        "ties": 14,
+        "flips": 9
+      },
+      "12": {
+        "correct": 3044,
+        "count": 3498,
+        "ce": 0.5612928630746135,
+        "conditional_variance": 0.5680756736548873,
+        "cpu": 0.09046660799999984,
+        "wall": 0.09046818600000961,
+        "hash": "7d5ba6caac4b0891f08d837910935c2f09a2e295ffd98036a823506b255801cd",
+        "ties": 1,
+        "flips": 1
+      },
+      "paths32": {
+        "correct": 3130,
+        "count": 3498,
+        "ce": 0.4262327609648873,
+        "conditional_variance": 0.07116380968146711,
+        "cpu": 0.49343593900000116,
+        "wall": 0.5952538779999941,
+        "hash": "6e1ce51b067268640d390105584f6ffd24be7f80954846541a6d015fb01dfdd2",
+        "ties": 0,
+        "shared_prefix": false
+      },
+      "mean": {
+        "correct": 3143,
+        "count": 3498,
+        "ce": 0.41310578605647386,
+        "conditional_variance": null,
+        "cpu": 0.0346417730000006,
+        "wall": 0.03630201999999372,
+        "hash": "c24b03acf9aa2db2cc4082928d25151e5e20cd4b9821ef19fe21b717dc9c4794",
+        "ties": 0
+      }
+    },
+    "369_tanh": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 0.13227893599999874,
+      "wall": 0.13232436599997754,
+      "max_error": 0.0,
+      "l2_error": 0.0,
+      "train": {
+        "correct": 5926,
+        "count": 5995,
+        "ce": 0.051590869024781515,
+        "conditional_variance": null,
+        "cpu": 0.003068510000002078,
+        "wall": 0.003071845999954803,
+        "hash": "86afc67f818356501590cc57dc5aed19788a5194bc506b366449e881e0f645d8",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 5926,
+        "retrained_ce": 0.051590869024781515
+      },
+      "calibration": {
+        "correct": 1458,
+        "count": 1499,
+        "ce": 0.1043110225321744,
+        "conditional_variance": null,
+        "cpu": 0.0008478170000003615,
+        "wall": 0.0008513060000154837,
+        "hash": "ff416d11fd0ac75a4e6cc98d7338712c3d9d5c3e259c66d19d42908e7b01e9db",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1458,
+        "retrained_ce": 0.1043110225321744
+      },
+      "public": {
+        "correct": 3327,
+        "count": 3498,
+        "ce": 0.27848221857856004,
+        "conditional_variance": null,
+        "cpu": 0.001620476999999454,
+        "wall": 0.0016278930000339642,
+        "hash": "9b98a72b944e3f7e0dc968f3b3db7441eefce5c099037ccd5e5b4741093e74ee",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 3327,
+        "retrained_ce": 0.27848221857856004
+      }
+    },
+    "369_sampled": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 1.5478180000000012,
+      "wall": 1.5599922939999828,
+      "max_error": 6.889035175650093e-11,
+      "l2_error": 2.889020434808641e-10,
+      "train": {
+        "correct": 1359,
+        "count": 5995,
+        "ce": 2.2384769952628933,
+        "conditional_variance": 36.193555191279444,
+        "cpu": 0.15709920599999805,
+        "wall": 0.1944894970000064,
+        "hash": "929af30cc4366329772065667a17cd683ab342311e85f7fbae5f5688c60758f4",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1359,
+        "retrained_ce": 2.238476995259938
+      },
+      "calibration": {
+        "correct": 352,
+        "count": 1499,
+        "ce": 2.2262080800174378,
+        "conditional_variance": 36.417273244494524,
+        "cpu": 0.03422775399999978,
+        "wall": 0.034290119999980107,
+        "hash": "2b8a07f61656b3eaf46b6c38e1e29164c73c6db140580d262d2659d1f83336e3",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 352,
+        "retrained_ce": 2.226208080013549
+      },
+      "public": {
+        "correct": 786,
+        "count": 3498,
+        "ce": 2.2541595711439792,
+        "conditional_variance": 36.3932211976109,
+        "cpu": 0.07722506700000054,
+        "wall": 0.07986440600001288,
+        "hash": "a4fd13f7e62920605160de7c2f09e9a99e4ec062d5527bc469ccf081e72a3f06",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 786,
+        "retrained_ce": 2.2541595711428157
+      },
+      "8": {
+        "correct": 670,
+        "count": 3498,
+        "ce": 2.254019425141551,
+        "conditional_variance": 36.39307051205324,
+        "cpu": 0.08772592499999732,
+        "wall": 0.08830727999998089,
+        "hash": "7101c1f9b994d4e204684fdfbcd567980f7c7a57520e2b973f907b729c8d8004",
+        "ties": 2459,
+        "flips": 1720
+      },
+      "12": {
+        "correct": 727,
+        "count": 3498,
+        "ce": 2.254150800549695,
+        "conditional_variance": 36.393214605536194,
+        "cpu": 0.14877585800000048,
+        "wall": 0.15208016399998314,
+        "hash": "d41d0144df307fe8dee4da34516df6e409784c55867dd2e547ab5ef7660ef8f4",
+        "ties": 1682,
+        "flips": 1090
+      },
+      "paths32": {
+        "correct": 1449,
+        "count": 3498,
+        "ce": 1.872474234478023,
+        "conditional_variance": 4.5383955910593325,
+        "cpu": 0.5194748040000015,
+        "wall": 0.551772729999982,
+        "hash": "4abb6e8f793b1180bb5cbf9af23237701f54bcd7ba7448a966ee032fc84939f2",
+        "ties": 0,
+        "shared_prefix": false
+      },
+      "mean": {
+        "correct": 2131,
+        "count": 3498,
+        "ce": 1.8816782622310158,
+        "conditional_variance": null,
+        "cpu": 0.028760877999999934,
+        "wall": 0.034042231999990236,
+        "hash": "c0b7bea41f17a5020d284a1bb2f93926cd26a3c2d034b5c74a3b0207f1509546",
+        "ties": 0
+      }
+    },
+    "369_blend": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 1.6937623539999986,
+      "wall": 1.715031768000017,
+      "max_error": 2.611244553918368e-13,
+      "l2_error": 1.0959310597630376e-12,
+      "train": {
+        "correct": 5525,
+        "count": 5995,
+        "ce": 0.39603734476990976,
+        "conditional_variance": 0.5626247010360929,
+        "cpu": 0.15513356499999986,
+        "wall": 0.15525932799999964,
+        "hash": "0983b8a2e1d7da24f04e93e39d3215cc7052039ade01a0f543d50274079e36bf",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 5525,
+        "retrained_ce": 0.39603734476990843
+      },
+      "calibration": {
+        "correct": 1358,
+        "count": 1499,
+        "ce": 0.44315520026792915,
+        "conditional_variance": 0.5659197946035106,
+        "cpu": 0.04042203699999902,
+        "wall": 0.04046082899998282,
+        "hash": "1e16a92308043abd1790eb02739e1a632616d38060dd94cc03a0ef9e432bbabf",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1358,
+        "retrained_ce": 0.44315520026792987
+      },
+      "public": {
+        "correct": 3020,
+        "count": 3498,
+        "ce": 0.5365644563839864,
+        "conditional_variance": 0.5662143573385064,
+        "cpu": 0.09090196799999717,
+        "wall": 0.09099437200001148,
+        "hash": "6e36a6155ba6689d0ea5c192f83a1dcd11e4d2d283f6630e832d9666473d4012",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 3020,
+        "retrained_ce": 0.5365644563839865
+      },
+      "8": {
+        "correct": 3026,
+        "count": 3498,
+        "ce": 0.5363865589383722,
+        "conditional_variance": 0.5662111123457766,
+        "cpu": 0.08979756900000169,
+        "wall": 0.08985898299999917,
+        "hash": "b82fe3dbed72a4f429d34ee279d5d62d7689474eb1bb84ca13e52dd8ce9f0934",
+        "ties": 20,
+        "flips": 11
+      },
+      "12": {
+        "correct": 3020,
+        "count": 3498,
+        "ce": 0.5365563163996417,
+        "conditional_variance": 0.5662141649670376,
+        "cpu": 0.0892572489999992,
+        "wall": 0.08932501900000034,
+        "hash": "7b77c0bc1d0276117e3a51fd35e1f7a1d41983f5146d4e5b2ff6134eb7ec2a25",
+        "ties": 2,
+        "flips": 2
+      },
+      "paths32": {
+        "correct": 3101,
+        "count": 3498,
+        "ce": 0.4247496330788417,
+        "conditional_variance": 0.07059388350135903,
+        "cpu": 0.48215055000000007,
+        "wall": 0.4827673300000015,
+        "hash": "66415c756205cbe7d9405e7e26ad2dbe2eba4f36ac417646a7ef5fdafa2b7042",
+        "ties": 0,
+        "shared_prefix": false
+      },
+      "mean": {
+        "correct": 3101,
+        "count": 3498,
+        "ce": 0.41694615129278656,
+        "conditional_variance": null,
+        "cpu": 0.028431021999999473,
+        "wall": 0.028456056999971224,
+        "hash": "0648197b123a6ba168ad84fcd41a8743b341d3352e9a573c414331fa82591f0c",
+        "ties": 0
+      }
+    },
+    "369_expected": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 0.6926184549999999,
+      "wall": 0.692680064000001,
+      "max_error": 2.098321516541546e-14,
+      "l2_error": 1.1641900994558787e-13,
+      "train": {
+        "correct": 5792,
+        "count": 5995,
+        "ce": 0.23448747138261136,
+        "conditional_variance": null,
+        "cpu": 0.050075219999996534,
+        "wall": 0.050118122999947445,
+        "hash": "0b6f21e45996938379b1cd00aeea931178458e6d38c48a3c90332dd9351f8b6f",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 5792,
+        "retrained_ce": 0.2344874713826128
+      },
+      "calibration": {
+        "correct": 1433,
+        "count": 1499,
+        "ce": 0.26741324030125224,
+        "conditional_variance": null,
+        "cpu": 0.012016300999999174,
+        "wall": 0.012039818999994623,
+        "hash": "37311f629ac93f3345130bac265079096b79343047c3d03ddffccb31533f1d7c",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1433,
+        "retrained_ce": 0.2674132403012536
+      },
+      "public": {
+        "correct": 3260,
+        "count": 3498,
+        "ce": 0.34544164382683623,
+        "conditional_variance": null,
+        "cpu": 0.028235136999999355,
+        "wall": 0.02826815900004931,
+        "hash": "4f91e75957f92efd3c09671e3eeb1d108cf727f3a991ff7209b6d6a6f9051eeb",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 3260,
+        "retrained_ce": 0.34544164382683795
+      },
+      "8": {
+        "correct": 3260,
+        "count": 3498,
+        "ce": 0.3453878630230221,
+        "conditional_variance": null,
+        "cpu": 0.0292235440000006,
+        "wall": 0.02926286199999595,
+        "hash": "4f91e75957f92efd3c09671e3eeb1d108cf727f3a991ff7209b6d6a6f9051eeb",
+        "ties": 0,
+        "flips": 0
+      },
+      "12": {
+        "correct": 3260,
+        "count": 3498,
+        "ce": 0.3454506163649942,
+        "conditional_variance": null,
+        "cpu": 0.02919666499999707,
+        "wall": 0.029227481000020816,
+        "hash": "4f91e75957f92efd3c09671e3eeb1d108cf727f3a991ff7209b6d6a6f9051eeb",
+        "ties": 0,
+        "flips": 0
+      }
+    },
+    "369_scaled_tanh": {
+      "config": {
+        "updates": 564,
+        "epochs": 6,
+        "batch": 64,
+        "lr": 0.03
+      },
+      "cpu": 0.14205632,
+      "wall": 0.1420574250000186,
+      "max_error": 0.0,
+      "l2_error": 0.0,
+      "train": {
+        "correct": 5817,
+        "count": 5995,
+        "ce": 0.25486568121949643,
+        "conditional_variance": null,
+        "cpu": 0.002799299999999505,
+        "wall": 0.002803043000028538,
+        "hash": "d72b2b69097179e3db8242290515f15464c93bdab7a413e4bbd1d91ea4ee432d",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 5817,
+        "retrained_ce": 0.25486568121949643
+      },
+      "calibration": {
+        "correct": 1445,
+        "count": 1499,
+        "ce": 0.28968777485331004,
+        "conditional_variance": null,
+        "cpu": 0.0008443069999977126,
+        "wall": 0.0008475480000242896,
+        "hash": "6da2d19dfba2d3124c72faa0284efe90599bce84b0a377043e3d29749c2c7143",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 1445,
+        "retrained_ce": 0.28968777485331004
+      },
+      "public": {
+        "correct": 3278,
+        "count": 3498,
+        "ce": 0.35958104155066367,
+        "conditional_variance": null,
+        "cpu": 0.001570805000000064,
+        "wall": 0.0015740669999786405,
+        "hash": "fce7ecf694ff77f761115e201642b2df9a413e91faf3e403e05a6edd5b36d25a",
+        "ties": 0,
+        "retrained_flips": 0,
+        "retrained_correct": 3278,
+        "retrained_ce": 0.35958104155066367
+      }
+    }
+  }
+}

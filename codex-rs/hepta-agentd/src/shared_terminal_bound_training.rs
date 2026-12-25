@@ -18,7 +18,7 @@ use super::SharedTerminalCellError;
 use crate::SignedDecisionReplayBindingV1;
 use crate::verify_decision_replay_bindings_v1;
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub(super) enum SharedTerminalSourceRelationV1 {
     LegacyDirect,
     GeneratorAttested {
@@ -75,6 +75,7 @@ impl SharedTerminalCandidateV1 {
         dataset: &DatasetSnapshotReceiptV3,
         source: SharedExperienceUseV1,
         source_relation: SharedTerminalSourceRelationV1,
+        training_samples: usize,
     ) -> Result<Self, SharedTerminalCellError> {
         let bytes = encode_tabular_payload_v1(&artifact)
             .map_err(|_| SharedTerminalCellError::Binding("artifact encoding"))?;
@@ -85,6 +86,7 @@ impl SharedTerminalCandidateV1 {
             source_relation,
             payload_digest: Digest32::of_bytes(&bytes),
             payload_bytes: bytes.len() as u64,
+            training_samples,
         })
     }
 }
@@ -128,12 +130,14 @@ impl AgentdSharedReplayHostV1 {
             &bindings,
             now,
         )?;
+        let training_samples = frozen.sample_count();
         let artifact = fit_terminal_cell_from_owner_v1(ledger, frozen, now)?;
         SharedTerminalCandidateV1::from_artifact(
             artifact,
             dataset,
             source,
             SharedTerminalSourceRelationV1::GeneratorAttested { bindings, digest },
+            training_samples,
         )
     }
 }

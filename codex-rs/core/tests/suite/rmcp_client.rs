@@ -26,6 +26,7 @@ use codex_config::types::OAuthCredentialsStoreMode;
 use codex_core::EnvironmentConfig;
 use codex_core::EnvironmentMcpPolicy;
 use codex_core::TurnInputRequest;
+use codex_core::TurnInputSubmission;
 use codex_core::config::Config;
 use codex_exec_server::CreateDirectoryOptions;
 use codex_exec_server::Environment;
@@ -3552,8 +3553,17 @@ async fn streamable_http_with_oauth_round_trip_impl() -> anyhow::Result<()> {
                     _ => {}
                 }
             }
+            let contended_turn = contended_turn.context("turn completion was observed")?;
+            // The credential-store lock remains held while this exact turn's
+            // finish owner releases admission, within the original five seconds.
+            if let Some(completion) = fixture
+                .codex
+                .pending_normal_turn_finish_completion(&contended_turn.turn_id)
+            {
+                completion.await;
+            }
             Ok::<_, anyhow::Error>((
-                contended_turn.expect("turn completion was observed"),
+                contended_turn,
                 refreshed_failure.expect("failure status was observed"),
                 refreshed_failed_servers.expect("startup summary was observed"),
             ))
@@ -3602,13 +3612,17 @@ async fn streamable_http_with_oauth_round_trip_impl() -> anyhow::Result<()> {
             .codex
             .refresh_runtime_config(refreshed_config.clone())
             .await;
-        fixture
+        let submission = fixture
             .codex
             .start_or_steer_turn(read_only_user_turn(
                 &fixture,
                 "continue while a newly discovered OAuth server is starting",
             ))
             .await?;
+        assert!(
+            matches!(&submission, TurnInputSubmission::Started { .. }),
+            "the discovered-server turn was not admitted: {submission:?}"
+        );
         loop {
             if let EventMsg::TurnComplete(turn) = fixture.codex.next_event().await?.msg {
                 return Ok::<_, anyhow::Error>(turn);
@@ -3814,7 +3828,12 @@ async fn start_remote_streamable_http_test_server(
     )?;
     let bound_addr_file = format!("{remote_path}.addr");
     let log_file = format!("{remote_path}.log");
+    let container_ip = remote_container_ip(container_name)?;
     let mut env_assignments = vec![
+        format!(
+            "MCP_STREAMABLE_HTTP_ALLOWED_HOST={}",
+            sh_single_quote(&container_ip)
+        ),
         format!(
             "MCP_STREAMABLE_HTTP_BIND_ADDR={}",
             sh_single_quote("0.0.0.0:0")
@@ -3859,7 +3878,6 @@ async fn start_remote_streamable_http_test_server(
     let remote_bind_addr =
         wait_for_remote_bound_addr(container_name, &bound_addr_file, Duration::from_secs(5))
             .await?;
-    let container_ip = remote_container_ip(container_name)?;
     let server_url = format!("http://{}:{}/mcp", container_ip, remote_bind_addr.port());
     // The orchestrator can see the Docker container IP, but the behavior under
     // test is whether the remote-side MCP client can reach it. Probe through

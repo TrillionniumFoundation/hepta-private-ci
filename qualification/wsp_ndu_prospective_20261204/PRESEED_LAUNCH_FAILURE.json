@@ -1,0 +1,8 @@
+{
+  "stage": "before entropy, before frozen prospective plan",
+  "error": "Parent RLIMIT_CPU hard=2 was inherited before child could set hard=7. Popen rejected preexec_fn. No evaluator ran.",
+  "correction": "Set parent RLIMIT after Popen has applied the child-specific limit; same declared caps.",
+  "new_model_calls": 0,
+  "new_world_draws": 0,
+  "task_exec_reported_wall_seconds": 0.05604755
+}

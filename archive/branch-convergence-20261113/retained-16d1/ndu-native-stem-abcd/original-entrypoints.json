@@ -1,0 +1,4443 @@
+{
+  "source_commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+  "scope": "Original Source Python definitions and test decorators; preserved inside the archive without enabling production or automatic research execution.",
+  "original_requirements": "numpy==2.3.5; scipy==1.17.0; torch==2.10.0",
+  "original_root_commands": [
+    "python -m unittest -v",
+    "python sweep.py --out /absolute/new/output_directory"
+  ],
+  "archive_admission_only": "verification/test_archive_manifest.py loads only digest and verify_R10_archive with stdlib dependencies; no Torch/model imports or fit",
+  "python_files": [
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/allocation/audit/test_tamper.py",
+      "ast_sha256": "c96877d6f935006d475c9897d1382908b41ac112d31fe5f670c96be846f85e65",
+      "tests": [
+        {
+          "name": "test_missing_case",
+          "lineno": 70,
+          "canonical_sha256": "4bbe046aae20448005a89321000665d924518fca2a2ee554be55fa0446c32e7b",
+          "decorators": []
+        },
+        {
+          "name": "test_changed_tensor",
+          "lineno": 71,
+          "canonical_sha256": "9d8f8cc7e16bb51289a8b219273f8492627909c840072df401f0564786dfa1cd",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_cost",
+          "lineno": 72,
+          "canonical_sha256": "c1f24c6cff7e16104d913b1875eb01ec159573c2ca13fc696ab79725d047bdaf",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_time",
+          "lineno": 73,
+          "canonical_sha256": "7437e2cf3efb2c5da2b7ff4dfcc786ce81a9fe7936c7f0c5877f40d0dbaa3a26",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_illegal_skip",
+          "lineno": 74,
+          "canonical_sha256": "b9c47a8425127c4772793ee88abbff0f3ec8400e307b9befaeaea1089eab158d",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_gaussian_law",
+          "lineno": 75,
+          "canonical_sha256": "2b794c8052fc6b13d735db925f45a823334819d1b4513018b72d497d42e0a15b",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/allocation/audit/verify.py",
+      "ast_sha256": "60179db52522dc76a146c62c5aca4cf654d05229be280ec2457b5d1201a58b2a",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/allocation/core.py",
+      "ast_sha256": "f6cad52032b5887fc57f0c244a594f832ded8195b9eb44dd82c96e68d771fdce",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/allocation/run.py",
+      "ast_sha256": "99b110bd133a02d4a0a9cbbfda1a580b39f474794b038b806573b7f4c3276cda",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/allocation/test_allocation.py",
+      "ast_sha256": "a8cfad09e193bbe620c7853d43ed0470622c74d8b8e4c8e014515f3dc50b3b76",
+      "tests": [
+        {
+          "name": "test_quadrature_mass_and_equal_node_count",
+          "lineno": 13,
+          "canonical_sha256": "1d1c262fdabfd0abd93452681573120aa46745f50bb1cae5102a2255c1797e32",
+          "decorators": []
+        },
+        {
+          "name": "test_gaussian_monomials_through_degree_nine",
+          "lineno": 21,
+          "canonical_sha256": "ec25d2fb320bf3ca02a43cf2f3fb527cfe18c41d1d3531ed8e732c392fade7d1",
+          "decorators": []
+        },
+        {
+          "name": "test_two_dimensional_gaussian_moment",
+          "lineno": 30,
+          "canonical_sha256": "a9ed02b5e39fdcfb7cb1b85829f8cd49232de0e571f98bdf82a6852d0ae0bada",
+          "decorators": []
+        },
+        {
+          "name": "test_short_circuit_matches_full_for_fixed_costs",
+          "lineno": 34,
+          "canonical_sha256": "d6b035019cc5dd5438b9bf5ab372a30f8a247dcb888ace3b1d9249a9369b7d84",
+          "decorators": []
+        },
+        {
+          "name": "test_fine_evaluation_not_called_on_mathematical_failure",
+          "lineno": 41,
+          "canonical_sha256": "5f6ee71e651a55586f514b6013b0502da4381e73f9f23a77b22bf5165b82ddaa",
+          "decorators": []
+        },
+        {
+          "name": "test_no_skip_at_threshold_and_mismatched_fine_fails",
+          "lineno": 52,
+          "canonical_sha256": "a09144ead8417d56044dc77af1de6d7f8486eb2ae49d7549fe0ceeca418cfb7a",
+          "decorators": []
+        },
+        {
+          "name": "test_nonfinite_values_raise",
+          "lineno": 60,
+          "canonical_sha256": "cfe3b5fa038741b47c9f325689236efafe874de379432958dcf822d59ea187e9",
+          "decorators": []
+        },
+        {
+          "name": "test_gaussian_population_gradient_hvp",
+          "lineno": 67,
+          "canonical_sha256": "eea8f60417f66c1f5b560070e8fd8d1fba894bd710d1fe0c770c9445a5125c00",
+          "decorators": []
+        },
+        {
+          "name": "test_original_gate_not_redefined_for_gaussian_training",
+          "lineno": 82,
+          "canonical_sha256": "003f457b98998b7c628141b4944fbb72fcee4d8f1686afc8454b1092b4316fa7",
+          "decorators": []
+        },
+        {
+          "name": "test_after_cap_does_not_qualify",
+          "lineno": 86,
+          "canonical_sha256": "4872653bafe967136eca17a443bceee958721ebb2a0ad52808ba46c3580ae99a",
+          "decorators": []
+        },
+        {
+          "name": "test_initial_success_stops_with_exact_checkpoint",
+          "lineno": 95,
+          "canonical_sha256": "9482a2837df2607b43ceb60c0428c6e6209513a9993724feaf6020be0f1da3b8",
+          "decorators": []
+        },
+        {
+          "name": "test_invalid_requests",
+          "lineno": 102,
+          "canonical_sha256": "910a02796fb2493eb3247b544d0573b4c74f04d9d479577ab2b57458a9051ffb",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/asymmetric_2d/audit/test_tamper.py",
+      "ast_sha256": "1f65aa0b223e842e1644150203afbd5a6fcfe92406074312c5a67be8c0b63f39",
+      "tests": [
+        {
+          "name": "test_01_incomplete_census",
+          "lineno": 76,
+          "canonical_sha256": "f139602b030d1e62175c2a8e2ec5754949e49e234857965bf07d449a0b94421b",
+          "decorators": []
+        },
+        {
+          "name": "test_02_weight_substitution",
+          "lineno": 77,
+          "canonical_sha256": "ae65de8c284bfe13ead2bf677e21ee08476d8f0e2419271d3d7744f91714b8d8",
+          "decorators": []
+        },
+        {
+          "name": "test_03_rehashed_false_cost",
+          "lineno": 78,
+          "canonical_sha256": "647c69374945b094cdb62c31766e653e08a36f2d0d89fe7f4ae001308635c5de",
+          "decorators": []
+        },
+        {
+          "name": "test_04_rehashed_checkpoint",
+          "lineno": 79,
+          "canonical_sha256": "0349a5035c521e57dcdd13df3853215589428e86e4db6dfe54e2975789d2917b",
+          "decorators": []
+        },
+        {
+          "name": "test_05_rehashed_oracle_leak",
+          "lineno": 80,
+          "canonical_sha256": "659d91e76e370bb7f90a4af198f3faf93da5a60aecded57a6dc69046458d7f22",
+          "decorators": []
+        },
+        {
+          "name": "test_06_rehashed_falsified_time",
+          "lineno": 81,
+          "canonical_sha256": "1a09d4495c5292dc7a44a005bdb1925ae3ee0cfa9a9397be7cfa6bbb75c61976",
+          "decorators": []
+        },
+        {
+          "name": "test_07_source_drift",
+          "lineno": 82,
+          "canonical_sha256": "22c87d114243bf3988357b9b5aa28c1dffaaa13dc4f613a09906331cc5be1d9d",
+          "decorators": []
+        },
+        {
+          "name": "test_08_changed_leaf_table",
+          "lineno": 83,
+          "canonical_sha256": "f7409ff305c17e3cf2faa1b0d1d735de7b5a5e88c9364fc023bc4e3e2b9d9e85",
+          "decorators": []
+        },
+        {
+          "name": "test_09_changed_initial_bytes",
+          "lineno": 84,
+          "canonical_sha256": "61d4975583b158b928a1841d074bb8dc1f05265f29abc7c8712413caa18b6b60",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/asymmetric_2d/audit/verify.py",
+      "ast_sha256": "c9610e59e293f1bca218adca4c52d5f9bb7d509d87bcb10af783e399c64b4804",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/asymmetric_2d/certificate.py",
+      "ast_sha256": "be3305078a527e72a2bf7d7815241c4bceb01e9d0bd94bbc10b07db34f295996",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/asymmetric_2d/problem.py",
+      "ast_sha256": "b1cbf7773fcc2b5af85b83c0e7fbc3da299adfb3cf88690f18843ccd3d734be2",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/asymmetric_2d/reference.py",
+      "ast_sha256": "043a517db257c030d58249350c6303ecdb04ba599adeeab7e03b46f61e999d27",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/asymmetric_2d/run.py",
+      "ast_sha256": "fff5a5178b21b6d25a3409489fa580876a72f88ea98f26104fae732f46897251",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/asymmetric_2d/solver.py",
+      "ast_sha256": "663ca04af99e6df00b8252e00863f6059bf2fb822cb047745154e77ee2fcfede",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/asymmetric_2d/test_math.py",
+      "ast_sha256": "de02434d025e49a8e4e6cc177d5f91de75229f83cc181973d9479526f86ef976",
+      "tests": [
+        {
+          "name": "test_01_exact_interval_add",
+          "lineno": 11,
+          "canonical_sha256": "ad87799f62f3f200fb8e37da32795076b57c7857231b7564687a79caa49d4fc3",
+          "decorators": []
+        },
+        {
+          "name": "test_02_exact_interval_mul",
+          "lineno": 13,
+          "canonical_sha256": "f882e8635997b3be84942a4e0d8ad78ad25158fbf662271baa60053c0c7bba94",
+          "decorators": []
+        },
+        {
+          "name": "test_03_exact_interval_inverse",
+          "lineno": 15,
+          "canonical_sha256": "41ff10adc0e696bd317899f41d3682c9e665d6f6c36474d0938e8f21d24f7482",
+          "decorators": []
+        },
+        {
+          "name": "test_04_reject_zero_division",
+          "lineno": 16,
+          "canonical_sha256": "ef95d458d2446340ab1f481ced2a52737be721f99308e8d3decd5ebd96b77f2c",
+          "decorators": []
+        },
+        {
+          "name": "test_05_exp_interval",
+          "lineno": 18,
+          "canonical_sha256": "f995d0be2c8661ec6171ce306a9387e53de40a5795ccb23b325e423fc83f5b5f",
+          "decorators": []
+        },
+        {
+          "name": "test_06_log_interval",
+          "lineno": 21,
+          "canonical_sha256": "f151432a84421d1feb3ced27aaccb646b6487ed5fa1836a05fafa48a13fb1fef",
+          "decorators": []
+        },
+        {
+          "name": "test_07_transcendental_at_zero",
+          "lineno": 24,
+          "canonical_sha256": "7282c87a542b16646b45616b44c971ec3ea9ae746f418af4f1f7002818d6c7f3",
+          "decorators": []
+        },
+        {
+          "name": "test_08_exact_2d_gradient",
+          "lineno": 28,
+          "canonical_sha256": "bf6cb05b13ae14a6225899c8464bf8a3a5e2ea109abc324dc9c26f77e99ff497",
+          "decorators": []
+        },
+        {
+          "name": "test_09_global_strong_convexity",
+          "lineno": 31,
+          "canonical_sha256": "5398ea43671faf348ff9bdc18df699224c76f2336aadbfd09bdbb62f69b28bc6",
+          "decorators": []
+        },
+        {
+          "name": "test_10_global_regret",
+          "lineno": 32,
+          "canonical_sha256": "fd52efd24914c743cc3ab77547be8d1079f923c21d58dfd8111d386557e60333",
+          "decorators": []
+        },
+        {
+          "name": "test_11_weight_distance",
+          "lineno": 35,
+          "canonical_sha256": "069a8f69d628ee8cf0bd08fd5d8678394708e513848d89863deae35be13fa194",
+          "decorators": []
+        },
+        {
+          "name": "test_12_genuine_off_diagonal_optimality",
+          "lineno": 37,
+          "canonical_sha256": "b4b2b18dceb747d836b848d44255121766b849e0c16e99ff83a443ad3f1b9be8",
+          "decorators": []
+        },
+        {
+          "name": "test_13_one_weight_ablation",
+          "lineno": 39,
+          "canonical_sha256": "c1a99ad5a6b6de7d072054030882b6f0370608c9d63ea1ae693ee89bf7bf7f8a",
+          "decorators": []
+        },
+        {
+          "name": "test_14_d0_negative_derivative",
+          "lineno": 41,
+          "canonical_sha256": "9a74a6b0529ceb789d81952b863831061ee151ffdbc2f5b3474a16102113e96d",
+          "decorators": []
+        },
+        {
+          "name": "test_15_shift0_separate_global_certificate",
+          "lineno": 43,
+          "canonical_sha256": "79358c460f19be9c5f391790e9f0c0480614b0ad003af5343cf7fe85107f2041",
+          "decorators": []
+        },
+        {
+          "name": "test_16_positive_shift_changes_global_minimizers",
+          "lineno": 46,
+          "canonical_sha256": "5ca0a82121261a61fe5e61ea881061a5e2dc26c760ca2ce970dbcebb8fba6a98",
+          "decorators": []
+        },
+        {
+          "name": "test_17_full_leaf_matches_quotient",
+          "lineno": 48,
+          "canonical_sha256": "c152b6b2c23947ac69e35f8caf8f31873a305d333f1a7f84da2a3d0c40490403",
+          "decorators": []
+        },
+        {
+          "name": "test_18_full_gradient_and_hessian_fd",
+          "lineno": 53,
+          "canonical_sha256": "c64969bb70f664eb7c3f12bc89ef138ff4761bf709eb8e86bd8e797db7494547",
+          "decorators": []
+        },
+        {
+          "name": "test_19_quotient_gradient_fd",
+          "lineno": 61,
+          "canonical_sha256": "5b70cb4d156cde0d728a8ca3effd6ab84618bf6254cecacba468ca865b324dde",
+          "decorators": []
+        },
+        {
+          "name": "test_20_quotient_positive_hessian",
+          "lineno": 69,
+          "canonical_sha256": "a55acc14d4e005ba6e3f05c9231265b65e864e792dda9a16e47357c33c7bd310",
+          "decorators": []
+        },
+        {
+          "name": "test_21_origin_strict_saddle",
+          "lineno": 72,
+          "canonical_sha256": "bee243cfa1b0a80faa419882519a4576ef26bb563b14f0c4aaf8cf095c29c3df",
+          "decorators": []
+        },
+        {
+          "name": "test_22_preference_transitions",
+          "lineno": 77,
+          "canonical_sha256": "dfc0b1e62ac089f714795510b142f91c45e214b82548e181005f1bdb5af7ac62",
+          "decorators": []
+        },
+        {
+          "name": "test_23_asymmetric_condition_breaks_evenness",
+          "lineno": 85,
+          "canonical_sha256": "fcb73bfee6280333e235e5d62b29f80999d9dd6220905832234c29953f03ddf8",
+          "decorators": []
+        },
+        {
+          "name": "test_24_compare_shift0_frozen_not_reusing_optimum",
+          "lineno": 88,
+          "canonical_sha256": "969ed967a1045d84106a1d45f0ebf58eaac2a067c965d6d06d8f47f5b6d72e89",
+          "decorators": []
+        },
+        {
+          "name": "test_25_completeness",
+          "lineno": 90,
+          "canonical_sha256": "e091986ec3a17df7da1586a8d469188c8f362506648e833f74ad918fb118c0f1",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/audit/integral_audit.py",
+      "ast_sha256": "657d65956bf5294328cb3d962a95a350d878dbcb310dbe8f199926c5da18c7cc",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/audit/structure_audit.py",
+      "ast_sha256": "a908dc91a71b6c8f6f4625b990661d017cc0eeadf7903a25943647182d0a3464",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/audit/test_integral_audit.py",
+      "ast_sha256": "686a6126cb8928cae1bc99a74a13d6fe84f19802f348ea3419c7fcd725fec85c",
+      "tests": [
+        {
+          "name": "test_incomplete_census",
+          "lineno": 39,
+          "canonical_sha256": "f77ece4b6483645ebf7cd4dd60a566650bf19c2d0c6b3576f5d0355f239026bc",
+          "decorators": []
+        },
+        {
+          "name": "test_prediction_bytes",
+          "lineno": 40,
+          "canonical_sha256": "4f983666a1ee70d1cdf99c9db7d19c9212e42aced606e51fc0d2551a36ece941",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_false_metric",
+          "lineno": 41,
+          "canonical_sha256": "0a2c7c413b576a7e2c3e9717ccbbae2006efe022ab86320f1782f37179661e43",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_grid_substitution",
+          "lineno": 42,
+          "canonical_sha256": "3133eec23896ffdf545ae110c43b25249f6cc0acaaa1fcb252edd48e9ee2cfa5",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/audit/test_tamper.py",
+      "ast_sha256": "d675e03ce051e97d2d711c3fac4198bbc6ea41219e55d7b1d9273aae4939bad3",
+      "tests": [
+        {
+          "name": "test_missing_run_cannot_be_complete_success",
+          "lineno": 41,
+          "canonical_sha256": "55f6cd9ce5484c6cd851ddcd03a352c85b201e7aa9e8d9a671643a5d91eb15f7",
+          "decorators": []
+        },
+        {
+          "name": "test_prediction_byte_tamper_rejected",
+          "lineno": 48,
+          "canonical_sha256": "ba78d64c1f81b094daa42879b0ef963560523e89ebebf162fd5012659bde56ef",
+          "decorators": []
+        },
+        {
+          "name": "test_metric_tamper_even_with_recomputed_report_hash",
+          "lineno": 56,
+          "canonical_sha256": "701bdeb8a07ad7c97419b40ec9db80c3b3bbc35411eb2eb2d2a46be336c168da",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/centered_interval/audit.py",
+      "ast_sha256": "5bcc52bbd67f7125b041d17f633a00160d1678838df740c8c22ac626f42e54bc",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/centered_interval/centered.py",
+      "ast_sha256": "756b96c55c5d79d575c74cc2dbe6135b8c94774bab72e51bf040459cbc3cce16",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/centered_interval/emit_scores.py",
+      "ast_sha256": "11252f3cb906793ad15033254d3673036855327beb51f52311313a9298575ae1",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/centered_interval/git_replay.py",
+      "ast_sha256": "36e04103b57eb14487fcb9bca623dab32a234c789f89f65e73bbf5f1de287aad",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/centered_interval/test_centered.py",
+      "ast_sha256": "5a72971b6ca3fb5db428e63598e65f8e1b34251a12f14f242c51d33cff60e555",
+      "tests": [
+        {
+          "name": "test_01_outward_floor_ceil",
+          "lineno": 42,
+          "canonical_sha256": "05973806af1419fb5a7211e666b1f35dfd190a01ae16560f45bc0f91ad2b3241",
+          "decorators": []
+        },
+        {
+          "name": "test_02_derivative_q_extrema",
+          "lineno": 47,
+          "canonical_sha256": "a6ac555f45088977846c4f74f9067c4441333d468f599d1a369030d99b0aab3f",
+          "decorators": []
+        },
+        {
+          "name": "test_03_continued_fraction_tail_brackets",
+          "lineno": 54,
+          "canonical_sha256": "475db0f20e8d25a2a602b81cfd2d7a69da529dfd01924116170415593aca09a3",
+          "decorators": []
+        },
+        {
+          "name": "test_04_interval_tanh_signed_and_extreme",
+          "lineno": 61,
+          "canonical_sha256": "4f7f9dcb03b16893f5367021e0ead4c88f7352ae5c1b5dc2cc1e9f873588717b",
+          "decorators": []
+        },
+        {
+          "name": "test_05_hybrid_never_weaker",
+          "lineno": 68,
+          "canonical_sha256": "c3a825991fe40a46a2210e5a9f8a67c4cd747fcbc317eacaa564ff574b52d907",
+          "decorators": []
+        },
+        {
+          "name": "test_06_independent_mpmath_derivative_box_2",
+          "lineno": 73,
+          "canonical_sha256": "a565da32f43e11f2c3ff9eb6db4940f53262ecda22196bd1522500d9b4601057",
+          "decorators": []
+        },
+        {
+          "name": "test_07_independent_mpmath_derivative_box_3",
+          "lineno": 74,
+          "canonical_sha256": "2806fef35b6ab7b5e8d36b4bcb2f490de9f53d5582cddbab8f4b1176915bcb54",
+          "decorators": []
+        },
+        {
+          "name": "test_08_independent_mpmath_derivative_box_4",
+          "lineno": 75,
+          "canonical_sha256": "08002ce2bcc43d0709ae8d1eea4d313d51686ac654830fba5b81b64315884052",
+          "decorators": []
+        },
+        {
+          "name": "test_09_interval_point_matches_legacy",
+          "lineno": 92,
+          "canonical_sha256": "021f67608b390db5b36146154072ae503736131e45ab44174890d458e10eb5b0",
+          "decorators": []
+        },
+        {
+          "name": "test_10_after_cap_no_false_certification",
+          "lineno": 96,
+          "canonical_sha256": "755eb879fc6455f3d8bf82df8e9f2df509c6b6b6be3db7cc1977e956751d4032",
+          "decorators": []
+        },
+        {
+          "name": "test_11_all_math_is_fraction",
+          "lineno": 102,
+          "canonical_sha256": "be842866e5dc05dbc619816afadd629ee1d95a03b77a1291748d2043ce24f36f",
+          "decorators": []
+        },
+        {
+          "name": "test_12_closed_interval_input_validation",
+          "lineno": 107,
+          "canonical_sha256": "09c208c27f2e657ae7106be7bf3bca648826a785462c444898c167e95e2fb4fe",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/centered_interval/test_tamper.py",
+      "ast_sha256": "8afe7261bffcfa57daffdddf352ccc8cb79725fcd36de1476b50f4621528986f",
+      "tests": [
+        {
+          "name": "test_01_forged_cap",
+          "lineno": 37,
+          "canonical_sha256": "0e74fee327a8720c1bda0cd25bd6732761d4a8422e2eb951e6e836d4b5f8c9f0",
+          "decorators": []
+        },
+        {
+          "name": "test_02_rehashed_false_child_cost",
+          "lineno": 41,
+          "canonical_sha256": "681d87d9d37be7f2d2a6971955ebb176f58edaf95e950ed3f31707769ae91549",
+          "decorators": []
+        },
+        {
+          "name": "test_03_rehashed_false_child_box",
+          "lineno": 44,
+          "canonical_sha256": "f9576d3a0c0d69d620cc5ff240eb7d8f11f21d686bb06ad8814f18bb059c642c",
+          "decorators": []
+        },
+        {
+          "name": "test_04_deleted_split_rehashed",
+          "lineno": 47,
+          "canonical_sha256": "53144c6ad221cbcae97d32a6113559b9552165e6afcadcf1659fa14ca7074b0e",
+          "decorators": []
+        },
+        {
+          "name": "test_05_rehashed_false_final_gap",
+          "lineno": 50,
+          "canonical_sha256": "c35ddc446e66f9bb1990bd00a254234c77b54dec5355768ca52868cc8736f9e8",
+          "decorators": []
+        },
+        {
+          "name": "test_06_deleted_frontier_leaf_rehashed",
+          "lineno": 53,
+          "canonical_sha256": "95bad63f524fc6e989fcdfd58091874ffcf849db9c0ab23d530983b482e8919b",
+          "decorators": []
+        },
+        {
+          "name": "test_07_parent_binary64_weights",
+          "lineno": 56,
+          "canonical_sha256": "47682afbfb7e22e628d5813b9d44f936cedd51f3bd9589618da7c0eac1bddb7e",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/conditional_elimination/audit.py",
+      "ast_sha256": "be54c94fb9c2c4fdfd3e8c6e52a83ca2de8a73e791bd25e7d5d3286cf4343ec0",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/conditional_elimination/bnb.py",
+      "ast_sha256": "efd0f0a539dc5e22ebc542abca8fce7199d2b6c6f4dd815f83bac98cfb8d1939",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/conditional_elimination/eliminate.py",
+      "ast_sha256": "ce94319d8135903d8628c92771e6f181d0efe07a03ee406adb834125580f010e",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/conditional_elimination/test_eliminate.py",
+      "ast_sha256": "c24c27fc5514625f3e47336cfaaab9a5cf8f23cfe6a37d93386166c043d4976e",
+      "tests": [
+        {
+          "name": "test_exp_alternating",
+          "lineno": 39,
+          "canonical_sha256": "091eae87273f734b9cdfbe71594d08a510525065b1b0acc8db8bbfcbf1376cd5",
+          "decorators": []
+        },
+        {
+          "name": "test_log1p",
+          "lineno": 45,
+          "canonical_sha256": "b077ea9eceb94ab4dd530ec3bbc98d032be79b25e603c3e4920fbce6cfa56c9c",
+          "decorators": []
+        },
+        {
+          "name": "test_logcosh",
+          "lineno": 50,
+          "canonical_sha256": "a342352320a710f064a54a1d26b9ac57ff47f736f08a817fc99931645a747eed",
+          "decorators": []
+        },
+        {
+          "name": "test_tanh",
+          "lineno": 55,
+          "canonical_sha256": "5c3202e94c3524d6a1ea817ec0ead346012571e56b59936007d9d3d9a627f474",
+          "decorators": []
+        },
+        {
+          "name": "test_direct_16_leaf_identity",
+          "lineno": 60,
+          "canonical_sha256": "d16515486e046a78ee580f0186ea31e6a84eec304b94c8bd9c1663f80c09f222",
+          "decorators": []
+        },
+        {
+          "name": "test_derivative_enclosure",
+          "lineno": 84,
+          "canonical_sha256": "24ccd488f3259f0a12d7a1df37459786cd27c781499899c16f370b222150a6e2",
+          "decorators": []
+        },
+        {
+          "name": "test_strong_convex_lower",
+          "lineno": 99,
+          "canonical_sha256": "d889c48d9c9723f9522c9d47e2de07970fbbfb30db4f13280767186248da5c8f",
+          "decorators": []
+        },
+        {
+          "name": "test_old_hybrid_dominance",
+          "lineno": 107,
+          "canonical_sha256": "726668ece84416d2c5d21149a145c802c0aef21c3d37f89b90b1d41fc3693748",
+          "decorators": []
+        },
+        {
+          "name": "test_box_point_lower",
+          "lineno": 112,
+          "canonical_sha256": "dc7d708540074b8e643e9ab20a1783315b4de97b53706183df7c5bd0e86601b2",
+          "decorators": []
+        },
+        {
+          "name": "test_rational_cap",
+          "lineno": 121,
+          "canonical_sha256": "9131191c40b0af723d73b35447d3495193e8505c42f6e8a83d2067fcd86ec8b0",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/conditional_elimination/test_tamper.py",
+      "ast_sha256": "070acf54c2f68a7abc576f4f9d542f569988d40d2eadc48bae8b1803bec4e810",
+      "tests": [
+        {
+          "name": "test_unhashed_frontier_change",
+          "lineno": 37,
+          "canonical_sha256": "813b9ca65c2e8cfc6caafd633f48535dcbd4aa14c7f0213e98680e1f49613fd4",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_missing_frontier",
+          "lineno": 38,
+          "canonical_sha256": "a5e196ae1fe900cb2f0b72aaba5bb28a432807044f00fbb0b7c0d8e75c28e873",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_child_identity",
+          "lineno": 39,
+          "canonical_sha256": "6deef75ebc5016ccb332a7b712acf398ef91d7cfdb5bdb61cecb2f63b5932d09",
+          "decorators": []
+        },
+        {
+          "name": "test_false_certified_gap",
+          "lineno": 40,
+          "canonical_sha256": "49e5772a7462ce60b136d9769f95a40e7efa8e493fcb13460a20f84235530806",
+          "decorators": []
+        },
+        {
+          "name": "test_false_candidate",
+          "lineno": 41,
+          "canonical_sha256": "57678ffb9bcd4c1036d6ac7d045cf521933d2056cdb5fd1b79f18be946a074b6",
+          "decorators": []
+        },
+        {
+          "name": "test_forged_source_hash",
+          "lineno": 42,
+          "canonical_sha256": "33cf4c0a3d948f3c3d4c08452bb0c93c95ef58b2a61cfe4cd0bbd1276ecf9b45",
+          "decorators": []
+        },
+        {
+          "name": "test_tampered_existing_weights",
+          "lineno": 43,
+          "canonical_sha256": "d706e52a98474979501b50c188d34550fb0101bbd4a3e6575c06af11ea458a15",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/conditional_elimination/witness.py",
+      "ast_sha256": "d9fcb4aa0e7cfcfc242e317e7252f336641b31604a3782fea2c6eee557325698",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/conditional_risk_minorant/risk_minorant.py",
+      "ast_sha256": "2f9b65d2978ef8fc9223dfedb1e130b0bc15dc9675f17abf7a056be676099673",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/conditional_risk_minorant/test_risk.py",
+      "ast_sha256": "850ab2c9a0570b4295022c2aa79ef5d60d65654bdc0fa50dba7cf003d15cb625",
+      "tests": [
+        {
+          "name": "test_01_risk_decomposition_independent",
+          "lineno": 37,
+          "canonical_sha256": "27eb544cd41e8011c782ccc6473d4c2adad673c8df1aee8e2448f82adecdc183",
+          "decorators": []
+        },
+        {
+          "name": "test_02_exact_anchor_bounds_and_derivatives",
+          "lineno": 46,
+          "canonical_sha256": "a27fbefd8c405de45b4dd43bd75508ed7253d05bf29e89807f243f6ad8992a86",
+          "decorators": []
+        },
+        {
+          "name": "test_03_strong_convex_phi",
+          "lineno": 56,
+          "canonical_sha256": "70ff35c98e2c4a276b4e5248b6fa7da22c9cc3c65175cba2311dfc88309b9163",
+          "decorators": []
+        },
+        {
+          "name": "test_04_joint_quadratic_min_signed_segments",
+          "lineno": 61,
+          "canonical_sha256": "1519e116ec9caa34a93093d76e0cb6e716a8a449f5ff29d370b2be2675c93fb4",
+          "decorators": []
+        },
+        {
+          "name": "test_05_point_lower_not_above_reference",
+          "lineno": 72,
+          "canonical_sha256": "f7e7c9d3ebef0c654a44213d5aadac774fd1b9d581519e33227e750370512b38",
+          "decorators": []
+        },
+        {
+          "name": "test_06_many_boxes_and_costs",
+          "lineno": 81,
+          "canonical_sha256": "80309ec6aeaf4c19a333d2c0a42f29a3315964e4209c7ee78febffe96f906889",
+          "decorators": []
+        },
+        {
+          "name": "test_07_negative_boxes_and_validation",
+          "lineno": 98,
+          "canonical_sha256": "9de15e5ed6a78052ca951e9ce0bb2fcea5dc7acb26c419327685e6c16e6ff672",
+          "decorators": []
+        },
+        {
+          "name": "test_08_zero_width_plus_point_equivalence",
+          "lineno": 108,
+          "canonical_sha256": "3843b45db727ad31f5523c32ba02edcb774619e34ad77db684b36507902ead31",
+          "decorators": []
+        },
+        {
+          "name": "test_09_small_cap_fails_honestly",
+          "lineno": 117,
+          "canonical_sha256": "5a9312249d9b256e861d64e9fa289cc4c4a1c9729efa7c363df19f63bb17444e",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/continuous/audit/test_tamper.py",
+      "ast_sha256": "e93bfa4738ee180aa93bec2938214538bee595ec110013586d1d019ff513d0ea",
+      "tests": [
+        {
+          "name": "test_missing_case",
+          "lineno": 36,
+          "canonical_sha256": "49b4807e8d9aef544ecc0eec201dfdfde283292fe638c57e67fc164b8421d2fa",
+          "decorators": []
+        },
+        {
+          "name": "test_real_weight_change",
+          "lineno": 37,
+          "canonical_sha256": "24910742c0352164bcb58f357d5bdc10a777309baea589fa9714699459fed1bf",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_integration_weights",
+          "lineno": 38,
+          "canonical_sha256": "d5c5e3b1ed7aa464402e1f12a10dc9c1c66740d2451402b2a3d5caf2934b7d08",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_false_metric",
+          "lineno": 39,
+          "canonical_sha256": "0a2c7c413b576a7e2c3e9717ccbbae2006efe022ab86320f1782f37179661e43",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/continuous/audit/verify.py",
+      "ast_sha256": "6874306758d4613c41ac4100bca7c3fe97efdc71714c9270497038fe4568a06f",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/continuous/domain.py",
+      "ast_sha256": "953576c7598dffb451ed6cc1c2477cad4907cc1d375d1ecbfd93337ff7bae304",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/continuous/run_continuous.py",
+      "ast_sha256": "f501db562dabe0395983768cebc0430a1f4bdd86c0f2328ab8e21b25ec9578df",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/continuous/solver.py",
+      "ast_sha256": "ae55b01119a6c7b14fd95a87ce76b304767245a0f81243ddece5212cc80d8ab6",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/continuous/test_continuous.py",
+      "ast_sha256": "e241ffa15709cdec51ba83ff12819fff16e573798d7a4a2447b32e8ba8a91fd5",
+      "tests": [
+        {
+          "name": "test_rule_mass_and_nonnegative",
+          "lineno": 17,
+          "canonical_sha256": "5fe21f1335628a75a017898627de0867f8b93de4bd61d9ca9fe0548bd91d2c07",
+          "decorators": []
+        },
+        {
+          "name": "test_rule_constant_and_linear",
+          "lineno": 22,
+          "canonical_sha256": "9e6b6d111ca5663fcfec19fc2786b81b3f20e66118b1a1f4b3f7cff097a0f949",
+          "decorators": []
+        },
+        {
+          "name": "test_rule_uniform_second_and_mixed_moments",
+          "lineno": 27,
+          "canonical_sha256": "ee8a258462d41b5184eec35119212ce1ebd78a1fc4872a9cd952cd98dadbaaae",
+          "decorators": []
+        },
+        {
+          "name": "test_quartic_moment_and_corner_bias",
+          "lineno": 32,
+          "canonical_sha256": "60f199db9e020ffda7f2413694da3bf598ba9fae1bc5fc2e23c0e34b1bf942c8",
+          "decorators": []
+        },
+        {
+          "name": "test_nested_node_sets",
+          "lineno": 37,
+          "canonical_sha256": "a57b81dd5dd1cbb6e7f7947c5644895c1d12944e9d4c849ce62d422af91f2762",
+          "decorators": []
+        },
+        {
+          "name": "test_invalid_rule_and_law",
+          "lineno": 43,
+          "canonical_sha256": "37a396e6f1840f6ce2416dbce964ddbca5109491ce1b90b60faf44786c6e3b0e",
+          "decorators": []
+        },
+        {
+          "name": "test_same_parent_probes_not_training_nodes",
+          "lineno": 49,
+          "canonical_sha256": "442a6566e0f1e574327e538c7164d0c2166469bff847417c01062d2671a571ec",
+          "decorators": []
+        },
+        {
+          "name": "test_nonuniform_weighted_adjoint_vs_ad",
+          "lineno": 54,
+          "canonical_sha256": "834f1ccebec0df119b0188be5772df9cb70d5b21396bcde169a15626301c0f33",
+          "decorators": []
+        },
+        {
+          "name": "test_uniform_gradient_is_not_weighted_gradient",
+          "lineno": 61,
+          "canonical_sha256": "9147b3eec9fbcc34015555500ab52a133e5a329ea496f5da1f914e560ac2d7cb",
+          "decorators": []
+        },
+        {
+          "name": "test_weighted_gradient_finite_difference",
+          "lineno": 66,
+          "canonical_sha256": "1966f86f400c41275256728069f62cfe6e2c604186cca078b24c0b37ed6187d6",
+          "decorators": []
+        },
+        {
+          "name": "test_weighted_hessian_vs_ad",
+          "lineno": 73,
+          "canonical_sha256": "8049571ef1f85dd260c776e624de27c1450b93c98c52adc638807cc744fdc335",
+          "decorators": []
+        },
+        {
+          "name": "test_ridge_objective_and_gradient_separate",
+          "lineno": 79,
+          "canonical_sha256": "95f536e1791ae3c9e7204213f5921a707367dca63da913aba071d7600eb2ce1c",
+          "decorators": []
+        },
+        {
+          "name": "test_matrix_scalar_weighted_adjoint",
+          "lineno": 85,
+          "canonical_sha256": "2db75ddfbc548f620b8d80c48ad28e377b114c43ba96f579d82281a4df045b3c",
+          "decorators": []
+        },
+        {
+          "name": "test_attention_really_trains_from_weight_vector",
+          "lineno": 92,
+          "canonical_sha256": "729b5159453b23058e89b4fda779f16d5ca38f2b646dc143fd399205cafd333b",
+          "decorators": []
+        },
+        {
+          "name": "test_chunked_evaluation_matches_full",
+          "lineno": 97,
+          "canonical_sha256": "3ef9f8ff1b228ceb3cca120f4b4a0fbe4e0762c042d7f9621275f072f0025b93",
+          "decorators": []
+        },
+        {
+          "name": "test_chunked_gradient_matches_full",
+          "lineno": 102,
+          "canonical_sha256": "0de0324fc30b5b41d1f2cb0406ec3dd67c986e64e447e667d6c9bd4d7519a57e",
+          "decorators": []
+        },
+        {
+          "name": "test_budget_without_trial_keeps_initial",
+          "lineno": 107,
+          "canonical_sha256": "69f1c6516037b9260f9a7219705b4282cad43bfd2eaa691168a5d10ae915756b",
+          "decorators": []
+        },
+        {
+          "name": "test_actual_adam_and_adjoint_training",
+          "lineno": 112,
+          "canonical_sha256": "10c4c00d5f9d836d7bf8d8b877c436da95fff75b27e441ff85b4cc819d0e429e",
+          "decorators": []
+        },
+        {
+          "name": "test_nochange_control_replays",
+          "lineno": 119,
+          "canonical_sha256": "cc6be43ae657d915be468e78d680935dbed83faa2336795ff4d86d30df18c2a5",
+          "decorators": []
+        },
+        {
+          "name": "test_exclusive_evidence_write",
+          "lineno": 124,
+          "canonical_sha256": "8b4aaeac1999fce76b7e04d7d2f4d3ca39b12329df7037d91ba77c2ab67af470",
+          "decorators": []
+        },
+        {
+          "name": "test_frozen_census_pairing",
+          "lineno": 130,
+          "canonical_sha256": "d466e9fea72bd5cec457b988d13cf96d8c2d81b76e5ababb85057499ae9e596d",
+          "decorators": []
+        },
+        {
+          "name": "test_scope_labels_and_same_parent_points",
+          "lineno": 137,
+          "canonical_sha256": "a73cb9ce90fc1a82e3ce56d49920892861e064dfd7e5f83d892ca0974581e855",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/cross_rule/cross_rule_audit.py",
+      "ast_sha256": "f4619177b6fb1cb84b6c44e5d8375d3041c985648d200c36eebfc30147e66576",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/cross_rule/test_cross_rule.py",
+      "ast_sha256": "6c23e871fe69229a083b36c775f74a038da837cf417dd21f2dcccec12d0b6afd",
+      "tests": [
+        {
+          "name": "test_full_census_and_corroborated_rejection",
+          "lineno": 13,
+          "canonical_sha256": "dcede2ecbf66686bdff4f46e757a803cda89370247633139130dd9fd4226e591",
+          "decorators": []
+        },
+        {
+          "name": "test_missing",
+          "lineno": 17,
+          "canonical_sha256": "810359c9fb483bc89ccf6f6cea0a9e3e205149bddcb37e4361c8c40aea9b9b81",
+          "decorators": []
+        },
+        {
+          "name": "test_duplicate",
+          "lineno": 19,
+          "canonical_sha256": "35e4afad29729a046eb74079e49e03f28e356f2bc697886cbee63f16d313bd97",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_false_historical_status",
+          "lineno": 22,
+          "canonical_sha256": "285f0ba371dd4d43e5e4b8ae9cd2cf11b32e011bf5fad8a0ea4e24ac97fc709a",
+          "decorators": []
+        },
+        {
+          "name": "test_nonfinite",
+          "lineno": 25,
+          "canonical_sha256": "42e36e3249dfaf14bd953f1cd1680cf8bb7369e49c012a3c1d3be4bf39d376bc",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/direct_interval/audit/test_tamper.py",
+      "ast_sha256": "0e4ed05943852d1bf3ab2641a703765faf5343070e014dec808f570fe99fc567",
+      "tests": [
+        {
+          "name": "test_01_missing_case",
+          "lineno": 66,
+          "canonical_sha256": "b0465444b72deb7de9d0330b4381336a335fa041d8c98ed73cabe892ca3ad361",
+          "decorators": []
+        },
+        {
+          "name": "test_02_rehashed_weight",
+          "lineno": 67,
+          "canonical_sha256": "77b537e6d3134a5747377d066f8e648c675aa4132c8c9f088afc45078d62ba5a",
+          "decorators": []
+        },
+        {
+          "name": "test_03_rehashed_checkpoint",
+          "lineno": 68,
+          "canonical_sha256": "9f367bc071683c30af83013a56cf1fdd1c5be37baf2e50b913b53f7d54222d28",
+          "decorators": []
+        },
+        {
+          "name": "test_04_rehashed_false_success",
+          "lineno": 69,
+          "canonical_sha256": "616fccc7d0e3153388bbf81bc53427e6280b97417af16afff3f54bd94b6f78a1",
+          "decorators": []
+        },
+        {
+          "name": "test_05_modified_certificate",
+          "lineno": 70,
+          "canonical_sha256": "7ebfd5ef09ecc71876c25f4c24c4e081e9fd9fa8c4ef07efeae3ffa001cad4eb",
+          "decorators": []
+        },
+        {
+          "name": "test_06_changed_initial",
+          "lineno": 71,
+          "canonical_sha256": "ed0848fe5de381dfcc626178081412a22640af9808eb3e5c613c4ff9c6e91ef6",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/direct_interval/audit/verify.py",
+      "ast_sha256": "8499259d39d6fabba74feecc2f4be464c704d0897ae897c5e8ddd4a20947392a",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/direct_interval/fitters.py",
+      "ast_sha256": "ecd87508bd5de343a0de0d6015981a4b1e6b1406a26ff3de2a0fe17d049c44d3",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/direct_interval/global_interval.py",
+      "ast_sha256": "b144cb63d00fdb4c7b04fd7d912db8ba433203278ee8b0017e8cdca4b4431788",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/direct_interval/model.py",
+      "ast_sha256": "f2cc911c4d6700cb849e81eec80298ce16a97c0be3a0edcb09bc48fd72ba8e77",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/direct_interval/run.py",
+      "ast_sha256": "eff9c1dc71a4dc3aa38b1e966d3d793e328a9084a696311474681caa0a315ee2",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/direct_interval/test_math.py",
+      "ast_sha256": "a8303df2297baaa806e80232aac3511b875d1bebb90f82cd72c1b1e145291cf3",
+      "tests": [
+        {
+          "name": "test_01_exact_rational_channel",
+          "lineno": 13,
+          "canonical_sha256": "e340979396bcacc35bc245b3e7b42769ce9740966378f6e4237db129c372d38e",
+          "decorators": []
+        },
+        {
+          "name": "test_02_qrange_critical_points",
+          "lineno": 17,
+          "canonical_sha256": "25724c25de238325d7925394655d3043230e5e84473860d07280ccbd88c7faed",
+          "decorators": []
+        },
+        {
+          "name": "test_03_square_negative_and_crossing",
+          "lineno": 20,
+          "canonical_sha256": "df879df1f8e5771a01bc72d173c60e4492c221c4792e88983dba9e4070624e6d",
+          "decorators": []
+        },
+        {
+          "name": "test_04_invalid_boxes",
+          "lineno": 23,
+          "canonical_sha256": "0f0d88568f973a1a8b63148fcf6eb7ead139d7d495bcc5079c4e71be13e44e10",
+          "decorators": []
+        },
+        {
+          "name": "test_05_symmetry_is_broken",
+          "lineno": 26,
+          "canonical_sha256": "16083bfdd71705b3542c945374c376a798fbd5b5027143693e7d3043293a9931",
+          "decorators": []
+        },
+        {
+          "name": "test_06_leaf_census_and_preference_flips",
+          "lineno": 30,
+          "canonical_sha256": "c2a134dabd41358198590f809139e2825e334abe1105c191943864e37fbf7e51",
+          "decorators": []
+        },
+        {
+          "name": "test_07_independent_direct_vs_analytic",
+          "lineno": 37,
+          "canonical_sha256": "e828847795e48087977c50cfd4f3e683ae806f98e6d6feb2ee49a825e82c2172",
+          "decorators": []
+        },
+        {
+          "name": "test_08_ad_value_gradient_hessian",
+          "lineno": 41,
+          "canonical_sha256": "9a32a62bc8a44977a3eb228ecb18a5b397e10673ef9cc7a4bf530a392ec6161f",
+          "decorators": []
+        },
+        {
+          "name": "test_09_finite_difference_derivatives",
+          "lineno": 52,
+          "canonical_sha256": "691b9683968c55926efaa1551fb6a5f70b77ff1941e82f4f4954e3e0f1caed79",
+          "decorators": []
+        },
+        {
+          "name": "test_10_logcosh_global_bounding_polynomials",
+          "lineno": 60,
+          "canonical_sha256": "f7eec5cd138fe98f43d8857e3c7c1b8912ff6afa79207e7ba916065082716cf4",
+          "decorators": []
+        },
+        {
+          "name": "test_11_ce_interval",
+          "lineno": 66,
+          "canonical_sha256": "c2fe83e960a934a8210e6b2b27ecd47fc8a6f8338e2d94e7b0a8f68d1bb7a823",
+          "decorators": []
+        },
+        {
+          "name": "test_12_exact_leaf_objective_enclosure",
+          "lineno": 72,
+          "canonical_sha256": "c35147a3f9f401e465b712929eb365c5e05e2cc599039e595a6e72214e27f8a1",
+          "decorators": []
+        },
+        {
+          "name": "test_13_random_box_enclosures",
+          "lineno": 79,
+          "canonical_sha256": "13e475be7eb4ad60bb629fc6f0130459f9fcd48dc482cc1090c549e888cd0b1e",
+          "decorators": []
+        },
+        {
+          "name": "test_14_domain_exclusion",
+          "lineno": 91,
+          "canonical_sha256": "f6e5875ed22b593a614f60e343c5df58e364bba13594fdea60049d13811a79cc",
+          "decorators": []
+        },
+        {
+          "name": "test_15_bisection_cover",
+          "lineno": 95,
+          "canonical_sha256": "96e8cba9f17ce78b8e898e8343fcecc82374904f95b0915b50c800a421edf651",
+          "decorators": []
+        },
+        {
+          "name": "test_16_two_successful_proof_censuses",
+          "lineno": 99,
+          "canonical_sha256": "eeca4ffedc06090a50852c0aa8c8ac2121717c4b6ae1c908e0369924f29d76f4",
+          "decorators": []
+        },
+        {
+          "name": "test_17_mandatory_cap_retains_failure",
+          "lineno": 105,
+          "canonical_sha256": "7b5644189496ace87d6cea789603d0a360b635fca453a67e5c3ba0e4432d6ff8",
+          "decorators": []
+        },
+        {
+          "name": "test_18_invalid_limit",
+          "lineno": 109,
+          "canonical_sha256": "08619b363f2970ddf855bd75f57da49e99140046fc20354de817b0a402a4a448",
+          "decorators": []
+        },
+        {
+          "name": "test_19_all_strong_methods_present",
+          "lineno": 111,
+          "canonical_sha256": "1cb7146ddc7efc92ea936b058c16733520f453dc5d66edca37ba911a30f49aeb",
+          "decorators": []
+        },
+        {
+          "name": "test_20_exact_16_leaf_cost_is_nonnegative",
+          "lineno": 113,
+          "canonical_sha256": "d256b96f26e04948b0d9f1b5bbd239b5402e6db5b877311f4158f16a352ae48a",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_moment/certificate.py",
+      "ast_sha256": "1c129b67712f94d64ccaa4ed1b33275c2993d89b20b91cc4b83e64dd2442ee04",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_moment/test_certificate.py",
+      "ast_sha256": "ceeac0fb7e6f320540dc034d9156b2a6da5c951b8e8ad5e2af6ffdd725792294",
+      "tests": [
+        {
+          "name": "test_moments",
+          "lineno": 5,
+          "canonical_sha256": "a44001fd69f34df179d6df9fc8580845a2a20d256ac6a5be41441afea2a3b5c8",
+          "decorators": []
+        },
+        {
+          "name": "test_exact_optimum",
+          "lineno": 6,
+          "canonical_sha256": "4c44e1e6f835e11e4fbd500b363b1164a5817315f9c202463e82cfb5e411986c",
+          "decorators": []
+        },
+        {
+          "name": "test_misleading_coarse",
+          "lineno": 9,
+          "canonical_sha256": "76cabb82db449e08940d056c01c0ad3702bb64c4f97f338c932e4d5119634d0f",
+          "decorators": []
+        },
+        {
+          "name": "test_exact_gap",
+          "lineno": 10,
+          "canonical_sha256": "84e0be7b9bfa0cc67b2e8f4b163880f87b1a2615a4b38b13b0554dda38cd6056",
+          "decorators": []
+        },
+        {
+          "name": "test_bad_moment",
+          "lineno": 11,
+          "canonical_sha256": "df7aa4c7dfa600b45b5fb1defd67944520ff66248bc6ccbf5394637d789d92b6",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_step/audit.py",
+      "ast_sha256": "fbe810fd0baa2d1267ce37bc82616916557b8fb96c7163ef516a1fefaf712fca",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_step/certificate.py",
+      "ast_sha256": "ba1d82ed271e8963b5474fde57c6a72aeef8ccf340de92da44a3857b5df526ed",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_step/intervals.py",
+      "ast_sha256": "19ec8cd19e42c58a4f971e6e5d11e4a447ec558e70a5ae48cde532865d857be9",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_step/problem.py",
+      "ast_sha256": "09e1a1f7aa6867d3af5834a0d436672c25fc4a187415d454ed52f9461b223cec",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_step/scout.py",
+      "ast_sha256": "6b85a68affc49dd31f7f89b47f4e618ee501b86d1994d84ab87fb56780900cbf",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_step/solver.py",
+      "ast_sha256": "ed7bc209fa804e445ce346cc7f392db439fd41f0be1b19f6437ecb04d1096202",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_step/stress.py",
+      "ast_sha256": "7952e3ea2234ac91b2e783d1fec5f6db8ba27566a95baecc87b8ca16aa5c8032",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_step/sweep.py",
+      "ast_sha256": "e29de1563a7ab195894e16ba0ea58b36bf41dd4d5a83ee2a05c3f99ba991846a",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_step/test_certified.py",
+      "ast_sha256": "787c5503f66b5a922c0f6d78d531f4ac176fc4a80e2bd2cc625dd7a2b583369e",
+      "tests": [
+        {
+          "name": "test_01_full_law_normalization",
+          "lineno": 14,
+          "canonical_sha256": "2fc5bd9dab54972b4c1c4871a5b99f63e110cec7e149dc7a014510f7aa7f39c5",
+          "decorators": []
+        },
+        {
+          "name": "test_02_risks_strictly_positive",
+          "lineno": 18,
+          "canonical_sha256": "7d4559fb9221a6c1ff67b8b1e6fb352224ebd4c582b7546e3dad9b5cf157f364",
+          "decorators": []
+        },
+        {
+          "name": "test_03_forward_and_preference_branch_coupling",
+          "lineno": 20,
+          "canonical_sha256": "7a30266db38e45301618efaf43365db9b203eb3a7f08969330422a6cb65fcb98",
+          "decorators": []
+        },
+        {
+          "name": "test_04_backward_martingale_coefficients",
+          "lineno": 28,
+          "canonical_sha256": "b531e736ecb53cf9827e4d2dcf1e6e53ec4a4faa5083561b3c7a14748bd2d7d2",
+          "decorators": []
+        },
+        {
+          "name": "test_05_exact_moment_gram_strong_bound",
+          "lineno": 38,
+          "canonical_sha256": "b3f710b5a840906829843d0226da5442a4b81a8c2233dbf597184ef5c3485134",
+          "decorators": []
+        },
+        {
+          "name": "test_06_outward_rounding_negative_and_tiny",
+          "lineno": 43,
+          "canonical_sha256": "25b8921ceb9f8431bf9a7aa3f8cd9ded8da0ee0d02b7f3ca05ddf2dabb0dfd1f",
+          "decorators": []
+        },
+        {
+          "name": "test_07_interval_arithmetic_endpoints_and_denominator",
+          "lineno": 47,
+          "canonical_sha256": "e9545f5c015ff966933d17579e2a89c5b8a90bd386770f9bde9f7187e864259c",
+          "decorators": []
+        },
+        {
+          "name": "test_08_exp_interval_contains_independent_mp",
+          "lineno": 53,
+          "canonical_sha256": "deb903910f5419a3d08a01865fc08207552ef8a4609b2d4c9892d45283b28bdb",
+          "decorators": []
+        },
+        {
+          "name": "test_09_log_interval_contains_independent_mp",
+          "lineno": 60,
+          "canonical_sha256": "69312fd93bafc8e6c856690c72012fb566c27e7a6ebb5b21d8cc33eabc7a45f0",
+          "decorators": []
+        },
+        {
+          "name": "test_10_certified_nested_gradient_contains_independent_mp",
+          "lineno": 66,
+          "canonical_sha256": "db4d0c1f3f141aee9499cbf627943f7143bfea7652baa0652551fe2ed783a475",
+          "decorators": []
+        },
+        {
+          "name": "test_11_analytic_gradient_equals_independent_mp",
+          "lineno": 73,
+          "canonical_sha256": "9b4e0276b7c089d591c5534455cb13f628844e63492ddcca5404f3fa4c9d4c19",
+          "decorators": []
+        },
+        {
+          "name": "test_12_gradient_and_Hessian_finite_differences",
+          "lineno": 79,
+          "canonical_sha256": "02af1444e1d43fae5a4e97984a2cbff7862250c0d35753a2096c4bf7355f75b3",
+          "decorators": []
+        },
+        {
+          "name": "test_13_all_sample_Hessians_above_global_bound",
+          "lineno": 88,
+          "canonical_sha256": "4b401c1b5093ea92ba51e483feaa874b262561a090ef3771b3cc1377f7dc3429",
+          "decorators": []
+        },
+        {
+          "name": "test_14_certificate_global_error_thresholds",
+          "lineno": 92,
+          "canonical_sha256": "16963c0ec14cee03a43df6ad8a86f61aede2b202cc832d4d9dc9778a4d2b8557",
+          "decorators": []
+        },
+        {
+          "name": "test_15_one_weight_global_exclusion",
+          "lineno": 96,
+          "canonical_sha256": "cb36cffd72c1c3416eebf0fa80f397d1fbf68f7a6ed36477f97ce539d6eedee0",
+          "decorators": []
+        },
+        {
+          "name": "test_16_exact_risk_neutral_reference_independent",
+          "lineno": 99,
+          "canonical_sha256": "d3b58225f7e67ca985a4eee2db412db273587bfb48c4aa16716518d46a90970e",
+          "decorators": []
+        },
+        {
+          "name": "test_17_wrong_population_cannot_be_covered_by_old_certificate",
+          "lineno": 106,
+          "canonical_sha256": "a9fa18759b7b5cf14ade87b443fcbc2650dbe1aefb4276d8a20f978f891a199d",
+          "decorators": []
+        },
+        {
+          "name": "test_18_exact_qualification_never_accepts_wrong_weight",
+          "lineno": 111,
+          "canonical_sha256": "8b8fd0f64506b6744a1f3d07a90c60d3aba127985289ce9cccc6bc7216cd63fd",
+          "decorators": []
+        },
+        {
+          "name": "test_19_deterministic_matched_initials",
+          "lineno": 116,
+          "canonical_sha256": "0bc0481a9f8a3627b01da5a0424d903312782f5738686dfe6facc743a0188dcd",
+          "decorators": []
+        },
+        {
+          "name": "test_20_bad_adversarial_ill_formed_problem_is_rejected",
+          "lineno": 119,
+          "canonical_sha256": "efd5f1393fbd09ee71b278789960b08fbbf875c641efc804feabe35442da8606",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_step/test_tamper.py",
+      "ast_sha256": "91667b93f9aa6766bbddf6249be4abd569bb2c8f791335f1854f7c4b68b2c9a8",
+      "tests": [
+        {
+          "name": "test_missing_run",
+          "lineno": 84,
+          "canonical_sha256": "834045f16126b4b94b80039470ebbf6cdfd9be48883733393d19267bcc66e9f7",
+          "decorators": []
+        },
+        {
+          "name": "test_changed_weight",
+          "lineno": 87,
+          "canonical_sha256": "3b97ffabf49bc8b52ce5b7fafc392cab54747e15a02c86ad15fda355f6861428",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_false_time",
+          "lineno": 90,
+          "canonical_sha256": "2c27fb58489354a3580f3b211dfc992465ece8eda33ade815b8116b7c09aa0f9",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_false_cost",
+          "lineno": 93,
+          "canonical_sha256": "c61f256e2e41db883fca7487b5dff3622749166eccf2c783989f2a2379e6d2db",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_source_forgery",
+          "lineno": 96,
+          "canonical_sha256": "12865f6af60e4019fbeaa60b8f76ea7f313bdb649f023e13d7fa16bee3840e40",
+          "decorators": []
+        },
+        {
+          "name": "test_exact_certificate_forgery",
+          "lineno": 99,
+          "canonical_sha256": "462edfb5084929714904a1b97f4eff373f53b1f959be310f170d588ae87ff23e",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_weight/certificate.py",
+      "ast_sha256": "8d79112f20a82d0230d4858ea1f899d999ea3d15e6aff2588098271ed0cf2e99",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_weight/numerical_checks.py",
+      "ast_sha256": "1694385303516abae3e22d098809099875f28fb46936b18f5d3138ec75e0ae2f",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_weight/quadrature_diagnostics.py",
+      "ast_sha256": "66942f7ac630b89a507975912ff5f388a95fbc644f7d20bdf03571c8a5475ae2",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/exact_two_weight/test_certificate.py",
+      "ast_sha256": "ea652436e154bfb05b1b736db0c64d6573322ac34b530489267483d97dade4d3",
+      "tests": [
+        {
+          "name": "test_01_population_moments_are_exact",
+          "lineno": 12,
+          "canonical_sha256": "ed218bfcdffd809d447adaafef51281314d7b9d2cb65b72484721a9bee317a81",
+          "decorators": []
+        },
+        {
+          "name": "test_02_polynomial_operations_exact",
+          "lineno": 19,
+          "canonical_sha256": "eee0a1c247d43c57028315647f4395ed5dbc340c389f441f19a5d279aad6b392",
+          "decorators": []
+        },
+        {
+          "name": "test_03_bernstein_hull_on_segments",
+          "lineno": 24,
+          "canonical_sha256": "d0de9f1ab0593e484d8e03e17ae81f922d29d6e0a82ca39ee1b9c0a4c847fa96",
+          "decorators": []
+        },
+        {
+          "name": "test_04_bernstein_guarantees_expansion_radius",
+          "lineno": 32,
+          "canonical_sha256": "c6ef0874ad4e23d6cb1ecf96b6952668243ec92e449e05765ad962fd9c7812d6",
+          "decorators": []
+        },
+        {
+          "name": "test_05_complex_cauchy_majorants_are_rational",
+          "lineno": 38,
+          "canonical_sha256": "f63bfbbcd9e10f8d8c770b0d8f3ff9d55247d9c64bd70adb79eaac5aa3d31a27",
+          "decorators": []
+        },
+        {
+          "name": "test_06_tanh_ode_coefficients",
+          "lineno": 44,
+          "canonical_sha256": "279adfc2d2e94acf8da302d344563c48996537b7808cc7a4faa339e6ed2d597b",
+          "decorators": []
+        },
+        {
+          "name": "test_07_exact_composition",
+          "lineno": 53,
+          "canonical_sha256": "640650b05beac006e001a4bac9230dcaa41b5c775b0e07c4fba56310dd5c1604",
+          "decorators": []
+        },
+        {
+          "name": "test_08_gradient_is_exact_fraction",
+          "lineno": 57,
+          "canonical_sha256": "3a16351c96734694ef6402ddf11f6a62a19f09ea57de73df497d9748d3b3e267",
+          "decorators": []
+        },
+        {
+          "name": "test_09_global_strong_convexity",
+          "lineno": 63,
+          "canonical_sha256": "a6cddfcc33bf92240673e5a3622d138ab5865034414eaf48babadb291befe197",
+          "decorators": []
+        },
+        {
+          "name": "test_10_rigorous_distance_and_global_regret",
+          "lineno": 69,
+          "canonical_sha256": "ec07f3830d1d01d64d765daf94ed45afe842305e6baa09a7fd934389ee3261a5",
+          "decorators": []
+        },
+        {
+          "name": "test_11_nonzero_risk_changes_shared_coefficients",
+          "lineno": 77,
+          "canonical_sha256": "5b6f056d165a50d8162ae00ec5d2930841ecba0c61c1d922c01eba0f3b4637e9",
+          "decorators": []
+        },
+        {
+          "name": "test_12_one_weight_insufficient_globally",
+          "lineno": 83,
+          "canonical_sha256": "2aafc60f1dd512cacd0dfdace4a30f0f6252b662d5c6aa58f4fa20355ecf24e4",
+          "decorators": []
+        },
+        {
+          "name": "test_13_no_float_in_proof_fields",
+          "lineno": 87,
+          "canonical_sha256": "00c05b9d4306cd935a51a3697e7205683ef99b7c96a2f65368d6113b0931c593",
+          "decorators": []
+        },
+        {
+          "name": "test_14_failing_candidate_needs_separate_hull",
+          "lineno": 94,
+          "canonical_sha256": "efe1af036fca3212d93a1aeac1b95f907341c058a7634c2b8a0909c86bc93cf1",
+          "decorators": []
+        },
+        {
+          "name": "test_15_composition_degree",
+          "lineno": 97,
+          "canonical_sha256": "663e4a5da2d0019788f22647a186c7a0de946188c9d8e603249dfc2bc17c22d7",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/integral.py",
+      "ast_sha256": "078d4d6d4ff449aad18a830a2ec78cc24a5e6bd4a72e38dc33bda21d6259eeff",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/integral_sweep.py",
+      "ast_sha256": "83d79f190216cf6a69cc23e4abd3d0563503d67d047f57292b155033405b64dc",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/integral_trial.py",
+      "ast_sha256": "1153884491d82d6384a1e47717fa16024c7c8cdcc96864f49893524b5ff1d7c3",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/localized_bounds/audit_r23.py",
+      "ast_sha256": "04aa686c4c4f102424a364ba164ab360a66b1db639a502743b738deb538dc03c",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/localized_bounds/r23.py",
+      "ast_sha256": "0bee0d27fada937c6b52d496d5da01e1c5deef316205b1b930de3e28b3abc760",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/localized_bounds/test_r23.py",
+      "ast_sha256": "5f06b521d247c2fe6ec4a5254c8e92c6b5a3e0517d644cf2b36c1ee92f2edf9c",
+      "tests": [
+        {
+          "name": "test_weakly_dominates_old_box",
+          "lineno": 6,
+          "canonical_sha256": "9936efcdac945aeb7bdb9efd3582a9e3dc2460b3bb02ebc66418f23ab29f0593",
+          "decorators": []
+        },
+        {
+          "name": "test_pointwise_covered",
+          "lineno": 11,
+          "canonical_sha256": "77a38affe9a954582d2eba044f89049ab70d1a4f6e261a4cd20eac0edc6e4a65",
+          "decorators": []
+        },
+        {
+          "name": "test_exact_split_coverage",
+          "lineno": 17,
+          "canonical_sha256": "41c2ff50a563830bfb7ad81a37a347966afc9d7ba9eacab2bd029459ee424f3a",
+          "decorators": []
+        },
+        {
+          "name": "test_historical_gate_unchanged",
+          "lineno": 21,
+          "canonical_sha256": "0dbd3d4ee1c4b2f07cc9721c131c3f8564b7c8f35bd59571067bd70b072dc855",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/matrix_free/audit/test_tamper.py",
+      "ast_sha256": "a01fd9870c4ff45f297b89e099db577247e7a1d653fbebe1455e5c1b5ab56ba7",
+      "tests": [
+        {
+          "name": "test_incomplete_census",
+          "lineno": 62,
+          "canonical_sha256": "f77ece4b6483645ebf7cd4dd60a566650bf19c2d0c6b3576f5d0355f239026bc",
+          "decorators": []
+        },
+        {
+          "name": "test_real_weight_tamper",
+          "lineno": 63,
+          "canonical_sha256": "015a510ee3e7371dab5a3ee303ac1096090c94cdb8731a1ea0c87111b9b2abc8",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_integration_law",
+          "lineno": 64,
+          "canonical_sha256": "e4fa558aee0d60180d47707be2c2cc77c7e06120169f2b54b5c729bca206098e",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_false_score",
+          "lineno": 65,
+          "canonical_sha256": "f8e6ca72066e281a09b0b2ee3e555ab9ae80c18d062960fa1ae1a811f237c6f6",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_budget",
+          "lineno": 66,
+          "canonical_sha256": "e78910e53f6bb4e5c8893c529172d4f2dba44830332c81c33de75c08e426b72d",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/matrix_free/audit/verify.py",
+      "ast_sha256": "8b339b909081cf0923300ff0c4692d6b698dad667db487d908702614d80cd7b3",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/matrix_free/run_matrix_free.py",
+      "ast_sha256": "741d7a789fc99386e053cccc02bae98ad9eddeb6081dfb6c7481e5fd7b5db4e2",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/matrix_free/solver.py",
+      "ast_sha256": "9ebc58f1151e9c78ef43ed7e2a538e25f9e1fde07bd44df512711c5a3b1cd4b4",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/matrix_free/test_matrix_free.py",
+      "ast_sha256": "5383b0e6b8cd53d7c1d958fb6bfd65854a5cc57f82c88d61632cba7e470e6152",
+      "tests": [
+        {
+          "name": "test_01_adjoint_gradient_matches_ad",
+          "lineno": 24,
+          "canonical_sha256": "b29c053e4f479efc12ebfc46114709f63c20f6c5e4dd5b20f4ca18e8bd03235b",
+          "decorators": []
+        },
+        {
+          "name": "test_02_hvp_matches_dense_on_several_directions",
+          "lineno": 29,
+          "canonical_sha256": "74ecc66b5d045f54e87501c840fb42ade7f6a9c6152e126d5fe6c0a77639cffd",
+          "decorators": []
+        },
+        {
+          "name": "test_03_hvp_matches_centered_gradient_difference",
+          "lineno": 36,
+          "canonical_sha256": "71aa6ae03509d2eea1a7a251c34d59f188e8132e449eed55f3c48cd913828d09",
+          "decorators": []
+        },
+        {
+          "name": "test_04_hvp_matches_forward_jvp",
+          "lineno": 43,
+          "canonical_sha256": "d3b3dfffe61fcf0a83e4a0e3c570d2eb390dc77a1df5b6b59bbc8b7a5f66e242",
+          "decorators": []
+        },
+        {
+          "name": "test_05_cached_ad_hvp_matches_explicit",
+          "lineno": 50,
+          "canonical_sha256": "9213cabbefca8636b7358912a9f31a988dd04b766a49b04555a829315fc151a5",
+          "decorators": []
+        },
+        {
+          "name": "test_06_symmetry_and_linearity",
+          "lineno": 55,
+          "canonical_sha256": "8721c1e4f9770a86fae4d30e0fb6d0d97f29f42691c05f3187cc1da82c80467d",
+          "decorators": []
+        },
+        {
+          "name": "test_07_graph_reused_but_not_after_parameter_change",
+          "lineno": 62,
+          "canonical_sha256": "dd9d0c3ca684b0903af88e9f8e56ece00dd38809b790451d00320fc7e9f023e2",
+          "decorators": []
+        },
+        {
+          "name": "test_08_cache_owns_input_bytes",
+          "lineno": 72,
+          "canonical_sha256": "d6298cde83a657569dc66504829d5349cbd9c1b86cce6f67c4e281ffc2f3fef4",
+          "decorators": []
+        },
+        {
+          "name": "test_09_cached_value_matches_new_scalar_evaluation",
+          "lineno": 79,
+          "canonical_sha256": "1bd578d46868528f40cec8cd31a620f9e2b090e473ed665e4c42d8ca24d6c904",
+          "decorators": []
+        },
+        {
+          "name": "test_10_nonuniform_law_matters",
+          "lineno": 84,
+          "canonical_sha256": "3db3a7272e988647f9d45238351b5224c249a32774922ea54295417d13b1b537",
+          "decorators": []
+        },
+        {
+          "name": "test_11_fine_rule_hvp_agrees",
+          "lineno": 90,
+          "canonical_sha256": "1781a955f159ab2c48f5d024eae6a4492fc69b93ddc5f182bac27b0940abdac7",
+          "decorators": []
+        },
+        {
+          "name": "test_12_ncg_never_calls_dense_and_reduces_training_objective",
+          "lineno": 96,
+          "canonical_sha256": "518a38d789dce2794932361d7d4ce479cf59a44de6a9d10d0f16b116b1328350",
+          "decorators": []
+        },
+        {
+          "name": "test_13_same_initial_weights_for_all_methods",
+          "lineno": 106,
+          "canonical_sha256": "dfb014f2d8c3b38b5bca9f12b8e9deefc905d19f8e2eea9cdbc6102c19ba6ced",
+          "decorators": []
+        },
+        {
+          "name": "test_14_adaptive_promotes_without_holdout",
+          "lineno": 111,
+          "canonical_sha256": "a680c9fedc3eb1c73dabccd3af8b3b0363cc21fac46755a5069dd44a565b74a0",
+          "decorators": []
+        },
+        {
+          "name": "test_15_invalid_inputs_fail",
+          "lineno": 118,
+          "canonical_sha256": "d5a5fc6836883b8e4f7709333e9f9715d92fc37c55d1d87c63be939106abe390",
+          "decorators": []
+        },
+        {
+          "name": "test_16_untrained_control_preserves_bytes",
+          "lineno": 122,
+          "canonical_sha256": "67c90f0e892e72e32d0ece720842293c6c5c14598b651951a600960e6266e6f2",
+          "decorators": []
+        },
+        {
+          "name": "test_17_fixed_cc5_has_no_promotion",
+          "lineno": 127,
+          "canonical_sha256": "9c3b589e626f010500830eb4137d457415e831e282916d15c504111c580c63bb",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/models.py",
+      "ast_sha256": "c0d4c50c5604c3ef59d23c6cd4602b68f89bd71c084e4525849f9bf1367cc283",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonconvex_positive_risk/audit/verify.py",
+      "ast_sha256": "1f1f7ee12ec62294512f1eba525a6bd8e54dabc9ed633c28771cd82f445800c3",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonconvex_positive_risk/certificate.py",
+      "ast_sha256": "c8abf1aa5df9ffeda7da49fa0e5beb9426b472d51762250e8e85a09ea9fe2739",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonconvex_positive_risk/problem.py",
+      "ast_sha256": "bf03b1bfe9cbf4ee6dec2f68e5074523889acdfb4c7de4e9369442a6f59a2881",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonconvex_positive_risk/run.py",
+      "ast_sha256": "6df90f666ecdf1accaf7d505818cf9f1c1b782186a1a2f9ad464663f45b8f942",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonconvex_positive_risk/scout.py",
+      "ast_sha256": "53308f79d797fd344b888144e0a53fcf5b4846d3f2f3d23946fa11787f7c7e9e",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonconvex_positive_risk/solver.py",
+      "ast_sha256": "40f8a3b645e093ef6ac2f2933c7934835eae7ee88a3f959e0af96ca91e521663",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonconvex_positive_risk/test_math.py",
+      "ast_sha256": "6d1eb71440eda644626d37dd081f160ceca4a1df46de2007f8ef76690828df22",
+      "tests": [
+        {
+          "name": "test_interval_outward_basic",
+          "lineno": 8,
+          "canonical_sha256": "93732766746f248081b43e1c7d231867a937f649595cbe17b46e88828f1b11b3",
+          "decorators": []
+        },
+        {
+          "name": "test_exp_log_tanh",
+          "lineno": 14,
+          "canonical_sha256": "3eda2dd50451a7c8e6696a0aa1789ac399fbe79d8b203cf5dd2af288f48853b8",
+          "decorators": []
+        },
+        {
+          "name": "test_overflow_rejected",
+          "lineno": 19,
+          "canonical_sha256": "2e16c612b9629f029cc68e6a6768d7196605f1bb5574d6d997ffdc4bd93a8a99",
+          "decorators": []
+        },
+        {
+          "name": "test_root_bracket_sign",
+          "lineno": 22,
+          "canonical_sha256": "a9d814ee9753d5ff5e5803ddf107a54af870306652a20752cc94a7bd9e44477c",
+          "decorators": []
+        },
+        {
+          "name": "test_exact_rigorous_bounds",
+          "lineno": 25,
+          "canonical_sha256": "fa7fb29d11e0ffa54f9181154848b378e56b6cec9c9909e96bba124fd3df922c",
+          "decorators": []
+        },
+        {
+          "name": "test_zero_risk_difference_proven",
+          "lineno": 31,
+          "canonical_sha256": "0785d42bc6f024f3072d6e1d93c11caf92815298d4d3e1871ece265d7d12c50d",
+          "decorators": []
+        },
+        {
+          "name": "test_preference_branches",
+          "lineno": 33,
+          "canonical_sha256": "fee9640f2761a8e8f6438baf37c3581c28353b649af050bc7424adc5be0e8f40",
+          "decorators": []
+        },
+        {
+          "name": "test_independent_forward",
+          "lineno": 39,
+          "canonical_sha256": "6e43ef719da23dc27610ae502e53f446cc29df702295ce84040eb5475708e35e",
+          "decorators": []
+        },
+        {
+          "name": "test_gradient_finite_difference",
+          "lineno": 42,
+          "canonical_sha256": "5bd32875afb79adfbe0ee114a3414c8cef0d6685f2fa6bf146ce320376f289bb",
+          "decorators": []
+        },
+        {
+          "name": "test_global_scalar_curvature",
+          "lineno": 50,
+          "canonical_sha256": "a2ea9e94f106a477a5a45fe89a2ffe81d3d74d9033f581ba4bda26ff4c32b056",
+          "decorators": []
+        },
+        {
+          "name": "test_origin_saddle",
+          "lineno": 53,
+          "canonical_sha256": "8d4003bad282f95d9db1a73f0657c56e116b16f2dfc2254cb6abede891941f8f",
+          "decorators": []
+        },
+        {
+          "name": "test_certificate_vs_float",
+          "lineno": 56,
+          "canonical_sha256": "cc2ed4a2528b64b035e39e9ae92808ac9f9d08970103d44ba33c229dfdb23ad2",
+          "decorators": []
+        },
+        {
+          "name": "test_same_sign_global_minima",
+          "lineno": 61,
+          "canonical_sha256": "43fb0930989062f8c65e2704d2862cb59c62f2b460de8c7cc66d4d553ccf28b2",
+          "decorators": []
+        },
+        {
+          "name": "test_opposite_no_false_optimum",
+          "lineno": 65,
+          "canonical_sha256": "c54c592d64bb63e0f5fe2c482b7f0ef9400ff13b39c28225f607cc7b55b44fbb",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonconvex_two_step/experiment.py",
+      "ast_sha256": "9f9127437f066d874baa78f2b15cf9591a99b4d8d1c360b574e2b28105aaed4e",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonconvex_two_step/test_experiment.py",
+      "ast_sha256": "4fac7c93cf36eedc437d45f8183ad05eb26d5de6cf928001709dd8f5b8f2ae1e",
+      "tests": [
+        {
+          "name": "test_proof",
+          "lineno": 6,
+          "canonical_sha256": "3f00f3ee8939912cea27c95019d528793750adaca5807bee65ebbb49446535d0",
+          "decorators": []
+        },
+        {
+          "name": "test_exact_gap_nonnegative",
+          "lineno": 7,
+          "canonical_sha256": "efffad113fcb9dd7e6ff4d94ca16793303c442abee8f4d768f386d86efe910d9",
+          "decorators": []
+        },
+        {
+          "name": "test_stationary_saddle",
+          "lineno": 10,
+          "canonical_sha256": "54389e951ab8a7afa67b1db0bd86e99dbec143a97400a2cf927d95256c3059ed",
+          "decorators": []
+        },
+        {
+          "name": "test_terminal_noise_constant",
+          "lineno": 12,
+          "canonical_sha256": "2dc28ea361f80d682bf61a202875c01122faaca18c845d6e170e09f214f3172d",
+          "decorators": []
+        },
+        {
+          "name": "test_derivative",
+          "lineno": 13,
+          "canonical_sha256": "b5671d1e7f33c6141ed0b93432675d27efbb86785a044540c9e1b538f6c799d4",
+          "decorators": []
+        },
+        {
+          "name": "test_24_fits",
+          "lineno": 18,
+          "canonical_sha256": "912cacd8203c331de2b0b2ed406575164d20c251593370a5002f3b31f6e9a246",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonlinear_parameter/audit.py",
+      "ast_sha256": "db3c7f8dbd20952c9e6af5529becd7569fd0b357183d5067da400877e63a909e",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonlinear_parameter/certificate.py",
+      "ast_sha256": "dcdaa7d3f3f34022b9fb31b6404a20701db3c93fc079d35e3accda50ebd19256",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonlinear_parameter/intervals.py",
+      "ast_sha256": "19ec8cd19e42c58a4f971e6e5d11e4a447ec558e70a5ae48cde532865d857be9",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonlinear_parameter/mp_scout.py",
+      "ast_sha256": "6bded16cf6406c20225edbcb8c88d1d175011e6f4e608830f0c94123117075b4",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonlinear_parameter/problem.py",
+      "ast_sha256": "f64befcd4e59c236f43e7952c3c823f000f0f922b9cf94f9b3573b1059747a58",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonlinear_parameter/solver.py",
+      "ast_sha256": "39a61e0a197ae8cab687e58f3554d87389aa9be0b0f41805af0899c4e0f2512f",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonlinear_parameter/sweep.py",
+      "ast_sha256": "910db308e3dee5a42949710afeea1a65de68baf11b22919a525fcb2b0535b486",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonlinear_parameter/test_math.py",
+      "ast_sha256": "8690cf185612bddb87f75b24777c1140e404e7eed22234a64170832add67e59a",
+      "tests": [
+        {
+          "name": "test_01_complete_discrete_law",
+          "lineno": 14,
+          "canonical_sha256": "7cdc2acad2337f8d307cda19e9f2cd05639909c88763861628240bfa589d78f4",
+          "decorators": []
+        },
+        {
+          "name": "test_02_nonzero_risks",
+          "lineno": 17,
+          "canonical_sha256": "2afacace8162478175df2c677c5bfadd4c970a6e23cec36f641659b9abb0deba",
+          "decorators": []
+        },
+        {
+          "name": "test_03_nonzero_nonlinearity",
+          "lineno": 18,
+          "canonical_sha256": "f0d0d2ae05ef4d8f7085eb7bf51a5a83fe2f7e9cbe96f0b50a9b4dcc364f9c30",
+          "decorators": []
+        },
+        {
+          "name": "test_04_true_parameter_nonlinearity",
+          "lineno": 19,
+          "canonical_sha256": "10539d11db6a9ac94bb2a023dc18e3283e8f002268774bb673f7f393cf35c1e7",
+          "decorators": []
+        },
+        {
+          "name": "test_05_random_preference_both_steps",
+          "lineno": 23,
+          "canonical_sha256": "746c3e562c0da33e69bbe07689e8272abc8e17d31d5b11a984948aafd9c558a2",
+          "decorators": []
+        },
+        {
+          "name": "test_06_branch_martingale_exact",
+          "lineno": 30,
+          "canonical_sha256": "8887be7fc70ec13fd05c36facc2203c7d38b390e344ce7776c0d1d21ba9b2986",
+          "decorators": []
+        },
+        {
+          "name": "test_07_domainwide_terminal_hessian_lower",
+          "lineno": 39,
+          "canonical_sha256": "dcca5c5bdc17de7089c09aaa1517057aa3fded523e6fcda6289e965dcbe4375c",
+          "decorators": []
+        },
+        {
+          "name": "test_08_global_population_hessian_lower",
+          "lineno": 41,
+          "canonical_sha256": "d7d9cd5d6885c1c2e7816f6244aec5d4448f928e28e354fc84ac81cb79fb7dc6",
+          "decorators": []
+        },
+        {
+          "name": "test_09_candidate_box_interior",
+          "lineno": 42,
+          "canonical_sha256": "62dfe66099c10b9473a8592eee291983035c8b261f00abe6484bee1f65a257b4",
+          "decorators": []
+        },
+        {
+          "name": "test_10_exact_interval_gradient_contains_high_precision_reference",
+          "lineno": 44,
+          "canonical_sha256": "8ef9f813c32216ee002239f6e69588d3684368d244495c820790b50cd80a4386",
+          "decorators": []
+        },
+        {
+          "name": "test_11_global_distance_and_value_bound",
+          "lineno": 52,
+          "canonical_sha256": "e7fd73bcf088cb6f7416c59416b515ecb8f50f03648afb18d9b5d7df93cff5af",
+          "decorators": []
+        },
+        {
+          "name": "test_12_one_weight_global_cost_loss",
+          "lineno": 55,
+          "canonical_sha256": "5062cc42b2e26d768cbd60ebb0c5fed76521c1c33ca608b1853b2b51de23f0ad",
+          "decorators": []
+        },
+        {
+          "name": "test_13_certificate_no_global_unrestricted_claim",
+          "lineno": 57,
+          "canonical_sha256": "93d412a8667b900954ad11181c2f7e40f42929f19a894be7483a5b64b834a750",
+          "decorators": []
+        },
+        {
+          "name": "test_14_scalar_backward_reference",
+          "lineno": 60,
+          "canonical_sha256": "96e12d85dfc9ed353ea5bb6feef14a206e806b00513376321f1aaedb991f2859",
+          "decorators": []
+        },
+        {
+          "name": "test_15_gradient_finite_difference",
+          "lineno": 63,
+          "canonical_sha256": "af4f75976c6a55fdcb738ab64577feea0d77011426441680fcd791c17cff7879",
+          "decorators": []
+        },
+        {
+          "name": "test_16_hessian_finite_difference",
+          "lineno": 69,
+          "canonical_sha256": "3545120bc0173b7fcc42867f1ed9ad8b60004bb910bb3335e990e481b66059da",
+          "decorators": []
+        },
+        {
+          "name": "test_17_sample_hessian_strict_above_certified_bound",
+          "lineno": 76,
+          "canonical_sha256": "fdaa7a18ccad1985e9770ab8bfac3aca50be6e2bd17d0acd277ba09f52783b62",
+          "decorators": []
+        },
+        {
+          "name": "test_18_oscillatory_negative_curvature_witness",
+          "lineno": 79,
+          "canonical_sha256": "0efdb6a2b19c5c84977a9418adb4e7154a4200088fa470f518d8b039948f3807",
+          "decorators": []
+        },
+        {
+          "name": "test_19_nonlinear_stress_gradient_finite_difference",
+          "lineno": 82,
+          "canonical_sha256": "2fd8f55b2a97913111b30459fa2f188d2f4a1a199f87ed69ab4d8c77ff34edda",
+          "decorators": []
+        },
+        {
+          "name": "test_20_kkt_and_initialization",
+          "lineno": 88,
+          "canonical_sha256": "63eaa7c9cd1bd3e64ec57ca5def800afab882e1392d05c19e48b8ec21a5bf6ab",
+          "decorators": []
+        },
+        {
+          "name": "test_21_certified_monitor_not_training_loss",
+          "lineno": 92,
+          "canonical_sha256": "87b3a107f1d3ce208ced35102e7cebe1b016ecf24f07eda7c5ecf741db63c54a",
+          "decorators": []
+        },
+        {
+          "name": "test_22_adversarial_nan_rejected",
+          "lineno": 96,
+          "canonical_sha256": "660f83e45070e7ca342d85bb03c0e06fefe063a6f1a129c237e1eb7a4d2bacf8",
+          "decorators": []
+        },
+        {
+          "name": "test_23_outward_exact_interval_rounding",
+          "lineno": 99,
+          "canonical_sha256": "1035c49869a43a622cf6816b445e08f4ac315ef9d9349ca7138bdd1c28709781",
+          "decorators": []
+        },
+        {
+          "name": "test_24_risk_ce_invalid_handled",
+          "lineno": 102,
+          "canonical_sha256": "b772d797f7e11a73398768d54cb2882be63a802f3afc0bb34881bf7d576e4d24",
+          "decorators": []
+        },
+        {
+          "name": "test_25_convexity_certificate_not_for_high_kappa",
+          "lineno": 104,
+          "canonical_sha256": "cf9ba399055ada668cd4df2b133af7d007990a077a200d2d88d2311bec63e872",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonlinear_parameter/test_tamper.py",
+      "ast_sha256": "2170b00d6431a44cd753ade932480a9613d90d46d6d8b2ead3acf55194940f0e",
+      "tests": [
+        {
+          "name": "test_01_missing_census",
+          "lineno": 57,
+          "canonical_sha256": "cd912380b2a8e619c93344bb516a118c859d14178bdfd4c99cd15f303863d518",
+          "decorators": []
+        },
+        {
+          "name": "test_02_changed_tensor",
+          "lineno": 58,
+          "canonical_sha256": "9bbc8d2a3161694faeb6541a13c32a7f711319a40a1d043041d727c36c864415",
+          "decorators": []
+        },
+        {
+          "name": "test_03_rehashed_false_cost",
+          "lineno": 59,
+          "canonical_sha256": "06fcc06bb600503ebb48d9f232db5158dc8fb40820dfc422aebc9ce9e8379010",
+          "decorators": []
+        },
+        {
+          "name": "test_04_rehashed_history",
+          "lineno": 60,
+          "canonical_sha256": "a7aeadcb963a741c75db895cce4f3cf951057478cfdf4f8cb4e543d04d4bec30",
+          "decorators": []
+        },
+        {
+          "name": "test_05_fake_quality_time",
+          "lineno": 61,
+          "canonical_sha256": "1c88fc9d99aa5eaf7d45de7997d7f0a2ad82cbe9d6e57ac3f2b6f3f4442fa069",
+          "decorators": []
+        },
+        {
+          "name": "test_06_cert_forgery",
+          "lineno": 62,
+          "canonical_sha256": "d4a25cc98f666bc9b79b1da9cebbfe375761548a895415ec8fec698b64244e48",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonproduct_symmetry/audit.py",
+      "ast_sha256": "7cbb2feb5a8037d6822cc5fcdaa120b24332bb32d28ec2d151c626a36ac14d9a",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonproduct_symmetry/certificate.py",
+      "ast_sha256": "f4b0b8373f2983502d9e974ff5ad157dda65b435c95cb9ee56519536bb230942",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonproduct_symmetry/problem.py",
+      "ast_sha256": "ab6d246fa8ed2d72c22592771d53223929d91b8858f0dd434b5232c6f80e0411",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonproduct_symmetry/reference.py",
+      "ast_sha256": "e3bbfd23c8b4ba31891ce7c077ecde91ca5cc5d71b80da0f35d2340af7dfa9c5",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonproduct_symmetry/run.py",
+      "ast_sha256": "5f34b721109b6ef3802b782aab2b323acc7fd345ac406d0ce40f82f42498e918",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonproduct_symmetry/solver.py",
+      "ast_sha256": "8cf5c3ea07c1b086208c10974e6a30c6d36af379a86546240204cf742b240fa4",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonproduct_symmetry/test_math.py",
+      "ast_sha256": "dc5196288c86afe2ca085a92e8b4d516bed87c6ee9c6c900101812a115b5029f",
+      "tests": [
+        {
+          "name": "test_01_exact_interval",
+          "lineno": 10,
+          "canonical_sha256": "cb88abcdafd140509234449fee7628de907579eb74450c36a825107c05c54f38",
+          "decorators": []
+        },
+        {
+          "name": "test_02_exact_root_sign",
+          "lineno": 18,
+          "canonical_sha256": "cfa156cd80cf0701f5cd85c9995605c61e5f50a5092815e03f158df4439ad848",
+          "decorators": []
+        },
+        {
+          "name": "test_03_global_rational_bounds",
+          "lineno": 22,
+          "canonical_sha256": "a8c00f4cd6fc7d2d7b14bf0ffd609832c7dd3496e42619f1659011342baf9e8c",
+          "decorators": []
+        },
+        {
+          "name": "test_04_exact_two_preference_flips",
+          "lineno": 29,
+          "canonical_sha256": "40242e8a6457d82f3342beeed6f1de13f9b3323511f5e0efb1a3e7f4829a102f",
+          "decorators": []
+        },
+        {
+          "name": "test_05_direct_tree_matches_derivative_model",
+          "lineno": 38,
+          "canonical_sha256": "d8475f01d0eaa0ea378c8d7047b84f3880276d3f9951f1115ccfb6f6fc46d531",
+          "decorators": []
+        },
+        {
+          "name": "test_06_population_even_in_offset",
+          "lineno": 41,
+          "canonical_sha256": "c9b4f3090aca82b8dedef7000acdb5faaeb57d65def210ba055801c819625214",
+          "decorators": []
+        },
+        {
+          "name": "test_07_global_conditional_offset_curvature",
+          "lineno": 46,
+          "canonical_sha256": "e58f3026a6684204f1fa0dfdfccc50e06756d58fc33720e2684f1d7c7824754e",
+          "decorators": []
+        },
+        {
+          "name": "test_08_certified_nonproduct_lower",
+          "lineno": 50,
+          "canonical_sha256": "33c9784a97d93fb5ef4dab0ca1f580912d56921d8e547523097b4da9f9cb83d4",
+          "decorators": []
+        },
+        {
+          "name": "test_09_no_simple_product_quotient",
+          "lineno": 55,
+          "canonical_sha256": "303a3208641f0c225a552fb018ca9af441367ddd362811f9d0f52e116bea567e",
+          "decorators": []
+        },
+        {
+          "name": "test_10_chain_gradient_matches_fd",
+          "lineno": 58,
+          "canonical_sha256": "7e42df94fec2b3a65fa7cc762d314eda2d4e261225be3f25af2dfe8572ed6ea0",
+          "decorators": []
+        },
+        {
+          "name": "test_11_chain_hessian_matches_fd",
+          "lineno": 65,
+          "canonical_sha256": "bbfaf80426ce99831fb0c41b753be6fc20ccd3fb6bd3270ce489d102fe830258",
+          "decorators": []
+        },
+        {
+          "name": "test_12_origin_is_strict_saddle",
+          "lineno": 71,
+          "canonical_sha256": "181cadce9f705c582b653757ca385f7465455a8230d1152d01e75ad365a53ccc",
+          "decorators": []
+        },
+        {
+          "name": "test_13_certified_two_global_minima",
+          "lineno": 75,
+          "canonical_sha256": "5f19d2ef13954546683ea96d6558dd8d11c6fcde2cdcf561a995ede31d78e4fd",
+          "decorators": []
+        },
+        {
+          "name": "test_14_counterfactual_noise_breaks_symmetry",
+          "lineno": 79,
+          "canonical_sha256": "ad748cc147dc68b045fd2affc6e7318cac199a73b90a0cff3247800f0203e3bb",
+          "decorators": []
+        },
+        {
+          "name": "test_15_weight_capacity_control",
+          "lineno": 82,
+          "canonical_sha256": "c8df8ffee10a461916cdc6ea28153e5584de202a1e9f2b93f17f2e97feec7022",
+          "decorators": []
+        },
+        {
+          "name": "test_16_law_transfer_declared",
+          "lineno": 85,
+          "canonical_sha256": "3afb6dcc743883b04603e3e4685b160c2bdbbf83370775c463b016dabdb4d2d8",
+          "decorators": []
+        },
+        {
+          "name": "test_17_analytic_risk_not_neutral",
+          "lineno": 89,
+          "canonical_sha256": "984202d3ae1971bc00345aa86152adeb8e52be87e19f95fc9523baf5ca35b601",
+          "decorators": []
+        },
+        {
+          "name": "test_18_exp_domain_fail_closed",
+          "lineno": 91,
+          "canonical_sha256": "fa08d913fc854b0af116d8015225ff2e2629e11aee534a687ae79dccad88c6f7",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonproduct_symmetry/test_tamper.py",
+      "ast_sha256": "8c257947a02e5678feb3a74449fdb27fa15f9f8db1b6112c6a5e68a2f924ac2e",
+      "tests": [
+        {
+          "name": "test_incomplete_census",
+          "lineno": 86,
+          "canonical_sha256": "5d6d24640f8441141182118b4c0d0dbcfa35571579b1dc94c99005f7762a82a4",
+          "decorators": []
+        },
+        {
+          "name": "test_wrong_initial",
+          "lineno": 89,
+          "canonical_sha256": "e793c37a84f66728389224982e7e6a05e1d8000051501ca447782dd9d51ffa11",
+          "decorators": []
+        },
+        {
+          "name": "test_changed_weights",
+          "lineno": 92,
+          "canonical_sha256": "2849c29f627bdc926cbb2526d4dda7c8c2fe78f321537d25c3fe935d0b747649",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_false_cost",
+          "lineno": 95,
+          "canonical_sha256": "e37809f26e432b64f82a21f2fbcdfbbac3c8936895ca61e85cabb64e1177ff3d",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_false_transfer",
+          "lineno": 98,
+          "canonical_sha256": "c88688af49109c39321dda66b722f02a24857b511647f9faa940e4012472e77b",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_checkpoint_values",
+          "lineno": 101,
+          "canonical_sha256": "3706a92b509a29d884e317927484c1eed91d2823e77cb6352b0dcb0f4f22811f",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_shortened_fit_time",
+          "lineno": 104,
+          "canonical_sha256": "4d3c0a219b7fc41c2f48602d3d5a52a62f578899b2e3402e4f6698a598ff979e",
+          "decorators": []
+        },
+        {
+          "name": "test_missing_executed_source_rejected_after_rehash",
+          "lineno": 243,
+          "canonical_sha256": "c0fba0e609e5762ef12fb7477b229e4867fe57f9d644110253d6365d060f381c",
+          "decorators": []
+        },
+        {
+          "name": "test_transfer_census_and_nonfinite_values_rejected",
+          "lineno": 268,
+          "canonical_sha256": "16c6b132c4a7cce6cc63d3465d04f1a8c8fda079fc492b04c66b6b23ea83dac7",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquadratic/audit/test_tamper.py",
+      "ast_sha256": "40d16cdd7db1122d7412282fbe06bf20af4f81a92dbbe86e12a68166c6352f45",
+      "tests": [
+        {
+          "name": "test_incomplete_census",
+          "lineno": 40,
+          "canonical_sha256": "f77ece4b6483645ebf7cd4dd60a566650bf19c2d0c6b3576f5d0355f239026bc",
+          "decorators": []
+        },
+        {
+          "name": "test_corrupt_weight",
+          "lineno": 41,
+          "canonical_sha256": "cd9ffc0576831e3a221a5b2ffed9d830d50e93a1363f2d4d8ad1f4b92e9e227a",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_false_metric",
+          "lineno": 42,
+          "canonical_sha256": "0a2c7c413b576a7e2c3e9717ccbbae2006efe022ab86320f1782f37179661e43",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_budget",
+          "lineno": 43,
+          "canonical_sha256": "e78910e53f6bb4e5c8893c529172d4f2dba44830332c81c33de75c08e426b72d",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquadratic/audit/verify.py",
+      "ast_sha256": "c0908631a84dd89a2c0ad478adcce81a33af9427097b14b554e5d063e5e042f6",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquadratic/experiment.py",
+      "ast_sha256": "84a04963773da1d1fe84940b966712539879b84c09c29441e37d469f0e9ea9c4",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquadratic/problem.py",
+      "ast_sha256": "fc9b1f5641e593e301862c0e52221dbfb4a26f5aeb78c318dacd38d6f48e132e",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquadratic/reference.py",
+      "ast_sha256": "d7ffc47412eb91689427decf3e7a5a67a3a52b24c95c4ffdf8fe5d6cac77a1a6",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquadratic/solve.py",
+      "ast_sha256": "bd5dc1546054a549baae29c348e26d75c518d641da93559f301499764f6e088d",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquadratic/test_nonquadratic.py",
+      "ast_sha256": "80018bcb235327e4bda02ad565ed4bf242ad80dd5c9554e98eb4adcd450b1b26",
+      "tests": [
+        {
+          "name": "test_full_population_adjoint",
+          "lineno": 13,
+          "canonical_sha256": "edb964cd3fec58588f356fa6db6055cee34f3d2e309e15cf12ca6cbb7f617909",
+          "decorators": []
+        },
+        {
+          "name": "test_adjoint_finite_difference",
+          "lineno": 18,
+          "canonical_sha256": "d37bc7eaff0e9fa6e492ac77a604e9c711bd58747da3034f71dadc65b54eff2d",
+          "decorators": []
+        },
+        {
+          "name": "test_adjoint_hessian",
+          "lineno": 24,
+          "canonical_sha256": "770abfe09524831a8ffbc630a4933a7c6d8a1b4284d109e006b5a90ebccdb152",
+          "decorators": []
+        },
+        {
+          "name": "test_all_parameter_groups_active",
+          "lineno": 28,
+          "canonical_sha256": "2544dffe30749be29f79350968250e2fcf1b80dba722b2316f20e685c7c7e99f",
+          "decorators": []
+        },
+        {
+          "name": "test_policy_is_actually_nonlinear_and_bounded",
+          "lineno": 32,
+          "canonical_sha256": "551d85ddc0cb2f659b74196741206d43a547788176669c39e29336e4f0c62df6",
+          "decorators": []
+        },
+        {
+          "name": "test_identical_family_initialization",
+          "lineno": 37,
+          "canonical_sha256": "e3bbb4c025a8d04a61b59ddc23435ae290f94cc1028ddb96f8eb17cc6fa3b415",
+          "decorators": []
+        },
+        {
+          "name": "test_tree_probability_mass",
+          "lineno": 39,
+          "canonical_sha256": "48737c6fdb4b7a3abe398ae4a2236c17be3d153ff061ea948c8bd57b6cb5aa08",
+          "decorators": []
+        },
+        {
+          "name": "test_risk_tilts_not_physical_probabilities",
+          "lineno": 43,
+          "canonical_sha256": "8c664348cb740c9f622dec1467f4b76a1122f9f5acfbc5b2315b3fef6a49dc45",
+          "decorators": []
+        },
+        {
+          "name": "test_zero_risk_reduces_tilts_to_physical",
+          "lineno": 46,
+          "canonical_sha256": "5c594c9c11173c6a6d012790ed5c41051ffc981807163b03567657b3ac152485",
+          "decorators": []
+        },
+        {
+          "name": "test_numpy_tree_matches_policy_cost",
+          "lineno": 49,
+          "canonical_sha256": "636527d5e2f283abf579ba8cf519432a4d26f7980cc74e0899051d9ef072eb8f",
+          "decorators": []
+        },
+        {
+          "name": "test_independent_reference_derivatives",
+          "lineno": 54,
+          "canonical_sha256": "bb50b99b87b1b4942d5ba61aaa72093a759283884f3d7ba4d127cb5cee9c347a",
+          "decorators": []
+        },
+        {
+          "name": "test_reference_convex_support_at_nonoptimum",
+          "lineno": 62,
+          "canonical_sha256": "f3169021ec97c0058db133e8f5bd55fb71e88c0a96693850ed1a02b8e08d5d83",
+          "decorators": []
+        },
+        {
+          "name": "test_reference_bound_and_feasibility",
+          "lineno": 68,
+          "canonical_sha256": "28c2f41966aefb5cec86982f7dfc787e698162310c64f147f8d9a9d220895365",
+          "decorators": []
+        },
+        {
+          "name": "test_convex_bound_contains_other_feasible_policies",
+          "lineno": 74,
+          "canonical_sha256": "1dcdc813211581811229ce419392d492b762ff469e40925ee9186c5e5284b4aa",
+          "decorators": []
+        },
+        {
+          "name": "test_actual_adjoint_solve_uses_no_reference",
+          "lineno": 77,
+          "canonical_sha256": "c1ad802639d3ef9154dc7a0659d0c33ea18c00e283d0f2cbc51159b9acd23963",
+          "decorators": []
+        },
+        {
+          "name": "test_new_states_not_training",
+          "lineno": 84,
+          "canonical_sha256": "c2842707c4f40e41f5bc5f686315475481807ec539b80d14aed97cdc89396701",
+          "decorators": []
+        },
+        {
+          "name": "test_single_intervention",
+          "lineno": 87,
+          "canonical_sha256": "627036ca82f83ece768975dbcd0edb0c032cdf899fe9b2171f2b871ffa30cdbd",
+          "decorators": []
+        },
+        {
+          "name": "test_nonquadratic_readout_has_nonconstant_hessian",
+          "lineno": 92,
+          "canonical_sha256": "8ca0ed62635a41f1800d1bd5a53a84d8ef5d6d261edc3f689f896c91985f1059",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquotient_bnb/audit/test_tamper.py",
+      "ast_sha256": "ef788bc126f532c958eee96a9f8c55a9926f6ca2ccd36d8a384fed3029724f3a",
+      "tests": [
+        {
+          "name": "test_missing",
+          "lineno": 56,
+          "canonical_sha256": "1c1171762cd90efd51346d7d873190baf16f5d88f7b513eaf5f72ee2113b74d4",
+          "decorators": []
+        },
+        {
+          "name": "test_tensor",
+          "lineno": 57,
+          "canonical_sha256": "f598964553c61dc01e19c174256ea66784b6f4791368b3052fedeb4a297b970d",
+          "decorators": []
+        },
+        {
+          "name": "test_checkpoint",
+          "lineno": 58,
+          "canonical_sha256": "4c6859b92d7767fdef9ca225a4f54bc2e7aa08e14983e6f35ccefda54ae24c9f",
+          "decorators": []
+        },
+        {
+          "name": "test_initial",
+          "lineno": 59,
+          "canonical_sha256": "88e9df76bbb88358ae3e63a39edf7ee830f65e5aa03af8c5f4f2d71c99cdbcf3",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_cost",
+          "lineno": 60,
+          "canonical_sha256": "101be0b94147e28b82234af3a27c963ccdd2fbee63148526e5c23fe0d09f6c2e",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_time",
+          "lineno": 61,
+          "canonical_sha256": "06d15aa330779d0426b1226ecb4896d54053d9430077471b55372423bdee967b",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_oracle",
+          "lineno": 62,
+          "canonical_sha256": "68c67ed4d91e08ee2d0ffd8bbaab4bc97b5bbfc1d7e70639e4370ad6e792f813",
+          "decorators": []
+        },
+        {
+          "name": "test_source_forgery",
+          "lineno": 63,
+          "canonical_sha256": "d49de13d81d4c56d2d205cc96071a0f27d18d851c9f7e9a91ce5c267023588ce",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquotient_bnb/audit/verify.py",
+      "ast_sha256": "6d6c9b239cf5a2c6f2ddecdd3166aaffe7407fcaec6dacc43641c72d91ea6b78",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquotient_bnb/fitters.py",
+      "ast_sha256": "8d1ce112c91e4a28df8682b8cdb6ddd64ffc13d91b8132b149ecef321eca51de",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquotient_bnb/global_bound.py",
+      "ast_sha256": "9c9283a5ee05a33cf4db618b028a91ec8f574d62ae64047cd0cadc18d208d9b9",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquotient_bnb/model.py",
+      "ast_sha256": "c0a7bc524ddcc760abdf7a0e1ccbf191091ead7b2b1a20acafdf787f279f72eb",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquotient_bnb/run.py",
+      "ast_sha256": "ac749605220c6619d6864d5f2ffcee6f967155fddd9d6da2eb3958b01ee8b0b2",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/nonquotient_bnb/test_math.py",
+      "ast_sha256": "ef9f29482d61b55fbbe5536d28248fe894782f2d55ddb0f9c279f77509e9a65e",
+      "tests": [
+        {
+          "name": "test_01_q_global_bound_and_critical_points",
+          "lineno": 10,
+          "canonical_sha256": "f5aaeaea0f12caf5f72d8a9ec21f5169c23e95573242f33f8b5dbe538ff47264",
+          "decorators": []
+        },
+        {
+          "name": "test_02_qrange_exact_endpoints_and_critical",
+          "lineno": 15,
+          "canonical_sha256": "cade293d192569ce2b9bad84b3b9d843b4cc54afaaed4cb7404b38d1bb04d4f9",
+          "decorators": []
+        },
+        {
+          "name": "test_03_product_and_square_ranges",
+          "lineno": 21,
+          "canonical_sha256": "cff4867b074d4f99514643697bbc38d3f294d7b62a8d375b9943906ed06aed34",
+          "decorators": []
+        },
+        {
+          "name": "test_04_nonquotient_signed_symmetry_break",
+          "lineno": 28,
+          "canonical_sha256": "a898909afc43635627e208c1888155211996de970a49fcbf99b09101f162d1e8",
+          "decorators": []
+        },
+        {
+          "name": "test_05_same_t_d_different_cost",
+          "lineno": 32,
+          "canonical_sha256": "f026966841dc0423ab48dffe8607ec3a1ce7fab95710945a43c0b8815c3f44e0",
+          "decorators": []
+        },
+        {
+          "name": "test_06_known_old_parent_equivalence",
+          "lineno": 36,
+          "canonical_sha256": "fcc89fc6e5e6aeb26df6eced8a191ac56aaeb02dbe1b52120a023a22361d7e01",
+          "decorators": []
+        },
+        {
+          "name": "test_07_leaf_enumeration",
+          "lineno": 43,
+          "canonical_sha256": "1a2a13556437eb0cce0195e465f4d5ef074fd89fe12f2ed1e347656b52027b7e",
+          "decorators": []
+        },
+        {
+          "name": "test_08_independent_nested_utility",
+          "lineno": 48,
+          "canonical_sha256": "590a72150052e97829bd54c5f489944a54d3baf7b151db22e72de5fd40ad465c",
+          "decorators": []
+        },
+        {
+          "name": "test_09_analytic_gradient_fd",
+          "lineno": 52,
+          "canonical_sha256": "0350e2ac52088bd685e03c6a66f406e99430b84099c28651e8337f9876a7ab65",
+          "decorators": []
+        },
+        {
+          "name": "test_10_analytic_hessian_fd",
+          "lineno": 61,
+          "canonical_sha256": "f28ccf660e26d85e2f5423596784189170bb306f50e67885c270d091a6da4c87",
+          "decorators": []
+        },
+        {
+          "name": "test_11_original_saddle_unpinned_by_parameter_channel",
+          "lineno": 68,
+          "canonical_sha256": "339fb4144ec681eb9c9cd8f0caef442f05fcf9da39fbf4558638d0e24fcb40d0",
+          "decorators": []
+        },
+        {
+          "name": "test_12_parent_convexity_constant",
+          "lineno": 74,
+          "canonical_sha256": "789b65e5552e5e6ab6eb55719ebda19cf8d9223368767d78eed61ea39d025b89",
+          "decorators": []
+        },
+        {
+          "name": "test_13_exact_interval_branch",
+          "lineno": 77,
+          "canonical_sha256": "f7f6debb12b2371e7e48c5e6c5bd19bb2b07f5360b8a0952b197797670cf5b7c",
+          "decorators": []
+        },
+        {
+          "name": "test_14_root_lower_bound_numerical_crosscheck",
+          "lineno": 84,
+          "canonical_sha256": "e5374ab5b5f8d1bb823facc9f7d7c646242c6ae1e5afeda3b932b01fd8c95934",
+          "decorators": []
+        },
+        {
+          "name": "test_15_bnb_frozen_threshold_and_census",
+          "lineno": 91,
+          "canonical_sha256": "95da682c46450a125b14acf10443cba3c63ea6d23e8834cdc10a9bfde1cad31d",
+          "decorators": []
+        },
+        {
+          "name": "test_16_no_unbounded_claim",
+          "lineno": 96,
+          "canonical_sha256": "3f9170d17735e9fc0ae22e4936df68ce39dd306cfc54268e0b73be65bae58280",
+          "decorators": []
+        },
+        {
+          "name": "test_17_short_fit_zero_oracle",
+          "lineno": 100,
+          "canonical_sha256": "4e0d864ab2adf117010e65022962feac4c34db26c06ae410d474a7710726bfcb",
+          "decorators": []
+        },
+        {
+          "name": "test_18_bad_inputs_rejected",
+          "lineno": 104,
+          "canonical_sha256": "dcf4c78e29d0b80509c00e00977a2920607c2a31e74d6f6b0bf21ce6253bd76e",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/population/audit/test_tamper.py",
+      "ast_sha256": "01fbf7e59bae05ab0bda68b932bbc251df8ee80a7d7070ad8d178437cb07e113",
+      "tests": [
+        {
+          "name": "test_incomplete_census",
+          "lineno": 38,
+          "canonical_sha256": "f77ece4b6483645ebf7cd4dd60a566650bf19c2d0c6b3576f5d0355f239026bc",
+          "decorators": []
+        },
+        {
+          "name": "test_altered_weights",
+          "lineno": 39,
+          "canonical_sha256": "8217f79191c7106a81f9534392acfbee16652d9e5aa85c522d512a5e787586bf",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_false_metric",
+          "lineno": 40,
+          "canonical_sha256": "0a2c7c413b576a7e2c3e9717ccbbae2006efe022ab86320f1782f37179661e43",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_budget_identity",
+          "lineno": 41,
+          "canonical_sha256": "8de9ff159f766a72c9f1492eac16595bb646a2bd08c266daa34407ab1f2a1f75",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/population/audit/verify.py",
+      "ast_sha256": "5c8c5d14497d8d2fb8ea91d737c44d91a42176bb3d8eae0207a12393e8dfe45f",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/population/experiment.py",
+      "ast_sha256": "585526a1aa9bb658e1f5232ebfc1c225b8031ce996789c630536467c554e6ef7",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/population/problem.py",
+      "ast_sha256": "5199ebce8f5f1d3d6df2172154c7994dbd023d0bd703299d9b17ac64848e04cc",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/population/reference.py",
+      "ast_sha256": "9c11d3a3f9f221d7633067eb92b1d7af6b820b958f0ee175fcca9819a8c60e6c",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/population/solve.py",
+      "ast_sha256": "6cddfdc3f25e00f23ad31ef1a800d8cb000ffd2821e6a94c44bc8f891611f67b",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/population/test_population.py",
+      "ast_sha256": "8e7245a961a30e840605e44c2caa259bb382cf92d77aabe54bb7bb0e3e76052e",
+      "tests": [
+        {
+          "name": "test_same_initial_full_family",
+          "lineno": 18,
+          "canonical_sha256": "a2e1b0eb5d770842e1887349a252feb29c7ce3616b90e23d72934a13a5b2e67e",
+          "decorators": []
+        },
+        {
+          "name": "test_all_transition_groups_get_gradients",
+          "lineno": 22,
+          "canonical_sha256": "7b52d53c04e60d5ce8836ea4b065dccf1b2edd5588efd00a444fadf901901cec",
+          "decorators": []
+        },
+        {
+          "name": "test_optimization_changes_forward_representation",
+          "lineno": 27,
+          "canonical_sha256": "6c2829a3db18f2806fc46174e3e11902b267338ea74c16ad34439bb1859fef4e",
+          "decorators": []
+        },
+        {
+          "name": "test_exact_moments_equal_entire_tree",
+          "lineno": 33,
+          "canonical_sha256": "81de3340bcec33552f37fa47de0cfeb9f90a40f0f947b0b9d21523bf718fcbc2",
+          "decorators": []
+        },
+        {
+          "name": "test_independent_population_adjoint_matches_autograd",
+          "lineno": 40,
+          "canonical_sha256": "9628c63823f131bb75157d4518e7e4c07ae600c294b7dadc4daa2ec80b6750a9",
+          "decorators": []
+        },
+        {
+          "name": "test_chain_gradient_matches_full_tree_gradient",
+          "lineno": 46,
+          "canonical_sha256": "913c01568607775142941b6dd69efbcfc5a906af7211a30a838a3bde289c1622",
+          "decorators": []
+        },
+        {
+          "name": "test_stationarity_jacobian_finite_differences",
+          "lineno": 52,
+          "canonical_sha256": "b9f0ad4ae5f7c7fd72488649f3a6f4b992a8c86cf7f878e11c7fe1fa7b318ffc",
+          "decorators": []
+        },
+        {
+          "name": "test_riccati_is_stationary_positive_control_hessian",
+          "lineno": 60,
+          "canonical_sha256": "d2ee1d3af7e9f0c3f3175794f2a8ad2671e105a84a761eca51e163e009385c20",
+          "decorators": []
+        },
+        {
+          "name": "test_dense_scenario_QP_independently_matches",
+          "lineno": 66,
+          "canonical_sha256": "f76ebfa0eff08313afb90fc913bfd03fc097d81552b064c931ed4e949f39d285",
+          "decorators": []
+        },
+        {
+          "name": "test_scalar_impossibility_lower_bound_is_positive",
+          "lineno": 76,
+          "canonical_sha256": "1f2da51b6a5943495d31caceb4a8c49fb9082af0cb85fa23cbfba93e380d5adb",
+          "decorators": []
+        },
+        {
+          "name": "test_matrices_are_genuinely_cross_coordinate",
+          "lineno": 84,
+          "canonical_sha256": "a61aa10a23f5957a3f54b57cd92d84cdc35052c0a0bad9a3be53808f631c7d79",
+          "decorators": []
+        },
+        {
+          "name": "test_no_oracle_access_during_fit",
+          "lineno": 91,
+          "canonical_sha256": "a18244607336e77a61022153df63487ea0a191dea1abee4e2be4f40f0b26a528",
+          "decorators": []
+        },
+        {
+          "name": "test_true_attention_receives_gradient",
+          "lineno": 99,
+          "canonical_sha256": "70e0b0ab6f4775f1e4c324a290bb0808a0affe7f6f1b7266658b73276c0f68e9",
+          "decorators": []
+        },
+        {
+          "name": "test_scalar_and_diagonal_shapes",
+          "lineno": 103,
+          "canonical_sha256": "4d86ffc042ea30530753bfab289e706ee591d3f95ec493b420df15d9873e5770",
+          "decorators": []
+        },
+        {
+          "name": "test_new_state_law_is_not_training_rows",
+          "lineno": 109,
+          "canonical_sha256": "50d97c59b93713553aa203d73c48dbe925adffbf7d43cda4c91a1bc75a93c378",
+          "decorators": []
+        },
+        {
+          "name": "test_named_interventions_only",
+          "lineno": 113,
+          "canonical_sha256": "f78fa6aac49f5a4e1216e19cebf795f20ca7c12b57a472f0bf0368d28a67ff0f",
+          "decorators": []
+        },
+        {
+          "name": "test_forward_noise_is_not_dropped",
+          "lineno": 120,
+          "canonical_sha256": "00988f3cef11a78b027be956ea9766ccdb17ab77c9c6e59515b1d69aa53e1bf2",
+          "decorators": []
+        },
+        {
+          "name": "test_finite_cap_validation",
+          "lineno": 124,
+          "canonical_sha256": "46e35d1040b31114d8d52ca9ba30ac6cab4a7ecf82c40deebbc2db6bec9d52c1",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/problem.py",
+      "ast_sha256": "6ddc69103dee615ba9cbca7ff7e1962e545c1e66a035af1008242fc14e67ffc5",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/refinement/audit/test_tamper.py",
+      "ast_sha256": "e42d9dac3bc3383798be1d1b910bd093e4461731d49469d659df1c3370468826",
+      "tests": [
+        {
+          "name": "test_missing_case",
+          "lineno": 90,
+          "canonical_sha256": "4bbe046aae20448005a89321000665d924518fca2a2ee554be55fa0446c32e7b",
+          "decorators": []
+        },
+        {
+          "name": "test_changed_tensor",
+          "lineno": 91,
+          "canonical_sha256": "9d8f8cc7e16bb51289a8b219273f8492627909c840072df401f0564786dfa1cd",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_terminal_gate",
+          "lineno": 92,
+          "canonical_sha256": "640dbc07015d697a571f520289da004810a59ad7bbd2c99e1b2288c54a593090",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_stage",
+          "lineno": 93,
+          "canonical_sha256": "0929326f72616e323330960c60aade72676215850b9f4c34f56089d53c459bda",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_monitor_time",
+          "lineno": 94,
+          "canonical_sha256": "9704703e39276a3dfd161bf1bd1df9f6479530c1b8aa313aba40366b79fc8846",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_metric",
+          "lineno": 95,
+          "canonical_sha256": "9804334eaa7b4acf41d0b335ea5436ecaaef8fb420718aac938872a8d757865a",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_law",
+          "lineno": 96,
+          "canonical_sha256": "bcd2dd596f4bd29fec83ea523105152a3de6e9ca1aebc968c96b8daf31e357cf",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/refinement/audit/verify.py",
+      "ast_sha256": "78855362243dcb95840a05c28700daa668d12b3d4b54a53ecf74278fe4bad23b",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/refinement/refine.py",
+      "ast_sha256": "96ebdd6c1d94a24823b3257ee019f7efee4605f9a9bb4268eacaf0bdb8c5cd30",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/refinement/run.py",
+      "ast_sha256": "f7f1b653edceab5edf0b255deffa56605788c7d26b3f41c49b3b259ddc577c71",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/refinement/test_refinement.py",
+      "ast_sha256": "6c5c166f9fb5d38d42aa693c404f93e9c38657effb19a7b4858be8d40e7e01a7",
+      "tests": [
+        {
+          "name": "test_gaussian_rules_positive_and_exact_moments",
+          "lineno": 24,
+          "canonical_sha256": "d83052aef6266b09a467820e9da2e2006754175204b66610bd41f5cc5fba94d4",
+          "decorators": []
+        },
+        {
+          "name": "test_schedule_is_frozen",
+          "lineno": 35,
+          "canonical_sha256": "0c3e791e709b36581befbd8e198c7f0809edb7ec26c585792a2e9cda57d5f5ed",
+          "decorators": []
+        },
+        {
+          "name": "test_identical_initial_bytes_across_factorial",
+          "lineno": 41,
+          "canonical_sha256": "14d85c8b3a00b85765842883dba1c8b2b3782deb259a6e489328491bd74f769c",
+          "decorators": []
+        },
+        {
+          "name": "test_explicit_gradient_and_hvp_both_rules",
+          "lineno": 48,
+          "canonical_sha256": "4ad9501ed5b678624d34f02272fad687760b7c85ea6afe574693a391be874973",
+          "decorators": []
+        },
+        {
+          "name": "test_terminal_gate_does_not_change_weights",
+          "lineno": 64,
+          "canonical_sha256": "69717202e735d91e23e97aed9b65a4339405abddaa80ae3241af138a68b2202f",
+          "decorators": []
+        },
+        {
+          "name": "test_frequent_monitor_never_early_stops",
+          "lineno": 74,
+          "canonical_sha256": "d13f6d991d05e05e1bc37f24ae9ea1693abdb2919d520d74615bf8d891bad912",
+          "decorators": []
+        },
+        {
+          "name": "test_staged_fit_records_one_switch_and_restarts",
+          "lineno": 87,
+          "canonical_sha256": "b4b2d10d5ef7789135cd3994a4fa6fc148599d41108d90ef80a0d24c7b537ac6",
+          "decorators": []
+        },
+        {
+          "name": "test_no_dense_hessian_fallback",
+          "lineno": 94,
+          "canonical_sha256": "9b3bf49bdf9595481c8c4838e2559dc19df297006948e6d03a1f7076dae561df",
+          "decorators": []
+        },
+        {
+          "name": "test_invalid_requests",
+          "lineno": 101,
+          "canonical_sha256": "8ba1becc8e2eb2dee2b4c96a5dcd3e501578007bf6bf717a259809209dbddfe8",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/risk_nonconvex/audit/verify.py",
+      "ast_sha256": "1f1f7ee12ec62294512f1eba525a6bd8e54dabc9ed633c28771cd82f445800c3",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/risk_nonconvex/certificate.py",
+      "ast_sha256": "1d61a59b05ce94137dcf0b94f7bcae18714b03ff0dea7e8da09ca6335e840aff",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/risk_nonconvex/problem.py",
+      "ast_sha256": "c4d813af2ad54cf61318b0dcb93680ccf0a873e35482f639a45710f603028b5d",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/risk_nonconvex/run.py",
+      "ast_sha256": "6df90f666ecdf1accaf7d505818cf9f1c1b782186a1a2f9ad464663f45b8f942",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/risk_nonconvex/solver.py",
+      "ast_sha256": "40f8a3b645e093ef6ac2f2933c7934835eae7ee88a3f959e0af96ca91e521663",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/risk_nonconvex/test_math.py",
+      "ast_sha256": "6d1eb71440eda644626d37dd081f160ceca4a1df46de2007f8ef76690828df22",
+      "tests": [
+        {
+          "name": "test_interval_outward_basic",
+          "lineno": 7,
+          "canonical_sha256": "93732766746f248081b43e1c7d231867a937f649595cbe17b46e88828f1b11b3",
+          "decorators": []
+        },
+        {
+          "name": "test_exp_log_tanh",
+          "lineno": 13,
+          "canonical_sha256": "3eda2dd50451a7c8e6696a0aa1789ac399fbe79d8b203cf5dd2af288f48853b8",
+          "decorators": []
+        },
+        {
+          "name": "test_overflow_rejected",
+          "lineno": 18,
+          "canonical_sha256": "2e16c612b9629f029cc68e6a6768d7196605f1bb5574d6d997ffdc4bd93a8a99",
+          "decorators": []
+        },
+        {
+          "name": "test_root_bracket_sign",
+          "lineno": 21,
+          "canonical_sha256": "a9d814ee9753d5ff5e5803ddf107a54af870306652a20752cc94a7bd9e44477c",
+          "decorators": []
+        },
+        {
+          "name": "test_exact_rigorous_bounds",
+          "lineno": 24,
+          "canonical_sha256": "fa7fb29d11e0ffa54f9181154848b378e56b6cec9c9909e96bba124fd3df922c",
+          "decorators": []
+        },
+        {
+          "name": "test_zero_risk_difference_proven",
+          "lineno": 30,
+          "canonical_sha256": "0785d42bc6f024f3072d6e1d93c11caf92815298d4d3e1871ece265d7d12c50d",
+          "decorators": []
+        },
+        {
+          "name": "test_preference_branches",
+          "lineno": 32,
+          "canonical_sha256": "fee9640f2761a8e8f6438baf37c3581c28353b649af050bc7424adc5be0e8f40",
+          "decorators": []
+        },
+        {
+          "name": "test_independent_forward",
+          "lineno": 38,
+          "canonical_sha256": "6e43ef719da23dc27610ae502e53f446cc29df702295ce84040eb5475708e35e",
+          "decorators": []
+        },
+        {
+          "name": "test_gradient_finite_difference",
+          "lineno": 41,
+          "canonical_sha256": "5bd32875afb79adfbe0ee114a3414c8cef0d6685f2fa6bf146ce320376f289bb",
+          "decorators": []
+        },
+        {
+          "name": "test_global_scalar_curvature",
+          "lineno": 49,
+          "canonical_sha256": "a2ea9e94f106a477a5a45fe89a2ffe81d3d74d9033f581ba4bda26ff4c32b056",
+          "decorators": []
+        },
+        {
+          "name": "test_origin_saddle",
+          "lineno": 52,
+          "canonical_sha256": "8d4003bad282f95d9db1a73f0657c56e116b16f2dfc2254cb6abede891941f8f",
+          "decorators": []
+        },
+        {
+          "name": "test_certificate_vs_float",
+          "lineno": 55,
+          "canonical_sha256": "cc2ed4a2528b64b035e39e9ae92808ac9f9d08970103d44ba33c229dfdb23ad2",
+          "decorators": []
+        },
+        {
+          "name": "test_same_sign_global_minima",
+          "lineno": 60,
+          "canonical_sha256": "43fb0930989062f8c65e2704d2862cb59c62f2b460de8c7cc66d4d553ccf28b2",
+          "decorators": []
+        },
+        {
+          "name": "test_opposite_no_false_optimum",
+          "lineno": 64,
+          "canonical_sha256": "c54c592d64bb63e0f5fe2c482b7f0ef9400ff13b39c28225f607cc7b55b44fbb",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/run.py",
+      "ast_sha256": "30776bbc3baa72b2ee4a2e1c92df2945224114dba3ece5bb3d6d6e2d5ab57dc5",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/scaling/audit/test_tamper.py",
+      "ast_sha256": "5a16fa2bc7fd1b132ee417e7e71f72843af740b522c1e5a5aa89c360d95a48c8",
+      "tests": [
+        {
+          "name": "test_missing_case",
+          "lineno": 59,
+          "canonical_sha256": "4bbe046aae20448005a89321000665d924518fca2a2ee554be55fa0446c32e7b",
+          "decorators": []
+        },
+        {
+          "name": "test_tensor_changed",
+          "lineno": 60,
+          "canonical_sha256": "ea42bc45b8c5004e23c30cb2cbeafe3f77e0c1334bdf2d23cc65f1aeae68406b",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_score",
+          "lineno": 61,
+          "canonical_sha256": "27d8b23332829109f906ae07c8935b116a658718b59dc0110eb1983bb2f5244e",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_observed_time",
+          "lineno": 62,
+          "canonical_sha256": "e4a68dca55525753efe8916d2e67c341494e62417a1c5bad1e055805e5b1dd17",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_integration_mass",
+          "lineno": 63,
+          "canonical_sha256": "45c9cf3fbc6a542ea7111c736051506335022891912934b872e8afc1ba172892",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/scaling/audit/verify.py",
+      "ast_sha256": "b06b4c15175ccb7dc141b392cd60d8acb7be18c7d6bd948fae5ce3263ea26bf7",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/scaling/engine.py",
+      "ast_sha256": "a22bf587c6cdcb688ab91914c905e8a5c60eca6af3dd43bccb8d396c36f89df7",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/scaling/run_scaling.py",
+      "ast_sha256": "7719cc0e55b735cc375617675548cf62c0c43b42146ef4969b5292de921395d8",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/scaling/test_scaling.py",
+      "ast_sha256": "5f3efc43ce619323dcfd23ca81aee344dccbf3de3fab2cd8074cf6e4125aeccc",
+      "tests": [
+        {
+          "name": "test_width_four_matches_parent_values_and_gradient",
+          "lineno": 18,
+          "canonical_sha256": "6bc7b47e9bcc8a45dac6f44db6c315aa260bcb7f7c76fa3d3fd71cfeb522eb1d",
+          "decorators": []
+        },
+        {
+          "name": "test_parameter_counts_and_same_initial_bytes",
+          "lineno": 28,
+          "canonical_sha256": "6593b1657f5ab9a140c6c16a085c01fc7a79a0091585fa60a9e8d333b9731e2c",
+          "decorators": []
+        },
+        {
+          "name": "test_every_width_explicit_gradient_matches_ad",
+          "lineno": 34,
+          "canonical_sha256": "965dbdf256247215326d4b3443305821765250d4bb343b5c0f20eadc569b1a6a",
+          "decorators": []
+        },
+        {
+          "name": "test_hvp_all_widths_matches_finite_difference",
+          "lineno": 45,
+          "canonical_sha256": "d03b1405adcce09fb3eaf3a6475d5ee2666185299b766e012681f3af74e23412",
+          "decorators": []
+        },
+        {
+          "name": "test_hvp_explicit_matches_ad_and_dense_small_width",
+          "lineno": 54,
+          "canonical_sha256": "f5982cdf8d636df5336fc517c06bc5e29a3a12bcf21cfdfedfcd667558731ff3",
+          "decorators": []
+        },
+        {
+          "name": "test_cache_invalidation_after_parameter_change",
+          "lineno": 63,
+          "canonical_sha256": "799f8df6460c303cd356763fd4601d1a832482eb0f97ac6df82abb534e35d657",
+          "decorators": []
+        },
+        {
+          "name": "test_no_dense_fallback_for_large_width",
+          "lineno": 71,
+          "canonical_sha256": "bd7d8008316d55ac152878ec167067657b14c7630ac17c55da006996f4b1ac3b",
+          "decorators": []
+        },
+        {
+          "name": "test_gate_requires_quality_and_integration_and_finite",
+          "lineno": 78,
+          "canonical_sha256": "5d1e70da9f89e98644cd0ecd4c9ce980616055d272f122743a4b1c58a806fa5a",
+          "decorators": []
+        },
+        {
+          "name": "test_initial_success_has_saved_checkpoint_no_updates",
+          "lineno": 84,
+          "canonical_sha256": "93c3cf03e6477f1a3a79692e0b703bd92fc9d5fc2232ab1741452161d8efd511",
+          "decorators": []
+        },
+        {
+          "name": "test_after_deadline_is_not_a_success",
+          "lineno": 91,
+          "canonical_sha256": "3d67c4881f66099cdcfd6f4a4e12bb0177ef5b3ae25cd34aa03549b379b5ee54",
+          "decorators": []
+        },
+        {
+          "name": "test_bounded_actions_and_quadrature_mass",
+          "lineno": 98,
+          "canonical_sha256": "69467178d9cadfbf073347cce5c001341a9d5c0a1fc6dae4829b5ec5df805697",
+          "decorators": []
+        },
+        {
+          "name": "test_invalid_requests",
+          "lineno": 105,
+          "canonical_sha256": "459fc5d5ce454aeae81f7811fee439a76c5e3aa4693b52b607a5e9110348c71f",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/scaling/wide.py",
+      "ast_sha256": "42b4464246461dba6e38a371cb2241450cb9b3db3b9da14560ae1474ca9fb17a",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/structure_sweep.py",
+      "ast_sha256": "67f2b340d55f5541595ffb54f7294034e6a49c0b795a9add1b2e725f774a30e5",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/structure_trial.py",
+      "ast_sha256": "1e79702e5b53cd9a8605f7ae3fb5bda991d080ed0dda4f5ca6850a9b6a4102f6",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/structured.py",
+      "ast_sha256": "d6cfaab6609abee6e9bc2cac925864618ec5ee351adb901382bdce82dc588d96",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/sweep.py",
+      "ast_sha256": "4b6b600fe5c4f5c11e52603c475b1d83b5bc69b2c7bbacf327dc7040d641a3cf",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/test_integral.py",
+      "ast_sha256": "f2c734518efc1d4c941d34f9b94ffacb915fcb24e38d0e93025144bf42c773bb",
+      "tests": [
+        {
+          "name": "test_identical_initialization_and_all_groups_learn",
+          "lineno": 22,
+          "canonical_sha256": "d0c29499f6f35fd2ac547d9ab70af679895e653fa651a8c8504a925519bc7757",
+          "decorators": []
+        },
+        {
+          "name": "test_exact_primitive_against_independent_segment_sum",
+          "lineno": 31,
+          "canonical_sha256": "95d2388da371c15fc9ec6deacad2fe7a3662d56b5ff882e222b3699118729ea5",
+          "decorators": []
+        },
+        {
+          "name": "test_derivative_is_interpolated_q_including_knots_and_tails",
+          "lineno": 49,
+          "canonical_sha256": "731cdcc24f73d522d0ead8826b6c8e1c4eae32f615d36ba3ce2d60576fca871c",
+          "decorators": []
+        },
+        {
+          "name": "test_full_jacobian_and_chain_adjoint",
+          "lineno": 59,
+          "canonical_sha256": "ba2dcc1defcd0f6299103353698e5553adfdaf7fb79b4c2a1262dff25ced2716",
+          "decorators": []
+        },
+        {
+          "name": "test_arbitrary_weights_preserve_structure",
+          "lineno": 71,
+          "canonical_sha256": "d6a0d39b0683c6f7b307a54ac6d09188244b9e3ba968de72486c8b77ea3acdfc",
+          "decorators": []
+        },
+        {
+          "name": "test_outcome_exchange_symmetry",
+          "lineno": 80,
+          "canonical_sha256": "77084cf3d92589cad05879b8626c7dcdcea9a6df1a28358978e32e69e0d8f586",
+          "decorators": []
+        },
+        {
+          "name": "test_probability_is_structural_before_training",
+          "lineno": 86,
+          "canonical_sha256": "1100d353497c48635b40fa2fd5aeb3d0282bfc24231858858f33441fc90b91c4",
+          "decorators": []
+        },
+        {
+          "name": "test_zero_tiny_risk_and_constants",
+          "lineno": 95,
+          "canonical_sha256": "92bd0691ca27f65b93cc2eb3e354d8bccf2878fe5146e419bd84c2b0ed5631ab",
+          "decorators": []
+        },
+        {
+          "name": "test_all_terminal_generators_are_fresh",
+          "lineno": 105,
+          "canonical_sha256": "b67f096ded46eb167c2667f4d0bae640b312e7178c4db597e5d002be19fd6c9a",
+          "decorators": []
+        },
+        {
+          "name": "test_representation_witness_converges_without_extra_parameters",
+          "lineno": 115,
+          "canonical_sha256": "bf503119fd3aaa71654cc1f92aa3310ba4e96e34ce9eea017ff8307a63560659",
+          "decorators": []
+        },
+        {
+          "name": "test_first_step_witness_error_bound",
+          "lineno": 124,
+          "canonical_sha256": "10195d1e24581649c46eadb8918ad7043261669c6b7869844f3330223d00d5c4",
+          "decorators": []
+        },
+        {
+          "name": "test_refinement_changes_no_trained_weight",
+          "lineno": 132,
+          "canonical_sha256": "e86078c8bac29fdfd86b050ee2542db0f5f1d2f32c1aa556b74e7c834e4aa1f1",
+          "decorators": []
+        },
+        {
+          "name": "test_real_trf_updates_shared_weights_without_oracle",
+          "lineno": 137,
+          "canonical_sha256": "a7fca558e9e777a518516760fed0b8db1ce1bd4ea5fce45cf56e3e1ad41d5d1c",
+          "decorators": []
+        },
+        {
+          "name": "test_scalar_control_is_same_primitive_not_reference_call",
+          "lineno": 147,
+          "canonical_sha256": "60d53f21d77ff81197a76e15647e4e964a236c758b843255969a8a513cf91508",
+          "decorators": []
+        },
+        {
+          "name": "test_scalar_initial_model_is_expectation",
+          "lineno": 153,
+          "canonical_sha256": "da53927cc1d54f75b09645fe4860603913f59754597c95e2d3c07a8ed05c44cc",
+          "decorators": []
+        },
+        {
+          "name": "test_invalid_configuration_fails",
+          "lineno": 158,
+          "canonical_sha256": "cb03c3d98e1f1f501d0548d56ec583098722112e23e2edf6964f2741d9badff4",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/test_native.py",
+      "ast_sha256": "7b077e9303dd241aa247a6d38df4e0844b6953d68842ab7c0670bcbf2a62686f",
+      "tests": [
+        {
+          "name": "test_complete_forward_probability_mass",
+          "lineno": 23,
+          "canonical_sha256": "ed5bcdff6ea2825e880dc2e2e2abb0e6ca5560634dc6e40d603d9e7a726467be",
+          "decorators": []
+        },
+        {
+          "name": "test_experience_updates_preferences",
+          "lineno": 31,
+          "canonical_sha256": "d192112450712aa75a1f061d1118248fe66961f530d15861531a7f883cd26cbc",
+          "decorators": []
+        },
+        {
+          "name": "test_b_c_exact_same_initial_family",
+          "lineno": 37,
+          "canonical_sha256": "5ae2100fcbab3a78173955bf9bf1bcda5348d537265fef468868a1b0ca6b9383",
+          "decorators": []
+        },
+        {
+          "name": "test_weight_roundtrip_changes_actual_computation",
+          "lineno": 42,
+          "canonical_sha256": "5b08331f750a8aee3d438618bd3bc339f05e5ef7f3aa78b424508431c8c9dfe9",
+          "decorators": []
+        },
+        {
+          "name": "test_functional_weight_path",
+          "lineno": 51,
+          "canonical_sha256": "402e015c9bdae690586003ef105fef3443481fd4f5506a96e924c930418f15f5",
+          "decorators": []
+        },
+        {
+          "name": "test_all_stem_weights_receive_population_gradients",
+          "lineno": 56,
+          "canonical_sha256": "aa16ec521f23eacadacac9e0a45737efad18a1103a8e2d6f26a8487f8f1dec06",
+          "decorators": []
+        },
+        {
+          "name": "test_transformer_is_real_trainable_attention",
+          "lineno": 63,
+          "canonical_sha256": "ed002f43dab425c4c462d9813a87c76c2423a66d1a92870c5ed204d15a614b31",
+          "decorators": []
+        },
+        {
+          "name": "test_c_full_jacobian_vs_finite_difference",
+          "lineno": 69,
+          "canonical_sha256": "f3f6228a88cf65c3b96ec431ee7baef7df1aabab1664db9c9ffb74166726ee3c",
+          "decorators": []
+        },
+        {
+          "name": "test_adjoint_chain_gradient_vs_jacobian",
+          "lineno": 79,
+          "canonical_sha256": "45fa78b1863345ae2bebe6ab4e42a0045f0cdf86a45cf87ca29eb1ec50e8fa12",
+          "decorators": []
+        },
+        {
+          "name": "test_wrong_frozen_target_gradient_is_not_used",
+          "lineno": 87,
+          "canonical_sha256": "4dd4dfa7157bff4f612d497a112209973ca07694c06b88b9ec0e513365e7b14e",
+          "decorators": []
+        },
+        {
+          "name": "test_independent_decimal_matches_structured",
+          "lineno": 99,
+          "canonical_sha256": "81229f18ebe649e334decf875f9dc745c0ac632396c74ca58d551ca0c5210454",
+          "decorators": []
+        },
+        {
+          "name": "test_zero_risk_probability_matches_matrix_power",
+          "lineno": 104,
+          "canonical_sha256": "55ca17d2214646d6711f6a80be33b4f47aa9d3c92f2bb797a59a47ae42b03881",
+          "decorators": []
+        },
+        {
+          "name": "test_martingale_representation_nonidentity_covariance",
+          "lineno": 110,
+          "canonical_sha256": "5e1c76f3e484640a3c24bc995ce61c4af72775ae81769fd8c3560f9490117c80",
+          "decorators": []
+        },
+        {
+          "name": "test_structured_monotonicity",
+          "lineno": 118,
+          "canonical_sha256": "721dd16070b8c853604a96cde5173f45e2688752c1da7dbaa7931c7330ce765a",
+          "decorators": []
+        },
+        {
+          "name": "test_structured_sup_contraction",
+          "lineno": 122,
+          "canonical_sha256": "65a9d1604612c712357c7720545ff5956d5a1b1540b5f5609e15af3df8c47948",
+          "decorators": []
+        },
+        {
+          "name": "test_error_envelope_covers_entire_enumerated_domain",
+          "lineno": 127,
+          "canonical_sha256": "75f60842a9d08bdbb467a94498c2f5a7f8c2613c68a4de54ac027457300ba578",
+          "decorators": []
+        },
+        {
+          "name": "test_bounds_do_not_turn_training_residual_into_uniform_proof",
+          "lineno": 132,
+          "canonical_sha256": "1fd9fcdc968982d8d44d46133fbf1682d1693ef3053d7ee473cb0860de094f71",
+          "decorators": []
+        },
+        {
+          "name": "test_transfer_tasks_disjoint",
+          "lineno": 140,
+          "canonical_sha256": "8cb3fa5197b50bd158895678c6dad99f220c87163ddc45278744d367e1da6ece",
+          "decorators": []
+        },
+        {
+          "name": "test_unknown_split_refused",
+          "lineno": 145,
+          "canonical_sha256": "0f8a151acb6fc64b26d822cdb8981f5524b87c2172e45ce2e245077f1c3f8f59",
+          "decorators": []
+        },
+        {
+          "name": "test_probability_clipping_is_explicit",
+          "lineno": 149,
+          "canonical_sha256": "b942be1556eeb10a7e0651a3a2ef0dc93e66f9817bb5efe0d1c965b9917e4c04",
+          "decorators": []
+        },
+        {
+          "name": "test_changed_world_is_not_identical_kernel",
+          "lineno": 159,
+          "canonical_sha256": "ce08e067b70c6f8ef32180584f6bf000a240b4331af6600b21d2bf3dff9ce509",
+          "decorators": []
+        },
+        {
+          "name": "test_dimension_transfer_reuses_weights",
+          "lineno": 162,
+          "canonical_sha256": "c1d0eaa5bddb0c947d83e848670a914549753c928ac8ccc8f605cf3e051de6c8",
+          "decorators": []
+        },
+        {
+          "name": "test_terminal_boundary_exact_and_horizon_zero",
+          "lineno": 170,
+          "canonical_sha256": "3ba177fdff0cbab8adb2b4842b4d120f723459b94afbf28d0582422e2c6a793e",
+          "decorators": []
+        },
+        {
+          "name": "test_invalid_kernel_rejected",
+          "lineno": 174,
+          "canonical_sha256": "63c2b4c0980d8f84aa39d74b2f51d9d06d6ccc75cd0803d32b536443a49ccdd3",
+          "decorators": []
+        },
+        {
+          "name": "test_readonly_kernel",
+          "lineno": 181,
+          "canonical_sha256": "fc12abc1a7c22daea10969619f6588aa0b54802188a30a99ffdfaa7c88df99ca",
+          "decorators": []
+        },
+        {
+          "name": "test_create_only_outputs",
+          "lineno": 185,
+          "canonical_sha256": "5a71a5471414c8bf2d9c07882f821021e16034862973780a096c047adb331854",
+          "decorators": []
+        },
+        {
+          "name": "test_actual_c_solve_without_oracle",
+          "lineno": 194,
+          "canonical_sha256": "2f69e7bdfcf4fcafe986091d65a28a7aa685f4c6c1b02ea46221385fd72dbe0b",
+          "decorators": []
+        },
+        {
+          "name": "test_actual_b_uses_same_population_residual",
+          "lineno": 204,
+          "canonical_sha256": "4c6e771e6a8af537f8f38a57f5f1ef3385135d311f4e6aeba05faf88725a8581",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/test_structure.py",
+      "ast_sha256": "80d19c11054ee6ec10256a3b4ab1761991ca349d89d167960b320786ff555520",
+      "tests": [
+        {
+          "name": "test_01_same_family_initial_bytes_and_count",
+          "lineno": 22,
+          "canonical_sha256": "037f2c3c4ff62b8657f3f7d3e0a4968c9d5a96416013ee33ed043fae3aec3b5d",
+          "decorators": []
+        },
+        {
+          "name": "test_02_all_trainable_groups_have_nonzero_gradient",
+          "lineno": 28,
+          "canonical_sha256": "694ca1e7118069824ef7f25b8e361be6a7f1f24122b1cb509fbb39a4e2401788",
+          "decorators": []
+        },
+        {
+          "name": "test_03_full_jacobian_matches_finite_difference",
+          "lineno": 35,
+          "canonical_sha256": "ae76d0e5937797cf7b0dd82f8c646ddeffcaed8422425586b52b988e143d562b",
+          "decorators": []
+        },
+        {
+          "name": "test_04_chain_adjoint_equals_full_jacobian",
+          "lineno": 46,
+          "canonical_sha256": "ee6a82696d8a729da308279efd28e9fec851639666c75e74321ae188d43a2025",
+          "decorators": []
+        },
+        {
+          "name": "test_05_zero_risk_is_exact_before_training",
+          "lineno": 54,
+          "canonical_sha256": "4542cdeb20da31c263e85b265dcb3f00f10516910f7d2a9f235c287ed2891a73",
+          "decorators": []
+        },
+        {
+          "name": "test_06_real_arbitrary_weight_structure_probes",
+          "lineno": 67,
+          "canonical_sha256": "cd96e4d973858e7f3ed2ea9d46808afc71edd32e6faeb5c2c45bee1559d20449",
+          "decorators": []
+        },
+        {
+          "name": "test_07_translation_for_several_shifts",
+          "lineno": 77,
+          "canonical_sha256": "31686755e876b96cea432d22a9bf957fe43f2984a5531913a651cfb76dbf8369",
+          "decorators": []
+        },
+        {
+          "name": "test_08_certainty_outcome_exchange_symmetry",
+          "lineno": 84,
+          "canonical_sha256": "ca7b0cf5dd768ca70a9c69dea819ac25910c864ac261b01087b25ba0d0a25d06",
+          "decorators": []
+        },
+        {
+          "name": "test_09_small_risk_stability",
+          "lineno": 89,
+          "canonical_sha256": "35e1a3d47743376d08fe400142a809fba70882fdd68fef1a34204168be876c7e",
+          "decorators": []
+        },
+        {
+          "name": "test_10_basis_is_not_the_exact_target",
+          "lineno": 95,
+          "canonical_sha256": "6cb7e597d970fc27e514f4cc4fbfe9820487f58784b204fedf1ae9d79e354238",
+          "decorators": []
+        },
+        {
+          "name": "test_11_new_terminal_laws_are_disjoint",
+          "lineno": 104,
+          "canonical_sha256": "043e0e10f7d33a7da1dff3aaad0e7134e545221cf910524e06ed86ac1836a51a",
+          "decorators": []
+        },
+        {
+          "name": "test_12_composed_family_is_bounded_and_nondegenerate",
+          "lineno": 115,
+          "canonical_sha256": "c11a9094946f70e633069c8bc8994de5f76362250b19fdb889b7102bc3fa5b33",
+          "decorators": []
+        },
+        {
+          "name": "test_13_only_named_coefficient_changes",
+          "lineno": 120,
+          "canonical_sha256": "8a564bfb92b52b6d486053b2405825df8310bde0edc619d1cea689953c8a0536",
+          "decorators": []
+        },
+        {
+          "name": "test_14_indicator_changes_no_world_coefficients",
+          "lineno": 129,
+          "canonical_sha256": "59e8fa44935ae35564d140d0c55afcbbc1bd8cd505eca28e99e0c37f76e8d5df",
+          "decorators": []
+        },
+        {
+          "name": "test_15_changed_kernel_is_known_not_hidden",
+          "lineno": 134,
+          "canonical_sha256": "90a38fb1edfcc7cb33d4a6bb2b2cee16b07ed1193f818b816f25ec5ad4df9d75",
+          "decorators": []
+        },
+        {
+          "name": "test_16_higher_dimension_no_weight_change",
+          "lineno": 140,
+          "canonical_sha256": "c01f2827bbbc6c9631a2cbd973a37063f13719f0897ff696eeacd1dec92fb9da",
+          "decorators": []
+        },
+        {
+          "name": "test_17_initial_choice_regret_is_actual_cost_difference",
+          "lineno": 148,
+          "canonical_sha256": "77e8475a15d20060f9c2a1527684d8099929b9bc9d5bab2a6f13eb73b2c56b49",
+          "decorators": []
+        },
+        {
+          "name": "test_18_new_panel_order_and_original_law_unchanged",
+          "lineno": 158,
+          "canonical_sha256": "ca002afd83ffe2c593ffdf03a61c7979c2aed106b458e9153e5f06120e13d18d",
+          "decorators": []
+        },
+        {
+          "name": "test_19_invalid_intervention_refused",
+          "lineno": 162,
+          "canonical_sha256": "eb0d4447bdafad086c55605312bfe9c8a4594770dae631a3d07b63382e745544",
+          "decorators": []
+        },
+        {
+          "name": "test_20_actual_solve_no_oracle_calls",
+          "lineno": 168,
+          "canonical_sha256": "8cf8ca50e23dbb1565445151fba283838b87df1d10d8abeffaaa4b4bb95db3a7",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/verification/audit.py",
+      "ast_sha256": "f2ce6ad695f9949e616a8ffcb56fe5f3ab0d2de94b35705b2d24e476e9a6a68c",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/verification/certify.py",
+      "ast_sha256": "3954db74d08f7616b5dfa0401d1d9b4ad0c6c0e3f81d698849e4c9a995e31180",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/verification/run.py",
+      "ast_sha256": "4d2089e72b70b5d68d7a9c45a255d11d2f4403ad4b11d435501b669541d60cd7",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/verification/test_archive_manifest.py",
+      "ast_sha256": "33f28d281f1598c27b87d51be5e89941d717474fcf6dc14328e480d0f7e90f53",
+      "tests": [
+        {
+          "name": "test_valid_fixed_archive_and_manifest",
+          "lineno": 101,
+          "canonical_sha256": "0d39f3439fc1d384631c953f0a2d11beec08e595e8e3e125749d8f97c3f6f498",
+          "decorators": []
+        },
+        {
+          "name": "test_replaced_external_manifest_cannot_hide_changed_member",
+          "lineno": 111,
+          "canonical_sha256": "7bd4dabd4d4d05e4b8d75e77f8cda8f0d15ce9e2786af58b46507b45796ad316",
+          "decorators": []
+        },
+        {
+          "name": "test_duplicate_content_manifest_entries_rejected",
+          "lineno": 121,
+          "canonical_sha256": "20dd6e6a1a3ab1682db75dff8301b8a5aa32896b74dd521918a9a69383cdf5a1",
+          "decorators": []
+        },
+        {
+          "name": "test_unlisted_archive_member_rejected",
+          "lineno": 126,
+          "canonical_sha256": "7fa1b5330434af6db9c7a8d113f16cf0baf5cfb0664ac5efb489b5c3bb0bd3ff",
+          "decorators": []
+        },
+        {
+          "name": "test_duplicate_zip_member_rejected",
+          "lineno": 131,
+          "canonical_sha256": "905ddc55721c2f71abb465829df6d2ea0c4195653f5b0a9a55277a1fac996680",
+          "decorators": []
+        },
+        {
+          "name": "test_existing_expanded_member_digest_check_retained",
+          "lineno": 136,
+          "canonical_sha256": "e86136095146f74e85827b0a28e61c59e299e8391948b1ca5ef6512a73e9dfdf",
+          "decorators": []
+        },
+        {
+          "name": "test_archive_path_replacement_after_hash_is_not_trusted",
+          "lineno": 142,
+          "canonical_sha256": "6b78b8b7d569bbb8c82e36b1b319150fa07204b6a121b5c32b615f168bc12175",
+          "decorators": []
+        },
+        {
+          "name": "test_existing_archive_digest_check_retained",
+          "lineno": 186,
+          "canonical_sha256": "4e8f84025ef0229b8c3aaacc4567cddb4fd1fa68ec956625b18cfbcf81ac5532",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/verification/test_certificate.py",
+      "ast_sha256": "fdd6bb2f05974726eee2418f2e78316361eb689010336c4a66676d92cc987aaa",
+      "tests": [
+        {
+          "name": "test_one_atom_exact_transport",
+          "lineno": 23,
+          "canonical_sha256": "31550e49198c9b49663b8bdc30f6f717824cab15e829c44fa0b5f92c6487def0",
+          "decorators": []
+        },
+        {
+          "name": "test_two_midpoints_exact_transport",
+          "lineno": 26,
+          "canonical_sha256": "9bdde6149bb03aceb34e8b5d86c2e44ffd0e76ecf8b4767f3990461f2af584d6",
+          "decorators": []
+        },
+        {
+          "name": "test_weight_normalization_invariant",
+          "lineno": 29,
+          "canonical_sha256": "9263a714980ac94ae0810677275bcf658d785d4a7f9d99c07e1d471a117fe603",
+          "decorators": []
+        },
+        {
+          "name": "test_rule_positive_masses",
+          "lineno": 35,
+          "canonical_sha256": "7a27e0c5b38e1ccde763956426f43988e2106cdbe9add12d58e92ba5df61c12a",
+          "decorators": []
+        },
+        {
+          "name": "test_transport_bound_decreases_with_gaussian_order",
+          "lineno": 42,
+          "canonical_sha256": "dd697201bc85f52f3dd9ba188338e042d8e0e7d1540cac409447766ed188c768",
+          "decorators": []
+        },
+        {
+          "name": "test_positive_finite_global_majorants",
+          "lineno": 46,
+          "canonical_sha256": "7ec2b86dd7e2a9a205b118eef9a754ffb8c4ade52d6037b742846b09003fbf2b",
+          "decorators": []
+        },
+        {
+          "name": "test_majorants_cover_sampled_derivatives_both_widths",
+          "lineno": 52,
+          "canonical_sha256": "334ac6e73fea5de05f5f21313718dbf1d6f75a1b3d0a38325b8235b6e28dced1",
+          "decorators": []
+        },
+        {
+          "name": "test_majorants_cover_second_coordinate_difference",
+          "lineno": 60,
+          "canonical_sha256": "f2234f2d435356f97d425b8af667a1205adc9686063b76911969ea7a95f05e7c",
+          "decorators": []
+        },
+        {
+          "name": "test_midpoint_bound_is_completely_external_to_optimized_gate",
+          "lineno": 71,
+          "canonical_sha256": "43f4e0d1b7c3469c4ca02887c0d67b1bc2dd94036c1418ce6ab25efb7383c789",
+          "decorators": []
+        },
+        {
+          "name": "test_exact_quadratic_midpoint_identity",
+          "lineno": 75,
+          "canonical_sha256": "c6f0d262051f817bd30334b71608f9fb91f1c02550e0c99ce9489ff10f60d685",
+          "decorators": []
+        },
+        {
+          "name": "test_polynomial_legacy_rejects_true_low_cost",
+          "lineno": 81,
+          "canonical_sha256": "a2fa6631f8281c7bf81fd5d88ad8fd358b394cf27d0cbfeb79051f7f783842fc",
+          "decorators": []
+        },
+        {
+          "name": "test_polynomial_other_profiles",
+          "lineno": 87,
+          "canonical_sha256": "883c205aab59db6d7709c78b2d0237cb3c5f735a9d09b205b0e5fcb532e548e3",
+          "decorators": []
+        },
+        {
+          "name": "test_new_scramble_ids_and_rule_sizes",
+          "lineno": 93,
+          "canonical_sha256": "819b8bd87c13861edc9864c6563ab1840d65648ff8cc05b0f742035965154256",
+          "decorators": []
+        },
+        {
+          "name": "test_invalid_transport_inputs_refused",
+          "lineno": 102,
+          "canonical_sha256": "84ad9088c4e3da29f8fcfe6f6624230a26024a1c0fbf00bd1f55ab67c03b7593",
+          "decorators": []
+        },
+        {
+          "name": "test_does_not_mutate_actual_stem",
+          "lineno": 109,
+          "canonical_sha256": "7c60364f6314f26e53bc96e010351e7734a37cbc08e98cb679762d671288c6f6",
+          "decorators": []
+        },
+        {
+          "name": "test_protocol_r10_reference_is_fixed",
+          "lineno": 114,
+          "canonical_sha256": "023a9263e1e8ceb963054aa4ecbd45accc68dfdd2fe36366ac32e5546631c144",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/verification/test_tamper.py",
+      "ast_sha256": "ce59618b16c59d8b62b63c44fc06e021303d0075de2a2c8321a18f50566e0515",
+      "tests": [
+        {
+          "name": "test_missing_case",
+          "lineno": 54,
+          "canonical_sha256": "2c8823cc2275509928799603800a1f7ac569a5c11d77bce4e8af42e5ce3ce83a",
+          "decorators": []
+        },
+        {
+          "name": "test_manipulated_rule",
+          "lineno": 55,
+          "canonical_sha256": "a8b312e9408454146274372f9f9e2930aea68ae01de04ac3a9f078f85acf2ee2",
+          "decorators": []
+        },
+        {
+          "name": "test_false_radius",
+          "lineno": 56,
+          "canonical_sha256": "427f5541fa08d053b3a89b9509ff6cd4ef61514c0e1dcaa4b2a7cb5c0d266d82",
+          "decorators": []
+        },
+        {
+          "name": "test_false_machine_certificate",
+          "lineno": 57,
+          "canonical_sha256": "a831fc4e77a8229269ea9be817e2de2ba5c2759c099561355ff3cce158d00eaf",
+          "decorators": []
+        },
+        {
+          "name": "test_bad_prior_weight_binding",
+          "lineno": 58,
+          "canonical_sha256": "84335f4c8dccb2f4b36e0482728af1e7cd0a2bae7a9da2d1329c2778e0d6d3a4",
+          "decorators": []
+        },
+        {
+          "name": "test_false_prior_reference",
+          "lineno": 59,
+          "canonical_sha256": "cced348af6c8164a24c3dde2bd9187aa0be33ac69d503ad5e8fc3fae1c70dc4a",
+          "decorators": []
+        },
+        {
+          "name": "test_fake_qualification_count",
+          "lineno": 60,
+          "canonical_sha256": "e88b505bc3c5be4610ba810efe998e6d5ec5b80d1d7b5f2f2450151498504c6a",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/width4_interval/audit/test_tamper.py",
+      "ast_sha256": "d8b9516a8f514600389795af154fe0f8670b9573c61072f6d0763956dbccc489",
+      "tests": [
+        {
+          "name": "test_census",
+          "lineno": 60,
+          "canonical_sha256": "331a55eb06466de3432f4760fa1ce0e593ad0638b2238ade0b093ff2d0e250c4",
+          "decorators": []
+        },
+        {
+          "name": "test_weights",
+          "lineno": 61,
+          "canonical_sha256": "68e059de31a0c0ce2767fe9d5755975b70cd6f982f0f17f74448e8f0adac20eb",
+          "decorators": []
+        },
+        {
+          "name": "test_checkpoints",
+          "lineno": 62,
+          "canonical_sha256": "85ac2d9bae96d8c13d5957aa1c59d96c935b0a1be9a159cf408060d604eab42c",
+          "decorators": []
+        },
+        {
+          "name": "test_leaves",
+          "lineno": 63,
+          "canonical_sha256": "b7a7fdfe9ca9cb45fb208233f4df04333ff6f8567a6f84a26fdb6f1fc2c9f7eb",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_false_cost",
+          "lineno": 64,
+          "canonical_sha256": "1d549d85ebaac7142b597bd0d26388124797ba7bd6ab867942e6057e4045ba86",
+          "decorators": []
+        },
+        {
+          "name": "test_rehashed_oracle",
+          "lineno": 65,
+          "canonical_sha256": "df0a6b85f955e281303da7c446371584c47c380517a2863c81a1f0b04452d3d1",
+          "decorators": []
+        },
+        {
+          "name": "test_source",
+          "lineno": 66,
+          "canonical_sha256": "37987b827857c1c0df184cddb709332430d3e21d7049b3ece413761526808d0c",
+          "decorators": []
+        },
+        {
+          "name": "test_frontier",
+          "lineno": 67,
+          "canonical_sha256": "271bc8e4b28c6f86887534ab9e2edadf977d5adb3849449314b2e2913aab1005",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/width4_interval/audit/verify.py",
+      "ast_sha256": "ad77c5d96309400a95f6a17a25f6844bc5cdf4168e8aa68d6cbddc8bc0f6918f",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/width4_interval/fitters.py",
+      "ast_sha256": "493e88b5135c7fa60279718907d5d28e9c5dce0d6f6547b6a899684e7c56d2e6",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/width4_interval/global_interval.py",
+      "ast_sha256": "3ef0c8161a2a4d39f4fee2c82499e808d33077fc184ccfdd3293d4048f915c0c",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/width4_interval/model.py",
+      "ast_sha256": "3cfff30b8f4314df917f8bec827bc5318cd5ec27f7b61a175d08fd7e85c51670",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/width4_interval/run.py",
+      "ast_sha256": "38efaa2f95f73c06f4c4ad7c0f7076f4cd9d847c8efbd649d4ccf7ebc90ae211",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/width4_interval/test_math.py",
+      "ast_sha256": "2c93f92be8d0fd5cb4027771f44e9121f89dbc75e1d2c0a6f89a7de21a9b41f6",
+      "tests": [
+        {
+          "name": "test_01_three_dimensions_true_forward_state",
+          "lineno": 11,
+          "canonical_sha256": "2fefd8e58cbfb418e0f607789d53606556ac762c15e5ade3a689e85e195d4b88",
+          "decorators": []
+        },
+        {
+          "name": "test_02_fourth_parameter_affects_mixing",
+          "lineno": 15,
+          "canonical_sha256": "10319a03754199d2ab4fbb16913e5906d7d1038cd1bd196dea5f6ab93d4de694",
+          "decorators": []
+        },
+        {
+          "name": "test_03_full_leaf_preference_law",
+          "lineno": 19,
+          "canonical_sha256": "8a4fe7a04cdcb693f6a771d37cecb595914fcbd82b2c8d63e5bd0b28dccc3c56",
+          "decorators": []
+        },
+        {
+          "name": "test_04_independent_tree_matches_analytic",
+          "lineno": 26,
+          "canonical_sha256": "00a8b6e4a948aaa531faa2471a019541fdfbf37379b95abab6034e2ba31522f0",
+          "decorators": []
+        },
+        {
+          "name": "test_05_ad_objective_is_equal",
+          "lineno": 32,
+          "canonical_sha256": "8ae595539719c1e7fa2134c8b4f68404c09d6bd43071108808e86dd571cea317",
+          "decorators": []
+        },
+        {
+          "name": "test_06_grad_equal_ad",
+          "lineno": 36,
+          "canonical_sha256": "4d24e30f1cfc8600a05fd627b18a41da41f51880901fa9a8234f196552568a4b",
+          "decorators": []
+        },
+        {
+          "name": "test_07_hessian_equal_ad",
+          "lineno": 41,
+          "canonical_sha256": "f9fe204da22e42cffb05ff6dade1085e14ce3f33000f2bfbf491baab3ad64000",
+          "decorators": []
+        },
+        {
+          "name": "test_08_gradient_finite_diff",
+          "lineno": 46,
+          "canonical_sha256": "6f6b5c812b64488668a1bf90ec99245ab8dbff31fd60276ba1c7ca7c230285f6",
+          "decorators": []
+        },
+        {
+          "name": "test_09_hessian_finite_diff",
+          "lineno": 53,
+          "canonical_sha256": "34f953d436172f6a7ba2a83f21be12de73772f6322286dc68bc7a0959d270733",
+          "decorators": []
+        },
+        {
+          "name": "test_10_fraction_point_bounds_include_float",
+          "lineno": 60,
+          "canonical_sha256": "98242266d746daf842e98ea743d01bda84025c6cb5a6483272e844a92c70addf",
+          "decorators": []
+        },
+        {
+          "name": "test_11_bounds_mono_root_and_candidate",
+          "lineno": 66,
+          "canonical_sha256": "c3bf446f7f0218039fca8497943f3e991856784198109380a16e1cfd7f4e5a54",
+          "decorators": []
+        },
+        {
+          "name": "test_12_split_covers_and_conserves",
+          "lineno": 71,
+          "canonical_sha256": "5a4543697eaa222f6a1222108e495bfb9978627a1e37b7dcac0014288aad0952",
+          "decorators": []
+        },
+        {
+          "name": "test_13_ce_bounds_include_independent_eval",
+          "lineno": 77,
+          "canonical_sha256": "fad71c215a2b4b1d6bc279315ac05e6463800c2782826a97a3c879a5eb4f9d16",
+          "decorators": []
+        },
+        {
+          "name": "test_14_q_and_square_range",
+          "lineno": 84,
+          "canonical_sha256": "209aa840593dfebd9b48ccbb02acf1f055de6a0a41d8da3be2dba38e27b3ac12",
+          "decorators": []
+        },
+        {
+          "name": "test_15_domain_outside_proof",
+          "lineno": 89,
+          "canonical_sha256": "c072398885f93bf56200a0869f3e6b3e5f715ce60e43ef8101950a3b5c585859",
+          "decorators": []
+        },
+        {
+          "name": "test_16_fixed_protocol",
+          "lineno": 92,
+          "canonical_sha256": "4fd825e330285909ac5d86b9c7eb12efbe48a6df71510729ee78ab1297bf3c2d",
+          "decorators": []
+        },
+        {
+          "name": "test_17_initial_controls_shared",
+          "lineno": 94,
+          "canonical_sha256": "c5f42b8f248aae0e1a3342b676f6d4a020de3149b759febb49c3133c811b815c",
+          "decorators": []
+        },
+        {
+          "name": "test_18_after_cpu_cap_not_success",
+          "lineno": 97,
+          "canonical_sha256": "e8b54f77134819c0da3c4ad6fa924d427ff3fdf59d7be743f198320710cdf820",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/witness_anchors/audit.py",
+      "ast_sha256": "3ca91cdad7d683342e13e9741a4b86cc0ad4ddcf5eca3a2ba6b6323bbf8e0888",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/witness_anchors/core.py",
+      "ast_sha256": "8d510652151f2d96c9b2f692b0c8e7558b8509d57be46d8712f4ee516bbd5dca",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/witness_anchors/run.py",
+      "ast_sha256": "4852f7fa2473d7936b7ce76ed650cc33ff01acd05def80c90dfac0cd55d908b5",
+      "tests": [],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/witness_anchors/test_math.py",
+      "ast_sha256": "321542c39395aae473c3f73a1d17cd9e7150b5b0da27590c1d3fb4dc0728cf03",
+      "tests": [
+        {
+          "name": "test_archive_hash",
+          "lineno": 6,
+          "canonical_sha256": "0dc06cd44209537ef28fa19818b86d1ccbcd3f2322a59ea05f46d66809540dc2",
+          "decorators": []
+        },
+        {
+          "name": "test_hex_index",
+          "lineno": 8,
+          "canonical_sha256": "db48b0f42d019859fb0077aa53d5444fbf54272c108c0623c67ef7c41f16ed5a",
+          "decorators": []
+        },
+        {
+          "name": "test_witness_exact_bytes",
+          "lineno": 10,
+          "canonical_sha256": "a00cf8c908fa31900dc9a9e809e827df49ecdf89e1215202fec3460c2809683c",
+          "decorators": []
+        },
+        {
+          "name": "test_nearest_eighth",
+          "lineno": 13,
+          "canonical_sha256": "94370d38dce1367f8488a91d09f294fde5531b21a1b4776873ef68924f426cb3",
+          "decorators": []
+        },
+        {
+          "name": "test_fixed_anchor_identity",
+          "lineno": 18,
+          "canonical_sha256": "03e080b455159666dcb155141e91787be009a4ed5af118650614bd7fe90be853",
+          "decorators": []
+        },
+        {
+          "name": "test_candidate_census",
+          "lineno": 23,
+          "canonical_sha256": "a082cd5818b43fdef9f672c2b07de9803057021cf7bc62718f64155b88ed7823",
+          "decorators": []
+        },
+        {
+          "name": "test_anchored_dominates_original",
+          "lineno": 26,
+          "canonical_sha256": "1029a63365f9d9b41ae902b16e2c43df208816d5f3e7bfaf2c4e4619ac851912",
+          "decorators": []
+        },
+        {
+          "name": "test_pointwise_valid",
+          "lineno": 31,
+          "canonical_sha256": "cfc6c6852d116602901b31dd8fa673221ac0a30f65b6ef84e30c8a651afff833",
+          "decorators": []
+        },
+        {
+          "name": "test_old_three_candidate_mathematically_ineligible",
+          "lineno": 37,
+          "canonical_sha256": "5fde4e5f5c1a34baa06b4313ed8fb614417f2d8d3663861ca8283aa88d21fd0c",
+          "decorators": []
+        },
+        {
+          "name": "test_gate_and_schedule_unchanged",
+          "lineno": 41,
+          "canonical_sha256": "ff3b6e4e4153f26587044a5a4bd2eabdfcf0d75cbe82b4a02417e80bc166c05f",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/research/native_stem_abcd/witness_anchors/test_portable.py",
+      "ast_sha256": "3064ee8362b07865bdd0ddcc04cc2fe9b663399e26163f373a2f3801875680d8",
+      "tests": [
+        {
+          "name": "test_embedded_witness_tensor_hashes",
+          "lineno": 7,
+          "canonical_sha256": "66da9399aa92d199093ff8a870d460a0a156b8450658164a0055157d1b7be161",
+          "decorators": []
+        },
+        {
+          "name": "test_anchor_rounding",
+          "lineno": 12,
+          "canonical_sha256": "97b4008473afc66e303505d2d49430a012f0ce27840f7cfec38de5df0577cdc0",
+          "decorators": []
+        },
+        {
+          "name": "test_fixed_original_residual_anchors",
+          "lineno": 15,
+          "canonical_sha256": "8ffe4a1a7d04ffd85bcb79cb3dce43586e69da68a1b00ecff733473ce7d5173f",
+          "decorators": []
+        },
+        {
+          "name": "test_new_lower_dominates_old",
+          "lineno": 19,
+          "canonical_sha256": "f50a644d600809a6dbf836e309793c93985def7abdb93fa563e5e539b2b8a0e8",
+          "decorators": []
+        },
+        {
+          "name": "test_pointwise_soundness",
+          "lineno": 24,
+          "canonical_sha256": "353abbd85d0033ecfb893259c92cef2619203289510d22cb6d9c3f0ca8242886",
+          "decorators": []
+        },
+        {
+          "name": "test_fixed_gate",
+          "lineno": 28,
+          "canonical_sha256": "988e2b7c1cf7b904a4dfee3146fb14bfb6b4d1a6d0deac355ed01273f50d5530",
+          "decorators": []
+        }
+      ],
+      "syntax_valid": true
+    }
+  ],
+  "historical_scientific_results_requalified": false
+}

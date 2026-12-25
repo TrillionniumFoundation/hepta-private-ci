@@ -447,7 +447,7 @@ fn selected_capability_fixture(
     responses_server_uri: &str,
     apps_url: &str,
 ) -> Result<SelectedCapabilityFixture> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_mock_responses_config_toml_with_chatgpt_base_url(
         codex_home.path(),
         responses_server_uri,

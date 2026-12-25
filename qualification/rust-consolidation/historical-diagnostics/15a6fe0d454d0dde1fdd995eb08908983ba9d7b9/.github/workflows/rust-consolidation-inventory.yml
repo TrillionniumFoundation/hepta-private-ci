@@ -1,0 +1,90 @@
+name: Rust consolidation branch inventory
+
+on:
+  push:
+    branches:
+      - audit/rust-consolidation-20261216-6d346
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-consolidation-readonly-inventory-6d346
+  cancel-in-progress: false
+
+jobs:
+  inventory:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      FIXED_MAIN: ce719c539b3b2e59be459aae7286c18f57cb0709
+      FIXED_STAGE: fb4c444e51f962c2893246e4d083af659ca74a89
+    steps:
+      - name: Read the pinned inventory tooling
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/scripts/rust_consolidation_inventory.py
+            /.github/scripts/rust_consolidation_inventory_inputs.json.gz
+          persist-credentials: false
+      - name: Verify the unchanged tooling and frozen input
+        id: inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import gzip
+          import hashlib
+          import os
+          from pathlib import Path
+          import subprocess
+
+          expected = {
+              ".github/scripts/rust_consolidation_inventory.py": "f7061f12f435d2556a8c59eb4a83ef96573b5a89",
+              ".github/scripts/rust_consolidation_inventory_inputs.json.gz": "ed878f8ebb9d195568f5680cfbe65f8cbe7fac63",
+          }
+          for path, expected_blob in expected.items():
+              actual = subprocess.check_output(["git", "hash-object", "--", path], text=True).strip()
+              if actual != expected_blob:
+                  raise SystemExit(f"Unexpected source bytes: {path}")
+          with gzip.open(".github/scripts/rust_consolidation_inventory_inputs.json.gz", "rb") as stream:
+              data = stream.read(2 * 1024 * 1024 + 1)
+          if len(data) > 2 * 1024 * 1024:
+              raise SystemExit("Inventory input exceeds its existing bound")
+          digest = hashlib.sha256(data).hexdigest()
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
+              output.write(f"input_sha256={digest}\n")
+          print(f"Verified original input SHA256: {digest}")
+          PY
+      - name: Audit live branch history and complete source postimages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_SHA256: ${{ steps.inputs.outputs.input_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/rust_consolidation_inventory.py \
+            --inputs .github/scripts/rust_consolidation_inventory_inputs.json.gz \
+            --inputs-sha256 "$INPUT_SHA256" \
+            --repo "$RUNNER_TEMP/rust-inventory.git" \
+            --out "$RUNNER_TEMP/rust-inventory-report" \
+            --main "$FIXED_MAIN" \
+            --stage "$FIXED_STAGE" \
+            --time-budget-seconds 3000 \
+            --max-git-gib 6 \
+            --max-output-gib 1 \
+            --max-rss-gib 4
+      - name: Retain the complete audit and any incomplete-operation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rust-branch-inventory-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rust-inventory-report
+          if-no-files-found: error
+          retention-days: 30

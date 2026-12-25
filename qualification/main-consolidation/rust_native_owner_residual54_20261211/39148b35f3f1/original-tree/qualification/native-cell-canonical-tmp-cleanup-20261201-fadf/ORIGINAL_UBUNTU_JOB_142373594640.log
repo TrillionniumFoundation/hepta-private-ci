@@ -1,0 +1,1260 @@
+﻿2026-12-01T03:30:33.3175120Z Current runner version: '2.338.2'
+2026-12-01T03:30:33.3204793Z ##[group]Runner Image Provisioner
+2026-12-01T03:30:33.3205987Z Hosted Compute Agent
+2026-12-01T03:30:33.3206774Z Version: 20261111.635
+2026-12-01T03:30:33.3207640Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T03:30:33.3208555Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T03:30:33.3209485Z Worker ID: {d2dd21f4-c572-47ec-8564-edc2accdc3a7}
+2026-12-01T03:30:33.3210381Z Region: eastus
+2026-12-01T03:30:33.3211094Z Cloud: Azure
+2026-12-01T03:30:33.3211852Z ##[endgroup]
+2026-12-01T03:30:33.3214435Z ##[group]Operating System
+2026-12-01T03:30:33.3215281Z Ubuntu
+2026-12-01T03:30:33.3216103Z 24.04.5
+2026-12-01T03:30:33.3216800Z LTS
+2026-12-01T03:30:33.3217450Z ##[endgroup]
+2026-12-01T03:30:33.3218108Z ##[group]Runner Image
+2026-12-01T03:30:33.3218989Z Image: ubuntu-24.04
+2026-12-01T03:30:33.3219693Z Version: 20261122.23.1
+2026-12-01T03:30:33.3221440Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-01T03:30:33.3223428Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-01T03:30:33.3224884Z ##[endgroup]
+2026-12-01T03:30:33.3226417Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T03:30:33.3228892Z Contents: read
+2026-12-01T03:30:33.3229612Z Metadata: read
+2026-12-01T03:30:33.3230449Z ##[endgroup]
+2026-12-01T03:30:33.3233210Z Secret source: Actions
+2026-12-01T03:30:33.3234405Z Cache mode: write
+2026-12-01T03:30:33.3235771Z Prepare workflow directory
+2026-12-01T03:30:33.3834687Z Prepare all required actions
+2026-12-01T03:30:33.3920102Z Getting action download info
+2026-12-01T03:30:33.6912039Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-01T03:30:33.8350966Z Download action repository 'dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489' (SHA:d86e0fa8f147d6539442c26a61ebba8becc19489)
+2026-12-01T03:30:33.9216945Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-01T03:30:34.0905361Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-01T03:30:34.3643875Z Complete job name: original-source-with-explicit-temporary-root (ubuntu-24.04)
+2026-12-01T03:30:34.4483618Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-01T03:30:34.4484565Z with:
+2026-12-01T03:30:34.4485016Z   ref: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:30:34.4485787Z   path: qualification-tools
+2026-12-01T03:30:34.4486248Z   persist-credentials: false
+2026-12-01T03:30:34.4486772Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T03:30:34.4490617Z   token: ***
+2026-12-01T03:30:34.4491015Z   ssh-strict: true
+2026-12-01T03:30:34.4491411Z   ssh-user: git
+2026-12-01T03:30:34.4491789Z   clean: true
+2026-12-01T03:30:34.4492227Z   sparse-checkout-cone-mode: true
+2026-12-01T03:30:34.4492689Z   fetch-depth: 1
+2026-12-01T03:30:34.4493190Z   fetch-tags: false
+2026-12-01T03:30:34.4493790Z   show-progress: true
+2026-12-01T03:30:34.4494209Z   lfs: false
+2026-12-01T03:30:34.4494587Z   submodules: false
+2026-12-01T03:30:34.4494999Z   set-safe-directory: true
+2026-12-01T03:30:34.4495970Z env:
+2026-12-01T03:30:34.4496401Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:30:34.4496827Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:30:34.4497242Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:30:34.4497684Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:30:34.4498120Z   CARGO_TERM_COLOR: never
+2026-12-01T03:30:34.4498564Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:30:34.4499137Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:30:34.4499741Z ##[endgroup]
+2026-12-01T03:30:34.6467086Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T03:30:34.6531730Z ##[group]Getting Git version info
+2026-12-01T03:30:34.6532634Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools'
+2026-12-01T03:30:34.6559574Z [command]/usr/bin/git version
+2026-12-01T03:30:34.6653617Z git version 2.56.1
+2026-12-01T03:30:34.6681755Z ##[endgroup]
+2026-12-01T03:30:34.6689411Z Temporarily overriding HOME='/home/runner/work/_temp/eaa4b24c-3f0d-464b-87fb-b9e0a3d26680' before making global git config changes
+2026-12-01T03:30:34.6693238Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T03:30:34.6697239Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools
+2026-12-01T03:30:34.6742586Z ##[group]Initializing the repository
+2026-12-01T03:30:34.6746857Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools
+2026-12-01T03:30:34.6844217Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T03:30:34.6846282Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T03:30:34.6858636Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T03:30:34.6860373Z hint: call:
+2026-12-01T03:30:34.6861215Z hint:
+2026-12-01T03:30:34.6862446Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T03:30:34.6863421Z hint:
+2026-12-01T03:30:34.6864245Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T03:30:34.6865690Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T03:30:34.6866735Z hint:
+2026-12-01T03:30:34.6867298Z hint: 	git branch -m <name>
+2026-12-01T03:30:34.6868001Z hint:
+2026-12-01T03:30:34.6868987Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T03:30:34.6870911Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/.git/
+2026-12-01T03:30:34.6873854Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T03:30:34.6923890Z ##[endgroup]
+2026-12-01T03:30:34.6925202Z ##[group]Disabling automatic garbage collection
+2026-12-01T03:30:34.6926711Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T03:30:34.6959010Z ##[endgroup]
+2026-12-01T03:30:34.6960006Z ##[group]Setting up auth
+2026-12-01T03:30:34.6961124Z Removing SSH command configuration
+2026-12-01T03:30:34.6965256Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T03:30:34.7001644Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T03:30:34.7333033Z Removing HTTP extra header
+2026-12-01T03:30:34.7339904Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T03:30:34.7379690Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T03:30:34.7613037Z Removing includeIf entries pointing to credentials config files
+2026-12-01T03:30:34.7619301Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T03:30:34.7659614Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T03:30:34.7883204Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T03:30:34.7928944Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/.git.path /home/runner/work/_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config
+2026-12-01T03:30:34.7966106Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config
+2026-12-01T03:30:34.8011034Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/qualification-tools/.git.path /github/runner_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config
+2026-12-01T03:30:34.8046853Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/qualification-tools/.git/worktrees/*.path /github/runner_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config
+2026-12-01T03:30:34.8080829Z ##[endgroup]
+2026-12-01T03:30:34.8081506Z ##[group]Fetching the repository
+2026-12-01T03:30:34.8087458Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:30:44.8654580Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T03:30:44.8655720Z  * branch            7f5aa0980be069c3e40881f2acc52d80ad6c4622 -> FETCH_HEAD
+2026-12-01T03:30:44.8664051Z [command]/usr/bin/git rev-parse --verify --quiet 7f5aa0980be069c3e40881f2acc52d80ad6c4622^{object}
+2026-12-01T03:30:44.8695963Z 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:30:44.8699570Z ##[endgroup]
+2026-12-01T03:30:44.8699947Z ##[group]Determining the checkout info
+2026-12-01T03:30:44.8700657Z ##[endgroup]
+2026-12-01T03:30:44.8704170Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T03:30:44.8757700Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T03:30:44.8790413Z ##[group]Checking out the ref
+2026-12-01T03:30:44.8793307Z [command]/usr/bin/git checkout --progress --force 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:30:45.5210698Z Note: switching to '7f5aa0980be069c3e40881f2acc52d80ad6c4622'.
+2026-12-01T03:30:45.5211089Z 
+2026-12-01T03:30:45.5211264Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T03:30:45.5211764Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T03:30:45.5212180Z state without impacting any branches by switching back to a branch.
+2026-12-01T03:30:45.5212409Z 
+2026-12-01T03:30:45.5212569Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T03:30:45.5213305Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T03:30:45.5213529Z 
+2026-12-01T03:30:45.5213885Z   git switch -c <new-branch-name>
+2026-12-01T03:30:45.5214332Z 
+2026-12-01T03:30:45.5214515Z Or undo this operation with:
+2026-12-01T03:30:45.5214725Z 
+2026-12-01T03:30:45.5214914Z   git switch -
+2026-12-01T03:30:45.5215140Z 
+2026-12-01T03:30:45.5215746Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T03:30:45.5216144Z 
+2026-12-01T03:30:45.5216509Z HEAD is now at 7f5aa09 Qualify unchanged native Cell source under an owned canonical short temporary root
+2026-12-01T03:30:45.5283152Z ##[endgroup]
+2026-12-01T03:30:45.5285745Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T03:30:45.5316789Z 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:30:45.5325017Z ##[group]Removing auth
+2026-12-01T03:30:45.5325378Z Removing SSH command configuration
+2026-12-01T03:30:45.5329028Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T03:30:45.5365643Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T03:30:45.5585971Z Removing HTTP extra header
+2026-12-01T03:30:45.5591041Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T03:30:45.5626563Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T03:30:45.5842522Z Removing includeIf entries pointing to credentials config files
+2026-12-01T03:30:45.5846517Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T03:30:45.5879387Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/.git.path
+2026-12-01T03:30:45.5880136Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/.git/worktrees/*.path
+2026-12-01T03:30:45.5880769Z includeif.gitdir:/github/workspace/qualification-tools/.git.path
+2026-12-01T03:30:45.5881365Z includeif.gitdir:/github/workspace/qualification-tools/.git/worktrees/*.path
+2026-12-01T03:30:45.5889351Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/.git.path
+2026-12-01T03:30:45.5921822Z /home/runner/work/_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config
+2026-12-01T03:30:45.5932407Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/.git.path /home/runner/work/_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config
+2026-12-01T03:30:45.5971900Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/.git/worktrees/*.path
+2026-12-01T03:30:45.5999048Z /home/runner/work/_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config
+2026-12-01T03:30:45.6008106Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config
+2026-12-01T03:30:45.6054425Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/qualification-tools/.git.path
+2026-12-01T03:30:45.6081231Z /github/runner_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config
+2026-12-01T03:30:45.6088172Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/qualification-tools/.git.path /github/runner_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config
+2026-12-01T03:30:45.6129784Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/qualification-tools/.git/worktrees/*.path
+2026-12-01T03:30:45.6156795Z /github/runner_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config
+2026-12-01T03:30:45.6162252Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/qualification-tools/.git/worktrees/*.path /github/runner_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config
+2026-12-01T03:30:45.6199814Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T03:30:45.6421467Z Removing credentials config '/home/runner/work/_temp/git-credentials-62e870df-4c2f-440a-8f80-b7d906cbf615.config'
+2026-12-01T03:30:45.6429852Z ##[endgroup]
+2026-12-01T03:30:45.6661003Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-01T03:30:45.6661314Z with:
+2026-12-01T03:30:45.6661509Z   ref: 343cbf11238db2a320bbbe7f34df92bd3614bf98
+2026-12-01T03:30:45.6661749Z   path: subject
+2026-12-01T03:30:45.6661915Z   fetch-depth: 8
+2026-12-01T03:30:45.6662096Z   persist-credentials: false
+2026-12-01T03:30:45.6662350Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T03:30:45.6664853Z   token: ***
+2026-12-01T03:30:45.6665022Z   ssh-strict: true
+2026-12-01T03:30:45.6665193Z   ssh-user: git
+2026-12-01T03:30:45.6665353Z   clean: true
+2026-12-01T03:30:45.6665660Z   sparse-checkout-cone-mode: true
+2026-12-01T03:30:45.6665881Z   fetch-tags: false
+2026-12-01T03:30:45.6666057Z   show-progress: true
+2026-12-01T03:30:45.6666231Z   lfs: false
+2026-12-01T03:30:45.6666391Z   submodules: false
+2026-12-01T03:30:45.6666566Z   set-safe-directory: true
+2026-12-01T03:30:45.6666759Z env:
+2026-12-01T03:30:45.6666920Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:30:45.6667310Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:30:45.6667499Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:30:45.6667696Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:30:45.6667890Z   CARGO_TERM_COLOR: never
+2026-12-01T03:30:45.6668081Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:30:45.6668344Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:30:45.6668620Z ##[endgroup]
+2026-12-01T03:30:45.7371408Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T03:30:45.7372556Z ##[group]Getting Git version info
+2026-12-01T03:30:45.7373308Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci/subject'
+2026-12-01T03:30:45.7401716Z [command]/usr/bin/git version
+2026-12-01T03:30:45.7439478Z git version 2.56.1
+2026-12-01T03:30:45.7487223Z ##[endgroup]
+2026-12-01T03:30:45.7498513Z Temporarily overriding HOME='/home/runner/work/_temp/9ed327aa-a7cb-4ab4-b613-fab54c6cc83c' before making global git config changes
+2026-12-01T03:30:45.7499644Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T03:30:45.7503186Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/subject
+2026-12-01T03:30:45.7532959Z ##[group]Initializing the repository
+2026-12-01T03:30:45.7536515Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci/subject
+2026-12-01T03:30:45.7574733Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T03:30:45.7575810Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T03:30:45.7576779Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T03:30:45.7577588Z hint: call:
+2026-12-01T03:30:45.7577890Z hint:
+2026-12-01T03:30:45.7578231Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T03:30:45.7578496Z hint:
+2026-12-01T03:30:45.7578744Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T03:30:45.7579197Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T03:30:45.7579497Z hint:
+2026-12-01T03:30:45.7579670Z hint: 	git branch -m <name>
+2026-12-01T03:30:45.7579856Z hint:
+2026-12-01T03:30:45.7580120Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T03:30:45.7580608Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/
+2026-12-01T03:30:45.7588829Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T03:30:45.7618972Z ##[endgroup]
+2026-12-01T03:30:45.7619524Z ##[group]Disabling automatic garbage collection
+2026-12-01T03:30:45.7622916Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T03:30:45.7651793Z ##[endgroup]
+2026-12-01T03:30:45.7652445Z ##[group]Setting up auth
+2026-12-01T03:30:45.7652919Z Removing SSH command configuration
+2026-12-01T03:30:45.7658853Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T03:30:45.7689673Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T03:30:45.7938811Z Removing HTTP extra header
+2026-12-01T03:30:45.7946681Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T03:30:45.7981518Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T03:30:45.8212152Z Removing includeIf entries pointing to credentials config files
+2026-12-01T03:30:45.8219263Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T03:30:45.8268487Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T03:30:45.8482237Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T03:30:45.8523839Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git.path /home/runner/work/_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config
+2026-12-01T03:30:45.8561327Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config
+2026-12-01T03:30:45.8604628Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/subject/.git.path /github/runner_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config
+2026-12-01T03:30:45.8639460Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/subject/.git/worktrees/*.path /github/runner_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config
+2026-12-01T03:30:45.8672738Z ##[endgroup]
+2026-12-01T03:30:45.8680221Z ##[group]Fetching the repository
+2026-12-01T03:30:45.8680777Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=8 origin 343cbf11238db2a320bbbe7f34df92bd3614bf98
+2026-12-01T03:30:52.5002692Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T03:30:52.5003482Z  * branch            343cbf11238db2a320bbbe7f34df92bd3614bf98 -> FETCH_HEAD
+2026-12-01T03:30:52.5012436Z [command]/usr/bin/git rev-parse --verify --quiet 343cbf11238db2a320bbbe7f34df92bd3614bf98^{object}
+2026-12-01T03:30:52.5046705Z 343cbf11238db2a320bbbe7f34df92bd3614bf98
+2026-12-01T03:30:52.5050584Z ##[endgroup]
+2026-12-01T03:30:52.5051065Z ##[group]Determining the checkout info
+2026-12-01T03:30:52.5051919Z ##[endgroup]
+2026-12-01T03:30:52.5055915Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T03:30:52.5125403Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T03:30:52.5161145Z ##[group]Checking out the ref
+2026-12-01T03:30:52.5164497Z [command]/usr/bin/git checkout --progress --force 343cbf11238db2a320bbbe7f34df92bd3614bf98
+2026-12-01T03:30:53.1915054Z Note: switching to '343cbf11238db2a320bbbe7f34df92bd3614bf98'.
+2026-12-01T03:30:53.1915335Z 
+2026-12-01T03:30:53.1915729Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T03:30:53.1916330Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T03:30:53.1916886Z state without impacting any branches by switching back to a branch.
+2026-12-01T03:30:53.1917209Z 
+2026-12-01T03:30:53.1917428Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T03:30:53.1918075Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T03:30:53.1918391Z 
+2026-12-01T03:30:53.1918888Z   git switch -c <new-branch-name>
+2026-12-01T03:30:53.1919161Z 
+2026-12-01T03:30:53.1919289Z Or undo this operation with:
+2026-12-01T03:30:53.1919491Z 
+2026-12-01T03:30:53.1919593Z   git switch -
+2026-12-01T03:30:53.1919751Z 
+2026-12-01T03:30:53.1920021Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T03:30:53.1920424Z 
+2026-12-01T03:30:53.1920874Z HEAD is now at 343cbf1 integration: retain original Clippy source changes for corrected five-package qualification
+2026-12-01T03:30:53.1943360Z ##[endgroup]
+2026-12-01T03:30:53.1992578Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T03:30:53.2024655Z 343cbf11238db2a320bbbe7f34df92bd3614bf98
+2026-12-01T03:30:53.2033882Z ##[group]Removing auth
+2026-12-01T03:30:53.2034256Z Removing SSH command configuration
+2026-12-01T03:30:53.2038442Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T03:30:53.2078944Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T03:30:53.2308825Z Removing HTTP extra header
+2026-12-01T03:30:53.2312432Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T03:30:53.2350215Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T03:30:53.2580568Z Removing includeIf entries pointing to credentials config files
+2026-12-01T03:30:53.2584448Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T03:30:53.2616359Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git.path
+2026-12-01T03:30:53.2617448Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/worktrees/*.path
+2026-12-01T03:30:53.2618368Z includeif.gitdir:/github/workspace/subject/.git.path
+2026-12-01T03:30:53.2619224Z includeif.gitdir:/github/workspace/subject/.git/worktrees/*.path
+2026-12-01T03:30:53.2646898Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git.path
+2026-12-01T03:30:53.2661400Z /home/runner/work/_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config
+2026-12-01T03:30:53.2677368Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git.path /home/runner/work/_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config
+2026-12-01T03:30:53.2713490Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/worktrees/*.path
+2026-12-01T03:30:53.2742848Z /home/runner/work/_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config
+2026-12-01T03:30:53.2753509Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config
+2026-12-01T03:30:53.2802824Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/subject/.git.path
+2026-12-01T03:30:53.2831071Z /github/runner_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config
+2026-12-01T03:30:53.2838770Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/subject/.git.path /github/runner_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config
+2026-12-01T03:30:53.2883429Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/subject/.git/worktrees/*.path
+2026-12-01T03:30:53.2911249Z /github/runner_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config
+2026-12-01T03:30:53.2918674Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/subject/.git/worktrees/*.path /github/runner_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config
+2026-12-01T03:30:53.2956959Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T03:30:53.3179911Z Removing credentials config '/home/runner/work/_temp/git-credentials-3dbcc9ed-2f20-44ad-90aa-d7bcfee84987.config'
+2026-12-01T03:30:53.3189663Z ##[endgroup]
+2026-12-01T03:30:53.3350820Z ##[group]Run git cat-file -e b738c187016371a60165fdf82ca2a57112f5082a^{commit}
+2026-12-01T03:30:53.3351322Z [36;1mgit cat-file -e b738c187016371a60165fdf82ca2a57112f5082a^{commit}[0m
+2026-12-01T03:30:53.3395260Z shell: /usr/bin/bash -e {0}
+2026-12-01T03:30:53.3395690Z env:
+2026-12-01T03:30:53.3395869Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:30:53.3396060Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:30:53.3396252Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:30:53.3396448Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:30:53.3396655Z   CARGO_TERM_COLOR: never
+2026-12-01T03:30:53.3396862Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:30:53.3397336Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:30:53.3397621Z ##[endgroup]
+2026-12-01T03:30:53.3642095Z ##[warning]Unexpected input(s) 'toolchain', valid inputs are ['targets', 'target', 'components']
+2026-12-01T03:30:53.3653583Z ##[group]Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+2026-12-01T03:30:53.3653913Z with:
+2026-12-01T03:30:53.3654085Z   toolchain: 1.96.0
+2026-12-01T03:30:53.3654286Z   components: rustfmt,clippy
+2026-12-01T03:30:53.3654489Z env:
+2026-12-01T03:30:53.3654655Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:30:53.3654847Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:30:53.3655049Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:30:53.3655261Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:30:53.3655751Z   CARGO_TERM_COLOR: never
+2026-12-01T03:30:53.3656012Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:30:53.3656295Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:30:53.3656607Z ##[endgroup]
+2026-12-01T03:30:53.3712829Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-01T03:30:53.3754006Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-01T03:30:53.3754322Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-01T03:30:53.3754784Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-01T03:30:53.3755260Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-01T03:30:53.3755769Z [36;1m  exit 1[0m
+2026-12-01T03:30:53.3756058Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-01T03:30:53.3756405Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-01T03:30:53.3756852Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-01T03:30:53.3757265Z [36;1m  else[0m
+2026-12-01T03:30:53.3757610Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-01T03:30:53.3757995Z [36;1m  fi[0m
+2026-12-01T03:30:53.3758252Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-01T03:30:53.3758698Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-01T03:30:53.3759100Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-01T03:30:53.3759547Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-01T03:30:53.3759960Z [36;1melse[0m
+2026-12-01T03:30:53.3760150Z [36;1m  delimiter=EOF[0m
+2026-12-01T03:30:53.3760414Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-01T03:30:53.3760839Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-01T03:30:53.3761195Z [36;1mfi[0m
+2026-12-01T03:30:53.3802996Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T03:30:53.3803296Z env:
+2026-12-01T03:30:53.3803485Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:30:53.3803708Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:30:53.3803907Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:30:53.3804120Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:30:53.3804329Z   CARGO_TERM_COLOR: never
+2026-12-01T03:30:53.3804537Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:30:53.3804839Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:30:53.3805130Z   toolchain: 1.96.0
+2026-12-01T03:30:53.3805315Z ##[endgroup]
+2026-12-01T03:30:53.3888589Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=17]
+2026-12-01T03:30:53.3892532Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-01T03:30:53.3920262Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-01T03:30:53.3920659Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-01T03:30:53.3957979Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T03:30:53.3958456Z env:
+2026-12-01T03:30:53.3958630Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:30:53.3958826Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:30:53.3959022Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:30:53.3959233Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:30:53.3959435Z   CARGO_TERM_COLOR: never
+2026-12-01T03:30:53.3959643Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:30:53.3959919Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:30:53.3960204Z ##[endgroup]
+2026-12-01T03:30:53.4024513Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=13]
+2026-12-01T03:30:53.4026525Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-01T03:30:53.4049069Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-01T03:30:53.4049394Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-01T03:30:53.4050045Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-01T03:30:53.4050674Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-01T03:30:53.4050920Z [36;1mfi[0m
+2026-12-01T03:30:53.4089363Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T03:30:53.4089647Z env:
+2026-12-01T03:30:53.4089820Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:30:53.4090012Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:30:53.4090206Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:30:53.4090416Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:30:53.4090623Z   CARGO_TERM_COLOR: never
+2026-12-01T03:30:53.4090833Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:30:53.4091126Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:30:53.4091431Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:30:53.4091643Z ##[endgroup]
+2026-12-01T03:30:53.4153915Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=12]
+2026-12-01T03:30:53.4156108Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-01T03:30:53.4161597Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T03:30:53.4173303Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-01T03:30:53.4190124Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-01T03:30:53.4190674Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-01T03:30:53.4191026Z [36;1mflags=()[0m
+2026-12-01T03:30:53.4191266Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-01T03:30:53.4191603Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-01T03:30:53.4192031Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-01T03:30:53.4192403Z [36;1mlog=$(mktemp)[0m
+2026-12-01T03:30:53.4192613Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-01T03:30:53.4192838Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-01T03:30:53.4193326Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-01T03:30:53.4193783Z [36;1m    break[0m
+2026-12-01T03:30:53.4193961Z [36;1m  else[0m
+2026-12-01T03:30:53.4194131Z [36;1m    status=$?[0m
+2026-12-01T03:30:53.4194319Z [36;1m  fi[0m
+2026-12-01T03:30:53.4194573Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-01T03:30:53.4195028Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-01T03:30:53.4195403Z [36;1m    exit "$status"[0m
+2026-12-01T03:30:53.4195813Z [36;1m  fi[0m
+2026-12-01T03:30:53.4196249Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-01T03:30:53.4196724Z [36;1m  sleep 30[0m
+2026-12-01T03:30:53.4196906Z [36;1mdone[0m
+2026-12-01T03:30:53.4234517Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T03:30:53.4234793Z env:
+2026-12-01T03:30:53.4234962Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:30:53.4235151Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:30:53.4235347Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:30:53.4235776Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:30:53.4235984Z   CARGO_TERM_COLOR: never
+2026-12-01T03:30:53.4236191Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:30:53.4236477Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:30:53.4236784Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:30:53.4236991Z   toolchain: 1.96.0
+2026-12-01T03:30:53.4237168Z   targets: 
+2026-12-01T03:30:53.4237376Z   components: rustfmt,clippy
+2026-12-01T03:30:53.4237588Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-01T03:30:53.4237800Z ##[endgroup]
+2026-12-01T03:30:53.4722429Z info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu
+2026-12-01T03:30:54.1711088Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T03:30:54.1711495Z info: downloading 5 components
+2026-12-01T03:31:02.0652459Z 
+2026-12-01T03:31:02.0728165Z   1.96.0-x86_64-unknown-linux-gnu installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T03:31:02.0728605Z 
+2026-12-01T03:31:02.0927571Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=8675]
+2026-12-01T03:31:02.0934293Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-01T03:31:02.0972644Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-01T03:31:02.0973018Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-01T03:31:02.1013663Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T03:31:02.1013959Z env:
+2026-12-01T03:31:02.1014148Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:31:02.1014345Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:31:02.1014554Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:31:02.1014772Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:31:02.1014979Z   CARGO_TERM_COLOR: never
+2026-12-01T03:31:02.1015194Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:31:02.1015673Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:31:02.1015997Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:31:02.1016223Z   toolchain: 1.96.0
+2026-12-01T03:31:02.1016409Z ##[endgroup]
+2026-12-01T03:31:02.1118223Z info: using existing install for 1.96.0-x86_64-unknown-linux-gnu
+2026-12-01T03:31:02.1126227Z info: default toolchain set to 1.96.0-x86_64-unknown-linux-gnu
+2026-12-01T03:31:02.1126582Z 
+2026-12-01T03:31:02.1198187Z   1.96.0-x86_64-unknown-linux-gnu unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T03:31:02.1198510Z 
+2026-12-01T03:31:02.1217102Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=28]
+2026-12-01T03:31:02.1220829Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-01T03:31:02.1238793Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-01T03:31:02.1239507Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-01T03:31:02.1240066Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-01T03:31:02.1240494Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-01T03:31:02.1282408Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T03:31:02.1282715Z env:
+2026-12-01T03:31:02.1282893Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:31:02.1283093Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:31:02.1283289Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:31:02.1283678Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:31:02.1283895Z   CARGO_TERM_COLOR: never
+2026-12-01T03:31:02.1284243Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:31:02.1284530Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:31:02.1284839Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:31:02.1285053Z   toolchain: 1.96.0
+2026-12-01T03:31:02.1285231Z ##[endgroup]
+2026-12-01T03:31:02.1614346Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=39]
+2026-12-01T03:31:02.1617109Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-01T03:31:02.1637238Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-01T03:31:02.1637628Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-01T03:31:02.1637938Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-01T03:31:02.1638195Z [36;1mfi[0m
+2026-12-01T03:31:02.1681713Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T03:31:02.1682088Z env:
+2026-12-01T03:31:02.1682280Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:31:02.1682507Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:31:02.1682720Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:31:02.1682951Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:31:02.1683179Z   CARGO_TERM_COLOR: never
+2026-12-01T03:31:02.1683407Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:31:02.1683718Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:31:02.1684054Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:31:02.1684318Z ##[endgroup]
+2026-12-01T03:31:02.1752700Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=13]
+2026-12-01T03:31:02.1754873Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-01T03:31:02.1772095Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-01T03:31:02.1772423Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-01T03:31:02.1772745Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-01T03:31:02.1773001Z [36;1mfi[0m
+2026-12-01T03:31:02.1811559Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T03:31:02.1811868Z env:
+2026-12-01T03:31:02.1812042Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:31:02.1812236Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:31:02.1812437Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:31:02.1812650Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:31:02.1812856Z   CARGO_TERM_COLOR: never
+2026-12-01T03:31:02.1813072Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:31:02.1813355Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:31:02.1813659Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:31:02.1813874Z ##[endgroup]
+2026-12-01T03:31:02.1872626Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=11]
+2026-12-01T03:31:02.1875358Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-01T03:31:02.1892860Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-01T03:31:02.1893340Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-01T03:31:02.1893955Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-01T03:31:02.1894598Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-01T03:31:02.1895094Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-01T03:31:02.1895809Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-01T03:31:02.1896251Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-01T03:31:02.1896765Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-01T03:31:02.1897394Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-01T03:31:02.1897695Z [36;1m  fi[0m
+2026-12-01T03:31:02.1897995Z [36;1mfi[0m
+2026-12-01T03:31:02.1933567Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T03:31:02.1933861Z env:
+2026-12-01T03:31:02.1934037Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:31:02.1934232Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:31:02.1934429Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:31:02.1934661Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:31:02.1934869Z   CARGO_TERM_COLOR: never
+2026-12-01T03:31:02.1935075Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:31:02.1935357Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:31:02.1935910Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:31:02.1936129Z   toolchain: 1.96.0
+2026-12-01T03:31:02.1936311Z ##[endgroup]
+2026-12-01T03:31:02.2238649Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=36]
+2026-12-01T03:31:02.2242181Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-01T03:31:02.2259866Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-01T03:31:02.2260498Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-01T03:31:02.2261019Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-01T03:31:02.2261434Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-01T03:31:02.2261702Z [36;1mfi[0m
+2026-12-01T03:31:02.2308616Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T03:31:02.2308922Z env:
+2026-12-01T03:31:02.2309098Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:31:02.2309301Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:31:02.2309502Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:31:02.2309718Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:31:02.2309929Z   CARGO_TERM_COLOR: never
+2026-12-01T03:31:02.2310165Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:31:02.2310461Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:31:02.2310771Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:31:02.2310985Z   toolchain: 1.96.0
+2026-12-01T03:31:02.2311171Z ##[endgroup]
+2026-12-01T03:31:02.2490112Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=24]
+2026-12-01T03:31:02.2494098Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-01T03:31:02.2511598Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-01T03:31:02.2511926Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-01T03:31:02.2550673Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T03:31:02.2550970Z env:
+2026-12-01T03:31:02.2551148Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:31:02.2551345Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:31:02.2551552Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:31:02.2551775Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:31:02.2551986Z   CARGO_TERM_COLOR: never
+2026-12-01T03:31:02.2552207Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:31:02.2552496Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:31:02.2552811Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:31:02.2553026Z   toolchain: 1.96.0
+2026-12-01T03:31:02.2553216Z ##[endgroup]
+2026-12-01T03:31:02.2710240Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T03:31:02.2710627Z binary: rustc
+2026-12-01T03:31:02.2710977Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-12-01T03:31:02.2711394Z commit-date: 2026-05-25
+2026-12-01T03:31:02.2711690Z host: x86_64-unknown-linux-gnu
+2026-12-01T03:31:02.2711967Z release: 1.96.0
+2026-12-01T03:31:02.2712238Z LLVM version: 22.1.2
+2026-12-01T03:31:02.2725332Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=23]
+2026-12-01T03:31:02.2812881Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-01T03:31:02.2813378Z with:
+2026-12-01T03:31:02.2813559Z   tool: just@1.59.0,nextest@0.9.152
+2026-12-01T03:31:02.2813774Z   checksum: true
+2026-12-01T03:31:02.2813983Z   fallback: cargo-binstall
+2026-12-01T03:31:02.2814175Z env:
+2026-12-01T03:31:02.2814340Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:31:02.2814525Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:31:02.2814717Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:31:02.2814927Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:31:02.2815139Z   CARGO_TERM_COLOR: never
+2026-12-01T03:31:02.2815342Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:31:02.2815823Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:31:02.2816187Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:31:02.2816400Z ##[endgroup]
+2026-12-01T03:31:02.2820035Z ##[start-action display=Run set -eu;id=__taiki-e_install-action.__run]
+2026-12-01T03:31:02.2858199Z ##[group]Run set -eu
+2026-12-01T03:31:02.2858439Z [36;1mset -eu[0m
+2026-12-01T03:31:02.2858666Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-01T03:31:02.2858970Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-01T03:31:02.2859357Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-01T03:31:02.2859717Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-01T03:31:02.2859993Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-01T03:31:02.2860259Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-01T03:31:02.2860524Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-01T03:31:02.2860779Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-01T03:31:02.2861006Z [36;1m    else[0m
+2026-12-01T03:31:02.2861195Z [36;1m      apk --no-cache add bash[0m
+2026-12-01T03:31:02.2861414Z [36;1m    fi[0m
+2026-12-01T03:31:02.2861611Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-01T03:31:02.2861827Z [36;1m  else[0m
+2026-12-01T03:31:02.2862056Z [36;1m    printf '::error::install-action requires bash\n'[0m
+2026-12-01T03:31:02.2862334Z [36;1m    exit 1[0m
+2026-12-01T03:31:02.2862519Z [36;1m  fi[0m
+2026-12-01T03:31:02.2862680Z [36;1mfi[0m
+2026-12-01T03:31:02.2887640Z shell: /usr/bin/sh -e {0}
+2026-12-01T03:31:02.2887857Z env:
+2026-12-01T03:31:02.2888031Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:31:02.2888230Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:31:02.2888435Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:31:02.2888646Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:31:02.2888860Z   CARGO_TERM_COLOR: never
+2026-12-01T03:31:02.2889079Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:31:02.2889368Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:31:02.2889685Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:31:02.2889901Z ##[endgroup]
+2026-12-01T03:31:02.2932708Z ##[end-action id=__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=11]
+2026-12-01T03:31:02.2936276Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=__taiki-e_install-action.__run_2]
+2026-12-01T03:31:02.2952671Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-01T03:31:02.2953087Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-01T03:31:02.2990855Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T03:31:02.2991141Z env:
+2026-12-01T03:31:02.2991319Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:31:02.2991511Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:31:02.2991704Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:31:02.2991912Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:31:02.2992118Z   CARGO_TERM_COLOR: never
+2026-12-01T03:31:02.2992333Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:31:02.2992627Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:31:02.2992938Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:31:02.2993172Z   INPUT_TOOL: just@1.59.0,nextest@0.9.152
+2026-12-01T03:31:02.2993615Z   INPUT_CHECKSUM: true
+2026-12-01T03:31:02.2993827Z   INPUT_FALLBACK: cargo-binstall
+2026-12-01T03:31:02.2997071Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-01T03:31:02.2997430Z   ACTION_USER_AGENT: taiki-e/install-action (44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-01T03:31:02.2997777Z ##[endgroup]
+2026-12-01T03:31:02.3200157Z info: host platform: x86_64_linux
+2026-12-01T03:31:02.3291811Z ##[warning]just@1.59.0 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2026-12-01T03:31:02.3356181Z ##[warning]cargo-nextest@0.9.152 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2026-12-01T03:31:02.3356859Z info: install-action does not support just@1.59.0,cargo-nextest@0.9.152; fallback to cargo-binstall
+2026-12-01T03:31:02.3397013Z info: installing cargo-binstall@latest (1.15.11)
+2026-12-01T03:31:02.3715359Z info: downloading https://github.com/cargo-bins/cargo-binstall/releases/download/v1.15.11/cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-01T03:31:02.4394927Z curl: (22) The requested URL returned error: 618
+2026-12-01T03:31:03.5307401Z info: verifying sha256 checksum for cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-01T03:31:03.6440678Z info: cargo-binstall installed at /home/runner/.cargo/bin/cargo-binstall
+2026-12-01T03:31:03.6442793Z + cargo-binstall binstall -V
+2026-12-01T03:31:03.6452131Z 1.15.11
+2026-12-01T03:31:03.6573211Z  INFO resolve: Resolving package: 'just@=1.59.0'
+2026-12-01T03:31:03.6573738Z  INFO resolve: Resolving package: 'cargo-nextest@=0.9.152'
+2026-12-01T03:31:04.6843849Z  WARN The package cargo-nextest v0.9.152 (x86_64-unknown-linux-gnu) has been downloaded from github.com
+2026-12-01T03:31:04.6844582Z  INFO This will install the following binaries:
+2026-12-01T03:31:04.6845155Z  INFO   - cargo-nextest => /home/runner/.cargo/bin/cargo-nextest
+2026-12-01T03:31:04.6845983Z  WARN The package just v1.59.0 (x86_64-unknown-linux-musl) has been downloaded from github.com
+2026-12-01T03:31:04.6846600Z  INFO This will install the following binaries:
+2026-12-01T03:31:04.6847048Z  INFO   - just => /home/runner/.cargo/bin/just
+2026-12-01T03:31:04.6847461Z  INFO Installing binaries...
+2026-12-01T03:31:04.6847781Z  INFO Installing binaries...
+2026-12-01T03:31:04.6861526Z  INFO Done in 1.039634672s
+2026-12-01T03:31:04.6881417Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=success;conclusion=success;duration_ms=2394]
+2026-12-01T03:31:04.6911284Z ##[group]Run python3 -m unittest -v test_short_tmp.py 2>&1 | tee "$RUNNER_TEMP/canonical-tmp-controls.log"
+2026-12-01T03:31:04.6911923Z [36;1mpython3 -m unittest -v test_short_tmp.py 2>&1 | tee "$RUNNER_TEMP/canonical-tmp-controls.log"[0m
+2026-12-01T03:31:04.6952006Z shell: /usr/bin/bash -e {0}
+2026-12-01T03:31:04.6952236Z env:
+2026-12-01T03:31:04.6952407Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:31:04.6952600Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:31:04.6952796Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:31:04.6953020Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:31:04.6953242Z   CARGO_TERM_COLOR: never
+2026-12-01T03:31:04.6953453Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:31:04.6953747Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:31:04.6954072Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:31:04.6954288Z ##[endgroup]
+2026-12-01T03:31:04.7689843Z test_actual_child_inherits_same_canonical_private_root (test_short_tmp.ShortRootControls.test_actual_child_inherits_same_canonical_private_root) ... ok
+2026-12-01T03:31:04.7691143Z test_existing_foreign_owned_root_is_refused (test_short_tmp.ShortRootControls.test_existing_foreign_owned_root_is_refused) ... ok
+2026-12-01T03:31:04.7696131Z test_long_path_is_refused_before_child_execution (test_short_tmp.ShortRootControls.test_long_path_is_refused_before_child_execution) ... ok
+2026-12-01T03:31:04.7700828Z test_mode_and_replaced_root_prevent_cleanup (test_short_tmp.ShortRootControls.test_mode_and_replaced_root_prevent_cleanup) ... ok
+2026-12-01T03:31:04.7704967Z test_symlink_root_and_parent_are_refused (test_short_tmp.ShortRootControls.test_symlink_root_and_parent_are_refused) ... ok
+2026-12-01T03:31:04.7705406Z 
+2026-12-01T03:31:04.7705908Z ----------------------------------------------------------------------
+2026-12-01T03:31:04.7706228Z Ran 5 tests in 0.026s
+2026-12-01T03:31:04.7706359Z 
+2026-12-01T03:31:04.7706430Z OK
+2026-12-01T03:31:04.7810224Z ##[group]Run python3 qualification-tools/qualification/native-cell-canonical-tmp-20261201/run.py --repo "$GITHUB_WORKSPACE/subject" --output "$RUNNER_TEMP/native-cell-canonical-tmp"
+2026-12-01T03:31:04.7811326Z [36;1mpython3 qualification-tools/qualification/native-cell-canonical-tmp-20261201/run.py --repo "$GITHUB_WORKSPACE/subject" --output "$RUNNER_TEMP/native-cell-canonical-tmp"[0m
+2026-12-01T03:31:04.7852113Z shell: /usr/bin/bash -e {0}
+2026-12-01T03:31:04.7852343Z env:
+2026-12-01T03:31:04.7852518Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:31:04.7852716Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:31:04.7852917Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:31:04.7853131Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:31:04.7853343Z   CARGO_TERM_COLOR: never
+2026-12-01T03:31:04.7853555Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:31:04.7853857Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:31:04.7854173Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:31:04.7854428Z ##[endgroup]
+2026-12-01T03:41:36.1929103Z {"name": "combined-original-packages", "argv": ["just", "test", "--locked", "-p", "codex-hepta-neuron", "-p", "codex-hepta-agentd", "-p", "codex-skills-extension", "-p", "codex-utils-pty", "-p", "codex-http-client", "--test-threads", "2", "--retries", "0"], "exit_code": 0, "wall_seconds": 631.153504785, "child_cpu_seconds": 1256.6447320000002}
+2026-12-01T03:41:36.1933322Z preserves_parent_namespace_and_manifest_precedence
+2026-12-01T03:41:36.1942443Z         PASS [   0.041s] (694/814) codex-skills-extension loader::environment::io_tests::reuses_walk_inventory_for_missing_skill_metadata
+2026-12-01T03:41:36.1943193Z         PASS [   0.011s] (695/814) codex-skills-extension loader::host::tests::direct_child_plugin_root_ignores_nested_skills
+2026-12-01T03:41:36.1943834Z         PASS [   0.013s] (696/814) codex-skills-extension loader::host::io_tests::host_loading_reuses_walk_inventory_for_symlinked_skill_pack
+2026-12-01T03:41:36.1944556Z         PASS [   0.009s] (697/814) codex-skills-extension loader::host::tests::direct_child_plugin_root_skips_skills_resolving_outside_plugin_root
+2026-12-01T03:41:36.1945237Z         PASS [   0.010s] (698/814) codex-skills-extension loader::host::tests::discovers_nested_plugin_namespace_without_plugin_identity
+2026-12-01T03:41:36.1946251Z         PASS [   0.014s] (699/814) codex-skills-extension loader::host::tests::follows_directory_symlinks_except_for_system_scope
+2026-12-01T03:41:36.1946843Z         PASS [   0.011s] (700/814) codex-skills-extension loader::host::tests::invalid_optional_metadata_fails_open
+2026-12-01T03:41:36.1947409Z         PASS [   0.013s] (701/814) codex-skills-extension loader::host::tests::loads_host_interface_metadata_and_local_asset_paths
+2026-12-01T03:41:36.1947991Z         PASS [   0.013s] (702/814) codex-skills-extension loader::host::tests::loads_host_frontmatter_dependencies_and_policy
+2026-12-01T03:41:36.1948603Z         PASS [   0.010s] (703/814) codex-skills-extension loader::host::tests::plugin_root_accepts_maximum_length_qualified_skill_name
+2026-12-01T03:41:36.1949253Z         PASS [   0.011s] (704/814) codex-skills-extension loader::host::tests::loads_plugin_skill_interface_icons_from_local_and_shared_assets
+2026-12-01T03:41:36.1949875Z         PASS [   0.009s] (705/814) codex-skills-extension loader::host::tests::plugin_root_rejects_overlong_qualified_skill_name
+2026-12-01T03:41:36.1950524Z         PASS [   0.009s] (706/814) codex-skills-extension loader::host::tests::recursive_plugin_root_preserves_owner_namespace_and_shared_asset_policy
+2026-12-01T03:41:36.1951209Z         PASS [   0.009s] (707/814) codex-skills-extension loader::host::tests::recursive_plugin_root_preserves_symlinked_skill_discovery_path
+2026-12-01T03:41:36.1951850Z         PASS [   0.010s] (708/814) codex-skills-extension loader::host::tests::rejects_interface_fields_that_escape_or_fail_validation
+2026-12-01T03:41:36.1952886Z         PASS [   0.010s] (709/814) codex-skills-extension loader::host::tests::rejects_plugin_skill_interface_icons_outside_shared_assets
+2026-12-01T03:41:36.1953454Z         PASS [   0.010s] (710/814) codex-skills-extension loader::host::tests::skips_hidden_host_skills
+2026-12-01T03:41:36.1954031Z         PASS [   0.012s] (711/814) codex-skills-extension loader::host_merge::tests::deduplicated_symlinked_skill_preserves_first_discovery_path
+2026-12-01T03:41:36.1954674Z         PASS [   0.011s] (712/814) codex-skills-extension loader::host_merge::tests::duplicate_host_root_paths_preserve_first_root_scope
+2026-12-01T03:41:36.1955273Z         PASS [   0.009s] (713/814) codex-skills-extension loader::host_merge::tests::host_root_scans_wait_for_shared_capacity
+2026-12-01T03:41:36.1956119Z         PASS [   0.013s] (714/814) codex-skills-extension loader::host_merge::tests::merges_host_root_results_in_input_order_when_scans_finish_out_of_order
+2026-12-01T03:41:36.1957047Z         PASS [   0.011s] (715/814) codex-skills-extension loader::host_merge::tests::native_plugin_skill_replaces_migrated_command_with_the_same_name
+2026-12-01T03:41:36.1958107Z         PASS [   0.011s] (716/814) codex-skills-extension loader::host_merge::tests::nested_migrated_command_root_preserves_native_skill_precedence
+2026-12-01T03:41:36.1959203Z         PASS [   0.011s] (717/814) codex-skills-extension loader::host_merge::tests::overlapping_plugin_roots_keep_one_canonical_skill
+2026-12-01T03:41:36.1960147Z         PASS [   0.010s] (718/814) codex-skills-extension loader::host_merge::tests::preserves_plugin_skill_errors
+2026-12-01T03:41:36.1961129Z         PASS [   0.011s] (719/814) codex-skills-extension loader::host_merge::tests::product_filtered_native_skill_does_not_hide_migrated_command
+2026-12-01T03:41:36.1962198Z         PASS [   0.011s] (720/814) codex-skills-extension loader::host_merge::tests::recognizes_symlinked_migrated_command_roots
+2026-12-01T03:41:36.1963203Z         PASS [   0.012s] (721/814) codex-skills-extension loader::host_merge::tests::reuses_owner_managed_plugin_root_snapshots
+2026-12-01T03:41:36.1964280Z         PASS [   0.011s] (722/814) codex-skills-extension loader::namespace::tests::ancestor_symlink_roots_preserve_inherited_plugin_namespace
+2026-12-01T03:41:36.1965630Z         PASS [   0.011s] (723/814) codex-skills-extension loader::namespace::tests::nearest_valid_manifest_overrides_or_falls_back_to_outer_namespace
+2026-12-01T03:41:36.1966809Z         PASS [   0.010s] (724/814) codex-skills-extension loader::namespace::tests::nested_plugin_namespaces_do_not_apply_to_plain_siblings
+2026-12-01T03:41:36.1968000Z         PASS [   0.009s] (725/814) codex-skills-extension provider::executor::tests::sandboxed_skill_read_uses_only_the_authorized_seam_and_rechecks_its_bound
+2026-12-01T03:41:36.1969250Z         PASS [   0.012s] (726/814) codex-skills-extension loader::namespace::tests::symlinked_external_directories_do_not_inherit_plugin_namespace
+2026-12-01T03:41:36.1970382Z         PASS [   0.008s] (727/814) codex-skills-extension provider::executor::tests::unsupported_sandboxed_skill_read_does_not_fallback
+2026-12-01T03:41:36.1971439Z         PASS [   0.010s] (728/814) codex-skills-extension provider::host::tests::host_catalog_entries_carry_their_render_metadata
+2026-12-01T03:41:36.1972461Z         PASS [   0.010s] (729/814) codex-skills-extension provider::host::tests::host_catalog_preserves_symlinked_skill_discovery_paths
+2026-12-01T03:41:36.1973546Z         PASS [   0.007s] (730/814) codex-skills-extension render::tests::catalog_budget_uses_context_percentage_or_character_fallback
+2026-12-01T03:41:36.1974688Z         PASS [   0.008s] (731/814) codex-skills-extension render::tests::catalog_emits_omission_marker_when_every_minimum_skill_line_exceeds_budget
+2026-12-01T03:41:36.1975934Z         PASS [   0.007s] (732/814) codex-skills-extension render::tests::catalog_preserves_report_when_no_fragment_fits_budget
+2026-12-01T03:41:36.1976960Z         PASS [   0.007s] (733/814) codex-skills-extension render::tests::catalog_report_counts_partial_description_truncation
+2026-12-01T03:41:36.1978247Z         PASS [   0.007s] (734/814) codex-skills-extension render::tests::character_fallback_counts_multibyte_metadata_by_characters
+2026-12-01T03:41:36.1979204Z         PASS [   0.007s] (735/814) codex-skills-extension render::tests::description_selection_follows_render_policy
+2026-12-01T03:41:36.1980330Z         PASS [   0.007s] (736/814) codex-skills-extension render::tests::executor_aliases_preserve_literal_backslashes_in_package_ids
+2026-12-01T03:41:36.1981694Z         PASS [   0.013s] (737/814) codex-skills-extension render::tests::host_alias_roots_follow_core_discovery_order
+2026-12-01T03:41:36.1982890Z         PASS [   0.008s] (738/814) codex-skills-extension render::tests::mixed_catalog_prefers_executor_inclusion_over_total_aliased_inclusion
+2026-12-01T03:41:36.1997880Z         PASS [   0.008s] (739/814) codex-skills-extension render::tests::mixed_catalog_reserves_executor_omission_marker_by_omitting_host_first
+2026-12-01T03:41:36.1998957Z         PASS [   0.008s] (740/814) codex-skills-extension render::tests::mixed_catalogs_alias_all_skill_sources_under_budget_pressure
+2026-12-01T03:41:36.1999978Z         PASS [   0.008s] (741/814) codex-skills-extension render::tests::mixed_catalogs_keep_absolute_authority_aware_rendering_under_budget_pressure
+2026-12-01T03:41:36.2000863Z         PASS [   0.008s] (742/814) codex-skills-extension render::tests::omission_notice_follows_render_policy_and_is_charged_to_catalog_budget
+2026-12-01T03:41:36.2001509Z         PASS [   0.008s] (743/814) codex-skills-extension render::tests::ordering_follows_render_policy
+2026-12-01T03:41:36.2002068Z         PASS [   0.008s] (744/814) codex-skills-extension render::tests::path_aliases_are_not_used_without_budget_pressure
+2026-12-01T03:41:36.2002659Z         PASS [   0.008s] (745/814) codex-skills-extension render::tests::path_aliases_retain_every_skill_under_budget_pressure
+2026-12-01T03:41:36.2003280Z         PASS [   0.014s] (746/814) codex-skills-extension render::tests::singleton_plugin_versions_share_the_marketplace_alias_root
+2026-12-01T03:41:36.2003900Z         PASS [   0.008s] (747/814) codex-skills-extension render::tests::skill_prompt_contents_are_bounded_at_utf8_boundaries
+2026-12-01T03:41:36.2004478Z         PASS [   0.008s] (748/814) codex-skills-extension render::tests::substantial_description_shortening_emits_warning
+2026-12-01T03:41:36.2005101Z         PASS [   0.007s] (749/814) codex-skills-extension render::tests::substantial_description_shortening_warning_starts_above_threshold
+2026-12-01T03:41:36.2005974Z         PASS [   0.009s] (750/814) codex-skills-extension render_observability::tests::records_core_equivalent_catalog_render_metrics_with_surface
+2026-12-01T03:41:36.2006781Z         PASS [   0.008s] (751/814) codex-skills-extension shadow_selection_experiment::task_context::tests::current_turn_observations_are_pending_and_late_observations_are_ignored
+2026-12-01T03:41:36.2007644Z         PASS [   0.009s] (752/814) codex-skills-extension shadow_selection_experiment::task_context::tests::history_and_augmented_query_are_bounded_at_utf8_boundaries
+2026-12-01T03:41:36.2008479Z         PASS [   0.008s] (753/814) codex-skills-extension shadow_selection_experiment::task_context::tests::prior_requests_survive_continuations_and_keep_short_substantive_input
+2026-12-01T03:41:36.2009243Z         PASS [   0.008s] (754/814) codex-skills-extension shadow_selection_experiment::tests::rank_buckets_distinguish_results_above_twenty
+2026-12-01T03:41:36.2009935Z         PASS [   0.008s] (755/814) codex-skills-extension shadow_selection_experiment::tests::recent_invocations_refresh_recency_and_evict_old_skills
+2026-12-01T03:41:36.2010699Z         PASS [   0.014s] (756/814) codex-skills-extension::executor_file_system_authority direct_executor_discovery_preserves_hidden_nested_and_probed_metadata
+2026-12-01T03:41:36.2011477Z         PASS [   0.011s] (757/814) codex-skills-extension::executor_file_system_authority executor_discovery_preserves_posix_and_windows_locator_alias_roots
+2026-12-01T03:41:36.2012544Z         PASS [   0.020s] (758/814) codex-skills-extension::executor_file_system_authority executor_discovery_routes_produce_equivalent_catalog_metadata
+2026-12-01T03:41:36.2013259Z         PASS [   0.076s] (759/814) codex-skills-extension::executor_file_system_authority high_level_discovery_batches_more_than_128_roots
+2026-12-01T03:41:36.2013933Z         PASS [   0.296s] (760/814) codex-skills-extension render::tests::host_only_prompts_preserve_existing_behavior_with_and_without_aliases
+2026-12-01T03:41:36.2014702Z         PASS [   0.016s] (761/814) codex-skills-extension::executor_file_system_authority high_level_discovery_cache_separates_filesystem_permission_contexts
+2026-12-01T03:41:36.2015625Z         PASS [   0.014s] (762/814) codex-skills-extension::executor_file_system_authority high_level_discovery_reuses_materialized_skill_contents_for_reads
+2026-12-01T03:41:36.2016376Z         PASS [   0.015s] (763/814) codex-skills-extension::executor_file_system_authority selected_root_id_distinguishes_identical_executor_paths
+2026-12-01T03:41:36.2017101Z         PASS [   0.012s] (764/814) codex-skills-extension::executor_file_system_authority skill_loading_and_reads_use_the_supplied_executor_file_system
+2026-12-01T03:41:36.2017870Z         PASS [   0.010s] (765/814) codex-skills-extension::executor_file_system_authority windows_executor_skill_read_rejects_disabled_sandbox_on_any_orchestrator
+2026-12-01T03:41:36.2018570Z         PASS [   0.010s] (766/814) codex-skills-extension::skills_extension default_context_truncates_catalog_descriptions
+2026-12-01T03:41:36.2019145Z         PASS [   0.009s] (767/814) codex-skills-extension::skills_extension executor_catalog_emits_at_most_four_warnings
+2026-12-01T03:41:36.2019757Z         PASS [   0.009s] (768/814) codex-skills-extension::skills_extension executor_orchestrator_and_host_share_catalog_world_state_flow
+2026-12-01T03:41:36.2020431Z         PASS [   0.011s] (769/814) codex-skills-extension::skills_extension extreme_budget_pressure_removes_descriptions_before_omitting_entries
+2026-12-01T03:41:36.2021101Z         PASS [   0.021s] (770/814) codex-skills-extension::skills_extension host_catalog_compacts_shared_paths_under_budget_pressure
+2026-12-01T03:41:36.2021754Z         PASS [   0.009s] (771/814) codex-skills-extension::skills_extension host_world_state_records_catalog_metrics_on_publish_and_change
+2026-12-01T03:41:36.2022425Z         PASS [   0.009s] (772/814) codex-skills-extension::skills_extension host_world_state_uses_provider_catalog_with_core_compatible_rendering
+2026-12-01T03:41:36.2023053Z         PASS [   0.010s] (773/814) codex-skills-extension::skills_extension installed_extension_uses_host_service_snapshot
+2026-12-01T03:41:36.2023663Z         PASS [   0.013s] (774/814) codex-skills-extension::skills_extension model_context_window_scales_executor_and_orchestrator_catalogs
+2026-12-01T03:41:36.2024293Z         PASS [   0.011s] (775/814) codex-skills-extension::skills_extension moderate_budget_pressure_keeps_every_catalog_entry
+2026-12-01T03:41:36.2024913Z         PASS [   0.009s] (776/814) codex-skills-extension::skills_extension nonempty_executor_empty_host_records_catalog_metrics
+2026-12-01T03:41:36.2025645Z         PASS [   0.009s] (777/814) codex-skills-extension::skills_extension orchestrator_catalog_snapshot_caches_failure
+2026-12-01T03:41:36.2026297Z         PASS [   0.009s] (778/814) codex-skills-extension::skills_extension persisted_host_snapshot_deduplicates_warning_after_reinitialization
+2026-12-01T03:41:36.2026922Z         PASS [   0.009s] (779/814) codex-skills-extension::skills_extension prompt_hidden_skill_can_still_be_invoked
+2026-12-01T03:41:36.2027533Z         PASS [   0.009s] (780/814) codex-skills-extension::skills_extension root_qualified_locator_selects_only_the_matching_executor_skill
+2026-12-01T03:41:36.2028233Z         PASS [   0.009s] (781/814) codex-skills-extension::skills_extension selected_executor_catalog_follows_step_availability_and_reuses_its_cache
+2026-12-01T03:41:36.2029147Z         PASS [   0.027s] (782/814) codex-skills-extension::skills_extension shadow_lru_selector_recovers_a_skill_invoked_on_an_earlier_turn
+2026-12-01T03:41:36.2029825Z         PASS [   0.024s] (783/814) codex-skills-extension::skills_extension shadow_selection_uses_host_catalog_when_instructions_are_disabled
+2026-12-01T03:41:36.2030476Z         PASS [   0.281s] (784/814) codex-skills-extension::executor_file_system_authority pre_discovered_executor_catalog_snapshot
+2026-12-01T03:41:36.2031099Z         PASS [   0.017s] (785/814) codex-skills-extension::skills_extension skills_list_only_returns_model_visible_bounded_metadata
+2026-12-01T03:41:36.2031878Z         PASS [   0.037s] (786/814) codex-skills-extension::skills_extension shadow_task_context_tests::task_context_recovers_prior_requests_and_explicit_intent_without_changing_controls
+2026-12-01T03:41:36.2032599Z         PASS [   0.006s] (787/814) codex-utils-pty tests::driver_backed_process_can_expose_split_stdout_and_stderr
+2026-12-01T03:41:36.2033116Z         PASS [   0.005s] (788/814) codex-utils-pty tests::driver_backed_process_can_resize_via_resizer_hook
+2026-12-01T03:41:36.2033657Z         PASS [   0.057s] (789/814) codex-utils-pty tests::driver_backed_process_drains_output_that_arrives_after_exit_signal
+2026-12-01T03:41:36.2034149Z         PASS [   0.060s] (790/814) codex-utils-pty tests::pipe_and_pty_share_interface
+2026-12-01T03:41:36.2034540Z         PASS [   0.007s] (791/814) codex-utils-pty tests::pipe_drop_reaps_child
+2026-12-01T03:41:36.2034973Z         PASS [   0.007s] (792/814) codex-utils-pty tests::pipe_process_can_expose_split_stdout_and_stderr
+2026-12-01T03:41:36.2035580Z         PASS [   0.032s] (793/814) codex-utils-pty tests::pipe_drains_stderr_without_stdout_activity
+2026-12-01T03:41:36.2036031Z         PASS [   0.024s] (794/814) codex-utils-pty tests::pipe_process_round_trips_stdin
+2026-12-01T03:41:36.2036477Z         PASS [   0.007s] (795/814) codex-utils-pty tests::pipe_spawn_no_stdin_can_preserve_inherited_fds
+2026-12-01T03:41:36.2036943Z         PASS [   0.011s] (796/814) codex-utils-pty tests::pipe_terminate_aborts_detached_readers
+2026-12-01T03:41:36.2037363Z         PASS [   0.006s] (797/814) codex-utils-pty tests::pipe_terminate_reaps_child
+2026-12-01T03:41:36.2037774Z         PASS [   0.211s] (798/814) codex-utils-pty tests::pipe_process_detaches_from_parent_session
+2026-12-01T03:41:36.2038256Z         PASS [   0.024s] (799/814) codex-utils-pty tests::pty_drop_allows_runtime_shutdown_with_detached_child
+2026-12-01T03:41:36.2038758Z         PASS [   0.107s] (800/814) codex-utils-pty tests::pty_dropped_output_receiver_keeps_draining_child
+2026-12-01T03:41:36.2039258Z         PASS [   0.285s] (801/814) codex-utils-pty tests::pty_close_stdin_preserves_large_input_and_delivers_eof
+2026-12-01T03:41:36.2039806Z         PASS [   0.024s] (802/814) codex-utils-pty tests::pty_preserving_fds_drop_allows_runtime_shutdown_with_detached_child
+2026-12-01T03:41:36.2040413Z         PASS [   0.025s] (803/814) codex-utils-pty tests::pty_preserving_fds_terminate_allows_runtime_shutdown_with_detached_child
+2026-12-01T03:41:36.2040940Z         PASS [   0.034s] (804/814) codex-utils-pty tests::pty_python_repl_emits_output_and_exits
+2026-12-01T03:41:36.2041412Z         PASS [   0.039s] (805/814) codex-utils-pty tests::pty_preserving_inherited_fds_keeps_python_repl_running
+2026-12-01T03:41:36.2041910Z         PASS [   0.006s] (806/814) codex-utils-pty tests::pty_spawn_with_inherited_fds_reports_exec_failures
+2026-12-01T03:41:36.2042366Z         PASS [   0.007s] (807/814) codex-utils-pty tests::pty_spawn_can_preserve_inherited_fds
+2026-12-01T03:41:36.2042803Z         PASS [   0.005s] (808/814) codex-utils-pty tests::pty_spawn_without_io_driver_returns_error
+2026-12-01T03:41:36.2043269Z         PASS [   0.011s] (809/814) codex-utils-pty tests::pty_spawn_with_inherited_fds_supports_resize
+2026-12-01T03:41:36.2043765Z         PASS [   0.025s] (810/814) codex-utils-pty tests::pty_terminate_allows_runtime_shutdown_with_detached_child
+2026-12-01T03:41:36.2044439Z         PASS [   0.030s] (811/814) codex-utils-pty tests::pty_terminate_kills_background_children_in_same_process_group
+2026-12-01T03:41:36.2045052Z         PASS [   0.019s] (812/814) codex-utils-pty tests::pty_terminate_reaps_child_when_waiter_is_queued
+2026-12-01T03:41:36.2045768Z         PASS [   0.098s] (813/814) codex-utils-pty tests::pty_terminate_allows_runtime_shutdown_with_full_output_channel
+2026-12-01T03:41:36.2046334Z         PASS [   0.107s] (814/814) codex-utils-pty unix_io::tests::hung_up_pty_write_remains_cancellable
+2026-12-01T03:41:36.2046942Z ────────────
+2026-12-01T03:41:36.2047170Z      Summary [  88.364s] 814 tests run: 814 passed, 6 skipped
+2026-12-01T03:41:36.2047358Z 
+2026-12-01T03:45:19.7957441Z {"name": "scoped-fix", "argv": ["just", "fix", "-p", "codex-hepta-neuron", "-p", "codex-hepta-agentd", "-p", "codex-skills-extension", "-p", "codex-utils-pty", "-p", "codex-http-client"], "exit_code": 0, "wall_seconds": 223.601986506, "child_cpu_seconds": 418.28081999999995}
+2026-12-01T03:45:19.7959188Z ver read
+2026-12-01T03:45:19.7959970Z    --> hepta-agentd/src/browser_servo.rs:317:5
+2026-12-01T03:45:19.7960399Z     |
+2026-12-01T03:45:19.7960703Z 316 | struct DecodedFrame {
+2026-12-01T03:45:19.7961158Z     |        ------------ field in this struct
+2026-12-01T03:45:19.7961558Z 317 |     sequence: u64,
+2026-12-01T03:45:19.7961932Z     |     ^^^^^^^^
+2026-12-01T03:45:19.7962192Z     |
+2026-12-01T03:45:19.7962815Z     = note: `DecodedFrame` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+2026-12-01T03:45:19.7963573Z     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+2026-12-01T03:45:19.7963908Z 
+2026-12-01T03:45:19.7964094Z warning: methods `append` and `append_with_delivery` are never used
+2026-12-01T03:45:19.7964568Z   --> hepta-agentd/src/cognitive_retrieval_learning.rs:32:19
+2026-12-01T03:45:19.7964900Z    |
+2026-12-01T03:45:19.7965144Z 24 | impl CognitiveRetrievalLearningSink {
+2026-12-01T03:45:19.7965712Z    | ----------------------------------- methods in this implementation
+2026-12-01T03:45:19.7966058Z ...
+2026-12-01T03:45:19.7966327Z 32 |     pub(crate) fn append(
+2026-12-01T03:45:19.7966583Z    |                   ^^^^^^
+2026-12-01T03:45:19.7966815Z ...
+2026-12-01T03:45:19.7967027Z 52 |     pub(crate) fn append_with_delivery(
+2026-12-01T03:45:19.7967317Z    |                   ^^^^^^^^^^^^^^^^^^^^
+2026-12-01T03:45:19.7967505Z 
+2026-12-01T03:45:19.7967611Z warning: field `handle` is never read
+2026-12-01T03:45:19.7967981Z   --> hepta-agentd/src/plasticity_learning_producer.rs:24:5
+2026-12-01T03:45:19.7968322Z    |
+2026-12-01T03:45:19.7968641Z 23 | pub(crate) struct AgentdLearningPlasticityProducerV1 {
+2026-12-01T03:45:19.7969106Z    |                   ---------------------------------- field in this struct
+2026-12-01T03:45:19.7969527Z 24 |     handle: PlasticityRuntimeHandleV1,
+2026-12-01T03:45:19.7969855Z    |     ^^^^^^
+2026-12-01T03:45:19.7970082Z    |
+2026-12-01T03:45:19.7970773Z    = note: `AgentdLearningPlasticityProducerV1` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+2026-12-01T03:45:19.7971461Z 
+2026-12-01T03:45:19.7971685Z warning: methods `submit_parameter` and `submit_topology` are never used
+2026-12-01T03:45:19.7972235Z   --> hepta-agentd/src/plasticity_learning_producer.rs:32:25
+2026-12-01T03:45:19.7972605Z    |
+2026-12-01T03:45:19.7972881Z 27 | impl AgentdLearningPlasticityProducerV1 {
+2026-12-01T03:45:19.7973352Z    | --------------------------------------- methods in this implementation
+2026-12-01T03:45:19.7973762Z ...
+2026-12-01T03:45:19.7974009Z 32 |     pub(crate) async fn submit_parameter(
+2026-12-01T03:45:19.7974323Z    |                         ^^^^^^^^^^^^^^^^
+2026-12-01T03:45:19.7974517Z ...
+2026-12-01T03:45:19.7974682Z 40 |     pub(crate) async fn submit_topology(
+2026-12-01T03:45:19.7974911Z    |                         ^^^^^^^^^^^^^^^
+2026-12-01T03:45:19.7975053Z 
+2026-12-01T03:45:19.7975759Z warning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used
+2026-12-01T03:45:19.7976145Z    --> hepta-agentd/src/state.rs:195:25
+2026-12-01T03:45:19.7976492Z     |
+2026-12-01T03:45:19.7976656Z  78 | impl AgentdState {
+2026-12-01T03:45:19.7976874Z     | ---------------- methods in this implementation
+2026-12-01T03:45:19.7977100Z ...
+2026-12-01T03:45:19.7977299Z 195 |     pub(crate) async fn submit_parameter_plasticity_v1(
+2026-12-01T03:45:19.7977571Z     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T03:45:19.7977782Z ...
+2026-12-01T03:45:19.7977969Z 212 |     pub(crate) async fn submit_topology_plasticity_v1(
+2026-12-01T03:45:19.7978248Z     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T03:45:19.7978406Z 
+2026-12-01T03:45:19.7978508Z warning: large size difference between variants
+2026-12-01T03:45:19.7978776Z   --> hepta-agentd/src/automation_effect_host.rs:60:1
+2026-12-01T03:45:19.7979004Z    |
+2026-12-01T03:45:19.7979232Z 60 | / pub(crate) enum AgentdAutomationEffectReconcileOutcome {
+2026-12-01T03:45:19.7979522Z 61 | |     Observed(TaskFlowStepReceipt),
+2026-12-01T03:45:19.7979822Z    | |     ----------------------------- the largest variant contains at least 272 bytes
+2026-12-01T03:45:19.7980123Z 62 | |     Indeterminate,
+2026-12-01T03:45:19.7980370Z    | |     ------------- the second-largest variant carries no data at all
+2026-12-01T03:45:19.7980644Z 63 | |     ProvenAbsent,
+2026-12-01T03:45:19.7980823Z 64 | | }
+2026-12-01T03:45:19.7981007Z    | |_^ the entire enum is at least 272 bytes
+2026-12-01T03:45:19.7981224Z    |
+2026-12-01T03:45:19.7981609Z    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+2026-12-01T03:45:19.7982111Z    = note: `#[warn(clippy::large_enum_variant)]` on by default
+2026-12-01T03:45:19.7982563Z help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+2026-12-01T03:45:19.7982956Z    |
+2026-12-01T03:45:19.7983127Z 61 -     Observed(TaskFlowStepReceipt),
+2026-12-01T03:45:19.7983371Z 61 +     Observed(Box<TaskFlowStepReceipt>),
+2026-12-01T03:45:19.7983585Z    |
+2026-12-01T03:45:19.7983669Z 
+2026-12-01T03:45:19.7983775Z warning: this function has too many arguments (9/7)
+2026-12-01T03:45:19.7984052Z    --> hepta-agentd/src/cognitive_context_core.rs:105:1
+2026-12-01T03:45:19.7984287Z     |
+2026-12-01T03:45:19.7984506Z 105 | / pub(crate) async fn read_with_retrieval_context_and_learning(
+2026-12-01T03:45:19.7984781Z 106 | |     store: &CognitiveStore,
+2026-12-01T03:45:19.7984993Z 107 | |     owner: &AgentId,
+2026-12-01T03:45:19.7985181Z 108 | |     body_generation: u64,
+2026-12-01T03:45:19.7985374Z ...   |
+2026-12-01T03:45:19.7985710Z 114 | |     request_id: Option<u64>,
+2026-12-01T03:45:19.7985985Z 115 | | ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
+2026-12-01T03:45:19.7986298Z     | |____________________________________________________________^
+2026-12-01T03:45:19.7986533Z     |
+2026-12-01T03:45:19.7986882Z     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+2026-12-01T03:45:19.7987339Z     = note: `#[warn(clippy::too_many_arguments)]` on by default
+2026-12-01T03:45:19.7987526Z 
+2026-12-01T03:45:19.7987631Z warning: this function has too many arguments (10/7)
+2026-12-01T03:45:19.7987904Z    --> hepta-agentd/src/cognitive_context_core.rs:507:1
+2026-12-01T03:45:19.7988129Z     |
+2026-12-01T03:45:19.7988322Z 507 | / pub(crate) async fn revalidate_with_retrieval_context(
+2026-12-01T03:45:19.7988576Z 508 | |     store: &CognitiveStore,
+2026-12-01T03:45:19.7988783Z 509 | |     owner: &AgentId,
+2026-12-01T03:45:19.7988970Z 510 | |     snapshot_digest: &str,
+2026-12-01T03:45:19.7989156Z ...   |
+2026-12-01T03:45:19.7989437Z 517 | |     current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
+2026-12-01T03:45:19.7989861Z 518 | | ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+2026-12-01T03:45:19.7990338Z     | |________________________________________________________________^
+2026-12-01T03:45:19.7990576Z     |
+2026-12-01T03:45:19.7991030Z     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+2026-12-01T03:45:19.7991387Z 
+2026-12-01T03:45:19.7991487Z warning: this function has too many arguments (8/7)
+2026-12-01T03:45:19.7991777Z   --> hepta-agentd/src/cognitive_retrieval_learning.rs:52:5
+2026-12-01T03:45:19.7992023Z    |
+2026-12-01T03:45:19.7992205Z 52 | /     pub(crate) fn append_with_delivery(
+2026-12-01T03:45:19.7992425Z 53 | |         &self,
+2026-12-01T03:45:19.7992595Z 54 | |         owner: &AgentId,
+2026-12-01T03:45:19.7992785Z 55 | |         body_generation: u64,
+2026-12-01T03:45:19.7992971Z ...  |
+2026-12-01T03:45:19.7993160Z 60 | |         published_context_digest: Option<Digest32>,
+2026-12-01T03:45:19.7993422Z 61 | |     ) -> Result<AppendReceipt, String> {
+2026-12-01T03:45:19.7993656Z    | |______________________________________^
+2026-12-01T03:45:19.7993852Z    |
+2026-12-01T03:45:19.7994199Z    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+2026-12-01T03:45:19.7994534Z 
+2026-12-01T03:45:19.7994636Z warning: large size difference between variants
+2026-12-01T03:45:19.7994907Z    --> hepta-agentd/src/intelligence_product.rs:584:1
+2026-12-01T03:45:19.7995146Z     |
+2026-12-01T03:45:19.7995348Z 584 | / pub enum AgentdIntelligenceProductOutcomeV1 {
+2026-12-01T03:45:19.7995811Z 585 | |     Ready(PreparedAgentdIntelligenceRunV1),
+2026-12-01T03:45:19.7996155Z     | |     -------------------------------------- the largest variant contains at least 1136 bytes
+2026-12-01T03:45:19.7996465Z 586 | |     Abstained,
+2026-12-01T03:45:19.7996693Z     | |     --------- the second-largest variant carries no data at all
+2026-12-01T03:45:19.7996952Z 587 | |     SlowPath,
+2026-12-01T03:45:19.7997130Z 588 | | }
+2026-12-01T03:45:19.7997308Z     | |_^ the entire enum is at least 1136 bytes
+2026-12-01T03:45:19.7997523Z     |
+2026-12-01T03:45:19.7997878Z     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+2026-12-01T03:45:19.7998481Z help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+2026-12-01T03:45:19.7998870Z     |
+2026-12-01T03:45:19.7999052Z 585 -     Ready(PreparedAgentdIntelligenceRunV1),
+2026-12-01T03:45:19.7999333Z 585 +     Ready(Box<PreparedAgentdIntelligenceRunV1>),
+2026-12-01T03:45:19.7999566Z     |
+2026-12-01T03:45:19.7999650Z 
+2026-12-01T03:45:19.7999749Z warning: large size difference between variants
+2026-12-01T03:45:19.8000014Z    --> hepta-agentd/src/intelligence_product.rs:593:1
+2026-12-01T03:45:19.8000239Z     |
+2026-12-01T03:45:19.8000431Z 593 | /  pub enum AgentdIntelligenceAdmittedOutcomeV1 {
+2026-12-01T03:45:19.8000671Z 594 | |/     Ready {
+2026-12-01T03:45:19.8000885Z 595 | ||         prepared: PreparedAgentdIntelligenceRunV1,
+2026-12-01T03:45:19.8001161Z 596 | ||         run_receipt: crate::RunReceipt,
+2026-12-01T03:45:19.8001369Z 597 | ||     },
+2026-12-01T03:45:19.8001575Z     | ||_____- the largest variant contains at least 1312 bytes
+2026-12-01T03:45:19.8001825Z 598 | |      Abstained,
+2026-12-01T03:45:19.8002053Z     | |      --------- the second-largest variant carries no data at all
+2026-12-01T03:45:19.8002319Z 599 | |      SlowPath,
+2026-12-01T03:45:19.8002480Z 600 | |  }
+2026-12-01T03:45:19.8002647Z     | |__^ the entire enum is at least 1312 bytes
+2026-12-01T03:45:19.8002858Z     |
+2026-12-01T03:45:19.8003210Z     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+2026-12-01T03:45:19.8003801Z help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+2026-12-01T03:45:19.8004187Z     |
+2026-12-01T03:45:19.8004382Z 595 -         prepared: PreparedAgentdIntelligenceRunV1,
+2026-12-01T03:45:19.8004808Z 595 +         prepared: Box<PreparedAgentdIntelligenceRunV1>,
+2026-12-01T03:45:19.8005061Z     |
+2026-12-01T03:45:19.8005236Z 
+2026-12-01T03:45:19.8005334Z warning: large size difference between variants
+2026-12-01T03:45:19.8005732Z    --> hepta-agentd/src/intelligence_product.rs:722:1
+2026-12-01T03:45:19.8005957Z     |
+2026-12-01T03:45:19.8006132Z 722 | / pub enum AgentdIntelligenceLedgerError {
+2026-12-01T03:45:19.8006389Z 723 | |     Currentness(CanonicalIntelligenceError),
+2026-12-01T03:45:19.8006735Z     | |     --------------------------------------- the second-largest variant contains at least 40 bytes
+2026-12-01T03:45:19.8007066Z 724 | |     Ledger(DurableLedgerError),
+2026-12-01T03:45:19.8007330Z 725 | |     Indeterminate(PendingIntelligenceLedgerAppendV1),
+2026-12-01T03:45:19.8007704Z     | |     ------------------------------------------------ the largest variant contains at least 664 bytes
+2026-12-01T03:45:19.8008046Z 726 | |     NotSelected,
+2026-12-01T03:45:19.8008236Z 727 | |     InvalidOutcome,
+2026-12-01T03:45:19.8008413Z 728 | | }
+2026-12-01T03:45:19.8008586Z     | |_^ the entire enum is at least 664 bytes
+2026-12-01T03:45:19.8008793Z     |
+2026-12-01T03:45:19.8009161Z     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#large_enum_variant
+2026-12-01T03:45:19.8009762Z help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+2026-12-01T03:45:19.8010148Z     |
+2026-12-01T03:45:19.8010360Z 725 -     Indeterminate(PendingIntelligenceLedgerAppendV1),
+2026-12-01T03:45:19.8010688Z 725 +     Indeterminate(Box<PendingIntelligenceLedgerAppendV1>),
+2026-12-01T03:45:19.8010950Z     |
+2026-12-01T03:45:19.8011023Z 
+2026-12-01T03:45:19.8011190Z warning: the `Err`-variant returned from this function is very large
+2026-12-01T03:45:19.8011513Z    --> hepta-agentd/src/intuition_policy_service.rs:129:10
+2026-12-01T03:45:19.8011748Z     |
+2026-12-01T03:45:19.8011920Z  37 | /     GenerationChangedAfterCommit {
+2026-12-01T03:45:19.8012181Z  38 | |         receipt: AgentdIntuitionDecisionReceiptV2,
+2026-12-01T03:45:19.8012417Z  39 | |     },
+2026-12-01T03:45:19.8012685Z     | |_____- the variant `GenerationChangedAfterCommit` contains at least 616 bytes
+2026-12-01T03:45:19.8012985Z ...
+2026-12-01T03:45:19.8013149Z  42 | /     AdmissionFailedAfterPolicy {
+2026-12-01T03:45:19.8013397Z  43 | |         receipt: AgentdIntuitionDecisionReceiptV2,
+2026-12-01T03:45:19.8013641Z  44 | |         source: Box<AgentdError>,
+2026-12-01T03:45:19.8013844Z  45 | |     },
+2026-12-01T03:45:19.8014036Z     | |_____- the largest variant contains at least 624 bytes
+2026-12-01T03:45:19.8014268Z ...
+2026-12-01T03:45:19.8014540Z 129 |       ) -> Result<PreparedAgentdIntuitionDecisionV3, AgentdIntuitionServiceErrorV1> {
+2026-12-01T03:45:19.8014909Z     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T03:45:19.8015154Z     |
+2026-12-01T03:45:19.8015943Z     = help: try reducing the size of `intuition_policy_service::AgentdIntuitionServiceErrorV1`, for example by boxing large elements or replacing it with `Box<intuition_policy_service::AgentdIntuitionServiceErrorV1>`
+2026-12-01T03:45:19.8016779Z     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#result_large_err
+2026-12-01T03:45:19.8017226Z     = note: `#[warn(clippy::result_large_err)]` on by default
+2026-12-01T03:45:19.8017407Z 
+2026-12-01T03:45:19.8017544Z warning: the `Err`-variant returned from this function is very large
+2026-12-01T03:45:19.8017861Z    --> hepta-agentd/src/intuition_policy_service.rs:159:10
+2026-12-01T03:45:19.8018098Z     |
+2026-12-01T03:45:19.8018273Z  37 | /     GenerationChangedAfterCommit {
+2026-12-01T03:45:19.8018528Z  38 | |         receipt: AgentdIntuitionDecisionReceiptV2,
+2026-12-01T03:45:19.8018759Z  39 | |     },
+2026-12-01T03:45:19.8019013Z     | |_____- the variant `GenerationChangedAfterCommit` contains at least 616 bytes
+2026-12-01T03:45:19.8019442Z ...
+2026-12-01T03:45:19.8019611Z  42 | /     AdmissionFailedAfterPolicy {
+2026-12-01T03:45:19.8019956Z  43 | |         receipt: AgentdIntuitionDecisionReceiptV2,
+2026-12-01T03:45:19.8020203Z  44 | |         source: Box<AgentdError>,
+2026-12-01T03:45:19.8020407Z  45 | |     },
+2026-12-01T03:45:19.8020596Z     | |_____- the largest variant contains at least 624 bytes
+2026-12-01T03:45:19.8020830Z ...
+2026-12-01T03:45:19.8021095Z 159 |       ) -> Result<AgentdIntuitionDecisionReceiptV2, AgentdIntuitionServiceErrorV1> {
+2026-12-01T03:45:19.8021457Z     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T03:45:19.8021694Z     |
+2026-12-01T03:45:19.8022288Z     = help: try reducing the size of `intuition_policy_service::AgentdIntuitionServiceErrorV1`, for example by boxing large elements or replacing it with `Box<intuition_policy_service::AgentdIntuitionServiceErrorV1>`
+2026-12-01T03:45:19.8023119Z     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#result_large_err
+2026-12-01T03:45:19.8023465Z 
+2026-12-01T03:45:19.8023569Z warning: this function has too many arguments (9/7)
+2026-12-01T03:45:19.8023852Z    --> hepta-agentd/src/plasticity_host.rs:704:1
+2026-12-01T03:45:19.8024076Z     |
+2026-12-01T03:45:19.8024251Z 704 | / pub fn propose_agentd_plasticity_v1(
+2026-12-01T03:45:19.8024528Z 705 | |     mut request: ParameterPlasticityProductRequestV1,
+2026-12-01T03:45:19.8024807Z 706 | |     artifacts: &ArtifactRegistry,
+2026-12-01T03:45:19.8025029Z 707 | |     ledger: &DurableLedger,
+2026-12-01T03:45:19.8025221Z ...   |
+2026-12-01T03:45:19.8025366Z 713 | |     now: u64,
+2026-12-01T03:45:19.8025876Z 714 | | ) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
+2026-12-01T03:45:19.8026269Z     | |_____________________________________________________________________________^
+2026-12-01T03:45:19.8026531Z     |
+2026-12-01T03:45:19.8026886Z     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+2026-12-01T03:45:19.8027225Z 
+2026-12-01T03:45:19.8027357Z warning: `codex-hepta-agentd` (lib) generated 15 warnings
+2026-12-01T03:45:19.8027899Z     Checking codex-hepta-infer-worker-host v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-infer-worker-host)
+2026-12-01T03:45:19.8028404Z warning: avoid using `collect()` when not needed
+2026-12-01T03:45:19.8028672Z    --> hepta-agentd/tests/terminal_cell_owner.rs:324:17
+2026-12-01T03:45:19.8028897Z     |
+2026-12-01T03:45:19.8029059Z 324 |             })).collect::<Vec<_>>();
+2026-12-01T03:45:19.8029266Z     |                 ^^^^^^^
+2026-12-01T03:45:19.8029461Z 325 |             jobs.into_iter()
+2026-12-01T03:45:19.8029707Z     |             ---------------- the iterator could be used here instead
+2026-12-01T03:45:19.8029959Z     |
+2026-12-01T03:45:19.8030303Z     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#needless_collect
+2026-12-01T03:45:19.8030785Z     = note: requested on the command line with `-W clippy::needless-collect`
+2026-12-01T03:45:19.8031178Z help: use the original Iterator instead of collecting it and then producing a new one
+2026-12-01T03:45:19.8031473Z     |
+2026-12-01T03:45:19.8031611Z 301 ~             
+2026-12-01T03:45:19.8031818Z 302 ~             (0..agents).map(|agent| scope.spawn(move || {
+2026-12-01T03:45:19.8032177Z 303 +                 let fixture=Fixture::new();let mut writer=fixture.writer_with_limit(4096);
+2026-12-01T03:45:19.8032525Z 304 +                 let mut append_latencies=Vec::new();
+2026-12-01T03:45:19.8032773Z 305 +                 for index in 0..pairs {
+2026-12-01T03:45:19.8033010Z 306 +                     let t=Instant::now();
+2026-12-01T03:45:19.8033519Z 307 +                     collect(&mut writer,&format!("profile-{agent}-{index}"),if index%2==0 { "read" } else { "abstain" },if index%2==0 { FixedQ32::ONE.raw() } else { 0 });
+2026-12-01T03:45:19.8034252Z 308 +                     append_latencies.push(t.elapsed().as_micros());
+2026-12-01T03:45:19.8034511Z 309 +                 }
+2026-12-01T03:45:19.8034787Z 310 +                 let t=Instant::now();
+2026-12-01T03:45:19.8035088Z 311 +                 let data=freeze(&writer,&format!("profile.dataset.{agent}"));
+2026-12-01T03:45:19.8035593Z 312 +                 let frozen=freeze_terminal_cell_from_owner_v1(&writer,&data,profile(1),50).unwrap();
+2026-12-01T03:45:19.8036043Z 313 +                 let trained=fit_terminal_cell_from_owner_v1(&writer,frozen,50).unwrap();
+2026-12-01T03:45:19.8036409Z 314 +                 let mut registry=artifacts::ArtifactRegistry::new();
+2026-12-01T03:45:19.8036769Z 315 +                 let loaded=persist_reload(&fixture.root,&mut registry,&trained,None);
+2026-12-01T03:45:19.8037175Z 316 +                 assert!(loaded.predict(&id("single-approved-state"),&id("read")).is_ok());
+2026-12-01T03:45:19.8037526Z 317 +                 let fit_and_reload_us=t.elapsed().as_micros();
+2026-12-01T03:45:19.8037841Z 318 +                 let cut=writer.witness_frontier().unwrap();drop(writer);
+2026-12-01T03:45:19.8038212Z 319 +                 let bytes=std::fs::metadata(fixture.root.join("ledger")).unwrap().len();
+2026-12-01T03:45:19.8038695Z 320 +                 let t=Instant::now();let recovered=fixture.recover_writer(4096,cut);let recovery_us=t.elapsed().as_micros();
+2026-12-01T03:45:19.8039327Z 321 +                 assert_eq!(recovered.witness_frontier().unwrap().anchor.sequence, (pairs*2) as u64);
+2026-12-01T03:45:19.8039976Z 322 +                 let t=Instant::now();assert_eq!(recovered.read_dataset_records(&data,50).unwrap().len(),pairs*2);let page_us=t.elapsed().as_micros();
+2026-12-01T03:45:19.8040443Z 323 +                 append_latencies.sort_unstable();
+2026-12-01T03:45:19.8041725Z 324 +                 format!("OWNER_HISTORY_PROFILE agents={agents} agent={agent} records={} ledger_bytes={bytes} decision_outcome_p50_us={} p95_us={} p99_us={} fit_registry_reload_us={fit_and_reload_us} full_recovery_us={recovery_us} indexed_dataset_read_us={page_us} recovery_profile=complete_authenticated_history not_cold_compaction=true",pairs*2,append_latencies[pairs/2],append_latencies[(pairs*95/100).min(pairs-1)],append_latencies[(pairs*99/100).min(pairs-1)])
+2026-12-01T03:45:19.8043047Z 325 +             }))
+2026-12-01T03:45:19.8043208Z     |
+2026-12-01T03:45:19.8043296Z 
+2026-12-01T03:45:19.8043461Z warning: `codex-hepta-agentd` (test "terminal_cell_owner") generated 1 warning
+2026-12-01T03:45:19.8043788Z warning: function `revalidate` is never used
+2026-12-01T03:45:19.8044043Z    --> hepta-agentd/src/cognitive_context.rs:203:21
+2026-12-01T03:45:19.8044274Z     |
+2026-12-01T03:45:19.8044442Z 203 | pub(crate) async fn revalidate(
+2026-12-01T03:45:19.8044644Z     |                     ^^^^^^^^^^
+2026-12-01T03:45:19.8044765Z 
+2026-12-01T03:45:19.8044898Z warning: function `read_with_retrieval_context` is never used
+2026-12-01T03:45:19.8045197Z   --> hepta-agentd/src/cognitive_context_core.rs:82:21
+2026-12-01T03:45:19.8045511Z    |
+2026-12-01T03:45:19.8045690Z 82 | pub(crate) async fn read_with_retrieval_context(
+2026-12-01T03:45:19.8045937Z    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T03:45:19.8046082Z 
+2026-12-01T03:45:19.8046179Z warning: method `append_with_delivery` is never used
+2026-12-01T03:45:19.8046461Z   --> hepta-agentd/src/cognitive_retrieval_learning.rs:52:19
+2026-12-01T03:45:19.8046716Z    |
+2026-12-01T03:45:19.8046891Z 24 | impl CognitiveRetrievalLearningSink {
+2026-12-01T03:45:19.8047161Z    | ----------------------------------- method in this implementation
+2026-12-01T03:45:19.8047409Z ...
+2026-12-01T03:45:19.8047571Z 52 |     pub(crate) fn append_with_delivery(
+2026-12-01T03:45:19.8047781Z    |                   ^^^^^^^^^^^^^^^^^^^^
+2026-12-01T03:45:19.8047918Z 
+2026-12-01T03:45:19.8048017Z warning: this function has too many arguments (8/7)
+2026-12-01T03:45:19.8048285Z    --> hepta-agentd/src/cognitive_context_core.rs:482:1
+2026-12-01T03:45:19.8048633Z     |
+2026-12-01T03:45:19.8048797Z 482 | / pub(crate) async fn revalidate(
+2026-12-01T03:45:19.8049078Z 483 | |     store: &CognitiveStore,
+2026-12-01T03:45:19.8049369Z 484 | |     owner: &AgentId,
+2026-12-01T03:45:19.8049560Z 485 | |     snapshot_digest: &str,
+2026-12-01T03:45:19.8049750Z ...   |
+2026-12-01T03:45:19.8049980Z 490 | |     ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
+2026-12-01T03:45:19.8050339Z 491 | | ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+2026-12-01T03:45:19.8050660Z     | |________________________________________________________________^
+2026-12-01T03:45:19.8050896Z     |
+2026-12-01T03:45:19.8051258Z     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+2026-12-01T03:45:19.8051599Z 
+2026-12-01T03:45:19.8051701Z warning: this function has too many arguments (8/7)
+2026-12-01T03:45:19.8051959Z    --> hepta-agentd/src/cognitive_context.rs:203:1
+2026-12-01T03:45:19.8052183Z     |
+2026-12-01T03:45:19.8052337Z 203 | / pub(crate) async fn revalidate(
+2026-12-01T03:45:19.8052548Z 204 | |     store: &CognitiveStore,
+2026-12-01T03:45:19.8052749Z 205 | |     owner: &AgentId,
+2026-12-01T03:45:19.8052934Z 206 | |     snapshot_digest: &str,
+2026-12-01T03:45:19.8053117Z ...   |
+2026-12-01T03:45:19.8053303Z 211 | |     ranker: Option<&Arc<PinnedCognitiveRanker>>,
+2026-12-01T03:45:19.8053614Z 212 | | ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+2026-12-01T03:45:19.8053935Z     | |________________________________________________________________^
+2026-12-01T03:45:19.8054165Z     |
+2026-12-01T03:45:19.8054506Z     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+2026-12-01T03:45:19.8054830Z 
+2026-12-01T03:45:19.8055002Z warning: `codex-hepta-agentd` (lib test) generated 16 warnings (11 duplicates)
+2026-12-01T03:45:19.8055346Z     Finished `dev` profile [unoptimized] target(s) in 3m 43s
+2026-12-01T03:45:19.8055630Z 
+2026-12-01T03:45:22.0662368Z {"name": "final-format", "argv": ["just", "fmt", "--base", "b738c187016371a60165fdf82ca2a57112f5082a"], "exit_code": 0, "wall_seconds": 2.2700525039999775, "child_cpu_seconds": 2.275210999999956}
+2026-12-01T03:45:22.0662949Z 
+2026-12-01T03:45:22.0858614Z {"name": "diff-check", "argv": ["git", "diff", "--check"], "exit_code": 0, "wall_seconds": 0.019433890000073006, "child_cpu_seconds": 0.0324890000001119}
+2026-12-01T03:45:22.0859040Z 
+2026-12-01T03:45:22.2612506Z Traceback (most recent call last):
+2026-12-01T03:45:22.2613521Z   File "/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/qualification/native-cell-canonical-tmp-20261201/run.py", line 120, in <module>
+2026-12-01T03:45:22.2614421Z     run(parser.parse_args())
+2026-12-01T03:45:22.2615237Z   File "/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/qualification/native-cell-canonical-tmp-20261201/run.py", line 76, in run
+2026-12-01T03:45:22.2616308Z     with owner:
+2026-12-01T03:45:22.2617142Z   File "/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/qualification/native-cell-canonical-tmp-20261201/short_tmp.py", line 65, in __exit__
+2026-12-01T03:45:22.2618025Z     self.cleanup()
+2026-12-01T03:45:22.2618831Z   File "/home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools/qualification/native-cell-canonical-tmp-20261201/short_tmp.py", line 55, in cleanup
+2026-12-01T03:45:22.2619726Z     shutil.rmtree(self.path)
+2026-12-01T03:45:22.2620080Z   File "/usr/lib/python3.12/shutil.py", line 785, in rmtree
+2026-12-01T03:45:22.2620476Z     _rmtree_safe_fd(fd, path, onexc)
+2026-12-01T03:45:22.2620884Z   File "/usr/lib/python3.12/shutil.py", line 686, in _rmtree_safe_fd
+2026-12-01T03:45:22.2621338Z     _rmtree_safe_fd(dirfd, fullname, onexc)
+2026-12-01T03:45:22.2621772Z   File "/usr/lib/python3.12/shutil.py", line 686, in _rmtree_safe_fd
+2026-12-01T03:45:22.2622209Z     _rmtree_safe_fd(dirfd, fullname, onexc)
+2026-12-01T03:45:22.2622976Z   File "/usr/lib/python3.12/shutil.py", line 686, in _rmtree_safe_fd
+2026-12-01T03:45:22.2623417Z     _rmtree_safe_fd(dirfd, fullname, onexc)
+2026-12-01T03:45:22.2623793Z   [Previous line repeated 1 more time]
+2026-12-01T03:45:22.2624078Z   File "/usr/lib/python3.12/shutil.py", line 717, in _rmtree_safe_fd
+2026-12-01T03:45:22.2624360Z     onexc(os.unlink, fullname, err)
+2026-12-01T03:45:22.2624630Z   File "/usr/lib/python3.12/shutil.py", line 715, in _rmtree_safe_fd
+2026-12-01T03:45:22.2624924Z     os.unlink(entry.name, dir_fd=topfd)
+2026-12-01T03:45:22.2625205Z PermissionError: [Errno 13] Permission denied: 'release.json'
+2026-12-01T03:45:22.2760481Z ##[error]Process completed with exit code 1.
+2026-12-01T03:45:22.2810261Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-01T03:45:22.2810596Z with:
+2026-12-01T03:45:22.2810848Z   name: native-cell-canonical-tmp-ubuntu-24.04-46568550714-1
+2026-12-01T03:45:22.2811338Z   path: /home/runner/work/_temp/native-cell-canonical-tmp/
+/home/runner/work/_temp/canonical-tmp-controls.log
+
+2026-12-01T03:45:22.2811783Z   if-no-files-found: error
+2026-12-01T03:45:22.2811982Z   retention-days: 30
+2026-12-01T03:45:22.2812161Z   compression-level: 6
+2026-12-01T03:45:22.2812337Z   overwrite: false
+2026-12-01T03:45:22.2812514Z   include-hidden-files: false
+2026-12-01T03:45:22.2812700Z env:
+2026-12-01T03:45:22.2812851Z   CARGO_BUILD_JOBS: 2
+2026-12-01T03:45:22.2813024Z   CARGO_INCREMENTAL: 0
+2026-12-01T03:45:22.2813203Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T03:45:22.2813391Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T03:45:22.2813579Z   CARGO_TERM_COLOR: never
+2026-12-01T03:45:22.2813770Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T03:45:22.2814063Z   EXPECTED_RUNNER_SOURCE: 7f5aa0980be069c3e40881f2acc52d80ad6c4622
+2026-12-01T03:45:22.2814345Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T03:45:22.2814542Z ##[endgroup]
+2026-12-01T03:45:22.4212746Z (node:47686) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T03:45:22.4213711Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T03:45:22.4330566Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-01T03:45:22.4332407Z The least common ancestor is /home/runner/work/_temp. This will be the root directory of the artifact
+2026-12-01T03:45:22.4333100Z With the provided path, there will be 22 files uploaded
+2026-12-01T03:45:22.4337696Z Artifact name is valid!
+2026-12-01T03:45:22.4338065Z Root directory input is valid!
+2026-12-01T03:45:22.6316271Z Beginning upload of artifact content to blob storage
+2026-12-01T03:45:22.6755225Z (node:47686) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T03:45:22.7118587Z Uploaded bytes 91148
+2026-12-01T03:45:22.7274074Z Finished uploading artifact content to blob storage!
+2026-12-01T03:45:22.7274883Z SHA256 digest of uploaded artifact zip is 199d9dfa99e064e57d22ad74e7ddcde72241b75dc9fe99703fdc0059eee67b87
+2026-12-01T03:45:22.7276676Z Finalizing artifact upload
+2026-12-01T03:45:23.1695911Z Artifact native-cell-canonical-tmp-ubuntu-24.04-46568550714-1.zip successfully finalized. Artifact ID 15450915389
+2026-12-01T03:45:23.1696772Z Artifact native-cell-canonical-tmp-ubuntu-24.04-46568550714-1 has been successfully uploaded! Final size is 91148 bytes. Artifact ID is 15450915389
+2026-12-01T03:45:23.1701670Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46568550714/artifacts/15450915389
+2026-12-01T03:45:23.1906727Z Post job cleanup.
+2026-12-01T03:45:23.2611807Z [command]/usr/bin/git version
+2026-12-01T03:45:23.2649491Z git version 2.56.1
+2026-12-01T03:45:23.2681088Z Temporarily overriding HOME='/home/runner/work/_temp/ecc6ed80-ee76-47d9-964d-2e45e891eda3' before making global git config changes
+2026-12-01T03:45:23.2682639Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T03:45:23.2686813Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/subject
+2026-12-01T03:45:23.2719689Z Removing SSH command configuration
+2026-12-01T03:45:23.2726932Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T03:45:23.2758205Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T03:45:23.3013781Z Removing HTTP extra header
+2026-12-01T03:45:23.3014877Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T03:45:23.3045795Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T03:45:23.3299088Z Removing includeIf entries pointing to credentials config files
+2026-12-01T03:45:23.3307821Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T03:45:23.3347888Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T03:45:23.3741364Z Post job cleanup.
+2026-12-01T03:45:23.4458037Z [command]/usr/bin/git version
+2026-12-01T03:45:23.4496636Z git version 2.56.1
+2026-12-01T03:45:23.4531315Z Temporarily overriding HOME='/home/runner/work/_temp/b4e5367c-cc8f-485f-8f76-aa49328239f3' before making global git config changes
+2026-12-01T03:45:23.4532375Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T03:45:23.4534813Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/qualification-tools
+2026-12-01T03:45:23.4566700Z Removing SSH command configuration
+2026-12-01T03:45:23.4572880Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T03:45:23.4633122Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T03:45:23.4883211Z Removing HTTP extra header
+2026-12-01T03:45:23.4889514Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T03:45:23.4933275Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T03:45:23.5184180Z Removing includeIf entries pointing to credentials config files
+2026-12-01T03:45:23.5193593Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T03:45:23.5243039Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T03:45:23.5622350Z Cleaning up orphan processes
+2026-12-01T03:45:23.5945155Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

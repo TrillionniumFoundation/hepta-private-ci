@@ -1,0 +1,190 @@
+{
+  "source_commit": "951e6f06b6b5a0595a3714df7767426f8e71c546",
+  "source_sha256": {
+    "PROTOCOL.md": "7eb8f80f0d8f30bf1671b81af0701bfaaa701c7c1bea35d8110273ff72c6f759",
+    "DERIVATION.md": "97eca4365cd2ba9bcf90943e89fc8d94e255746dde79c2f5a267559385560e16",
+    "study.py": "ed2092ac73ac3d8898403afe4428fb778bb4084a37ccabccf1c8b3b9c2f9ecb6"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "device": "cpu",
+  "dtype": "float64",
+  "training_steps": 0,
+  "boundary": {
+    "parameter_settings": 288,
+    "normalized_maximum": {
+      "root": 7.109656404704779e-15,
+      "matching": 3.3782941531830517e-15,
+      "ode": 4.545263973693499e-16,
+      "smooth_fit": 5.329070518200752e-15,
+      "value_risk": 2.164074711059512e-15,
+      "cost_derivative": 3.591783097551986e-09,
+      "reset_derivative": 6.986418154058046e-11,
+      "renewal_value": 6.126197854258433e-14
+    },
+    "minimum_inequality_slack": {
+      "intervention_gap": 0.0,
+      "stopped_qvi_slack": 0.03285665595430631,
+      "policy_improvement": 5.503297817455177e-10
+    },
+    "near_boundary_gradients": [
+      {
+        "margin": 0.1,
+        "call_gradient": 0.24501912024036043,
+        "risk_gradient": -0.8500521445671697
+      },
+      {
+        "margin": 0.001,
+        "call_gradient": 0.0025650977167238614,
+        "risk_gradient": -0.9323276475342542
+      },
+      {
+        "margin": 1e-05,
+        "call_gradient": 2.5662828007650003e-05,
+        "risk_gradient": -0.9331893914663473
+      },
+      {
+        "margin": 1e-07,
+        "call_gradient": 2.566294655291726e-07,
+        "risk_gradient": -0.9331980129267866
+      },
+      {
+        "margin": 1e-09,
+        "call_gradient": 2.566294773837362e-09,
+        "risk_gradient": -0.9331980991417932
+      }
+    ]
+  },
+  "identifiability": {
+    "known_margin_recovery_max_abs": 4.440892098500626e-16,
+    "translation_max_abs": 2.220446049250313e-16,
+    "scale_max_abs": 4.440892098500626e-16,
+    "null_direction_max_abs": 3.896887853000903e-10,
+    "jacobian_singular_values": [
+      12.415353007858325,
+      1.234697440079442,
+      0.05926249783211961,
+      1.588940751872573e-11,
+      3.4777246806137573e-13
+    ],
+    "example_beta_ratios": [
+      1.0,
+      1.5,
+      5.0
+    ],
+    "positive_diffusion_admissible": [
+      false,
+      true,
+      false
+    ]
+  },
+  "temporal": {
+    "generator": [
+      [
+        -2.7,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.9,
+        -2.3,
+        1.5,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.3,
+        -2.2,
+        0.8,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.7,
+        -1.4,
+        1.2
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.6,
+        -1.2
+      ]
+    ],
+    "partition_rows": [
+      {
+        "dt": 0.1,
+        "induced_one_norm": 0.024019432793608016
+      },
+      {
+        "dt": 0.05,
+        "induced_one_norm": 0.008444693652955868
+      },
+      {
+        "dt": 0.025,
+        "induced_one_norm": 0.0025451212306003704
+      },
+      {
+        "dt": 0.0125,
+        "induced_one_norm": 0.0007020208072592186
+      }
+    ],
+    "observed_local_orders": [
+      1.5080850903242204,
+      1.7303107103437017,
+      1.8581486807263823
+    ],
+    "partition_identity_max_abs": 4.215378046623641e-16,
+    "delay_rows": [
+      {
+        "dt": 0.025,
+        "slots": 2,
+        "measured_first_repeat": 0.07500000000000001,
+        "predicted_minimum_repeat": 0.07500000000000001,
+        "simulated_stationary_rate": 2.448979591836737,
+        "discrete_stationary_rate": 2.4489795918367347,
+        "continuous_stationary_rate": 2.608695652173913
+      },
+      {
+        "dt": 0.0125,
+        "slots": 4,
+        "measured_first_repeat": 0.0625,
+        "predicted_minimum_repeat": 0.0625,
+        "simulated_stationary_rate": 2.5263157894736734,
+        "discrete_stationary_rate": 2.5263157894736845,
+        "continuous_stationary_rate": 2.608695652173913
+      },
+      {
+        "dt": 0.00625,
+        "slots": 8,
+        "measured_first_repeat": 0.05625,
+        "predicted_minimum_repeat": 0.05625,
+        "simulated_stationary_rate": 2.5668449197860883,
+        "discrete_stationary_rate": 2.5668449197860967,
+        "continuous_stationary_rate": 2.608695652173913
+      }
+    ],
+    "queue_mass_error": 4.440892098500626e-15,
+    "queue_minimum_state": 0.0,
+    "stationary_rate_error": 1.1102230246251565e-14
+  },
+  "gates": {
+    "boundary_and_value": true,
+    "smooth_fit": true,
+    "qvi_and_policy_inequalities": true,
+    "implicit_boundary_derivatives": true,
+    "generator_inverse": true,
+    "gauge_invariances": true,
+    "gauge_null_directions": true,
+    "partition_identity": true,
+    "queue_and_stationarity": true,
+    "repeat_spacing": true
+  },
+  "all_pass": true,
+  "seconds": 1.124162971998885
+}

@@ -1,0 +1,2784 @@
+{
+  "schema_version": 1,
+  "purpose": "Preserve the complete ordinary Cell history from original PR7924 while retaining the reviewed current Rust contracts and exact historical qualification assets.",
+  "review_status": "Both complete source-retention reviews passed; exact final-head required CI remains mandatory before merge.",
+  "generated_at_utc": "2026-12-11T05:40:12.327983+00:00",
+  "proposed_manifest_path": "qualification/rust_consolidation_cell_history_20261211/SOURCE_RETENTION.json",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source": {
+    "pull_request": 7924,
+    "commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+    "tree": "32cd04429f464942d8ea239cf8a5609ea5a0a224",
+    "branch": "research/test-observation-byte-relation-20261201-fadf"
+  },
+  "reviewed_main": {
+    "commit": "e99d881493d1e9a36cf9b62742800b95f4ce618a",
+    "tree": "d6c02bab072dac7d67c29d5cca93c58e150414a2",
+    "same_tree_as": "8280c3e2e0efc78d9cb37c439aa7316894969162"
+  },
+  "source_dependency": {
+    "pull_request": 8373,
+    "reviewed_original_head": "55f4e05cdad7a34f1e2d5767954d1d01afb8cef9",
+    "current_reviewed_head": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+    "codex_rs_tree": "045839d70825d8690edddb3c288741f9f6174e9d",
+    "identical_codex_rs_subtree_at_both_heads": true,
+    "tree_identity_readback": [
+      {
+        "sha": "55f4e05cdad7a34f1e2d5767954d1d01afb8cef9",
+        "truncated": false,
+        "codex_rs": {
+          "path": "codex-rs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "045839d70825d8690edddb3c288741f9f6174e9d",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/045839d70825d8690edddb3c288741f9f6174e9d"
+        }
+      },
+      {
+        "sha": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+        "truncated": false,
+        "codex_rs": {
+          "path": "codex-rs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "045839d70825d8690edddb3c288741f9f6174e9d",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/045839d70825d8690edddb3c288741f9f6174e9d"
+        }
+      }
+    ]
+  },
+  "history": {
+    "novel_commit_count": 44,
+    "novel_commits": [
+      "3c75761010907cf9121e4e43bf93febed83882fc",
+      "c9e15507ba63b72b573f05d3ad4be8eeb2daf379",
+      "1f89fb0e918298a60e4e619244a67627a226a16d",
+      "8ebf10f54a8675d5b361bf4ddb508831fbcdf9ac",
+      "745c4e3416c5ec657407b7ef1579a9798ecbc1d8",
+      "08131400f9d37a9788cb040a459c7f1959a2569e",
+      "832fce9cf78d94fa1772aefbbc77dadbd6b14e55",
+      "c5a1f395ace340a11a2769257c696faecedb470f",
+      "a548886d6f5adf3fc2e1d1b9bdb001dfd6227813",
+      "c1881346317d95864bde4869376b528f5546a77a",
+      "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "d7891fdb5bb6c0884f2d395433b335394d25d3da",
+      "f36f7ba6959d63482c7d9532a6c448ba0927c7bc",
+      "5f649aeadd5985feb288a340eb8bdce96f35ae61",
+      "b40cd7a556f1dbd71c8e459195ba1b9f477193a6",
+      "38fdaae86f96694426e83d61187a93a6c4c5de21",
+      "4fbd0c7df98d5ad355d89fd9907a705db296947f",
+      "32b0695a0b5b41562eac4a2c3033d7758104d896",
+      "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+      "511f0aecda214f6b5cd24060c869e52db4f5606a",
+      "af4784cdbdc057e9664c48dc3033f961f758d154",
+      "b7f21b4183434807a9fb1315e8b9e85f3d2e86e1",
+      "4e022705bb6e1870305b8384311ed0330f943eba",
+      "8d689d861e0c3ffda7193276d23931c9858fa23b",
+      "589d39e6e39a7017beb5e14091cdd7cb4752ea04",
+      "46311378ca1001e2e37085c66b56c6458999c975",
+      "97b111fb99570a0beacf8af9677d5db491fb956c",
+      "1f53dbb7b34b622ea68947f21635201d868cb665",
+      "aedf1534746862aa995b00f30dafd36a71a23d13",
+      "8a044805a18153baa739cd669d4ad964d24f3025",
+      "21df11d336afc1ca441b0b84357bb96d08884639",
+      "6be73ea2ea440de16bab758b4f9a8bcb8880b2ed",
+      "6c268010bb34198b89723f32738c968ea856de3e",
+      "3690b694da78f1512f64b0730aa15d147d622986",
+      "b45fc28bf5e6c50aeed01f4c3b23578495ee9957",
+      "c000e97dfd2a96623072749e6d1114f58047fd63",
+      "3d33174a7d2d50c80b666f86000c10c3aec736f3",
+      "3c0569bd8c6886a98c542acb7af2a330db1217d3",
+      "4f353d9d302b610d67b583f51f14a0971937a899",
+      "04811258b703cc6a865d82ca9b9dfcac4ece7e2c",
+      "34b51ed2ffc3bed04dc03c52c9259c1f27640ab9",
+      "82aa397c77bd1f26aefec0303d66e5ae4c6f29da",
+      "efb8a3a80181220351141cae2caec328cbb78b3c",
+      "3c5f3cccf670c3e34ccd343ea5405313c936b0dc"
+    ],
+    "external_parent_boundary": [
+      {
+        "sha": "d28e19fb275915ec6336ca8c0e2a4d87ad871975",
+        "ancestor_of_reviewed_main": true
+      }
+    ],
+    "live_ordinary_ref_count": 33,
+    "live_ordinary_refs": [
+      {
+        "sha": "4fbd0c7df98d5ad355d89fd9907a705db296947f",
+        "name": "evidence/cell-edge-first-runner-20261201-fadf",
+        "live_sha": "4fbd0c7df98d5ad355d89fd9907a705db296947f"
+      },
+      {
+        "sha": "f36f7ba6959d63482c7d9532a6c448ba0927c7bc",
+        "name": "evidence/cell-selection-pre-macro-20261201-fadf",
+        "live_sha": "f36f7ba6959d63482c7d9532a6c448ba0927c7bc"
+      },
+      {
+        "sha": "8ebf10f54a8675d5b361bf4ddb508831fbcdf9ac",
+        "name": "evidence/frozen-task-binding-20261201-fadf",
+        "live_sha": "8ebf10f54a8675d5b361bf4ddb508831fbcdf9ac"
+      },
+      {
+        "sha": "c5a1f395ace340a11a2769257c696faecedb470f",
+        "name": "evidence/hf-trajectory-schema-20261201-fadf",
+        "live_sha": "c5a1f395ace340a11a2769257c696faecedb470f"
+      },
+      {
+        "sha": "efb8a3a80181220351141cae2caec328cbb78b3c",
+        "name": "feat/dense-head-ridge-20261130-6b5e",
+        "live_sha": "efb8a3a80181220351141cae2caec328cbb78b3c"
+      },
+      {
+        "sha": "82aa397c77bd1f26aefec0303d66e5ae4c6f29da",
+        "name": "feat/dense-head-update-owner-20261130-d965",
+        "live_sha": "82aa397c77bd1f26aefec0303d66e5ae4c6f29da"
+      },
+      {
+        "sha": "3c0569bd8c6886a98c542acb7af2a330db1217d3",
+        "name": "feat/native-parent-output-retention-20261130-d965",
+        "live_sha": "3c0569bd8c6886a98c542acb7af2a330db1217d3"
+      },
+      {
+        "sha": "3c5f3cccf670c3e34ccd343ea5405313c936b0dc",
+        "name": "integrate/native-cell-main-20261130-6b5e",
+        "live_sha": "3c5f3cccf670c3e34ccd343ea5405313c936b0dc"
+      },
+      {
+        "sha": "c9e15507ba63b72b573f05d3ad4be8eeb2daf379",
+        "name": "qualification/cell-visible-input-binding-controls-20261201-fadf",
+        "live_sha": "c9e15507ba63b72b573f05d3ad4be8eeb2daf379"
+      },
+      {
+        "sha": "745c4e3416c5ec657407b7ef1579a9798ecbc1d8",
+        "name": "qualify/frozen-task-binding-controls-20261201-fadf",
+        "live_sha": "745c4e3416c5ec657407b7ef1579a9798ecbc1d8"
+      },
+      {
+        "sha": "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+        "name": "research/cell-edge-base-20261201-fadf",
+        "live_sha": "30d4f13e517ffad9e72efd46b8f63c6517e74250"
+      },
+      {
+        "sha": "38fdaae86f96694426e83d61187a93a6c4c5de21",
+        "name": "research/cell-edge-native-runner-20261201-fadf",
+        "live_sha": "38fdaae86f96694426e83d61187a93a6c4c5de21"
+      },
+      {
+        "sha": "b40cd7a556f1dbd71c8e459195ba1b9f477193a6",
+        "name": "research/cell-edge-objective-20261201-fadf",
+        "live_sha": "b40cd7a556f1dbd71c8e459195ba1b9f477193a6"
+      },
+      {
+        "sha": "a548886d6f5adf3fc2e1d1b9bdb001dfd6227813",
+        "name": "research/cell-edge-science-preflight-20261201-fadf",
+        "live_sha": "a548886d6f5adf3fc2e1d1b9bdb001dfd6227813"
+      },
+      {
+        "sha": "c1881346317d95864bde4869376b528f5546a77a",
+        "name": "research/cell-edge-science-protocol-20261201-fadf",
+        "live_sha": "c1881346317d95864bde4869376b528f5546a77a"
+      },
+      {
+        "sha": "d7891fdb5bb6c0884f2d395433b335394d25d3da",
+        "name": "research/cell-edge-selection-20261201-fadf",
+        "live_sha": "d7891fdb5bb6c0884f2d395433b335394d25d3da"
+      },
+      {
+        "sha": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+        "name": "research/cell-edge-selection-runner-20261201-fadf",
+        "live_sha": "e6325ee1040e3ada1a5424e502e4b840edb8b941"
+      },
+      {
+        "sha": "32b0695a0b5b41562eac4a2c3033d7758104d896",
+        "name": "research/cell-edge-source-20261201-fadf",
+        "live_sha": "32b0695a0b5b41562eac4a2c3033d7758104d896"
+      },
+      {
+        "sha": "1f89fb0e918298a60e4e619244a67627a226a16d",
+        "name": "research/cell-visible-input-binding-source-20261201-fadf",
+        "live_sha": "1f89fb0e918298a60e4e619244a67627a226a16d"
+      },
+      {
+        "sha": "511f0aecda214f6b5cd24060c869e52db4f5606a",
+        "name": "research/continuous-router-calibration-runner-20261201-d965",
+        "live_sha": "511f0aecda214f6b5cd24060c869e52db4f5606a"
+      },
+      {
+        "sha": "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+        "name": "research/continuous-router-final-20261201-d965",
+        "live_sha": "30d4f13e517ffad9e72efd46b8f63c6517e74250"
+      },
+      {
+        "sha": "97b111fb99570a0beacf8af9677d5db491fb956c",
+        "name": "research/continuous-router-protocol-20261201-d965",
+        "live_sha": "97b111fb99570a0beacf8af9677d5db491fb956c"
+      },
+      {
+        "sha": "af4784cdbdc057e9664c48dc3033f961f758d154",
+        "name": "research/digits-calibrated-native-20261201-d965",
+        "live_sha": "af4784cdbdc057e9664c48dc3033f961f758d154"
+      },
+      {
+        "sha": "21df11d336afc1ca441b0b84357bb96d08884639",
+        "name": "research/digits-cauchy-encoder-20261201-d965",
+        "live_sha": "21df11d336afc1ca441b0b84357bb96d08884639"
+      },
+      {
+        "sha": "aedf1534746862aa995b00f30dafd36a71a23d13",
+        "name": "research/digits-cauchy-router-native-20261201-d965",
+        "live_sha": "aedf1534746862aa995b00f30dafd36a71a23d13"
+      },
+      {
+        "sha": "08131400f9d37a9788cb040a459c7f1959a2569e",
+        "name": "research/frozen-task-binding-20261201-fadf",
+        "live_sha": "08131400f9d37a9788cb040a459c7f1959a2569e"
+      },
+      {
+        "sha": "832fce9cf78d94fa1772aefbbc77dadbd6b14e55",
+        "name": "research/frozen-task-schema-20261201-fadf",
+        "live_sha": "832fce9cf78d94fa1772aefbbc77dadbd6b14e55"
+      },
+      {
+        "sha": "8a044805a18153baa739cd669d4ad964d24f3025",
+        "name": "research/kernel-router-protocol-20261201-d965",
+        "live_sha": "8a044805a18153baa739cd669d4ad964d24f3025"
+      },
+      {
+        "sha": "1f53dbb7b34b622ea68947f21635201d868cb665",
+        "name": "research/kernel-router-runner-20261201-d965",
+        "live_sha": "1f53dbb7b34b622ea68947f21635201d868cb665"
+      },
+      {
+        "sha": "3690b694da78f1512f64b0730aa15d147d622986",
+        "name": "research/native-input-router-20261130-d965",
+        "live_sha": "3690b694da78f1512f64b0730aa15d147d622986"
+      },
+      {
+        "sha": "6c268010bb34198b89723f32738c968ea856de3e",
+        "name": "research/native-input-router-runner-20261130-d965",
+        "live_sha": "6c268010bb34198b89723f32738c968ea856de3e"
+      },
+      {
+        "sha": "3d33174a7d2d50c80b666f86000c10c3aec736f3",
+        "name": "research/native-retention-weight-program-20261130-d965",
+        "live_sha": "3d33174a7d2d50c80b666f86000c10c3aec736f3"
+      },
+      {
+        "sha": "3c75761010907cf9121e4e43bf93febed83882fc",
+        "name": "research/test-observation-byte-relation-20261201-fadf",
+        "live_sha": "3c75761010907cf9121e4e43bf93febed83882fc"
+      }
+    ],
+    "ref_readback_at_utc": "2026-12-11T05:38:05.349637+00:00",
+    "ref_mismatches": [],
+    "snapshot_related_open_prs": [
+      {
+        "number": 7924,
+        "title": "Add bounded untrusted test-observation byte relation",
+        "head": "research/test-observation-byte-relation-20261201-fadf",
+        "head_sha": "3c75761010907cf9121e4e43bf93febed83882fc",
+        "base": "qualification/cell-visible-input-binding-controls-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7924"
+      },
+      {
+        "number": 7922,
+        "title": "Verify declared outcome bindings and preserve both original UTF-8 failures",
+        "head": "qualification/cell-visible-input-binding-controls-20261201-fadf",
+        "head_sha": "c9e15507ba63b72b573f05d3ad4be8eeb2daf379",
+        "base": "research/cell-visible-input-binding-source-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7922"
+      },
+      {
+        "number": 7921,
+        "title": "Bind visible task bytes and two declared producer outcomes without authority",
+        "head": "research/cell-visible-input-binding-source-20261201-fadf",
+        "head_sha": "1f89fb0e918298a60e4e619244a67627a226a16d",
+        "base": "evidence/frozen-task-binding-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7921"
+      },
+      {
+        "number": 7848,
+        "title": "Preserve frozen task schema and patch binding control evidence",
+        "head": "evidence/frozen-task-binding-20261201-fadf",
+        "head_sha": "8ebf10f54a8675d5b361bf4ddb508831fbcdf9ac",
+        "base": "qualify/frozen-task-binding-controls-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7848"
+      },
+      {
+        "number": 7847,
+        "title": "Exercise task patch binding refusals with complete schema controls",
+        "head": "qualify/frozen-task-binding-controls-20261201-fadf",
+        "head_sha": "745c4e3416c5ec657407b7ef1579a9798ecbc1d8",
+        "base": "research/frozen-task-binding-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7847"
+      },
+      {
+        "number": 7846,
+        "title": "Bind producer patch bytes to fixed task and evaluator metadata",
+        "head": "research/frozen-task-binding-20261201-fadf",
+        "head_sha": "08131400f9d37a9788cb040a459c7f1959a2569e",
+        "base": "research/frozen-task-schema-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7846"
+      },
+      {
+        "number": 7845,
+        "title": "Validate frozen task test lists without admitting a scientific run",
+        "head": "research/frozen-task-schema-20261201-fadf",
+        "head_sha": "832fce9cf78d94fa1772aefbbc77dadbd6b14e55",
+        "base": "evidence/hf-trajectory-schema-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7845"
+      },
+      {
+        "number": 7836,
+        "title": "Record fixed public trace schema and unresolved task join ambiguity",
+        "head": "evidence/hf-trajectory-schema-20261201-fadf",
+        "head_sha": "c5a1f395ace340a11a2769257c696faecedb470f",
+        "base": "research/cell-edge-science-preflight-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7836"
+      },
+      {
+        "number": 7833,
+        "title": "Add deny-only Cell science metadata preflight and original controls",
+        "head": "research/cell-edge-science-preflight-20261201-fadf",
+        "head_sha": "a548886d6f5adf3fc2e1d1b9bdb001dfd6227813",
+        "base": "research/cell-edge-science-protocol-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7833"
+      },
+      {
+        "number": 7822,
+        "title": "research: declare fair Cell study controls and unresolved data prerequisites",
+        "head": "research/cell-edge-science-protocol-20261201-fadf",
+        "head_sha": "c1881346317d95864bde4869376b528f5546a77a",
+        "base": "research/cell-edge-selection-runner-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7822"
+      },
+      {
+        "number": 7818,
+        "title": "test(neuron): qualify actual fixed Cell structure selection",
+        "head": "research/cell-edge-selection-runner-20261201-fadf",
+        "head_sha": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+        "base": "research/cell-edge-selection-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7818"
+      },
+      {
+        "number": 7816,
+        "title": "feat(neuron): fit and select two actual numerical Cell structures",
+        "head": "research/cell-edge-selection-20261201-fadf",
+        "head_sha": "d7891fdb5bb6c0884f2d395433b335394d25d3da",
+        "base": "research/cell-edge-objective-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7816"
+      },
+      {
+        "number": 7815,
+        "title": "feat(neuron): define exact structure objective and complete attempt records",
+        "head": "research/cell-edge-objective-20261201-fadf",
+        "head_sha": "b40cd7a556f1dbd71c8e459195ba1b9f477193a6",
+        "base": "research/cell-edge-native-runner-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7815"
+      },
+      {
+        "number": 7811,
+        "title": "test(neuron): qualify numerical Cell edges with original native gates",
+        "head": "research/cell-edge-native-runner-20261201-fadf",
+        "head_sha": "38fdaae86f96694426e83d61187a93a6c4c5de21",
+        "base": "research/cell-edge-source-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7811"
+      },
+      {
+        "number": 7810,
+        "title": "feat(neuron): bind an actual nonlinear numerical Cell edge",
+        "head": "research/cell-edge-source-20261201-fadf",
+        "head_sha": "32b0695a0b5b41562eac4a2c3033d7758104d896",
+        "base": "research/cell-edge-base-20261201-fadf",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7810"
+      },
+      {
+        "number": 7768,
+        "title": "research: bind one final evaluation to a published native calibration",
+        "head": "research/continuous-router-final-20261201-d965",
+        "head_sha": "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+        "base": "research/continuous-router-calibration-runner-20261201-d965",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7768"
+      },
+      {
+        "number": 7765,
+        "title": "research: bind continuous development calibration to original native receipts",
+        "head": "research/continuous-router-calibration-runner-20261201-d965",
+        "head_sha": "511f0aecda214f6b5cd24060c869e52db4f5606a",
+        "base": "research/digits-calibrated-native-20261201-d965",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7765"
+      },
+      {
+        "number": 7760,
+        "title": "research: add separate calibrated integer router command",
+        "head": "research/digits-calibrated-native-20261201-d965",
+        "head_sha": "af4784cdbdc057e9664c48dc3033f961f758d154",
+        "base": "research/continuous-router-protocol-20261201-d965",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7760"
+      },
+      {
+        "number": 7756,
+        "title": "research: freeze continuous router calibration before a single independent final evaluation",
+        "head": "research/continuous-router-protocol-20261201-d965",
+        "head_sha": "97b111fb99570a0beacf8af9677d5db491fb956c",
+        "base": "research/kernel-router-runner-20261201-d965",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7756"
+      },
+      {
+        "number": 7744,
+        "title": "research: execute frozen integer-kernel router and all cost/refusal controls",
+        "head": "research/kernel-router-runner-20261201-d965",
+        "head_sha": "1f53dbb7b34b622ea68947f21635201d868cb665",
+        "base": "research/digits-cauchy-router-native-20261201-d965",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7744"
+      },
+      {
+        "number": 7742,
+        "title": "research: bind native Cauchy encoding to frozen router fit and prediction",
+        "head": "research/digits-cauchy-router-native-20261201-d965",
+        "head_sha": "aedf1534746862aa995b00f30dafd36a71a23d13",
+        "base": "research/digits-cauchy-encoder-20261201-d965",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7742"
+      },
+      {
+        "number": 7741,
+        "title": "research: source-bound integer Cauchy encoder with actual native controls",
+        "head": "research/digits-cauchy-encoder-20261201-d965",
+        "head_sha": "21df11d336afc1ca441b0b84357bb96d08884639",
+        "base": "research/native-input-router-runner-20261130-d965",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7741"
+      },
+      {
+        "number": 7738,
+        "title": "research: freeze training-only integer kernel router protocol",
+        "head": "research/kernel-router-protocol-20261201-d965",
+        "head_sha": "8a044805a18153baa739cd669d4ad964d24f3025",
+        "base": "research/native-input-router-runner-20261130-d965",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7738"
+      },
+      {
+        "number": 7730,
+        "title": "research: execute frozen native router candidates and causal controls",
+        "head": "research/native-input-router-runner-20261130-d965",
+        "head_sha": "6c268010bb34198b89723f32738c968ea856de3e",
+        "base": "research/native-input-router-20261130-d965",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7730"
+      },
+      {
+        "number": 7728,
+        "title": "research(neuron): freeze input-conditioned native parent/child router experiment",
+        "head": "research/native-input-router-20261130-d965",
+        "head_sha": "3690b694da78f1512f64b0730aa15d147d622986",
+        "base": "research/native-retention-weight-program-20261130-d965",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7728"
+      },
+      {
+        "number": 7707,
+        "title": "Freeze native retention replay and weight-row program with independent UCI final data",
+        "head": "research/native-retention-weight-program-20261130-d965",
+        "head_sha": "3d33174a7d2d50c80b666f86000c10c3aec736f3",
+        "base": "feat/native-parent-output-retention-20261130-d965",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7707"
+      },
+      {
+        "number": 7704,
+        "title": "Add bounded parent-output anchoring to native dense Cell fitting",
+        "head": "feat/native-parent-output-retention-20261130-d965",
+        "head_sha": "3c0569bd8c6886a98c542acb7af2a330db1217d3",
+        "base": "feat/dense-head-update-owner-20261130-d965",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7704"
+      },
+      {
+        "number": 7701,
+        "title": "Bind native dense head fitting to Cell update proposals and retention gates",
+        "head": "feat/dense-head-update-owner-20261130-d965",
+        "head_sha": "82aa397c77bd1f26aefec0303d66e5ae4c6f29da",
+        "base": "feat/dense-head-ridge-20261130-6b5e",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7701"
+      },
+      {
+        "number": 7614,
+        "title": "Train native dense Cell heads with bounded ridge",
+        "head": "feat/dense-head-ridge-20261130-6b5e",
+        "head_sha": "efb8a3a80181220351141cae2caec328cbb78b3c",
+        "base": "integrate/native-cell-main-20261130-6b5e",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7614"
+      },
+      {
+        "number": 7593,
+        "title": "Integrate native Cell readout and durable journal on current main",
+        "head": "integrate/native-cell-main-20261130-6b5e",
+        "head_sha": "3c5f3cccf670c3e34ccd343ea5405313c936b0dc",
+        "base": "main",
+        "draft": true,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7593"
+      }
+    ],
+    "fresh_pr_readbacks": [
+      {
+        "number": 7924,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head": "3c75761010907cf9121e4e43bf93febed83882fc",
+        "head_ref": "research/test-observation-byte-relation-20261201-fadf",
+        "base": "c9e15507ba63b72b573f05d3ad4be8eeb2daf379",
+        "updated_at": "2026-12-01T23:42:21Z",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7924"
+      },
+      {
+        "number": 8373,
+        "state": "open",
+        "draft": false,
+        "merged": false,
+        "head": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+        "head_ref": "integration/rust-consolidation-neuron-cell-source-20261211-5760",
+        "base": "e99d881493d1e9a36cf9b62742800b95f4ce618a",
+        "updated_at": "2026-12-11T05:36:02Z",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8373"
+      }
+    ],
+    "protected_union_count": 2009,
+    "protected_novel_overlap": [],
+    "protected_manifest_hashes": [
+      {
+        "name": "hia-historical-preserve.json",
+        "sha256": "067b4864e4e8c48f40664d3850e455f6cb2751cfa1c66010df5cb49c47f7a1eb"
+      },
+      {
+        "name": "hia-historical-known-nodes.json",
+        "sha256": "b5fb29c35cd8ea029581c33d897c6fb9a27c20e237fb813e9ce0ef7cae545f30"
+      },
+      {
+        "name": "hia-conservative-preserve.json",
+        "sha256": "6e3211c23eb23c55bf44cb96b4a9936d28391c63d93a62357c6f881427597182"
+      }
+    ]
+  },
+  "source_inventory": {
+    "commit_changesets_reviewed": 44,
+    "complete_changed_path_union": 134,
+    "file_events": {
+      "added": 135,
+      "modified": 49,
+      "removed": 1
+    },
+    "every_commit_file_listing_below_100": true,
+    "every_commit_file_change_sum_matches_total_stats": true,
+    "rust_path_states": 53,
+    "present_rust_files": 52,
+    "exact_already_main": 17,
+    "exact_in_source_dependency": 15,
+    "reviewed_current_contract_adaptations": 20,
+    "intentional_original_deletions": 1,
+    "introduced_module_use_lines_checked": 112,
+    "introduced_module_use_lines_missing": []
+  },
+  "rust_retention": [
+    {
+      "path": "codex-rs/hepta-neuron/examples/digits_head_compare.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "04156745d34b059f611079feb3ab204a9bc4adc1"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a750a1dc11710a2d8cf9ed403869c149ec65be66"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "The complete original body remains with only request_id cloning and generation added to SharedEncoderOutputV1, binding the existing encoder output to the current request contract."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/digits_kernel_router.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cbef309262bf73adadce7921612640423bd4286f"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "370d5c2fc2fe946d8d6821ab3547c013f0cbffd5"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "The complete original body remains with only request_id cloning and generation added to SharedEncoderOutputV1, binding the existing encoder output to the current request contract."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/digits_kernel_router/calibrated_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "061c3307e8135582292500ceb17bc9fe898b2398"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "061c3307e8135582292500ceb17bc9fe898b2398"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/digits_kernel_router/encoder.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2cf235756f49f7f8bbbb7b1dbd720e621c53fb79"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d7867fbef3ca6dae7db685a55f6325a3bc7e4092"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "The complete original body remains with only request_id cloning and generation added to SharedEncoderOutputV1, binding the existing encoder output to the current request contract."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/digits_kernel_router/encoder_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "336703c5c41044dcb973f14c491bc0c6fa43b96d"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "336703c5c41044dcb973f14c491bc0c6fa43b96d"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/digits_retention.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bf30573ba8da9afc85f2a3790003dfa88893b3fa"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3543244e1b2a58dc56a9a0e1fda8f6d822e116c0"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "The complete original body remains with only request_id cloning and generation added to SharedEncoderOutputV1, binding the existing encoder output to the current request contract."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/digits_router.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aba5d12bcbbe93c66bee240b0bf004098b780e72"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4fad3ff806581ba9d159c9c1c510fb8d2f15ac9c"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "The complete original body remains with only request_id cloning and generation added to SharedEncoderOutputV1, binding the existing encoder output to the current request contract."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/digits_weight_program.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "15b1e0fa3a1292df8713e66151c77dd4350838c8"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "15b1e0fa3a1292df8713e66151c77dd4350838c8"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ed26e46ec0628a227982d1a57d6879074138361"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ed26e46ec0628a227982d1a57d6879074138361"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ed84aa1f01093b3236f4a9ca6037b233765c63d6"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ed84aa1f01093b3236f4a9ca6037b233765c63d6"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0a8b4dd6a2015905376a17096361016b72e2be4b"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0a8b4dd6a2015905376a17096361016b72e2be4b"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch_scope_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ec23bc3c027fc7800b3ce844788ad5d5b5d9763e"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ec23bc3c027fc7800b3ce844788ad5d5b5d9763e"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_binding.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "669e52b01affd89b954d8ed099f8b097cf8ea488"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "669e52b01affd89b954d8ed099f8b097cf8ea488"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d13a14b19f6b29942ffb1916131de400ef8f52d5"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e8cc82afc4142b38f06950fafd3ebecec43bfa28"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "The complete original body remains with only request_id cloning and generation added to SharedEncoderOutputV1, binding the existing encoder output to the current request contract."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge_objective.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9e3238ac015961dc5151a15f4bf54398c8b6a1ef"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9e3238ac015961dc5151a15f4bf54398c8b6a1ef"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge_objective_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dbb4437f33718d981d4973681f068b6bc78c54ba"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dbb4437f33718d981d4973681f068b6bc78c54ba"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge_selection.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5d57b08a8b405e3459b40aca92e2deea3b9488a3"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6027ddc502353001af7c0ca68c521fd930275818"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "The original valid selection path remains. Added borrowed-payload preflight validates sample IDs, duplicate IDs, target widths and ranges, encoder feature bounds, and oversized upstream artifacts before factory construction, forward calls, hashing, or payload copying."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a9d7c036fa7e2ab39336b38b2028028c208f1d0"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3fe6e29664b9ab32505429f2d774b104aec6c8bb"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "All original test bodies remain; added negative preflight controls cover early admission rejection."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge_selection_types.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e6a8013782e5f940888c3f9afee629e8f1b2fdb2"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e6a8013782e5f940888c3f9afee629e8f1b2fdb2"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_edge_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "404e681b5f4b95de986926a6aca479ca129213e6"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0e951f6ea23bc97de01bcb445639b4cee8cc5014"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "The complete original body remains with only request_id cloning and generation added to SharedEncoderOutputV1, binding the existing encoder output to the current request contract."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_artifact.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20ee8d2cf3f5a5d62204f896baded66183c4aee7"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20ee8d2cf3f5a5d62204f896baded66183c4aee7"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_artifact_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "58253e7914ef920be936dfb0adc93dfccffcaf48"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1fb5297379082b2f3e01facda6367ce7d89f6aeb"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "The complete original body remains with only request_id cloning and generation added to SharedEncoderOutputV1, binding the existing encoder output to the current request contract."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_retention.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e29a67e82988a59b27ef330eed8e2964782e165"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e29a67e82988a59b27ef330eed8e2964782e165"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_retention_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "192545a1c6b2efce0362644a7b68429097713e96"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "050cb5a75271e888e7cdfb1d35dc3cc8eeb0eda2"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "The complete original body remains with only request_id cloning and generation added to SharedEncoderOutputV1, binding the existing encoder output to the current request contract."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2cfb141575b66b2def5d7779d38adc9c28a8cb03"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cf02e265626b5677796f86f569d16b6558987222"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "Legacy public ridge entry points select TargetChannels::ActionAndValue. Its width remains action_width + 1, Q24 validation and solver use remain, CELL_HEAD_RIDGE_PROFILE_V1 and hepta.cell-head-ridge.samples.v1 remain, and original parameter masks/objective weights remain. Separate ActionOnly and statistics profiles are additive."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "908c1139c2ea63806400596bea9eb122740a37ca"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "908c1139c2ea63806400596bea9eb122740a37ca"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "08c844f0a3a53cc5b719b5fc3c96763a38358437"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f12b833a4e47cff245187511b0e8b59059a06bbe"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "Original ridge controls remain, with request identity fields required by the current encoder contract; ActionOnly and profile-composition test modules are added."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f986fb28602866549baf89d28e77a54ef0b1d814"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ebf824b76fd55f5a1f2326dbae3d4c58c415c818"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "Legacy construction selects ActionAndValue with no statistics profile and keeps the original fitter and retention checks. Current code adds separate ActionOnly/statistics branches, an explicit attempt receipt with counts and elapsed time, and DENY_ALL. Request fingerprint serialization and admission check_request remain unchanged; identical retries replay their recorded result and conflicting retries remain rejected. New frozen-value checks apply to ActionOnly."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_data.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e5643a8b7b4f77e877fe29b594bc87a098fe4553"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b8c15268c705c7e3eac14ebc43350dd6d7a967ba"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "Legacy build_bound retains the original update-dataset domain, definition digest, parent artifact digest, bundle-based proposal base, target width, parameter counts, and solver-cost formula. Legacy retention action_width + 2 equals the former k + 1. Encoder binding is intentionally strengthened from an encoder-only digest to the full canonical feature-space context/pipeline digest; valid source functionality remains under the current contract."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b23eddb09153fbc623f2de2ecb6a9d947472434f"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "93da1cf748df3990018d69ef56f3e89b49e448fb"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "Original update/retention/timeout controls remain, with fixtures adapted to full feature-space identity. Added context mismatch, attempt receipt, replay, and explicit counter assertions exercise the stronger current contract."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "06574acb8f2b6a4bbfb410e669210f32e9ea93a4"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "06574acb8f2b6a4bbfb410e669210f32e9ea93a4"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "698d4db4bea6153ec5ccc768196693bebeea3d18"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "698d4db4bea6153ec5ccc768196693bebeea3d18"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "142780ebfd4025a87197eec06651e29b65842b38"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2807a61ca0345820f3ff1f3a43f1812129d2d4e7"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "The implementation is unchanged except for nine additive module/export lines for witnessed checkpoints and history readback."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ea797a9a92e0f24b3321c9f3789e3173c1b51c0a"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ea797a9a92e0f24b3321c9f3789e3173c1b51c0a"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8e2da640dd33e8a480413878dc8d929e30663d1b"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "13df406714426008ccfa5a38f9f29edea45c93f9"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "Original tests are unchanged; four added module lines connect export/history tests."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "71b69648a67b768e62dd9321e9ec14a43c4651a2"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "71b69648a67b768e62dd9321e9ec14a43c4651a2"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_preflight_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "03c1eec46846d7f78b1def642f2d5ef4b5544ce7"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "03c1eec46846d7f78b1def642f2d5ef4b5544ce7"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "801d81a5a150ad6982da583b5529d2d7b8c9dc6f"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "801d81a5a150ad6982da583b5529d2d7b8c9dc6f"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_readout.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "741327a979b20108c6a894e0978e8f2bd022e6a1"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "741327a979b20108c6a894e0978e8f2bd022e6a1"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_readout_contract_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1ae94414c9f88ad12bcb838002f8923096992ca7"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1ae94414c9f88ad12bcb838002f8923096992ca7"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_readout_learner.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d76ae4e40a27b7402dbcad4e8a3ac4feead592e"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d76ae4e40a27b7402dbcad4e8a3ac4feead592e"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_readout_model.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f9fdad5a920708f182f98e3f74d0b90e2beb937b"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f9fdad5a920708f182f98e3f74d0b90e2beb937b"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_readout_model_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7f763eb30b23ccb39385c2681c6bf38854a416cd"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7f763eb30b23ccb39385c2681c6bf38854a416cd"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_readout_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9a00fe4528a74eac2501ae4710d99de7e441bb11"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9a00fe4528a74eac2501ae4710d99de7e441bb11"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_in_source_dependency",
+      "reason": "The final original blob and mode are retained exactly by the reviewed source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_representation_journal_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "70ec6856bc228e7c3545d24449a560c24ce03d00"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "70ec6856bc228e7c3545d24449a560c24ce03d00"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_test_support.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "230983b21f16b821717139a29d05cb9f836cc1ad"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "230983b21f16b821717139a29d05cb9f836cc1ad"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_tests.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "56eeeb6cd2dc71db7f0eb9571de7d91e343091fb"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "56eeeb6cd2dc71db7f0eb9571de7d91e343091fb"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "712fe850d16abeea3dc859827e0082bf3343c780"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "712fe850d16abeea3dc859827e0082bf3343c780"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "98450a43ac2306f79dfe309628be23108f020094"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "98450a43ac2306f79dfe309628be23108f020094"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "exact_blob_already_main",
+      "reason": "The final original blob and mode are already retained in reviewed main and the source dependency."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1c80443e058c371bf1982567f4dbad48569e3019"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2bf8d3f05316abc6aa885cfdce29991e6a2b5db4"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "All 112 module/use lines introduced by the 44-commit closure remain in the reviewed current lib.rs. Current exports add later Cell functionality. The removed canonical_checkpoint_v1 reexport was inherited before this closure and is not a donor-introduced feature."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "original_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d9ae5d813c10363dd2747745d1501b382a74c4c5"
+      },
+      "retained_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3c391f0c8a8ca3249f4e0028713ff15befbeeb28"
+      },
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "retained_with_current_contract",
+      "reason": "The original configuration, scope, objective, and digest checks remain, and the V1 wire digest semantics are unchanged. Current source adds a private projection_count populated from the actual projection loop and factors runtime context verification for recovery use."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/kernel_router_encoder.rs",
+      "original_entry": null,
+      "retained_entry": null,
+      "reviewed_source_commit": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+      "disposition": "intentional_original_deletion",
+      "reason": "The original closure deletes a three-line stage-one #[path] module wrapper without a unique test body in aedf1534746862aa995b00f30dafd36a71a23d13. The complete digits_kernel_router example retains the encoder module and its tests."
+    }
+  ],
+  "asset_policy": {
+    "blob_size_threshold_bytes": 512000,
+    "asset_count": 81,
+    "verified_total_bytes": 3032918,
+    "exact_blob_restore_count": 80,
+    "exact_restored_bytes": 2430901,
+    "original_workflows_archived_as_text": 4,
+    "oversized_blobs_indexed_in_original_history": 1,
+    "git_blob_hash_verified": true,
+    "sha256_verified": true,
+    "allowlist_changes": []
+  },
+  "assets": [
+    {
+      "source_path": ".github/workflows/hepta-cell-edge-native.yml",
+      "destination_path": "qualification/rust_consolidation_cell_history_20261211/historical-workflows/hepta-cell-edge-native.yml.txt",
+      "mode": "100644",
+      "git_blob": "9ffa41d9a6263d10b58f2d3887c5ad66d4dc1b96",
+      "size_bytes": 2195,
+      "sha256": "fe6550429830d8969b074aad58a2fe077ca499e79107007ed5c3094b271b2805",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "inert_original_workflow_text",
+      "verified_size_bytes": 2195
+    },
+    {
+      "source_path": ".github/workflows/hepta-native-kernel-router-research.yml",
+      "destination_path": "qualification/rust_consolidation_cell_history_20261211/historical-workflows/hepta-native-kernel-router-research.yml.txt",
+      "mode": "100644",
+      "git_blob": "68bc145dfc6276f6ea8bf81b9bbc0edff84c35f2",
+      "size_bytes": 2197,
+      "sha256": "fef122b6cf4fb16aad43286e0f2e3fe2290c51d0bc4b38c000c93ca94ae24f55",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "inert_original_workflow_text",
+      "verified_size_bytes": 2197
+    },
+    {
+      "source_path": ".github/workflows/hepta-native-retention-research.yml",
+      "destination_path": "qualification/rust_consolidation_cell_history_20261211/historical-workflows/hepta-native-retention-research.yml.txt",
+      "mode": "100644",
+      "git_blob": "02c54adb20766f48cc8108b2fbe8221dd9599d5e",
+      "size_bytes": 2061,
+      "sha256": "38b8d3444d307862ad68bbcd890e234ff8b86025e73bdadd65a6eb8da93a65b4",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "inert_original_workflow_text",
+      "verified_size_bytes": 2061
+    },
+    {
+      "source_path": ".github/workflows/hepta-native-router-research.yml",
+      "destination_path": "qualification/rust_consolidation_cell_history_20261211/historical-workflows/hepta-native-router-research.yml.txt",
+      "mode": "100644",
+      "git_blob": "7c20ed090a7432149d271f354ab829362b7e0c31",
+      "size_bytes": 2066,
+      "sha256": "45ceb7d201d186e5a2cf5669421a2ca39f17d64faa3f5485f30e30a5f5961f8f",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "inert_original_workflow_text",
+      "verified_size_bytes": 2066
+    },
+    {
+      "source_path": "qualification/cell-edge-native-20261201-fadf/README.md",
+      "destination_path": "qualification/cell-edge-native-20261201-fadf/README.md",
+      "mode": "100644",
+      "git_blob": "39171732cc53109c48563376732a0732c1ced154",
+      "size_bytes": 3404,
+      "sha256": "160b4834ef77211ce9afcc4959787e329baba548460bb84c43060a9cde529329",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 3404
+    },
+    {
+      "source_path": "qualification/cell-edge-native-20261201-fadf/qualify.py",
+      "destination_path": "qualification/cell-edge-native-20261201-fadf/qualify.py",
+      "mode": "100644",
+      "git_blob": "a14e0ac1b853f5bd362825de051ffcad87c743bc",
+      "size_bytes": 9209,
+      "sha256": "c17d935c1788d9fdb598f22bbc8e07acb205d27165cf44e49880f7a52926a09b",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 9209
+    },
+    {
+      "source_path": "qualification/cell-edge-science-protocol-20261201-fadf/ORIGINAL_DRAFT.cjs",
+      "destination_path": "qualification/cell-edge-science-protocol-20261201-fadf/ORIGINAL_DRAFT.cjs",
+      "mode": "100644",
+      "git_blob": "0c9daa5ccf69e6a0e43c4a1e543c65a3dbff9186",
+      "size_bytes": 4078,
+      "sha256": "97652eb277e1337cc475203c0236b527dc3b0f5e2842e67ab300afc26770427c",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 4078
+    },
+    {
+      "source_path": "qualification/cell-edge-science-protocol-20261201-fadf/PREFLIGHT.md",
+      "destination_path": "qualification/cell-edge-science-protocol-20261201-fadf/PREFLIGHT.md",
+      "mode": "100644",
+      "git_blob": "7bc1381354d91e0ff69701cc0fab064799022b58",
+      "size_bytes": 4255,
+      "sha256": "60f7bf9124771ecf5062e5b5aa3f022fc9237f797ddedfa1eb667a9cf341935b",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 4255
+    },
+    {
+      "source_path": "qualification/cell-edge-science-protocol-20261201-fadf/PREFLIGHT_READBACK.json",
+      "destination_path": "qualification/cell-edge-science-protocol-20261201-fadf/PREFLIGHT_READBACK.json",
+      "mode": "100644",
+      "git_blob": "185e4fdbcb79bff8267b0cc09c2ccd13144a1908",
+      "size_bytes": 5928,
+      "sha256": "c3c32b032bf012dfc7194ee6c4bd1463974974e67f24d4930c007e299e014e18",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 5928
+    },
+    {
+      "source_path": "qualification/cell-edge-science-protocol-20261201-fadf/PROTOCOL.json",
+      "destination_path": "qualification/cell-edge-science-protocol-20261201-fadf/PROTOCOL.json",
+      "mode": "100644",
+      "git_blob": "d6c4316a93c066aeabcda57afdb19c79956331ea",
+      "size_bytes": 6603,
+      "sha256": "bbb1bfd0d1f0a8828493a786e570051ffc38564ec8ec1be86d0738a736bb8fae",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 6603
+    },
+    {
+      "source_path": "qualification/cell-edge-science-protocol-20261201-fadf/README.md",
+      "destination_path": "qualification/cell-edge-science-protocol-20261201-fadf/README.md",
+      "mode": "100644",
+      "git_blob": "b00076b7ffc8ce19f3f002468f100b4566e04d6e",
+      "size_bytes": 9589,
+      "sha256": "bcfeaf43e54e54114519703a0d926157a72a19daa9aa9f76cbd834bfa00daf4d",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 9589
+    },
+    {
+      "source_path": "qualification/cell-edge-science-protocol-20261201-fadf/SOURCE_INVENTORY.json",
+      "destination_path": "qualification/cell-edge-science-protocol-20261201-fadf/SOURCE_INVENTORY.json",
+      "mode": "100644",
+      "git_blob": "fa4455d1282ab88071df747ffa5928cb97bf6f09",
+      "size_bytes": 3001,
+      "sha256": "c7ee742cf2d911a248029204fff767c4f0d7b29512e6fcfed437cbe9187404ec",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 3001
+    },
+    {
+      "source_path": "qualification/cell-edge-science-protocol-20261201-fadf/controls.cjs",
+      "destination_path": "qualification/cell-edge-science-protocol-20261201-fadf/controls.cjs",
+      "mode": "100644",
+      "git_blob": "84b4921bcb2d94c8ef5eed6a34a04b3fdf1c8017",
+      "size_bytes": 3413,
+      "sha256": "63e88a9ac894c89951d98c18a9d347b74b7dfe309d0c53719b6aec73da71e59b",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 3413
+    },
+    {
+      "source_path": "qualification/cell-edge-science-protocol-20261201-fadf/preflight.cjs",
+      "destination_path": "qualification/cell-edge-science-protocol-20261201-fadf/preflight.cjs",
+      "mode": "100644",
+      "git_blob": "d7fcc2f764f1b421e771a82cec224141e27c70dd",
+      "size_bytes": 5006,
+      "sha256": "bfb9974052a14fb1492caf81cfcf5af6df03f72176324d1f4d6ba335a0540f96",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 5006
+    },
+    {
+      "source_path": "qualification/cell-edge-selection-20261201-fadf/README.md",
+      "destination_path": "qualification/cell-edge-selection-20261201-fadf/README.md",
+      "mode": "100644",
+      "git_blob": "5389a4b467913e7d9ce9364bfa71b2268d3ece12",
+      "size_bytes": 4709,
+      "sha256": "7376234f88b78a8902f07eabf1f4b949d615e01b89fda815daee899ee4d3782a",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 4709
+    },
+    {
+      "source_path": "qualification/cell-visible-input-binding-20261201-fadf/README.md",
+      "destination_path": "qualification/cell-visible-input-binding-20261201-fadf/README.md",
+      "mode": "100644",
+      "git_blob": "4cb43807594223394a811a6540810e7e756c0a3b",
+      "size_bytes": 2858,
+      "sha256": "841e5793eeccfd08fdf67cebbda5fa2a2e14f275a63b5a29a6bebfaa96f0de54",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 2858
+    },
+    {
+      "source_path": "qualification/cell-visible-input-binding-20261201-fadf/VISIBLE_INPUT_BINDING_PREPARATION.zip",
+      "destination_path": "qualification/cell-visible-input-binding-20261201-fadf/VISIBLE_INPUT_BINDING_PREPARATION.zip",
+      "mode": "100644",
+      "git_blob": "1382951722624a4039a10e82d6d99936fe28e137",
+      "size_bytes": 113174,
+      "sha256": "702a0c1cf08a99389793eb2e9b1630b5947d42f6dcda7bba837d75c70674d756",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 113174
+    },
+    {
+      "source_path": "qualification/cell-visible-input-binding-20261201-fadf/adapter.mjs",
+      "destination_path": "qualification/cell-visible-input-binding-20261201-fadf/adapter.mjs",
+      "mode": "100644",
+      "git_blob": "60d84284a15e6ef3dbefc0b97c9e2a2c25932fd4",
+      "size_bytes": 9412,
+      "sha256": "f9bfd96f925351e08e044d795441c1b97b5e566b8a942cdff9f99a2a3399f000",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 9412
+    },
+    {
+      "source_path": "qualification/cell-visible-input-binding-20261201-fadf/control_fixture.mjs",
+      "destination_path": "qualification/cell-visible-input-binding-20261201-fadf/control_fixture.mjs",
+      "mode": "100644",
+      "git_blob": "2a02542d3a6970f8b5da77efe4942bddd67f052d",
+      "size_bytes": 4331,
+      "sha256": "c468be781baebeaa3e0392b3213a42fddbed7378193e47a091dbf6230573e334",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 4331
+    },
+    {
+      "source_path": "qualification/cell-visible-input-binding-20261201-fadf/controls.mjs",
+      "destination_path": "qualification/cell-visible-input-binding-20261201-fadf/controls.mjs",
+      "mode": "100644",
+      "git_blob": "183eadabf5055597547feaf129572af3046bf8de",
+      "size_bytes": 9112,
+      "sha256": "d8dc0dd9087e61db942faf6f28849c86da53b84c8bce42834b08a51ee3766ec9",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 9112
+    },
+    {
+      "source_path": "qualification/dense-calibrated-router-20261201/FINAL.md",
+      "destination_path": "qualification/dense-calibrated-router-20261201/FINAL.md",
+      "mode": "100644",
+      "git_blob": "f874fe2daff037f92e9a23648af3f512d7d1e651",
+      "size_bytes": 3380,
+      "sha256": "f550c1b3a7aec5749f6ca29bf3141852061624cdb168c126e11c6bc6fd1c6b46",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 3380
+    },
+    {
+      "source_path": "qualification/dense-calibrated-router-20261201/PROTOCOL.json",
+      "destination_path": "qualification/dense-calibrated-router-20261201/PROTOCOL.json",
+      "mode": "100644",
+      "git_blob": "8f999f083b2dac08cd76a5aa9100543cb7010c0f",
+      "size_bytes": 8111,
+      "sha256": "d96b39c3a173e3fb2576487d1615b8e77921f1dfe7f9093baeafc8d9c8630c8b",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 8111
+    },
+    {
+      "source_path": "qualification/dense-calibrated-router-20261201/README.md",
+      "destination_path": "qualification/dense-calibrated-router-20261201/README.md",
+      "mode": "100644",
+      "git_blob": "63f385a7835f7cf38a357c2448fc9b1d0c16ed31",
+      "size_bytes": 2982,
+      "sha256": "043c74bd54e425bdf9792164038db3b56eff9328e1143377c56e0cb6706095d9",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 2982
+    },
+    {
+      "source_path": "qualification/dense-calibrated-router-20261201/RUNNER.md",
+      "destination_path": "qualification/dense-calibrated-router-20261201/RUNNER.md",
+      "mode": "100644",
+      "git_blob": "eac5ea116391c7d3676de494555b2a95eed6b233",
+      "size_bytes": 2856,
+      "sha256": "745671a6970e068de9af1bfaefe14ef5338f46a9710beede28a41574dce2ac9e",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 2856
+    },
+    {
+      "source_path": "qualification/dense-calibrated-router-20261201/calibrate.py",
+      "destination_path": "qualification/dense-calibrated-router-20261201/calibrate.py",
+      "mode": "100644",
+      "git_blob": "0848d6eabcbeb1badddfc1b1de0e859f4a89e808",
+      "size_bytes": 10558,
+      "sha256": "79f57516ecb1020453f3b55816672a1d4315b827e92803c1a95f952c2d18ebe7",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 10558
+    },
+    {
+      "source_path": "qualification/dense-calibrated-router-20261201/calibration_controls.py",
+      "destination_path": "qualification/dense-calibrated-router-20261201/calibration_controls.py",
+      "mode": "100644",
+      "git_blob": "899e1f7ee125e5c98aaf8eb82c6f8443aaf6e1e2",
+      "size_bytes": 6092,
+      "sha256": "655429a86db8fb0a6c5b298dd6f7a92c80716f10b765ca00d9309050e3a1884e",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 6092
+    },
+    {
+      "source_path": "qualification/dense-calibrated-router-20261201/evaluate_final.py",
+      "destination_path": "qualification/dense-calibrated-router-20261201/evaluate_final.py",
+      "mode": "100644",
+      "git_blob": "471b5e7ddf509ecaa4aea9d77a492e6a63e355d8",
+      "size_bytes": 11861,
+      "sha256": "7e62d9519d1c92e92e2ad9b66488a4c7d2dc4374eac2626e8c2c3ad5d943cf72",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 11861
+    },
+    {
+      "source_path": "qualification/dense-calibrated-router-20261201/final_controls.py",
+      "destination_path": "qualification/dense-calibrated-router-20261201/final_controls.py",
+      "mode": "100644",
+      "git_blob": "d2150aa5eb09752ba82bdf8371b5e7ed39282669",
+      "size_bytes": 3463,
+      "sha256": "f9774246cc053020c7e25bfeb8c06c826c55101d3599b3f84c83b0361407e3d2",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 3463
+    },
+    {
+      "source_path": "qualification/dense-calibrated-router-20261201/router_support.py",
+      "destination_path": "qualification/dense-calibrated-router-20261201/router_support.py",
+      "mode": "100644",
+      "git_blob": "cf06e9e6e468411111c46132e9cd7a02ac5f28ff",
+      "size_bytes": 9185,
+      "sha256": "f97f9f70917275184ee193ad3caa025c2c196d91c02ad8a94639a89c24fa8c1e",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 9185
+    },
+    {
+      "source_path": "qualification/dense-calibrated-router-20261201/run_qualification.py",
+      "destination_path": "qualification/dense-calibrated-router-20261201/run_qualification.py",
+      "mode": "100644",
+      "git_blob": "afc1512fac995a070ca7dafe0ff45e7752ea45f0",
+      "size_bytes": 11564,
+      "sha256": "5125a24fec10790bdcc8764532da0feb9af2ebff099ee26cdf0b2a851df7a18a",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 11564
+    },
+    {
+      "source_path": "qualification/dense-cell-head-main-20261130/EXECUTION.tar.xz",
+      "destination_path": "qualification/dense-cell-head-main-20261130/EXECUTION.tar.xz",
+      "mode": "100644",
+      "git_blob": "0fd5e634d23e162e6f1a2b8ddc464f07f4969d66",
+      "size_bytes": 235188,
+      "sha256": "2c662592d9ea5dd3931cca9287328c2bd77fea955034851796345d8f39ca6466",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 235188
+    },
+    {
+      "source_path": "qualification/dense-cell-head-main-20261130/OBSERVATION.json",
+      "destination_path": "qualification/dense-cell-head-main-20261130/OBSERVATION.json",
+      "mode": "100644",
+      "git_blob": "9fa0eeeb430729ae1200316b2c8577c374ee66a6",
+      "size_bytes": 9683,
+      "sha256": "11d746e824d59138c63ba7b0463b84507ffdc7be9a1bed75e3040e6fa413058d",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 9683
+    },
+    {
+      "source_path": "qualification/dense-cell-head-main-20261130/PUBLIC_DIGITS.md",
+      "destination_path": "qualification/dense-cell-head-main-20261130/PUBLIC_DIGITS.md",
+      "mode": "100644",
+      "git_blob": "aa55eba998feac550ebf8a7b4fac00eefc7b6fea",
+      "size_bytes": 18467,
+      "sha256": "83943d3555b03b33e34c54b24b09bed2d6f26082c39584e5ff1baac8b2a545be",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 18467
+    },
+    {
+      "source_path": "qualification/dense-cell-head-main-20261130/README.md",
+      "destination_path": "qualification/dense-cell-head-main-20261130/README.md",
+      "mode": "100644",
+      "git_blob": "704b58bee7928fc37298a321d752b7468ddaa956",
+      "size_bytes": 5773,
+      "sha256": "a40d352a1d0607a947eceb788b08780bcfcbd018948915960b1e7ca5829bf323",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 5773
+    },
+    {
+      "source_path": "qualification/dense-cell-head-main-20261130/public-digits-source-and-results.tar.xz",
+      "destination_path": "qualification/dense-cell-head-main-20261130/public-digits-source-and-results.tar.xz",
+      "mode": "100644",
+      "git_blob": "dc9a913d64c34cf150b845edc8843c7396fc3862",
+      "size_bytes": 279376,
+      "sha256": "53ba736305aa385595811328282dcd94e4fb36d81f06db122e0908744e504dd7",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 279376
+    },
+    {
+      "source_path": "qualification/dense-head-update-owner-20261130/AUDIT_SCOPE.md",
+      "destination_path": "qualification/dense-head-update-owner-20261130/AUDIT_SCOPE.md",
+      "mode": "100644",
+      "git_blob": "797b8346730885e3655d27a0f5519d3c53dad68b",
+      "size_bytes": 5885,
+      "sha256": "8c249980674b92d1b6cf893e409a22eb987a1fa47f32ad6e2ecb74e8ce235a46",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 5885
+    },
+    {
+      "source_path": "qualification/dense-head-update-owner-20261130/EXECUTION.tar.xz",
+      "destination_path": "qualification/dense-head-update-owner-20261130/EXECUTION.tar.xz",
+      "mode": "100644",
+      "git_blob": "c0c450ef468f7c7cddd84fc789d2ce58b7ddfc43",
+      "size_bytes": 23380,
+      "sha256": "670118efe689bac65c9244658ba1abb70a6e8366fb5adbce1a2e02a739c02a80",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 23380
+    },
+    {
+      "source_path": "qualification/dense-head-update-owner-20261130/FINAL_SOURCE.json",
+      "destination_path": "qualification/dense-head-update-owner-20261130/FINAL_SOURCE.json",
+      "mode": "100644",
+      "git_blob": "9cc65580efdda6e34b45225e10280c929f50c2fd",
+      "size_bytes": 1094,
+      "sha256": "e09bf2eef07ed946d5e416bb123fffecd9aa2120f8e59326e2feef34f28d4f11",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 1094
+    },
+    {
+      "source_path": "qualification/dense-head-update-owner-20261130/RESULTS.md",
+      "destination_path": "qualification/dense-head-update-owner-20261130/RESULTS.md",
+      "mode": "100644",
+      "git_blob": "e8ac9a03ac2fc58167f6ccaeaf448b82479406d0",
+      "size_bytes": 6507,
+      "sha256": "98bc3062db73f8835415cb0934fd1696c37fd91098006e701f27f0ae5cb4f9d5",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 6507
+    },
+    {
+      "source_path": "qualification/dense-kernel-router-20261201/EXECUTION_PROTOCOL.md",
+      "destination_path": "qualification/dense-kernel-router-20261201/EXECUTION_PROTOCOL.md",
+      "mode": "100644",
+      "git_blob": "bd86ea8364168ed6cdc289b5dc6ef68bbd2c7b79",
+      "size_bytes": 2801,
+      "sha256": "2422d771d2bc06b66b6b6c30ae568e03ba49887623fd347b54b31d9113e1a42e",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 2801
+    },
+    {
+      "source_path": "qualification/dense-kernel-router-20261201/PROTOCOL.json",
+      "destination_path": "qualification/dense-kernel-router-20261201/PROTOCOL.json",
+      "mode": "100644",
+      "git_blob": "32f8bfb0c7b0c6dae1bb27629ecdd127ec51e6e3",
+      "size_bytes": 7388,
+      "sha256": "27fe4a375e174ce61bbd887fa573bc29276e1d35b578db809a696003b8ce0d1a",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 7388
+    },
+    {
+      "source_path": "qualification/dense-kernel-router-20261201/README.md",
+      "destination_path": "qualification/dense-kernel-router-20261201/README.md",
+      "mode": "100644",
+      "git_blob": "3844374efd755028de7d3aaccecbb95f43c10e1d",
+      "size_bytes": 2853,
+      "sha256": "69415846ce95286860312585eeb9a8967d2bc21aa49226f6100bf6e72002824d",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 2853
+    },
+    {
+      "source_path": "qualification/dense-kernel-router-20261201/run_ci.py",
+      "destination_path": "qualification/dense-kernel-router-20261201/run_ci.py",
+      "mode": "100644",
+      "git_blob": "a4e2e9bcb94313e98a7153fcb9f0cc65aa9382ef",
+      "size_bytes": 7604,
+      "sha256": "628564860b9800c3839d41d88ac73001e3e8ed74aba5aa455f72c91f49a9e267",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 7604
+    },
+    {
+      "source_path": "qualification/dense-kernel-router-20261201/run_kernel_router.py",
+      "destination_path": "qualification/dense-kernel-router-20261201/run_kernel_router.py",
+      "mode": "100644",
+      "git_blob": "fb92b704899e409eefdaf4cd4c470f90dbc58e6e",
+      "size_bytes": 17565,
+      "sha256": "e42ed1cc36922234b38aa27e8919fc3aaac5fce0975d1b2d44dddedd4fb4b9d7",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 17565
+    },
+    {
+      "source_path": "qualification/dense-retention-20261130/EXECUTION_RUN_46531793726.zip",
+      "destination_path": null,
+      "mode": "100644",
+      "git_blob": "49129c2ec496f4b800d63b7f61794ce6f36c42ed",
+      "size_bytes": 602017,
+      "sha256": "f7e3b4c315494d1b601f3be1421254055df4550f9430198d9f8ffc82d5bc6c39",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "immutable_history_index",
+      "verified_size_bytes": 602017,
+      "history_readback": {
+        "revision": "3c75761010907cf9121e4e43bf93febed83882fc",
+        "path": "qualification/dense-retention-20261130/EXECUTION_RUN_46531793726.zip",
+        "git_object": "49129c2ec496f4b800d63b7f61794ce6f36c42ed",
+        "requires_original_commit_ancestry": true
+      },
+      "reason": "The original 602017-byte ZIP exceeds the current 512000-byte per-blob threshold. Preserve it in the attached immutable original history and this hash index; do not restore it into the new tree or relax the allowlist."
+    },
+    {
+      "source_path": "qualification/dense-retention-20261130/READBACK_RUN_46531793726.json",
+      "destination_path": "qualification/dense-retention-20261130/READBACK_RUN_46531793726.json",
+      "mode": "100644",
+      "git_blob": "f5a83eedc27b2639ac277345a22d80f5edd11a3a",
+      "size_bytes": 1004,
+      "sha256": "2c865c6734efcd6ff00b3d71e23181b30423bdfff4696e86a09fe870340dad19",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 1004
+    },
+    {
+      "source_path": "qualification/dense-retention-20261130/REPLAY_20261130.md",
+      "destination_path": "qualification/dense-retention-20261130/REPLAY_20261130.md",
+      "mode": "100644",
+      "git_blob": "5732bea8b72ca9dfb8598368c42b48fbf18a36df",
+      "size_bytes": 9067,
+      "sha256": "e42634e2d5e243bee1ed3b64ca8671b17523f32e35b3e67e2a42ebc69c986b88",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 9067
+    },
+    {
+      "source_path": "qualification/dense-retention-20261130/VALIDATION_CORE.md",
+      "destination_path": "qualification/dense-retention-20261130/VALIDATION_CORE.md",
+      "mode": "100644",
+      "git_blob": "333aedb1fa47332307811976984a819a695cf8b7",
+      "size_bytes": 3432,
+      "sha256": "019aac12c839398c37d8351d3c8d48e71264440df0429f3c0049aff6fd8624d1",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 3432
+    },
+    {
+      "source_path": "qualification/dense-retention-20261130/run_ci.py",
+      "destination_path": "qualification/dense-retention-20261130/run_ci.py",
+      "mode": "100644",
+      "git_blob": "de3dc5ef3f896b1959309206cb2692efc87f595e",
+      "size_bytes": 6799,
+      "sha256": "f394ed239113c40925321e17193955fcdc3634f3989ffc66cc7a30be9db090ea",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 6799
+    },
+    {
+      "source_path": "qualification/dense-retention-20261130/run_public_digits.py",
+      "destination_path": "qualification/dense-retention-20261130/run_public_digits.py",
+      "mode": "100644",
+      "git_blob": "b3ac739c55d1aba554329c8def778f8b09b5db0c",
+      "size_bytes": 10023,
+      "sha256": "fd09a84917979ec5d07b6d780fe7b223971306f875d366af2b987bd8efa17cc9",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 10023
+    },
+    {
+      "source_path": "qualification/dense-retention-20261130/run_weight_program.py",
+      "destination_path": "qualification/dense-retention-20261130/run_weight_program.py",
+      "mode": "100644",
+      "git_blob": "1267c8c733f72e50dbc2e2e41fd295cf67d97b38",
+      "size_bytes": 8913,
+      "sha256": "004d48dd435b06d034ae6cb4d9de39b953767bb813312a84cb5ea08d3585deb4",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 8913
+    },
+    {
+      "source_path": "qualification/dense-router-20261130/EXECUTION_PROTOCOL.md",
+      "destination_path": "qualification/dense-router-20261130/EXECUTION_PROTOCOL.md",
+      "mode": "100644",
+      "git_blob": "43e150d524c7c70204693361ffa55fa388df5772",
+      "size_bytes": 3095,
+      "sha256": "9a245ec88aeae319296d061802dc89708a4071d1de4b711df9267d7eb4f0cdbe",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 3095
+    },
+    {
+      "source_path": "qualification/dense-router-20261130/PROTOCOL.json",
+      "destination_path": "qualification/dense-router-20261130/PROTOCOL.json",
+      "mode": "100644",
+      "git_blob": "6b839e4d75764fd95994ae73ffec0e83392bedb5",
+      "size_bytes": 2915,
+      "sha256": "a3e3eae1983497f68c2c5de44e36b279ddfad6c1d51c07516aeb89d0ba96d363",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 2915
+    },
+    {
+      "source_path": "qualification/dense-router-20261130/README.md",
+      "destination_path": "qualification/dense-router-20261130/README.md",
+      "mode": "100644",
+      "git_blob": "4bc7784d0a4d4eb8bed2cbcd555f2320ee6c29b5",
+      "size_bytes": 3901,
+      "sha256": "0fbcc22b94dbbc53e85aafddb4e848adf6b9d0d50be644be98037aea267c81c4",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 3901
+    },
+    {
+      "source_path": "qualification/dense-router-20261130/run_ci.py",
+      "destination_path": "qualification/dense-router-20261130/run_ci.py",
+      "mode": "100644",
+      "git_blob": "14de6ffb9ad558ecbdd8323e7809933a2d29c8ed",
+      "size_bytes": 7093,
+      "sha256": "19383b02244cc52918caf7c40cbc11f46b76b53f0093fece443bbf0eb08ffccb",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 7093
+    },
+    {
+      "source_path": "qualification/dense-router-20261130/run_router.py",
+      "destination_path": "qualification/dense-router-20261130/run_router.py",
+      "mode": "100644",
+      "git_blob": "a6f98fc0e250b2d4ed72375f1f615ea1e1296da9",
+      "size_bytes": 12493,
+      "sha256": "35ce48aa59c16b3a38e264b0303d4709e08be4858683cb78377f7213b274425f",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 12493
+    },
+    {
+      "source_path": "qualification/frozen-task-patch-adapter-20261201-fadf/BINDING.md",
+      "destination_path": "qualification/frozen-task-patch-adapter-20261201-fadf/BINDING.md",
+      "mode": "100644",
+      "git_blob": "0abbe0d3c39b50a48d2431f928d3a2c76658f0df",
+      "size_bytes": 2648,
+      "sha256": "75b7214de1ae2da832be965f64f6ccb9b0fb4a699bc5188f8deb90131f6ac48c",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 2648
+    },
+    {
+      "source_path": "qualification/frozen-task-patch-adapter-20261201-fadf/README.md",
+      "destination_path": "qualification/frozen-task-patch-adapter-20261201-fadf/README.md",
+      "mode": "100644",
+      "git_blob": "d99cb3dd0ea7d2ea88132c25b82bdb14d9dfc452",
+      "size_bytes": 2626,
+      "sha256": "cd0233c8c175cb28def9938072fcffa056d467ff9c566b51deaa9062e73790ea",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 2626
+    },
+    {
+      "source_path": "qualification/frozen-task-patch-adapter-20261201-fadf/READ_PINS.json",
+      "destination_path": "qualification/frozen-task-patch-adapter-20261201-fadf/READ_PINS.json",
+      "mode": "100644",
+      "git_blob": "dacaf02cc198f34ec075a8a590648d9a2294fa8e",
+      "size_bytes": 4732,
+      "sha256": "79f6330a078874aae73722d6ec73ccf7e649c74a99ae82d301eb8bc976154ef1",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 4732
+    },
+    {
+      "source_path": "qualification/frozen-task-patch-adapter-20261201-fadf/bind_evaluation.mjs",
+      "destination_path": "qualification/frozen-task-patch-adapter-20261201-fadf/bind_evaluation.mjs",
+      "mode": "100644",
+      "git_blob": "29952f8af4b6e7b09d38df291541dc0c3542912c",
+      "size_bytes": 11057,
+      "sha256": "f02721c5d3742ae031a644880b36e2def358fc19af1dbe99f8fbcd474ed8d62e",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 11057
+    },
+    {
+      "source_path": "qualification/frozen-task-patch-adapter-20261201-fadf/binding_controls.mjs",
+      "destination_path": "qualification/frozen-task-patch-adapter-20261201-fadf/binding_controls.mjs",
+      "mode": "100644",
+      "git_blob": "20aa181e7d88c5142ed0b60a83304ffc2689371c",
+      "size_bytes": 10345,
+      "sha256": "d87b79415d6b83b29e5ea3047a81ab98492f48ffb2a5d34d2290b13bcabee219",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 10345
+    },
+    {
+      "source_path": "qualification/frozen-task-patch-adapter-20261201-fadf/evidence/EVIDENCE.zip",
+      "destination_path": "qualification/frozen-task-patch-adapter-20261201-fadf/evidence/EVIDENCE.zip",
+      "mode": "100644",
+      "git_blob": "1ac63c33b49133b2c6b8406712fd3ab05f990162",
+      "size_bytes": 484874,
+      "sha256": "edaa7314839f5d7c1be42b358c28a3235ef0f829cc9d0fd7fd006e73a274c13c",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 484874
+    },
+    {
+      "source_path": "qualification/frozen-task-patch-adapter-20261201-fadf/evidence/IDENTITY.json",
+      "destination_path": "qualification/frozen-task-patch-adapter-20261201-fadf/evidence/IDENTITY.json",
+      "mode": "100644",
+      "git_blob": "aa96265e64cc8498d0e99fe3549665c9371980c7",
+      "size_bytes": 1879,
+      "sha256": "e1b97362c2196b242b1d0e2a95efeb6fe8b874c3d0f77ed5252c871026671ff1",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 1879
+    },
+    {
+      "source_path": "qualification/frozen-task-patch-adapter-20261201-fadf/evidence/LOCAL_GATES.json",
+      "destination_path": "qualification/frozen-task-patch-adapter-20261201-fadf/evidence/LOCAL_GATES.json",
+      "mode": "100644",
+      "git_blob": "72bb98f63251d730332161ed774cb98e04280371",
+      "size_bytes": 5216,
+      "sha256": "f63925ae45923a80a5319c40d53f52d98c96aef1a0977c96c74ebd149fef1ba5",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 5216
+    },
+    {
+      "source_path": "qualification/frozen-task-patch-adapter-20261201-fadf/evidence/README.md",
+      "destination_path": "qualification/frozen-task-patch-adapter-20261201-fadf/evidence/README.md",
+      "mode": "100644",
+      "git_blob": "67dca96e5eb7a39266aa584aa143c65d3ebcde65",
+      "size_bytes": 3658,
+      "sha256": "316887df5707b2168fd8eb53fd96e74e1fe975ba6dd4380e08c18245c3eca306",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 3658
+    },
+    {
+      "source_path": "qualification/frozen-task-patch-adapter-20261201-fadf/evidence/verify_evidence.py",
+      "destination_path": "qualification/frozen-task-patch-adapter-20261201-fadf/evidence/verify_evidence.py",
+      "mode": "100644",
+      "git_blob": "6c9ae4e107a369f3f51a1d0cafb5d04e9b6f1baf",
+      "size_bytes": 8768,
+      "sha256": "3dfd3afd90be5fff4e8e69cf2b043e03d4c4e920e8d82e7cb03d6a76038dee01",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 8768
+    },
+    {
+      "source_path": "qualification/frozen-task-patch-adapter-20261201-fadf/read_task_schema.mjs",
+      "destination_path": "qualification/frozen-task-patch-adapter-20261201-fadf/read_task_schema.mjs",
+      "mode": "100644",
+      "git_blob": "09d84ad031a94a5e6dd042b5efc05c19f3f2acb5",
+      "size_bytes": 2282,
+      "sha256": "de3b8c133c8d55a891ede78da6b3b17e6a8af4542adc059d90ff157b68f1c6bd",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 2282
+    },
+    {
+      "source_path": "qualification/frozen-task-patch-adapter-20261201-fadf/schema_controls.mjs",
+      "destination_path": "qualification/frozen-task-patch-adapter-20261201-fadf/schema_controls.mjs",
+      "mode": "100644",
+      "git_blob": "4252ab693bf7b27318b0ea27d3a5c917b23df074",
+      "size_bytes": 2341,
+      "sha256": "93ed290e8f78502ea8b146543d8d011218e5e76ce11ae37b6a66175b53fe1e14",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 2341
+    },
+    {
+      "source_path": "qualification/frozen-task-patch-adapter-20261201-fadf/task_schema.mjs",
+      "destination_path": "qualification/frozen-task-patch-adapter-20261201-fadf/task_schema.mjs",
+      "mode": "100644",
+      "git_blob": "6adf8f6a979c6cfe29d36c9cb2fb4ebfe97d152f",
+      "size_bytes": 4374,
+      "sha256": "25a87b93c17861cd43b04c9572c801b1db5a234351576db42affc7ada6e0a193",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 4374
+    },
+    {
+      "source_path": "qualification/hf-trajectory-schema-20261201-fadf/EVIDENCE.zip",
+      "destination_path": "qualification/hf-trajectory-schema-20261201-fadf/EVIDENCE.zip",
+      "mode": "100644",
+      "git_blob": "807a1c862b3f4747d99a9a8893185b58e60b8116",
+      "size_bytes": 363584,
+      "sha256": "12ade13e75af646631f416b255470f8f593049a4987b1e90a867ea21994ba90f",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 363584
+    },
+    {
+      "source_path": "qualification/hf-trajectory-schema-20261201-fadf/PROVENANCE.json",
+      "destination_path": "qualification/hf-trajectory-schema-20261201-fadf/PROVENANCE.json",
+      "mode": "100644",
+      "git_blob": "3da93eb0f654b5b9dffd6310231269e069688994",
+      "size_bytes": 4362,
+      "sha256": "fe1b2dd74c4b30cf9cbebfb9164e296af096440f858dfc54a8262abcac0cef2c",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 4362
+    },
+    {
+      "source_path": "qualification/hf-trajectory-schema-20261201-fadf/README.md",
+      "destination_path": "qualification/hf-trajectory-schema-20261201-fadf/README.md",
+      "mode": "100644",
+      "git_blob": "9441f9d9f40f5e15199a0eac04ea468ff0909a24",
+      "size_bytes": 6202,
+      "sha256": "85c7f9a02f7a99e3595ff6fa4e108a2a0884edb5beb2870ea58d3bdaca76668f",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 6202
+    },
+    {
+      "source_path": "qualification/hf-trajectory-schema-20261201-fadf/inspect_join.mjs",
+      "destination_path": "qualification/hf-trajectory-schema-20261201-fadf/inspect_join.mjs",
+      "mode": "100644",
+      "git_blob": "2aaee1f7a0835a9e577b48da4bae12c9557046d8",
+      "size_bytes": 5666,
+      "sha256": "197e421887244df2411f6d63dccc1432a2bfac4e869a66d0fbac81d190a98ad9",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 5666
+    },
+    {
+      "source_path": "qualification/hf-trajectory-schema-20261201-fadf/inspect_sample.mjs",
+      "destination_path": "qualification/hf-trajectory-schema-20261201-fadf/inspect_sample.mjs",
+      "mode": "100644",
+      "git_blob": "5c22661c244736a272e78282e63654763a7a5715",
+      "size_bytes": 2865,
+      "sha256": "d9751fb252e5d4b522ed2f5ea2cb52d4829e7c057afb09e1b72a8e10e1e0bf6b",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 2865
+    },
+    {
+      "source_path": "qualification/native-cell-main-20261130/EXECUTION.tar.gz",
+      "destination_path": "qualification/native-cell-main-20261130/EXECUTION.tar.gz",
+      "mode": "100644",
+      "git_blob": "ade789001d0e28552c57354d268199aa61d900f7",
+      "size_bytes": 158789,
+      "sha256": "398c6d373b4ac8fd1381660f47e9ebfa8f7b5b64a3dc2514cf5b2f218043ddec",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 158789
+    },
+    {
+      "source_path": "qualification/native-cell-main-20261130/OBSERVATION.json",
+      "destination_path": "qualification/native-cell-main-20261130/OBSERVATION.json",
+      "mode": "100644",
+      "git_blob": "17e606c81b8f7d152bb6c5446893c4b01ea60455",
+      "size_bytes": 8910,
+      "sha256": "433aba130e944318a63d1368dbe803c0cba3e5a547961677e06f38876f224801",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 8910
+    },
+    {
+      "source_path": "qualification/native-cell-main-20261130/README.md",
+      "destination_path": "qualification/native-cell-main-20261130/README.md",
+      "mode": "100644",
+      "git_blob": "207d74288c30cd7983ffd1128d149cbb1eb13aaa",
+      "size_bytes": 4132,
+      "sha256": "f54b31a4910411f4d8812d236ba1706e2ccf58ac4e76237ea5ea8c650d54a70c",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 4132
+    },
+    {
+      "source_path": "qualification/test-observation-byte-relation-20261201-fadf/README.md",
+      "destination_path": "qualification/test-observation-byte-relation-20261201-fadf/README.md",
+      "mode": "100644",
+      "git_blob": "9b55ea01fc436ca170dd216234d84003d15984d0",
+      "size_bytes": 8791,
+      "sha256": "bd81209b306369649822f6aba7357c53b4a6f73f7b8860ff9ee1472b4db68953",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 8791
+    },
+    {
+      "source_path": "qualification/test-observation-byte-relation-20261201-fadf/TEST_OBSERVATION_PREPARATION.zip",
+      "destination_path": "qualification/test-observation-byte-relation-20261201-fadf/TEST_OBSERVATION_PREPARATION.zip",
+      "mode": "100644",
+      "git_blob": "f19d0dbd311e1bd6a794e8c5ebbd57cc19772e57",
+      "size_bytes": 331127,
+      "sha256": "6f4c1f6cc38f20bf6a0797fea26a628ce9fd2f3d95719f7273743c969ad1d823",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 331127
+    },
+    {
+      "source_path": "qualification/test-observation-byte-relation-20261201-fadf/controls.py",
+      "destination_path": "qualification/test-observation-byte-relation-20261201-fadf/controls.py",
+      "mode": "100644",
+      "git_blob": "fb8e005907e3d35904191437d3c59f6efcca15a1",
+      "size_bytes": 10743,
+      "sha256": "f451b839018a109f43f3e6d76cebb4a711020f399aa983b2b5266a80d431333c",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 10743
+    },
+    {
+      "source_path": "qualification/test-observation-byte-relation-20261201-fadf/observation.py",
+      "destination_path": "qualification/test-observation-byte-relation-20261201-fadf/observation.py",
+      "mode": "100644",
+      "git_blob": "4ef68677f43f374412c17eb23173c828bcb2b793",
+      "size_bytes": 11978,
+      "sha256": "a403aa6ea4cd8f0dcdbf95729d9a38f8e8b733cf674887dec9ad8b73c0ecef77",
+      "original_commit": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "preservation": "restore_exact_original_blob",
+      "verified_size_bytes": 11978
+    }
+  ],
+  "publication_conditions": [
+    "Attach original source commit as ordinary reachable Git ancestry, with all 44 novel commits present.",
+    "Retain the reviewed source dependency Rust blobs and modes listed here, preserving main developments.",
+    "Restore all 80 exact assets at their declared destinations; archive the four old workflows under qualification without activating them.",
+    "Keep the oversized original ZIP reachable in original ancestry and indexed here with exact size, Git blob, and SHA256; do not restore it into the new tree or change the size allowlist.",
+    "Re-read exact proposed parent/head identities and run the required checks on the final proposed head."
+  ],
+  "validation_limits": [
+    "This evidence is a complete source/path/history retention review, not a fresh native execution or research-result validation.",
+    "No archival research scripts, evidence bundles, or workflow bodies were executed during this review.",
+    "Historical evidence assets are preserved as historical records; their prior measurements are not promoted to new current qualification claims.",
+    "No remote refs were changed or deleted by this review."
+  ],
+  "independent_peer_review": {
+    "schema_version": 1,
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "reviewed_at_utc": "2026-12-11T05:41:04.889715+00:00",
+    "source_pr": 7924,
+    "original_donor": "3c75761010907cf9121e4e43bf93febed83882fc",
+    "reviewed_main": "e99d881493d1e9a36cf9b62742800b95f4ce618a",
+    "reviewed_target_neuron_head": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+    "decision": "Independent Rust source-retention review passed for all 20 non-identical paths. Proceed with the planned consolidation only if the final tree keeps the recorded e99/01dc Rust blobs and real donor ancestry; asset preservation and CI qualification remain separate gates.",
+    "scope": {
+      "complete_donor_novel_nodes": 44,
+      "total_distinct_cohort_Rust_paths": 53,
+      "peer_exact_main_paths": 17,
+      "peer_exact_reviewed_neuron_paths": 15,
+      "independently_reviewed_nonidentical_paths": 20,
+      "original_intentionally_deleted_temporary_wrapper_paths": 1,
+      "inventory_count_note": "The earlier final-tree map grouped the intentionally absent wrapper under main-exact; only 17 present Rust blobs are byte-identical to main.",
+      "independently_verified_old_and_target_blobs": 40,
+      "independent_diff_lines": 1413,
+      "Rust_file_modes_all_100644": true,
+      "non_Rust_asset_restoration": "81 missing paths under separate cohort/root audit; not approved by this source-only report"
+    },
+    "target_identity": [
+      {
+        "sha": "55f4e05cdad7a34f1e2d5767954d1d01afb8cef9",
+        "truncated": false,
+        "codex_rs": {
+          "path": "codex-rs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "045839d70825d8690edddb3c288741f9f6174e9d",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/045839d70825d8690edddb3c288741f9f6174e9d"
+        }
+      },
+      {
+        "sha": "01dc49b97812dca6b7c078fe53d51cf8b617b4ad",
+        "truncated": false,
+        "codex_rs": {
+          "path": "codex-rs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "045839d70825d8690edddb3c288741f9f6174e9d",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/045839d70825d8690edddb3c288741f9f6174e9d"
+        }
+      }
+    ],
+    "full_novel_closure": [
+      "3c75761010907cf9121e4e43bf93febed83882fc",
+      "c9e15507ba63b72b573f05d3ad4be8eeb2daf379",
+      "1f89fb0e918298a60e4e619244a67627a226a16d",
+      "8ebf10f54a8675d5b361bf4ddb508831fbcdf9ac",
+      "745c4e3416c5ec657407b7ef1579a9798ecbc1d8",
+      "08131400f9d37a9788cb040a459c7f1959a2569e",
+      "832fce9cf78d94fa1772aefbbc77dadbd6b14e55",
+      "c5a1f395ace340a11a2769257c696faecedb470f",
+      "a548886d6f5adf3fc2e1d1b9bdb001dfd6227813",
+      "c1881346317d95864bde4869376b528f5546a77a",
+      "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "d7891fdb5bb6c0884f2d395433b335394d25d3da",
+      "f36f7ba6959d63482c7d9532a6c448ba0927c7bc",
+      "5f649aeadd5985feb288a340eb8bdce96f35ae61",
+      "b40cd7a556f1dbd71c8e459195ba1b9f477193a6",
+      "38fdaae86f96694426e83d61187a93a6c4c5de21",
+      "4fbd0c7df98d5ad355d89fd9907a705db296947f",
+      "32b0695a0b5b41562eac4a2c3033d7758104d896",
+      "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+      "511f0aecda214f6b5cd24060c869e52db4f5606a",
+      "af4784cdbdc057e9664c48dc3033f961f758d154",
+      "b7f21b4183434807a9fb1315e8b9e85f3d2e86e1",
+      "4e022705bb6e1870305b8384311ed0330f943eba",
+      "8d689d861e0c3ffda7193276d23931c9858fa23b",
+      "589d39e6e39a7017beb5e14091cdd7cb4752ea04",
+      "46311378ca1001e2e37085c66b56c6458999c975",
+      "97b111fb99570a0beacf8af9677d5db491fb956c",
+      "1f53dbb7b34b622ea68947f21635201d868cb665",
+      "aedf1534746862aa995b00f30dafd36a71a23d13",
+      "8a044805a18153baa739cd669d4ad964d24f3025",
+      "21df11d336afc1ca441b0b84357bb96d08884639",
+      "6be73ea2ea440de16bab758b4f9a8bcb8880b2ed",
+      "6c268010bb34198b89723f32738c968ea856de3e",
+      "3690b694da78f1512f64b0730aa15d147d622986",
+      "b45fc28bf5e6c50aeed01f4c3b23578495ee9957",
+      "c000e97dfd2a96623072749e6d1114f58047fd63",
+      "3d33174a7d2d50c80b666f86000c10c3aec736f3",
+      "3c0569bd8c6886a98c542acb7af2a330db1217d3",
+      "4f353d9d302b610d67b583f51f14a0971937a899",
+      "04811258b703cc6a865d82ca9b9dfcac4ece7e2c",
+      "34b51ed2ffc3bed04dc03c52c9259c1f27640ab9",
+      "82aa397c77bd1f26aefec0303d66e5ae4c6f29da",
+      "efb8a3a80181220351141cae2caec328cbb78b3c",
+      "3c5f3cccf670c3e34ccd343ea5405313c936b0dc"
+    ],
+    "hia": {
+      "protected_unique_nodes": 2009,
+      "protected_novel_overlap": [],
+      "manifest_fingerprints": [
+        {
+          "path": "hia-historical-preserve.json",
+          "sha256": "067b4864e4e8c48f40664d3850e455f6cb2751cfa1c66010df5cb49c47f7a1eb",
+          "entries": 955
+        },
+        {
+          "path": "hia-historical-known-nodes.json",
+          "sha256": "b5fb29c35cd8ea029581c33d897c6fb9a27c20e237fb813e9ce0ef7cae545f30",
+          "entries": 1627
+        },
+        {
+          "path": "hia-conservative-preserve.json",
+          "sha256": "6e3211c23eb23c55bf44cb96b4a9936d28391c63d93a62357c6f881427597182",
+          "entries": 896
+        }
+      ],
+      "ref_deletion_scope": "No branch names or remote refs were changed; future retirement must use fresh protected-ref and exact-tip checks."
+    },
+    "per_path_dispositions": [
+      {
+        "path": "codex-rs/hepta-neuron/examples/digits_head_compare.rs",
+        "original_blob": "04156745d34b059f611079feb3ab204a9bc4adc1",
+        "target_blob": "a750a1dc11710a2d8cf9ed403869c149ec65be66",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 11,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/examples/digits_head_compare.rs",
+        "byte_hashes_verified": true,
+        "decision": "retained with request identity adaptation",
+        "reason": "Complete difference is exactly two added SharedEncoderOutputV1 fields: request_id copied from the request and generation copied from the request. Existing model calculation, vector values, feature/input digests, limits, errors and assertions are unchanged. The reviewed shared Encoder owner validates both new fields before publishing its private immutable batch."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/examples/digits_kernel_router.rs",
+        "original_blob": "cbef309262bf73adadce7921612640423bd4286f",
+        "target_blob": "370d5c2fc2fe946d8d6821ab3547c013f0cbffd5",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 11,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/examples/digits_kernel_router.rs",
+        "byte_hashes_verified": true,
+        "decision": "retained with request identity adaptation",
+        "reason": "Complete difference is exactly two added SharedEncoderOutputV1 fields: request_id copied from the request and generation copied from the request. Existing model calculation, vector values, feature/input digests, limits, errors and assertions are unchanged. The reviewed shared Encoder owner validates both new fields before publishing its private immutable batch."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/examples/digits_kernel_router/encoder.rs",
+        "original_blob": "2cf235756f49f7f8bbbb7b1dbd720e621c53fb79",
+        "target_blob": "d7867fbef3ca6dae7db685a55f6325a3bc7e4092",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 11,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/examples/digits_kernel_router/encoder.rs",
+        "byte_hashes_verified": true,
+        "decision": "retained with request identity adaptation",
+        "reason": "Complete difference is exactly two added SharedEncoderOutputV1 fields: request_id copied from the request and generation copied from the request. Existing model calculation, vector values, feature/input digests, limits, errors and assertions are unchanged. The reviewed shared Encoder owner validates both new fields before publishing its private immutable batch."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/examples/digits_retention.rs",
+        "original_blob": "bf30573ba8da9afc85f2a3790003dfa88893b3fa",
+        "target_blob": "3543244e1b2a58dc56a9a0e1fda8f6d822e116c0",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 11,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/examples/digits_retention.rs",
+        "byte_hashes_verified": true,
+        "decision": "retained with request identity adaptation",
+        "reason": "Complete difference is exactly two added SharedEncoderOutputV1 fields: request_id copied from the request and generation copied from the request. Existing model calculation, vector values, feature/input digests, limits, errors and assertions are unchanged. The reviewed shared Encoder owner validates both new fields before publishing its private immutable batch."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/examples/digits_router.rs",
+        "original_blob": "aba5d12bcbbe93c66bee240b0bf004098b780e72",
+        "target_blob": "4fad3ff806581ba9d159c9c1c510fb8d2f15ac9c",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 11,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/examples/digits_router.rs",
+        "byte_hashes_verified": true,
+        "decision": "retained with request identity adaptation",
+        "reason": "Complete difference is exactly two added SharedEncoderOutputV1 fields: request_id copied from the request and generation copied from the request. Existing model calculation, vector values, feature/input digests, limits, errors and assertions are unchanged. The reviewed shared Encoder owner validates both new fields before publishing its private immutable batch."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_edge.rs",
+        "original_blob": "d13a14b19f6b29942ffb1916131de400ef8f52d5",
+        "target_blob": "e8cc82afc4142b38f06950fafd3ebecec43bfa28",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 11,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/src/cell_edge.rs",
+        "byte_hashes_verified": true,
+        "decision": "retained with request identity adaptation",
+        "reason": "Complete difference is exactly two added SharedEncoderOutputV1 fields: request_id copied from the request and generation copied from the request. Existing model calculation, vector values, feature/input digests, limits, errors and assertions are unchanged. The reviewed shared Encoder owner validates both new fields before publishing its private immutable batch."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_edge_selection.rs",
+        "original_blob": "5d57b08a8b405e3459b40aca92e2deea3b9488a3",
+        "target_blob": "6027ddc502353001af7c0ca68c521fd930275818",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 50,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/src/cell_edge_selection.rs",
+        "byte_hashes_verified": true,
+        "decision": "retained with complete-input preflight",
+        "reason": "Original topology/price/fitter logic remains. Added preflight validates every borrowed row identity, source, duplicate row ID, target shape/range and input shape/range before creating a factory or doing physical encoding. Relu upstream artifact size is checked before copying. Direct topology does not consume that artifact. The original ActionAndValue target width remains action_width+1; no implicit ActionOnly conversion occurs."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs",
+        "original_blob": "7a9d7c036fa7e2ab39336b38b2028028c208f1d0",
+        "target_blob": "3fe6e29664b9ab32505429f2d774b104aec6c8bb",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 75,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs",
+        "byte_hashes_verified": true,
+        "decision": "original tests retained; coverage additive",
+        "reason": "Original 244 lines are unchanged; 69 lines add late malformed-row and oversize artifact cases with factory/call/fit accounting. No original assertion or test is deleted."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_edge_tests.rs",
+        "original_blob": "404e681b5f4b95de986926a6aca479ca129213e6",
+        "target_blob": "0e951f6ea23bc97de01bcb445639b4cee8cc5014",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 11,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/src/cell_edge_tests.rs",
+        "byte_hashes_verified": true,
+        "decision": "retained with request identity adaptation",
+        "reason": "Complete difference is exactly two added SharedEncoderOutputV1 fields: request_id copied from the request and generation copied from the request. Existing model calculation, vector values, feature/input digests, limits, errors and assertions are unchanged. The reviewed shared Encoder owner validates both new fields before publishing its private immutable batch."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_artifact_tests.rs",
+        "original_blob": "58253e7914ef920be936dfb0adc93dfccffcaf48",
+        "target_blob": "1fb5297379082b2f3e01facda6367ce7d89f6aeb",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 11,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/src/cell_head_artifact_tests.rs",
+        "byte_hashes_verified": true,
+        "decision": "retained with request identity adaptation",
+        "reason": "Complete difference is exactly two added SharedEncoderOutputV1 fields: request_id copied from the request and generation copied from the request. Existing model calculation, vector values, feature/input digests, limits, errors and assertions are unchanged. The reviewed shared Encoder owner validates both new fields before publishing its private immutable batch."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_retention_tests.rs",
+        "original_blob": "192545a1c6b2efce0362644a7b68429097713e96",
+        "target_blob": "050cb5a75271e888e7cdfb1d35dc3cc8eeb0eda2",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 11,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/src/cell_head_retention_tests.rs",
+        "byte_hashes_verified": true,
+        "decision": "retained with request identity adaptation",
+        "reason": "Complete difference is exactly two added SharedEncoderOutputV1 fields: request_id copied from the request and generation copied from the request. Existing model calculation, vector values, feature/input digests, limits, errors and assertions are unchanged. The reviewed shared Encoder owner validates both new fields before publishing its private immutable batch."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+        "original_blob": "2cfb141575b66b2def5d7779d38adc9c28a8cb03",
+        "target_blob": "cf02e265626b5677796f86f569d16b6558987222",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 178,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+        "byte_hashes_verified": true,
+        "decision": "legacy objective preserved; explicit new objectives added",
+        "reason": "fit_cell_head_ridge and retained fitting select ActionAndValue. TargetChannels::count remains action_width+1, accepts keeps the same length and Q24-range checks, fit_profile returns the original CELL_HEAD_RIDGE_PROFILE_V1 and samples_domain returns the original hepta.cell-head-ridge.samples.v1. Original sample tuple hashing, numerical solver, parent regularization, budgets, frozen uncertainty/abstain state and adjacent generation logic remain. The ActionOnly path is separately named/domain-separated and never synthesizes a missing value label."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_ridge_tests.rs",
+        "original_blob": "08c844f0a3a53cc5b719b5fc3c96763a38358437",
+        "target_blob": "f12b833a4e47cff245187511b0e8b59059a06bbe",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 23,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/src/cell_head_ridge_tests.rs",
+        "byte_hashes_verified": true,
+        "decision": "original assertions retained; explicit-profile tests connected",
+        "reason": "Existing test changes only echo request_id and generation from the request. Two module declarations connect ActionOnly and profile-composition tests. These demonstrate that numerically equal artifacts do not imply equal objective, plan, training or certificate identity; no original legacy test is removed."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_update.rs",
+        "original_blob": "f986fb28602866549baf89d28e77a54ef0b1d814",
+        "target_blob": "ebf824b76fd55f5a1f2326dbae3d4c58c415c818",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 246,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/src/cell_head_update.rs",
+        "byte_hashes_verified": true,
+        "decision": "legacy proposal/replay preserved with explicit observation receipts",
+        "reason": "Complete check_request body and complete request fingerprint serialization are byte-identical to original. Legacy route still calls fit_cell_head_ridge; changed parameter loop covers the same action+value rows; uncertainty/abstain checks and non-authorizing candidate remain. New ActionOnly route separately freezes value. Original replay of success/NoUpdate/error and conflict rejection remain; stored receipt now preserves timing and attempted-call prefixes even when elapsed conversion fails. Receipt cannot grant authority or replace the caller's admission checks."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_update_data.rs",
+        "original_blob": "e5643a8b7b4f77e877fe29b594bc87a098fe4553",
+        "target_blob": "b8c15268c705c7e3eac14ebc43350dd6d7a967ba",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 167,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/src/cell_head_update_data.rs",
+        "byte_hashes_verified": true,
+        "decision": "legacy masks/domains preserved; raw encoder binding superseded",
+        "reason": "Legacy constructor explicitly chooses ActionAndValue, original dense-head dataset domain, definition semantic digest, parent artifact digest and definition bundle identity. This yields the same action+value scalar mask names/order and solver/retention bounds. Parent, training and paired retention batches must carry actual adjacent generations and equal input/features; training/retention identity separation remains. Runtime-backed heads now require the composite Encoder/tokenizer/preprocessor/normalization/quantization/width identity reviewed in #8373. Old raw-encoder-bound runtime artifacts are intentionally not claimed compatible; standalone opaque SharedEncoderOwnerV1::new remains available for the historical research examples."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_head_update_tests.rs",
+        "original_blob": "b23eddb09153fbc623f2de2ecb6a9d947472434f",
+        "target_blob": "93da1cf748df3990018d69ef56f3e89b49e448fb",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 268,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/src/cell_head_update_tests.rs",
+        "byte_hashes_verified": true,
+        "decision": "original regressions retained and adapted to composite feature identity",
+        "reason": "Original success, budgets, conflicts, deadlines and parent-immutability assertions remain; fixture produces heads through the canonical runtime feature-space digest. New cases reject mismatched feature context in each training/retention placement, validate cold readback, preserve NoUpdate/error attempt receipts and ensure preflight refusals leave no admitted attempt. Original direct-fit deadline assertion only adapts to the added call counter and adds a zero-attempt assertion."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+        "original_blob": "142780ebfd4025a87197eec06651e29b65842b38",
+        "target_blob": "2807a61ca0345820f3ff1f3a43f1812129d2d4e7",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 18,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/branch-audit/cohort7924-current-source/codex-rs/hepta-neuron/src/cell_journal.rs",
+        "byte_hashes_verified": true,
+        "decision": "original journal implementation retained in current main",
+        "reason": "Only witnessed checkpoint export and historical checkpoint module/reexports are added. Original journal magic, encoding, admission, replay, write and recovery implementation is unchanged."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+        "original_blob": "8e2da640dd33e8a480413878dc8d929e30663d1b",
+        "target_blob": "13df406714426008ccfa5a38f9f29edea45c93f9",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 13,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/branch-audit/cohort7924-current-source/codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+        "byte_hashes_verified": true,
+        "decision": "original journal tests retained; test modules additive",
+        "reason": "Only export/history test module declarations are added; no original test or assertion changes."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "original_blob": "1c80443e058c371bf1982567f4dbad48569e3019",
+        "target_blob": "2bf8d3f05316abc6aa885cfdce29991e6a2b5db4",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 224,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/repo-audit/pr8373-source/codex-rs/hepta-neuron/src/lib.rs",
+        "byte_hashes_verified": true,
+        "decision": "all novel modules and exports retained",
+        "reason": "All 113 added lines from all seven novel lib-changing commits are present in the reviewed target. Current target additionally exposes newer reviewed modules. The removed canonical_checkpoint_v1 reexport was inherited and is untouched by the 44-node cohort; current main still implements that helper with pub(crate) visibility and exposes the supported checkpoint encode/decode API. Reintroducing the stale public reexport would conflict with current visibility."
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/sparse.rs",
+        "original_blob": "d9ae5d813c10363dd2747745d1501b382a74c4c5",
+        "target_blob": "3c391f0c8a8ca3249f4e0028713ff15befbeeb28",
+        "mode": "100644",
+        "target_mode": "100644",
+        "diff_lines": 52,
+        "target_source_path": "/workspace/scratch/7e58851b46c3/branch-audit/cohort7924-current-source/codex-rs/hepta-neuron/src/sparse.rs",
+        "byte_hashes_verified": true,
+        "decision": "original sparse calculation retained with runtime-context evidence",
+        "reason": "Adds private projection_count, initialized to zero and updated from the actual projection loop, plus a private matches_runtime_context comparison. Existing matches_context still checks digest/config/scope/objective and delegates with its own stored predecessor/count. Existing tick arithmetic, receipt construction, digest encoding and journal wire fields are unchanged by the complete diff."
+      }
+    ],
+    "legacy_static_relations": {
+      "complete_request_fingerprint_serialization_unchanged": true,
+      "complete_check_request_unchanged": true,
+      "all_113_novel_lib_lines_still_present": true,
+      "novel_lib_added_lines": 113,
+      "novel_lib_removed_lines": [],
+      "canonical_checkpoint_reexport_not_introduced_or_removed_in_cohort": true,
+      "kernel_router_example_includes_encoder_module": true,
+      "encoder_tests_remain": true
+    },
+    "admission_revalidation": {
+      "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+      "status": "The original file is one of the 17 present exact-main Rust files; current source was independently read.",
+      "before_learner": "Fresh owner snapshot checks scope, definition digest, bundle, generation adjacency and source frontier; bounded unique mask and budgets are verified before proposing.",
+      "after_learner": "A second owner snapshot must retain scope, definition digest, source frontier and writer epoch. Returned candidates are rebound to request IDs/digests/generation, changed-parameter subset, resource bounds and denied authority.",
+      "replay": "The learner's immutable cached result does not bypass either external owner snapshot on propose_cell_update. Direct trait result remains only a denied-authority proposal, as before."
+    },
+    "deleted_historical_wrapper": {
+      "commit": "aedf1534746862aa995b00f30dafd36a71a23d13",
+      "path": "codex-rs/hepta-neuron/tests/kernel_router_encoder.rs",
+      "blob": "d4dac0061b2d3ef56c9f54903e2b319b868dd2db",
+      "removed_lines": 3,
+      "disposition": "No unique implementation or assertion: comment plus path include and module declaration. Original cohort deliberately replaced it with the complete digits_kernel_router example, which still includes the same encoder.rs as mod kernel. The encoder.rs test module and encoder/calibrated test source remain present. No duplicate temporary wrapper restoration is needed.",
+      "evidence": "cohort7924-lib-and-wrapper-evidence.json"
+    },
+    "supporting_files": [
+      "cohort7924-independent-blob-verification.json",
+      "cohort7924-independent-rust-deltas.patch",
+      "cohort7924-legacy-static-relations.json",
+      "cohort7924-lib-and-wrapper-evidence.json",
+      "cohort7924-target-neuron-subtree-proof.json",
+      "../branch-audit/cohort7924-final-tree-entries.json"
+    ],
+    "tests_or_runtime_executed": false,
+    "remote_mutations_performed": false,
+    "limitations": [
+      "This is a semantic source-retention review, not a fresh native execution or exact future merge-tree CI result.",
+      "The current raw-runtime Encoder binding is intentionally stronger than donor's; binary acceptance of old raw-identity artifacts is not promised.",
+      "No approval is extended to additional donor parents, altered Rust blobs, old CI workflow reactivation, or unreviewed archived executable payloads."
+    ]
+  },
+  "independent_peer_review_original_sha256": "85bacd51d27c0f32558626c506c2a76fa06f6da8f0c46154a51310b6501ff9f3",
+  "root_candidate_validation": {
+    "generated_at_utc": "2026-12-11T05:47:08.162304+00:00",
+    "all_81_original_asset_bytes_verified": true,
+    "original_asset_git_entries_verified": true,
+    "all_80_restoration_destinations_absent_in_base": true,
+    "all_53_Rust_dispositions_verified_against_base": true,
+    "real_original_ancestry_required": true,
+    "protected_unique_nodes": 2009,
+    "all_parent_novel_nodes": 47,
+    "protected_overlap": [],
+    "all_33_live_refs_unchanged_at_publication_preparation": true,
+    "new_Rust_native_tests_executed": false
+  }
+}

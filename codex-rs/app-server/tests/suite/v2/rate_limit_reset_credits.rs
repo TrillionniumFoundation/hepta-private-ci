@@ -34,7 +34,7 @@ const INTERNAL_ERROR_CODE: i64 = -32603;
 
 #[tokio::test]
 async fn consume_rate_limit_reset_credit_requires_chatgpt_auth() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = initialized_app_server(codex_home.path()).await?;
 
     let consume_id = mcp
@@ -274,7 +274,7 @@ async fn consume_timeout_releases_account_auth_queue() -> Result<()> {
 }
 
 async fn chatgpt_test_context() -> Result<(TempDir, MockServer)> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_chatgpt_auth(
         codex_home.path(),
         ChatGptAuthFixture::new("chatgpt-token")

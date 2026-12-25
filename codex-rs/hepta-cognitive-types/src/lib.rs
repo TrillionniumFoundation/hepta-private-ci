@@ -5,16 +5,27 @@
 
 #![forbid(unsafe_code)]
 
+pub mod consumer;
 pub mod consumer_adapters;
 pub mod contract;
 pub mod hnmf;
 pub mod hnmf_learning;
 pub mod lane_c;
-mod memory_cell;
+// Preserve both the root projection API and historical shadow namespace.
+pub mod memory_cell;
+mod memory_cell_projection;
+mod memory_cell_shadow;
 mod memory_cell_values;
 mod memory_inventory;
 mod memory_inventory_values;
+pub mod registry;
+/// Original Source16d adapters, returning Source16d diagnostics.
+pub mod source16d_consumer_adapters;
+/// Original Source16d contract profile; the default contract module remains Current.
+pub mod source16d_contract;
+pub mod strict;
 pub mod wire;
+pub mod write_receipt;
 
 pub use memory_cell::MemoryOperationV1;
 pub use memory_cell::MemoryPredictionKindV1;
@@ -23,6 +34,22 @@ pub use memory_cell::MemoryReadoutV1;
 pub use memory_cell::MemoryRequestV1;
 pub use memory_cell::decode_memory_readout_v1;
 pub use memory_cell::decode_memory_request_v1;
+pub use memory_cell_projection::MAX_MEMORY_CELL_ACTIVE_CELLS;
+pub use memory_cell_projection::MAX_MEMORY_CELL_MODALITIES;
+pub use memory_cell_projection::MAX_MEMORY_CELL_POPULATIONS;
+pub use memory_cell_projection::MAX_MEMORY_CELL_STATE_BYTES;
+pub use memory_cell_projection::MAX_MEMORY_CELL_TRANSIENT_BYTES;
+pub use memory_cell_projection::MEMORY_CELL_MANIFEST_SCHEMA_VERSION;
+pub use memory_cell_projection::MEMORY_CELL_RECEIPT_SCHEMA_VERSION;
+pub use memory_cell_projection::MEMORY_CELL_SPLIT_CHILDREN;
+pub use memory_cell_projection::MEMORY_CELL_SPLIT_SCHEMA_VERSION;
+pub use memory_cell_projection::MEMORY_CELL_TICK_SCHEMA_VERSION;
+pub use memory_cell_projection::MemoryCellManifestV1;
+pub use memory_cell_projection::MemoryCellRoleV1;
+pub use memory_cell_projection::MemoryCellSplitProposalV1;
+pub use memory_cell_projection::MemoryCellStatusV1;
+pub use memory_cell_projection::MemoryCellTickInputV1;
+pub use memory_cell_projection::MemoryCellTickReceiptV1;
 pub use memory_cell_values::MemoryCellKindV1;
 pub use memory_cell_values::execute_memory_cell_program_v1;
 pub use memory_cell_values::validate_memory_cell_value_v1;
@@ -280,3 +307,15 @@ mod tests;
 #[cfg(test)]
 #[path = "contract_tests.rs"]
 mod contract_tests;
+
+#[cfg(test)]
+#[path = "hardening_tests.rs"]
+mod hardening_tests;
+
+#[cfg(test)]
+#[path = "consumer_tests.rs"]
+mod consumer_tests;
+
+#[cfg(test)]
+#[path = "contract_profile_boundary_tests.rs"]
+mod contract_profile_boundary_tests;

@@ -331,3 +331,7 @@ fn terminal(
 #[cfg(test)]
 #[path = "hmi_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "hmi_source16d_tests.rs"]
+mod source16d_tests;

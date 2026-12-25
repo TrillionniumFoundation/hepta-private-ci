@@ -128,6 +128,9 @@ use codex_exec_server::CODEX_EXEC_SERVER_NOISE_CHATGPT_ACCOUNT_ID_ENV_VAR;
 use codex_exec_server::CODEX_EXEC_SERVER_NOISE_ENVIRONMENT_ID_ENV_VAR;
 use codex_exec_server::CODEX_EXEC_SERVER_NOISE_REGISTRY_URL_ENV_VAR;
 use codex_exec_server::CODEX_EXEC_SERVER_URL_ENV_VAR;
+use codex_login::CODEX_ACCESS_TOKEN_ENV_VAR;
+use codex_login::CODEX_API_KEY_ENV_VAR;
+use codex_login::OPENAI_API_KEY_ENV_VAR;
 use codex_login::default_client::CODEX_INTERNAL_ORIGINATOR_OVERRIDE_ENV_VAR;
 use core_test_support::is_remote_test_environment;
 use core_test_support::test_codex::TestEnv;
@@ -145,6 +148,15 @@ use crate::json_logging::JsonLogCapture;
 use crate::local_websocket_exec_server::LocalWebsocketExecServer;
 use crate::rpc_delay::WebsocketDelayInterposer;
 
+#[derive(Debug)]
+enum StdioStage {
+    Idle,
+    WritePayload,
+    WriteDelimiter,
+    FlushStdin,
+    ReadStdout,
+}
+
 pub struct TestAppServer {
     next_request_id: AtomicI64,
     /// Retain this child process until the client is dropped. The Tokio runtime
@@ -154,9 +166,11 @@ pub struct TestAppServer {
     process: Child,
     stdin: Option<ChildStdin>,
     stdout: BufReader<ChildStdout>,
+    stdio_stage: StdioStage,
     pending_messages: VecDeque<JSONRPCMessage>,
     auto_env: Option<TestEnv>,
     json_logs: JsonLogCapture,
+    initialization_phase: &'static str,
     // Fields drop in declaration order. Tear down the delayed child before
     // removing an owned CODEX_HOME that may still be its cwd on Windows.
     _delayed_exec_server: Option<(LocalWebsocketExecServer, WebsocketDelayInterposer)>,
@@ -181,6 +195,8 @@ impl TestAppServer {
             codex_home: None,
             environment: TestAppServerEnvironment::Auto,
             program: None,
+            #[cfg(windows)]
+            elevated_windows_sandbox: false,
             env_overrides: Vec::new(),
             args: vec![DISABLE_PLUGIN_STARTUP_TASKS_ARG.to_string()],
             exec_server_delay: None,
@@ -189,6 +205,26 @@ impl TestAppServer {
 
     pub async fn wait_for_exit(&mut self) -> std::io::Result<ExitStatus> {
         self.process.wait().await
+    }
+
+    /// Reports fixed fixture stages only after an existing timeout has elapsed.
+    /// This polls child status without waiting, retrying, or changing the error.
+    pub fn report_timeout(&mut self, stage: &'static str) {
+        let stdio_stage = &self.stdio_stage;
+        match self.process.try_wait() {
+            Ok(None) => eprintln!(
+                "app_server_timeout stage={stage} stdio={stdio_stage:?} child=not_exited_at_poll"
+            ),
+            Ok(Some(status)) => eprintln!(
+                "app_server_timeout stage={stage} stdio={stdio_stage:?} child=exited code={:?}",
+                status.code()
+            ),
+            Err(error) => eprintln!(
+                "app_server_timeout stage={stage} stdio={stdio_stage:?} child=status_error kind={:?} raw_os_error={:?}",
+                error.kind(),
+                error.raw_os_error()
+            ),
+        }
     }
 
     /// Closes stdio and waits for app-server's graceful thread teardown to finish.
@@ -256,6 +292,15 @@ impl TestAppServer {
             codex_home.join("managed_config.toml"),
         );
         cmd.env_remove(CODEX_INTERNAL_ORIGINATOR_OVERRIDE_ENV_VAR);
+        // Only test-supplied credentials may reach this child. A fresh CODEX_HOME
+        // does not prevent the login manager from reading host credentials.
+        for key in [
+            CODEX_ACCESS_TOKEN_ENV_VAR,
+            CODEX_API_KEY_ENV_VAR,
+            OPENAI_API_KEY_ENV_VAR,
+        ] {
+            cmd.env_remove(key);
+        }
         cmd.args(args);
 
         for (k, v) in env_overrides {
@@ -311,14 +356,26 @@ impl TestAppServer {
             process,
             stdin: Some(stdin),
             stdout,
+            stdio_stage: StdioStage::Idle,
             pending_messages: VecDeque::new(),
             auto_env: None,
             json_logs,
+            initialization_phase: "not_started",
             _delayed_exec_server: None,
             _attribution_settings_server: None,
             _owned_install_dir: None,
             _owned_codex_home: None,
         })
+    }
+
+    /// Snapshots startup state after a caller's existing initialization timeout.
+    pub fn initialization_timeout_context(&mut self) -> String {
+        let pid = self.process.id();
+        let child_status = self.process.try_wait();
+        format!(
+            "timed out waiting for app-server initialization; phase={}; pid={pid:?}; child_status={child_status:?}",
+            self.initialization_phase
+        )
     }
 
     /// Performs the initialization handshake with the MCP server.
@@ -344,6 +401,7 @@ impl TestAppServer {
         self.initialize_with_capabilities(
             client_info,
             Some(InitializeCapabilities {
+                process_indeterminate: true,
                 experimental_api: true,
                 ..Default::default()
             }),
@@ -368,7 +426,9 @@ impl TestAppServer {
         params: InitializeParams,
     ) -> anyhow::Result<JSONRPCMessage> {
         let params = Some(serde_json::to_value(params)?);
+        self.initialization_phase = "write_initialize";
         let request_id = self.send_request("initialize", params).await?;
+        self.initialization_phase = "read_initialize_response";
         let message = self.read_jsonrpc_message().await?;
         match message {
             JSONRPCMessage::Response(response) => {
@@ -381,8 +441,10 @@ impl TestAppServer {
                 }
 
                 // Send notifications/initialized to ack the response.
+                self.initialization_phase = "write_initialized";
                 self.send_notification(ClientNotification::Initialized)
                     .await?;
+                self.initialization_phase = "initialized";
 
                 Ok(JSONRPCMessage::Response(response))
             }
@@ -1615,15 +1677,21 @@ impl TestAppServer {
             anyhow::bail!("mcp stdin closed");
         };
         let payload = serde_json::to_string(&message)?;
+        self.stdio_stage = StdioStage::WritePayload;
         stdin.write_all(payload.as_bytes()).await?;
+        self.stdio_stage = StdioStage::WriteDelimiter;
         stdin.write_all(b"\n").await?;
+        self.stdio_stage = StdioStage::FlushStdin;
         stdin.flush().await?;
+        self.stdio_stage = StdioStage::Idle;
         Ok(())
     }
 
     async fn read_jsonrpc_message(&mut self) -> anyhow::Result<JSONRPCMessage> {
         let mut line = String::new();
+        self.stdio_stage = StdioStage::ReadStdout;
         self.stdout.read_line(&mut line).await?;
+        self.stdio_stage = StdioStage::Idle;
         let message = serde_json::from_str::<JSONRPCMessage>(&line)?;
         eprintln!("read message from stdout: {message:?}");
         Ok(message)
@@ -1840,6 +1908,8 @@ pub struct TestAppServerBuilder {
     codex_home: Option<PathBuf>,
     environment: TestAppServerEnvironment,
     program: Option<PathBuf>,
+    #[cfg(windows)]
+    elevated_windows_sandbox: bool,
     env_overrides: Vec<(String, Option<String>)>,
     args: Vec<String>,
     exec_server_delay: Option<Duration>,
@@ -1866,6 +1936,16 @@ impl TestAppServerBuilder {
     /// Uses this app-server binary instead of the standard test binary.
     pub fn with_program(mut self, program: &Path) -> Self {
         self.program = Some(program.to_path_buf());
+        self
+    }
+
+    /// Selects the dedicated-account backend for this Windows test and stages
+    /// its real helpers beside the actual app-server executable.
+    #[cfg(windows)]
+    pub fn with_elevated_windows_sandbox(mut self) -> Self {
+        self.elevated_windows_sandbox = true;
+        self.args
+            .extend(["-c".to_owned(), "windows.sandbox=\"elevated\"".to_owned()]);
         self
     }
 
@@ -1931,7 +2011,10 @@ impl TestAppServerBuilder {
         timeout: Duration,
     ) -> anyhow::Result<TestAppServer> {
         let mut server = self.build().await?;
-        tokio::time::timeout(timeout, server.initialize()).await??;
+        tokio::time::timeout(timeout, server.initialize())
+            .await
+            .inspect_err(|_| server.report_timeout("initialize"))
+            .with_context(|| server.initialization_timeout_context())??;
         Ok(server)
     }
 
@@ -1942,6 +2025,8 @@ impl TestAppServerBuilder {
             codex_home,
             environment,
             program,
+            #[cfg(windows)]
+            elevated_windows_sandbox,
             mut env_overrides,
             args,
             exec_server_delay,
@@ -1949,7 +2034,7 @@ impl TestAppServerBuilder {
         let (codex_home, owned_codex_home) = match codex_home {
             Some(codex_home) => (codex_home, None),
             None => {
-                let owned_codex_home = TempDir::new()?;
+                let owned_codex_home = crate::create_codex_home()?;
                 (
                     owned_codex_home.path().to_path_buf(),
                     Some(owned_codex_home),
@@ -2105,6 +2190,48 @@ impl TestAppServerBuilder {
                 std::fs::hard_link(source, destination)
                     .or_else(|_| std::fs::copy(source, destination).map(|_| ()))
                     .with_context(|| format!("stage executable {}", source.display()))?;
+            }
+            program = staged_program;
+            owned_install_dir = Some(install_dir);
+        }
+        #[cfg(windows)]
+        if elevated_windows_sandbox {
+            // The sandbox resolves helpers from current_exe(), not a stored
+            // runtime path. Launch the staged program itself and retain its
+            // directory until this same server is shut down.
+            let requires_filesystem_helper = owned_install_dir.is_none();
+            let install_dir = match owned_install_dir.take() {
+                Some(directory) => directory,
+                None => match std::env::var_os("TEST_TMPDIR") {
+                    Some(test_tmpdir) => TempDir::new_in(test_tmpdir)?,
+                    None => TempDir::new()?,
+                },
+            };
+            let staged_program = install_dir.path().join(
+                program
+                    .file_name()
+                    .context("app-server executable should have a filename")?,
+            );
+            if program != staged_program {
+                std::fs::hard_link(&program, &staged_program)
+                    .or_else(|_| std::fs::copy(&program, &staged_program).map(|_| ()))?;
+            }
+            for helper in ["codex-command-runner", "codex-windows-sandbox-setup"] {
+                let source = codex_utils_cargo_bin::cargo_bin(helper)?;
+                let destination = install_dir.path().join(format!("{helper}.exe"));
+                std::fs::hard_link(&source, &destination)
+                    .or_else(|_| std::fs::copy(&source, &destination).map(|_| ()))
+                    .with_context(|| format!("stage Windows sandbox helper {helper}"))?;
+            }
+            if requires_filesystem_helper {
+                let filesystem_helper = codex_utils_cargo_bin::find_resource!(
+                    "../../codex-resources/codex-fs-helper.exe"
+                )
+                .context("locate the packaged Windows filesystem helper")?;
+                let destination = install_dir.path().join("codex-fs-helper.exe");
+                std::fs::hard_link(&filesystem_helper, &destination)
+                    .or_else(|_| std::fs::copy(&filesystem_helper, &destination).map(|_| ()))
+                    .context("stage Windows filesystem helper")?;
             }
             program = staged_program;
             owned_install_dir = Some(install_dir);

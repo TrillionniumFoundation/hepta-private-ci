@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.native-owner-residual54.source-retention.v1",
+  "base_commit": "a0599e9d82531ba1b48f8966e7bab49476918674",
+  "base_root_tree": "f7ef4b237f050d1aa11a1471ddd69b0df24b3d7c",
+  "base_codex_rs_tree": "d91c5a97df2575cb9c013652e58b0ceda06b5f6c",
+  "original_changes": [
+    {
+      "commit": "b1785f328b5a99da77b50b1e8ffd09023b7959e2",
+      "subject": "ci(agentd): qualify the canonical BUILD-order source without changing gates",
+      "parents": [
+        "e4bf91b21e212c2a5f8ac2b6ab5ec480860bb55d",
+        "334edfbecaeb394de846bf1a535a85ba4c63f0d4"
+      ],
+      "file": {
+        "path": "codex-rs/hepta-agentd/BUILD.bazel",
+        "status": "modified",
+        "sha": "555b7a3bbc2b7cb17a1edf39377ee5933d3ee0a7",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "patch": "@@ -14,8 +14,8 @@ _UNIT_TEST_DEPENDENCIES = {\n codex_rust_crate(\n     name = \"hepta-agentd\",\n     crate_name = \"codex_hepta_agentd\",\n-    integration_test_timeout = \"long\",\n     integration_compile_data_extra = [\"src/dev_memory_owner_protocol.rs\"],\n+    integration_test_timeout = \"long\",\n     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.\n     integration_test_use_workspace_launcher = True,\n     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,"
+      }
+    },
+    {
+      "commit": "e9beeebc6d685d8a2f5beb528886ee800d1d4631",
+      "subject": "test(agentd): qualify dev owner RPC with complete package and same-binary cross-UID controls",
+      "parents": [
+        "8c2aff140e7d5bdffe1aaa4f497669e5ad263d69"
+      ],
+      "file": {
+        "path": "codex-rs/.config/nextest.toml",
+        "status": "modified",
+        "sha": "5f9d26add0f2f7fafe4254c794b46d841e43ec7a",
+        "additions": 3,
+        "deletions": 0,
+        "changes": 3,
+        "patch": "@@ -11,6 +11,9 @@ path = \"junit.xml\"\n [profile.local]\n inherits = \"default\"\n \n+[profile.local.junit]\n+path = \"junit.xml\"\n+\n [test-groups.app_server_protocol_codegen]\n max-threads = 1\n "
+      }
+    },
+    {
+      "commit": "f69cb2edb2cee6145dd4f6c99dd5ec8a4ba2d5fa",
+      "subject": "test: qualify exact dev Memory owner with complete original Agentd inventory",
+      "parents": [
+        "9b4818f8561d48cb6e16ef30d59c4ddad1bcf1ab"
+      ],
+      "file": {
+        "path": "codex-rs/.config/nextest.toml",
+        "status": "modified",
+        "sha": "5f9d26add0f2f7fafe4254c794b46d841e43ec7a",
+        "additions": 3,
+        "deletions": 0,
+        "changes": 3,
+        "patch": "@@ -11,6 +11,9 @@ path = \"junit.xml\"\n [profile.local]\n inherits = \"default\"\n \n+[profile.local.junit]\n+path = \"junit.xml\"\n+\n [test-groups.app_server_protocol_codegen]\n max-threads = 1\n "
+      }
+    },
+    {
+      "commit": "fe0f0f58a22e9a96375501eb5b5993bcb9a4cdb5",
+      "subject": "test(skills): isolate missing project-root marker fixture",
+      "parents": [
+        "32b0695a0b5b41562eac4a2c3033d7758104d896"
+      ],
+      "file": {
+        "path": ".codespellignore",
+        "status": "modified",
+        "sha": "60e13f6c7448134d963aef7a18559eec6a2adcb6",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "patch": "@@ -10,3 +10,4 @@ TE\n WRONLY\n atleast\n atmost\n+reencode"
+      }
+    },
+    {
+      "commit": "fe0f0f58a22e9a96375501eb5b5993bcb9a4cdb5",
+      "subject": "test(skills): isolate missing project-root marker fixture",
+      "parents": [
+        "32b0695a0b5b41562eac4a2c3033d7758104d896"
+      ],
+      "file": {
+        "path": "codex-rs/ext/skills/src/host_roots_tests.rs",
+        "status": "modified",
+        "sha": "0b60294f7ef1fb357ce047e39be0a76e7b2e6795",
+        "additions": 36,
+        "deletions": 1,
+        "changes": 37,
+        "patch": "@@ -406,13 +406,48 @@ async fn repo_ancestry_without_project_marker_does_not_walk_parents() {\n     fs::create_dir_all(outer.join(\".agents/skills\")).expect(\"create outer skills\");\n     fs::create_dir_all(cwd.join(\".agents/skills\")).expect(\"create cwd skills\");\n \n-    let roots = repo_agents_skill_roots(Some(Arc::clone(&LOCAL_FS)), &stack(Vec::new()), &cwd)\n+    // A host ancestor may itself be a checkout. Use an absent, fixture-owned\n+    // marker so that this case actually exercises the missing-marker path.\n+    let marker = format!(\n+        \".missing-project-root-{}\",\n+        temp_dir\n+            .path()\n+            .file_name()\n+            .expect(\"temporary root name\")\n+            .to_string_lossy()\n+    );\n+    for ancestor in cwd.ancestors() {\n+        assert!(\n+            !ancestor.join(&marker).as_path().exists(),\n+            \"fixture marker must be absent from every ancestor\"\n+        );\n+    }\n+    let marker_config = toml::Value::Table(toml::map::Map::from_iter([(\n+        \"project_root_markers\".to_string(),\n+        toml::Value::Array(vec![toml::Value::String(marker.clone())]),\n+    )]));\n+    let config_stack = stack(vec![ConfigLayerEntry::new(\n+        ConfigLayerSource::SessionFlags,\n+        marker_config,\n+    )]);\n+    let roots = repo_agents_skill_roots(Some(Arc::clone(&LOCAL_FS)), &config_stack, &cwd)\n         .await\n         .into_iter()\n         .map(|root| root.path)\n         .collect::<Vec<_>>();\n \n     assert_eq!(roots, vec![cwd.join(\".agents/skills\")]);\n+\n+    fs::write(outer.join(&marker), \"owned fixture project root\\n\").expect(\"create fixture marker\");\n+    let marked_roots = repo_agents_skill_roots(Some(Arc::clone(&LOCAL_FS)), &config_stack, &cwd)\n+        .await\n+        .into_iter()\n+        .map(|root| root.path)\n+        .collect::<Vec<_>>();\n+    assert_eq!(\n+        marked_roots,\n+        vec![outer.join(\".agents/skills\"), cwd.join(\".agents/skills\")]\n+    );\n }\n \n #[tokio::test]"
+      }
+    }
+  ],
+  "current_preimages": [
+    {
+      "path": "codex-rs/ext/skills/src/host_roots_tests.rs",
+      "bytes": 23362,
+      "sha256": "9ea950e0e4cfd1d6046deb465d10c40539843e68a9f0243a76ee85e1235f73ad",
+      "git_blob": "1183883677e004dacb01433d9953701c0a086b00",
+      "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/cohort7931-residual-current-base/codex-rs/ext/skills/src/host_roots_tests.rs"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "bytes": 6124,
+      "sha256": "14d67638de58a28130c7883ddd4ee3e94332423cf5b21f8bfd1ffa62bb4b7e08",
+      "git_blob": "968120362d118248485fa4facc1e84e2c4729ce1",
+      "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/cohort7931-residual-current-base/codex-rs/hepta-agentd/BUILD.bazel"
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "bytes": 5681,
+      "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+      "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138",
+      "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/cohort7931-residual-current-base/codex-rs/.config/nextest.toml"
+    },
+    {
+      "path": ".github/blob-size-allowlist.txt",
+      "bytes": 1371,
+      "sha256": "cb4bad001618bea6332e0c46328ba5aa65ddaf0d102f27862422c09c120ac338",
+      "git_blob": "75d5c13bf093e3fb6ced33be35a39b97bda22995",
+      "local_copy": "/workspace/scratch/7e58851b46c3/repo-audit/cohort7931-residual-current-base/.github/blob-size-allowlist.txt"
+    }
+  ],
+  "dispositions": [
+    {
+      "path": "codex-rs/ext/skills/src/host_roots_tests.rs",
+      "action": "Add the already-qualified original custom SessionFlags marker positive control as an independent sibling, retaining every current test.",
+      "expected_preimage": "1183883677e004dacb01433d9953701c0a086b00",
+      "postimage": "19ea54cc003af475277835ea78b3ac8f2edc8ac2"
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "action": "Retain current byte-exact file; original profile.local.junit path=junit.xml is already present.",
+      "current_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "action": "Retain current byte-exact file; the original attribute ordering adjustment is already represented and introduces no further build behavior.",
+      "current_blob": "968120362d118248485fa4facc1e84e2c4729ce1"
+    },
+    {
+      "path": ".codespellignore",
+      "action": "Retain current byte-exact file, including original reencode word.",
+      "current_blob": "60e13f6c7448134d963aef7a18559eec6a2adcb6"
+    }
+  ],
+  "independent_source_review": {
+    "schema": "hepta.native-owner-sidecar.peer-review.v1",
+    "status": "Approved for assembly and qualification; no compiler or formatter claim",
+    "source": "codex-rs/ext/skills/src/host_roots_tests.rs",
+    "before_sha256": "9ea950e0e4cfd1d6046deb465d10c40539843e68a9f0243a76ee85e1235f73ad",
+    "after_sha256": "1f9c2a09cbfef074a036474cc2451abd5e2bddbdd637b385a7ac1139ca26e961",
+    "added_complete_function_lines": 51,
+    "old_source_exact_when_added_sibling_removed": true,
+    "current_production_sha256": "d4290ba4d783110e7533586ad19719536aa9b23f517b43e3147d3afb40c91d56",
+    "production_review": "SessionFlags are included in low-to-high project_root_markers merge; only Project layers are excluded. Ordered ancestor probes return the nearest present custom marker. An absent fixture-owned custom marker scopes roots to cwd; creating the marker at outer expands roots to outer and cwd in root-to-cwd order. The additional test preserves both original assertions without changing the default .git test or production behavior.",
+    "formatting_note": "The proposal has one redundant blank line before the next attribute. Run just fmt in the eventual candidate; no semantic change needed.",
+    "codespell_note": "Original reencode addition is additive; root reports the same reviewed word already restored in current Cell candidate. Reconcile by exact preimage rather than append duplicate.",
+    "review_scope": "The two-file proposed delta and complete current host_roots production implementation; other seven Rust states and 71-node graph remain peer inventory evidence."
+  },
+  "root_qualification_review": {
+    "schema": "hepta.skills-sidecar.root-qualification-review.v1",
+    "original_source_blob": "19ea54cc003af475277835ea78b3ac8f2edc8ac2",
+    "native_tree": "41684193c1d300ac7c75e2a9baadce8f81361edf",
+    "actual_cases": 176,
+    "junit_sha256": "d1cb14c26b2fa8554104a7d28370286af1cb69bb29a23727abc0d11e2a4c1c90",
+    "original_added_control_present": [
+      "host_roots::tests::repo_ancestry_with_custom_session_marker_tracks_marker_creation"
+    ],
+    "source_unchanged_during_qualification": true,
+    "whole_71_node_cohort_qualified": false
+  },
+  "native_or_archive_runs_for_this_retention_batch": false
+}

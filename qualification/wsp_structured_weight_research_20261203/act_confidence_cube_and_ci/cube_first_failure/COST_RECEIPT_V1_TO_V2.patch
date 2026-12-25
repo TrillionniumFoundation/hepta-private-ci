@@ -1,0 +1,82 @@
+--- reviewed_v1/qualify_cube.py
++++ review_v2/qualify_cube.py
+@@ -438,6 +438,7 @@
+         put(out/'COMPLETE_COST.json', {'child_process_CPU_seconds_before_final_cost_receipt': time.process_time()-start_cpu,
+                                      'wall_seconds_before_final_cost_receipt': time.monotonic()-start_wall,
+                                      'maxrss_kib': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
++                                     'work': work,
+                                      'scope': 'External wait4 receipt accounts complete child lifetime including this cost write and exit.'})
+ 
+ 
+--- reviewed_v1/run_once.py
++++ review_v2/run_once.py
+@@ -3,6 +3,7 @@
+ from pathlib import Path
+ import hashlib
+ import json
++import math
+ import os
+ import resource
+ import signal
+@@ -70,9 +71,11 @@
+             resource.setrlimit(kind, (soft, hard))
+ 
+     code, usage, launched, timeout, child = None, None, 0, False, None
++    child_wall_start, child_wall, reported_cost = None, None, None
+     error, complete, result_pin, output_manifest = None, False, None, []
+     try:
+         with (root/'STDOUT.raw').open('xb') as stdout, (root/'STDERR.raw').open('xb') as stderr:
++            child_wall_start = time.monotonic()
+             child = subprocess.Popen([sys.executable, '-B', plan['files']['source']['path'], str(protocol), sha(raw)],
+                 stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr, start_new_session=True, preexec_fn=limits)
+             launched = 1
+@@ -84,10 +87,19 @@
+                     timeout = True; os.killpg(child.pid, signal.SIGKILL)
+                     pid, status, usage = os.wait4(child.pid, 0); break
+                 time.sleep(0.05)
++            child_wall = time.monotonic()-child_wall_start
+             code = os.waitstatus_to_exitcode(status); child.returncode = code
+         need(code == 0 and (out/'RESULT.json').is_file() and (out/'COMPLETE_COST.json').is_file()
+              and not (out/'FAILURE.json').exists(), 'complete scientific child')
+         result_raw = (out/'RESULT.json').read_bytes(); result = json.loads(result_raw)
++        reported_cost = json.loads((out/'COMPLETE_COST.json').read_bytes())
++        need(set(reported_cost) == {'child_process_CPU_seconds_before_final_cost_receipt',
++             'wall_seconds_before_final_cost_receipt', 'maxrss_kib', 'work', 'scope'}, 'complete child cost receipt schema')
++        for name in ('child_process_CPU_seconds_before_final_cost_receipt', 'wall_seconds_before_final_cost_receipt'):
++            value = reported_cost[name]
++            need(type(value) in (int, float) and math.isfinite(value) and value >= 0, 'finite nonnegative child cost')
++        need(type(reported_cost['maxrss_kib']) is int and reported_cost['maxrss_kib'] >= 0, 'nonnegative child memory cost')
++        need(reported_cost['work'] == result['work'], 'cost and complete result have the same work accounting')
+         need(result['schema'] == 'hepta.act.confidence-cube.certificate.v1' and result['status'] == 'COMPLETE'
+              and result['protocol_sha256'] == sha(raw) and result['source_sha256'] == plan['files']['source']['sha256'], 'complete source-bound report')
+         for flag in ('opaque_backend_conformance_proved', 'activation_global_error_proved',
+@@ -138,13 +150,15 @@
+                 pass
+             try:
+                 _, status, usage = os.wait4(child.pid, 0)
++                child_wall = time.monotonic()-child_wall_start
+                 code = os.waitstatus_to_exitcode(status); child.returncode = code
+             except ChildProcessError:
+                 error += '; child accounting unavailable, never retry'
+     cpu = usage.ru_utime+usage.ru_stime if usage is not None else 0.0
+     own = resource.getrusage(resource.RUSAGE_SELF)
+     owner_cpu, wall = own.ru_utime+own.ru_stime, time.monotonic()-wall_start
+-    within = usage is not None and cpu <= 30 and cpu+owner_cpu <= 35 and wall <= 90
++    within = (usage is not None and child_wall is not None and math.isfinite(child_wall)
++              and 0 <= child_wall <= 80 and cpu <= 30 and cpu+owner_cpu <= 35 and wall <= 90)
+     receipt = {'schema': 'hepta.act.confidence-cube.owner.v1',
+                'status': 'COMPLETE_WITHIN_BUDGET' if complete and within else 'FAILED_OR_OVER_BUDGET',
+                'complete': complete, 'within_budget': within, 'error': error,
+@@ -152,10 +166,11 @@
+                'waited_child_CPU_seconds': cpu if usage is not None else None,
+                'owner_CPU_seconds_full_process_before_receipt': owner_cpu,
+                'combined_CPU_seconds_before_receipt': cpu+owner_cpu if usage is not None else None,
++               'complete_child_wall_seconds': child_wall, 'reported_child_cost': reported_cost,
+                'wall_seconds_before_receipt': wall, 'child_maxrss_kib': usage.ru_maxrss if usage is not None else None,
+                'protocol_sha256': sha(raw), 'source_sha256': plan['files']['source']['sha256'],
+                'result': result_pin, 'output_manifest': output_manifest, 'automatic_retry': False,
+-               'cost_boundary': 'Complete child lifetime by wait4 plus full owner process CPU through final verification checkpoint; final external receipt serialization/fsync/exit not included.',
++               'cost_boundary': 'Complete child wall from immediately before Popen through wait4 return, including startup/exit and polling delay. Owner wall starts at main entry and excludes interpreter/import startup; owner CPU includes full process through final verification. Final external receipt serialization/fsync/exit excluded. Wait4 CPU and complete child wall remain the acceptance clocks.',
+                'acceptance_boundary': 'Completion and budget checks; conditional numerical proof outcomes are reported separately, including INCONCLUSIVE.',
+                'new_neural_graph_executions': 0, 'new_GELU_calls': 0}
+     write(root/'EXTERNAL_COST.json', receipt)

@@ -1,0 +1,476 @@
+{
+  "arithmetic": "Python fractions.Fraction; exact rational strings n or n/d; no tolerance or random seed",
+  "case_A_compatible_nullspace_edit": {
+    "initial_readout": [
+      [
+        "1",
+        "2",
+        "3"
+      ],
+      [
+        "-1",
+        "1",
+        "2"
+      ]
+    ],
+    "new_features": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "new_outputs_after": [
+      [
+        "9",
+        "16"
+      ],
+      [
+        "1",
+        "-1"
+      ]
+    ],
+    "new_target_error_squared": "0",
+    "new_targets": [
+      [
+        "9",
+        "16"
+      ],
+      [
+        "1",
+        "-1"
+      ]
+    ],
+    "old_drift_squared": "0",
+    "old_features": [
+      [
+        "1",
+        "-1"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "old_outputs_after": [
+      [
+        "4",
+        "2"
+      ],
+      [
+        "1",
+        "3"
+      ]
+    ],
+    "old_outputs_before": [
+      [
+        "4",
+        "2"
+      ],
+      [
+        "1",
+        "3"
+      ]
+    ],
+    "projected_new_features": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "projected_new_features_pseudoinverse": [
+      [
+        "0",
+        "1/5",
+        "0"
+      ],
+      [
+        "0",
+        "2/5",
+        "0"
+      ]
+    ],
+    "projector": [
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "readout_update": [
+      [
+        "0",
+        "4",
+        "0"
+      ],
+      [
+        "0",
+        "-2",
+        "0"
+      ]
+    ]
+  },
+  "case_A_incompatible_negative_control": {
+    "column_relation": [
+      [
+        "-2"
+      ],
+      [
+        "1"
+      ]
+    ],
+    "compatible": false,
+    "desired_increment": [
+      [
+        "4",
+        "9"
+      ],
+      [
+        "-2",
+        "-4"
+      ]
+    ],
+    "desired_increment_times_relation": [
+      [
+        "1"
+      ],
+      [
+        "0"
+      ]
+    ],
+    "projected_features_times_relation": [
+      [
+        "0"
+      ],
+      [
+        "0"
+      ],
+      [
+        "0"
+      ]
+    ]
+  },
+  "case_B_full_rank_no_nonzero_preserving_edit": {
+    "attempted_old_drift": [
+      [
+        "0",
+        "0",
+        "4"
+      ],
+      [
+        "0",
+        "0",
+        "-2"
+      ]
+    ],
+    "attempted_update": [
+      [
+        "0",
+        "4",
+        "0"
+      ],
+      [
+        "0",
+        "-2",
+        "0"
+      ]
+    ],
+    "new_desired_increment": [
+      [
+        "4",
+        "8"
+      ],
+      [
+        "-2",
+        "-4"
+      ]
+    ],
+    "new_error_squared_under_preservation": "100",
+    "old_features": [
+      [
+        "1",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "proof_boundary": "The exact right-inverse is a finite rank certificate; impossibility follows algebraically, not from an optimizer failing.",
+    "rank": 3,
+    "right_inverse": [
+      [
+        "1/2",
+        "-1/2",
+        "1/2"
+      ],
+      [
+        "-1/2",
+        "-1/2",
+        "1/2"
+      ],
+      [
+        "0",
+        "1",
+        "0"
+      ]
+    ],
+    "unique_exact_preserving_update": [
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "case_C_disjoint_writes_joint_failure": {
+    "A": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "B": [
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "atomic_commit_abstraction": [
+      {
+        "full_read_set_version_checks": {
+          "accepted": [
+            {
+              "accepted": true,
+              "writes": "A"
+            },
+            {
+              "accepted": false,
+              "writes": "B"
+            }
+          ],
+          "order": [
+            "A",
+            "B"
+          ],
+          "outputs": [
+            [
+              "1",
+              "-1"
+            ]
+          ],
+          "versions": {
+            "A": 1,
+            "B": 0
+          }
+        },
+        "write_only_version_checks": {
+          "accepted": [
+            {
+              "accepted": true,
+              "writes": "A"
+            },
+            {
+              "accepted": true,
+              "writes": "B"
+            }
+          ],
+          "order": [
+            "A",
+            "B"
+          ],
+          "outputs": [
+            [
+              "2",
+              "-2"
+            ]
+          ],
+          "versions": {
+            "A": 1,
+            "B": 1
+          }
+        }
+      },
+      {
+        "full_read_set_version_checks": {
+          "accepted": [
+            {
+              "accepted": true,
+              "writes": "B"
+            },
+            {
+              "accepted": false,
+              "writes": "A"
+            }
+          ],
+          "order": [
+            "B",
+            "A"
+          ],
+          "outputs": [
+            [
+              "1",
+              "-1"
+            ]
+          ],
+          "versions": {
+            "A": 0,
+            "B": 1
+          }
+        },
+        "write_only_version_checks": {
+          "accepted": [
+            {
+              "accepted": true,
+              "writes": "B"
+            },
+            {
+              "accepted": true,
+              "writes": "A"
+            }
+          ],
+          "order": [
+            "B",
+            "A"
+          ],
+          "outputs": [
+            [
+              "2",
+              "-2"
+            ]
+          ],
+          "versions": {
+            "A": 1,
+            "B": 1
+          }
+        }
+      }
+    ],
+    "cross_term": [
+      [
+        "1",
+        "-1"
+      ]
+    ],
+    "delta_A": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "delta_B": [
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "joint_old_drift_squared": "2",
+    "joint_outputs": [
+      [
+        "2",
+        "-2"
+      ]
+    ],
+    "old_inputs": [
+      [
+        "1",
+        "-1"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "old_outputs": [
+      [
+        "1",
+        "-1"
+      ]
+    ],
+    "only_A_outputs": [
+      [
+        "1",
+        "-1"
+      ]
+    ],
+    "only_B_outputs": [
+      [
+        "1",
+        "-1"
+      ]
+    ]
+  },
+  "checks": {
+    "A_negative_control_has_exact_incompatibility_witness": true,
+    "A_new_target_compatible": true,
+    "A_nonzero_update_exactly_reaches_new_targets": true,
+    "A_old_features_rank_2_of_3": true,
+    "A_old_outputs_exactly_preserved": true,
+    "A_orthogonal_nullspace_projector": true,
+    "B_attempted_nonzero_update_breaks_old_outputs": true,
+    "B_nonzero_desired_increment_remains_unreachable": true,
+    "B_old_features_full_row_rank": true,
+    "B_unique_exact_preserving_update_is_zero": true,
+    "C_abstract_full_read_set_rejects_second_stale_edit_in_both_orders": true,
+    "C_each_disjoint_edit_preserves_old_outputs": true,
+    "C_joint_edit_fails_by_cross_term": true
+  },
+  "evidence_class": "mathematical_toy_validation",
+  "limits": [
+    "No repository implementation, Q24 inference, provider, user trace, model, training loop, or hidden test set is executed.",
+    "No product capability, learning efficiency, quality improvement, consensus security or cross-user transfer is established.",
+    "The read-set scenario is a serial atomic-commit abstraction with monotonic versions, not an empirical concurrent transaction test.",
+    "Exact affine retention assumptions do not imply the product uses exact retention or full-rank old features."
+  ],
+  "schema": "exact-cell-compatibility-fixtures-v1",
+  "script_sha256": "0061b463c204ea60c21b3a739e7d4b40bba3a0726f2b01d13a2707bf680829e3"
+}

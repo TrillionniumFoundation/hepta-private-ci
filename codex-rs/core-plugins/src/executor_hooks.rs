@@ -99,7 +99,7 @@ fn allowlisted_source(mut source: ExecutorPluginHookSource) -> Option<ExecutorPl
         .find(|handler| {
             matches!(
                 handler,
-                HookHandlerConfig::McpTool { server, tool, .. }
+                HookHandlerConfig::McpTool { server, tool, allow_model_hidden: false, .. }
                     if server == allowlisted_hook.server && tool == allowlisted_hook.tool
             )
         })?;

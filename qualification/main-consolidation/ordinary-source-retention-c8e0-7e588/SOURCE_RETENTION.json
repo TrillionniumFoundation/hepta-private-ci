@@ -1,0 +1,249 @@
+{
+  "schema": "ordinary-source-retention-c8e0/v1",
+  "purpose": "Native original-history preservation with explicit current source retention; no new production source or runtime qualification.",
+  "original": {
+    "commit": "c8e0c8a978e1fd3285d389cff39c8c501b903741",
+    "parents": [
+      "e5431e09ef9b350c3726561ca9adc855ac428342"
+    ],
+    "tree": "1d13451166b29aaee1472b8ab962d358a85c8ff3",
+    "raw_commit_sha256": "f05d56a40e9349ebe493fcd5976242c64675a5893eddae9bf476f70ad258fbbb",
+    "full_ancestors": 33878,
+    "novel_over_sole_parent": [
+      "c8e0c8a978e1fd3285d389cff39c8c501b903741"
+    ],
+    "novel_over_fixed_base": [
+      "c8e0c8a978e1fd3285d389cff39c8c501b903741",
+      "e5431e09ef9b350c3726561ca9adc855ac428342",
+      "3e2bc1a5651d8a0879a81346b55b71a0c903cd9a",
+      "35262405b92b4108bb0f42ee07ae6acb32e6f96e",
+      "470d151afba8e264e9dd5e53fc471b79a5ba2696",
+      "98f3adcdaa7c3a95733ef23f51cb5820bfcc9160"
+    ]
+  },
+  "comparison": {
+    "base": "0a4c95999b0b8b3791c3d08db4bc5866a35433ca",
+    "tree": "fbffbe543728ba060226b7e9ad527c85dca16b30",
+    "pending_tree": "2fc921ce05c350c2011edb52854393d142db9110",
+    "fixed_root_commit": "cc8374b45fa2733c252e2995e29bb2f0c574e2c8",
+    "fixed_root_tree": "4b0c0da2401b18d0de8f3f11768287a7b8b944ec",
+    "named_staged_tree": "2d0a99710c62352f1aba4b0e7a8b62ad3a543adc",
+    "ten_paths_and_existing_archive_rebound_exact": true,
+    "warning": "Later source integration must preserve the actual current tree, all already-reviewed corrections and current locks; this index does not authorize replacing that tree with the fixed comparison baseline."
+  },
+  "guard": {
+    "schema": "exact-frozen-guard-sets top-level OID arrays",
+    "input_sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221",
+    "counts": {
+      "actual": 784,
+      "pending": 101,
+      "preserved": 1213,
+      "conservative": 1825
+    },
+    "full_original_ancestor_hits": {
+      "actual": [],
+      "pending": [],
+      "preserved": [],
+      "conservative": []
+    },
+    "frozen_not_current_census": true,
+    "protected_refs_unchanged": true
+  },
+  "version_columns": [
+    "path",
+    "parent_blob_or_null",
+    "original_blob",
+    "original_sha256",
+    "fixed_current_blob_or_null",
+    "disposition"
+  ],
+  "versions": [
+    [
+      ".gitattributes",
+      "51ab50f4a644e1408d42219e126106ce56568e32",
+      "17da38650745923743630d38d3eb0327b7a55d1f",
+      "51bdbf461a07d891e1cb85721bf9ce50d4f761288edbe301bd565ee8e5091190",
+      "d9ba84ccf75b2a5a494f5a958b496c3f6c698736",
+      "current"
+    ],
+    [
+      ".github/fixtures/windows-private-state-acquisition/path-check-open.patch",
+      null,
+      "44dec594a64f61282498c877a17bfdcfb8b126fd",
+      "133f7b6c50dc8f21edc2e9b949876c21de93aa1616622d1d1998e301b63f0f84",
+      null,
+      "history"
+    ],
+    [
+      ".github/fixtures/windows-private-state-acquisition/unchecked-create.patch",
+      null,
+      "ab7bf8dcf8d9d6f64ac74e35cf64788815fcf563",
+      "93ed0742de0e4cfe226334fd2f71f1129ee42125f214ecf77297916d97696369",
+      null,
+      "history"
+    ],
+    [
+      ".github/scripts/check_windows_private_state_acquisition.py",
+      null,
+      "2715168d42e86e9d9e7d813eaae89fd4832b9a8c",
+      "10cb0d8088213517e7bb9de022f4fc0de3918c83081e5e65e908a916ef25484f",
+      null,
+      "history"
+    ],
+    [
+      ".github/scripts/test_check_windows_private_state_acquisition.py",
+      null,
+      "93c842da99bc9e9f95262ecaac6b5ec64d98c674",
+      "208ffb7f6dd029c7f778626f332aff72870ee4154344e4af0189775190794614",
+      null,
+      "history"
+    ],
+    [
+      ".github/workflows/hepta-windows-private-state-native.yml",
+      "f477d212dbb8eac0d51a6ebfd02c101f4da24e1f",
+      "ac39a6f95a9590c5d0c1ad21aba4ccc4db256261",
+      "4d06ca2bcc06152e166720d0afffcb8458f75257a81b4067826356af79343f9c",
+      null,
+      "history"
+    ],
+    [
+      "codex-rs/utils/path-utils/Cargo.toml",
+      "a26e3139edad408c88511cd48ff646e19c2ed904",
+      "4714f58d7f1b829b3e074e65040c2de789d6bf4d",
+      "5e23cfabdee9302d9d89057cc77b3ee8b7baacb1f5591639d227d9384ac19d05",
+      "c01f0b1ca3739eb11138bf489fd7050380f7db38",
+      "current"
+    ],
+    [
+      "codex-rs/utils/path-utils/src/private_state_windows.rs",
+      "5f7ba5c3b8f16a1e3016b92902f1ca9dd90747a1",
+      "03a8170a874621c362e1b135df654016207082d5",
+      "ab6b480dc11705751f09f25ddf125f6d0ee7a3c42809d9d8867bac4803d5593d",
+      "08f47888f4ce96287fbeeac14787cf4c75521900",
+      "current-owner"
+    ],
+    [
+      "codex-rs/utils/path-utils/src/private_state_windows_directory.rs",
+      null,
+      "db13b6811b34af244e6d69632778fe7cdab08d1c",
+      "e0e7468e8e175acd3b063ad970ce7f5b060f56712de8dac0a41dc4d89e4d4950",
+      "4db2f597258fe0b85922110aecb677ccc285a6a0",
+      "current-directory"
+    ],
+    [
+      "codex-rs/utils/path-utils/src/private_state_windows_directory_tests.rs",
+      null,
+      "1e0f78fdf05b7aa3e315127ef640e6af343ae431",
+      "62dcf6a66223b657412eb20479fdad8cd29d8e7af04f89961c8bad2d60f76dbb",
+      "0af59e3d11e2cfe5898a4970082f052ce2f90166",
+      "current-controls"
+    ]
+  ],
+  "disposition_legend": {
+    "current": "Keep current registration/manifest/format rules byte-for-byte.",
+    "history": "Keep original source only through the real original commit/path/blob; absent active entries stay absent.",
+    "current-owner": "Original API capability and six owner controls are retained; current strict disposition/child API additions remain.",
+    "current-directory": "Keep current NtCreateFile/descriptor/handle path, explicit dispositions and current create-options compatibility correction.",
+    "current-controls": "Both original native controls remain; inverse of three helper visibility edits exactly recovers the original file."
+  },
+  "source_conclusions": [
+    "Original open-or-create directory acquisition is present in current source and remains reachable from actual platform owners. No active Rust adaptation is needed.",
+    "Current adds OpenExisting/CreateNew and exclusive child creation; it does not repair/adopt existing unsafe state.",
+    "Current removes the historical FILE_OPEN_REPARSE_POINT directory create option. Keep current source; this static audit is not an independent OS compatibility experiment.",
+    "The creation descriptor, returned-handle validation, private owner/DACL and retained child contracts remain. Nine checked helpers are exact and one only has a literal parameter comment.",
+    "All six prior owner control functions are retained: four exact and two only comment/layout changes. Both original acquisition controls are retained with only three visibility edits.",
+    "Current production callers include Prompt Runtime, BAO, Contracts final-use/authority-lease, Prompt Registry and Fleet. ACK-only nonce caller is an optional default-off qualification surface, not a default production issuer.",
+    "Old mutation patches/checker/parser tests and active dedicated workflow stay out of HEAD. Their exact original source remains in genuine native history; no old execution result is transferred."
+  ],
+  "controls": {
+    "original_acquisition": [
+      "rejects_junction_before_creating_private_leaf",
+      "rejects_ancestor_substitution_at_retained_open"
+    ],
+    "existing_owner": [
+      "malformed_ace_sid_bounds_fail_closed",
+      "malformed_getace_spans_fail_closed",
+      "public_read_access_is_not_private",
+      "retained_directory_opens_private_single_link_children",
+      "hard_link_is_rejected",
+      "retained_directory_pins_root_and_ancestor_until_drop"
+    ],
+    "all_source_only_unexecuted": true
+  },
+  "historical_workflow": {
+    "active_original_path": ".github/workflows/hepta-windows-private-state-native.yml",
+    "original_blob": "ac39a6f95a9590c5d0c1ad21aba4ccc4db256261",
+    "current_active_absent": true,
+    "existing_inert_path": "qualification/main-consolidation/rust_parent_merge_history_20261211/f3aadb54/original-workflows/1d01f515/hepta-windows-private-state-native.yml.txt",
+    "existing_inert_blob": "a86050e1354dbbb3b39c954b557e847072445dd7",
+    "decision": "Keep both distinct native versions; do not modify the existing inert copy or reactivate either workflow."
+  },
+  "ci_boundary": [
+    "Current generic GitHub-script unittest discovery cannot run the absent old oracle test.",
+    "Current path-utils Bazel registration retains private_state_windows:: and its Windows wrapper route; source configuration is not a runtime pass.",
+    "Current full nextest Windows workflow has an archive/shard path. No executed roster or qualification is inferred.",
+    "The separate native private-state gate selects path-utils file_identity_windows::tests:: and other packages, not the historical acquisition oracle; it is not equivalent evidence."
+  ],
+  "normal_merge": {
+    "direct": {
+      "exit": 1,
+      "conflicts": 15,
+      "differing_paths": 28
+    },
+    "after_reviewed_parent_preview": {
+      "exit": 1,
+      "conflicts": 4,
+      "differing_paths": 9
+    },
+    "resolution": "All normal differences have explicit dispositions; keep current production and current inert archive, then add only this index.",
+    "private_preview_is_not_canonical": true
+  },
+  "full_evidence": {
+    "inventory": {
+      "bytes": 73189,
+      "sha256": "cc19f8142c85042a3cdf334d8afb9453c13242ce604f306b926257802e8046ba"
+    },
+    "static_review": {
+      "bytes": 49826,
+      "sha256": "812da7e3f88fba36d694a32e72cd97e56cba58763c2e28f90980af29e9b068d3"
+    },
+    "path_and_merge_dispositions": {
+      "bytes": 63936,
+      "sha256": "6e3055ddcaf0ad83aece9ca2dbbd12ac635a0aa3a20d6d566b9d324788016417"
+    },
+    "context_and_inverse": {
+      "bytes": 23561,
+      "sha256": "00f2bb6299a7fb656904e067c43e6a7880ca2d7f58e4a91b5a0c9af2ca2addb1"
+    },
+    "caller_and_ci_source": {
+      "bytes": 21885,
+      "sha256": "2fdcdad8fb19a9409819f3c971f85e8498b0ee54d53a4d40318c0aa3a87778ca"
+    },
+    "root_path_rebinding": {
+      "bytes": 30266,
+      "sha256": "560188e683367a7c1d9744b0ac76a3b5591ab859ca964e352bf53ab2f59e0df3"
+    },
+    "normal_native_preflight": {
+      "bytes": 157630,
+      "sha256": "42ddd2ace7881fe4485b82ec21b704cc46b323626687ad6ce8448e2f8a20260b"
+    },
+    "metadata_completion": {
+      "bytes": 2313,
+      "sha256": "2ba5354ae81383aa79616ec9e22594c568854f77670fc907bef9e209a00e676c"
+    }
+  },
+  "reconstruction": {
+    "original": "git show c8e0c8a978e1fd3285d389cff39c8c501b903741:<path from versions>",
+    "parent": "git show e5431e09ef9b350c3726561ca9adc855ac428342:<path from versions>",
+    "ancestor_graph": "git rev-list --parents c8e0c8a978e1fd3285d389cff39c8c501b903741",
+    "current": "git show 0a4c95999b0b8b3791c3d08db4bc5866a35433ca:<path from versions>",
+    "qualification": "Original source, negative fixtures, scripts and workflows must not be run merely to reconstruct history."
+  },
+  "limitations": [
+    "No Cargo, formatter, test, model, legacy script, negative control, process fixture, network workflow or Windows filesystem operation was executed.",
+    "No new native Windows pass, race-free guarantee, power-loss guarantee or whole-owner transaction atomicity is asserted.",
+    "Old failed audit attempts remain documented: an incorrect defs.bzl path and an over-narrow normal-merge path assertion. Their corrected follow-ups do not overwrite the original failures.",
+    "Original six novel-over-fixed-base nodes include five previously reviewed prerequisites; only c8e0 is new over its sole parent. Original history is not yet a canonical merge or branch retirement.",
+    "All protected refs remain unchanged. This is neither a live ref census nor an authorization to delete refs."
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "schema": "hepta.hcsn.reinjection-order.exact-stationary.v1",
+  "passed": true,
+  "python": "3.12.16",
+  "source_sha256": "43975e3113347988da54dc8178336af522d5dc08971eb37b495e2fa2810ae943",
+  "helper_sha256": "6950b34520842c5fac8eb4204b1a75d9845a7898d88affe5f19c7ab1853e8b1f",
+  "arithmetic": "exact Python Fraction",
+  "cases": [
+    {
+      "grid": 4,
+      "h": {
+        "numerator": "1",
+        "denominator": "20",
+        "approx": 0.05
+      },
+      "queue_length": 1,
+      "nominal_delay": {
+        "numerator": "1",
+        "denominator": "20",
+        "approx": 0.05
+      },
+      "mean_killed_first_hit": {
+        "numerator": "41",
+        "denominator": "16",
+        "approx": 2.5625
+      },
+      "candidate_wait_under_step_end_accounting": {
+        "numerator": "0",
+        "denominator": "1",
+        "approx": 0.0
+      },
+      "active_transient_partition_defect_half_l1": {
+        "numerator": "73697242221530",
+        "denominator": "11450068180619141",
+        "approx": 0.006436402042240499
+      },
+      "schemes": {
+        "original_post_solve": {
+          "stationary_rate": {
+            "numerator": "80",
+            "denominator": "213",
+            "approx": 0.3755868544600939
+          },
+          "stationary_event_per_tick": {
+            "numerator": "4",
+            "denominator": "213",
+            "approx": 0.018779342723004695
+          },
+          "event_rate_formula_exact": true,
+          "nonnegative_column_stochastic": true,
+          "stationary_full_equations_exact": true,
+          "minimum_repeat_spacing": {
+            "numerator": "1",
+            "denominator": "10",
+            "approx": 0.1
+          }
+        },
+        "candidate_pre_solve": {
+          "stationary_rate": {
+            "numerator": "80",
+            "denominator": "209",
+            "approx": 0.3827751196172249
+          },
+          "stationary_event_per_tick": {
+            "numerator": "4",
+            "denominator": "209",
+            "approx": 0.019138755980861243
+          },
+          "event_rate_formula_exact": true,
+          "nonnegative_column_stochastic": true,
+          "stationary_full_equations_exact": true,
+          "minimum_repeat_spacing": {
+            "numerator": "1",
+            "denominator": "20",
+            "approx": 0.05
+          }
+        }
+      }
+    },
+    {
+      "grid": 4,
+      "h": {
+        "numerator": "1",
+        "denominator": "40",
+        "approx": 0.025
+      },
+      "queue_length": 2,
+      "nominal_delay": {
+        "numerator": "1",
+        "denominator": "20",
+        "approx": 0.05
+      },
+      "mean_killed_first_hit": {
+        "numerator": "41",
+        "denominator": "16",
+        "approx": 2.5625
+      },
+      "candidate_wait_under_step_end_accounting": {
+        "numerator": "1",
+        "denominator": "40",
+        "approx": 0.025
+      },
+      "active_transient_partition_defect_half_l1": {
+        "numerator": "14589412792481015",
+        "denominator": "7132944584690485304",
+        "approx": 0.002045356250740322
+      },
+      "schemes": {
+        "original_post_solve": {
+          "stationary_rate": {
+            "numerator": "80",
+            "denominator": "211",
+            "approx": 0.3791469194312796
+          },
+          "stationary_event_per_tick": {
+            "numerator": "2",
+            "denominator": "211",
+            "approx": 0.009478672985781991
+          },
+          "event_rate_formula_exact": true,
+          "nonnegative_column_stochastic": true,
+          "stationary_full_equations_exact": true,
+          "minimum_repeat_spacing": {
+            "numerator": "3",
+            "denominator": "40",
+            "approx": 0.075
+          }
+        },
+        "candidate_pre_solve": {
+          "stationary_rate": {
+            "numerator": "80",
+            "denominator": "209",
+            "approx": 0.3827751196172249
+          },
+          "stationary_event_per_tick": {
+            "numerator": "2",
+            "denominator": "209",
+            "approx": 0.009569377990430622
+          },
+          "event_rate_formula_exact": true,
+          "nonnegative_column_stochastic": true,
+          "stationary_full_equations_exact": true,
+          "minimum_repeat_spacing": {
+            "numerator": "1",
+            "denominator": "20",
+            "approx": 0.05
+          }
+        }
+      }
+    },
+    {
+      "grid": 4,
+      "h": {
+        "numerator": "1",
+        "denominator": "80",
+        "approx": 0.0125
+      },
+      "queue_length": 4,
+      "nominal_delay": {
+        "numerator": "1",
+        "denominator": "20",
+        "approx": 0.05
+      },
+      "mean_killed_first_hit": {
+        "numerator": "41",
+        "denominator": "16",
+        "approx": 2.5625
+      },
+      "candidate_wait_under_step_end_accounting": {
+        "numerator": "3",
+        "denominator": "80",
+        "approx": 0.0375
+      },
+      "active_transient_partition_defect_half_l1": {
+        "numerator": "6538494135312670015",
+        "denominator": "11253752090931317292652",
+        "approx": 0.0005810057021410331
+      },
+      "schemes": {
+        "original_post_solve": {
+          "stationary_rate": {
+            "numerator": "8",
+            "denominator": "21",
+            "approx": 0.38095238095238093
+          },
+          "stationary_event_per_tick": {
+            "numerator": "1",
+            "denominator": "210",
+            "approx": 0.004761904761904762
+          },
+          "event_rate_formula_exact": true,
+          "nonnegative_column_stochastic": true,
+          "stationary_full_equations_exact": true,
+          "minimum_repeat_spacing": {
+            "numerator": "1",
+            "denominator": "16",
+            "approx": 0.0625
+          }
+        },
+        "candidate_pre_solve": {
+          "stationary_rate": {
+            "numerator": "80",
+            "denominator": "209",
+            "approx": 0.3827751196172249
+          },
+          "stationary_event_per_tick": {
+            "numerator": "1",
+            "denominator": "209",
+            "approx": 0.004784688995215311
+          },
+          "event_rate_formula_exact": true,
+          "nonnegative_column_stochastic": true,
+          "stationary_full_equations_exact": true,
+          "minimum_repeat_spacing": {
+            "numerator": "1",
+            "denominator": "20",
+            "approx": 0.05
+          }
+        }
+      }
+    },
+    {
+      "grid": 4,
+      "h": {
+        "numerator": "1",
+        "denominator": "160",
+        "approx": 0.00625
+      },
+      "queue_length": 8,
+      "nominal_delay": {
+        "numerator": "1",
+        "denominator": "20",
+        "approx": 0.05
+      },
+      "mean_killed_first_hit": {
+        "numerator": "41",
+        "denominator": "16",
+        "approx": 2.5625
+      },
+      "candidate_wait_under_step_end_accounting": {
+        "numerator": "7",
+        "denominator": "160",
+        "approx": 0.04375
+      },
+      "active_transient_partition_defect_half_l1": {
+        "numerator": "3128204703002015132015",
+        "denominator": "20160275634208045585080851",
+        "approx": 0.00015516676258602654
+      },
+      "schemes": {
+        "original_post_solve": {
+          "stationary_rate": {
+            "numerator": "160",
+            "denominator": "419",
+            "approx": 0.3818615751789976
+          },
+          "stationary_event_per_tick": {
+            "numerator": "1",
+            "denominator": "419",
+            "approx": 0.002386634844868735
+          },
+          "event_rate_formula_exact": true,
+          "nonnegative_column_stochastic": true,
+          "stationary_full_equations_exact": true,
+          "minimum_repeat_spacing": {
+            "numerator": "9",
+            "denominator": "160",
+            "approx": 0.05625
+          }
+        },
+        "candidate_pre_solve": {
+          "stationary_rate": {
+            "numerator": "80",
+            "denominator": "209",
+            "approx": 0.3827751196172249
+          },
+          "stationary_event_per_tick": {
+            "numerator": "1",
+            "denominator": "418",
+            "approx": 0.0023923444976076554
+          },
+          "event_rate_formula_exact": true,
+          "nonnegative_column_stochastic": true,
+          "stationary_full_equations_exact": true,
+          "minimum_repeat_spacing": {
+            "numerator": "1",
+            "denominator": "20",
+            "approx": 0.05
+          }
+        }
+      }
+    },
+    {
+      "grid": 26,
+      "h": {
+        "numerator": "13421773",
+        "denominator": "536870912",
+        "approx": 0.02500000037252903
+      },
+      "queue_length": 2,
+      "nominal_delay": {
+        "numerator": "13421773",
+        "denominator": "268435456",
+        "approx": 0.05000000074505806
+      },
+      "mean_killed_first_hit": {
+        "numerator": "536868735",
+        "denominator": "67108864",
+        "approx": 7.999967560172081
+      },
+      "candidate_wait_under_step_end_accounting": {
+        "numerator": "13421773",
+        "denominator": "536870912",
+        "approx": 0.02500000037252903
+      },
+      "active_transient_partition_defect_half_l1": {
+        "numerator": "222256549884900937933248948025594650495056051904677579761939553611862025430209440859384626622009606781533127543482725020980483552505049019323680412377082670460467488620280500949374750584787115695723414730273949527743942606080680047660648975056225048960030526167922397791093394171336133339858851448665870484282584501022030092053426356770004672962413387508587930730045805851028865637957122589151760233258738926239133857185596870234358685676260508193073194983655979503310746076732550245981472608992809619393955500750962738834706545045629153075635887637007379423625308770544450633682870908463424160445933886762788023415337184628627970816912383423127664816404492116229871120540",
+        "denominator": "103102802105087214463839726514575047346371830076988761002863281558121062346027708226704262528019943698917427957353602037960703283125915734664205192330233762280224117549300980075911903065207132789096049723908582374898691613274379806832589035920335478449427092151774716375518631485871177055079268284273835032773038744155638617123264007304865598648854009315922368273761461474309325170665210738205313244966496152836194393322344690329576338929732020037975209206658917705541453430571006317977291563880918301894801127791660656454353851951681977033211151568637188180725403423686539992214300459053896822599034163688989272495779096500000166935252619893785129556957049208220936163405357",
+        "approx": 0.002155679044090059
+      },
+      "schemes": {
+        "original_post_solve": {
+          "stationary_rate": {
+            "numerator": "536870912",
+            "denominator": "4335215199",
+            "approx": 0.1238395067732369
+          },
+          "stationary_event_per_tick": {
+            "numerator": "13421773",
+            "denominator": "4335215199",
+            "approx": 0.0030959877154647336
+          },
+          "event_rate_formula_exact": true,
+          "nonnegative_column_stochastic": true,
+          "stationary_full_equations_exact": true,
+          "minimum_repeat_spacing": {
+            "numerator": "40265319",
+            "denominator": "536870912",
+            "approx": 0.07500000111758709
+          }
+        },
+        "candidate_pre_solve": {
+          "stationary_rate": {
+            "numerator": "268435456",
+            "denominator": "2160896713",
+            "approx": 0.12422410307030718
+          },
+          "stationary_event_per_tick": {
+            "numerator": "13421773",
+            "denominator": "4321793426",
+            "approx": 0.0031056026230347642
+          },
+          "event_rate_formula_exact": true,
+          "nonnegative_column_stochastic": true,
+          "stationary_full_equations_exact": true,
+          "minimum_repeat_spacing": {
+            "numerator": "13421773",
+            "denominator": "268435456",
+            "approx": 0.05000000074505806
+          }
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 1.5675103509993278,
+  "original_training_kernel_changed": false,
+  "continuous_deterministic_delay_exact": false,
+  "full_transient_semigroup_exact": false,
+  "new_native_or_float_gradient_execution": false
+}
