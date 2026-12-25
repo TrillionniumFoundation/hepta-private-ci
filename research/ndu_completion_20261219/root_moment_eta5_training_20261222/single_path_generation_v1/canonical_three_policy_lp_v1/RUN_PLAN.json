@@ -1,0 +1,179 @@
+{
+  "schema": "hepta.canonical-three-policy-LP.fixed-run-plan.v1",
+  "status": "source_only_not_executed",
+  "purpose": "Fixed three complete policy laws on two already observed training contexts; no model or new data selection.",
+  "policy_order": [
+    "initial_baseline",
+    "mean600",
+    "full_root600"
+  ],
+  "context_order": [
+    {
+      "index": 0,
+      "identity": 1059
+    },
+    {
+      "index": 1,
+      "identity": 205
+    }
+  ],
+  "profile": "hepta.canonical-reward.exact-dyadic-linear-mac-eta5.v1",
+  "epsilon": {
+    "numerator": 1,
+    "denominator": 512
+  },
+  "dimension": 2,
+  "constraints": 11,
+  "hard_order": [
+    "moment",
+    "negative_quality",
+    "pixel",
+    "raw_linear_mac"
+  ],
+  "stages": [
+    {
+      "name": "fixed_algebraic_qualification",
+      "cases": 12,
+      "expected_returns": 7,
+      "expected_rejections": 5,
+      "solve_invocations": 9,
+      "verify_invocations": 3,
+      "physical_realizability_claim": false,
+      "source_function": "runCanonicalThreePolicyQualification(makeCanonicalThreePolicyLP)",
+      "actual": null
+    },
+    {
+      "name": "actual_saved_catalog",
+      "source_function": "makeCanonicalThreePolicyLP().solve(inputText,planText)",
+      "solve_invocations": 1,
+      "qualification_must_complete": true,
+      "root_complete_outer_receipt_required": true,
+      "weight_preselected": false,
+      "actual": null
+    },
+    {
+      "name": "actual_certificate_verification",
+      "source_function": "makeCanonicalThreePolicyLP().verify(inputText,planText,certificateText)",
+      "verify_invocations": 1,
+      "certificates": "Take lower/upper certificate fields from the actual solver output; no values prefilled.",
+      "actual": null
+    }
+  ],
+  "cases": [
+    {
+      "name": "Q01_exact_feasible_mixture",
+      "expected": "return",
+      "oracle": "pi=(0,1/2,1/2); L=U=-3/8; ratio=5/8; CE bounds [3/40,3/25]"
+    },
+    {
+      "name": "Q02_only_baseline",
+      "expected": "return",
+      "oracle": "pi=(1,0,0); L=U=0; no strict uniform improvement"
+    },
+    {
+      "name": "Q03_same_mu_cannot_use_mean_only",
+      "expected": "return",
+      "oracle": "uniform pixel cancellation does not pass both epsilon vertices; row coefficient G/4 >0; baseline"
+    },
+    {
+      "name": "Q04_correlated_baseline_and_interval_unknown",
+      "expected": "return",
+      "oracle": "baseline ratio exactly1; L=-2/G,U=0; unresolved"
+    },
+    {
+      "name": "Q05_negative_quality_sign_positive_fraction",
+      "expected": "return",
+      "oracle": "baseline; positive 1/6 uses floor/ceil before 1024 row scaling"
+    },
+    {
+      "name": "Q06_full_column_and_negative_floor",
+      "expected": "return",
+      "oracle": "pi=(0,0,1); L=U=-1/2; negative 1/6 floor/ceil checked"
+    },
+    {
+      "name": "Q07_independent_full_certificate",
+      "expected": "return",
+      "oracle": "fresh verifier accepts Q01 full primal/dual/objective"
+    },
+    {
+      "name": "Q08_wrong_context_ID",
+      "expected": "reject",
+      "oracle": "policy_context_order"
+    },
+    {
+      "name": "Q09_raw_normalized_mismatch",
+      "expected": "reject",
+      "oracle": "raw_normalized_join"
+    },
+    {
+      "name": "Q10_unknown_cost_is_not_zero",
+      "expected": "reject",
+      "oracle": "physical_unknown_preserved"
+    },
+    {
+      "name": "Q11_infeasible_primal",
+      "expected": "reject",
+      "oracle": "primal_rows"
+    },
+    {
+      "name": "Q12_negative_dual",
+      "expected": "reject",
+      "oracle": "dual_nonnegative"
+    }
+  ],
+  "caps": {
+    "input_JSON_ASCII_bytes_per_invocation": 65536,
+    "core_output_JSON_bytes_per_invocation": 1048576,
+    "qualification_output_JSON_bytes": 16777216,
+    "integer_bits": 8192,
+    "charged_add_neg_mul_div_calls_per_invocation": 200000,
+    "integer_parses_per_invocation": 256,
+    "row_checks_per_invocation": 4096,
+    "complete_solve_vertex_pairs": 110,
+    "complete_solve_dual_pair_visits": 110,
+    "all14_API_calls_charge_ceiling": 2800000,
+    "all14_API_calls_parse_ceiling": 3584,
+    "all14_API_calls_row_check_ceiling": 57344,
+    "all_seven_complete_solves_vertex_pair_ceiling": 770,
+    "all_seven_complete_solves_dual_pair_visit_ceiling": 770,
+    "solver_actual_input_plus_plan_bytes": 34218,
+    "no_native_CPU_instruction_claim": true
+  },
+  "evidence": {
+    "projection_ref": "3877f1a5564515c334e349b77dc750515c9d65c7",
+    "projection_path": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/single_path_generation_v1/canonical_reward_execution_v1/fold_actual_v1/SIX_CONTEXT_REWARD_INPUTS.json",
+    "projection_blob_sha": "39ba5274734a56edf81170ed7a0d7c582e0ef897",
+    "projection_bytes": 115267,
+    "projection_sha256": "0026a53657bb798832f42b69da347899556aac178c287485de04ef66e3e85485",
+    "reward_RESULT_bytes": 4313955,
+    "reward_RESULT_sha256": "a363004fbe84ad26d1fbc66f29ee4d7626fda76cd562b6c59a8eaecbcc3bdc49",
+    "source_H": {
+      "job_id": "1a2aece3f41-d253-2947d",
+      "request_digest": "25b9316ce03d11069478d15099af60174c4dc068f12f6a7ca260f9ec67b2dc02",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true
+    },
+    "owner_RESULT_collection": "pending; do not treat this collection receipt as full outer acceptance"
+  },
+  "source_only_counts": {
+    "new_model_calls": 0,
+    "new_AD_calls": 0,
+    "new_exp_calls": 0,
+    "new_log_calls": 0,
+    "new_random_samples": 0,
+    "new_host_H_calls": 0
+  },
+  "unknowns": {
+    "full_outer_acceptance": null,
+    "total_physical_cost": null,
+    "decoder_cost": null,
+    "root_ticket_uniformity": null,
+    "root_ticket_implementation": null,
+    "full_P1078_C512_certificate": null,
+    "NN_global_optimum": null,
+    "actual_LP_weights": null,
+    "actual_objective": null
+  }
+}
