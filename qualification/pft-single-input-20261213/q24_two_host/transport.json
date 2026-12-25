@@ -1,0 +1,398 @@
+{
+  "schema": "isolated-q24-cross-host-observation.v1",
+  "work_request_id": "pft-q24-crosshost-20261214-b8cc-r1",
+  "source_commit": "b8cc0561807c4c3e4e98cadd1871edd2a89d6843",
+  "arithmetic_source_sha256": "c024a5ecf2e9fef73840e0c5a475b8bf8880b1cd297e48a44fbba515fed7d1a3",
+  "stdout_publisher_source_sha256": "f2f770711ed17c4c1c85882ef5df3f9ecfc2e48e712b2137adb56a0598aceb47",
+  "attempts": [
+    {
+      "host": "rog",
+      "phase": "left",
+      "job_id": "1a272f1bcbf-10ced-1667b",
+      "idempotency_key": "pft-q24-crosshost-20261214-b8cc-r1-worker-left",
+      "request_digest": "7f3c192137f1172c29c8eaaa02da268ccc6cc7b1ff2c30014fe0ae93dbe2f4e6",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 270,
+          "stored": 270
+        }
+      },
+      "source_sha256": "c024a5ecf2e9fef73840e0c5a475b8bf8880b1cd297e48a44fbba515fed7d1a3"
+    },
+    {
+      "host": "ai395",
+      "phase": "right_initial",
+      "job_id": "1a272f1c89f-10ced-1667c",
+      "idempotency_key": "pft-q24-crosshost-20261214-b8cc-r1-worker-right",
+      "request_digest": "add404174b3b269c87ff11ac4b2bf374871b33eb8f2525bfb03c7a79110ba25e",
+      "state": "failed",
+      "exit_code": 1,
+      "output_complete": true,
+      "output_durable": true,
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "log_bytes": {
+        "stderr": {
+          "seen": 788,
+          "stored": 788
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "source_sha256": "c024a5ecf2e9fef73840e0c5a475b8bf8880b1cd297e48a44fbba515fed7d1a3"
+    },
+    {
+      "host": "ai395",
+      "phase": "right_tmpfs",
+      "job_id": "1a272f2d565-10ced-16699",
+      "idempotency_key": "pft-q24-crosshost-20261214-b8cc-r1-right-after-edquot",
+      "request_digest": "d2eabd36ee85a447cb20fa24b0d71cc0b9c77333bb91e28f95e312382db9bb05",
+      "state": "failed",
+      "exit_code": 1,
+      "output_complete": true,
+      "output_durable": true,
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "log_bytes": {
+        "stderr": {
+          "seen": 115,
+          "stored": 115
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "source_sha256": "c024a5ecf2e9fef73840e0c5a475b8bf8880b1cd297e48a44fbba515fed7d1a3"
+    },
+    {
+      "host": "ai395",
+      "phase": "right_stdout",
+      "job_id": "1a272f511db-10ced-166d5",
+      "idempotency_key": "pft-q24-crosshost-20261214-b8cc-r1-right-stdout-after-edquot",
+      "request_digest": "dc5296f864563c0ddda36261597f0fac4d486f6ff5435968f9e0c1526e8e3f75",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 10342,
+          "stored": 10342
+        }
+      },
+      "source_sha256": "c024a5ecf2e9fef73840e0c5a475b8bf8880b1cd297e48a44fbba515fed7d1a3"
+    },
+    {
+      "host": "rog",
+      "phase": "aggregate",
+      "job_id": "1a272f6e0c5-10ced-166fd",
+      "idempotency_key": "pft-q24-crosshost-20261214-b8cc-r1-aggregate",
+      "request_digest": "c62ac1670a22129e4501f773fda7a27861b20652d954433c027072a6299759c7",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 268,
+          "stored": 268
+        }
+      },
+      "source_sha256": "c024a5ecf2e9fef73840e0c5a475b8bf8880b1cd297e48a44fbba515fed7d1a3"
+    }
+  ],
+  "counts": {
+    "cases": 20,
+    "action_scores": 260,
+    "auxiliary_scores": 40,
+    "max_abs_raw_accumulator": "271797270175250"
+  },
+  "negative_controls": [
+    {
+      "case": "wrong_version_with_resealed_receipt",
+      "execution_scope": "logical corrupted-receipt replay on aggregator",
+      "reason": "SOURCE_VERSION",
+      "rejected": true
+    },
+    {
+      "case": "duplicate_partition",
+      "execution_scope": "logical corrupted-receipt replay on aggregator",
+      "reason": "PARTITION_COVERAGE",
+      "rejected": true
+    },
+    {
+      "case": "missing_partition",
+      "execution_scope": "logical corrupted-receipt replay on aggregator",
+      "reason": "PARTITION_COUNT",
+      "rejected": true
+    },
+    {
+      "case": "wrong_bias_owner_with_resealed_receipt",
+      "execution_scope": "logical corrupted-receipt replay on aggregator",
+      "reason": "SLICE_OR_BIAS_BINDING",
+      "rejected": true
+    },
+    {
+      "case": "hidden_extra_bias_raw_with_resealed_receipt",
+      "execution_scope": "logical corrupted-receipt replay on aggregator",
+      "reason": "FROZEN_NATIVE_ORACLE_MISMATCH",
+      "rejected": true
+    }
+  ],
+  "transport": "Configured-host HeptaRuntime controller relay; not direct peer-to-peer.",
+  "independent_operators": false,
+  "hardware_independence_attested": false,
+  "distinct_os_machine_identifiers_observed": true,
+  "timings": {
+    "recorded_rpc_calls": [
+      {
+        "operation": "shell_start_worker",
+        "host": "rog",
+        "side": "left",
+        "start_ms": 1797224773950,
+        "end_ms": 1797224777182,
+        "rpc_wall_ms": 3232,
+        "job_id": "1a272f1bcbf-10ced-1667b",
+        "launch_state": "launched",
+        "reused": false,
+        "request_digest": "7f3c192137f1172c29c8eaaa02da268ccc6cc7b1ff2c30014fe0ae93dbe2f4e6"
+      },
+      {
+        "operation": "shell_start_worker",
+        "host": "ai395",
+        "side": "right",
+        "start_ms": 1797224773950,
+        "end_ms": 1797224779514,
+        "rpc_wall_ms": 5564,
+        "job_id": "1a272f1c89f-10ced-1667c",
+        "launch_state": "launched",
+        "reused": false,
+        "request_digest": "add404174b3b269c87ff11ac4b2bf374871b33eb8f2525bfb03c7a79110ba25e"
+      },
+      {
+        "operation": "process_wait_worker",
+        "host": "rog",
+        "side": "left",
+        "start_ms": 1797224787050,
+        "end_ms": 1797224792538,
+        "rpc_wall_ms": 5488,
+        "job_id": "1a272f1bcbf-10ced-1667b",
+        "state": "succeeded",
+        "exit_code": 0
+      },
+      {
+        "operation": "process_wait_worker",
+        "host": "ai395",
+        "side": "right",
+        "start_ms": 1797224787050,
+        "end_ms": 1797224790478,
+        "rpc_wall_ms": 3428,
+        "job_id": "1a272f1c89f-10ced-1667c",
+        "state": "failed",
+        "exit_code": 1
+      },
+      {
+        "operation": "process_read_worker",
+        "host": "rog",
+        "side": "left",
+        "start_ms": 1797224798445,
+        "end_ms": 1797224801784,
+        "rpc_wall_ms": 3339,
+        "job_id": "1a272f1bcbf-10ced-1667b",
+        "stdout_bytes": 270,
+        "stderr_bytes": 0
+      },
+      {
+        "operation": "process_read_worker",
+        "host": "ai395",
+        "side": "right",
+        "start_ms": 1797224798445,
+        "end_ms": 1797224800961,
+        "rpc_wall_ms": 2516,
+        "job_id": "1a272f1c89f-10ced-1667c",
+        "stdout_bytes": 0,
+        "stderr_bytes": 788
+      },
+      {
+        "operation": "shell_start_known_failed_worker_retry",
+        "host": "ai395",
+        "side": "right",
+        "start_ms": 1797224844853,
+        "end_ms": 1797224847916,
+        "rpc_wall_ms": 3063,
+        "job_id": "1a272f2d565-10ced-16699",
+        "launch_state": "launched",
+        "reused": false,
+        "request_digest": "d2eabd36ee85a447cb20fa24b0d71cc0b9c77333bb91e28f95e312382db9bb05",
+        "prior_authoritatively_failed_job": "1a272f1c89f-10ced-1667c",
+        "reason": "EDQUOT at receipt publication; same source, request and partition; verified files moved to tmpfs"
+      },
+      {
+        "operation": "process_wait_worker_retry",
+        "host": "ai395",
+        "side": "right",
+        "start_ms": 1797224852319,
+        "end_ms": 1797224853713,
+        "rpc_wall_ms": 1394,
+        "job_id": "1a272f2d565-10ced-16699",
+        "state": "failed",
+        "exit_code": 1
+      },
+      {
+        "operation": "shell_start_known_failed_stdout_export",
+        "host": "ai395",
+        "side": "right",
+        "start_ms": 1797224992474,
+        "end_ms": 1797224994487,
+        "rpc_wall_ms": 2013,
+        "job_id": "1a272f511db-10ced-166d5",
+        "launch_state": "launched",
+        "reused": false,
+        "request_digest": "dc5296f864563c0ddda36261597f0fac4d486f6ff5435968f9e0c1526e8e3f75",
+        "prior_authoritatively_failed_job": "1a272f2d565-10ced-16699",
+        "publisher_source_sha256": "f2f770711ed17c4c1c85882ef5df3f9ecfc2e48e712b2137adb56a0598aceb47",
+        "reason": "Same original arithmetic/input/request, no worker file writes, stdout-only receipt publication"
+      },
+      {
+        "operation": "process_wait_stdout_worker",
+        "host": "ai395",
+        "start_ms": 1797225020390,
+        "end_ms": 1797225024784,
+        "rpc_wall_ms": 4394,
+        "job_id": "1a272f511db-10ced-166d5",
+        "state": "succeeded",
+        "exit_code": 0
+      },
+      {
+        "operation": "process_read_stdout_receipt",
+        "host": "ai395",
+        "start_ms": 1797225024784,
+        "end_ms": 1797225028466,
+        "rpc_wall_ms": 3682,
+        "job_id": "1a272f511db-10ced-166d5",
+        "stdout_bytes": 10342,
+        "receipt_bytes": 32546,
+        "receipt_sha256": "ec74371bc1acb03b89283d7aec04171c0f351b0fede7133c97a868a700ea8467"
+      },
+      {
+        "operation": "binary_read_receipt",
+        "host": "rog",
+        "start_ms": 1797225051529,
+        "end_ms": 1797225054503,
+        "rpc_wall_ms": 2974
+      },
+      {
+        "operation": "binary_write_peer_receipt",
+        "host": "rog",
+        "source_host": "ai395",
+        "start_ms": 1797225083516,
+        "end_ms": 1797225086590,
+        "rpc_wall_ms": 3074,
+        "bytes": 32546,
+        "sha256": "ec74371bc1acb03b89283d7aec04171c0f351b0fede7133c97a868a700ea8467"
+      },
+      {
+        "operation": "shell_start_aggregate",
+        "host": "rog",
+        "start_ms": 1797225107472,
+        "end_ms": 1797225114104,
+        "rpc_wall_ms": 6632,
+        "job_id": "1a272f6e0c5-10ced-166fd",
+        "launch_state": "launched",
+        "reused": false,
+        "request_digest": "c62ac1670a22129e4501f773fda7a27861b20652d954433c027072a6299759c7"
+      },
+      {
+        "operation": "process_wait_aggregate",
+        "host": "rog",
+        "start_ms": 1797225119481,
+        "end_ms": 1797225123907,
+        "rpc_wall_ms": 4426,
+        "job_id": "1a272f6e0c5-10ced-166fd",
+        "state": "succeeded",
+        "exit_code": 0
+      },
+      {
+        "operation": "process_read_aggregate",
+        "host": "rog",
+        "start_ms": 1797225123908,
+        "end_ms": 1797225126596,
+        "rpc_wall_ms": 2688,
+        "job_id": "1a272f6e0c5-10ced-166fd"
+      },
+      {
+        "operation": "binary_read_aggregate",
+        "host": "rog",
+        "start_ms": 1797225216053,
+        "end_ms": 1797225218981,
+        "rpc_wall_ms": 2928,
+        "bytes": 11730,
+        "sha256": "ea72788de627416d307e3e73b84044d1ccc92eeb07dec6e355f32be106c8f79f"
+      }
+    ],
+    "untimed_diagnostic_rpc_note": "The stderr read for the second failed right-host staging job was observed but not individually timed.",
+    "orchestrator_wall_until_aggregate_observed_ms": 352646,
+    "orchestrator_wall_includes": "source submission, provider fixture downloads, operator reasoning/tool gaps, polling, two authoritative EDQUOT failures, publication fallback, receipt relay, aggregation and collection; not network RTT",
+    "left_compute_and_binding_ns": 26300366,
+    "right_compute_and_binding_ns": 19230098,
+    "aggregation_and_validation_ns": 38825885,
+    "aggregation_including_controls_ns": 49368478
+  },
+  "receipt_transfer": {
+    "right_raw_bytes": 32546,
+    "right_compressed_bytes": 7341,
+    "right_stdout_bytes": 10342,
+    "right_file_sha256": "ec74371bc1acb03b89283d7aec04171c0f351b0fede7133c97a868a700ea8467",
+    "left_file_sha256": "3c5e6ffbc8ad76518109c6618f013aef8125f95f4bc49c1e4b86ca9f1e8d4cd8",
+    "aggregate_file_sha256": "ea72788de627416d307e3e73b84044d1ccc92eeb07dec6e355f32be106c8f79f"
+  },
+  "resource_failure_handling": {
+    "initial_right": "EDQUOT at receipt save; terminal failed/1 observed.",
+    "second_right": "EDQUOT at tmpfs file staging; terminal failed/1 observed.",
+    "successful_right": "Same input/request/partition and arithmetic module, changed only publication function to compressed stdout via separately hashed exporter.",
+    "unknown_execution_replayed": false,
+    "failed_attempts_included": true
+  },
+  "scope": {
+    "new_model_forward": false,
+    "new_rust_compilation": false,
+    "production_owner_invoked": false,
+    "raw_tamper_detection_uses_known_oracle": true,
+    "negative_controls": "Logical damaged-receipt replays on the actual aggregator, not new network failures."
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "hepta-pft-r3-dispatch-observation-v1",
+  "request_id": "pft-token-field-20261213-91d79-v1",
+  "provider": "colab",
+  "provider_request_id": "hc-fc7b80ece6b40335c0f084bccab66ba240bc85f4",
+  "source_commit": "9a088db4b69e9ffe791825c56b9395c5f6b4835f",
+  "source_sha256": "f517783c5623fdb69da7b586044e41930f1d8874eb2ef5d2b5955fa97011e6e1",
+  "source_bytes": 8139,
+  "source_verified_before_plan": true,
+  "declared_artifacts": [
+    "submitted_source.json",
+    "token_artifacts.zip",
+    "token_artifacts_manifest.json",
+    "token_results.json",
+    "token_selection.json"
+  ],
+  "execution_configuration": {
+    "network": "provider_default",
+    "visibility": "authenticated_account_runtime"
+  },
+  "accelerator_requested": "T4",
+  "timeout_seconds": 600,
+  "plan_digest": "09fc4fcd1f9e4661969f8f119b7e44af2dd229b00b627085193c7ffaee29adcd",
+  "runtime_jobs": {
+    "plan": "1a27311ebf2-10ced-169bf",
+    "execute": "1a27313e292-10ced-169e8",
+    "inspect": "1a2731638d3-10ced-16a19"
+  },
+  "allocation": {
+    "actual_spec": {
+      "accelerator": "T4",
+      "shape": "STANDARD",
+      "variant": "GPU"
+    },
+    "kernel_id": "3ecb8e51-773f-42eb-ae27-96998e724299",
+    "owned_kernel": true,
+    "owned_runtime": true,
+    "phase": "bound"
+  },
+  "state": "RECONCILIATION_REQUIRED",
+  "observed_at": "2026-12-14T05:46:26.520979+00:00",
+  "effects": {
+    "allocate": {
+      "at": "2026-12-14T05:43:47.630165+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-14T05:44:01.847301+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-14T05:44:18.631411+00:00",
+      "error_code": "DISPATCH_LEDGER_INVALID",
+      "status": "unknown"
+    }
+  },
+  "last_error": "DISPATCH_LEDGER_INVALID",
+  "adapter_job_id": null,
+  "scientific_execution": "unconfirmed",
+  "scientific_outputs_collected": false,
+  "submission_replayed": false,
+  "events": [
+    {
+      "at": "2026-12-14T05:41:41.967314+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-14T05:43:35.971210+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-14T05:43:47.630193+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-14T05:44:01.834154+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-14T05:44:01.847321+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-14T05:44:18.618334+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-14T05:44:18.631419+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-14T05:44:22.142599+00:00",
+      "error_code": "DISPATCH_LEDGER_INVALID",
+      "event": "effect_response_unconfirmed",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-14T05:44:22.162031+00:00",
+      "error_code": "DISPATCH_LEDGER_INVALID",
+      "event": "execution_needs_observation"
+    },
+    {
+      "at": "2026-12-14T05:44:33.724045+00:00",
+      "event": "original_local_submit_key_observed"
+    },
+    {
+      "at": "2026-12-14T05:44:33.739461+00:00",
+      "event": "observed_original_binding"
+    }
+  ],
+  "qualification": "Confirmed T4 allocation/binding is distinct from scientific execution. submit_local returned DISPATCH_LEDGER_INVALID; the original request remains under reconciliation."
+}

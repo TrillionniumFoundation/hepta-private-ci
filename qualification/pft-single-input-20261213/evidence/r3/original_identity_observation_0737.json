@@ -1,0 +1,52 @@
+{
+  "schema": "hepta-pft-r3-original-identity-observation-v1",
+  "request_id": "pft-token-field-20261213-91d79-v1",
+  "provider_request_id": "hc-fc7b80ece6b40335c0f084bccab66ba240bc85f4",
+  "read_only": true,
+  "configuration_modified": false,
+  "submission_replayed": false,
+  "binding": {
+    "source_sha256": "f517783c5623fdb69da7b586044e41930f1d8874eb2ef5d2b5955fa97011e6e1",
+    "dispatcher_sha256": "6c94197c4da9211201fbbac3a748804eb37619f7ddf24c475230bc1d95cc4800",
+    "launcher_sha256": "86ed8ff29df8c3362ec6fd9f014032675d672e7259a9ce9987a55bcd0c8b61c8"
+  },
+  "local_ledger": {
+    "returncode": 2,
+    "started_at": "2026-12-14T07:35:57.684200+00:00",
+    "observed_at": "2026-12-14T07:36:30.634947+00:00",
+    "status": "blocked",
+    "error_code": "DISPATCH_LEDGER_INVALID",
+    "original_key_matches": null,
+    "profile_matches_original_bind": null,
+    "scope": "original_configured_account_and_provision_key",
+    "identity_fields_returned": false,
+    "binding_verification_status": "not_observed_due_to_dispatch_error"
+  },
+  "current_inventory": {
+    "returncode": 3,
+    "started_at": "2026-12-14T07:36:30.634975+00:00",
+    "observed_at": "2026-12-14T07:36:45.775146+00:00",
+    "provider_observed_at": null,
+    "inventory_consistent": false,
+    "assignment_count": null,
+    "owned_endpoint_present": null
+  },
+  "router_observation": {
+    "returncode": 2,
+    "started_at": "2026-12-14T07:36:45.775170+00:00",
+    "observed_at": "2026-12-14T07:36:46.733945+00:00",
+    "run_effect_present": false,
+    "close_unstarted_effect_present": false,
+    "original_request_matches": null,
+    "error": {
+      "code": "AUTH_KEYRING_LOCKED"
+    }
+  },
+  "release_acknowledged": false,
+  "scientific_outputs_collected": false,
+  "qualifications": [
+    "Fresh local ledger absence and current provider allocation absence are distinct from a release acknowledgement.",
+    "This observation does not overwrite the original unknown submit effect or create a retry under another identity.",
+    "No fresh local-absence or inventory-absence claim is made by this failed observation; earlier successful observations retain only their own timestamps."
+  ]
+}

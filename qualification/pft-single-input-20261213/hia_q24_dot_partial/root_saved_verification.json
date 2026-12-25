@@ -1,0 +1,29 @@
+{
+  "schema": "pft-hia-dot-root-independent-saved-evidence-verification-v1",
+  "source": "Unbounded integer arithmetic reconstructed from frozen fixtures and synthetic inputs; no harness imported and no shared library loaded.",
+  "manifest_original_files_verified": 13,
+  "freeze_input_files_verified": 31,
+  "call_counts": {
+    "dot_success": 708,
+    "finalize": 306,
+    "core_refusal": 14,
+    "abi_refusal": 11
+  },
+  "complete_observation_rows": 1039,
+  "successful_dot_scalar_products_recomputed": 165619,
+  "ctypes_call_ns_total": 24488556,
+  "native_stdout_sha256": "4f54cff24494d7f7190d082205b728a7e8910a5d99b9864bb7f265583722c221",
+  "native_sha256": "7757261f0ddaaf2b78c11ec26b3a44c9250436d8878c216e2bc9342f65ae9f2d",
+  "core_sha256": "24e6770e170c8d8bf6e436316fd53ede6e2e925b99b772e593cb6ba36f404617",
+  "implementation_sha256": "1fd7feedfd68a0cc4f1aec1ba053d7066505817bfe2366a0ca8db1dfb7617873",
+  "new_native_executions": 0,
+  "new_model_forwards": 0,
+  "new_distributed_runs": 0,
+  "all_checks_passed": true,
+  "limitations": [
+    "Finite saved observations only; not whole-domain machine-code proof.",
+    "Caller-provided live allocation and exclusive mutable borrowing remain premises.",
+    "FFI time includes Python/ctypes overhead and is not a training speedup.",
+    "This original qualification ran on one host; two-host native execution is a separate future protocol."
+  ]
+}

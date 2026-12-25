@@ -1,0 +1,544 @@
+{
+  "all_rpc_timings_complete": false,
+  "initial_launch_to_followup_terminal_seconds": 1853.852,
+  "matrix_file_transfers": [
+    {
+      "bytes": 574720,
+      "from": "mac",
+      "name": "gram_right.npy",
+      "to": "rog"
+    },
+    {
+      "bytes": 98752,
+      "from": "rog",
+      "name": "dual.npy",
+      "to": "mac"
+    },
+    {
+      "bytes": 94336,
+      "from": "mac",
+      "name": "weights_right.npy",
+      "to": "rog"
+    }
+  ],
+  "matrix_files_logical_transfer_bytes": 767808,
+  "measured_rpc_count": 41,
+  "measured_rpc_duration_sum_seconds": 1348.136,
+  "note": "Sum of measured RPC latencies is not network RTT or elapsed walltime; some overlap and controller gaps occurred. Original bootstrap RPC timings were not captured after a controller envelope parsing error; original job identities were recovered without relaunch. Later H calls were serialized.",
+  "rpc_events": [
+    {
+      "controller_rpc_duration_ms": null,
+      "duration_note": "Original dispatch returned; controller wrapper attempted missing top-level job_id. Recovering original job.id, no relaunch.",
+      "host": "rog",
+      "job_id": "1a27332dab5-10ced-16cdc",
+      "launch_state": "launched",
+      "op": "shell_start",
+      "stage": "gram",
+      "started_ms": 1797229042357
+    },
+    {
+      "controller_rpc_duration_ms": null,
+      "duration_note": "Original dispatch returned; controller wrapper attempted missing top-level job_id. Recovering original job.id, no relaunch.",
+      "host": "mac",
+      "job_id": "1a27332e875-10ced-16ce0",
+      "launch_state": "launched",
+      "op": "shell_start",
+      "stage": "gram",
+      "started_ms": 1797229045877
+    },
+    {
+      "duration_ms": 12615,
+      "exit_code": 1,
+      "host": "rog",
+      "job_id": "1a27332dab5-10ced-16cdc",
+      "op": "process_wait",
+      "stage": "gram",
+      "started_ms": 1797229057721,
+      "state": "failed"
+    },
+    {
+      "duration_ms": 20270,
+      "host": "mac",
+      "job_id": "1a27332e875-10ced-16ce0",
+      "op": "process_wait",
+      "stage": "gram",
+      "started_ms": 1797229057721,
+      "state": "running"
+    },
+    {
+      "duration_ms": 22327,
+      "host": "mac",
+      "job_id": "1a27332e875-10ced-16ce0",
+      "op": "process_read",
+      "stage": "gram",
+      "started_ms": 1797229082002
+    },
+    {
+      "duration_ms": 27868,
+      "host": "rog",
+      "job_id": "1a27332dab5-10ced-16cdc",
+      "op": "process_read",
+      "stage": "gram",
+      "started_ms": 1797229082002
+    },
+    {
+      "duration_ms": 7514,
+      "host": "rog",
+      "job_id": "1a27334717b-10ced-16d00",
+      "launch_state": "launched",
+      "op": "shell_start",
+      "reused": false,
+      "stage": "gram_shm_after_terminal_edquot",
+      "started_ms": 1797229141561
+    },
+    {
+      "bytes": null,
+      "duration_ms": 9153,
+      "file": "gram_right.receipt.json",
+      "host": "mac",
+      "offset": 0,
+      "op": "binary_read",
+      "stage": "gram_transfer",
+      "started_ms": 1797229354656
+    },
+    {
+      "bytes": null,
+      "duration_ms": 9158,
+      "file": "gram_right.npy",
+      "host": "mac",
+      "offset": 0,
+      "op": "binary_read",
+      "stage": "gram_transfer",
+      "started_ms": 1797229354657
+    },
+    {
+      "bytes": null,
+      "duration_ms": 9420,
+      "file": "gram_left.receipt.json",
+      "host": "rog",
+      "offset": 0,
+      "op": "binary_read",
+      "stage": "gram_transfer",
+      "started_ms": 1797229354657
+    },
+    {
+      "bytes": 2460,
+      "duration_ms": 12571,
+      "error_code": null,
+      "file": "gram_right.receipt.json",
+      "host": "mac",
+      "offset": 0,
+      "op": "binary_read",
+      "stage": "gram_transfer_canonical_mac_path",
+      "started_ms": 1797229379348
+    },
+    {
+      "bytes": 65535,
+      "duration_ms": 12629,
+      "error_code": null,
+      "file": "gram_right.npy",
+      "host": "mac",
+      "offset": 0,
+      "op": "binary_read",
+      "stage": "gram_transfer_canonical_mac_path",
+      "started_ms": 1797229379348
+    },
+    {
+      "bytes": 65535,
+      "duration_ms": 61352,
+      "error_code": null,
+      "file": "gram_right.npy",
+      "host": "mac",
+      "offset": 262140,
+      "op": "binary_read",
+      "stage": "gram_transfer",
+      "started_ms": 1797229522711,
+      "version": "16777233:704542036:574720:1797229119559600668:1797229119559600668"
+    },
+    {
+      "bytes": 65535,
+      "duration_ms": 62074,
+      "error_code": null,
+      "file": "gram_right.npy",
+      "host": "mac",
+      "offset": 393210,
+      "op": "binary_read",
+      "stage": "gram_transfer",
+      "started_ms": 1797229522711,
+      "version": "16777233:704542036:574720:1797229119559600668:1797229119559600668"
+    },
+    {
+      "bytes": 65535,
+      "duration_ms": 62077,
+      "error_code": null,
+      "file": "gram_right.npy",
+      "host": "mac",
+      "offset": 131070,
+      "op": "binary_read",
+      "stage": "gram_transfer",
+      "started_ms": 1797229522711,
+      "version": "16777233:704542036:574720:1797229119559600668:1797229119559600668"
+    },
+    {
+      "bytes": 65535,
+      "duration_ms": 62087,
+      "error_code": null,
+      "file": "gram_right.npy",
+      "host": "mac",
+      "offset": 327675,
+      "op": "binary_read",
+      "stage": "gram_transfer",
+      "started_ms": 1797229522711,
+      "version": "16777233:704542036:574720:1797229119559600668:1797229119559600668"
+    },
+    {
+      "bytes": 65535,
+      "duration_ms": 62364,
+      "error_code": null,
+      "file": "gram_right.npy",
+      "host": "mac",
+      "offset": 65535,
+      "op": "binary_read",
+      "stage": "gram_transfer",
+      "started_ms": 1797229522711,
+      "version": "16777233:704542036:574720:1797229119559600668:1797229119559600668"
+    },
+    {
+      "bytes": 50440,
+      "duration_ms": 62384,
+      "error_code": null,
+      "file": "gram_right.npy",
+      "host": "mac",
+      "offset": 524280,
+      "op": "binary_read",
+      "stage": "gram_transfer",
+      "started_ms": 1797229522711,
+      "version": "16777233:704542036:574720:1797229119559600668:1797229119559600668"
+    },
+    {
+      "bytes": 65535,
+      "duration_ms": 62399,
+      "error_code": null,
+      "file": "gram_right.npy",
+      "host": "mac",
+      "offset": 458745,
+      "op": "binary_read",
+      "stage": "gram_transfer",
+      "started_ms": 1797229522711,
+      "version": "16777233:704542036:574720:1797229119559600668:1797229119559600668"
+    },
+    {
+      "bytes": 65535,
+      "duration_ms": 63242,
+      "error_code": null,
+      "file": "gram_right.npy",
+      "host": "mac",
+      "offset": 196605,
+      "op": "binary_read",
+      "stage": "gram_transfer",
+      "started_ms": 1797229522711,
+      "version": "16777233:704542036:574720:1797229119559600668:1797229119559600668"
+    },
+    {
+      "bytes": 574720,
+      "duration_ms": 59538,
+      "file": "gram_right.npy",
+      "from_host": "mac",
+      "host": "rog",
+      "op": "binary_write",
+      "result": {
+        "mode": 384,
+        "sha256": "3bf160a8770290d902ea85ecfe2d400805da0373642a2bb0adf7041504404920",
+        "size": 574720,
+        "version": "29:762403:574720:1797229645564330700:1797229645564452318",
+        "written": 574720
+      },
+      "stage": "gram_transfer",
+      "started_ms": 1797229603055
+    },
+    {
+      "bytes": 2460,
+      "duration_ms": 48031,
+      "file": "gram_right.receipt.json",
+      "from_host": "mac",
+      "host": "rog",
+      "op": "binary_write",
+      "result": {
+        "mode": 384,
+        "sha256": "7caa2ee4e4ea41819d88e2908843ef662e059354ab9b0078f446634a8f700455",
+        "size": 2460,
+        "version": "29:762405:2460:1797229702018692323:1797229702018718842",
+        "written": 2460
+      },
+      "stage": "gram_transfer",
+      "started_ms": 1797229662594
+    },
+    {
+      "duration_ms": 55776,
+      "host": "rog",
+      "job_id": "1a2733e8307-10ced-16dab",
+      "launch_state": "launched",
+      "op": "shell_start",
+      "stage": "canonical_solve",
+      "started_ms": 1797229773306
+    },
+    {
+      "duration_ms": 59264,
+      "exit_code": 0,
+      "host": "rog",
+      "job_id": "1a2733e8307-10ced-16dab",
+      "op": "process_wait",
+      "stage": "canonical_solve",
+      "started_ms": 1797229847467,
+      "state": "succeeded"
+    },
+    {
+      "bytes": 1140,
+      "duration_ms": 26067,
+      "error_code": null,
+      "file": "adapter_solve.receipt.json",
+      "host": "rog",
+      "offset": 0,
+      "op": "binary_read",
+      "stage": "dual_transfer",
+      "started_ms": 1797229906732
+    },
+    {
+      "bytes": 3578,
+      "duration_ms": 26287,
+      "error_code": null,
+      "file": "dual.receipt.json",
+      "host": "rog",
+      "offset": 0,
+      "op": "binary_read",
+      "stage": "dual_transfer",
+      "started_ms": 1797229906732
+    },
+    {
+      "bytes": 65535,
+      "duration_ms": 27060,
+      "error_code": null,
+      "file": "dual.npy",
+      "host": "rog",
+      "offset": 0,
+      "op": "binary_read",
+      "stage": "dual_transfer",
+      "started_ms": 1797229906732
+    },
+    {
+      "duration_ms": 26703,
+      "host": "rog",
+      "job_id": "1a27341b089-10ced-16ddf",
+      "launch_state": "launch_unknown",
+      "op": "shell_start",
+      "stage": "recover",
+      "started_ms": 1797230002252
+    },
+    {
+      "bytes": 33217,
+      "duration_ms": 97507,
+      "error_code": null,
+      "file": "dual.npy",
+      "host": "rog",
+      "offset": 65535,
+      "op": "binary_read",
+      "stage": "dual_transfer",
+      "started_ms": 1797230002252
+    },
+    {
+      "duration_ms": 14203,
+      "error_code": "INVALID_ARGUMENT",
+      "host": "rog",
+      "job_id": "1a27341b089-10ced-16ddf",
+      "op": "process_status",
+      "stage": "recover",
+      "started_ms": 1797230178109,
+      "state": null
+    },
+    {
+      "bytes": 149424,
+      "duration_ms": 73791,
+      "file": "dual_transfer_bundle.json",
+      "from_host": "rog",
+      "host": "mac",
+      "op": "binary_write",
+      "result": {
+        "mode": 384,
+        "sha256": "32e0c5bd59bfbf9af0b9c5e70b32ec1778fc87033110e0399755356156a35fb6",
+        "size": 149424,
+        "version": "16777233:704812303:149424:1797230229404340011:1797230229405260206",
+        "written": 149424
+      },
+      "stage": "dual_bundle_transfer",
+      "started_ms": 1797230178100
+    },
+    {
+      "duration_ms": 2436,
+      "host": "mac",
+      "job_id": "1a27346658d-10ced-16e24",
+      "launch_state": "launched",
+      "op": "shell_start",
+      "stage": "recover",
+      "started_ms": 1797230322431
+    },
+    {
+      "duration_ms": 12188,
+      "exit_code": 0,
+      "host": "mac",
+      "job_id": "1a27346658d-10ced-16e24",
+      "op": "process_wait",
+      "stage": "recover",
+      "started_ms": 1797230366526,
+      "state": "succeeded"
+    },
+    {
+      "duration_ms": 24167,
+      "file": "weights_left.receipt.json",
+      "host": "rog",
+      "op": "file_info",
+      "result": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "stage": "observe_original_recover_artifact",
+      "started_ms": 1797230402529
+    },
+    {
+      "bytes": 65535,
+      "duration_ms": 2653,
+      "error_code": null,
+      "file": "weights_right.npy",
+      "host": "mac",
+      "offset": 0,
+      "op": "binary_read",
+      "stage": "weights_return",
+      "started_ms": 1797230457733
+    },
+    {
+      "bytes": 28801,
+      "duration_ms": 4934,
+      "error_code": null,
+      "file": "weights_right.npy",
+      "host": "mac",
+      "offset": 65535,
+      "op": "binary_read",
+      "stage": "weights_return",
+      "started_ms": 1797230460386
+    },
+    {
+      "bytes": 2792,
+      "duration_ms": 52409,
+      "error_code": null,
+      "file": "weights_right.receipt.json",
+      "host": "mac",
+      "offset": 0,
+      "op": "binary_read",
+      "stage": "weights_return",
+      "started_ms": 1797230465321
+    },
+    {
+      "bytes": 1146,
+      "duration_ms": 31067,
+      "error_code": null,
+      "file": "adapter_recover_right.receipt.json",
+      "host": "mac",
+      "offset": 0,
+      "op": "binary_read",
+      "stage": "weights_return",
+      "started_ms": 1797230517730
+    },
+    {
+      "bytes": 131500,
+      "duration_ms": 31432,
+      "file": "weights_return_bundle.json",
+      "from_host": "mac",
+      "host": "rog",
+      "op": "binary_write",
+      "result": {
+        "mode": 384,
+        "sha256": "ddb17ebd1c8150e4f603592a057128cbbc65a49758e24ec3c6fe73232ffcf67f",
+        "size": 131500,
+        "version": "29:762415:131500:1797230617259303501:1797230617259348606",
+        "written": 131500
+      },
+      "stage": "weights_bundle_return",
+      "started_ms": 1797230607976
+    },
+    {
+      "acknowledge_historical_unknown": true,
+      "duration_ms": 16385,
+      "host": "rog",
+      "job_id": "1a27341b089-10ced-16ddf",
+      "op": "process_retire_unobserved",
+      "request_digest": "c607ffe1742dc96ebd2f8de9e204b0b28ec4a215eb3e591cc360cf28cf25c67d",
+      "result": {
+        "audit_recorded": true,
+        "business_effects_reverted": false,
+        "created_unix_ms": 1797230734518,
+        "current_process_quiescence_verified": false,
+        "directory_identity": {
+          "device": 66306,
+          "inode": 46664482,
+          "uid": 1000
+        },
+        "fence_bytes": 824,
+        "fence_sha256": "a160b27a9efc9c492c8dc9b958c6c97b4ac5a4c536a177bdb0d4002fa4ca7da3",
+        "future_original_launch_fenced": true,
+        "historical_execution_outcome": "unknown",
+        "job_id": "1a27341b089-10ced-16ddf",
+        "launch_lock_identity": {
+          "device": 66306,
+          "inode": 46664483,
+          "uid": 1000
+        },
+        "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+        "original_request_must_not_be_replayed": true,
+        "request_digest": "c607ffe1742dc96ebd2f8de9e204b0b28ec4a215eb3e591cc360cf28cf25c67d",
+        "retirement_observed_unix_ms": 1797230734522,
+        "retirement_publication_confirmed": true,
+        "reused_retirement": false,
+        "schema": "hepta.process-retire-unobserved-result.v1",
+        "state": "retired_unobserved",
+        "unit": "hepta-runtime-job-1a27341b089-10ced-16ddf"
+      },
+      "stage": "explicit_original_identity_fence",
+      "started_ms": 1797230728658
+    },
+    {
+      "duration_ms": 6171,
+      "host": "rog",
+      "job_id": "1a2734f1a37-10ced-16edc",
+      "launch_state": "launched",
+      "op": "shell_start",
+      "original_fence_sha256": "a160b27a9efc9c492c8dc9b958c6c97b4ac5a4c536a177bdb0d4002fa4ca7da3",
+      "original_historical_execution": "unknown",
+      "stage": "independent_followup_after_affirmative_fence",
+      "started_ms": 1797230889951
+    },
+    {
+      "duration_ms": 3145,
+      "exit_code": 0,
+      "host": "rog",
+      "job_id": "1a2734f1a37-10ced-16edc",
+      "op": "process_wait",
+      "stage": "independent_followup_after_fence",
+      "started_ms": 1797230982835,
+      "state": "succeeded"
+    },
+    {
+      "bytes": 5564,
+      "duration_ms": 5418,
+      "error_code": null,
+      "file": "comparison.json",
+      "host": "rog",
+      "op": "binary_read",
+      "stage": "comparison_evidence",
+      "started_ms": 1797231022136
+    }
+  ],
+  "schema": 1,
+  "source_npz_download_bytes": 1724326,
+  "timing_coverage": "Partial: initial bootstrap RPC durations and some preflight/read-only observations were not timed. The measured latency sum is not a total execution or network duration.",
+  "untimed_recorded_rpc_count": 2,
+  "upload_payload_note": "Includes two JSON/base64 relay bundles, original Gram NPY and its receipt; excludes bootstrap source, initial NPZ downloads, base64 in tool framing and evidence-only retrieval.",
+  "uploaded_relay_payload_bytes": 858104
+}

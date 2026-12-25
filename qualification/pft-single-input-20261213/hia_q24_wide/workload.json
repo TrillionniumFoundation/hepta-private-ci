@@ -1,0 +1,175 @@
+{
+  "cases": [
+    {
+      "arguments": [
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "function": "finalize_bounded_wide"
+    },
+    {
+      "arguments": [
+        4611686018427387904,
+        4611686018427387904,
+        134217728
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          549890031616
+        ]
+      },
+      "function": "finalize_bounded_wide"
+    },
+    {
+      "arguments": [
+        -4611686018427387904,
+        -4611686018427387904,
+        -134217728
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          -549890031616
+        ]
+      },
+      "function": "finalize_bounded_wide"
+    },
+    {
+      "arguments": [
+        4611686018427387904,
+        4611686018427387904,
+        -134217728
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          549621596160
+        ]
+      },
+      "function": "finalize_bounded_wide"
+    },
+    {
+      "arguments": [
+        -4611686018427387904,
+        -4611686018427387904,
+        134217728
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          -549621596160
+        ]
+      },
+      "function": "finalize_bounded_wide"
+    },
+    {
+      "arguments": [
+        16777215,
+        16777215,
+        0
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      },
+      "function": "finalize_bounded_wide"
+    },
+    {
+      "arguments": [
+        -16777215,
+        -16777215,
+        0
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          -1
+        ]
+      },
+      "function": "finalize_bounded_wide"
+    },
+    {
+      "arguments": [
+        16777215,
+        0,
+        -1
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "function": "finalize_bounded_wide"
+    },
+    {
+      "arguments": [
+        -16777215,
+        0,
+        1
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "function": "finalize_bounded_wide"
+    },
+    {
+      "arguments": [
+        4611686018427387904,
+        -4611686018427387904,
+        1
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      },
+      "function": "finalize_bounded_wide"
+    },
+    {
+      "arguments": [
+        4611686018427387903,
+        -4611686018427387904,
+        -1
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          -1
+        ]
+      },
+      "function": "finalize_bounded_wide"
+    },
+    {
+      "arguments": [
+        -4611686018427387903,
+        4611686018427387904,
+        1
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      },
+      "function": "finalize_bounded_wide"
+    }
+  ],
+  "repetitions": 1,
+  "schema": "hepta.hia.agent.workload.v1",
+  "warmup_iterations": 0
+}

@@ -1,0 +1,286 @@
+{
+  "rog": {
+    "default_storage": {
+      "job_id": "1a273f914b7-10ced-17e08",
+      "request": {
+        "host": "rog",
+        "cwd": "/",
+        "command": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport os,sys,json,hashlib,platform,ctypes,socket,time\nhost='rog'\ndef sha(b):return hashlib.sha256(b).hexdigest()\npy=Path(sys.executable).resolve()\nmachine=Path('/etc/machine-id')\nrows=[]\nfor base in ('/dev/shm','/tmp'):\n row={'base':base};created=False;file_created=False;p=Path(base)/('pft-q24-native-envcheck-20261214-91d79-'+host);f=p/'probe.bin'\n try:\n  s=os.statvfs(base);row.update(available_bytes=s.f_bavail*s.f_frsize,noexec=bool(s.f_flag & getattr(os,'ST_NOEXEC',8)))\n  p.mkdir(exist_ok=False);created=True\n  data=bytes(range(256))*16\n  with f.open('xb') as stream:\n   file_created=True;stream.write(data);stream.flush();os.fsync(stream.fileno())\n  row['readback_equal']=f.read_bytes()==data;row['written_bytes']=len(data)\n except OSError as e:row['error']={'type':type(e).__name__,'errno':e.errno,'message':str(e)}\n finally:\n  if file_created:\n   try:f.unlink();row['file_removed']=True\n   except OSError as e:row['cleanup_error']=str(e)\n  if created:\n   try:p.rmdir();row['directory_removed']=True\n   except OSError as e:row['cleanup_directory_error']=str(e)\n rows.append(row)\nprint(json.dumps({'schema':'pft-q24-native-twohost-env-preflight-v1','host':host,'observed_unix_ns':str(time.time_ns()),'system':platform.system(),'machine':platform.machine(),'byteorder':sys.byteorder,'pointer_bits':8*ctypes.sizeof(ctypes.c_void_p),'size_t_bits':8*ctypes.sizeof(ctypes.c_size_t),'libc':platform.libc_ver(),'python_version':platform.python_version(),'python_executable_sha256':sha(py.read_bytes()),'machine_id_sha256':sha(machine.read_bytes().strip()) if machine.is_file() else None,'hostname_sha256':sha(socket.gethostname().encode()),'storage_probes':rows,'candidate_loaded':False,'native_calls':0},sort_keys=True),flush=True)\nPY",
+        "idempotency_key": "pft-hia-q24-native-twohost-preflight-rog-20261214-91d79-v1",
+        "timeout_seconds": 20
+      },
+      "launch": {
+        "id": "1a273f914b7-10ced-17e08",
+        "launch_state": "launched",
+        "request_digest": "d6cf84cce200551d5ae6db55949d67d50022d4f960ffaa1ce821b1011bd7c795",
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1797242034923,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a273f914b7-10ced-17e08",
+        "launch_nonce": "b5cd48a0425e2e3d8a4620547d505d26",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1023,
+            "stored": 1023
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\"byteorder\": \"little\", \"candidate_loaded\": false, \"host\": \"rog\", \"hostname_sha256\": \"2a458b17f1fd373f932a5117ebac962488be4121a5d4f55b848b62842c1c8fee\", \"libc\": [\"glibc\", \"2.43\"], \"machine\": \"x86_64\", \"machine_id_sha256\": \"4b27935315b59cc166310d64679b81db4c33980e7e91d738ce2ef34ed5e3be69\", \"native_calls\": 0, \"observed_unix_ns\": \"1797242034885760615\", \"pointer_bits\": 64, \"python_executable_sha256\": \"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\", \"python_version\": \"3.14.4\", \"schema\": \"pft-q24-native-twohost-env-preflight-v1\", \"size_t_bits\": 64, \"storage_probes\": [{\"available_bytes\": 13172822016, \"base\": \"/dev/shm\", \"directory_removed\": true, \"error\": {\"errno\": 122, \"message\": \"[Errno 122] Disk quota exceeded\", \"type\": \"OSError\"}, \"file_removed\": true, \"noexec\": false}, {\"available_bytes\": 12085420032, \"base\": \"/tmp\", \"directory_removed\": true, \"error\": {\"errno\": 122, \"message\": \"[Errno 122] Disk quota exceeded\", \"type\": \"OSError\"}, \"file_removed\": true, \"noexec\": false}], \"system\": \"Linux\"}\n",
+      "stderr": "",
+      "stdout_stored_bytes": 1023,
+      "stderr_stored_bytes": 0,
+      "launch_rpc": {
+        "operation": "shell_start",
+        "host": "rog",
+        "start_unix_ms": 1797242032234,
+        "end_unix_ms": 1797242035140,
+        "wall_ms": 2906,
+        "scope": "controller-observed full tool call, including queue/SSH/tool overhead"
+      },
+      "observation_rpc": {
+        "status_wall_ms": 2323,
+        "read_wall_ms": 2032,
+        "scope": "full controller-observed tool call"
+      }
+    },
+    "runtime": {
+      "job_id": "1a273fe06e1-10ced-17ea7",
+      "request": {
+        "host": "rog",
+        "cwd": "/",
+        "command": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport os,sys,json,hashlib,platform,ctypes,socket,time\nhost='rog'\ndef sha(b):return hashlib.sha256(b).hexdigest()\npy=Path(sys.executable).resolve()\nmachine=Path('/etc/machine-id')\nrows=[]\nfor base in (str(Path('/run/user')/str(os.getuid())),):\n row={'base':base};created=False;file_created=False;p=Path(base)/('pft-q24-native-runtimecheck-20261214-91d79-'+host);f=p/'probe.bin'\n try:\n  s=os.statvfs(base);row.update(available_bytes=s.f_bavail*s.f_frsize,noexec=bool(s.f_flag & getattr(os,'ST_NOEXEC',8)))\n  p.mkdir(exist_ok=False);created=True\n  data=bytes(range(256))*16\n  with f.open('xb') as stream:\n   file_created=True;stream.write(data);stream.flush();os.fsync(stream.fileno())\n  row['readback_equal']=f.read_bytes()==data;row['written_bytes']=len(data)\n except OSError as e:row['error']={'type':type(e).__name__,'errno':e.errno,'message':str(e)}\n finally:\n  if file_created:\n   try:f.unlink();row['file_removed']=True\n   except OSError as e:row['cleanup_error']=str(e)\n  if created:\n   try:p.rmdir();row['directory_removed']=True\n   except OSError as e:row['cleanup_directory_error']=str(e)\n rows.append(row)\nprint(json.dumps({'schema':'pft-q24-native-twohost-runtime-preflight-v1','host':host,'observed_unix_ns':str(time.time_ns()),'system':platform.system(),'machine':platform.machine(),'byteorder':sys.byteorder,'pointer_bits':8*ctypes.sizeof(ctypes.c_void_p),'size_t_bits':8*ctypes.sizeof(ctypes.c_size_t),'libc':platform.libc_ver(),'python_version':platform.python_version(),'python_executable_sha256':sha(py.read_bytes()),'machine_id_sha256':sha(machine.read_bytes().strip()) if machine.is_file() else None,'hostname_sha256':sha(socket.gethostname().encode()),'storage_probes':rows,'candidate_loaded':False,'native_calls':0},sort_keys=True),flush=True)\nPY",
+        "idempotency_key": "pft-hia-q24-native-runtime-preflight-rog-20261214-91d79-v1",
+        "timeout_seconds": 20
+      },
+      "launch": {
+        "id": "1a273fe06e1-10ced-17ea7",
+        "launch_state": "launched",
+        "request_digest": "d8ae367d903665d29332796344cb60152da09cd30c1ac23a15f1a4fd725cf41a",
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1797242359072,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a273fe06e1-10ced-17ea7",
+        "launch_nonce": "8d49eb52024143b4213c0b413a8e48ee",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 783,
+            "stored": 783
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\"byteorder\": \"little\", \"candidate_loaded\": false, \"host\": \"rog\", \"hostname_sha256\": \"2a458b17f1fd373f932a5117ebac962488be4121a5d4f55b848b62842c1c8fee\", \"libc\": [\"glibc\", \"2.43\"], \"machine\": \"x86_64\", \"machine_id_sha256\": \"4b27935315b59cc166310d64679b81db4c33980e7e91d738ce2ef34ed5e3be69\", \"native_calls\": 0, \"observed_unix_ns\": \"1797242359033732263\", \"pointer_bits\": 64, \"python_executable_sha256\": \"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\", \"python_version\": \"3.14.4\", \"schema\": \"pft-q24-native-twohost-runtime-preflight-v1\", \"size_t_bits\": 64, \"storage_probes\": [{\"available_bytes\": 8195940352, \"base\": \"/run/user/1000\", \"directory_removed\": true, \"file_removed\": true, \"noexec\": false, \"readback_equal\": true, \"written_bytes\": 4096}], \"system\": \"Linux\"}\n",
+      "stderr": "",
+      "stdout_stored_bytes": 783,
+      "stderr_stored_bytes": 0,
+      "launch_rpc": {
+        "operation": "shell_start",
+        "host": "rog",
+        "start_unix_ms": 1797242357254,
+        "end_unix_ms": 1797242359249,
+        "wall_ms": 1995,
+        "scope": "full controller tool call"
+      },
+      "observation_rpc": {
+        "status_wall_ms": 2424,
+        "read_wall_ms": 3114,
+        "scope": "full controller tool call"
+      }
+    }
+  },
+  "ai395": {
+    "default_storage": {
+      "job_id": "1a273f92166-10ced-17e09",
+      "request": {
+        "host": "ai395",
+        "cwd": "/",
+        "command": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport os,sys,json,hashlib,platform,ctypes,socket,time\nhost='ai395'\ndef sha(b):return hashlib.sha256(b).hexdigest()\npy=Path(sys.executable).resolve()\nmachine=Path('/etc/machine-id')\nrows=[]\nfor base in ('/dev/shm','/tmp'):\n row={'base':base};created=False;file_created=False;p=Path(base)/('pft-q24-native-envcheck-20261214-91d79-'+host);f=p/'probe.bin'\n try:\n  s=os.statvfs(base);row.update(available_bytes=s.f_bavail*s.f_frsize,noexec=bool(s.f_flag & getattr(os,'ST_NOEXEC',8)))\n  p.mkdir(exist_ok=False);created=True\n  data=bytes(range(256))*16\n  with f.open('xb') as stream:\n   file_created=True;stream.write(data);stream.flush();os.fsync(stream.fileno())\n  row['readback_equal']=f.read_bytes()==data;row['written_bytes']=len(data)\n except OSError as e:row['error']={'type':type(e).__name__,'errno':e.errno,'message':str(e)}\n finally:\n  if file_created:\n   try:f.unlink();row['file_removed']=True\n   except OSError as e:row['cleanup_error']=str(e)\n  if created:\n   try:p.rmdir();row['directory_removed']=True\n   except OSError as e:row['cleanup_directory_error']=str(e)\n rows.append(row)\nprint(json.dumps({'schema':'pft-q24-native-twohost-env-preflight-v1','host':host,'observed_unix_ns':str(time.time_ns()),'system':platform.system(),'machine':platform.machine(),'byteorder':sys.byteorder,'pointer_bits':8*ctypes.sizeof(ctypes.c_void_p),'size_t_bits':8*ctypes.sizeof(ctypes.c_size_t),'libc':platform.libc_ver(),'python_version':platform.python_version(),'python_executable_sha256':sha(py.read_bytes()),'machine_id_sha256':sha(machine.read_bytes().strip()) if machine.is_file() else None,'hostname_sha256':sha(socket.gethostname().encode()),'storage_probes':rows,'candidate_loaded':False,'native_calls':0},sort_keys=True),flush=True)\nPY",
+        "idempotency_key": "pft-hia-q24-native-twohost-preflight-ai395-20261214-91d79-v1",
+        "timeout_seconds": 20
+      },
+      "launch": {
+        "id": "1a273f92166-10ced-17e09",
+        "launch_state": "launched",
+        "request_digest": "dd6d3bbad9d33229f1c588eb6e4833f971808283a39be7119c054f6ec215dd32",
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1797242037778,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a273f92166-10ced-17e09",
+        "launch_nonce": "1695849e6110d1b8c1376400686ab20e",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1025,
+            "stored": 1025
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\"byteorder\": \"little\", \"candidate_loaded\": false, \"host\": \"ai395\", \"hostname_sha256\": \"ba3b2c3b06de45112c8b5c8411ec5349e70237fc6b4705ddee7ce106a43802ab\", \"libc\": [\"glibc\", \"2.43\"], \"machine\": \"x86_64\", \"machine_id_sha256\": \"5ab6247f968a79d0b30c7a8e206a6de4eecbc25157bac4739e6e40dc5f557cd7\", \"native_calls\": 0, \"observed_unix_ns\": \"1797242037741130962\", \"pointer_bits\": 64, \"python_executable_sha256\": \"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\", \"python_version\": \"3.14.4\", \"schema\": \"pft-q24-native-twohost-env-preflight-v1\", \"size_t_bits\": 64, \"storage_probes\": [{\"available_bytes\": 13173858304, \"base\": \"/dev/shm\", \"directory_removed\": true, \"error\": {\"errno\": 122, \"message\": \"[Errno 122] Disk quota exceeded\", \"type\": \"OSError\"}, \"file_removed\": true, \"noexec\": false}, {\"available_bytes\": 13167824896, \"base\": \"/tmp\", \"directory_removed\": true, \"error\": {\"errno\": 122, \"message\": \"[Errno 122] Disk quota exceeded\", \"type\": \"OSError\"}, \"file_removed\": true, \"noexec\": false}], \"system\": \"Linux\"}\n",
+      "stderr": "",
+      "stdout_stored_bytes": 1025,
+      "stderr_stored_bytes": 0,
+      "launch_rpc": {
+        "operation": "shell_start",
+        "host": "ai395",
+        "start_unix_ms": 1797242035141,
+        "end_unix_ms": 1797242038579,
+        "wall_ms": 3438,
+        "scope": "controller-observed full tool call, including queue/SSH/tool overhead"
+      },
+      "observation_rpc": {
+        "status_wall_ms": 1774,
+        "read_wall_ms": 1739,
+        "scope": "full controller-observed tool call"
+      }
+    },
+    "runtime": {
+      "job_id": "1a273fe1085-10ced-17eab",
+      "request": {
+        "host": "ai395",
+        "cwd": "/",
+        "command": "python3 -B - <<'PY'\nfrom pathlib import Path\nimport os,sys,json,hashlib,platform,ctypes,socket,time\nhost='ai395'\ndef sha(b):return hashlib.sha256(b).hexdigest()\npy=Path(sys.executable).resolve()\nmachine=Path('/etc/machine-id')\nrows=[]\nfor base in (str(Path('/run/user')/str(os.getuid())),):\n row={'base':base};created=False;file_created=False;p=Path(base)/('pft-q24-native-runtimecheck-20261214-91d79-'+host);f=p/'probe.bin'\n try:\n  s=os.statvfs(base);row.update(available_bytes=s.f_bavail*s.f_frsize,noexec=bool(s.f_flag & getattr(os,'ST_NOEXEC',8)))\n  p.mkdir(exist_ok=False);created=True\n  data=bytes(range(256))*16\n  with f.open('xb') as stream:\n   file_created=True;stream.write(data);stream.flush();os.fsync(stream.fileno())\n  row['readback_equal']=f.read_bytes()==data;row['written_bytes']=len(data)\n except OSError as e:row['error']={'type':type(e).__name__,'errno':e.errno,'message':str(e)}\n finally:\n  if file_created:\n   try:f.unlink();row['file_removed']=True\n   except OSError as e:row['cleanup_error']=str(e)\n  if created:\n   try:p.rmdir();row['directory_removed']=True\n   except OSError as e:row['cleanup_directory_error']=str(e)\n rows.append(row)\nprint(json.dumps({'schema':'pft-q24-native-twohost-runtime-preflight-v1','host':host,'observed_unix_ns':str(time.time_ns()),'system':platform.system(),'machine':platform.machine(),'byteorder':sys.byteorder,'pointer_bits':8*ctypes.sizeof(ctypes.c_void_p),'size_t_bits':8*ctypes.sizeof(ctypes.c_size_t),'libc':platform.libc_ver(),'python_version':platform.python_version(),'python_executable_sha256':sha(py.read_bytes()),'machine_id_sha256':sha(machine.read_bytes().strip()) if machine.is_file() else None,'hostname_sha256':sha(socket.gethostname().encode()),'storage_probes':rows,'candidate_loaded':False,'native_calls':0},sort_keys=True),flush=True)\nPY",
+        "idempotency_key": "pft-hia-q24-native-runtime-preflight-ai395-20261214-91d79-v1",
+        "timeout_seconds": 20
+      },
+      "launch": {
+        "id": "1a273fe1085-10ced-17eab",
+        "launch_state": "launched",
+        "request_digest": "d8f4a0c5c19c25fcf6a38ab97633d38361b8a0a77c27a1e61e661ac5b05a9f66",
+        "reused": false
+      },
+      "status": {
+        "at_unix_ms": 1797242360637,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a273fe1085-10ced-17eab",
+        "launch_nonce": "126cdb13d61ea54f5d2d0d6752643ba4",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 786,
+            "stored": 786
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\"byteorder\": \"little\", \"candidate_loaded\": false, \"host\": \"ai395\", \"hostname_sha256\": \"ba3b2c3b06de45112c8b5c8411ec5349e70237fc6b4705ddee7ce106a43802ab\", \"libc\": [\"glibc\", \"2.43\"], \"machine\": \"x86_64\", \"machine_id_sha256\": \"5ab6247f968a79d0b30c7a8e206a6de4eecbc25157bac4739e6e40dc5f557cd7\", \"native_calls\": 0, \"observed_unix_ns\": \"1797242360601017302\", \"pointer_bits\": 64, \"python_executable_sha256\": \"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\", \"python_version\": \"3.14.4\", \"schema\": \"pft-q24-native-twohost-runtime-preflight-v1\", \"size_t_bits\": 64, \"storage_probes\": [{\"available_bytes\": 12577255424, \"base\": \"/run/user/1000\", \"directory_removed\": true, \"file_removed\": true, \"noexec\": false, \"readback_equal\": true, \"written_bytes\": 4096}], \"system\": \"Linux\"}\n",
+      "stderr": "",
+      "stdout_stored_bytes": 786,
+      "stderr_stored_bytes": 0,
+      "launch_rpc": {
+        "operation": "shell_start",
+        "host": "ai395",
+        "start_unix_ms": 1797242359250,
+        "end_unix_ms": 1797242360802,
+        "wall_ms": 1552,
+        "scope": "full controller tool call"
+      },
+      "observation_rpc": {
+        "status_wall_ms": 1601,
+        "read_wall_ms": 1787,
+        "scope": "full controller tool call"
+      }
+    }
+  }
+}

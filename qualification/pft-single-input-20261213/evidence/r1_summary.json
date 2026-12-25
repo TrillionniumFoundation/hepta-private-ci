@@ -1,0 +1,155 @@
+{
+  "schema": "hepta-pft-r1-result-summary-v1",
+  "selected": "field_r0",
+  "generation": {
+    "training/parent": {
+      "n": 64,
+      "exact_to_eos": 0
+    },
+    "training/q24_single": {
+      "n": 64,
+      "exact_to_eos": 25
+    },
+    "training/q24_cohort": {
+      "n": 64,
+      "exact_to_eos": 63
+    },
+    "training/field_r0": {
+      "n": 64,
+      "exact_to_eos": 64
+    },
+    "training/field_r4": {
+      "n": 64,
+      "exact_to_eos": 64
+    },
+    "training/field_r16": {
+      "n": 64,
+      "exact_to_eos": 64
+    },
+    "historical/parent": {
+      "n": 48,
+      "exact_to_eos": 0
+    },
+    "historical/q24_single": {
+      "n": 48,
+      "exact_to_eos": 17
+    },
+    "historical/q24_cohort": {
+      "n": 48,
+      "exact_to_eos": 30
+    },
+    "historical/field_r0": {
+      "n": 48,
+      "exact_to_eos": 16
+    },
+    "historical/field_r4": {
+      "n": 48,
+      "exact_to_eos": 16
+    },
+    "historical/field_r16": {
+      "n": 48,
+      "exact_to_eos": 16
+    },
+    "test/parent": {
+      "n": 64,
+      "exact_to_eos": 0
+    },
+    "test/q24_single": {
+      "n": 64,
+      "exact_to_eos": 9
+    },
+    "test/q24_cohort": {
+      "n": 64,
+      "exact_to_eos": 64
+    },
+    "test/field_r0": {
+      "n": 64,
+      "exact_to_eos": 0
+    },
+    "test/field_r4": {
+      "n": 64,
+      "exact_to_eos": 0
+    },
+    "test/field_r16": {
+      "n": 64,
+      "exact_to_eos": 0
+    }
+  },
+  "calibration": {
+    "field_r0": {
+      "n": 32,
+      "exact_to_eos": 0,
+      "negative_interventions": 0
+    },
+    "field_r4": {
+      "n": 32,
+      "exact_to_eos": 0,
+      "negative_interventions": 0
+    },
+    "field_r16": {
+      "n": 32,
+      "exact_to_eos": 0,
+      "negative_interventions": 0
+    }
+  },
+  "negatives": {
+    "q24_single": {
+      "n": 128,
+      "intervention_rows": 61,
+      "top1_changes": 61,
+      "all_vocabulary_max_abs": 16.6878662109375
+    },
+    "field_r0": {
+      "n": 128,
+      "intervention_rows": 0,
+      "top1_changes": 0,
+      "all_vocabulary_max_abs": 0.0
+    },
+    "field_r4": {
+      "n": 128,
+      "intervention_rows": 0,
+      "top1_changes": 0,
+      "all_vocabulary_max_abs": 0.0
+    },
+    "field_r16": {
+      "n": 128,
+      "intervention_rows": 0,
+      "top1_changes": 0,
+      "all_vocabulary_max_abs": 0.0
+    }
+  },
+  "observations": {
+    "prefixes": 6577,
+    "tokens": 119512,
+    "batches": 446
+  },
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.3",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "backbone_precision": "float32",
+    "tf32": false,
+    "field_construction_precision": "float64",
+    "modified_logit_precision": "float32",
+    "parameter_count": 70426624,
+    "model_files": {
+      "model.safetensors": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+      "config.json": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43",
+      "tokenizer.json": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+    },
+    "model_load_seconds": 3.988423979999993,
+    "parent_head_sha256": "f06230d58710d3c75b5da586761e7bfddf07f8627be3cba1cea0c37fd67bbe60"
+  },
+  "worker_seconds": 16.887387021999984,
+  "limits": [
+    "Batch size 1 and whole-sequence negative generation are not tested in R1.",
+    "Observed negative controls are first-continuation full-vocabulary comparisons.",
+    "The selected new field failed all 64 held-out test prompts despite 64/64 training success.",
+    "Cohort centering uses other cohort inputs; its 64/64 cannot be presented as independent-input success.",
+    "The computation is frozen-backbone inference plus small field fitting, not whole-model training or historical weight recovery."
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "pft-hia-finalizer-local-execution-v1",
+  "source_and_input_sha256": {
+    "verify_local.py": "1234a846f46ad77422bb31c8e884811120d147de970fcd25d461307d76f3e49c",
+    "LOCAL_PROTOCOL.md": "b03f70b0f28c1eeff771a9812b6cef6ec47fc6a4a966abb33a28cc1b71e8f352",
+    "canonical_core.json": "90fe302fe22e8333bc312b395fb38f3b2d0d132a17f0efb1b6a1cb511a269070",
+    "workload_compact.json": "cd57e6363682d3fdb096685bee4e92dcef6990dfe17b3181efe445dbc4fb02bd",
+    "finalize.so": "88e8ed37e46c563da27d809dbd013b42b2581ad4b3c42a679a493d3cfd031160",
+    "finalize.o": "66b311aa8a06320b7e4b9689b30fbd257b27a44c1e15faf0142d883cab549f46"
+  },
+  "input_cases_sha256": "ffc829ccd33efb2e42759811014f182340fe1ab68f0be2857441a4da6f3d83da",
+  "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ]
+  },
+  "positive_child_returncode": 0,
+  "positive_passed": true,
+  "positive_counts": {
+    "original": 312,
+    "edge": 36,
+    "random": 256
+  },
+  "positive_stdout_sha256": "415bb888e60d2fc177ee30f4693950f45593271f9104fe507f891c072bdfdfba",
+  "positive_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "records_gzip_sha256": "6b1f67f3e3bc37ac76bcefc301eb804a0d67d3656aa768b671058ad4bab38753",
+  "records_gzip_bytes": 20219,
+  "trap_records": [
+    {
+      "name": "left_right_positive_overflow",
+      "arguments": [
+        "9223372036854775807",
+        "1",
+        "0"
+      ],
+      "returncode": -6,
+      "expected_returncode": -6,
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "passed": true
+    },
+    {
+      "name": "left_right_negative_overflow",
+      "arguments": [
+        "-9223372036854775808",
+        "-1",
+        "0"
+      ],
+      "returncode": -6,
+      "expected_returncode": -6,
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "passed": true
+    },
+    {
+      "name": "bias_positive_overflow",
+      "arguments": [
+        "0",
+        "0",
+        "549755813888"
+      ],
+      "returncode": -6,
+      "expected_returncode": -6,
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "passed": true
+    },
+    {
+      "name": "bias_negative_overflow",
+      "arguments": [
+        "0",
+        "0",
+        "-549755813889"
+      ],
+      "returncode": -6,
+      "expected_returncode": -6,
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "passed": true
+    },
+    {
+      "name": "total_positive_overflow",
+      "arguments": [
+        "9223372036854775807",
+        "0",
+        "1"
+      ],
+      "returncode": -6,
+      "expected_returncode": -6,
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "passed": true
+    },
+    {
+      "name": "total_negative_overflow",
+      "arguments": [
+        "-9223372036854775808",
+        "0",
+        "-1"
+      ],
+      "returncode": -6,
+      "expected_returncode": -6,
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "passed": true
+    },
+    {
+      "name": "positive_intermediate_cancellation",
+      "arguments": [
+        "9223372036854775807",
+        "1",
+        "-1"
+      ],
+      "returncode": -6,
+      "expected_returncode": -6,
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "passed": true
+    },
+    {
+      "name": "negative_intermediate_cancellation",
+      "arguments": [
+        "-9223372036854775808",
+        "-1",
+        "1"
+      ],
+      "returncode": -6,
+      "expected_returncode": -6,
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "campaign_wall_seconds": 0.5778462600010243,
+  "scope": "finite local execution of retained HIA ELF; no model, speedup, or all-input proof",
+  "remote_service_reexecuted": false,
+  "production_adoption": false
+}

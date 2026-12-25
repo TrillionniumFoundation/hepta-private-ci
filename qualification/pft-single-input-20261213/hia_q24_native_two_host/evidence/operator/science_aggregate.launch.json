@@ -1,0 +1,34 @@
+{
+  "arguments": {
+    "command": "python3 -B /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate/run_phase.py --root /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate --result-dir /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate/run --phase aggregate --freeze-sha256 a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072 --left-receipt /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left/run/receipt_left.json --right-receipt /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate/incoming_receipt_right.json --expected-left-sha256 ec31c284efb1cdff2e019ad5077088eee2718467c97003be710ea8e217a3940d --expected-right-sha256 d2bebe88f11f4cc09fb68beffe9fc99e67c194a2c865b7cc3e43feb9a949e0bc",
+    "cwd": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate",
+    "host": "rog",
+    "idempotency_key": "pft-hia-native-twohost-a3cd756418fd-aggregate-20261214-91d79-v1",
+    "timeout_seconds": 90
+  },
+  "elapsed_ms": 13495,
+  "ended_unix_ms": 1797244262385,
+  "host": "rog",
+  "index": 34,
+  "operation": "shell_start",
+  "original_tool_response_canonical_sha256": "3a3257668203ff36188511709d9a1590a462eed66f49969f0bc62e5dd91cd7ff",
+  "phase": "aggregate",
+  "response": {
+    "audit_recorded": true,
+    "job": {
+      "created_unix_ms": 1797244256430,
+      "cwd": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate",
+      "executable": "/bin/sh",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2741b00ae-10ced-18320",
+      "idempotency_key": "pft-hia-native-twohost-a3cd756418fd-aggregate-20261214-91d79-v1",
+      "launch_state": "launched",
+      "request_digest": "ad50ddd49bc4a2914a90511d6b5abaa91bf4b27796d16dbe51f821f633a73c66"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "scope": "single frozen native aggregation; 300 planned finalize calls",
+  "started_unix_ms": 1797244248890
+}

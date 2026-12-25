@@ -1,0 +1,162 @@
+{
+  "started_at": "2026-12-14T07:38:34.455054+00:00",
+  "observed_at": "2026-12-14T07:38:54.780844+00:00",
+  "returncode": 0,
+  "body": {
+    "ok": true,
+    "result": {
+      "created_at": "2026-12-14T07:36:51.108763+00:00",
+      "digest": "7bb9674a260c8855b3200b60d8da3ea7e0183c4e79feaf9af10ff6f977003fde",
+      "effects": {
+        "submit": {
+          "at": "2026-12-14T07:38:36.347684+00:00",
+          "status": "confirmed"
+        }
+      },
+      "evaluation": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "authenticated": false,
+            "blockers": [
+              "ACCOUNT_OR_REQUEST_BUSY"
+            ],
+            "completed_at": "2026-12-14T07:36:45.615215+00:00",
+            "observed_at": "2026-12-14T07:36:45.614628+00:00",
+            "provider": "kaggle",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-14T07:36:51.048167+00:00",
+            "notebook_scope_ready": false,
+            "observed_at": "2026-12-14T07:36:45.614823+00:00",
+            "provider": "kaggle",
+            "ready": true,
+            "resource": {
+              "accelerator": "cpu",
+              "eligible": true,
+              "remaining_seconds": 108000
+            },
+            "submission_ready": true,
+            "submission_route": "SaveKernel.targetless-new-title.v1"
+          },
+          {
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-14T07:36:50.551874+00:00",
+            "notebook_scope_ready": false,
+            "observed_at": "2026-12-14T07:36:45.615054+00:00",
+            "provider": "kaggle",
+            "ready": true,
+            "resource": {
+              "accelerator": "cpu",
+              "eligible": true,
+              "remaining_seconds": 108000
+            },
+            "submission_ready": true,
+            "submission_route": "SaveKernel.targetless-new-title.v1"
+          }
+        ],
+        "elapsed_seconds": 5.434,
+        "observed_at": "2026-12-14T07:36:51.048825+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      },
+      "events": [
+        {
+          "at": "2026-12-14T07:36:51.108786+00:00",
+          "event": "planned"
+        },
+        {
+          "at": "2026-12-14T07:38:34.563214+00:00",
+          "event": "execution_claimed"
+        },
+        {
+          "at": "2026-12-14T07:38:36.347713+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "submit"
+        },
+        {
+          "at": "2026-12-14T07:38:42.091589+00:00",
+          "event": "effect_response_received",
+          "stage": "submit"
+        },
+        {
+          "at": "2026-12-14T07:38:54.764525+00:00",
+          "event": "observed_original_binding"
+        }
+      ],
+      "execution_configuration": {
+        "network": "enabled",
+        "visibility": "private_notebook"
+      },
+      "execution_source": {
+        "manifest_name": "hepta-execution-manifest.json",
+        "original_sha256": "2dc6b464b095edbcd5acd7ae9da766ebe0ba59545bdb8cbc23c0ddf4ace6ecf4",
+        "protocol": "kaggle-execution-manifest-v1",
+        "sha256": "4f97bd2eb62b533f0856553125e2344607727e7cc1767d3a6b7f775fce730c48"
+      },
+      "intent": {
+        "accelerator": "cpu",
+        "artifacts": [
+          "artifact_manifest.json",
+          "reproduction_result.json",
+          "science_artifacts.zip",
+          "submitted_source.json"
+        ],
+        "kaggle_internet": true,
+        "kaggle_private": true,
+        "requested_account": null,
+        "requested_provider": "kaggle",
+        "source_sha256": "2dc6b464b095edbcd5acd7ae9da766ebe0ba59545bdb8cbc23c0ddf4ace6ecf4",
+        "timeout": 2400
+      },
+      "lease_until": 0,
+      "provider": "kaggle",
+      "provider_request_id": "hc-136d0da68b74f0f65d0d7fe40d75a7ace31bd939",
+      "provision_key": "hc-136d0da68b74f0f65d0d7fe40d75a7ace31bd939",
+      "receipts": {
+        "observation": {
+          "event_count": 6,
+          "identity_verified": true,
+          "input_digest": "48a4833e0f9c10ab949c377321a372e3fc61e2955df376213d084ae2a15516ca",
+          "kernel_id": 152040728,
+          "kernel_session_id": null,
+          "notebook_version": 1,
+          "remote_effect_unknown": false,
+          "remote_state": "RUNNING",
+          "remote_submission_state": "ACKNOWLEDGED",
+          "request_id": "hc-136d0da68b74f0f65d0d7fe40d75a7ace31bd939",
+          "schema": "hepta-kaggle-job-v1",
+          "submission_state": "ACCEPTED",
+          "updated_at": "2026-12-14T07:38:54.710828+00:00"
+        },
+        "submit": {
+          "event_count": 5,
+          "identity_verified": false,
+          "input_digest": "48a4833e0f9c10ab949c377321a372e3fc61e2955df376213d084ae2a15516ca",
+          "kernel_id": 152040728,
+          "kernel_session_id": null,
+          "notebook_version": 1,
+          "remote_effect_unknown": false,
+          "remote_state": "UNKNOWN",
+          "remote_submission_state": "ACKNOWLEDGED",
+          "request_id": "hc-136d0da68b74f0f65d0d7fe40d75a7ace31bd939",
+          "schema": "hepta-kaggle-job-v1",
+          "submission_state": "ACCEPTED",
+          "updated_at": "2026-12-14T07:38:42.011780+00:00"
+        }
+      },
+      "request_id": "weightcode-scan-replay-20261214-91d79-v1",
+      "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+      "schema": "hepta-compute-job-v1",
+      "state": "RUNNING",
+      "updated_at": "2026-12-14T07:38:54.764504+00:00"
+    }
+  }
+}

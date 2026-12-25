@@ -1,0 +1,50 @@
+{
+  "schema": "hepta-pft-r2-http-diagnostic-audit-v1",
+  "request_id": "pft-static-head-20261213-91d79-v1",
+  "provider_request_id": "hc-a438ae9024a7f03cdc3b29f56c3da56680baf948",
+  "observed_error": {
+    "original_submit_error": {
+      "code": "HTTP_ERROR",
+      "message": "Kaggle HTTP request failed.",
+      "details": {
+        "api_error_code": 400,
+        "api_error_status": "INVALID_ARGUMENT",
+        "http_status": 400,
+        "remote_effect_unknown": true,
+        "rpc_action": "submit"
+      }
+    },
+    "submission_state": "UNKNOWN",
+    "remote_effect_unknown": true
+  },
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "8da8ca25a59c186c155d9456ae17bd3836e53dd5",
+    "path": "tools/cloud-compute/kaggle/kaggle_transport.py",
+    "blob_sha": "4679a262937dd59dc66e5da646101a9c0a65f868",
+    "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c",
+    "qualification": "Pinned public source; a new live installed hash read was not performed while H calls are paused."
+  },
+  "function": "safe_http_error_diagnostics",
+  "retained_fields": [
+    "rpc_action",
+    "api_error_code (bounded integer)",
+    "api_error_status (recognized RPC enum)",
+    "required_permission or denied_permission only from two exact message patterns"
+  ],
+  "excluded_fields": [
+    "Raw body",
+    "URLs and headers",
+    "Raw exception",
+    "General message text",
+    "Nested API error details/field violations"
+  ],
+  "error_read_budget_bytes": 65536,
+  "findings": [
+    "Observed status was HTTP400 INVALID_ARGUMENT; it was not HTTP413 and was not reported as a transport timeout.",
+    "The retained receipt does not identify the rejected argument or establish that source size caused rejection.",
+    "The pinned public parser deliberately drops general validation messages and nested error details. A source-only reproduction can demonstrate this information loss, but cannot reconstruct the historical upstream response.",
+    "The existing mutation contract marks a dispatched failed write's remote effect unknown. No new submit is authorized by this diagnostic finding."
+  ],
+  "original_root_cause_proved": false
+}

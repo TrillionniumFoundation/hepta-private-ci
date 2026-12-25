@@ -1,0 +1,90 @@
+{
+  "schema": "weightcode-saved-artifact-root-verification-v1",
+  "zip_sha256": "9635e5977cf97196c5f509c500f67afc90102d1c45f96bcb56e4716238356574",
+  "zip_git_blob_sha": "dd22f3fd393f456abc768ac2f4709811019a174d",
+  "zip_member_count": 30,
+  "delivery_files_checked": 27,
+  "all_file_hashes_match": true,
+  "all_saved_predictions_recounted": true,
+  "numpy_for_saved_bytes_and_integer_counts_only": "2.3.5",
+  "model_forward_calls": 0,
+  "program_replay_calls": 0,
+  "parent_canonical_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+  "identities": {
+    "full": {
+      "canonical_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "changed_scalars": 257,
+      "changed_by_tensor": {
+        "tok_emb.weight": 128,
+        "head.weight": 128,
+        "head.bias": 1
+      }
+    },
+    "embedding_only": {
+      "canonical_sha256": "9ebb60fa5b49822018bf173fec8fecfe1db2d9c83e62fc3ef27862230fae371d",
+      "changed_scalars": 128,
+      "changed_by_tensor": {
+        "tok_emb.weight": 128
+      }
+    },
+    "output_only": {
+      "canonical_sha256": "55dd4bf7854be5438f932a1b58db9e67f40e94a60a9bd5af9c9189cd4dd70b04",
+      "changed_scalars": 129,
+      "changed_by_tensor": {
+        "head.weight": 128,
+        "head.bias": 1
+      }
+    }
+  },
+  "counts": {
+    "full": {
+      "new": {
+        "n": 2568,
+        "base_correct": 0,
+        "child_correct": 2563,
+        "fixed": 2563,
+        "broken": 0
+      },
+      "old": {
+        "n": 1000,
+        "base_correct": 996,
+        "child_correct": 996,
+        "fixed": 0,
+        "broken": 0
+      }
+    },
+    "embedding_only": {
+      "new": {
+        "n": 2568,
+        "base_correct": 0,
+        "child_correct": 0,
+        "fixed": 0,
+        "broken": 0
+      },
+      "old": {
+        "n": 1000,
+        "base_correct": 996,
+        "child_correct": 996,
+        "fixed": 0,
+        "broken": 0
+      }
+    },
+    "output_only": {
+      "new": {
+        "n": 2568,
+        "base_correct": 0,
+        "child_correct": 683,
+        "fixed": 683,
+        "broken": 0
+      },
+      "old": {
+        "n": 1000,
+        "base_correct": 996,
+        "child_correct": 996,
+        "fixed": 0,
+        "broken": 0
+      }
+    }
+  },
+  "scope": "Checks recorded bytes and outcomes; not a second model execution or independent implementation of attention."
+}

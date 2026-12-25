@@ -1,0 +1,324 @@
+{
+  "schema": "pft-r3-official-and-readiness-observation-v1",
+  "job": {
+    "host": "rog",
+    "job_id": "1a273e3dbc7-10ced-17c10",
+    "request_digest": "e127f8fbf02f9e9aeadfbe04d5ebbbbc25a307540773915629a022b7365e930b",
+    "idempotency_key": "pft-cloud-observation-20261214-91d79-v1"
+  },
+  "terminal": {
+    "at_unix_ms": 1797240658952,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a273e3dbc7-10ced-17c10",
+    "launch_nonce": "100108a8a383121650b3a758ed799a99",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3439,
+        "stored": 3439
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "observation": {
+    "directory": "/run/user/1000/pft-cloud-observation-20261214-91d79-v1",
+    "new_cloud_execution": false,
+    "original_request_replayed": false,
+    "results": [
+      {
+        "fields": [
+          {
+            "path": "error.code",
+            "value": "FIXED_RUNTIME_NOT_FOUND"
+          }
+        ],
+        "name": "r3_inspect",
+        "observed_at_utc": "2026-12-14T09:30:50.313172+00:00",
+        "returncode": 2,
+        "seconds": 5.99180516495835,
+        "started_at_utc": "2026-12-14T09:30:44.321385+00:00",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 69,
+        "stdout_sha256": "dbb7d42d806ae1a97177169a6a649e29873f0c26bedf68bbc3bcb2286fba714e",
+        "timed_out": false
+      },
+      {
+        "fields": [
+          {
+            "path": "result.candidates[0].authenticated",
+            "value": true
+          },
+          {
+            "path": "result.candidates[0].provider",
+            "value": "kaggle"
+          },
+          {
+            "path": "result.candidates[0].ready",
+            "value": true
+          },
+          {
+            "path": "result.candidates[0].resource.accelerator",
+            "value": "T4"
+          },
+          {
+            "path": "result.candidates[0].resource.eligible",
+            "value": true
+          },
+          {
+            "path": "result.candidates[0].submission_ready",
+            "value": true
+          },
+          {
+            "path": "result.candidates[1].authenticated",
+            "value": true
+          },
+          {
+            "path": "result.candidates[1].provider",
+            "value": "kaggle"
+          },
+          {
+            "path": "result.candidates[1].ready",
+            "value": true
+          },
+          {
+            "path": "result.candidates[1].resource.accelerator",
+            "value": "T4"
+          },
+          {
+            "path": "result.candidates[1].resource.eligible",
+            "value": true
+          },
+          {
+            "path": "result.candidates[1].submission_ready",
+            "value": true
+          },
+          {
+            "path": "result.candidates[2].authenticated",
+            "value": true
+          },
+          {
+            "path": "result.candidates[2].provider",
+            "value": "kaggle"
+          },
+          {
+            "path": "result.candidates[2].ready",
+            "value": true
+          },
+          {
+            "path": "result.candidates[2].resource.accelerator",
+            "value": "T4"
+          },
+          {
+            "path": "result.candidates[2].resource.eligible",
+            "value": true
+          },
+          {
+            "path": "result.candidates[2].submission_ready",
+            "value": true
+          },
+          {
+            "path": "result.candidates[3].authenticated",
+            "value": true
+          },
+          {
+            "path": "result.candidates[3].provider",
+            "value": "colab"
+          },
+          {
+            "path": "result.candidates[3].ready",
+            "value": true
+          },
+          {
+            "path": "result.candidates[3].resource.accelerator",
+            "value": "T4"
+          },
+          {
+            "path": "result.candidates[3].resource.eligible",
+            "value": true
+          },
+          {
+            "path": "result.candidates[4].authenticated",
+            "value": true
+          },
+          {
+            "path": "result.candidates[4].provider",
+            "value": "colab"
+          },
+          {
+            "path": "result.candidates[4].ready",
+            "value": true
+          },
+          {
+            "path": "result.candidates[4].resource.accelerator",
+            "value": "T4"
+          },
+          {
+            "path": "result.candidates[4].resource.eligible",
+            "value": true
+          },
+          {
+            "path": "result.candidates[5].authenticated",
+            "value": true
+          },
+          {
+            "path": "result.candidates[5].provider",
+            "value": "colab"
+          },
+          {
+            "path": "result.candidates[5].ready",
+            "value": true
+          },
+          {
+            "path": "result.candidates[5].resource.accelerator",
+            "value": "T4"
+          },
+          {
+            "path": "result.candidates[5].resource.eligible",
+            "value": true
+          }
+        ],
+        "name": "readiness",
+        "observed_at_utc": "2026-12-14T09:30:58.940604+00:00",
+        "returncode": 0,
+        "seconds": 14.618903371039778,
+        "started_at_utc": "2026-12-14T09:30:44.321713+00:00",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 3023,
+        "stdout_sha256": "a1a6c0649e89888525b6cda5dd58005e458040364b0004c55ba2ebc1513a88c3",
+        "timed_out": false
+      }
+    ],
+    "schema": "pft-r3-fresh-official-readonly-v1"
+  },
+  "readiness": {
+    "source_bytes": 3023,
+    "source_sha256": "a1a6c0649e89888525b6cda5dd58005e458040364b0004c55ba2ebc1513a88c3",
+    "candidates": [
+      {
+        "configured_index": 0,
+        "provider": "kaggle",
+        "authenticated": true,
+        "ready": true,
+        "submission_ready": true,
+        "active_runtime_count": null,
+        "resource": {
+          "accelerator": "T4",
+          "eligible": true
+        },
+        "blockers": [],
+        "observed_at": "2026-12-14T09:30:44.406937+00:00",
+        "completed_at": "2026-12-14T09:30:50.265225+00:00"
+      },
+      {
+        "configured_index": 1,
+        "provider": "kaggle",
+        "authenticated": true,
+        "ready": true,
+        "submission_ready": true,
+        "active_runtime_count": null,
+        "resource": {
+          "accelerator": "T4",
+          "eligible": true
+        },
+        "blockers": [],
+        "observed_at": "2026-12-14T09:30:44.407099+00:00",
+        "completed_at": "2026-12-14T09:30:50.084658+00:00"
+      },
+      {
+        "configured_index": 2,
+        "provider": "kaggle",
+        "authenticated": true,
+        "ready": true,
+        "submission_ready": true,
+        "active_runtime_count": null,
+        "resource": {
+          "accelerator": "T4",
+          "eligible": true
+        },
+        "blockers": [],
+        "observed_at": "2026-12-14T09:30:44.407217+00:00",
+        "completed_at": "2026-12-14T09:30:49.425065+00:00"
+      },
+      {
+        "configured_index": 3,
+        "provider": "colab",
+        "authenticated": true,
+        "ready": true,
+        "submission_ready": null,
+        "active_runtime_count": 0,
+        "resource": {
+          "accelerator": "T4",
+          "eligible": true
+        },
+        "blockers": [],
+        "observed_at": "2026-12-14T09:30:44.407369+00:00",
+        "completed_at": "2026-12-14T09:30:56.002977+00:00"
+      },
+      {
+        "configured_index": 4,
+        "provider": "colab",
+        "authenticated": true,
+        "ready": true,
+        "submission_ready": null,
+        "active_runtime_count": 0,
+        "resource": {
+          "accelerator": "T4",
+          "eligible": true
+        },
+        "blockers": [],
+        "observed_at": "2026-12-14T09:30:44.407507+00:00",
+        "completed_at": "2026-12-14T09:30:57.708219+00:00"
+      },
+      {
+        "configured_index": 5,
+        "provider": "colab",
+        "authenticated": true,
+        "ready": true,
+        "submission_ready": null,
+        "active_runtime_count": 0,
+        "resource": {
+          "accelerator": "T4",
+          "eligible": true
+        },
+        "blockers": [],
+        "observed_at": "2026-12-14T09:30:44.407582+00:00",
+        "completed_at": "2026-12-14T09:30:58.927088+00:00"
+      }
+    ]
+  },
+  "conclusions": [
+    "The current official R3 inspect reports FIXED_RUNTIME_NOT_FOUND; it did not report a keyring lock in this observation.",
+    "Readiness of the six configured provider/account routes is not a runtime allocation or scientific execution.",
+    "The original R3 submit history and release acknowledgement remain unresolved; the original request was not resubmitted.",
+    "Earlier 07:36 dispatch/authentication failures retain their original timestamps; this is a later separate observation."
+  ],
+  "public_redactions": [
+    "Account identities are omitted.",
+    "Per-account quota amounts are omitted; source byte lengths and hashes refer to original complete provider output."
+  ]
+}

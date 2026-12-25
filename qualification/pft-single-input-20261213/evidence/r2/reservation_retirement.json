@@ -1,0 +1,147 @@
+{
+  "observer": "r2_collect_retirement_0740",
+  "started_at": "2026-12-14T07:32:44.573733+00:00",
+  "observed_at": "2026-12-14T07:33:02.433188+00:00",
+  "returncode": 0,
+  "body": {
+    "ok": true,
+    "result": {
+      "created_at": "2026-12-14T05:29:14.808170+00:00",
+      "digest": "a222d0e4ae311dfb83622e9e8d236f6398c425377990e26a111358046b58f045",
+      "effects": {
+        "submit": {
+          "at": "2026-12-14T05:29:54.463672+00:00",
+          "error_code": "HTTP_ERROR",
+          "status": "unknown"
+        }
+      },
+      "evaluation": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-14T05:29:14.768863+00:00",
+            "notebook_scope_ready": false,
+            "observed_at": "2026-12-14T05:29:10.610081+00:00",
+            "provider": "kaggle",
+            "ready": true,
+            "resource": {
+              "accelerator": "T4",
+              "eligible": true,
+              "remaining_seconds": 103795.57
+            },
+            "submission_ready": true,
+            "submission_route": "SaveKernel.targetless-new-title.v1"
+          }
+        ],
+        "elapsed_seconds": 4.16,
+        "observed_at": "2026-12-14T05:29:14.769462+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      },
+      "events": [
+        {
+          "at": "2026-12-14T05:29:14.808197+00:00",
+          "event": "planned"
+        },
+        {
+          "at": "2026-12-14T05:29:52.913334+00:00",
+          "event": "execution_claimed"
+        },
+        {
+          "at": "2026-12-14T05:29:54.463693+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "submit"
+        },
+        {
+          "at": "2026-12-14T05:30:00.658151+00:00",
+          "error_code": "HTTP_ERROR",
+          "event": "effect_response_unconfirmed",
+          "stage": "submit"
+        },
+        {
+          "at": "2026-12-14T05:30:00.661470+00:00",
+          "error_code": "HTTP_ERROR",
+          "event": "execution_needs_observation"
+        },
+        {
+          "at": "2026-12-14T05:30:06.769629+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-14T05:31:25.620555+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-14T05:42:34.818368+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-14T07:33:02.388510+00:00",
+          "event": "reservation_retired_remote_absent"
+        }
+      ],
+      "execution_configuration": {
+        "network": "enabled",
+        "visibility": "private_notebook"
+      },
+      "execution_source": {
+        "manifest_name": "hepta-execution-manifest.json",
+        "original_sha256": "e0efe221868e860e5658c0889d0d30ef6009f3cafc59365c760a7be17d351488",
+        "protocol": "kaggle-execution-manifest-v1",
+        "sha256": "ec3df6d2ec1498efc3fcd776c164109a02fd8525334de7a6ea5e66c8c3c80e4e"
+      },
+      "intent": {
+        "accelerator": "T4",
+        "artifacts": [
+          "static_results.json",
+          "static_selection.json",
+          "submitted_source.json"
+        ],
+        "kaggle_internet": true,
+        "kaggle_private": true,
+        "requested_account": "<account>",
+        "requested_provider": "kaggle",
+        "source_sha256": "e0efe221868e860e5658c0889d0d30ef6009f3cafc59365c760a7be17d351488",
+        "timeout": 2400
+      },
+      "last_error": "HTTP_ERROR",
+      "lease_until": 0,
+      "observation_error": "HTTP_ERROR",
+      "provider": "kaggle",
+      "provider_request_id": "hc-a438ae9024a7f03cdc3b29f56c3da56680baf948",
+      "provision_key": "hc-a438ae9024a7f03cdc3b29f56c3da56680baf948",
+      "receipts": {},
+      "request_id": "pft-static-head-20261213-91d79-v1",
+      "reservation_retirement": {
+        "at": "2026-12-14T07:33:02.388481+00:00",
+        "evidence": {
+          "execution_history": "historical_effect_unchanged",
+          "inventory": {
+            "all_pages_completed": true,
+            "atomic_remote_create": false,
+            "collision_found": false,
+            "method": "ListKernels.PROFILE",
+            "notebooks_seen": 100,
+            "pages": 1,
+            "pages_sha256": "110a1986c35f5aaaf0fe8bae11549c48a4b2128baa0f6c31fc066e5e9a98172e",
+            "redacted_notebooks": 0,
+            "target_checked": true
+          },
+          "method": "kaggle_exact_session_not_found",
+          "notebook_lookup": "masked_with_original_validation_rejection",
+          "observed_at": "2026-12-14T07:33:02.337887+00:00"
+        },
+        "original_request_must_not_be_replayed": true,
+        "prior_state": "RECONCILIATION_REQUIRED",
+        "remote_mutation_performed": false,
+        "schema": "hepta-compute-reservation-retirement-v1"
+      },
+      "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+      "schema": "hepta-compute-job-v1",
+      "state": "RETIRED_REMOTE_ABSENT",
+      "updated_at": "2026-12-14T07:33:02.388506+00:00"
+    }
+  }
+}
