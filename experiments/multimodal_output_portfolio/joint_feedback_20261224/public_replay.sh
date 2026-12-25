@@ -122,6 +122,8 @@ python3 verify_conditional_origin.py
 python3 verify_origin_gate.py
 python3 test_request_host.py
 python3 verify_request.py
+python3 verify_request_native.py
+python3 verify_owner_learn.py
 python3 verify_matched.py
 python3 verify_session.py
 python3 test_innovation_fee.py
