@@ -727,3 +727,6 @@ async fn retain_on_equal_budget_mixed_probes() -> TestResult<()> {
 
 #[path = "learning_orders.rs"]
 mod orders;
+
+#[path = "learning_stream.rs"]
+mod stream;
