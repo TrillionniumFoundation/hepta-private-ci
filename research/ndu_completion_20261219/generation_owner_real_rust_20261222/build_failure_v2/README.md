@@ -1,0 +1,7 @@
+# 真实 Cargo 构建失败：完整原件保留
+
+固定真实crate的离线Cargo已启动，H1a2aada80ac-d253-220fe最终exit1、完整持久终态、EOF316/0，无timeout/cancel。Rust/Cargo版本阶段完成；compile未完成；八项tests没有运行。
+
+编译命令owner发现owned_file_symlink后清理其进程组，实际returncode -9，不是Rust语法错误或OOM证据。后置阶段另有ordinary_file_link_contract错误。source及完整10453文件树首末相同；两项真实错误都须处理。只读探针已定位唯一nucleo许可证内部链接，仍需目标/固定commit来源及后置链接拓扑复核。
+
+原RESULT3577517 B全文已经Root读回，以7段无损base64保存；按ORIGINAL_INDEX.json独立解码后顺序连接，原SHA256为043cc7172b9f38efe7d955dd9250d0857cebeb27e42c25d19b5e588fb69eb6ec。编译两流、receipt和H原件同时保留。首次长回读被中止时没有中止任何H；此处原件已重新完整取得并验证，未省略失败后缀。
