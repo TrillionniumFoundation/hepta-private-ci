@@ -1,0 +1,450 @@
+--- v9/BUILD_AUTH.template.json
++++ v10/BUILD_AUTH.template.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "ndu.worker.build.authorization.v9",
++  "schema": "ndu.worker.build.authorization.v10",
+   "source_freeze_sha256": null,
+   "retained_v2_H": {
+     "job_id": "1a2ac34f445-d253-24746",
+@@ -129,7 +129,7 @@
+     "bytes": 16192,
+     "sha256": "bab9f0ca809dd0ebe525e5a8983ffb0edf212450c29c5b3149d331a9373b6bbd"
+   },
+-  "instruction": "Root fills only this v9 source_freeze_sha256 in a separate create-only v9 transport and binds its whole SHA to the request. Preserve the complete v8 failed run (6/40, compiler exit 101) and all earlier failures. The original current host-runtime epoch remains strictly checked before and after; no installed library change or old-environment claim. After unchanged full warm admission, authorize only the declared same-commit docs/modules/MODULES.json create-only addition and its two absent parent directories. All 10460 pre-existing checkout members and all old source/evidence remain fixed. All 40 current cases must run anew, with unchanged Owner, default features, lockfile and finite caps. No global writer-absence claim.",
++  "instruction": "Root fills only this v10 source_freeze_sha256, creates separate v10 transport, and binds its entire SHA. Preserve all failed runs including v9 exit1/six profile passes/Cargo101/four close failures. Consume the actual cache-isolation v2 H0 and its complete saved evidence; do not rerun isolation or claim unknown-writer exclusion. Read existing same-commit MODULES; never recreate it. After complete original cache and full10461-tree admission, authorize only the exact +34-byte observed_path_tests macro replacement with original backup, no automatic rollback/retry, then full10461/110391927-byte verification. Cargo/Owner/default features/lock/40 names and all numeric caps remain. Current retained metadata starts at this invocation's first complete sample; do not overwrite historical metadata. Preserve actual compile/test results if any after cache/link gate fails. Encoder8 and thin4 are excluded.",
+   "retained_v7_H": {
+     "job_id": "1a2ad0c387d-d253-262d4",
+     "request_digest": "89be0ea9772a91cf0b36fe6e127b7bfbdceaf3636203aafb8c7682c9eef19e3d",
+@@ -208,5 +208,57 @@
+   "retained_v8_manifest": {
+     "bytes": 1506,
+     "sha256": "a7f0729bcb5a140607dccc95f614ed7cd34e5016217b8220c23c15e2520f86c3"
++  },
++  "retained_v9_H": {
++    "job_id": "1a2ad708b9a-d253-26c75",
++    "request_digest": "9117cdec2de07f8ecbcd45075f68734d796ab84b3b47058d6644bd3fce813dba",
++    "exit_code": 1,
++    "complete": true,
++    "durable": true,
++    "terminal_confirmed": true,
++    "stdout_eof": true,
++    "stderr_eof": true,
++    "timed_out": false,
++    "cancelled": false
++  },
++  "retained_v9_result": {
++    "bytes": 2428670,
++    "sha256": "5a546c3c9525bb6e3ce3cea269d83b2dd853f9a1784389e91157127fe8dcdd82"
++  },
++  "retained_v9_manifest": {
++    "bytes": 1505,
++    "sha256": "ca48a52939fde947a7e115e68b2832f03bdfd9dd5cb32ae907a48485fb1fda95"
++  },
++  "cache_isolation": {
++    "root": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1",
++    "H": {
++      "job_id": "1a2adadcc24-d253-27436",
++      "request_digest": "ef7dfcd9ad402ca29e46e563e63110da0bf4426acab643b896707cf40466be0f",
++      "exit_code": 0,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_bytes": 426,
++      "stderr_bytes": 0,
++      "stdout_eof": true,
++      "stderr_eof": true
++    },
++    "result": {
++      "bytes": 38830,
++      "sha256": "c45c03ad09c8c71d658bc9f64b448e3ad44f21d67e03db8b173a389a601dedf2"
++    },
++    "manifest": {
++      "bytes": 273,
++      "sha256": "381f951c88582e60a1369ae788174161ee7c92771ede996c22b414c4c9456f64"
++    },
++    "authority": {
++      "bytes": 657,
++      "sha256": "4f6949c3d457e0529fbe0b8fed9b544771c8ec39f1a89cc55a698a3771ece1a8"
++    },
++    "source_freeze": {
++      "bytes": 281,
++      "sha256": "f24f2eacbfa9cbcf6fe1b4f48334a7ee45bef623c81a61302b525b7c2e76d7b7"
++    },
++    "source_publication": "4d9002a997a8c15dd2d6b1506bceedcfc9fd2a2b"
+   }
+ }
+--- v9/HOST_RUNTIME_EPOCH.json
++++ v10/HOST_RUNTIME_EPOCH.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "ndu.worker.host-runtime-epoch.v8",
+-  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9",
++  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10",
+   "diagnostic_root": "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1",
+   "publication": "a8becd69913d46c21fe02929fa9b39a091ab1e8f",
+   "publication_prefix": "research/ndu_completion_20261219/generation_worker_observed_path_20261222/compiler_profile_diagnostic_v1/actual_v1/",
+@@ -113,6 +113,20 @@
+   },
+   "actual_v8_compile_passed": false,
+   "actual_v8_framework_completed_cases": 6,
+-  "actual_v9_H": null,
+-  "epoch_reused_from_v8_without_content_or_reader_change": true
++  "actual_v9_H": {
++    "job_id": "1a2ad708b9a-d253-26c75",
++    "request_digest": "9117cdec2de07f8ecbcd45075f68734d796ab84b3b47058d6644bd3fce813dba",
++    "exit_code": 1,
++    "complete": true,
++    "durable": true,
++    "terminal_confirmed": true,
++    "stdout_eof": true,
++    "stderr_eof": true,
++    "timed_out": false,
++    "cancelled": false
++  },
++  "epoch_reused_from_v8_without_content_or_reader_change": true,
++  "actual_v9_compile_passed": false,
++  "actual_v9_framework_completed_cases": 6,
++  "actual_v10_H": null
+ }
+--- v9/SOURCE_BINDINGS.json
++++ v10/SOURCE_BINDINGS.json
+@@ -1,27 +1,32 @@
+ {
+-  "schema": "ndu.worker.warm-forty-resource-source-bindings.v9",
++  "schema": "ndu.worker.repaired-cache-macro-source-bindings.v10",
+   "source_only": true,
+-  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/source_v1",
+-  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9",
+-  "parent_source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/source_v1",
+-  "parent_source_publication": "4d1a6282c13ed43d8ce4bbd85da7e7a93ede3d5f",
+-  "parent_freeze": {
+-    "bytes": 24559,
+-    "sha256": "12975a788d74eb6e8bbddaf59ae31cc47a7566641b34beef71e6be28b7015ef3"
+-  },
+-  "inherited_historical_bindings": {
+-    "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8/source_v1/SOURCE_BINDINGS.json",
+-    "bytes": 15879,
+-    "sha256": "ad49fb867af93f6cb8688e35d63d4c6c9fe756bd5a99f4a9d07c8e6d7aef0ea4",
+-    "blob": "0948e733248cb1dbc8bc32012e25d92c73df16c7",
+-    "scope": "Complete previously frozen v8 historical lineage, not v8 success. This v9 replaces only the explicitly described resource/root/evidence fields and retains all original cases, Owner and finite caps."
++  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/source_v1",
++  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10",
++  "parent_source": {
++    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/source_v1",
++    "index": {
++      "blob": "f90f0d240b913df71d8b812ab66f3e721d78e942",
++      "bytes": 23246,
++      "sha256": "33f776301a65e50f1438a08f765aded94dffb7c8d2177df3e6f1c834a21be575"
++    },
++    "freeze": {
++      "bytes": 26561,
++      "sha256": "2feb29a192de951df3e9d71d637cd369cf6e4eeb011d48e3d48be40f86512e54",
++      "blob": "215b762d22652db680646bed6c6cda97ef6111a8"
++    },
++    "bindings": {
++      "bytes": 20599,
++      "sha256": "fe93d01455c2891ca5ccb653ba25f6c9817ea7e353944ae5a6be469d5570a7ac",
++      "blob": "488e113f40e8387ec8625bab7d6341dfeec360af"
++    },
++    "scope": "All unchanged original source, dependencies, cases, epoch reader and historic failure gates remain byte-for-byte. v9 is a failed historical parent."
+   },
+-  "warm_parent": {
+-    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6",
+-    "publication": "ad4b3079eca4aedb6c12574af39487a5e44e4a7b",
++  "actual_v9": {
++    "publication": "ca93ce99057045e30ed382b72aaba3d7ebdb9a19",
+     "H": {
+-      "job_id": "1a2acd38444-d253-25d05",
+-      "request_digest": "7c8cf3e885fd28a5f9a7004459e9b7265400fe826779c5064f8d0425365e5e51",
++      "job_id": "1a2ad708b9a-d253-26c75",
++      "request_digest": "9117cdec2de07f8ecbcd45075f68734d796ab84b3b47058d6644bd3fce813dba",
+       "exit_code": 1,
+       "complete": true,
+       "durable": true,
+@@ -31,286 +36,180 @@
+       "timed_out": false,
+       "cancelled": false
+     },
+-    "result": {
+-      "bytes": 4019941,
+-      "sha256": "6072960c53356779ad19a3db1379f817b5a4015b69d5d567022899f0c7a47e24"
++    "framework_passed": 6,
++    "not_run": 34,
++    "Cargo_returncode": 101,
++    "first_error": "actual_expected_exit",
++    "cleanup_errors": [
++      "exact_two_owned_names_same_regular_inode",
++      "single_new_cache_file",
++      "only_fixed_old_pack_alias",
++      "retained_failed_root_unchanged"
++    ],
++    "complete_originals": {
++      "RESULT.json": {
++        "bytes": 2428670,
++        "sha256": "5a546c3c9525bb6e3ce3cea269d83b2dd853f9a1784389e91157127fe8dcdd82"
++      },
++      "commands/compile_real_worker_host.argv.json": {
++        "bytes": 550,
++        "sha256": "f16c221eea9d631a1f0869c5bf0acb8b4ded6c15600f05167e5bc53fd6c64c24"
++      },
++      "commands/compile_real_worker_host.receipt.json": {
++        "bytes": 13290,
++        "sha256": "a86dea7d838bb58f279c3d546b75bfc28cf407ced4ee00ca49849a2507045217"
++      },
++      "commands/compile_real_worker_host.stderr.bin": {
++        "bytes": 3825,
++        "sha256": "6266a70e47923d956f34c20a95de7d816701320b23d2a584b76fe64581014a9c"
++      },
++      "commands/compile_real_worker_host.stdin.bin": {
++        "bytes": 0,
++        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++      },
++      "commands/compile_real_worker_host.stdout.bin": {
++        "bytes": 1856084,
++        "sha256": "ac64dee487442f55e0eed55606b7a6f1d90b2013539d16b050eed5b0438248e1"
++      },
++      "commands/six_explicit_profile_tests.argv.json": {
++        "bytes": 551,
++        "sha256": "e7b80691280a6edd1100c67bacd44b5445f19ad3a616605089c4b022253ad441"
++      },
++      "commands/six_explicit_profile_tests.receipt.json": {
++        "bytes": 13065,
++        "sha256": "406d9dcf3c0c996560d8c707788770bc8e7751cf720324e71cebac038e42a0f8"
++      },
++      "commands/six_explicit_profile_tests.stderr.bin": {
++        "bytes": 796,
++        "sha256": "54c30472c9a16273ab5b454b1f5cd116ffd96377163be954812ae6f6bebf63b3"
++      },
++      "commands/six_explicit_profile_tests.stdin.bin": {
++        "bytes": 0,
++        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++      },
++      "commands/six_explicit_profile_tests.stdout.bin": {
++        "bytes": 680,
++        "sha256": "795f87ab54ebe9cd9d3c3617ef80a2437e66a2d49735a0236f2f1b1edb7ad0ca"
++      },
++      "OUTPUT_MANIFEST.json": {
++        "bytes": 1505,
++        "sha256": "ca48a52939fde947a7e115e68b2832f03bdfd9dd5cb32ae907a48485fb1fda95"
++      },
++      "FINALIZATION_FAILED.json": {
++        "bytes": 198,
++        "sha256": "b31d23beefc962bbcec73073d2a2de6bd157f4969246b3c7829c9fc814010204"
++      }
+     },
+-    "manifest": {
+-      "bytes": 1629,
+-      "sha256": "b695dc2ecf0510827ab653a67c5aa4b538bd21175dfd7e9b743066da32f1ea63"
++    "read_passes": 2,
++    "exact_read_bytes": 8638428
++  },
++  "actual_repair": {
++    "publication": "7f3002bc4ed32df707782f8e9a9bea9319727ce0",
++    "successor_inputs": {
++      "blob": "3079a4f27bed206abf6bbc51e8f650e436d51981",
++      "bytes": 5760,
++      "sha256": "48b7f7b07e0d811f3ba584f2ee178262e165fa0b32a3f18afced74e54e94c583"
+     },
+-    "source_freeze": {
+-      "bytes": 16192,
+-      "sha256": "bab9f0ca809dd0ebe525e5a8983ffb0edf212450c29c5b3149d331a9373b6bbd"
++    "binding": {
++      "root": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1",
++      "H": {
++        "job_id": "1a2adadcc24-d253-27436",
++        "request_digest": "ef7dfcd9ad402ca29e46e563e63110da0bf4426acab643b896707cf40466be0f",
++        "exit_code": 0,
++        "complete": true,
++        "durable": true,
++        "terminal_confirmed": true,
++        "stdout_bytes": 426,
++        "stderr_bytes": 0,
++        "stdout_eof": true,
++        "stderr_eof": true
++      },
++      "result": {
++        "bytes": 38830,
++        "sha256": "c45c03ad09c8c71d658bc9f64b448e3ad44f21d67e03db8b173a389a601dedf2"
++      },
++      "manifest": {
++        "bytes": 273,
++        "sha256": "381f951c88582e60a1369ae788174161ee7c92771ede996c22b414c4c9456f64"
++      },
++      "authority": {
++        "bytes": 657,
++        "sha256": "4f6949c3d457e0529fbe0b8fed9b544771c8ec39f1a89cc55a698a3771ece1a8"
++      },
++      "source_freeze": {
++        "bytes": 281,
++        "sha256": "f24f2eacbfa9cbcf6fe1b4f48334a7ee45bef623c81a61302b525b7c2e76d7b7"
++      },
++      "source_publication": "4d9002a997a8c15dd2d6b1506bceedcfc9fd2a2b"
+     },
+-    "framework_passed_cases": 6,
+-    "worker_compilation_passed": false,
+-    "worker_compile_returncode": -9,
+-    "historical_process_group_absent": false,
+-    "termination_reason": "retained_failed_root_unchanged",
+-    "no_past_cases_counted_as_current": true
++    "complete_saved_files_per_pass": 7,
++    "read_passes": 2,
++    "exact_read_bytes": 209612,
++    "known_names": 6,
++    "groups": 3,
++    "new_inodes": [
++      33818481,
++      58636582,
++      40782825
++    ],
++    "group_links": 2,
++    "old_inode": 57965134,
++    "old_links_before": 17,
++    "old_links_after": 11,
++    "new_retained_epoch_established_by_repair": false,
++    "unknown_names_addressed": false,
++    "external_writer_exclusion": null
+   },
+   "paths": {
+     "checkout": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+     "cargo_home": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+     "target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+-    "new_output": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/validation_run_v1",
+-    "new_tmp": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/validation_run_v1/tmp",
+-    "new_authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/transport_v1/BUILD_AUTH.json"
+-  },
+-  "writable_generated_subtrees": [
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/validation_run_v1"
+-  ],
+-  "preserved_readonly_domains": [
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/source_v1",
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/transport_v1",
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/validation_run_v1",
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/CACHE_MANIFEST.json",
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7",
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8"
+-  ],
+-  "extra_protected_inventory": {
+-    "files_max": 512,
+-    "directories_max": 1024,
+-    "bytes_per_pass": 67108864,
+-    "single_file_max": 33554432,
+-    "passes": 2,
+-    "source_pin_map": 100,
+-    "exact_manifest_members": 12,
+-    "first_read_pinned_late_and_authority_files": [
+-      "validation_run_v1/FINALIZATION_FAILED.json",
+-      "transport_v1/BUILD_AUTH.json"
+-    ],
+-    "historical_hash_not_fabricated": true,
+-    "walk_errors_propagate": true,
+-    "fix01": {
+-      "bytes": 2996,
+-      "sha256": "abf6dcbd6117fc6504def71629e255e83d6f49179aa25c40a55e1979ee455928",
+-      "blob": "75ef7c4aad7fbcb1761eefdd495421a306fb4bb0"
+-    }
+-  },
+-  "canonical_warm_state": {
+-    "new_source_tree_copies": 0,
+-    "new_cache_copies": 0,
+-    "new_GETs": 0,
+-    "original_cache_files": 2268,
+-    "original_cache_bytes": 343508292,
+-    "original_input_read_passes": 2,
+-    "warm_cache_read_passes": 2,
+-    "unchanged_literal_Cargo_and_test_arguments": true,
+-    "default_features_unchanged": true,
+-    "Cargo_lock_unchanged": true,
+-    "Cargo_may_rebuild": true,
+-    "warm_object_provenance_is_not_independently_proved": true,
+-    "original_10453_tree_scope": "Historical complete saved parent identity plus current close-time full hash; no cold-copy before-pass is claimed. Executed v6 10460 tree has independent before/after full identities.",
+-    "checkout_before_files": 10460,
+-    "checkout_before_bytes": 110331776,
+-    "checkout_after_files": 10461,
+-    "checkout_after_bytes": 110391893,
+-    "full_original_warm_admission_before_addition": true,
+-    "new_same_commit_resource_files": 1,
+-    "new_same_commit_resource_bytes": 60117
+-  },
+-  "process_observations": {
+-    "number": 2,
+-    "phases": [
+-      "before_warm",
+-      "before_compile"
+-    ],
+-    "per_observation_seconds": 10,
+-    "UID": 1000,
+-    "PID_cap": 4096,
+-    "entry_cap": 8192,
+-    "cgroup_cap_per_PID": 16384,
+-    "cwd_cap": 8192,
+-    "cwd_unknown_cap": 64,
+-    "units": [
+-      "hepta-runtime-job-1a2abe23064-d253-23c4a.service",
+-      "hepta-runtime-job-1a2ac34f445-d253-24746.service",
+-      "hepta-runtime-job-1a2ac571375-d253-24c04.service",
+-      "hepta-runtime-job-1a2ac7d69b3-d253-25131.service",
+-      "hepta-runtime-job-1a2ac9afafe-d253-255a5.service",
+-      "hepta-runtime-job-1a2acd38444-d253-25d05.service",
+-      "hepta-runtime-job-1a2ad0c387d-d253-262d4.service",
+-      "hepta-runtime-job-1a2ad3eda56-d253-266e8.service"
+-    ],
+-    "roots": [
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1",
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2",
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3",
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4",
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5",
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6",
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7",
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v8"
+-    ],
+-    "scope": "Visible exact-unit cgroups and readable same-UID old-root cwd matches reject. Unreadable same-UID cwd is unknown/incomplete. Two non-atomic current observations; no global no-writer or historical group-absence proof.",
+-    "reads_env": false,
+-    "reads_cmdline": false,
+-    "elevation": false,
+-    "kill": false
+-  },
+-  "budgets": {
+-    "H_seconds": 1800,
+-    "work_seconds": 1680,
+-    "final_post_stdout_seconds": 1760,
+-    "shared_Cargo_seconds": 1500,
+-    "memory_bytes": 4294967296,
+-    "cpu_percent": 200,
+-    "aggregate_disk_bytes": 21474836480,
+-    "minimum_free_bytes": 12884901888,
+-    "old_assets_bytes_cap": 2147483648,
+-    "all_roots": 10,
+-    "whole_root_scan_attempts": 600,
+-    "scan_completion_interval_ns": 10000000000,
+-    "per_root_directories": 30000,
+-    "per_root_entries": 100000,
+-    "hard_atomic_quota": false,
+-    "python_read_bytes": 8589934592,
+-    "python_read_calls": 200000,
+-    "python_write_bytes": 1073741824,
+-    "cumulative_metadata_bytes": 8388608,
+-    "output_bytes": 1073741824,
+-    "output_files": 256,
+-    "bootstrap_read_bytes": 4194304,
+-    "bootstrap_read_calls": 64,
+-    "active_v6_plus_v9_bytes": 12884901888,
+-    "retained_v1_to_v5_v7_v8_metadata_unchanged_within_new_invocation": true
++    "output": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/validation_run_v1",
++    "authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/transport_v1/BUILD_AUTH.json"
+   },
+-  "unchanged_runtime": {
+-    "owned_command": {
+-      "bytes": 10535,
+-      "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+-      "blob": "6b52886a069e834bb7a76ec6302da90ab971b423"
+-    },
+-    "worker_checks": {
+-      "bytes": 15909,
+-      "sha256": "cf9e01b3aad6f671d01658fea4600e8fe0f3b7acd4fe0e741b689dde2d25cdd2",
+-      "blob": "8491ebab16b0563d5151ae1dac65fbe141a5f3b0"
++  "checkout": {
++    "commit": "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655",
