@@ -1,0 +1,15 @@
+# 未执行草稿至完整前端候选
+
+原科学 v3 的身份与源码保持不变。本修订只针对 Codex 本地文件执行器离线，不涉及 HIA 服务能力、科学样本、数学定义、编译或评价预算的修改。
+
+最初两个草稿已原字保留：REMOTE_HOST_ADAPTER_V1_DRAFT.mjs 为16788B、SHA c2a13a3d82dd630cdf10ed2a2e0545931ec26ef6429c032054dd612244b88b57；REMOTE_IO_QUALIFICATION_V1_DRAFT.py 为3974B、SHA 04c80c1a0f30c83859d4ffec7bd35b6172e5e66aca7f10931ee8cc3ba498fcff。二者从未执行，不把静态检查问题说成实际服务失败。
+
+根代理在完整读审中发现三个具体缺口。第一，直接向 AsyncFunction 传全局 exit 可能在原save失败分支结束isolate，跳过外层finally；现用局部sentinel确保finally，再调用真正全局exit，保持停止当前cell且不推进后续阶段。第二，仅exit整数与日志完整不能定义成功；现对exit0额外要求succeeded、未取消、未超时。第三，纯recover只读并不会恢复已结束的原AsyncFunction；现将合法后继显式定义为stage ledger约束下的新controller invocation，并保留原request/key/intent，不靠换invocation绕过未决作业。
+
+在实现上述状态机时，又补入“已是observe且只完成admission”的专门路线；其后继仍是observe，不能误回submit。已知HIA返回而缺少保存时，不通过重新调用HIA补存储。完整40例接口预检覆盖这些边界，预检本身尚未运行。
+
+独立代理提供的原IO validator草稿为5561B、SHA 94c3e070647e213f3645cc0723719434bf74dab21ff1e6e35f33f17f0e5c5af7。最终版本增加adapter publication/source成员身份，并明确Python version/platform来自唯一真实probe的观测；独立file_info只核resolved executable的实际全文件SHA。原草稿保留，不声称独立代理已审过后续新增绑定。
+
+最终I/O probe还要求实际adapter publication和全部manifest成员一致。readback使用同一已发布guard/collector，逐字对照真实stdout/stderr的磁盘原件，保留所有pages/status与首次异常。它不会启动新job，不会执行prepare、oracle、HIA、native或VM。
+
+当前全部修改仍是source-only。没有把人工fixture当真实科学回执，没有伪造publication或PREPARATION，没有读取云缓存凭据、绕过限额或重跑旧科学。完整源码需由root发布冻结；先做唯一纯I/O门，再决定既定科学执行。

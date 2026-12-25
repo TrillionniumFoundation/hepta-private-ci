@@ -1,0 +1,120 @@
+{
+  "authoritative_source_manifest_sha256": "228de145195a8a0edcc19f668f4f148767fa42894b3099e928b15a38d37a8172",
+  "counters": {
+    "hia": 0,
+    "io_fixture": 0,
+    "model": 0,
+    "new_source_execution": 0,
+    "pure_precheck": 0,
+    "scientific_replay": 0
+  },
+  "exact_coverage": [
+    "remote_host_adapter.mjs: complete new logicalGuard/originalIdentityChecker/checkedExecOutput, successorPlan; collector delta, phase pending/accepted persistence, normal and recover_io callsites, top-level catch/finally",
+    "transport_precheck.mjs: all added 16 cases and their use of the exact extracted guards; retained 40-case plan and final 56 count read only",
+    "remote_io_readback.mjs and remote_io_readback_body.mjs: exact two revision deltas and surrounding original-job/manifest/byte-cursor/recovery ledger contract",
+    "PROTOCOL.json, RUN_REMOTE_QUALIFICATION_ZH.md and SOURCE_REVISION_ZH.md: revision failure/unknown/readback and execution-scope descriptions",
+    "All 11 publication texts and their declared SHA256/lengths cross-checked as data, without importing or invoking any supplied code"
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "origin": "root static review of predecessor94e0",
+      "previous_defect": "A controller exit0 was recorded as terminal_complete before output JSON/identity validation. A later validation exception was only journaled and could leave a successor path.",
+      "resolution": "checkedExecOutput is now within logicalOperation; the first known_failure is stored in finally before rethrow. successorPlan independently requires known_failure=null, pending_io=null and every existing phase accepted. Malformed admission/bookkeeping/save outputs cannot authorize a successor."
+    },
+    {
+      "id": "R2",
+      "resolution": "Every IO call sets pending_io before the durable process call. Unknown transport or incomplete publication does not clear this marker. recover_io only calls collectControllerIo on the retained original job, then uses the same checkedExecOutput before accepting the phase. It does not start a process or HIA call."
+    },
+    {
+      "id": "R3",
+      "resolution": "Confirmed launch/read identity, page/cursor/cap, complete terminal and UTF8 mismatches persist a first collector or execution failure. Later readback never clears or replaces that first failure. Nonzero completed exit is retained as known_process_failure; the original result is still returned to the unchanged executor."
+    },
+    {
+      "id": "R4",
+      "resolution": "Final invocation journal embeds execution_state including first failure, pending markers, accepted phases and HIA-return state. Its create-only remote publication happens in finally; an uncertain publication keeps the exact request/response/exception in functions store. This is source-level persistence ordering, not an executed crash-durability proof."
+    },
+    {
+      "id": "R5",
+      "resolution": "The fixed added 16 pure cases exercise legal outputs, six malformed/identity outputs, permanent failure despite exit0, three unvalidated phases, unresolved transport, validated original recovery and first-failure immutability. They use the actual extracted guards; the plan is adequate for the identified pure logical defect, without establishing asynchronous tool/backend behavior."
+    }
+  ],
+  "full_diff_sha256": "9fe7b6229dda13ebab561798cdc5466c5e755c79455052c26183da87efa9dc6a",
+  "limitations": [
+    "No imports, JS guard execution, Python compilation, process fixture, prepare/oracle, HIA, native/VM, numerical replay or credential access by this review.",
+    "56 pure checks and the single real IO fixture remain unexecuted at review time. Their actual results and IO archive are still required.",
+    "Read-only review does not establish atomic persistence under process/store loss, complete arbitrary transport fault coverage, or malicious-host authentication.",
+    "Only normal unconfirmed/unknown transport permits same-job readback. Inconsistent supposedly confirmed terminal metadata may be rejected conservatively; this review does not promise recovery from every invalid backend response.",
+    "Existing successful and failed scientific attempts remain separate; neither this source review nor the new control layer retroactively changes those outcomes.",
+    "A retained sentence in RUN_REMOTE_QUALIFICATION_ZH.md says the current candidate has not run40 cases. This is a harmless inherited status count; the operative protocol, precheck and new revision section consistently fix56. No source change requested by this narrow review."
+  ],
+  "manifest_bytes": 2022,
+  "member_identities_checked": [
+    {
+      "bytes": 5917,
+      "path": "io_gate_data_validator.mjs",
+      "sha256": "ac4a947aeac17688ff20f5abefcbb47a5789c252959ae9ad35eeefd8880d0293"
+    },
+    {
+      "bytes": 11014,
+      "path": "PROTOCOL.json",
+      "sha256": "2139560eade334aa52ed22f2dfeb33b45178a402560a5ca016bf07bb8b8ececc"
+    },
+    {
+      "bytes": 26917,
+      "path": "remote_host_adapter.mjs",
+      "sha256": "3603a18038d9a70cdd76f8e738697d304a676b1966538257398476a934ff618c"
+    },
+    {
+      "bytes": 5493,
+      "path": "remote_io_qualification.py",
+      "sha256": "67a6ab8f2088c3bb385dcbac909c1faa5ee791700f6a66b95ca1826a34a3819e"
+    },
+    {
+      "bytes": 5177,
+      "path": "remote_io_readback_body.mjs",
+      "sha256": "7cfb4a2e3aaaa2c6211d4923053e9e13e4ce3c3cca3dabc3bb3d778026ee55c9"
+    },
+    {
+      "bytes": 6327,
+      "path": "remote_io_readback.mjs",
+      "sha256": "809cd1102f1b319b4847effae6823f36d0295d6c7a692616e69c0c329c7e139f"
+    },
+    {
+      "bytes": 12446,
+      "path": "RUN_REMOTE_QUALIFICATION_ZH.md",
+      "sha256": "380a2867504261600edf0254d3cdbd44ecf780973c8b5c01197685d5045f3dab"
+    },
+    {
+      "bytes": 1299,
+      "path": "SCIENTIFIC_SOURCE_BINDING.json",
+      "sha256": "4571af0030ffe9b17818dbfa1b3428c96570ff6b6ed830a5254ee095c67add55"
+    },
+    {
+      "bytes": 3353,
+      "path": "SOURCE_REVISION_ZH.md",
+      "sha256": "2577f9d17e9a949131298f4027db8d4e51812a836eb0720ae8e6cbf6b4af9d6d"
+    },
+    {
+      "bytes": 14475,
+      "path": "transport_precheck.mjs",
+      "sha256": "f7f509f1e353ef124def7d82976b9da54917c086b4f59b7eec84ee9325296f2c"
+    }
+  ],
+  "predecessor_unexecuted_manifest_sha256": "94e0ac263c3b0c896660c36b513751ca2659548456817ff241880b641b901f1a",
+  "publication_original": {
+    "bytes": 149853,
+    "file": "REMOTE_ADAPTER_PUBLICATION_REVISION2_FINAL.json",
+    "sha256": "ebda0ed06e5060282881213ea56639ef7dd208320d9f2f483823634a84cacf59"
+  },
+  "reviewer": "repo_audit",
+  "schema": "hepta.remote-adapter-revision2.independent-source-review.v1",
+  "scientific_source_unchanged": {
+    "commit": "1cf2598d4d1d075938250a25dab40d488a8ad955",
+    "executor_bytes": 8277,
+    "executor_sha256": "8cac32d6c8a597e442841719a7d9eef04ec9ac23344cb3ec935ed4bd6817ecf8",
+    "manifest_sha256": "a9ac23e7dce5d24c13a47f3af2e981f0ab1a03f69009ddc263c32b1027c3dea6"
+  },
+  "status": "no_blocking_finding_in_declared_narrow_scope",
+  "timing": "source-only before any revision2 precheck, IO probe or scientific dispatch"
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "hepta-remote-controller-revision2-source-byte-review",
+  "source_manifest_sha256": "228de145195a8a0edcc19f668f4f148767fa42894b3099e928b15a38d37a8172",
+  "all11_source_originals_byte_equal": true,
+  "files": [
+    {
+      "path": "remote_host_adapter.mjs",
+      "bytes": 26917,
+      "sha256": "3603a18038d9a70cdd76f8e738697d304a676b1966538257398476a934ff618c",
+      "byte_equal": true
+    },
+    {
+      "path": "remote_io_qualification.py",
+      "bytes": 5493,
+      "sha256": "67a6ab8f2088c3bb385dcbac909c1faa5ee791700f6a66b95ca1826a34a3819e",
+      "byte_equal": true
+    },
+    {
+      "path": "io_gate_data_validator.mjs",
+      "bytes": 5917,
+      "sha256": "ac4a947aeac17688ff20f5abefcbb47a5789c252959ae9ad35eeefd8880d0293",
+      "byte_equal": true
+    },
+    {
+      "path": "remote_io_readback.mjs",
+      "bytes": 6327,
+      "sha256": "809cd1102f1b319b4847effae6823f36d0295d6c7a692616e69c0c329c7e139f",
+      "byte_equal": true
+    },
+    {
+      "path": "remote_io_readback_body.mjs",
+      "bytes": 5177,
+      "sha256": "7cfb4a2e3aaaa2c6211d4923053e9e13e4ce3c3cca3dabc3bb3d778026ee55c9",
+      "byte_equal": true
+    },
+    {
+      "path": "transport_precheck.mjs",
+      "bytes": 14475,
+      "sha256": "f7f509f1e353ef124def7d82976b9da54917c086b4f59b7eec84ee9325296f2c",
+      "byte_equal": true
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 11014,
+      "sha256": "2139560eade334aa52ed22f2dfeb33b45178a402560a5ca016bf07bb8b8ececc",
+      "byte_equal": true
+    },
+    {
+      "path": "RUN_REMOTE_QUALIFICATION_ZH.md",
+      "bytes": 12446,
+      "sha256": "380a2867504261600edf0254d3cdbd44ecf780973c8b5c01197685d5045f3dab",
+      "byte_equal": true
+    },
+    {
+      "path": "SOURCE_REVISION_ZH.md",
+      "bytes": 3353,
+      "sha256": "2577f9d17e9a949131298f4027db8d4e51812a836eb0720ae8e6cbf6b4af9d6d",
+      "byte_equal": true
+    },
+    {
+      "path": "SCIENTIFIC_SOURCE_BINDING.json",
+      "bytes": 1299,
+      "sha256": "4571af0030ffe9b17818dbfa1b3428c96570ff6b6ed830a5254ee095c67add55",
+      "byte_equal": true
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 2022,
+      "sha256": "228de145195a8a0edcc19f668f4f148767fa42894b3099e928b15a38d37a8172",
+      "byte_equal": true
+    }
+  ],
+  "source_only_checks": {
+    "javascript_modules_syntax_constructed_not_invoked": 5,
+    "json_documents_parsed": 3,
+    "python_compile_import": 0,
+    "pure_precheck": 0,
+    "io_processes": 0,
+    "prepare_oracle_hia_native_vm_solver": 0
+  },
+  "prior_manifest_sha256": "94e0ac263c3b0c896660c36b513751ca2659548456817ff241880b641b901f1a",
+  "prior_source_unchanged": true,
+  "planned_pure_cases": 56,
+  "retained_staging_failures": [
+    {
+      "operation": "create_only_binary_write_new_directory",
+      "effect": "rejected_before_write",
+      "error": "FileNotFoundError remote_revision_v2",
+      "science": 0
+    }
+  ],
+  "staging_only_intermediates": [
+    {
+      "path": "REMOTE_REVISION2_remote_host_adapter.mjs",
+      "sha256": "a442086d5abb1911567cdb2e1e89b47704e161f682509c3d96137f7b254e1dc5",
+      "reason": "before adding final journal execution_state snapshot; never executed"
+    },
+    {
+      "path": "REMOTE_REVISION2_PROTOCOL.json",
+      "sha256": "06f7c0356b3ead224f6b4bb9f19a6c0f126f82b6d621c1a2ac3374f21fc0546e",
+      "reason": "before documenting final journal state snapshot; never executed"
+    }
+  ],
+  "metadata_correction": {
+    "prior_review_sha256": "67b06b8664543b14f00989120d987fb4b97360429670df5107e27f526f9c15df",
+    "prior_bundle_sha256": "2db62c71d063bb5c1b2d270821edc69ed7bda7e6b8ad229ff59045b495e0565e",
+    "detail": "The first staging review said4 JSON documents; the actual source has3. All3 final JSON texts have now been parsed. Scientific or guard execution remains0; source bytes unchanged."
+  }
+}
