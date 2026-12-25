@@ -1,0 +1,60 @@
+{
+  "schema": "regret-programming-readonly-review-v1",
+  "date": "2026-12-25",
+  "review_method": "Source inspection and analytic verification; no experiment or unit-test execution by this reviewer",
+  "source_identities": {
+    "regret_programming/PROTOCOL.json": {"bytes": 2716, "sha256": "26a7f98d1d37a8f0dd23c8a20b924f2b97181557c168551161adb9a8dca2b5d1"},
+    "regret_programming/THEORY.zh.md": {"bytes": 3292, "sha256": "ff3d53e4caced51d0644357f5dc972b868dc1d8068bdcd123232d3bd854be1bb"},
+    "regret_programming/constraints.py": {"bytes": 5189, "sha256": "648bbaf5f2349c959943f5e8717820fd60161b45c7e2a18e2334b92ed9f79780"},
+    "regret_programming/run.py": {"bytes": 13456, "sha256": "bebdbbb81cf5350aad3113b340be847f93067c658d846d08a38d2ad5dd2ac47a"},
+    "regret_programming/test_regret.py": {"bytes": 3917, "sha256": "e8435facd123e2917ff3de403b370ae7e0840b104560548bff391d1afed0716c"},
+    "ndu_ray_search/reference_data.py": {"bytes": 5856, "sha256": "06f32930b980cb42b50247543b2fe12f0746227a72686eb08e94809fa34bab86"},
+    "action_repair/fit_actions.py": {"bytes": 5087, "sha256": "20bb05fbb0b71fc71f79561908d79f918fd98bba618de7738cb15e8e3e9b0a69"},
+    "risk159_v1/risk_graph.py": {"bytes": 6474, "sha256": "0e0fb02c2a300b6e661f01e42efd78ce8ec0f85b4f1b521d7c1e280f66aa4c4a"},
+    "risk159_v1/policy.py": {"bytes": 990, "sha256": "5d457ed876993a595328294c9015e6442bf3ffd408323f613a746655e2f1fe93"}
+  },
+  "concurrent_main_thread_update_observed": {
+    "file": "regret_programming/run.py",
+    "initial_bytes": 12740,
+    "initial_sha256": "89e2c49101f3c79843f05fa596490dddda238e2ffd866b9ebde9725a854089bd",
+    "later_snapshot_read": true,
+    "changes_observed": ["Independent-law child/fee structural checks", "Explicit protocol iteration limits", "Theory and synthetic test source identities included in INTENT"]
+  },
+  "blocking_mathematical_error_identified": false,
+  "analytic_checks": {
+    "bellman_regret_units_and_call_cost": true,
+    "finite_dag_telescope": true,
+    "learned_law_all_policy_occupancy_cap": true,
+    "teacher_occupancy_not_a_global_bound": true,
+    "hinge_indicator_control_including_ties": true,
+    "zero_regret_omission": true,
+    "upward_rhs_and_weight_monotonicity": true,
+    "fixed_score_constant_retained_separately": true,
+    "F_eta_to_J_direction": true,
+    "strict_numerical_upper_bound_for_actual_F64_policy": false
+  },
+  "findings": [
+    {
+      "identifier": "R1_manifest_nested_path",
+      "severity": "Evidence replay defect; not an in-memory scientific-metric error",
+      "file": "regret_programming/run.py",
+      "locations": [38, 53, 56, 83, 84],
+      "status_at_reviewed_snapshot": "open",
+      "reported_to_main_thread": true,
+      "finding": "save returns basename while action and PMF manifests are stored at the output root; relative paths lose actions/ and pmfs/.",
+      "suggested_resolution": "Preserve the running source and original output. After completion, save a separate derived verification index retaining original pins and adding actions/ or pmfs/ resolution bases. Fix relative paths only in a future source version."
+    }
+  ],
+  "claim_boundaries": [
+    "All-policy occupancy is specific to the learned law used to construct it.",
+    "Full regret surrogate includes the separately saved fixed constant.",
+    "Upward RHS and weights do not by themselves certify floating-point objective evaluation or actual F64 argmax.",
+    "A fixed-eta bound does not imply all three hard budgets.",
+    "Fresh512 has already informed design and is not an unexposed test for this method."
+  ],
+  "synthetic_tests_read_not_run": {"policy_enumeration": 288, "score_rows": 729, "rounding_values": 5},
+  "main_thread_reported_status": {"frozen_run_started": true, "policy_288_and_score_729_checks_passed": true, "test_results_independently_reexecuted_by_reviewer": false, "final_experiment_completion_verified": false},
+  "executed_intent_verification": {"all_reviewed_regret_sources_match_executed_intent":true,"intent_identity":{"bytes":3930,"sha256":"7899c46c646a69d749cde2d2de9f6a526a5296202a9e98f7482ee5cd272ec636"},"matched_reviewed_sources":["action_repair/fit_actions.py","ndu_ray_search/reference_data.py","regret_programming/PROTOCOL.json","regret_programming/THEORY.zh.md","regret_programming/constraints.py","regret_programming/run.py","regret_programming/test_regret.py"],"protocol_identity":{"bytes":2716,"sha256":"26a7f98d1d37a8f0dd23c8a20b924f2b97181557c168551161adb9a8dca2b5d1"}},
+  "actions_by_reviewer": {"teacher_runs": 0, "fits": 0, "sweeps": 0, "Actor_calls": 0, "PMF_runs": 0, "new_entropy": 0, "unit_test_runs": 0, "edits_outside_structural_methods": 0, "Git_operations": 0, "Library_operations": 0},
+  "secondary_analysis_preserved": {"result_file": "FRESH_SECONDARY_RESULT.json", "bytes": 169741, "sha256": "4432cc5283e43740b20a74297cfbf515fdb34fff0f9102098d58a6c667c3bb98", "rerun": false}
+}

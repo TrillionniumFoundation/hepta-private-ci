@@ -1,0 +1,101 @@
+{
+  "schema": "regret-independent-outcome-execution-receipt-v1",
+  "completed": true,
+  "data_analysis_executions": 1,
+  "CPU_seconds_total": 15.704469468,
+  "required_CPU_seconds": 1.482944781,
+  "optional_CPU_seconds": 14.169498256999999,
+  "measured_static_diagnostic_CPU_seconds": [
+    0.179651179,
+    0.084987727
+  ],
+  "first_failed_static_command_CPU_seconds": null,
+  "failures": [
+    {
+      "stage": "preflight style assertion",
+      "source_preserved": "regret_result_review.draft_v0.private.py",
+      "reason": "One underscore-only variable",
+      "outcome_data_read": false
+    },
+    {
+      "stage": "artifact-packaging JavaScript parse",
+      "reason": "Unexpected closing parenthesis; execution did not start",
+      "analysis_rerun": false
+    }
+  ],
+  "artifacts": {
+    "DERIVED_REVIEW_INDEX.json": {
+      "bytes": 113046,
+      "sha256": "a289abf105ee1049c0c48c195ff6223961e44afcaa5a2c0a1863fad854747cde"
+    },
+    "REGRET_RESULT_REVIEW.json": {
+      "bytes": 239502,
+      "sha256": "59355e1336ce48a2022cb8c1c25fd46d72d3b8ca2bfdcdfd57ed1af18a0f424b"
+    },
+    "REGRET_RESULT_REVIEW.zh.md": {
+      "bytes": 6972,
+      "sha256": "9e988330542d32af155cc50682133743ebec69c260403860bcb5ba2e99de9e57"
+    },
+    "REGRET_RESULT_REVIEW_PREFLIGHT.json": {
+      "bytes": 3202,
+      "sha256": "01f7d9f37e1c3c0a7dcdc4d284624b44d6c9649b7dd1d019064ba74b3541f3f7"
+    },
+    "REGRET_RESULT_REVIEW_RAW.private.json": {
+      "bytes": 363912,
+      "sha256": "764316dbc026b4ec27ab103e6ca3e00ff1aa682aca88446117593089a5d830af"
+    },
+    "regret_result_review.draft_v0.private.py": {
+      "bytes": 33815,
+      "sha256": "ca8cc58f139b01c5b5a7131bee5cb162eed82ee1329ec74636d3df1a1a2e4222"
+    },
+    "regret_result_review.py": {
+      "bytes": 33825,
+      "sha256": "b8ff22cb6afc30e41c29ea8a5fb1149ec4c201f7439d1a6121a045a4b296008d"
+    }
+  },
+  "source_and_family_frozen_before_artifact_outcome_read": true,
+  "prior_high_level_outcome_disclosure_recorded": true,
+  "checks": {
+    "worlds": 177,
+    "laws": 2,
+    "labels": 10,
+    "exact_metric_identities": 120,
+    "parameter_vectors": 8,
+    "ray_action_vectors": 4,
+    "states_per_action_vector": 80425,
+    "all_ray_action_mismatches_zero": true,
+    "finite_positive_constraint_weights": 85837,
+    "all_edited_calls_budgets_fail": true,
+    "all_four_budgets_pass": 0,
+    "actual_learned_PMF_calls_and_regret_replay_worlds": 177,
+    "actual_regret_identity_and_upper_bound_all_labels": true
+  },
+  "execution_scope": {
+    "Actor_calls": 0,
+    "fits": 0,
+    "searches": 0,
+    "entropy": 0,
+    "new_teacher_policy_generation": 0,
+    "frozen_teacher_value_verification_worlds": 177,
+    "original_file_edits": 0,
+    "Git_operations": 0,
+    "Library_operations": 0
+  },
+  "private_artifacts": [
+    "DERIVED_REVIEW_INDEX.json",
+    "REGRET_RESULT_REVIEW_RAW.private.json",
+    "regret_result_review.draft_v0.private.py"
+  ],
+  "public_artifacts": [
+    "regret_result_review.py",
+    "REGRET_RESULT_REVIEW_PREFLIGHT.json",
+    "REGRET_RESULT_REVIEW.json",
+    "REGRET_RESULT_REVIEW.zh.md",
+    "REGRET_RESULT_REVIEW_RECEIPT.json"
+  ],
+  "limitations": [
+    "Independent-law calls are independently aggregated from pinned per-world summaries; independent-law paths were not replayed.",
+    "Constraint vector positivity, shapes and hashes were verified; the hinge compiler was not regenerated row by row.",
+    "These are exposed development outcomes and finite-model identities, not holdout or population claims."
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema": "independent-bias-outcome-execution-receipt-v1",
+  "completed": true,
+  "execution_attempts": 1,
+  "CPU_seconds_total": 1.106132847,
+  "static_CPU_seconds": 0.086934394,
+  "failed_verifier_executions": 0,
+  "artifacts": {
+    "BIAS_RESULT_REVIEW.json": {
+      "bytes": 322048,
+      "sha256": "9a02e7b58227bfc9ee17bceae5696f8415366a7ef98fca9f19e0d7288cac801e"
+    },
+    "BIAS_RESULT_REVIEW.zh.md": {
+      "bytes": 4268,
+      "sha256": "140c20f3998cfd8559f3d96f78d119cb535e6f2d98bedf9ab4de0894a6c7627d"
+    },
+    "BIAS_RESULT_REVIEW_PREFLIGHT.json": {
+      "bytes": 2129,
+      "sha256": "1f4aed9452a352232087b212e83b2b013a5732da111b424c2110db655641abb2"
+    },
+    "BIAS_THEORY_REVIEW.zh.md": {
+      "bytes": 3995,
+      "sha256": "f25d98aaa657ab4f39578434612032a503cec6024d497f31533b935cea638cb3"
+    },
+    "budget_bias_result_review.py": {
+      "bytes": 14631,
+      "sha256": "136dc62e787c7a7c03053687685c73a233d06f0f53832a7454642afc5e1df9ef"
+    }
+  },
+  "source_review": {
+    "budget_bias_programming/PROTOCOL.json": {
+      "bytes": 3230,
+      "sha256": "067210330a4f82e58a3e53a012241d136bfa23fa47f209826a76970273698c4a"
+    },
+    "budget_bias_programming/THEORY.zh.md": {
+      "bytes": 3003,
+      "sha256": "d7e890a82b2edfecdbafd6a8a7432be236edaae9c190b8083b35e32baf4d92b6"
+    },
+    "budget_bias_programming/bias_sweep.py": {
+      "bytes": 5701,
+      "sha256": "96864687a21fc5de8e60b94482683efa975c6ec6f2062c11296065f8cb79fe5e"
+    },
+    "budget_bias_programming/run.py": {
+      "bytes": 8792,
+      "sha256": "85c78ba6a6b34bad32c46a57a4211309e2febf88895795d49d59f41d07c4e30a"
+    },
+    "budget_bias_validation/PROTOCOL.json": {
+      "bytes": 3122,
+      "sha256": "697797e4572f15876c481af914d8e7ec3e6e3df1d8894e599c59a40dcea7ed80"
+    },
+    "budget_bias_validation/evaluation.py": {
+      "bytes": 4207,
+      "sha256": "59636f390facd87f3c2c1e6d0b49a3a66f075c8ed31409078044496e1c71c374"
+    },
+    "budget_bias_validation/run.py": {
+      "bytes": 5862,
+      "sha256": "f8e21ece0e293cf3675c189004e025f883f39bd87c12b470175d5baa76786534"
+    }
+  },
+  "checks": {
+    "worlds": 177,
+    "laws": 2,
+    "labels": 14,
+    "exact_metric_identities": 168,
+    "parameter_vectors": 12,
+    "unique_parameter_vectors": 11,
+    "base_vectors": 6,
+    "programmed_outcomes": 6,
+    "changed_bias_coordinates_only": true,
+    "unchanged_other_coordinates_per_vector": 156,
+    "exact_shadow_and_F64_radius": true,
+    "expected_actual_action_count_per_program": 80425,
+    "all_six_action_mismatch_counts_zero": true,
+    "all_six_programs_pass_both_baselines_under_both_laws": true,
+    "source_parameter_bytes_unchanged": true,
+    "parent_failure_pin_verified": true
+  },
+  "scope": {
+    "source_and_family_freeze_before_RESULT_PMF_read": true,
+    "prior_shadow_outcome_disclosure_recorded": true,
+    "new_searches": 0,
+    "new_fits": 0,
+    "new_model_gradients": 0,
+    "new_Actor_calls": 0,
+    "new_entropy": 0,
+    "original_source_or_output_edits": 0,
+    "Git_operations": 0,
+    "Library_operations": 0
+  },
+  "limits": [
+    "Calls independently aggregate saved per-world expectations; this bias review does not replay model paths.",
+    "Real-affine theorem covers the declared conservative tau interval and finite installable representatives.",
+    "No universal F64 monotonicity, fresh2, population, or global159-dimensional optimality claim."
+  ]
+}

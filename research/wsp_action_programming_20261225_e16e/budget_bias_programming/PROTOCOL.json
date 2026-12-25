@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.wsp.continuation-bias.e16e.v1",
+  "date": "2026-12-25",
+  "design_history": "Designed after occupancy-regret development showed every endpoint and maximum-NDU ray violating call budgets; original fresh512 failures retained. New protocol fixed before this search.",
+  "scientific_protocol_sha256": "d4614bd44dfef980d168f26dac99e2c5ce0b63cf0618ff9917ff99ce12e20cbe",
+  "prior_evaluation_protocol_sha256": "816261dec454f0d3075a65a6de8f7b76c685d13515d300745ec61356c85796bc",
+  "radius": "708199901541993/1125899906842624",
+  "base_parameters": {
+    "original_support_direct": {
+      "source": "direct_search",
+      "file": "teacher_support_direct__maximum_NDU.f64le",
+      "bytes": 1272,
+      "sha256": "f551e8adf2e77ac69a79dd2c6c7d7066984feded3ce1728d534d3bbaa7382e89"
+    },
+    "original_support_adam": {
+      "source": "adam_search",
+      "file": "teacher_support_adam__maximum_NDU.f64le",
+      "bytes": 1272,
+      "sha256": "35b67641ed16eba59420cb920895bc56edc54bd99cdaf1ecfd9a72e08cc95d23"
+    },
+    "teacher_occupancy_direct": {
+      "source": "regret",
+      "bytes": 1272,
+      "file": "teacher_occupancy_direct__ray.f64le",
+      "sha256": "13fa4168968104c7c72973d8ebc1c90c1ee17480fae854d6894c75ce3ab6f9aa"
+    },
+    "teacher_occupancy_adam": {
+      "source": "regret",
+      "bytes": 1272,
+      "file": "teacher_occupancy_adam__ray.f64le",
+      "sha256": "f069d27339829302d9b53ab73cb8c53da0770e512059ce0caef3a7f7e680b60d"
+    },
+    "all_policy_occupancy_bound_direct": {
+      "source": "regret",
+      "bytes": 1272,
+      "file": "all_policy_occupancy_bound_direct__ray.f64le",
+      "sha256": "d8be617a8be1d012fa1cd064d193554b72970399a874ba993c65851e35456004"
+    },
+    "all_policy_occupancy_bound_adam": {
+      "source": "regret",
+      "bytes": 1272,
+      "file": "all_policy_occupancy_bound_adam__ray.f64le",
+      "sha256": "119ba56111b909411bf6e80a7d9cacf91bb1eeab3252adb4aedb6e99035acbf9"
+    }
+  },
+  "regret_result": {
+    "bytes": 216190,
+    "sha256": "835bfb75cf00118d93799fbe2216ef0a4648160ff10f46d46a5ae23c6f68282b"
+  },
+  "edit": "Subtract nonnegative tau from three continuation bias coefficients only; other156 residual coefficients unchanged.",
+  "tau_limit": "80-bit dyadic square-root lower bound of exact radius quadratic, additionally scaled by1-2^-40",
+  "selection": "Learned law only; maximum NDU satisfying both E6 and zero159 four budgets among open-cell midpoints and endpoints. Internal points audited but not installable. No feasible representative: unchanged base and explicit rejection.",
+  "family": "Six frozen base vectors and six programmed outcomes; keep duplicate unchanged outcomes as labels, distinguish unique vectors.",
+  "validation": "All80425 states originalF64 single forward; complete PMFs under both laws; exact radius; exact-vs-F64 action mismatch counts. No production promotion.",
+  "new_fits": 0,
+  "new_model_backward_calls": 0,
+  "new_gradient_steps": 0,
+  "new_worlds": 0,
+  "CPU_soft_seconds": 540,
+  "CPU_hard_seconds": 560,
+  "wall_seconds": 600,
+  "address_space_bytes": 2147483648,
+  "production_adoption": false,
+  "failure_rule": "Preserve incomplete outputs and failures; no silent retries or relaxed constraints."
+}

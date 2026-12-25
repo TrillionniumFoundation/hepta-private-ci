@@ -1,0 +1,81 @@
+{
+  "family": {
+    "bytes": 1657,
+    "sha256": "8aa33e4ec117be876d8d6000207df51df878c1dd5fefcd76d5bdd79a6803040b"
+  },
+  "intent": {
+    "bytes": 3930,
+    "sha256": "7899c46c646a69d749cde2d2de9f6a526a5296202a9e98f7482ee5cd272ec636"
+  },
+  "labels": [
+    "e6",
+    "zero159",
+    "all_policy_occupancy_bound_adam__endpoint",
+    "all_policy_occupancy_bound_adam__ray",
+    "all_policy_occupancy_bound_direct__endpoint",
+    "all_policy_occupancy_bound_direct__ray",
+    "teacher_occupancy_adam__endpoint",
+    "teacher_occupancy_adam__ray",
+    "teacher_occupancy_direct__endpoint",
+    "teacher_occupancy_direct__ray"
+  ],
+  "lines": 534,
+  "static_check_CPU_seconds": 0.084987727,
+  "static_checks": {
+    "comments": [],
+    "parsed": true,
+    "private_workspace_paths": false,
+    "single_letter_variables": []
+  },
+  "verifier_source": {
+    "bytes": 33825,
+    "sha256": "b8ff22cb6afc30e41c29ea8a5fb1149ec4c201f7439d1a6121a045a4b296008d"
+  },
+  "schema": "regret-independent-review-preflight-v1",
+  "outcome_files_read_before_freeze": false,
+  "main_thread_disclosed_high_level_outcomes_before_freeze": [
+    "Completed run, CPU327.955244917",
+    "Four ray exact/F64 action mismatch counts are zero",
+    "Eight endpoint/ray policies fail calls versus both baselines"
+  ],
+  "scope": {
+    "worlds": 177,
+    "laws": 2,
+    "labels": 10,
+    "primary": "Independent full loss-CDF CVaR, mean, saved-call aggregation, J, fixed eta, all budgets, source/family pins, positive constraint weights, exact radius and ray action/parameter identities",
+    "optional": "Frozen-teacher value verification and learned-law actual-PMF/calls/regret replay if CPU permits"
+  },
+  "method": {
+    "cvar": "Left loss quantile at19/20 plus20 times exact positive excess; fullCDF mass enumeration",
+    "arithmetic": "Exact fractions with integer common denominators",
+    "world_weight": "1/177",
+    "risk_price": "1/4",
+    "call_price": "1/100",
+    "shared_original_risk_summary_code": false,
+    "new_Actor_calls": 0,
+    "new_fits": 0,
+    "new_entropy": 0
+  },
+  "budget": {
+    "CPU_total_task_seconds": 60,
+    "process_soft_seconds": 55,
+    "process_hard_seconds": 57,
+    "optional_deadline_process_CPU_seconds": 52,
+    "optional_entry_requires_process_CPU_below": 37
+  },
+  "failure_policy": "Preserve every execution and its cost. Optional failure does not erase completed primary verification. No automatic retry or budget extension.",
+  "source_identity_freeze_before_RESULT_or_PMF_read": true,
+  "preflight_static_failure": {
+    "occurred": true,
+    "stage": "Style assertion before outcome or family receipt parsing in the failed command",
+    "reason": "One underscore-only comprehension variable",
+    "initial_source": {
+      "bytes": 33815,
+      "sha256": "ca8cc58f139b01c5b5a7131bee5cb162eed82ee1329ec74636d3df1a1a2e4222"
+    },
+    "preserved_source": "regret_result_review.draft_v0.private.py",
+    "correction": "Renamed unused variable descriptively; no scientific formula change",
+    "failed_command_CPU_seconds": null,
+    "cost_note": "The failed static command did not emit process CPU; separate diagnostic used 0.179651179 CPU seconds. No dataset analysis had run."
+  }
+}
