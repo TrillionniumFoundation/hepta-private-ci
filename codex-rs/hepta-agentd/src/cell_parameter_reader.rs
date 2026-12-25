@@ -175,25 +175,31 @@ impl AgentdCellParameterReaderV1 {
         mut clock: Box<dyn FnMut() -> u64 + Send>,
     ) -> Result<Self, AgentdCellParameterErrorV1> {
         let parameters = Arc::clone(&owners.parameters);
+        let artifacts_owner = Arc::clone(&owners.artifacts);
+        // Acquire after the parameter lock and retain across its durable
+        // post-check, so CURRENT cannot advance after closure validation.
+        let mut artifacts_guard = None;
         let mut input = Some(input);
         let mut loaded = None;
         parameters.with_current(&mut |owner| {
             let bundle = owner.current().ok_or(AgentdCellParameterErrorV1::Binding)?;
             check_selection(bundle, &selected)?;
-            let artifacts = owners.artifacts.try_lock().map_err(lock_error)?;
+            let artifacts = artifacts_guard.insert(artifacts_owner.try_lock().map_err(lock_error)?);
             loaded = Some(load_owned_cell_parameter_closure_v1(
                 owner,
-                &artifacts,
+                artifacts,
                 &selected.receipt,
                 input.take().ok_or(AgentdCellParameterErrorV1::Binding)?,
                 &mut clock,
             ).map_err(AgentdCellParameterErrorV1::Closure)?);
             Ok(())
         })?;
+        let loaded = loaded.ok_or(AgentdCellParameterErrorV1::Binding)?;
+        drop(artifacts_guard);
         Ok(Self {
             owners,
             selected,
-            loaded: loaded.ok_or(AgentdCellParameterErrorV1::Binding)?,
+            loaded,
             clock,
             invalidated: false,
         })
@@ -228,12 +234,15 @@ impl AgentdCellParameterReaderV1 {
         }
         self.invalidated = true;
         let parameters = Arc::clone(&self.owners.parameters);
+        let artifacts_owner = Arc::clone(&self.owners.artifacts);
+        let mut artifacts_guard = None;
         parameters.with_current(&mut |owner| {
-            let artifacts = self.owners.artifacts.try_lock().map_err(lock_error)?;
-            self.loaded.revalidate(owner, &artifacts, (self.clock)())
+            let artifacts = artifacts_guard.insert(artifacts_owner.try_lock().map_err(lock_error)?);
+            self.loaded.revalidate(owner, artifacts, (self.clock)())
                 .map_err(AgentdCellParameterErrorV1::Closure)
         })?;
         self.invalidated = false;
+        drop(artifacts_guard);
         Ok(())
     }
 }

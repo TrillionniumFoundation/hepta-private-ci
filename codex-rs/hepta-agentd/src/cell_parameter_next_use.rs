@@ -119,15 +119,17 @@ impl AgentdCellParameterNextUseV1 {
         }
         self.origin.invalidated = true;
         let parameters = Arc::clone(&self.origin.owners.parameters);
+        let artifacts_owner = Arc::clone(&self.origin.owners.artifacts);
+        let mut artifacts_guard = None;
         let mut selected_digest = None;
         parameters.with_current(&mut |owner| {
-            let artifacts = self.origin.owners.artifacts.try_lock().map_err(lock_error)?;
+            let artifacts = artifacts_guard.insert(artifacts_owner.try_lock().map_err(lock_error)?);
             let before = (self.origin.clock)();
-            self.origin.loaded.revalidate(owner, &artifacts, before)
+            self.origin.loaded.revalidate(owner, artifacts, before)
                 .map_err(AgentdCellParameterErrorV1::Closure)?;
             let current = artifacts.current_registry_view(before).map_err(owner_error)?;
             let after = (self.origin.clock)();
-            self.origin.loaded.revalidate(owner, &artifacts, after)
+            self.origin.loaded.revalidate(owner, artifacts, after)
                 .map_err(AgentdCellParameterErrorV1::Closure)?;
             artifacts.revalidate_current_registry_view(&current, after).map_err(owner_error)?;
             let selected = self.verifier.verify(&self.signed, &current, after)
@@ -137,6 +139,7 @@ impl AgentdCellParameterNextUseV1 {
         })?;
         self.selection_digest = selected_digest.ok_or(AgentdCellParameterErrorV1::Binding)?;
         self.origin.invalidated = false;
+        drop(artifacts_guard);
         Ok(())
     }
 }

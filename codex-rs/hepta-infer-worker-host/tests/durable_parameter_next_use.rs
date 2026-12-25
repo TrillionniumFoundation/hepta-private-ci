@@ -7,6 +7,8 @@ mod artifacts;
 mod definition;
 #[path = "durable_parameter_next_use/support.rs"]
 mod support;
+#[path = "durable_parameter_next_use/interleaving.rs"]
+mod interleaving;
 
 use codex_hepta_agentd::*;
 use codex_hepta_infer_worker_host::LoadedSequenceHeadV1;

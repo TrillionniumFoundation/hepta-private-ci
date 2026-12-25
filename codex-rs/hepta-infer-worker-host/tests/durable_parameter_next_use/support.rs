@@ -2,12 +2,19 @@
 use super::*;
 
 pub(super) enum Fault { Clear, Read, Publish }
+pub(super) type CurrentHook = Arc<Mutex<Option<Box<dyn FnMut() + Send>>>>;
 pub(super) struct Witness {
     original: FileAnchorWitnessStore,
     fault: Arc<AtomicU8>,
+    current_hook: CurrentHook,
 }
 impl AnchorWitnessStore for Witness {
     fn current(&self) -> std::result::Result<Option<JournalAnchor>, WitnessStoreError> {
+        if let Some(hook) = self.current_hook.lock()
+            .map_err(|_| WitnessStoreError::Indeterminate)?.as_mut()
+        {
+            hook();
+        }
         if self.fault.load(Ordering::SeqCst) == Fault::Read as u8 {
             return Err(WitnessStoreError::Indeterminate);
         }
@@ -31,6 +38,7 @@ pub(super) struct Fixture {
     pub(super) root: tempfile::TempDir,
     pub(super) parameters: Arc<Mutex<Durable>>,
     pub(super) fault: Arc<AtomicU8>,
+    pub(super) current_hook: CurrentHook,
     artifacts: artifacts::Artifacts,
     base: Vec<u8>,
     adapter: Vec<u8>,
@@ -48,7 +56,8 @@ impl Fixture {
             scope_digest: origin.digest(), objective_digest: binding,
         }, generation(/*value*/ 1), /*max_records*/ 8))?;
         let fault = Arc::new(AtomicU8::new(Fault::Clear as u8));
-        let witness = Witness { original, fault: Arc::clone(&fault) };
+        let current_hook = Arc::new(Mutex::new(None));
+        let witness = Witness { original, fault: Arc::clone(&fault), current_hook: Arc::clone(&current_hook) };
         let owner = checked(AgentdCellParameterJournalV1::bootstrap(file("journal")?, witness,
             AgentdCellParameterJournalConfigV1 {
                 scope: origin, owner_binding: binding, maximum_records: 8,
@@ -57,7 +66,7 @@ impl Fixture {
         let [base, adapter] = definition::external_payloads();
         let artifacts = artifacts::Artifacts::new(&root.path().join("artifacts"), &base, &adapter)?;
         File::open(root.path())?.sync_all()?;
-        Ok(Self { root, parameters: Arc::new(Mutex::new(owner)), fault, artifacts, base, adapter, selected: None })
+        Ok(Self { root, parameters: Arc::new(Mutex::new(owner)), fault, current_hook, artifacts, base, adapter, selected: None })
     }
     pub(super) fn publish(&mut self, n: u64, bias: i64) -> Result<()> {
         let bytes = serde_json::to_vec_pretty(&definition::head(bias))?;
@@ -99,6 +108,15 @@ impl Fixture {
     }
     pub(super) fn parameter_bytes(&self) -> Result<[Vec<u8>; 2]> {
         Ok([std::fs::read(self.root.path().join("journal"))?, std::fs::read(self.root.path().join("witness"))?])
+    }
+    pub(super) fn artifact_owner(&self) -> Arc<Mutex<LearningArtifactOwnerService>> {
+        Arc::clone(&self.artifacts.owner)
+    }
+    pub(super) fn head_material(&self) -> Result<(LearningArtifactManifestV2, Vec<u8>)> {
+        let manifest = self.selected.as_ref().ok_or("acknowledged head")?.manifests[2].clone();
+        let mut payload = Vec::new();
+        std::io::Read::read_to_end(&mut self.artifacts.file(&manifest)?, &mut payload)?;
+        Ok((manifest, payload))
     }
     fn select(&self, origin: &AgentdCellParameterReaderV1, target: &CellScopeV1) -> Result<(ArtifactSelectionVerifierV1, SignedArtifactSelectionV1)> {
         let trust = artifacts::owner_config(&self.root.path().join("artifacts")).trust;
