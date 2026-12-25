@@ -34,14 +34,16 @@ class RowWedge:
         if not math.isfinite(self.mass) or any(l > u for l, u in zip(self.lo, self.hi)):
             raise ValueError("invalid box or mass")
         self.lower = [max(self.lo[j], 0., self.lo[k+j], -self.hi[k+j]) for j in range(k)]
-        self.upper = self.hi[:k]
+        # Nonnegative pair masses sum to mass, so no feasible coordinate can
+        # exceed mass. Huge redundant box bounds must not weaken this geometry.
+        self.upper = [min(u, self.mass) for u in self.hi[:k]]
         self.low_mass, self.high_mass = math.fsum(self.lower), math.fsum(self.upper)
         if (
             any(l > u for l, u in zip(self.lower, self.upper))
             or not self.low_mass <= self.mass <= self.high_mass
         ):
             raise ValueError("empty probability polytope")
-        scale = max(1., abs(self.mass), *(abs(x) for x in self.lo+self.hi))
+        scale = max(1., abs(self.mass))
         self.allowance = 256 * sys.float_info.epsilon * k * scale
 
     def check(self, value):

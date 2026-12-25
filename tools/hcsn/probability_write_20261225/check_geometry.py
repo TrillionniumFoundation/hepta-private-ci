@@ -114,6 +114,14 @@ def run():
         max_feasibility = max(max_feasibility, domain.check(z), domain.check(vertex))
     assert max_kkt_gap < 5e-10 and max_oracle < 5e-10
     rejected = 0
+    broad = RowWedge([0., -1e20], [1e20, 1e20], mass)
+    assert broad.project([0., 0.]) == [mass, 0.]
+    try:
+        broad.check([0., 0.])
+    except ArithmeticError:
+        rejected += 1
+    else:
+        raise AssertionError('redundant box bounds weakened probability normalization')
     invalid = (
         ([-1., -1.], [1., -2.], mass),
         ([0., 2.], [mass, 3.], mass),
