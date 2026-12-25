@@ -356,3 +356,7 @@ def main(binding, start, freeze_sha, auth_sha):
     result["current_old_process_observations"] = list(worker_proc_observation.OBSERVATIONS)
     result.update(source_before=before, inputs=inputs.INPUTS, commands=checks.OBSERVED,
         host_runtime_epoch=compiler_epoch.STATE,
+        old_cache_checks=owned_cache.CHECKS, new_cache_checks=inputs.CACHE_PASSES,
+        disk_accounting=None if meter is None else meter.report(), python_cleanup=list(CLEANUP),
+        wall_ns_before_result=int((time.monotonic() - start) * 1000000000))
+    return finish(result, final_deadline, meter)
