@@ -1,0 +1,53 @@
+{
+  "schema": "hepta-ndu-distribution-reuse-protocol-v1",
+  "frozen_at_utc": "2026-12-25T12:16:57.340583+00:00",
+  "source_sha256": "0b2f272e8e8839f5d8cd895462ac3da548db5ea4622f3cd43d23a2f20a91808d",
+  "qualification_source_sha256": "6aacb6b983aa9634ebfa1d178587ea1813bdb0e094dd7292de26752f6a8c293b",
+  "evaluation_manifest": {
+    "bytes": 35196,
+    "sha256": "59a5097c2eff9e6a676d6dffc09f3a23dc473f6871b491107adcedf4df32fff1"
+  },
+  "upstream_sources": [
+    {
+      "relative_to_input_root": "../program/reference/evaluation/root_eval.py",
+      "bytes": 4845,
+      "sha256": "832baf6172b3f3d4c79da71dd989dee218f2b4d592d597a2494f2bbd6629420d"
+    },
+    {
+      "relative_to_input_root": "../materials/evaluator/exact_graph.py",
+      "bytes": 4131,
+      "sha256": "9f94551099b699562c22769e67b5433daed2c62de7ebdf66d7b1bfa077786e7a"
+    },
+    {
+      "relative_to_input_root": "../materials/evaluator/value_core.py",
+      "bytes": 14774,
+      "sha256": "2f0127f8c9207a15047ec1a46fb6ecefcede8eab64f24c9f616bb2d701c0e82f"
+    }
+  ],
+  "all_arms": [
+    "e6",
+    "r3",
+    "target012",
+    "adam_matched",
+    "adam_old"
+  ],
+  "candidate_arms": [
+    "r3",
+    "target012",
+    "adam_matched",
+    "adam_old"
+  ],
+  "laws": [
+    "learned",
+    "independent"
+  ],
+  "cases": 256,
+  "comparisons": 2048,
+  "CPU_soft_seconds": 60,
+  "CPU_hard_seconds": 65,
+  "wall_seconds": 70,
+  "runtime": "local single-CPU lightweight independent replay of saved fractions; primary model and DP compute remains in Colab queue",
+  "resources_context": "Colab Tomas occupied by Diagnosis CPU; ICL T4 then global_eta follow in current active queue; no recurring automation",
+  "scope": "already exposed archive; no new model run, holdout, gradient, value DP",
+  "first_mass": "reuse source-pinned exact original first_mass; no new graph traversal"
+}
