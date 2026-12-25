@@ -20,6 +20,10 @@ fn candidate_wire_roundtrip_is_exact_and_rejects_unknown_fields() {
         .unwrap_or_else(|error| panic!("strict candidate JSON roundtrip: {error}"));
     assert_eq!(decoded, value);
 
+    let mut with_whitespace = b" ".to_vec();
+    with_whitespace.extend_from_slice(&encoded);
+    assert!(from_canonical_json_v1::<PromptCandidateSetWireV1>(&with_whitespace).is_err());
+
     let mut tampered = encoded;
     let end = tampered
         .pop()
@@ -108,4 +112,24 @@ fn exercise_wire_uses_closed_enum_values() {
             .unwrap_or_else(|error| panic!("exercise roundtrip: {error}")),
         value
     );
+}
+
+#[test]
+fn strict_portfolio_codec_round_trips_registered_shape() {
+    let receipt = PromptPortfolioReceiptWireV1 {
+        portfolio_id: "portfolio:codec".to_owned(),
+        candidate_set_digest: digest("candidate-set").to_string(),
+        factor_ids: vec!["factor:a".to_owned(), "factor:b".to_owned()],
+        interaction_digest: digest("interaction").to_string(),
+        expected_utility_q32: 42,
+        total_token_upper_bound: 12,
+        valid_until_unix_ms: 5_000,
+    };
+    let encoded =
+        to_canonical_json_v1(&receipt).unwrap_or_else(|error| panic!("encode portfolio: {error}"));
+    let decoded = from_canonical_json_v1::<PromptPortfolioReceiptWireV1>(&encoded)
+        .unwrap_or_else(|error| panic!("decode portfolio: {error}"));
+    assert_eq!(decoded.portfolio_id, receipt.portfolio_id);
+    assert_eq!(decoded.factor_ids, receipt.factor_ids);
+    assert_eq!(decoded.expected_utility_q32, receipt.expected_utility_q32);
 }

@@ -641,6 +641,8 @@ pub(crate) fn spawn_runner_transport(
         return Err(error);
     }
 
+    #[cfg(all(test, target_os = "windows"))]
+    capture_runner_exit_probe::retain_spawned_handle(pi.hProcess);
     Ok(transport)
 }
 
@@ -761,3 +763,7 @@ mod tests {
 #[cfg(test)]
 #[path = "runner_client_pipe_ownership_tests.rs"]
 mod pipe_ownership_tests;
+
+#[cfg(all(test, target_os = "windows"))]
+#[path = "runner_capture_owner_probe_tests.rs"]
+pub(crate) mod capture_runner_exit_probe;

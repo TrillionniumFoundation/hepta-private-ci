@@ -34,10 +34,12 @@ fn validate_enumerated(
         ));
     }
     let mut previous: Option<&StableId> = None;
+    let mut realization_ids = BTreeSet::new();
     let mut factor_ids = Vec::with_capacity(value.candidates.len());
     for candidate in &value.candidates {
         if candidate.factor_id != candidate.realization.factor_id
             || candidate.binding_digest != candidate.realization.digest()
+            || !realization_ids.insert(candidate.realization.realization_id.clone())
             || previous.is_some_and(|id| id >= &candidate.factor_id)
         {
             return Err(VerifiedPromptError::CandidateBinding(

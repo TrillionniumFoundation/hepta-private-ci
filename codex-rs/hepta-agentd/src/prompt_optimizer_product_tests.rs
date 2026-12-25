@@ -1,6 +1,7 @@
 use super::*;
 use anyhow::Context;
 use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 
 use codex_hepta_kg::KnowledgeNodeV2;
 use codex_hepta_kg::KnowledgeProjectionInputV2;
@@ -490,6 +491,10 @@ fn optimizer_product_requires_exact_tokenizer_and_stages_registry_bytes() -> any
     let policy = pricing_policy();
     let authority =
         evidence_authority(/*same_controller*/ false, enumeration.objective_digest);
+    assert_ne!(
+        authority.generator_key.verifying_key().to_bytes(),
+        authority.evaluator_key.verifying_key().to_bytes()
+    );
     let (completeness, pricing_evidence) = signed_inputs(&candidates, &authority, &policy);
     let priced = price_factors_verified_v2(
         candidates,
@@ -575,6 +580,7 @@ fn optimizer_product_requires_exact_tokenizer_and_stages_registry_bytes() -> any
         portfolio_request.clone(),
         logical_now,
     )?;
+    assert_eq!(portfolio.receipt.factor_ids, vec![factor.factor_id.clone()]);
     let exercise_request = PromptExerciseRequestV1 {
         decision_boundary: PromptDecisionBoundaryV1::BeforeModelOrToolDispatch,
         current_state_digest: enumeration.state_digest,
@@ -668,12 +674,14 @@ fn optimizer_product_requires_exact_tokenizer_and_stages_registry_bytes() -> any
         request,
     )?;
     receipt.validate()?;
+    assert!(!receipt.portfolio_audit_digest.is_zero());
     assert_eq!(
         receipt.disposition,
         AgentdPromptProductDispositionV2::Staged(PromptRuntimeStageDisposition::Inserted)
     );
     assert_eq!(receipt.compilation_binding_id, compilation_id);
     assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);
+    assert_eq!(runtime.staged_count()?, 1);
     let staged = runtime
         .prepare(prepare())?
         .context("staged product attachment")?;
@@ -681,3 +689,6 @@ fn optimizer_product_requires_exact_tokenizer_and_stages_registry_bytes() -> any
     assert_eq!(staged.developer_fragments[0].text.as_bytes(), payload);
     Ok(())
 }
+
+#[path = "prompt_optimizer_policy_tests.rs"]
+mod policy_tests;

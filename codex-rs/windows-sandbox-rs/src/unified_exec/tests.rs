@@ -795,6 +795,8 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
         eprintln!("skipping cancellation regression test: PowerShell 7 is not installed");
         return;
     };
+    let runner_owner_probe = crate::runner_client::capture_runner_exit_probe::begin()
+        .expect("arm exact capture runner owner observation");
     let _guard = legacy_process_test_guard();
     let _account_lock = lock_elevated_sandbox_test_accounts()
         .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
@@ -872,6 +874,9 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
         },
     )
     .expect("run elevated capture powershell with cancellation");
+    runner_owner_probe
+        .observe("capture-return")
+        .expect("observe exact capture runner process object");
     let _capture_diagnostics = FailureOnlyDiagnostics {
         emit: || {
             print_capture_failure(

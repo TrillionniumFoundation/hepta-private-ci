@@ -25,13 +25,19 @@ use codex_hepta_prompt_optimizer::canonical::PromptPortfolioRequestV1;
 use codex_hepta_prompt_optimizer::canonical::PromptPricingPolicyV1;
 use codex_hepta_prompt_optimizer::verified::product::PromptCompletenessEvidenceV2;
 use codex_hepta_prompt_optimizer::verified::product::PromptExerciseContextV2;
+use codex_hepta_prompt_optimizer::verified::product::PromptExercisePolicyAuditV2;
+use codex_hepta_prompt_optimizer::verified::product::PromptExercisePolicyBindingV2;
 use codex_hepta_prompt_optimizer::verified::product::PromptPairUtilityEvidenceV2;
+use codex_hepta_prompt_optimizer::verified::product::PromptPricingBoundPairUtilityEvidenceV2;
 use codex_hepta_prompt_optimizer::verified::product::PromptPricingEvidenceV2;
 use codex_hepta_prompt_optimizer::verified::product::VerifiedEnumeratedPromptCandidatesV2;
 use codex_hepta_prompt_optimizer::verified::product::VerifiedPromptError;
+use codex_hepta_prompt_optimizer::verified::product::VerifiedPromptPolicyExerciseDecisionV2;
 use codex_hepta_prompt_optimizer::verified::product::price_factors_verified_v2;
+use codex_hepta_prompt_optimizer::verified::product::select_portfolio_pricing_bound_v2;
 use codex_hepta_prompt_optimizer::verified::product::select_portfolio_verified_v2;
 use codex_hepta_prompt_optimizer::verified::product::verify_exercise_context_v2;
+use codex_hepta_prompt_optimizer::verified::product::verify_exercise_policy_context_v2;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -141,6 +147,49 @@ impl AgentdPromptProductReceiptV2 {
     }
 }
 
+/// Product receipt whose compilation identity includes the complete explicit
+/// exercise-policy audit. Fields remain sealed after the owning pipeline returns.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AgentdPromptPolicyProductReceiptV2 {
+    product: AgentdPromptProductReceiptV2,
+    exercise: VerifiedPromptPolicyExerciseDecisionV2,
+}
+
+impl AgentdPromptPolicyProductReceiptV2 {
+    #[must_use]
+    pub fn product(&self) -> &AgentdPromptProductReceiptV2 {
+        &self.product
+    }
+
+    #[must_use]
+    pub fn exercise_audit(&self) -> &PromptExercisePolicyAuditV2 {
+        self.exercise.audit()
+    }
+
+    pub fn validate(&self) -> Result<(), AgentdPromptProductErrorV2> {
+        self.product.validate()?;
+        self.exercise
+            .validate()
+            .map_err(AgentdPromptProductErrorV2::Optimizer)?;
+        if self.product.exercise_receipt_digest != self.exercise.verification_digest()
+            || self.product.portfolio_receipt_digest
+                != self.exercise.audit().portfolio_receipt_digest
+            || self.product.portfolio_audit_digest != self.exercise.audit().portfolio_audit_digest
+            || self.product.compilation_binding_id
+                != prompt_verified_compilation_id_v2(
+                    self.product.candidate_receipt_digest,
+                    self.product.pricing_set_digest,
+                    self.product.portfolio_receipt_digest,
+                    self.product.exercise_receipt_digest,
+                    self.product.portfolio_audit_digest,
+                )?
+        {
+            return Err(AgentdPromptProductErrorV2::Integrity);
+        }
+        Ok(())
+    }
+}
+
 #[derive(Debug)]
 pub enum AgentdPromptProductErrorV2 {
     InvalidProductBinding(&'static str),
@@ -169,6 +218,60 @@ pub fn optimize_compile_and_stage_prompt_v2(
     target: AgentdPromptProductTarget<'_, impl codex_hepta_context_compiler::ExactTokenizerV2>,
     request: AgentdPromptOptimizationRequestV2,
 ) -> Result<AgentdPromptProductReceiptV2, AgentdPromptProductErrorV2> {
+    optimize_compile_and_stage_prompt_with_policy_binding_v2(
+        pipeline, verifier, target, request, None, None,
+    )
+    .map(|(receipt, _)| receipt)
+}
+
+/// Compose the same owning pipeline with an explicit exercise policy. The
+/// requested compilation identity must include the sealed policy verification
+/// digest returned by verify_exercise_policy_context_v2.
+/// The request's unbound pair slot must be empty. Supply pair evidence and its
+/// matching signed pricing-set binding through the explicit final argument.
+pub fn optimize_compile_and_stage_prompt_with_policy_v2(
+    pipeline: &AgentdPromptPipelineOwner,
+    verifier: &LearningEvidenceVerifierV1,
+    target: AgentdPromptProductTarget<'_, impl codex_hepta_context_compiler::ExactTokenizerV2>,
+    request: AgentdPromptOptimizationRequestV2,
+    policy: PromptExercisePolicyBindingV2,
+    pricing_bound_pairs: Vec<PromptPricingBoundPairUtilityEvidenceV2>,
+) -> Result<AgentdPromptPolicyProductReceiptV2, AgentdPromptProductErrorV2> {
+    if !request.pair_evidence.is_empty() {
+        return Err(AgentdPromptProductErrorV2::InvalidProductBinding(
+            "use pricing-bound pair evidence",
+        ));
+    }
+    let (product, exercise) = optimize_compile_and_stage_prompt_with_policy_binding_v2(
+        pipeline,
+        verifier,
+        target,
+        request,
+        Some(policy),
+        Some(pricing_bound_pairs),
+    )?;
+    let receipt = AgentdPromptPolicyProductReceiptV2 {
+        product,
+        exercise: exercise.ok_or(AgentdPromptProductErrorV2::Integrity)?,
+    };
+    receipt.validate()?;
+    Ok(receipt)
+}
+
+fn optimize_compile_and_stage_prompt_with_policy_binding_v2(
+    pipeline: &AgentdPromptPipelineOwner,
+    verifier: &LearningEvidenceVerifierV1,
+    target: AgentdPromptProductTarget<'_, impl codex_hepta_context_compiler::ExactTokenizerV2>,
+    request: AgentdPromptOptimizationRequestV2,
+    policy: Option<PromptExercisePolicyBindingV2>,
+    pricing_bound_pairs: Option<Vec<PromptPricingBoundPairUtilityEvidenceV2>>,
+) -> Result<
+    (
+        AgentdPromptProductReceiptV2,
+        Option<VerifiedPromptPolicyExerciseDecisionV2>,
+    ),
+    AgentdPromptProductErrorV2,
+> {
     validate_product_request(&request)?;
     let candidates = pipeline
         .enumerate_candidates(request.enumeration)
@@ -186,14 +289,24 @@ pub fn optimize_compile_and_stage_prompt_v2(
     )
     .map_err(AgentdPromptProductErrorV2::Optimizer)?;
     let pricing_set_digest = priced.pricing_set_digest;
-    let portfolio = select_portfolio_verified_v2(
-        &priced,
-        &request.graph,
-        request.pair_evidence,
-        verifier,
-        request.portfolio,
-        request.exercise.now_unix_ms,
-    )
+    let portfolio = match pricing_bound_pairs {
+        Some(pairs) => select_portfolio_pricing_bound_v2(
+            &priced,
+            &request.graph,
+            pairs,
+            verifier,
+            request.portfolio,
+            request.exercise.now_unix_ms,
+        ),
+        None => select_portfolio_verified_v2(
+            &priced,
+            &request.graph,
+            request.pair_evidence,
+            verifier,
+            request.portfolio,
+            request.exercise.now_unix_ms,
+        ),
+    }
     .map_err(AgentdPromptProductErrorV2::Optimizer)?;
     let exercise_context = PromptExerciseContextV2 {
         request: request.exercise,
@@ -203,13 +316,33 @@ pub fn optimize_compile_and_stage_prompt_v2(
         current_objective_digest: verifier.objective_digest(),
         current_authority_epoch: verifier.authority_epoch(),
     };
-    let exercise = verify_exercise_context_v2(&portfolio, exercise_context.clone())
-        .map_err(AgentdPromptProductErrorV2::Optimizer)?;
+    let (exercise, exercise_receipt_digest, policy_exercise) = match policy {
+        Some(binding) => {
+            let verified = verify_exercise_policy_context_v2(
+                &portfolio,
+                exercise_context.clone(),
+                &request.graph,
+                &binding,
+            )
+            .map_err(AgentdPromptProductErrorV2::Optimizer)?;
+            (
+                verified.as_decision().clone(),
+                verified.verification_digest(),
+                Some(verified),
+            )
+        }
+        None => {
+            let exercise = verify_exercise_context_v2(&portfolio, exercise_context.clone())
+                .map_err(AgentdPromptProductErrorV2::Optimizer)?;
+            let receipt_digest = exercise.receipt_digest;
+            (exercise, receipt_digest, None)
+        }
+    };
     let compilation_binding_id = prompt_verified_compilation_id_v2(
         candidate_receipt_digest,
         pricing_set_digest,
         portfolio.receipt.receipt_digest,
-        exercise.receipt_digest,
+        exercise_receipt_digest,
         exercise.portfolio_audit_digest(),
     )?;
     if request.compilation.compilation_id != compilation_binding_id {
@@ -248,7 +381,7 @@ pub fn optimize_compile_and_stage_prompt_v2(
         candidate_receipt_digest,
         pricing_set_digest,
         portfolio_receipt_digest: portfolio.receipt.receipt_digest,
-        exercise_receipt_digest: exercise.receipt_digest,
+        exercise_receipt_digest,
         portfolio_audit_digest: exercise.portfolio_audit_digest(),
         compilation_binding_id,
         disposition,
@@ -257,7 +390,7 @@ pub fn optimize_compile_and_stage_prompt_v2(
     };
     receipt.receipt_digest = receipt.compute_receipt_digest();
     receipt.validate()?;
-    Ok(receipt)
+    Ok((receipt, policy_exercise))
 }
 
 /// Admit only a terminal runtime.codex delivery observation into learning.ledger.
@@ -269,6 +402,61 @@ pub fn append_prompt_terminal_to_learning_v2(
     attempt_id: &str,
     expected_portfolio_receipt_digest: Digest32,
     lineage: PromptDeliveryLineageV1,
+) -> Result<AppendReceipt, AgentdPromptProductErrorV2> {
+    append_prompt_terminal_with_binding_to_learning_v2(
+        runtime,
+        ledger,
+        attempt_id,
+        expected_portfolio_receipt_digest,
+        lineage,
+        None,
+    )
+}
+
+/// Admit a terminal only for the exact product compilation that was staged.
+/// The older portfolio-only entry remains available for existing callers.
+pub fn append_prompt_terminal_for_product_to_learning_v2(
+    runtime: &AgentdPromptRuntimeOwner,
+    ledger: &mut LearningLedger,
+    attempt_id: &str,
+    product: &AgentdPromptProductReceiptV2,
+    lineage: PromptDeliveryLineageV1,
+) -> Result<AppendReceipt, AgentdPromptProductErrorV2> {
+    product.validate()?;
+    let expected_compilation_id = prompt_verified_compilation_id_v2(
+        product.candidate_receipt_digest,
+        product.pricing_set_digest,
+        product.portfolio_receipt_digest,
+        product.exercise_receipt_digest,
+        product.portfolio_audit_digest,
+    )?;
+    if product.compilation_binding_id != expected_compilation_id
+        || !matches!(
+            product.disposition,
+            AgentdPromptProductDispositionV2::Staged(_)
+        )
+    {
+        return Err(AgentdPromptProductErrorV2::InvalidProductBinding(
+            "product compilation identity",
+        ));
+    }
+    append_prompt_terminal_with_binding_to_learning_v2(
+        runtime,
+        ledger,
+        attempt_id,
+        product.portfolio_receipt_digest,
+        lineage,
+        Some(&expected_compilation_id),
+    )
+}
+
+fn append_prompt_terminal_with_binding_to_learning_v2(
+    runtime: &AgentdPromptRuntimeOwner,
+    ledger: &mut LearningLedger,
+    attempt_id: &str,
+    expected_portfolio_receipt_digest: Digest32,
+    lineage: PromptDeliveryLineageV1,
+    expected_compilation_id: Option<&StableId>,
 ) -> Result<AppendReceipt, AgentdPromptProductErrorV2> {
     if expected_portfolio_receipt_digest.is_zero()
         || lineage.portfolio_receipt_digest != expected_portfolio_receipt_digest
@@ -284,6 +472,11 @@ pub fn append_prompt_terminal_to_learning_v2(
     terminal
         .validate()
         .map_err(|error| AgentdPromptProductErrorV2::Runtime(error.to_string()))?;
+    if expected_compilation_id.is_some_and(|expected| expected != &terminal.compilation_id) {
+        return Err(AgentdPromptProductErrorV2::InvalidProductBinding(
+            "terminal compilation identity",
+        ));
+    }
     match terminal.outcome {
         PromptRuntimeTerminalOutcomeV1::Delivered | PromptRuntimeTerminalOutcomeV1::Rejected => {}
         PromptRuntimeTerminalOutcomeV1::NotDispatched

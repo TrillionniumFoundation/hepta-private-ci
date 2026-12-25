@@ -243,6 +243,32 @@ mod tests {
     }
 
     #[test]
+    fn invalid_fixture_host_never_authorizes_allocation() {
+        use pretty_assertions::assert_eq;
+
+        let mut ledger = LeaseLedger::new();
+        assert_eq!(
+            ledger.admit_host(HostObservation {
+                host_id: "host-one".into(),
+                failure_domain_id: "rack-one".into(),
+                generation: 0,
+                observed_at_ms: 1_000,
+                valid_until_ms: 10_000,
+                capacity: Resources {
+                    cpu_millis: 1_000,
+                    memory_bytes: 1 << 20,
+                    accelerator_millis: 1_000,
+                },
+            }),
+            Err(LeaseLedgerError::HostCapacity)
+        );
+        assert_eq!(
+            ledger.issue(/*now_ms*/ 2_000, grant()).err(),
+            Some(LeaseLedgerError::HostNotFound)
+        );
+    }
+
+    #[test]
     fn allocation_issue_consumes_exact_live_kernel_authority_lease() -> FixtureResult<()> {
         let directory = tempfile::tempdir()?;
         let grant = grant();
