@@ -1,0 +1,18 @@
+test_01_zero_baseline_preserves_values_and_eighteen_gradients (test_selected_context_baseline.ContextBaselineTests.test_01_zero_baseline_preserves_values_and_eighteen_gradients) ... ok
+test_02_complete_proposal_weighted_value_and_gradient_match_root (test_selected_context_baseline.ContextBaselineTests.test_02_complete_proposal_weighted_value_and_gradient_match_root) ... /home/qian-qi/.cache/ndu-selected-context-baseline-tests-282018167c22-v1/source_v1/test_selected_context_baseline.py:126: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  normalization_residual=float((total_mass - 1).abs().max()),
+ok
+test_03_signed_estimate_and_partial_reduction_cost_are_retained (test_selected_context_baseline.ContextBaselineTests.test_03_signed_estimate_and_partial_reduction_cost_are_retained) ... ok
+test_04_mean_baseline_is_not_a_variance_optimum (test_selected_context_baseline.ContextBaselineTests.test_04_mean_baseline_is_not_a_variance_optimum) ... ok
+test_05_invalid_baselines_reject_before_any_selected_forward (test_selected_context_baseline.ContextBaselineTests.test_05_invalid_baselines_reject_before_any_selected_forward) ... ok
+test_06_duplicate_two_draws_preserve_value_and_record_higher_cost (test_selected_context_baseline.ContextBaselineTests.test_06_duplicate_two_draws_preserve_value_and_record_higher_cost) ... ok
+test_07_context_weighted_batches_preserve_the_same_fixed_objective (test_selected_context_baseline.ContextBaselineTests.test_07_context_weighted_batches_preserve_the_same_fixed_objective) ... ok
+test_08_original_dynamic_and_budget_rejections_remain_effective (test_selected_context_baseline.ContextBaselineTests.test_08_original_dynamic_and_budget_rejections_remain_effective) ... ok
+test_09_no_full_tree_or_hidden_rng_and_original_default_is_unchanged (test_selected_context_baseline.ContextBaselineTests.test_09_no_full_tree_or_hidden_rng_and_original_default_is_unchanged) ... ok
+test_10_fixed_sixteen_draw_full_gradient_variance_is_reported (test_selected_context_baseline.ContextBaselineTests.test_10_fixed_sixteen_draw_full_gradient_variance_is_reported) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.278s
+
+OK
