@@ -1,0 +1,997 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "fixture": 0,
+      "domain": "full",
+      "raw_gradient_max_absolute_error": 0.0,
+      "finite_difference_max_absolute_error": 9.51017042893909e-13,
+      "actual_updates": 16,
+      "exact_initial_loss": {
+        "numerator": "39811647432682651991063795161416059292441",
+        "denominator": "5444517870735015415413993718908291383296"
+      },
+      "exact_final_loss": {
+        "numerator": "4976455929085331499673234744153593139881",
+        "denominator": "680564733841876926926749214863536422912"
+      },
+      "projector_interior_byte_identity": true,
+      "projector_exterior_exact_ball": true,
+      "serialization": {
+        "effective_norm2_exact": {
+          "numerator": "7035581961",
+          "denominator": "4503599627370496"
+        },
+        "rounding_error2_exact": {
+          "numerator": "10250279697763425088169",
+          "denominator": "170141183460469231731687303715884105728"
+        },
+        "rounding_error_upper": 7.761812249426449e-09,
+        "effective_norm_float": 0.0012498852015076912,
+        "effective_norm_interval_exact": [
+          {
+            "numerator": "99025049002648653092749313",
+            "denominator": "79228162514264337593543950336"
+          },
+          {
+            "numerator": "755510550816782462273",
+            "denominator": "604462909807314587353088"
+          }
+        ],
+        "unchanged_rows_exact": true,
+        "actual_physical_cap_verified": true,
+        "F32_weight_sha256": "1fbb465cca4fb92315fad9eef3eabda05e7649ad751728d7e35c93a336b9c508"
+      },
+      "audit": {
+        "actual_updates": 16,
+        "zero_radius": false,
+        "lr": 1.414213562373095,
+        "L_upper": 0.7071067811865476,
+        "exact_Gram_g2": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "rounded_G_g2": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "rate_rule": "downward reciprocal of upward max Frobenius bound",
+        "optimizer": "NumPy explicit Euclidean closed-ball projected gradient",
+        "explicit_gradient": "D @ G - N",
+        "model_BP": 0,
+        "Torch_updates": 0,
+        "parameter_domain": "D only",
+        "projection_outside_count": 16,
+        "projection_inside_count": 0,
+        "raw_update_byte_change_count": 16,
+        "post_projection_byte_change_count": 1,
+        "initial_loss": 7.312244789694857,
+        "final_loss": 7.312244789694857,
+        "minimum_all_step_training_loss": 7.312244789694857,
+        "minimum_all_step_training_loss_step": 1,
+        "minimum_is_diagnostic_not_selectable": true,
+        "trace_not_selectable": [
+          {
+            "step": 1,
+            "loss": 7.312244789694857,
+            "norm": 0.0012498795986164164
+          },
+          {
+            "step": 2,
+            "loss": 7.312244789694857,
+            "norm": 0.0012498795986164164
+          },
+          {
+            "step": 4,
+            "loss": 7.312244789694857,
+            "norm": 0.0012498795986164164
+          },
+          {
+            "step": 8,
+            "loss": 7.312244789694857,
+            "norm": 0.0012498795986164164
+          },
+          {
+            "step": 16,
+            "loss": 7.312244789694857,
+            "norm": 0.0012498795986164164
+          }
+        ],
+        "positive_F64_loss_increase_count": 0,
+        "maximum_positive_F64_loss_increase": 0.0,
+        "numerical_descent_tolerance": 6.653522177657578e-12,
+        "initial_norm2_exact": {
+          "numerator": "2126355108309607076407300041378585",
+          "denominator": "1361129467683753853853498429727072845824"
+        },
+        "min_norm2_exact": {
+          "numerator": "265794388538700701916330636636841",
+          "denominator": "170141183460469231731687303715884105728"
+        },
+        "max_norm2_exact": {
+          "numerator": "265794388538700701916330636636841",
+          "denominator": "170141183460469231731687303715884105728"
+        },
+        "no_final_sphere_normalization": true,
+        "CPU_seconds": 0.043512981000000006,
+        "wall_seconds": 0.17656745300018883,
+        "progress_callback_CPU_seconds_included": 0.042983506000000005,
+        "progress_callback_wall_seconds_included": 0.16608680199942683,
+        "explicit_gradient_update_CPU_seconds_included": 0.0,
+        "explicit_gradient_update_wall_seconds_included": 0.0036203809995640768,
+        "projection_CPU_seconds_included": 0.0005294750000000015,
+        "projection_wall_seconds_included": 0.00530255800094892
+      }
+    },
+    {
+      "fixture": 0,
+      "domain": "row",
+      "raw_gradient_max_absolute_error": 0.0,
+      "finite_difference_max_absolute_error": 1.403765992336048e-12,
+      "actual_updates": 16,
+      "exact_initial_loss": {
+        "numerator": "622273006627333101286905070107519909033",
+        "denominator": "85070591730234615865843651857942052864"
+      },
+      "exact_final_loss": {
+        "numerator": "2489092026509332405248983181363559564521",
+        "denominator": "340282366920938463463374607431768211456"
+      },
+      "projector_interior_byte_identity": true,
+      "projector_exterior_exact_ball": true,
+      "serialization": {
+        "effective_norm2_exact": {
+          "numerator": "7035585745",
+          "denominator": "4503599627370496"
+        },
+        "rounding_error2_exact": {
+          "numerator": "5606026277886594417897",
+          "denominator": "85070591730234615865843651857942052864"
+        },
+        "rounding_error_upper": 8.117790475379978e-09,
+        "effective_norm_float": 0.0012498855376252287,
+        "effective_norm_interval_exact": [
+          {
+            "numerator": "99025020799147915707023361",
+            "denominator": "79228162514264337593543950336"
+          },
+          {
+            "numerator": "755510765992416750189",
+            "denominator": "604462909807314587353088"
+          }
+        ],
+        "unchanged_rows_exact": true,
+        "actual_physical_cap_verified": true,
+        "F32_weight_sha256": "5d4995d2edd9ca95f18d9f54c500d8fbbb1335638ee293483de9215eca2afda8"
+      },
+      "audit": {
+        "actual_updates": 16,
+        "zero_radius": false,
+        "lr": 1.414213562373095,
+        "L_upper": 0.7071067811865476,
+        "exact_Gram_g2": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "rounded_G_g2": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "rate_rule": "downward reciprocal of upward max Frobenius bound",
+        "optimizer": "NumPy explicit Euclidean closed-ball projected gradient",
+        "explicit_gradient": "D @ G - N",
+        "model_BP": 0,
+        "Torch_updates": 0,
+        "parameter_domain": "D only",
+        "projection_outside_count": 16,
+        "projection_inside_count": 0,
+        "raw_update_byte_change_count": 16,
+        "post_projection_byte_change_count": 1,
+        "initial_loss": 7.314784039596299,
+        "final_loss": 7.314784039596299,
+        "minimum_all_step_training_loss": 7.314784039596299,
+        "minimum_all_step_training_loss_step": 1,
+        "minimum_is_diagnostic_not_selectable": true,
+        "trace_not_selectable": [
+          {
+            "step": 1,
+            "loss": 7.314784039596299,
+            "norm": 0.0012498795986164166
+          },
+          {
+            "step": 2,
+            "loss": 7.314784039596299,
+            "norm": 0.0012498795986164166
+          },
+          {
+            "step": 4,
+            "loss": 7.314784039596299,
+            "norm": 0.0012498795986164166
+          },
+          {
+            "step": 8,
+            "loss": 7.314784039596299,
+            "norm": 0.0012498795986164166
+          },
+          {
+            "step": 16,
+            "loss": 7.314784039596299,
+            "norm": 0.0012498795986164166
+          }
+        ],
+        "positive_F64_loss_increase_count": 0,
+        "maximum_positive_F64_loss_increase": 0.0,
+        "numerical_descent_tolerance": 6.653522177657578e-12,
+        "initial_norm2_exact": {
+          "numerator": "33224298567337617807330316156073",
+          "denominator": "21267647932558653966460912964485513216"
+        },
+        "min_norm2_exact": {
+          "numerator": "132897194269350377037849342018793",
+          "denominator": "85070591730234615865843651857942052864"
+        },
+        "max_norm2_exact": {
+          "numerator": "132897194269350377037849342018793",
+          "denominator": "85070591730234615865843651857942052864"
+        },
+        "no_final_sphere_normalization": true,
+        "CPU_seconds": 0.032345263999999985,
+        "wall_seconds": 0.12838732999989588,
+        "progress_callback_CPU_seconds_included": 0.032345263999999985,
+        "progress_callback_wall_seconds_included": 0.12204254100061007,
+        "explicit_gradient_update_CPU_seconds_included": 0.0,
+        "explicit_gradient_update_wall_seconds_included": 0.0016921380006351683,
+        "projection_CPU_seconds_included": 0.0,
+        "projection_wall_seconds_included": 0.0035153270005139348
+      }
+    },
+    {
+      "fixture": 1,
+      "domain": "full",
+      "raw_gradient_max_absolute_error": 2.220446049250313e-16,
+      "finite_difference_max_absolute_error": 2.157017769152496e-12,
+      "actual_updates": 16,
+      "exact_initial_loss": {
+        "numerator": "61218021094267151679829020513268684414847",
+        "denominator": "10889035741470030830827987437816582766592"
+      },
+      "exact_final_loss": {
+        "numerator": "64191747686734361288227350722978565395717250099",
+        "denominator": "11417981541647679048466287755595961091061972992"
+      },
+      "projector_interior_byte_identity": true,
+      "projector_exterior_exact_ball": true,
+      "serialization": {
+        "effective_norm2_exact": {
+          "numerator": "42212786269",
+          "denominator": "18014398509481984"
+        },
+        "rounding_error2_exact": {
+          "numerator": "116439718452132615167959491601",
+          "denominator": "1427247692705959881058285969449495136382746624"
+        },
+        "rounding_error_upper": 9.032352923059072e-09,
+        "effective_norm_float": 0.0015307776985804382,
+        "effective_norm_interval_exact": [
+          {
+            "numerator": "30320108113341253251848933",
+            "denominator": "19807040628566084398385987584"
+          },
+          {
+            "numerator": "462653593802929128949",
+            "denominator": "302231454903657293676544"
+          }
+        ],
+        "unchanged_rows_exact": true,
+        "actual_physical_cap_verified": true,
+        "F32_weight_sha256": "99f35fdea85becde8091d097c084be817edf958ce373c989fa322b79e7e72911"
+      },
+      "audit": {
+        "actual_updates": 16,
+        "zero_radius": false,
+        "lr": 1.0481948513286692,
+        "L_upper": 0.9540210951546093,
+        "exact_Gram_g2": {
+          "numerator": "233",
+          "denominator": "256"
+        },
+        "rounded_G_g2": {
+          "numerator": "233",
+          "denominator": "256"
+        },
+        "rate_rule": "downward reciprocal of upward max Frobenius bound",
+        "optimizer": "NumPy explicit Euclidean closed-ball projected gradient",
+        "explicit_gradient": "D @ G - N",
+        "model_BP": 0,
+        "Torch_updates": 0,
+        "parameter_domain": "D only",
+        "projection_outside_count": 16,
+        "projection_inside_count": 0,
+        "raw_update_byte_change_count": 16,
+        "post_projection_byte_change_count": 5,
+        "initial_loss": 5.621987341002396,
+        "final_loss": 5.6219873409841865,
+        "minimum_all_step_training_loss": 5.6219873409841865,
+        "minimum_all_step_training_loss_step": 1,
+        "minimum_is_diagnostic_not_selectable": true,
+        "trace_not_selectable": [
+          {
+            "step": 1,
+            "loss": 5.6219873409841865,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 2,
+            "loss": 5.6219873409841865,
+            "norm": 0.0015307833001327509
+          },
+          {
+            "step": 4,
+            "loss": 5.6219873409841865,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 8,
+            "loss": 5.6219873409841865,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 16,
+            "loss": 5.6219873409841865,
+            "norm": 0.0015307833001327507
+          }
+        ],
+        "positive_F64_loss_increase_count": 0,
+        "maximum_positive_F64_loss_increase": 0.0,
+        "numerical_descent_tolerance": 5.115907697472721e-12,
+        "initial_norm2_exact": {
+          "numerator": "3189531295086015246174967053796385",
+          "denominator": "1361129467683753853853498429727072845824"
+        },
+        "min_norm2_exact": {
+          "numerator": "3266080046168078461671830903784077441",
+          "denominator": "1393796574908163946345982392040522594123776"
+        },
+        "max_norm2_exact": {
+          "numerator": "3344465967276113026171933058463014953697",
+          "denominator": "1427247692705959881058285969449495136382746624"
+        },
+        "no_final_sphere_normalization": true,
+        "CPU_seconds": 0.035664729000000006,
+        "wall_seconds": 0.14796108700011246,
+        "progress_callback_CPU_seconds_included": 0.035054315,
+        "progress_callback_wall_seconds_included": 0.14066104899893617,
+        "explicit_gradient_update_CPU_seconds_included": 0.00035429500000000447,
+        "explicit_gradient_update_wall_seconds_included": 0.0017521239992674964,
+        "projection_CPU_seconds_included": 0.0002561189999999991,
+        "projection_wall_seconds_included": 0.003951229000904277
+      }
+    },
+    {
+      "fixture": 1,
+      "domain": "row",
+      "raw_gradient_max_absolute_error": 2.7755575615628914e-17,
+      "finite_difference_max_absolute_error": 1.6748824549495112e-12,
+      "actual_updates": 16,
+      "exact_initial_loss": {
+        "numerator": "15306371446480253812547785516176891625563",
+        "denominator": "2722258935367507707706996859454145691648"
+      },
+      "exact_final_loss": {
+        "numerator": "15306371446409315714972697397836309024859",
+        "denominator": "2722258935367507707706996859454145691648"
+      },
+      "projector_interior_byte_identity": true,
+      "projector_exterior_exact_ball": true,
+      "serialization": {
+        "effective_norm2_exact": {
+          "numerator": "10553277685",
+          "denominator": "4503599627370496"
+        },
+        "rounding_error2_exact": {
+          "numerator": "12845962292869863962649",
+          "denominator": "340282366920938463463374607431768211456"
+        },
+        "rounding_error_upper": 6.144175312062768e-09,
+        "effective_norm_float": 0.0015307835817743715,
+        "effective_norm_interval_exact": [
+          {
+            "numerator": "30320165319592536770566885",
+            "denominator": "19807040628566084398385987584"
+          },
+          {
+            "numerator": "462652720904807737367",
+            "denominator": "302231454903657293676544"
+          }
+        ],
+        "unchanged_rows_exact": true,
+        "actual_physical_cap_verified": true,
+        "F32_weight_sha256": "03ed0fd5f1153cf3a3328808a59d5893d0d171d0ca457bdce59601b79bd4a10c"
+      },
+      "audit": {
+        "actual_updates": 16,
+        "zero_radius": false,
+        "lr": 1.0481948513286692,
+        "L_upper": 0.9540210951546093,
+        "exact_Gram_g2": {
+          "numerator": "233",
+          "denominator": "256"
+        },
+        "rounded_G_g2": {
+          "numerator": "233",
+          "denominator": "256"
+        },
+        "rate_rule": "downward reciprocal of upward max Frobenius bound",
+        "optimizer": "NumPy explicit Euclidean closed-ball projected gradient",
+        "explicit_gradient": "D @ G - N",
+        "model_BP": 0,
+        "Torch_updates": 0,
+        "parameter_domain": "D only",
+        "projection_outside_count": 16,
+        "projection_inside_count": 0,
+        "raw_update_byte_change_count": 16,
+        "post_projection_byte_change_count": 4,
+        "initial_loss": 5.622672864664095,
+        "final_loss": 5.622672864638036,
+        "minimum_all_step_training_loss": 5.622672864638036,
+        "minimum_all_step_training_loss_step": 1,
+        "minimum_is_diagnostic_not_selectable": true,
+        "trace_not_selectable": [
+          {
+            "step": 1,
+            "loss": 5.622672864638036,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 2,
+            "loss": 5.622672864638036,
+            "norm": 0.0015307833001327509
+          },
+          {
+            "step": 4,
+            "loss": 5.622672864638036,
+            "norm": 0.0015307833001327509
+          },
+          {
+            "step": 8,
+            "loss": 5.622672864638036,
+            "norm": 0.0015307833001327509
+          },
+          {
+            "step": 16,
+            "loss": 5.622672864638036,
+            "norm": 0.0015307833001327509
+          }
+        ],
+        "positive_F64_loss_increase_count": 0,
+        "maximum_positive_F64_loss_increase": 0.0,
+        "numerical_descent_tolerance": 5.115907697472721e-12,
+        "initial_norm2_exact": {
+          "numerator": "797382823771503827040094470798817",
+          "denominator": "340282366920938463463374607431768211456"
+        },
+        "min_norm2_exact": {
+          "numerator": "797382823771503632120203653660441",
+          "denominator": "340282366920938463463374607431768211456"
+        },
+        "max_norm2_exact": {
+          "numerator": "797382823771503700269072244930585",
+          "denominator": "340282366920938463463374607431768211456"
+        },
+        "no_final_sphere_normalization": true,
+        "CPU_seconds": 0.036032940999999985,
+        "wall_seconds": 0.12987726499977725,
+        "progress_callback_CPU_seconds_included": 0.034295357000000026,
+        "progress_callback_wall_seconds_included": 0.12315699700138794,
+        "explicit_gradient_update_CPU_seconds_included": 0.0,
+        "explicit_gradient_update_wall_seconds_included": 0.0016574789983678784,
+        "projection_CPU_seconds_included": 0.00013929600000001097,
+        "projection_wall_seconds_included": 0.0036386890005815076
+      }
+    },
+    {
+      "fixture": 2,
+      "domain": "full",
+      "raw_gradient_max_absolute_error": 1.6653345369377348e-16,
+      "finite_difference_max_absolute_error": 1.2994605391725145e-12,
+      "actual_updates": 16,
+      "exact_initial_loss": {
+        "numerator": "4208517731332709988623722698944105575465751665627829",
+        "denominator": "748288838313422294120286634350736906063837462003712"
+      },
+      "exact_final_loss": {
+        "numerator": "1052129432833176722892740176728283178546691065703453",
+        "denominator": "187072209578355573530071658587684226515959365500928"
+      },
+      "projector_interior_byte_identity": true,
+      "projector_exterior_exact_ball": true,
+      "serialization": {
+        "effective_norm2_exact": {
+          "numerator": "42213009825",
+          "denominator": "18014398509481984"
+        },
+        "rounding_error2_exact": {
+          "numerator": "63194657410960455668692813",
+          "denominator": "1393796574908163946345982392040522594123776"
+        },
+        "rounding_error_upper": 6.733494123288298e-09,
+        "effective_norm_float": 0.001530781752021544,
+        "effective_norm_interval_exact": [
+          {
+            "numerator": "30320153646930899648223973",
+            "denominator": "19807040628566084398385987584"
+          },
+          {
+            "numerator": "1850611596061957824611",
+            "denominator": "1208925819614629174706176"
+          }
+        ],
+        "unchanged_rows_exact": true,
+        "actual_physical_cap_verified": true,
+        "F32_weight_sha256": "819fe137815843b398afaa11787dc6576d0e49e0c5d302f0991bd7951d374f6f"
+      },
+      "audit": {
+        "actual_updates": 16,
+        "zero_radius": false,
+        "lr": 1.7777777725448165,
+        "L_upper": 0.5625000016557417,
+        "exact_Gram_g2": {
+          "numerator": "1424967077986593",
+          "denominator": "4503599627370496"
+        },
+        "rounded_G_g2": {
+          "numerator": "1424967077986593",
+          "denominator": "4503599627370496"
+        },
+        "rate_rule": "downward reciprocal of upward max Frobenius bound",
+        "optimizer": "NumPy explicit Euclidean closed-ball projected gradient",
+        "explicit_gradient": "D @ G - N",
+        "model_BP": 0,
+        "Torch_updates": 0,
+        "parameter_domain": "D only",
+        "projection_outside_count": 16,
+        "projection_inside_count": 0,
+        "raw_update_byte_change_count": 16,
+        "post_projection_byte_change_count": 5,
+        "initial_loss": 5.624188837051668,
+        "final_loss": 5.624188837051664,
+        "minimum_all_step_training_loss": 5.624188837051664,
+        "minimum_all_step_training_loss_step": 1,
+        "minimum_is_diagnostic_not_selectable": true,
+        "trace_not_selectable": [
+          {
+            "step": 1,
+            "loss": 5.624188837051664,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 2,
+            "loss": 5.624188837051664,
+            "norm": 0.0015307833001327509
+          },
+          {
+            "step": 4,
+            "loss": 5.624188837051664,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 8,
+            "loss": 5.624188837051664,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 16,
+            "loss": 5.624188837051664,
+            "norm": 0.0015307833001327507
+          }
+        ],
+        "positive_F64_loss_increase_count": 0,
+        "maximum_positive_F64_loss_increase": 0.0,
+        "numerical_descent_tolerance": 5.115907697472721e-12,
+        "initial_norm2_exact": {
+          "numerator": "13064320184672319240728877844827606117",
+          "denominator": "5575186299632655785383929568162090376495104"
+        },
+        "min_norm2_exact": {
+          "numerator": "13064320184672312194199127981191835385",
+          "denominator": "5575186299632655785383929568162090376495104"
+        },
+        "max_norm2_exact": {
+          "numerator": "13064320184672317988776256302933030749",
+          "denominator": "5575186299632655785383929568162090376495104"
+        },
+        "no_final_sphere_normalization": true,
+        "CPU_seconds": 0.031181665999999997,
+        "wall_seconds": 0.12503242699995099,
+        "progress_callback_CPU_seconds_included": 0.03045469900000003,
+        "progress_callback_wall_seconds_included": 0.118269365001197,
+        "explicit_gradient_update_CPU_seconds_included": 7.953799999999012e-05,
+        "explicit_gradient_update_wall_seconds_included": 0.0015300900004149298,
+        "projection_CPU_seconds_included": 0.0006474289999999772,
+        "projection_wall_seconds_included": 0.003930289999971137
+      }
+    },
+    {
+      "fixture": 2,
+      "domain": "row",
+      "raw_gradient_max_absolute_error": 1.1102230246251565e-16,
+      "finite_difference_max_absolute_error": 4.255484853388225e-13,
+      "actual_updates": 16,
+      "exact_initial_loss": {
+        "numerator": "1052173914297299803164129375691001908300137554457865",
+        "denominator": "187072209578355573530071658587684226515959365500928"
+      },
+      "exact_final_loss": {
+        "numerator": "4208695657189193867585329593050809267907491758171633",
+        "denominator": "748288838313422294120286634350736906063837462003712"
+      },
+      "projector_interior_byte_identity": true,
+      "projector_exterior_exact_ball": true,
+      "serialization": {
+        "effective_norm2_exact": {
+          "numerator": "10553294965",
+          "denominator": "4503599627370496"
+        },
+        "rounding_error2_exact": {
+          "numerator": "32208995103965482778028001",
+          "denominator": "5575186299632655785383929568162090376495104"
+        },
+        "rounding_error_upper": 2.4035817373679944e-09,
+        "effective_norm_float": 0.0015307848350309546,
+        "effective_norm_interval_exact": [
+          {
+            "numerator": "30320239409681445703195365",
+            "denominator": "19807040628566084398385987584"
+          },
+          {
+            "numerator": "1850606361519077816373",
+            "denominator": "1208925819614629174706176"
+          }
+        ],
+        "unchanged_rows_exact": true,
+        "actual_physical_cap_verified": true,
+        "F32_weight_sha256": "d1e68e228773cbd03b5327093205a8f4a8cd886851ddadd650998e0690157c4a"
+      },
+      "audit": {
+        "actual_updates": 16,
+        "zero_radius": false,
+        "lr": 1.7777777725448165,
+        "L_upper": 0.5625000016557417,
+        "exact_Gram_g2": {
+          "numerator": "1424967077986593",
+          "denominator": "4503599627370496"
+        },
+        "rounded_G_g2": {
+          "numerator": "1424967077986593",
+          "denominator": "4503599627370496"
+        },
+        "rate_rule": "downward reciprocal of upward max Frobenius bound",
+        "optimizer": "NumPy explicit Euclidean closed-ball projected gradient",
+        "explicit_gradient": "D @ G - N",
+        "model_BP": 0,
+        "Torch_updates": 0,
+        "parameter_domain": "D only",
+        "projection_outside_count": 16,
+        "projection_inside_count": 0,
+        "raw_update_byte_change_count": 16,
+        "post_projection_byte_change_count": 6,
+        "initial_loss": 5.6244266140267865,
+        "final_loss": 5.624426614026779,
+        "minimum_all_step_training_loss": 5.624426614026779,
+        "minimum_all_step_training_loss_step": 1,
+        "minimum_is_diagnostic_not_selectable": true,
+        "trace_not_selectable": [
+          {
+            "step": 1,
+            "loss": 5.624426614026779,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 2,
+            "loss": 5.624426614026779,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 4,
+            "loss": 5.624426614026779,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 8,
+            "loss": 5.624426614026779,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 16,
+            "loss": 5.624426614026779,
+            "norm": 0.0015307833001327507
+          }
+        ],
+        "positive_F64_loss_increase_count": 0,
+        "maximum_positive_F64_loss_increase": 0.0,
+        "numerical_descent_tolerance": 5.115907697472721e-12,
+        "initial_norm2_exact": {
+          "numerator": "3266080046168079731970719349641993593",
+          "denominator": "1393796574908163946345982392040522594123776"
+        },
+        "min_norm2_exact": {
+          "numerator": "13064320184672312331057147907498549105",
+          "denominator": "5575186299632655785383929568162090376495104"
+        },
+        "max_norm2_exact": {
+          "numerator": "3266080046168079097639933213295308769",
+          "denominator": "1393796574908163946345982392040522594123776"
+        },
+        "no_final_sphere_normalization": true,
+        "CPU_seconds": 0.032976382000000026,
+        "wall_seconds": 0.12370370300004652,
+        "progress_callback_CPU_seconds_included": 0.03226588899999999,
+        "progress_callback_wall_seconds_included": 0.11615717600170683,
+        "explicit_gradient_update_CPU_seconds_included": 0.0,
+        "explicit_gradient_update_wall_seconds_included": 0.0015332450002460973,
+        "projection_CPU_seconds_included": 8.584799999999948e-05,
+        "projection_wall_seconds_included": 0.003948212998693634
+      }
+    },
+    {
+      "fixture": 3,
+      "domain": "full",
+      "raw_gradient_max_absolute_error": 4.440892098500626e-16,
+      "finite_difference_max_absolute_error": 1.8329782136561334e-12,
+      "actual_updates": 16,
+      "exact_initial_loss": {
+        "numerator": "743084022697376125971229542120286359017",
+        "denominator": "127605887595351923798765477786913079296"
+      },
+      "exact_final_loss": {
+        "numerator": "23778688726227121267020511569395421482597",
+        "denominator": "4083388403051261561560495289181218537472"
+      },
+      "projector_interior_byte_identity": true,
+      "projector_exterior_exact_ball": true,
+      "serialization": {
+        "effective_norm2_exact": {
+          "numerator": "1319149965",
+          "denominator": "562949953421312"
+        },
+        "rounding_error2_exact": {
+          "numerator": "157410918098248596945013",
+          "denominator": "1361129467683753853853498429727072845824"
+        },
+        "rounding_error_upper": 1.0753942445164036e-08,
+        "effective_norm_float": 0.0015307779272390725,
+        "effective_norm_interval_exact": [
+          {
+            "numerator": "30320074013747643205147365",
+            "denominator": "19807040628566084398385987584"
+          },
+          {
+            "numerator": "925308228242870283249",
+            "denominator": "604462909807314587353088"
+          }
+        ],
+        "unchanged_rows_exact": true,
+        "actual_physical_cap_verified": true,
+        "F32_weight_sha256": "f14580425f35a25988b5f5b8d91b42a1cce1644c080d78a8b9db0ae6e0bf7103"
+      },
+      "audit": {
+        "actual_updates": 16,
+        "zero_radius": false,
+        "lr": 0.22549380840084862,
+        "L_upper": 4.43471156521669,
+        "exact_Gram_g2": {
+          "numerator": "59",
+          "denominator": "3"
+        },
+        "rounded_G_g2": {
+          "numerator": "199443694435908103010547101510315",
+          "denominator": "10141204801825835211973625643008"
+        },
+        "rate_rule": "downward reciprocal of upward max Frobenius bound",
+        "optimizer": "NumPy explicit Euclidean closed-ball projected gradient",
+        "explicit_gradient": "D @ G - N",
+        "model_BP": 0,
+        "Torch_updates": 0,
+        "parameter_domain": "D only",
+        "projection_outside_count": 16,
+        "projection_inside_count": 0,
+        "raw_update_byte_change_count": 16,
+        "post_projection_byte_change_count": 5,
+        "initial_loss": 5.82327380578044,
+        "final_loss": 5.8232738057586655,
+        "minimum_all_step_training_loss": 5.8232738057586655,
+        "minimum_all_step_training_loss_step": 1,
+        "minimum_is_diagnostic_not_selectable": true,
+        "trace_not_selectable": [
+          {
+            "step": 1,
+            "loss": 5.8232738057586655,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 2,
+            "loss": 5.8232738057586655,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 4,
+            "loss": 5.8232738057586655,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 8,
+            "loss": 5.8232738057586655,
+            "norm": 0.0015307833001327509
+          },
+          {
+            "step": 16,
+            "loss": 5.8232738057586655,
+            "norm": 0.0015307833001327509
+          }
+        ],
+        "positive_F64_loss_increase_count": 0,
+        "maximum_positive_F64_loss_increase": 0.0,
+        "numerical_descent_tolerance": 5.305385760342081e-12,
+        "initial_norm2_exact": {
+          "numerator": "49836426485718978848021012782101",
+          "denominator": "21267647932558653966460912964485513216"
+        },
+        "min_norm2_exact": {
+          "numerator": "398691411885751737435194271857071",
+          "denominator": "170141183460469231731687303715884105728"
+        },
+        "max_norm2_exact": {
+          "numerator": "398691411885751882769231264021667",
+          "denominator": "170141183460469231731687303715884105728"
+        },
+        "no_final_sphere_normalization": true,
+        "CPU_seconds": 0.042902088000000005,
+        "wall_seconds": 0.2668713450002542,
+        "progress_callback_CPU_seconds_included": 0.04129703400000001,
+        "progress_callback_wall_seconds_included": 0.25908143200058475,
+        "explicit_gradient_update_CPU_seconds_included": 0.0004547850000000131,
+        "explicit_gradient_update_wall_seconds_included": 0.0018452820004313253,
+        "projection_CPU_seconds_included": 0.0011502689999999816,
+        "projection_wall_seconds_included": 0.0046347130000867764
+      }
+    },
+    {
+      "fixture": 3,
+      "domain": "row",
+      "raw_gradient_max_absolute_error": 8.881784197001252e-16,
+      "finite_difference_max_absolute_error": 2.6423307986078726e-12,
+      "actual_updates": 16,
+      "exact_initial_loss": {
+        "numerator": "991162949420243232769755679950489964633",
+        "denominator": "170141183460469231731687303715884105728"
+      },
+      "exact_final_loss": {
+        "numerator": "185843053015498187681037347532828377533",
+        "denominator": "31901471898837980949691369446728269824"
+      },
+      "projector_interior_byte_identity": true,
+      "projector_exterior_exact_ball": true,
+      "serialization": {
+        "effective_norm2_exact": {
+          "numerator": "5276640367",
+          "denominator": "2251799813685248"
+        },
+        "rounding_error2_exact": {
+          "numerator": "600918817660205245897",
+          "denominator": "10633823966279326983230456482242756608"
+        },
+        "rounding_error_upper": 7.51732226507487e-09,
+        "effective_norm_float": 0.0015307838029075087,
+        "effective_norm_interval_exact": [
+          {
+            "numerator": "30320138121615049468140261",
+            "denominator": "19807040628566084398385987584"
+          },
+          {
+            "numerator": "925306271826018285477",
+            "denominator": "604462909807314587353088"
+          }
+        ],
+        "unchanged_rows_exact": true,
+        "actual_physical_cap_verified": true,
+        "F32_weight_sha256": "cb72d04daa2c23d05c4f8872cf43964ed2a0691ca7d674816375bf743a97fbb4"
+      },
+      "audit": {
+        "actual_updates": 16,
+        "zero_radius": false,
+        "lr": 0.22549380840084862,
+        "L_upper": 4.43471156521669,
+        "exact_Gram_g2": {
+          "numerator": "59",
+          "denominator": "3"
+        },
+        "rounded_G_g2": {
+          "numerator": "199443694435908103010547101510315",
+          "denominator": "10141204801825835211973625643008"
+        },
+        "rate_rule": "downward reciprocal of upward max Frobenius bound",
+        "optimizer": "NumPy explicit Euclidean closed-ball projected gradient",
+        "explicit_gradient": "D @ G - N",
+        "model_BP": 0,
+        "Torch_updates": 0,
+        "parameter_domain": "D only",
+        "projection_outside_count": 16,
+        "projection_inside_count": 0,
+        "raw_update_byte_change_count": 16,
+        "post_projection_byte_change_count": 5,
+        "initial_loss": 5.825532238939263,
+        "final_loss": 5.825532238914266,
+        "minimum_all_step_training_loss": 5.825532238914266,
+        "minimum_all_step_training_loss_step": 1,
+        "minimum_is_diagnostic_not_selectable": true,
+        "trace_not_selectable": [
+          {
+            "step": 1,
+            "loss": 5.825532238914266,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 2,
+            "loss": 5.825532238914266,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 4,
+            "loss": 5.825532238914266,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 8,
+            "loss": 5.825532238914266,
+            "norm": 0.0015307833001327507
+          },
+          {
+            "step": 16,
+            "loss": 5.825532238914266,
+            "norm": 0.0015307833001327507
+          }
+        ],
+        "positive_F64_loss_increase_count": 0,
+        "maximum_positive_F64_loss_increase": 0.0,
+        "numerical_descent_tolerance": 5.305385760342081e-12,
+        "initial_norm2_exact": {
+          "numerator": "99672852971437981114612925724585",
+          "denominator": "42535295865117307932921825928971026432"
+        },
+        "min_norm2_exact": {
+          "numerator": "797382823771503420477805543707845",
+          "denominator": "340282366920938463463374607431768211456"
+        },
+        "max_norm2_exact": {
+          "numerator": "49836426485718977453605870147349",
+          "denominator": "21267647932558653966460912964485513216"
+        },
+        "no_final_sphere_normalization": true,
+        "CPU_seconds": 0.05969872500000001,
+        "wall_seconds": 0.21308109200026593,
+        "progress_callback_CPU_seconds_included": 0.05889863000000001,
+        "progress_callback_wall_seconds_included": 0.20389250700100092,
+        "explicit_gradient_update_CPU_seconds_included": 0.0005536800000000008,
+        "explicit_gradient_update_wall_seconds_included": 0.002741984000294906,
+        "projection_CPU_seconds_included": 0.00024641499999999983,
+        "projection_wall_seconds_included": 0.004898031998891383
+      }
+    }
+  ],
+  "zero_radius": {
+    "actual_updates": 0,
+    "zero_radius": true,
+    "CPU_seconds": 0.0,
+    "wall_seconds": 1.7515999843453756e-05
+  },
+  "synthetic_updates": 128,
+  "real_checkpoint_updates": 0,
+  "model_calls": 0,
+  "Torch_calls": 0,
+  "direct_solves": 0,
+  "finite_difference_epsilon": 0.000244140625,
+  "raw_gradient_relative_scaled_tolerance": 9.094947017729282e-13,
+  "finite_difference_relative_scaled_tolerance": 5.960464477539063e-08,
+  "CPU_seconds": 0.31800216000000003,
+  "wall_seconds": 1.3226427220001824
+}

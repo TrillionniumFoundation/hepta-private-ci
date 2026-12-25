@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.wsp.stdlib.readonly_review.v1",
+  "at_utc": "2026-12-25T14:43:56.456314+00:00",
+  "reviewer": "wsp_pocket4_ccf_1225",
+  "scope": "Read-only source, declared contract and existing aggregate receipts. No vendor import or primitive/model rerun.",
+  "reviewed_files": [
+    {
+      "path": "root/wsp_stdlib_v2/qualify.py",
+      "bytes": 12443,
+      "sha256": "9f7f947ed86948586343a9d12a6b2416a2df25a70a889bf47bc0782449aac8c5"
+    },
+    {
+      "path": "root/wsp_stdlib_v2/strict_patch_gate.py",
+      "bytes": 4888,
+      "sha256": "3833ad316b0a9d96931eabb6061e706bca0cff13855357b98f9f967f4ecce3f9"
+    },
+    {
+      "path": "root/wsp_stdlib_v2/PROTOCOL.json",
+      "bytes": 2992,
+      "sha256": "c578c246e52fd9a7e62e020750e092dc89259b918fd742e682efd4950819a936"
+    },
+    {
+      "path": "root/wsp_stdlib_v2/RESULT.json",
+      "bytes": 674,
+      "sha256": "775add60b86f595103842d8cebf926621d4e097f2b26d019153205230f263b99"
+    },
+    {
+      "path": "root/wsp_stdlib_v2/PATCH_GATE_QUALIFICATION.json",
+      "bytes": 15281,
+      "sha256": "d84283d7ae0f0c50c51b992e2601e914c947604585711084bfc9d4d561262569"
+    },
+    {
+      "path": "root/wsp_stdlib_v2/LINEAR_PRIMITIVE_QUALIFICATION.json",
+      "bytes": 1848,
+      "sha256": "54130c797878b4bec4fd15e1c636372dc1a9399b91c023a3cdc77c31c20f45a6"
+    },
+    {
+      "path": "root/wsp_stdlib_v2/SOURCE_PINS.json",
+      "bytes": 9454,
+      "sha256": "17d1e76b0082d83737d2cc13ddadfcbd4811860588e26c90146fb0b2849062e3"
+    },
+    {
+      "path": "root/wsp_stdlib_v2/QUALIFICATION_FREEZE.json",
+      "bytes": 824,
+      "sha256": "8488e8d516762f345aaf73091ce27dc23117f779380a6718227982a0f193785e"
+    },
+    {
+      "path": "root/wsp_stdlib_v2/PRIOR_V1_FAILURE.json",
+      "bytes": 895,
+      "sha256": "ba384123314a81c092c72984ccaf2c70b119a6bbaa751c4a4c6661975cddda20"
+    },
+    {
+      "path": "root/wsp_stdlib_v1/vendor/src/wsp_toolkit/verify_ops.py",
+      "bytes": 5721,
+      "sha256": "c0cd4cb6540bacbc73961747ccc2670cdf2371fd733809f5f27510199c36ec08"
+    },
+    {
+      "path": "root/wsp_stdlib_v1/vendor/src/wsp_toolkit/io_ops.py",
+      "bytes": 18001,
+      "sha256": "d61f775e71c94c5827de88880e1e8b2bcdf7bd04a4abb84fa2073fc8b629816e"
+    },
+    {
+      "path": "root/wsp_stdlib_v1/vendor/src/wsp_toolkit/linear_patch.py",
+      "bytes": 4905,
+      "sha256": "ca539f5996a9178e2b9dcadfe06fc0506427c4000a601cfecbd0e27508ed5716"
+    },
+    {
+      "path": "root/wsp_stdlib_v1/vendor/src/wsp_toolkit/forensics.py",
+      "bytes": 9280,
+      "sha256": "2e1ff42f9076b71c317544a55124e925187619de47e4b2bacc41307459cd79c6"
+    }
+  ],
+  "verdict": "No blocker within the declared small, exclusive-array, static qualification scope. Not an adoption authority.",
+  "findings": [
+    {
+      "topic": "budget semantics",
+      "finding": "all_requested applies conjunction to explicitly requested L0/rank predicates; any_requested applies disjunction; at least one requested predicate is required. Relative norm remains an additional conjunction in both modes. Zero-edit policy and structural errors remain conjunctive."
+    },
+    {
+      "topic": "vendor ok",
+      "finding": "vendor inspect_delta_patch.ok only checks finite/nonzero/known-shape structure and is NOT either all-budget or any-budget admissibility. Even both budgets failed can retain ok=true with warnings. The strict wrapper uses its own explicit predicates and does not treat vendor.ok as authority."
+    },
+    {
+      "topic": "rank",
+      "finding": "Fraction.from_float(float(F32)) preserves each F32 dyadic exactly; finite F64 is also exact. Rational elimination computes algebraic rank for declared 1D/2D small arrays, with unsupported returned on size/update exhaustion. diag(1,2^-30) has exact rank2 while original F32 SVD tolerance reports1. Per-tensor maximum rank is checked, not a global concatenated patch rank."
+    },
+    {
+      "topic": "parameter domain",
+      "finding": "qualify.py includes all4324 network entries plus core.raw8, asserts4332 total and uses exact L0 boundary1/4332. The prior network-only assertion failure remains retained. This review did not open the private E6 weight payload."
+    },
+    {
+      "topic": "scope and serialization",
+      "finding": "Norm and rank are exact for supplied patch/base stored array values. The gate does not materialize base+delta under a production dtype, so it does not certify effective serialized change or a native kernel. The tested caller owns separate newly allocated arrays in one sequential process; general API callers must preserve that exclusivity."
+    },
+    {
+      "topic": "array API caveat",
+      "finding": "The wrapper itself does not acquire locks or create immutable snapshots. Its dtype error list can be followed by .shape access on malformed non-array inputs; that can raise instead of returning a structured rejection. This is outside the current exclusively-owned ndarray qualification and should be handled before general untrusted/native API exposure. No existing frozen source was changed."
+    },
+    {
+      "topic": "linear primitive",
+      "finding": "Original null_frac selects smallest-eigenvalue directions, not necessarily exact nullspace. The retained full-rank background case has stored drift0.5 whereas the actual null-direction case has0. The original diagnostics precede F32 casting; the wrapper separately measured stored-value linear products. These are static probes, not model forwards."
+    },
+    {
+      "topic": "authority",
+      "finding": "No task semantics, quality claim or deployment grant is implemented. Gate success must remain static admissibility only; finite-input quality/owner/native-boundary validation are separate."
+    }
+  ],
+  "existing_result_summary": {
+    "strict_cases": 10,
+    "all_expected": true,
+    "reported_CPU_seconds": 0.314897375,
+    "new_model_forwards": 0,
+    "actual_checkpoint_weights_changed": false
+  },
+  "review_new_model_calls": 0,
+  "review_new_primitive_calls": 0,
+  "review_new_optimizer_steps": 0,
+  "review_private_weight_reads": 0,
+  "review_source_mutations": 0
+}

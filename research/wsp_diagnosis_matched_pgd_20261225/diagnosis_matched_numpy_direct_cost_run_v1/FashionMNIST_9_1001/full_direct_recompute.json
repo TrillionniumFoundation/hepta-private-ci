@@ -1,0 +1,178 @@
+{
+  "case": "FashionMNIST_9_1001",
+  "domain": "full",
+  "rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "fit": {
+    "mu": 1051.7581324623698,
+    "iterations": 51,
+    "initial_mu_bracket": [
+      863.9204801931085,
+      1400.7967914945598
+    ],
+    "final_mu_bracket": [
+      1051.7581324623695,
+      1051.7581324623698
+    ],
+    "exact_shift_condition_upper": {
+      "numerator": "6986888172815115",
+      "denominator": "4625681185001384"
+    },
+    "zero_radius": false,
+    "model_BP": 0,
+    "CPU_seconds": 0.0018867459999999392,
+    "wall_seconds": 0.003458025999862002
+  },
+  "continuous_J_exact": {
+    "numerator": "8083372230422803476346445616265484293042797098543128791915451530903369",
+    "denominator": "2695994666715063979466701508701963067363714442254057248110361024921600"
+  },
+  "continuous_LB_exact": {
+    "numerator": "30630791444584437323948391056036113463317594940941529436467198558068367918495815700651583479",
+    "denominator": "10216089030400367380487439279195231230490431458617420171907115754920792850230879432212480000"
+  },
+  "continuous_gap_exact": {
+    "numerator": "1595027410790717825769736149109437950851129019981584545890582178568386548979721",
+    "denominator": "10216089030400367380487439279195231230490431458617420171907115754920792850230879432212480000"
+  },
+  "stored_F32_J_exact": {
+    "numerator": "199270513148858927043744534279196611609",
+    "denominator": "66461399789245793645190353014017228800"
+  },
+  "physical_cap_LB_exact": {
+    "numerator": "29647548366845899256998255580029834125406686448385299484392177343972853502387393369848293367",
+    "denominator": "10216089030400367380487439279195231230490431458617420171907115754920792850230879432212480000"
+  },
+  "stored_physical_gap_exact": {
+    "numerator": "983243490049653391100544770307430192684811475034638828047314196926115571936528403836033033",
+    "denominator": "10216089030400367380487439279195231230490431458617420171907115754920792850230879432212480000"
+  },
+  "serialization": {
+    "effective_norm2_exact": {
+      "numerator": "6022190205074489",
+      "denominator": "36893488147419103232"
+    },
+    "rounding_error2_exact": {
+      "numerator": "3404992894932283196470962885196280649",
+      "denominator": "374144419156711147060143317175368453031918731001856"
+    },
+    "rounding_error_upper": 9.539782412450334e-08,
+    "effective_norm_float": 0.012776219808165762,
+    "effective_norm_interval_exact": [
+      {
+        "numerator": "31632159342378442380896805",
+        "denominator": "2475880078570760549798248448"
+      },
+      {
+        "numerator": "965351310161263056765",
+        "denominator": "75557863725914323419136"
+      }
+    ],
+    "unchanged_rows_exact": true,
+    "actual_physical_cap_verified": true,
+    "F32_weight_sha256": "ab93c78da6ea49584eb5d117555f4d6ffef9709978516b17c0d5709ca4c841c7"
+  },
+  "full_tensor_byte_gate": {
+    "all_four_tensor_bytes_equal_to_same_domain_direct": true,
+    "all_four_tensor_bytes_equal_to_source": false,
+    "candidate_tensor_identity": "ee449789002a1759d4cd78e8e2998b44d0c4c1b48fbfd51fd40bb69fa9dd5ee6",
+    "reference_tensor_identity": "ee449789002a1759d4cd78e8e2998b44d0c4c1b48fbfd51fd40bb69fa9dd5ee6",
+    "source_tensor_identity": "0e2d026cfa51f689a22cc5a7b2e053b8215930caa0dc4e310a9ef360fff9d94b",
+    "tensor_checks": {
+      "classifier.bias": {
+        "shape": [
+          10
+        ],
+        "dtype": "float32",
+        "candidate_SHA256": "bd3e7691eb31494da25b2c783d39c5907ce2e15eb968ef38610cec1541446489",
+        "reference_SHA256": "bd3e7691eb31494da25b2c783d39c5907ce2e15eb968ef38610cec1541446489",
+        "equal": true
+      },
+      "classifier.weight": {
+        "shape": [
+          10,
+          32
+        ],
+        "dtype": "float32",
+        "candidate_SHA256": "ab93c78da6ea49584eb5d117555f4d6ffef9709978516b17c0d5709ca4c841c7",
+        "reference_SHA256": "ab93c78da6ea49584eb5d117555f4d6ffef9709978516b17c0d5709ca4c841c7",
+        "equal": true
+      },
+      "features.1.bias": {
+        "shape": [
+          32
+        ],
+        "dtype": "float32",
+        "candidate_SHA256": "7b0e1ec196e59d702e8ea07986cb953fd16aa0a17760f6c24e633b165689e3b1",
+        "reference_SHA256": "7b0e1ec196e59d702e8ea07986cb953fd16aa0a17760f6c24e633b165689e3b1",
+        "equal": true
+      },
+      "features.1.weight": {
+        "shape": [
+          32,
+          784
+        ],
+        "dtype": "float32",
+        "candidate_SHA256": "6437b8ab2b60a8bb62a642371b689ea538cc8a3e5c4f2abc17d884b161f5d86c",
+        "reference_SHA256": "6437b8ab2b60a8bb62a642371b689ea538cc8a3e5c4f2abc17d884b161f5d86c",
+        "equal": true
+      }
+    },
+    "unchanged_bias_and_feature_tensor_bytes": true,
+    "artifact_container_bytes_not_claimed_identical": true,
+    "allowed_reference_menu": [
+      "same_domain_retained_direct",
+      "source"
+    ],
+    "new_forward_calls": 0
+  },
+  "same_all_four_tensor_bytes_as_new_PGD": true,
+  "quality_cache_reuse_allowed": true,
+  "quality": "retained-v2 F32 prediction audit identical",
+  "quality_source_SHA256": "a6d515ea33dd9ca97f02e3432abfc2fba4e1d8396b433cffd1da2c1fc98ace5b",
+  "new_prediction_or_test_array_reads": 0,
+  "new_model_calls": 0,
+  "original_choice_retained": {
+    "selected": "final",
+    "accepted": true,
+    "numerically_eligible": true,
+    "BA_gain_exact": {
+      "numerator": "7",
+      "denominator": "1196"
+    },
+    "worst_recall_loss_exact": {
+      "numerator": "3",
+      "denominator": "299"
+    },
+    "logical_validation_budget": 2,
+    "logical_menu": [
+      "source",
+      "final"
+    ],
+    "test_used": false,
+    "selected_state": "full_direct",
+    "selected_weight_SHA256": "ab93c78da6ea49584eb5d117555f4d6ffef9709978516b17c0d5709ca4c841c7"
+  },
+  "artifact": "full_direct_recompute.npz",
+  "artifact_SHA256": "ea9534095351a4a48a5baaa8f98ab2002fe55bd5afa8a11b726f14e7902aef6b",
+  "full_state_artifact": "full_direct_recompute_full_state.npz",
+  "full_state_artifact_SHA256": "6c6b14d9170ec340a1836db5f29f86821ad53f7b2d18eb6baf7a924500a89653",
+  "verification": {
+    "CPU_seconds": 0.239818046,
+    "wall_seconds": 0.2790231319995655
+  },
+  "save_reload": {
+    "CPU_seconds": 0.0035809259999999288,
+    "wall_seconds": 0.006996930000241264
+  }
+}

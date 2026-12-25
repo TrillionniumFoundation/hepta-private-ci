@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "upward Frobenius bound covers exact and rounded Gram; downward reciprocal yields lr*Lup<=1",
+    "exact symmetry gate makes quadratic autograd derivative DG-N",
+    "ball interior is identity; exterior uses fixed inward guard followed by exact Fraction radius checks",
+    "fixed last iterate only; minimum observed objective and trace remain diagnostics",
+    "each raw optimizer step is counted before projection; separate progress event for projection completion",
+    "no forced final spherical normalization"
+  ],
+  "limits": [
+    "inward F64 projection is not the ideal exact ball projection; monitored small positive loss changes are numerical qualification, not a theorem of exact per-step descent",
+    "final exact-H/T certificate and stored-F32 radius/paired norm checks remain required",
+    "R=0 is a separate zero-update branch; positive-R nonzero Gram premise follows from valid fixed dataset, not arbitrary external stats",
+    "this review did not run Torch, NumPy fitting, model predictions or extra optimizer steps"
+  ],
+  "new_model_updates": 0,
+  "schema": "hepta-matched-pgd-readonly-review-v1",
+  "source": {
+    "bytes": 7698,
+    "path": "/workspace/scratch/7b12a506fb38/wsp_continue_20261225/pocket4/diagnosis_matched_pgd_v1/pgd_baseline.py",
+    "sha256": "28113ad6f7389932745e166211b55a7f6d8310e227d5049158a8179f4dc68b65"
+  },
+  "status": "no source-level mathematical blocker found under frozen stats/R preconditions"
+}
