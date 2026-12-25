@@ -35,6 +35,8 @@
 | `act_full256_anchor/` | 原72×256激活精确满秩72，PRICE保持后40维ACT自由响应；三固定等式anchor均精确实现，独立原坐标验收通过 | 只扩已有head可编辑支持；指定anchor范数巨大且非分类必要预算；0新模型/F32权重/原gate/泛化声明 |
 | `secondary_eta_partial/` 与 `transport_dual_family/` | 唯一67点partial保留失败；独立精确首点证明同一transport上界族全域仍为P，无需重复扫描 | 0新LP/DP/模型；真实共同增益仍0，实际最优仅在原[0,P]区间；不把(1,1)上界泛化 |
 | `act_full256_price_bound/` 与 `act_full256_unprotected_bound/` | 一次精确 PRICE 消元及原256坐标独立审计；撤去PRICE等式后，原raw错误必要L仍约45.9%、v2约27.7%–32.9%，原0.5%预算逐行排除全部错误 | 理想实数层预算必要界；240旧界复核+240无PRICE新界，0候选/QP/BP/模型，原部署门保持 |
+| `f32_semantic_rollback/` 与 `f32_semantic_independent_audit/` | 实际 Rust 返回载荷接入 Torch head；固定负对照因 PRICE 保持失败拒绝，inverse 恢复完整 9,988 B 和 72 条 logits/v2；574 原始 payload 独立审计通过 | 2 owned 调用、3 released/0 active，另计编译准入；无质量提升或原生浮点 head 声明 |
+| `pocket4_status/REFRESH_20261225_1506_NY.json` | 15:06 纽约时间新只读快照：RUNNING 0，QUOTE 0，内存压力和窗口不适配继续阻塞 | 3 个研究服务 active 不等于训练正在运行；不触发 broker 或改变 guard |
 
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
