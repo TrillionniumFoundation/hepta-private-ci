@@ -1,0 +1,167 @@
+{
+  "schema": "hepta.root-moment-three-endpoints.sources.v1",
+  "source_only": true,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "profile": "paired1103_three_endpoints_F64_v1",
+  "source_directory": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/comparison_source_v1",
+  "output_directory": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/comparison_run_v1",
+  "parent_directory": "/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1",
+  "materialization_files": {
+    "compare_root_moment.py": {
+      "bytes": 10690,
+      "sha256": "e8e1a1debefc1b0ec11a3f4a164547a16ad3ede1440f8b771d4f14e515df596c",
+      "blob_sha": "63213f3bba212d26175fe62cb2fcf98718592b63"
+    },
+    "run_root_moment_pair.py": {
+      "bytes": 7554,
+      "sha256": "b51fcc3d8218ba89e5bffdd008b1f681efbebcbe4ed27131a7487435e0d3e362",
+      "blob_sha": "687aa1e0db525e765d6d3b02c9ef846244d58a2e"
+    },
+    "PAIR_PROFILE.json": {
+      "bytes": 3431,
+      "sha256": "c743e1784e909f54123a79ae6a38d203754fbaf8c43d0fa40b48b2fd73cbb2dc",
+      "blob_sha": "ed6751ba3865329f3ebe6813fc0e0a33e24a771e"
+    },
+    "model.py": {
+      "bytes": 10136,
+      "sha256": "0bb7226a00ab257126227f1a4bbece4f33d604c3db7c15425255ea7bf4a82f16",
+      "blob_sha": "6653e8041cc9214523510f2f23d6d7df3e412929"
+    },
+    "train.py": {
+      "bytes": 15367,
+      "sha256": "53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808",
+      "blob_sha": "2a953759ed032f5443c8afad7938b97fc77ef81e"
+    },
+    "common.py": {
+      "bytes": 7157,
+      "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952",
+      "blob_sha": "1a8104b54f489ba08e613c5337a436985082496d"
+    }
+  },
+  "original_pair_entry_manifest": {
+    "bytes": 4424,
+    "sha256": "2d5200d9c1aabe51ea2380f3096a4219c51ff9397ceadeccf23aed49313b34f4",
+    "blob_sha": "7dd799c32439d5619f66eb88256af6836233a4c9"
+  },
+  "original_model_candidate_manifest": {
+    "bytes": 4341,
+    "sha256": "f633f6fabe5f8f67e6d477a0023b608d878f87a72105277c18eee276cf454cd6",
+    "blob_sha": "92371e106cfcd22c29ae8dee2fd49ac772ea265f"
+  },
+  "scientific_inputs": {
+    "train_npz": {
+      "bytes": 211074,
+      "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5"
+    },
+    "parent_actual_files": [
+      "PAIR_RESULT.json",
+      "mean_utility/1103_joint/MANIFEST.json",
+      "mean_utility/1103_joint/RESULT.json",
+      "mean_utility/1103_joint/actor.npz",
+      "mean_utility/1103_joint/generator.npz",
+      "mean_utility/1103_joint/initial_actor.npz",
+      "mean_utility/1103_joint/initial_generator.npz",
+      "root_moment_eta5/1103_joint/MANIFEST.json",
+      "root_moment_eta5/1103_joint/RESULT.json",
+      "root_moment_eta5/1103_joint/actor.npz",
+      "root_moment_eta5/1103_joint/generator.npz"
+    ],
+    "actual_file_pins": "null until Root observes the real paired output; no future value fabricated",
+    "initial_endpoint": "mean_utility/1103_joint/initial_generator.npz + initial_actor.npz",
+    "final_endpoints": [
+      "mean_utility/1103_joint/generator.npz + actor.npz",
+      "root_moment_eta5/1103_joint/generator.npz + actor.npz"
+    ],
+    "immutable_selection": "exactly initialization and the two final step-600 exports; no checkpoint search"
+  },
+  "admission": {
+    "parent_H": "integer exit0, complete/durable/terminal and both EOF; source proof remains the original Root-approved paired H",
+    "paired_result": "full exact profile, both completed/attempted fits, 1200 closed updates, no error, same runtime and source/input readback flags",
+    "fit_manifests": "read both complete raw MANIFEST.json tables; exactly 11 normal successful members; used members must equal Root actual pins",
+    "fit_results": "both complete RESULT.json objects equal paired runs; seed/arm/600/fixed-parameter/buffer/mode fields enforced",
+    "exported_model": "exact F64 generator and actor inventories, complete parameter SHA match to original before/after, identical mean/scale; parameter SHA and no gradients checked again after scoring",
+    "limited_parent_read_scope": "Used 11 originals are re-read with exact pins before and after. Other fit journal/optimizer/score NPZ bodies are not independently re-read by this thin consumer; no such full-custody claim.",
+    "runtime": "same actual runtime object as paired result plus current CPU versions/prefix/three primary hashes; Root current full runtime preflight remains required"
+  },
+  "computation": {
+    "real_model": "Measured subclasses the actual JointLowCost solely to count batch attempts/returns; super().objective is called unchanged",
+    "scoring": "exact original @torch.no_grad score_training(..., static=False, objective_mode='root_moment_eta5')",
+    "model_eval": true,
+    "training_rows_per_endpoint": 1078,
+    "endpoints": 3,
+    "objective_batches": 51,
+    "context_returns": 3234,
+    "explicit_moment_exp_elements": 1034880,
+    "root_log_calls": 3,
+    "root_moment": "full concatenated 1078-row moment mean, not an unweighted mean of 17 batch means",
+    "root_CE": "-math.log(M)/5, ordinary binary64/libm; not a certified interval",
+    "saved_row_fields": [
+      "id",
+      "utility",
+      "quality",
+      "macs",
+      "route_mass",
+      "root_moment_eta5"
+    ],
+    "prefix512": "slice the already computed arrays; save same fields and its mean moment; no additional model pass and no prefix CE log",
+    "F64_gain_fields": [
+      "mean600 minus initial",
+      "moment600 minus initial",
+      "moment600 minus mean600"
+    ],
+    "linear_forward_MAC": 2090561088,
+    "linear_MAC_scope": "planned full-tree forward linear products only, excludes nonlinear, loading, copies, hashing, IO and not physical single-path MAC",
+    "additional_backward_calls": 0,
+    "additional_optimizer_updates": 0,
+    "stochastic_sampling": 0
+  },
+  "expected_success_outputs": [
+    "initial.rows.npz",
+    "initial.prefix512.npz",
+    "mean600.rows.npz",
+    "mean600.prefix512.npz",
+    "moment600.rows.npz",
+    "moment600.prefix512.npz",
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "output_payload_plan": {
+    "row_payload_bytes": 258720,
+    "prefix_payload_bytes": 122880,
+    "total_uncompressed_array_bytes": 381600,
+    "actual_compressed_bytes": null
+  },
+  "failure_scope": {
+    "counter_attempts_and_returns": "each real objective call; counts retained on failed score and finalization",
+    "explicit_exp_on_failed_unreturned_batch": "unknown, never set to zero; returned batches count exact explicit moment exp elements",
+    "complete_roots": "only after a full endpoint score returns; uncompleted endpoints remain missing/not_started",
+    "first_error_and_final_errors": "separate; source/runtime first/last checks and exact JSON output bytes",
+    "produced_manifest": "only enumerated produced or partial output files; no directory-wide scan of private tool files"
+  },
+  "original_input_locations": {
+    "train": {
+      "path": "/home/qian-qi/.cache/ndu-digits-raw-recovered-282018167c22-v1/train.npz",
+      "evidence": "Root's earlier native copy of the original archive member; Root is checking the final three-input directory"
+    },
+    "generator_1103": {
+      "path": "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/generator_1103.npz",
+      "bytes": 63135,
+      "sha256": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5"
+    },
+    "actor_1103": {
+      "path": "/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/actor_1103.npz",
+      "bytes": 13456,
+      "sha256": "3bd5b97faaf6f344350d8eed2006311025500e91ba56836fee80904f73b58918"
+    },
+    "evidence": "Root reported fresh targeted rg/file_info full-SHA verification of both initialization files, each a single-link regular file. This author performed no host probe. Original SOURCE_FREEZE independently pins their exact bytes.",
+    "previous_scope": "The preceding thin-entry source honestly left absolute initialization paths unverified; this later Root observation does not rewrite that history."
+  },
+  "excluded_claims": [
+    "physical q+",
+    "external-domain evaluation",
+    "unexposed holdout",
+    "160bit outward interval",
+    "robust epsilon acceptance",
+    "hardware timing or optimality"
+  ]
+}
