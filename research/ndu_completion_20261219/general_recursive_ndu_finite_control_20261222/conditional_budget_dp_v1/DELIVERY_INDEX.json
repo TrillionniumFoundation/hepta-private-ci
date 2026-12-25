@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.conditional-budget-dp.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/conditional_budget_dp_v1",
+  "status": "source-only; immutable text fully read back; new fixtures not parsed or run",
+  "files": [
+    {
+      "file": "CONDITIONAL_BUDGET_DP_ZH.md",
+      "blob_sha": "1ae6f0c09df6af5d8196b511666b96aefee5d2fd",
+      "bytes": 15588,
+      "sha256": "30661a71dc30ad7eae5f585c7eaf7a9d7fd91330be890d3cb5e582b15fa32136",
+      "lines": 191,
+      "readback_equal": true,
+      "status": "source-only"
+    },
+    {
+      "file": "budget_dp_fixed_fixtures_v1.js",
+      "blob_sha": "4f52db31b7a2e0ae81099204b77e968c83a191cc",
+      "bytes": 12431,
+      "sha256": "3c5f5bca50a2ed6fcdb21986ec667b15e44afbe3931afd7879b3839b3e2a7d5a",
+      "lines": 237,
+      "readback_equal": true,
+      "status": "source-only; not parsed or executed"
+    },
+    {
+      "file": "FIXTURE_PLAN.json",
+      "blob_sha": "5d1a219788d85dd9f8d24351ab8738092bbced4d",
+      "bytes": 6033,
+      "sha256": "f3483ae5e24f11ece573ff068df4845b0782b647b7548d607751d9fede5ce453",
+      "lines": 241,
+      "readback_equal": true,
+      "status": "source-only"
+    },
+    {
+      "file": "SOURCE_BINDINGS.json",
+      "blob_sha": "cb60564d380baa6560c4b0dfdb3072f8941ef831",
+      "bytes": 3621,
+      "sha256": "17f29a39b670d762ffec8f83ed7bfee8924029588efb2b7629c5c3d9b2398cee",
+      "lines": 58,
+      "readback_equal": true,
+      "status": "source-only"
+    }
+  ],
+  "payload_files": 4,
+  "payload_bytes": 37673,
+  "final_payload_readback": [
+    {
+      "file": "CONDITIONAL_BUDGET_DP_ZH.md",
+      "blob_sha": "1ae6f0c09df6af5d8196b511666b96aefee5d2fd",
+      "bytes": 15588,
+      "sha256": "30661a71dc30ad7eae5f585c7eaf7a9d7fd91330be890d3cb5e582b15fa32136",
+      "lines": 191,
+      "equal": true
+    },
+    {
+      "file": "budget_dp_fixed_fixtures_v1.js",
+      "blob_sha": "4f52db31b7a2e0ae81099204b77e968c83a191cc",
+      "bytes": 12431,
+      "sha256": "3c5f5bca50a2ed6fcdb21986ec667b15e44afbe3931afd7879b3839b3e2a7d5a",
+      "lines": 237,
+      "equal": true
+    },
+    {
+      "file": "FIXTURE_PLAN.json",
+      "blob_sha": "5d1a219788d85dd9f8d24351ab8738092bbced4d",
+      "bytes": 6033,
+      "sha256": "f3483ae5e24f11ece573ff068df4845b0782b647b7548d607751d9fede5ce453",
+      "lines": 241,
+      "equal": true
+    },
+    {
+      "file": "SOURCE_BINDINGS.json",
+      "blob_sha": "cb60564d380baa6560c4b0dfdb3072f8941ef831",
+      "bytes": 3621,
+      "sha256": "17f29a39b670d762ffec8f83ed7bfee8924029588efb2b7629c5c3d9b2398cee",
+      "lines": 58,
+      "equal": true
+    }
+  ],
+  "entry": {
+    "file": "budget_dp_fixed_fixtures_v1.js",
+    "function": "runConditionalBudgetFixturesV1",
+    "arguments": [],
+    "plan": "FIXTURE_PLAN.json",
+    "imports": [],
+    "runtime_requirement": "ECMAScript BigInt; execution only after Root review",
+    "actual_result": null
+  },
+  "mathematical_scope": [
+    "Exact root same-mu resource vector and conditional commitment conversion.",
+    "Finite pure-policy budget Bellman theorem with complete two-way proof.",
+    "Conditional compactness/continuity theorem for explicitly admitted lotteries.",
+    "Nonnegative resource recursion, monotone utility and all-positive path budgets kept separate.",
+    "Conservative budget rounding and slack-dependent value bounds; no automatic value convergence.",
+    "Three independent synthetic exact-rational fixtures; no production-law or encoder-sufficiency claim."
+  ],
+  "publication_groups": [
+    {
+      "files": [
+        "CONDITIONAL_BUDGET_DP_ZH.md",
+        "FIXTURE_PLAN.json"
+      ],
+      "new_lines": 432,
+      "removed_lines": 0,
+      "under_500": true
+    },
+    {
+      "files": [
+        "budget_dp_fixed_fixtures_v1.js",
+        "SOURCE_BINDINGS.json"
+      ],
+      "new_lines": 295,
+      "removed_lines": 0,
+      "under_500": true
+    },
+    {
+      "files": [
+        "DELIVERY_INDEX.json"
+      ],
+      "new_lines": "this index only; fewer than 499",
+      "removed_lines": 0,
+      "under_500": true
+    }
+  ],
+  "modification_scope": {
+    "existing_files_changed": [],
+    "old_JS20_or_Rust26_reruns": false,
+    "new_Owner": false,
+    "training": false
+  },
+  "execution_status": {
+    "new_candidate_parses": 0,
+    "new_fixture_runs": 0,
+    "models": 0,
+    "H": 0,
+    "host_writes": 0,
+    "Git_ref_writes": 0,
+    "passed": null,
+    "actual_work": null
+  },
+  "hand_oracle_status": "Expected values are algebraic source specifications, not measurements. Work caps are explicit; exact consumed counts remain null until execution.",
+  "review_status": "Author source/math review and full immutable readback. No independent source review or execution claimed."
+}
