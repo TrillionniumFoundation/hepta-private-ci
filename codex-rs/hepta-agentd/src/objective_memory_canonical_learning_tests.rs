@@ -87,7 +87,8 @@ fn canonical_production_output_observer_dataset_candidate_obeys_actual_rollout()
         let physical = observer::read_output(&fixture, &turn).await?;
         assert_eq!(physical.text, observer::ANSWER);
         assert_eq!(actual_posts(&server).await.len(), 1);
-        assert_eq!(ranking_count(&fixture.generation), 1);
+        // Initial read, prediction refresh, contribution, final-use guard and body.
+        assert_eq!(ranking_count(&fixture.generation), 5);
         let original = fixture
             .owners
             .original
@@ -209,8 +210,8 @@ fn canonical_production_output_observer_dataset_candidate_obeys_actual_rollout()
         );
         assert_eq!(
             ranking_count(&fixture.generation),
-            1,
-            "no second physical Memory retrieval"
+            5,
+            "learning and replay add no ranked Memory reads"
         );
         assert_eq!(fixture.base.observed.build_calls.load(Ordering::SeqCst), 1);
         assert_eq!(fixture.base.observed.plan_calls.load(Ordering::SeqCst), 1);
