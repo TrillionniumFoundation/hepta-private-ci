@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.worker-v16.C01-probe.request-template.v1",
+  "Root_only_dispatch": true,
+  "not_dispatched": true,
+  "required_before_dispatch": [
+    "Root publishes and full-byte verifies both native source files",
+    "Root sets AUTH approved=true and hashes its exact bytes",
+    "Root substitutes only ROOT_ACTUAL_AUTH_SHA256 below; old v16 is never replayed"
+  ],
+  "tool": "h_process_start",
+  "arguments": {
+    "host": "ROG",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1/source_v1/run_C01_probe.py",
+      "--source-freeze-sha256",
+      "83fc9f7896788a1e767e1ad545e40e40048e062982fa2ce54594bb48c5493aca",
+      "--authority-sha256",
+      "ROOT_ACTUAL_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "idempotency_key": "ndu-worker-v16-borrow-hostdeps-282018167c22-v1",
+    "timeout_seconds": 120,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100
+  },
+  "expected_result_root": "/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1/probe_run_v1",
+  "actual": null
+}
