@@ -1,5 +1,6 @@
 //! Original-owner recovery, with an explicit trusted destination boundary.
 use super::*;
+use std::sync::atomic::Ordering;
 
 #[derive(Clone, Copy)]
 enum DestinationScope<'a> {
@@ -152,11 +153,19 @@ impl AgentdProductionWriterHost {
                 .reconcile_target_batch(previous.as_ref(), limit - total)
                 .await?;
         }
-        for dispatcher in self
+        let mut dispatchers = self
             .dispatchers
             .values()
             .filter(|dispatcher| scope.includes(dispatcher.destination_id()))
-        {
+            .collect::<Vec<_>>();
+        if dispatchers.len() > 1 && total < limit {
+            let start = self
+                .reconcile_cursor
+                .fetch_add(/*val*/ 1, Ordering::Relaxed)
+                % dispatchers.len();
+            dispatchers.rotate_left(start);
+        }
+        for dispatcher in dispatchers {
             if total >= limit {
                 break;
             }

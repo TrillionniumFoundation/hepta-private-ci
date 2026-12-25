@@ -83,6 +83,7 @@ codex_rust_crate(
         },
     },
     integration_test_extra_srcs = {
+        "tests/cognitive_store_product_writer.rs": ["tests/support/cognitive_recovery_publication.rs"],
         "tests/main_startup_routing.rs": ["src/main_startup_route.rs"],
         "tests/generation_neuron_calibration.rs": ["tests/generation_neuron_calibration/source16d.rs"],
         "tests/generation_plasticity_rejection.rs": ["tests/generation_plasticity_rejection/source16d.rs"],

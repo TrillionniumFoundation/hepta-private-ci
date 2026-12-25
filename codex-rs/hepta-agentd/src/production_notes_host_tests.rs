@@ -519,3 +519,6 @@ mod literal_prepare_tests;
 
 #[path = "notes_previous_source16d_tests.rs"]
 mod previous_source16d_tests;
+
+#[path = "production_notes_fairness_tests.rs"]
+mod fairness_tests;
