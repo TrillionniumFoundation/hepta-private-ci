@@ -53,7 +53,7 @@ def vote(y, ids):
     return hist.argmax(1), hist.max(1)
 
 
-def emit(x, y, seed, neighbors):
+def emit(x, y, seed, neighbors, *, track_disagreement=False):
     rng = np.random.default_rng(seed)
     ids = rng.permutation(len(x))
     v = x[ids][:, rng.permutation(x.shape[1])]
@@ -79,8 +79,10 @@ def emit(x, y, seed, neighbors):
         for start, stop, shift in ((ref, a, 0), (a, b, 0), (b, len(y), 0), (ref, a, 1)):
             sl = slice(start-ref, stop-ref)
             delta = np.roll(gain[sl], shift)
-            table = np.zeros((32, 4), dtype="<i4")
+            table = np.zeros((32, 5 if track_disagreement else 4), dtype="<i4")
             values = np.column_stack((np.ones_like(delta), delta == 1, delta == -1, hit[sl]))
+            if track_disagreement:
+                values = np.column_stack((values, (pred != expensive)[sl]))
             np.add.at(table, key[sl], values)
             parts.append(table)
         yield parts
