@@ -1,0 +1,181 @@
+{
+  "actual_static_python": {
+    "executable": "/usr/bin/python3.14",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "ast_compile_only": true,
+  "changed_prior_members": [
+    "PROTOCOL.json",
+    "PROVENANCE.json",
+    "README.md",
+    "ledger_store.py",
+    "run.py"
+  ],
+  "imports": {
+    "config.py": [],
+    "contracts.py": [
+      "config",
+      "dataclasses",
+      "math"
+    ],
+    "fourier_reference.py": [
+      "config",
+      "contracts",
+      "math"
+    ],
+    "grid_adjoint.py": [
+      "config",
+      "contracts",
+      "ledger_store"
+    ],
+    "grid_forward.py": [
+      "config",
+      "contracts",
+      "dataclasses",
+      "ledger_store",
+      "math",
+      "profile"
+    ],
+    "ledger_store.py": [
+      "array",
+      "config",
+      "contracts",
+      "hashlib",
+      "json",
+      "math",
+      "os",
+      "pathlib",
+      "sys",
+      "time"
+    ],
+    "profile.py": [
+      "config"
+    ],
+    "qualification.py": [
+      "config",
+      "fourier_reference",
+      "grid_adjoint",
+      "grid_forward",
+      "qualification_refusals"
+    ],
+    "qualification_raw_writes.py": [
+      "ledger_store"
+    ],
+    "qualification_refusals.py": [
+      "config",
+      "contracts",
+      "dataclasses",
+      "grid_adjoint",
+      "ledger_store",
+      "types"
+    ],
+    "run.py": [
+      "argparse",
+      "config",
+      "hashlib",
+      "json",
+      "ledger_store",
+      "os",
+      "pathlib",
+      "platform",
+      "qualification",
+      "qualification_raw_writes",
+      "resource",
+      "sys",
+      "time",
+      "traceback"
+    ],
+    "supervise.py": [
+      "argparse",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "platform",
+      "resource",
+      "signal",
+      "subprocess",
+      "sys",
+      "time",
+      "traceback",
+      "zipfile"
+    ]
+  },
+  "members": 16,
+  "new_members": [
+    "qualification_raw_writes.py"
+  ],
+  "pure_fixture_execution": false,
+  "python_file_count": 12,
+  "python_files": [
+    {
+      "lines": 27,
+      "path": "config.py"
+    },
+    {
+      "lines": 36,
+      "path": "contracts.py"
+    },
+    {
+      "lines": 72,
+      "path": "fourier_reference.py"
+    },
+    {
+      "lines": 50,
+      "path": "grid_adjoint.py"
+    },
+    {
+      "lines": 92,
+      "path": "grid_forward.py"
+    },
+    {
+      "lines": 125,
+      "path": "ledger_store.py"
+    },
+    {
+      "lines": 43,
+      "path": "profile.py"
+    },
+    {
+      "lines": 116,
+      "path": "qualification.py"
+    },
+    {
+      "lines": 41,
+      "path": "qualification_raw_writes.py"
+    },
+    {
+      "lines": 50,
+      "path": "qualification_refusals.py"
+    },
+    {
+      "lines": 71,
+      "path": "run.py"
+    },
+    {
+      "lines": 143,
+      "path": "supervise.py"
+    }
+  ],
+  "python_lines": 866,
+  "retention_fix": "Complete unbuffered byte writes or explicit failure; actual accepted prefix bytes counted, pair-layer completion after both full writes; three pure fake-writer cases declared but not run.",
+  "scientific_execution": false,
+  "scientific_imports": 0,
+  "scientific_matrix_or_tolerance_changed": false,
+  "source_manifest_sha256": "cc23dda8858cf16e2ab7d1179b49d824d366c19bcd09fea3a6716c9c68167047",
+  "status": "static_preparation_passed",
+  "unchanged_prior_members": [
+    "THEORY_ZH.md",
+    "config.py",
+    "contracts.py",
+    "fourier_reference.py",
+    "grid_adjoint.py",
+    "grid_forward.py",
+    "profile.py",
+    "qualification.py",
+    "qualification_refusals.py",
+    "supervise.py"
+  ]
+}

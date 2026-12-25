@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.ndu.fourier-gradient.root-source-review.v1",
+  "source_manifest_sha256": "cc23dda8858cf16e2ab7d1179b49d824d366c19bcd09fea3a6716c9c68167047",
+  "previous_unexecuted_candidate_manifest": "66cda798c66bdb4c092a7c97258a14efe93369caa5e98202763cc4c139b28005",
+  "review_scope": "Complete theory, protocol, all original 11 Python modules, complete retention delta and added fake-writer module; exact comparison of unchanged scientific source and parsed protocol.",
+  "mathematics_reviewed": [
+    "Bounded phi in [0.69,1.31]; common terminal g=-log(phi)/beta and same net running reward for beta=.5 and eta=1.",
+    "Independent finite Fourier convolution, Brownian characteristic function and full six-coordinate parameter derivatives.",
+    "Whole admitted parameter box implies positive three-point stencil under h=16/M^2 and dx=2*pi/M.",
+    "K3/K6 finite-band readout with M>=16 has exact real translation semantics and explicit encoder derivative; signed weights are not probabilities.",
+    "Discrete eigenvalue reference differentiates lambda^N and encoder phase independently from local iteration.",
+    "Local forward tangent includes diffusion, drift, reward, terminal and encoder chains; transpose neighbor orientation checked independently.",
+    "Policy derivative combines drift, diffusion and quadratic running-fee channels; policy is constant, not state-dependent.",
+    "External moment and CE gradients retained independently; q3 analytic moment supplies a separate credit-weight distinction witness.",
+    "Finite value/gradient error gates and FD/omission gates are fixed numerical checks, not universal IEEE interval bounds."
+  ],
+  "exact_operator_count_check": {
+    "base_stencil_cells": 299520,
+    "fd_stencil_cells": 98304,
+    "total_stencil_cells": 397824,
+    "tangent_cells": 1797120,
+    "adjoint_cells": 324096,
+    "terminal_points": 2016,
+    "readout_points": 2016,
+    "forward_calls": 56,
+    "tangent_calls": 8,
+    "adjoint_calls": 20,
+    "reference_calls": 11,
+    "FD_comparisons": 24,
+    "omission_FD_witnesses": 144,
+    "refusal_cases": 18
+  },
+  "retention_finding": {
+    "old": "Unbuffered writes could return a short count that was ignored before advancing bytes/layers.",
+    "repair": "write_all checks positive integral progress and writes remaining suffix; counts actual accepted prefix bytes; layer completion follows complete u and du writes.",
+    "planned_fake_writer_cases": 3,
+    "planned_virtual_write_attempts": 7,
+    "planned_accepted_virtual_bytes": 10,
+    "pure_cases_executed_during_review": 0,
+    "os_fault_injection_claim": false
+  },
+  "unchanged_source": [
+    {
+      "name": "THEORY_ZH.md",
+      "exact_text_unchanged": true
+    },
+    {
+      "name": "config.py",
+      "exact_text_unchanged": true
+    },
+    {
+      "name": "contracts.py",
+      "exact_text_unchanged": true
+    },
+    {
+      "name": "fourier_reference.py",
+      "exact_text_unchanged": true
+    },
+    {
+      "name": "grid_adjoint.py",
+      "exact_text_unchanged": true
+    },
+    {
+      "name": "grid_forward.py",
+      "exact_text_unchanged": true
+    },
+    {
+      "name": "profile.py",
+      "exact_text_unchanged": true
+    },
+    {
+      "name": "qualification.py",
+      "exact_text_unchanged": true
+    },
+    {
+      "name": "qualification_refusals.py",
+      "exact_text_unchanged": true
+    },
+    {
+      "name": "supervise.py",
+      "exact_text_unchanged": true
+    }
+  ],
+  "unchanged_scientific_protocol": [
+    {
+      "field": "inputs",
+      "unchanged": true
+    },
+    {
+      "field": "graph",
+      "unchanged": true
+    },
+    {
+      "field": "references",
+      "unchanged": true
+    },
+    {
+      "field": "matrix",
+      "unchanged": true
+    },
+    {
+      "field": "gates",
+      "unchanged": true
+    },
+    {
+      "field": "work",
+      "unchanged": true
+    },
+    {
+      "field": "resources",
+      "unchanged": true
+    },
+    {
+      "field": "exclusions",
+      "unchanged": true
+    }
+  ],
+  "actual_supervisor_sha256": "d5ed6b8044d05d4471942dbd1e5b675897f5d4cf0d5639ce399dd6dd49b8735f",
+  "execution_conditions": [
+    "Immutable full source publication and actual readback before first run.",
+    "One declared supervisor and one original operation identity; full child source/limits readback required.",
+    "Preserve every result, comparison, rejected input and complete surviving prefix; do not retune or automatically repeat.",
+    "Independent saved-original readback follows terminal; no replay of scientific models/solver for archival verification."
+  ],
+  "scope_limits": [
+    "rho=kappa=0 manufactured PDE numerical graph; no BSDE Z approximation or nonzero cubic credit-mass evidence.",
+    "Constant Markov policy; no state feedback, reset/first-passage or full400 numerical qualification.",
+    "No learning, multimodal generation result, unknown law calibration or global neural optimum."
+  ],
+  "review_outcome": "ready_for_source_publication_and_one_declared_first_qualification",
+  "scientific_calls_during_review": 0
+}
