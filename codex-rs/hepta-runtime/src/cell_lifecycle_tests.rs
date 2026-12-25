@@ -502,3 +502,394 @@ async fn acknowledged_source_rollback_and_cross_agent_anchor_are_detected() {
         RuntimeCellLifecycleError::Corrupt
     );
 }
+
+#[tokio::test]
+async fn late_reconciliation_cannot_extend_the_deadline() {
+    let directory = tempfile::tempdir().unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    let plan = plan(RuntimeCellStructuralChangeV1::Split);
+    let witness = Witness::new(&plan.agent_id);
+    let mut journal = RuntimeCellLifecycleJournalV1::attach(
+        pool(&directory.path().join("owner.sqlite")).await,
+        plan.agent_id.clone(),
+        /*writer_epoch*/ 1,
+        witness,
+        /*max_events*/ 100,
+    )
+    .await
+    .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    journal
+        .create(&plan, /*now_ms*/ 100)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    let pending = journal
+        .prepare_next(&plan, /*expected_revision*/ 0, /*now_ms*/ 999)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    journal
+        .record_observation(
+            &plan,
+            /*expected_revision*/ 1,
+            observation(&plan, &pending, /*at*/ 1001),
+            &Observer,
+        )
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    assert_eq!(
+        journal
+            .prepare_next(&plan, /*expected_revision*/ 2, /*now_ms*/ 1002)
+            .await
+            .err()
+            .unwrap_or_else(|| panic!("expected fixture error")),
+        RuntimeCellLifecycleError::Deadline,
+    );
+}
+
+#[tokio::test]
+async fn unacknowledged_native_observation_must_be_independently_reauthenticated() {
+    let directory = tempfile::tempdir().unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    let path = directory.path().join("owner.sqlite");
+    let plan = plan(RuntimeCellStructuralChangeV1::Split);
+    let witness = Witness::new(&plan.agent_id);
+    let mut journal = RuntimeCellLifecycleJournalV1::attach(
+        pool(&path).await,
+        plan.agent_id.clone(),
+        /*writer_epoch*/ 1,
+        witness.clone(),
+        /*max_events*/ 100,
+    )
+    .await
+    .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    journal
+        .create(&plan, /*now_ms*/ 100)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    let pending = journal
+        .prepare_next(&plan, /*expected_revision*/ 0, /*now_ms*/ 101)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    let observed = observation(&plan, &pending, /*at*/ 102);
+    witness.refuse_once.store(/*val*/ true, Ordering::SeqCst);
+    assert_eq!(
+        journal
+            .record_observation(
+                &plan,
+                /*expected_revision*/ 1,
+                observed.clone(),
+                &Observer
+            )
+            .await
+            .err()
+            .unwrap_or_else(|| panic!("expected fixture error")),
+        RuntimeCellLifecycleError::CommitUncertain,
+    );
+    journal.pool.close().await;
+    drop(journal);
+    let denied = RuntimeCellLifecycleJournalV1::recover(
+        pool(&path).await,
+        &plan,
+        /*writer_epoch*/ 1,
+        witness.clone(),
+        /*max_events*/ 100,
+        &RevokedObserver,
+    )
+    .await;
+    assert!(matches!(
+        denied,
+        Err(RuntimeCellLifecycleError::Authentication)
+    ));
+    let recovered = RuntimeCellLifecycleJournalV1::recover(
+        pool(&path).await,
+        &plan,
+        /*writer_epoch*/ 1,
+        witness,
+        /*max_events*/ 100,
+        &Observer,
+    )
+    .await
+    .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    assert_eq!(
+        recovered
+            .read_observation(&plan, RuntimeCellLifecycleStageV1::StopAdmission)
+            .await
+            .unwrap_or_else(|error| panic!("fixture failed: {error:?}")),
+        Some(observed),
+    );
+}
+
+#[tokio::test]
+async fn proved_no_contact_reuses_the_same_operation_but_unknown_cannot() {
+    let directory = tempfile::tempdir().unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    let plan = plan(RuntimeCellStructuralChangeV1::Split);
+    let witness = Witness::new(&plan.agent_id);
+    let mut journal = RuntimeCellLifecycleJournalV1::attach(
+        pool(&directory.path().join("owner.sqlite")).await,
+        plan.agent_id.clone(),
+        /*writer_epoch*/ 1,
+        witness,
+        /*max_events*/ 100,
+    )
+    .await
+    .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    journal
+        .create(&plan, /*now_ms*/ 100)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    let first = journal
+        .prepare_next(&plan, /*expected_revision*/ 0, /*now_ms*/ 101)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    assert_eq!(
+        journal
+            .prepare_next(&plan, /*expected_revision*/ 1, /*now_ms*/ 102)
+            .await
+            .err()
+            .unwrap_or_else(|| panic!("expected fixture error")),
+        RuntimeCellLifecycleError::ReconciliationRequired,
+    );
+    let mut absent = observation(&plan, &first, /*at*/ 103);
+    absent.outcome = RuntimeCellLifecycleNativeOutcomeV1::NotApplied;
+    absent.admission_closed = false;
+    let state = journal
+        .record_observation(&plan, /*expected_revision*/ 1, absent, &Observer)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    assert_eq!(
+        state.stage(),
+        Some(RuntimeCellLifecycleStageV1::StopAdmission)
+    );
+    let retry = journal
+        .prepare_next(&plan, state.revision(), /*now_ms*/ 104)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    assert_eq!(retry.semantic_operation, first.semantic_operation);
+    assert_eq!(retry.prepared_revision, 3);
+    assert_ne!(retry.attempt_digest, first.attempt_digest);
+    let done = journal
+        .record_observation(
+            &plan,
+            /*expected_revision*/ 3,
+            observation(&plan, &retry, /*at*/ 105),
+            &Observer,
+        )
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    assert_eq!(done.stage(), Some(RuntimeCellLifecycleStageV1::Drain));
+}
+
+#[tokio::test]
+async fn stale_no_contact_proof_cannot_clear_a_new_prepare_at_the_same_timestamp() {
+    let directory = tempfile::tempdir().unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    let plan = plan(RuntimeCellStructuralChangeV1::Split);
+    let witness = Witness::new(&plan.agent_id);
+    let mut journal = RuntimeCellLifecycleJournalV1::attach(
+        pool(&directory.path().join("owner.sqlite")).await,
+        plan.agent_id.clone(),
+        /*writer_epoch*/ 1,
+        witness,
+        /*max_events*/ 100,
+    )
+    .await
+    .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    journal
+        .create(&plan, /*now_ms*/ 100)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    let first = journal
+        .prepare_next(&plan, /*expected_revision*/ 0, /*now_ms*/ 101)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    let mut old_absence = observation(&plan, &first, /*at*/ 102);
+    old_absence.outcome = RuntimeCellLifecycleNativeOutcomeV1::NotApplied;
+    old_absence.admission_closed = false;
+    journal
+        .record_observation(
+            &plan,
+            /*expected_revision*/ 1,
+            old_absence.clone(),
+            &Observer,
+        )
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+
+    // Millisecond clocks can legitimately repeat. The new durable prepare
+    // creates a new observation obligation without changing the native ID.
+    let retry = journal
+        .prepare_next(&plan, /*expected_revision*/ 2, /*now_ms*/ 102)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    assert_eq!(retry.semantic_operation, first.semantic_operation);
+    assert_ne!(retry.attempt_digest, first.attempt_digest);
+    let before = journal
+        .read(&plan)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    assert_eq!(
+        journal
+            .record_observation(
+                &plan,
+                /*expected_revision*/ 3,
+                old_absence.clone(),
+                &Observer,
+            )
+            .await
+            .err()
+            .unwrap_or_else(|| panic!("expected fixture error")),
+        RuntimeCellLifecycleError::Conflict,
+    );
+    assert_eq!(
+        journal
+            .read(&plan)
+            .await
+            .unwrap_or_else(|error| panic!("fixture failed: {error:?}")),
+        before
+    );
+    assert_eq!(
+        journal
+            .pending_intent(&plan)
+            .await
+            .unwrap_or_else(|error| panic!("fixture failed: {error:?}")),
+        Some(retry.clone())
+    );
+
+    // Relabeling only the revision fails the canonical attempt binding before
+    // authentication; a real observer also signs both fields together.
+    let mut relabeled = old_absence;
+    relabeled.prepared_revision = retry.prepared_revision;
+    assert_eq!(
+        journal
+            .record_observation(&plan, /*expected_revision*/ 3, relabeled, &Observer,)
+            .await
+            .err()
+            .unwrap_or_else(|| panic!("expected fixture error")),
+        RuntimeCellLifecycleError::ScopeMismatch,
+    );
+    assert_eq!(
+        journal
+            .read(&plan)
+            .await
+            .unwrap_or_else(|error| panic!("fixture failed: {error:?}")),
+        before
+    );
+    let applied = observation(&plan, &retry, /*at*/ 102);
+    let finished = journal
+        .record_observation(
+            &plan,
+            /*expected_revision*/ 3,
+            applied.clone(),
+            &Observer,
+        )
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    assert_eq!(finished.stage(), Some(RuntimeCellLifecycleStageV1::Drain));
+    assert_eq!(
+        journal
+            .read_observation(&plan, RuntimeCellLifecycleStageV1::StopAdmission)
+            .await
+            .unwrap_or_else(|error| panic!("fixture failed: {error:?}")),
+        Some(applied),
+    );
+}
+
+#[tokio::test]
+async fn intent_reserves_its_observation_capacity_against_other_operations() {
+    let directory = tempfile::tempdir().unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    let plan = plan(RuntimeCellStructuralChangeV1::Split);
+    let mut journal = RuntimeCellLifecycleJournalV1::attach(
+        pool(&directory.path().join("owner.sqlite")).await,
+        plan.agent_id.clone(),
+        /*writer_epoch*/ 1,
+        Witness::new(&plan.agent_id),
+        /*max_events*/ 3,
+    )
+    .await
+    .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    journal
+        .create(&plan, /*now_ms*/ 100)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    let pending = journal
+        .prepare_next(&plan, /*expected_revision*/ 0, /*now_ms*/ 101)
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    let mut competing = plan.clone();
+    competing.operation_id = id("operation:other");
+    assert_eq!(
+        journal
+            .create(&competing, /*now_ms*/ 102)
+            .await
+            .err()
+            .unwrap_or_else(|| panic!("expected fixture error")),
+        RuntimeCellLifecycleError::Capacity
+    );
+    let settled = journal
+        .record_observation(
+            &plan,
+            /*expected_revision*/ 1,
+            observation(&plan, &pending, /*at*/ 102),
+            &Observer,
+        )
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+    assert!(!settled.pending_reconciliation());
+    assert_eq!(settled.revision(), 2);
+}
+
+#[tokio::test]
+async fn insufficient_global_or_per_operation_capacity_never_returns_a_fresh_intent() {
+    for maximum in [2, 100] {
+        let directory =
+            tempfile::tempdir().unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+        let plan = plan(RuntimeCellStructuralChangeV1::Split);
+        let mut journal = RuntimeCellLifecycleJournalV1::attach(
+            pool(&directory.path().join("owner.sqlite")).await,
+            plan.agent_id.clone(),
+            /*writer_epoch*/ 1,
+            Witness::new(&plan.agent_id),
+            maximum,
+        )
+        .await
+        .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+        let mut snapshot = journal
+            .create(&plan, /*now_ms*/ 100)
+            .await
+            .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+        if maximum == 100 {
+            for _ in 0..31 {
+                let intent = journal
+                    .prepare_next(&plan, snapshot.revision(), /*now_ms*/ 101)
+                    .await
+                    .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+                let mut absent = observation(&plan, &intent, /*at*/ 101);
+                absent.outcome = RuntimeCellLifecycleNativeOutcomeV1::NotApplied;
+                absent.admission_closed = false;
+                snapshot = journal
+                    .record_observation(&plan, intent.prepared_revision, absent, &Observer)
+                    .await
+                    .unwrap_or_else(|error| panic!("fixture failed: {error:?}"));
+            }
+            assert_eq!(snapshot.revision(), 62);
+        }
+        assert_eq!(
+            journal
+                .prepare_next(&plan, snapshot.revision(), /*now_ms*/ 102)
+                .await
+                .err()
+                .unwrap_or_else(|| panic!("expected fixture error")),
+            RuntimeCellLifecycleError::Capacity
+        );
+        assert_eq!(
+            journal
+                .pending_intent(&plan)
+                .await
+                .unwrap_or_else(|error| panic!("fixture failed: {error:?}")),
+            None
+        );
+        assert_eq!(
+            journal
+                .read(&plan)
+                .await
+                .unwrap_or_else(|error| panic!("fixture failed: {error:?}")),
+            Some(snapshot)
+        );
+    }
+}
