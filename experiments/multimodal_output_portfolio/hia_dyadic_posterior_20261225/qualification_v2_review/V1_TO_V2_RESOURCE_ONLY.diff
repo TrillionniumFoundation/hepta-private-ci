@@ -1,0 +1,444 @@
+--- v1/CONTEXT_PROFILE.json
++++ v2/CONTEXT_PROFILE.json
+@@ -1,36 +1,36 @@
+ {
+-  "schema": "hepta-hia-posterior-context-plan-v1",
+-  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
++  "admission": "A requested budget, not a reservation or proof of available quota. A rejected context stops the first attempt.",
+   "artifact_profile": {
+     "id": "hia-artifact-v1",
+     "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+-  },
+-  "compiler_profile": {
+-    "id": "hia-compiler-v1",
+-    "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+-  },
+-  "target_profile": {
+-    "id": "hia-target-v1",
+-    "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+   },
+   "backend_profile": {
+     "id": "hia-backend-v1",
+     "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+   },
++  "budget": {
++    "max_candidates": 1,
++    "max_memory_bytes": "268435456",
++    "max_model_tokens": 0,
++    "max_native_wall_ms": 30000,
++    "max_total_wall_ms": 600000
++  },
++  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
++  "compiler_profile": {
++    "id": "hia-compiler-v1",
++    "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
++  },
+   "lowering_profile": {
+     "id": "hia-lowering-v1",
+     "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+   },
++  "schema": "hepta-hia-posterior-context-plan-v1",
++  "target_profile": {
++    "id": "hia-target-v1",
++    "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
++  },
+   "validation_profile": {
+     "id": "hia-validation-v1",
+     "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+-  },
+-  "budget": {
+-    "max_candidates": 1,
+-    "max_model_tokens": 0,
+-    "max_memory_bytes": "268435456",
+-    "max_native_wall_ms": 30000,
+-    "max_total_wall_ms": 180000
+-  },
+-  "admission": "A requested budget, not a reservation or proof of available quota. A rejected context stops the first attempt."
++  }
+ }
+--- v1/PROTOCOL.json
++++ v2/PROTOCOL.json
+@@ -1,56 +1,164 @@
+ {
+-  "schema": "hepta-hia-binary-symmetric-posterior16-qualification-v1",
++  "artifacts": [
++    "publication and source manifests",
++    "prepared source snapshot and 345-case workload",
++    "14 raw host fixtures and admission results",
++    "all original MCP request/response pairs",
++    "canonical Core, object and shared ELF",
++    "all verification receipts, raw lowering evidence and five SMT queries",
++    "full measurements, child stdout/stderr, termination evidence and cost ledger",
++    "durable actual-row readback prefix and terminal receipt"
++  ],
++  "authoring_status": "not_imported_not_proved_not_emitted_not_evaluated",
++  "before_execution": [
++    "full immutable Git source publication verified",
++    "current catalog and profiles match",
++    "normal context admission establishes the permitted requested budget",
++    "no new candidate if quota/resource admission rejects"
++  ],
++  "claims_excluded": [
++    "arbitrary binary likelihoods",
++    "learned policy",
++    "HIA floating or vector support",
++    "a 400-state HIA numerical backend",
++    "speedup or hardware cost advantage",
++    "production adoption",
++    "complete external cost knowledge",
++    "formal proof of the Python checker or full ISA"
++  ],
++  "evaluation": {
++    "baseline": "same emitted immutable artifact as candidate",
++    "candidate_imports": 1,
++    "core_equivalence": "exact Core identity, not a Bayes proof",
++    "native_calls_per_role": 345,
++    "repeats_of_first_evaluation": 0,
++    "roles": [
++      "baseline",
++      "candidate"
++    ],
++    "total_expected_native_calls": 690,
++    "total_expected_vm_calls": 690,
++    "vm_calls_per_role": 345
++  },
++  "execution_budget": {
++    "max_candidates": 1,
++    "max_memory_bytes": "268435456",
++    "max_model_tokens": 0,
++    "max_native_wall_ms": 30000,
++    "max_total_wall_ms": 600000
++  },
++  "failure_policy": {
++    "automatic_retry": false,
++    "partial": "retain every available input, output, child stream, cost entry and first failure",
++    "rejected": "retain exact input and response; stop before any changed request",
++    "source_change": "requires a new reviewed immutable source freeze",
++    "unknown": "retain original request/key and observe the original operation"
++  },
++  "mathematics": {
++    "d": "n+other",
++    "event_mass": "d/256",
++    "likelihood_positive_y0": "1-l/16",
++    "likelihood_positive_y1": "l/16",
++    "n": "p*l",
++    "not_a_general_likelihood_kernel": true,
++    "other": "(16-p)*(16-l)",
++    "posterior": "n/d only when d>0",
++    "prior": "P(Y=1)=p/16",
++    "valid_counts": {
++      "maximum": 16,
++      "minimum": 0
++    }
++  },
++  "matrix": {
++    "all_u8_pairs_finitely_executed": false,
++    "all_valid_count_pairs_covered": true,
++    "defined_cases": 287,
++    "domain_cases": 289,
++    "host_abi_rejection_fixtures": 14,
++    "host_fixtures_are_not_mcp_api_tests": true,
++    "impossible_cases": 2,
++    "order": "lexicographic p=0..16,l=0..16; bad in [17,31,127,255], good in [0,1,8,15,16]: (bad,good) then (good,bad); then lexicographic bad,bad",
++    "out_of_domain_byte_cases": 56,
++    "randomness": false,
++    "repetitions": 1,
++    "unique_native_cases": 345,
++    "warmup_iterations": 0
++  },
++  "predecessor": {
++    "commit": "e74d2fe73e964be910208f6a4ae668811f572fe9",
++    "originals_sha256": "f9b2cfae8df19f9f4c388bad8eae7ae5458a77aa78dbcc8a1ec830c6f7d57f58",
++    "outcome": "E_HIA_BUDGET at context before completed evaluation",
++    "source_manifest_sha256": "e16ac49c846a204cdef3b5d6fed5c29cc33af382eeeffb68c187f64dfd06c970"
++  },
++  "profile": "hepta.hia.binary-symmetric-posterior16.v1",
++  "proof": {
++    "bayes_specification": "separate written algebra plus independent direct-product/Fraction finite oracle",
++    "inputs": [
++      "exact canonical Core",
++      "retained original object",
++      "exact final shared ELF"
++    ],
++    "limits": {
++      "abi_words": 6,
++      "blocks": 16,
++      "core_paths": 1024,
++      "machine_paths": 4096,
++      "machine_steps_across_paths": 65536,
++      "machine_text_bytes": 65536,
++      "operations": 64,
++      "stack_bytes": 16384
++    },
++    "no_fallback_from_unknown_or_unsupported_to_pass": true,
++    "obligations": [
++      "sat",
++      "unsat",
++      "unsat",
++      "unsat",
++      "unsat"
++    ],
++    "profile": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1",
++    "required_native_method": "independent_safe_core_machine_validation",
++    "semantic_claim": "conditional all-input Core-to-native refinement in the independent model only if the actual proof passes"
++  },
++  "qualification_revision": "resource-only wall600-v2; prior wall180-v1 remains terminal budget refusal",
++  "request_identity": {
++    "all_stages_new": true,
++    "old_context_or_receipts_reused": false,
++    "prefix": "ndu-hia-posterior16-29c21622-20261225-v2",
++    "references_initial_state": "empty object in a fresh directory"
++  },
++  "scheduling": {
++    "automatic_retry": false,
++    "before_evaluate": "Read each returned admission/claim and the exact lowering evidence; keep identity/proof checks. Defer supplementary archive/diagnostic collection until after evaluate termination.",
++    "budget_is_request_not_execution_authority": true,
++    "context_wall_includes_interaction_and_observation_gaps": true,
++    "service_limits_or_policy_changed": false
++  },
++  "schema": "hepta-hia-binary-symmetric-posterior16-qualification-v2",
+   "scope": "One exact integer/rational Bayes primitive for binary symmetric likelihoods. No model, training, controller fee, production adoption, or floating arithmetic.",
+-  "profile": "hepta.hia.binary-symmetric-posterior16.v1",
+-  "authoring_status": "not_imported_not_proved_not_emitted_not_evaluated",
+   "source": {
++    "actual_admission_and_native_proof_pending": true,
++    "authored_operations": 56,
++    "blocks": 3,
++    "core_schema": "hepta.hia.program.v6",
+     "file": "posterior16.hia",
++    "function": "posterior16",
++    "functions": 1,
+     "import_format": "hia-asm.v1",
+-    "core_schema": "hepta.hia.program.v6",
+-    "function": "posterior16",
+     "parameters": [
+       "u8",
+       "u8"
+     ],
+     "returns": [
+       "u32"
+-    ],
+-    "functions": 1,
+-    "blocks": 3,
+-    "authored_operations": 56,
+-    "actual_admission_and_native_proof_pending": true
+-  },
+-  "mathematics": {
+-    "prior": "P(Y=1)=p/16",
+-    "likelihood_positive_y1": "l/16",
+-    "likelihood_positive_y0": "1-l/16",
+-    "valid_counts": {
+-      "minimum": 0,
+-      "maximum": 16
+-    },
+-    "n": "p*l",
+-    "other": "(16-p)*(16-l)",
+-    "d": "n+other",
+-    "event_mass": "d/256",
+-    "posterior": "n/d only when d>0",
+-    "not_a_general_likelihood_kernel": true
++    ]
+   },
+   "wire": {
+-    "valid_packed": "n+512*d",
+-    "n_bits": [
+-      0,
+-      8
+-    ],
+     "d_bits": [
+       9,
+       17
+     ],
+-    "reserved_zero_bits": [
+-      18,
+-      31
+-    ],
+-    "maximum_valid_word": 131328,
+-    "invalid_domain_word": 2147483648,
++    "host_noninteger_or_outside_u8": "reject original arguments before any native call; no masking/coercion",
+     "impossible_evidence_word": 0,
+     "impossible_pairs": [
+       [
+@@ -62,104 +170,16 @@
+         0
+       ]
+     ],
+-    "host_noninteger_or_outside_u8": "reject original arguments before any native call; no masking/coercion"
+-  },
+-  "matrix": {
+-    "unique_native_cases": 345,
+-    "domain_cases": 289,
+-    "defined_cases": 287,
+-    "impossible_cases": 2,
+-    "out_of_domain_byte_cases": 56,
+-    "order": "lexicographic p=0..16,l=0..16; bad in [17,31,127,255], good in [0,1,8,15,16]: (bad,good) then (good,bad); then lexicographic bad,bad",
+-    "host_abi_rejection_fixtures": 14,
+-    "host_fixtures_are_not_mcp_api_tests": true,
+-    "warmup_iterations": 0,
+-    "repetitions": 1,
+-    "randomness": false,
+-    "all_valid_count_pairs_covered": true,
+-    "all_u8_pairs_finitely_executed": false
+-  },
+-  "evaluation": {
+-    "candidate_imports": 1,
+-    "baseline": "same emitted immutable artifact as candidate",
+-    "core_equivalence": "exact Core identity, not a Bayes proof",
+-    "native_calls_per_role": 345,
+-    "vm_calls_per_role": 345,
+-    "roles": [
+-      "baseline",
+-      "candidate"
++    "invalid_domain_word": 2147483648,
++    "maximum_valid_word": 131328,
++    "n_bits": [
++      0,
++      8
+     ],
+-    "total_expected_native_calls": 690,
+-    "total_expected_vm_calls": 690,
+-    "repeats_of_first_evaluation": 0
+-  },
+-  "proof": {
+-    "required_native_method": "independent_safe_core_machine_validation",
+-    "profile": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1",
+-    "obligations": [
+-      "sat",
+-      "unsat",
+-      "unsat",
+-      "unsat",
+-      "unsat"
++    "reserved_zero_bits": [
++      18,
++      31
+     ],
+-    "limits": {
+-      "abi_words": 6,
+-      "blocks": 16,
+-      "operations": 64,
+-      "core_paths": 1024,
+-      "machine_paths": 4096,
+-      "machine_steps_across_paths": 65536,
+-      "machine_text_bytes": 65536,
+-      "stack_bytes": 16384
+-    },
+-    "inputs": [
+-      "exact canonical Core",
+-      "retained original object",
+-      "exact final shared ELF"
+-    ],
+-    "semantic_claim": "conditional all-input Core-to-native refinement in the independent model only if the actual proof passes",
+-    "bayes_specification": "separate written algebra plus independent direct-product/Fraction finite oracle",
+-    "no_fallback_from_unknown_or_unsupported_to_pass": true
+-  },
+-  "execution_budget": {
+-    "max_candidates": 1,
+-    "max_model_tokens": 0,
+-    "max_memory_bytes": "268435456",
+-    "max_native_wall_ms": 30000,
+-    "max_total_wall_ms": 180000
+-  },
+-  "before_execution": [
+-    "full immutable Git source publication verified",
+-    "current catalog and profiles match",
+-    "normal context admission establishes the permitted requested budget",
+-    "no new candidate if quota/resource admission rejects"
+-  ],
+-  "failure_policy": {
+-    "automatic_retry": false,
+-    "unknown": "retain original request/key and observe the original operation",
+-    "rejected": "retain exact input and response; stop before any changed request",
+-    "partial": "retain every available input, output, child stream, cost entry and first failure",
+-    "source_change": "requires a new reviewed immutable source freeze"
+-  },
+-  "artifacts": [
+-    "publication and source manifests",
+-    "prepared source snapshot and 345-case workload",
+-    "14 raw host fixtures and admission results",
+-    "all original MCP request/response pairs",
+-    "canonical Core, object and shared ELF",
+-    "all verification receipts, raw lowering evidence and five SMT queries",
+-    "full measurements, child stdout/stderr, termination evidence and cost ledger",
+-    "durable actual-row readback prefix and terminal receipt"
+-  ],
+-  "claims_excluded": [
+-    "arbitrary binary likelihoods",
+-    "learned policy",
+-    "HIA floating or vector support",
+-    "a 400-state HIA numerical backend",
+-    "speedup or hardware cost advantage",
+-    "production adoption",
+-    "complete external cost knowledge",
+-    "formal proof of the Python checker or full ISA"
+-  ]
++    "valid_packed": "n+512*d"
++  }
+ }
+--- v1/RUN_FIRST_QUALIFICATION.md
++++ v2/RUN_FIRST_QUALIFICATION.md
+@@ -1,8 +1,26 @@
+-# 唯一首次资格的执行合同
++# 资源修订 v2 的唯一资格执行合同
+ 
+ 本文件是执行计划，不是执行结果。先由 root 完整审读、发布并回读核对
+ `SOURCE_MANIFEST.json`，然后才允许 prepare、MCP source import、证明、emit 与 evaluate。
+ 当前源码只做过文档/JSON/AST 静态检查时，不得写成已经通过数学或原生资格。
++
++
++## 0. 与已终止 v1 的关系
++
++v1 在发布后完成了 Core、emit、encoding 和独立 lowering，随后唯一 evaluate 返回
++`E_HIA_BUDGET`；原完整拒绝母档与实际时间差见 `PRIOR_REFUSAL_PUBLIC_RECEIPT.json`
++及 `RESOURCE_ONLY_AMENDMENT.json`。本目录是经过新发布和新授权后才执行的 v2，
++不是对原 key 的自动重试，不覆盖 v1，也不把旧证明或旧上下文当作 v2 的返回。
++
++唯一数值资源变更是总 context wall 从 180000 到 600000 ms；native wall
++仍为 30000 ms，1 candidate、345 cases、warmup 0、repetitions 1 和全部数学源码保持。
++所有 stage 的 key 均为 v2，新 prepare、calls、retained、references 目录必须独立。
++首次 references 为 `{}`，只能逐步接收本 v2 实际返回，不能装入 v1 artifact receipts。
++
++总 wall 从服务创建 context 开始计入交互、观察和编排，不能视为纯核执行时间。
++依旧先核每个 claim 和原 lowering evidence，再提交评价；不删减这些检查。
++补充归档、额外诊断与完整原件批量回读安排在唯一评价结束后，避免主动消耗其预算。
++正常准入拒绝、未知状态、部分输出和终止处理仍使用下述原规则。
+ 
+ ## 1. 发布与资源前置
+ 
+@@ -10,7 +28,7 @@
+ 40 位完整 `commit`、`source_manifest_sha256`、`publication_verified: true`。
+ 它必须来自实际 Git 回读，不是本源码自造的授权。
+ 仓库为 `TrillionniumFoundation/hepta-private-ci`，目录为
+-`experiments/multimodal_output_portfolio/hia_dyadic_posterior_20261225`。
++`experiments/multimodal_output_portfolio/hia_dyadic_posterior_20261225/qualification_v2`。
+ 
+ 执行前通过正常只读 discovery 确认 catalog 与所有 profile SHA 仍与
+ [CONTEXT_PROFILE.json](CONTEXT_PROFILE.json) 相同；保留实际响应。
+@@ -20,7 +38,7 @@
+ 实际准入拒绝、未知状态或资源不足必须保留；不能通过另一新 key 绕过去。
+ 
+ 预算固定：1 candidate、0 新模型 tokens、256 MiB、native wall 30000 ms、
+-总 wall 180000 ms。external costs 中尚未知的量保持 null。
++总 wall 600000 ms。external costs 中尚未知的量保持 null。
+ `expected_invocations=0` 指没有承诺生产调用；本次资格真实成本另由服务全量记账。
+ 
+ ## 2. 第一次准备（发布后才运行）
+@@ -87,7 +105,7 @@
+ 所有 queries、solver/checker 身份、假设、未证明项和 deadline 状态保留。
+ unsupported、unknown、timeout、refuted 或缺失证据均停止，不替换为有限测试通过。
+ 
+-request key 前缀固定为 `ndu-hia-posterior16-29c21622-20261225-v1`，
++request key 前缀固定为 `ndu-hia-posterior16-29c21622-20261225-v2`，
+ 后接 stage。accepted/unknown 时只跟随原返回 job/operation 或相同请求身份观察；
+ 不把另一个 key 当作恢复。明确 rejected 后也不自行修改参数重发，本轮保留首次失败交审。
+ 
+--- v1/make_request.py
++++ v2/make_request.py
+@@ -7,7 +7,7 @@
+ 
+ STAGES = ("source", "workload", "objective", "cost", "context", "candidate",
+           "core_verify", "emit", "encoding", "lowering", "evaluate")
+-PREFIX = "ndu-hia-posterior16-29c21622-20261225-v1"
++PREFIX = "ndu-hia-posterior16-29c21622-20261225-v2"
+ 
+ 
+ def build_request(stage, prepared, references):

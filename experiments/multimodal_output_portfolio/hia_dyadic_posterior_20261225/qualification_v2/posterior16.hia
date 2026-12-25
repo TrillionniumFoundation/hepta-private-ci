@@ -1,0 +1,66 @@
+hia-asm.v1 hepta.hia.program.v6 binary_symmetric_posterior16
+exports(posterior16)
+fn posterior16(p_in:u8,l_in:u8) -> (u32) effects() entry(entry)
+block entry(p_in:u8,l_in:u8)
+  bound:u8 = const() {"value":16}
+  p_ok:bool = compare.le(p_in,bound)
+  l_ok:bool = compare.le(l_in,bound)
+  admitted:bool = bool.and(p_ok,l_ok)
+  branch admitted valid(p_in,l_in) invalid()
+block valid(prior:u8,likelihood:u8)
+  zero8:u8 = const() {"value":0}
+  mask1:u8 = const() {"value":1}
+  mask2:u8 = const() {"value":2}
+  mask4:u8 = const() {"value":4}
+  mask8:u8 = const() {"value":8}
+  mask16:u8 = const() {"value":16}
+  zero32:u32 = const() {"value":0}
+  scale256:u32 = const() {"value":256}
+  p32:u32 = int.cast(prior) {"mode":"wrap"}
+  l32:u32 = int.cast(likelihood) {"mode":"wrap"}
+  p2:u32 = int.add.wrap(p32,p32)
+  p4:u32 = int.add.wrap(p2,p2)
+  p8:u32 = int.add.wrap(p4,p4)
+  p16:u32 = int.add.wrap(p8,p8)
+  l2:u32 = int.add.wrap(l32,l32)
+  l4:u32 = int.add.wrap(l2,l2)
+  l8:u32 = int.add.wrap(l4,l4)
+  l16:u32 = int.add.wrap(l8,l8)
+  bit1:u8 = bit.and(likelihood,mask1)
+  has1:bool = compare.ne(bit1,zero8)
+  term1:u32 = select(has1,p32,zero32)
+  bit2:u8 = bit.and(likelihood,mask2)
+  has2:bool = compare.ne(bit2,zero8)
+  term2:u32 = select(has2,p2,zero32)
+  bit4:u8 = bit.and(likelihood,mask4)
+  has4:bool = compare.ne(bit4,zero8)
+  term4:u32 = select(has4,p4,zero32)
+  bit8:u8 = bit.and(likelihood,mask8)
+  has8:bool = compare.ne(bit8,zero8)
+  term8:u32 = select(has8,p8,zero32)
+  bit16:u8 = bit.and(likelihood,mask16)
+  has16:bool = compare.ne(bit16,zero8)
+  term16:u32 = select(has16,p16,zero32)
+  sum12:u32 = int.add.wrap(term1,term2)
+  sum124:u32 = int.add.wrap(sum12,term4)
+  sum1248:u32 = int.add.wrap(sum124,term8)
+  numerator:u32 = int.add.wrap(sum1248,term16)
+  scaled_sum:u32 = int.add.wrap(p16,l16)
+  base_plus:u32 = int.add.wrap(scale256,numerator)
+  complement:u32 = int.sub.wrap(base_plus,scaled_sum)
+  denominator:u32 = int.add.wrap(numerator,complement)
+  d2:u32 = int.add.wrap(denominator,denominator)
+  d4:u32 = int.add.wrap(d2,d2)
+  d8:u32 = int.add.wrap(d4,d4)
+  d16:u32 = int.add.wrap(d8,d8)
+  d32:u32 = int.add.wrap(d16,d16)
+  d64:u32 = int.add.wrap(d32,d32)
+  d128:u32 = int.add.wrap(d64,d64)
+  d256:u32 = int.add.wrap(d128,d128)
+  d512:u32 = int.add.wrap(d256,d256)
+  packed:u32 = int.add.wrap(numerator,d512)
+  ret(packed)
+block invalid()
+  rejection:u32 = const() {"value":2147483648}
+  ret(rejection)
+end
