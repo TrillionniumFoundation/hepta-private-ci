@@ -1,0 +1,182 @@
+{
+  "archive_members_with_manifest": 177,
+  "archive_payload_members": 176,
+  "cases": [
+    {
+      "calls": 3,
+      "case": "normal",
+      "complete": 3,
+      "exception": null,
+      "observation": {
+        "bytes": 15393,
+        "sha256": "17adeca0a192fb0e5373150c6ae546be20a80cf9ccaf7aa3b39449074c8f4b0b"
+      },
+      "prefix_files_verified": 16,
+      "returned": 3
+    },
+    {
+      "calls": 2,
+      "case": "nonfinite",
+      "complete": 2,
+      "exception": "ValueError",
+      "observation": {
+        "bytes": 10774,
+        "sha256": "7d7a8543b3c18d6affbaa745622c4e819fb5b63e24cf864d4dbdd29b360edc4f"
+      },
+      "prefix_files_verified": 11,
+      "returned": 2
+    },
+    {
+      "calls": 2,
+      "case": "shape",
+      "complete": 2,
+      "exception": "ValueError",
+      "observation": {
+        "bytes": 10786,
+        "sha256": "4a5c6c307e3bcd334683565f6c022c768793b153c42c03a6b8aeeaf78644c61e"
+      },
+      "prefix_files_verified": 11,
+      "returned": 2
+    },
+    {
+      "calls": 2,
+      "case": "dtype",
+      "complete": 2,
+      "exception": "ValueError",
+      "observation": {
+        "bytes": 10810,
+        "sha256": "79fad327108527431bd37c73c0332aa43a2b7462e99f2dbb6abc5e4361bd22e0"
+      },
+      "prefix_files_verified": 11,
+      "returned": 2
+    },
+    {
+      "calls": 2,
+      "case": "hook",
+      "complete": 2,
+      "exception": "ValueError",
+      "observation": {
+        "bytes": 10752,
+        "sha256": "319451bf504a0c4f33b9fa41e3fcd4ff37694fc4fe55155512081ec163544eed"
+      },
+      "prefix_files_verified": 11,
+      "returned": 2
+    },
+    {
+      "calls": 2,
+      "case": "semantic",
+      "complete": 2,
+      "exception": "ValueError",
+      "observation": {
+        "bytes": 10772,
+        "sha256": "d9b36088c9760313651599da3b7cb02d048d252dc4a13cf101424dd9518b1299"
+      },
+      "prefix_files_verified": 11,
+      "returned": 2
+    },
+    {
+      "calls": 2,
+      "case": "v2",
+      "complete": 2,
+      "exception": "RuntimeError",
+      "observation": {
+        "bytes": 10751,
+        "sha256": "97cdae0ad73a7fb7f54da80c51f3acf472eb45ac47da2322924d157e14fcb742"
+      },
+      "prefix_files_verified": 11,
+      "returned": 2
+    },
+    {
+      "calls": 2,
+      "case": "head",
+      "complete": 1,
+      "exception": "RuntimeError",
+      "observation": {
+        "bytes": 7252,
+        "sha256": "c1d222d71a8d18e0e062e63743b20d5e9154839c4e600947e501ee21c2c61b9b"
+      },
+      "prefix_files_verified": 8,
+      "returned": 1
+    },
+    {
+      "calls": 2,
+      "case": "capture",
+      "complete": 1,
+      "exception": "RuntimeError",
+      "observation": {
+        "bytes": 7727,
+        "sha256": "383d4e7f6769539be86af721e8ca9152cb89f9228e7c7ad663b4b7163cf94413"
+      },
+      "prefix_files_verified": 9,
+      "returned": 2
+    },
+    {
+      "calls": 2,
+      "case": "storage",
+      "complete": 1,
+      "exception": "OSError",
+      "observation": {
+        "bytes": 7864,
+        "sha256": "cf6469255ad7d414871764b8fc3318ac7d3ae1f1f3b1345cfe29a1de8196ad02"
+      },
+      "prefix_files_verified": 10,
+      "returned": 2
+    },
+    {
+      "calls": 3,
+      "case": "aggregate",
+      "complete": 3,
+      "exception": "RuntimeError",
+      "observation": {
+        "bytes": 15486,
+        "sha256": "33574b24b8f44e92ca30ebd43af9756b02385164d6dea007ff2ba08b8514ae14"
+      },
+      "prefix_files_verified": 16,
+      "returned": 3
+    },
+    {
+      "calls": 1,
+      "case": "admission",
+      "complete": 1,
+      "exception": null,
+      "observation": {
+        "bytes": 13666,
+        "sha256": "312b7f9faf4cf2b8b4d5e4264bed9a60ffdd5d43400cfa5b1bae63f57f8ea4ec"
+      },
+      "prefix_files_verified": 6,
+      "returned": 1
+    }
+  ],
+  "execution": {
+    "bytes": 504,
+    "sha256": "cc865b921be8731626d4236172aa110228373b1451def2ed28651bcdf7610540"
+  },
+  "limitations": [
+    "No actual Tensor capture, Torch model, old 144 heads, HIA or original loop tests executed.",
+    "65,536 byte limit applies after capture and is not a peak-memory guarantee.",
+    "Completion means retained before content validation; bad returns are not marked semantically accepted.",
+    "Storage/capture failures preserve prior complete prefix; current return can remain incomplete.",
+    "Deadline is admission/wait accounting, not hard real-time parent I/O assurance."
+  ],
+  "new_model_calls": 0,
+  "new_qualification_calls": 0,
+  "original_archive": {
+    "bytes": 121729,
+    "sha256": "10982a1e5c816db7bfe43b370038eeeef2f43dfcfc2a14558fbaad85d20fc58d"
+  },
+  "original_elapsed_before_archive_seconds": 0.4123541070148349,
+  "passed": true,
+  "prefix_files_verified": 131,
+  "result": {
+    "bytes": 3725,
+    "sha256": "769a8c1317b4ad50b392eee529aa5f0e9b671acb46c8813c4ff1b2d12519f1ae"
+  },
+  "schema": "hepta.f32-retention-readonly-readback.v1",
+  "scope": "Read-only original byte, JSON, SHA, CRC, case-prefix and cost reconciliation; no fixture/helper/model execution.",
+  "source_commit": "327492906f93d2374b8c78927eb140936d4dfc7b",
+  "totals": {
+    "complete_retained_returns": 22,
+    "virtual_calls": 25,
+    "virtual_returns": 24
+  }
+}
