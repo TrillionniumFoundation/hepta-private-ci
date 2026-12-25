@@ -1,0 +1,177 @@
+{
+  "L11_secondary_tightening": {
+    "calls": "0",
+    "gain_minus": "12D",
+    "hinge_plus": "40D",
+    "mean_minus": "2D"
+  },
+  "actual_CVaR_metrics_reported_separately": true,
+  "alpha": "19/20",
+  "constraints": "both laws mean>=own E6 mean; fixed eta1 hinge<=own E6 CVaR; calls<=own E6 calls; shared gain measured against own immediate root SUBMIT0 J",
+  "control_aggregate_edges": 437,
+  "control_nodes": 396,
+  "dual_rule": "negate min-problem marginals; finite binary64 to Fraction; inequality duals max(value,0); normalize two gain weights, or fixed half/half if zero; exact tau equality; add r=max(0,-minimum x/z slack) to mass<=8 row; recheck all columns",
+  "environment_policy": "existing preflighted runtime only; no dependency installation or version search; mismatch refuses before LP",
+  "environment_versions": {
+    "highs": "1.8.0",
+    "numpy": "2.3.5",
+    "python": "3.14.4",
+    "scipy": "1.16.3"
+  },
+  "eta_pair": [
+    1,
+    1
+  ],
+  "exact_dual_column_checks_maximum": 2938,
+  "existing_E6_PMF_decodes": 2,
+  "existing_baseline_matrix_row_checks": 880,
+  "existing_root_terminal_atom_distributions": 2,
+  "experiment_id": "wsp25-3b67-two-law-eta1-v1",
+  "failure_rule": "persist intents, completed solvers, partial PMFs and failed result; no automatic retry, policy replacement, budget increase, source change or hidden candidate",
+  "gamma": "1/4",
+  "inclusive_call_price": "1/100",
+  "information_contract": "same Markov action probabilities at same public state+exact cumulative fee; no observed law ID; no extra history",
+  "inherited_primary_upper_Q64": 76318651300390019,
+  "inherited_upper_use": "primary all-eta J upper minus its own q0 J bounds joint fixed-hinge gain; input result exact bytes pinned",
+  "inputs": {
+    "inherited_primary_result": {
+      "bytes": 15223,
+      "sha256": "acf14e97997e4e6533bda3a1da1ddcd8934d42231ed38246dce14278580a9d5e"
+    },
+    "potential_archive": {
+      "bytes": 558420,
+      "sha256": "1f1047404d620443fcb48187a2b91805dfbc7738c6092e2c426aaded19ff8f4a"
+    },
+    "potential_members": {
+      "FRACTIONS.private.json": {
+        "bytes": 799934,
+        "sha256": "fe048d7b238c89f2394a90fc69cd07d4b7e815a710c92c276371949d28353812"
+      },
+      "PRECHECK.json": {
+        "bytes": 1271,
+        "sha256": "584876310b9b9de9933e68257304e3ee87e6e1066403a07923b406dd697a17ec"
+      },
+      "RESULT.json": {
+        "bytes": 1599351,
+        "sha256": "850a5f7ed41b4406a67891c965b33e55e0d00c9128689e7dbf3ab0bacdca64bb"
+      }
+    },
+    "support_archive": {
+      "bytes": 727420,
+      "sha256": "fc1072463d66ab1a85eddde2353db431b0dc0f5c6756c58c92caec577cd31a94"
+    }
+  },
+  "lower_rule": "max(0,min exact final fixed-hinge gains); zero is the separate existing baseline, not a successful edited candidate",
+  "matrices": {
+    "equalities": 401,
+    "free_tau": 1,
+    "inequalities": 39,
+    "mass_row_rhs": 8,
+    "nonnegative_x": 1453,
+    "nonnegative_z": 15,
+    "order": [
+      "U11",
+      "L11"
+    ]
+  },
+  "new_original_law_graph_PMF_evaluations_maximum": 2,
+  "no_effects": {
+    "Actor_calls": 0,
+    "checkpoint_write": 0,
+    "gradient": 0,
+    "model_forward": 0,
+    "native": 0,
+    "new_worlds": 0,
+    "old_276_eta_sweep": 0,
+    "old_K32_or_159_update": 0,
+    "old_potential_diagnostic_rerun": 0
+  },
+  "nonzero_terminal_defects": 5,
+  "numerical_maximum_dispatches": 2,
+  "numerical_retries": 0,
+  "outputs": "raw scientific RESULT and Fraction dictionary; exact matrices; both raw solver arrays and status; complete proposal/final policy; 4x4 canonical PMF parts; phase and artifact manifests; private inputs remain private",
+  "parameter159_realizability_claim": false,
+  "physical_compute_price": "unknown",
+  "population_quality_claim": false,
+  "prior_design": {
+    "bytes": 10719,
+    "sha256": "5932538412a37a4e9f8ca01d246f54b615ec24e2c791ba674eac9e64eb27faca"
+  },
+  "production_adoption": false,
+  "proposal_rule": {
+    "before_evaluation": "persist full 396-row policy and exact Fraction dictionary",
+    "negative_x": "clip to zero only to define the policy; no primal feasibility claim",
+    "policies_maximum": 1,
+    "probability_denominator": 4294967296,
+    "rounding": "floor normalized exact binary64 ratios then largest remainder descending; action ID ascending for ties",
+    "source": "only L11 status0/success finite full x",
+    "zero_row": "SUBMIT0 action4"
+  },
+  "provider_selection": "Colab/Kaggle first when a compatible authorized free profile is available; otherwise parent must record bounded data-local existing-runtime fallback before dispatch",
+  "repair": {
+    "analytical_mixture_PMFS_maximum": 2,
+    "baseline": "root SUBMIT0 action4; terminates immediately; its own-law eta1 CVaR identity verified",
+    "continuation_unchanged": true,
+    "derived_final_policies_maximum": 1,
+    "final_root_u32_realizability_claim": false,
+    "gain_used_for_lambda_selection": false,
+    "graph_re_evaluations_for_final_policy": 0,
+    "rule": "single exact minimum of 1 and all nonnegative mean/hinge/calls bound ratios from both laws"
+  },
+  "resources": {
+    "CPU_affinity_count": 1,
+    "CPU_hard_seconds": 125,
+    "CPU_soft_seconds": 120,
+    "address_space_bytes": 1073741824,
+    "memory_request_bytes": 1073741824,
+    "nice_request": 19,
+    "output_file_bytes": 33554432,
+    "output_total_bytes": 134217728,
+    "rational_numerator_denominator_bits": 65536,
+    "supervisor_wall_seconds": 185,
+    "wall_seconds": 180
+  },
+  "schema": "hepta-two-law-fixed-eta1-protocol-v1",
+  "solver": {
+    "method": "highs-ds",
+    "options": {
+      "disp": true,
+      "dual_feasibility_tolerance": 1e-09,
+      "presolve": true,
+      "primal_feasibility_tolerance": 1e-09,
+      "threads": 1,
+      "time_limit": 30.0
+    },
+    "order": [
+      "U11",
+      "L11"
+    ]
+  },
+  "solver_float_result_is_proposal_only": true,
+  "sources": {
+    "PROOF_ADDENDUM.zh.md": {
+      "bytes": 8507,
+      "sha256": "68abae85a8ff75436cbe61f73d3ec93a83a70c1d902d187c413cf3f3ae996dfb"
+    },
+    "common.py": {
+      "bytes": 3948,
+      "sha256": "c52ca09a165461224340b1c8011caf2129b6d8f2ea053e1f1b54e1a8d35f4bdc"
+    },
+    "joint.py": {
+      "bytes": 19176,
+      "sha256": "0628ebc599ef5a66915e84ee6ff7edc0807e98d7f4913da6f75d7ae182b22a2d"
+    },
+    "reference/legacy_probability.py": {
+      "bytes": 45232,
+      "sha256": "3cfd20f6e31ba7ec4f6c59f91e0f9f5eaa291ce0033e614492309ab633d7f76b"
+    },
+    "run.py": {
+      "bytes": 18638,
+      "sha256": "ad3d50c586672c544dadd216d34744524975ab930f17ca687d426f01fca3861c"
+    }
+  },
+  "status_at_freeze": "awaiting_independent_static_review; zero numerical LPs and zero candidate PMFs",
+  "synthetic_backend_LPs": 0,
+  "upper_scope": "fixed eta=(1,1) hinge-constraint and hinge-objective common-policy problem only; not the full CVaR/all-eta optimum",
+  "world_scope": "one original development state+exact-fee DAG; both laws previously exposed"
+}

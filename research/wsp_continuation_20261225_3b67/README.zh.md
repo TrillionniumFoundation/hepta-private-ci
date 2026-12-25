@@ -24,11 +24,15 @@
 | `act_head_real_noop/` | 原环境72行真实ACT缓存逐字节重现；40行ACT仍20/40，推荐全部升级处理 | 0 encoder/BP/编辑；原温度与5/6阈值固定，七数组独立字节审计，无交易收益结论 |
 | `wsp4vla_record_replay/` | 固定官方表格全重算；592条记录独立配对审计，发现平均保持可掩盖个体损失 | 0模型/机器人/Agent新实验；保留全部8设置，不分发上游源码或CSV |
 | `f32_mcp_independent_audit/` | 原42f MCP F32档案独立核对：261文件、5产物、8分页、2次调用与9988B逆补丁恢复 | 只读原日志和数据库副本；0新增native/模型，不覆盖新源码或质量 |
-
 | `act64_geometry/` | 真实72缓存的精确PRICE秩32/ACT秩35/合并秩36；固定B的64维预算族排除20个原raw错误修复 | 两预算中心分别保留；条件F32与理想PRICE/推荐明确分开，0新模型 |
 | `act_variable_factor_bound/` | 扩至全部有限64A+2B仍排除旧预算目标；必要层预算约183倍才能可能修复任一原raw错误 | 必要非充分；额外精确层门与原gate交集、有限IEEE条件；0候选/BP |
-| `two_law_terminal_structure/` | 437边中432势等式精确成立、5个终端汇合精确失败；独立重构及终端缺陷上下界设计 | 不改两种law、不把微小残差置零、不声称共同策略不可能；LP设计尚未当作运行结果 |
+| `two_law_terminal_structure/` | 437边中432势等式精确成立、5个终端汇合精确失败；独立重构及终端缺陷上下界设计 | 不改两种law、不把微小残差置零、不声称共同策略不可能；本阶段仅诊断；后续运行见two_law_eta1_lp |
 | `pocket4_status/` | 12:44纽约只读刷新：RUNNING=0，当前段281失败/0quote，内存与窗口均不足 | 非原子三文件快照；未修改服务、权重或broker |
+
+| `act64_unbounded_response/` | 固定64坐标与非零反对称B、PRICE原理想响应保持时，三个全目标均有精确Farkas反证；原坐标独立重构通过 | 无半径限制仍不可满足全部目标；不推广至256维，不排除部分改善；PRICE漂移必要界限于ACT logit-gap |
+| `two_law_eta1_lp/` | 原两law的U11/L11两次LP完成；全1469列对偶复核，固定eta=(1,1)共同gain在[0,1.656e-14] | 反投影候选恰为根SUBMIT_0、实际gain=0；微小概率残差保留；不是全eta结果 |
+| `all_eta_readonly_screen/` | 原276项upper逐来源核验，primary仅eta=1存留，secondary仍192项 | 0新LP/DP/PMF；184项数值未解决由已验证Bellman上界排除，未把status当证明 |
+| `diagnosis_record_replay/` | 原629会话统计及4000次配对bootstrap逐字节重放；九模型Astra−Adam区间含0，约束迁移平均略高但repair-only选择0/15接受 | 82个上游文件固定身份，0新模型/BP/编辑；公开历史记录重放与本轮实测区分 |
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
 组合可能意外向上舍入而超预算。新策略 primary J 优于旧 support_safe，但 secondary J
@@ -39,7 +43,7 @@
 0 RUNNING、114 COMPLETED、2 FAILED；当时捕获段 187 FAILURE、0 QUOTE。
 12:44纽约再次读取仍无新训练或有效quote，详见 pocket4_status。权重检查已经完成；生产 HeptaTrader 的端到端能力改善尚未取得验证。
 
-公开 Git 保存程序、协议、摘要与获上游 MIT 授权的公开材料；私有 checkpoint、
+公开 Git 保存程序、协议、摘要与上游MIT/Apache-2.0许可的公开材料；私有 checkpoint、
 输入、完整 PMF、主机日志和云账号绑定保存在私有交付中。
 
 ## 来源
@@ -48,6 +52,7 @@
 - [Weight-Space Programming as Knowledge Editing，2026-12-22](https://arxiv.org/abs/2612.36214)
 - [Exploring Weight-Space Programming，2026-11-06](https://arxiv.org/abs/2611.09382)
 - [WSP4VLA，2026-12-24](https://arxiv.org/abs/2612.41035)
+- [From Diagnosis to Repair，2026-12-09](https://arxiv.org/abs/2612.14947)
 - [Hepta owned lease 实现](https://github.com/TrillionniumFoundation/Hepta/commit/5b486bb60da16f0444f8f894c1e6f792af6bf861)
 
-上述四篇论文均为预印本。论文结果、旧仓库结果和本轮新测量分别归属其来源。
+上述五篇论文均为预印本。论文结果、旧仓库结果和本轮新测量分别归属其来源。
