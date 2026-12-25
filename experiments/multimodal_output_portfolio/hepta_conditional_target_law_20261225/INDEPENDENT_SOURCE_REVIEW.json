@@ -1,0 +1,114 @@
+{
+  "additional_read_sources": {
+    "PROTOCOL.json": {
+      "bytes": 5017,
+      "sha256": "7af30270bcc1248f06d7318aaa70d41a6e007558ebd51930368579c09047e00d"
+    },
+    "conditional_dependencies.py": {
+      "bytes": 3224,
+      "sha256": "26e7cc67407c5cd296cc8856101cf4ca2d4c597be6117a90387e5d5b4463a51d"
+    },
+    "conditional_qualification_support.py": {
+      "bytes": 2576,
+      "sha256": "74c90ff92186d5c0d94b8e27cbb623f3458adea6fea894741992f41f9d820b01"
+    },
+    "qualification_full.py": {
+      "bytes": 10075,
+      "sha256": "d87fd77463fd996872cfc086639d4e5078da8d5eaf5410ea58e0caf2b962d097"
+    },
+    "qualification_laws.py": {
+      "bytes": 11651,
+      "sha256": "0a9370d96997063e58fa163afda4c76d775018bad88a50589b550b55dfee4974"
+    },
+    "qualification_terminal.py": {
+      "bytes": 7102,
+      "sha256": "b7280c6440d34bbdcb5ea20f7c6ae01cf9e032514143b92f37c72984f1b22805"
+    },
+    "verify_conditional_target.py": {
+      "bytes": 4405,
+      "sha256": "a5e823b99ca9954ecab09ef77a8a5319b7b9a36f2a8410ca273e9e6ddb5d5051"
+    }
+  },
+  "auxiliary_reference": {
+    "path": "/tmp/hepta_ndu_29c21622cfa1/source/experiments/multimodal_output_portfolio/hepta_innovation_ndu_20261225/innovation_objective.py",
+    "sha256": "f4c506331643cc0ca13c2402488b32c3a61c46898dcf9d73f9e9d303e13afb96"
+  },
+  "checks": [
+    {
+      "finding": "Each node integrates the joint target atom and categorical token once in log space before intermediate implicit recursion. The target posterior is the node-specific log-moment tilt, not the prior. No realized-target argument is accepted by forward.",
+      "topic": "joint Emit integration"
+    },
+    {
+      "finding": "For positive loss credit w, token logits use the categorical score with conditional denominator; image residual credit is w*lambda*(J-I)/64. The direct visible-copy term is accumulated per node. External law logits receive w*(lambda-beta)/eta; support images receive the negative full image-component cotangent. No extra derivative of reverse-mode credit is added.",
+      "topic": "terminal VJP"
+    },
+    {
+      "finding": "The fixed snapshot partial keeps numerical beta and support fixed. The separately admitted frozen map adds its visible-input logit chain plus copied-support chain. The map is not an optimizer block. Strict completion has zero visible residual at the base point; general-score fixtures are separately identified.",
+      "topic": "conditional versus total input derivative"
+    },
+    {
+      "finding": "All 20 complete QVI edge cotangents flow into their parent full states. Body, held input, action-driver, actor-state and fixed-preference derivatives accumulate before the sole initial pullback. Encoder input combines initial and held-input branches, then the direct copy branch. Missing raw-input coordinates are excluded.",
+      "topic": "shared physical reverse"
+    },
+    {
+      "finding": "Complete dynamic path work is 4+17*d, including the forced terminal actor; seven static schedules use 3+16*d and no actor fee. Target beta occurs once per final joint atom. Flat physical CE and recursive utility are reported separately. The external law provider has no measured runtime-cost claim.",
+      "topic": "law and fee accounting"
+    },
+    {
+      "finding": "Law snapshots are copied and content/input/source identities are checked before physical forward. Generated physical states, actor inputs and decoder outputs do not consume target-support values. Changing beta/support affects scoring only. Source identifiers are declarations, not posterior calibration or source-authenticity proofs.",
+      "topic": "information identity"
+    },
+    {
+      "finding": "For fixed image, minimizing the moment over the free token simplex is linear and attains a vertex. For fixed token law, the free missing-image loss has Hessian Id/64 + eta*Cov_lambda(I_missing)/4096. These are output-space statements, not convexity or global optimality of shared neural parameters.",
+      "topic": "terminal geometry"
+    },
+    {
+      "finding": "Source prospectively includes singleton all-gradient/static regression, duplicate/permuted supports, 21 independent physical replays, 112 central comparisons, prior/shared-copy/missing-law-chain negatives, joint-correlation and integration-order examples, and 15 preflight refusals. This review has not run any check or confirmed a numerical outcome.",
+      "topic": "qualification coverage by inspection"
+    }
+  ],
+  "conclusion": "No blocking formula, information-flow, cost, or adjoint-wiring issue identified in this read-only review.",
+  "limitations": [
+    "No scientific module imported or executed; numerical qualification remains required after source publication.",
+    "No benchmark, private media, actual unknown target, model fitting, validation selection, or confirmation data accessed.",
+    "Finite positive common-support declarations are not learned real conditional posteriors; possible real-data TV=1 and calibration/runtime-cost work remain open.",
+    "Hash/content checks provide exact declared-byte binding, not independent truth of the law source.",
+    "Numerical guards and fixed finite-direction checks do not constitute whole-IEEE or arbitrary-parameter proofs.",
+    "PLAN_ZH.md identity was verified but its full prose was not reread; this review covers the implementation and THEORY sections listed above."
+  ],
+  "model_imports": 0,
+  "primary_reviewed_sources": {
+    "THEORY_ZH.md": {
+      "bytes": 8573,
+      "sha256": "374785485f00e55626e1d83b2e58868a96cd1349d3e88cf163a6a0d5dc361373"
+    },
+    "conditional_adjoint.py": {
+      "bytes": 5464,
+      "sha256": "7baf693dc536f3fd326f1170cd5c341d96fb20b275000f3a6767c54b021f383c"
+    },
+    "conditional_core.py": {
+      "bytes": 3208,
+      "sha256": "f467d29d203efaaf3c88b275a2e467c48b904604b91f8ebd1c215bcf23ba2a9e"
+    },
+    "conditional_objective.py": {
+      "bytes": 7615,
+      "sha256": "6e75c6238aa9fefb78cf4551dbc6fcd2e4d3167fe71d9adef02abf0f9256d06b"
+    },
+    "conditional_terminal.py": {
+      "bytes": 3734,
+      "sha256": "d65f8be7248ce1ca3acda34d6c9349670e267ddf6767e94a56a1bfaec53ac185"
+    },
+    "target_law.py": {
+      "bytes": 7126,
+      "sha256": "47dabce34edb47b05869d7f8e59d8eebe9dfc3a7730c642dd1631d282f420c9d"
+    }
+  },
+  "private_media_reads": 0,
+  "remote_ref_mutations": 0,
+  "reviewer": "repo_audit",
+  "schema": "hepta.conditional-target-law.independent-read-only-review.v1",
+  "scientific_executions": 0,
+  "source_manifest_files_rehashed": 14,
+  "source_manifest_sha256": "d4b5d3b3d3eb6c8645bd9b977824763ae53f4afa635fc52323201adfac034fc9",
+  "source_mutations": 0
+}

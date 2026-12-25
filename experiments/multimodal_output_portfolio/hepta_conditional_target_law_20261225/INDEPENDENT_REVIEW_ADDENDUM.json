@@ -1,0 +1,40 @@
+{
+  "changed_files": {
+    "PROTOCOL.json": {
+      "bytes": 5091,
+      "sha256": "ad6091ef44678c4ed6e4571cc48e0055840b3858538cc296edd02cf44aee2225"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 9218,
+      "sha256": "e7a7c680503a4e29e44fb3131ea26a16d916f4b951073867539bfb2c7faecf30"
+    },
+    "conditional_adjoint.py": {
+      "bytes": 5852,
+      "sha256": "42799bbe0b5de82f4daf702fca156bd2a0db5f4f7e8780cf438a4541e581b647"
+    },
+    "qualification_laws.py": {
+      "bytes": 12183,
+      "sha256": "c90c97a3a1094dd19234d2623d47e6911ada5646315a61eabe535a8e78a1ef2f"
+    }
+  },
+  "conclusion": "The scoped identity gap is addressed by the inspected code. No new blocking issue identified in this narrow diff review; actual first qualification remains unexecuted.",
+  "current_manifest_sha256": "c9097bfa22146be0329c913b43b1b7ecc5ebadda1261c8e062c1bd404e97cbc4",
+  "limits": "These are runtime object identity guards, not immutability or integrity guarantees under arbitrary user mutation of the NumPy objects or cotangent container.",
+  "model_imports": 0,
+  "original_source_retained_at": "/tmp/hepta_ndu_29c21622cfa1/conditional_target_prefreeze_review_20261225/d4b5d3_original",
+  "previous_manifest_sha256": "d4b5d3b3d3eb6c8645bd9b977824763ae53f4afa635fc52323201adfac034fc9",
+  "previous_review_sha256": "b0d870aa82b318354a32f81ac0ac6e1e9d75ebad8119f5338d54d3bdfed2471a",
+  "private_media_reads": 0,
+  "reviewed_correction": [
+    "LawCotangents now stores the exact physical tree and the same partial-input array returned by that gradients invocation.",
+    "total_input_gradient validates profile, cotangent type, exact tree identity, exact law identity, same partial array identity, shape and finiteness before adding the external law-map branch.",
+    "The two added refusal fixtures cover another parameter tree sharing the same JointTargetLaw and a copied partial-input object. They are checked under the existing forbidden-physical-call spy.",
+    "The physical/terminal derivative formulas were not changed. The 112 planned central comparisons remain fixed; refusal cases change from 15 to 17.",
+    "All other ten manifest-listed source files are byte-identical to the preserved initial candidate."
+  ],
+  "reviewer": "repo_audit",
+  "root_discovered_issue": "The first implementation bound law cotangents to a JointTargetLaw object but two parameter trees can share that law. A partial-input cotangent from another reverse invocation could also satisfy the old shape/finite checks. The initial independent review did not identify this interface gap.",
+  "schema": "hepta.conditional-target-law.independent-read-only-review-addendum.v1",
+  "scientific_executions": 0,
+  "source_mutations_by_reviewer": 0
+}
