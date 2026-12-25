@@ -184,3 +184,12 @@
 - [配对首达的记忆分析](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/462148a7f86e82528c454a55c29c5e8b90ee5888/tools/hcsn/paired_renewal_20261225/MEMORY_ZH.md)在三个指定分支上比较了隐式导数和完整时间反传，最大差低于 2.10×10⁻¹²。第四组目标速率 .2 和 .8 在其共用驱动约束下不可达。强制端点拟合之前应验证动力学允许的可达集合。这个例子没有证明全模态语义目标可逆。
 - [七类细胞的共享读取方案](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68d5180bbc9602e38489528eb76b3cc565b6a800/research/seven_cell_20261224/DISTANCE_PLAN_ZH.md)在已知结果的 25 个任务上分开考察 L1、平方 L2 与联合读取。与本次的双预测执行类似，能重用哪部分计算要由真实物理读取和交付一致性决定。已见任务的成本比较不能替代未见人群的效用检验。
 - 同次读取的 hx-encoder 仍在第十四次列出的 112f915f。其他分支的更新没有写入本实验的模型、评估人群或 HIA 版本。未在同一安装上验证从普通 agentd 入口接受真实四模态请求到更新、独立评价、发布和冷恢复的全程。
+
+## 第十六次增量核对
+
+12 月 25 日 08:48 UTC 再列出 5,917 个远端分支头。主干仍为 c85ff8b89a7111f5deb37e0c42434ab78dac2026。回读本研究的 [8ed1e6b4](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8ed1e6b4d6320ca58f268e8a25a6bb293c2d20d9)，相对主干有 1,470 个变更文件，git diff --check 无报告。这个数目描述分支可达树的差异。列出所有分支头不表示已逐行审阅全部分支。公开重放已扩展到 [ORIGIN](ORIGIN_ZH.md)，在临时独立目录通过。首次复算临时目录太浅，历史检查器要求第四级父目录，入口改为重现仓库层级。没有删除历史检查。
+
+- [完成控制 103](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bbd409b17bd0ae4f924c9b0de57190b8da3f815f/research/ndu_completion_20261219/continuation_103/ROOT_RECOVERY_INDEX_103.json)报告同域 F64 的两个 600 步固定优化器结果。根值从 0.342642 到 0.388255 和 0.390154。该记录的适用范围有限，另记载了 worker V2 进入用例前的权限失败，后来的定向检查需单独核实。不能将其用于填补本分支的跨语料净效用或普通用户路径。
+- [多次写入和终点监督](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8580cefb8acb152908b135e833549afb3eb91bc0/tools/hcsn/paired_renewal_20261225/active/LATENT_ZH.md)把事件条件均值、概率输入的真实神经元和已知隐变量时的神经元区分开。[稳健写入](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8580cefb8acb152908b135e833549afb3eb91bc0/tools/hcsn/paired_renewal_20261225/active/ROBUST_ZH.md)在给定噪声和增益约束下得到 5 或 6 帧的最短保证时间。本分支的读出时点仍在不同的四期信息树，直接把后验均值输入非线性神经元无法沿用这些保证。
+- [七类职责的实际宿主入口](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67d60bd333cf990ed88b9ddbc49ddf8d1c2600d4/research/seven_cell_robust_credit/AGENTD.md)使用显式配置的所有者和证据适配器。[购买回执测试](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67d60bd333cf990ed88b9ddbc49ddf8d1c2600d4/codex-rs/hepta-agentd/tests/support/learning_orders.rs)按四个子进程共处理 84 个二值购买动作。收到确认后才允许交出额外数值。测试使用本地模拟响应、受控证据和独立于线上服务的存储。
+- 为准确复核，单独固定 67d60bd333cf990ed88b9ddbc49ddf8d1c2600d4 的 codex-rs 目录树 5d0eb61f2a37862444abac5d958e1bda7d95ca2b。相对主干，20 项在 hepta-agentd，91 项在 hepta-neuron。主干没有该版 learning_runtime.rs 或 learning_fit.rs。隔离副本按 Git 对象和模式验证了全部 10,511 项，首次缺失 14 项从同一提交补齐。Cargo.lock 相同这一项无法说明源码相同。没有替换主干、他人目录、安装版本或默认请求的路由。
