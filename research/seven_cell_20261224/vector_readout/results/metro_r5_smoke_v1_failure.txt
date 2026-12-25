@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/c484f44224cd/c484_runtime_artifacts/checkouts/seven-cell-work/research/seven_cell_20261224/vector_readout/experiment_metro_r5.py", line 108, in <module>
+    sys.exit(run(parser.parse_args()))
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/c484f44224cd/c484_runtime_artifacts/checkouts/seven-cell-work/research/seven_cell_20261224/vector_readout/experiment_metro_r5.py", line 94, in run
+    return scientific_run(rows, clock, bounds, ends, args, out, reader, progress, timings, started)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/c484f44224cd/c484_runtime_artifacts/checkouts/seven-cell-work/research/seven_cell_20261224/vector_readout/metro_r5_science.py", line 70, in scientific_run
+    scores, raw, reference, check = checked_forward(reader, weights, matrices[arm][part])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/c484f44224cd/c484_runtime_artifacts/checkouts/seven-cell-work/research/seven_cell_20261224/vector_readout/metro_r5_analysis.py", line 28, in checked_forward
+    allowed += 64 * np.finfo(float).eps * (np.abs(raw) + np.abs(reference) + 1)
+ValueError: non-broadcastable output operand with shape (798,1) doesn't match the broadcast shape (798,2)
