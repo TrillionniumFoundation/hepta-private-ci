@@ -68,7 +68,12 @@ def interface(obj, host=False):
         raise ValueError("object build mismatch")
     with TemporaryDirectory() as td:
         so = Path(td) / "renewal.so"
-        src = [str(Path(__file__).with_suffix(".cpp"))] if host else []
+        cpp = (
+            Path(__file__).with_name("renewal_guard.cpp")
+            if host == "guard"
+            else Path(__file__).with_suffix(".cpp")
+        )
+        src = [str(cpp)] if host else []
         subprocess.run(
             [
                 "c++",
