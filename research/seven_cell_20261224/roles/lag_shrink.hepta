@@ -1,0 +1,28 @@
+hia-asm.v1 hepta.hia.program.v8 lag_shrink
+exports(lag_shrink)
+fn lag_shrink(word:u64,parent:u64) -> (u64) effects(trap) entry(entry)
+block entry(word:u64,parent:u64)
+  mask:u64 = const() {"value":65535}
+  bits:u64 = const() {"value":16}
+  scale:u64 = const() {"value":1048576}
+  n:u64 = bit.and(word,mask)
+  s:u64 = int.shr.checked(word,bits)
+  a:bool = compare.le(s,n)
+  b:bool = compare.le(parent,scale)
+  valid:bool = bool.and(a,b)
+  branch valid fraction(n,s,parent,scale) reject()
+block fraction(total:u64,hits:u64,prior:u64,unit:u64)
+  strength:u64 = const() {"value":32}
+  two:u64 = const() {"value":2}
+  x:u64 = int.mul.checked(hits,unit)
+  y:u64 = int.mul.checked(prior,strength)
+  sum:u64 = int.add.checked(x,y)
+  den:u64 = int.add.checked(total,strength)
+  half:u64 = int.div.checked(den,two)
+  rounded:u64 = int.add.checked(sum,half)
+  value:u64 = int.div.checked(rounded,den)
+  ret(value)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

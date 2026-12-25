@@ -16,6 +16,8 @@ mod scoring;
 use scoring::*;
 #[path = "intelligence_sparse_mem_boundary_tests.rs"]
 mod boundaries;
+#[path = "intelligence_forecast_tests.rs"]
+mod forecast;
 #[path = "intelligence_sparse_mem_native_qualification.rs"]
 #[cfg(target_os = "linux")]
 mod native_qualification;

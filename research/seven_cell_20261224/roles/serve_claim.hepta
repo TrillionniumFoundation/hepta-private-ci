@@ -1,0 +1,39 @@
+hia-asm.v1 hepta.hia.program.v8 serve_claim
+exports(serve_claim)
+fn serve_claim(cursor:u64,index:u64,request:u64,cap:u64) -> (u64) effects(trap) entry(entry)
+block entry(cursor:u64,index:u64,request:u64,cap:u64)
+  max:u64 = const() {"value":4096}
+  bits:u64 = const() {"value":13}
+  mask:u64 = const() {"value":8191}
+  zero:u64 = const() {"value":0}
+  paidword:u64 = const() {"value":59}
+  actual:u64 = int.shr.checked(cursor,bits)
+  previous:u64 = bit.and(cursor,mask)
+  a:bool = compare.lt(index,max)
+  b:bool = compare.eq(actual,index)
+  c:bool = compare.le(previous,index)
+  d:bool = compare.le(cap,max)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  good:bool = bool.and(ab,cd)
+  paid:bool = compare.eq(request,paidword)
+  free:bool = compare.eq(request,zero)
+  known:bool = bool.or(paid,free)
+  ok:bool = bool.and(good,known)
+  branch ok debit(cursor,previous,paid,cap) bad()
+block debit(state:u64,old:u64,take:bool,quota:u64)
+  unit:u64 = const() {"value":1}
+  nil:u64 = const() {"value":0}
+  step:u64 = const() {"value":8192}
+  delta:u64 = select(take,unit,nil)
+  used:u64 = int.add.checked(old,delta)
+  within:bool = compare.le(used,quota)
+  increment:u64 = int.add.checked(step,delta)
+  result:u64 = int.add.checked(state,increment)
+  branch within accept(result) bad()
+block accept(value:u64)
+  ret(value)
+block bad()
+  error:u64 = const() {"value":67108864}
+  ret(error)
+end

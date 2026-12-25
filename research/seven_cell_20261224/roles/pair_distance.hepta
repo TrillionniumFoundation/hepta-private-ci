@@ -1,0 +1,78 @@
+hia-asm.v1 hepta.hia.program.v8 pair_distance
+exports(pair_distance)
+fn pair_distance(state:u64,left:u64,right:u64,length:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,left:u64,right:u64,length:u64)
+  span:u64 = const() {"value":48}
+  five:u64 = const() {"value":5}
+  one:u64 = const() {"value":1}
+  used:u64 = int.shr.checked(state,span)
+  a:bool = compare.le(used,span)
+  b:bool = compare.le(length,five)
+  c:bool = compare.ge(length,one)
+  bc:bool = bool.and(b,c)
+  ok:bool = bool.and(a,bc)
+  branch ok decode(state,left,right,length,used) reject()
+block decode(s:u64,x:u64,y:u64,n:u64,k:u64)
+  limit:u64 = const() {"value":48}
+  twelve:u64 = const() {"value":12}
+  lo:u64 = const() {"value":262143}
+  hi:u64 = const() {"value":1073741823}
+  shift:u64 = const() {"value":18}
+  mask:u64 = const() {"value":4095}
+  base:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  l1:u64 = bit.and(s,lo)
+  top:u64 = int.shr.checked(s,shift)
+  l2:u64 = bit.and(top,hi)
+  total:u64 = int.add.checked(k,n)
+  bits:u64 = int.mul.checked(n,twelve)
+  bound:u64 = int.shl.checked(base,bits)
+  any:u64 = bit.or(x,y)
+  absmax:u64 = int.mul.checked(k,mask)
+  sqmax:u64 = int.mul.checked(l1,mask)
+  mean:u64 = int.mul.checked(l2,k)
+  square:u64 = int.mul.checked(l1,l1)
+  sum:u64 = int.add.checked(l1,l2)
+  odd:u64 = bit.and(sum,base)
+  fit:bool = compare.le(total,limit)
+  compact:bool = compare.lt(any,bound)
+  low:bool = compare.le(l1,absmax)
+  high:bool = compare.le(l2,sqmax)
+  order:bool = compare.le(l1,l2)
+  cs:bool = compare.le(square,mean)
+  same:bool = compare.eq(odd,zero)
+  size:bool = bool.and(fit,compact)
+  domain:bool = bool.and(low,high)
+  ordered:bool = bool.and(order,cs)
+  limits:bool = bool.and(size,domain)
+  feasible:bool = bool.and(ordered,same)
+  valid:bool = bool.and(limits,feasible)
+  branch valid accumulate(s,x,y,n) reject()
+block accumulate(word:u64,u:u64,v:u64,count:u64)
+  field:u64 = const() {"value":4095}
+  stride:u64 = const() {"value":281474976710656}
+  width:u64 = const() {"value":12}
+  offset:u64 = const() {"value":18}
+  single:u64 = const() {"value":1}
+  p:u64 = bit.and(u,field)
+  q:u64 = bit.and(v,field)
+  ge:bool = compare.ge(p,q)
+  bigger:u64 = select(ge,p,q)
+  smaller:u64 = select(ge,q,p)
+  diff:u64 = int.sub.checked(bigger,smaller)
+  value:u64 = int.mul.checked(diff,diff)
+  wide:u64 = int.shl.checked(value,offset)
+  both:u64 = bit.or(wide,diff)
+  increment:u64 = bit.or(both,stride)
+  next:u64 = int.add.checked(word,increment)
+  us:u64 = int.shr.checked(u,width)
+  vs:u64 = int.shr.checked(v,width)
+  rest:u64 = int.sub.checked(count,single)
+  endnow:bool = compare.eq(count,single)
+  branch endnow seal(next) accumulate(next,us,vs,rest)
+block seal(result:u64)
+  ret(result)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end

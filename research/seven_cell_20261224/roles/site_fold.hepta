@@ -1,0 +1,21 @@
+hia-asm.v1 hepta.hia.program.v8 site_fold
+exports(site_fold)
+fn site_fold(direct:u64,edge:u64,previous:u64) -> (u64) effects(trap) entry(entry)
+block entry(direct:u64,edge:u64,previous:u64)
+  cap:u64 = const() {"value":33554432}
+  a:bool = compare.le(direct,cap)
+  b:bool = compare.le(edge,cap)
+  c:bool = compare.le(previous,cap)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,c)
+  branch ok compute(direct,edge,previous,cap) reject()
+block compute(x:u64,y:u64,z:u64,k:u64)
+  doubled:u64 = int.add.checked(x,x)
+  top:u64 = int.add.checked(doubled,y)
+  tail:u64 = int.sub.checked(k,z)
+  out:u64 = int.add.checked(top,tail)
+  ret(out)
+block reject()
+  error:u64 = const() {"value":576460752303423489}
+  ret(error)
+end

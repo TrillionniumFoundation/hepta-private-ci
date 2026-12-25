@@ -2,7 +2,6 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 
-use codex_hepta_automation::AUTOMATION_OPERATION_DESTINATION;
 use codex_hepta_automation::AutomationError;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_automation::AutomationTask;
@@ -12,8 +11,9 @@ use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::SignedFinalUseGrant;
 use codex_hepta_operations::DispatchEffect;
 use codex_hepta_operations::DurableOperationError;
+use codex_hepta_operations::DurableOperationIntentV1;
 use codex_hepta_operations::DurableOperationStore;
-use codex_hepta_operations::OperationIntentV1;
+use codex_hepta_operations::MAX_DURABLE_CLAIM_BATCH;
 use codex_hepta_operations::ReconciliationOutcome;
 use codex_hepta_operations::ReconciliationReceiptV1;
 use codex_hepta_types::Digest32;
@@ -27,7 +27,6 @@ const CLAIM_LEASE: Duration = Duration::from_secs(30);
 const QUEUE_RETRY: Duration = Duration::from_millis(50);
 const DISPATCH_DOMAIN: &[u8] = b"hepta.agentd.automation-owner-queue-dispatch.v1\0";
 const ACK_DOMAIN: &[u8] = b"hepta.agentd.automation-owner-queue-ack.v1\0";
-const NOT_APPLIED_DOMAIN: &[u8] = b"hepta.agentd.automation-owner-queue-not-applied.v1\0";
 const QUARANTINE_DOMAIN: &[u8] = b"hepta.agentd.automation-owner-queue-quarantined.v1\0";
 
 /// Independent grant source. Implementations may talk to an external issuer or
@@ -36,7 +35,7 @@ const QUARANTINE_DOMAIN: &[u8] = b"hepta.agentd.automation-owner-queue-quarantin
 pub trait AutomationGrantProvider: Send + Sync {
     fn signed_grant(
         &self,
-        intent: &OperationIntentV1,
+        intent: &DurableOperationIntentV1,
     ) -> Result<SignedFinalUseGrant, AgentdOperationsError>;
 }
 
@@ -69,7 +68,7 @@ pub struct AgentdOperationsHost {
 }
 
 struct AutomationApplyRequest {
-    operation: OperationIntentV1,
+    operation: DurableOperationIntentV1,
     draft: AutomationTaskDraft,
     response: oneshot::Sender<Result<AutomationTask, AgentdOperationsError>>,
 }
@@ -218,7 +217,7 @@ async fn apply_and_reconcile(
     automation: &AutomationStore,
     observer_id: &StableId,
     generation: Generation,
-    operation: &OperationIntentV1,
+    operation: &DurableOperationIntentV1,
     draft: &AutomationTaskDraft,
 ) -> Result<AutomationTask, AgentdOperationsError> {
     match automation
@@ -241,41 +240,35 @@ async fn apply_and_reconcile(
                     source
                         .reconcile_destination_receipt(&receipt, observer_id.clone(), generation)
                         .await?;
-                    if let Some(task_id) = task_id_from_operation(operation) {
-                        if let Some(task) = automation.task(task_id).await? {
-                            return Ok(task);
-                        }
+                    if let Some(task_id) = task_id_from_operation(operation)
+                        && let Some(task) = automation.task(task_id).await?
+                    {
+                        return Ok(task);
                     }
                 }
                 Ok(None) => {
-                    let outcome = if matches!(
+                    if matches!(
                         error,
                         AutomationError::Invalid
                             | AutomationError::AccessDenied
                             | AutomationError::Conflict
                             | AutomationError::Corrupt
                     ) {
-                        ReconciliationOutcome::Quarantined
-                    } else {
-                        ReconciliationOutcome::NotApplied
-                    };
-                    let evidence_digest = match outcome {
-                        ReconciliationOutcome::Quarantined => Digest32::of_bytes(QUARANTINE_DOMAIN),
-                        ReconciliationOutcome::NotApplied => Digest32::of_bytes(NOT_APPLIED_DOMAIN),
-                        ReconciliationOutcome::Applied => unreachable!(),
-                    };
-                    source
-                        .observe_terminal(
-                            &operation.scope_id,
-                            &operation.operation_id,
-                            &ReconciliationReceiptV1 {
-                                outcome,
-                                evidence_digest,
-                                observer_id: observer_id.clone(),
-                                observer_generation: generation,
-                            },
-                        )
-                        .await?;
+                        source
+                            .observe_terminal(
+                                &operation.scope_id,
+                                &operation.operation_id,
+                                &ReconciliationReceiptV1 {
+                                    outcome: ReconciliationOutcome::Quarantined,
+                                    evidence_digest: Digest32::of_bytes(QUARANTINE_DOMAIN),
+                                    observer_id: observer_id.clone(),
+                                    observer_generation: generation,
+                                },
+                            )
+                            .await?;
+                    }
+                    // A fenced or unavailable writer cannot attest to all writers.
+                    // Leave an ambiguous dispatch for the destination owner to reconcile.
                 }
                 Err(_) => {
                     // Observation itself is unavailable. Leave the source row
@@ -293,50 +286,25 @@ async fn reconcile_reopened_operations(
     observer_id: &StableId,
     generation: Generation,
 ) -> Result<(), AgentdOperationsError> {
-    let destination = StableId::new(AUTOMATION_OPERATION_DESTINATION)
-        .map_err(|error| AgentdOperationsError::Grant(error.to_string()))?;
+    let mut after = None;
     loop {
-        let unsettled = source.unsettled_operations(&destination, 256).await?;
-        if unsettled.is_empty() {
+        let page = automation
+            .reconcile_task_operation_page(
+                source,
+                observer_id,
+                generation,
+                after.as_ref(),
+                MAX_DURABLE_CLAIM_BATCH,
+            )
+            .await?;
+        let Some(next) = page.next_after else {
             return Ok(());
-        }
-        for record in &unsettled {
-            let record = source
-                .adopt_unsettled_generation(
-                    &record.intent.scope_id,
-                    &record.intent.operation_id,
-                    generation,
-                )
-                .await?;
-            match automation.observe_task_operation(&record.intent).await? {
-                Some(receipt) => {
-                    source
-                        .reconcile_destination_receipt(&receipt, observer_id.clone(), generation)
-                        .await?;
-                }
-                None => {
-                    source
-                        .observe_terminal(
-                            &record.intent.scope_id,
-                            &record.intent.operation_id,
-                            &ReconciliationReceiptV1 {
-                                outcome: ReconciliationOutcome::NotApplied,
-                                evidence_digest: Digest32::of_bytes(NOT_APPLIED_DOMAIN),
-                                observer_id: observer_id.clone(),
-                                observer_generation: generation,
-                            },
-                        )
-                        .await?;
-                }
-            }
-        }
-        if unsettled.len() < 256 {
-            return Ok(());
-        }
+        };
+        after = Some(next);
     }
 }
 
-fn queue_digest(domain: &[u8], intent: &OperationIntentV1, fence: u64) -> Digest32 {
+fn queue_digest(domain: &[u8], intent: &DurableOperationIntentV1, fence: u64) -> Digest32 {
     let mut bytes = domain.to_vec();
     bytes.extend_from_slice(intent.semantic_digest().as_array());
     bytes.extend_from_slice(&fence.to_be_bytes());
@@ -344,7 +312,7 @@ fn queue_digest(domain: &[u8], intent: &OperationIntentV1, fence: u64) -> Digest
 }
 
 fn task_id_from_operation(
-    operation: &OperationIntentV1,
+    operation: &DurableOperationIntentV1,
 ) -> Option<codex_hepta_automation::AutomationTaskId> {
     let value = operation.operation_id.as_str();
     let raw = value.strip_prefix("automation.task.create:")?;

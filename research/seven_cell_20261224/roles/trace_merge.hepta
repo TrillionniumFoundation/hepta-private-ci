@@ -1,0 +1,49 @@
+hia-asm.v1 hepta.hia.program.v8 trace_merge
+exports(trace_merge)
+fn trace_merge(left:u64,right:u64,mode:u64,first:u64,second:u64) -> (u64) effects(trap) entry(entry)
+block entry(left:u64,right:u64,mode:u64,first:u64,second:u64)
+  cap:u64 = const() {"value":576460752303423488}
+  full:u64 = const() {"value":15}
+  zero:u64 = const() {"value":0}
+  two:u64 = const() {"value":2}
+  overlap:u64 = bit.and(first,second)
+  x:bool = compare.eq(overlap,zero)
+  a:bool = compare.gt(first,zero)
+  b:bool = compare.gt(second,zero)
+  c:bool = compare.le(first,full)
+  d:bool = compare.le(second,full)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  abcd:bool = bool.and(ab,cd)
+  disjoint:bool = bool.and(abcd,x)
+  l:bool = compare.le(left,cap)
+  r:bool = compare.le(right,cap)
+  k:bool = compare.le(mode,two)
+  lr:bool = bool.and(l,r)
+  safe:bool = bool.and(lr,k)
+  valid:bool = bool.and(safe,disjoint)
+  branch valid select_prior(left,right,mode,cap) reject()
+block select_prior(x1:u64,x2:u64,i:u64,lim:u64)
+  gram:u64 = const() {"value":17592186044416}
+  half:u64 = const() {"value":8796093022208}
+  z:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  squared:bool = compare.eq(i,z)
+  plus:bool = compare.eq(i,one)
+  small:u64 = select(plus,half,z)
+  prior:u64 = select(squared,gram,small)
+  good1:bool = compare.ge(x1,prior)
+  good2:bool = compare.ge(x2,prior)
+  both:bool = bool.and(good1,good2)
+  branch both combine(x1,x2,prior,lim) reject()
+block combine(v1:u64,v2:u64,init:u64,limit:u64)
+  raw:u64 = int.add.checked(v1,v2)
+  total:u64 = int.sub.checked(raw,init)
+  inside:bool = compare.le(total,limit)
+  branch inside done(total) reject()
+block done(v:u64)
+  ret(v)
+block reject()
+  error:u64 = const() {"value":576460752303423489}
+  ret(error)
+end

@@ -1,0 +1,30 @@
+hia-asm.v1 hepta.hia.program.v8 lag_code
+exports(lag_code)
+fn lag_code(previous:u64,current:u64) -> (u64) effects(trap) entry(entry)
+block entry(previous:u64,current:u64)
+  na:u64 = const() {"value":10000001}
+  a:bool = compare.le(previous,na)
+  b:bool = compare.le(current,na)
+  valid:bool = bool.and(a,b)
+  branch valid classify(previous,current,na) reject()
+block classify(prev:u64,now:u64,missing:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  distance:u64 = const() {"value":5000}
+  ap:bool = compare.eq(prev,missing)
+  bp:bool = compare.eq(now,missing)
+  absent:bool = bool.or(ap,bp)
+  newer:u64 = int.add.checked(now,distance)
+  older:u64 = int.add.checked(prev,distance)
+  down:bool = compare.ge(prev,newer)
+  up:bool = compare.ge(now,older)
+  other:u64 = select(up,two,one)
+  known:u64 = select(down,zero,other)
+  result:u64 = select(absent,three,known)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
