@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.rust-floor400.review-byte-binding.v1",
+  "source_manifest_sha256": "e02e89a99278e0b4a48a7dea3dcc88108180f62791adb291222507312ab3f274",
+  "independent_review_original_sha256": "0174de82907c3c290e81597348dd4204068941b97e20a0116e6f106dba37f63c",
+  "binding_author": "runtime_hia",
+  "this_binding_is_not_an_additional_independent_review": true,
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_qvi_floor400_probe.rs",
+      "current_bytes": 6804,
+      "current_sha256": "b8e54100019addc79bffd1d578adf2c61cb7a8fbd79f2f29b985e47d0f6d79ca",
+      "original_review_sha256": "b8e54100019addc79bffd1d578adf2c61cb7a8fbd79f2f29b985e47d0f6d79ca",
+      "unchanged": true,
+      "normalization_if_changed": null
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_floor400.rs",
+      "current_bytes": 12380,
+      "current_sha256": "1caea8430cf6de9d7f06ab83f27fd573b8732195cb40fe02275481d9f6c27f40",
+      "original_review_sha256": "1caea8430cf6de9d7f06ab83f27fd573b8732195cb40fe02275481d9f6c27f40",
+      "unchanged": true,
+      "normalization_if_changed": null
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_floor400_contract.rs",
+      "current_bytes": 5327,
+      "current_sha256": "de19d7566c36bb1f57f90c6918589837705391326a6cc65a0ada6ce6a1e1170d",
+      "original_review_sha256": "de19d7566c36bb1f57f90c6918589837705391326a6cc65a0ada6ce6a1e1170d",
+      "unchanged": true,
+      "normalization_if_changed": null
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_floor400_ledger.rs",
+      "current_bytes": 1332,
+      "current_sha256": "e4a88b7578ef141106779b6684b4544ea04b3503b1f63b92b5711564bbe7c080",
+      "original_review_sha256": "e4a88b7578ef141106779b6684b4544ea04b3503b1f63b92b5711564bbe7c080",
+      "unchanged": true,
+      "normalization_if_changed": null
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_floor400_model.rs",
+      "current_bytes": 4600,
+      "current_sha256": "922b682df8a9cacb4d6419355250be0ca5181e09a7bbf2474c38bf23394f6fdd",
+      "original_review_sha256": "922b682df8a9cacb4d6419355250be0ca5181e09a7bbf2474c38bf23394f6fdd",
+      "unchanged": true,
+      "normalization_if_changed": null
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_floor400_session.rs",
+      "current_bytes": 1226,
+      "current_sha256": "49acd6e5a087afa02662c20c4cf2086eb73244b2a5ecee9d762580eccebec1c4",
+      "original_review_sha256": "5fb3468af9ea088140541ee720869e5c24eee5647d7fd873d6be319d45fd5c5a",
+      "unchanged": false,
+      "normalization_if_changed": "remove only the two new exact parameter-name comments"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_floor400_tests.rs",
+      "current_bytes": 9567,
+      "current_sha256": "eb96854bd936559f14b46f671a4d63d735cf387fed2bb7675e790990b1cec440",
+      "original_review_sha256": "eb96854bd936559f14b46f671a4d63d735cf387fed2bb7675e790990b1cec440",
+      "unchanged": true,
+      "normalization_if_changed": null
+    }
+  ],
+  "new_unit_test_names": [
+    "floor400_emit_uses_one_real_initialization_and_head",
+    "floor400_two_refinements_keep_one_carry_and_force_paid_terminal",
+    "floor400_unknown_observation_is_paid_before_native_issue",
+    "floor400_cross_owner_and_bad_variates_reject_before_physics",
+    "floor400_bad_quote_retains_current_return_without_refinement",
+    "floor400_prior_reply_cannot_advance_a_later_generation",
+    "floor400_same_bytes_different_owners_reject_reply_reuse",
+    "floor400_transport_failure_consumes_pending_budget_without_work_replay",
+    "floor400_rollback_keeps_entered_tick_cost_and_last_committed_state"
+  ],
+  "initial_content_only_draft_full_hash_not_captured": true,
+  "os_namespace_contract": "exec-created resident Rust process, no fork after namespace initialization",
+  "new_compiles": 0,
+  "new_tests": 0,
+  "model_calls": 0,
+  "hia_calls": 0
+}
