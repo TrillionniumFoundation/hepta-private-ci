@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.native35.Root-requests.v1",
+  "actual": {
+    "unit29": null,
+    "cli6": null
+  },
+  "stages": {
+    "unit29": {
+      "status": "source_ready_for_Root_review_not_dispatched",
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v1/run_native35.py",
+          "--stage",
+          "unit29",
+          "--source-freeze-sha256",
+          "37e2ad97ea2a22b74ec7cc6b195aab4bac63610439e97494cc0075ce0465df74",
+          "--authority-sha256",
+          "ROOT_FILLED_ACTUAL_AUTH_SHA256"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v1",
+        "timeout_seconds": 1800,
+        "memory_max_bytes": 8589934592,
+        "cpu_quota_percent": 200,
+        "idempotency_key": "ndu-native35-unit29-282018167c22-v1"
+      },
+      "required_actual_fields": [],
+      "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v1"
+    },
+    "cli6": {
+      "status": "requires_closed_unit29_actual_and_three_pins",
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v1/run_native35.py",
+          "--stage",
+          "cli6",
+          "--source-freeze-sha256",
+          "37e2ad97ea2a22b74ec7cc6b195aab4bac63610439e97494cc0075ce0465df74",
+          "--authority-sha256",
+          "ROOT_FILLED_ACTUAL_AUTH_SHA256"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v1",
+        "timeout_seconds": 600,
+        "memory_max_bytes": 8589934592,
+        "cpu_quota_percent": 200,
+        "idempotency_key": "ndu-native35-cli6-282018167c22-v1"
+      },
+      "required_actual_fields": [
+        "unit29.result",
+        "unit29.tree",
+        "unit29.H"
+      ],
+      "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v1"
+    }
+  }
+}

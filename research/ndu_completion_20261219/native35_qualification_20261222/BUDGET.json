@@ -1,0 +1,181 @@
+{
+  "schema": "hepta.native35.work-contract.v1",
+  "status": "source_only",
+  "same_original_owner": true,
+  "stages": {
+    "unit29": {
+      "status": "source_ready_for_Root_review_not_dispatched",
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v1/run_native35.py",
+          "--stage",
+          "unit29",
+          "--source-freeze-sha256",
+          "37e2ad97ea2a22b74ec7cc6b195aab4bac63610439e97494cc0075ce0465df74",
+          "--authority-sha256",
+          "ROOT_FILLED_ACTUAL_AUTH_SHA256"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v1",
+        "timeout_seconds": 1800,
+        "memory_max_bytes": 8589934592,
+        "cpu_quota_percent": 200,
+        "idempotency_key": "ndu-native35-unit29-282018167c22-v1"
+      },
+      "required_actual_fields": [],
+      "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v1"
+    },
+    "cli6": {
+      "status": "requires_closed_unit29_actual_and_three_pins",
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v1/run_native35.py",
+          "--stage",
+          "cli6",
+          "--source-freeze-sha256",
+          "37e2ad97ea2a22b74ec7cc6b195aab4bac63610439e97494cc0075ce0465df74",
+          "--authority-sha256",
+          "ROOT_FILLED_ACTUAL_AUTH_SHA256"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v1",
+        "timeout_seconds": 600,
+        "memory_max_bytes": 8589934592,
+        "cpu_quota_percent": 200,
+        "idempotency_key": "ndu-native35-cli6-282018167c22-v1"
+      },
+      "required_actual_fields": [
+        "unit29.result",
+        "unit29.tree",
+        "unit29.H"
+      ],
+      "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v1"
+    }
+  },
+  "limits": {
+    "unit29": {
+      "H_seconds": 1800,
+      "memory_bytes": 8589934592,
+      "cpu_percent": 200,
+      "work_seconds": 1680,
+      "final_seconds": 1760,
+      "compile_seconds": 1500,
+      "list_seconds": 10,
+      "unit_group_seconds": 60,
+      "CLI_group_seconds": 180,
+      "compile_stream_bytes_each": 16777216,
+      "test_stream_bytes_each": 1048576,
+      "artifact_bytes_each": 536870912,
+      "artifact_bytes_total": 1073741824,
+      "read_bytes": 8589934592,
+      "read_calls": 200000,
+      "write_bytes": 1073741824,
+      "metadata_bytes": 8388608,
+      "output_bytes": 1073741824,
+      "output_files": 256,
+      "disk_total_bytes": 21474836480,
+      "disk_active_bytes": 12884901888,
+      "disk_minimum_free_bytes": 12884901888,
+      "bootstrap_bytes": 2097152,
+      "bootstrap_reads": 32
+    },
+    "cli6": {
+      "H_seconds": 600,
+      "memory_bytes": 8589934592,
+      "cpu_percent": 200,
+      "work_seconds": 540,
+      "final_seconds": 580,
+      "compile_seconds": 1500,
+      "list_seconds": 10,
+      "unit_group_seconds": 60,
+      "CLI_group_seconds": 180,
+      "compile_stream_bytes_each": 16777216,
+      "test_stream_bytes_each": 1048576,
+      "artifact_bytes_each": 536870912,
+      "artifact_bytes_total": 1073741824,
+      "read_bytes": 8589934592,
+      "read_calls": 200000,
+      "write_bytes": 1073741824,
+      "metadata_bytes": 8388608,
+      "output_bytes": 1073741824,
+      "output_files": 256,
+      "disk_total_bytes": 21474836480,
+      "disk_active_bytes": 12884901888,
+      "disk_minimum_free_bytes": 12884901888,
+      "bootstrap_bytes": 2097152,
+      "bootstrap_reads": 32
+    }
+  },
+  "source_install": {
+    "before": {
+      "files": 10461,
+      "bytes": 110392201
+    },
+    "after_predicted": {
+      "files": 10494,
+      "bytes": 110737394
+    },
+    "target_rows": 65,
+    "retain": 11,
+    "replace_including_audio_merge": 21,
+    "create": 33,
+    "writes": 54,
+    "candidate_bytes_written": 719819,
+    "old_artifact_backup_files": 4,
+    "old_artifact_backup_bytes": 546527462,
+    "all_target_before_and_after_hashes": true
+  },
+  "normal_unit_major_read_components": {
+    "new_artifact_hash_reads": 3221225472,
+    "old_artifact_backup_source_readback_and_inventory": 1639582386,
+    "compiler_object_bytes": 1454081612,
+    "cache_primary_and_pair_alias_bytes": 841638164,
+    "full_tree_hash_reads": 331866989,
+    "static_external_before_after": 25718032
+  },
+  "normal_unit_major_read_subtotal": 7514112655,
+  "read_headroom_for_source_parsing_tool_manifests_streams_receipts_output_metadata_and_failures": 1075821937,
+  "qualification": "This component sum is not a promise that all malformed or externally mutated paths reach completion. Every actual read/write remains bounded by the unchanged byte_inputs counters; command stdout reservations also reduce the shared read allowance.",
+  "bootstrap": {
+    "maximum_calls": 32,
+    "maximum_bytes": 2097152,
+    "new_payload_count": 8,
+    "new_payload_bytes": 1060814,
+    "old_module_count": 6,
+    "source_freeze_and_authority_first_reads": 2,
+    "normal_initial_calls": 16,
+    "first_read_all_bytes": true,
+    "final_source_pass_uses_original_bio_read_counter_not_bootstrap": true
+  },
+  "disk": {
+    "roots": 21,
+    "old_assets": 1,
+    "retained": 18,
+    "active": 2,
+    "minimum_free_is_current_observation_not_reservation": true,
+    "unchanged_cadence_ns": 10000000000,
+    "strict_retained_metadata": true,
+    "active_source_tree_has_separate_complete_SHA_gate": true,
+    "history_process_group_absent_false_preserved": true,
+    "unknown_cwd_diagnostics_not_absence_proof": true
+  },
+  "partial_failure": {
+    "first_error_preserved": true,
+    "no_rollback_of_installation_or_target": true,
+    "partial_output_inventory": true,
+    "Owner_full_argv_stdout_stderr_receipt": true,
+    "zero_skip_credit": true
+  },
+  "actual": {
+    "unit29": null,
+    "cli6": null
+  }
+}
