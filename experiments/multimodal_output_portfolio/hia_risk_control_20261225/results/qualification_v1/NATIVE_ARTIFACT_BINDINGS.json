@@ -1,0 +1,43 @@
+{
+  "schema": "hepta-hia-retained-artifact-consumer-boundary-v1",
+  "source_commit": "bb54ecc552673217187653f366c7cb8f9cb4c265",
+  "automatic_adoption": false,
+  "model_execution_in_this_qualification": false,
+  "requires_new_frozen_integration_qualification": true,
+  "host_abi": "Linux x86_64 LP64, SysV AMD64 scalar C ABI, under the retained caller and loader assumptions",
+  "route_quote": {
+    "relative_elf_path": "retained_artifacts/a-8b6218518afd4d2db9001537a7db56f0",
+    "elf_sha256": "9aabeeca8bb4e1efb6af1476ea54d8034329b9992abdac9f84704d0fa4689d2b",
+    "export": "route_quote",
+    "parameter_types": ["u8"],
+    "return_type": "u32",
+    "routes": ["Emit", "A", "B", "AA", "AB", "BA", "BB"],
+    "code": "route_index + 8 * critic_calls; critic_calls is exactly 0 or 1",
+    "fixed_cap": 39,
+    "fixed_critic_fee": 4,
+    "base_route_work": [3, 19, 19, 35, 35, 35, 35],
+    "packed_result": "charged_units + 256 * remaining_units",
+    "invalid_result": "4294967295",
+    "host_checks": [
+      "Reject invalid code or UINT32_MAX.",
+      "Independently recompute the complete route and fixed critic fee before consuming the quote.",
+      "Require charged_units + remaining_units == 39.",
+      "Bind the selected route to the exact model and the same single initialized Prepared400 owner.",
+      "After execution, compare actual initialization, refinement ticks, head calls and charged work with the admitted quote."
+    ],
+    "not_covered": ["checkpoint identity", "model semantics", "400-state storage", "other critic prices", "cap38 legacy actor contract"]
+  },
+  "finite_predicate": {
+    "relative_elf_path": "retained_artifacts/a-f7f504693b14481da4249d6ac5a73c04",
+    "elf_sha256": "72114c9f346f3ed6b45dac0aec1a0133bc7bfcf2db35f8d6e35787be6e03ce68",
+    "export": "finite_le",
+    "parameter_types": ["u64", "u64"],
+    "return_type": "u32",
+    "arguments": "Exact binary64 bit words for one observed feature and one frozen threshold; use bit-preserving conversion.",
+    "result_codes": {"0": "finite left > right", "1": "finite left <= right", "2": "either operand is NaN or infinity; reject"},
+    "zeros": "Both zero signs compare equal.",
+    "tree_integration": "A future frozen shallow tree may call this function once per actual visited decision node and must charge every call. This qualification did not execute a tree.",
+    "not_covered": ["F64 arithmetic", "15 by 6 critic projection", "feature extraction", "argmin", "full tree", "model or dataset dispatch"]
+  },
+  "prepared_owner_requirement": "A future additive native API must initialize once, expose only read-only root features, and consume the same non-clonable full400 owner for one checked complete route. Calling an existing API that initializes again does not satisfy this requirement."
+}
