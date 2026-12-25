@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.selected-leaf.shape-budget-tests.request.v1",
+  "source_only": true,
+  "executed": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-selected-leaf-shape-budget-tests-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-selected-leaf-shape-budget-tests-282018167c22-v1/source_v1/run_tests.py",
+      "6d45453814788214d916cbbf56a4ca797ce1aca6cc33356a34a085f9ecddcdc7"
+    ],
+    "timeout_seconds": 180,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-selected-leaf-shape-budget-eight-tests-282018167c22-v1"
+  },
+  "source_root": "/home/qian-qi/.cache/ndu-selected-leaf-shape-budget-tests-282018167c22-v1/source_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-selected-leaf-shape-budget-tests-282018167c22-v1/run_v1",
+  "source_freeze": {
+    "bytes": 1170,
+    "sha256": "6d45453814788214d916cbbf56a4ca797ce1aca6cc33356a34a085f9ecddcdc7",
+    "blob": "6f71710b5430ceedc33be53841700c61b0cf131a"
+  },
+  "actual_H": null,
+  "work_seconds": 150,
+  "final_post_stdout_seconds": 170,
+  "expected_test_names": [
+    "test_01_original_values_and_gradients_are_bit_identical",
+    "test_02_large_external_weight_is_rejected_before_forward",
+    "test_03_every_generator_parameter_shape_is_checked",
+    "test_04_missing_and_extra_generator_keys_are_rejected",
+    "test_05_actor_weight_and_bias_shapes_are_checked",
+    "test_06_parameter_and_module_types_are_closed",
+    "test_07_operation_reservation_precedes_call_and_preserves_partial_work",
+    "test_08_model_subclass_and_used_method_shadows_are_rejected"
+  ],
+  "expected_testsRun": 8,
+  "expected_failures": 0,
+  "expected_errors": 0,
+  "expected_skipped": 0,
+  "expected_expectedFailures": 0,
+  "expected_unexpectedSuccesses": 0,
+  "result_byte_cap": 4194304,
+  "manifest_fixed_construction_max_bytes": 512,
+  "output_files": [
+    "RESULT.json",
+    "MANIFEST.json"
+  ],
+  "stdout_stderr": "Complete original H streams, including unittest output on stderr; no subprocess or custom stream truncation.",
+  "prohibited": [
+    "checkpoint/training dataset reads",
+    "optimizer update",
+    "old common.runtime()",
+    "703-file or installed-tree requalification",
+    "automatic retry"
+  ],
+  "acceptance": [
+    "integer exit_code 0",
+    "complete/durable/terminal_confirmed true",
+    "both complete EOF streams and no timeout/cancel",
+    "RESULT passed and eight fixed named tests, all failure/error/skip categories empty; exact candidate/reference/rejection/operation/reverse ledger.",
+    "source and 14 critical identities checked before/after",
+    "complete two output files with actual SHA and original streams"
+  ],
+  "bounds_note": "150/170 checks are cooperative between operations. SIGALRM interrupts Python work; native calls that do not return to Python remain subject to the H180 hard limit. A post-RESULT failure is an overall H failure.",
+  "expected_registered_work": {
+    "candidate_calls": 35,
+    "candidate_completed": 1,
+    "candidate_rejected": 34,
+    "legacy_calls": 1,
+    "legacy_completed": 1,
+    "operation_units": 1,
+    "legacy_gate_only_calls": 1,
+    "reverse_calls": 2,
+    "candidate_attempted_mac": 65536,
+    "candidate_returned_mac": 65536,
+    "legacy_attempted_mac": 65536,
+    "legacy_returned_mac": 65536,
+    "unit_attempted_mac": 8192,
+    "unit_returned_mac": 4096,
+    "candidate_moment_exp": 10,
+    "legacy_moment_exp": 10
+  },
+  "scope": "Frozen synthetic public shape/budget regression only. Original twelve-case source/results remain historical; no new training, checkpoint or physical endpoint."
+}
