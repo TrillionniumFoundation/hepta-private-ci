@@ -20,12 +20,12 @@ def contexts(x, h=4):
         yield k
 
 
-def learn(x, y):
+def learn(x, y, order=4):
     # No crossings from the first sample to the last. All train substrings are counted.
     base = np.bincount(y, minlength=128) + 0.5
     base /= base.sum()
     counts = []
-    for i, k in enumerate(contexts(x)):
+    for i, k in enumerate(contexts(x, order)):
         words, idx = np.unique(k[i:], return_inverse=True)
         c = np.zeros((len(words), 128), dtype=np.int32)
         np.add.at(c, (idx, y[i:]), 1)
