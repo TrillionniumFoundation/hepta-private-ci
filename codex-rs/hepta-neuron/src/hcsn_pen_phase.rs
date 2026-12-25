@@ -4,8 +4,15 @@
 
 use std::error::Error as StdError;
 use std::fmt;
+use std::fs::File;
+use std::io;
+use std::io::Read;
+use std::io::Seek;
 
 use codex_hepta_types::Digest32;
+
+use crate::JournalError;
+use crate::journal_lock::LockedFile;
 
 const STEPS: usize = 8;
 const WIDTH: usize = 24;
@@ -28,6 +35,47 @@ pub enum HcsnPenPhaseErrorV1 {
     InputLength,
     Coordinate,
     Arithmetic,
+}
+
+/// Failure while reading a complete fixed-profile model from a host-owned file.
+/// Storage errors retain the existing nonblocking lock and I/O error semantics.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum HcsnPenPhaseFileErrorV1 {
+    Storage(JournalError),
+    Model(HcsnPenPhaseErrorV1),
+}
+
+impl fmt::Display for HcsnPenPhaseFileErrorV1 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "{self:?}")
+    }
+}
+
+impl StdError for HcsnPenPhaseFileErrorV1 {
+    fn source(&self) -> Option<&(dyn StdError + 'static)> {
+        match self {
+            Self::Storage(error) => Some(error),
+            Self::Model(error) => Some(error),
+        }
+    }
+}
+
+impl From<JournalError> for HcsnPenPhaseFileErrorV1 {
+    fn from(error: JournalError) -> Self {
+        Self::Storage(error)
+    }
+}
+
+impl From<io::Error> for HcsnPenPhaseFileErrorV1 {
+    fn from(error: io::Error) -> Self {
+        Self::Storage(error.into())
+    }
+}
+
+impl From<HcsnPenPhaseErrorV1> for HcsnPenPhaseFileErrorV1 {
+    fn from(error: HcsnPenPhaseErrorV1) -> Self {
+        Self::Model(error)
+    }
 }
 
 /// Ten class logits and the actual number of threshold crossings after resets.
@@ -78,6 +126,34 @@ fn softplus(x: f32) -> f32 {
 }
 
 impl HcsnPenPhaseV1 {
+    /// Read and decode one complete HCSNPD01 image from a fresh readable handle.
+    ///
+    /// The host opens the file and supplies an independently retained digest.
+    /// The existing shared nonblocking lock remains held through full decoding;
+    /// cloned/inherited handles and non-cooperating writers are not supported.
+    /// The fixed 10,664-byte length is checked before reading, followed by an
+    /// EOF probe and a second length check. No path, manifest or model is inferred.
+    /// All parameters, normalization and the table are owned on success, so the
+    /// file lock/handle can close before any prediction. No partial model escapes.
+    ///
+    /// This proves a local byte/codec binding, not current selection, training
+    /// quality or serving authority. Ordinary kernel I/O is not user-interruptible;
+    /// the caller owns its external execution budget and storage authorization.
+    pub fn load_file(file: File, expected: Digest32) -> Result<Self, HcsnPenPhaseFileErrorV1> {
+        let mut file = LockedFile::acquire_shared(file)?;
+        if file.metadata()?.len() != MODEL_BYTES as u64 {
+            return Err(HcsnPenPhaseErrorV1::ModelSize.into());
+        }
+        let mut bytes = [0_u8; MODEL_BYTES];
+        file.rewind()?;
+        file.read_exact(&mut bytes)?;
+        let mut beyond_end = [0_u8; 1];
+        if file.read(&mut beyond_end)? != 0 || file.metadata()?.len() != MODEL_BYTES as u64 {
+            return Err(HcsnPenPhaseErrorV1::ModelSize.into());
+        }
+        Ok(Self::load(&bytes, expected)?)
+    }
+
     /// Decode exactly 10,664 bytes using an independently retained artifact pin.
     pub fn load(bytes: &[u8], expected: Digest32) -> Result<Self, HcsnPenPhaseErrorV1> {
         if bytes.len() != MODEL_BYTES {
