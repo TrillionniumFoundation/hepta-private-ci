@@ -1,0 +1,350 @@
+--- a/a/source_v1/BUILD_AUTH.template.json
++++ b/b/source_v1/BUILD_AUTH.template.json
+@@ -1,5 +1,5 @@
+ {
++  "schema": "ndu.worker.build.authorization.v11",
+-  "schema": "ndu.worker.build.authorization.v10",
+   "source_freeze_sha256": null,
+   "retained_v2_H": {
+     "job_id": "1a2ac34f445-d253-24746",
+@@ -129,7 +129,7 @@
+     "bytes": 16192,
+     "sha256": "bab9f0ca809dd0ebe525e5a8983ffb0edf212450c29c5b3149d331a9373b6bbd"
+   },
++  "instruction": "Root fills only source_freeze_sha256, writes exact current authority and dispatches once. All actual r2/r3/v10/observation bindings are fixed; this is not v11 success.",
+-  "instruction": "Root fills only this v10 source_freeze_sha256, creates separate v10 transport, and binds its entire SHA. Preserve all failed runs including v9 exit1/six profile passes/Cargo101/four close failures. Consume the actual cache-isolation v2 H0 and its complete saved evidence; do not rerun isolation or claim unknown-writer exclusion. Read existing same-commit MODULES; never recreate it. After complete original cache and full10461-tree admission, authorize only the exact +34-byte observed_path_tests macro replacement with original backup, no automatic rollback/retry, then full10461/110391927-byte verification. Cargo/Owner/default features/lock/40 names and all numeric caps remain. Current retained metadata starts at this invocation's first complete sample; do not overwrite historical metadata. Preserve actual compile/test results if any after cache/link gate fails. Encoder8 and thin4 are excluded.",
+   "retained_v7_H": {
+     "job_id": "1a2ad0c387d-d253-262d4",
+     "request_digest": "89be0ea9772a91cf0b36fe6e127b7bfbdceaf3636203aafb8c7682c9eef19e3d",
+@@ -260,5 +260,90 @@
+       "sha256": "f24f2eacbfa9cbcf6fe1b4f48334a7ee45bef623c81a61302b525b7c2e76d7b7"
+     },
+     "source_publication": "4d9002a997a8c15dd2d6b1506bceedcfc9fd2a2b"
++  },
++  "retained_v10_H": {
++    "job_id": "1a2add19e00-d253-27838",
++    "request_digest": "a4bd694375c7979e1b7fa7c7479592ba77c04923fae08fd127b246eec52c3914",
++    "exit_code": 1,
++    "complete": true,
++    "durable": true,
++    "terminal_confirmed": true,
++    "stdout_eof": true,
++    "stderr_eof": true,
++    "timed_out": false,
++    "cancelled": false
++  },
++  "retained_v10_result": {
++    "bytes": 252508,
++    "sha256": "9da44320571710efb9bbda99f28a5383c9d3a40877cc0bab37a46ccaf0e75e91"
++  },
++  "retained_v10_manifest": {
++    "bytes": 119,
++    "sha256": "0e7099a2f5d7d0770ea37572d694fc2fa4d094cb9c8fdcb6c20363b15d6f9921"
++  },
++  "rules_observation": {
++    "publication": "4cc060db831df4997b40011fc9c896f05f95623c",
++    "H": {
++      "job_id": "1a2add65f7e-d253-278b6",
++      "request_digest": "d406d2135bdc21a8e839121a3a2a152608d10c12aebac46a445f0ea1bfdfb008",
++      "exit_code": 0,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_bytes": 31505,
++      "stderr_bytes": 0,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "files": {
++      "OBSERVATION.json": {
++        "bytes": 31505,
++        "sha256": "f728d0536cd12b011dc466f04b184a30ff0e2fb63f7c0b842636cf655ba77e4a"
++      },
++      "RULES_PACK_FULL_SHA_INFO.json": {
++        "bytes": 670,
++        "sha256": "8aa82e66a8397251fd73706cbd7322d176d52f103994bba9c875a2c53e1d9942"
++      }
++    }
++  },
++  "rules_cache_isolation": {
++    "root": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1",
++    "H": {
++      "job_id": "1a2adec04af-d253-27b47",
++      "request_digest": "fae9a065696ca5871a1e61e19608dff1588a26e7cd2b302ac538533f5e281eee",
++      "exit_code": 0,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_bytes": 427,
++      "stderr_bytes": 0,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "result": {
++      "bytes": 37547,
++      "sha256": "5af196c77fd9ac57a819fd5d3a6499c84bd8ed9bc610a5b3060ea1c27c01cf83"
++    },
++    "manifest": {
++      "bytes": 273,
++      "sha256": "570ef593a8a079a01c27f942b6f7a91ea9243e215a63f33176f0b506e9cea39e"
++    },
++    "journal": {
++      "bytes": 35300,
++      "sha256": "a712eb90c6be2d781308ae3941aacab64e5e311d038903978da932272a21c03e"
++    },
++    "authority": {
++      "bytes": 1338,
++      "sha256": "d645183b2df7ab0f78408fc32387412cf435f682d102cf63d899def0093d7a9e"
++    },
++    "source_freeze": {
++      "bytes": 281,
++      "sha256": "eb61b1f132e698a26702b87cfbd06d3979291a23d4b715072ca224280311d617"
++    },
++    "source_publication": "6fb484173dd9c149f4b3ee0ac120551622605b51"
+   }
+ }
+--- a/a/source_v1/SOURCE_BINDINGS.json
++++ b/b/source_v1/SOURCE_BINDINGS.json
+@@ -1,26 +1,26 @@
+ {
++  "schema": "ndu.worker.two-repaired-caches-macro-source-bindings.v11",
+-  "schema": "ndu.worker.repaired-cache-macro-source-bindings.v10",
+   "source_only": true,
++  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/source_v1",
++  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11",
+-  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/source_v1",
+-  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10",
+   "parent_source": {
++    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/source_v1",
+-    "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/source_v1",
+     "index": {
++      "blob": "21e6112cbde015857c776367132d001a4d5ad1b8",
++      "bytes": 13024,
++      "sha256": "4d7d1ec9f3b8f1f493e281e47598bf93828abb5bfd20f23046b0ca7ac08dfc5e"
+-      "blob": "f90f0d240b913df71d8b812ab66f3e721d78e942",
+-      "bytes": 23246,
+-      "sha256": "33f776301a65e50f1438a08f765aded94dffb7c8d2177df3e6f1c834a21be575"
+     },
+     "freeze": {
++      "bytes": 23046,
++      "sha256": "ea27793e722cb94ca9de8e99e0b28c35846adbd9619dc58337b0e7e955d7c19d",
++      "blob": "b64aeb4abfccf7e43bdbead664ebd559cde68776"
+-      "bytes": 26561,
+-      "sha256": "2feb29a192de951df3e9d71d637cd369cf6e4eeb011d48e3d48be40f86512e54",
+-      "blob": "215b762d22652db680646bed6c6cda97ef6111a8"
+     },
+     "bindings": {
++      "bytes": 13014,
++      "sha256": "0d37bdc9a5712103a2d5bac607c9582bdee774c4bb49556f2b3af2ef6dabe2ea",
++      "blob": "ca66a614c07485bead3ba424c7b17067db2a4764"
+-      "bytes": 20599,
+-      "sha256": "fe93d01455c2891ca5ccb653ba25f6c9817ea7e353944ae5a6be469d5570a7ac",
+-      "blob": "488e113f40e8387ec8625bab7d6341dfeec360af"
+     },
++    "scope": "v10 failed at admission; all original40/10 command code and numeric limits retained. Native macro remains old6776; compiled source candidate6810 is not native application."
+-    "scope": "All unchanged original source, dependencies, cases, epoch reader and historic failure gates remain byte-for-byte. v9 is a failed historical parent."
+   },
+   "actual_v9": {
+     "publication": "ca93ce99057045e30ed382b72aaba3d7ebdb9a19",
+@@ -164,8 +164,8 @@
+     "checkout": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+     "cargo_home": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+     "target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
++    "output": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/validation_run_v1",
++    "authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v11/transport_v1/BUILD_AUTH.json"
+-    "output": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/validation_run_v1",
+-    "authority": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10/transport_v1/BUILD_AUTH.json"
+   },
+   "checkout": {
+     "commit": "3681dd297fe6b30b1bd27ca13b20e4d78c5ab655",
+@@ -319,15 +319,17 @@
+     "complete_scan_attempts": 600
+   },
+   "disk_domains": {
++    "total_roots": 13,
++    "original_assets": 1,
+-    "total_roots": 12,
+     "active": [
+       "warm_v6",
++      "new_v11"
+-      "new_v10"
+     ],
++    "retained": 10,
++    "retained_added_this_revision": [
++      "failed_v10"
+-    "retained_added": [
+-      "failed_v9",
+-      "cache_isolation_v2"
+     ],
++    "r2_r3_share_one_retained_repair_root": true,
+     "all_old_roots_retained": true,
+     "not_atomic_quota": true
+   },
+@@ -340,20 +342,27 @@
+     "actual_Cargo_can_mutate_active_cache": true,
+     "Cargo_future_alias_absence_proved": false,
+     "unknown_aliases_not_whitelisted": true,
++    "compile_and_after_gate_outcomes_separately_preserved": true,
++    "actual_r2_and_r3_separate_current_six_checks": true,
++    "no_repair_replay": true
+-    "compile_and_after_gate_outcomes_separately_preserved": true
+   },
+   "current_proc": {
+     "phases": [
+       "before_warm",
+       "before_compile"
+     ],
++    "units": 12,
++    "roots": 11,
+-    "units": 10,
+-    "roots": 10,
+     "each_local_seconds": 10,
+     "PID_limit": 4096,
+     "entry_limit": 8192,
+     "unknown_cwd_remains_unknown": true,
++    "global_no_writer_proof": false,
++    "added_units": [
++      "hepta-runtime-job-1a2add19e00-d253-27838.service",
++      "hepta-runtime-job-1a2adec04af-d253-27b47.service"
++    ],
++    "added_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v10"
+-    "global_no_writer_proof": false
+   },
+   "excluded": {
+     "encoder8": true,
+@@ -363,9 +372,135 @@
+     "new_dependency_fetch": true,
+     "new_model_calls": true
+   },
+-  "actual_v10_H": null,
+-  "actual_v10_Cargo": null,
+-  "actual_v10_tests": null,
+   "author_host_execution": 0,
++  "author_ref_mutation": 0,
++  "actual_v10": {
++    "publication": "0d1e29c9360b1033496d270f18572f93ab0ef9d7",
++    "H": {
++      "job_id": "1a2add19e00-d253-27838",
++      "request_digest": "a4bd694375c7979e1b7fa7c7479592ba77c04923fae08fd127b246eec52c3914",
++      "exit_code": 1,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "files": {
++      "RESULT.json": {
++        "bytes": 252508,
++        "sha256": "9da44320571710efb9bbda99f28a5383c9d3a40877cc0bab37a46ccaf0e75e91"
++      },
++      "OUTPUT_MANIFEST.json": {
++        "bytes": 119,
++        "sha256": "0e7099a2f5d7d0770ea37572d694fc2fa4d094cb9c8fdcb6c20363b15d6f9921"
++      }
++    },
++    "passed": false,
++    "framework_passed": 0,
++    "commands": 0,
++    "first_error": "exact_two_owned_names_same_regular_inode",
++    "cleanup_error": "cache_first_pass_must_be_complete",
++    "source_first_last_count": 121,
++    "source_first_last_equal": true,
++    "macro_native_applied": false
++  },
++  "actual_rules_repair": {
++    "publication": "fc08f47f50ba53a861d96fb34e7895c53059ad01",
++    "authorization_publication": "b0067dfdea3b2b49fb2368a8ab37467aaa8215a3",
++    "binding": {
++      "root": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1",
++      "H": {
++        "job_id": "1a2adec04af-d253-27b47",
++        "request_digest": "fae9a065696ca5871a1e61e19608dff1588a26e7cd2b302ac538533f5e281eee",
++        "exit_code": 0,
++        "complete": true,
++        "durable": true,
++        "terminal_confirmed": true,
++        "stdout_bytes": 427,
++        "stderr_bytes": 0,
++        "stdout_eof": true,
++        "stderr_eof": true,
++        "timed_out": false,
++        "cancelled": false
++      },
++      "result": {
++        "bytes": 37547,
++        "sha256": "5af196c77fd9ac57a819fd5d3a6499c84bd8ed9bc610a5b3060ea1c27c01cf83"
++      },
++      "manifest": {
++        "bytes": 273,
++        "sha256": "570ef593a8a079a01c27f942b6f7a91ea9243e215a63f33176f0b506e9cea39e"
++      },
++      "journal": {
++        "bytes": 35300,
++        "sha256": "a712eb90c6be2d781308ae3941aacab64e5e311d038903978da932272a21c03e"
++      },
++      "authority": {
++        "bytes": 1338,
++        "sha256": "d645183b2df7ab0f78408fc32387412cf435f682d102cf63d899def0093d7a9e"
++      },
++      "source_freeze": {
++        "bytes": 281,
++        "sha256": "eb61b1f132e698a26702b87cfbd06d3979291a23d4b715072ca224280311d617"
++      },
++      "source_publication": "6fb484173dd9c149f4b3ee0ac120551622605b51"
++    },
++    "source_files": {
++      "isolate_cache.py": {
++        "bytes": 30034,
++        "sha256": "9ad31851e10eda3f61b9f096e1fec36c8b36adf91868e8f76ab073b150998311"
++      },
++      "PLAN.json": {
++        "bytes": 5957,
++        "sha256": "c72f2957f2b6b36843834f3f1f54e387fa875f28c5a99caa35ede5d5b86cbfb7"
++      }
++    },
++    "consumer_reads_per_pass": 7,
++    "consumer_bytes_per_pass": 110730,
++    "producer_input_count": 10,
++    "producer_namespace_steps": 30,
++    "producer_journal_records": 62,
++    "unknown_aliases_repaired": false,
++    "global_writer_exclusion": null
++  },
++  "actual_saved_rules_observation": {
++    "publication": "4cc060db831df4997b40011fc9c896f05f95623c",
++    "H": {
++      "job_id": "1a2add65f7e-d253-278b6",
++      "request_digest": "d406d2135bdc21a8e839121a3a2a152608d10c12aebac46a445f0ea1bfdfb008",
++      "exit_code": 0,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_bytes": 31505,
++      "stderr_bytes": 0,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "files": {
++      "OBSERVATION.json": {
++        "bytes": 31505,
++        "sha256": "f728d0536cd12b011dc466f04b184a30ff0e2fb63f7c0b842636cf655ba77e4a"
++      },
++      "RULES_PACK_FULL_SHA_INFO.json": {
++        "bytes": 670,
++        "sha256": "8aa82e66a8397251fd73706cbd7322d176d52f103994bba9c875a2c53e1d9942"
++      }
++    }
++  },
++  "actual_v11_H": null,
++  "actual_v11_Cargo": null,
++  "actual_v11_tests": null,
++  "evidence_cost_added": {
