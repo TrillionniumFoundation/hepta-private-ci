@@ -1,0 +1,84 @@
+{
+  "schema": "natural-memory-bounded-candidate-execution-v1",
+  "status": "source-only; execution requires owner publication and a real environment lock",
+  "core_commit": "a20f39b0358bfd516f9cd217b08cdde7f583448b",
+  "core_manifest_sha256": "23328a5c4d5feb460cc2e21a4bd338cd9dcb16f82033e935092ced817d84e526",
+  "scientific_core_modified": false,
+  "private_profile": "private-ml-cpu600-as16g-art96m-v1",
+  "resource_contract_sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625",
+  "private_protocol_sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+  "limits": {
+    "private_files": 16,
+    "private_original_bytes": 8388608,
+    "transport_bytes": 9437184,
+    "colab_code_bytes": 262144,
+    "one_file_bytes": 4194304,
+    "artifact_bytes": 100663296,
+    "address_space_bytes": 17179869184,
+    "wall_seconds": 600,
+    "cpu_soft_seconds": 550,
+    "cpu_hard_seconds": 560,
+    "cpu_affinity_count": 1,
+    "nofile": 64,
+    "cooperative_seconds_from_entry": 520,
+    "cooperative_roles": ["prepare", "candidate"],
+    "qualification_cooperative_seconds_from_entry": null,
+    "prospective_timing_admission_seconds": 500
+  },
+  "candidate_order": [
+    "legacy_anchor",
+    "memory_anchor",
+    "pooled_step_1_8",
+    "pooled_step_1_32",
+    "pooled_step_1_128",
+    "conditional_step_1_8",
+    "conditional_step_1_32",
+    "conditional_step_1_128"
+  ],
+  "fixed_schedule": {
+    "unified_qualification": 1,
+    "prepare": 1,
+    "train_candidate_tasks": 8,
+    "train_collection_and_selection": 1,
+    "eval_candidate_tasks": 8,
+    "eval_collection_without_selection": 1
+  },
+  "original_raw_caps": {
+    "qualification": 41943040,
+    "prepare": 41943040,
+    "candidate": 16777216
+  },
+  "artifact_journal": {
+    "format": "USTAR",
+    "compression": "none",
+    "parts": 20,
+    "part_bytes": 4194304,
+    "archive_bytes": 83886080,
+    "failure_prefix_is_admissible_predecessor": false
+  },
+  "per_split_counts": {
+    "candidates": 8,
+    "contexts_each": 8,
+    "actual_trees": 64,
+    "soft_report_trees": 56,
+    "new_gradients": 0,
+    "new_proposals": 0,
+    "copy_only_panels": 1
+  },
+  "prepare_counts": {
+    "context_forward_graphs": 8,
+    "complete_objective_gradients": 2,
+    "independent_one_step_proposals": 6,
+    "distinct_complete_checkpoints": 7,
+    "blocks_per_checkpoint": 22,
+    "checkpoint_bytes_each": 3309076
+  },
+  "eval_requires_complete_train_seal_before_bank_extraction": true,
+  "complete_parent_originals_verified_before_slice_export": true,
+  "worker_claims_to_read_untransported_originals": false,
+  "private_data_or_weights_embedded_in_code": false,
+  "actual_codec_gradient_claimed": false,
+  "new_holdout_claimed": false,
+  "automatic_retry": false,
+  "scientific_executions_at_source_freeze": 0
+}
