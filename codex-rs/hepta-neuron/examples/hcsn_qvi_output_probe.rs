@@ -11,26 +11,38 @@ use codex_hepta_types::Digest32;
 use serde_json::json;
 
 fn word(bytes: &[u8]) -> f64 {
-    let mut value = [0; 8]; value.copy_from_slice(bytes); f64::from_le_bytes(value)
+    let mut value = [0; 8];
+    value.copy_from_slice(bytes);
+    f64::from_le_bytes(value)
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let mut arguments = std::env::args_os().skip(1);
+    let mut arguments = std::env::args_os().skip(/*n*/ 1);
     let path = arguments.next().ok_or("expected one model-envelope path")?;
-    if arguments.next().is_some() { return Err("expected one model-envelope path".into()); }
+    if arguments.next().is_some() {
+        return Err("expected one model-envelope path".into());
+    }
     let mut model_bytes = Vec::new();
-    std::fs::File::open(path)?.take(HCSN_QVI_OUTPUT_MODEL_BYTES_V1 as u64 + 1).read_to_end(&mut model_bytes)?;
+    std::fs::File::open(path)?
+        .take(HCSN_QVI_OUTPUT_MODEL_BYTES_V1 as u64 + 1)
+        .read_to_end(&mut model_bytes)?;
     let model = HcsnQviOutputModelV1::decode(&model_bytes)?;
-    if model.encode() != model_bytes { return Err("model F64 word roundtrip differs".into()); }
+    if model.encode() != model_bytes {
+        return Err("model F64 word roundtrip differs".into());
+    }
     let mut bytes = Vec::new();
     let maximum_request_bytes = 564_u64;
-    std::io::stdin().take(maximum_request_bytes + 1).read_to_end(&mut bytes)?;
+    std::io::stdin()
+        .take(maximum_request_bytes + 1)
+        .read_to_end(&mut bytes)?;
     if bytes.len() != 564 || &bytes[..8] != b"HCSNI001" {
         return Err("expected exact HCSNI001 binary input".into());
     }
-    let mut depth_bytes = [0; 4]; depth_bytes.copy_from_slice(&bytes[8..12]);
+    let mut depth_bytes = [0; 4];
+    depth_bytes.copy_from_slice(&bytes[8..12]);
     let depth = u32::from_be_bytes(depth_bytes) as usize;
-    let mut source = [0; 32]; source.copy_from_slice(&bytes[12..44]);
+    let mut source = [0; 32];
+    source.copy_from_slice(&bytes[12..44]);
     let input = HcsnQviObservedImageV1 {
         source_digest: Digest32::from_array(source),
         pixels: std::array::from_fn(|i| word(&bytes[44 + 8 * i..52 + 8 * i])),
