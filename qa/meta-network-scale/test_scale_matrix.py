@@ -1,6 +1,9 @@
+import contextlib
 import importlib.util
+import io
 import json
 import pathlib
+import tempfile
 import unittest
 
 MODULE_PATH = pathlib.Path(__file__).with_name("scale_matrix.py")
@@ -58,7 +61,8 @@ class ScaleMatrixTests(unittest.TestCase):
             },
             "evidence": {key: True for key in scale_matrix.REQUIRED_EVIDENCE},
             "evidence_receipts": {
-                key: "f" * 64 for key in scale_matrix.REQUIRED_EVIDENCE
+                key: f"{2000 + index:064x}"
+                for index, key in enumerate(scale_matrix.REQUIRED_EVIDENCE)
             },
             "metrics": {key: 0 for key in scale_matrix.REQUIRED_METRICS},
             "metrics_receipt": "1" * 64,
@@ -120,7 +124,8 @@ class ScaleMatrixTests(unittest.TestCase):
             },
             "evidence": {key: True for key in scale_matrix.REQUIRED_EVIDENCE},
             "evidence_receipts": {
-                key: "f" * 64 for key in scale_matrix.REQUIRED_EVIDENCE
+                key: f"{2000 + index:064x}"
+                for index, key in enumerate(scale_matrix.REQUIRED_EVIDENCE)
             },
             "metrics": {key: 0 for key in scale_matrix.REQUIRED_METRICS},
             "metrics_receipt": "1" * 64,
@@ -163,7 +168,8 @@ class ScaleMatrixTests(unittest.TestCase):
             },
             "evidence": {key: True for key in scale_matrix.REQUIRED_EVIDENCE},
             "evidence_receipts": {
-                key: "f" * 64 for key in scale_matrix.REQUIRED_EVIDENCE
+                key: f"{2000 + index:064x}"
+                for index, key in enumerate(scale_matrix.REQUIRED_EVIDENCE)
             },
             "metrics": {key: 0 for key in scale_matrix.REQUIRED_METRICS},
             "metrics_receipt": "1" * 64,
@@ -327,6 +333,178 @@ class ScaleMatrixTests(unittest.TestCase):
             "results[35] must be an object",
             scale_matrix.validate_matrix(matrix),
         )
+
+
+    def test_result_rejects_unregistered_authority_claims_at_every_depth(self):
+        for scope in (
+            "result",
+            "provenance",
+            "evidence",
+            "evidence_receipts",
+            "metrics",
+        ):
+            with self.subTest(scope=scope):
+                result = self.make_record(64, "shared_encoder")
+                target = result if scope == "result" else result[scope]
+                target["final_use_authorized"] = True
+                self.assertIn(
+                    f"{scope}.final_use_authorized is not a registered field",
+                    scale_matrix.validate_result(result),
+                )
+
+    def test_matrix_rejects_undeclared_release_and_row_claims(self):
+        matrix = self.matrix()
+        matrix["production_admission"] = True
+        self.assertIn(
+            "matrix.production_admission is not a registered field",
+            scale_matrix.validate_matrix(matrix),
+        )
+
+        matrix = self.matrix()
+        matrix["results"][3]["release_approved"] = True
+        self.assertIn(
+            "results[3].result.release_approved is not a registered field",
+            scale_matrix.validate_matrix(matrix),
+        )
+
+    def test_cli_rejects_duplicate_nonfinite_and_oversized_json(self):
+        # No parser should silently pick the last of two authority values.
+        inputs = (
+            b'{"authority":"production","authority":"qualification_only"}',
+            b'{"authority":NaN}',
+            b" " * (scale_matrix.MAX_INPUT_BYTES + 1),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "untrusted.json"
+            for payload in inputs:
+                with self.subTest(payload_size=len(payload)):
+                    path.write_bytes(payload)
+                    with contextlib.redirect_stderr(io.StringIO()):
+                        self.assertEqual(scale_matrix.main(["validate", str(path)]), 1)
+
+    def test_benchmark_spec_edits_cannot_skip_p5_evidence_ci(self):
+        workflow = (
+            pathlib.Path(__file__).resolve().parents[2]
+            / ".github"
+            / "workflows"
+            / "hepta-p5-scale-evidence-exact.yml"
+        ).read_text(encoding="utf-8")
+        pull_request_paths = workflow.partition("  workflow_dispatch:")[0]
+        self.assertIn(
+            '      - "docs/learning/CELL_EXECUTION_BENCHMARK_MATRIX.json"',
+            pull_request_paths,
+        )
+
+    def test_zero_hash_placeholders_cannot_masquerade_as_scale_evidence(self):
+        # A zero identity is an absent/uninitialized pointer, not an actual
+        # Git object, signed observer receipt, runtime or measurement digest.
+        for key in scale_matrix.PROVENANCE_FIELDS:
+            with self.subTest(provenance=key):
+                record = self.make_record(64, "shared_encoder")
+                length = 40 if key in ("source_commit", "source_tree") else 64
+                record["provenance"][key] = "0" * length
+                self.assertIn(
+                    f"provenance.{key} cannot be a zero digest",
+                    scale_matrix.validate_result(record),
+                )
+        for key in scale_matrix.REQUIRED_EVIDENCE:
+            with self.subTest(evidence_receipt=key):
+                record = self.make_record(64, "shared_encoder")
+                record["evidence_receipts"][key] = "0" * 64
+                self.assertIn(
+                    f"evidence_receipts.{key} cannot be a zero digest",
+                    scale_matrix.validate_result(record),
+                )
+        record = self.make_record(64, "shared_encoder")
+        record["metrics_receipt"] = "0" * 64
+        self.assertIn(
+            "metrics_receipt cannot be a zero digest",
+            scale_matrix.validate_result(record),
+        )
+        matrix = self.matrix()
+        matrix["results"][0]["provenance"]["measurement_digest"] = "0" * 64
+        self.assertIn(
+            "results[0].provenance.measurement_digest cannot be a zero digest",
+            scale_matrix.validate_matrix(matrix),
+        )
+
+    def test_matrix_rejects_recycled_claim_receipts_across_arms(self):
+        matrix = self.matrix()
+        self.assertEqual(scale_matrix.validate_matrix(matrix), [])
+        # The same future-window or rollback witness cannot certify both
+        # no-change and a different routed/encoder experiment pair.
+        for claim in ("future_window", "rollback"):
+            with self.subTest(claim=claim):
+                matrix = self.matrix()
+                matrix["results"][1]["evidence_receipts"][claim] = matrix["results"][0][
+                    "evidence_receipts"
+                ][claim]
+                self.assertIn(
+                    f"results[1].evidence_receipts.{claim} reused across matrix pairs",
+                    scale_matrix.validate_matrix(matrix),
+                )
+
+    def test_one_result_rejects_reused_receipt_for_different_claims(self):
+        record = self.make_record(64, "shared_encoder")
+        record["evidence_receipts"]["rollback"] = record["evidence_receipts"][
+            "future_window"
+        ]
+        self.assertIn(
+            "evidence_receipts.rollback reuses the future_window claim receipt",
+            scale_matrix.validate_result(record),
+        )
+
+    def test_result_rejects_metrics_receipt_reused_for_learning_claim(self):
+        for claim in ("future_window", "rollback"):
+            with self.subTest(claim=claim):
+                record = self.make_record(64, "shared_encoder")
+                record["metrics_receipt"] = record["evidence_receipts"][claim]
+                self.assertIn(
+                    f"metrics_receipt reuses the {claim} evidence claim receipt",
+                    scale_matrix.validate_result(record),
+                )
+
+    def test_matrix_rejects_metrics_and_evidence_cross_row_alias(self):
+        matrix = self.matrix()
+        self.assertEqual(scale_matrix.validate_matrix(matrix), [])
+        # An earlier metric receipt cannot later certify future-window data.
+        matrix["results"][0]["metrics_receipt"] = matrix["results"][1][
+            "evidence_receipts"
+        ]["future_window"]
+        self.assertIn(
+            "results[1].evidence_receipts.future_window reuses a metrics receipt",
+            scale_matrix.validate_matrix(matrix),
+        )
+
+        matrix = self.matrix()
+        # An earlier rollback witness cannot later masquerade as a metric
+        # receipt, regardless of the row/arm where it was observed.
+        matrix["results"][1]["metrics_receipt"] = matrix["results"][0][
+            "evidence_receipts"
+        ]["rollback"]
+        self.assertIn(
+            "results[1].metrics_receipt reuses the rollback evidence claim receipt",
+            scale_matrix.validate_matrix(matrix),
+        )
+
+    def test_matrix_rejects_cross_row_cross_claim_receipt_replay(self):
+        matrix = self.matrix()
+        self.assertEqual(scale_matrix.validate_matrix(matrix), [])
+        matrix["results"][1]["evidence_receipts"]["rollback"] = matrix["results"][0][
+            "evidence_receipts"
+        ]["future_window"]
+        self.assertIn(
+            "results[1].evidence_receipts.rollback reused for a different evidence claim",
+            scale_matrix.validate_matrix(matrix),
+        )
+
+    def test_invalid_result_root_is_a_denial_not_an_exception(self):
+        for malformed in ([], None, 42, ""):
+            with self.subTest(value=malformed):
+                self.assertEqual(
+                    scale_matrix.validate_result(malformed),
+                    ["result must be an object"],
+                )
 
 
 if __name__ == "__main__":

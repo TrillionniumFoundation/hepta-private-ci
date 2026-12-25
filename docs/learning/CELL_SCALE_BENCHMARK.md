@@ -33,6 +33,14 @@ authenticate and retain those receipts. This prevents a boolean fixture from
 being accepted as a performance observation while keeping the manifest
 authority at `qualification_only`.
 
+Each evidence claim must use a distinct receipt within a result and across
+size/arm pairs. A metrics receipt cannot also certify a learning, fault or
+rollback claim, even in another row. Multi-claim attestations require an
+explicitly registered schema; an aliased digest does not establish independent
+observations. Zero-digest placeholders and unregistered fields are rejected.
+The CLI accepts at most 2 MiB of JSON and rejects duplicate members and
+non-finite JSON constants before validating the record.
+
 ## P4 lifecycle mapping
 
 | Required step | Existing owner to exercise | Failure disposition |

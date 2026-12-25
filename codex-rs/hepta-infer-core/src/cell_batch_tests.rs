@@ -312,3 +312,32 @@ fn draining_transient_scopes_reclaims_all_queue_metadata() {
         assert!(queue.request_ids.is_empty(), "stale request dedup entry");
     }
 }
+
+#[test]
+fn equal_feature_values_do_not_alias_distinct_source_input_digests() {
+    let first = ImmutableFeatureSnapshotV1::new_for_input(
+        generation(/*value*/ 1),
+        digest("encoder"),
+        digest("source:a"),
+        vec![7, 7, 7],
+    )
+    .expect("first feature");
+    let second = ImmutableFeatureSnapshotV1::new_for_input(
+        generation(/*value*/ 1),
+        digest("encoder"),
+        digest("source:b"),
+        vec![7, 7, 7],
+    )
+    .expect("second feature");
+    assert_eq!(first.features(), second.features());
+    assert_ne!(first.input_digest(), second.input_digest());
+    assert_eq!(
+        ImmutableFeatureSnapshotV1::new_for_input(
+            generation(/*value*/ 1),
+            digest("encoder"),
+            Digest32::ZERO,
+            vec![7, 7, 7],
+        ),
+        Err(CellBatchError::ZeroDigest("input"))
+    );
+}
