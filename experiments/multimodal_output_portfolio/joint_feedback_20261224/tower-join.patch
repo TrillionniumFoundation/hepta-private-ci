@@ -1,0 +1,37 @@
+--- join_base.py
++++ join_base.py
+@@ -2 +2,2 @@
+-import os
++import ast
++import base64
+@@ -6,0 +8 @@
++import zlib
+@@ -8,0 +11 @@
++from transformers import AutoConfig
+@@ -11,7 +14,2 @@
+-PORTABLE=os.environ.get('HEPTA_CACHED_SUFFIX')=='1'
+-if PORTABLE:
+-    from replay_tail import Suffix,group,read_data,seal,configure,config
+-else:
+-    from transformers import AutoConfig
+-    from retrieval import Suffix, group, read_data, seal
+-    from tail_cache import configure
++from retrieval import Suffix, group, read_data, seal
++from tail_cache import configure
+@@ -28,7 +26,4 @@
+-    from join_setup import read_config
+-    raw=(store/'joined-entry.py').read_bytes()
+-    cfg=read_config(raw)
+-    if sha(raw)!=PIN:
+-        # Only configuration text is consumed. Rebased archives have different
+-        # transport manifests. Check the new receipt retained by the stager.
+-        bound((store/'joined-transport.json').read_bytes(),cfg['manifest'])
++    raw=bound((store/'joined-entry.py').read_bytes(),PIN)
++    encoded=next(n.value.value for n in ast.parse(raw).body if isinstance(n,ast.Assign)
++                 and getattr(n.targets[0],'id','')=='CONFIG')
++    cfg=json.loads(zlib.decompress(base64.b64decode(encoded,validate=True)))
+@@ -58 +53 @@
+-        self.cfg=config(assets) if PORTABLE else AutoConfig.from_pretrained(str(assets),local_files_only=True,
++        self.cfg=AutoConfig.from_pretrained(str(assets),local_files_only=True,
+@@ -87 +81,0 @@
+-        check(not (PORTABLE and update),'cached evaluation only')
