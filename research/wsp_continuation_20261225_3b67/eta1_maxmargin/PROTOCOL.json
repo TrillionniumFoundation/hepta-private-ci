@@ -1,0 +1,110 @@
+{
+  "F64_model": "Only READ has nonzero bias times phi48=1. READ score=RN-even(parent_READ+b); all other score words fixed. Each proposal gets an exact RN-even inverse interval check.",
+  "actual_qualification": "Selected proposal only: eight original policy.action calls plus eight codec rows; compare every six-score F64 word and exact affine score with sparse predicted semantics, original exact radius and strict/weak conditions.",
+  "affine_certificate": "Every gap=a*b+c, a in {-1,0,1}. L=min c for a=+1, U=min c for a=-1, C=min c for a=0. Continuous affine upper=min(C,(L+U)/2,L+R,U+R); crossing x=(U-L)/2. Save all pair identities and exact coefficients.",
+  "candidate_rule": "Floor and ceil Q48 integers at crossing, clipped to exact radius grid; at most2 distinct proposals. No grid scan or outcome-conditioned extra candidates.",
+  "comparison": "Use archived direct and BP64 raw/Q48 scores and parameter metadata for exact norms and exact/F64/joint margins. No reference actor or BP rerun.",
+  "date": "2026-12-25",
+  "design_history": "New objective after known minimum-change and BP64 outcomes; retrospective same-source mechanism study. Do not replace the original selected parameter.",
+  "environment": "Existing ROG Python/NumPy, oneCPU, record actual versions; no installs.",
+  "failure_rule": "Preserve both proposals, source and proof failures; no automatic scientific retry, added candidates or target/eta/radius changes.",
+  "fixed": {
+    "beta": "1",
+    "constant_feature": 48,
+    "eta": "1",
+    "kappa": "5",
+    "nodes": [
+      2,
+      9,
+      23,
+      66,
+      149,
+      389,
+      391,
+      392
+    ],
+    "other_words": "positive zero",
+    "radius": "708199901541993/1125899906842624",
+    "root_K32": 427465620,
+    "shape": [
+      3,
+      53
+    ],
+    "single_coordinate": 101
+  },
+  "global_grid_certificate": "If best candidate joint margin reaches continuous upper, global optimality follows. Otherwise require crossing inside radius grid, C above crossing peak, and selected margin strictly larger than affine cone upper at nearest excluded grid neighbors. Cone monotonicity bounds all farther grid points. Stop with proof failure if gates fail; no extra search.",
+  "inputs": {
+    "bp_f64_scores": {
+      "bytes": 3132,
+      "sha256": "63279bd839a1e1cc0b38f1ee4d167f966fca4cf4e45e01ec8d0563b964b0c84b"
+    },
+    "bp_q48_scores": {
+      "bytes": 3116,
+      "sha256": "9372323c5c3bc6ed521a86ffff991fdfeaca4b25a9d0678fbf9354c9d924da3e"
+    },
+    "bp_result": {
+      "bytes": 52935,
+      "sha256": "ec151b57bdeb0fd6e64fd0d3fe8b5e43191996e4dc354cde9f9981ec487de6df"
+    },
+    "codec_source": {
+      "bytes": 2388,
+      "sha256": "52a24c6a6ddfa180828cb6939232be5fbccbbce0179951f3775418d4f931ea09"
+    },
+    "direct_parameters": {
+      "bytes": 1272,
+      "sha256": "d4e8466c8b8b0a56ddc75251adfc4c659410b9ca0af2de5d5ab22fefd9e54869"
+    },
+    "direct_scores": {
+      "bytes": 3116,
+      "sha256": "9d81930340bb6360f2fbdd32a0dcb351a38da7e545613c88a9b401656a61d9f2"
+    },
+    "eta_result": {
+      "bytes": 2773,
+      "sha256": "2b85e28733a81267a42acc7285b1fc1c25ee661873791c073f36ffd8b943050a"
+    },
+    "fixture": {
+      "bytes": 69699,
+      "sha256": "07d26ece9575f55165d4e37c9bc1fd6bbc01979c61d3d4d3cf2ad050bf4088fa"
+    },
+    "policy_source": {
+      "bytes": 990,
+      "sha256": "5d457ed876993a595328294c9015e6442bf3ffd408323f613a746655e2f1fe93"
+    },
+    "support_source": {
+      "bytes": 27372,
+      "sha256": "607879b1b3c74f3adf66a20908040267b065f87f0269a2b1061be68183a47d83"
+    },
+    "terminal": {
+      "bytes": 3395,
+      "sha256": "18c145bd0e365f7dccf1843e583f9693c882040c01bb71b3208e2c14fc298ada"
+    }
+  },
+  "limits": {
+    "CPU_hard_seconds": 40,
+    "CPU_quota_percent": 100,
+    "CPU_soft_seconds": 30,
+    "memory_max_bytes": 2147483648,
+    "wall_seconds": 60
+  },
+  "new_DP_calls": 0,
+  "new_LP_calls": 0,
+  "new_actor_calls": 8,
+  "new_backward_calls": 0,
+  "new_codec_rows": 8,
+  "new_encoder_calls": 0,
+  "new_native_calls": 0,
+  "new_worlds": 0,
+  "objective": "Maximize minimum of EVERY legal target-competitor gap over BOTH exact affine/Q96 semantics and actual F64 stored-score semantics. Fixed comparisons count.",
+  "perturbation_statement": "For the same rows and masks, independent additive error in every score strictly below m/2 preserves all target actions. No bound on errors induced by unseen features or dynamics.",
+  "production_selection_changed": false,
+  "quality": "Only same eight actions with original independent K/law/transition/cost permits source PMF identity. No new J gain. Secondary cannot select the candidate.",
+  "rounding_bound": "Global |RN(x)-x|<=epsilon for |x|<=max|parent_READ|+R derived by exact binade arithmetic under the original IEEE RN-even contract.",
+  "schema": "hepta.eta1-one-coordinate-maxmargin-protocol.v1",
+  "scientific_runs_at_freeze": 0,
+  "scope": "Complete Q48 scalar grid inside original radius; not all159, new worlds or unseen-feature robustness.",
+  "selection": "Largest joint minimum margin, then smaller exact absolute bias, then smaller signed integer. Global Q48 margin maximum only; no all159 minnorm claim.",
+  "source": {
+    "bytes": 15833,
+    "sha256": "718dee84ddc26db645ee1e755597f9aa947a90cfc6b2639f58a379f7484bda0e"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "CPU_total_limit_seconds": 120,
+  "absolute_bound": 32,
+  "candidates_predeclared": 3,
+  "correction": "Replace v9-only wide loads by HIA v8 byte load/shift/OR; no numeric-domain change",
+  "denominator_bits": 96,
+  "input_manifest": {
+    "bytes": 4024,
+    "sha256": "a0b004ecfe96cac1fda4f3697331b800b7cb992dac6ed9484a44eb7dc4f1480e"
+  },
+  "phase": "After retained v1 dialect rejection and before corrected HIA execution; contract and frozen inputs unchanged",
+  "previous_freeze_sha256": "e7060040acf3da243fcfdd09c7c9b5a3d30fad4e9c3bf861103a3ced819b1e6e",
+  "rows_predeclared": 396,
+  "schema": "hepta.wsp.affine159.source-freeze.v1",
+  "source_pins": {
+    "CONTRACT.json": {
+      "bytes": 2533,
+      "sha256": "a63c468af855584f505f3f285f0f370c61e8b5c8bcef6111e4c6b14f93459b7d"
+    },
+    "affine159.hia": {
+      "bytes": 21493,
+      "sha256": "fed59c13b8dc9c69266838769817d31957beb1b360e742c3fc1f12dbf8447048"
+    },
+    "codec.py": {
+      "bytes": 2388,
+      "sha256": "52a24c6a6ddfa180828cb6939232be5fbccbbce0179951f3775418d4f931ea09"
+    },
+    "generate.py": {
+      "bytes": 15401,
+      "sha256": "58e469c5d6169958709add7d9cc86d565740bc43db89c99e0282385462fc7807"
+    },
+    "prepare_inputs.py": {
+      "bytes": 5898,
+      "sha256": "3ff7c0171ee5b50ab63912be9486e45fd28c8f0ecb6e644c8287d7f684520ae8"
+    },
+    "qualify.py": {
+      "bytes": 17893,
+      "sha256": "2e4ebf703dccce211ac3ae6292636664d83fdda3b7a1308f58f11fdeac6b9b87"
+    }
+  }
+}

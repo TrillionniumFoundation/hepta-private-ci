@@ -57,9 +57,21 @@ matching successful `tools/replay_hia_selfhost_cold.py` report. The repository
 still rebuilds real B1/B2/B3, requires the locked fixed point, and checks the
 producer's complete official source manifest against that cold qualification.
 Core checking and the exact `selfhost_elf` header projection happen before the
-native source CLI compiles the selected components. A closed HIAREL01 batch
-contains every locked module and platform policy; every returned source and
-object is checked. Missing or partial output cannot produce link receipts.
+native source CLI compiles the selected components. The driver preflights the
+complete locked inventory, including platform policy and selected auxiliaries,
+then partitions it deterministically into HIAREL01 batches. Each batch retains
+the original limit of 128 members and 64 MiB total input, with the original
+1 MiB per-member bound. Every returned source and object is checked. No object
+is released to component construction until all batches cover the exact global
+inventory once; a missing, duplicate, changed or failed batch prevents link
+receipts.
+
+A single batch keeps its original producer receipt. Multiple batches use a
+`codex.hia.native-source-producer.v5` aggregate receipt that binds each original
+child receipt, their common compiler/producer/cold/launcher identities, the
+complete source/object mapping and the captured child evidence. Both Python
+and Cargo admit the entire aggregate before releasing any artifact. The build
+and link receipt versions below continue to identify their selected backends.
 
 With the default GNU archive and ELF naming backends, this mode writes `codex.hia.native-build.v2`,
 a distinct `native-selfhost-source-bundle-v1` mode and v2 pure/FD link records.
@@ -76,10 +88,11 @@ v1 representation. Every path binds the shared Cargo admission dependencies.
 
 The original disposable-compiler limits remain effective: CPU 10 seconds,
 address space 256 MiB, stack 8 MiB, regular-file writes 16 MiB, 32 descriptors,
-zero core size, non-dumpable process, and 20 seconds wall time. The native batch
-gets one such budget for the entire batch, a stricter aggregate limit than
-starting a fresh budget per module. Per-member source/output and compiler
-workspace remain 1 MiB. A fixed Linux x86-64 assembly entry adapter sets and
+zero core size, non-dumpable process, and 20 seconds wall time. Each disposable
+batch receives one such budget shared by all its members. The aggregate records
+`budget_scope=per-batch`; the complete multi-batch inventory does not claim one
+shared process budget. Per-member source/output and compiler workspace remain
+1 MiB. A fixed Linux x86-64 assembly entry adapter sets and
 reads back the limits after exec, then transfers control to the original entry.
 Its constants follow the pinned native observer; a pre-exec dumpability setting
 alone would not survive an ordinary exec. The driver accepts only the qualified

@@ -7,10 +7,22 @@
 | `looped_replay/` | Colab 官方 LoopedWSP 权重、循环消融、独立 BFS | 已写权重的机制复现 |
 | `ndu_budget_lp/` | 276 阈值三预算占用流、精确策略验证与上界 | 固定 396 节点来源世界 |
 | `root_coin_math/` | 9 概率表示、16 格点组合、K/K+1 精确边界 | 固定根混合和续行策略 |
+| `continuation159_fixed_decoder/` | 正概率终端状态给出固定解码冲突 | 原 159 continuation 合同无法实现指定新目标 |
+| `risk_control_eta1/` | 显式 η=1 + 一字 READ；四臂及 32 行 native 资格 | 同源八行续行；根 K 与新控制合同独立 |
+| `pythia_same_support/` | 六任务同支持 257 参数：直接编辑 0/6，BP 1/6 | 独立机制对照；非论文原表或普遍能力结果 |
+| `eta1_scalar_bp/` | 同一 READ 标量：解析与 margin64 均 8/8；CE 固定步数均 7/8 | 已曝光八状态；保留全部 16 项表示资格与 128 backward 成本 |
+| `eta1_maxmargin/` | 同一 READ 坐标全 Q48 唯一最大共同 margin；8 actor + 8 codec | 同 η=1、同八行；保留连续 gap，不增加 J 或替换原候选 |
+| [Hepta 原生 maxmargin](https://github.com/TrillionniumFoundation/Hepta/tree/f54616877f0b10e59965199dfd16296432c47528/examples/hia_maxmargin_q53) | HIA 自行选 Q48 权重并构造参数；32 优化器 + 8 仿射 owned 调用、0 活动租约 | host 提供有身份的包络与舍入界；同八行全分数一致，无额外 J；324 编译源文件与固定 Git 身份一致 |
+| `root_robustness/` | 固定根混合 q>0 的 secondary 改进必负；相对各自 stop 的 maximin 唯一 q=0 | 两条已曝光 law 的代数推论；K 上界继承原 K+1 拒绝证据 |
+| `base170_numeric_audit/` | 实际底座 170 张量、321,908,998 数值全部有限；完整逐张量统计 | 同一643.8MB顺序流统计及SHA；无模型调用，无质量改善结论 |
+| [Hepta 原生 F32 补丁](https://github.com/TrillionniumFoundation/Hepta/tree/efc25976cddc127aca6ec763aea404a723adc7e1/examples/hia_f32_patch) | 29 合成 + 4 实际 adapter 隔离副本 owned 调用；9988B完整逆补丁恢复、0活动租约 | 两阶段全部检查后写入；公开合成输入，实际原字仅私有；无模型收益或生产采用 |
+| `act_rank1_machine_bound/` | 合并 F32 范数到未合并 rank-one 动作间隔的条件界；68 案例 × 4 算序全部覆盖 | 精确有理算术与独立 binary32 参考；实际后端、激活和预算合同需另行绑定 |
+| `f32_norm_gate_bound/` | F64 norm gate 的条件外包围与逐候选精确预算；16 案例、1,488 组合 | pow 误差须另有后端合同；1,030 个条件接受组合全部覆盖，0 模型调用 |
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
 组合可能意外向上舍入而超预算。新策略 primary J 优于旧 support_safe，但 secondary J
-更差，完整保留该负面结果。新的求解域尚不能等同于原 159 参数网络。
+更差，完整保留该负面结果。新的求解域尚不能等同于原 159 参数网络。新检查进一步
+证明旧固定终端解码合同阻止该指定策略落入原 159 类；这不等于所有 159 策略都无效。
 
 本轮实际 Pocket4 读取于 2026-12-25 08:36:47 EST：trainer service 活跃，调度器
 0 RUNNING、114 COMPLETED、2 FAILED；当时捕获段 187 FAILURE、0 QUOTE。
@@ -27,3 +39,5 @@
 - [Hepta owned lease 实现](https://github.com/TrillionniumFoundation/Hepta/commit/5b486bb60da16f0444f8f894c1e6f792af6bf861)
 
 三篇最新论文均为预印本。论文结果、旧仓库结果和本轮新测量分别归属其来源。
+
+
