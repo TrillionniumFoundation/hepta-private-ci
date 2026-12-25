@@ -1,0 +1,21 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_dispatch
+fn dispatch(state:u32,mask:u32,end:u32,draw:u32) -> (u32) effects() entry(entry)
+block entry(state:u32,mask:u32,end:u32,draw:u32)
+  cap:u32 = const() {"value":256}
+  sent:u32 = const() {"value":1536}
+  unit:u32 = const() {"value":16777216}
+  next:u32 = const() {"value":8}
+  reject:u32 = const() {"value":9}
+  balance:u32 = int.sub.wrap(state,sent)
+  released:bool = compare.ge(cap,balance)
+  paid:bool = compare.gt(end,draw)
+  valid:bool = compare.ge(unit,end)
+  live:bool = compare.gt(unit,draw)
+  allowed:bool = compare.gt(next,mask)
+  pick:u32 = select(paid,mask,next)
+  proposal:u32 = select(allowed,pick,reject)
+  checked:u32 = select(live,proposal,reject)
+  limit:u32 = select(valid,checked,reject)
+  result:u32 = select(released,limit,reject)
+  ret(result)
+end
