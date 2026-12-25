@@ -2,7 +2,9 @@
 
 [总报告](README.md) · [源文件交集](surface.json) · [实际加载](ARTIFACTS.md) · [验证器的偏差](CROSS.md)
 
-## 现有服务能走到哪里
+本页保留 2399047 与初始主干的对比。后续增加了按配置接入的 [Agentd 训练与连续运行](AGENTD.md)，两个场景均已在子进程复核两轮。下表仅针对所列历史版本。
+
+## 当时的服务能走到哪里
 
 [扫描脚本](surface.py)分别以 [main](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c85ff8b89a7111f5deb37e0c42434ab78dac2026) 与 [联合 Rust 树](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/2399047e1810b88adcb018b7ec5642539c46a1c2) 为输入。仅算 codex-rs 下的普通 Rust 文件，分别为 6,633 和 6,702。总报告中的 6,970 是整个主干。下表按路径排除测试、示例、固定样例等文件，再数 src 下出现该字面量的文件。内联测试、导入、重导出、注释都可能被计入，间接分派不一定显式出现。每一项另核对入口用途。
 

@@ -1,0 +1,33 @@
+{
+  "after": {
+    "codex-rs/hepta-agentd/tests/support/learning_continuation.rs": "789fc1026610ababfbc80c886391663a56f8df7aa540c8791fec716dc5f6fe5f",
+    "codex-rs/hepta-agentd/tests/support/learning_fit.rs": "5f68d97f142b8d1a5a498984f7b26534579b5828c8231b77ce831ab3966dc5ff",
+    "codex-rs/hepta-agentd/tests/support/learning_restart.rs": "25222c564b34cad4374f4fd67f97308aa3f355c24442955b10ffda05d387a85a"
+  },
+  "base": "87e4f824e1cce12004a08b7f2db5e9277ae41273",
+  "before": {
+    "codex-rs/hepta-agentd/tests/support/learning_continuation.rs": "789fc1026610ababfbc80c886391663a56f8df7aa540c8791fec716dc5f6fe5f",
+    "codex-rs/hepta-agentd/tests/support/learning_fit.rs": "5f68d97f142b8d1a5a498984f7b26534579b5828c8231b77ce831ab3966dc5ff",
+    "codex-rs/hepta-agentd/tests/support/learning_restart.rs": "3b2296debd40719f84e3252fa652d1d770924003b75a0d6882d14b3bcf389660"
+  },
+  "candidate": "19e62e44875afe0cd6e3e6474b56db5efba41044",
+  "fix_code": 0,
+  "fix_unchanged": true,
+  "format_code": 0,
+  "manual_warnings_cleared": false,
+  "pre_format_test": {
+    "cases_s": {
+      "learning_runtime_no_update": 1.394,
+      "learning_runtime_qualified": 1.379,
+      "owner_fit_distribution_change_retains_parent": 2.95,
+      "owner_fit_qualified_then_use": 2.996
+    },
+    "command": "just test -p codex-hepta-agentd --locked",
+    "log_sha256": "fe8f172430813d2752704c514f2b9943f943f699b0728b405fb8a26a054e3675",
+    "passed": 331,
+    "skipped": 6,
+    "test_seconds": 20.889,
+    "total_seconds": 59.9
+  },
+  "scope": "Two completed iterations in each scripted paired trial. Child process confirms both persisted decisions, not a restart of the full daemon."
+}
