@@ -768,3 +768,15 @@ python3 filtered_live.py dev "$DEBIT"
 python3 filtered_eval.py dev
 python3 verify_filtered.py
 ~~~
+
+## 37　加权最坏损失与整数修正
+
+保持第 36 节四人调参的同一数据、模型与计划。公开整数检查用标准库。合成检查需要 PyTorch 与上述算子来源。保留首次尚未达到容差的结果再做整数修正。
+
+~~~
+python3 test_shield.py
+python3 shield_fit.py
+python3 shield_round.py
+python3 shield_live.py dev "$DEBIT"
+python3 verify_shield.py
+~~~
