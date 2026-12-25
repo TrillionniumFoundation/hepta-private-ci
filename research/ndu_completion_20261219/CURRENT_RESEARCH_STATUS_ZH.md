@@ -4,7 +4,7 @@
 
 ## V28 增量：运行库恢复、CRRA 实算、控制证明与新端点执行
 
-固定科学目标与原五门保持。纯内点的新模型试验已经实际派发，尚在运行：H `1a2aa6f7b4c-d253-2154c`，request digest `d5cf86d33ed6ebd058cdf4d0da01006ac7daece261d513e2098adb0e54eca0ea`。规格仍为三个 seed、512 输入、96 参数坐标和24候选槽；按原顺序 first-feasible。运行中的空 stdout／当前 EOF 不构成终态成功；结果未收齐前不宣称新物理门通过。
+固定科学目标与原五门保持。纯内点新模型任务已实际H0：H `1a2aa6f7b4c-d253-2154c`，digest `d5cf86d33ed6ebd058cdf4d0da01006ac7daece261d513e2098adb0e54eca0ea`；完整/持久/终态与双EOF833/0已核。7103/k2、8207/k3、9301/k2首次通过原均值五门；10个真实trial为7次cheap拒绝、3次CE接受，原24槽first-feasible保持。6,756评价、4,303,770,112前向MAC、新reverse0，上游9,216reverse仍计入。Root已完整核18主记录3,275,340 B和两份全库存，父收尾器实际反折叠全部保存轨迹；全部484件1,144,373,506 B留在原ROG目录，未冒称全部已拉回/发表。完整主记录与核查已推7da59fd369aa09750b74cc9e754561fc00cac2d4，[实际结论](e96_reference_projection_20261222/pure_interior_endpoint_20261222/science_actual_v1/README_ZH.md)。固定ε诊断正接续，均值接受不等同鲁棒可行。
 
 | 本轮已实际闭合 | 具体结果与来源 |
 | --- | --- |
@@ -26,13 +26,13 @@
 
 [固定有限策略总体界](entropic_physical_budget_theory_20261222/population_bounds/v1/POPULATION_BOUNDS_ZH.md)已证明同一高概率事件覆盖数据选择的混合权重与非负价格，数值外包与统计半径分别累计；同episode不同策略允许相关，但每个策略的目标边缘律、完整覆盖、范围与独立episode前提须真实满足。源与独审已发表，最终7019d903c6693bec5995ef5fdb61b7c4cec9a14c。现有main的空population/numerical bounds没有据此自动填值。
 
-首次穿越/停止/reset扩展已形成条件验证、强制边界优先、事件物理成本和有限深度Brownian子类推导，正在独审修订。独审发现状态相关有限菜单仍须Borel合法域；确定反例保持，补可测选择证明前不标为闭合。
+[首次穿越/停止/reset v3](entropic_physical_budget_theory_20261222/reset_first_passage/v3/RESET_FIRST_PASSAGE_ZH.md)已完成条件验证、强制边界优先、事件残差及有限深度Brownian子类证明。两次审阅发现的Borel合法域缺口与固定根D条带不闭合反例均保留；最终版在完整正D轴上作Borel/紧区间局部有界递推，证明可测最小索引选择器，原20编号式不变。Root及独审已核，仍限定声明子类与真鞅/UI条件。
 
 ### 主仓集成与完整策略列的当前阻断
 
 [主仓刷新审计](main_integration_refresh_20261222/review_v1/REVIEW_ZH.md)与全部库存、两组完整delta已发表，最终a6c15fd7d52aae8d3769258eff944d966c201a14。固定main为c85ff8b8，20,794 entries=18,326 blobs+2,468 trees；Root核全部路径、父目录和delta当前blob一致。语义审阅范围为44份Git全文及3份moment源；完整库存没有冒充全部18,326个文件逐一语义审完。
 
-main已有paired empirical joint law、固定continuation的F64熵backup和完整action table，但其结构费用不等于实际MAC。研究completion owner的完整单路径也不等于完整策略树。新只读完整策略列适配件已写成v2并独审；确定F1为同可见历史不同隐藏atom可能选不同动作，且action_index缺少冻结action_id绑定。作者正在v3补相同完整可见历史的动作一致性、catalog绑定和成对反例；v2失败范围保留，实际资格尚未派发。
+main已有paired empirical joint law、固定continuation的F64熵backup和完整action table，但其结构费用不等于实际MAC。研究completion owner的完整单路径也不等于完整策略树。完整策略列v3已在源码中强制相同完整可见历史同动作，并把每个action_index绑定冻结action_id。fixture overlay还让旧逐路径检查先全部通过，再单独拒绝catalog错配；原32案例加8案例、共40个预期不变。源与两份独审已发表至6c310df3c00ab9e59657815ae73029b3c69c91c2；实际薄入口仍在审，未提前记资格通过。真实catalog/披露/decoder/MAC producer仍需实际来源。
 
 实际四模态decoder/checkpoint/时间同步、输入状态充分性、真实全策略费用与completion、固定ε鲁棒可行性、泛化及同预算训练优势仍需各自证据。Colab正常密钥环阻断与Kaggle原任务身份未知保持；不换key重放。原硬门、负结果、未知和费用记录保持。推导、修订、独审与实际运行并行推进，自动提交研究分支。
 
