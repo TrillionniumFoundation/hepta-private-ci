@@ -1,0 +1,3428 @@
+{
+  "cargo_package_count": 196,
+  "files": {
+    "codex-rs/hepta-neuron/BUILD.bazel": {
+      "bytes": 662,
+      "sha256": "72535de3943fd1cf8b9595c7a005afb03158251a67bf7a8a3301ad87c7206b25"
+    },
+    "codex-rs/hepta-neuron/Cargo.toml": {
+      "bytes": 495,
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48"
+    },
+    "codex-rs/hepta-neuron/EXECUTION.md": {
+      "bytes": 7682,
+      "sha256": "3d64931ba28429da6328ff8737c19b62e6ead5bc630628b6fce109d291dc97d9"
+    },
+    "codex-rs/hepta-neuron/JOURNAL.md": {
+      "bytes": 5667,
+      "sha256": "f71b1a9f43d964ee2623d08f7b1688ed68f31e11bd6bfb880b4b54d138d39d72"
+    },
+    "codex-rs/hepta-neuron/RECOVERY_ANCHOR.md": {
+      "bytes": 3893,
+      "sha256": "7cd1962bec351b23e7132e6a5d167c822102c5746aa8b7980ec364b0c8b320fe"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_all_boundary_control_probe.rs": {
+      "bytes": 7095,
+      "sha256": "265e6a6737411bbba2f20f397b3aaae10136ee1404fbfd909ebee33e8c4b48cf"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_boundary_output_probe.rs": {
+      "bytes": 4427,
+      "sha256": "a75c579bc94e7a96bac4841875731ca915740d11f365cad57c44c03d006d16ab"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_control_probe.rs": {
+      "bytes": 5359,
+      "sha256": "80633a37137f3d6f138800e93f99dbacc371c574c37113de3c092dad12062b9e"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_initial_state_probe.rs": {
+      "bytes": 4897,
+      "sha256": "2c9854da79bd2dc9f1eb317b6621ee371ff7f8bb88454c2b3cae105a3942e38d"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_output_probe.rs": {
+      "bytes": 4043,
+      "sha256": "4cfe4085f1d53c269a55949f34a0cdcfcf7da01f3cb092654e004603c84009b6"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_prepared400_probe.rs": {
+      "bytes": 7510,
+      "sha256": "25552ec6a71e7bc24586474fcabcaeafe968c252cd757495ce83ecabbfb00fea"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_tree400_probe.rs": {
+      "bytes": 5982,
+      "sha256": "2350f1a3ece0336abe0d1881334a6b545db23d7d3d49d10d0b128153c9d88250"
+    },
+    "codex-rs/hepta-neuron/examples/head_contract_merge.rs": {
+      "bytes": 3594,
+      "sha256": "f52907a07f25e0034950db478cde148738d5640789658e9dccad068e7524ed0c"
+    },
+    "codex-rs/hepta-neuron/examples/memory_cell_read.rs": {
+      "bytes": 13882,
+      "sha256": "263113c2c367ac6cb06726eef630f495da565b52f55337702912dcaaa9c67b24"
+    },
+    "codex-rs/hepta-neuron/examples/native_task_head.rs": {
+      "bytes": 3774,
+      "sha256": "289cac5d0d8197a60a662592b735d460b0371778251bc39c2e45b9ca11091770"
+    },
+    "codex-rs/hepta-neuron/examples/native_task_head_pool.rs": {
+      "bytes": 10996,
+      "sha256": "6294c5786f5223cacc3f74a62e6e0b5908bdad7653eabf25106cfd597c7ff0ed"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin": {
+      "bytes": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin": {
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.md": {
+      "bytes": 2047,
+      "sha256": "98b0399fc2f574d719d6fdda785c41552f00483723f3f4baeb207a8a32bbf95b"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/MANIFEST.json": {
+      "bytes": 2692,
+      "sha256": "977febce240fbf5e6bf7916551f2508b3c4e4eba1cdfd9a3ff262ffa4d137c0f"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/README.md": {
+      "bytes": 1980,
+      "sha256": "0b6a9ec77cffd3852f869790501afe588393cb4f835d52fb4f11b0f659da4305"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/TRAINED_EXPORT.json": {
+      "bytes": 2307,
+      "sha256": "f8369fed1093c149e395cb858389fba0f4016a9bd27b04dac9422e1f9e177a71"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/development_inputs.bin": {
+      "bytes": 240715,
+      "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/edge.hcsnq": {
+      "bytes": 1526,
+      "sha256": "ede73391bcdf63ac85948b843c3d024458eae3dbe260d012aaa0bbbf5141321a"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/edge192.golden.part1": {
+      "bytes": 348016,
+      "sha256": "a2d00ae3797e519ce8e5c911ec68a179a3cc83496c71105f04ac5948cfb2cab1"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/edge192.golden.part2": {
+      "bytes": 348016,
+      "sha256": "c1fe0008ed78367a39f92330616e6e3f65ab3677100a2232b99effec367a54ec"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/holdout16.golden": {
+      "bytes": 116400,
+      "sha256": "e6d801736a500968ce56614589357055295d47011ea5cc9ec6c7beed1f13fb86"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/holdout64.golden": {
+      "bytes": 464304,
+      "sha256": "b373e07319cd78740baa0baf0920ba6f82b8fb9d5bdc3cc1f41fa1d7b274eb8c"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/teacher.hcsnq": {
+      "bytes": 1526,
+      "sha256": "5b796d072b9b80a4e317132f229344f880b45e9982a4f96290caa2df3f2098de"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_anchored_folded.golden": {
+      "bytes": 290144,
+      "sha256": "856303c57c14513eec466815a1c755d26bcfe9c1660c1d1303235ba7074127a4"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_anchored_folded.hcsnq": {
+      "bytes": 1526,
+      "sha256": "0ceae27ca0dab28d059612fc88d395475e543f349c71c4122eafb3f1204e3f26"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_anchored_folded.torch_logits.bin": {
+      "bytes": 59816,
+      "sha256": "8572e98e2d0d3eb1fa79b4421b91ac9fbd926018ee5b30cc78415d5621c352cc"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_raw.golden": {
+      "bytes": 290144,
+      "sha256": "2fee3273cdf2e0593083d27dde92fbea6a282f443abc00a1d008265a235fef37"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_raw.hcsnq": {
+      "bytes": 1526,
+      "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_raw.torch_logits.bin": {
+      "bytes": 59816,
+      "sha256": "fd39bbf532769494bf90e38c403e59051c1e5b54415d508e361f314def079505"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/training.golden": {
+      "bytes": 232368,
+      "sha256": "08816bc806bf0c95bcc465358ba2d4e8d6bbdfc2f35454aaf0c36ca5d95a985e"
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn_qvi/zero128.golden": {
+      "bytes": 464096,
+      "sha256": "b44422c16a1d9f237f54ed87b4de730c1f9e8c3eff9311303378954ead077a4b"
+    },
+    "codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs": {
+      "bytes": 2512,
+      "sha256": "fb0e7ef17f39753c0c44213d4b6c31e76e43b8c87f8426eaa5611c85e35ebdb6"
+    },
+    "codex-rs/hepta-neuron/src/bin/hepta-cell-population/models.rs": {
+      "bytes": 6342,
+      "sha256": "78ba455f0890a698eee813446b9d8c04f059513b37c6f223d66cf961dcdc6e4e"
+    },
+    "codex-rs/hepta-neuron/src/bin/hepta-cell-population/store.rs": {
+      "bytes": 11257,
+      "sha256": "82d242d33fbd3b537943344b90d2f0083850fb787fe29a7d5fb4ceb53cda1513"
+    },
+    "codex-rs/hepta-neuron/src/cell.rs": {
+      "bytes": 11657,
+      "sha256": "6054b63cc1e7387ce171881eab753db0b9c893f4075b982443d1d78bd00454ea"
+    },
+    "codex-rs/hepta-neuron/src/cell_batch.rs": {
+      "bytes": 10464,
+      "sha256": "6a36afaf72c24d3e4257aa1729173eb7d697e2cae0fefa7ae6992ad998aed5a5"
+    },
+    "codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs": {
+      "bytes": 7791,
+      "sha256": "34404e4cd72772f191a1f8c4c79f8cee6b64ec8927b7590392bc3693baf108f3"
+    },
+    "codex-rs/hepta-neuron/src/cell_batch_scope_tests.rs": {
+      "bytes": 2141,
+      "sha256": "256d5356f39ce087dd90cc59a1cdb4b7ca54581dd519826de0492c12e7033019"
+    },
+    "codex-rs/hepta-neuron/src/cell_binding.rs": {
+      "bytes": 8124,
+      "sha256": "07db14f3ce1fe981d46a81aee03012517070f4b4934487d41560cfe2969d87df"
+    },
+    "codex-rs/hepta-neuron/src/cell_evidence.rs": {
+      "bytes": 6678,
+      "sha256": "1a1c52415b2722f23fcfaa893b3da53182d5c253101c4878188df1b6349787b2"
+    },
+    "codex-rs/hepta-neuron/src/cell_evidence_tests.rs": {
+      "bytes": 5709,
+      "sha256": "b444074668728144233b4ab61fa3be3c64af95563f1fefe39cc6c1824c2df392"
+    },
+    "codex-rs/hepta-neuron/src/cell_head.rs": {
+      "bytes": 11391,
+      "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7"
+    },
+    "codex-rs/hepta-neuron/src/cell_head_tests.rs": {
+      "bytes": 6921,
+      "sha256": "e6e3c30ce9245ed4b61ebb9cfffee3d2ca1f5d59ad974655508a9232fe5fc39a"
+    },
+    "codex-rs/hepta-neuron/src/cell_inference.rs": {
+      "bytes": 10643,
+      "sha256": "a5d7bdff12681240ee31469681190a6bfefbb469a68d8a1c3885d1d589db59c2"
+    },
+    "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs": {
+      "bytes": 10626,
+      "sha256": "a2d8a4d9d348d0b983d0edae4141384d032d5d573e8e38f276325e987f121b0f"
+    },
+    "codex-rs/hepta-neuron/src/cell_inference_tests.rs": {
+      "bytes": 17021,
+      "sha256": "894a0446aa0eac0388cd190646b4339e312f392a3b1d4302373284a5312fe3a7"
+    },
+    "codex-rs/hepta-neuron/src/cell_journal.rs": {
+      "bytes": 17386,
+      "sha256": "1c7058445b490f1c70ad4cb0afba6f46e18ad194f758ae31419cd62d9d65a1a2"
+    },
+    "codex-rs/hepta-neuron/src/cell_journal_codec.rs": {
+      "bytes": 16961,
+      "sha256": "a6b091f4eca175cd4d964c727557245c023915136e1885089acd880074bf65f8"
+    },
+    "codex-rs/hepta-neuron/src/cell_journal_export.rs": {
+      "bytes": 4408,
+      "sha256": "0d0c6739bda01d7a67fb27e4d4eea33815355454418c98cd10b32600fc596bdd"
+    },
+    "codex-rs/hepta-neuron/src/cell_journal_export_tests.rs": {
+      "bytes": 11358,
+      "sha256": "843f6774697c45859697854fc2ca8cc40c7a21dc23f938660782b0a8de37acc1"
+    },
+    "codex-rs/hepta-neuron/src/cell_journal_history.rs": {
+      "bytes": 12097,
+      "sha256": "6f96847647d8d46e47b2254c27177f8d12f2488fa95843c22993e3948b6da1ef"
+    },
+    "codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs": {
+      "bytes": 5031,
+      "sha256": "02c212173f1f43eca82d69acf9bb91981d3aac6d71770f9c1361986dd63cccfd"
+    },
+    "codex-rs/hepta-neuron/src/cell_journal_history_tests.rs": {
+      "bytes": 12662,
+      "sha256": "45113684435bdf0fad2a885825638b5d9a6eb30fce6c859bfd37079900d28c1d"
+    },
+    "codex-rs/hepta-neuron/src/cell_journal_readback.rs": {
+      "bytes": 3452,
+      "sha256": "d06f805405b5c122635dee13179e2ea347151590299ce0fbdf768f78bc8e80db"
+    },
+    "codex-rs/hepta-neuron/src/cell_journal_readback_tests.rs": {
+      "bytes": 4722,
+      "sha256": "af8d32963ba03e9c9d19f869576e07e1324df549d0c56546f88c9d5fbbe0049a"
+    },
+    "codex-rs/hepta-neuron/src/cell_journal_tests.rs": {
+      "bytes": 24132,
+      "sha256": "d1103051d0abede3dac7d1e5ac889b808dddc9cf7b06783a8cd5df79343c7e01"
+    },
+    "codex-rs/hepta-neuron/src/cell_owner.rs": {
+      "bytes": 14980,
+      "sha256": "e0e6d804ef3e728fbdfeaec6b921b461f1ebe8769e16a44ef4517c2d4e6b3851"
+    },
+    "codex-rs/hepta-neuron/src/cell_population.rs": {
+      "bytes": 7595,
+      "sha256": "7748c18c925050ec5a658ece7c95a636994fa352709ed000656d101c50a1fbe3"
+    },
+    "codex-rs/hepta-neuron/src/cell_population_staged.rs": {
+      "bytes": 7961,
+      "sha256": "ec59593643804df376b15bf7d44a11d41c0aa84bb86f6590d9108fda06a59796"
+    },
+    "codex-rs/hepta-neuron/src/cell_population_staged_tests.rs": {
+      "bytes": 4858,
+      "sha256": "9732c2cfb1ce2ae8d7125310410097ad06f48afe00ffb81a6d3a5b56e3682b81"
+    },
+    "codex-rs/hepta-neuron/src/cell_population_tests.rs": {
+      "bytes": 14667,
+      "sha256": "76a3d3129a6958ddc7c98f9387a54d51023e6cbf819dcfebd80f4a4d261c2a8d"
+    },
+    "codex-rs/hepta-neuron/src/cell_preflight_tests.rs": {
+      "bytes": 7762,
+      "sha256": "7af9920e382f2cd8421a627fd560a57a607554e1179919e36cef1add84d53724"
+    },
+    "codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs": {
+      "bytes": 10198,
+      "sha256": "11c8b3714589e768ceca64f0d9f9b601dfdcdbe9cc845ca52b9637d15e6e0691"
+    },
+    "codex-rs/hepta-neuron/src/cell_representation_journal_tests.rs": {
+      "bytes": 4595,
+      "sha256": "4f3036f02eb51ef8192775958ea0d3f1c2d6220cc069c0086a10e390300e4d17"
+    },
+    "codex-rs/hepta-neuron/src/cell_split.rs": {
+      "bytes": 15676,
+      "sha256": "8ef492a194835a20d1b9c5442f0ef0fc2035e8c41167d61c53a78efd6708967e"
+    },
+    "codex-rs/hepta-neuron/src/cell_split_tests.rs": {
+      "bytes": 5822,
+      "sha256": "8311cf22e4ea34cdbd640c93f768f7a8e4ea2bceddcb224f9edb1b091d0f3537"
+    },
+    "codex-rs/hepta-neuron/src/cell_test_support.rs": {
+      "bytes": 8570,
+      "sha256": "b787eaaa84b12c835675200472364632fd254d0b472a97254320f28f8dcc0a4d"
+    },
+    "codex-rs/hepta-neuron/src/cell_tests.rs": {
+      "bytes": 25914,
+      "sha256": "2e6df96cbb58169e9e2d2a4bf8ad7bf257de121ce6904076aecee4a059bd60d6"
+    },
+    "codex-rs/hepta-neuron/src/cell_types.rs": {
+      "bytes": 12226,
+      "sha256": "04e0d7e973103f79275d1b552f60394b697c45402a9c3452d029a934090961c6"
+    },
+    "codex-rs/hepta-neuron/src/cell_update.rs": {
+      "bytes": 5895,
+      "sha256": "046d541e513435ed010194920a25cba8919d1862562361776ce2eacb7dd1349a"
+    },
+    "codex-rs/hepta-neuron/src/continuous_time.rs": {
+      "bytes": 17052,
+      "sha256": "5111f3de3aeb7e943c6c1449d679db0405fa61e906666f216ac66518a29d2d74"
+    },
+    "codex-rs/hepta-neuron/src/continuous_time_tests.rs": {
+      "bytes": 13438,
+      "sha256": "b8a1c2792de536c0bf2f84c4855e4629f9f9b448444bde614d948f38187efa62"
+    },
+    "codex-rs/hepta-neuron/src/deletion.rs": {
+      "bytes": 4726,
+      "sha256": "3df225977b194e17909a73127f298d84a983e074f3a8aef950dfdabf8c88d417"
+    },
+    "codex-rs/hepta-neuron/src/deletion_tests.rs": {
+      "bytes": 1862,
+      "sha256": "60d6f67a442f74d510472cd7acc9460827cdd0fcf8fd166d008bf49a8c0abcd7"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs": {
+      "bytes": 7863,
+      "sha256": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi.rs": {
+      "bytes": 18739,
+      "sha256": "540d06d0bb38d1e5bf8ffcbdc10fadfcfbf7c782286b5c060a03290372f15d00"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_all_boundary_control.rs": {
+      "bytes": 7963,
+      "sha256": "dbb20cbda47994d6fdab836ea34c59d9cb846d904d3218e4db7de78c09e7e7f3"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_all_boundary_control_tests.rs": {
+      "bytes": 12401,
+      "sha256": "79ab0e5af557dbde80892dbf966a76b5d2bb1a39fcb7bd92bc7df4df1a7e35f1"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_all_boundary_execution.rs": {
+      "bytes": 9799,
+      "sha256": "3121c461a243fdcbcdfe10f60ea8be94a7f18e9066482b413ae8b86ee437d8cd"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_boundary_accounting_tests.rs": {
+      "bytes": 3369,
+      "sha256": "d0417b9c1eed40b51a1c3b858cbc4c4444d25b2b090e08ed07cab4f49f66dc1e"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_boundary_execution.rs": {
+      "bytes": 10168,
+      "sha256": "eb5f8f15f4a32d667f287ff6e59e8d271752ec0e4c4be15750cc56d600c026af"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_boundary_output.rs": {
+      "bytes": 8578,
+      "sha256": "3fbe868ba3645ebf8e316e9d235ff907f699db2908c80db336895bdc33debbe2"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_boundary_output_tests.rs": {
+      "bytes": 11627,
+      "sha256": "882a7becf4374679a8f6f4525919eed94128d8e9f8bbb2b0d4516d15f000543a"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_execution_spy.rs": {
+      "bytes": 527,
+      "sha256": "66f1bf41f19bd31e224e6fbe5552d636011abde931cbe1c8734ef231e7a8b9c3"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_initial_state.rs": {
+      "bytes": 14325,
+      "sha256": "07f4146785c4e8454941d26cdb27e852c447433c38daa1bc410a853686be8696"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_initial_state_tests.rs": {
+      "bytes": 14216,
+      "sha256": "562f2a85983012aabc14ed8a2fdff9aa6f33703091664f2acf70affaaae6011f"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_moment_control.rs": {
+      "bytes": 5908,
+      "sha256": "088a88bca70e3febfc59bf0e367d93318bf30a26c24d7574e12b1ae3ef7e3175"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_moment_policy.rs": {
+      "bytes": 9292,
+      "sha256": "ff6f24e7fde8f23c00bbcd44707ef112787b05c595339e3a318430c15f104435"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_moment_policy_tests.rs": {
+      "bytes": 12297,
+      "sha256": "01a23e1de086b4e7b045ad18bdb737e5894bb9291510c2d83e121403ded0d93e"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_execution.rs": {
+      "bytes": 7779,
+      "sha256": "1fd7064d7c0a1e6ea8ff6616365353881c9b08cb6b8649d3ef8dbce8128f7f45"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_model.rs": {
+      "bytes": 9728,
+      "sha256": "63b7dc125f9966c48bceae8319933639cb46d4dbe2dcc674533ed1e5b521eb2d"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_output_model_tests.rs": {
+      "bytes": 9131,
+      "sha256": "74cb6c747b4ddd44a8784f56d83945cb75660485b1f0a91e5f9f795b3cf875f3"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_prepared400.rs": {
+      "bytes": 7216,
+      "sha256": "e3562b1b2ff7c2b6140be58daea9a4916239b284f49b2027885e9a9c633632f5"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_prepared400_tests.rs": {
+      "bytes": 12266,
+      "sha256": "f188bf2b37575f0328f10923619dd1bd39c69593b4ea1c11ca89e792c8dcc04e"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_root15_tree.rs": {
+      "bytes": 4241,
+      "sha256": "818a923f0fc520f1fad85d11e99e515d23585ce6ca3e4e99b70af1e6cdba392d"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_root15_tree_codec.rs": {
+      "bytes": 4066,
+      "sha256": "2e2c2e30974948d69407c7506f9059684ed41641470a3a6df55f8a292c8f2748"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_tree400.rs": {
+      "bytes": 9181,
+      "sha256": "a34636abcdf4ee7791424641a4b4f9b0b580312ccd022a31e4e06a21418f83ae"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_tree400_ledger.rs": {
+      "bytes": 1947,
+      "sha256": "bb048db24a25d2a08b13c1a0df1ae5d7679b783f327b44c91dab8ed43b01c211"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_tree400_test_support.rs": {
+      "bytes": 3501,
+      "sha256": "e513a722adc08356dd98e61b20d2ca48d76381c2ec5ee340b2130dd8e5da64be"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi_tree400_tests.rs": {
+      "bytes": 9365,
+      "sha256": "f49fa26a480bdeba792976e80c91ac8fd5c0163d43f515a8bbb0fc770e46d91a"
+    },
+    "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs": {
+      "bytes": 11766,
+      "sha256": "f580062ee509682709c399e2ccdf1b4219e2c55bbbe848a3f4c56677391e0ec6"
+    },
+    "codex-rs/hepta-neuron/src/head_learning_contract.rs": {
+      "bytes": 8921,
+      "sha256": "2b10e80da3b26b8acf289000f3717c326a3d6e6e3f3673fe857c22399d8eb7c9"
+    },
+    "codex-rs/hepta-neuron/src/head_learning_contract_tests.rs": {
+      "bytes": 6786,
+      "sha256": "3d8684fb2c902729390ccc17d0fdc2c4405066de4ff84ce11c18215d7d9dab11"
+    },
+    "codex-rs/hepta-neuron/src/inference_control.rs": {
+      "bytes": 5438,
+      "sha256": "9034e220b6481a4051cfecb65de88bdfa55c39f3755ad4f1b57906ce521125d5"
+    },
+    "codex-rs/hepta-neuron/src/inference_control_tests.rs": {
+      "bytes": 7630,
+      "sha256": "db1e3327ef21f914d6c4c6f7d7b4d173497b9cd87b74e2cdbeae7533d5fae199"
+    },
+    "codex-rs/hepta-neuron/src/journal.rs": {
+      "bytes": 29166,
+      "sha256": "439b74ceef55a58645667923a3361f3337263c296740beeb0e0e779c80f99a6a"
+    },
+    "codex-rs/hepta-neuron/src/journal_anchor_tests.rs": {
+      "bytes": 11998,
+      "sha256": "8e0ec2235ad093b3b3c48ca603296b32560be9eeb5b43c14087cba7deb23c0e9"
+    },
+    "codex-rs/hepta-neuron/src/journal_bootstrap.rs": {
+      "bytes": 1859,
+      "sha256": "c9c93875729ba0f8b130b0de109afbb5b83a6eb3b3f9ebab50c91b947f781e12"
+    },
+    "codex-rs/hepta-neuron/src/journal_lock.rs": {
+      "bytes": 2047,
+      "sha256": "0cd0d1c1ad1daba27f6cdab16035c2167309e1aed693fd87a8c864537bcf8b71"
+    },
+    "codex-rs/hepta-neuron/src/journal_segment_tests.rs": {
+      "bytes": 8944,
+      "sha256": "0a08df46c305f13709da87425b5f4667fa5999355ecc24ff69ac7b8f7b1bead0"
+    },
+    "codex-rs/hepta-neuron/src/journal_tests.rs": {
+      "bytes": 15094,
+      "sha256": "6fe8271500c11fd6e5e445d238e636a9de4edd17e08318ee38bf9b5189f7bab8"
+    },
+    "codex-rs/hepta-neuron/src/lib.rs": {
+      "bytes": 22313,
+      "sha256": "a1a841390f30d6e9e191be468b0be7e2b4c59ce625ff70d4983365873fbcf6f1"
+    },
+    "codex-rs/hepta-neuron/src/lib_tests.rs": {
+      "bytes": 1975,
+      "sha256": "add9642dfff13e663d4127d9d119ad6ff7dd19f0e3c8935b9de19f2b0c9a962e"
+    },
+    "codex-rs/hepta-neuron/src/memory_model.rs": {
+      "bytes": 13769,
+      "sha256": "60f6a7be5f80ff60fa04e8433b29a395be4220f3cd3eebb8429a856690c8cc65"
+    },
+    "codex-rs/hepta-neuron/src/memory_model_tests.rs": {
+      "bytes": 11467,
+      "sha256": "d8756e4ff6076dbf3aef0751fe49189bcec00777e0a50bcdc8aa162283f36fe8"
+    },
+    "codex-rs/hepta-neuron/src/metrics.rs": {
+      "bytes": 17871,
+      "sha256": "2c8154eab6eb97e47bc8b02a60539cd44beb46bcac5b0e0e5c0a27c6c2f26b87"
+    },
+    "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs": {
+      "bytes": 5313,
+      "sha256": "4b54d296065a7190964e2fecbace01a945dd173c357b915abfccc7bd0852f247"
+    },
+    "codex-rs/hepta-neuron/src/metrics_tests.rs": {
+      "bytes": 6800,
+      "sha256": "7a9920f0385670665e5ba310c9889927fb83677f579141f2d9f8a55f62cabd88"
+    },
+    "codex-rs/hepta-neuron/src/multimodal_stem.rs": {
+      "bytes": 21603,
+      "sha256": "94806c0e0cc3321089d3b4fb874dab95ac7f8eaa2432646f77d937d84c83c176"
+    },
+    "codex-rs/hepta-neuron/src/multimodal_stem_tests.rs": {
+      "bytes": 6358,
+      "sha256": "421d38e70993a58db7fd28ffcb7ad434d81208a3cb9489a793cacffb4928a005"
+    },
+    "codex-rs/hepta-neuron/src/plasticity.rs": {
+      "bytes": 15268,
+      "sha256": "2675fd4f54a24996e68635f305cfc3ba18bcdca2aab3d183c6b21ec97bbfdb4e"
+    },
+    "codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs": {
+      "bytes": 10700,
+      "sha256": "2f93b90f5c104e25e2333ab1338c7068412811fe2057c1de384ce19a0e3ba767"
+    },
+    "codex-rs/hepta-neuron/src/plasticity/real_time_credit_tests.rs": {
+      "bytes": 9376,
+      "sha256": "2500c7c9490929a3d268084fceaba26d9535cd4a36cf41db3ebd4659fe66f915"
+    },
+    "codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs": {
+      "bytes": 20772,
+      "sha256": "6b075518a5821a2590dd230339be64a6fcde369d54af09dabfe24e25697186ae"
+    },
+    "codex-rs/hepta-neuron/src/plasticity/temporal_credit_tests.rs": {
+      "bytes": 18935,
+      "sha256": "b305cdf4dfe0527e8eb2803a626ce1dbfa1243b3bf2c3efda1a378a6a5291214"
+    },
+    "codex-rs/hepta-neuron/src/plasticity_tests.rs": {
+      "bytes": 3939,
+      "sha256": "3d2175a990711873320ba65166aaa77cb45b328214b9356c35cff30ddd2a638b"
+    },
+    "codex-rs/hepta-neuron/src/population_v2.rs": {
+      "bytes": 23906,
+      "sha256": "e238852d5ed9756b02b28c03d0c73f93cfeecf58fbbf89dd10044c9f92dba137"
+    },
+    "codex-rs/hepta-neuron/src/population_v2_tests.rs": {
+      "bytes": 9975,
+      "sha256": "338c5cf08bfccceeb67ce09d4ba2079b3c78d612fcc519de4a6c29c204fabf24"
+    },
+    "codex-rs/hepta-neuron/src/protocol.rs": {
+      "bytes": 38832,
+      "sha256": "1d85c787f8cb262904d15de7bfd5d3be9f9bb1139754eeacf611bca65a6e4260"
+    },
+    "codex-rs/hepta-neuron/src/protocol_tests.rs": {
+      "bytes": 12135,
+      "sha256": "290029cdd856734ab77df73e845a8f8e71c5234806ba8cf7500dec1d5c1bc18a"
+    },
+    "codex-rs/hepta-neuron/src/qualification.rs": {
+      "bytes": 8684,
+      "sha256": "328406fc84bba043d26dcb45a192d8ff4097463cb7b36466f4c3834c49b5a09d"
+    },
+    "codex-rs/hepta-neuron/src/qualification_tests.rs": {
+      "bytes": 5700,
+      "sha256": "1fb064a9ae67cd158bdc47e1fa4d718ee258c0726cf09e2d5401c3f7fe9f1a13"
+    },
+    "codex-rs/hepta-neuron/src/runtime.rs": {
+      "bytes": 15566,
+      "sha256": "eb83a9458ab100a12ef6154f21cc59ec7b7f5b4d580d692e9edc0f9328517a5a"
+    },
+    "codex-rs/hepta-neuron/src/runtime_binding.rs": {
+      "bytes": 10654,
+      "sha256": "11a09af20181648eccb5e94bd7e6a91609c5ea1a8701fe6003b0b320f8e59d66"
+    },
+    "codex-rs/hepta-neuron/src/runtime_binding_tests.rs": {
+      "bytes": 6923,
+      "sha256": "f2a1270ecb3ffd486c09433a303e194630de46738ecebfd638fd4859b9adacd1"
+    },
+    "codex-rs/hepta-neuron/src/runtime_bound.rs": {
+      "bytes": 5943,
+      "sha256": "7484fbc07eefc214a4d8276cc1951a8ad952b5f35f6766b326ee3c0d2f1b84b7"
+    },
+    "codex-rs/hepta-neuron/src/runtime_bound_tests.rs": {
+      "bytes": 16420,
+      "sha256": "0915810f284c85a738f1d41e7eec6726e84a959154dbdc567ececd0e064955fe"
+    },
+    "codex-rs/hepta-neuron/src/runtime_export_tests.rs": {
+      "bytes": 8108,
+      "sha256": "dbf301b33bd6bd3391a62af1007b5a7fb4af0ebb229f600c74348f4b1da637de"
+    },
+    "codex-rs/hepta-neuron/src/runtime_output.rs": {
+      "bytes": 3492,
+      "sha256": "48dbb58c88153f7f1407a971f76e4015b593466816d8b9c33aa7e9710d9b413c"
+    },
+    "codex-rs/hepta-neuron/src/runtime_prepared.rs": {
+      "bytes": 9329,
+      "sha256": "5207cc5ef390b5c06c30a571417528cb2155874e03e14e20ba907becfc4419e4"
+    },
+    "codex-rs/hepta-neuron/src/runtime_prepared_tests.rs": {
+      "bytes": 11846,
+      "sha256": "41eb37cd69ccf969779cee146900f0ed4dfd0a31e32d12d4cf280aa7d604f1a9"
+    },
+    "codex-rs/hepta-neuron/src/runtime_tests.rs": {
+      "bytes": 32323,
+      "sha256": "22f46764c49b7cfb01ac89e40a0e25a70f3f5c716bf1b2b623f8af8d553f7dee"
+    },
+    "codex-rs/hepta-neuron/src/runtime_types.rs": {
+      "bytes": 21476,
+      "sha256": "e9d8f982810b4f76bcc000644acaa596af2dfd369ffb2ff371ec17f41f1b097b"
+    },
+    "codex-rs/hepta-neuron/src/shared_encoder.rs": {
+      "bytes": 11146,
+      "sha256": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886"
+    },
+    "codex-rs/hepta-neuron/src/shared_encoder_tests.rs": {
+      "bytes": 9631,
+      "sha256": "3a0c986bc1f56852817c9c261212312bc81f2eb32b283977955a6122b76ba81f"
+    },
+    "codex-rs/hepta-neuron/src/sparse.rs": {
+      "bytes": 18921,
+      "sha256": "c6784f36825e0376d7e6a105ec47ba88de3d42fc0c757d568d245f99d408042d"
+    },
+    "codex-rs/hepta-neuron/src/sparse_body_scope_tests.rs": {
+      "bytes": 3818,
+      "sha256": "3872f5ca873e2e00e895337f22de2cc42dce37ef6b8e49ac01ff97393141b3f8"
+    },
+    "codex-rs/hepta-neuron/src/sparse_tests.rs": {
+      "bytes": 17882,
+      "sha256": "a62d696f8c7c865d5456b8658c5f5c8ce7d2a99962e108a3939d360fc2ac86b1"
+    },
+    "codex-rs/hepta-neuron/src/task_head_native.rs": {
+      "bytes": 12910,
+      "sha256": "a75cdad0fbcb4e99141e1b35d6525f595b06a1759e56e32fe0f4df7f3986c227"
+    },
+    "codex-rs/hepta-neuron/src/task_head_native_tests.rs": {
+      "bytes": 12689,
+      "sha256": "c965602418ccd8fa1e005fd8a4fdeb67bba321cf5b6f14bf39554c4a6be455c6"
+    },
+    "codex-rs/hepta-neuron/src/weight_edit.rs": {
+      "bytes": 12185,
+      "sha256": "fe20f12d3c77cbca9cc50e135cbeb3811aad9a0bb355f2e581a7fb9b4b049461"
+    },
+    "codex-rs/hepta-neuron/src/weight_edit_tests.rs": {
+      "bytes": 10386,
+      "sha256": "084c71877593ed778980b6bbbfe263fef672ad28ba00ec6f33465a8fe6175fef"
+    },
+    "codex-rs/hepta-neuron/src/witness.rs": {
+      "bytes": 8556,
+      "sha256": "14539dd8fac058287d06a978c10320a8ca950de41789b5f5e70ae0ae70f3ac33"
+    },
+    "codex-rs/hepta-neuron/src/witness_tests.rs": {
+      "bytes": 4789,
+      "sha256": "44a706ea03dfa28db804c696aeeb2ba5baaddefc2e3d60d24977e5a7001ed4fe"
+    },
+    "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-artifact.json": {
+      "bytes": 590,
+      "sha256": "ab080b25cb96962c175cb94c99458024fdaa42b594510c63f046d38d83b153f4"
+    },
+    "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-contract.json": {
+      "bytes": 5390,
+      "sha256": "3938e14184cc480039927eaaf8f33254b66b54a172be9230da23dfee7119a0da"
+    },
+    "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-rows.json": {
+      "bytes": 9963,
+      "sha256": "8afb1ff7564bbe7fb4a33fabe23adc4cdf4be5009b615cd1ab84e60eec6d54a8"
+    },
+    "codex-rs/hepta-neuron/tests/hcsn_pen_phase.rs": {
+      "bytes": 5770,
+      "sha256": "6fba223f69e7d575c8b82a0b192f66752ae6e0f79389b9c0cc28d155e9659708"
+    },
+    "codex-rs/hepta-neuron/tests/hcsn_qvi_golden.rs": {
+      "bytes": 10005,
+      "sha256": "c566e0714ba6d8942f2f81b86e2d1205d969d220b1e523159ac7b624b59a28ba"
+    },
+    "codex-rs/hepta-neuron/tests/hcsn_qvi_trained_predictions.rs": {
+      "bytes": 6451,
+      "sha256": "b75cf9b2b1e91fe8df17622b85bd1b262b45405474d4d1feb823dba8a6a304eb"
+    },
+    "codex-rs/hepta-neuron/tests/hcsn_shadow_readout.rs": {
+      "bytes": 9695,
+      "sha256": "36b4f6cfde19a93f5c4a3e28b8abb24a9e365e955ae06be3738ca00ee13d78c3"
+    },
+    "codex-rs/hepta-neuron/tests/plasticity_allocation_probe.rs": {
+      "bytes": 8446,
+      "sha256": "a5284e76c77137e897b2cf94eacec537829b57a6ad6215117615473854f2fe32"
+    }
+  },
+  "local_snapshot_base": "959c1213dc372b5c65e5f1392a12c1126cdd8a5f",
+  "new_rust_paths": [
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_tree400_probe.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_boundary_accounting_tests.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_boundary_execution.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_root15_tree.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_root15_tree_codec.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_tree400.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_tree400_ledger.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_tree400_test_support.rs",
+    "codex-rs/hepta-neuron/src/hcsn_qvi_tree400_tests.rs",
+    "codex-rs/hepta-neuron/src/lib.rs"
+  ],
+  "prepared400_final_manifest_sha256": "dd821259ed90ad5ff264740dd27e4a00f28342d3eb24ba05a708480f7453d8ab",
+  "previous_failed_source_manifest_sha256": "321bc49a1511760d23bff31a73af2f7caff796a3858efbfbc97fc5ba0551d621",
+  "previous_tested_source_manifest_sha256": "32a2ae5d46558a62cfe845dc8235448df2dbcf7a09a9c1d8edfae3a48b97177d",
+  "rebind_receipt_sha256": "1bdfd91ffe3a20f7cc78765acb7f5826f249eba330fe82c0b336ec0861bad155",
+  "required_local_cargo_files": {
+    "codex-rs/agent-graph-store/Cargo.toml": {
+      "bytes": 713,
+      "sha256": "be00694a31ab9bc2545b512e4d4e122669cadd4534900db837d8af0c4cd58dc0"
+    },
+    "codex-rs/agent-graph-store/src/lib.rs": {
+      "bytes": 335,
+      "sha256": "cbf370250c6108792d66b350bd9393b83a8cffb2dbd7b24046527aaab5ac4ef4"
+    },
+    "codex-rs/agent-identity/Cargo.toml": {
+      "bytes": 735,
+      "sha256": "6bd36108b0616d74d1f4994fbba7fb6677772c183ec89feda5273cb3e1c88748"
+    },
+    "codex-rs/agent-identity/src/lib.rs": {
+      "bytes": 36955,
+      "sha256": "6754e208e9c9eb847c014bc38f01b75694f32aa432c855a2f988835099edfc80"
+    },
+    "codex-rs/agent-identity/tests/crypto_upgrade_compat.rs": {
+      "bytes": 3884,
+      "sha256": "f0ebbf7e00698854159a00d993d51db84a12c566b7683f8ad72ed32f484b8f3f"
+    },
+    "codex-rs/analytics/Cargo.toml": {
+      "bytes": 884,
+      "sha256": "a019cd9deaefe8036bc8c7489db6f6e4c3ccd00841731719e0edbe870fb49955"
+    },
+    "codex-rs/analytics/src/lib.rs": {
+      "bytes": 3321,
+      "sha256": "46dc95124e35ce2fd57ac75f26a3a1f0c13585bb778f5d9727ab2db98cbb9fd7"
+    },
+    "codex-rs/ansi-escape/Cargo.toml": {
+      "bytes": 354,
+      "sha256": "39fa775403ba399e193eb9e986dbc98bc519db77f20052fdf5668f7ae075a860"
+    },
+    "codex-rs/ansi-escape/src/lib.rs": {
+      "bytes": 2164,
+      "sha256": "4ee1d3709d986a783ba479f6df4b11033a5c26645f51795c50311d7e16642e0c"
+    },
+    "codex-rs/app-server-client/Cargo.toml": {
+      "bytes": 1192,
+      "sha256": "44769e3a813312d09298e8f297a99d6cf0fa608b9f4fb1009141fcd64c942200"
+    },
+    "codex-rs/app-server-client/src/lib.rs": {
+      "bytes": 82980,
+      "sha256": "e96eb4becc6d1a8c9a3b36d8586fe568d0894b37e3e87ff2c06048edc4b6496d"
+    },
+    "codex-rs/app-server-daemon/Cargo.toml": {
+      "bytes": 938,
+      "sha256": "6f0b22549eddaf7f15525eb8ed4b89b6ee125698a92b43e32bf837057e5544e7"
+    },
+    "codex-rs/app-server-daemon/src/lib.rs": {
+      "bytes": 34901,
+      "sha256": "9654e23210da4f2cbff57cfd8e8637b4f03ab04414ae1d028a5adfe5ba6a7ea0"
+    },
+    "codex-rs/app-server-protocol-noop-macros/Cargo.toml": {
+      "bytes": 212,
+      "sha256": "86cca540f740f40a7dd58b1d2d62f518517b54c14915c0f3f2171df9223c0226"
+    },
+    "codex-rs/app-server-protocol-noop-macros/src/lib.rs": {
+      "bytes": 811,
+      "sha256": "ba41ad1222a06ccff059e6135c359d99b11acaef004344af0f9f94d6826e8d2b"
+    },
+    "codex-rs/app-server-protocol/Cargo.toml": {
+      "bytes": 1658,
+      "sha256": "addcb59f7f67216ac73eced24411a99d51ae7e03a916f33cbccaeaeaf39057bb"
+    },
+    "codex-rs/app-server-protocol/src/lib.rs": {
+      "bytes": 2447,
+      "sha256": "60ccfaa6e8f3319966fb86150f51722ed9160e1fcf92aced3a8a326d287efd5f"
+    },
+    "codex-rs/app-server-test-client/Cargo.toml": {
+      "bytes": 847,
+      "sha256": "1929e157ff492633b4dd806ef5627e1c53ccf9241e72dd73944ff5f489483080"
+    },
+    "codex-rs/app-server-test-client/src/lib.rs": {
+      "bytes": 90130,
+      "sha256": "76251fb6185b2bf789e8348234a60412db8d48a2673b25e0283fb37a74dad3b6"
+    },
+    "codex-rs/app-server-test-client/src/main.rs": {
+      "bytes": 207,
+      "sha256": "bcad20722153461f33f9a76881ac23369ff57f5284773fdcff68baade2c85cf8"
+    },
+    "codex-rs/app-server-transport/Cargo.toml": {
+      "bytes": 1934,
+      "sha256": "e0f160a5ef3019a938bc10ccbeba0a13122fcd9bc389bac281351a876a195c47"
+    },
+    "codex-rs/app-server-transport/src/lib.rs": {
+      "bytes": 1318,
+      "sha256": "6eb9939fd4755ada45e41af5bc9c259ae57531a9d80be4b7adcb1a221f76097f"
+    },
+    "codex-rs/app-server/Cargo.toml": {
+      "bytes": 4967,
+      "sha256": "81427c59f6eacf13fbe6aeb5912ca22d59df5f836d784df0cc133430eb65989a"
+    },
+    "codex-rs/app-server/src/bin/exec_server.rs": {
+      "bytes": 1722,
+      "sha256": "19e105a265a880bc820159840275b53a7210f66a5e56a9512199a5a27ccfc1f1"
+    },
+    "codex-rs/app-server/src/bin/notify_capture.rs": {
+      "bytes": 1290,
+      "sha256": "de08501cda29efb9aac98dd08c5279e7ef6030d405a69b858b245c42cb6a18ae"
+    },
+    "codex-rs/app-server/src/bin/test_notify_capture.rs": {
+      "bytes": 633,
+      "sha256": "9526705dbd780a4943d5f339829cd672bb5c51e37731f1fbf5cc744b0d2a2a8a"
+    },
+    "codex-rs/app-server/src/lib.rs": {
+      "bytes": 79865,
+      "sha256": "926fa22c6b73883b7fc2c50a6b1f9b3a4c3b2fffb2df2234b6601b22d5424ff4"
+    },
+    "codex-rs/app-server/src/main.rs": {
+      "bytes": 4959,
+      "sha256": "e7f7128eba53906ebf9da2bf0d9a48ddd51198a0d213620510d8ccdeb5749765"
+    },
+    "codex-rs/app-server/tests/all.rs": {
+      "bytes": 153,
+      "sha256": "f484e46e22db99bab05787768d047b60251f6ba95e24387f75034c1dfa1980a3"
+    },
+    "codex-rs/app-server/tests/common/Cargo.toml": {
+      "bytes": 1196,
+      "sha256": "81815c4c7f2600675ae160a67380ea9c34faf39c6386003a37e4d3280a75779a"
+    },
+    "codex-rs/app-server/tests/common/lib.rs": {
+      "bytes": 2802,
+      "sha256": "09ab94bc0980fff7813494fba5a4516d72175ea3b3f5a5409ca8fe29dd3eee15"
+    },
+    "codex-rs/app-server/tests/external_session_observation_rpc.rs": {
+      "bytes": 20468,
+      "sha256": "bb0979f6f2db6bc016dfc8f1664ec40b57df46e9cbcf762b16f3070159ac0861"
+    },
+    "codex-rs/apply-patch/Cargo.toml": {
+      "bytes": 846,
+      "sha256": "388b18e13d8e3f8aa419e30385e33fe58748b2bd972df32eb66aa1484ab3d54a"
+    },
+    "codex-rs/apply-patch/src/lib.rs": {
+      "bytes": 47610,
+      "sha256": "5e6f736f3a4b66c1d651baa9b85ce6e6921de170faf901e6c2f78ad9a383eaf9"
+    },
+    "codex-rs/apply-patch/src/main.rs": {
+      "bytes": 53,
+      "sha256": "31de3e573a13c50c81af81d262a11fdb758540408cbab3fafb5e638c66a50117"
+    },
+    "codex-rs/apply-patch/tests/all.rs": {
+      "bytes": 121,
+      "sha256": "76a945d282d61edbe1dbcd9788e7bc7c2073ebecf42c934cfb4bb2f6c47fb8cd"
+    },
+    "codex-rs/arg0/Cargo.toml": {
+      "bytes": 857,
+      "sha256": "e4202ff52d3d76027ccf9e0bf34361fb34f52a368ea2b6633abb03bab6398f4a"
+    },
+    "codex-rs/arg0/src/lib.rs": {
+      "bytes": 26288,
+      "sha256": "28f501911b19dfbfdc7e89226a728e5f2e1d9bc28d894b01062e6352206a78b9"
+    },
+    "codex-rs/async-utils/Cargo.toml": {
+      "bytes": 345,
+      "sha256": "719b0705bd3b6530c146da4b91d1decb08f12167d328053eea7884283de4e5f2"
+    },
+    "codex-rs/async-utils/src/lib.rs": {
+      "bytes": 2030,
+      "sha256": "3fdcfb4698b2ba9210a92cc54da8e79190c52bca1c4c530c7b743b969fc01972"
+    },
+    "codex-rs/aws-auth/Cargo.toml": {
+      "bytes": 618,
+      "sha256": "ce128527d725beb04658974b8f1588baba2735779f24dcb0de8e0e8fa0d35ae8"
+    },
+    "codex-rs/aws-auth/src/lib.rs": {
+      "bytes": 11370,
+      "sha256": "950cc8e00c0be63f431725f98f98de2dffa8b21be0610f16831cb311eb32a485"
+    },
+    "codex-rs/backend-client/Cargo.toml": {
+      "bytes": 751,
+      "sha256": "7abd63982e59f75c5290acdccb94d2e55b6fa545c633ab9e477f4d968d7fb750"
+    },
+    "codex-rs/backend-client/src/lib.rs": {
+      "bytes": 1372,
+      "sha256": "41ba816ef77b1658669cb23169636941ecbf8d91711580f288ee87cc2028f34f"
+    },
+    "codex-rs/build-info/Cargo.toml": {
+      "bytes": 498,
+      "sha256": "7fbe94be99313b2a432050b7e67ff1934032a5efd7f75c666b5b2e9284b5a137"
+    },
+    "codex-rs/build-info/src/lib.rs": {
+      "bytes": 3861,
+      "sha256": "fc427919680f1d71f53f465260ce97e4b64699bdbfb970cd9d90002f0a239ae8"
+    },
+    "codex-rs/bwrap/Cargo.toml": {
+      "bytes": 305,
+      "sha256": "5b524ac2c30f4029cae77721c026d3487a6628473b042d26f354ab6075ec4a7c"
+    },
+    "codex-rs/bwrap/build.rs": {
+      "bytes": 3851,
+      "sha256": "3ca3f0c90e075d38215e74ff19049df1ff6fdd80a04711ee05f3acd39dfd7b70"
+    },
+    "codex-rs/bwrap/src/main.rs": {
+      "bytes": 1383,
+      "sha256": "1fdfa3549d633f7d260c9bccc896f59a7f32275b9130b72ee796622b639081aa"
+    },
+    "codex-rs/chatgpt/Cargo.toml": {
+      "bytes": 836,
+      "sha256": "ed8da55f97753db776cbcc798e5deb68bc8da3089fa376004be29f0d8a579435"
+    },
+    "codex-rs/chatgpt/src/lib.rs": {
+      "bytes": 81,
+      "sha256": "49af859977cfabc54a894c927c86067d3532f98751ad18af0f4dfb2a3c25e955"
+    },
+    "codex-rs/chatgpt/tests/all.rs": {
+      "bytes": 121,
+      "sha256": "76a945d282d61edbe1dbcd9788e7bc7c2073ebecf42c934cfb4bb2f6c47fb8cd"
+    },
+    "codex-rs/cli/Cargo.toml": {
+      "bytes": 4249,
+      "sha256": "51a56fff741e518c59fb57205e6ac7c95b1b596dc19529adc77eb86182ffaaea"
+    },
+    "codex-rs/cli/build.rs": {
+      "bytes": 933,
+      "sha256": "7c99b6fb983d233f9d46a62b1f610628359f102964f5681b079a7488262f6a1c"
+    },
+    "codex-rs/cli/src/bin/logs_client.rs": {
+      "bytes": 13992,
+      "sha256": "2c05af4d51a9bf8a913306f1ee3ffe7c328a6eb638195cb2358e98c12009f64d"
+    },
+    "codex-rs/cli/src/hepta.rs": {
+      "bytes": 755,
+      "sha256": "eaf7fd2742a54b0f0b57a060018b7dc1afd73e679c598db340e7ea0c01bcd9e1"
+    },
+    "codex-rs/cli/src/lib.rs": {
+      "bytes": 6178,
+      "sha256": "002b379c8994f9f904d192c8cf55404e128eedc9e8df42a386ddef252cc7a48f"
+    },
+    "codex-rs/cli/src/main.rs": {
+      "bytes": 55,
+      "sha256": "925d351fb919bb3f09f6611f31cdc46bf67fcc6efbc5df9996e4d3709773db97"
+    },
+    "codex-rs/cli/tests/app_server.rs": {
+      "bytes": 3584,
+      "sha256": "2b87520be8276bff462cdefc6fe2fb6a2209f693355d8811a9a1abb41c759deb"
+    },
+    "codex-rs/cli/tests/debug_clear_memories.rs": {
+      "bytes": 5283,
+      "sha256": "9f21f42e1f292b921d33cbbf5e70117582686f8d778562e862e23d444b079d11"
+    },
+    "codex-rs/cli/tests/debug_models.rs": {
+      "bytes": 1304,
+      "sha256": "168f1e940aa4d513d9a0cc57a36bad7cb592c614bfcc41b067867b0cc279453d"
+    },
+    "codex-rs/cli/tests/delete.rs": {
+      "bytes": 588,
+      "sha256": "f2b88a3768283f62c75bd2f2c9f9e2d6cde6973ad4d6ffdfdc0aa9de7394880c"
+    },
+    "codex-rs/cli/tests/doctor_enterprise_network.rs": {
+      "bytes": 3955,
+      "sha256": "26143e7020aca9a20f1b67f96a22f59a49942fae0a6eb0c58882fcf3730d0205"
+    },
+    "codex-rs/cli/tests/exec_server.rs": {
+      "bytes": 21492,
+      "sha256": "01103f8aa1e5d630e2e8a0e1c5be49d62b27a9d13b53c6c34b63986b991c820b"
+    },
+    "codex-rs/cli/tests/execpolicy.rs": {
+      "bytes": 3043,
+      "sha256": "98edf7cc70dfa79ae25ed688b590c323a826bcdd6f2c3cfc37969a0f4018936c"
+    },
+    "codex-rs/cli/tests/features.rs": {
+      "bytes": 9125,
+      "sha256": "63de8ad389879df2729ad0f9c7d38b9e07ecf4034f2d9adc05ba110d6faff291"
+    },
+    "codex-rs/cli/tests/login.rs": {
+      "bytes": 12230,
+      "sha256": "8723fbb4f6c2e32f590d4d19b9dfbc81448aff799c2aa34f54e6b6f3d37dc484"
+    },
+    "codex-rs/cli/tests/marketplace_add.rs": {
+      "bytes": 4701,
+      "sha256": "732f8df22dc0d78307e0d6af960357aed5b4908772339a65332d7c8dc003e8cc"
+    },
+    "codex-rs/cli/tests/marketplace_remove.rs": {
+      "bytes": 3340,
+      "sha256": "9fe86faeac8553fa0faffad0da52ad0824cd029649f81b5346aa07309d5f8a50"
+    },
+    "codex-rs/cli/tests/marketplace_upgrade.rs": {
+      "bytes": 1607,
+      "sha256": "4eb5ed01193fc744f8595b9035c38f0c2685a504d67f1349d79a4a77d7a38cdf"
+    },
+    "codex-rs/cli/tests/mcp_add_remove.rs": {
+      "bytes": 12914,
+      "sha256": "290e3fb1231fead2b45e498abd917e9448bf57dbd6280ea8f12c11e176e35b27"
+    },
+    "codex-rs/cli/tests/mcp_cloud_config.rs": {
+      "bytes": 15646,
+      "sha256": "96a7e301247a69d9b39f4563ef69058b567b3fa3071e4e3d8b3e385a29fbf30d"
+    },
+    "codex-rs/cli/tests/mcp_list.rs": {
+      "bytes": 17508,
+      "sha256": "95d7bb5b083d34836ae7cc78b5d773ed40f470cd05898fb9fd2e4a76c47215e5"
+    },
+    "codex-rs/cli/tests/plugin_cli.rs": {
+      "bytes": 33433,
+      "sha256": "07983038ec395498be9714eb76b3813603c8161ca1f435b36211b4572304b4a7"
+    },
+    "codex-rs/cli/tests/queue.rs": {
+      "bytes": 8539,
+      "sha256": "8e53f92105deeb3aadfee9bbfcd6ca91e4d254fdd357f92b7f0c4486c8ed6770"
+    },
+    "codex-rs/cli/tests/sandbox_cloud_config.rs": {
+      "bytes": 6455,
+      "sha256": "32eb3ddf848113e1ba389f0148f68c1dbf747e6e933a083351577fab2272cd63"
+    },
+    "codex-rs/cli/tests/sandbox_network_proxy.rs": {
+      "bytes": 4562,
+      "sha256": "ddc8bcad07460d3502cba05f7629ee4cdc0e096bbe3858b67a0607067405d1f4"
+    },
+    "codex-rs/cli/tests/update.rs": {
+      "bytes": 644,
+      "sha256": "bce97406190ac756d93a83f273c6947ec2a7a7c2dd853f8304e4287d3d134f87"
+    },
+    "codex-rs/cloud-config/Cargo.toml": {
+      "bytes": 1018,
+      "sha256": "dbdd0be906e6a1d2c31ac95fa6690000f042c7b587149090c0d7aa9ce75bbc91"
+    },
+    "codex-rs/cloud-config/src/lib.rs": {
+      "bytes": 400,
+      "sha256": "e8f0813623d6bab6650e66bec20f743a6ea859468887e245423ff989bda4c333"
+    },
+    "codex-rs/cloud-tasks-client/Cargo.toml": {
+      "bytes": 594,
+      "sha256": "9bcf18ba05db0213a8f29805f185905087735fa0e0a149968831048935443c3c"
+    },
+    "codex-rs/cloud-tasks-client/src/lib.rs": {
+      "bytes": 438,
+      "sha256": "bee5d58fff7f0b44c01b5f8ff783d1518209490448d0151a19f81a42f78e3613"
+    },
+    "codex-rs/cloud-tasks-mock-client/Cargo.toml": {
+      "bytes": 379,
+      "sha256": "e396cb6b19a06dcc60bf886c9e398b1be80cec386c51d94ab80681e708062967"
+    },
+    "codex-rs/cloud-tasks-mock-client/src/lib.rs": {
+      "bytes": 37,
+      "sha256": "77b86283849f3dc10ec616a90417acbd0be0475de0dc1bce87adcc64035b1f4c"
+    },
+    "codex-rs/cloud-tasks/Cargo.toml": {
+      "bytes": 1490,
+      "sha256": "874f87b66eb044c8f6d2a686ae2c0a4cd98f40022fca17c94fa8354ad17a952c"
+    },
+    "codex-rs/cloud-tasks/src/lib.rs": {
+      "bytes": 114620,
+      "sha256": "32de7a97b86f6c855efe979c5c99f22fa16bc540ebd0a1b7694065590e51b9be"
+    },
+    "codex-rs/cloud-tasks/tests/env_filter.rs": {
+      "bytes": 878,
+      "sha256": "67c98d845e58031c9a6c138bea9a5c9c29c1af4459cf1b66a370e3a8722ae8a1"
+    },
+    "codex-rs/code-mode-host/Cargo.toml": {
+      "bytes": 1256,
+      "sha256": "d2c65381ca88b25e30059524490a507c6b682a467148ee32414ce50b250a84c0"
+    },
+    "codex-rs/code-mode-host/src/lib.rs": {
+      "bytes": 26420,
+      "sha256": "010b20c2b5bf5f0eade43e799826c7990bacc598201a33e8ec9b8b20e632ab21"
+    },
+    "codex-rs/code-mode-host/src/main.rs": {
+      "bytes": 596,
+      "sha256": "4e42ed027e94d00d84f18ce00873879afd13e5d23bb240db061518911ed1d185"
+    },
+    "codex-rs/code-mode-host/tests/grpc.rs": {
+      "bytes": 38221,
+      "sha256": "4a2f82adb35afa0d4207990bde6a000d2fbc380a67e17266f79560871afc5feb"
+    },
+    "codex-rs/code-mode-host/tests/grpc_notifications.rs": {
+      "bytes": 10771,
+      "sha256": "9dfd45d1b9728f7297389c8325b2564ebc1ba9cac736fc02f47c4e76e88687bd"
+    },
+    "codex-rs/code-mode-host/tests/grpc_tcp.rs": {
+      "bytes": 4879,
+      "sha256": "7869fb0f8e802f49c2efd4e5f9647a702ea4df12ba1a1fd2f545764c6202084b"
+    },
+    "codex-rs/code-mode-host/tests/stdio.rs": {
+      "bytes": 29802,
+      "sha256": "08c27efa205ad71ddc09212c2a801600f666d9bbc23c2bf4ad592aafe26fc8a3"
+    },
+    "codex-rs/code-mode-host/tests/websocket.rs": {
+      "bytes": 30344,
+      "sha256": "70ff58a282f7753defe6fb2d9af33da8c7ac243fedfe19263b1207eb98a25edb"
+    },
+    "codex-rs/code-mode-protocol/Cargo.toml": {
+      "bytes": 1026,
+      "sha256": "2ac9af96867f5babb423d9865e1e1277329e6e1fb10a069d0cb9e380beef2b70"
+    },
+    "codex-rs/code-mode-protocol/build.rs": {
+      "bytes": 609,
+      "sha256": "92171dbc25135066d8a17dbdab947566f56e44d8ff39629de67842fa01856658"
+    },
+    "codex-rs/code-mode-protocol/src/lib.rs": {
+      "bytes": 1884,
+      "sha256": "e5990b8a74bdc929e7fc9e4a7031de250f5042350c0b23916e393e053742e99b"
+    },
+    "codex-rs/code-mode-runtime/Cargo.toml": {
+      "bytes": 762,
+      "sha256": "8ed47545fe5902110ba01998f94b72b97b6d2df4ed1391f86dae97e01ba29c4c"
+    },
+    "codex-rs/code-mode-runtime/src/lib.rs": {
+      "bytes": 301,
+      "sha256": "30c6333abb1345a9befd15a32312e5e48329db66756fbcfca1ab9e3fbdba7c6f"
+    },
+    "codex-rs/code-mode-runtime/tests/jit.rs": {
+      "bytes": 1253,
+      "sha256": "853be8634a9af7c1a9c34dd88e5a533adc1503abcde95b2e8ab4b01e55719579"
+    },
+    "codex-rs/code-mode/Cargo.toml": {
+      "bytes": 1070,
+      "sha256": "95471937bdae80b80c9eef6e7bbf90cbc02d26d1a163db9dc2bfdf81a5cc60c9"
+    },
+    "codex-rs/code-mode/src/lib.rs": {
+      "bytes": 356,
+      "sha256": "3e25c2f2d37a370710a8957457bb7a3420aded093da450176f232e321e687145"
+    },
+    "codex-rs/codex-api/Cargo.toml": {
+      "bytes": 1335,
+      "sha256": "d34bf66724cb2169fa3a101403591ed8e14484e8e14a9d278e710317b3fd8dab"
+    },
+    "codex-rs/codex-api/src/lib.rs": {
+      "bytes": 5086,
+      "sha256": "ef8a2f08c63c81bdbaabe9290d809ccf17dee7b93c2edde906f930245693db58"
+    },
+    "codex-rs/codex-api/tests/clients.rs": {
+      "bytes": 20516,
+      "sha256": "99b54c005e3db833c816d419cab57c6b243e0c553116b5f2c3ff20dd224b385d"
+    },
+    "codex-rs/codex-api/tests/models_integration.rs": {
+      "bytes": 5497,
+      "sha256": "128c34b2500cea46bb46ef3489db53a602db99f79ea52f8351f74213d2d64bff"
+    },
+    "codex-rs/codex-api/tests/realtime_websocket_e2e.rs": {
+      "bytes": 20747,
+      "sha256": "495349ff5dec36a629b963b913866ba96b1397a51afdd01408ab90684093aa24"
+    },
+    "codex-rs/codex-api/tests/sse_end_to_end.rs": {
+      "bytes": 5279,
+      "sha256": "e1a116375cfb884586d81a69eb145fdfe9eebbc8df75d871d7dfc5aaefaa1004"
+    },
+    "codex-rs/codex-backend-openapi-models/Cargo.toml": {
+      "bytes": 588,
+      "sha256": "78de154eaf674dde2cfa4f3750f2a2c52b0072098b156658acedf4ccf8726610"
+    },
+    "codex-rs/codex-backend-openapi-models/src/lib.rs": {
+      "bytes": 249,
+      "sha256": "59bd15b34024ee83cd148990be73965f798894a24e8ed73f9e46834a69a36c5f"
+    },
+    "codex-rs/codex-client/Cargo.toml": {
+      "bytes": 460,
+      "sha256": "8551b9182bd6c2c448710a887d4e82fdca2117663775ea08c4ff3baab184a333"
+    },
+    "codex-rs/codex-client/src/lib.rs": {
+      "bytes": 439,
+      "sha256": "9b438b36d07645e12daa6eeb8a088536c343150e7eb883468bf9027a37e08ae4"
+    },
+    "codex-rs/codex-experimental-api-macros/Cargo.toml": {
+      "bytes": 311,
+      "sha256": "b8fcf3a548dfb052195e49969073aa22d8a2e0948d46732598cbeaaf9826f10b"
+    },
+    "codex-rs/codex-experimental-api-macros/src/lib.rs": {
+      "bytes": 10063,
+      "sha256": "2ea6e4acc01489eca301532b56fb27e0d8792e9b41b00a7657c96b36181b1997"
+    },
+    "codex-rs/codex-home/Cargo.toml": {
+      "bytes": 461,
+      "sha256": "b2f25e572ade8acec3345403624c26d77b032a6a954a57726561d5f08ba08cec"
+    },
+    "codex-rs/codex-home/src/lib.rs": {
+      "bytes": 76,
+      "sha256": "1ce617c41ed2a68aa23bf67e17049b787e3175b2e3769ae345bc556e0d149d48"
+    },
+    "codex-rs/codex-mcp/Cargo.toml": {
+      "bytes": 1726,
+      "sha256": "c14b473064600e0886d20b034fb07ab0a5f71d7120c0e6e585f3b93f88aec0ad"
+    },
+    "codex-rs/codex-mcp/src/lib.rs": {
+      "bytes": 4478,
+      "sha256": "984ff73bce1ccb41445422f71fa554a94ece0a0e6adb2c4a31eb017ce8b3edcd"
+    },
+    "codex-rs/collaboration-mode-templates/Cargo.toml": {
+      "bytes": 255,
+      "sha256": "52aa162c5ba6085b0eead685bd21a15043150789fcd08000465c95db0044fef4"
+    },
+    "codex-rs/collaboration-mode-templates/src/lib.rs": {
+      "bytes": 128,
+      "sha256": "8b57053e5464da481290ad6d88c1fd074f6fef75ded32361dc69a37336bef82b"
+    },
+    "codex-rs/config/Cargo.toml": {
+      "bytes": 2304,
+      "sha256": "51fc171c46ddb1f5fec07edf13949b65fa427974efcb2ab54dcdc64bbb1e7814"
+    },
+    "codex-rs/config/examples/generate-proto.rs": {
+      "bytes": 764,
+      "sha256": "10082e4bfbc71f6b25d4b582437a6d6cd222454050869df201feb683d881e411"
+    },
+    "codex-rs/config/src/lib.rs": {
+      "bytes": 8943,
+      "sha256": "11f5b2bd4edd502971d6e065420c6602c2dc1fa6ae8f62d140edff3145fa4aa1"
+    },
+    "codex-rs/connectors/Cargo.toml": {
+      "bytes": 815,
+      "sha256": "20515657b4ab715652a6be25d3b2ff408f36d8b53e0d1dddc1ea014910f95ea0"
+    },
+    "codex-rs/connectors/src/lib.rs": {
+      "bytes": 35483,
+      "sha256": "5283811b9d0d5150985329772280f735313e9155a2d6b4d24bb0cfdc26c822c9"
+    },
+    "codex-rs/context-fragments/Cargo.toml": {
+      "bytes": 329,
+      "sha256": "db10276a50d5844fe1f4855d3a4baad50915ddb890c59fcb21e2529ee48da254"
+    },
+    "codex-rs/context-fragments/src/lib.rs": {
+      "bytes": 407,
+      "sha256": "14e12765d422a31d16abdbe639cddf6c5a290abe91ffef64ada41e10b0e72f2b"
+    },
+    "codex-rs/core-api/Cargo.toml": {
+      "bytes": 922,
+      "sha256": "64d89566ae6c63d3dbd6c655fe9f5277dd93765330611be3f05ebf09e15dd015"
+    },
+    "codex-rs/core-api/src/lib.rs": {
+      "bytes": 6527,
+      "sha256": "79d666a55817e672d44ab7896339e0c7bc6dd741a1eeb408769f940f81aee824"
+    },
+    "codex-rs/core-plugins/Cargo.toml": {
+      "bytes": 2236,
+      "sha256": "ee35d3a95e45179267c4aad28bd6fe92508a3888a95f3d79b63eabf80f040d85"
+    },
+    "codex-rs/core-plugins/src/lib.rs": {
+      "bytes": 4143,
+      "sha256": "6456f0d97d059d6f3f1d59eb60b72bbfce0381ce50e964793cc3b168af2f482b"
+    },
+    "codex-rs/core/Cargo.toml": {
+      "bytes": 6201,
+      "sha256": "880ea8a23463e801f8c897d4cad2570f105714901e8a9b70facace76a92c29e6"
+    },
+    "codex-rs/core/src/bin/config_schema.rs": {
+      "bytes": 564,
+      "sha256": "34cb058f9a47a4b88f5b4786b8c011dbc38875569df63f5a83f46d0b19ca7898"
+    },
+    "codex-rs/core/src/lib.rs": {
+      "bytes": 7781,
+      "sha256": "c3f8a5a41ed1d5ebff8fc9861b801d73f867ff7e25db907663f204a298d4172b"
+    },
+    "codex-rs/core/tests/all.rs": {
+      "bytes": 183,
+      "sha256": "fb65d181d9fcd37714caa2b9ded5a35dd322edd04cee22176c21a8be8ee12f4c"
+    },
+    "codex-rs/core/tests/common/Cargo.toml": {
+      "bytes": 1677,
+      "sha256": "f96f988488fa3b982ae33ab11365b534a1d4d542d5b0cb1140eb3a43e3d4e5ef"
+    },
+    "codex-rs/core/tests/common/lib.rs": {
+      "bytes": 23051,
+      "sha256": "1f38d34357b3c5542f8178a69ec316c11c2c758afaa0aeef76fb24908fe4d1b5"
+    },
+    "codex-rs/core/tests/responses_headers.rs": {
+      "bytes": 25584,
+      "sha256": "f107b619ca12e5623f6c4ad9ebaa6f2bd074e31129f470025793de42bb8c8d16"
+    },
+    "codex-rs/diagnostics/Cargo.toml": {
+      "bytes": 313,
+      "sha256": "11974d3cc33cfe81cc15a3def4cdaace9eae05d4ac3b22af0af2e35e12ef6d66"
+    },
+    "codex-rs/diagnostics/src/lib.rs": {
+      "bytes": 6195,
+      "sha256": "e26610a2144c72ef188087763d17d639de58f6481880002de0eac7e47f93c7d5"
+    },
+    "codex-rs/exec-server-protocol/Cargo.toml": {
+      "bytes": 677,
+      "sha256": "0ac3a4812639166ce28348c30f68efa1e220b0ca6a4211f74a26d7e905dd8819"
+    },
+    "codex-rs/exec-server-protocol/src/lib.rs": {
+      "bytes": 337,
+      "sha256": "f3700983a12bc99e1e60c1a45df1c236541ebe5132ce86755d8976425589ebad"
+    },
+    "codex-rs/exec-server/Cargo.toml": {
+      "bytes": 2800,
+      "sha256": "5edc2ea3115a510a4e865ef06c0f1a6737fecf7f4c596250d8d11999b7800747"
+    },
+    "codex-rs/exec-server/build.rs": {
+      "bytes": 466,
+      "sha256": "5cf8cd3714aeedb79908b5951258b4e8febcf4518670a4dd42ec8ae539948fca"
+    },
+    "codex-rs/exec-server/src/bin/codex-fs-helper.rs": {
+      "bytes": 1036,
+      "sha256": "1bc26c1881eb5e80bc5279c5fcc7ae534bd8407d88620b587f56654f3ebadef2"
+    },
+    "codex-rs/exec-server/src/lib.rs": {
+      "bytes": 8871,
+      "sha256": "09708562836a74a29104d51ee7acd839b241e8f5c46f1d6c7b3614f2fc55a5c0"
+    },
+    "codex-rs/exec-server/tests/accepted_websocket.rs": {
+      "bytes": 16864,
+      "sha256": "f5217d513485dea70cf275ae3ff349815526d5a72f75e4c4f39720ac5bb26600"
+    },
+    "codex-rs/exec-server/tests/authorized_read_rpc.rs": {
+      "bytes": 5017,
+      "sha256": "5a2b480aa10fbf3128656f01bee0d01ec9e8aaf834397883ab397d076ad3933b"
+    },
+    "codex-rs/exec-server/tests/capability_discovery.rs": {
+      "bytes": 19173,
+      "sha256": "1590390802e0f562751bf094442e9d125c529c21bf4d736fde6984c1ac43232d"
+    },
+    "codex-rs/exec-server/tests/chatgpt_cloudflare_affinity.rs": {
+      "bytes": 14235,
+      "sha256": "0d2670944fd79b8f3ea45c68215b7ea3f6863f276b536eba5ea1a7d831f13eba"
+    },
+    "codex-rs/exec-server/tests/deferred_environment.rs": {
+      "bytes": 13873,
+      "sha256": "efac8d5b6f270966bc59a907122a0a95d602fa95e666f233b1061f12bae94fbd"
+    },
+    "codex-rs/exec-server/tests/environment.rs": {
+      "bytes": 15302,
+      "sha256": "391dbd472016f55376138dd08c1ceac5d22779bab0775972119fb8534c756ee1"
+    },
+    "codex-rs/exec-server/tests/environment_config.rs": {
+      "bytes": 4801,
+      "sha256": "bda6b0aa0c1fc729b5c3bc2cfea5eb033b5baad4e18cfaffe1b600fccd36b99c"
+    },
+    "codex-rs/exec-server/tests/exec_process.rs": {
+      "bytes": 63302,
+      "sha256": "37ac4a373a0073f4c3efc6bf0d8a66f1fdc36efacfe9d5bd27bdc7b1ea57230b"
+    },
+    "codex-rs/exec-server/tests/file_stream.rs": {
+      "bytes": 12497,
+      "sha256": "3edb6be5a13141f9980a6ce6e3cb3a3d1dadcb5c3579cc1df75b38e5d4faf2bf"
+    },
+    "codex-rs/exec-server/tests/file_system_unix.rs": {
+      "bytes": 61061,
+      "sha256": "19f7ea7b536e63f398e209504afe5b8a1cf1a91e2aa1b19f3d728957da33d736"
+    },
+    "codex-rs/exec-server/tests/file_system_windows.rs": {
+      "bytes": 12632,
+      "sha256": "126067a2e67a8f7308b5907759f9efc5c3019ed8d96d7bc3a5b90a0b6cd572b4"
+    },
+    "codex-rs/exec-server/tests/forward.rs": {
+      "bytes": 7853,
+      "sha256": "f892e0809440352cfbaf9189c73e49ade0767b413c7632ec00a80cea19761652"
+    },
+    "codex-rs/exec-server/tests/health.rs": {
+      "bytes": 2967,
+      "sha256": "220570178b7c9944da79f45f7958425d74db4ff7de1c712dc7e3686e2270dab1"
+    },
+    "codex-rs/exec-server/tests/http_client.rs": {
+      "bytes": 54948,
+      "sha256": "21c5c8abf616253fe9080d8e5565b58ce6174edc1d52c734ff82ca9f4eea950c"
+    },
+    "codex-rs/exec-server/tests/http_request.rs": {
+      "bytes": 33942,
+      "sha256": "15ff63f05edacba5c43356a1113a266e39ffe26601e082d46e88999f10da4fd4"
+    },
+    "codex-rs/exec-server/tests/http_request_logging.rs": {
+      "bytes": 6493,
+      "sha256": "acbd3907a6b41a74b45628cd745977d7e433bdbcc168656b34b46397da061643"
+    },
+    "codex-rs/exec-server/tests/initialize.rs": {
+      "bytes": 3474,
+      "sha256": "e186c66f7be6086d3a0981000a5ec1162c534d25d9842d186ac9101532189fb0"
+    },
+    "codex-rs/exec-server/tests/process.rs": {
+      "bytes": 28003,
+      "sha256": "94c5e9310202d9c08d64e4070b666f99e25501f6d2cc3442b6a466c541f76373"
+    },
+    "codex-rs/exec-server/tests/relay.rs": {
+      "bytes": 14126,
+      "sha256": "4e9eecc28f064ce0a8944be27386a2ff9bbaf09940a81dc15a090922f4f56163"
+    },
+    "codex-rs/exec-server/tests/selected_capability_roots.rs": {
+      "bytes": 2335,
+      "sha256": "482070bc5df98321275c768fb9738b9a7ea37a8fc8ffa7fc901f994502e8cfab"
+    },
+    "codex-rs/exec-server/tests/support/Cargo.toml": {
+      "bytes": 301,
+      "sha256": "88a6c046b04ade54b2306298872765d65a94112bd03843bbf1b4c99672afb5b1"
+    },
+    "codex-rs/exec-server/tests/support/lib.rs": {
+      "bytes": 408,
+      "sha256": "0e33c76442161e37d1894d6ed86bc6aa287160882f120d2f8b004101ca2b8a83"
+    },
+    "codex-rs/exec-server/tests/websocket.rs": {
+      "bytes": 4546,
+      "sha256": "e4521c5ac8cbfde24c5eb9fa018a35e82ca6702cbe98f1b38cfda8b4d98a75f7"
+    },
+    "codex-rs/exec/Cargo.toml": {
+      "bytes": 2166,
+      "sha256": "ce0e0e870b5e9f42bc14fa80ba6d487bb8225823f0741f03c6986c7f8e29e242"
+    },
+    "codex-rs/exec/src/lib.rs": {
+      "bytes": 78435,
+      "sha256": "9eec8d1f721ea843b351f817efefaf332908c16ef8247ea4ad47bf6ceaa0f950"
+    },
+    "codex-rs/exec/src/main.rs": {
+      "bytes": 1413,
+      "sha256": "28c10b39d57f050de64fb4a40cc3501da2076029b2c920a9b43f5fceeccdcdb4"
+    },
+    "codex-rs/exec/tests/all.rs": {
+      "bytes": 192,
+      "sha256": "7b2ede8cebc4b76d83d35838b51fa49cf6e300b34d6213c3dc419da465526467"
+    },
+    "codex-rs/execpolicy/Cargo.toml": {
+      "bytes": 874,
+      "sha256": "a30850d1134be2b9a37a15d383d1cf7a3df72c81c3a4b970bcfac8bf15528e94"
+    },
+    "codex-rs/execpolicy/src/lib.rs": {
+      "bytes": 923,
+      "sha256": "e08d1350c86171e686562f870c9e973f31124b681a8dce8e037d974ed6af120d"
+    },
+    "codex-rs/execpolicy/src/main.rs": {
+      "bytes": 388,
+      "sha256": "4d21dcd7566b4b55cd3118709ce82879d062dc975fdc48682e58965fc65b7710"
+    },
+    "codex-rs/execpolicy/tests/basic.rs": {
+      "bytes": 28789,
+      "sha256": "5a26d154b4b1e448e6e358c2e19c9245cfe15d295f7519f77e5dc75a78eb0569"
+    },
+    "codex-rs/ext/agent/Cargo.toml": {
+      "bytes": 520,
+      "sha256": "684fe7c7a41900dd8c394b6cee6d1fcfd206a44c661811f356c846dcc07d51db"
+    },
+    "codex-rs/ext/agent/src/lib.rs": {
+      "bytes": 3027,
+      "sha256": "85a3fc028b0f82994bef7294d7af24562a1200eb23db7bd844e61d1521b685b5"
+    },
+    "codex-rs/ext/agent/tests/agent_service.rs": {
+      "bytes": 2276,
+      "sha256": "29b7e0202566368adfcce68f7f316f1bc35c4d72d2dc8350cbd78b2f9ec3e1ed"
+    },
+    "codex-rs/ext/connectors/Cargo.toml": {
+      "bytes": 556,
+      "sha256": "d0dd96da7c42189b2e5a3c6976a54b565b02441bd2f4979652e3192b30b279a8"
+    },
+    "codex-rs/ext/connectors/src/lib.rs": {
+      "bytes": 195,
+      "sha256": "b2c898068adf39e4a1829b809b0b62452ab7cadd351f4431966c237f176f08ca"
+    },
+    "codex-rs/ext/extension-api/Cargo.toml": {
+      "bytes": 739,
+      "sha256": "39f81dc7f64efedecb10f005525ec323943b249c00e87778825a4fdf260c9a51"
+    },
+    "codex-rs/ext/extension-api/examples/enabled_extensions.rs": {
+      "bytes": 3018,
+      "sha256": "a13eed2e66e9dfcd4f4c990990f8ca7b07a7c8163935ea4bec5cabb04fed7856"
+    },
+    "codex-rs/ext/extension-api/src/lib.rs": {
+      "bytes": 5508,
+      "sha256": "c08b9771eace5421dd2d7f9f72afe4f30e8d371124d1e28f35da638adb37dbaf"
+    },
+    "codex-rs/ext/extension-api/tests/capabilities.rs": {
+      "bytes": 2873,
+      "sha256": "1b3189bcc38704effffbed2208dda8376e392a49df18d2d46e487e1d638324cb"
+    },
+    "codex-rs/ext/extension-api/tests/model_provider_input.rs": {
+      "bytes": 4748,
+      "sha256": "c0e596df7f77274b097426323beb716d4f2979bc3309619f3798a440b4378467"
+    },
+    "codex-rs/ext/extension-api/tests/model_provider_policy.rs": {
+      "bytes": 6261,
+      "sha256": "2b8d5ed358e4064f2d14024cbfcb79223313f50818fc68b118f0323c57718cac"
+    },
+    "codex-rs/ext/extension-api/tests/registry.rs": {
+      "bytes": 21295,
+      "sha256": "bf665ba23ff80d3a06fa20240423b9c22b2fa89a91ade5a7d28eb51af1c51ad1"
+    },
+    "codex-rs/ext/extension-api/tests/state.rs": {
+      "bytes": 5709,
+      "sha256": "7f1af77db2991796b7b27a522348145a27fba7ba859c94a50e8e59069c1e852e"
+    },
+    "codex-rs/ext/git-attribution/Cargo.toml": {
+      "bytes": 589,
+      "sha256": "15e8f2143ff99c657b40045c9b0609dd93f89b55cc37a95039b9aed89f5e6687"
+    },
+    "codex-rs/ext/git-attribution/src/lib.rs": {
+      "bytes": 4385,
+      "sha256": "15c0832b529b635ade611cff651ec819561e1dab7bc0ad41d6c7f3dd9414c7fa"
+    },
+    "codex-rs/ext/goal/Cargo.toml": {
+      "bytes": 1073,
+      "sha256": "19114f6a056ca00d8f4adc8dc3be138157ff30e62fb04765096dd222713f4ba4"
+    },
+    "codex-rs/ext/goal/src/lib.rs": {
+      "bytes": 690,
+      "sha256": "fa0a7632863b05c565318f88dd2ef985a08518c833c57e51e70bf4e976e6562f"
+    },
+    "codex-rs/ext/goal/tests/accounting.rs": {
+      "bytes": 1918,
+      "sha256": "21be9135b780897821186b76ae8c48cc5e1185b5335afe331503b91c50550559"
+    },
+    "codex-rs/ext/goal/tests/goal_extension_backend.rs": {
+      "bytes": 52338,
+      "sha256": "960d881e77c216b93e2805a35e3747851d23f5a06f3853b1920f9968f8719aaa"
+    },
+    "codex-rs/ext/goal/tests/idle_continuation.rs": {
+      "bytes": 17425,
+      "sha256": "fb69eec222862f19fdc232ae034b968c71f5e5f0671507cd851d670df102b6ec"
+    },
+    "codex-rs/ext/guardian-v2/Cargo.toml": {
+      "bytes": 1007,
+      "sha256": "5386f64539248cc425f57d2ecb54e7c0435061281a495239dec6ca7c38a3b2e5"
+    },
+    "codex-rs/ext/guardian-v2/src/lib.rs": {
+      "bytes": 2978,
+      "sha256": "6659bde61beb96e0aaf3c803a1894398f9d38a55cdc42f766fcf8efdb39862df"
+    },
+    "codex-rs/ext/hepta-governance/Cargo.toml": {
+      "bytes": 688,
+      "sha256": "2e988fe15f26215f82417e5544dfd6cc9dbe417a0a6e44d7a7b5865d722c753e"
+    },
+    "codex-rs/ext/hepta-governance/src/lib.rs": {
+      "bytes": 1032,
+      "sha256": "4d87987c4ed7e0e51cc5f0d38ade673cad88922a21b1a01d33294c951f028a3c"
+    },
+    "codex-rs/ext/hepta-memory/Cargo.toml": {
+      "bytes": 1194,
+      "sha256": "3dd4455a41eb56094d51512f5ca0a9cf00e304a455dc39dcb2a4ac94faba6251"
+    },
+    "codex-rs/ext/hepta-memory/src/lib.rs": {
+      "bytes": 6340,
+      "sha256": "6d91cbdb437a88af0ef8b104d7cd6e531db49763185536f35a03a624fb40cc08"
+    },
+    "codex-rs/ext/hepta-prompt/Cargo.toml": {
+      "bytes": 535,
+      "sha256": "2ee120b0b61477eb5a7b71cda7355e0d61b74f904e8165f4dc52090616cefed2"
+    },
+    "codex-rs/ext/hepta-prompt/src/lib.rs": {
+      "bytes": 32593,
+      "sha256": "3a2aaf1775b799112006a573b7e392d5d42f48b5befd3a550ae7a9c9c0477fa4"
+    },
+    "codex-rs/ext/history-notes/Cargo.toml": {
+      "bytes": 929,
+      "sha256": "2429546ab9f9aeb551465297ec7fbc9e12e6bea36c7720d68697ae9e2a7e9812"
+    },
+    "codex-rs/ext/history-notes/src/lib.rs": {
+      "bytes": 68,
+      "sha256": "9b1e87e90e4093f3a2ee68b352314ca94286b35ae834df4fcb8979a0c18303d9"
+    },
+    "codex-rs/ext/history-notes/tests/history_notes_extension.rs": {
+      "bytes": 9061,
+      "sha256": "c71ef48412d20da547bd00da0a4e4ed7d3983485029e4c34a447526ceeac74b0"
+    },
+    "codex-rs/ext/image-generation/Cargo.toml": {
+      "bytes": 1111,
+      "sha256": "4fb2f0a257c85f38a8b0ccd9f15493e2af00ef66274bd960485356465c654177"
+    },
+    "codex-rs/ext/image-generation/src/lib.rs": {
+      "bytes": 196,
+      "sha256": "c710abe1967cd3f7faaf78c0a35de0f5e6cc5c461f130b79d2b25d27ba8df9de"
+    },
+    "codex-rs/ext/items/Cargo.toml": {
+      "bytes": 489,
+      "sha256": "bbb3630e5a2dd711a1ff6d118e095a062606afaa5ca970316d668114d45d7df5"
+    },
+    "codex-rs/ext/items/src/lib.rs": {
+      "bytes": 1768,
+      "sha256": "1d0979772047a3d8bed135c07f89bacab27b1ecefb2e7eebf0a7552b4b4cabe8"
+    },
+    "codex-rs/ext/mcp/Cargo.toml": {
+      "bytes": 1099,
+      "sha256": "1949e4dd9feaed1c0e221a357933ce6ef016b9d80d8d30c01143c4531ed254e1"
+    },
+    "codex-rs/ext/mcp/src/lib.rs": {
+      "bytes": 1974,
+      "sha256": "0fc44b92cfa35e3a1d8838a1967c94811a76fc6a4fdfe2cae0c7a55315992a6d"
+    },
+    "codex-rs/ext/mcp/tests/executor_plugin_mcp.rs": {
+      "bytes": 12137,
+      "sha256": "f25c733b9ff3d862cf1baff3a32f88552e762d2a4730d4ba969f5459bdc879fa"
+    },
+    "codex-rs/ext/mcp/tests/hosted_apps_mcp.rs": {
+      "bytes": 7696,
+      "sha256": "ce558a1b4129b66cf9643b0890859814b71749c9b0db0f7033fd15dcea4cf97d"
+    },
+    "codex-rs/ext/memories/Cargo.toml": {
+      "bytes": 918,
+      "sha256": "0438581c45b559741c9d35860c5f1b8ae7750cfa30460846c29aba5312221112"
+    },
+    "codex-rs/ext/memories/src/lib.rs": {
+      "bytes": 784,
+      "sha256": "a6c7915326ad8420a70ec838d7cd40184967505734e2179923deb13b43c5b653"
+    },
+    "codex-rs/ext/queue/Cargo.toml": {
+      "bytes": 1019,
+      "sha256": "4d599238c901c3ec072bd166a2d5349f9e315299159567f0c72b991552475951"
+    },
+    "codex-rs/ext/queue/src/lib.rs": {
+      "bytes": 755,
+      "sha256": "e77b6e549a9c9435bcd63f0e95061e40ea35323eb4c245119716fce8407fe2db"
+    },
+    "codex-rs/ext/queue/tests/queue_service.rs": {
+      "bytes": 112770,
+      "sha256": "7cb0aac791ee72994a433da90197518dfe565ecdda87e25ca3dda0ff6e64856a"
+    },
+    "codex-rs/ext/skills/Cargo.toml": {
+      "bytes": 1460,
+      "sha256": "4159f5f83864714f0b593247ea5322f3bc13bfc69b2e8d555bafef71d8a19847"
+    },
+    "codex-rs/ext/skills/src/lib.rs": {
+      "bytes": 1461,
+      "sha256": "b25494604c3e639a69150d3d27c6c91a58a18fc3e4bc95fd4b448e57cd23cf0a"
+    },
+    "codex-rs/ext/skills/tests/executor_file_system_authority.rs": {
+      "bytes": 37695,
+      "sha256": "9a97c053ce603198f2310992234caf216de51916b4af2a615c36cb1f981f0aef"
+    },
+    "codex-rs/ext/skills/tests/skills_extension.rs": {
+      "bytes": 100807,
+      "sha256": "1f09dad97f2705bea848b99822f888deb241c618f35543b5c7daf8b2979d0729"
+    },
+    "codex-rs/ext/web-search/Cargo.toml": {
+      "bytes": 814,
+      "sha256": "968f6e7ac1222da951402687c4f884c745830f8f205c9222e3b13e5c570b3afb"
+    },
+    "codex-rs/ext/web-search/src/lib.rs": {
+      "bytes": 91,
+      "sha256": "4ea39ef34bf59d199f150f9a98103b8ecf8fae4d8f6d9dddbf34cb76b6fb8f9d"
+    },
+    "codex-rs/external-agent-migration/Cargo.toml": {
+      "bytes": 1329,
+      "sha256": "46f2f49b9f4cf6f4e84383769684a54799d126795f7ff210ce3e6c2690e3ff22"
+    },
+    "codex-rs/external-agent-migration/src/lib.rs": {
+      "bytes": 3047,
+      "sha256": "40e962b706d98bbbc8e5d15585c01936508b30a363376ee9fae6dfc85f422f9b"
+    },
+    "codex-rs/features/Cargo.toml": {
+      "bytes": 514,
+      "sha256": "0e4149f8c444e2ae175677bbb02784de1f1e999620cc963d8e34a3de47fb6b07"
+    },
+    "codex-rs/features/src/lib.rs": {
+      "bytes": 55775,
+      "sha256": "931ed22fa8caa03251cc43341ff1501cd755c3dfb48af8f8cd39d0b3abef1651"
+    },
+    "codex-rs/feedback/Cargo.toml": {
+      "bytes": 633,
+      "sha256": "52cfe185b70dba9da35f57425fe0d62da4fb9b7bf970bed6c5935a1a404d94a2"
+    },
+    "codex-rs/feedback/src/lib.rs": {
+      "bytes": 44537,
+      "sha256": "75728300f3a811eea97292d8878ae10a3f9bb389c4e260f5bd619603039571d6"
+    },
+    "codex-rs/file-search/Cargo.toml": {
+      "bytes": 692,
+      "sha256": "ac012c6347e727e2a7a9cb927eec9fe4ece2c17a38474f7efa0563d3adbc98d4"
+    },
+    "codex-rs/file-search/src/lib.rs": {
+      "bytes": 42169,
+      "sha256": "bc0d2ffa68853ca464950eeccdf72816487bcb061542bef6a902f98b286e370c"
+    },
+    "codex-rs/file-search/src/main.rs": {
+      "bytes": 2927,
+      "sha256": "f4cddbcf88d20c976e911744fa97c56782ae617f8d5661be0cd3383dbb74ffdf"
+    },
+    "codex-rs/file-system/Cargo.toml": {
+      "bytes": 433,
+      "sha256": "158866b3e775b98e57d73003f46143c07fde852d70d8d2014aae41e5c94de8ab"
+    },
+    "codex-rs/file-system/src/lib.rs": {
+      "bytes": 19953,
+      "sha256": "bc4a5ce51555ff36df9053cfaa9411f62f585760ea1371e87f330a385ddb375d"
+    },
+    "codex-rs/file-watcher/Cargo.toml": {
+      "bytes": 529,
+      "sha256": "3c24cd510f342cdd5fb4bb3cc7d58f3b42083434f098c980e77dc9213ff0dc35"
+    },
+    "codex-rs/file-watcher/src/lib.rs": {
+      "bytes": 30357,
+      "sha256": "3c48d5a5e44087a08967d7078d6802c5c928f85819b4b6db9e97b7034827f0fc"
+    },
+    "codex-rs/git-utils/Cargo.toml": {
+      "bytes": 1049,
+      "sha256": "81f95bd0674140f3fa29f831198158de7997ce48de017178d403010bb3434b93"
+    },
+    "codex-rs/git-utils/src/lib.rs": {
+      "bytes": 1683,
+      "sha256": "08ecd4300a85e51f5d7d903f095de9a7f2be6eb120e398c245e7ad5e712a784d"
+    },
+    "codex-rs/hepta-agent-protocol/Cargo.toml": {
+      "bytes": 496,
+      "sha256": "145110b17fd655a247a6c6a309c8fc1d23c36703edfadf0928a069f120167461"
+    },
+    "codex-rs/hepta-agent-protocol/src/lib.rs": {
+      "bytes": 47023,
+      "sha256": "64f2f5a57515153f92076fdc6eff2db69cf57962b9d540bfd86bc85e87d41f8e"
+    },
+    "codex-rs/hepta-agentd/Cargo.toml": {
+      "bytes": 4856,
+      "sha256": "35ac40d3a3a82f3c5cc7ed104caf6ecdd2325b02862b867f74ea6f039bc5ec16"
+    },
+    "codex-rs/hepta-agentd/examples/h4_persistent_writer.rs": {
+      "bytes": 28856,
+      "sha256": "e8e8bede46d115a9d0336a5997b4be99ac671407ef195974d52fd8f169783b5d"
+    },
+    "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs": {
+      "bytes": 6460,
+      "sha256": "1d13b8f141dde8de5c8709c8371681d17204e6d50c1bf356f3ecebfe306d3211"
+    },
+    "codex-rs/hepta-agentd/src/lib.rs": {
+      "bytes": 16220,
+      "sha256": "6f07892fb301027aea18a9cd9b2eb7d3aedee847b4c857f80adb5656cda8c05b"
+    },
+    "codex-rs/hepta-agentd/src/main.rs": {
+      "bytes": 9303,
+      "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319"
+    },
+    "codex-rs/hepta-agentd/tests/authbus_text_product.rs": {
+      "bytes": 14645,
+      "sha256": "b6bef5f4f9baaf247e27e59f156136857accd36522e986b1cab530826c29235a"
+    },
+    "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs": {
+      "bytes": 97977,
+      "sha256": "6ddc991d7c31f15bbc863858a781789224faeebe34315406a870fdb8a103ae5c"
+    },
+    "codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs": {
+      "bytes": 23189,
+      "sha256": "b3cbcc16b5cb09ad6f4319f24687bdcaca0914319ba41638505102bcb4f59950"
+    },
+    "codex-rs/hepta-agentd/tests/decision_replay_binding.rs": {
+      "bytes": 17835,
+      "sha256": "9c683591134a789d1c2470e56b9a8a814d6f44de23d3014a998764d373e1b8d0"
+    },
+    "codex-rs/hepta-agentd/tests/five_agent_rolling_upgrade.rs": {
+      "bytes": 32673,
+      "sha256": "15744ad42da073b3701bd2a8566428bf8880ab7288d0f9d6755a8cd683fc3548"
+    },
+    "codex-rs/hepta-agentd/tests/fleet_harness_diagnostics.rs": {
+      "bytes": 3872,
+      "sha256": "88ee8863af8ad0b912055d688fd8f5eabfd04aa90e4f4acf6098b4432eb987c5"
+    },
+    "codex-rs/hepta-agentd/tests/intuition_policy_commit_boundary.rs": {
+      "bytes": 9327,
+      "sha256": "61cd93a9b990a7d63df7ffa908e795623c0872333d7628e80b140dc95ae5b10c"
+    },
+    "codex-rs/hepta-agentd/tests/intuition_policy_product.rs": {
+      "bytes": 12922,
+      "sha256": "56b4e4d17d68c81a13699e86aa5292ced15c0c8ca50101649ad15ebe8f1c3c76"
+    },
+    "codex-rs/hepta-agentd/tests/intuition_policy_product_v3.rs": {
+      "bytes": 23148,
+      "sha256": "1bcffc1a4b3c526460b1b80ae413c9d92b7dfb5c87bf759c565be941dee3438b"
+    },
+    "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs": {
+      "bytes": 30341,
+      "sha256": "b4311c46806f23673a0d74fc225ce1ebd625fa8653d63b53cf816b09a2130e0d"
+    },
+    "codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs": {
+      "bytes": 11241,
+      "sha256": "135596f1a32cbd76465bf6c9a4dd785d5e8bc954220943bd264bae60ce7c1c9f"
+    },
+    "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs": {
+      "bytes": 10379,
+      "sha256": "080fd6bf5e4910fae37779d7f2dbdcd70115f77ed385ece2ce69137936965672"
+    },
+    "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs": {
+      "bytes": 7179,
+      "sha256": "e7fd5d81804ba72fd952c269d413a17c8cfba774d4919ac7be600ab84a7f56e7"
+    },
+    "codex-rs/hepta-agentd/tests/optional_module_restart.rs": {
+      "bytes": 21700,
+      "sha256": "e73173a477410aede2ef598272a404302e81106a16b294fd834fe06a2fc141ef"
+    },
+    "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs": {
+      "bytes": 24041,
+      "sha256": "08ac02de3cb821222b46ddce7a371df3b2d6a7db8d52e81bc4cf25443354bab3"
+    },
+    "codex-rs/hepta-agentd/tests/queue_capacity_product.rs": {
+      "bytes": 12198,
+      "sha256": "faff2d63f780c192106076149838bfa0ae29b0a597f4fbfff7577a66c41a9c11"
+    },
+    "codex-rs/hepta-agentd/tests/runtime_codex_product_e2e.rs": {
+      "bytes": 9622,
+      "sha256": "2c1f03a2948595fcf15f94f4c9500b575ea27ae316b29b7726685ebc09116163"
+    },
+    "codex-rs/hepta-agentd/tests/runtime_shutdown_outcomes.rs": {
+      "bytes": 8341,
+      "sha256": "d43a9a674ca6e2ce3a2712e2d31fd42d3ecb604e5510734778b4afd47d6e7f04"
+    },
+    "codex-rs/hepta-agentd/tests/supervised_two_agents.rs": {
+      "bytes": 9066,
+      "sha256": "7ad9b04cf6a26aad46cc7ae75726143026e0c6c88caed3c493c1104ef2c504b1"
+    },
+    "codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs": {
+      "bytes": 26661,
+      "sha256": "886c439da9745dc3bc5dab1eb6907f47c4eaf12321829b523018160105c1e36f"
+    },
+    "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs": {
+      "bytes": 33606,
+      "sha256": "6d50e1111989791738ce9a250e5ee629e8519528617fd533987d1bed0eb890d5"
+    },
+    "codex-rs/hepta-agentd/tests/two_agent_turn_recovery.rs": {
+      "bytes": 41774,
+      "sha256": "ebd3c45b14d579675385c6893915f8b3abc9922db911738bdac52fbff62e8544"
+    },
+    "codex-rs/hepta-authbus-p1-3-qualification/Cargo.toml": {
+      "bytes": 382,
+      "sha256": "763db9e31af8e0228baa8e79bdfa14274e9de9fbfa8c4407a35b0042822fe1aa"
+    },
+    "codex-rs/hepta-authbus-p1-3-qualification/src/lib.rs": {
+      "bytes": 3447,
+      "sha256": "c260c3d9cc241f5dd2edd48870be1797856853d90234d14a1915b8bea865c711"
+    },
+    "codex-rs/hepta-authbus/Cargo.toml": {
+      "bytes": 724,
+      "sha256": "e9519193bdc938523023a66cd9776d78f1be7a13d493e3c1204765a1adc2a8a5"
+    },
+    "codex-rs/hepta-authbus/src/lib.rs": {
+      "bytes": 7498,
+      "sha256": "136295858dcaaedc2848cf4a1c326dcad827de18107d615b43ec9177fdcb81ee"
+    },
+    "codex-rs/hepta-automation/Cargo.toml": {
+      "bytes": 1324,
+      "sha256": "e8e39e69d52921298a29ed75a12ae46790298fae8d031625c502258f0b12c78d"
+    },
+    "codex-rs/hepta-automation/src/bin/hepta-taskflow-runtime.rs": {
+      "bytes": 223,
+      "sha256": "91c86e6c37bcc0898b6061f969d21ccfaad98767195b3f56e55f39934508c1a8"
+    },
+    "codex-rs/hepta-automation/src/lib.rs": {
+      "bytes": 8787,
+      "sha256": "4db698fe6256498d6226cff450286766e34b78e66d2d16bbdd61846896f33f43"
+    },
+    "codex-rs/hepta-automation/tests/authorized_effect.rs": {
+      "bytes": 47622,
+      "sha256": "e981cbfabbdbe80b7e41b298a8813970f7aa746758662d0f5b796a43533502b0"
+    },
+    "codex-rs/hepta-automation/tests/automation.rs": {
+      "bytes": 51066,
+      "sha256": "a5829b24181e079430f388a79d61431882ae481ba003c89af8110e0ac20e726f"
+    },
+    "codex-rs/hepta-automation/tests/circuit_v2.rs": {
+      "bytes": 25935,
+      "sha256": "9030b3c6a0a5383bdebfe5e62093b3aa87b846af71ffcc9eca9486991f3e1afc"
+    },
+    "codex-rs/hepta-automation/tests/durable_causal_chain.rs": {
+      "bytes": 35057,
+      "sha256": "90873391ec85609f4f94e7b6ba64986373e95fe70f4fbdae932d9108054cbb20"
+    },
+    "codex-rs/hepta-automation/tests/hcsn_taskflow.rs": {
+      "bytes": 15949,
+      "sha256": "75d9ccc433491ed01d96b7a3f26c15a1a42990e0f7f186f81aa490ac5a762139"
+    },
+    "codex-rs/hepta-automation/tests/kernel_operations_destination.rs": {
+      "bytes": 6034,
+      "sha256": "d4c2ce20cf4716f39c95624703c1dcf0366045ea7c28344a36cb8622038a7a0f"
+    },
+    "codex-rs/hepta-automation/tests/operation_timer_fence.rs": {
+      "bytes": 6204,
+      "sha256": "256340000c1c3a8f95607713b406dc5bdfbc52be87e18ca87e69e480e5125baa"
+    },
+    "codex-rs/hepta-automation/tests/retirement_recovery.rs": {
+      "bytes": 11349,
+      "sha256": "fb786bd1e80f9a262f2f59fc3d04807da2b4835985ba44624c9da6b257ea79f3"
+    },
+    "codex-rs/hepta-automation/tests/scheduler_batch.rs": {
+      "bytes": 5720,
+      "sha256": "25e9268afbf1f216fb2b8fdda500e681158ef0a3f2ff75262b4271d67fdc270d"
+    },
+    "codex-rs/hepta-automation/tests/taskflow.rs": {
+      "bytes": 31310,
+      "sha256": "d0bdde071bc73291a971333fb9f57f2f3e6e67528090b9ce052c38afb1ef1041"
+    },
+    "codex-rs/hepta-automation/tests/taskflow_bounded_startup.rs": {
+      "bytes": 7893,
+      "sha256": "089c82d17b37eed6553e4f10f71698368b4df06f6b3fc32791e355252b7d2699"
+    },
+    "codex-rs/hepta-automation/tests/taskflow_execution_boundary.rs": {
+      "bytes": 21092,
+      "sha256": "239eeecd24c032d241784008ba5174c2b0c99a9abeeb0d88d05a8b52ff50fce9"
+    },
+    "codex-rs/hepta-automation/tests/taskflow_kernel.rs": {
+      "bytes": 16898,
+      "sha256": "b71500e695a877afa88e8d925cd286277908e241c0a477abeb56965628a86136"
+    },
+    "codex-rs/hepta-automation/tests/taskflow_step.rs": {
+      "bytes": 20397,
+      "sha256": "0c21cb4cfbecff1c7f548515665ed0380806b9c879401d42400b6e36d1e5bb50"
+    },
+    "codex-rs/hepta-bao-adapter/Cargo.toml": {
+      "bytes": 1076,
+      "sha256": "5ca154dbb3e5b0f1f21df36b2e1984e9a57b8549d5f3c5a41b8605e51ee0d191"
+    },
+    "codex-rs/hepta-bao-adapter/examples/consume_secret.rs": {
+      "bytes": 3446,
+      "sha256": "057e605cc615b167bf8779babd6547166d8b7ea1d0fde0c793e05e5da31f4c65"
+    },
+    "codex-rs/hepta-bao-adapter/src/lib.rs": {
+      "bytes": 6094,
+      "sha256": "34c8dc5e11bbf51c6a805562f038022a6fce9844fe2eb63edfa389d829a929f2"
+    },
+    "codex-rs/hepta-bao-adapter/tests/final_use_host.rs": {
+      "bytes": 14445,
+      "sha256": "3bac22258b80b6dd653706b4378c703e3a29c78b4feaf0652052fbad608c7e4a"
+    },
+    "codex-rs/hepta-bellman-operator/Cargo.toml": {
+      "bytes": 435,
+      "sha256": "db68575b26afdda63239bde887d56830f2b46d74c93d4b7bdb567fe51efab352"
+    },
+    "codex-rs/hepta-bellman-operator/src/lib.rs": {
+      "bytes": 13096,
+      "sha256": "06bdf371c75e0bce3b441a8f19b5d971821a2a708a63dca93f0dd7134540b0e9"
+    },
+    "codex-rs/hepta-codex-adapter/Cargo.toml": {
+      "bytes": 956,
+      "sha256": "c5e3f802ced8e53653b22c2ab948f5164227c854cc4d32daea2981170e7aca9a"
+    },
+    "codex-rs/hepta-codex-adapter/examples/hmi_jsonl.rs": {
+      "bytes": 9400,
+      "sha256": "e58b3dc23248789ced253971edacfa12ce785a3e3bbbac97984c7e4e3d143527"
+    },
+    "codex-rs/hepta-codex-adapter/src/lib.rs": {
+      "bytes": 28169,
+      "sha256": "b611e897c8aeeea0dffff81f69bd49962d1596049be35f936e8f8d4fe850b261"
+    },
+    "codex-rs/hepta-cognitive-read/Cargo.toml": {
+      "bytes": 374,
+      "sha256": "e39b386db178829e860d1080e17cfc1d00262e67c30a183af7c6eec77e744eaf"
+    },
+    "codex-rs/hepta-cognitive-read/src/lib.rs": {
+      "bytes": 6129,
+      "sha256": "bcba5027937b9b4bf196b8070e3ac2cb08839c181417023582b2d7b64f272cac"
+    },
+    "codex-rs/hepta-cognitive-store/Cargo.toml": {
+      "bytes": 418,
+      "sha256": "ffb2f0dd544d9c91bb3414da88496abe139b149d81c38e622393dce10164033a"
+    },
+    "codex-rs/hepta-cognitive-store/src/lib.rs": {
+      "bytes": 8101,
+      "sha256": "86facabac3e6aefd699e6571a151707536e48032b1da535f45a0b47eb2ae603c"
+    },
+    "codex-rs/hepta-cognitive-types/Cargo.toml": {
+      "bytes": 431,
+      "sha256": "0e9e57d101a570f25ad6b2b3465991ac47d5d3b71c78bf46c4c36517b62bb548"
+    },
+    "codex-rs/hepta-cognitive-types/src/lib.rs": {
+      "bytes": 9269,
+      "sha256": "578facd2e691672bee553e62825b9ab09b6b81df3ffe33a68cd3b5c436c52432"
+    },
+    "codex-rs/hepta-compact-engine/Cargo.toml": {
+      "bytes": 658,
+      "sha256": "6beca72db98bd13193771e5c5bc41163a862ee200538b122fee303a6a7128299"
+    },
+    "codex-rs/hepta-compact-engine/src/lib.rs": {
+      "bytes": 3592,
+      "sha256": "52a6ec06d05b26874fb99ca737a8ef828c7b23b729816135c94fd8a00b9e89ae"
+    },
+    "codex-rs/hepta-compact-engine/tests/capacity_profile.rs": {
+      "bytes": 13915,
+      "sha256": "aff551dc7a07e0557c16afc05743acb9308465179085e9f29d698291f59d4b78"
+    },
+    "codex-rs/hepta-compiled-use/Cargo.toml": {
+      "bytes": 302,
+      "sha256": "696b4e139387c64626c86f2d1857b2ae1abc6a40d6714162d05e12b6a2a80fbc"
+    },
+    "codex-rs/hepta-compiled-use/examples/compiled_use_runner.rs": {
+      "bytes": 1833,
+      "sha256": "16c79cc845ee9079b423d6da08ca06628d6b24990f0b92552555ee3d57034b63"
+    },
+    "codex-rs/hepta-compiled-use/src/lib.rs": {
+      "bytes": 10322,
+      "sha256": "f2a95c611893cbe576a31cf3fa33c4a47e7713726defc40c5c86eacca99439fe"
+    },
+    "codex-rs/hepta-context-compiler/Cargo.toml": {
+      "bytes": 498,
+      "sha256": "848d0613ee522fbf4059b6807c07ecd489e46fb81287c5c8382e08a80b51f19e"
+    },
+    "codex-rs/hepta-context-compiler/src/lib.rs": {
+      "bytes": 11197,
+      "sha256": "37aecea6bc96513d0546bc8ec7941aca60c81a93def55610ffb030d6eb3153cd"
+    },
+    "codex-rs/hepta-contracts/Cargo.toml": {
+      "bytes": 1230,
+      "sha256": "0006076597a8a537fae338d01c01ed7f8171c41eda91c4129d375a80954dbd86"
+    },
+    "codex-rs/hepta-contracts/src/lib.rs": {
+      "bytes": 13627,
+      "sha256": "12d5b11d30ffa43f24a639162e3fd2e0f7976b7c8e260941a6b291c6ae0628bb"
+    },
+    "codex-rs/hepta-contracts/tests/authbus_b3_adapter_qualification.rs": {
+      "bytes": 20313,
+      "sha256": "e1695529bfa514909888fd296606e1080ac316dfe62a7aac04c38f8ba13fc734"
+    },
+    "codex-rs/hepta-contracts/tests/authbus_local_qualification.rs": {
+      "bytes": 11821,
+      "sha256": "948c91d4714dfd877383ddf378948864816ceaa4c8f48b3762b402dd376e98f6"
+    },
+    "codex-rs/hepta-contracts/tests/final_use_controlled.rs": {
+      "bytes": 23631,
+      "sha256": "b893198f176f097435452a0cf4b7a9667bed2c6befcad4474606f0be122b685b"
+    },
+    "codex-rs/hepta-contracts/tests/final_use_linearization.rs": {
+      "bytes": 3063,
+      "sha256": "ca77c0eae30d530bd760e284091bcfc7ac266f815add1564e2c6b4827d184ca9"
+    },
+    "codex-rs/hepta-control-plane/Cargo.toml": {
+      "bytes": 754,
+      "sha256": "d8606a2777c332528dc5bad1aebfb26c6350734f753dd81129850378cf0cecaf"
+    },
+    "codex-rs/hepta-control-plane/examples/cart_closed_loop.rs": {
+      "bytes": 3072,
+      "sha256": "62ef7afb16f32fbf8f1bd11e396b9a9d6a31218612ce28def4832c8c25a813bf"
+    },
+    "codex-rs/hepta-control-plane/src/lib.rs": {
+      "bytes": 16299,
+      "sha256": "6e4077b48ff499be4379a2367150e36d91bec3286da5d95006275c8c34e1e5ce"
+    },
+    "codex-rs/hepta-control-plane/tests/runtime_retirement_dependencies.rs": {
+      "bytes": 6693,
+      "sha256": "5437616febf29d4c34d93336feaa352dd681198b6362cb9e2757b7bf3d47c4b9"
+    },
+    "codex-rs/hepta-evidence/Cargo.toml": {
+      "bytes": 786,
+      "sha256": "bf06b9f286e93bb5d61122d43ff3cb27314584e04a1d08c18c90663e2b1fa3e0"
+    },
+    "codex-rs/hepta-evidence/src/lib.rs": {
+      "bytes": 5562,
+      "sha256": "12258a68db480da2797b6e5a354aa8ed09e15864d1f0f8433f9572e5333f0722"
+    },
+    "codex-rs/hepta-fleet/Cargo.toml": {
+      "bytes": 915,
+      "sha256": "008f82f386f5c9b87b31326b754ea93bf9150b9150552e521da9b9773a6fbd4a"
+    },
+    "codex-rs/hepta-fleet/src/bin/hepta-fleet-leased.rs": {
+      "bytes": 233,
+      "sha256": "ef05c6ff03bfef1a27936f648fb7d6a6ae144fc2a73b967e5ad47c4500c25ab7"
+    },
+    "codex-rs/hepta-fleet/src/lib.rs": {
+      "bytes": 2617,
+      "sha256": "25266a52077312c778d34d7c609a34ea6f4024ca7f368aaf6ceacf096f2f9830"
+    },
+    "codex-rs/hepta-infer-core/Cargo.toml": {
+      "bytes": 384,
+      "sha256": "7ca860f039344b7629db786ccb069d150ee87838ff8f1211e9a89935da00c16e"
+    },
+    "codex-rs/hepta-infer-core/src/bin/hepta-infer-control.rs": {
+      "bytes": 269,
+      "sha256": "98d054d982f2c07ff0a686f31b635166f71ae2d5472dfa767b23b7c347e67d17"
+    },
+    "codex-rs/hepta-infer-core/src/lib.rs": {
+      "bytes": 9406,
+      "sha256": "b0aa5f0af9f73b7ab4cca27b4dad17be9082fa09ed4ba469407dbd02a314a40b"
+    },
+    "codex-rs/hepta-infer-worker-host/Cargo.toml": {
+      "bytes": 1694,
+      "sha256": "ef7b277b730b9e5812fbdb2adf67123f019dfd86d8ff58595383fde940e78746"
+    },
+    "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs": {
+      "bytes": 4046,
+      "sha256": "e0ed77fa3be06615ab8ebe4a104084c3b2cd123324084e841b6e420da88373d8"
+    },
+    "codex-rs/hepta-infer-worker-host/src/bin/hepta-neuron-microbatch-qualification.rs": {
+      "bytes": 9445,
+      "sha256": "ed7d545652da21dd88d84993ca0cd797780345182dcca6ce3185085b6aab9746"
+    },
+    "codex-rs/hepta-infer-worker-host/src/bin/test_final_use_issuer.rs": {
+      "bytes": 2130,
+      "sha256": "bdfa3ad121ff5a94f07eccba335ce16f4106a27d8c4aeaf721ebbd2722b2071d"
+    },
+    "codex-rs/hepta-infer-worker-host/src/lib.rs": {
+      "bytes": 9383,
+      "sha256": "6cf13b25b93d203d82bb8cce28a69ab70681c81e26f07b07ece876e1fbfcc1bb"
+    },
+    "codex-rs/hepta-infer-worker-host/tests/final_use_process.rs": {
+      "bytes": 4999,
+      "sha256": "be832a55c7f24d406b696efa8e218b9ef85d93d37ec6aabd5a39f4d4563eddbc"
+    },
+    "codex-rs/hepta-infer-worker-host/tests/runtime_codex_crash_matrix.rs": {
+      "bytes": 15662,
+      "sha256": "9417bf78e60331a64d9489b3bb5085d0d72cf8a3669cf9727561afeafca255a7"
+    },
+    "codex-rs/hepta-inferd/Cargo.toml": {
+      "bytes": 290,
+      "sha256": "ff17e12e1ff8f4f34152292b2cdebde7dc968d39ca3e0f23b07c32b059db390d"
+    },
+    "codex-rs/hepta-inferd/src/lib.rs": {
+      "bytes": 3555,
+      "sha256": "2de24fc1d66f6d9e510557a8a23b1bec8e2fcd8ebba0fc3c819d36ac88615eab"
+    },
+    "codex-rs/hepta-intelligence-eval/Cargo.toml": {
+      "bytes": 794,
+      "sha256": "33d7c803200e0c9432856841460304472ad1a8222005869fb3ee7ab064b129e6"
+    },
+    "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab.rs": {
+      "bytes": 4576,
+      "sha256": "424bc92398537c732fae3e203165f32a87f0ed417e21663d47162efa1309ce39"
+    },
+    "codex-rs/hepta-intelligence-eval/src/lib.rs": {
+      "bytes": 16251,
+      "sha256": "b21600e9f20c94140e689a2da941fab5a24246fb648a69543687b721e458f890"
+    },
+    "codex-rs/hepta-intelligence-eval/tests/memory_cell_controls.rs": {
+      "bytes": 3394,
+      "sha256": "33a411a1fdb058297f2ea67d65693a1f768e8dd7a003833cacad46e2576d50b9"
+    },
+    "codex-rs/hepta-intelligence-eval/tests/memory_cell_faults.rs": {
+      "bytes": 9223,
+      "sha256": "8e0351914de51ed0831aff2e897eaf0948a65f4c32a766cdb2c057ff2cdb2bd2"
+    },
+    "codex-rs/hepta-intelligence-eval/tests/memory_cell_lab.rs": {
+      "bytes": 3006,
+      "sha256": "03e014aa062cc62f4f5bd263f8e346a6ba899a64e9b42e4eba9e1f1341e11bcc"
+    },
+    "codex-rs/hepta-intelligence-eval/tests/memory_cell_transfer.rs": {
+      "bytes": 3655,
+      "sha256": "0d5f25ccf074ce2ba83852a4f7daf647c21e34646fdbc3d1f661d6e629d4d6e3"
+    },
+    "codex-rs/hepta-intelligence-eval/tests/memory_cell_transport.rs": {
+      "bytes": 1732,
+      "sha256": "0f84b033eafe571a4c62c014d3f45bba2253189d4a6151882d9450ee759c3458"
+    },
+    "codex-rs/hepta-intelligence-eval/tests/operator_claim.rs": {
+      "bytes": 5920,
+      "sha256": "79f8b31e71037776397e60923afaf1c41dad67737f186b3191380cbfdd946680"
+    },
+    "codex-rs/hepta-intelligence/Cargo.toml": {
+      "bytes": 1544,
+      "sha256": "e0e1872b616fd3461fd013f8934dcb430b924f5a16448c3db74897ff2bd14168"
+    },
+    "codex-rs/hepta-intelligence/examples/intuition_authenticated_fast_gate.rs": {
+      "bytes": 14256,
+      "sha256": "997e81f2dd36c23cdd4b04d4a7d5b43d5502546f9a142617875c1ecc8ceb3d3b"
+    },
+    "codex-rs/hepta-intelligence/src/lib.rs": {
+      "bytes": 13785,
+      "sha256": "e458d0f212b2377b76e3bb33404863fa7c15cc07a0e5c7a9f2efa87fbe0898e8"
+    },
+    "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs": {
+      "bytes": 12401,
+      "sha256": "719b817ff06b58b85bdfd5d975787e08ef52819ccd4c91f046331a7fd018eff0"
+    },
+    "codex-rs/hepta-intelligence/tests/intuition_frozen_qualification.rs": {
+      "bytes": 23378,
+      "sha256": "8f9ad7886260d0e0ef8c6e6771b5b18af71000543958b994e339bc01e9d70196"
+    },
+    "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs": {
+      "bytes": 15885,
+      "sha256": "ec77d52543bf4e8e79345729781a4a2e5c7da781f9bcb57e8250766a05786c7b"
+    },
+    "codex-rs/hepta-intuition/Cargo.toml": {
+      "bytes": 574,
+      "sha256": "94a2f5a75ce15e63c6fd74a15d8bc8d267cd1f19fab5544641294865396af280"
+    },
+    "codex-rs/hepta-intuition/examples/fast_gate.rs": {
+      "bytes": 11396,
+      "sha256": "3b28ac5e0c5b7da40cccaa946dd924bf79b7d15ae0a550ddb20e54e9b344b183"
+    },
+    "codex-rs/hepta-intuition/src/lib.rs": {
+      "bytes": 9502,
+      "sha256": "13dbc11a85728b50f66c8293ea2dc596bf34c1d36c247eb6c49c7eb17723ac15"
+    },
+    "codex-rs/hepta-kg/Cargo.toml": {
+      "bytes": 350,
+      "sha256": "adc5dbdef42503e8382a58adb93bc922a0190eea4265d3e7b8690162131dc117"
+    },
+    "codex-rs/hepta-kg/src/lib.rs": {
+      "bytes": 4397,
+      "sha256": "33b7019a159433d70edca34427fd5e58bc05000b8906d51bcb2a074adf237523"
+    },
+    "codex-rs/hepta-learning-artifacts/Cargo.toml": {
+      "bytes": 444,
+      "sha256": "c6452adc17615c78dfc27b22a4ea12f9f9674a633e6ec3bf0491a81106f41728"
+    },
+    "codex-rs/hepta-learning-artifacts/src/lib.rs": {
+      "bytes": 11233,
+      "sha256": "e7d64cc7bdff1ab00b31ae3b64c95aba1aef73b92d9be369846ca0063d74a1e8"
+    },
+    "codex-rs/hepta-learning-ledger/Cargo.toml": {
+      "bytes": 1024,
+      "sha256": "e9add29beae221f63e59695052a59655a2c376753005f55d65d2c516636fbf46"
+    },
+    "codex-rs/hepta-learning-ledger/examples/target_host_qualification.rs": {
+      "bytes": 15282,
+      "sha256": "d56e1b15984b5e341cf12c32ef871f27b91769c253afa725ec3e99af211d31b9"
+    },
+    "codex-rs/hepta-learning-ledger/src/lib.rs": {
+      "bytes": 8366,
+      "sha256": "72ab35b46c526d7d139787e178ff9d80e0d3b58b9e0fe0e33930cf5e4ed822a3"
+    },
+    "codex-rs/hepta-matrix-protocol/Cargo.toml": {
+      "bytes": 471,
+      "sha256": "222313fd7dd9776deee936f6f2ee182a8a4403f92e713a061e0c8c12376b0311"
+    },
+    "codex-rs/hepta-matrix-protocol/src/lib.rs": {
+      "bytes": 50606,
+      "sha256": "5783cf3f126930611227853ef28fabcac51497b1a44b3c071b3efbac228e57d3"
+    },
+    "codex-rs/hepta-matrix-sdk/Cargo.toml": {
+      "bytes": 940,
+      "sha256": "3fc5039a6c72eab02e5f4c307a297e39e245c2275f2c73a4f60c6a582f401a52"
+    },
+    "codex-rs/hepta-matrix-sdk/src/lib.rs": {
+      "bytes": 2942,
+      "sha256": "0c284a99d06d38cc92dd3b550f5d1aad130c50d7c06e237acacc30e70f41ad6d"
+    },
+    "codex-rs/hepta-matrix-sdk/tests/durable_transport.rs": {
+      "bytes": 48677,
+      "sha256": "2abdefe682a774c7b45a6ffcc0649043c71cdd1773c8076c43080c0004ccc399"
+    },
+    "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs": {
+      "bytes": 20361,
+      "sha256": "b9b1ca1727edff3d22160605260850279849bea51265313cfaa385528f706a31"
+    },
+    "codex-rs/hepta-matrix-sdk/tests/pending_poll_regressions.rs": {
+      "bytes": 14107,
+      "sha256": "e3f7cfd1ddf28e5e365af992a89bd856c1fb43740ce3de78ef395d864600d50a"
+    },
+    "codex-rs/hepta-matrix-store/Cargo.toml": {
+      "bytes": 799,
+      "sha256": "57e80cddbfcc1612225c97d13fb804609f54337e916886050674f95319c13261"
+    },
+    "codex-rs/hepta-matrix-store/src/lib.rs": {
+      "bytes": 2357,
+      "sha256": "cf18f12b45524ab8a66af8537fe95124e2660345f2b26cca3b31f864bc45ad65"
+    },
+    "codex-rs/hepta-matrix-store/tests/content_binding.rs": {
+      "bytes": 7159,
+      "sha256": "93d3a419f8517d85c23a5bdcd20ab07e1f605e13ffa9496a3c6ad3c76a1b458d"
+    },
+    "codex-rs/hepta-matrix-store/tests/dispatch_recovery_regressions.rs": {
+      "bytes": 13764,
+      "sha256": "5833a370b09f63642820b56d239244cb175f7cd517370d24a54cf1a40c423c14"
+    },
+    "codex-rs/hepta-matrix-store/tests/durable_core.rs": {
+      "bytes": 39179,
+      "sha256": "d464b613688669626840d926f36d4145213ec5688a6534d522fd798b7fcab138"
+    },
+    "codex-rs/hepta-matrix-store/tests/sync_mutation_v2.rs": {
+      "bytes": 82447,
+      "sha256": "d162bd39372c311d8e13c23a2126426bf180d256e6583f0ed9a5dc8b6cdfe809"
+    },
+    "codex-rs/hepta-matrix-store/tests/sync_observation_v1.rs": {
+      "bytes": 15754,
+      "sha256": "b040e9c16c8d86cde1803938071db684ead007c36d6af2b85eb81500e8f404ae"
+    },
+    "codex-rs/hepta-matrixd/Cargo.toml": {
+      "bytes": 2224,
+      "sha256": "4ce9ffefa57f2e18aa109189be42776567a76c2b8cede78e3c6c97c89e1c5be3"
+    },
+    "codex-rs/hepta-matrixd/src/bin/hepta-agent-chat-host.rs": {
+      "bytes": 2244,
+      "sha256": "65787b84ad125bd574bf6ee0eab709a5b82116a3042dd996ddd0bf208335008e"
+    },
+    "codex-rs/hepta-matrixd/src/bin/hepta-matrix-send-observer.rs": {
+      "bytes": 215,
+      "sha256": "51b3282da34de196b01edc327efd877129ed06c86e85894eab46bc6ac6aee182"
+    },
+    "codex-rs/hepta-matrixd/src/lib.rs": {
+      "bytes": 41933,
+      "sha256": "6911332339a3806cdbbbb2611a955f7730ac9136b073449dbfcf4e304ce6557c"
+    },
+    "codex-rs/hepta-matrixd/src/main.rs": {
+      "bytes": 215,
+      "sha256": "32aa975ad2f104a8af002ad7fb19c4bb8a8766b08aa0878d9f426026ddec8150"
+    },
+    "codex-rs/hepta-matrixd/tests/real_synapse_e2e.rs": {
+      "bytes": 247242,
+      "sha256": "ddc6d1f1011d296e28dfdf86c610ed7926829cfef884c6f06cad37100cf9c349"
+    },
+    "codex-rs/hepta-memory-federation/Cargo.toml": {
+      "bytes": 352,
+      "sha256": "dbe1c6b522131913d07cfc4f44ad519266b0d33c927678fb0ef0a45ddf043126"
+    },
+    "codex-rs/hepta-memory-federation/src/lib.rs": {
+      "bytes": 2053,
+      "sha256": "d90194e76039eb3215b16b06e73e49f7491346376c8c95e41d99ff088bf4e02a"
+    },
+    "codex-rs/hepta-memory-retrieval/Cargo.toml": {
+      "bytes": 378,
+      "sha256": "6c5ccf623d2abb5c57fd677b7b90a2e4b55b8471d4d5d1d9133c87773924debe"
+    },
+    "codex-rs/hepta-memory-retrieval/examples/mem1_fast_memory.rs": {
+      "bytes": 7833,
+      "sha256": "17f13eb54d25f2b5ffc083b9151bab5132fabf6084e80184d139c6e1a41d6acc"
+    },
+    "codex-rs/hepta-memory-retrieval/src/lib.rs": {
+      "bytes": 9106,
+      "sha256": "84981b64ae23fea85bb07e628ffb3d4a6e36cf62b1e4488fe4b1a535a7117f23"
+    },
+    "codex-rs/hepta-memory/Cargo.toml": {
+      "bytes": 1399,
+      "sha256": "5ec9e7bd2a5757cc6241351e65d93cb35812d960ba4516343b4cd66dbbeb016c"
+    },
+    "codex-rs/hepta-memory/examples/cognitive_store_perf.rs": {
+      "bytes": 8044,
+      "sha256": "c1ab2ca6a6050b26422de33591d12f2fa801c261b8b019e44d7f212e7bad0734"
+    },
+    "codex-rs/hepta-memory/src/lib.rs": {
+      "bytes": 24568,
+      "sha256": "116849af2a2003e8b5c75ea472cfc7a1f2fb6013107560a54e16ccd6b253c8a1"
+    },
+    "codex-rs/hepta-native-gateway/Cargo.toml": {
+      "bytes": 647,
+      "sha256": "c4add56bc4e66fcd4cf70e1322a6dac9aa5c6dd8f1c3929c22f43d6b5791ee06"
+    },
+    "codex-rs/hepta-native-gateway/src/lib.rs": {
+      "bytes": 22890,
+      "sha256": "d948af7057e0b7706f79a842547298ec441e939866989b0addf29130e82557bb"
+    },
+    "codex-rs/hepta-ndu/Cargo.toml": {
+      "bytes": 470,
+      "sha256": "92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7"
+    },
+    "codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs": {
+      "bytes": 218,
+      "sha256": "206117e7ab1f6c721aae9d14950f0036d6ca3e30e86844bd5b5feb430a3df1e1"
+    },
+    "codex-rs/hepta-ndu/src/bin/ndu-group-control.rs": {
+      "bytes": 8744,
+      "sha256": "8cc8cf199cba3004c52aa156138f4b3d9c85b025b0b6d29b078d145940a674e7"
+    },
+    "codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs": {
+      "bytes": 4915,
+      "sha256": "4936dd8d2cda927500d43b3280a799faddb8feb34c6c63d06a3be48f6d7877bd"
+    },
+    "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs": {
+      "bytes": 348,
+      "sha256": "251ea20883d47ac46249d69a94674c23bfbdf0970077d464b9f6a52f1a0c0f92"
+    },
+    "codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs": {
+      "bytes": 15672,
+      "sha256": "a02565788d40d30c287a39b880091a0dcf4bd71f28d9984b4bf7265ae297782e"
+    },
+    "codex-rs/hepta-ndu/src/lib.rs": {
+      "bytes": 9630,
+      "sha256": "6f1929147928c311f07b2969d0dbd917a2f6e26794740a2061fb5a8c4319b216"
+    },
+    "codex-rs/hepta-neuron/Cargo.toml": {
+      "bytes": 495,
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_all_boundary_control_probe.rs": {
+      "bytes": 7095,
+      "sha256": "265e6a6737411bbba2f20f397b3aaae10136ee1404fbfd909ebee33e8c4b48cf"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_boundary_output_probe.rs": {
+      "bytes": 4427,
+      "sha256": "a75c579bc94e7a96bac4841875731ca915740d11f365cad57c44c03d006d16ab"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_control_probe.rs": {
+      "bytes": 5359,
+      "sha256": "80633a37137f3d6f138800e93f99dbacc371c574c37113de3c092dad12062b9e"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_initial_state_probe.rs": {
+      "bytes": 4897,
+      "sha256": "2c9854da79bd2dc9f1eb317b6621ee371ff7f8bb88454c2b3cae105a3942e38d"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_output_probe.rs": {
+      "bytes": 4043,
+      "sha256": "4cfe4085f1d53c269a55949f34a0cdcfcf7da01f3cb092654e004603c84009b6"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_prepared400_probe.rs": {
+      "bytes": 7510,
+      "sha256": "25552ec6a71e7bc24586474fcabcaeafe968c252cd757495ce83ecabbfb00fea"
+    },
+    "codex-rs/hepta-neuron/examples/hcsn_qvi_tree400_probe.rs": {
+      "bytes": 5953,
+      "sha256": "14154e24549e15aaa0e787b005316aab335cc3c4ff92a1f023799365ee9efb03"
+    },
+    "codex-rs/hepta-neuron/examples/head_contract_merge.rs": {
+      "bytes": 3594,
+      "sha256": "f52907a07f25e0034950db478cde148738d5640789658e9dccad068e7524ed0c"
+    },
+    "codex-rs/hepta-neuron/examples/memory_cell_read.rs": {
+      "bytes": 13882,
+      "sha256": "263113c2c367ac6cb06726eef630f495da565b52f55337702912dcaaa9c67b24"
+    },
+    "codex-rs/hepta-neuron/examples/native_task_head.rs": {
+      "bytes": 3774,
+      "sha256": "289cac5d0d8197a60a662592b735d460b0371778251bc39c2e45b9ca11091770"
+    },
+    "codex-rs/hepta-neuron/examples/native_task_head_pool.rs": {
+      "bytes": 10996,
+      "sha256": "6294c5786f5223cacc3f74a62e6e0b5908bdad7653eabf25106cfd597c7ff0ed"
+    },
+    "codex-rs/hepta-neuron/src/bin/hepta-cell-population/main.rs": {
+      "bytes": 2512,
+      "sha256": "fb0e7ef17f39753c0c44213d4b6c31e76e43b8c87f8426eaa5611c85e35ebdb6"
+    },
+    "codex-rs/hepta-neuron/src/lib.rs": {
+      "bytes": 22313,
+      "sha256": "a1a841390f30d6e9e191be468b0be7e2b4c59ce625ff70d4983365873fbcf6f1"
+    },
+    "codex-rs/hepta-neuron/tests/hcsn_pen_phase.rs": {
+      "bytes": 5770,
+      "sha256": "6fba223f69e7d575c8b82a0b192f66752ae6e0f79389b9c0cc28d155e9659708"
+    },
+    "codex-rs/hepta-neuron/tests/hcsn_qvi_golden.rs": {
+      "bytes": 10005,
+      "sha256": "c566e0714ba6d8942f2f81b86e2d1205d969d220b1e523159ac7b624b59a28ba"
+    },
+    "codex-rs/hepta-neuron/tests/hcsn_qvi_trained_predictions.rs": {
+      "bytes": 6451,
+      "sha256": "b75cf9b2b1e91fe8df17622b85bd1b262b45405474d4d1feb823dba8a6a304eb"
+    },
+    "codex-rs/hepta-neuron/tests/hcsn_shadow_readout.rs": {
+      "bytes": 9695,
+      "sha256": "36b4f6cfde19a93f5c4a3e28b8abb24a9e365e955ae06be3738ca00ee13d78c3"
+    },
+    "codex-rs/hepta-neuron/tests/plasticity_allocation_probe.rs": {
+      "bytes": 8446,
+      "sha256": "a5284e76c77137e897b2cf94eacec537829b57a6ad6215117615473854f2fe32"
+    },
+    "codex-rs/hepta-objective/Cargo.toml": {
+      "bytes": 633,
+      "sha256": "97b40602202a04523798200363de89b8648e8128643b44aaf811487dc5756d69"
+    },
+    "codex-rs/hepta-objective/src/lib.rs": {
+      "bytes": 5406,
+      "sha256": "47ae279b3f9f953b988be30f31611f3695b1555ca2dd64ebc64660614a24f8bf"
+    },
+    "codex-rs/hepta-operations/Cargo.toml": {
+      "bytes": 616,
+      "sha256": "140c5b0d1b003dcb08d58d9ae2fe5069975b178ae79603f70ea2027f8b444533"
+    },
+    "codex-rs/hepta-operations/src/lib.rs": {
+      "bytes": 2743,
+      "sha256": "bdea497f60c975ea09db2310ca20c5f194a3f16cf1708d306e3ad68237f45037"
+    },
+    "codex-rs/hepta-operations/tests/destination_recovery_binding.rs": {
+      "bytes": 14123,
+      "sha256": "3d93741282202bf9540a3f9ce2fcdce68f5e3527953051cb9c13b4450f65e290"
+    },
+    "codex-rs/hepta-operator-acceptance/Cargo.toml": {
+      "bytes": 957,
+      "sha256": "b46dcffeb22cb75bf3952902d8c3b311ba8ce3f0319a801c9dbe5fc65ff519ae"
+    },
+    "codex-rs/hepta-operator-acceptance/src/g5_main.rs": {
+      "bytes": 6361,
+      "sha256": "af7785765d33608999b5a60b828efb91960b227a6158051dcccf8e118c0fa6e4"
+    },
+    "codex-rs/hepta-operator-acceptance/src/lib.rs": {
+      "bytes": 20560,
+      "sha256": "3849713c5d3622cc05995eaba9184f4b439fc9097908a4bf23959899adcbc94b"
+    },
+    "codex-rs/hepta-operator-acceptance/src/main.rs": {
+      "bytes": 5020,
+      "sha256": "153d550a5e6761909f147c05ecd00f728cd40a8d45ad8d34f4d8b9c08c12c3e9"
+    },
+    "codex-rs/hepta-paths/Cargo.toml": {
+      "bytes": 376,
+      "sha256": "398afd967d82549d08ef22d5f81bf1bdd7ac19e059cebf6fc5658d7a3c9ad756"
+    },
+    "codex-rs/hepta-paths/src/lib.rs": {
+      "bytes": 7028,
+      "sha256": "b665da8b86a1d9f9b93b4c438e597090e7041d1dcf7f16d64405b5e5c3e97188"
+    },
+    "codex-rs/hepta-plasticity/Cargo.toml": {
+      "bytes": 298,
+      "sha256": "18c15cb8ba6c9a1be619230aa7bd275bb986fb7debd617b23ee8db37e7c9728e"
+    },
+    "codex-rs/hepta-plasticity/src/lib.rs": {
+      "bytes": 8452,
+      "sha256": "8d9bc85d713a982e1eaf72a5936fb79a176c66047112c954b66dfbfd9a6dc6d7"
+    },
+    "codex-rs/hepta-prompt-optimizer/Cargo.toml": {
+      "bytes": 633,
+      "sha256": "03de8ae7396d32c9b5a1bfa15ddc12401062d3c7c53a15b5cb57dd75ce235fb3"
+    },
+    "codex-rs/hepta-prompt-optimizer/src/lib.rs": {
+      "bytes": 11030,
+      "sha256": "9bcf90ff3c0a69de56c7772c32eba5b2ab9c910ac3108edf0688f3bce9b41b95"
+    },
+    "codex-rs/hepta-prompt-registry/Cargo.toml": {
+      "bytes": 677,
+      "sha256": "ef0f67376bcd0f2d14cd48473472929d31c4ba51457a57ccfc1ca206663fc8e0"
+    },
+    "codex-rs/hepta-prompt-registry/src/lib.rs": {
+      "bytes": 36250,
+      "sha256": "0fb1d27852e5cb88514bfb2d814098b19d69dd1efd9497fe00281bbef6b15e9c"
+    },
+    "codex-rs/hepta-runtime/Cargo.toml": {
+      "bytes": 1108,
+      "sha256": "c5655f3621fa6bcf57b53bf4ca7b45a3515b14f0d4baa39683519c8c0576aa69"
+    },
+    "codex-rs/hepta-runtime/src/lib.rs": {
+      "bytes": 44361,
+      "sha256": "44fe63c3773f3bb497e55c02575508ad944cf77a5855ffbdfc8c4ae230416d79"
+    },
+    "codex-rs/hepta-shadow-qualification/Cargo.toml": {
+      "bytes": 1427,
+      "sha256": "6f813b01b8167b894ec1f39725a39cf1cb38049ef28fcd8eb9f64c1ddb40a7a4"
+    },
+    "codex-rs/hepta-shadow-qualification/src/bin/hepta-shadow-live-trial.rs": {
+      "bytes": 3552,
+      "sha256": "1fce06dad3c626dc0e0979cbf63fb82153124236b63d2190d9d3475fe87a608e"
+    },
+    "codex-rs/hepta-shadow-qualification/src/lib.rs": {
+      "bytes": 2978,
+      "sha256": "b0dd974781d6bd6fb2530f41787f9a9fb791bf770b37b189c0879f49351b46cf"
+    },
+    "codex-rs/hepta-shadow-qualification/tests/cross_language_wire_fault.rs": {
+      "bytes": 4185,
+      "sha256": "938a40684bc083505aa514ed99efedee5ce7c001bfa133aa6b610452ba3af7d1"
+    },
+    "codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs": {
+      "bytes": 5819,
+      "sha256": "181b8e5c196d657802c947d5e53aa88d94c1b7e9d37a9e738d0604fbbe26520b"
+    },
+    "codex-rs/hepta-shadow-qualification/tests/durable_learning_roundtrip.rs": {
+      "bytes": 16176,
+      "sha256": "6993d9289f7f9f589baaff1fa7651038c654ba20a4765d38004dca1aaa607c9b"
+    },
+    "codex-rs/hepta-shadow-qualification/tests/lane_e_api_contract.rs": {
+      "bytes": 8962,
+      "sha256": "116de333ce4b7a1326575742ac3f53567499d0d263001d1e1c9bdf815b93f160"
+    },
+    "codex-rs/hepta-supervisor/Cargo.toml": {
+      "bytes": 3039,
+      "sha256": "1d092aa83cadee2da904c9676213af4965762d7f4ecca9a83ff98d0e74ea3035"
+    },
+    "codex-rs/hepta-supervisor/examples/write_robrix_control_projection.rs": {
+      "bytes": 603,
+      "sha256": "08b85b47d6c573ea926db30864bd41898f24fb176fa3683cb01596ba5be3f387"
+    },
+    "codex-rs/hepta-supervisor/src/bin/hepta-authority-signer.rs": {
+      "bytes": 4134,
+      "sha256": "f9c9db09693f76b20f5f058cc6d0bc8afb0dc9394d64bf85b16db87c2e39ee2c"
+    },
+    "codex-rs/hepta-supervisor/src/bin/hepta-final-use-approver.rs": {
+      "bytes": 3159,
+      "sha256": "e7f81e6d3f1d3ea7fd569c1a7b2754f7ce55be9a9ca6c0bf2340a48e0cb5beb8"
+    },
+    "codex-rs/hepta-supervisor/src/bin/hepta-final-use-revocation-signer.rs": {
+      "bytes": 3410,
+      "sha256": "f10db5d67945c71e572d2b585ae06c619600ad140f4ebed22541119669509c9c"
+    },
+    "codex-rs/hepta-supervisor/src/bin/hepta-final-use-signer.rs": {
+      "bytes": 2694,
+      "sha256": "8532f757ca1ee8b72f3b2bb3b5831e8834b99dfab9302705f9add63b4fb9a15a"
+    },
+    "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-authority-bundle.rs": {
+      "bytes": 6286,
+      "sha256": "24c8c5973fe5e2b7e613db029d75254b0ca773661f110c907c309470f2d434f2"
+    },
+    "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-intent-recovery.rs": {
+      "bytes": 4758,
+      "sha256": "e6607dfc87d4bf36a26f387810c38e53637f095d33a0379dd3b9156906a334e3"
+    },
+    "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-recovery-diagnose.rs": {
+      "bytes": 3244,
+      "sha256": "346622b3d02517a3e098768dd7fcacbfd1176fb4b6b858d6e1cf26d5d67916eb"
+    },
+    "codex-rs/hepta-supervisor/src/lib.rs": {
+      "bytes": 9010,
+      "sha256": "3c5c1c5bdfc1f0b6670cdacdf130f046e08b95ffafa2c8256869aa20890aec9c"
+    },
+    "codex-rs/hepta-supervisor/src/main.rs": {
+      "bytes": 8650,
+      "sha256": "faa5a3a03334606862aa947b290ae9600d09527d17041bc2730e05d67d56fea7"
+    },
+    "codex-rs/hepta-supervisor/tests/authority_distribution.rs": {
+      "bytes": 8668,
+      "sha256": "c39dc4f7f4c322ffd75a2174bc0bf5897ec7a757aeb3230889d86343f4e2e0d9"
+    },
+    "codex-rs/hepta-supervisor/tests/daemon_product.rs": {
+      "bytes": 9492,
+      "sha256": "0ba7c70fbd3737440c82a1e24d7c5c0e48d106f3df651c85c9a95855f98bc083"
+    },
+    "codex-rs/hepta-supervisor/tests/isolated_execution_handoff_unix.rs": {
+      "bytes": 5341,
+      "sha256": "10c0dbd18cfecc4b3bf6d0ece227ec634b5fd2d380089ac2bc010320a52ca5c8"
+    },
+    "codex-rs/hepta-supervisor/tests/paired_process_product.rs": {
+      "bytes": 29249,
+      "sha256": "1e7b29a137576fde935489fd670e4a2a123d202ae1e9d751b6a944b761cee86a"
+    },
+    "codex-rs/hepta-supervisor/tests/process_deadline_unix.rs": {
+      "bytes": 2663,
+      "sha256": "b8b3fc976ae4c6bb0e76ed9b580f9227a2b84be24ec808da1296955e3837199a"
+    },
+    "codex-rs/hepta-supervisor/tests/restart_budget.rs": {
+      "bytes": 9424,
+      "sha256": "536888072d992dcce9f4845155a3cfaea7d3f726dd0131b141073bd2fc0ab792"
+    },
+    "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs": {
+      "bytes": 12930,
+      "sha256": "1cbd855f690fb985bb17d6f34ea36ab9e42e3ff2a3402b673ab45c1e68e23169"
+    },
+    "codex-rs/hepta-supervisor/tests/robrix_control_projection.rs": {
+      "bytes": 13336,
+      "sha256": "de49a1cfdd5ae174f6ffc3d22355fe36e7f397d98392d0d7d1086eba06c2f933"
+    },
+    "codex-rs/hepta-supervisor/tests/sigkill_crash_matrix.rs": {
+      "bytes": 2713,
+      "sha256": "a2ca218d00e8f54b503ddadc72a722d08017e5d92345a932fee94f44b3438e83"
+    },
+    "codex-rs/hepta-supervisor/tests/signed_intent_recovery.rs": {
+      "bytes": 9087,
+      "sha256": "d53f1367b807ab884ac7d3fa18b088b6931b7403cde782fa05c499da107606f5"
+    },
+    "codex-rs/hepta-supervisor/tests/supervisor_hol_qualification.rs": {
+      "bytes": 16289,
+      "sha256": "a2183e27cb96e848169cd3fcbc27aa6e888509c64d17a9e25f785a184ebda8aa"
+    },
+    "codex-rs/hepta-supervisor/tests/writer_handoff_production.rs": {
+      "bytes": 7145,
+      "sha256": "65ed2546e631fe842e7d402aee0c9c0901ec03f414d493816954cfa52c85fdd9"
+    },
+    "codex-rs/hepta-types/Cargo.toml": {
+      "bytes": 268,
+      "sha256": "0df592ec8d8b63b9c8e7f9ca9f74feca802ffbd3b71dd0959c4127b4ad3109b0"
+    },
+    "codex-rs/hepta-types/src/bin/platform-types-registry-bench.rs": {
+      "bytes": 4293,
+      "sha256": "59a5428d6e5536073986f796396cf6af4ac2aa88e2d1b5164073268063d12a1a"
+    },
+    "codex-rs/hepta-types/src/lib.rs": {
+      "bytes": 7350,
+      "sha256": "7f880011d6ec539f07143035758a5cca85d0c61ddc158b9da41b0e642ec3d1f8"
+    },
+    "codex-rs/hepta-wire/Cargo.toml": {
+      "bytes": 279,
+      "sha256": "c478676c244af850025c7704f0862e570ce97d419702ac589ef4e5c1c24c2373"
+    },
+    "codex-rs/hepta-wire/src/lib.rs": {
+      "bytes": 1582,
+      "sha256": "fee19c33846b9615a65c58f1e630585b173ff5c70f98177ed9134d7ebf9082ac"
+    },
+    "codex-rs/history/Cargo.toml": {
+      "bytes": 463,
+      "sha256": "1efeca5a9781224b2682eb98ce880f0d1ed9ee614ff2d9a906195458924c0a89"
+    },
+    "codex-rs/history/src/lib.rs": {
+      "bytes": 16646,
+      "sha256": "258e055a84d0ece96bd7ead626a943913c5422806eb2839e83a96666a8bc7316"
+    },
+    "codex-rs/hooks/Cargo.toml": {
+      "bytes": 1199,
+      "sha256": "f4c16ae6a7e4c0b67d0485338a52e9af247351fe7b3a8beea76d5241d041bc6d"
+    },
+    "codex-rs/hooks/src/bin/write_hooks_schema_fixtures.rs": {
+      "bytes": 286,
+      "sha256": "b092424fd659d9f05b5828a5bb5e6486c1d8382b00fd2f4593c286f632feb890"
+    },
+    "codex-rs/hooks/src/lib.rs": {
+      "bytes": 4045,
+      "sha256": "0e34f2a4443602fd1f03c983c32a47075b559fbafe4287606ad0c72d5733b223"
+    },
+    "codex-rs/http-client/Cargo.toml": {
+      "bytes": 1402,
+      "sha256": "f3916be92b33343ee886930865b40be390da62981b5dc45977cda854a5a96d75"
+    },
+    "codex-rs/http-client/src/bin/custom_ca_probe.rs": {
+      "bytes": 3576,
+      "sha256": "4e8bb415cb816fd460e264b4f10e2df8d6da473d302c4a2316f758f40cfc3cae"
+    },
+    "codex-rs/http-client/src/lib.rs": {
+      "bytes": 2502,
+      "sha256": "71acfb139b0e32dc0d9da286f48812162f69f532ab4bfdf3e5c351379c15f25a"
+    },
+    "codex-rs/http-client/tests/ca_env.rs": {
+      "bytes": 19549,
+      "sha256": "b53a40a263edc289ad7416d050ff03cc8cd7e91e2ddec47612ea34f7c464b12c"
+    },
+    "codex-rs/install-context/Cargo.toml": {
+      "bytes": 556,
+      "sha256": "f3889e33551bedcf564069d27568c5f1ea01e9e696cf122e4b8f99a7292fbff8"
+    },
+    "codex-rs/install-context/src/lib.rs": {
+      "bytes": 31661,
+      "sha256": "c69b32ccf726bfdd8f18acdad99e4c5a4cdc844049c4750775d4178ec0f41ddf"
+    },
+    "codex-rs/keyring-store/Cargo.toml": {
+      "bytes": 290,
+      "sha256": "ca9de7565b566f719d4061e21ff92dbd47b4deab0ac96fbc4bef9d8a106ed10d"
+    },
+    "codex-rs/keyring-store/src/lib.rs": {
+      "bytes": 9457,
+      "sha256": "3c9c8f804e4ff6a054f85f6b14ce999cb7c33a7d0da9c7b7f665910099500e5e"
+    },
+    "codex-rs/keyring-store/tests/store_contract.rs": {
+      "bytes": 1617,
+      "sha256": "1e4fdc944182526b00e1ef0262a29100af51e47da4260646310bfe139162b2ee"
+    },
+    "codex-rs/linux-sandbox/Cargo.toml": {
+      "bytes": 1232,
+      "sha256": "3a8df0c3297aa321c08a03f0e9dd84ff182ad29bc12e1ac7fc70e207cd0e200f"
+    },
+    "codex-rs/linux-sandbox/build.rs": {
+      "bytes": 77,
+      "sha256": "9a58f252be8ae4baabc9ebc1db9f9923d1a9345cd44bce3ce7b76c94942743bb"
+    },
+    "codex-rs/linux-sandbox/src/lib.rs": {
+      "bytes": 1074,
+      "sha256": "35302eb707a300f974f3fa6873f82a29a4f1c15fb250b10f57c2b4f5ccd99aba"
+    },
+    "codex-rs/linux-sandbox/src/main.rs": {
+      "bytes": 223,
+      "sha256": "48e33740760200bf423fc11fde551c3196ff7bc43f103defdc1cf701c98eafbb"
+    },
+    "codex-rs/linux-sandbox/tests/all.rs": {
+      "bytes": 153,
+      "sha256": "f484e46e22db99bab05787768d047b60251f6ba95e24387f75034c1dfa1980a3"
+    },
+    "codex-rs/lmstudio/Cargo.toml": {
+      "bytes": 571,
+      "sha256": "f90889e3a31ae28b860e6a86da3d1fb9941f5b2232f82d42e178a777432cac48"
+    },
+    "codex-rs/lmstudio/src/lib.rs": {
+      "bytes": 1483,
+      "sha256": "905e95e91e94c49a30e3b321a5f17da26ec2d11b7075cf8213b5a6168a9192d9"
+    },
+    "codex-rs/login/Cargo.toml": {
+      "bytes": 1656,
+      "sha256": "fbf0154d4e39510f45b4aeaae90cd05e69d24f27414db2c443cb0ab1539f397e"
+    },
+    "codex-rs/login/src/lib.rs": {
+      "bytes": 2344,
+      "sha256": "b2b3444b464bca06a645bd423bac1bbc9feb313da78a0b7da2806fafac9d4233"
+    },
+    "codex-rs/login/tests/all.rs": {
+      "bytes": 153,
+      "sha256": "f484e46e22db99bab05787768d047b60251f6ba95e24387f75034c1dfa1980a3"
+    },
+    "codex-rs/mcp-server/Cargo.toml": {
+      "bytes": 2027,
+      "sha256": "83270726f6d662991ce536df47a055b22f111dfe6e90fba013f0150bea2df850"
+    },
+    "codex-rs/mcp-server/src/lib.rs": {
+      "bytes": 9896,
+      "sha256": "347891192d0a2e748a21d0225e25a36a3de7bc5f9105c609bae42b3c023dddab"
+    },
+    "codex-rs/mcp-server/src/main.rs": {
+      "bytes": 455,
+      "sha256": "439b50c46af355efb5bb6eb145e7a8e7e01167603af8c74f35fb6c184892ab9a"
+    },
+    "codex-rs/mcp-server/tests/all.rs": {
+      "bytes": 153,
+      "sha256": "f484e46e22db99bab05787768d047b60251f6ba95e24387f75034c1dfa1980a3"
+    },
+    "codex-rs/mcp-server/tests/common/Cargo.toml": {
+      "bytes": 769,
+      "sha256": "358c6c3f48f89eb28ef5602fe2b504b3bdacef24c79643d82e6f3967fff167a1"
+    },
+    "codex-rs/mcp-server/tests/common/lib.rs": {
+      "bytes": 542,
+      "sha256": "d8a2258a8d36207144c8712ca89be505cea563c0dd33653e192199e29efc73ea"
+    },
+    "codex-rs/memories/read/Cargo.toml": {
+      "bytes": 419,
+      "sha256": "e51d8384f3a844f0687b9ea4864e19286b3fec7edfee69bd365cd02fd42886b5"
+    },
+    "codex-rs/memories/read/src/lib.rs": {
+      "bytes": 449,
+      "sha256": "08d65a132bcf11f439bf251620dedafcefbea713cf9e8569cfe4abcf6f23956a"
+    },
+    "codex-rs/memories/write/Cargo.toml": {
+      "bytes": 1624,
+      "sha256": "0a30ab3f23a51da399cfd4c3743c3b7b1aec697af544086f104bb9dcdcdc639a"
+    },
+    "codex-rs/memories/write/src/lib.rs": {
+      "bytes": 5053,
+      "sha256": "d719e9e489fe3083ae00758c29bf49d254d7d666b90358a61214cae8517895c6"
+    },
+    "codex-rs/message-history/Cargo.toml": {
+      "bytes": 664,
+      "sha256": "adb2d2b3f7c7a6068b87deb69cb2dcd4afcbe45ad86e9b0a41bc4b5dce724722"
+    },
+    "codex-rs/message-history/src/lib.rs": {
+      "bytes": 14141,
+      "sha256": "5296d70335948ca3b1a59ddede75c599ec1c192efa4630b6d8d198ce992703b6"
+    },
+    "codex-rs/model-provider-info/Cargo.toml": {
+      "bytes": 674,
+      "sha256": "0491e26d931688444482529ebbccaaca6e8ce118faea389384b763a1686c91ec"
+    },
+    "codex-rs/model-provider-info/src/lib.rs": {
+      "bytes": 26941,
+      "sha256": "cd041bd4bf997eece272cd4a70cf12d0fae2efcecaf3107f8e41d7ea78411ce7"
+    },
+    "codex-rs/model-provider/Cargo.toml": {
+      "bytes": 1300,
+      "sha256": "556120ae461f73fb59be6eb34c79dbffb97bed84d0c9366d2133c5d3d1924232"
+    },
+    "codex-rs/model-provider/src/lib.rs": {
+      "bytes": 1919,
+      "sha256": "c5b1bce3e119a5140b506e1b2c5cad4594974fb1807d9952f277eb10c0d350a8"
+    },
+    "codex-rs/models-manager/Cargo.toml": {
+      "bytes": 929,
+      "sha256": "2a7bcf5975a26620e5fd70119d6b11167b0354e041ef63847511ff2f0d443c2e"
+    },
+    "codex-rs/models-manager/src/lib.rs": {
+      "bytes": 798,
+      "sha256": "b31b6e8fdaebedbbf07999b27c02201020e8d876ae293ac05a8fe4bf051244d3"
+    },
+    "codex-rs/network-proxy/Cargo.toml": {
+      "bytes": 2058,
+      "sha256": "417f300540722f34e07995466f7e898fcdc913cd5f63e35b2ad7d7d0db8810a2"
+    },
+    "codex-rs/network-proxy/src/lib.rs": {
+      "bytes": 3586,
+      "sha256": "2429d15c36f764ddcd76a23f67dc78dba486ae51f10a9a8d9399e36c30e1f5ee"
+    },
+    "codex-rs/network-proxy/tests/windows_stable_ingress.rs": {
+      "bytes": 19508,
+      "sha256": "96bb0822ae4188ec42147c84da01e06eba30cb19e5edefe34fd8beb73b6c9c1c"
+    },
+    "codex-rs/ollama/Cargo.toml": {
+      "bytes": 835,
+      "sha256": "4acd659c88671e6be1ce2be7b2920977c221461245b198c81c195197789ce2eb"
+    },
+    "codex-rs/ollama/src/lib.rs": {
+      "bytes": 4790,
+      "sha256": "89d502416fcbd7039dadfd3cfeda8fde4ae0e2202b39b72a2890781bf7b4cd4d"
+    },
+    "codex-rs/otel/Cargo.toml": {
+      "bytes": 1979,
+      "sha256": "fa3811a6124e0b838900689351158dd4a5005b21354996485aa3587772bb78b6"
+    },
+    "codex-rs/otel/src/lib.rs": {
+      "bytes": 2995,
+      "sha256": "dea75ca1e3ae342e0674f9a644bc838c300fe2a13bcefbc1aee4af3361091a74"
+    },
+    "codex-rs/otel/tests/tests.rs": {
+      "bytes": 56,
+      "sha256": "e689d73babbe32944aa721f7651816f62c466c004567c3327f7a49967cfe3f33"
+    },
+    "codex-rs/plugin/Cargo.toml": {
+      "bytes": 518,
+      "sha256": "4a2d548f9c31e70ef76fa62048d32e1449c76a3da050f05440460465e8953a9f"
+    },
+    "codex-rs/plugin/src/lib.rs": {
+      "bytes": 2826,
+      "sha256": "2ec6e9b68d38b70b2e2993411fc5ae503865e8de013299a9cd52e95de7873072"
+    },
+    "codex-rs/process-hardening/Cargo.toml": {
+      "bytes": 325,
+      "sha256": "93c8131ae5485a66d16cff10dd254bf56bd49fd33235399cd5f59ccf0d75396d"
+    },
+    "codex-rs/process-hardening/src/lib.rs": {
+      "bytes": 5909,
+      "sha256": "9a9a62f29a3b3f3e6ff6d35bb4015bd97d14b3d83ae3e54502f3e9e953d84fae"
+    },
+    "codex-rs/prompts/Cargo.toml": {
+      "bytes": 564,
+      "sha256": "26596093e97c979bc466f7a85a22ccacc5980d3cb9a53ffee30b361346f5c857"
+    },
+    "codex-rs/prompts/src/lib.rs": {
+      "bytes": 832,
+      "sha256": "184dd50e9616c13315a7f08971dbcb6a76facbfd9a56ea957a016d610a636e79"
+    },
+    "codex-rs/protocol/Cargo.toml": {
+      "bytes": 2121,
+      "sha256": "b3b60b9398760611d71752760fd0ad77c7de126023d278c6024af53d5419a492"
+    },
+    "codex-rs/protocol/src/lib.rs": {
+      "bytes": 1189,
+      "sha256": "67b5cd3fabf26be4a324954bb829a119a9f15b220eb31fdf9cff8dd089ca5b43"
+    },
+    "codex-rs/response-debug-context/Cargo.toml": {
+      "bytes": 432,
+      "sha256": "a6075edb089d3c6ab4588c5cf17604e15827821d67320508344e0af5a9c49070"
+    },
+    "codex-rs/response-debug-context/src/lib.rs": {
+      "bytes": 6372,
+      "sha256": "24fd5dc1d01baf481d53a45a64e5ef149e5db909fc51d8303da7cccafdba19bd"
+    },
+    "codex-rs/responses-api-proxy/Cargo.toml": {
+      "bytes": 778,
+      "sha256": "b1d9acb9187527fd7dad5110f0a0e3755a728e8f79f67969304cd8777cfab305"
+    },
+    "codex-rs/responses-api-proxy/src/lib.rs": {
+      "bytes": 8659,
+      "sha256": "092e92662b9a564f98bd5ee157c09348465288a1656adcd5eb34d555dc551c1f"
+    },
+    "codex-rs/responses-api-proxy/src/main.rs": {
+      "bytes": 298,
+      "sha256": "dfc9f185a6336527abf8dcf5f155562b84aedb1fc3070f0b449864e50b78bb90"
+    },
+    "codex-rs/rmcp-client/Cargo.toml": {
+      "bytes": 2509,
+      "sha256": "d98ada5c3fed80ca62fbc76b0ae3fb646b4725f57f6deeb8fd4a6cf026dd9501"
+    },
+    "codex-rs/rmcp-client/src/bin/rmcp_test_server.rs": {
+      "bytes": 4945,
+      "sha256": "0e962e873593502580f0e69a44d2b4a0f2bc2410b2a3e58dc9135b670324b42f"
+    },
+    "codex-rs/rmcp-client/src/bin/test_mcp_2026_discovery_stdio_server.rs": {
+      "bytes": 2310,
+      "sha256": "e99c52a4aabba33bcc3a8be14c1d0d13ee2b570d5929769c2b0aeb4c00d7c199"
+    },
+    "codex-rs/rmcp-client/src/bin/test_mcp_2026_stdio_server.rs": {
+      "bytes": 9971,
+      "sha256": "02224a4a998359a1e35c15ab489bcb3463dbdd0a0cec23428e8d15f06ec6b3d8"
+    },
+    "codex-rs/rmcp-client/src/bin/test_stdio_server.rs": {
+      "bytes": 40654,
+      "sha256": "ea08de179afeb0a8ca089497ed790a108044414e7ca455ab955c0e50191700ba"
+    },
+    "codex-rs/rmcp-client/src/bin/test_streamable_http_server.rs": {
+      "bytes": 20264,
+      "sha256": "2361a3e164b9d96445c3cbff6f6c11ceaad366bad9614ae2bf16298a55ac5078"
+    },
+    "codex-rs/rmcp-client/src/lib.rs": {
+      "bytes": 2366,
+      "sha256": "3172267d360aa24bbba813e1b5792fd97be8eb989dd41a14fd9136ae06907f14"
+    },
+    "codex-rs/rmcp-client/tests/foreign_stdio_cwd.rs": {
+      "bytes": 2065,
+      "sha256": "2a2824f7b50e5078737243df27c8dcacaca29246e7640339d24ecbb96828fbf8"
+    },
+    "codex-rs/rmcp-client/tests/mcp_2026_discovery.rs": {
+      "bytes": 56813,
+      "sha256": "4ebc666b88e208fafc21bf778e7551c5879de0637bc60c01d11ccce6b543c220"
+    },
+    "codex-rs/rmcp-client/tests/mcp_2026_message_limits.rs": {
+      "bytes": 10700,
+      "sha256": "a1cdc957802d235d38a2f7207a1ffe119e3b45be6b094257d94505b9bc14ade6"
+    },
+    "codex-rs/rmcp-client/tests/mcp_2026_mrtr.rs": {
+      "bytes": 29084,
+      "sha256": "67efd9f046e3b9bb5883652c501a21ba3eeb58cc8d67b83b0a8e9fd0c64ca19a"
+    },
+    "codex-rs/rmcp-client/tests/mcp_2026_oauth_discovery.rs": {
+      "bytes": 24626,
+      "sha256": "a9159800b00d9c0a57ff25ccf9cd349d34fa9da8e16ef020cc641eaedad948a9"
+    },
+    "codex-rs/rmcp-client/tests/mcp_2026_sse_discovery.rs": {
+      "bytes": 7047,
+      "sha256": "c2acd7d3af504b26015671acfe9278c110a19d682dc0e06f4bd08d3f03f06e41"
+    },
+    "codex-rs/rmcp-client/tests/mcp_2026_stdio.rs": {
+      "bytes": 7756,
+      "sha256": "110a0d150389443f7d8b689abba5e68fb09242e9bf17aebdecea76e9502ae201"
+    },
+    "codex-rs/rmcp-client/tests/mcp_2026_stdio_discovery.rs": {
+      "bytes": 10284,
+      "sha256": "e1aeef1642eda6968a9884571d180e58da8d6ebcff2a1119bc559cf6dbf1273a"
+    },
+    "codex-rs/rmcp-client/tests/mcp_events.rs": {
+      "bytes": 8655,
+      "sha256": "17ad4de55a15b34d136301cce761a2249e5efb298146aa042e9352f25eb5b685"
+    },
+    "codex-rs/rmcp-client/tests/process_group_cleanup.rs": {
+      "bytes": 5652,
+      "sha256": "aef6d4f4c1dcaaeb68ad8fdc18c82c4280b952f62626ab0152f4ac58503e7bac"
+    },
+    "codex-rs/rmcp-client/tests/resources.rs": {
+      "bytes": 3854,
+      "sha256": "834983d66c86d8415e9fc871529992a8cacc255c8d4023087f91b6a29979e6bb"
+    },
+    "codex-rs/rmcp-client/tests/stdio_message_limits.rs": {
+      "bytes": 7949,
+      "sha256": "8ba966ed0bd4a4e6c8d0d3ac0b9f74280897f347853710a6d3743c8547540521"
+    },
+    "codex-rs/rmcp-client/tests/streamable_http_oauth_startup.rs": {
+      "bytes": 30741,
+      "sha256": "7d70a86de51fac115907e7fd869eb56af76f3229716075451d4cab9b54cb2e62"
+    },
+    "codex-rs/rmcp-client/tests/streamable_http_oauth_store_pinning.rs": {
+      "bytes": 12230,
+      "sha256": "f038deb48f031901e09b861e76f44fcdb97bdf43e6e46de2211752ff0e25dec1"
+    },
+    "codex-rs/rmcp-client/tests/streamable_http_recovery.rs": {
+      "bytes": 13679,
+      "sha256": "3b8618b2517256d39ae2b26984fda3d098a1d0798e15f88ea59c0efb7c228021"
+    },
+    "codex-rs/rmcp-client/tests/streamable_http_remote.rs": {
+      "bytes": 5082,
+      "sha256": "3325410aa8954733633954aedf12c93d4bdc9b2fdbfcf7791ca5055b3c00d4f5"
+    },
+    "codex-rs/rmcp-client/tests/streamable_http_test_support.rs": {
+      "bytes": 14349,
+      "sha256": "11d460b0e4c6b607235cc7a492a87b75063ca360b6a5495290b70e66ce30c21a"
+    },
+    "codex-rs/rmcp-client/tests/streamable_http_user_agent.rs": {
+      "bytes": 2560,
+      "sha256": "a19e4610d39e2db503c7832a4f21c9c63aef764d65798dba4f2016d73d88df22"
+    },
+    "codex-rs/rollout-trace/Cargo.toml": {
+      "bytes": 620,
+      "sha256": "1945dfdbca622a193f680d98cc0a733eec58510e9d3bc3a6efe0e3db153f4c62"
+    },
+    "codex-rs/rollout-trace/src/lib.rs": {
+      "bytes": 3373,
+      "sha256": "82ff49e69bb52aa07f1585df2b7c59cf8068a8911656dff05232130f1bf95dcb"
+    },
+    "codex-rs/rollout/Cargo.toml": {
+      "bytes": 1232,
+      "sha256": "44303459b2520566977305cd0330201b806f12b70ff8a574278ffb5ef83d67a3"
+    },
+    "codex-rs/rollout/src/lib.rs": {
+      "bytes": 5216,
+      "sha256": "aff84bc75344e076cf29c169acaa3377a12b2933ef3d4f0f9bcce30b2638b089"
+    },
+    "codex-rs/sandboxing/Cargo.toml": {
+      "bytes": 1005,
+      "sha256": "f91095a07a37ee6c345d9e7f545c696845a7e4210a8f5b7d2093d2b54d72bef5"
+    },
+    "codex-rs/sandboxing/src/lib.rs": {
+      "bytes": 3589,
+      "sha256": "1f86a5e4734bec44faf0ce738e71ae65055faf62496d364ead3af512b1163f83"
+    },
+    "codex-rs/secrets/Cargo.toml": {
+      "bytes": 763,
+      "sha256": "c55082a7d102e6e1eb73a1e3bf357841f491682de1462784ae6159dcda0c9ea7"
+    },
+    "codex-rs/secrets/src/lib.rs": {
+      "bytes": 7789,
+      "sha256": "cc6905f645496517f141e0b4733cc35c40bb06835710d6adc4a6d10c5ac071c6"
+    },
+    "codex-rs/shell-command/Cargo.toml": {
+      "bytes": 801,
+      "sha256": "6967abe322f82037b6c57f3e6bbe6425030c4ed0a388915527a59dea7317b856"
+    },
+    "codex-rs/shell-command/src/lib.rs": {
+      "bytes": 252,
+      "sha256": "187cda0b972f6da11947497f3596791ca1121771996ec1d925c877d256586df7"
+    },
+    "codex-rs/shell-escalation/Cargo.toml": {
+      "bytes": 976,
+      "sha256": "154cd9240a02ee6c9075d5ab9543ff98a54768babb91d00e190c590ad3237dc2"
+    },
+    "codex-rs/shell-escalation/src/bin/main_execve_wrapper.rs": {
+      "bytes": 202,
+      "sha256": "905a1c38e7724828e1cd308e7d5e21b65f483cf36b5aa640e7f5c7d36cb5c154"
+    },
+    "codex-rs/shell-escalation/src/lib.rs": {
+      "bytes": 876,
+      "sha256": "5a1fa42cc02c70620bb115eefd84211fc4af5534b3a63d7519ddb1ebacbeca6e"
+    },
+    "codex-rs/skills/Cargo.toml": {
+      "bytes": 688,
+      "sha256": "68403ab839b55f57c345a2cded3ba129e0661d399ab4f257be923cc798f684a2"
+    },
+    "codex-rs/skills/build.rs": {
+      "bytes": 598,
+      "sha256": "24c62df6f869f931b04e14645c539b715c97e96e6274c5a6313bb1c7bbd28dcc"
+    },
+    "codex-rs/skills/src/lib.rs": {
+      "bytes": 7530,
+      "sha256": "cbdea9b288d42851efbe3c302f62c5ab07f23134be27775139c772cf3e9b6a21"
+    },
+    "codex-rs/state/Cargo.toml": {
+      "bytes": 1040,
+      "sha256": "f913c77f225fc167953b6a37bc0431b8997d5d925bc5019fb355efa4923a0256"
+    },
+    "codex-rs/state/src/lib.rs": {
+      "bytes": 5201,
+      "sha256": "4086c454f01bebfee217815746e362dc9c46a687f11da54d1b66925f6246bebd"
+    },
+    "codex-rs/stdio-to-uds/Cargo.toml": {
+      "bytes": 609,
+      "sha256": "86bc7744cb3455915a0dca21bdf9b95b1f446c03eee70dccda8ade7497ee1510"
+    },
+    "codex-rs/stdio-to-uds/src/lib.rs": {
+      "bytes": 1560,
+      "sha256": "f6d45cd733992f9882af62478245a0b8c98010b0dde0626f422d297d5751a050"
+    },
+    "codex-rs/stdio-to-uds/src/main.rs": {
+      "bytes": 529,
+      "sha256": "001fec72e6ad7681cfeb9f8341938f0f2ea765198ee63da3880cf1329e094e12"
+    },
+    "codex-rs/stdio-to-uds/tests/stdio_to_uds.rs": {
+      "bytes": 5994,
+      "sha256": "9559ac7f1c86d1bd40b4618918b9b1fe14f4627410b8e74d2342fe289e96380a"
+    },
+    "codex-rs/terminal-detection/Cargo.toml": {
+      "bytes": 330,
+      "sha256": "d6afc64a36ea33610d0fb4506f9b9fe809105ccde228bfa41c8ed24497dc4546"
+    },
+    "codex-rs/terminal-detection/src/lib.rs": {
+      "bytes": 18397,
+      "sha256": "c6e9cd823e368b183cfd6393f328eb7ed324077d6db2423f72fed7f34260b0d6"
+    },
+    "codex-rs/test-binary-support/Cargo.toml": {
+      "bytes": 280,
+      "sha256": "72707d0f0238886c11269f3a9bf28fab63107120c13477e4e34b798add3dc9c5"
+    },
+    "codex-rs/test-binary-support/lib.rs": {
+      "bytes": 2402,
+      "sha256": "4fb67850b78b8f84d7cec475b30a40f8120a2d180531814b174c47a37540c482"
+    },
+    "codex-rs/thread-manager-sample/Cargo.toml": {
+      "bytes": 524,
+      "sha256": "502a50a536c149f205579a25ba8175d0ba35a657810ff7a9a85dfb3af21dfd9a"
+    },
+    "codex-rs/thread-manager-sample/src/main.rs": {
+      "bytes": 16253,
+      "sha256": "f6038e1061ecf30cc2e3aad83fabe2401ea35969846de71af2a5dac47806102a"
+    },
+    "codex-rs/thread-store/Cargo.toml": {
+      "bytes": 1296,
+      "sha256": "d4ebe240e34160b1211f5062fefa3a8461fc615e890884fa04ef43cd1bc90618"
+    },
+    "codex-rs/thread-store/src/lib.rs": {
+      "bytes": 3970,
+      "sha256": "61fc8c0e492e4a94dda7a6486c6826202b9fb7d729e7857242202b350b1fe781"
+    },
+    "codex-rs/tools/Cargo.toml": {
+      "bytes": 1064,
+      "sha256": "3b15cd90e6cfb2184e09da47eee87c5a1cf893522dd7d99fb3e917974763a52f"
+    },
+    "codex-rs/tools/src/lib.rs": {
+      "bytes": 4755,
+      "sha256": "a097dfe44fb28e4abecc5af58266353678f8fac56c9b54214b86934f6fa377b6"
+    },
+    "codex-rs/tools/tests/json_schema_policy_fixtures.rs": {
+      "bytes": 7173,
+      "sha256": "ef8f46f55cf337c81d620356c3885479cd7467fda1df861b2d18b915a86ca6cd"
+    },
+    "codex-rs/tui/Cargo.toml": {
+      "bytes": 5592,
+      "sha256": "0ed160f52d9e78e545afac841c0b8f71ee9795ebd7bcd5664ac14de5a1aefd9a"
+    },
+    "codex-rs/tui/src/bin/md-events.rs": {
+      "bytes": 358,
+      "sha256": "eea432b7c4df3f95620d421d820e169c911036eb80ca0692dbd9979d89a16ae7"
+    },
+    "codex-rs/tui/src/lib.rs": {
+      "bytes": 123021,
+      "sha256": "0e50d3f1254451fdf567e1d2440c132a9cca302339e5f46203d98a3e5a47f9a0"
+    },
+    "codex-rs/tui/src/main.rs": {
+      "bytes": 2321,
+      "sha256": "eba53a72eb77cf3491ddb72bad6cbe55e3af88d3129321237e0797a91316d119"
+    },
+    "codex-rs/tui/tests/all.rs": {
+      "bytes": 172,
+      "sha256": "e25d4b9720545a6bc807a9daa04b2b8b87b698a4f72f4a6e4ae9b6fe61f7e7b6"
+    },
+    "codex-rs/tui/tests/manager_dependency_regression.rs": {
+      "bytes": 1735,
+      "sha256": "ff051c3dcc85a55ee0e75fbabeea76caff94ba402c9af9fb5f44192ff6cda51a"
+    },
+    "codex-rs/tui/tests/test_backend.rs": {
+      "bytes": 76,
+      "sha256": "502b7e0b4d7705eeceb06c865872cfc0f562a6c7e8695ae361b14faf864779ec"
+    },
+    "codex-rs/uds/Cargo.toml": {
+      "bytes": 684,
+      "sha256": "4da6aa32dd7c36fd520c4e9787f1354cbf3421b669e88a8e1237a6cbc2381e13"
+    },
+    "codex-rs/uds/src/lib.rs": {
+      "bytes": 14760,
+      "sha256": "2bf029e39dc678b98a61dabf3f52f00db7fdb0feab6c5fa0442079b16ca259af"
+    },
+    "codex-rs/utils/absolute-path/Cargo.toml": {
+      "bytes": 547,
+      "sha256": "ad98dc1a75333700db00f6bde0685ce7a3e0f5558b0520e7a09e9bbcc6576736"
+    },
+    "codex-rs/utils/absolute-path/src/lib.rs": {
+      "bytes": 26629,
+      "sha256": "a6f3553c4aefe49082b6bd8fb671eaaf14cf81cb134940bbd6b769024af01b70"
+    },
+    "codex-rs/utils/approval-presets/Cargo.toml": {
+      "bytes": 239,
+      "sha256": "a8a1723c8fc4fef9815fa02f426b1bee8b1e16f43e9382b5fb878c9a603cdaff"
+    },
+    "codex-rs/utils/approval-presets/src/lib.rs": {
+      "bytes": 3416,
+      "sha256": "2c1c654d00baa2eaa95c061bbad0fe3280aa06ade007c5979f3bafd51562e814"
+    },
+    "codex-rs/utils/audio/Cargo.toml": {
+      "bytes": 486,
+      "sha256": "a8bd5661a23ac093df6f9a307dc9e440201e7bf7995044dbfc632869f62914c0"
+    },
+    "codex-rs/utils/audio/src/lib.rs": {
+      "bytes": 9627,
+      "sha256": "4dce6c117da5b76f84f599c3d3e78bb3f2b8f04d7bca244253d4650aa9f4b1f4"
+    },
+    "codex-rs/utils/build-identity/Cargo.toml": {
+      "bytes": 170,
+      "sha256": "de159bb2c3a33a554cc071e9e6426996b15afc7525c0747252e63b323f7d944a"
+    },
+    "codex-rs/utils/build-identity/src/lib.rs": {
+      "bytes": 6429,
+      "sha256": "e6af265767aad7fa81dcb74c5385e211ad8241ac688ed05ac8644e5d99e7eeb6"
+    },
+    "codex-rs/utils/cache/Cargo.toml": {
+      "bytes": 404,
+      "sha256": "79bf902f30726d663ca11ab7dad4bcd617de94b36baaeb33016d188ec06ebe89"
+    },
+    "codex-rs/utils/cache/src/lib.rs": {
+      "bytes": 5685,
+      "sha256": "eac8606225a32cff106fad9fd3c66a32ea253a85085f3321474229aadc69cd18"
+    },
+    "codex-rs/utils/cargo-bin/Cargo.toml": {
+      "bytes": 313,
+      "sha256": "721a4085f01754251c0258bb4f8360e2193501cd43116423207d26909ad9dc4c"
+    },
+    "codex-rs/utils/cargo-bin/src/lib.rs": {
+      "bytes": 8366,
+      "sha256": "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395"
+    },
+    "codex-rs/utils/cargo-bin/tests/cargo_bin.rs": {
+      "bytes": 11420,
+      "sha256": "265b57f1898aad849a1212e84ec6d07ed2631fd15b3d95508a7b076b408e9030"
+    },
+    "codex-rs/utils/cli/Cargo.toml": {
+      "bytes": 438,
+      "sha256": "144258eae359f1b20753dcedff9d8c60a5947e261cec4ad97514b1daf1b35ca8"
+    },
+    "codex-rs/utils/cli/src/lib.rs": {
+      "bytes": 515,
+      "sha256": "c0847c22318da10de978b0c80503c54e91f94786d00c1a45fc5b8bed55c463e5"
+    },
+    "codex-rs/utils/elapsed/Cargo.toml": {
+      "bytes": 163,
+      "sha256": "998e972175e47355bcc0f14b326e5c71955bd670a12ab3200890d9168855ff40"
+    },
+    "codex-rs/utils/elapsed/src/lib.rs": {
+      "bytes": 2229,
+      "sha256": "f3f0b278ef2711b1cb98148eb6ff0bbdc3a857703f8c5bdd546c87f22b188007"
+    },
+    "codex-rs/utils/fuzzy-match/Cargo.toml": {
+      "bytes": 167,
+      "sha256": "d233d52afa20bbf405df269a31a76aeb7fe45de5e6e6bcc872dd331668996fbb"
+    },
+    "codex-rs/utils/fuzzy-match/src/lib.rs": {
+      "bytes": 5939,
+      "sha256": "7152b6cda59c3ec9bb8522cac11a7f83ce914900450ce0340799e1fb8c06b2b5"
+    },
+    "codex-rs/utils/home-dir/Cargo.toml": {
+      "bytes": 350,
+      "sha256": "9b81719e70c693dc156d90fb43a8d71b328e650ef566816b7bcc8014c4bd8e50"
+    },
+    "codex-rs/utils/home-dir/src/lib.rs": {
+      "bytes": 10721,
+      "sha256": "897dd62880e28b32a52b86169294b7f991a32f19cd0a35c3e692e0b88a7406b2"
+    },
+    "codex-rs/utils/image/Cargo.toml": {
+      "bytes": 641,
+      "sha256": "1a84e5e2fb4251a62044be94b8e36db7a2143abe87d24a96b0f442e1b562142f"
+    },
+    "codex-rs/utils/image/benches/prompt_images.rs": {
+      "bytes": 5283,
+      "sha256": "64505d1840631ec24c472733d649e0412606b4c9d910a581944a6845234ae27d"
+    },
+    "codex-rs/utils/image/src/lib.rs": {
+      "bytes": 15714,
+      "sha256": "70f2e51c02d94066bb80b003bbc6faea2b7d188971f9f1a16d470e54d36d41b6"
+    },
+    "codex-rs/utils/json-to-toml/Cargo.toml": {
+      "bytes": 307,
+      "sha256": "aa9e8d0262bbc8e021f32488083d6d003a83c2bca10186da2d2b17f764bb77f9"
+    },
+    "codex-rs/utils/json-to-toml/src/lib.rs": {
+      "bytes": 2502,
+      "sha256": "4d8ae4a4b4ab6febe636e283e5f6d0d0953202a31bcd5822b9b9086b5dd183c3"
+    },
+    "codex-rs/utils/oss/Cargo.toml": {
+      "bytes": 332,
+      "sha256": "204e3ba8509541c37b2088dd6c8e596286f502a8990d2655e861c6babcac9b19"
+    },
+    "codex-rs/utils/oss/src/lib.rs": {
+      "bytes": 2134,
+      "sha256": "521a002ebfdc42cb7b3f26b322b010a60992b44dfdbc92713f22ff7db2cac776"
+    },
+    "codex-rs/utils/output-truncation/Cargo.toml": {
+      "bytes": 330,
+      "sha256": "f6687530aec9b4c6db64237ab845ffc9ea4a5156c9b5dd1557ae6b1c35e5cd31"
+    },
+    "codex-rs/utils/output-truncation/src/lib.rs": {
+      "bytes": 7156,
+      "sha256": "229513d08e5af60c96eba9136815b0ce06fa9b5f67a8daf68f3185ffc9739eeb"
+    },
+    "codex-rs/utils/path-uri/Cargo.toml": {
+      "bytes": 596,
+      "sha256": "d45031c71d6dbcf8c7770ce1feebabbc2f3224841c5eb770d9e2dc70d19d9d20"
+    },
+    "codex-rs/utils/path-uri/src/lib.rs": {
+      "bytes": 35915,
+      "sha256": "883cd0cb547512ef0c4845a2a4254be9c24d0e7d76913d2a39955e5706abe1dc"
+    },
+    "codex-rs/utils/path-utils/Cargo.toml": {
+      "bytes": 815,
+      "sha256": "25c55c60149bab3770fc2640b9454b02a45cece8d461326bce0628f16a3a8f9d"
+    },
+    "codex-rs/utils/path-utils/src/lib.rs": {
+      "bytes": 7422,
+      "sha256": "21fd6222e4304fb589885f2ac9c7052baeb4f898ccb7e9f32a3a6cf55d99d5d0"
+    },
+    "codex-rs/utils/plugins/Cargo.toml": {
+      "bytes": 609,
+      "sha256": "2aa0eb685dc9595b71c33740108080bea0f448e3439afee76c75e0701d275a28"
+    },
+    "codex-rs/utils/plugins/src/lib.rs": {
+      "bytes": 1894,
+      "sha256": "80ce4c777b8a836384aa7dff8d3508795d5626a66e8163cbc93613cf07dc74d7"
+    },
+    "codex-rs/utils/pty/Cargo.toml": {
+      "bytes": 860,
+      "sha256": "3333e26a50a65111ea1c961fa0eec59661196a88e1b2bf51ab647b8cc50ab08f"
+    },
+    "codex-rs/utils/pty/src/lib.rs": {
+      "bytes": 1882,
+      "sha256": "92475acd26e972bad0f9e0010fe970f19529ed968e12f305393d39082cfe8310"
+    },
+    "codex-rs/utils/pty/tests/conpty_search_path.rs": {
+      "bytes": 1982,
+      "sha256": "d2313cad3570a982a3aab1bba040b2528cda8b93cf228921b74b88e374a437e7"
+    },
+    "codex-rs/utils/readiness/Cargo.toml": {
+      "bytes": 435,
+      "sha256": "fae1bb2669768af1ef70d76bc3b124977110f1969c1a977ea65926cdbb0d5353"
+    },
+    "codex-rs/utils/readiness/src/lib.rs": {
+      "bytes": 9996,
+      "sha256": "8f697dba498cb3dd75c3e125f8152a162dcfbea8a329093a1fbdeab8a866677e"
+    },
+    "codex-rs/utils/redacted-string/Cargo.toml": {
+      "bytes": 284,
+      "sha256": "b4db650414f5dff6c4823eeb5e05be5adb9bbf6bfaf87c5763a475379528d81d"
+    },
+    "codex-rs/utils/redacted-string/src/lib.rs": {
+      "bytes": 997,
+      "sha256": "119b6a13a8ef0d77f4143bd557f34a0d3b2233bf34ec0f6ef2ad4c2430201160"
+    },
+    "codex-rs/utils/rustls-provider/Cargo.toml": {
+      "bytes": 230,
+      "sha256": "21fda73b6ea661f3626372e94b16bce766c5278e6c695c92fc490274d4582f33"
+    },
+    "codex-rs/utils/rustls-provider/src/lib.rs": {
+      "bytes": 1526,
+      "sha256": "f24353b3cf4e649a01c6f05aa4d067cc46e7fe71952f3185b7571d8fbf54e11e"
+    },
+    "codex-rs/utils/rustls-provider/tests/preinstalled.rs": {
+      "bytes": 867,
+      "sha256": "c758f6ba8bac973c6b9a395e15576922ef9b3ed879a1eeb842bb8074d06376e6"
+    },
+    "codex-rs/utils/rustls-provider/tests/provider.rs": {
+      "bytes": 499,
+      "sha256": "b81af8b8ee6fc6067f6e20f1d9e65f5d21bbc9991ced7db72fe80e917bdba623"
+    },
+    "codex-rs/utils/sandbox-summary/Cargo.toml": {
+      "bytes": 384,
+      "sha256": "7d2c0b41517e95ebe9015d4e7789b17bcd12e5c40c6d4db2de6fd4dec9aba074"
+    },
+    "codex-rs/utils/sandbox-summary/src/lib.rs": {
+      "bytes": 128,
+      "sha256": "3f6b195c778aabc371a150f00ace09d79064de1fcf6f1fa95dabc64fa7095a1d"
+    },
+    "codex-rs/utils/sleep-inhibitor/Cargo.toml": {
+      "bytes": 590,
+      "sha256": "6ff5b93c06e9721e935e5e7798de9c799e41139fdc042f50d1501bebff14235f"
+    },
+    "codex-rs/utils/sleep-inhibitor/src/lib.rs": {
+      "bytes": 3497,
+      "sha256": "26263a274c07be50a8a5e11053853575f3b876ee3a6d187c0aca5055ca29d5e4"
+    },
+    "codex-rs/utils/stream-parser/Cargo.toml": {
+      "bytes": 230,
+      "sha256": "d48dda6b4337f17002ae1698fa9a0aeb38df8fd6f35193980396f722afe09fe5"
+    },
+    "codex-rs/utils/stream-parser/src/lib.rs": {
+      "bytes": 793,
+      "sha256": "9c6c1815716e6c13a4654efabe1a08b08327467c2e0db4bc347b86a06e3e42f0"
+    },
+    "codex-rs/utils/string/Cargo.toml": {
+      "bytes": 336,
+      "sha256": "3d4f0131321ca76f08410c8a3278d1d2373c8a43118fafa5add9bd8fbb8672ff"
+    },
+    "codex-rs/utils/string/src/lib.rs": {
+      "bytes": 5114,
+      "sha256": "8cce3b8b9e583b9ea7f8d49acff074707d517f6b9cbf294aefd135df5d02017c"
+    },
+    "codex-rs/utils/template/Cargo.toml": {
+      "bytes": 225,
+      "sha256": "5785b0365d1f99f5d719c8d6b16586fcaadedc373f4342c92aa28a52eb778368"
+    },
+    "codex-rs/utils/template/src/lib.rs": {
+      "bytes": 13066,
+      "sha256": "f930640a38e4ed882274397f6f2ac2105c3aac7891269b7b1edf39393b5d80cf"
+    },
+    "codex-rs/utils/time/Cargo.toml": {
+      "bytes": 778,
+      "sha256": "45320d1615c9bd00ec4412ec2400412692b3f3acc2cc608bf7527622861b4aff"
+    },
+    "codex-rs/utils/time/src/lib.rs": {
+      "bytes": 15473,
+      "sha256": "a1e49c21db9ee909b7720c17488b472e2b8d1c55bd6c4c7c016084a3908f689d"
+    },
+    "codex-rs/utils/yaml/Cargo.toml": {
+      "bytes": 418,
+      "sha256": "c8afe9db3266267d3a5e2448550a1c408026d8951b1d06733707c3c0cae182f2"
+    },
+    "codex-rs/utils/yaml/src/lib.rs": {
+      "bytes": 6244,
+      "sha256": "d45f22ca7e681d92e0372b65caa5f4916f9a47f0a045724e1225cc196060413c"
+    },
+    "codex-rs/utils/yaml/tests/legacy_projection.rs": {
+      "bytes": 8065,
+      "sha256": "57ae4de6d759eba0654f11f34537982cd654d4154c8920bdc4edf8044720b346"
+    },
+    "codex-rs/v8-poc/Cargo.toml": {
+      "bytes": 348,
+      "sha256": "e98d307ee1683087debb02cf5fba46cc1a23177a25cd6b03f74f1539239312c9"
+    },
+    "codex-rs/v8-poc/src/lib.rs": {
+      "bytes": 2890,
+      "sha256": "b3518f397769e4fa5c5dd9e3e1984e8dade8ca3d870eaf703abe34a625720de6"
+    },
+    "codex-rs/websocket-client/Cargo.toml": {
+      "bytes": 657,
+      "sha256": "7575122d37c47bbb011945d68541422dc0122ab7be1374c9bc9c78ec56a74231"
+    },
+    "codex-rs/websocket-client/src/lib.rs": {
+      "bytes": 6675,
+      "sha256": "ac37a72bc223caf4f4a5e11dd2df0b612c55bbb1432c44af4198479f9c08a90b"
+    },
+    "codex-rs/windows-sandbox-rs/Cargo.toml": {
+      "bytes": 2451,
+      "sha256": "0600dac21db1997840d754dc4adcb0e26d4fdf3b0a46eb05718839412eb1a5bc"
+    },
+    "codex-rs/windows-sandbox-rs/build.rs": {
+      "bytes": 1416,
+      "sha256": "b656ced2ef8037f379c2d45d57116e937dc80ec3b23c7f9cb2501da98338774d"
+    },
+    "codex-rs/windows-sandbox-rs/src/bin/command_runner/main.rs": {
+      "bytes": 224,
+      "sha256": "835d7ea6f658300088f835701ebe0cfb7e1ff07e57626d109cfff17db09272a2"
+    },
+    "codex-rs/windows-sandbox-rs/src/bin/setup_main/main.rs": {
+      "bytes": 231,
+      "sha256": "5aa17a3bde3f2ad869037f0829139dfb338d1346ef9eea577b577febbda8a632"
+    },
+    "codex-rs/windows-sandbox-rs/src/lib.rs": {
+      "bytes": 30347,
+      "sha256": "6a54325978386155213473e1b194af72a3c05fe9d28af4cddf3b975199f74cf4"
+    },
+    "codex-rs/windows-sandbox-rs/tests/helper_manifest.rs": {
+      "bytes": 3269,
+      "sha256": "0aebb432c3c54408443e4bf0f06a799588e3d119cb1e0b6a6341eec91f788735"
+    },
+    "codex-rs/workload-identity/Cargo.toml": {
+      "bytes": 686,
+      "sha256": "347f3a72058b81058498c83529b69d01a1055384ce6021112038193853a0d0fb"
+    },
+    "codex-rs/workload-identity/src/lib.rs": {
+      "bytes": 3220,
+      "sha256": "ae8c8ccf57d4da7360b09cfc1bfdf55f3432e5d0515fa11ce38d74f2359aa919"
+    }
+  },
+  "required_missing": [],
+  "source_commit": "c718d1cb9052cc2c08ff9c3a0ac72dfecd32dd80",
+  "source_manifest_sha256": "c41897d6959a5c3a9867c5102f6af5db6ffaa54cae794c918eee97dfb1f91784",
+  "whole_worktree_claim_equal_to_published_commit": false
+}

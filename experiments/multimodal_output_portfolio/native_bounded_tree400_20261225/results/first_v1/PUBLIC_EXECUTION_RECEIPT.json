@@ -1,0 +1,139 @@
+{
+  "HIA_calls": 0,
+  "archive_only_failure": "First archive assembly required identical preflight/compiled probe hashes and stopped before ZIP creation; the separately retained original/preflight and revised/compiled versions resolved packaging. No scientific replay.",
+  "archive_preflight_overlay_note": "The Cargo preflight map retains the original probe hash. The compiled files map records the explicit29-byte revision. The archive preserves both without modifying the original manifests.",
+  "cargo_lock_changed": false,
+  "compile_revision": "Only 29-byte recursion_limit attribute; strict metadata rebind preserves all16 requests, trees and model words.",
+  "dataset_rows_read": 0,
+  "final_source_manifest_sha256": "9c255c3f575ada26e209af86db24ca86820950dfb1272b2109b62c17145b502c",
+  "final_source_recompiled_or_retested": false,
+  "first_compile_failed_before_tests": true,
+  "first_native": {
+    "cases": 16,
+    "matrix_wall_seconds": 0.09657059190794826,
+    "run_sha256": "564b2aef73142a1a09c51a008c05d6242805d86cf3fe4d96faa31b078102b039",
+    "wrapper_wall_seconds": 0.172251668991521
+  },
+  "first_numpy": {
+    "actual_predicates": 34,
+    "all_exact_discrete_and_pixels_passed": true,
+    "cases": 16,
+    "coordinates": 15248,
+    "fixed_scaled_tolerance": 1e-10,
+    "initialization_calls": 16,
+    "maximum_scaled_error": 3.798476924587045e-15,
+    "native_pngs": 16,
+    "paired_head_calls": 16,
+    "qualification_sha256": "3eed20a4ab4dc88d3549cde6a53de460a66776b358396bbc69519925d95da57f",
+    "reference_pngs": 16,
+    "tick_calls": 384,
+    "wall_seconds": 0.4849252889998752
+  },
+  "first_probe_build": {
+    "exit_code": 0,
+    "raw_stderr": {
+      "bytes": 552,
+      "sha256": "8cc34cb56b45e8d0666ecce501b799c2a9acec6ddf55760ba9f1b05155c5403a"
+    },
+    "wall_seconds": 0.34457093686796725
+  },
+  "first_scoped_tests": {
+    "cache_owner_not_interfered_with": true,
+    "exit_code": 0,
+    "filter": "test(tree400_)",
+    "includes_wait_for_shared_Cargo_cache": true,
+    "nextest_test_wall_seconds": 0.122,
+    "old_tests_filtered": 356,
+    "outer_wall_seconds": 120.00112876598723,
+    "passed": 9,
+    "raw_stderr": {
+      "bytes": 2407,
+      "sha256": "a039bf25bb3b175a98f28e556820ace137b1b0a6d131a69af46fb11a57c85c0c"
+    },
+    "skipped": 0
+  },
+  "fix_fmt": {
+    "bazel_lock_update_required": false,
+    "binary_unchanged": true,
+    "cargo_lock_unchanged": true,
+    "diff_sha256": "3ad9450b47daae80781003c9fcd31223174d7803e7c499feca78591d389f7389",
+    "final_manifest_sha256": "9c255c3f575ada26e209af86db24ca86820950dfb1272b2109b62c17145b502c",
+    "new_dependencies": false,
+    "retested_after_fix_fmt": false,
+    "steps": [
+      {
+        "command": [
+          "just",
+          "fix",
+          "--locked",
+          "--offline",
+          "-p",
+          "codex-hepta-neuron",
+          "--lib",
+          "--example",
+          "hcsn_qvi_tree400_probe"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-12-25T16:58:42.227556+00:00",
+        "label": "scoped_fix",
+        "started_utc": "2026-12-25T16:58:29.713040+00:00",
+        "stderr": {
+          "bytes": 2215,
+          "sha256": "77846cdbe74b06131dff36705a07e4ca0d8b00893255239e03cbf2357501ae2b"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "wall_seconds": 12.514544327976182
+      },
+      {
+        "command": [
+          "just",
+          "fmt"
+        ],
+        "exit_code": 0,
+        "finished_utc": "2026-12-25T16:58:42.508743+00:00",
+        "label": "scoped_fmt",
+        "started_utc": "2026-12-25T16:58:42.233190+00:00",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "wall_seconds": 0.2755816010758281
+      }
+    ]
+  },
+  "new_dependency_or_Bazel_lock_change": false,
+  "old_actor_calls": 0,
+  "old_matrices_repeated": false,
+  "original_source_commit": "35aaceb31bf2afe4f7becd5b1f09d19a3db36d47",
+  "original_source_manifest_sha256": "321bc49a1511760d23bff31a73af2f7caff796a3858efbfbc97fc5ba0551d621",
+  "schema": "hepta.tree400.public-first-execution.v1",
+  "scope": "Rust root15 finite comparison and same400 carry, actual0-4 predicates, cap39; fixed synthetic observed-only input and two retained trained checkpoints. This result does not execute HIA, estimate model utility or prove general-state optimality.",
+  "source_commit": "c718d1cb9052cc2c08ff9c3a0ac72dfecd32dd80",
+  "source_manifest_sha256": "c41897d6959a5c3a9867c5102f6af5db6ffaa54cae794c918eee97dfb1f91784",
+  "source_snapshot": {
+    "local_snapshot_base": "959c1213dc372b5c65e5f1392a12c1126cdd8a5f",
+    "pinned_native_and_dependency_closure_verified": true,
+    "whole_worktree_equals_publication_commit": false
+  },
+  "status": "passed",
+  "tested_binary": {
+    "bytes": 16762256,
+    "new_tests_passed": 9,
+    "old_tests_repeated": false,
+    "profile": "debug",
+    "schema": "hepta.tree400.qualified-binary.v1",
+    "sha256": "caff67120b4ee0772c3907e0b60c7a7b0823baffa77727b804909abcad84bd57",
+    "source_commit": "c718d1cb9052cc2c08ff9c3a0ac72dfecd32dd80",
+    "source_manifest_sha256": "c41897d6959a5c3a9867c5102f6af5db6ffaa54cae794c918eee97dfb1f91784",
+    "tested_source_manifest_sha256": "0d0a3d40d410ac4ede23e7da9498558fad42c80dfcb15b96b14d0105ea776425"
+  },
+  "training_updates": 0,
+  "universal_bitwise_claim": false
+}

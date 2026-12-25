@@ -65,7 +65,11 @@ pub struct HcsnQviTree400FailureV1 {
 }
 impl std::fmt::Display for HcsnQviTree400FailureV1 {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "tree400 rejected: {:?}; calls={:?}", self.reason, self.calls)
+        write!(
+            f,
+            "tree400 rejected: {:?}; calls={:?}",
+            self.reason, self.calls
+        )
     }
 }
 impl std::error::Error for HcsnQviTree400FailureV1 {}
@@ -104,7 +108,12 @@ fn failure(
     committed_ticks: usize,
     path: Vec<HcsnQviTree400PredicateV1>,
 ) -> HcsnQviTree400FailureV1 {
-    HcsnQviTree400FailureV1 { reason, calls, committed_ticks, path }
+    HcsnQviTree400FailureV1 {
+        reason,
+        calls,
+        committed_ticks,
+        path,
+    }
 }
 
 impl HcsnQviAllBoundaryControlModelV2 {
@@ -117,59 +126,114 @@ impl HcsnQviAllBoundaryControlModelV2 {
     ) -> Result<HcsnQviTree400V1<'model, 'tree>, HcsnQviTree400FailureV1> {
         let mut calls = HcsnQviTree400CallLedgerV1::default();
         if tree.parameters().control_digest != self.digest()
-            || tree.parameters().model_binding != self.parameters().binding {
-            return Err(failure(HcsnQviTree400ErrorV1::Binding, calls, 0, Vec::new()));
+            || tree.parameters().model_binding != self.parameters().binding
+        {
+            return Err(failure(
+                HcsnQviTree400ErrorV1::Binding,
+                calls,
+                0,
+                Vec::new(),
+            ));
         }
-        let cursor = self.output_model().start_cursor_accounted(input, &mut calls)
+        let cursor = self
+            .output_model()
+            .start_cursor_accounted(input, &mut calls)
             .map_err(|error| failure(HcsnQviTree400ErrorV1::Output(error), calls, 0, Vec::new()))?;
         let mut root_features = [0.0; 15];
         root_features[..8].copy_from_slice(&cursor.readout());
         root_features[8..13].copy_from_slice(&cursor.encoded());
         root_features[14] = 37.0 / 38.0;
         if root_features.iter().any(|value| !value.is_finite()) {
-            return Err(failure(HcsnQviTree400ErrorV1::NonFiniteFeature, calls, 0, Vec::new()));
+            return Err(failure(
+                HcsnQviTree400ErrorV1::NonFiniteFeature,
+                calls,
+                0,
+                Vec::new(),
+            ));
         }
         let binding = HcsnQviTree400BindingV1 {
             prepared: HcsnQviPrepared400BindingV1 {
-                control_digest: self.digest(), model_binding: self.parameters().binding,
-                source_digest: input.source_digest, input_digest: cursor.input_digest(),
-            }, tree_digest: tree.digest(),
+                control_digest: self.digest(),
+                model_binding: self.parameters().binding,
+                source_digest: input.source_digest,
+                input_digest: cursor.input_digest(),
+            },
+            tree_digest: tree.digest(),
         };
-        Ok(HcsnQviTree400V1 { owner: self, tree, cursor, binding, root_features, calls })
+        Ok(HcsnQviTree400V1 {
+            owner: self,
+            tree,
+            cursor,
+            binding,
+            root_features,
+            calls,
+        })
     }
 }
 
 impl HcsnQviTree400V1<'_, '_> {
-    pub fn binding(&self) -> HcsnQviTree400BindingV1 { self.binding }
-    pub fn root_features(&self) -> &[f64; 15] { &self.root_features }
+    pub fn binding(&self) -> HcsnQviTree400BindingV1 {
+        self.binding
+    }
+    pub fn root_features(&self) -> &[f64; 15] {
+        &self.root_features
+    }
 
     /// The route and its predicate count are computed here, never supplied.
     /// Invalid uniforms consume an initialized owner but execute no new work.
-    pub fn finish(self, token_uniform: f64) -> Result<HcsnQviTree400ExecutionV1, HcsnQviTree400FailureV1> {
-        let Self { owner, tree, mut cursor, binding, root_features, mut calls } = self;
+    pub fn finish(
+        self,
+        token_uniform: f64,
+    ) -> Result<HcsnQviTree400ExecutionV1, HcsnQviTree400FailureV1> {
+        let Self {
+            owner,
+            tree,
+            mut cursor,
+            binding,
+            root_features,
+            mut calls,
+        } = self;
         if !token_uniform.is_finite() || !(0.0..1.0).contains(&token_uniform) {
-            return Err(failure(HcsnQviTree400ErrorV1::RandomVariate, calls, 0, Vec::new()));
+            return Err(failure(
+                HcsnQviTree400ErrorV1::RandomVariate,
+                calls,
+                0,
+                Vec::new(),
+            ));
         }
         let mut index = 0;
         let mut path = Vec::new();
         let route_index = loop {
             match &tree.parameters().nodes[index] {
                 HcsnQviRoot15TreeNodeV1::Leaf { route_index } => break *route_index,
-                HcsnQviRoot15TreeNodeV1::Test { feature, threshold_bits, left, right } => {
+                HcsnQviRoot15TreeNodeV1::Test {
+                    feature,
+                    threshold_bits,
+                    left,
+                    right,
+                } => {
                     if path.len() >= 4 {
                         return Err(failure(HcsnQviTree400ErrorV1::Invariant, calls, 0, path));
                     }
                     let observed = root_features[usize::from(*feature)];
                     let threshold = f64::from_bits(*threshold_bits);
                     if !observed.is_finite() || !threshold.is_finite() {
-                        return Err(failure(HcsnQviTree400ErrorV1::NonFiniteFeature, calls, 0, path));
+                        return Err(failure(
+                            HcsnQviTree400ErrorV1::NonFiniteFeature,
+                            calls,
+                            0,
+                            path,
+                        ));
                     }
                     calls.predicates.attempted += 1;
                     let go_left = finite_le(observed, threshold);
                     calls.predicates.completed += 1;
                     path.push(HcsnQviTree400PredicateV1 {
-                        node_index: index, feature: *feature, observed_bits: observed.to_bits(),
-                        threshold_bits: *threshold_bits, comparison_code: u32::from(go_left),
+                        node_index: index,
+                        feature: *feature,
+                        observed_bits: observed.to_bits(),
+                        threshold_bits: *threshold_bits,
+                        comparison_code: u32::from(go_left),
                     });
                     index = if go_left { *left } else { *right };
                 }
@@ -183,23 +247,61 @@ impl HcsnQviTree400V1<'_, '_> {
                 encoded[j] + 0.25 * owner.parameters().driver_raw[usize::from(*code - 1)][j].tanh()
             });
             if let Err(error) = cursor.advance_accounted(cursor.depth() + 16, driver, &mut calls) {
-                return Err(failure(HcsnQviTree400ErrorV1::Output(error), calls, cursor.depth(), path));
+                return Err(failure(
+                    HcsnQviTree400ErrorV1::Output(error),
+                    calls,
+                    cursor.depth(),
+                    path,
+                ));
             }
-            route.push(if *code == 1 { HcsnQviAllBoundaryActionV2::A } else { HcsnQviAllBoundaryActionV2::B });
+            route.push(if *code == 1 {
+                HcsnQviAllBoundaryActionV2::A
+            } else {
+                HcsnQviAllBoundaryActionV2::B
+            });
         }
         let committed_ticks = cursor.depth();
-        let output = cursor.finish_accounted(&mut calls)
-            .map_err(|error| failure(HcsnQviTree400ErrorV1::Output(error), calls, committed_ticks, path.clone()))?;
-        let token = output.sample_token(token_uniform)
-            .map_err(|error| failure(HcsnQviTree400ErrorV1::Output(error), calls, committed_ticks, path.clone()))?;
+        let output = cursor.finish_accounted(&mut calls).map_err(|error| {
+            failure(
+                HcsnQviTree400ErrorV1::Output(error),
+                calls,
+                committed_ticks,
+                path.clone(),
+            )
+        })?;
+        let token = output.sample_token(token_uniform).map_err(|error| {
+            failure(
+                HcsnQviTree400ErrorV1::Output(error),
+                calls,
+                committed_ticks,
+                path.clone(),
+            )
+        })?;
         let charged_units = calls.attempted_units();
         if charged_units != 3 + committed_ticks + path.len()
-            || charged_units != calls.completed_units() || charged_units > HCSN_QVI_TREE400_BUDGET_V1 {
-            return Err(failure(HcsnQviTree400ErrorV1::Invariant, calls, committed_ticks, path));
+            || charged_units != calls.completed_units()
+            || charged_units > HCSN_QVI_TREE400_BUDGET_V1
+        {
+            return Err(failure(
+                HcsnQviTree400ErrorV1::Invariant,
+                calls,
+                committed_ticks,
+                path,
+            ));
         }
         Ok(HcsnQviTree400ExecutionV1 {
-            binding, root_features, initial_state, output, leaf_index: index, route_index, route,
-            path, calls, token, charged_units, remaining_units: HCSN_QVI_TREE400_BUDGET_V1 - charged_units,
+            binding,
+            root_features,
+            initial_state,
+            output,
+            leaf_index: index,
+            route_index,
+            route,
+            path,
+            calls,
+            token,
+            charged_units,
+            remaining_units: HCSN_QVI_TREE400_BUDGET_V1 - charged_units,
             authority: AuthorityPosture::DENY_ALL,
         })
     }

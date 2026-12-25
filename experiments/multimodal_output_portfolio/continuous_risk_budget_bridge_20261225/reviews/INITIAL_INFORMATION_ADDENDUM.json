@@ -1,0 +1,19 @@
+{
+  "additional_blocking_findings": [],
+  "finding": "Resolved. Section1 defines complete initial observed I0 with F0=sigma(I0) including completion, observed encoder randomness/context and actual paid cost. Section4 now conditions its moment and allocates its budget on that same I0, with C_enc measurable relative to I0. It explicitly permits reverting to X only when sigma(X)=F0. Thus the conditional constraint entering Theorem2 is exactly the section4 constraint; the analytic constant-X/extra-initial-coin counterexample no longer falls within the asserted X-only reduction.",
+  "original_review_sha256": "a1cd4f92825874030341959783fb2ca3cade1705094553784507311c7980cdc7",
+  "original_source_sha256": "2153f0768e42fbb1847e75b5439cbbc91d1a4dc7520f5ff5056ed409bc129340",
+  "patch": {
+    "bytes": 5154,
+    "sha256": "a9dd700e0ce223376a46bcce5021bbac3ac7a54d92041eb694155ddb42c8e7f5"
+  },
+  "revised_source": {
+    "bytes": 19120,
+    "sha256": "a172843c46123f14f44696463bf016d4a7b0cb86b94819c41385ff85f0046594"
+  },
+  "schema": "hepta.risk-budget-bridge.initial-information-addendum.v1",
+  "scientific_execution": 0,
+  "scope": "Only the exact section1/section4 change responding to INITIAL_INFORMATION_ALIGNMENT; previous full review remains retained.",
+  "source_mutations_by_reviewer": 0,
+  "unchanged": "Theorem2 construction, generator/cross-Hessian/BSDE Z, terminal viability, finite-tree relations and unresolved comparison scope are unchanged. The decoder hard-resource admission remains a separately declared interface condition."
+}

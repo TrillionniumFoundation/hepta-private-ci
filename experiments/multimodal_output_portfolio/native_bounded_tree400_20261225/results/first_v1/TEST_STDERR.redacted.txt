@@ -1,0 +1,23 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+    Blocking waiting for file lock on package cache
+warning: patch `imbl v6.1.0 (<operator-path> was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling codex-hepta-neuron v0.0.0 (<operator-path>
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 59s
+────────────
+ Nextest run ID 14d310ea-d7cb-47b4-9392-f99198002bc1 with nextest profile: local
+    Starting 9 tests across 7 binaries (356 tests skipped)
+        PASS [   0.100s] (1/9) codex-hepta-neuron hcsn_qvi_boundary_output::execution::accounting_tests::tree400_rolled_back_state_does_not_refund_three_completed_kernel_calls
+        PASS [   0.100s] (2/9) codex-hepta-neuron hcsn_qvi_tree400::tests::tree400_binding_and_bad_inputs_reject_before_initialization
+        PASS [   0.100s] (3/9) codex-hepta-neuron hcsn_qvi_boundary_output::execution::accounting_tests::tree400_cursor_prechecks_do_not_enter_a_kernel
+        PASS [   0.100s] (4/9) codex-hepta-neuron hcsn_qvi_tree400::tests::tree400_binary_roundtrip_and_noncanonical_envelopes
+        PASS [   0.100s] (5/9) codex-hepta-neuron hcsn_qvi_tree400::tests::tree400_complete_tree_admission_precedes_all_physics
+        PASS [   0.100s] (6/9) codex-hepta-neuron hcsn_qvi_tree400::tests::tree400_uniform_rejection_preserves_the_paid_initialization_prefix
+        PASS [   0.100s] (7/9) codex-hepta-neuron hcsn_qvi_boundary_output::execution::accounting_tests::tree400_actual_error_returns_distinguish_attempted_and_completed_calls
+        PASS [   0.106s] (8/9) codex-hepta-neuron hcsn_qvi_tree400::tests::tree400_exact_comparison_words_and_root_only_choice_ignore_output_head
+        PASS [   0.112s] (9/9) codex-hepta-neuron hcsn_qvi_tree400::tests::tree400_all_routes_have_same_full_carry_and_actual_predicate_cost
+────────────
+     Summary [   0.122s] 9 tests run: 9 passed, 356 skipped

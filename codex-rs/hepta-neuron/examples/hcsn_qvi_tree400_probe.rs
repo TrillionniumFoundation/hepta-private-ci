@@ -17,13 +17,19 @@ use std::io::Read;
 
 fn bounded(path: &std::ffi::OsStr, limit: usize) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
     let mut bytes = Vec::new();
-    std::fs::File::open(path)?.take(limit as u64 + 1).read_to_end(&mut bytes)?;
-    if bytes.len() > limit { return Err("artifact exceeds fixed bound".into()); }
+    std::fs::File::open(path)?
+        .take(limit as u64 + 1)
+        .read_to_end(&mut bytes)?;
+    if bytes.len() > limit {
+        return Err("artifact exceeds fixed bound".into());
+    }
     Ok(bytes)
 }
 
 fn word(bytes: &[u8]) -> f64 {
-    let mut value = [0; 8]; value.copy_from_slice(bytes); f64::from_le_bytes(value)
+    let mut value = [0; 8];
+    value.copy_from_slice(bytes);
+    f64::from_le_bytes(value)
 }
 
 fn state(value: &hcsn_qvi::State) -> Value {
@@ -37,35 +43,56 @@ fn count(value: HcsnQviTree400CallCountV1) -> Value {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
-    if args.len() != 3 { return Err("expected output, control and HCSNT400 tree paths".into()); }
+    if args.len() != 3 {
+        return Err("expected output, control and HCSNT400 tree paths".into());
+    }
     let output_bytes = bounded(&args[0], HCSN_QVI_BOUNDARY_OUTPUT_MODEL_BYTES_V2)?;
     let control_bytes = bounded(&args[1], HCSN_QVI_ALL_BOUNDARY_CONTROL_BYTES_V2)?;
     let tree_bytes = bounded(&args[2], 928)?;
     let tree = HcsnQviRoot15TreeV1::decode(&tree_bytes)?;
     let binding = tree.parameters().model_binding;
     let model = HcsnQviAllBoundaryControlModelV2::decode(
-        HcsnQviBoundaryOutputModelV2::decode(&output_bytes)?, &control_bytes, binding)?;
-    if model.encode() != control_bytes || model.output_model().encode() != output_bytes
-        || tree.encode() != tree_bytes { return Err("exact artifact word roundtrip differs".into()); }
+        HcsnQviBoundaryOutputModelV2::decode(&output_bytes)?,
+        &control_bytes,
+        binding,
+    )?;
+    if model.encode() != control_bytes
+        || model.output_model().encode() != output_bytes
+        || tree.encode() != tree_bytes
+    {
+        return Err("exact artifact word roundtrip differs".into());
+    }
     let mut request = Vec::new();
     std::io::stdin().take(569).read_to_end(&mut request)?;
-    if request.len() != 568 || &request[..8] != b"HCSNB400"
-        || request[8..12] != 1_u32.to_be_bytes() || request[12..16] != [0; 4] {
+    if request.len() != 568
+        || &request[..8] != b"HCSNB400"
+        || request[8..12] != 1_u32.to_be_bytes()
+        || request[12..16] != [0; 4]
+    {
         return Err("expected exact HCSNB400 version1 observed-only request".into());
     }
-    let mut source = [0; 32]; source.copy_from_slice(&request[16..48]);
+    let mut source = [0; 32];
+    source.copy_from_slice(&request[16..48]);
     let observed = HcsnQviObservedImageV1 {
         source_digest: Digest32::from_array(source),
         pixels: std::array::from_fn(|i| word(&request[48 + 8 * i..56 + 8 * i])),
     };
     let token_uniform = word(&request[560..568]);
-    let result = model.prepare_tree400(&observed, &tree)?.finish(token_uniform)?;
+    let result = model
+        .prepare_tree400(&observed, &tree)?
+        .finish(token_uniform)?;
     let output = &result.output;
-    let path: Vec<_> = result.path.iter().map(|entry| json!({
-        "node_index": entry.node_index, "feature": entry.feature,
-        "observed_bits": entry.observed_bits, "threshold_bits": entry.threshold_bits,
-        "comparison_code": entry.comparison_code,
-    })).collect();
+    let path: Vec<_> = result
+        .path
+        .iter()
+        .map(|entry| {
+            json!({
+                "node_index": entry.node_index, "feature": entry.feature,
+                "observed_bits": entry.observed_bits, "threshold_bits": entry.threshold_bits,
+                "comparison_code": entry.comparison_code,
+            })
+        })
+        .collect();
     let record = json!({
         "schema": "hepta.hcsn.qvi.tree400-native-probe.v1", "profile": HCSN_QVI_TREE400_PROFILE_V1,
         "comparison_backend": "rust-f64-finite-le-v1", "actual_hia_calls": 0,
