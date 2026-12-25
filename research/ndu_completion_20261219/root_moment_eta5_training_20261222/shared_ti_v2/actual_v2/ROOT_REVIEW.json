@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.shared-TI.Root-actual-review.v2",
+  "passed": true,
+  "H": "1a2af46d00e-d253-29eaa",
+  "request_digest": "921b79cba448f557b7a2d2d3fffdafb57eacc861f19fd02a996d3f7b229dbc9b",
+  "exit_code": 0,
+  "complete": true,
+  "durable": true,
+  "terminal_confirmed": true,
+  "stdout_bytes": 767,
+  "stderr_bytes": 0,
+  "both_EOF": true,
+  "elapsed_before_RESULT": 5.7763880980201066,
+  "wall_before_stdout": 5.80382155883126,
+  "source_commit": "01a5befbbac9927e6ad4d2e4eda354170771b2de",
+  "authority_commit": "1326acd9ae315c9b6e92913db00e401296c4d404",
+  "whole_outputs": {
+    "SHARED_CATALOG_P0.json": {
+      "bytes": 104594,
+      "sha256": "42df622d0a0736ffd22e7640cca473676fefb37848b5b569a79de00ecde083e2",
+      "parts": 1,
+      "whole_hash_and_UTF8": true
+    },
+    "SHARED_CATALOG_P1.json": {
+      "bytes": 104633,
+      "sha256": "8c600a6d61baa09fea3f758825bb303cd205a0160c2f8e5320b19c83293c5bfa",
+      "parts": 1,
+      "whole_hash_and_UTF8": true
+    },
+    "STUDY.json": {
+      "bytes": 2297708,
+      "sha256": "3c06c5eee9a548eea1db38c5e50125b08404c9e894ae89e21b740c5415cdc1a8",
+      "parts": 5,
+      "whole_hash_and_UTF8": true
+    },
+    "RESULT.json": {
+      "bytes": 3973144,
+      "sha256": "2cea9cada51dcfaaa3ff991ec64bc3206630a6998189ddd49f7f65536a041240",
+      "parts": 8,
+      "whole_hash_and_UTF8": true
+    },
+    "MANIFEST.json": {
+      "bytes": 472,
+      "sha256": "88043be7d63010c96d10cfb19359ef92435ba1ba9f33288e0967f4209db1a0db",
+      "parts": 1,
+      "whole_hash_and_UTF8": true
+    }
+  },
+  "checks": {
+    "all_five_outputs_fully_received": true,
+    "source_and_input_before_after_exact": true,
+    "nine_new_cases": true,
+    "actual_20_paths_40_suffixes": true,
+    "all200_TI_cache_checks": true,
+    "actual602400_total_linear_MAC": true,
+    "forty_new_reward_exp": true,
+    "all18_comparisons_retained": true,
+    "default_mean_control_exact": true
+  },
+  "qualification_linear_MAC": 115360,
+  "actual_construction_linear_MAC": 487040,
+  "total_forward_linear_MAC": 602400,
+  "actual_paths": 20,
+  "additional_suffixes": 40,
+  "new_reward_exp": 40,
+  "predeclared_contexts": [
+    {
+      "index": 0,
+      "identity": 1059,
+      "label": 0
+    },
+    {
+      "index": 1,
+      "identity": 205,
+      "label": 2
+    }
+  ],
+  "all_18_comparisons_preserved": true,
+  "versus_initial_all_nine_four_constraint_pass": true,
+  "versus_mean600": {
+    "strict_NDU_improving_and_all_four_pass": [
+      0,
+      1,
+      2
+    ],
+    "exact_control": [
+      4
+    ],
+    "moment_unresolved": [
+      3,
+      5
+    ],
+    "proved_any_constraint_regression": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "small_uniform_CE_gain": [
+      1.815516607842793e-14,
+      1.8155166078429578e-14
+    ],
+    "small_worst_same_mu_CE_gain": [
+      1.8097002766260495e-14,
+      1.8097002766262132e-14
+    ],
+    "interpretation": "Positive in this exact Q52 finite-law profile but negligible effect; not a useful large-model gain claim."
+  },
+  "routing_diagnostic": [
+    {
+      "identity": 1059,
+      "label": 0,
+      "formula": "E[Q_baseline_refiner]-E[Q_full_refiner] = P(TI and final token=label) * (Q_baseline_refiner-Q_full_refiner at label)",
+      "mass_numerator": "2736246933552956273077774465295018061808597284835977",
+      "mass_denominator": "205688069665150755269371147819668813122841983204197482918576128",
+      "mass_approx": 1.3302895680859958e-11,
+      "integer_leaf_mass": "5472493867105912546155548930590036123617194569671954",
+      "law_denominator": "411376139330301510538742295639337626245683966408394965837152256",
+      "conditional_leaf_quality_difference_approx": -0.002559663416681654,
+      "source": "Saved actual shared catalog scores and exact alternative reward numerators; algebra only; no new forward or exponential."
+    },
+    {
+      "identity": 205,
+      "label": 2,
+      "formula": "E[Q_baseline_refiner]-E[Q_full_refiner] = P(TI and final token=label) * (Q_baseline_refiner-Q_full_refiner at label)",
+      "mass_numerator": "1233703280887259956384034370789098842512655924949959",
+      "mass_denominator": "205688069665150755269371147819668813122841983204197482918576128",
+      "mass_approx": 5.997933097897526e-12,
+      "integer_leaf_mass": "2467406561774519912768068741578197685025311849899918",
+      "law_denominator": "411376139330301510538742295639337626245683966408394965837152256",
+      "conditional_leaf_quality_difference_approx": 0.01594948640305086,
+      "source": "Saved actual shared catalog scores and exact alternative reward numerators; algebra only; no new forward or exponential."
+    }
+  ],
+  "original_failed_v1": "de1865bea57bc1065931985d7619ca55932629f8",
+  "parameters_and_buffers_identity_bytes": 719184,
+  "no_new_training": true,
+  "no_AD": true,
+  "no_new_RNG": true,
+  "no_old_qualification_or_LP_replay": true,
+  "full_P1078_or_C512_validation": null,
+  "holdout_validation": null,
+  "full_physical_budget": null,
+  "decoder_completion": null,
+  "selected_winner": null
+}
