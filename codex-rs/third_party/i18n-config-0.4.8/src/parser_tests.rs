@@ -16,10 +16,9 @@ fn parses_fluent_configuration_and_defaults() {
 
     assert_eq!(config.fallback_language.to_string(), "en-US");
     assert_eq!(config.subcrates, Vec::<PathBuf>::new());
-    assert_eq!(
-        config.fluent.expect("fluent").assets_dir,
-        PathBuf::from("i18n")
-    );
+    let fluent = config.fluent.expect("fluent");
+    assert_eq!(fluent.assets_dir, PathBuf::from("i18n"));
+    assert!(fluent.domain.is_none());
     assert!(config.gettext.is_none());
 }
 
@@ -183,14 +182,18 @@ fn absent_localization_configuration_remains_optional() -> Result<(), Box<dyn st
 fn malformed_cargo_manifest_preserves_the_error_path() -> Result<(), Box<dyn std::error::Error>> {
     let directory = tempdir()?;
     let path = directory.path().join("Cargo.toml");
-    std::fs::write(&path, "[package]\nname = [\n")?;
-
-    match Crate::from(directory.path(), /*parent*/ None, "i18n.toml") {
-        Err(I18nConfigError::CannotDeserializeToml(actual, error)) => {
-            assert_eq!(actual, path);
-            assert!(!error.to_string().is_empty());
+    for contents in [
+        "[package]\nname = [\n",
+        "[package]\nname = \"missing-version\"\n",
+    ] {
+        std::fs::write(&path, contents)?;
+        match Crate::from(directory.path(), /*parent*/ None, "i18n.toml") {
+            Err(I18nConfigError::CannotDeserializeToml(actual, error)) => {
+                assert_eq!(actual, path);
+                assert!(!error.to_string().is_empty());
+            }
+            other => panic!("expected a Cargo TOML parsing failure, got {:?}", other),
         }
-        other => panic!("expected a Cargo TOML parsing failure, got {:?}", other),
     }
     Ok(())
 }
@@ -240,6 +243,7 @@ fn malformed_configuration_preserves_source_path_in_error() {
         "[fluent]\nassets_dir = 'locales'\n",
         "fallback_language = 'en-US'\nsubcrates = 7\n",
         "fallback_language = \"not_a_language\"\n",
+        "fallback_language = 42\n",
     ] {
         std::fs::write(&path, contents).expect("write invalid configuration");
 
@@ -253,4 +257,185 @@ fn malformed_configuration_preserves_source_path_in_error() {
             other => panic!("unexpected parse error: {}", other),
         }
     }
+}
+
+#[test]
+fn reads_cargo_manifest_and_its_localization_profile() -> Result<(), Box<dyn std::error::Error>> {
+    let directory = tempdir()?;
+    std::fs::write(directory.path().join("Cargo.toml"), "[package]\nname = \"localized-crate\"\nversion = \"1.2.3\"\nedition = \"2021\"\n[dependencies]\nserde = \"1\"\n")?;
+    std::fs::write(directory.path().join("custom.toml"), "fallback_language = \"de-DE\"\n[fluent]\nassets_dir = \"locales\"\ndomain = \"custom-domain\"\n")?;
+
+    let crt = Crate::from(directory.path(), /*parent*/ None, "custom.toml")?;
+    let config = crt.config_or_err()?;
+    let fluent = config.fluent.as_ref().ok_or("missing fluent config")?;
+    assert_eq!(
+        (
+            &crt.name,
+            &crt.version,
+            &crt.path,
+            &crt.config_file_path,
+            crt.parent.is_none(),
+            crt.module_name(),
+            config.fallback_language.to_string(),
+            &fluent.assets_dir,
+            fluent.domain.as_deref()
+        ),
+        (
+            &"localized-crate".to_owned(),
+            &"1.2.3".to_owned(),
+            &directory.path().to_path_buf(),
+            &PathBuf::from("custom.toml"),
+            true,
+            "localized_crate".to_owned(),
+            "de-DE".to_owned(),
+            &PathBuf::from("locales"),
+            Some("custom-domain")
+        ),
+    );
+    Ok(())
+}
+
+#[test]
+fn preserves_gettext_defaults_and_overridden_paths() -> Result<(), Box<dyn std::error::Error>> {
+    let directory = tempdir()?;
+    let path = directory.path().join("i18n.toml");
+    let required = "fallback_language = \"en\"\nsubcrates = [\"child\"]\n[gettext]\ntarget_languages = [\"fr\", \"de\"]\noutput_dir = \"translations\"\n";
+    std::fs::write(&path, required)?;
+    let config = I18nConfig::from_file(&path)?;
+    assert_eq!(config.subcrates, vec![PathBuf::from("child")]);
+    let gettext = config.gettext.ok_or("missing gettext config")?;
+    assert_eq!(
+        (
+            gettext.target_languages.as_slice(),
+            gettext.pot_dir(),
+            gettext.po_dir(),
+            gettext.mo_dir(),
+            gettext.extract_to_parent,
+            gettext.collate_extracted_subcrates,
+            gettext.use_fuzzy,
+            gettext.add_location.to_str(),
+            gettext.copyright_holder,
+            gettext.msgid_bugs_address,
+            gettext.xtr
+        ),
+        (
+            ["fr".to_owned(), "de".to_owned()].as_slice(),
+            PathBuf::from("translations/pot"),
+            PathBuf::from("translations/po"),
+            PathBuf::from("translations/mo"),
+            false,
+            false,
+            false,
+            "full",
+            None,
+            None,
+            None
+        ),
+    );
+
+    std::fs::write(&path, format!("{required}pot_dir = \"pot-custom\"\npo_dir = \"po-custom\"\nmo_dir = \"mo-custom\"\nextract_to_parent = true\ncollate_extracted_subcrates = true\nuse_fuzzy = true\nadd_location = \"never\"\ncopyright_holder = \"Owner\"\nmsgid_bugs_address = \"bugs@example.invalid\"\nxtr = false\n"))?;
+    let gettext = I18nConfig::from_file(&path)?
+        .gettext
+        .ok_or("missing gettext config")?;
+    assert_eq!(
+        (
+            gettext.pot_dir(),
+            gettext.po_dir(),
+            gettext.mo_dir(),
+            gettext.extract_to_parent,
+            gettext.collate_extracted_subcrates,
+            gettext.use_fuzzy,
+            gettext.add_location.to_str(),
+            gettext.copyright_holder,
+            gettext.msgid_bugs_address,
+            gettext.xtr
+        ),
+        (
+            PathBuf::from("pot-custom"),
+            PathBuf::from("po-custom"),
+            PathBuf::from("mo-custom"),
+            true,
+            true,
+            true,
+            "never",
+            Some("Owner".to_owned()),
+            Some("bugs@example.invalid".to_owned()),
+            Some(false)
+        ),
+    );
+    Ok(())
+}
+
+#[test]
+fn preserves_parent_config_selection() -> Result<(), Box<dyn std::error::Error>> {
+    let directory = tempdir()?;
+    let child_path = directory.path().join("child");
+    std::fs::create_dir(&child_path)?;
+    std::fs::write(
+        directory.path().join("Cargo.toml"),
+        "[package]\nname = \"parent\"\nversion = \"1.0.0\"\n",
+    )?;
+    std::fs::write(directory.path().join("i18n.toml"), "fallback_language = \"en-US\"\nsubcrates = [\"child\"]\n[gettext]\ntarget_languages = [\"fr\"]\noutput_dir = \"translations\"\ncollate_extracted_subcrates = true\n")?;
+    std::fs::write(
+        child_path.join("Cargo.toml"),
+        "[package]\nname = \"child\"\nversion = \"2.0.0\"\n",
+    )?;
+    std::fs::write(child_path.join("i18n.toml"), "fallback_language = \"de\"\n[gettext]\ntarget_languages = [\"de\"]\noutput_dir = \"local\"\nextract_to_parent = true\n")?;
+    let parent = Crate::from(directory.path(), /*parent*/ None, "i18n.toml")?;
+    let child = Crate::from(child_path, Some(&parent), "i18n.toml")?;
+    let (active_crate, active_config) = child.active_config()?.ok_or("missing active config")?;
+    assert_eq!(
+        (
+            &active_crate.name,
+            active_config.fallback_language.to_string(),
+            child.collated_subcrate()
+        ),
+        (&"parent".to_owned(), "en-US".to_owned(), true),
+    );
+    Ok(())
+}
+
+#[test]
+fn public_crate_loader_preserves_package_and_language_config() {
+    let directory = tempfile::tempdir().unwrap();
+    std::fs::write(
+        directory.path().join("Cargo.toml"),
+        "[package]\nname = \"sample-app\"\nversion = \"0.1.0\"\n",
+    )
+    .unwrap();
+    std::fs::write(
+        directory.path().join("i18n.toml"),
+        r#"fallback_language = "en-US"
+subcrates = ["tools"]
+[fluent]
+assets_dir = "i18n/assets"
+domain = "messages"
+[gettext]
+target_languages = ["fr", "zh-CN"]
+output_dir = "locale"
+"#,
+    )
+    .unwrap();
+    let loaded = Crate::from(directory.path(), /*parent*/ None, "i18n.toml").unwrap();
+    assert_eq!(
+        (&*loaded.name, &*loaded.version, loaded.module_name()),
+        ("sample-app", "0.1.0", "sample_app".to_string()),
+    );
+    let config = loaded.config_or_err().unwrap();
+    assert_eq!(config.fallback_language.to_string(), "en-US");
+    assert_eq!(config.subcrates, [PathBuf::from("tools")]);
+    let fluent = config.fluent.as_ref().unwrap();
+    assert_eq!(
+        (&fluent.assets_dir, fluent.domain.as_deref()),
+        (&PathBuf::from("i18n/assets"), Some("messages")),
+    );
+    let gettext = loaded.gettext_config_or_err().unwrap();
+    assert_eq!(gettext.target_languages, ["fr", "zh-CN"]);
+    assert_eq!(gettext.pot_dir(), PathBuf::from("locale/pot"));
+    assert_eq!(gettext.po_dir(), PathBuf::from("locale/po"));
+    assert_eq!(gettext.mo_dir(), PathBuf::from("locale/mo"));
+    assert!(!gettext.extract_to_parent);
+    assert!(!gettext.collate_extracted_subcrates);
+    assert!(!gettext.use_fuzzy);
+    assert_eq!(gettext.add_location.to_str(), "full");
 }
