@@ -1,6 +1,6 @@
 # 实际结果：单一节点边势在五个终端汇合处精确失败
 
-冻结概率诊断只执行一次，正常退出。437 条聚合边中，432 条等式精确成立，5 条精确非零；五个子节点全部位于 tick=6。这个结果拒绝把原两种 law 全图当成一个精确 state-potential occupancy LP；它不拒绝共同 continuation 策略，也不证明两种 law 的共同正增益不可能。
+冻结概率诊断只执行一次，正常退出。437 条聚合边中，432 条带状态势的平衡等式精确成立，5 条势残差精确非零；五个子节点全部位于 tick=6。这个结果拒绝把原两种 law 全图当成一个精确 state-potential occupancy LP；它不拒绝共同 continuation 策略，也不证明两种 law 的共同正增益不可能。
 
 ## 来源和执行
 
@@ -49,3 +49,7 @@
 ## 保存状态
 
 三份原结果已逐字打包为 `POTENTIAL_Q1.private.zip`，558420 B，SHA256 `1f1047404d620443fcb48187a2b91805dfbc7738c6092e2c426aaded19ff8f4a`。ZIP CRC、原成员字节数与 SHA256 全部核对；未重排或重写原科学 JSON。`POST_RUN_EXTRACT.json` 是明确的事后摘录。根代理另作只读源数据重构，保存 `ROOT_SAVED_AUDIT.py` 与对应 JSON，核对 833 闭包标量、437 事件、396 节点、五处残差及最短见证；没有新策略或模型执行。
+
+## 概率含义澄清
+
+这里的等式是rho(child)*P0=rho(parent)*P1，并不表示P0=P1。原记录在tick2已有概率不同的可观测事件；微小终端势残差不是完整轨迹TV上界。详见[原记录反例与更正](../law_observation_scope/CORRECTION.zh.md)。

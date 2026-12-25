@@ -1,0 +1,96 @@
+--- q1/QUALIFY.py
++++ q2/QUALIFY.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Future bounded qualification of fixed integer-HIA primitives; not yet executed."""
++"""Bounded RN-F32 qualification recovery: pinned path handoff, unchanged numeric cases."""
+ import argparse
+ import hashlib
+ import importlib.util
+@@ -78,16 +78,17 @@
+     raw_protocol = args.protocol.read_bytes()
+     p = json.loads(raw_protocol)
+     need(p['schema'] == 'hepta.integer-rn-f32-qualification-protocol.v1' and
+-         p['status'] == 'frozen_not_run', 'frozen primitive-only protocol')
++         p['status'] == 'frozen_not_run' and p['revision'] == 2, 'frozen primitive-only recovery protocol')
+     os.umask(0o077)
+     output = Path(p['operation_root'])
+-    need(output == here / 'run_q1' and here.resolve(strict=True) == here, 'fixed isolated operation root')
++    need(output == here / 'run_q2' and here.resolve(strict=True) == here, 'fixed isolated operation root')
+     output.mkdir(mode=0o700, exist_ok=False)
+     started, cpu = time.monotonic(), time.process_time()
+     result = {'schema': 'hepta.integer-rn-f32-qualification-result.v1', 'passed': False,
+               'protocol': pin(raw_protocol), 'model_forwards': 0, 'backward': 0,
+               'owned_slot_invocations': 0, 'live_model_mutated': False,
+-              'Torch_equivalence_claim': False, 'failures': [], 'phase': 'preflight'}
++              'Torch_equivalence_claim': False, 'failures': [], 'phase': 'preflight',
++              'recovery_revision': 2, 'prior_run': p['recovery']['prior_counts']}
+     service = journal = None
+     def write(name, value):
+         raw = value if isinstance(value, bytes) else (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + '\n').encode()
+@@ -119,6 +120,10 @@
+              hashlib.sha256(linker_file.read_bytes()).hexdigest() == linker['sha256'], 'original linker bytes')
+         for name, identity in p['new_sources'].items():
+             checked_file(here / name, identity)
++        prior_paths = p['recovery']['prior_files']
++        for path, identity in prior_paths.items():
++            checked_file(path, identity)
++        result['prior_failure_before'] = 'all pinned files matched'
+         source = Path(p['hepta_source'])
+         need(package_identity(source) == p['hepta_package_sha256'], 'Hepta package identity')
+         for name, identity in p['hepta_support_sources'].items():
+@@ -182,6 +187,12 @@
+                        'expected': row['expected_observation']}
+                       for row in oracle], 'warmup_iterations': 0, 'repetitions': 1}
+         result['workload'] = write('WORKLOAD.json', workload)
++        need(result['oracle'] == p['recovery']['same_oracle'] and
++             result['workload'] == p['recovery']['same_workload'],
++             'q2 oracle and workload must equal original q1 bytes')
++        result['unchanged_oracle_and_workload'] = True
++        result['oracle_expected_invocations_q1_plus_q2'] = (
++            p['recovery']['prior_counts']['oracle_expected_invocations'] + len(oracle))
+         sys.path[:0] = [str(dependency_root), str(source)]
+         from hepta.hia_agent_service import HIAAgentService
+         from tools.hia_agent_native_qualification import Session, ToolClient
+@@ -194,8 +205,28 @@
+         def record(value):
+             journal.write(canonical(value) + b'\n'); journal.flush(); os.fsync(journal.fileno())
+         client = ToolClient(service.call, validate=True, journal=record)
+-        program = Session(client, prefix=p['operation_key'])
++        class PinnedWorkloadSession(Session):
++            workload_artifact_requests = 0
++            def artifact(self, content):
++                if content is not workload:
++                    return super().artifact(content)
++                need(self.workload_artifact_requests == 0, 'single workload artifact handoff')
++                checked_file(output / 'WORKLOAD.json', result['workload'])
++                self.workload_artifact_requests += 1
++                result['workload_artifact_requests'] = self.workload_artifact_requests
++                artifact = self.client.result('hia_artifact', self.arguments(
++                    context=False, artifact_profile=self.profiles['artifact'],
++                    source={'kind': 'path', 'path': str(output / 'WORKLOAD.json'),
++                            'expected_sha256': result['workload']['sha256'],
++                            'max_bytes': result['workload']['bytes']}))['artifact']
++                need(artifact['sha256'] == result['workload']['sha256'],
++                     'official workload artifact must bind actual pinned file')
++                result['workload_artifact'] = artifact
++                return artifact
++        result['phase'] = 'artifact_context_admission'
++        program = PinnedWorkloadSession(client, prefix=p['operation_key'])
+         program.freeze(workload, budget=p['context_budget'])
++        need(program.workload_artifact_requests == 1, 'one pinned path handoff')
+         result['phase'] = 'compile'
+         candidate = program.import_program((here / 'PRIMITIVES.hia').read_text(), format='hia-asm.v1')
+         verified = program.verify(candidate)
+@@ -259,6 +290,11 @@
+              'original dependency inventory unchanged')
+         for name in dependencies['active_files']:
+             checked_file(dependency_root / name, {k: inventory['files'][name][k] for k in ('bytes', 'sha256')})
++        for path, identity in prior_paths.items():
++            checked_file(path, identity)
++        checked_file(output / 'ORACLE.json', result['oracle'])
++        checked_file(output / 'WORKLOAD.json', result['workload'])
++        result['prior_failure_after'] = 'all pinned files unchanged'
+         need('torch' not in sys.modules and 'numpy' not in sys.modules, 'no framework execution')
+         result['passed'] = True
+         result['phase'] = 'complete'
