@@ -3419,7 +3419,24 @@ pub(crate) async fn append_lease(
     previous: Option<&LocalLease>,
     binding: Option<&LocalLeaseBinding>,
 ) -> Result<LocalLease, LocalLeaseOutboxError> {
-    let sequence = previous.map_or(1, |lease| lease.lease_sequence + 1);
+    let previous_sequence = previous.map_or(/*default*/ 0, |lease| lease.lease_sequence);
+    // An Active append also owes one terminal row. Terminal transitions
+    // consume that reserved row without reserving another acquisition.
+    let required_rows = match state {
+        LocalLeaseState::Active => 2,
+        LocalLeaseState::Released | LocalLeaseState::RolledBack => 1,
+    };
+    if usize::try_from(previous_sequence)
+        .ok()
+        .and_then(|rows| rows.checked_add(required_rows))
+        .is_none_or(|rows| rows > MAX_LEASE_ROWS)
+    {
+        return Err(LocalLeaseOutboxError::CapacityExceeded {
+            resource: "local lease journal",
+            maximum: MAX_LEASE_ROWS,
+        });
+    }
+    let sequence = previous_sequence + 1;
     let previous_sha256 = previous
         .map(|lease| lease.lease_sha256.clone())
         .unwrap_or_else(|| Sha256Digest::for_bytes(GENESIS_LEASE_SHA256));
@@ -4315,26 +4332,30 @@ fn ensure_no_unresolved_outcomes_except(
 ) -> Result<(), LocalLeaseOutboxError> {
     let mut states = BTreeMap::new();
     let mut seen_kinds = BTreeSet::new();
+    let mut current_occurrences = BTreeSet::new();
     for event in events {
-        // Historical generations remain part of the verified append-only
-        // chain, but their unresolved outcomes are no longer writable by a
-        // successor (the exact generation/fence is required for every
-        // outcome append).  Only the handle's current generation may block a
-        // normal release/rollback; expiry is the explicit quarantine path
-        // for an older generation.
-        if event.generation != generation || event.fencing_token != fencing_token {
-            continue;
-        }
+        // A successor outcome still depends on its predecessor admission.
+        // Replay the complete verified history before selecting the current
+        // generation's responsibilities; filtering first loses that admission.
         advance_outcome_state(
             &mut states,
             &mut seen_kinds,
             &event.occurrence_key,
             &event.kind,
         )?;
+        if event.generation == generation && event.fencing_token == fencing_token {
+            current_occurrences.insert(event.occurrence_key.as_str());
+        }
     }
     let unresolved = states
         .iter()
         .filter_map(|(occurrence_key, state)| {
+            // Untouched predecessor outcomes retain the existing quarantine
+            // boundary. An inherited occurrence touched by this fence must
+            // still be terminal before ordinary release or rollback.
+            if !current_occurrences.contains(occurrence_key.as_str()) {
+                return None;
+            }
             if excluded_occurrence.is_some_and(|excluded| excluded == occurrence_key) {
                 return None;
             }
@@ -5503,3 +5524,7 @@ pub(crate) async fn verify_local_lease_outbox(
         .map_err(crate::cognitive_store::unavailable)?;
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "local_lease_capacity_tests.rs"]
+mod capacity_tests;
