@@ -23,11 +23,15 @@ use crate::SharedTerminalRuntimeReplyV1 as Reply;
 use crate::SharedTerminalRuntimeRequestV1 as Request;
 use crate::intuition_policy::shared_terminal_runtime_tests::support::owners;
 
+use super::super::super::Fixture;
 use super::super::super::FullFixture;
+use super::super::super::InputFixture;
 use super::super::super::Observed;
 use super::super::super::actual_posts;
+use super::super::super::attach;
 use super::super::super::profile_json;
 use super::super::super::run;
+use super::super::super::runtime::Runtime;
 use super::super::generation_fixture::GenerationFixture;
 use super::super::ranking_count;
 use super::super::replay_is_readonly;
@@ -48,6 +52,12 @@ mod owner;
 mod policy;
 #[path = "objective_memory_canonical_learning_provider.rs"]
 mod provider;
+#[path = "objective_memory_canonical_learning_recovery_failures.rs"]
+mod recovery_failures;
+#[path = "objective_memory_canonical_learning_recovery_support.rs"]
+mod recovery_support;
+#[path = "objective_memory_canonical_learning_recovery_tests.rs"]
+mod recovery_tests;
 
 #[test]
 fn canonical_production_output_observer_dataset_candidate_obeys_actual_rollout() -> Result<()> {
