@@ -514,3 +514,128 @@
      "worker_inputs.py": {
 +      "bytes": 31751,
 +      "sha256": "8189c88ffcae5849bde283ffb77c6fdb358ff04947d564b3ff809db615196c76"
+-      "bytes": 29209,
+-      "sha256": "ffcd62afe468c13274c9fa59fb0b1b5692aa83e5df33b49a4ce7a93eae6fdbed"
+     },
+     "worker_proc_observation.py": {
++      "bytes": 8105,
++      "sha256": "c7188d114a54bf5fe07047c61caba39e52170fa6f9da9f69d415268642f72a21"
+-      "bytes": 7942,
+-      "sha256": "0dcac2342daaeba51eefda255a5901833303cbfd757de5a54a81f99d1e850c8f"
+     },
+     "WRAPPER_BINDINGS.json": {
+       "bytes": 9048,
+       "sha256": "8d9a635329868c42d4b082771d690b45243a1a38f9f82c45a655d3943306b5bf"
++    },
++    "compiler_epoch.py": {
++      "bytes": 8699,
++      "sha256": "853a89537a27387cecc4a4cddc4e82535f25f6ca8ad61b9ba563dc87e2a7aad5"
++    },
++    "HOST_RUNTIME_EPOCH.json": {
++      "bytes": 4139,
++      "sha256": "ed30cee39c923a42bdb500f4c596394e92e7b84ca03a0d70b443fb5cfaf2f73c"
+     }
+   },
+   "external_files": {
+@@ -417,6 +425,42 @@
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/source_v1/SOURCE_FREEZE.json": {
+       "bytes": 16192,
+       "sha256": "bab9f0ca809dd0ebe525e5a8983ffb0edf212450c29c5b3149d331a9373b6bbd"
++    },
++    "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/RESULT.json": {
++      "bytes": 3978,
++      "sha256": "6557ef385be2e78153603c660aca2a31a91454cfd63284dfeeeb9b006a144851"
++    },
++    "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/DIFFERENCES.json": {
++      "bytes": 18394,
++      "sha256": "a59670772fcb938e5810cc921a31154cd59064c4cd9a01802c041bc0bafa8d93"
++    },
++    "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/OUTPUT_MANIFEST.json": {
++      "bytes": 1302,
++      "sha256": "0ff7a47a85443c282249848cdd57843bd11c04826a9003d387cbeac4d73ae25d"
++    },
++    "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/ORIGINAL_PROFILE.json": {
++      "bytes": 64682,
++      "sha256": "c4e9afccca1957fc0f189ffe8e6d21fc80d7883613eadfd8fadbde297934e92f"
++    },
++    "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json": {
++      "bytes": 64682,
++      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++    },
++    "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_2.json": {
++      "bytes": 64682,
++      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++    },
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/validation_run_v1/RESULT.json": {
++      "bytes": 1186251,
++      "sha256": "da8f5311c56f941c02542f918df75af586a1ae64b3f268333c7c2d664ed6b4da"
++    },
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/validation_run_v1/OUTPUT_MANIFEST.json": {
++      "bytes": 120,
++      "sha256": "d05facb159d585b633cade75329ada9e2048b517220233878c5301d0fe314b4c"
++    },
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v7/source_v1/SOURCE_FREEZE.json": {
++      "bytes": 20403,
++      "sha256": "dac4aee0b447ae31d3c8e718b4698eb2ce0d0523d62962ae28ebb0f9be0a167f"
+     }
+   },
+   "current_entry_commands": [
+@@ -460,5 +504,57 @@
+     "audio23": 23,
+     "total": 40
+   },
++  "expected_commands": 10,
++  "host_runtime_epoch_authorization": {
++    "schema": "ndu.worker.explicit-new-host-runtime-epoch.v8",
++    "diagnostic_H": {
++      "job_id": "1a2ad1b1c9f-d253-2643a",
++      "request_digest": "fe2b1a1d03bc82f89f8c5b5cd8158f929098d8fa662fdfc39a5041012dd72087",
++      "exit_code": 0,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "original_profile": {
++      "bytes": 64682,
++      "sha256": "c4e9afccca1957fc0f189ffe8e6d21fc80d7883613eadfd8fadbde297934e92f"
++    },
++    "current_profile": {
++      "bytes": 64682,
++      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++    },
++    "diagnostic_result": {
++      "bytes": 3978,
++      "sha256": "6557ef385be2e78153603c660aca2a31a91454cfd63284dfeeeb9b006a144851"
++    },
++    "diagnostic_manifest": {
++      "bytes": 1302,
++      "sha256": "0ff7a47a85443c282249848cdd57843bd11c04826a9003d387cbeac4d73ae25d"
++    },
++    "differences": {
++      "bytes": 18394,
++      "sha256": "a59670772fcb938e5810cc921a31154cd59064c4cd9a01802c041bc0bafa8d93"
++    },
++    "historical_v7_passed": false,
++    "old_environment_reproduction": false,
++    "current_whole_profile_equality_required_before_after": true,
++    "system_library_modifications_authorized": false
++  },
++  "historical_v7_failure": {
++    "job_id": "1a2ad0c387d-d253-262d4",
++    "request_digest": "89be0ea9772a91cf0b36fe6e127b7bfbdceaf3636203aafb8c7682c9eef19e3d",
++    "exit_code": 1,
++    "complete": true,
++    "durable": true,
++    "terminal_confirmed": true,
++    "stdout_eof": true,
++    "stderr_eof": true,
++    "timed_out": false,
++    "cancelled": false
++  },
++  "all_current_40_cases_required": true
+-  "expected_commands": 10
+ }
