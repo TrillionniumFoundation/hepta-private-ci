@@ -31,7 +31,9 @@ struct Request {
 }
 
 fn array<const N: usize>(values: Vec<f64>) -> Result<[f64; N], Box<dyn std::error::Error>> {
-    values.try_into().map_err(|_| format!("expected {N} values").into())
+    values
+        .try_into()
+        .map_err(|_| format!("expected {N} values").into())
 }
 
 fn state_json(state: &qvi::State) -> serde_json::Value {
@@ -56,20 +58,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Law::ResetDeposit => HcsnQviInitialLawV1::ResetDeposit,
         Law::FullSimplex => HcsnQviInitialLawV1::FullSimplex,
     };
-    let encoder = HcsnQviInitialStateEncoderV1::from_parameters(law, array(request.encoder_parameters)?)?;
-    let initial = encoder.encode(&model, &HcsnQviInitialInputV1 {
-        source_digest: Digest32::of_bytes(&bytes), features: request.features,
-    })?;
-    let output = model.forward_from_state(initial.state(), &request.inputs, qvi::TraceMode::Retain)?;
+    let encoder =
+        HcsnQviInitialStateEncoderV1::from_parameters(law, array(request.encoder_parameters)?)?;
+    let initial = encoder.encode(
+        &model,
+        &HcsnQviInitialInputV1 {
+            source_digest: Digest32::of_bytes(&bytes),
+            features: request.features,
+        },
+    )?;
+    let output =
+        model.forward_from_state(initial.state(), &request.inputs, qvi::TraceMode::Retain)?;
     let pullback = match request.initial_cotangent {
         None => serde_json::Value::Null,
         Some(values) => {
             let values: [f64; 400] = array(values)?;
             let mut cotangent = HcsnQviStateCotangentV1::zero();
-            for (target, value) in cotangent.boundary.iter_mut()
+            for (target, value) in cotangent
+                .boundary
+                .iter_mut()
                 .chain(cotangent.active.iter_mut().flatten())
                 .chain(cotangent.age.iter_mut().flatten())
-                .chain(cotangent.escape.iter_mut()).zip(values) {
+                .chain(cotangent.escape.iter_mut())
+                .zip(values)
+            {
                 *target = value;
             }
             let gradient = encoder.pullback(&model, &initial, &cotangent)?;
@@ -78,11 +90,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                    "model_parameters": gradient.model_parameters.as_slice()})
         }
     };
-    let trace: Vec<_> = output.trace.iter().enumerate().map(|(index, step)| {
-        json!({"step": index + 1, "state": state_json(&step.state),
+    let trace: Vec<_> = output
+        .trace
+        .iter()
+        .enumerate()
+        .map(|(index, step)| {
+            json!({"step": index + 1, "state": state_json(&step.state),
                "observations": step.observations, "drive": step.drive,
                "target": step.target, "velocity": step.velocity, "events": step.events})
-    }).collect();
+        })
+        .collect();
     let identity = initial.identity();
     let result = json!({
         "schema": "hepta.hcsn.qvi.initial-state-native-probe.v1",

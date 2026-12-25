@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.native-format-review.v1",
+  "tested_commit": "bc902fb7edb8f3683705db73e3eb57fa94ec2fae",
+  "native_test_result": {
+    "passed": 328,
+    "failed": 0,
+    "skipped": 0
+  },
+  "test_command": "just test --locked -p codex-hepta-neuron",
+  "post_test_changes": "Scoped fix then rustfmt. Native tests were not repeated after formatting.",
+  "comparison": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_initial_state.rs",
+      "same_tokens_except_layout_trailing_commas": false,
+      "remaining_token_changes": [
+        [
+          "insert",
+          [],
+          [
+            "{"
+          ]
+        ],
+        [
+          "insert",
+          [],
+          [
+            "}"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi_initial_state_tests.rs",
+      "same_tokens_except_layout_trailing_commas": false,
+      "remaining_token_changes": [
+        [
+          "insert",
+          [],
+          [
+            "{"
+          ]
+        ],
+        [
+          "insert",
+          [],
+          [
+            "}"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/hcsn_qvi_initial_state_probe.rs",
+      "same_tokens_except_layout_trailing_commas": true,
+      "remaining_token_changes": []
+    }
+  ],
+  "semantic_review": "The two inserted brace pairs delimit existing single-expression closures; the expressions are unchanged. Other differences are whitespace and trailing commas. The probe has no remaining token differences.",
+  "review_scope": "Only these three files; lib.rs and subsequent output-model work are excluded.",
+  "validation_limit": "This record links the tested source to the formatted source; it does not claim a second native test execution."
+}

@@ -143,7 +143,11 @@ impl HcsnQviInitialStateEncoderV1 {
         for value in values {
             bytes.extend_from_slice(&value.to_le_bytes());
         }
-        Ok(Self { values, law, digest: Digest32::of_bytes(&bytes) })
+        Ok(Self {
+            values,
+            law,
+            digest: Digest32::of_bytes(&bytes),
+        })
     }
 
     pub fn parameters(&self) -> &[f64; HCSN_QVI_INITIAL_ENCODER_PARAMETERS_V1] {
@@ -164,8 +168,12 @@ impl HcsnQviInitialStateEncoderV1 {
         let affine = |row: usize| {
             let start = row * AFFINE_WIDTH;
             self.values[start + HCSN_QVI_INITIAL_FEATURES_V1]
-                + input.features.iter().enumerate()
-                    .map(|(j, x)| self.values[start + j] * x).sum::<f64>()
+                + input
+                    .features
+                    .iter()
+                    .enumerate()
+                    .map(|(j, x)| self.values[start + j] * x)
+                    .sum::<f64>()
         };
         let mut state = qvi::State {
             boundary: [0.0; qvi::CELLS],
@@ -180,7 +188,11 @@ impl HcsnQviInitialStateEncoderV1 {
                 return Err(HcsnQviInitialStateErrorV1::NumericalFailure);
             }
             let e = (-logit.abs()).exp();
-            let probability = if logit >= 0.0 { 1.0 / (1.0 + e) } else { e / (1.0 + e) };
+            let probability = if logit >= 0.0 {
+                1.0 / (1.0 + e)
+            } else {
+                e / (1.0 + e)
+            };
             state.boundary[cell] = qvi::LOW + qvi::SPAN * probability;
             boundary_slopes[cell] = qvi::SPAN * e / (1.0 + e).powi(2);
             match self.law {
@@ -188,8 +200,9 @@ impl HcsnQviInitialStateEncoderV1 {
                     state.active[cell] = qvi::deposit(state.boundary[cell])?;
                 }
                 HcsnQviInitialLawV1::FullSimplex => {
-                    let logits: [f64; HCSN_QVI_INITIAL_MASSES_V1] = std::array::from_fn(|j|
-                        affine(qvi::CELLS + cell * HCSN_QVI_INITIAL_MASSES_V1 + j));
+                    let logits: [f64; HCSN_QVI_INITIAL_MASSES_V1] = std::array::from_fn(|j| {
+                        affine(qvi::CELLS + cell * HCSN_QVI_INITIAL_MASSES_V1 + j)
+                    });
                     if logits.iter().any(|value| !value.is_finite()) {
                         return Err(HcsnQviInitialStateErrorV1::NumericalFailure);
                     }
@@ -199,7 +212,10 @@ impl HcsnQviInitialStateEncoderV1 {
                     state.active[cell].copy_from_slice(&mass[..qvi::ACTIVE]);
                     state.age[cell].copy_from_slice(&mass[qvi::ACTIVE..qvi::ACTIVE + qvi::AGE]);
                     state.escape[cell] = mass[HCSN_QVI_INITIAL_MASSES_V1 - 1] / total;
-                    for value in state.active[cell].iter_mut().chain(state.age[cell].iter_mut()) {
+                    for value in state.active[cell]
+                        .iter_mut()
+                        .chain(state.age[cell].iter_mut())
+                    {
                         *value /= total;
                     }
                 }
@@ -211,8 +227,13 @@ impl HcsnQviInitialStateEncoderV1 {
             feature_bytes.extend_from_slice(&value.to_le_bytes());
         }
         let mut state_bytes = b"hepta.hcsn.qvi.initial-state-words.v1".to_vec();
-        for value in state.boundary.iter().chain(state.active.iter().flatten())
-            .chain(state.age.iter().flatten()).chain(state.escape.iter()) {
+        for value in state
+            .boundary
+            .iter()
+            .chain(state.active.iter().flatten())
+            .chain(state.age.iter().flatten())
+            .chain(state.escape.iter())
+        {
             state_bytes.extend_from_slice(&value.to_le_bytes());
         }
         Ok(HcsnQviEncodedInitialStateV1 {
@@ -243,9 +264,14 @@ impl HcsnQviInitialStateEncoderV1 {
         if initial.identity.model_digest != Digest32::of_bytes(&model.encode()) {
             return Err(HcsnQviInitialStateErrorV1::ModelDrift);
         }
-        if cotangent.boundary.iter().chain(cotangent.active.iter().flatten())
-            .chain(cotangent.age.iter().flatten()).chain(cotangent.escape.iter())
-            .any(|value| !value.is_finite()) {
+        if cotangent
+            .boundary
+            .iter()
+            .chain(cotangent.active.iter().flatten())
+            .chain(cotangent.age.iter().flatten())
+            .chain(cotangent.escape.iter())
+            .any(|value| !value.is_finite())
+        {
             return Err(HcsnQviInitialStateErrorV1::InvalidCotangent);
         }
         let mut row_bars = [0.0; HCSN_QVI_INITIAL_ENCODER_PARAMETERS_V1 / AFFINE_WIDTH];
@@ -254,17 +280,29 @@ impl HcsnQviInitialStateEncoderV1 {
             match self.law {
                 HcsnQviInitialLawV1::ResetDeposit => {
                     let derivative = deposit_derivative(initial.state.boundary[cell])?;
-                    boundary_bar += derivative.iter().zip(&cotangent.active[cell])
-                        .map(|(a, b)| a * b).sum::<f64>();
+                    boundary_bar += derivative
+                        .iter()
+                        .zip(&cotangent.active[cell])
+                        .map(|(a, b)| a * b)
+                        .sum::<f64>();
                 }
                 HcsnQviInitialLawV1::FullSimplex => {
-                    let mass = initial.state.active[cell].iter().chain(initial.state.age[cell].iter())
+                    let mass = initial.state.active[cell]
+                        .iter()
+                        .chain(initial.state.age[cell].iter())
                         .chain(std::iter::once(&initial.state.escape[cell]));
-                    let bars = cotangent.active[cell].iter().chain(cotangent.age[cell].iter())
+                    let bars = cotangent.active[cell]
+                        .iter()
+                        .chain(cotangent.age[cell].iter())
                         .chain(std::iter::once(&cotangent.escape[cell]));
-                    let center = mass.clone().zip(bars.clone()).map(|(p, g)| p * g).sum::<f64>();
+                    let center = mass
+                        .clone()
+                        .zip(bars.clone())
+                        .map(|(p, g)| p * g)
+                        .sum::<f64>();
                     for (j, (p, g)) in mass.zip(bars).enumerate() {
-                        row_bars[qvi::CELLS + cell * HCSN_QVI_INITIAL_MASSES_V1 + j] = p * (g - center);
+                        row_bars[qvi::CELLS + cell * HCSN_QVI_INITIAL_MASSES_V1 + j] =
+                            p * (g - center);
                     }
                 }
             }
@@ -285,8 +323,13 @@ impl HcsnQviInitialStateEncoderV1 {
                 result.input_features[j] += bar * self.values[start + j];
             }
         }
-        if result.encoder_parameters.iter().chain(result.input_features.iter())
-            .chain(result.model_parameters.iter()).any(|value| !value.is_finite()) {
+        if result
+            .encoder_parameters
+            .iter()
+            .chain(result.input_features.iter())
+            .chain(result.model_parameters.iter())
+            .any(|value| !value.is_finite())
+        {
             return Err(HcsnQviInitialStateErrorV1::NumericalFailure);
         }
         Ok(result)
@@ -306,8 +349,13 @@ fn deposit_derivative(boundary: f64) -> Result<[f64; qvi::ACTIVE], qvi::Error> {
         (-3.0 * t.powi(3) + 3.0 * t.powi(2) + 3.0 * t + 1.0) / 6.0,
         t.powi(3) / 6.0,
     ];
-    let slopes = [-(1.0 - t).powi(2) / 2.0, 1.5 * t * t - 2.0 * t,
-                  -1.5 * t * t + t + 0.5, t * t / 2.0].map(|value| -value / qvi::SPACING);
+    let slopes = [
+        -(1.0 - t).powi(2) / 2.0,
+        1.5 * t * t - 2.0 * t,
+        -1.5 * t * t + t + 0.5,
+        t * t / 2.0,
+    ]
+    .map(|value| -value / qvi::SPACING);
     let total = weights.iter().sum::<f64>();
     let derivative_total = slopes.iter().sum::<f64>();
     let mut result = [0.0; qvi::ACTIVE];
