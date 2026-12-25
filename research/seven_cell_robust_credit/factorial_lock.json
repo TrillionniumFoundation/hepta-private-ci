@@ -1,0 +1,89 @@
+{
+  "calls": {
+    "control": 18176,
+    "local_credit": 90112,
+    "perceive": 34048,
+    "predict": 409600,
+    "remember": 34048,
+    "verify": 4352
+  },
+  "libraries": {
+    "credit": "e7bc52f8f42366f43ca5453ca1e4e7c79cb0f35f6e5f9fab57e743fbc555534b",
+    "read": "8ce390ef93a8f5a1f02c4a18bb1009cbd01fff802070f4f945724cdadc62516d",
+    "roles": "e7b9fd69a17ef665d2f9de1b2e75b5867232d89e083000c11e3855baf9ecf13c"
+  },
+  "sha256": "6f41208cfb243f4cda7d04540fffa3802416a996e8841d02994091b08dbfa2d0",
+  "software": {
+    "circuit.py": "a5ca79b00f1180728abe57d4aec8303b0db5bce5de07a184e4e083aa2abbee30",
+    "evaluate.py": "138e9aefe90c305ee554a64e0da422c72971eb7c4968947d410906ee32008cc4",
+    "factorial.py": "0c6c164e70860f9aa5d0496eb20699a5e47131014f708806451153f70b6a58f3",
+    "labels.py": "58a2ea56597c025ab57b61b7f0ae36fb0b54522e40f90145237e3624dd77f289",
+    "paid.py": "ee65aff6b9bfae3c5506abad755ec7f392bfda0e1cef3fff06e6bfe0c60ca36c",
+    "panels.py": "5a60970b088cf10d0a833b1a6791484c1fe3af97c9a64bb43c55d2023e563ce7"
+  },
+  "sources": {
+    "MASS/crabs": {
+      "classes": 2,
+      "columns": [
+        "FL",
+        "RW",
+        "CL",
+        "CW",
+        "BD"
+      ],
+      "dropped": 0,
+      "n": 200,
+      "sha256": "d643a70456ee5bd8a10b434416f0941615ea5a0adf208263ca25a49407c24b60",
+      "target": "sp"
+    },
+    "MASS/fgl": {
+      "classes": 6,
+      "columns": [
+        "RI",
+        "Na",
+        "Mg",
+        "Al",
+        "Si",
+        "K",
+        "Ca",
+        "Ba",
+        "Fe"
+      ],
+      "dropped": 0,
+      "n": 214,
+      "sha256": "628e5f64c5ed26a0a9e54a522a562b322771cd18b32b9794c2986cdaf466e135",
+      "target": "type"
+    },
+    "dslabs/olive": {
+      "classes": 3,
+      "columns": [
+        "palmitic",
+        "palmitoleic",
+        "stearic",
+        "oleic",
+        "linoleic",
+        "linolenic",
+        "arachidic",
+        "eicosenoic"
+      ],
+      "dropped": 0,
+      "n": 572,
+      "sha256": "cf7cc19bf4ad3c8e52ef719dd81a7655511011152caba17a015e4184da289a05",
+      "target": "region"
+    },
+    "palmerpenguins/penguins": {
+      "classes": 3,
+      "columns": [
+        "bill_length_mm",
+        "bill_depth_mm",
+        "flipper_length_mm",
+        "body_mass_g"
+      ],
+      "dropped": 2,
+      "n": 342,
+      "sha256": "3c4c14fd9d1b3466dff2e046627cc32814ab6226c0e228c55f24e896a93a89b1",
+      "target": "species"
+    }
+  },
+  "tasks": 256
+}
