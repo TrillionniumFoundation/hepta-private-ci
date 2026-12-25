@@ -1,0 +1,2912 @@
+{
+  "booked": {
+    "centered": {
+      "arrays": "23f334e997eab294abf74ed3e32aa576b82562acdca00fcce15e836ee308d65b",
+      "controls": {
+        "protected": {
+          "calls": 1065360,
+          "deliveries": 106536,
+          "gap": 5.684341886080802e-14,
+          "projected": 1.5450902372684672,
+          "receipts": [
+            26634,
+            26634,
+            26634,
+            26634
+          ],
+          "seconds": 48.86211497200566
+        }
+      }
+    },
+    "gru": {
+      "arrays": "c96ba009387265ff54cc9aca7e0f94d941f5fcf2de51a931755f672475c0a8d0",
+      "controls": {
+        "protected": {
+          "calls": 1065360,
+          "deliveries": 106536,
+          "gap": 5.684341886080802e-14,
+          "projected": 1.54389696116825,
+          "receipts": [
+            26634,
+            26634,
+            26634,
+            26634
+          ],
+          "seconds": 26.27264077199652
+        }
+      }
+    },
+    "leak": {
+      "arrays": "030253bcbc177791c5b67c5ac4ac854ac755287bda233f39ff9e81db9effe664",
+      "controls": {
+        "protected": {
+          "calls": 1065360,
+          "deliveries": 106536,
+          "gap": 5.684341886080802e-14,
+          "projected": 1.5447667137487964,
+          "receipts": [
+            26634,
+            26634,
+            26634,
+            26634
+          ],
+          "seconds": 25.53715108599863
+        }
+      }
+    }
+  },
+  "models": {
+    "centered": {
+      "bounded": 1.5450902372684676,
+      "brier": 0.3077758553082054,
+      "buy_energy": 0.0,
+      "buy_image": 0.09039223973396736,
+      "buy_motion": 0.7814859577791559,
+      "buy_text": 0.0,
+      "ce": -0.471186541603122,
+      "cost": 0.004938211240805272,
+      "energy": 0.9423490910988889,
+      "exact_char": 0.36975263301907935,
+      "exact_hit": 0.027502669095052053,
+      "exp_ce": -138.43711131672097,
+      "exp_log": 275.686415846678,
+      "image": 0.7899551090673904,
+      "invalid": 1.000000000000021,
+      "legal_char": 0.4531580905558275,
+      "legal_hit": 0.004443088144298804,
+      "letter_log": 1.5061124355419957,
+      "marginal_char": 0.45942977051551304,
+      "marginal_hit": 0.0,
+      "mixed_char": 0.45033900747251254,
+      "mixed_hit": 0.014807990736306589,
+      "motion": 1.2806143049526943,
+      "negative_return": 0.4663998226975094,
+      "nll": 6.334921490320547,
+      "preference": 0.6097784367702642,
+      "production": 13.226913242337652,
+      "return": -0.4663998226975094,
+      "stop": 2.499999999999741,
+      "tail_share": 1.0,
+      "text": 1.001539124602797,
+      "worst_return": -132.20361318178806
+    },
+    "gru": {
+      "bounded": 1.543896961168248,
+      "brier": 0.3077758553082054,
+      "buy_energy": 0.0,
+      "buy_image": 0.09841125390955643,
+      "buy_motion": 0.7687767922136608,
+      "buy_text": 0.0,
+      "ce": -0.4695141747947569,
+      "cost": 0.004904228199876706,
+      "energy": 0.9423490910988889,
+      "exact_char": 0.36975263301907935,
+      "exact_hit": 0.027502669095052053,
+      "exp_ce": -138.4298142315375,
+      "exp_log": 275.6718216763111,
+      "image": 0.785525453085419,
+      "invalid": 1.000000000000021,
+      "legal_char": 0.4531580905558275,
+      "legal_hit": 0.004443088144298804,
+      "letter_log": 1.5061124355419957,
+      "marginal_char": 0.45942977051551304,
+      "marginal_hit": 0.0,
+      "mixed_char": 0.45033900747251254,
+      "mixed_hit": 0.014807990736306589,
+      "motion": 1.2960673412226253,
+      "negative_return": 0.464721034507822,
+      "nll": 6.334921490320547,
+      "preference": 0.6097784367702642,
+      "production": 13.087718706695478,
+      "return": -0.464721034507822,
+      "stop": 2.499999999999741,
+      "tail_share": 0.9999999999999432,
+      "text": 1.001539124602797,
+      "worst_return": -131.32908525505016
+    },
+    "leak": {
+      "bounded": 1.5447667137487984,
+      "brier": 0.3077758553082054,
+      "buy_energy": 0.0,
+      "buy_image": 0.0895213412242888,
+      "buy_motion": 0.7813455918756483,
+      "buy_text": 0.0,
+      "ce": -0.4707331561429856,
+      "cost": 0.004935961962842935,
+      "energy": 0.9423490910988889,
+      "exact_char": 0.36975263301907935,
+      "exact_hit": 0.027502669095052053,
+      "exp_ce": -138.49330014134992,
+      "exp_log": 275.7987934959359,
+      "image": 0.7899357307053797,
+      "invalid": 1.000000000000021,
+      "legal_char": 0.4531580905558275,
+      "legal_hit": 0.004443088144298804,
+      "letter_log": 1.5061124355419957,
+      "marginal_char": 0.45942977051551304,
+      "marginal_hit": 0.0,
+      "mixed_char": 0.45033900747251254,
+      "mixed_hit": 0.014807990736306589,
+      "motion": 1.2821870347023556,
+      "negative_return": 0.4660970138795212,
+      "nll": 6.334921490320547,
+      "preference": 0.6097784367702642,
+      "production": 13.217700199804886,
+      "return": -0.4660970138795212,
+      "stop": 2.499999999999741,
+      "tail_share": 1.0,
+      "text": 1.001539124602797,
+      "worst_return": -132.17710206469798
+    }
+  },
+  "n": 8878,
+  "pairs": {
+    "centered": {
+      "centered_adaptive": {
+        "candidate": "centered_protected",
+        "paired": {
+          "ce": {
+            "above": 4,
+            "below": 5,
+            "best": 0.013921480908805295,
+            "mean": -0.00020564097119696236,
+            "p": 1.0,
+            "pooled": -3.0469143511679952e-05,
+            "worst": -0.006369448555589408
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.6269113656649381,
+            "mean": 0.057731897742176796,
+            "p": 1.0,
+            "pooled": -0.2869080480747641,
+            "worst": -0.2869080480747641
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 4,
+            "below": 5,
+            "best": 0.017664209782369822,
+            "mean": 0.0003591510048451398,
+            "p": 1.0,
+            "pooled": 0.0003591510048450153,
+            "worst": -0.007308827633367043
+          }
+        },
+        "reference": "centered_adaptive",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": 2.174245233176029e-05,
+              "radius": null,
+              "stress": 0.005457220899346542,
+              "worst": 2.7829867073239
+            },
+            "cost": {
+              "average": 0.00016317263902253148,
+              "radius": null,
+              "stress": 0.00016340428447035024,
+              "worst": 0.0002817751083057374
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.008653893213637633,
+              "radius": null,
+              "stress": 0.01625549768116049,
+              "worst": 3.9006753805853407
+            },
+            "motion": {
+              "average": -0.006981232039455856,
+              "radius": 0.0009927803791125868,
+              "stress": 0.006753143774105533,
+              "worst": 7.025019184503975
+            },
+            "negative_return": {
+              "average": -0.00035915100484522,
+              "radius": 8.182147184606473e-05,
+              "stress": 0.008213987445389807,
+              "worst": 4.3890877355154885
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": 2.174245233176029e-05,
+              "radius": null,
+              "stress": 3.132813605026649e-05,
+              "worst": 0.004929612516206932
+            },
+            "cost": {
+              "average": 0.00016317263902253148,
+              "radius": null,
+              "stress": 0.00016332812394298407,
+              "worst": 0.00024278091829425344
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.008653893213637633,
+              "radius": null,
+              "stress": 0.008711100490901865,
+              "worst": 0.03794401917292507
+            },
+            "motion": {
+              "average": -0.006981232039455856,
+              "radius": 0.5158209209669807,
+              "stress": -0.006954798022779097,
+              "worst": 0.006552984499044616
+            },
+            "negative_return": {
+              "average": -0.00035915100484522,
+              "radius": 0.04683776804690757,
+              "stress": -0.000344174484067462,
+              "worst": 0.007308827633366868
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      },
+      "centered_initial": {
+        "candidate": "centered_protected",
+        "paired": {
+          "ce": {
+            "above": 2,
+            "below": 7,
+            "best": 0.004517203389770019,
+            "mean": -0.002282307590857952,
+            "p": 0.1796875,
+            "pooled": -0.002214663695117469,
+            "worst": -0.008401433187731677
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 6,
+            "below": 3,
+            "best": 0.6270065040264967,
+            "mean": 0.05720699547141677,
+            "p": 0.5078125,
+            "pooled": -0.30112916455274785,
+            "worst": -0.30112916455274785
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 2,
+            "below": 7,
+            "best": 0.004262831121821797,
+            "mean": -0.0023978270912689116,
+            "p": 0.1796875,
+            "pooled": -0.002397827091268956,
+            "worst": -0.009725347800513151
+          }
+        },
+        "reference": "centered_initial",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": 0.0015801719174221645,
+              "radius": null,
+              "stress": 0.00742880743474268,
+              "worst": 2.9960815567855263
+            },
+            "cost": {
+              "average": 0.00010958124998467683,
+              "radius": null,
+              "stress": 0.00010981481180070778,
+              "worst": 0.0002291648997925222
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.010360178169994176,
+              "radius": null,
+              "stress": 0.02541560721355131,
+              "worst": 7.718739848471245
+            },
+            "motion": {
+              "average": -0.0034217903878363404,
+              "radius": 0.0013540541206745968,
+              "stress": 0.0015138944191440892,
+              "worst": 2.5236488307861435
+            },
+            "negative_return": {
+              "average": 0.0023978270912688973,
+              "radius": null,
+              "stress": 0.0120201878892198,
+              "worst": 4.929046555642131
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": 0.0015801719174221645,
+              "radius": null,
+              "stress": 0.0015899866681466557,
+              "worst": 0.006605324288361674
+            },
+            "cost": {
+              "average": 0.00010958124998467683,
+              "radius": null,
+              "stress": 0.00010973828298875336,
+              "worst": 0.0001899821480718609
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.010360178169994176,
+              "radius": null,
+              "stress": 0.010425240998890082,
+              "worst": 0.04367234656469773
+            },
+            "motion": {
+              "average": -0.0034217903878363404,
+              "radius": 0.4481334861341118,
+              "stress": -0.0034068770092158395,
+              "worst": 0.0042138594658599525
+            },
+            "negative_return": {
+              "average": 0.0023978270912688973,
+              "radius": null,
+              "stress": 0.0024121386551541404,
+              "worst": 0.009725347800513297
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      },
+      "centered_neutral": {
+        "candidate": "centered_protected",
+        "paired": {
+          "ce": {
+            "above": 4,
+            "below": 5,
+            "best": 0.013216774905075113,
+            "mean": -0.0002271816249648695,
+            "p": 1.0,
+            "pooled": -5.512395958173766e-05,
+            "worst": -0.0063206208232788885
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.5658403210721445,
+            "mean": 0.05109520365495719,
+            "p": 1.0,
+            "pooled": -0.2602776648196823,
+            "worst": -0.2602776648196823
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 4,
+            "below": 5,
+            "best": 0.016810858784134908,
+            "mean": 0.0003049129961446243,
+            "p": 1.0,
+            "pooled": 0.0003049129961451569,
+            "worst": -0.006976676142596366
+          }
+        },
+        "reference": "centered_neutral",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": 3.933581043692933e-05,
+              "radius": null,
+              "stress": 0.0048756963847791076,
+              "worst": 2.4762559498736323
+            },
+            "cost": {
+              "average": 0.00015184044128571867,
+              "radius": null,
+              "stress": 0.00015205890806148137,
+              "worst": 0.00026369543047621846
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.008600420445239114,
+              "radius": null,
+              "stress": 0.015949723924713565,
+              "worst": 3.771443801936158
+            },
+            "motion": {
+              "average": -0.006706648445737619,
+              "radius": 0.0010738609992834436,
+              "stress": 0.005491320150125178,
+              "worst": 6.238653272636014
+            },
+            "negative_return": {
+              "average": -0.0003049129961445888,
+              "radius": 7.81951888072652e-05,
+              "stress": 0.007311069581284375,
+              "worst": 3.8990781666474845
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": 3.933581043692933e-05,
+              "radius": null,
+              "stress": 4.818389665860544e-05,
+              "worst": 0.004569555955935097
+            },
+            "cost": {
+              "average": 0.00015184044128571867,
+              "radius": null,
+              "stress": 0.0001519849235273553,
+              "worst": 0.00022581534900367782
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.008600420445239114,
+              "radius": null,
+              "stress": 0.008655427215511132,
+              "worst": 0.03676388682451197
+            },
+            "motion": {
+              "average": -0.006706648445737619,
+              "radius": 0.5170209255659557,
+              "stress": -0.006681313063555084,
+              "worst": 0.006265067231720122
+            },
+            "negative_return": {
+              "average": -0.0003049129961445888,
+              "radius": 0.041874512600872466,
+              "stress": -0.00029069114235798514,
+              "worst": 0.006976676142596476
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      },
+      "centered_shared": {
+        "candidate": "centered_protected",
+        "paired": {
+          "ce": {
+            "above": 8,
+            "below": 1,
+            "best": 0.03333222809735914,
+            "mean": 0.0074707579273166685,
+            "p": 0.0390625,
+            "pooled": 0.007605448254020486,
+            "worst": -0.0047800312348841995
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.15743657514613574,
+            "mean": -0.010843789527917893,
+            "p": 1.0,
+            "pooled": 0.15743657514613574,
+            "worst": -0.3124806452882609
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 8,
+            "below": 1,
+            "best": 0.020220639905946802,
+            "mean": 0.00569288169255803,
+            "p": 0.0390625,
+            "pooled": 0.0056928816925581605,
+            "worst": -0.0039957123243951065
+          }
+        },
+        "reference": "centered_shared",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": -0.0054294189096078475,
+              "radius": 0.012995185638999117,
+              "stress": -0.004613398723177901,
+              "worst": 0.41237291654252495
+            },
+            "cost": {
+              "average": 9.367464343042341e-05,
+              "radius": null,
+              "stress": 9.452011708119441e-05,
+              "worst": 0.0005265571526251733
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.0018576559844296775,
+              "radius": null,
+              "stress": 0.011686267319456583,
+              "worst": 5.034106659518205
+            },
+            "motion": {
+              "average": -0.008389242925641312,
+              "radius": 0.00678643681899462,
+              "stress": -0.005974833048092258,
+              "worst": 1.2277886143794738
+            },
+            "negative_return": {
+              "average": -0.005692881692558122,
+              "radius": 0.007988885706313424,
+              "stress": -0.0043010843925929245,
+              "worst": 0.706907335889623
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": -0.0054294189096078475,
+              "radius": 0.6075557754367625,
+              "stress": -0.005411964818581876,
+              "worst": 0.003507075695689455
+            },
+            "cost": {
+              "average": 9.367464343042341e-05,
+              "radius": null,
+              "stress": 9.416753635658277e-05,
+              "worst": 0.0003460358216240123
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.0018576559844296775,
+              "radius": null,
+              "stress": 0.0018760259370710535,
+              "worst": 0.011263071736814135
+            },
+            "motion": {
+              "average": -0.008389242925641312,
+              "radius": 0.22533545137386415,
+              "stress": -0.008316528046605444,
+              "worst": 0.02884077514072297
+            },
+            "negative_return": {
+              "average": -0.005692881692558122,
+              "radius": 0.5875859472072658,
+              "stress": -0.00567395865736876,
+              "worst": 0.003995712324395126
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        },
+        "worst_speaker_loss": 0.00350707569568946
+      },
+      "gru_protected": {
+        "candidate": "centered_protected",
+        "paired": {
+          "ce": {
+            "above": 4,
+            "below": 5,
+            "best": 0.01830862653417664,
+            "mean": -0.001601103620229293,
+            "p": 1.0,
+            "pooled": -0.0016723668083651333,
+            "worst": -0.056305291063089014
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 4,
+            "below": 5,
+            "best": 1.8283152569268708,
+            "mean": 0.18879222038663168,
+            "p": 1.0,
+            "pooled": -0.007297085183466834,
+            "worst": -0.2779839271931337
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 4,
+            "below": 5,
+            "best": 0.018326519914186067,
+            "mean": -0.0016787881896869773,
+            "p": 1.0,
+            "pooled": -0.001678788189687419,
+            "worst": -0.05187011840529765
+          }
+        },
+        "reference": "gru_protected",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": 0.001193276100222106,
+              "radius": null,
+              "stress": 0.002446861394912835,
+              "worst": 0.6430289469818753
+            },
+            "cost": {
+              "average": 3.398304092853461e-05,
+              "radius": null,
+              "stress": 3.402975852250909e-05,
+              "worst": 5.790244904346764e-05
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.00442965598197201,
+              "radius": null,
+              "stress": 0.007471285620862706,
+              "worst": 1.5617440310940083
+            },
+            "motion": {
+              "average": -0.015453036269928408,
+              "radius": 0.010699224279730092,
+              "stress": -0.012632111063053007,
+              "worst": 1.4288606696502768
+            },
+            "negative_return": {
+              "average": 0.0016787881896870437,
+              "radius": null,
+              "stress": 0.003414666209329742,
+              "worst": 0.8904483342467486
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": 0.001193276100222106,
+              "radius": null,
+              "stress": 0.0012731326451477102,
+              "worst": 0.04207982710213141
+            },
+            "cost": {
+              "average": 3.398304092853461e-05,
+              "radius": null,
+              "stress": 3.401783982991173e-05,
+              "worst": 5.180007843362283e-05
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.00442965598197201,
+              "radius": null,
+              "stress": 0.004456446875720494,
+              "worst": 0.018146593581195573
+            },
+            "motion": {
+              "average": -0.015453036269928408,
+              "radius": 0.14434538533083807,
+              "stress": -0.01524394256460816,
+              "worst": 0.09160294085403863
+            },
+            "negative_return": {
+              "average": 0.0016787881896870437,
+              "radius": null,
+              "stress": 0.0017768181315144082,
+              "worst": 0.0518701184052976
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      },
+      "leak_protected": {
+        "candidate": "centered_protected",
+        "paired": {
+          "ce": {
+            "above": 4,
+            "below": 5,
+            "best": 0.005146605932172754,
+            "mean": -0.0004511718027557051,
+            "p": 1.0,
+            "pooled": -0.0004533854601364018,
+            "worst": -0.00836701674913054
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 4,
+            "below": 5,
+            "best": 0.05618882462894703,
+            "mean": -0.030286631901006476,
+            "p": 1.0,
+            "pooled": 0.05618882462894703,
+            "worst": -0.23980675161193687
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 4,
+            "below": 5,
+            "best": 0.00526620397945976,
+            "mean": -0.00030280881798808775,
+            "p": 1.0,
+            "pooled": -0.00030280881798822046,
+            "worst": -0.007634384420368567
+          }
+        },
+        "reference": "leak_protected",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": 0.0003235235196714884,
+              "radius": null,
+              "stress": 0.0014180386903477097,
+              "worst": 0.5607152909058968
+            },
+            "cost": {
+              "average": 2.249277962290118e-06,
+              "radius": null,
+              "stress": 2.2532325815468244e-06,
+              "worst": 4.274043021723628e-06
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 1.9378362011557033e-05,
+              "radius": null,
+              "stress": 0.00048067919092202366,
+              "worst": 0.23620540276417046
+            },
+            "motion": {
+              "average": -0.0015727297496595243,
+              "radius": 0.0012169959709921875,
+              "stress": 0.0009513030865374965,
+              "worst": 1.2907320823832151
+            },
+            "negative_return": {
+              "average": 0.00030280881798794637,
+              "radius": null,
+              "stress": 0.001879160945877267,
+              "worst": 0.8073950982973201
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": 0.0003235235196714884,
+              "radius": null,
+              "stress": 0.0003351206552260483,
+              "worst": 0.006261256923606146
+            },
+            "cost": {
+              "average": 2.249277962290118e-06,
+              "radius": null,
+              "stress": 2.2515589885343233e-06,
+              "worst": 3.417163399323058e-06
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 1.9378362011557033e-05,
+              "radius": null,
+              "stress": 2.2082072136004533e-05,
+              "worst": 0.0014036779457286767
+            },
+            "motion": {
+              "average": -0.0015727297496595243,
+              "radius": 0.12698375441098994,
+              "stress": -0.001548539743571329,
+              "worst": 0.01081255336749653
+            },
+            "negative_return": {
+              "average": 0.00030280881798794637,
+              "radius": null,
+              "stress": 0.00031712830158634516,
+              "worst": 0.007634384420368117
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      }
+    },
+    "gru": {
+      "centered_protected": {
+        "candidate": "gru_protected",
+        "paired": {
+          "ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.056305291063089014,
+            "mean": 0.001601103620229293,
+            "p": 1.0,
+            "pooled": 0.0016723668083651333,
+            "worst": -0.01830862653417664
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.2779839271931337,
+            "mean": -0.18879222038663168,
+            "p": 1.0,
+            "pooled": 0.007297085183466834,
+            "worst": -1.8283152569268708
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 5,
+            "below": 4,
+            "best": 0.05187011840529765,
+            "mean": 0.0016787881896869773,
+            "p": 1.0,
+            "pooled": 0.001678788189687419,
+            "worst": -0.018326519914186067
+          }
+        },
+        "reference": "centered_protected",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": -0.001193276100222106,
+              "radius": 0.0006839253452623752,
+              "stress": 0.002214431187409124,
+              "worst": 1.7435528551669677
+            },
+            "cost": {
+              "average": -3.398304092853461e-05,
+              "radius": 1.0,
+              "stress": -3.39166679154079e-05,
+              "worst": -5.820766091346741e-11
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": -0.00442965598197201,
+              "radius": 0.00475910986328995,
+              "stress": -0.0026117379073074716,
+              "worst": 0.9263443982462718
+            },
+            "motion": {
+              "average": 0.015453036269928408,
+              "radius": null,
+              "stress": 0.02403618174101918,
+              "worst": 4.410023517468403
+            },
+            "negative_return": {
+              "average": -0.0016787881896870437,
+              "radius": 0.0006103655682680741,
+              "stress": 0.0036932107457811085,
+              "worst": 2.748784666770007
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": -0.001193276100222106,
+              "radius": 0.07715814421109313,
+              "stress": -0.0011630703791400893,
+              "worst": 0.014272053093770448
+            },
+            "cost": {
+              "average": -3.398304092853461e-05,
+              "radius": 1.0,
+              "stress": -3.39443277208825e-05,
+              "worst": -1.416187861065526e-05
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": -0.00442965598197201,
+              "radius": 0.7464353018250071,
+              "stress": -0.0044180653299508155,
+              "worst": 0.0015047578528796688
+            },
+            "motion": {
+              "average": 0.015453036269928408,
+              "radius": null,
+              "stress": 0.015626350497863768,
+              "worst": 0.1041899209728338
+            },
+            "negative_return": {
+              "average": -0.0016787881896870437,
+              "radius": 0.08391713744023895,
+              "stress": -0.0016397153222966667,
+              "worst": 0.018326519914186042
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      },
+      "gru_adaptive": {
+        "candidate": "gru_protected",
+        "paired": {
+          "ce": {
+            "above": 3,
+            "below": 6,
+            "best": 0.015521063811295921,
+            "mean": 0.0005164392000851087,
+            "p": 0.5078125,
+            "pooled": 0.0006666059832744486,
+            "worst": -0.0044060202311003716
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.14550484075114412,
+            "mean": 0.006965115580139853,
+            "p": 1.0,
+            "pooled": -0.21155210431399496,
+            "worst": -0.2115521043140518
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 3,
+            "below": 6,
+            "best": 0.01983964336155042,
+            "mean": 0.0011836541102294125,
+            "p": 0.5078125,
+            "pooled": 0.0011836541102300813,
+            "worst": -0.005166608824740182
+          }
+        },
+        "reference": "gru_adaptive",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": -0.0004756141719532086,
+              "radius": 0.0001786205619112422,
+              "stress": 0.004724984906095288,
+              "worst": 2.6622311137888772
+            },
+            "cost": {
+              "average": 0.0001395434661399324,
+              "radius": null,
+              "stress": 0.00013976448779140033,
+              "worst": 0.00025270655169151723
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.005964128840026505,
+              "radius": null,
+              "stress": 0.013830657938300003,
+              "worst": 4.033627027156058
+            },
+            "motion": {
+              "average": -0.005894403021110704,
+              "radius": 0.0008833002659604413,
+              "stress": 0.007139110433217218,
+              "worst": 6.667264485594785
+            },
+            "negative_return": {
+              "average": -0.0011836541102296897,
+              "radius": 0.0002843044228060918,
+              "stress": 0.0069478565121679405,
+              "worst": 4.162149784557357
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": -0.0004756141719532086,
+              "radius": 0.12071826347392126,
+              "stress": -0.0004679191148602378,
+              "worst": 0.003464255059647819
+            },
+            "cost": {
+              "average": 0.0001395434661399324,
+              "radius": null,
+              "stress": 0.0001396875604061923,
+              "worst": 0.0002133197304650105
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.005964128840026505,
+              "radius": null,
+              "stress": 0.006011523185615363,
+              "worst": 0.030230033781521757
+            },
+            "motion": {
+              "average": -0.005894403021110704,
+              "radius": 0.3825191357578145,
+              "stress": -0.005864306472142508,
+              "worst": 0.009515030050605337
+            },
+            "negative_return": {
+              "average": -0.0011836541102296897,
+              "radius": 0.1863945040309483,
+              "stress": -0.001171251252934828,
+              "worst": 0.005166608824739465
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      },
+      "gru_initial": {
+        "candidate": "gru_protected",
+        "paired": {
+          "ce": {
+            "above": 2,
+            "below": 7,
+            "best": 0.004643801903310152,
+            "mean": -0.0018186902807030127,
+            "p": 0.1796875,
+            "pooled": -0.0017690468894732136,
+            "worst": -0.007467197772405898
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 6,
+            "below": 3,
+            "best": 0.3132573695881433,
+            "mean": 0.024146005837776263,
+            "p": 0.5078125,
+            "pooled": -0.23870152564461478,
+            "worst": -0.23870152564467162
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 2,
+            "below": 7,
+            "best": 0.00429948428471838,
+            "mean": -0.0019433075222451105,
+            "p": 0.1796875,
+            "pooled": -0.0019433075222448637,
+            "worst": -0.007390299443632897
+          }
+        },
+        "reference": "gru_initial",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": 0.001262022695420297,
+              "radius": null,
+              "stress": 0.006141629459380828,
+              "worst": 2.4996206858432117
+            },
+            "cost": {
+              "average": 8.158580147829439e-05,
+              "radius": null,
+              "stress": 8.177889852706852e-05,
+              "worst": 0.00018045149045065045
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.008569949643457163,
+              "radius": null,
+              "stress": 0.02118842777530602,
+              "worst": 6.469230753150072
+            },
+            "motion": {
+              "average": -0.0025057381614333168,
+              "radius": 0.0012817380075833523,
+              "stress": 0.0013125303283783077,
+              "worst": 1.9524477286221185
+            },
+            "negative_return": {
+              "average": 0.0019433075222450033,
+              "radius": null,
+              "stress": 0.009953219773259182,
+              "worst": 4.1030183800415045
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": 0.001262022695420297,
+              "radius": null,
+              "stress": 0.001269525037039671,
+              "worst": 0.005103221604539811
+            },
+            "cost": {
+              "average": 8.158580147829439e-05,
+              "radius": null,
+              "stress": 8.171352158328315e-05,
+              "worst": 0.000146978495232543
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.008569949643457163,
+              "radius": null,
+              "stress": 0.008625550366297826,
+              "worst": 0.03703751973787684
+            },
+            "motion": {
+              "average": -0.0025057381614333168,
+              "radius": 0.2912777323753942,
+              "stress": -0.002488936259665412,
+              "worst": 0.006096835543733957
+            },
+            "negative_return": {
+              "average": 0.0019433075222450033,
+              "radius": null,
+              "stress": 0.001953946178341464,
+              "worst": 0.007390299443632709
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      },
+      "gru_neutral": {
+        "candidate": "gru_protected",
+        "paired": {
+          "ce": {
+            "above": 3,
+            "below": 6,
+            "best": 0.014738916618612485,
+            "mean": 0.0004177999486829506,
+            "p": 0.5078125,
+            "pooled": 0.0005653912795128835,
+            "worst": -0.00420971080024185
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.12461639248019196,
+            "mean": 0.004214512091016315,
+            "p": 1.0,
+            "pooled": -0.18526536193581933,
+            "worst": -0.18526536193587617
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 3,
+            "below": 6,
+            "best": 0.01878889946755491,
+            "mean": 0.0010383088013343558,
+            "p": 0.5078125,
+            "pooled": 0.0010383088013342645,
+            "worst": -0.00475482549055295
+          }
+        },
+        "reference": "gru_neutral",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": -0.0004033966495488881,
+              "radius": 0.00017425467380776104,
+              "stress": 0.004118054993230985,
+              "worst": 2.314579844453746
+            },
+            "cost": {
+              "average": 0.00012980674096750355,
+              "radius": null,
+              "stress": 0.0001300093110365647,
+              "worst": 0.00023352261632680893
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.0060576265147633595,
+              "radius": null,
+              "stress": 0.013614918226993622,
+              "worst": 3.8753909831766578
+            },
+            "motion": {
+              "average": -0.00546889188051704,
+              "radius": 0.0009452361423295288,
+              "stress": 0.005831384289425557,
+              "worst": 5.780272507130093
+            },
+            "negative_return": {
+              "average": -0.0010383088013345145,
+              "radius": 0.00028756471373325514,
+              "stress": 0.0060138320934193384,
+              "worst": 3.6096578293126385
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": -0.0004033966495488881,
+              "radius": 0.11367187007430551,
+              "stress": -0.00039646543533876605,
+              "worst": 0.003145385026033594
+            },
+            "cost": {
+              "average": 0.00012980674096750355,
+              "radius": null,
+              "stress": 0.00012993649993169244,
+              "worst": 0.00019624333063221862
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.0060576265147633595,
+              "radius": null,
+              "stress": 0.0061033632465441615,
+              "worst": 0.029474833186534065
+            },
+            "motion": {
+              "average": -0.00546889188051704,
+              "radius": 0.35711184932781015,
+              "stress": -0.0054389812811509305,
+              "worst": 0.009845334994931388
+            },
+            "negative_return": {
+              "average": -0.0010383088013345145,
+              "radius": 0.17923092216048933,
+              "stress": -0.001026994085920672,
+              "worst": 0.0047548254905527875
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      },
+      "gru_shared": {
+        "candidate": "gru_protected",
+        "paired": {
+          "ce": {
+            "above": 7,
+            "below": 2,
+            "best": 0.04197472540291547,
+            "mean": 0.006041723862498935,
+            "p": 0.1796875,
+            "pooled": 0.006125727981097617,
+            "worst": -0.013332038922070924
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.17920472905473162,
+            "mean": 0.01634650740585954,
+            "p": 1.0,
+            "pooled": 0.17920472905473162,
+            "worst": -0.0997417905840905
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 7,
+            "below": 2,
+            "best": 0.02602263158917073,
+            "mean": 0.004270383925817191,
+            "p": 0.1796875,
+            "pooled": 0.004270383925818189,
+            "worst": -0.011118203443343147
+          }
+        },
+        "reference": "gru_shared",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": -0.004371922030590256,
+              "radius": 0.009306958471851146,
+              "stress": -0.0034544461181509247,
+              "worst": 0.46537574513834734
+            },
+            "cost": {
+              "average": 9.897138355100623e-05,
+              "radius": null,
+              "stress": 9.988323021490394e-05,
+              "worst": 0.0005658368754666299
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.003449298158409843,
+              "radius": null,
+              "stress": 0.013769580001744492,
+              "worst": 5.28743360194575
+            },
+            "motion": {
+              "average": 0.0006153357148087713,
+              "radius": null,
+              "stress": 0.0032654431068872333,
+              "worst": 1.3574703204589813
+            },
+            "negative_return": {
+              "average": -0.004270383925817544,
+              "radius": 0.005367750252799811,
+              "stress": -0.00271654978445414,
+              "worst": 0.7912926964522455
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": -0.004371922030590256,
+              "radius": 0.30844558891937607,
+              "stress": -0.004344238346586499,
+              "worst": 0.009802124179333089
+            },
+            "cost": {
+              "average": 9.897138355100623e-05,
+              "radius": null,
+              "stress": 9.95029896848177e-05,
+              "worst": 0.00037115372406247446
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.003449298158409843,
+              "radius": null,
+              "stress": 0.0034731852157593476,
+              "worst": 0.01567947152135623
+            },
+            "motion": {
+              "average": 0.0006153357148087713,
+              "radius": null,
+              "stress": 0.0007583986797838505,
+              "worst": 0.07386357378204932
+            },
+            "negative_return": {
+              "average": -0.004270383925817544,
+              "radius": 0.2775033096524206,
+              "stress": -0.004240328091112152,
+              "worst": 0.011118203443343204
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        },
+        "worst_speaker_loss": 0.009802124179333084
+      },
+      "leak_protected": {
+        "candidate": "gru_protected",
+        "paired": {
+          "ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.04793827431395847,
+            "mean": 0.0011499318174735878,
+            "p": 1.0,
+            "pooled": 0.0012189813482287315,
+            "worst": -0.01777918142080326
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 4,
+            "below": 5,
+            "best": 0.06348590981244229,
+            "mean": -0.21907885228763815,
+            "p": 1.0,
+            "pooled": 0.06348590981241387,
+            "worst": -1.9424683513334315
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 5,
+            "below": 4,
+            "best": 0.04423573398492908,
+            "mean": 0.0013759793716988907,
+            "p": 1.0,
+            "pooled": 0.0013759793716991986,
+            "worst": -0.015549583713329374
+          }
+        },
+        "reference": "leak_protected",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": -0.0008697525805506033,
+              "radius": 0.0003865605093411083,
+              "stress": 0.003524735391806917,
+              "worst": 2.2491080892664996
+            },
+            "cost": {
+              "average": -3.1733762966244487e-05,
+              "radius": 1.0,
+              "stress": -3.167178307413788e-05,
+              "worst": -5.820766091346741e-11
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": -0.004410277619960452,
+              "radius": 0.0038157641061857257,
+              "stress": -0.0021528468048528275,
+              "worst": 1.1513942997151432
+            },
+            "motion": {
+              "average": 0.013880306520268877,
+              "radius": null,
+              "stress": 0.024987484827556666,
+              "worst": 5.700755599851618
+            },
+            "negative_return": {
+              "average": -0.0013759793716991023,
+              "radius": 0.0003867766158970121,
+              "stress": 0.005572371691658371,
+              "worst": 3.556179765067327
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": -0.0008697525805506033,
+              "radius": 0.06802906854761961,
+              "stress": -0.0008447818504619089,
+              "worst": 0.011915261224860915
+            },
+            "cost": {
+              "average": -3.1733762966244487e-05,
+              "radius": 1.0,
+              "stress": -3.169755698103142e-05,
+              "worst": -1.3196298537154342e-05
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": -0.004410277619960452,
+              "radius": 0.8233990673600535,
+              "stress": -0.004399816321401902,
+              "worst": 0.0009459072420172198
+            },
+            "motion": {
+              "average": 0.013880306520268877,
+              "radius": null,
+              "stress": 0.014058496792427818,
+              "worst": 0.10511372586564684
+            },
+            "negative_return": {
+              "average": -0.0013759793716991023,
+              "radius": 0.08129592881410666,
+              "stress": -0.0013429216312986572,
+              "worst": 0.015549583713328832
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      }
+    },
+    "leak": {
+      "centered_protected": {
+        "candidate": "leak_protected",
+        "paired": {
+          "ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.00836701674913054,
+            "mean": 0.0004511718027557051,
+            "p": 1.0,
+            "pooled": 0.0004533854601364018,
+            "worst": -0.005146605932172754
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.23980675161193687,
+            "mean": 0.030286631901006476,
+            "p": 1.0,
+            "pooled": -0.05618882462894703,
+            "worst": -0.05618882462894703
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 5,
+            "below": 4,
+            "best": 0.007634384420368567,
+            "mean": 0.00030280881798808775,
+            "p": 1.0,
+            "pooled": 0.00030280881798822046,
+            "worst": -0.00526620397945976
+          }
+        },
+        "reference": "centered_protected",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": -0.0003235235196714884,
+              "radius": 0.0016522342221900596,
+              "stress": 5.8917338816969454e-05,
+              "worst": 0.19548619602641892
+            },
+            "cost": {
+              "average": -2.249277962290118e-06,
+              "radius": 1.0,
+              "stress": -2.2448848412700204e-06,
+              "worst": 0.0
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": -1.9378362011557033e-05,
+              "radius": 8.447732804644832e-05,
+              "stress": 0.00042865147249045393,
+              "worst": 0.22937189690301807
+            },
+            "motion": {
+              "average": 0.0015727297496595243,
+              "radius": null,
+              "stress": 0.0034621600149665373,
+              "worst": 0.9689610255868502
+            },
+            "negative_return": {
+              "average": -0.00030280881798794637,
+              "radius": 0.0010013626152969733,
+              "stress": 0.0002878098685877551,
+              "worst": 0.3020939587087712
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": -0.0003235235196714884,
+              "radius": 0.08386539028573456,
+              "stress": -0.0003159890424311689,
+              "worst": 0.0035341288273720755
+            },
+            "cost": {
+              "average": -2.249277962290118e-06,
+              "radius": 1.0,
+              "stress": -2.2467707398510768e-06,
+              "worst": -9.655800735009179e-07
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": -1.9378362011557033e-05,
+              "radius": 0.018258864629393683,
+              "stress": -1.730548595534854e-05,
+              "worst": 0.0010419341787671916
+            },
+            "motion": {
+              "average": 0.0015727297496595243,
+              "radius": null,
+              "stress": 0.0016005871481424966,
+              "worst": 0.015835717772941304
+            },
+            "negative_return": {
+              "average": -0.00030280881798794637,
+              "radius": 0.05437387720256529,
+              "stress": -0.00029193183986793095,
+              "worst": 0.005266203979459947
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      },
+      "gru_protected": {
+        "candidate": "leak_protected",
+        "paired": {
+          "ce": {
+            "above": 4,
+            "below": 5,
+            "best": 0.01777918142080326,
+            "mean": -0.0011499318174735878,
+            "p": 1.0,
+            "pooled": -0.0012189813482287315,
+            "worst": -0.04793827431395847
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 5,
+            "below": 4,
+            "best": 1.9424683513334315,
+            "mean": 0.21907885228763815,
+            "p": 1.0,
+            "pooled": -0.06348590981241387,
+            "worst": -0.06348590981244229
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 4,
+            "below": 5,
+            "best": 0.015549583713329374,
+            "mean": -0.0013759793716988907,
+            "p": 1.0,
+            "pooled": -0.0013759793716991986,
+            "worst": -0.04423573398492908
+          }
+        },
+        "reference": "gru_protected",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": 0.0008697525805506033,
+              "radius": null,
+              "stress": 0.0018705073139862795,
+              "worst": 0.5132561760996168
+            },
+            "cost": {
+              "average": 3.1733762966244487e-05,
+              "radius": null,
+              "stress": 3.177814705842475e-05,
+              "worst": 5.44584181625396e-05
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.004410277619960452,
+              "radius": null,
+              "stress": 0.006990606429940681,
+              "worst": 1.3255386283298378
+            },
+            "motion": {
+              "average": -0.013880306520268877,
+              "radius": 0.013059640040591845,
+              "stress": -0.011804447339760287,
+              "worst": 1.048959593900129
+            },
+            "negative_return": {
+              "average": 0.0013759793716991023,
+              "radius": null,
+              "stress": 0.0030295747433321443,
+              "worst": 0.8480168096478167
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": 0.0008697525805506033,
+              "radius": null,
+              "stress": 0.0009380119899216474,
+              "worst": 0.03581857017852517
+            },
+            "cost": {
+              "average": 3.1733762966244487e-05,
+              "radius": null,
+              "stress": 3.176677187761751e-05,
+              "worst": 4.8634325589232396e-05
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.004410277619960452,
+              "radius": null,
+              "stress": 0.004434364803584488,
+              "worst": 0.01674291563546688
+            },
+            "motion": {
+              "average": -0.013880306520268877,
+              "radius": 0.14661671878385385,
+              "stress": -0.013695402821036824,
+              "worst": 0.08079038748654206
+            },
+            "negative_return": {
+              "average": 0.0013759793716991023,
+              "radius": null,
+              "stress": 0.001459689829928068,
+              "worst": 0.044235733984929554
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      },
+      "leak_adaptive": {
+        "candidate": "leak_protected",
+        "paired": {
+          "ce": {
+            "above": 4,
+            "below": 5,
+            "best": 0.014769368924572479,
+            "mean": -1.5625169318101606e-05,
+            "p": 1.0,
+            "pooled": 0.00015226314358079973,
+            "worst": -0.006219213123947798
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.6334317267364185,
+            "mean": 0.05804775920897747,
+            "p": 1.0,
+            "pooled": -0.2842495208647904,
+            "worst": -0.2842495208647904
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 4,
+            "below": 5,
+            "best": 0.01872611619144604,
+            "mean": 0.0005737542094887185,
+            "p": 1.0,
+            "pooled": 0.0005737542094892967,
+            "worst": -0.007297450018132978
+          }
+        },
+        "reference": "leak_adaptive",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": -0.0001086490502328343,
+              "radius": 4.143017086851416e-05,
+              "stress": 0.0050133471131302,
+              "worst": 2.622353386591641
+            },
+            "cost": {
+              "average": 0.00016175285907585668,
+              "radius": null,
+              "stress": 0.0001619856811408085,
+              "worst": 0.00028095775633119047
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.008240466168377635,
+              "radius": null,
+              "stress": 0.015951757595641942,
+              "worst": 3.956421676927704
+            },
+            "motion": {
+              "average": -0.0069896203051573735,
+              "radius": 0.0010563763617008877,
+              "stress": 0.005933427439426615,
+              "worst": 6.609610824921845
+            },
+            "negative_return": {
+              "average": -0.0005737542094885282,
+              "radius": 0.00013893131764124899,
+              "stress": 0.007492200317056386,
+              "worst": 4.129194963381508
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": -0.0001086490502328343,
+              "radius": 0.02173585856145926,
+              "stress": -9.888614274813645e-05,
+              "worst": 0.004889959581932466
+            },
+            "cost": {
+              "average": 0.00016175285907585668,
+              "radius": null,
+              "stress": 0.00016190931586618703,
+              "worst": 0.00024185873572499562
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.008240466168377635,
+              "radius": null,
+              "stress": 0.008295725072059458,
+              "worst": 0.03653302485347097
+            },
+            "motion": {
+              "average": -0.0069896203051573735,
+              "radius": 0.573043198819361,
+              "stress": -0.006965797315570137,
+              "worst": 0.00520775036350786
+            },
+            "negative_return": {
+              "average": -0.0005737542094885282,
+              "radius": 0.07289281193786398,
+              "stress": -0.0005583807637314552,
+              "worst": 0.007297450018132893
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      },
+      "leak_initial": {
+        "candidate": "leak_protected",
+        "paired": {
+          "ce": {
+            "above": 2,
+            "below": 7,
+            "best": 0.005197349026991427,
+            "mean": -0.0021554994028165748,
+            "p": 0.1796875,
+            "pooled": -0.0020884085912951655,
+            "worst": -0.008469224006982357
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 6,
+            "below": 3,
+            "best": 0.6420751712026487,
+            "mean": 0.058814815725322066,
+            "p": 0.5078125,
+            "pooled": -0.2966321448260203,
+            "worst": -0.2966321448260203
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 2,
+            "below": 7,
+            "best": 0.00507278078089235,
+            "mean": -0.0022526441724869286,
+            "p": 0.1796875,
+            "pooled": -0.002252644172486218,
+            "worst": -0.009338826097195718
+          }
+        },
+        "reference": "leak_initial",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": 0.0014900249126918788,
+              "radius": null,
+              "stress": 0.006945033788478096,
+              "worst": 2.794454569315235
+            },
+            "cost": {
+              "average": 0.0001077889309940627,
+              "radius": null,
+              "stress": 0.00010802063650932875,
+              "worst": 0.0002264221548102796
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.00995740375434618,
+              "radius": null,
+              "stress": 0.023921638495377734,
+              "worst": 7.159645591162501
+            },
+            "motion": {
+              "average": -0.003336554601421336,
+              "radius": 0.0014133028973423677,
+              "stress": 0.0012744231430914152,
+              "worst": 2.3574840505891075
+            },
+            "negative_return": {
+              "average": 0.002252644172487062,
+              "radius": null,
+              "stress": 0.01122332372986663,
+              "worst": 4.595240577550825
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": 0.0014900249126918788,
+              "radius": null,
+              "stress": 0.0014994934227129087,
+              "worst": 0.006337902043459145
+            },
+            "cost": {
+              "average": 0.0001077889309940627,
+              "radius": null,
+              "stress": 0.00010794459268692754,
+              "worst": 0.00018748771774086112
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.00995740375434618,
+              "radius": null,
+              "stress": 0.010022225381662838,
+              "worst": 0.043146076940475356
+            },
+            "motion": {
+              "average": -0.003336554601421336,
+              "radius": 0.4920624529061131,
+              "stress": -0.0033233109406473563,
+              "worst": 0.003444199714856399
+            },
+            "negative_return": {
+              "average": 0.002252644172487062,
+              "radius": null,
+              "stress": 0.0022664843715587586,
+              "worst": 0.00933882609719584
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      },
+      "leak_neutral": {
+        "candidate": "leak_protected",
+        "paired": {
+          "ce": {
+            "above": 4,
+            "below": 5,
+            "best": 0.013985856666928198,
+            "mean": -5.109236053634025e-05,
+            "p": 1.0,
+            "pooled": 0.00011346802189687866,
+            "worst": -0.005774136608302283
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.5747299497434,
+            "mean": 0.051773500379217234,
+            "p": 1.0,
+            "pooled": -0.25920711444265976,
+            "worst": -0.25920711444265976
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 4,
+            "below": 5,
+            "best": 0.017765458466272088,
+            "mean": 0.0005020705259168939,
+            "p": 1.0,
+            "pooled": 0.0005020705259160541,
+            "worst": -0.006814332250174138
+          }
+        },
+        "reference": "leak_neutral",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": -8.096619083649572e-05,
+              "radius": 3.446955735329471e-05,
+              "stress": 0.004506765814443098,
+              "worst": 2.3488378205123155
+            },
+            "cost": {
+              "average": 0.00015075451411220765,
+              "radius": null,
+              "stress": 0.00015097349209070238,
+              "worst": 0.0002628712391015142
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.00817959953465994,
+              "radius": null,
+              "stress": 0.015620575653159687,
+              "worst": 3.8179593722065306
+            },
+            "motion": {
+              "average": -0.006687894780116768,
+              "radius": 0.0011304444654378376,
+              "stress": 0.004867112910912393,
+              "worst": 5.909476043026814
+            },
+            "negative_return": {
+              "average": -0.0005020705259167024,
+              "radius": 0.00013593651745966444,
+              "stress": 0.006711638595490122,
+              "worst": 3.6929169996343774
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": -8.096619083649572e-05,
+              "radius": 0.017521080743747964,
+              "stress": -7.194065789190504e-05,
+              "worst": 0.004540106676793935
+            },
+            "cost": {
+              "average": 0.00015075451411220765,
+              "radius": null,
+              "stress": 0.00015089981432584048,
+              "worst": 0.00022514822349222526
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.00817959953465994,
+              "radius": null,
+              "stress": 0.008232800500022992,
+              "worst": 0.03541849380054233
+            },
+            "motion": {
+              "average": -0.006687894780116768,
+              "radius": 0.5693122813342488,
+              "stress": -0.006664950791517396,
+              "worst": 0.005059427382761779
+            },
+            "negative_return": {
+              "average": -0.0005020705259167024,
+              "radius": 0.06862259245176928,
+              "stress": -0.0004877806767446492,
+              "worst": 0.006814332250174535
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        }
+      },
+      "leak_shared": {
+        "candidate": "leak_protected",
+        "paired": {
+          "ce": {
+            "above": 8,
+            "below": 1,
+            "best": 0.034668378847889425,
+            "mean": 0.007522959925123751,
+            "p": 0.0390625,
+            "pooled": 0.007653002962988986,
+            "worst": -0.004909878075209609
+          },
+          "exact_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "exp_ce": {
+            "above": 5,
+            "below": 4,
+            "best": 0.17504683171452484,
+            "mean": -0.013034285060280624,
+            "p": 1.0,
+            "pooled": 0.17504683171452484,
+            "worst": -0.3506194018561075
+          },
+          "mixed_hit": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "nll": {
+            "above": 0,
+            "below": 0,
+            "best": 0.0,
+            "mean": 0.0,
+            "p": 1.0,
+            "pooled": 0.0,
+            "worst": 0.0
+          },
+          "return": {
+            "above": 8,
+            "below": 1,
+            "best": 0.02112318916584477,
+            "mean": 0.005732917750045465,
+            "p": 0.0390625,
+            "pooled": 0.005732917750044919,
+            "worst": -0.004092928189416034
+          }
+        },
+        "reference": "leak_shared",
+        "stress": {
+          "recording": {
+            "bounded": {
+              "average": -0.005463112651166087,
+              "radius": 0.012496198171962406,
+              "stress": -0.004609241597748477,
+              "worst": 0.43171886669865067
+            },
+            "cost": {
+              "average": 8.936760823952038e-05,
+              "radius": null,
+              "stress": 9.021747501131147e-05,
+              "worst": 0.0005244993953965604
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.0015843140065804914,
+              "radius": null,
+              "stress": 0.01097492172758993,
+              "worst": 4.8095754671634126
+            },
+            "motion": {
+              "average": -0.007759537688037336,
+              "radius": 0.006075432287204223,
+              "stress": -0.005265007861926465,
+              "worst": 1.2694397332807288
+            },
+            "negative_return": {
+              "average": -0.005732917750045409,
+              "radius": 0.007721125951782667,
+              "stress": -0.0042827270588843315,
+              "worst": 0.7367647161244264
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          },
+          "speaker": {
+            "bounded": {
+              "average": -0.005463112651166087,
+              "radius": 0.6026310940447258,
+              "stress": -0.005445406724601308,
+              "worst": 0.003602321750001119
+            },
+            "cost": {
+              "average": 8.936760823952038e-05,
+              "radius": null,
+              "stress": 8.986300838811878e-05,
+              "worst": 0.0003430124843218984
+            },
+            "energy": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            },
+            "image": {
+              "average": 0.0015843140065804914,
+              "radius": null,
+              "stress": 0.001602252876041065,
+              "worst": 0.010769015170394214
+            },
+            "motion": {
+              "average": -0.007759537688037336,
+              "radius": 0.21052354169782386,
+              "stress": -0.007687548840971951,
+              "worst": 0.02909875200943997
+            },
+            "negative_return": {
+              "average": -0.005732917750045409,
+              "radius": 0.5834528431818282,
+              "stress": -0.005713726644694899,
+              "worst": 0.004092928189416049
+            },
+            "text": {
+              "average": 0.0,
+              "radius": 1.0,
+              "stress": 0.0,
+              "worst": 0.0
+            }
+          }
+        },
+        "worst_speaker_loss": 0.003602321750001119
+      }
+    }
+  },
+  "people": 9,
+  "sources": {
+    "FILTERED.md": "ba6697c5276e01a2ab74caa4f2301d9045d0fe858cb511aa768d90f63c67670b",
+    "SHIELD.md": "caea1d20d2350e18073b77a6b736cb89e04fdd3dbc937c10ff12136b9d420e0a",
+    "bounded_risk.py": "f8c51bb5e47a62ce39baa0517a2590bc3f6e84840458afe72ace8adc1b558463",
+    "dates_native.py": "ccab2dcd2a80bbc83b3138377de8e3db3ade7b56eb1b677b8916359f717fe4c9",
+    "dates_opt.py": "a3d4d1d87016c7baffb0d8bdd403c9191800b399ca136683f3aca17a87836cad",
+    "debit-build.json": "52cb9777d9ffeeef5a7914e3a719f0266e21532e16b1581087fb50bb33e42b5c",
+    "debit.py": "8e35c5c07f264010f59fa71be8c9ac7ffb5e41257a3d119451a3e3e453d0ed50",
+    "exit_tree.py": "c24d8dd45b1e8c66d7a88bb16470c79f18ad66adc40ba64847b60ea2f09452be",
+    "filtered-dev-scores.json": "0076c299af66b872ca0db260d291be7597ef9c69093ef86f60262fcef857d0dc",
+    "filtered-plans.json": "eeac4e94f4b36fb0054ee115afb41272e8d5b3f9e711376cf252792991de9115",
+    "filtered-test-live.json": "c94f1cf50092e6611e4e718884bf8e5e6d1994abebc95afc556bdf148d742abe",
+    "filtered-train.json": "bac1f4c91e68ebcfdcfdc0d81f5cefe5956bf5f8de241f49eb31d67b19114f0d",
+    "filtered_data.py": "b1e56d68a3e99d9fa7eab0b0f2f05df68e809c046179aec9e4b8e4cbf3ad298d",
+    "filtered_eval.py": "5c14d6e3c407bcee8a518778987a96d67c03cd0c4d0368024014ef519ca8e70d",
+    "filtered_live.py": "d101a050b415dc071d1c2291a672480fbde2e2f71caefa05e7a532f5a9f51691",
+    "filtered_market.py": "b79af034fa79aea98814d2462adb0f545b242d3cb5c4948776e70be29b660907",
+    "filtered_solve.py": "a97c2dda861e825cd72bc276dccd819a51705f1c895f282e048cc934e470d8e3",
+    "native_debit.py": "baa834efe034bc5d928a887b8f044f6266183135f82e10043ad3730c0f2d310a",
+    "rebalance_domain.py": "206211fef4d1184382b705751ba81d8d6a4bbef5426669a15e43daff85df91e7",
+    "rebalance_live.py": "f43977c55e4b0351ee066b79d8836fe3727b994852568b8493c49d77781c5846",
+    "rebalance_master.py": "d258994de60114da5493d9c745461412e66e20cfc50a29465aa46cb0a0f5377d",
+    "rebalance_price.py": "f53928fb972c2cc9958a2cbae94a58804d35c2e5866c166c7981ea6298213dcc",
+    "shield-dev.json": "1f1a19e16839452b11465975c24a57fd7d90f79c3c284be2443204ef52d72971",
+    "shield-round.json": "c5fe4b27202c0957d1f87796fc5c7075a06c7f90ed2e89d4f1ed055f8f7a5e31",
+    "shield_fit.py": "183d5b2230be5ba670d87da5282a9484bc49cef6be2429f4fa07e037b0b5aeaa",
+    "shield_live.py": "83104772b4454827913a76b73ec5fa873ba0ea8d9fde3c48c33e5ed7f57f0a90",
+    "shield_oracle.py": "71cec2d63ac03e9484ab63cebdffc150181859a72448ef972513c09901756f8a",
+    "shield_round.py": "09abbae0887e15ef31463a222ea1f9cce36a1637776cb5e95ee81c3703f1d2ce",
+    "spoken-dev-panel.json": "3e8f53fd1f9a233276827ccdc1c74726679792b045e8243e0178ccfcf0ef4747",
+    "spoken-test-panel.json": "255a4ac36225d2e9bfafd9d30ec81de0b90478f702e26f6b460e7f4077893ab3",
+    "syntax-fits.json": "d6d2b41cf7ad6a350b265026d31d4422769f0b4b6d3b22662390d428e5a42719",
+    "syntax_eval.py": "f61fd40bb773da5f2dce9a001140a25e4b8dbab50c032c72f4f4c1fc2a659eba",
+    "syntax_law.py": "b745d55fcdd0a8df5f0bf03ee81f656a8be6c8116ce299ccd056395eaeb452e2",
+    "syntax_model.py": "9e0af8c984eeaea3427d1837439abdc30eb8879bc3306c91765880772ccb4230"
+  },
+  "stage": "test"
+}
