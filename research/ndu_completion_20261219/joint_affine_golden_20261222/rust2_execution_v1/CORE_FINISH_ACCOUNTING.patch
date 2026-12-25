@@ -1,0 +1,34 @@
+--- a/run_golden_rust2.py
++++ b/run_golden_rust2.py
+@@ -59,7 +59,8 @@
+     }
+ }
+ BOOT = {"read_bytes": 0, "read_calls": 0, "write_bytes": 0}
+-META_RESERVED = 0
++OWNER_METADATA_RESERVED = 4 * (1024 ** 2 + 65536)
++META_RESERVED = OWNER_METADATA_RESERVED
+ START = time.monotonic()
+ WORK, FINAL = START + 540, START + 580
+ bio = checks = profile_module = prep_module = test_module = None
+@@ -329,6 +330,13 @@
+             close_check("artifact_after", artifact_after)
+         close_check("python_cleanup", lambda: need(not bio.CLEANUP, "all_python_closes"))
+     if preparation is not None:
++        result["preparation_summary"] = {key: preparation[key] for key in
++            ("prepared", "directories_created", "inflated_bytes", "payload_bytes",
++             "tar_members", "regular_members", "archives", "vendor_packages")}
++        result["preparation_summary"].update(
++            write_attempts=len(preparation["writes"]),
++            complete_writes=sum(row["complete"] is True for row in preparation["writes"]),
++            last_write=None if not preparation["writes"] else preparation["writes"][-1])
+         close_check("save_preparation", lambda: result.update(
+             preparation=put("PREPARATION.json", preparation)))
+     result["tests"] = None if test_module is None else test_module.OBSERVED
+@@ -337,6 +345,7 @@
+     result["passed_cases"] = 0 if test_module is None else sum(
+         row["passed"] is True for row in test_module.OBSERVED["cases"])
+     result["passed"] = result["passed"] and result["first_error"] is None and result["passed_cases"] == 2
++    result["original_owner_metadata_reservation_bytes"] = OWNER_METADATA_RESERVED
+     result["IO_before_RESULT"] = None if bio is None else dict(bio.IO)
+     result["bootstrap_IO"] = BOOT
+     result["python_cleanup"] = [] if bio is None else list(bio.CLEANUP)
