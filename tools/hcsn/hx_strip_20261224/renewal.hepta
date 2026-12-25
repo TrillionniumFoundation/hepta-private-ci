@@ -1,0 +1,296 @@
+hia-asm.v1 hepta.hia.program.v6 hcsn_renewal
+exports(renewal_price,renewal_mean,renewal_fire)
+fn renewal_price(b:u64,u:u64) -> (u64) effects(trap) entry(entry)
+block entry(b:u64,u:u64)
+  k1:u64 = const() {"value":1073741824}
+  k2:bool = compare.le(b,k1)
+  k3:u64 = const() {"value":51539607552}
+  k4:bool = compare.le(u,k3)
+  k5:bool = bool.and(k2,k4)
+  branch k5 margin(b,u) invalid()
+block margin(boundary:u64,drive:u64)
+  k6:u64 = const() {"value":7}
+  k7:u64 = int.mul.checked(boundary,k6)
+  k8:u64 = const() {"value":10}
+  k9:u64 = int.add.checked(k7,k8)
+  k10:u64 = const() {"value":20}
+  k11:u64 = int.div.checked(k9,k10)
+  effective:u64 = int.add.checked(drive,k11)
+  k12:u64 = const() {"value":26655640781}
+  k13:bool = compare.le(effective,k12)
+  branch k13 active(effective) stopped(effective)
+block active(lower:u64)
+  k14:u64 = const() {"value":26655640781}
+  k15:u64 = int.sub.checked(k14,lower)
+  k16:u64 = const() {"value":1}
+  jump exponential(k15,k16)
+block stopped(higher:u64)
+  k17:u64 = const() {"value":26655640781}
+  k18:u64 = int.sub.checked(higher,k17)
+  k19:u64 = const() {"value":0}
+  jump exponential(k18,k19)
+block exponential(distance:u64,side:u64)
+  k20:u64 = const() {"value":64}
+  k21:u64 = int.add.checked(distance,k20)
+  k22:u64 = const() {"value":7}
+  small:u64 = int.shr.checked(k21,k22)
+  k23:u64 = const() {"value":1073741824}
+  k24:u64 = int.mul.checked(small,k23)
+  k25:u64 = const() {"value":3758096384}
+  k26:u64 = int.add.checked(k24,k25)
+  k27:u64 = const() {"value":7516192768}
+  k28:u64 = int.div.checked(k26,k27)
+  poly7:u64 = int.sub.checked(k23,k28)
+  k29:u64 = int.mul.checked(small,poly7)
+  k30:u64 = const() {"value":3221225472}
+  k31:u64 = int.add.checked(k29,k30)
+  k32:u64 = const() {"value":6442450944}
+  k33:u64 = int.div.checked(k31,k32)
+  poly6:u64 = int.sub.checked(k23,k33)
+  k34:u64 = int.mul.checked(small,poly6)
+  k35:u64 = const() {"value":2684354560}
+  k36:u64 = int.add.checked(k34,k35)
+  k37:u64 = const() {"value":5368709120}
+  k38:u64 = int.div.checked(k36,k37)
+  poly5:u64 = int.sub.checked(k23,k38)
+  k39:u64 = int.mul.checked(small,poly5)
+  k40:u64 = const() {"value":2147483648}
+  k41:u64 = int.add.checked(k39,k40)
+  k42:u64 = const() {"value":32}
+  k43:u64 = int.shr.checked(k41,k42)
+  poly4:u64 = int.sub.checked(k23,k43)
+  k44:u64 = int.mul.checked(small,poly4)
+  k45:u64 = const() {"value":1610612736}
+  k46:u64 = int.add.checked(k44,k45)
+  k47:u64 = int.div.checked(k46,k30)
+  poly3:u64 = int.sub.checked(k23,k47)
+  k48:u64 = int.mul.checked(small,poly3)
+  k49:u64 = int.add.checked(k48,k23)
+  k50:u64 = const() {"value":31}
+  k51:u64 = int.shr.checked(k49,k50)
+  poly2:u64 = int.sub.checked(k23,k51)
+  k52:u64 = int.mul.checked(small,poly2)
+  k53:u64 = const() {"value":536870912}
+  k54:u64 = int.add.checked(k52,k53)
+  k55:u64 = const() {"value":30}
+  k56:u64 = int.shr.checked(k54,k55)
+  poly1:u64 = int.sub.checked(k23,k56)
+  k57:u64 = int.mul.checked(poly1,poly1)
+  k58:u64 = int.add.checked(k57,k53)
+  square0:u64 = int.shr.checked(k58,k55)
+  k59:u64 = int.mul.checked(square0,square0)
+  k60:u64 = int.add.checked(k59,k53)
+  square1:u64 = int.shr.checked(k60,k55)
+  k61:u64 = int.mul.checked(square1,square1)
+  k62:u64 = int.add.checked(k61,k53)
+  square2:u64 = int.shr.checked(k62,k55)
+  k63:u64 = int.mul.checked(square2,square2)
+  k64:u64 = int.add.checked(k63,k53)
+  square3:u64 = int.shr.checked(k64,k55)
+  k65:u64 = int.mul.checked(square3,square3)
+  k66:u64 = int.add.checked(k65,k53)
+  square4:u64 = int.shr.checked(k66,k55)
+  k67:u64 = int.mul.checked(square4,square4)
+  k68:u64 = int.add.checked(k67,k53)
+  square5:u64 = int.shr.checked(k68,k55)
+  k69:u64 = int.mul.checked(square5,square5)
+  k70:u64 = int.add.checked(k69,k53)
+  square6:u64 = int.shr.checked(k70,k55)
+  k71:u64 = int.mul.checked(square6,square6)
+  k72:u64 = int.add.checked(k71,k53)
+  pair:u64 = int.shr.checked(k72,k55)
+  k73:u64 = const() {"value":1}
+  k74:bool = compare.le(k73,side)
+  branch k74 equity(distance,square6,pair) immediate(pair)
+block immediate(ex2:u64)
+  k75:u64 = const() {"value":3}
+  k76:u64 = int.mul.checked(k75,ex2)
+  k77:u64 = const() {"value":4}
+  k78:u64 = int.add.checked(k76,k77)
+  k79:u64 = int.shr.checked(k78,k75)
+  k80:u64 = const() {"value":1073741824}
+  k81:u64 = int.sub.checked(k80,k79)
+  k82:u64 = const() {"value":452984832}
+  k83:u64 = const() {"value":4294967296}
+  k84:u64 = int.mul.checked(k82,k83)
+  k85:u64 = int.add.checked(k84,k81)
+  ret(k85)
+block equity(x:u64,z:u64,zz:u64)
+  k86:u64 = int.mul.checked(z,zz)
+  k87:u64 = const() {"value":536870912}
+  k88:u64 = int.add.checked(k86,k87)
+  k89:u64 = const() {"value":30}
+  cube:u64 = int.shr.checked(k88,k89)
+  k90:u64 = int.mul.checked(zz,zz)
+  k91:u64 = int.add.checked(k90,k87)
+  fourth:u64 = int.shr.checked(k91,k89)
+  k92:u64 = int.mul.checked(x,zz)
+  k93:u64 = int.add.checked(k92,k87)
+  k94:u64 = int.shr.checked(k93,k89)
+  k95:u64 = int.mul.checked(x,cube)
+  k96:u64 = int.add.checked(k95,k87)
+  k97:u64 = int.shr.checked(k96,k89)
+  k98:u64 = int.mul.checked(x,fourth)
+  k99:u64 = int.add.checked(k98,k87)
+  k100:u64 = int.shr.checked(k99,k89)
+  k101:u64 = const() {"value":5}
+  k102:u64 = int.mul.checked(k101,zz)
+  k103:u64 = const() {"value":4}
+  k104:u64 = int.mul.checked(k103,k94)
+  k105:u64 = int.add.checked(k102,k104)
+  k106:u64 = int.add.checked(k105,k103)
+  k107:u64 = const() {"value":3}
+  hit:u64 = int.shr.checked(k106,k107)
+  k108:u64 = int.mul.checked(k107,k97)
+  put:u64 = int.add.checked(cube,k108)
+  k109:u64 = const() {"value":203550895}
+  k110:u64 = int.mul.checked(k109,cube)
+  k111:u64 = int.add.checked(k110,k87)
+  k112:u64 = int.shr.checked(k111,k89)
+  k113:u64 = const() {"value":1073741824}
+  k114:u64 = int.add.checked(k113,k112)
+  k115:u64 = const() {"value":283939273}
+  k116:u64 = int.mul.checked(k115,fourth)
+  k117:u64 = int.add.checked(k116,k87)
+  k118:u64 = int.shr.checked(k117,k89)
+  k119:u64 = const() {"value":185177787}
+  k120:u64 = int.mul.checked(k119,k100)
+  k121:u64 = int.add.checked(k120,k87)
+  k122:u64 = int.shr.checked(k121,k89)
+  k123:u64 = int.add.checked(k118,k122)
+  k124:u64 = int.add.checked(k114,k123)
+  k125:u64 = const() {"value":9}
+  k126:u64 = int.mul.checked(k125,k124)
+  k127:u64 = const() {"value":27}
+  k128:u64 = int.mul.checked(k127,put)
+  k129:u64 = int.add.checked(k126,k128)
+  k130:u64 = const() {"value":1561231993}
+  k131:u64 = int.mul.checked(k130,z)
+  k132:u64 = int.add.checked(k131,k87)
+  k133:u64 = int.shr.checked(k132,k89)
+  k134:u64 = int.mul.checked(k125,k133)
+  k135:u64 = int.sub.checked(k129,k134)
+  k136:u64 = const() {"value":32}
+  k137:u64 = int.add.checked(k135,k136)
+  k138:u64 = const() {"value":6}
+  charge:u64 = int.shr.checked(k137,k138)
+  k139:u64 = const() {"value":4294967296}
+  k140:u64 = int.mul.checked(charge,k139)
+  k141:u64 = int.add.checked(k140,hit)
+  ret(k141)
+block invalid()
+  k142:u64 = const() {"value":9223372036854775807}
+  ret(k142)
+end
+fn renewal_mean(b:u64,a:u64,price:u64) -> (u64) effects(trap) entry(entry)
+block entry(b:u64,a:u64,price:u64)
+  k1:u64 = const() {"value":32}
+  k2:u64 = int.shr.checked(price,k1)
+  k3:u64 = const() {"value":4294967296}
+  k4:u64 = int.mul.checked(k2,k3)
+  k5:u64 = int.sub.checked(price,k4)
+  k6:u64 = const() {"value":1073741824}
+  k7:bool = compare.le(b,k6)
+  k8:bool = compare.le(a,k6)
+  k9:bool = bool.and(k7,k8)
+  k10:u64 = const() {"value":603979776}
+  k11:bool = compare.le(k2,k10)
+  k12:bool = bool.and(k9,k11)
+  k13:bool = compare.le(k5,k6)
+  k14:bool = bool.and(k12,k13)
+  branch k14 advance(b,a,k2,k5) invalid()
+block advance(old:u64,ready:u64,pay:u64,prob:u64)
+  k15:u64 = int.mul.checked(ready,prob)
+  k16:u64 = const() {"value":536870912}
+  k17:u64 = int.add.checked(k15,k16)
+  k18:u64 = const() {"value":30}
+  fired:u64 = int.shr.checked(k17,k18)
+  k19:u64 = const() {"value":1073741824}
+  k20:u64 = int.add.checked(k19,ready)
+  k21:u64 = const() {"value":2}
+  k22:u64 = int.mul.checked(k21,fired)
+  k23:u64 = int.sub.checked(k20,k22)
+  k24:u64 = const() {"value":1}
+  k25:u64 = int.add.checked(k23,k24)
+  nexta:u64 = int.shr.checked(k25,k24)
+  k26:u64 = const() {"value":4}
+  k27:u64 = int.mul.checked(k26,old)
+  k28:u64 = const() {"value":16}
+  k29:u64 = int.mul.checked(k28,pay)
+  k30:u64 = int.add.checked(k27,k29)
+  k31:u64 = const() {"value":3}
+  k32:u64 = int.mul.checked(k31,fired)
+  k33:u64 = int.add.checked(k30,k32)
+  k34:u64 = const() {"value":8}
+  k35:u64 = int.add.checked(k33,k34)
+  nextb:u64 = int.shr.checked(k35,k26)
+  k36:u64 = const() {"value":4294967296}
+  k37:u64 = int.mul.checked(nextb,k36)
+  k38:u64 = int.add.checked(k37,nexta)
+  ret(k38)
+block invalid()
+  k39:u64 = const() {"value":9223372036854775807}
+  ret(k39)
+end
+fn renewal_fire(b:u64,r:u64,n:u64,price:u64,counts:u64) -> (u64) effects(trap) entry(entry)
+block entry(b:u64,r:u64,n:u64,price:u64,counts:u64)
+  k1:u64 = const() {"value":32}
+  k2:u64 = int.shr.checked(price,k1)
+  k3:u64 = const() {"value":4294967296}
+  k4:u64 = int.mul.checked(k2,k3)
+  k5:u64 = int.sub.checked(price,k4)
+  k6:u64 = int.shr.checked(counts,k1)
+  k7:u64 = int.mul.checked(k6,k3)
+  k8:u64 = int.sub.checked(counts,k7)
+  k9:u64 = const() {"value":1073741824}
+  k10:bool = compare.le(b,k9)
+  k11:bool = compare.le(r,n)
+  k12:bool = bool.and(k10,k11)
+  k13:u64 = const() {"value":1}
+  k14:bool = compare.le(k13,n)
+  k15:bool = bool.and(k12,k14)
+  k16:u64 = const() {"value":8192}
+  k17:bool = compare.le(n,k16)
+  k18:bool = bool.and(k15,k17)
+  k19:u64 = const() {"value":603979776}
+  k20:bool = compare.le(k2,k19)
+  k21:bool = bool.and(k18,k20)
+  k22:bool = compare.le(k5,k9)
+  k23:bool = bool.and(k21,k22)
+  k24:bool = compare.le(k6,r)
+  k25:bool = bool.and(k23,k24)
+  k26:bool = compare.le(k8,n)
+  k27:bool = bool.and(k25,k26)
+  branch k27 capacity(b,r,n,k2,k6,k8) invalid()
+block capacity(x:u64,active:u64,total:u64,fee:u64,hit:u64,release:u64)
+  k28:u64 = int.sub.checked(total,active)
+  k29:bool = compare.le(release,k28)
+  branch k29 advance(x,active,total,fee,hit,release) invalid()
+block advance(old:u64,ready:u64,group:u64,pay:u64,events:u64,free:u64)
+  k30:u64 = int.sub.checked(ready,events)
+  nextcount:u64 = int.add.checked(k30,free)
+  k31:u64 = const() {"value":1073741824}
+  k32:u64 = int.mul.checked(events,k31)
+  k33:u64 = const() {"value":1}
+  k34:u64 = int.shr.checked(group,k33)
+  k35:u64 = int.add.checked(k32,k34)
+  fraction:u64 = int.div.checked(k35,group)
+  k36:u64 = const() {"value":4}
+  k37:u64 = int.mul.checked(k36,old)
+  k38:u64 = const() {"value":16}
+  k39:u64 = int.mul.checked(k38,pay)
+  k40:u64 = int.add.checked(k37,k39)
+  k41:u64 = const() {"value":3}
+  k42:u64 = int.mul.checked(k41,fraction)
+  k43:u64 = int.add.checked(k40,k42)
+  k44:u64 = const() {"value":8}
+  k45:u64 = int.add.checked(k43,k44)
+  nextb:u64 = int.shr.checked(k45,k36)
+  k46:u64 = const() {"value":4294967296}
+  k47:u64 = int.mul.checked(nextb,k46)
+  k48:u64 = int.add.checked(k47,nextcount)
+  ret(k48)
+block invalid()
+  k49:u64 = const() {"value":9223372036854775807}
+  ret(k49)
+end
