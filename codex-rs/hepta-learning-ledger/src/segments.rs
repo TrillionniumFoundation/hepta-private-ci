@@ -252,7 +252,7 @@ impl SegmentedLedger {
         if expected.sequence == self.predecessor.sequence {
             return Err(DurableLedgerError::InvalidAnchor);
         }
-        let footer = segment_codec::footer(self.binding, self.index, expected);
+        let footer = segment_codec::footer(self.binding, self.index, expected)?;
         self.poisoned = true;
         if self.active.seek(SeekFrom::End(0))? != self.length {
             return Err(DurableLedgerError::Corrupt);

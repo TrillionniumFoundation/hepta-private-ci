@@ -20,11 +20,13 @@ use crate::LedgerEvent;
 use crate::LedgerRecord;
 use crate::LedgerSnapshot;
 use crate::durable_codec::FRAME_OVERHEAD;
+#[cfg(not(feature = "hia-native"))]
 use crate::durable_codec::MAX_EVENT;
 use crate::durable_codec::decode_event;
 use crate::durable_codec::encode_frame;
 use crate::durable_lock::LockedFile;
 
+#[cfg(not(feature = "hia-native"))]
 const MAGIC: &[u8; 8] = b"HEPTLR01";
 const HEADER: usize = 72;
 const MAX_RECORDS: usize = 8192;
@@ -61,6 +63,9 @@ pub enum DurableLedgerError {
     IncompleteTail,
     UnwitnessedTail,
     Corrupt,
+    /// The admitted native codec violated its byte/return contract.
+    #[cfg(feature = "hia-native")]
+    NativeBoundary,
     Conflict,
     Capacity,
     Indeterminate,
@@ -108,10 +113,16 @@ impl DurableLedger {
         if file.metadata()?.len() != 0 {
             return Err(DurableLedgerError::AlreadyInitialized);
         }
-        let mut header = MAGIC.to_vec();
-        header.extend_from_slice(binding.as_array());
-        let digest = Digest32::of_bytes(&header);
-        header.extend_from_slice(digest.as_array());
+        #[cfg(feature = "hia-native")]
+        let header = crate::durable_codec::header_v1(binding)?;
+        #[cfg(not(feature = "hia-native"))]
+        let header = {
+            let mut header = MAGIC.to_vec();
+            header.extend_from_slice(binding.as_array());
+            let digest = Digest32::of_bytes(&header);
+            header.extend_from_slice(digest.as_array());
+            header
+        };
         file.seek(SeekFrom::Start(0))?;
         file.write_all(&header)
             .and_then(|()| file.sync_all())
@@ -325,11 +336,16 @@ fn replay_frames(
     file.seek(SeekFrom::Start(0))?;
     let mut header = [0; HEADER];
     file.read_exact(&mut header)?;
-    if &header[..8] != MAGIC || Digest32::of_bytes(&header[..40]).as_array() != &header[40..] {
-        return Err(DurableLedgerError::Corrupt);
-    }
-    if &header[8..40] != binding.as_array() {
-        return Err(DurableLedgerError::BindingMismatch);
+    #[cfg(feature = "hia-native")]
+    crate::durable_codec::validate_header_v1(binding, &header)?;
+    #[cfg(not(feature = "hia-native"))]
+    {
+        if &header[..8] != MAGIC || Digest32::of_bytes(&header[..40]).as_array() != &header[40..] {
+            return Err(DurableLedgerError::Corrupt);
+        }
+        if &header[8..40] != binding.as_array() {
+            return Err(DurableLedgerError::BindingMismatch);
+        }
     }
     let mut core = LearningLedger::new();
     let mut cursor = HEADER as u64;
@@ -339,19 +355,25 @@ fn replay_frames(
         }
         let mut prefix = [0; 8];
         file.read_exact(&mut prefix)?;
-        let size = u32::from_be_bytes(
-            prefix[..4]
-                .try_into()
-                .map_err(|_| DurableLedgerError::Corrupt)?,
-        );
-        let complement = u32::from_be_bytes(
-            prefix[4..]
-                .try_into()
-                .map_err(|_| DurableLedgerError::Corrupt)?,
-        );
-        if size != !complement || size == 0 || size as usize > MAX_EVENT {
-            return Err(DurableLedgerError::Corrupt);
-        }
+        #[cfg(feature = "hia-native")]
+        let size = crate::durable_codec::frame_size(&prefix, false)?;
+        #[cfg(not(feature = "hia-native"))]
+        let size = {
+            let size = u32::from_be_bytes(
+                prefix[..4]
+                    .try_into()
+                    .map_err(|_| DurableLedgerError::Corrupt)?,
+            );
+            let complement = u32::from_be_bytes(
+                prefix[4..]
+                    .try_into()
+                    .map_err(|_| DurableLedgerError::Corrupt)?,
+            );
+            if size != !complement || size == 0 || size as usize > MAX_EVENT {
+                return Err(DurableLedgerError::Corrupt);
+            }
+            size
+        };
         let total = size as usize + FRAME_OVERHEAD;
         if length - cursor < total as u64 {
             break;
@@ -362,7 +384,12 @@ fn replay_frames(
         let mut frame = vec![0; total];
         frame[..8].copy_from_slice(&prefix);
         file.read_exact(&mut frame[8..])?;
-        if Digest32::of_bytes(&frame[..total - 32]).as_array() != &frame[total - 32..] {
+        #[cfg(feature = "hia-native")]
+        let checksum_matches = crate::durable_codec::checksum_matches(&frame)?;
+        #[cfg(not(feature = "hia-native"))]
+        let checksum_matches =
+            Digest32::of_bytes(&frame[..total - 32]).as_array() == &frame[total - 32..];
+        if !checksum_matches {
             return Err(DurableLedgerError::Corrupt);
         }
         let event = decode_event(&frame[48..48 + size as usize])?;

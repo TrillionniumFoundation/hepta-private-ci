@@ -1,0 +1,70 @@
+const MAX_CANDIDATES: usize = 4_096;
+const MAX_SELECTED: usize = 128;
+const MAX_BUDGET: u64 = 1_000_000;
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct PromptCandidate {
+    pub candidate_id: StableId,
+    pub factor_id: StableId,
+    pub realization_id: StableId,
+    pub admitted: bool,
+    pub legal: bool,
+    pub expected_gain: FixedQ32,
+    pub cost: u64,
+    pub registry_digest: Digest32,
+    pub support_digest: Digest32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct OptimizationRequest {
+    pub decision_id: StableId,
+    pub objective_digest: Digest32,
+    pub registry_snapshot_digest: Digest32,
+    pub budget: u64,
+    pub maximum_selected: usize,
+    pub candidates: Vec<PromptCandidate>,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum CandidateDisposition {
+    Selected,
+    NotAdmitted,
+    Illegal,
+    NonPositiveGain,
+    OverBudget,
+    SelectionLimit,
+    GraphConflict,
+    GraphSubstitute,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CandidateDecision {
+    pub candidate_id: StableId,
+    pub disposition: CandidateDisposition,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct PromptPortfolioReceipt {
+    pub decision_id: StableId,
+    pub selected: Vec<StableId>,
+    pub decisions: Vec<CandidateDecision>,
+    pub total_cost: u64,
+    pub total_expected_gain: FixedQ32,
+    pub unspent_budget: u64,
+    pub marginal_excluded_gain: FixedQ32,
+    pub receipt_digest: Digest32,
+    pub authority: AuthorityPosture,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum Error {
+    CandidateLimitExceeded,
+    SelectionLimitExceeded,
+    BudgetLimitExceeded,
+    DuplicateCandidate(String),
+    EmptyDigest(&'static str),
+    ZeroCost(String),
+    RegistrySnapshotMismatch(String),
+    Arithmetic,
+    FactorGraph(String),
+}

@@ -1,0 +1,206 @@
+{
+  "schema": "codex.hia.objective-feasibility-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_objective_feasibility",
+  "source_path": "hia/objective_feasibility.hepta",
+  "original_revision": "7ba7163d0fe4ff23a81fd524befe83e218017133",
+  "original_manifest": "hia/tests/fixtures/objective_original.manifest.json",
+  "original_manifest_sha256": "7a1ca2acbea90560f2a0300eba4f12366773b15f39d4ded9540c5cfb0ee66485",
+  "scope": "Complete pure logic of check_feasibility_v1: registration/atom validation, hard-atom canonical order, scalar/enum/action/identity solving and inclusion-minimal conflict search. Host retains Instant, public max_calls checks, object encoding/decoding and receipt construction.",
+  "excluded": [
+    "JSON source/profile/protocol parsing and encoding",
+    "authenticated admission, freshness and deadline rules",
+    "Notes/Calculator source/profile encoders",
+    "remaining compiler action/replay normalization and SHA-256 receipts"
+  ],
+  "limits": {
+    "max_axes": 256,
+    "max_atoms": 256,
+    "max_evidence": 256,
+    "max_enum_values": 128,
+    "max_dictionary_ids": 67840,
+    "max_value_ids": 65536,
+    "max_source_bytes": 446848,
+    "workspace_bytes": 32768,
+    "output_bytes": 10304,
+    "atom_lexical_slot_bytes": 256,
+    "source_header_bytes": 128,
+    "axis_record_bytes": 64,
+    "atom_record_bytes": 128,
+    "list_id_bytes": 4
+  },
+  "bounds_proof": {
+    "public_source": "codex-rs/hepta-objective/src/feasibility.rs::validate",
+    "typed_identifiers": "codex-rs/hepta-types/src/identity.rs: StableId uses at most 128 UTF-8 bytes",
+    "count_overflow": "If atoms, registry.axes or evidence_sources exceeds 256, transmit only the 128-byte header with exact declared counts. Native returns original Unsupported('pilot count bound'), including with a zero clock/call budget.",
+    "large_enum": "Each enum set carries its exact declared count and at most its first 128 original members. A larger registered enum or atom set is rejected at its original validation position before any discarded member could affect a result. Never convert these original Unsupported cases into NativeBoundary.",
+    "dictionaries": "Equality handles are interned in encounter order. At most 256*(3+128) + 256*(5+128) + 256 = 67840 identifiers; assigning handles does not rank or sort semantic keys. Record each exact identifier byte length. Only atom.id/atom.axis need lexical bytes; preserve both in 256-byte per-atom slots.",
+    "source": "128 + 256*64 + 256*128 + 256*8 + align8(67840) + align8(65536*4) + 256*256 = 446848 bytes. Both alignment maxima are already multiples of eight.",
+    "workspace": "256 control bytes + 256*32 mutable-domain bytes + 256*32 atom mapping/mask bytes + 256*8 core-index bytes = 18688 <=32768 bytes.",
+    "output": "64-byte reply header + max(256*32 domain rows,256*8 atom indices) <=8256 bytes; 10304 bytes is the fixed caller capacity, also bounding their disjoint sum.",
+    "numerics": "Preserve complete signed i64 Q32 raw bounds and unsigned u64 generations. This kernel compares values without changing scale, rounding, overflow, or floating-point semantics."
+  },
+  "input": {
+    "source_header_bytes": 128,
+    "header_words_le_u64": [
+      "protocol=1",
+      "declared axes",
+      "declared atoms",
+      "declared evidence sources",
+      "identifier count",
+      "packed value-handle count",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "schema_digest_bytes": [
+      64,
+      96
+    ],
+    "header_reserved_bytes": [
+      96,
+      128
+    ],
+    "layout": [
+      "128-byte header",
+      "64-byte axis records, original BTreeMap iteration order",
+      "128-byte atom records, original caller order",
+      "u64 evidence handles, original BTreeSet order",
+      "one u8 exact byte length per identifier, zero padding to eight bytes",
+      "u32 enum-value handles in original set order, zero padding to eight bytes",
+      "256 lexical bytes per atom: 128-byte id slot then 128-byte axis slot, each zero padded after its exact length"
+    ],
+    "axis_words": [
+      "id handle",
+      "unit handle",
+      "domain tag",
+      "a",
+      "b",
+      "declared value count",
+      "value list start index",
+      "reserved=0"
+    ],
+    "domain_tags": {
+      "0": "Scalar(a=i64 lower raw,b=i64 upper raw)",
+      "1": "Enumeration(value list)",
+      "2": "Action",
+      "3": "ImmutableIdentity::Scope(a=handle)",
+      "4": "ImmutableIdentity::Generation(a=u64)"
+    },
+    "atom_words": [
+      "id handle",
+      "precedence 0..3=hard Constitutional/Principal/Environment/Task, 4=Soft",
+      "axis handle",
+      "unit handle",
+      "evidence handle",
+      "predicate tag",
+      "a",
+      "b",
+      "declared value count",
+      "value list start index",
+      "terminality 0=Intermediate,1=Terminal",
+      "reserved=0"
+    ],
+    "atom_origin_digest_bytes": [
+      96,
+      128
+    ],
+    "predicate_tags": {
+      "0": "ScalarInterval(a=i64 lower raw,b=i64 upper raw)",
+      "1": "Include(value list)",
+      "2": "Exclude(value list)",
+      "3": "RequireAction",
+      "4": "ForbidAction",
+      "5": "Implies(a=target axis handle)",
+      "6": "IdentityEqual::Scope(a=handle)",
+      "7": "IdentityEqual::Generation(a=u64)",
+      "8": "Unsupported(a=original StableId handle)"
+    },
+    "handles": "Collision-free equality identities, 0..identifier_count. No precomputed domain result, subset, closure, feasibility bit, conflict core or semantic rank is sent.",
+    "lexical_order": "The kernel compares preserved original atom axis/id UTF-8 bytes and lengths. Rust does not sort atoms or choose their canonical precedence order.",
+    "workspace": "Exactly32768 bytes, privately owned by one invocation sequence. Initial phase word at offset0 is zero; all other initial bytes may be arbitrary. Later calls use the exact workspace returned by the immediately preceding call and the same immutable source. No external I/O or shared state.",
+    "output_capacity_bytes": 10304
+  },
+  "workspace": {
+    "control_range": [
+      0,
+      256
+    ],
+    "domain_rows_range": [
+      256,
+      8448
+    ],
+    "atom_mapping_rows_range": [
+      8448,
+      16640
+    ],
+    "core_indices_range": [
+      16640,
+      18688
+    ],
+    "phases": {
+      "0": "initialize and validate",
+      "1": "perform exactly one oracle solve",
+      "2": "commit its domain result and advance native minimization",
+      "3": "finished; further calls rejected"
+    },
+    "failure_binding": "A continuation validates phase, magic, source length/count binding, counter and bounded state indices before writes. This private continuation is not an external authorization token or persistent wire format."
+  },
+  "output": {
+    "header_words_le_u64": [
+      "protocol=1",
+      "status",
+      "unsupported reason or0",
+      "oracle call counter",
+      "declared axes",
+      "declared atoms",
+      "payload item count",
+      "source byte length"
+    ],
+    "status": {
+      "0": "NeedOracle: validated/continued, empty payload",
+      "1": "OracleComplete: solve finished, empty payload; host checks elapsed time before native commit",
+      "2": "Feasible: one32-byte row per axis",
+      "3": "Infeasible: original atom indices in canonical core order",
+      "4": "Unsupported: original atom indices in original error's exact order"
+    },
+    "domain_rows": "Four LE u64 words. Scalar: signed raw lower/upper,0,0. Enum: retained-bit masks low/high,0,0. Action: required0/1,unforced0/1,0,0. Scope/Generation: unchanged original identity value,0,0,0.",
+    "indices": "LE u64 original atom indices; no IDs synthesized, dropped or rewritten.",
+    "unsupported_reasons": {
+      "1": "pilot count bound",
+      "2": "invalid registered interval",
+      "3": "invalid registered enum",
+      "4": "invalid registered profile",
+      "5": "duplicate atom identity",
+      "6": "enum atom count bound",
+      "7": "pilot payload bound",
+      "8": "unregistered or unsupported atom"
+    }
+  },
+  "timing": [
+    "Start Instant before input encoding/validation, preserving original begin-before-validate semantics.",
+    "Initialization returns Unsupported or NeedOracle; Unsupported retains precedence over exhausted clock/call budgets.",
+    "Before every NeedOracle solve, host checks oracle_calls >= min(max_calls,257), then elapsed >= wall_time with original short circuit order.",
+    "Increment public oracle_calls and call the native solve phase exactly once.",
+    "After OracleComplete, host checks elapsed >= wall_time before permitting the separate native commit/minimization phase.",
+    "Native commit returns next NeedOracle or the final domain outcome. Host never selects or removes a core atom.",
+    "After the final native outcome and object decoding, compute elapsed and preserve the original final exhaustion override for non-Unsupported outcomes. NativeBoundary remains a distinct failure."
+  ],
+  "priority": [
+    "buffer extents and source/workspace protocol",
+    "complete bounded structural framing",
+    "fixed output capacity",
+    "original logical validation order",
+    "native canonicalization",
+    "host-controlled oracle budget and clock checks around each native solve",
+    "native minimal-core commit/advance"
+  ],
+  "mutation": "ABI-invalid and insufficient-output returns write no buffer. Normal replies preserve source and output beyond the returned width. Workspace is private mutable state; only its32768-byte extent can change.",
+  "return": {
+    "4294967294": "output capacity below10304 after valid ABI framing",
+    "64..8256": "normal reply width determined exactly by status/item count",
+    "4294967295": "invalid buffer extent, source framing, or continuation state"
+  },
+  "native_boundary": "Bridge failure, malformed reply/status/count/index/counter, illegal phase transition or invalid returned domain shape becomes explicit NativeBoundary; never a Rust solver fallback or an Unsupported/Feasible substitute.",
+  "source_sha256": "acb9486915c746077ba782952d6d09c73701e6a1b2e66dbfb96d36a8b8c037e6",
+  "source_bytes": 106602
+}

@@ -158,6 +158,26 @@ impl AgentdClient {
         }
     }
 
+    /// Capture an observation from this spawn's verified production owner.
+    /// The caller must retain/authenticate it outside the candidate database.
+    pub async fn production_writer_recovery_snapshot(
+        &self,
+    ) -> Result<crate::ProductionWriterRecoverySnapshotV1, AgentdError> {
+        match self
+            .send(AgentdRequest {
+                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+                request_id: self.request_id(),
+                spawn_generation: self.spawn_generation,
+                method: crate::AgentdMethod::ProductionWriterRecoverySnapshot,
+            })
+            .await?
+            .payload
+        {
+            AgentdPayload::ProductionWriterRecoverySnapshot(snapshot) => Ok(snapshot),
+            payload => unexpected(payload),
+        }
+    }
+
     /// Read verified context through this exact generation's canonical owner.
     pub async fn cognitive_context(
         &self,

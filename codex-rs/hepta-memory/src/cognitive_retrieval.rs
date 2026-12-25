@@ -32,6 +32,9 @@ use crate::cognitive_store::unavailable;
 
 #[path = "cognitive_retrieval_observation.rs"]
 mod observation;
+#[cfg(feature = "hia-native")]
+#[path = "cognitive_retrieval_rank_native.rs"]
+mod rank_native;
 use observation::ChannelOutput;
 pub use observation::ObservedRetrievalCandidate;
 pub use observation::RetrievalChannelObservation;
@@ -785,7 +788,7 @@ impl CognitiveStore {
         generations: &mut RetrievalGenerations,
         now: i64,
     ) -> Result<ChannelOutput<MemoryKey>, CognitiveStoreError> {
-        self.relation_channel_tx(transaction, seeds, generations, now, None)
+        self.relation_channel_tx(transaction, seeds, generations, now, /*semantic*/ None)
             .await
     }
 
@@ -1113,6 +1116,7 @@ fn bounded_fts_query(query: &str) -> Option<String> {
     (!terms.is_empty()).then(|| terms.into_iter().collect::<Vec<_>>().join(" OR "))
 }
 
+#[cfg(any(test, not(feature = "hia-native")))]
 fn add_rrf_channel(
     ranked: &mut BTreeMap<MemoryKey, AggregatedRank>,
     channel: &[MemoryKey],

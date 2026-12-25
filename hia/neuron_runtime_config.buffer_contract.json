@@ -1,0 +1,63 @@
+{
+  "schema": "codex.hia.neuron-runtime-config-buffer-contract.v1",
+  "module": "neuron_runtime_config",
+  "semantic_reference": "71ffe9546a962211e400b0b66f8dffdfada5f4c9:codex-rs/hepta-neuron/src/runtime_types.rs::NeuronRuntimeConfigV1::validate_native numeric predicate",
+  "source_bytes": 7041,
+  "source_sha256": "90263b86e95344e2bcc2d1097f320082158ed01d7232088f5f2db15de63e2bc2",
+  "request": {
+    "bytes": 96,
+    "endian": "little",
+    "words": [
+      "schema=1",
+      "state_width:usize/u64",
+      "native_width:usize/u64",
+      "input_feature_dimension:usize/u64",
+      "modulator_dimension:usize/u64",
+      "p95_latency_micros:u64",
+      "p99_latency_micros:u64",
+      "transient_allocation_bytes:u64",
+      "checkpoint_bytes:u64",
+      "write_amplification_ppm:u32",
+      "reserved=0",
+      "reserved=0"
+    ]
+  },
+  "reply": {
+    "bytes": 128,
+    "words": [
+      "schema=1",
+      "status",
+      "echo request word 1",
+      "echo request word 2",
+      "echo request word 3",
+      "echo request word 4",
+      "echo request word 5",
+      "echo request word 6",
+      "echo request word 7",
+      "echo request word 8",
+      "echo request word 9",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0"
+    ]
+  },
+  "statuses": {
+    "0": "numeric configuration predicate is false (valid)",
+    "1": "numeric configuration predicate is true (original InvalidConfig at its existing caller)"
+  },
+  "scope": "Complete existing numeric predicate only. Full usize/u64 and u32 fields; state width equality without an added width bound; feature range 1..512; modulators 1..8; positive p95, p99 >= p95; nonzero allocation/checkpoint budgets; amplification 1000000..4000000 inclusive. No rounding, arithmetic scaling or allocation. Original digest checks, binding/native.digest fallible precedence and later calibration validation remain in place.",
+  "error_order": [
+    "original EmptyDigest checks",
+    "original binding and native.digest guards",
+    "numeric InvalidConfig",
+    "original calibration validation"
+  ],
+  "abi_rejection": {
+    "4294967295": "invalid shape/header/u32 field/workspace",
+    "4294967294": "valid request with output shorter than 128 bytes",
+    "output_unchanged": true
+  },
+  "workspace_bytes": 0
+}

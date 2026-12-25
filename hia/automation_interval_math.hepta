@@ -1,0 +1,220 @@
+hia-asm.v1 hepta.hia.program.v9 codex_automation_interval_math
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  source_size:usize = buffer.len(source)
+  workspace_size:usize = buffer.len(workspace)
+  request_size:usize = const() {"value":64}
+  zero_size:usize = const() {"value":0}
+  source_exact:bool = compare.eq(source_size,request_size)
+  workspace_empty:bool = compare.eq(workspace_size,zero_size)
+  shape_valid:bool = bool.and(source_exact,workspace_empty)
+  branch shape_valid header(source,output) invalid()
+block header(header_source:readbuf,header_output:mutbuf)
+  schema_at:usize = const() {"value":0}
+  step_at:usize = const() {"value":8}
+  first_at:usize = const() {"value":16}
+  interval_at:usize = const() {"value":24}
+  now_at:usize = const() {"value":32}
+  maximum_at:usize = const() {"value":40}
+  unused_at:usize = const() {"value":48}
+  reserved_at:usize = const() {"value":56}
+  schema:u64 = buffer.load.u64.le(header_source,schema_at)
+  step:u64 = buffer.load.u64.le(header_source,step_at)
+  first:u64 = buffer.load.u64.le(header_source,first_at)
+  interval:u64 = buffer.load.u64.le(header_source,interval_at)
+  now:u64 = buffer.load.u64.le(header_source,now_at)
+  maximum:u64 = buffer.load.u64.le(header_source,maximum_at)
+  unused:u64 = buffer.load.u64.le(header_source,unused_at)
+  reserved:u64 = buffer.load.u64.le(header_source,reserved_at)
+  schema_one:u64 = const() {"value":1}
+  reserved_zero:u64 = const() {"value":0}
+  schema_valid:bool = compare.eq(schema,schema_one)
+  reserved_valid:bool = compare.eq(reserved,reserved_zero)
+  arguments_valid:bool = call(step,now,maximum,unused) {"function":"valid_arguments"}
+  header_valid:bool = bool.and(schema_valid,reserved_valid)
+  all_valid:bool = bool.and(header_valid,arguments_valid)
+  branch all_valid capacity(header_output,step,first,interval,now,maximum) invalid()
+block capacity(capacity_output:mutbuf,capacity_step:u64,capacity_first:u64,capacity_interval:u64,capacity_now:u64,capacity_maximum:u64)
+  available:usize = buffer.len(capacity_output)
+  reply_size:usize = const() {"value":80}
+  enough:bool = compare.ge(available,reply_size)
+  branch enough evaluate(capacity_output,capacity_step,capacity_first,capacity_interval,capacity_now,capacity_maximum) short()
+block evaluate(evaluate_output:mutbuf,evaluate_step:u64,evaluate_first:u64,evaluate_interval:u64,evaluate_now:u64,evaluate_maximum:u64)
+  written:u32 = call(evaluate_output,evaluate_step,evaluate_first,evaluate_interval,evaluate_now,evaluate_maximum) {"function":"calculate"}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn valid_arguments(step:u64,now:u64,maximum:u64,unused:u64) -> (bool) effects() entry(entry)
+block entry(step:u64,now:u64,maximum:u64,unused:u64)
+  one:u64 = const() {"value":1}
+  four:u64 = const() {"value":4}
+  zero:u64 = const() {"value":0}
+  u16_maximum:u64 = const() {"value":65535}
+  lower:bool = compare.ge(step,one)
+  upper:bool = compare.le(step,four)
+  known_step:bool = bool.and(lower,upper)
+  is_baseline:bool = compare.eq(step,one)
+  is_catch_up:bool = compare.eq(step,four)
+  now_zero:bool = compare.eq(now,zero)
+  maximum_zero:bool = compare.eq(maximum,zero)
+  unused_zero:bool = compare.eq(unused,zero)
+  maximum_fits:bool = compare.le(maximum,u16_maximum)
+  now_valid:bool = select(is_baseline,now_zero,known_step)
+  maximum_valid:bool = select(is_catch_up,maximum_fits,maximum_zero)
+  fields_valid:bool = bool.and(now_valid,maximum_valid)
+  tail_valid:bool = bool.and(unused_zero,fields_valid)
+  valid:bool = bool.and(known_step,tail_valid)
+  ret(valid)
+end
+fn calculate(output:mutbuf,step:u64,first:u64,interval:u64,now:u64,maximum:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(output:mutbuf,step:u64,first:u64,interval:u64,now:u64,maximum:u64)
+  one:u64 = const() {"value":1}
+  is_baseline:bool = compare.eq(step,one)
+  branch is_baseline baseline(output,first,interval) other(output,step,first,interval,now,maximum)
+block baseline(baseline_output:mutbuf,baseline_first:u64,baseline_interval:u64)
+  baseline_written:u32 = call(baseline_output,baseline_first,baseline_interval) {"function":"calculate_baseline"}
+  ret(baseline_written)
+block other(other_output:mutbuf,other_step:u64,other_first:u64,other_interval:u64,other_now:u64,other_maximum:u64)
+  four:u64 = const() {"value":4}
+  is_catch_up:bool = compare.eq(other_step,four)
+  branch is_catch_up catch_up(other_output,other_first,other_interval,other_now,other_maximum) aligned(other_output,other_step,other_first,other_interval,other_now)
+block catch_up(catch_output:mutbuf,catch_first:u64,catch_interval:u64,catch_now:u64,catch_maximum:u64)
+  catch_written:u32 = call(catch_output,catch_first,catch_interval,catch_now,catch_maximum) {"function":"calculate_catch_up"}
+  ret(catch_written)
+block aligned(aligned_output:mutbuf,aligned_step:u64,aligned_first:u64,aligned_interval:u64,aligned_now:u64)
+  aligned_written:u32 = call(aligned_output,aligned_step,aligned_first,aligned_interval,aligned_now) {"function":"calculate_aligned"}
+  ret(aligned_written)
+end
+fn calculate_baseline(output:mutbuf,first:u64,interval:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(output:mutbuf,first:u64,interval:u64)
+  sum:u64 = int.add.wrap(first,interval)
+  fits:bool = compare.ge(sum,first)
+  branch fits success(output,first,interval,sum) overflow(output,first,interval)
+block success(success_output:mutbuf,success_first:u64,success_interval:u64,success_value:u64)
+  success_step:u64 = const() {"value":1}
+  success_zero:u64 = const() {"value":0}
+  success_written:u32 = call(success_output,success_step,success_first,success_interval,success_zero,success_zero,success_zero,success_value) {"function":"reply"}
+  ret(success_written)
+block overflow(overflow_output:mutbuf,overflow_first:u64,overflow_interval:u64)
+  overflow_step:u64 = const() {"value":1}
+  overflow_zero:u64 = const() {"value":0}
+  overflow_status:u64 = const() {"value":1}
+  overflow_written:u32 = call(overflow_output,overflow_step,overflow_first,overflow_interval,overflow_zero,overflow_zero,overflow_status,overflow_zero) {"function":"reply"}
+  ret(overflow_written)
+end
+fn calculate_aligned(output:mutbuf,step:u64,baseline:u64,interval:u64,now:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(output:mutbuf,step:u64,baseline:u64,interval:u64,now:u64)
+  future:bool = compare.gt(baseline,now)
+  branch future success(output,step,baseline,interval,now,baseline) divisor(output,step,baseline,interval,now)
+block divisor(divisor_output:mutbuf,divisor_step:u64,divisor_baseline:u64,divisor_interval:u64,divisor_now:u64)
+  divisor_zero:u64 = const() {"value":0}
+  nonzero:bool = compare.ne(divisor_interval,divisor_zero)
+  branch nonzero quotient(divisor_output,divisor_step,divisor_baseline,divisor_interval,divisor_now) division_by_zero(divisor_output,divisor_step,divisor_baseline,divisor_interval,divisor_now)
+block quotient(quotient_output:mutbuf,quotient_step:u64,quotient_baseline:u64,quotient_interval:u64,quotient_now:u64)
+  elapsed:u64 = int.sub.checked(quotient_now,quotient_baseline)
+  missed:u64 = int.div.checked(elapsed,quotient_interval)
+  strict_step:u64 = const() {"value":2}
+  strict:bool = compare.eq(quotient_step,strict_step)
+  branch strict increment(quotient_output,quotient_step,quotient_baseline,quotient_interval,quotient_now,missed) product_guard(quotient_output,quotient_step,quotient_baseline,quotient_interval,quotient_now,missed)
+block increment(increment_output:mutbuf,increment_step:u64,increment_baseline:u64,increment_interval:u64,increment_now:u64,increment_missed:u64)
+  count_maximum:u64 = const() {"value":18446744073709551615}
+  count_fits:bool = compare.lt(increment_missed,count_maximum)
+  branch count_fits increment_value(increment_output,increment_step,increment_baseline,increment_interval,increment_now,increment_missed) invalid_arithmetic(increment_output,increment_step,increment_baseline,increment_interval,increment_now)
+block increment_value(value_output:mutbuf,value_step:u64,value_baseline:u64,value_interval:u64,value_now:u64,value_missed:u64)
+  increment_one:u64 = const() {"value":1}
+  intervals:u64 = int.add.checked(value_missed,increment_one)
+  jump product_guard(value_output,value_step,value_baseline,value_interval,value_now,intervals)
+block product_guard(product_output:mutbuf,product_step:u64,product_baseline:u64,product_interval:u64,product_now:u64,product_count:u64)
+  product_maximum:u64 = const() {"value":18446744073709551615}
+  count_limit:u64 = int.div.checked(product_maximum,product_interval)
+  product_fits:bool = compare.le(product_count,count_limit)
+  branch product_fits sum_guard(product_output,product_step,product_baseline,product_interval,product_now,product_count) invalid_arithmetic(product_output,product_step,product_baseline,product_interval,product_now)
+block sum_guard(sum_output:mutbuf,sum_step:u64,sum_baseline:u64,sum_interval:u64,sum_now:u64,sum_count:u64)
+  delta:u64 = int.mul.checked(sum_count,sum_interval)
+  sum_maximum:u64 = const() {"value":18446744073709551615}
+  headroom:u64 = int.sub.checked(sum_maximum,sum_baseline)
+  sum_fits:bool = compare.le(delta,headroom)
+  branch sum_fits sum_value(sum_output,sum_step,sum_baseline,sum_interval,sum_now,delta) invalid_arithmetic(sum_output,sum_step,sum_baseline,sum_interval,sum_now)
+block sum_value(result_output:mutbuf,result_step:u64,result_baseline:u64,result_interval:u64,result_now:u64,result_delta:u64)
+  result_value:u64 = int.add.checked(result_baseline,result_delta)
+  jump success(result_output,result_step,result_baseline,result_interval,result_now,result_value)
+block success(success_output:mutbuf,success_step:u64,success_baseline:u64,success_interval:u64,success_now:u64,success_value:u64)
+  success_zero:u64 = const() {"value":0}
+  success_written:u32 = call(success_output,success_step,success_baseline,success_interval,success_now,success_zero,success_zero,success_value) {"function":"reply"}
+  ret(success_written)
+block invalid_arithmetic(invalid_output:mutbuf,invalid_step:u64,invalid_baseline:u64,invalid_interval:u64,invalid_now:u64)
+  invalid_status:u64 = const() {"value":1}
+  invalid_zero:u64 = const() {"value":0}
+  invalid_written:u32 = call(invalid_output,invalid_step,invalid_baseline,invalid_interval,invalid_now,invalid_zero,invalid_status,invalid_zero) {"function":"reply"}
+  ret(invalid_written)
+block division_by_zero(division_output:mutbuf,division_step:u64,division_baseline:u64,division_interval:u64,division_now:u64)
+  division_status:u64 = const() {"value":2}
+  division_zero:u64 = const() {"value":0}
+  division_written:u32 = call(division_output,division_step,division_baseline,division_interval,division_now,division_zero,division_status,division_zero) {"function":"reply"}
+  ret(division_written)
+end
+fn calculate_catch_up(output:mutbuf,baseline:u64,interval:u64,now:u64,maximum:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(output:mutbuf,baseline:u64,interval:u64,now:u64,maximum:u64)
+  ordered:bool = compare.ge(now,baseline)
+  branch ordered divisor(output,baseline,interval,now,maximum) invalid_arithmetic(output,baseline,interval,now,maximum)
+block divisor(divisor_output:mutbuf,divisor_baseline:u64,divisor_interval:u64,divisor_now:u64,divisor_maximum:u64)
+  divisor_zero:u64 = const() {"value":0}
+  divisor_valid:bool = compare.ne(divisor_interval,divisor_zero)
+  branch divisor_valid count(divisor_output,divisor_baseline,divisor_interval,divisor_now,divisor_maximum) invalid_arithmetic(divisor_output,divisor_baseline,divisor_interval,divisor_now,divisor_maximum)
+block count(count_output:mutbuf,count_baseline:u64,count_interval:u64,count_now:u64,count_maximum:u64)
+  elapsed:u64 = int.sub.checked(count_now,count_baseline)
+  quotient:u64 = int.div.checked(elapsed,count_interval)
+  u64_maximum:u64 = const() {"value":18446744073709551615}
+  count_fits:bool = compare.lt(quotient,u64_maximum)
+  branch count_fits remaining(count_output,count_baseline,count_interval,count_now,count_maximum,quotient) invalid_arithmetic(count_output,count_baseline,count_interval,count_now,count_maximum)
+block remaining(remaining_output:mutbuf,remaining_baseline:u64,remaining_interval:u64,remaining_now:u64,remaining_maximum:u64,remaining_quotient:u64)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  overdue:u64 = int.add.checked(remaining_quotient,one)
+  below_limit:bool = compare.lt(overdue,remaining_maximum)
+  allowed:u64 = select(below_limit,overdue,remaining_maximum)
+  any_allowed:bool = compare.ne(allowed,zero)
+  decremented:u64 = int.sub.wrap(allowed,one)
+  value:u64 = select(any_allowed,decremented,zero)
+  catch_step:u64 = const() {"value":4}
+  remaining_written:u32 = call(remaining_output,catch_step,remaining_baseline,remaining_interval,remaining_now,remaining_maximum,zero,value) {"function":"reply"}
+  ret(remaining_written)
+block invalid_arithmetic(invalid_output:mutbuf,invalid_baseline:u64,invalid_interval:u64,invalid_now:u64,invalid_maximum:u64)
+  invalid_step:u64 = const() {"value":4}
+  invalid_status:u64 = const() {"value":1}
+  invalid_zero:u64 = const() {"value":0}
+  invalid_written:u32 = call(invalid_output,invalid_step,invalid_baseline,invalid_interval,invalid_now,invalid_maximum,invalid_status,invalid_zero) {"function":"reply"}
+  ret(invalid_written)
+end
+fn reply(output:mutbuf,step:u64,first:u64,interval:u64,now:u64,maximum:u64,status:u64,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(output:mutbuf,step:u64,first:u64,interval:u64,now:u64,maximum:u64,status:u64,value:u64)
+  schema:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  position_0:usize = const() {"value":0}
+  _ = buffer.store.u64.le(output,position_0,schema)
+  position_1:usize = const() {"value":8}
+  _ = buffer.store.u64.le(output,position_1,step)
+  position_2:usize = const() {"value":16}
+  _ = buffer.store.u64.le(output,position_2,status)
+  position_3:usize = const() {"value":24}
+  _ = buffer.store.u64.le(output,position_3,value)
+  position_4:usize = const() {"value":32}
+  _ = buffer.store.u64.le(output,position_4,first)
+  position_5:usize = const() {"value":40}
+  _ = buffer.store.u64.le(output,position_5,interval)
+  position_6:usize = const() {"value":48}
+  _ = buffer.store.u64.le(output,position_6,now)
+  position_7:usize = const() {"value":56}
+  _ = buffer.store.u64.le(output,position_7,maximum)
+  position_8:usize = const() {"value":64}
+  _ = buffer.store.u64.le(output,position_8,zero)
+  position_9:usize = const() {"value":72}
+  _ = buffer.store.u64.le(output,position_9,zero)
+  written:u32 = const() {"value":80}
+  ret(written)
+end

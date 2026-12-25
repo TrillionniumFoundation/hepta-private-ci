@@ -15,8 +15,10 @@ use super::TemporalEligibilityActionV1;
 use super::TemporalFeedbackV1;
 use super::TemporalGroupDeltaV1;
 use super::group_map_digest;
+#[cfg(not(feature = "hia-native"))]
 use super::mul_q24;
 use super::push_id;
+#[cfg(not(feature = "hia-native"))]
 use super::round_q24;
 use super::temporal_credit::accumulate_credit_with_decay;
 use codex_hepta_types::AuthorityPosture;
@@ -73,26 +75,33 @@ pub fn real_time_decay_q24(elapsed_us: u64, tau_us: u64) -> Result<i64, Error> {
     if tau_us == 0 {
         return Err(Error::InvalidContract);
     }
-    if u128::from(elapsed_us) >= 32 * u128::from(tau_us) {
-        return Ok(0);
+    #[cfg(feature = "hia-native")]
+    {
+        native::decay(elapsed_us, tau_us)
     }
-    let scale = 1_i128 << 48;
-    let mut x = i128::from(elapsed_us) * scale / i128::from(tau_us);
-    let mut halvings = 0;
-    while x > scale / 2 {
-        x = (x + 1) / 2;
-        halvings += 1;
+    #[cfg(not(feature = "hia-native"))]
+    {
+        if u128::from(elapsed_us) >= 32 * u128::from(tau_us) {
+            return Ok(0);
+        }
+        let scale = 1_i128 << 48;
+        let mut x = i128::from(elapsed_us) * scale / i128::from(tau_us);
+        let mut halvings = 0;
+        while x > scale / 2 {
+            x = (x + 1) / 2;
+            halvings += 1;
+        }
+        let mut term = scale;
+        let mut value = scale;
+        for index in 1..=16 {
+            term = -(term * x) / (scale * index);
+            value += term;
+        }
+        for _ in 0..halvings {
+            value = value * value / scale;
+        }
+        Ok(round_q24(value)?)
     }
-    let mut term = scale;
-    let mut value = scale;
-    for index in 1..=16 {
-        term = -(term * x) / (scale * index);
-        value += term;
-    }
-    for _ in 0..halvings {
-        value = value * value / scale;
-    }
-    Ok(round_q24(value)?)
 }
 
 /// Reward occurrence (including action end), not its later delivery time.
@@ -106,10 +115,15 @@ pub fn discount_reward_q24(
     let elapsed = reward_us
         .checked_sub(decision_us)
         .ok_or(Error::FeedbackBeforeAction)?;
-    Ok(mul_q24(
-        reward_q24,
-        real_time_decay_q24(elapsed, clocks.reward_discount_tau_us)?,
-    )?)
+    let decay = real_time_decay_q24(elapsed, clocks.reward_discount_tau_us)?;
+    #[cfg(feature = "hia-native")]
+    {
+        native::weighted(reward_q24, decay)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        Ok(mul_q24(reward_q24, decay)?)
+    }
 }
 
 pub fn respond_state_q24(
@@ -120,9 +134,17 @@ pub fn respond_state_q24(
 ) -> Result<i64, Error> {
     clocks.validate()?;
     let rho = real_time_decay_q24(elapsed_us, clocks.state_response_tau_us)?;
-    Ok(round_q24(
-        i128::from(previous_q24) * i128::from(rho) + i128::from(observed_q24) * i128::from(Q - rho),
-    )?)
+    #[cfg(feature = "hia-native")]
+    {
+        native::blend(previous_q24, observed_q24, rho)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        Ok(round_q24(
+            i128::from(previous_q24) * i128::from(rho)
+                + i128::from(observed_q24) * i128::from(Q - rho),
+        )?)
+    }
 }
 
 /// Timing only: persistent opportunity consumption/CAS belongs to the real owner.
@@ -132,10 +154,17 @@ pub fn update_time_due(
     now_us: u64,
 ) -> Result<bool, Error> {
     clocks.validate()?;
-    Ok(now_us
+    let elapsed = now_us
         .checked_sub(last_update_us)
-        .ok_or(Error::FeedbackBeforeAction)?
-        >= clocks.parameter_update_interval_us)
+        .ok_or(Error::FeedbackBeforeAction)?;
+    #[cfg(feature = "hia-native")]
+    {
+        native::due(elapsed, clocks.parameter_update_interval_us)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        Ok(elapsed >= clocks.parameter_update_interval_us)
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -317,3 +346,15 @@ pub fn accumulate_frozen_real_time_credit_q24(
 #[cfg(test)]
 #[path = "real_time_credit_tests.rs"]
 mod tests;
+
+#[cfg(feature = "hia-native")]
+#[path = "real_time_credit_native.rs"]
+mod native;
+
+#[cfg(test)]
+#[path = "real_time_credit_original_tests.rs"]
+mod original_tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "real_time_credit_native_tests.rs"]
+mod native_tests;

@@ -1,0 +1,184 @@
+{
+  "schema": "codex.hia.operations-claim-transition-buffer-contract.v1",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_operations_claim_transition",
+  "source_sha256": "65d913d85bf6dcf11b06427ee62c0d9e708b14e5c88df192f59100907fc59cfe",
+  "source_bytes": 12421,
+  "source_authority": {
+    "schema": "codex.hia.operations-claim-original.v1",
+    "revision": "62b76a806dde2339e3771c7ba12bc41938b58255",
+    "files": [
+      {
+        "path": "codex-rs/hepta-operations/src/exact_claim.rs",
+        "bytes": 7167,
+        "sha256": "658cf1f3a936e64ec8b65eb54885b4186423b04e1ffed77c8e223786f17970bd",
+        "git_blob": "f1ba29e95dc3eb4fa37a9aa735ce0969cb5e56cd"
+      },
+      {
+        "path": "codex-rs/hepta-operations/src/durable_store.rs",
+        "bytes": 59402,
+        "sha256": "33f62d6d269b10cf4bd76f510099b7ccb296fa2fe2ac57a2788e74ee7e75d023",
+        "git_blob": "bb035f953c8d8cdef417c203b1934674e552a4b8"
+      },
+      {
+        "path": "codex-rs/hepta-operations/src/durable_model.rs",
+        "bytes": 11749,
+        "sha256": "c23917e5f8873d4961c2883a9c16b15f020791549bc636930f4be03ae6c1b6ee",
+        "git_blob": "c06ee51d731c7481b05bcfc87414bd42f791472c"
+      },
+      {
+        "path": "codex-rs/hepta-operations/src/model.rs",
+        "bytes": 13592,
+        "sha256": "d1c01d91d09a3dc7f8a4a8fede07c2f6f6b5666ab14b97578e80ced65f24b57a",
+        "git_blob": "d952060c81eca0d64d7091ebca928c8740c00ed7"
+      }
+    ]
+  },
+  "selected_original_blocks": {
+    "eligibility": {
+      "bytes": 136,
+      "sha256": "6639fdd88a749d14ea581569957a1ddacb7463c6b0202d5006cdd1fd992a1816"
+    },
+    "generation": {
+      "bytes": 206,
+      "sha256": "40a188cd2edd2254ebe95cae1e0f0ff3d606382d4933764dd25a5e359f448116"
+    },
+    "attempts": {
+      "bytes": 120,
+      "sha256": "da20ab5bcd9458d168e5a6690eff1fd7a6477fb3d1b16957fb765a8f89e459b9"
+    },
+    "next_attempt": {
+      "bytes": 42,
+      "sha256": "b394a1224a4cf48d3a90d29aa9465e79b336cd7138e4c895400444355326fdd8"
+    },
+    "deadline": {
+      "bytes": 180,
+      "sha256": "9a52efb377405e570da31753a3af6c11f38fa1b70c608e9acabe975a75b8a165"
+    },
+    "next_revision": {
+      "bytes": 159,
+      "sha256": "53086b4e13226fd2ba41603f69791a46137c9698c81bb594fd756c33397c1964"
+    },
+    "reconciliation_outcome": {
+      "bytes": 126,
+      "sha256": "aa9a1900fba0a56d64819e51e3fb46ffe157b915cd7f066cbc64d67c7dcf97aa"
+    }
+  },
+  "original_dependency_manifest": {
+    "path": "hia/tests/fixtures/operations_claim_transition_dependencies.manifest.json",
+    "bytes": 26679,
+    "sha256": "9f10ef1592e236c35cbf3c01fdcb5c2840af485bc96120aad9668c6faf5cb01a"
+  },
+  "request": {
+    "bytes": 64,
+    "word_encoding": "Eight little-endian u64 words; signed clocks use the original i64 two's-complement bits.",
+    "words": [
+      "schema=1",
+      "step",
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "reserved=0"
+    ],
+    "stages": {
+      "1": {
+        "name": "eligibility",
+        "fields": [
+          "operation state: Prepared=0, Dispatching=1, Dispatched=2, Indeterminate=3, Applied=4, NotApplied=5, Quarantined=6",
+          "next_eligible signed i64 bits",
+          "now signed i64 bits",
+          "original UTF-8 byte length",
+          "first min(length,6) original bytes, zero padded to u64LE"
+        ],
+        "canonical": "State <= 6; prefix < 2^48; if length < 6 all bytes after the declared length are zero.",
+        "semantics": "Prepared, exact original text queued, and signed next_eligible <= now. The exact byte length plus first six unnormalized bytes preserve equality for every original String."
+      },
+      "2": {
+        "name": "generation",
+        "fields": [
+          "nonzero owner generation",
+          "raw ledger generation",
+          "raw outbox generation",
+          "zero",
+          "zero"
+        ],
+        "semantics": "Stale iff owner < max(ledger,outbox). Exact claim decodes and supplies both raw generations, including zero. Queue claim preserves its nonzero outbox decoder and supplies that value as ledger with outbox zero."
+      },
+      "3": {
+        "name": "attempts",
+        "fields": [
+          "decoded u32 attempts",
+          "zero",
+          "zero",
+          "zero",
+          "zero"
+        ],
+        "semantics": "At least 16 returns limit; otherwise returns attempts+1. Exact claim rolls back the limit error; queue claim retains its original quarantine and commit."
+      },
+      "4": {
+        "name": "counter",
+        "fields": [
+          "decoded u64 counter",
+          "zero",
+          "zero",
+          "zero",
+          "zero"
+        ],
+        "semantics": "Checked u64 + 1. Conversion of a successful result to signed SQL i64 remains at the original Rust bind position."
+      },
+      "5": {
+        "name": "deadline",
+        "fields": [
+          "now signed i64 bits",
+          "u64 lease milliseconds",
+          "zero",
+          "zero",
+          "zero"
+        ],
+        "semantics": "Original fallible u64-to-i64 lease conversion followed by checked signed addition."
+      }
+    }
+  },
+  "reply": {
+    "bytes": 80,
+    "words": [
+      "schema=1",
+      "step echoed",
+      "status",
+      "value",
+      "a echoed",
+      "b echoed",
+      "c echoed",
+      "d echoed",
+      "e echoed",
+      "reserved=0"
+    ],
+    "statuses": {
+      "0": "valid result; eligibility is 0 or 1, generation is zero, attempts is 1..16, counter is nonzero, deadline is signed i64 bits",
+      "1": "stale generation, value=0; generation step only",
+      "2": "attempt limit, value=0; attempts step only",
+      "3": "overflow or failed signed conversion, value=0; counter and deadline steps only"
+    }
+  },
+  "refusal": {
+    "invalid_request": 4294967295,
+    "short_output": 4294967294,
+    "precedence": "Validate exact source extent, schema, step, canonical fields and reserved words before output capacity. A domain result requires 80 bytes."
+  },
+  "ownership": {
+    "source": "Borrowed read-only; no precomputed queued comparison or generation/clock/counter result.",
+    "output": "Only the first 80 bytes are written on a canonical request with sufficient capacity; entirely unchanged on refusal.",
+    "workspace": "Unused and unchanged."
+  },
+  "consumers": [
+    "DurableOperationStore::claim_operation",
+    "DurableOperationStore::claim_next"
+  ],
+  "decision_placement": [
+    "Exact: read operation state, outbox String and signed next_eligible; eligibility; raw ledger then outbox generation; generation; attempt decode and limit; fence decode and increment; revision decode and increment; deadline; destination decode; original SQL binds, commit and readback.",
+    "Queue: original clock guard and expired-lease recovery; existing SQL eligible-row selection and missing-row commit; scope/operation IDs and nonzero outbox generation; generation; attempt decode and limit with original quarantine commit; fence decode and increment; deadline; full original operation load; revision increment; original SQL binds, in-transaction readback and commit."
+  ],
+  "scope": "Five pure decisions at their existing transaction observation points. SQL eligibility selection, decoding, attempt-limit quarantine SQL arithmetic, lease recovery, actual clocks, transactions, signed SQL binds, durability and recovery remain with the existing single Rust owner."
+}

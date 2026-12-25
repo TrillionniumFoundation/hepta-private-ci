@@ -2395,15 +2395,17 @@ mod tests {
     #[cfg(target_os = "windows")]
     #[test]
     fn reserve_windows_managed_listeners_preserves_http_when_socks_port_is_busy() {
+        // Reserve SOCKS before choosing HTTP so its ephemeral allocation cannot
+        // take the HTTP port that the function is expected to preserve.
+        let occupied_socks = StdTcpListener::bind(SocketAddr::from(([127, 0, 0, 1], 0))).unwrap();
+        let socks_addr = occupied_socks.local_addr().unwrap();
         let http_listener = StdTcpListener::bind(SocketAddr::from(([127, 0, 0, 1], 0))).unwrap();
         let http_addr = http_listener.local_addr().unwrap();
+        assert_ne!(http_addr, socks_addr);
         drop(http_listener);
-        let occupied_socks = StdTcpListener::bind(SocketAddr::from(([127, 0, 0, 1], 0))).unwrap();
 
         let reserved = reserve_windows_managed_listeners(
-            http_addr,
-            occupied_socks.local_addr().unwrap(),
-            /*reserve_socks_listener*/ true,
+            http_addr, socks_addr, /*reserve_socks_listener*/ true,
         )
         .unwrap();
 

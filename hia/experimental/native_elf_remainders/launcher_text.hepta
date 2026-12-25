@@ -1,0 +1,463 @@
+hia-asm.v1 hepta.hia.program.v9 codex_native_launcher_text
+fn f0(entry_source:readbuf,entry_output:mutbuf,entry_workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_source:readbuf,entry_output:mutbuf,entry_workspace:mutbuf)
+  entry_v0:usize = buffer.len(entry_source)
+  entry_v1:usize = const() {"value":960}
+  entry_v2:bool = compare.eq(entry_v0,entry_v1)
+  entry_v3:usize = buffer.len(entry_output)
+  entry_v4:usize = const() {"value":1048576}
+  entry_v5:bool = compare.le(entry_v3,entry_v4)
+  entry_v6:usize = buffer.len(entry_workspace)
+  entry_v7:usize = const() {"value":0}
+  entry_v8:bool = compare.eq(entry_v6,entry_v7)
+  entry_v9:bool = bool.and(entry_v2,entry_v5)
+  entry_v10:bool = bool.and(entry_v9,entry_v8)
+  branch entry_v10 admit(entry_source,entry_output) invalid()
+block admit(admit_source:readbuf,admit_output:mutbuf)
+  admit_v0:usize = const() {"value":0}
+  admit_v1:usize = const() {"value":8}
+  admit_v2:bool = call(admit_source,admit_v0,admit_v1,admit_v0) {"function":"check_words"}
+  admit_v3:usize = const() {"value":448}
+  admit_v4:usize = const() {"value":64}
+  admit_v5:usize = const() {"value":1}
+  admit_v6:bool = call(admit_source,admit_v3,admit_v4,admit_v5) {"function":"check_words"}
+  admit_v7:usize = const() {"value":312}
+  admit_v8:usize = const() {"value":6}
+  admit_v9:usize = const() {"value":2}
+  admit_v10:bool = call(admit_source,admit_v7,admit_v8,admit_v9) {"function":"check_words"}
+  admit_v11:usize = const() {"value":360}
+  admit_v12:usize = const() {"value":27}
+  admit_v13:bool = call(admit_source,admit_v11,admit_v12,admit_v0) {"function":"check_bytes"}
+  admit_v14:usize = const() {"value":387}
+  admit_v15:usize = const() {"value":60}
+  admit_v16:bool = call(admit_source,admit_v14,admit_v15,admit_v5) {"function":"check_bytes"}
+  admit_v17:usize = const() {"value":308}
+  admit_v18:usize = const() {"value":4}
+  admit_v19:usize = const() {"value":255}
+  admit_v20:bool = call(admit_source,admit_v17,admit_v18,admit_v19) {"function":"check_bytes"}
+  admit_v21:usize = const() {"value":447}
+  admit_v22:bool = call(admit_source,admit_v21,admit_v5,admit_v19) {"function":"check_bytes"}
+  admit_v23:bool = bool.and(admit_v2,admit_v6)
+  admit_v24:bool = bool.and(admit_v23,admit_v10)
+  admit_v25:bool = bool.and(admit_v24,admit_v13)
+  admit_v26:bool = bool.and(admit_v25,admit_v16)
+  admit_v27:bool = bool.and(admit_v26,admit_v20)
+  admit_v28:bool = bool.and(admit_v27,admit_v22)
+  branch admit_v28 capacity(admit_source,admit_output) invalid()
+block capacity(capacity_source:readbuf,capacity_output:mutbuf)
+  capacity_v0:usize = buffer.len(capacity_output)
+  capacity_v1:usize = const() {"value":244}
+  capacity_v2:bool = compare.ge(capacity_v0,capacity_v1)
+  branch capacity_v2 emit(capacity_source,capacity_output) short()
+block emit(emit_source:readbuf,emit_output:mutbuf)
+  emit_v0:usize = const() {"value":64}
+  emit_v1:usize = const() {"value":0}
+  emit_v2:usize = const() {"value":244}
+  _ = call(emit_source,emit_v0,emit_output,emit_v1,emit_v2) {"function":"copy_bytes"}
+  emit_v3:u32 = const() {"value":244}
+  ret(emit_v3)
+block invalid()
+  invalid_v0:u32 = const() {"value":4294967295}
+  ret(invalid_v0)
+block short()
+  short_v0:u32 = const() {"value":4294967294}
+  ret(short_v0)
+end
+fn check_words(entry_source:readbuf,entry_at:usize,entry_count:usize,entry_table:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_source:readbuf,entry_at:usize,entry_count:usize,entry_table:usize)
+  entry_v0:usize = const() {"value":0}
+  jump loop(entry_source,entry_at,entry_count,entry_table,entry_v0)
+block loop(loop_source:readbuf,loop_at:usize,loop_count:usize,loop_table:usize,loop_index:usize)
+  loop_v0:bool = compare.lt(loop_index,loop_count)
+  branch loop_v0 check(loop_source,loop_at,loop_count,loop_table,loop_index) yes()
+block check(check_source:readbuf,check_at:usize,check_count:usize,check_table:usize,check_index:usize)
+  check_v0:usize = const() {"value":8}
+  check_v1:usize = int.mul.checked(check_index,check_v0)
+  check_v2:usize = int.add.checked(check_at,check_v1)
+  check_v3:u64 = buffer.load.u64.le(check_source,check_v2)
+  check_v4:usize = call(check_table,check_index) {"function":"word_expected"}
+  check_v5:u64 = int.cast(check_v4) {"mode":"checked"}
+  check_v6:bool = compare.eq(check_v3,check_v5)
+  check_v7:usize = const() {"value":1}
+  check_v8:usize = int.add.checked(check_index,check_v7)
+  branch check_v6 loop(check_source,check_at,check_count,check_table,check_v8) no()
+block yes()
+  yes_v0:bool = const() {"value":true}
+  ret(yes_v0)
+block no()
+  no_v0:bool = const() {"value":false}
+  ret(no_v0)
+end
+fn word_expected(entry_table:usize,entry_index:usize) -> (usize) effects(trap) entry(entry)
+block entry(entry_table:usize,entry_index:usize)
+  entry_v0:usize = const() {"value":0}
+  entry_v1:bool = compare.eq(entry_table,entry_v0)
+  entry_v2:bool = compare.eq(entry_index,entry_v0)
+  entry_v3:bool = bool.and(entry_v1,entry_v2)
+  entry_v4:usize = const() {"value":282584257676671}
+  entry_v5:usize = call(entry_v3,entry_v4,entry_v0) {"function":"pick"}
+  entry_v6:bool = compare.eq(entry_table,entry_v0)
+  entry_v7:usize = const() {"value":2}
+  entry_v8:bool = compare.eq(entry_index,entry_v7)
+  entry_v9:bool = bool.and(entry_v6,entry_v8)
+  entry_v10:usize = const() {"value":4299030529}
+  entry_v11:usize = call(entry_v9,entry_v10,entry_v5) {"function":"pick"}
+  entry_v12:bool = compare.eq(entry_table,entry_v0)
+  entry_v13:usize = const() {"value":5}
+  entry_v14:bool = compare.eq(entry_index,entry_v13)
+  entry_v15:bool = bool.and(entry_v12,entry_v14)
+  entry_v16:usize = const() {"value":448}
+  entry_v17:usize = call(entry_v15,entry_v16,entry_v11) {"function":"pick"}
+  entry_v18:bool = compare.eq(entry_table,entry_v0)
+  entry_v19:usize = const() {"value":6}
+  entry_v20:bool = compare.eq(entry_index,entry_v19)
+  entry_v21:bool = bool.and(entry_v18,entry_v20)
+  entry_v22:usize = const() {"value":274877906944}
+  entry_v23:usize = call(entry_v21,entry_v22,entry_v17) {"function":"pick"}
+  entry_v24:bool = compare.eq(entry_table,entry_v0)
+  entry_v25:usize = const() {"value":7}
+  entry_v26:bool = compare.eq(entry_index,entry_v25)
+  entry_v27:bool = bool.and(entry_v24,entry_v26)
+  entry_v28:usize = const() {"value":1970359200907264}
+  entry_v29:usize = call(entry_v27,entry_v28,entry_v23) {"function":"pick"}
+  entry_v30:usize = const() {"value":1}
+  entry_v31:bool = compare.eq(entry_table,entry_v30)
+  entry_v32:usize = const() {"value":8}
+  entry_v33:bool = compare.eq(entry_index,entry_v32)
+  entry_v34:bool = bool.and(entry_v31,entry_v33)
+  entry_v35:usize = const() {"value":4294967323}
+  entry_v36:usize = call(entry_v34,entry_v35,entry_v29) {"function":"pick"}
+  entry_v37:bool = compare.eq(entry_table,entry_v30)
+  entry_v38:usize = const() {"value":9}
+  entry_v39:bool = compare.eq(entry_index,entry_v38)
+  entry_v40:bool = bool.and(entry_v37,entry_v39)
+  entry_v41:usize = call(entry_v40,entry_v19,entry_v36) {"function":"pick"}
+  entry_v42:bool = compare.eq(entry_table,entry_v30)
+  entry_v43:usize = const() {"value":11}
+  entry_v44:bool = compare.eq(entry_index,entry_v43)
+  entry_v45:bool = bool.and(entry_v42,entry_v44)
+  entry_v46:usize = const() {"value":64}
+  entry_v47:usize = call(entry_v45,entry_v46,entry_v41) {"function":"pick"}
+  entry_v48:bool = compare.eq(entry_table,entry_v30)
+  entry_v49:usize = const() {"value":12}
+  entry_v50:bool = compare.eq(entry_index,entry_v49)
+  entry_v51:bool = bool.and(entry_v48,entry_v50)
+  entry_v52:usize = const() {"value":244}
+  entry_v53:usize = call(entry_v51,entry_v52,entry_v47) {"function":"pick"}
+  entry_v54:bool = compare.eq(entry_table,entry_v30)
+  entry_v55:usize = const() {"value":14}
+  entry_v56:bool = compare.eq(entry_index,entry_v55)
+  entry_v57:bool = bool.and(entry_v54,entry_v56)
+  entry_v58:usize = call(entry_v57,entry_v30,entry_v53) {"function":"pick"}
+  entry_v59:bool = compare.eq(entry_table,entry_v30)
+  entry_v60:usize = const() {"value":16}
+  entry_v61:bool = compare.eq(entry_index,entry_v60)
+  entry_v62:bool = bool.and(entry_v59,entry_v61)
+  entry_v63:usize = const() {"value":4294967329}
+  entry_v64:usize = call(entry_v62,entry_v63,entry_v58) {"function":"pick"}
+  entry_v65:bool = compare.eq(entry_table,entry_v30)
+  entry_v66:usize = const() {"value":17}
+  entry_v67:bool = compare.eq(entry_index,entry_v66)
+  entry_v68:bool = bool.and(entry_v65,entry_v67)
+  entry_v69:usize = const() {"value":3}
+  entry_v70:usize = call(entry_v68,entry_v69,entry_v64) {"function":"pick"}
+  entry_v71:bool = compare.eq(entry_table,entry_v30)
+  entry_v72:usize = const() {"value":19}
+  entry_v73:bool = compare.eq(entry_index,entry_v72)
+  entry_v74:bool = bool.and(entry_v71,entry_v73)
+  entry_v75:usize = const() {"value":308}
+  entry_v76:usize = call(entry_v74,entry_v75,entry_v70) {"function":"pick"}
+  entry_v77:bool = compare.eq(entry_table,entry_v30)
+  entry_v78:usize = const() {"value":22}
+  entry_v79:bool = compare.eq(entry_index,entry_v78)
+  entry_v80:bool = bool.and(entry_v77,entry_v79)
+  entry_v81:usize = call(entry_v80,entry_v30,entry_v76) {"function":"pick"}
+  entry_v82:bool = compare.eq(entry_table,entry_v30)
+  entry_v83:usize = const() {"value":24}
+  entry_v84:bool = compare.eq(entry_index,entry_v83)
+  entry_v85:bool = bool.and(entry_v82,entry_v84)
+  entry_v86:usize = const() {"value":34359738407}
+  entry_v87:usize = call(entry_v85,entry_v86,entry_v81) {"function":"pick"}
+  entry_v88:bool = compare.eq(entry_table,entry_v30)
+  entry_v89:usize = const() {"value":25}
+  entry_v90:bool = compare.eq(entry_index,entry_v89)
+  entry_v91:bool = bool.and(entry_v88,entry_v90)
+  entry_v92:usize = call(entry_v91,entry_v69,entry_v87) {"function":"pick"}
+  entry_v93:bool = compare.eq(entry_table,entry_v30)
+  entry_v94:usize = const() {"value":27}
+  entry_v95:bool = compare.eq(entry_index,entry_v94)
+  entry_v96:bool = bool.and(entry_v93,entry_v95)
+  entry_v97:usize = call(entry_v96,entry_v75,entry_v92) {"function":"pick"}
+  entry_v98:bool = compare.eq(entry_table,entry_v30)
+  entry_v99:usize = const() {"value":30}
+  entry_v100:bool = compare.eq(entry_index,entry_v99)
+  entry_v101:bool = bool.and(entry_v98,entry_v100)
+  entry_v102:usize = call(entry_v101,entry_v30,entry_v97) {"function":"pick"}
+  entry_v103:bool = compare.eq(entry_table,entry_v30)
+  entry_v104:usize = const() {"value":32}
+  entry_v105:bool = compare.eq(entry_index,entry_v104)
+  entry_v106:bool = bool.and(entry_v103,entry_v105)
+  entry_v107:usize = const() {"value":4294967340}
+  entry_v108:usize = call(entry_v106,entry_v107,entry_v102) {"function":"pick"}
+  entry_v109:bool = compare.eq(entry_table,entry_v30)
+  entry_v110:usize = const() {"value":35}
+  entry_v111:bool = compare.eq(entry_index,entry_v110)
+  entry_v112:bool = bool.and(entry_v109,entry_v111)
+  entry_v113:usize = call(entry_v112,entry_v75,entry_v108) {"function":"pick"}
+  entry_v114:bool = compare.eq(entry_table,entry_v30)
+  entry_v115:usize = const() {"value":38}
+  entry_v116:bool = compare.eq(entry_index,entry_v115)
+  entry_v117:bool = bool.and(entry_v114,entry_v116)
+  entry_v118:usize = call(entry_v117,entry_v30,entry_v113) {"function":"pick"}
+  entry_v119:bool = compare.eq(entry_table,entry_v30)
+  entry_v120:usize = const() {"value":40}
+  entry_v121:bool = compare.eq(entry_index,entry_v120)
+  entry_v122:bool = bool.and(entry_v119,entry_v121)
+  entry_v123:usize = const() {"value":8589934593}
+  entry_v124:usize = call(entry_v122,entry_v123,entry_v118) {"function":"pick"}
+  entry_v125:bool = compare.eq(entry_table,entry_v30)
+  entry_v126:usize = const() {"value":43}
+  entry_v127:bool = compare.eq(entry_index,entry_v126)
+  entry_v128:bool = bool.and(entry_v125,entry_v127)
+  entry_v129:usize = const() {"value":312}
+  entry_v130:usize = call(entry_v128,entry_v129,entry_v124) {"function":"pick"}
+  entry_v131:bool = compare.eq(entry_table,entry_v30)
+  entry_v132:usize = const() {"value":44}
+  entry_v133:bool = compare.eq(entry_index,entry_v132)
+  entry_v134:bool = bool.and(entry_v131,entry_v133)
+  entry_v135:usize = const() {"value":48}
+  entry_v136:usize = call(entry_v134,entry_v135,entry_v130) {"function":"pick"}
+  entry_v137:bool = compare.eq(entry_table,entry_v30)
+  entry_v138:usize = const() {"value":45}
+  entry_v139:bool = compare.eq(entry_index,entry_v138)
+  entry_v140:bool = bool.and(entry_v137,entry_v139)
+  entry_v141:usize = const() {"value":4294967302}
+  entry_v142:usize = call(entry_v140,entry_v141,entry_v136) {"function":"pick"}
+  entry_v143:bool = compare.eq(entry_table,entry_v30)
+  entry_v144:usize = const() {"value":46}
+  entry_v145:bool = compare.eq(entry_index,entry_v144)
+  entry_v146:bool = bool.and(entry_v143,entry_v145)
+  entry_v147:usize = call(entry_v146,entry_v32,entry_v142) {"function":"pick"}
+  entry_v148:bool = compare.eq(entry_table,entry_v30)
+  entry_v149:usize = const() {"value":47}
+  entry_v150:bool = compare.eq(entry_index,entry_v149)
+  entry_v151:bool = bool.and(entry_v148,entry_v150)
+  entry_v152:usize = call(entry_v151,entry_v83,entry_v147) {"function":"pick"}
+  entry_v153:bool = compare.eq(entry_table,entry_v30)
+  entry_v154:bool = compare.eq(entry_index,entry_v135)
+  entry_v155:bool = bool.and(entry_v153,entry_v154)
+  entry_v156:usize = const() {"value":12884901897}
+  entry_v157:usize = call(entry_v155,entry_v156,entry_v152) {"function":"pick"}
+  entry_v158:bool = compare.eq(entry_table,entry_v30)
+  entry_v159:usize = const() {"value":51}
+  entry_v160:bool = compare.eq(entry_index,entry_v159)
+  entry_v161:bool = bool.and(entry_v158,entry_v160)
+  entry_v162:usize = const() {"value":360}
+  entry_v163:usize = call(entry_v161,entry_v162,entry_v157) {"function":"pick"}
+  entry_v164:bool = compare.eq(entry_table,entry_v30)
+  entry_v165:usize = const() {"value":52}
+  entry_v166:bool = compare.eq(entry_index,entry_v165)
+  entry_v167:bool = bool.and(entry_v164,entry_v166)
+  entry_v168:usize = call(entry_v167,entry_v94,entry_v163) {"function":"pick"}
+  entry_v169:bool = compare.eq(entry_table,entry_v30)
+  entry_v170:usize = const() {"value":54}
+  entry_v171:bool = compare.eq(entry_index,entry_v170)
+  entry_v172:bool = bool.and(entry_v169,entry_v171)
+  entry_v173:usize = call(entry_v172,entry_v30,entry_v168) {"function":"pick"}
+  entry_v174:bool = compare.eq(entry_table,entry_v30)
+  entry_v175:usize = const() {"value":56}
+  entry_v176:bool = compare.eq(entry_index,entry_v175)
+  entry_v177:bool = bool.and(entry_v174,entry_v176)
+  entry_v178:usize = const() {"value":12884901905}
+  entry_v179:usize = call(entry_v177,entry_v178,entry_v173) {"function":"pick"}
+  entry_v180:bool = compare.eq(entry_table,entry_v30)
+  entry_v181:usize = const() {"value":59}
+  entry_v182:bool = compare.eq(entry_index,entry_v181)
+  entry_v183:bool = bool.and(entry_v180,entry_v182)
+  entry_v184:usize = const() {"value":387}
+  entry_v185:usize = call(entry_v183,entry_v184,entry_v179) {"function":"pick"}
+  entry_v186:bool = compare.eq(entry_table,entry_v30)
+  entry_v187:usize = const() {"value":60}
+  entry_v188:bool = compare.eq(entry_index,entry_v187)
+  entry_v189:bool = bool.and(entry_v186,entry_v188)
+  entry_v190:usize = call(entry_v189,entry_v187,entry_v185) {"function":"pick"}
+  entry_v191:bool = compare.eq(entry_table,entry_v30)
+  entry_v192:usize = const() {"value":62}
+  entry_v193:bool = compare.eq(entry_index,entry_v192)
+  entry_v194:bool = bool.and(entry_v191,entry_v193)
+  entry_v195:usize = call(entry_v194,entry_v30,entry_v190) {"function":"pick"}
+  entry_v196:bool = compare.eq(entry_table,entry_v7)
+  entry_v197:bool = compare.eq(entry_index,entry_v69)
+  entry_v198:bool = bool.and(entry_v196,entry_v197)
+  entry_v199:usize = const() {"value":281543696187393}
+  entry_v200:usize = call(entry_v198,entry_v199,entry_v195) {"function":"pick"}
+  ret(entry_v200)
+end
+fn check_bytes(entry_source:readbuf,entry_at:usize,entry_count:usize,entry_table:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_source:readbuf,entry_at:usize,entry_count:usize,entry_table:usize)
+  entry_v0:usize = const() {"value":0}
+  jump loop(entry_source,entry_at,entry_count,entry_table,entry_v0)
+block loop(loop_source:readbuf,loop_at:usize,loop_count:usize,loop_table:usize,loop_index:usize)
+  loop_v0:bool = compare.lt(loop_index,loop_count)
+  branch loop_v0 check(loop_source,loop_at,loop_count,loop_table,loop_index) yes()
+block check(check_source:readbuf,check_at:usize,check_count:usize,check_table:usize,check_index:usize)
+  check_v0:usize = int.add.checked(check_at,check_index)
+  check_v1:u8 = buffer.load(check_source,check_v0)
+  check_v2:u8 = call(check_table,check_index) {"function":"byte_expected"}
+  check_v3:bool = compare.eq(check_v1,check_v2)
+  check_v4:usize = const() {"value":1}
+  check_v5:usize = int.add.checked(check_index,check_v4)
+  branch check_v3 loop(check_source,check_at,check_count,check_table,check_v5) no()
+block yes()
+  yes_v0:bool = const() {"value":true}
+  ret(yes_v0)
+block no()
+  no_v0:bool = const() {"value":false}
+  ret(no_v0)
+end
+fn byte_expected(entry_table:usize,entry_index:usize) -> (u8) effects(trap) entry(entry)
+block entry(entry_table:usize,entry_index:usize)
+  entry_v0:usize = const() {"value":8}
+  entry_v1:usize = int.div.checked(entry_index,entry_v0)
+  entry_v2:usize = const() {"value":7}
+  entry_v3:usize = bit.and(entry_index,entry_v2)
+  entry_v4:usize = int.mul.checked(entry_v3,entry_v0)
+  entry_v5:usize = const() {"value":0}
+  entry_v6:bool = compare.eq(entry_table,entry_v5)
+  entry_v7:bool = compare.eq(entry_v1,entry_v5)
+  entry_v8:bool = bool.and(entry_v6,entry_v7)
+  entry_v9:usize = const() {"value":7520862279604069120}
+  entry_v10:usize = call(entry_v8,entry_v9,entry_v5) {"function":"pick"}
+  entry_v11:bool = compare.eq(entry_table,entry_v5)
+  entry_v12:usize = const() {"value":1}
+  entry_v13:bool = compare.eq(entry_v1,entry_v12)
+  entry_v14:bool = bool.and(entry_v11,entry_v13)
+  entry_v15:usize = const() {"value":8459008537410888041}
+  entry_v16:usize = call(entry_v14,entry_v15,entry_v10) {"function":"pick"}
+  entry_v17:bool = compare.eq(entry_table,entry_v5)
+  entry_v18:usize = const() {"value":2}
+  entry_v19:bool = compare.eq(entry_v1,entry_v18)
+  entry_v20:bool = bool.and(entry_v17,entry_v19)
+  entry_v21:usize = const() {"value":7450208748946220387}
+  entry_v22:usize = call(entry_v20,entry_v21,entry_v16) {"function":"pick"}
+  entry_v23:bool = compare.eq(entry_table,entry_v5)
+  entry_v24:usize = const() {"value":3}
+  entry_v25:bool = compare.eq(entry_v1,entry_v24)
+  entry_v26:bool = bool.and(entry_v23,entry_v25)
+  entry_v27:usize = const() {"value":29797}
+  entry_v28:usize = call(entry_v26,entry_v27,entry_v22) {"function":"pick"}
+  entry_v29:bool = compare.eq(entry_table,entry_v12)
+  entry_v30:bool = compare.eq(entry_v1,entry_v5)
+  entry_v31:bool = bool.and(entry_v29,entry_v30)
+  entry_v32:usize = const() {"value":7089075301995720192}
+  entry_v33:usize = call(entry_v31,entry_v32,entry_v28) {"function":"pick"}
+  entry_v34:bool = compare.eq(entry_table,entry_v12)
+  entry_v35:bool = compare.eq(entry_v1,entry_v12)
+  entry_v36:bool = bool.and(entry_v34,entry_v35)
+  entry_v37:usize = const() {"value":7089075323386670592}
+  entry_v38:usize = call(entry_v36,entry_v37,entry_v33) {"function":"pick"}
+  entry_v39:bool = compare.eq(entry_table,entry_v12)
+  entry_v40:bool = compare.eq(entry_v1,entry_v18)
+  entry_v41:bool = bool.and(entry_v39,entry_v40)
+  entry_v42:usize = const() {"value":8390897094767095296}
+  entry_v43:usize = call(entry_v41,entry_v42,entry_v38) {"function":"pick"}
+  entry_v44:bool = compare.eq(entry_table,entry_v12)
+  entry_v45:bool = compare.eq(entry_v1,entry_v24)
+  entry_v46:bool = bool.and(entry_v44,entry_v45)
+  entry_v47:usize = const() {"value":8392569455267308129}
+  entry_v48:usize = call(entry_v46,entry_v47,entry_v43) {"function":"pick"}
+  entry_v49:bool = compare.eq(entry_table,entry_v12)
+  entry_v50:usize = const() {"value":4}
+  entry_v51:bool = compare.eq(entry_v1,entry_v50)
+  entry_v52:bool = bool.and(entry_v49,entry_v51)
+  entry_v53:usize = const() {"value":3314756478222740992}
+  entry_v54:usize = call(entry_v52,entry_v53,entry_v48) {"function":"pick"}
+  entry_v55:bool = compare.eq(entry_table,entry_v12)
+  entry_v56:usize = const() {"value":5}
+  entry_v57:bool = compare.eq(entry_v1,entry_v56)
+  entry_v58:bool = bool.and(entry_v55,entry_v57)
+  entry_v59:usize = const() {"value":8390045774669640546}
+  entry_v60:usize = call(entry_v58,entry_v59,entry_v54) {"function":"pick"}
+  entry_v61:bool = compare.eq(entry_table,entry_v12)
+  entry_v62:usize = const() {"value":6}
+  entry_v63:bool = compare.eq(entry_v1,entry_v62)
+  entry_v64:bool = bool.and(entry_v61,entry_v63)
+  entry_v65:usize = const() {"value":8391100375130123877}
+  entry_v66:usize = call(entry_v64,entry_v65,entry_v60) {"function":"pick"}
+  entry_v67:bool = compare.eq(entry_table,entry_v12)
+  entry_v68:bool = compare.eq(entry_v1,entry_v2)
+  entry_v69:bool = bool.and(entry_v67,entry_v68)
+  entry_v70:usize = const() {"value":7037793}
+  entry_v71:usize = call(entry_v69,entry_v70,entry_v66) {"function":"pick"}
+  entry_v72:usize = int.shr.checked(entry_v71,entry_v4)
+  entry_v73:usize = const() {"value":255}
+  entry_v74:usize = bit.and(entry_v72,entry_v73)
+  entry_v75:u8 = int.cast(entry_v74) {"mode":"checked"}
+  ret(entry_v75)
+end
+fn pick(entry_condition:bool,entry_left:usize,entry_right:usize) -> (usize) effects(trap) entry(entry)
+block entry(entry_condition:bool,entry_left:usize,entry_right:usize)
+  branch entry_condition yes(entry_left) no(entry_right)
+block yes(yes_value:usize)
+  ret(yes_value)
+block no(no_value:usize)
+  ret(no_value)
+end
+fn zero_output(entry_output:mutbuf,entry_length:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_output:mutbuf,entry_length:usize)
+  entry_v0:usize = const() {"value":0}
+  jump loop(entry_output,entry_length,entry_v0)
+block loop(loop_output:mutbuf,loop_length:usize,loop_index:usize)
+  loop_v0:bool = compare.lt(loop_index,loop_length)
+  branch loop_v0 write(loop_output,loop_length,loop_index) done()
+block write(write_output:mutbuf,write_length:usize,write_index:usize)
+  write_v0:u8 = const() {"value":0}
+  _ = buffer.store(write_output,write_index,write_v0)
+  write_v1:usize = const() {"value":1}
+  write_v2:usize = int.add.checked(write_index,write_v1)
+  jump loop(write_output,write_length,write_v2)
+block done()
+  ret()
+end
+fn copy_bytes(entry_source:readbuf,entry_src:usize,entry_output:mutbuf,entry_dst:usize,entry_length:usize) -> () effects(read,write,trap) entry(entry)
+block entry(entry_source:readbuf,entry_src:usize,entry_output:mutbuf,entry_dst:usize,entry_length:usize)
+  entry_v0:usize = const() {"value":0}
+  jump loop(entry_source,entry_src,entry_output,entry_dst,entry_length,entry_v0)
+block loop(loop_source:readbuf,loop_src:usize,loop_output:mutbuf,loop_dst:usize,loop_length:usize,loop_index:usize)
+  loop_v0:bool = compare.lt(loop_index,loop_length)
+  branch loop_v0 write(loop_source,loop_src,loop_output,loop_dst,loop_length,loop_index) done()
+block write(write_source:readbuf,write_src:usize,write_output:mutbuf,write_dst:usize,write_length:usize,write_index:usize)
+  write_v0:usize = int.add.checked(write_src,write_index)
+  write_v1:u8 = buffer.load(write_source,write_v0)
+  write_v2:usize = int.add.checked(write_dst,write_index)
+  _ = buffer.store(write_output,write_v2,write_v1)
+  write_v3:usize = const() {"value":1}
+  write_v4:usize = int.add.checked(write_index,write_v3)
+  jump loop(write_source,write_src,write_output,write_dst,write_length,write_v4)
+block done()
+  ret()
+end
+fn write64(entry_output:mutbuf,entry_at:usize,entry_value:u64) -> () effects(read,write,trap) entry(entry)
+block entry(entry_output:mutbuf,entry_at:usize,entry_value:u64)
+  entry_v0:usize = const() {"value":0}
+  jump loop(entry_output,entry_at,entry_value,entry_v0)
+block loop(loop_output:mutbuf,loop_at:usize,loop_value:u64,loop_index:usize)
+  loop_v0:usize = const() {"value":8}
+  loop_v1:bool = compare.lt(loop_index,loop_v0)
+  branch loop_v1 write(loop_output,loop_at,loop_value,loop_index) done()
+block write(write_output:mutbuf,write_at:usize,write_value:u64,write_index:usize)
+  write_v0:usize = const() {"value":8}
+  write_v1:usize = int.mul.checked(write_index,write_v0)
+  write_v2:u64 = int.cast(write_v1) {"mode":"checked"}
+  write_v3:u64 = int.shr.checked(write_value,write_v2)
+  write_v4:u64 = const() {"value":255}
+  write_v5:u64 = bit.and(write_v3,write_v4)
+  write_v6:u8 = int.cast(write_v5) {"mode":"checked"}
+  write_v7:usize = int.add.checked(write_at,write_index)
+  _ = buffer.store(write_output,write_v7,write_v6)
+  write_v8:usize = const() {"value":1}
+  write_v9:usize = int.add.checked(write_index,write_v8)
+  jump loop(write_output,write_at,write_value,write_v9)
+block done()
+  ret()
+end

@@ -1,0 +1,533 @@
+{
+  "schema": "codex.hia.published-predecessor-original-workflow-bodies.v1",
+  "workflows": {
+    "native15": {
+      "steps": [
+        {
+          "name": "Check out Codex",
+          "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "with": {
+            "path": "codex",
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Check out pinned HIA compiler",
+          "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "with": {
+            "path": "Hepta",
+            "persist-credentials": false,
+            "ref": "0de5657a80f96b138525ac7ee9ce11712a83a10d",
+            "repository": "TrillionniumFoundation/Hepta"
+          }
+        },
+        {
+          "name": "Install Linux sandbox runtime",
+          "run": "set -euo pipefail\nsudo apt-get update\nsudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends bubblewrap apparmor apparmor-profiles\ncommand -v bwrap\nbwrap --version\n# Use Ubuntu's executable-scoped profile while retaining the global\n# restriction on unprivileged user namespaces.\nprofile=/usr/share/apparmor/extra-profiles/bwrap-userns-restrict\ntest -f \"$profile\"\nsudo apparmor_parser -Q -T \"$profile\"\nsudo apparmor_parser -r \"$profile\"\ntest \"$(sysctl -n kernel.apparmor_restrict_unprivileged_userns)\" = 1\nbwrap --unshare-user --unshare-net --ro-bind / / --dev /dev --proc /proc -- /bin/true\n"
+        },
+        {
+          "name": "Prepare Rust oracle and production caller compiler",
+          "run": "set -euo pipefail\nrustup toolchain install 1.96.1 --profile minimal --no-self-update\nrustc_path=\"$(rustup which --toolchain 1.96.1 rustc)\"\ntest -x \"$rustc_path\"\necho \"RUSTC=$rustc_path\" >> \"$GITHUB_ENV\"\necho \"RUSTUP_TOOLCHAIN=1.96.1\" >> \"$GITHUB_ENV\"\necho \"CODEX_HIA_NATIVE_LIB_DIR=$RUNNER_TEMP/hia-native\" >> \"$GITHUB_ENV\"\necho \"CARGO_TARGET_DIR=$RUNNER_TEMP/hia-cargo-target\" >> \"$GITHUB_ENV\"\n{\n  \"$rustc_path\" --version\n  python3 --version\n  ld --version\n  git -C codex rev-parse HEAD\n  git -C Hepta rev-parse HEAD\n} > \"$RUNNER_TEMP/hia-toolchain.log\"\ncat \"$RUNNER_TEMP/hia-toolchain.log\"\n"
+        },
+        {
+          "id": "build",
+          "name": "Rebuild compiler generations and native components",
+          "run": "set -euo pipefail\npython3 -B codex/hia/build.py \\\n  --hepta-root \"$HEPTA_SOURCE\" \\\n  --output \"$RUNNER_TEMP/hia-native\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-build.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify Cargo build receipts and reject stale artifacts",
+          "run": "set -euo pipefail\ntest -x \"$RUSTC\"\npython3 -B codex/hia/tests/test_build_receipt.py \\\n  --artifacts \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-build-receipt.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-build-receipt.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare HIA search with original Rust implementation",
+          "run": "set -euo pipefail\ntest -x \"$RUSTC\"\npython3 -B codex/hia/tests/test_seek_sequence.py \\\n  --library \"$RUNNER_TEMP/hia-native/seek_sequence.so\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-seek-sequence.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-seek-sequence.log\"\n"
+        },
+        {
+          "env": {
+            "CODEX_HIA_UTF8_SHARED": "${{ runner.temp }}/hia-native/utf8_boundaries.so"
+          },
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare HIA UTF-8 boundaries with Rust and Core VM",
+          "run": "set -euo pipefail\ntest -x \"$RUSTC\"\nstatus=0\npython3 -B codex/hia/tests/test_utf8_boundaries.py \\\n  > \"$RUNNER_TEMP/hia-utf8-boundaries.json\" \\\n  2> \"$RUNNER_TEMP/hia-utf8-boundaries.log\" || status=$?\ncat \"$RUNNER_TEMP/hia-utf8-boundaries.log\"\ncat \"$RUNNER_TEMP/hia-utf8-boundaries.json\"\nif [ \"$status\" -ne 0 ]; then\n  exit \"$status\"\nfi\npython3 -B - \"$RUNNER_TEMP/hia-utf8-boundaries.json\" <<'PY'\nimport json\nfrom pathlib import Path\nimport sys\nreport = json.loads(Path(sys.argv[1]).read_text())\nfor field in (\"rust_oracle_calls\", \"native_calls\", \"vm_calls\"):\n    if report.get(field, 0) <= 0:\n        raise SystemExit(f\"required verification was skipped: {field}\")\nPY\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test statically linked native patch caller and large inputs",
+          "run": "set -euo pipefail\nlibdir=\"$RUNNER_TEMP/hia-native\"\ntest -f \"$libdir/libcodex_hia_seek_sequence.a\"\n{\n  \"$RUSTC\" --edition=2024 --test --cfg 'feature=\"hia-native\"' \\\n    codex/hia/tests/native_patch_caller.rs \\\n    -L \"native=$libdir\" -l static=codex_hia_seek_sequence \\\n    -o \"$RUNNER_TEMP/hia-patch-caller-tests\"\n  \"$RUNNER_TEMP/hia-patch-caller-tests\" --nocapture\n} 2>&1 | tee \"$RUNNER_TEMP/hia-patch-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test statically linked native string caller and allocation behavior",
+          "run": "set -euo pipefail\ntest -x \"$RUSTC\"\npython3 -B codex/hia/tests/test_native_string_caller.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-string-caller.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-string-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare native metric sanitizer with the original Rust caller",
+          "run": "set -euo pipefail\ntest -x \"$RUSTC\"\npython3 -B codex/hia/tests/test_native_metric_caller.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-metric-caller.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-metric-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify metric sanitizer streaming state and buffer contract",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_metric_tag_abi.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --report \"$RUNNER_TEMP/hia-metric-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-metric-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare native markdown location formatting with original Rust",
+          "run": "set -euo pipefail\ntest -x \"$RUSTC\"\npython3 -B codex/hia/tests/test_native_markdown_caller.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-markdown-caller.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-markdown-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify markdown location streaming and error contracts",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_markdown_location_abi.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --report \"$RUNNER_TEMP/hia-markdown-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-markdown-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Install pinned repository test runners",
+          "uses": "taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+          "with": {
+            "tool": "just@1.51.0,nextest@0.9.103"
+          }
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test production crates with HIA enabled",
+          "run": "set -euo pipefail\njust test -p codex-apply-patch -p codex-utils-string -p codex-utils-template -p codex-execpolicy --features hia-native --locked \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-native-crates.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare actual native and original ASCII JSON callers",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_ascii_json_caller.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-ascii-json-caller.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-ascii-json-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify ASCII JSON window and error contracts",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_ascii_json_abi.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --report \"$RUNNER_TEMP/hia-ascii-json-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-ascii-json-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare native execution policy matching with original Rust",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_execpolicy_caller.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-execpolicy-caller.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-execpolicy-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify scalar count admission and closed object profile",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_prefix_admission_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/prefix_admission.so\" \\\n  --report \"$RUNNER_TEMP/hia-prefix-admission-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-prefix-admission-abi.log\"\npython3 -B codex/hia/tests/test_scalar_build_admission.py \\\n  --artifacts \"$RUNNER_TEMP/hia-native\" --module prefix_admission \\\n  --report \"$RUNNER_TEMP/hia-prefix-scalar-admission.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-prefix-scalar-admission.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify short-command matching requires no frame allocation",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_execpolicy_allocations.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --report \"$RUNNER_TEMP/hia-execpolicy-allocations.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-execpolicy-allocations.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify prefix matching buffer admission and atomic errors",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_prefix_match_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/prefix_match.so\" \\\n  --report \"$RUNNER_TEMP/hia-execpolicy-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-execpolicy-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify complete policy summary ABI and atomic errors",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_policy_summary_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/policy_summary.so\" \\\n  --report \"$RUNNER_TEMP/hia-policy-summary-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-policy-summary-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare complete policy reduction with original public Rust",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_policy_summary.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" --target-dir \"$CARGO_TARGET_DIR\" \\\n  --report \"$RUNNER_TEMP/hia-policy-summary.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-policy-summary.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify complete network domain ABI and atomic errors",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_network_domains_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/network_domains.so\" \\\n  --report \"$RUNNER_TEMP/hia-network-domains-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-network-domains-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare complete network domain compilation with original public Rust",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_network_domains.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" --target-dir \"$CARGO_TARGET_DIR\" \\\n  --report \"$RUNNER_TEMP/hia-network-domains.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-network-domains.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify complete allowed-prefix ABI and atomic errors",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_allowed_prefixes_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/allowed_prefixes.so\" \\\n  --report \"$RUNNER_TEMP/hia-allowed-prefixes-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-allowed-prefixes-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare complete allowed prefixes with original public Rust",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_allowed_prefixes.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" --target-dir \"$CARGO_TARGET_DIR\" \\\n  --report \"$RUNNER_TEMP/hia-allowed-prefixes.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-allowed-prefixes.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify installed execution policy command",
+          "run": "set -euo pipefail\ncargo build --locked -p codex-execpolicy --features hia-native --bin codex-execpolicy \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-installed-execpolicy-build.log\"\ncp \"$CARGO_TARGET_DIR/debug/codex-execpolicy\" \"$RUNNER_TEMP/hia-execpolicy\"\nenv -u CODEX_HIA_NATIVE_LIB_DIR cargo build --locked -p codex-execpolicy --bin codex-execpolicy \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-original-execpolicy-build.log\"\npython3 -B ../hia/tests/test_installed_execpolicy.py \\\n  --binary \"$RUNNER_TEMP/hia-execpolicy\" \\\n  --reference-binary \"$CARGO_TARGET_DIR/debug/codex-execpolicy\" \\\n  --dispatch standalone \\\n  --report \"$RUNNER_TEMP/hia-installed-execpolicy.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-installed-execpolicy.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare actual native and original UUID callers",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_uuid_caller.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-uuid-caller.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-uuid-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify UUID window progress and error contracts",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_uuid_abi.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --report \"$RUNNER_TEMP/hia-uuid-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-uuid-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare complete native and original template parsers",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_template_parser.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-template-parser.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-template-parser.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify template parser window and error contracts",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_template_parser_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/libcodex_hia_template_parser.so\" \\\n  --report \"$RUNNER_TEMP/hia-template-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-template-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare native and original template renderers",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_template_parser.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --harness codex/hia/tests/native_template_render.rs \\\n  --report \"$RUNNER_TEMP/hia-template-render.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-template-render.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify template renderer commands and atomic errors",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_template_render_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/libcodex_hia_template_render.so\" \\\n  --report \"$RUNNER_TEMP/hia-template-render-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-template-render-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare native template collection and public API behavior",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_template_parser.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --harness codex/hia/tests/native_template_placeholders.rs \\\n  --report \"$RUNNER_TEMP/hia-template-placeholders.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-template-placeholders.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify template index bounds, ordering and atomic errors",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_template_index_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/libcodex_hia_template_index.so\" \\\n  --report \"$RUNNER_TEMP/hia-template-index-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-template-index-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify installed HIA apply_patch executable",
+          "run": "set -euo pipefail\ncargo build --locked -p codex-apply-patch --features hia-native --bin apply_patch \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-installed-patch-build.log\"\ncp \"$CARGO_TARGET_DIR/debug/apply_patch\" \"$RUNNER_TEMP/hia-apply_patch\"\ncargo build --locked -p codex-apply-patch --bin apply_patch \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-original-patch-build.log\"\npython3 -B ../hia/tests/test_installed_patch.py \\\n  --binary \"$RUNNER_TEMP/hia-apply_patch\" \\\n  --reference-binary \"$CARGO_TARGET_DIR/debug/apply_patch\" \\\n  --report \"$RUNNER_TEMP/hia-installed-patch.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-installed-patch.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test full Codex owners with HIA enabled",
+          "run": "set -euo pipefail\njust test -p codex-cli -p codex-arg0 -p codex-tui --features hia-native --locked \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-codex-owners.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test actual agent execution policy integration with HIA enabled",
+          "run": "set -euo pipefail\njust test -p codex-core --features codex-execpolicy/hia-native --locked \\\n  -E 'test(suite::exec_policy::)' \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-core-execpolicy.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test actual Core network domain consumer with HIA enabled",
+          "run": "set -euo pipefail\njust test -p codex-core --features codex-execpolicy/hia-native --locked \\\n  -E 'test(=config::network_proxy_spec::tests::environment_policy_replaces_soft_controller_allowlist_and_preserves_denials)' \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-core-network-domains.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test actual protocol allowed-prefix consumer with HIA enabled",
+          "run": "set -euo pipefail\njust test -p codex-protocol --features codex-execpolicy/hia-native --locked \\\n  -E 'test(=models::tests::format_allow_prefixes_limits_output)' \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-protocol-allowed-prefixes.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify installed full Codex executable",
+          "run": "set -euo pipefail\ncargo build --locked -p codex-cli --features hia-native --bin codex \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-installed-codex-build.log\"\ncp \"$CARGO_TARGET_DIR/debug/codex\" \"$RUNNER_TEMP/hia-codex\"\nenv -u CODEX_HIA_NATIVE_LIB_DIR cargo build --locked -p codex-cli --bin codex \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-original-codex-build.log\"\npython3 -B ../hia/tests/test_installed_codex.py \\\n  --binary \"$RUNNER_TEMP/hia-codex\" \\\n  --reference-binary \"$CARGO_TARGET_DIR/debug/codex\" \\\n  --report \"$RUNNER_TEMP/hia-installed-codex.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-installed-codex.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify default callers require no HIA artifacts",
+          "run": "set -euo pipefail\nenv -u CODEX_HIA_NATIVE_LIB_DIR just test -p codex-apply-patch -p codex-utils-string -p codex-utils-template -p codex-execpolicy --locked \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-default-crates.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() }}",
+          "name": "Upload original build and test results",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "if-no-files-found": "warn",
+            "name": "codex-hia-native-results",
+            "path": "${{ runner.temp }}/hia-native/build.json\n${{ runner.temp }}/hia-toolchain.log\n${{ runner.temp }}/hia-patch-caller.log\n${{ runner.temp }}/hia-string-caller.json\n${{ runner.temp }}/hia-string-caller.log\n${{ runner.temp }}/hia-metric-caller.json\n${{ runner.temp }}/hia-metric-caller.log\n${{ runner.temp }}/hia-metric-abi.json\n${{ runner.temp }}/hia-metric-abi.log\n${{ runner.temp }}/hia-markdown-caller.json\n${{ runner.temp }}/hia-markdown-caller.log\n${{ runner.temp }}/hia-markdown-abi.json\n${{ runner.temp }}/hia-markdown-abi.log\n${{ runner.temp }}/hia-ascii-json-caller.json\n${{ runner.temp }}/hia-ascii-json-caller.log\n${{ runner.temp }}/hia-ascii-json-abi.json\n${{ runner.temp }}/hia-ascii-json-abi.log\n${{ runner.temp }}/hia-uuid-caller.json\n${{ runner.temp }}/hia-uuid-caller.log\n${{ runner.temp }}/hia-uuid-abi.json\n${{ runner.temp }}/hia-uuid-abi.log\n${{ runner.temp }}/hia-template-parser.json\n${{ runner.temp }}/hia-template-parser.log\n${{ runner.temp }}/hia-template-abi.json\n${{ runner.temp }}/hia-template-abi.log\n${{ runner.temp }}/hia-template-render.json\n${{ runner.temp }}/hia-template-render.log\n${{ runner.temp }}/hia-template-render-abi.json\n${{ runner.temp }}/hia-template-render-abi.log\n${{ runner.temp }}/hia-template-placeholders.json\n${{ runner.temp }}/hia-template-placeholders.log\n${{ runner.temp }}/hia-template-index-abi.json\n${{ runner.temp }}/hia-template-index-abi.log\n${{ runner.temp }}/hia-native-crates.log\n${{ runner.temp }}/hia-installed-patch-build.log\n${{ runner.temp }}/hia-original-patch-build.log\n${{ runner.temp }}/hia-installed-patch.json\n${{ runner.temp }}/hia-installed-patch.log\n${{ runner.temp }}/hia-default-crates.log\n${{ runner.temp }}/hia-codex-owners.log\n${{ runner.temp }}/hia-installed-codex-build.log\n${{ runner.temp }}/hia-original-codex-build.log\n${{ runner.temp }}/hia-installed-codex.json\n${{ runner.temp }}/hia-installed-codex.log\n${{ runner.temp }}/hia-build.log\n${{ runner.temp }}/hia-build-receipt.json\n${{ runner.temp }}/hia-build-receipt.log\n${{ runner.temp }}/hia-seek-sequence.json\n${{ runner.temp }}/hia-seek-sequence.log\n${{ runner.temp }}/hia-utf8-boundaries.json\n${{ runner.temp }}/hia-utf8-boundaries.log\n${{ runner.temp }}/hia-execpolicy-caller.json\n${{ runner.temp }}/hia-execpolicy-caller.log\n${{ runner.temp }}/hia-execpolicy-abi.json\n${{ runner.temp }}/hia-execpolicy-abi.log\n${{ runner.temp }}/hia-prefix-admission-abi.json\n${{ runner.temp }}/hia-prefix-admission-abi.log\n${{ runner.temp }}/hia-prefix-scalar-admission.json\n${{ runner.temp }}/hia-prefix-scalar-admission.log\n${{ runner.temp }}/hia-execpolicy-allocations.json\n${{ runner.temp }}/hia-execpolicy-allocations.log\n${{ runner.temp }}/hia-installed-execpolicy-build.log\n${{ runner.temp }}/hia-original-execpolicy-build.log\n${{ runner.temp }}/hia-installed-execpolicy.json\n${{ runner.temp }}/hia-installed-execpolicy.log\n${{ runner.temp }}/hia-core-execpolicy.log\n${{ runner.temp }}/hia-policy-summary-abi.json\n${{ runner.temp }}/hia-policy-summary-abi.log\n${{ runner.temp }}/hia-policy-summary.json\n${{ runner.temp }}/hia-policy-summary.log\n${{ runner.temp }}/hia-policy-summary-artifacts/*.stdout\n${{ runner.temp }}/hia-policy-summary-artifacts/*.stderr\n${{ runner.temp }}/hia-policy-summary-artifacts/actual_cli_formatters.rs\n${{ runner.temp }}/hia-policy-summary-artifacts/capture_rustc.py\n${{ runner.temp }}/hia-policy-summary-artifacts/compiler-*.json\n${{ runner.temp }}/hia-network-domains-abi.json\n${{ runner.temp }}/hia-network-domains-abi.log\n${{ runner.temp }}/hia-network-domains.json\n${{ runner.temp }}/hia-network-domains.log\n${{ runner.temp }}/hia-core-network-domains.log\n${{ runner.temp }}/hia-network-domains-artifacts/*.stdout\n${{ runner.temp }}/hia-network-domains-artifacts/*.stderr\n${{ runner.temp }}/hia-network-domains-artifacts/capture_rustc.py\n${{ runner.temp }}/hia-network-domains-artifacts/compiler-*.json\n${{ runner.temp }}/hia-allowed-prefixes-abi.json\n${{ runner.temp }}/hia-allowed-prefixes-abi.log\n${{ runner.temp }}/hia-allowed-prefixes.json\n${{ runner.temp }}/hia-allowed-prefixes.log\n${{ runner.temp }}/hia-protocol-allowed-prefixes.log\n${{ runner.temp }}/hia-allowed-prefixes-artifacts/*.stdout\n${{ runner.temp }}/hia-allowed-prefixes-artifacts/*.stderr\n${{ runner.temp }}/hia-allowed-prefixes-artifacts/capture_rustc.py\n${{ runner.temp }}/hia-allowed-prefixes-artifacts/compiler-*.json\n",
+            "retention-days": 14
+          }
+        }
+      ],
+      "workflow_bytes": 29825,
+      "workflow_git_blob": "5dcbf1a2bc1493ca61b11723b82ae2ea9653f1ce",
+      "workflow_sha256": "9078f6f27a37e7b164ced2034e6fa0ae7ee3dbb5f1761e925c7c46b364236b66"
+    },
+    "native16": {
+      "steps": [
+        {
+          "name": "Check out Codex",
+          "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "with": {
+            "path": "codex",
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Check out pinned HIA compiler",
+          "uses": "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "with": {
+            "path": "Hepta",
+            "persist-credentials": false,
+            "ref": "0de5657a80f96b138525ac7ee9ce11712a83a10d",
+            "repository": "TrillionniumFoundation/Hepta"
+          }
+        },
+        {
+          "name": "Install Linux sandbox runtime",
+          "run": "set -euo pipefail\nsudo apt-get update\nsudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends bubblewrap apparmor apparmor-profiles\ncommand -v bwrap\nbwrap --version\n# Use Ubuntu's executable-scoped profile while retaining the global\n# restriction on unprivileged user namespaces.\nprofile=/usr/share/apparmor/extra-profiles/bwrap-userns-restrict\ntest -f \"$profile\"\nsudo apparmor_parser -Q -T \"$profile\"\nsudo apparmor_parser -r \"$profile\"\ntest \"$(sysctl -n kernel.apparmor_restrict_unprivileged_userns)\" = 1\nbwrap --unshare-user --unshare-net --ro-bind / / --dev /dev --proc /proc -- /bin/true\n"
+        },
+        {
+          "name": "Prepare Rust oracle and production caller compiler",
+          "run": "set -euo pipefail\nrustup toolchain install 1.96.1 --profile minimal --no-self-update\nrustc_path=\"$(rustup which --toolchain 1.96.1 rustc)\"\ntest -x \"$rustc_path\"\necho \"RUSTC=$rustc_path\" >> \"$GITHUB_ENV\"\necho \"RUSTUP_TOOLCHAIN=1.96.1\" >> \"$GITHUB_ENV\"\necho \"CODEX_HIA_NATIVE_LIB_DIR=$RUNNER_TEMP/hia-native\" >> \"$GITHUB_ENV\"\necho \"CARGO_TARGET_DIR=$RUNNER_TEMP/hia-cargo-target\" >> \"$GITHUB_ENV\"\n{\n  \"$rustc_path\" --version\n  python3 --version\n  ld --version\n  git -C codex rev-parse HEAD\n  git -C Hepta rev-parse HEAD\n} > \"$RUNNER_TEMP/hia-toolchain.log\"\ncat \"$RUNNER_TEMP/hia-toolchain.log\"\n"
+        },
+        {
+          "id": "build",
+          "name": "Rebuild compiler generations and native components",
+          "run": "set -euo pipefail\npython3 -B codex/hia/build.py \\\n  --hepta-root \"$HEPTA_SOURCE\" \\\n  --output \"$RUNNER_TEMP/hia-native\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-build.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify Cargo build receipts and reject stale artifacts",
+          "run": "set -euo pipefail\ntest -x \"$RUSTC\"\npython3 -B codex/hia/tests/test_build_receipt.py \\\n  --artifacts \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-build-receipt.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-build-receipt.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare HIA search with original Rust implementation",
+          "run": "set -euo pipefail\ntest -x \"$RUSTC\"\npython3 -B codex/hia/tests/test_seek_sequence.py \\\n  --library \"$RUNNER_TEMP/hia-native/seek_sequence.so\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-seek-sequence.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-seek-sequence.log\"\n"
+        },
+        {
+          "env": {
+            "CODEX_HIA_UTF8_SHARED": "${{ runner.temp }}/hia-native/utf8_boundaries.so"
+          },
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare HIA UTF-8 boundaries with Rust and Core VM",
+          "run": "set -euo pipefail\ntest -x \"$RUSTC\"\nstatus=0\npython3 -B codex/hia/tests/test_utf8_boundaries.py \\\n  > \"$RUNNER_TEMP/hia-utf8-boundaries.json\" \\\n  2> \"$RUNNER_TEMP/hia-utf8-boundaries.log\" || status=$?\ncat \"$RUNNER_TEMP/hia-utf8-boundaries.log\"\ncat \"$RUNNER_TEMP/hia-utf8-boundaries.json\"\nif [ \"$status\" -ne 0 ]; then\n  exit \"$status\"\nfi\npython3 -B - \"$RUNNER_TEMP/hia-utf8-boundaries.json\" <<'PY'\nimport json\nfrom pathlib import Path\nimport sys\nreport = json.loads(Path(sys.argv[1]).read_text())\nfor field in (\"rust_oracle_calls\", \"native_calls\", \"vm_calls\"):\n    if report.get(field, 0) <= 0:\n        raise SystemExit(f\"required verification was skipped: {field}\")\nPY\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test statically linked native patch caller and large inputs",
+          "run": "set -euo pipefail\nlibdir=\"$RUNNER_TEMP/hia-native\"\ntest -f \"$libdir/libcodex_hia_seek_sequence.a\"\n{\n  \"$RUSTC\" --edition=2024 --test --cfg 'feature=\"hia-native\"' \\\n    codex/hia/tests/native_patch_caller.rs \\\n    -L \"native=$libdir\" -l static=codex_hia_seek_sequence \\\n    -o \"$RUNNER_TEMP/hia-patch-caller-tests\"\n  \"$RUNNER_TEMP/hia-patch-caller-tests\" --nocapture\n} 2>&1 | tee \"$RUNNER_TEMP/hia-patch-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test statically linked native string caller and allocation behavior",
+          "run": "set -euo pipefail\ntest -x \"$RUSTC\"\npython3 -B codex/hia/tests/test_native_string_caller.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-string-caller.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-string-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare native metric sanitizer with the original Rust caller",
+          "run": "set -euo pipefail\ntest -x \"$RUSTC\"\npython3 -B codex/hia/tests/test_native_metric_caller.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-metric-caller.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-metric-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify metric sanitizer streaming state and buffer contract",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_metric_tag_abi.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --report \"$RUNNER_TEMP/hia-metric-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-metric-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare native markdown location formatting with original Rust",
+          "run": "set -euo pipefail\ntest -x \"$RUSTC\"\npython3 -B codex/hia/tests/test_native_markdown_caller.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-markdown-caller.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-markdown-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify markdown location streaming and error contracts",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_markdown_location_abi.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --report \"$RUNNER_TEMP/hia-markdown-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-markdown-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Install pinned repository test runners",
+          "uses": "taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+          "with": {
+            "tool": "just@1.51.0,nextest@0.9.103"
+          }
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test production crates with HIA enabled",
+          "run": "set -euo pipefail\njust test -p codex-apply-patch -p codex-utils-string -p codex-utils-template -p codex-execpolicy --features hia-native --locked \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-native-crates.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare actual native and original ASCII JSON callers",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_ascii_json_caller.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-ascii-json-caller.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-ascii-json-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify ASCII JSON window and error contracts",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_ascii_json_abi.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --report \"$RUNNER_TEMP/hia-ascii-json-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-ascii-json-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare native execution policy matching with original Rust",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_execpolicy_caller.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-execpolicy-caller.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-execpolicy-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify scalar count admission and closed object profile",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_prefix_admission_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/prefix_admission.so\" \\\n  --report \"$RUNNER_TEMP/hia-prefix-admission-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-prefix-admission-abi.log\"\npython3 -B codex/hia/tests/test_scalar_build_admission.py \\\n  --artifacts \"$RUNNER_TEMP/hia-native\" --module prefix_admission \\\n  --report \"$RUNNER_TEMP/hia-prefix-scalar-admission.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-prefix-scalar-admission.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify short-command matching requires no frame allocation",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_execpolicy_allocations.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --report \"$RUNNER_TEMP/hia-execpolicy-allocations.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-execpolicy-allocations.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify prefix matching buffer admission and atomic errors",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_prefix_match_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/prefix_match.so\" \\\n  --report \"$RUNNER_TEMP/hia-execpolicy-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-execpolicy-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify complete policy summary ABI and atomic errors",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_policy_summary_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/policy_summary.so\" \\\n  --report \"$RUNNER_TEMP/hia-policy-summary-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-policy-summary-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare complete policy reduction with original public Rust",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_policy_summary.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" --target-dir \"$CARGO_TARGET_DIR\" \\\n  --report \"$RUNNER_TEMP/hia-policy-summary.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-policy-summary.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify complete network domain ABI and atomic errors",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_network_domains_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/network_domains.so\" \\\n  --report \"$RUNNER_TEMP/hia-network-domains-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-network-domains-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare complete network domain compilation with original public Rust",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_network_domains.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" --target-dir \"$CARGO_TARGET_DIR\" \\\n  --report \"$RUNNER_TEMP/hia-network-domains.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-network-domains.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify complete allowed-prefix ABI and atomic errors",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_allowed_prefixes_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/allowed_prefixes.so\" \\\n  --report \"$RUNNER_TEMP/hia-allowed-prefixes-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-allowed-prefixes-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare complete allowed prefixes with original public Rust",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_allowed_prefixes.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" --target-dir \"$CARGO_TARGET_DIR\" \\\n  --report \"$RUNNER_TEMP/hia-allowed-prefixes.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-allowed-prefixes.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify complete command dispatcher continuation ABI",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_command_dispatch_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/command_dispatch.so\" \\\n  --report \"$RUNNER_TEMP/hia-command-dispatch-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-command-dispatch-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare complete command dispatch with original public Rust",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_command_dispatch.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" --target-dir \"$CARGO_TARGET_DIR\" \\\n  --report \"$RUNNER_TEMP/hia-command-dispatch.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-command-dispatch.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify installed execution policy command",
+          "run": "set -euo pipefail\ncargo build --locked -p codex-execpolicy --features hia-native --bin codex-execpolicy \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-installed-execpolicy-build.log\"\ncp \"$CARGO_TARGET_DIR/debug/codex-execpolicy\" \"$RUNNER_TEMP/hia-execpolicy\"\nenv -u CODEX_HIA_NATIVE_LIB_DIR cargo build --locked -p codex-execpolicy --bin codex-execpolicy \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-original-execpolicy-build.log\"\npython3 -B ../hia/tests/test_installed_execpolicy.py \\\n  --binary \"$RUNNER_TEMP/hia-execpolicy\" \\\n  --reference-binary \"$CARGO_TARGET_DIR/debug/codex-execpolicy\" \\\n  --dispatch standalone \\\n  --report \"$RUNNER_TEMP/hia-installed-execpolicy.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-installed-execpolicy.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare actual native and original UUID callers",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_uuid_caller.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-uuid-caller.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-uuid-caller.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify UUID window progress and error contracts",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_uuid_abi.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --report \"$RUNNER_TEMP/hia-uuid-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-uuid-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare complete native and original template parsers",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_template_parser.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --report \"$RUNNER_TEMP/hia-template-parser.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-template-parser.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify template parser window and error contracts",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_template_parser_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/libcodex_hia_template_parser.so\" \\\n  --report \"$RUNNER_TEMP/hia-template-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-template-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare native and original template renderers",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_template_parser.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --harness codex/hia/tests/native_template_render.rs \\\n  --report \"$RUNNER_TEMP/hia-template-render.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-template-render.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify template renderer commands and atomic errors",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_template_render_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/libcodex_hia_template_render.so\" \\\n  --report \"$RUNNER_TEMP/hia-template-render-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-template-render-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Compare native template collection and public API behavior",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_native_template_parser.py \\\n  --library-dir \"$RUNNER_TEMP/hia-native\" \\\n  --rustc \"$RUSTC\" \\\n  --harness codex/hia/tests/native_template_placeholders.rs \\\n  --report \"$RUNNER_TEMP/hia-template-placeholders.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-template-placeholders.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify template index bounds, ordering and atomic errors",
+          "run": "set -euo pipefail\npython3 -B codex/hia/tests/test_template_index_abi.py \\\n  --library \"$RUNNER_TEMP/hia-native/libcodex_hia_template_index.so\" \\\n  --report \"$RUNNER_TEMP/hia-template-index-abi.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-template-index-abi.log\"\n"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify installed HIA apply_patch executable",
+          "run": "set -euo pipefail\ncargo build --locked -p codex-apply-patch --features hia-native --bin apply_patch \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-installed-patch-build.log\"\ncp \"$CARGO_TARGET_DIR/debug/apply_patch\" \"$RUNNER_TEMP/hia-apply_patch\"\ncargo build --locked -p codex-apply-patch --bin apply_patch \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-original-patch-build.log\"\npython3 -B ../hia/tests/test_installed_patch.py \\\n  --binary \"$RUNNER_TEMP/hia-apply_patch\" \\\n  --reference-binary \"$CARGO_TARGET_DIR/debug/apply_patch\" \\\n  --report \"$RUNNER_TEMP/hia-installed-patch.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-installed-patch.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test full Codex owners with HIA enabled",
+          "run": "set -euo pipefail\njust test -p codex-cli -p codex-arg0 -p codex-tui --features hia-native --locked \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-codex-owners.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test actual agent execution policy integration with HIA enabled",
+          "run": "set -euo pipefail\njust test -p codex-core --features codex-execpolicy/hia-native --locked \\\n  -E 'test(suite::exec_policy::)' \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-core-execpolicy.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test actual Core network domain consumer with HIA enabled",
+          "run": "set -euo pipefail\njust test -p codex-core --features codex-execpolicy/hia-native --locked \\\n  -E 'test(=config::network_proxy_spec::tests::environment_policy_replaces_soft_controller_allowlist_and_preserves_denials)' \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-core-network-domains.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Test actual protocol allowed-prefix consumer with HIA enabled",
+          "run": "set -euo pipefail\njust test -p codex-protocol --features codex-execpolicy/hia-native --locked \\\n  -E 'test(=models::tests::format_allow_prefixes_limits_output)' \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-protocol-allowed-prefixes.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify installed full Codex executable",
+          "run": "set -euo pipefail\ncargo build --locked -p codex-cli --features hia-native --bin codex \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-installed-codex-build.log\"\ncp \"$CARGO_TARGET_DIR/debug/codex\" \"$RUNNER_TEMP/hia-codex\"\nenv -u CODEX_HIA_NATIVE_LIB_DIR cargo build --locked -p codex-cli --bin codex \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-original-codex-build.log\"\npython3 -B ../hia/tests/test_installed_codex.py \\\n  --binary \"$RUNNER_TEMP/hia-codex\" \\\n  --reference-binary \"$CARGO_TARGET_DIR/debug/codex\" \\\n  --report \"$RUNNER_TEMP/hia-installed-codex.json\" \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-installed-codex.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() && steps.build.outcome == 'success' }}",
+          "name": "Verify default callers require no HIA artifacts",
+          "run": "set -euo pipefail\nenv -u CODEX_HIA_NATIVE_LIB_DIR just test -p codex-apply-patch -p codex-utils-string -p codex-utils-template -p codex-execpolicy --locked \\\n  2>&1 | tee \"$RUNNER_TEMP/hia-default-crates.log\"\n",
+          "working-directory": "codex/codex-rs"
+        },
+        {
+          "if": "${{ always() }}",
+          "name": "Upload original build and test results",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "if-no-files-found": "warn",
+            "name": "codex-hia-native-results",
+            "path": "${{ runner.temp }}/hia-native/build.json\n${{ runner.temp }}/hia-toolchain.log\n${{ runner.temp }}/hia-patch-caller.log\n${{ runner.temp }}/hia-string-caller.json\n${{ runner.temp }}/hia-string-caller.log\n${{ runner.temp }}/hia-metric-caller.json\n${{ runner.temp }}/hia-metric-caller.log\n${{ runner.temp }}/hia-metric-abi.json\n${{ runner.temp }}/hia-metric-abi.log\n${{ runner.temp }}/hia-markdown-caller.json\n${{ runner.temp }}/hia-markdown-caller.log\n${{ runner.temp }}/hia-markdown-abi.json\n${{ runner.temp }}/hia-markdown-abi.log\n${{ runner.temp }}/hia-ascii-json-caller.json\n${{ runner.temp }}/hia-ascii-json-caller.log\n${{ runner.temp }}/hia-ascii-json-abi.json\n${{ runner.temp }}/hia-ascii-json-abi.log\n${{ runner.temp }}/hia-uuid-caller.json\n${{ runner.temp }}/hia-uuid-caller.log\n${{ runner.temp }}/hia-uuid-abi.json\n${{ runner.temp }}/hia-uuid-abi.log\n${{ runner.temp }}/hia-template-parser.json\n${{ runner.temp }}/hia-template-parser.log\n${{ runner.temp }}/hia-template-abi.json\n${{ runner.temp }}/hia-template-abi.log\n${{ runner.temp }}/hia-template-render.json\n${{ runner.temp }}/hia-template-render.log\n${{ runner.temp }}/hia-template-render-abi.json\n${{ runner.temp }}/hia-template-render-abi.log\n${{ runner.temp }}/hia-template-placeholders.json\n${{ runner.temp }}/hia-template-placeholders.log\n${{ runner.temp }}/hia-template-index-abi.json\n${{ runner.temp }}/hia-template-index-abi.log\n${{ runner.temp }}/hia-native-crates.log\n${{ runner.temp }}/hia-installed-patch-build.log\n${{ runner.temp }}/hia-original-patch-build.log\n${{ runner.temp }}/hia-installed-patch.json\n${{ runner.temp }}/hia-installed-patch.log\n${{ runner.temp }}/hia-default-crates.log\n${{ runner.temp }}/hia-codex-owners.log\n${{ runner.temp }}/hia-installed-codex-build.log\n${{ runner.temp }}/hia-original-codex-build.log\n${{ runner.temp }}/hia-installed-codex.json\n${{ runner.temp }}/hia-installed-codex.log\n${{ runner.temp }}/hia-build.log\n${{ runner.temp }}/hia-build-receipt.json\n${{ runner.temp }}/hia-build-receipt.log\n${{ runner.temp }}/hia-seek-sequence.json\n${{ runner.temp }}/hia-seek-sequence.log\n${{ runner.temp }}/hia-utf8-boundaries.json\n${{ runner.temp }}/hia-utf8-boundaries.log\n${{ runner.temp }}/hia-execpolicy-caller.json\n${{ runner.temp }}/hia-execpolicy-caller.log\n${{ runner.temp }}/hia-execpolicy-abi.json\n${{ runner.temp }}/hia-execpolicy-abi.log\n${{ runner.temp }}/hia-prefix-admission-abi.json\n${{ runner.temp }}/hia-prefix-admission-abi.log\n${{ runner.temp }}/hia-prefix-scalar-admission.json\n${{ runner.temp }}/hia-prefix-scalar-admission.log\n${{ runner.temp }}/hia-execpolicy-allocations.json\n${{ runner.temp }}/hia-execpolicy-allocations.log\n${{ runner.temp }}/hia-installed-execpolicy-build.log\n${{ runner.temp }}/hia-original-execpolicy-build.log\n${{ runner.temp }}/hia-installed-execpolicy.json\n${{ runner.temp }}/hia-installed-execpolicy.log\n${{ runner.temp }}/hia-core-execpolicy.log\n${{ runner.temp }}/hia-policy-summary-abi.json\n${{ runner.temp }}/hia-policy-summary-abi.log\n${{ runner.temp }}/hia-policy-summary.json\n${{ runner.temp }}/hia-policy-summary.log\n${{ runner.temp }}/hia-policy-summary-artifacts/*.stdout\n${{ runner.temp }}/hia-policy-summary-artifacts/*.stderr\n${{ runner.temp }}/hia-policy-summary-artifacts/actual_cli_formatters.rs\n${{ runner.temp }}/hia-policy-summary-artifacts/capture_rustc.py\n${{ runner.temp }}/hia-policy-summary-artifacts/compiler-*.json\n${{ runner.temp }}/hia-network-domains-abi.json\n${{ runner.temp }}/hia-network-domains-abi.log\n${{ runner.temp }}/hia-network-domains.json\n${{ runner.temp }}/hia-network-domains.log\n${{ runner.temp }}/hia-core-network-domains.log\n${{ runner.temp }}/hia-network-domains-artifacts/*.stdout\n${{ runner.temp }}/hia-network-domains-artifacts/*.stderr\n${{ runner.temp }}/hia-network-domains-artifacts/capture_rustc.py\n${{ runner.temp }}/hia-network-domains-artifacts/compiler-*.json\n${{ runner.temp }}/hia-allowed-prefixes-abi.json\n${{ runner.temp }}/hia-allowed-prefixes-abi.log\n${{ runner.temp }}/hia-allowed-prefixes.json\n${{ runner.temp }}/hia-allowed-prefixes.log\n${{ runner.temp }}/hia-protocol-allowed-prefixes.log\n${{ runner.temp }}/hia-allowed-prefixes-artifacts/*.stdout\n${{ runner.temp }}/hia-allowed-prefixes-artifacts/*.stderr\n${{ runner.temp }}/hia-allowed-prefixes-artifacts/capture_rustc.py\n${{ runner.temp }}/hia-allowed-prefixes-artifacts/compiler-*.json\n${{ runner.temp }}/hia-command-dispatch-abi.json\n${{ runner.temp }}/hia-command-dispatch-abi.log\n${{ runner.temp }}/hia-command-dispatch.json\n${{ runner.temp }}/hia-command-dispatch.log\n${{ runner.temp }}/hia-command-dispatch-artifacts/*.stdout\n${{ runner.temp }}/hia-command-dispatch-artifacts/*.stderr\n${{ runner.temp }}/hia-command-dispatch-artifacts/capture_rustc.py\n${{ runner.temp }}/hia-command-dispatch-artifacts/compiler-*.json\n",
+            "retention-days": 14
+          }
+        }
+      ],
+      "workflow_bytes": 31303,
+      "workflow_git_blob": "b95924408ad02cf13c678d73232cedc55a9f3d05",
+      "workflow_sha256": "4f2626f21959f1ff0ef86c37c47eba8976bbc5b6bfc411da1de02b3ca419397c"
+    }
+  }
+}
