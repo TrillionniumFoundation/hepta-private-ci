@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.internal-soft-law.saved-request-template.v1",
+  "source_only": true,
+  "execution_ready": false,
+  "dispatcher": "Root only",
+  "automatic_retry": false,
+  "request_template": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "cwd": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/saved_law_run_v2/pycache",
+      "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/saved_execution_source_v2/run_saved_law.py",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/AUTH_saved_law_v2.json",
+      "--authorization-sha256",
+      "<ROOT_ACTUAL_AUTH_SHA256>"
+    ],
+    "timeout_seconds": 900,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-internal-soft-law-saved-fold-282018167c22-v2"
+  },
+  "source_freeze": {
+    "bytes": 6315,
+    "sha256": "15c33058cd87a8e4f50d543b4044e97ac93b0bd27e34bd8cb8a010297cb4b110"
+  },
+  "source_manifest": {
+    "bytes": 6852,
+    "sha256": "b9a998dd7d8ecebad1420728d9607def80852233045f9cbc15e9b8c84a22aba8"
+  },
+  "authorization_template": {
+    "bytes": 7191,
+    "sha256": "570a27fb7db529ac34806dbc43fd59fc5f2eb1c8c41a183f2231d71becb421f3"
+  },
+  "expected_work": {
+    "new_cases": 8,
+    "new_case_stage_once": true,
+    "old_eighteen_case_replay": false,
+    "law_rows": 3234,
+    "reference_node_calls": 455994,
+    "physical_quantizer_calls": 455994,
+    "node_weights": 1843380,
+    "compiler_ratio_conversions": 1843380,
+    "compiler_integer_divisions": 1843380,
+    "saved_word_checks": 7033950,
+    "leaf_paths": 1034880,
+    "grid_projections": 5174400,
+    "integer_law_products": 4042500,
+    "integer_law_additions": 1034880,
+    "recorded_rational_wrappers_normal": 35312046,
+    "recorded_rational_wrappers_cap": 97020000,
+    "old_F64_conversions": 16170,
+    "constant_fold": {
+      "vertex_vectors": 14,
+      "vertex_values": 7168,
+      "saved_exp_ratios": 512,
+      "arithmetic_source_bound": 100000,
+      "scope": "fixed-size source bound, not an individual instruction counter"
+    },
+    "conditional_fold": {
+      "dyadic_input_denominator_exponents": {
+        "old_and_capture": 1074,
+        "legacy_products": 2148,
+        "Q52_products": 1282,
+        "Pstar_interval": 160,
+        "leaf_ranges": 1074,
+        "internal_ticket_expectation": 208
+      },
+      "input_numerator_bit_cap": 4096,
+      "unchanged_rational_result_bit_cap": 16384,
+      "reservation_cap": 2000000,
+      "normal_reserved_arithmetic_upper": 1276480,
+      "normal_bound_formula": "3234*256 +1078*256 +45*1600 +4*4096 +2560*4 +256 +512*128 +8192",
+      "counting": "Block reservations bound rational arithmetic, not measured individual instruction counts. Type/size/order comparisons and SHA work are separate finite loops.",
+      "vertex_vectors": 45,
+      "vertex_values": 23040,
+      "ratio_rows": 2560,
+      "decomposition_rows": 512,
+      "checkpoints": "Before every policy row, mixture row, folded vector and decomposition row; existing owner checkpoint is passed through."
+    },
+    "new_model_calls": 0,
+    "new_training_updates": 0,
+    "new_reverse_calls": 0,
+    "new_exp_calls": 0,
+    "new_log_calls": 0,
+    "new_RNG_draws": 0,
+    "new_LP_calls": 0,
+    "policy_selection": "two pre-fixed root catalog folds; no optimization/selection",
+    "same_live_law_rows_reused_for_two_folds": true,
+    "prior_capture_paid_work": {
+      "linear_MAC": 2090561088,
+      "leaf_exp": 1034880
+    }
+  },
+  "expected_inputs": {
+    "files": 18,
+    "bytes_once": 29664351,
+    "full_before_after": true,
+    "metadata_source": {
+      "bytes": 1634,
+      "sha256": "04309df812b9dda650867774a3058d28e5ad0db08edd76a946cb9f103d7f509b"
+    }
+  },
+  "expected_outputs": {
+    "root": "/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1/saved_law_run_v2",
+    "names": [
+      "LAW_RESULT.json",
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "late_failure_name": "FINALIZATION_FAILED.json",
+    "LAW_RESULT_single_file_cap": 16777216,
+    "RESULT_single_file_cap": 6291456,
+    "metadata_single_file_cap": 65536,
+    "total_write_cap": 33554432,
+    "complete_byte_readback": true,
+    "emergency_reserve": 65536,
+    "law_rows_serialized": false,
+    "failed_partial_records_preserved": true
+  },
+  "prerequisites": [
+    "Root completes review of source and capture RESULT; publishes immutable source through normal ref and create-only materializes the32 listed files.",
+    "Root fills only actual source_publication/source_review_complete and capture_result_review_complete; qualification/capture pins already fixed in source plan.",
+    "One new eight-case stage must complete before the single3234-row pass. A failure preserves remaining not_run cases and partial law/IO work.",
+    "The same computed rows feed both frozen catalog folds; no second node-quantization sweep, LP, model, old18, or rootQ32 qualification.",
+    "900s is a finite new budget, not a performance claim. On deadline or error retain the original failed request; no automatic retry/chunk continuation.",
+    "The failed v1 request and its original artifacts remain unchanged. This distinct v2 only repairs the explicit original31-member capture manifest projection onto its30 payloads; it does not replay a v1 run or any completed qualification."
+  ],
+  "scope": {
+    "actual_H": null,
+    "case8_result": null,
+    "saved_law_result": null,
+    "physical_accepted": false
+  }
+}
