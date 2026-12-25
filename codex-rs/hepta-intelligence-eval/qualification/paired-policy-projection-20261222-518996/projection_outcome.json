@@ -1,0 +1,300 @@
+{
+  "actual_sampling_or_model_quality_measured": false,
+  "authority_or_risk_budget_created": false,
+  "counterexample_recording_fixture": {
+    "full_case_and_actual_frame_roundtrip_checked": true,
+    "intentional_exception_is_not_a_math_failure": true,
+    "status": "PASS_RECORDING_FIXTURE"
+  },
+  "duration_ns": 11076492345,
+  "exhaustive_cases": 528163,
+  "first_exception_context_capture_configured": true,
+  "invalid_inputs_rejected": [
+    "sum_one_raw_short",
+    "sum_one_raw_long",
+    "negative_probability",
+    "boolean_probability",
+    "boolean_bound",
+    "negative_bound",
+    "bound_above_one",
+    "missing_action",
+    "unsupported_baseline",
+    "empty_distribution",
+    "too_many_actions",
+    "non_dyadic_scale",
+    "non_vector"
+  ],
+  "matrices": [
+    {
+      "actions": 1,
+      "cases": 3,
+      "expected_cases": 3,
+      "feasibility_l1_and_value_change_bound_passed": true,
+      "feasible_sets": 3,
+      "maximum_feasible_set": 1,
+      "oracle_distance_comparisons": 3,
+      "scale": 2
+    },
+    {
+      "actions": 2,
+      "cases": 45,
+      "expected_cases": 45,
+      "feasibility_l1_and_value_change_bound_passed": true,
+      "feasible_sets": 15,
+      "maximum_feasible_set": 3,
+      "oracle_distance_comparisons": 57,
+      "scale": 2
+    },
+    {
+      "actions": 3,
+      "cases": 216,
+      "expected_cases": 216,
+      "feasibility_l1_and_value_change_bound_passed": true,
+      "feasible_sets": 36,
+      "maximum_feasible_set": 3,
+      "oracle_distance_comparisons": 288,
+      "scale": 2
+    },
+    {
+      "actions": 4,
+      "cases": 660,
+      "expected_cases": 660,
+      "feasibility_l1_and_value_change_bound_passed": true,
+      "feasible_sets": 66,
+      "maximum_feasible_set": 3,
+      "oracle_distance_comparisons": 900,
+      "scale": 2
+    },
+    {
+      "actions": 1,
+      "cases": 5,
+      "expected_cases": 5,
+      "feasibility_l1_and_value_change_bound_passed": true,
+      "feasible_sets": 5,
+      "maximum_feasible_set": 1,
+      "oracle_distance_comparisons": 5,
+      "scale": 4
+    },
+    {
+      "actions": 2,
+      "cases": 425,
+      "expected_cases": 425,
+      "feasibility_l1_and_value_change_bound_passed": true,
+      "feasible_sets": 85,
+      "maximum_feasible_set": 5,
+      "oracle_distance_comparisons": 655,
+      "scale": 4
+    },
+    {
+      "actions": 3,
+      "cases": 6975,
+      "expected_cases": 6975,
+      "feasibility_l1_and_value_change_bound_passed": true,
+      "feasible_sets": 465,
+      "maximum_feasible_set": 9,
+      "oracle_distance_comparisons": 12285,
+      "scale": 4
+    },
+    {
+      "actions": 4,
+      "cases": 54075,
+      "expected_cases": 54075,
+      "feasibility_l1_and_value_change_bound_passed": true,
+      "feasible_sets": 1545,
+      "maximum_feasible_set": 19,
+      "oracle_distance_comparisons": 104475,
+      "scale": 4
+    },
+    {
+      "actions": 1,
+      "cases": 9,
+      "expected_cases": 9,
+      "feasibility_l1_and_value_change_bound_passed": true,
+      "feasible_sets": 9,
+      "maximum_feasible_set": 1,
+      "oracle_distance_comparisons": 9,
+      "scale": 8
+    },
+    {
+      "actions": 2,
+      "cases": 5265,
+      "expected_cases": 5265,
+      "feasibility_l1_and_value_change_bound_passed": true,
+      "feasible_sets": 585,
+      "maximum_feasible_set": 9,
+      "oracle_distance_comparisons": 11997,
+      "scale": 8
+    },
+    {
+      "actions": 3,
+      "cases": 460485,
+      "expected_cases": 460485,
+      "feasibility_l1_and_value_change_bound_passed": true,
+      "feasible_sets": 10233,
+      "maximum_feasible_set": 29,
+      "oracle_distance_comparisons": 1575585,
+      "scale": 8
+    }
+  ],
+  "native_product_integration": false,
+  "oracle_distance_comparisons": 1706259,
+  "preregistration_sha256": "749315c25efd25558ed1fb7377c5d772b19f93724965216fae9b15febe47587e",
+  "q32_stress": {
+    "algebraic_l1_formula_checked": true,
+    "deterministic_cases": 1344,
+    "deterministic_cases_with_zero_support": 336,
+    "edge_cases": [
+      {
+        "baseline": [
+          1,
+          4294967295
+        ],
+        "behavior": [
+          1,
+          4294967295
+        ],
+        "bound_raw": 1073741824,
+        "candidate": [
+          1,
+          4294967295
+        ],
+        "name": "tiny_propensity_cannot_move",
+        "proposal": [
+          4294967296,
+          0
+        ]
+      },
+      {
+        "baseline": [
+          4294967296,
+          0,
+          0
+        ],
+        "behavior": [
+          4294967296,
+          0,
+          0
+        ],
+        "bound_raw": 4294967296,
+        "candidate": [
+          4294967296,
+          0,
+          0
+        ],
+        "name": "zero_support_proposal",
+        "proposal": [
+          0,
+          4294967296,
+          0
+        ]
+      },
+      {
+        "baseline": [
+          1073741824,
+          2147483648,
+          1073741824
+        ],
+        "behavior": [
+          2147483648,
+          1073741824,
+          1073741824
+        ],
+        "bound_raw": 2147483648,
+        "candidate": [
+          1073741824,
+          1610612736,
+          1610612736
+        ],
+        "name": "three_action_repair",
+        "proposal": [
+          0,
+          0,
+          4294967296
+        ]
+      },
+      {
+        "baseline": [
+          1,
+          1,
+          4294967294
+        ],
+        "behavior": [
+          1,
+          1,
+          4294967294
+        ],
+        "bound_raw": 1,
+        "candidate": [
+          1,
+          1,
+          4294967294
+        ],
+        "name": "positive_bound_less_than_raw_cell",
+        "proposal": [
+          4294967294,
+          1,
+          1
+        ]
+      },
+      {
+        "baseline": [
+          4294967296
+        ],
+        "behavior": [
+          4294967296
+        ],
+        "bound_raw": 4294967296,
+        "candidate": [
+          4294967296
+        ],
+        "name": "maximum_cross_product",
+        "proposal": [
+          4294967296
+        ]
+      },
+      {
+        "baseline": [
+          0,
+          4294967296
+        ],
+        "behavior": [
+          2147483648,
+          2147483648
+        ],
+        "bound_raw": 0,
+        "candidate": [
+          0,
+          4294967296
+        ],
+        "name": "zero_bound",
+        "proposal": [
+          4294967296,
+          0
+        ]
+      }
+    ],
+    "exhaustive_l1_optimality_for_q32_claimed": false,
+    "rounded_weight_ess_cases": 788,
+    "sampled_behavior_or_rewards": false
+  },
+  "schema": "paired-policy-projection-finite-result-v2",
+  "source_and_preregistration_unchanged": true,
+  "source_files": [
+    {
+      "bytes": 2902,
+      "path": "paired_policy_projection.py",
+      "sha256": "f4c5da352bd879075529a6d9ea253157cea9ac78c14dc04c6d7206854311e9f9"
+    },
+    {
+      "bytes": 18774,
+      "path": "finite_projection_experiment.py",
+      "sha256": "2893e2663ff21f94692ce23b9cc32fead38bd96a81f3152a1750961c52a41ef6"
+    },
+    {
+      "bytes": 12121,
+      "path": "GLOBAL_PAIRED_POLICY_CONSTRUCTION_V1_ZH.md",
+      "sha256": "c8fe196d0d760c6d463969548f9e809618b300f6556c71286e0e37f440d35df3"
+    }
+  ],
+  "status": "PASS_FINITE_EXACT_ARITHMETIC"
+}
