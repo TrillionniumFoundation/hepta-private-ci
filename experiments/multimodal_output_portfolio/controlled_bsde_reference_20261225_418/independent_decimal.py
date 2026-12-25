@@ -111,7 +111,7 @@ def kernel(vminus: Decimal, vplus: Decimal, pplus: Fraction, h: Fraction, c: dic
             "residual": (1 + ph * c["r"]) * value + ph * c["kappa"] * value ** 3 - rhs}
 
 
-def enumerate_case(initial: dict, budget: Fraction, h: Fraction, steps: int) -> dict:
+def enumerate_case(initial: dict, budget: Fraction, h: Fraction, steps: int, progress=None) -> dict:
     root = DState(dec(Fraction(initial["x"])), D(1) / 5, Fraction(initial["beta"]), budget)
     nodes = {}
     stats = {"kernel_calls": 0, "min_child_derivative": D(1),
@@ -120,6 +120,8 @@ def enumerate_case(initial: dict, budget: Fraction, h: Fraction, steps: int) -> 
     def walk(state: DState, left: int, path: str, joint: tuple[Fraction, Fraction]) -> list:
         emission = terminal(state)
         candidates = [{"word": "E", "value": emission}]
+        if path == "root" and progress is not None:
+            progress(0, "E", emission)
         for action in (0, 1):
             if left == 0 or state.budget < 1 + action:
                 continue
@@ -135,7 +137,10 @@ def enumerate_case(initial: dict, budget: Fraction, h: Fraction, steps: int) -> 
                     stats["min_child_derivative"] = min(stats["min_child_derivative"], k["dminus"], k["dplus"])
                     stats["max_derivative_sum"] = max(stats["max_derivative_sum"], k["derivative_sum"])
                     stats["max_root_residual"] = max(stats["max_root_residual"], abs(k["residual"]))
-                    candidates.append({"word": f"A{action}({lm['word']},{lp['word']})", "value": k["value"]})
+                    word = f"A{action}({lm['word']},{lp['word']})"
+                    candidates.append({"word": word, "value": k["value"]})
+                    if path == "root" and progress is not None:
+                        progress(len(candidates) - 1, word, k["value"])
         best = max(range(len(candidates)), key=lambda i: (candidates[i]["value"], -i))
         values = sorted((x["value"] for x in candidates), reverse=True)
         nodes[path] = {"x": state.x, "preference": state.preference, "beta": state.beta,

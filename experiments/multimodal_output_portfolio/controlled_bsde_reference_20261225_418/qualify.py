@@ -152,6 +152,10 @@ def run(out: Path) -> dict:
          "environment": {"python": sys.version, "platform": platform.platform(), "dependencies": "stdlib only"},
          "checks": [], "exceptions": [], "scope": protocol["upstream_separation"]}
     primary, decimals, rows_by_precision, locals_by_precision = {}, {}, {}, {}
+    completed = False
+    pending_interrupt = None
+    q["completed"] = False
+    q["interrupted"] = False
 
     def check(name: str, passed: bool, evidence=None):
         q["checks"].append({"name": name, "passed": bool(passed), "evidence": clean(evidence)})
@@ -198,10 +202,10 @@ def run(out: Path) -> dict:
             with localcontext() as context:
                 context.prec = precision
                 for case_id, initial, budget in cases:
-                    result = ind.enumerate_case(initial, budget, h, steps)
+                    def retain_root(rank, word, value, case_id=case_id, precision=precision):
+                        rows_by_precision[precision].append([case_id, rank, word, str(value)])
+                    result = ind.enumerate_case(initial, budget, h, steps, progress=retain_root)
                     decimals[precision][case_id] = result
-                    rows_by_precision[precision].extend([case_id, rank, item["word"], str(item["value"])]
-                                                       for rank, item in enumerate(result["policies"]))
                     expected = protocol["finite_control"]["policy_count_by_budget"][str(budget)]
                     stats = result["statistics"]
                     check(f"{case_id}:Decimal{precision}:complete_enumeration",
@@ -296,28 +300,55 @@ def run(out: Path) -> dict:
         check("last_partial_budget_forces_Emit", partial["node_count"] == 1 and partial["root_policy"] == "E"
               and partial["root_value"] == partial["terminal_value"] and partial["root_actions"] == {}, partial)
         q["admission_probes"] = probes
+        completed = True
     except Exception as exc:
+        completed = False
         q["exceptions"].append({"type": type(exc).__name__, "message": str(exc), "traceback": traceback.format_exc()})
+    except BaseException as exc:
+        completed = False
+        q["interrupted"] = True
+        q["exceptions"].append({"type": type(exc).__name__, "message": str(exc), "traceback": traceback.format_exc()})
+        pending_interrupt = exc
     finally:
         try:
             after = verify_sources()
             check("source_unchanged", after == source)
-        except Exception as exc:
+        except BaseException as exc:
+            completed = False
+            q["exceptions"].append({"phase": "source_after", "type": type(exc).__name__,
+                                    "message": str(exc), "traceback": traceback.format_exc()})
+            if not isinstance(exc, Exception):
+                q["interrupted"] = True
+                pending_interrupt = exc
             check("source_unchanged", False, repr(exc))
-        q["passed"] = not q["exceptions"] and bool(q["checks"]) and all(c["passed"] for c in q["checks"])
+        q["completed"] = completed
+        q["passed"] = completed and not q["exceptions"] and bool(q["checks"]) and all(c["passed"] for c in q["checks"])
         q["elapsed_seconds"] = time.perf_counter() - started
         q["retained_candidate_counts"] = {str(k): len(v) for k, v in rows_by_precision.items()}
-        write_json(out / "PRIMARY_BELLMAN.json", primary)
-        for precision in protocol["finite_control"]["decimal_precisions"]:
-            compact = {case: {key: value for key, value in result.items() if key != "policies"}
-                       for case, result in decimals.get(precision, {}).items()}
-            write_json(out / f"DECIMAL_{precision}.json", compact)
-            write_csv(out / f"ALL_POLICIES_{precision}.csv.gz", rows_by_precision.get(precision, []))
-            write_json(out / f"LOCAL_{precision}.json", locals_by_precision.get(precision, {}))
-        write_json(out / "QUALIFICATION.json", q)
-        files = [{"path": p.name, "bytes": p.stat().st_size, "sha256": digest(p)}
-                 for p in sorted(out.iterdir()) if p.is_file()]
-        write_json(out / "RESULT_MANIFEST.json", {"schema": "hepta.result.files.v1", "files": files})
+        try:
+            write_json(out / "PRIMARY_BELLMAN.json", primary)
+            for precision in protocol["finite_control"]["decimal_precisions"]:
+                compact = {case: {key: value for key, value in result.items() if key != "policies"}
+                           for case, result in decimals.get(precision, {}).items()}
+                write_json(out / f"DECIMAL_{precision}.json", compact)
+                write_csv(out / f"ALL_POLICIES_{precision}.csv.gz", rows_by_precision.get(precision, []))
+                write_json(out / f"LOCAL_{precision}.json", locals_by_precision.get(precision, {}))
+            write_json(out / "QUALIFICATION.json", q)
+            files = [{"path": p.name, "bytes": p.stat().st_size, "sha256": digest(p)}
+                     for p in sorted(out.iterdir()) if p.is_file()]
+            write_json(out / "RESULT_MANIFEST.json", {"schema": "hepta.result.files.v1", "files": files})
+        except BaseException as exc:
+            q["completed"], q["passed"] = False, False
+            q["interrupted"] = q["interrupted"] or not isinstance(exc, Exception)
+            q["exceptions"].append({"phase": "result_serialization", "type": type(exc).__name__,
+                                    "message": str(exc), "traceback": traceback.format_exc()})
+            try:
+                write_json(out / "QUALIFICATION.json", q)
+            except BaseException:
+                pass  # Storage failure or a second interrupt cannot be promised durable.
+            raise
+    if pending_interrupt is not None:
+        raise pending_interrupt
     return q
 
 

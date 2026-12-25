@@ -187,7 +187,14 @@
   "rejection_count": 14,
   "boundary_probe": "budget_units=1/2, steps_left=3 must force Emit without transitions",
   "numerical_evidence": "ordinary F64 and Decimal computations; no outward-rounded interval coverage; mathematical theorems are proved separately",
-  "failure_policy": "one first execution after source freeze; retain all processed candidate rows, failure details, and result files; do not alter protocol or thresholds under the same identity",
+  "failure_policy": "one first scientific execution after source freeze; each completed root candidate invokes a recording-only callback immediately, before the case returns; retain collected rows and failure details on caught exceptions when output storage remains operational; do not alter numeric model, candidate order or thresholds under the same identity",
+  "failure_retention_scope": {
+    "root_progress": "rank/word/value appended exactly once per completed root candidate; partial nonroot calculations are not falsely reported as completed root candidates",
+    "success_gate": "completed starts false and is set true only after every prescribed scientific gate finishes normally; passed also requires all checks and source-after verification",
+    "interrupts": "KeyboardInterrupt/SystemExit and other BaseException interruptions mark failed/interrupted, save retained data when possible, then propagate",
+    "storage_failure": "serialization exceptions mark failure and attempt to save that status, then propagate; no durable-prefix guarantee if storage itself fails",
+    "process_loss": "in-memory callback collection is not a per-candidate crash-durable journal; SIGKILL, host loss or exhausted memory/storage may prevent final preservation"
+  },
   "output_files": [
     "PRIMARY_BELLMAN.json",
     "DECIMAL_100.json",

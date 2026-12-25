@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.controlled-bsde.independent-static-review.r2",
+  "reviewer": "/root/runtime_hia",
+  "source_manifest_sha256": "8b2b545dcd0586ed017aecbac6f309efd407a862a6e824d333382529ecd224ec",
+  "previous_review_sha256": "3ce8942bbb8e5bb2f037d7f6a2a6975219b34331ef317a6d9218d7cd9dd221d5",
+  "unexecuted_predecessor_archive_sha256": "808151ac4dfd1701a86dc13c1bf6e0df6321cda4388c8dfcbe8c2c57466cdd8b",
+  "status": "no_identified_blocking_defect_after_targeted_recording_revision",
+  "scientific_qualification_executed_by_review": false,
+  "scientific_modules_imported_by_review": false,
+  "verified_manifest_files": [
+    {
+      "bytes": 6737,
+      "path": "PROTOCOL.json",
+      "sha256": "cc124d8c2f991e1ddc63eff05ea5cb05f9b07458f0872e1334792bafb1dc7f8d"
+    },
+    {
+      "bytes": 3241,
+      "path": "README_ZH.md",
+      "sha256": "f5c55738bc7ebd71e7b38ffd7c7cab5dbd84d192b807c7876f9e7e320d00301e"
+    },
+    {
+      "bytes": 3008,
+      "path": "REFERENCES.json",
+      "sha256": "bbbae4673d6e631f748ca943576b6d5b4554d47bac64dde510dc8461e119dbbd"
+    },
+    {
+      "bytes": 25851,
+      "path": "THEORY_ZH.md",
+      "sha256": "3abb43de396bbb99043c0f6f29ea9c4d56cdcef75ce5a2d86ddd717b40386e75"
+    },
+    {
+      "bytes": 4445,
+      "path": "bellman.py",
+      "sha256": "bd701022b1ea7ca3f650610572493eefa236469e5f016fcf97eccaa9392fcfda"
+    },
+    {
+      "bytes": 10808,
+      "path": "independent_decimal.py",
+      "sha256": "788e77059b07c480ec1212583a4b44023cb346d24aaec3549dbaec44090ebdb9"
+    },
+    {
+      "bytes": 21870,
+      "path": "qualify.py",
+      "sha256": "76447a5bd9ca6d35fbfc3af06cf11879e08f800e71509073919465b0974c1b7c"
+    },
+    {
+      "bytes": 4838,
+      "path": "reference_model.py",
+      "sha256": "add1b44594b4d23cce1ac48c23bd505ebf9b984821af5645f325ffdd8bf64138"
+    }
+  ],
+  "byte_identical_to_unexecuted_predecessor": [
+    "REFERENCES.json",
+    "THEORY_ZH.md",
+    "bellman.py",
+    "reference_model.py"
+  ],
+  "numeric_protocol_unchanged": true,
+  "closed_findings": [
+    {
+      "id": "PARTIAL_ROOT_CANDIDATE_RETENTION",
+      "finding": "enumerate_case calls progress only at path==root, once after Emit insertion and once after each completed root candidate insertion. Rank is the declared candidate index. Caller appends immediately with case_id/precision captured in default arguments. The former post-return batch append is removed. A later caught exception retains the collected prefix.",
+      "independence": "Callback only appends [case_id,rank,word,str(value)]. It reads no F64 result, changes no Decimal precision/model/coefficients, and its return value is unused. The independent module retains its original standard-library-only imports."
+    },
+    {
+      "id": "INTERRUPTION_CAN_WRITE_FALSE_PASS",
+      "finding": "completed begins false and becomes true only at the normal end of all prescribed gates. passed requires completed, no exceptions and all checks. BaseException is recorded as interrupted, saved when possible, and re-raised after finalization. Source-after and serialization failures downgrade success. No later numerical work follows interruption."
+    }
+  ],
+  "preserved_scientific_scope": [
+    "reference_model.py and bellman.py byte identical",
+    "theory and references unchanged",
+    "implicit root, physics, terminal, candidate set/order, both Decimal precisions and numeric thresholds unchanged",
+    "41/723 per budget and 2292 root policies per precision unchanged",
+    "partial final budget still forbids continuation"
+  ],
+  "explicit_limit": "Memory callback capture is not a crash-durable journal. SIGKILL, host loss, or unusable memory/storage can prevent final preservation; revised protocol states this.",
+  "recommendation": "Proceed only with parent-authorized first numerical qualification at this exact frozen identity; preserve failed results and report observations."
+}
