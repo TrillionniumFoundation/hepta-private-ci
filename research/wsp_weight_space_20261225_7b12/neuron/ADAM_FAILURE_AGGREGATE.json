@@ -1,0 +1,64 @@
+{
+  "CPU_seconds": 5.300327935,
+  "actual_Actor_forward_calls": 0,
+  "all44_reached_round_budget": true,
+  "complete_private_result": {
+    "bytes": 108801,
+    "sha256": "229aada76890a980010bab9441881325e8459d10bf39406279b6db295bf22f3d"
+  },
+  "completed": true,
+  "counts": {
+    "counterfactual_state_Qs": 679,
+    "parent_DPs": 221
+  },
+  "family_unchanged": true,
+  "final_root_max_violation_quantiles": {
+    "0": "-0.012393360221070404",
+    "100": "5.737114612301697e-05",
+    "50": "-3.019468295122063e-05",
+    "90": "2.7563322084422914e-05",
+    "95": "4.383274339014864e-05"
+  },
+  "final_safety_max_violation_quantiles": {
+    "0": "0.0001611185995738229",
+    "100": "0.0077983028012975075",
+    "50": "0.0018989978661844154",
+    "90": "0.005002200387752287",
+    "95": "0.005966453942667177"
+  },
+  "last_8_new_cut_count_quantiles": {
+    "0": "0",
+    "100": "28",
+    "50": "9",
+    "90": "18",
+    "95": "18"
+  },
+  "limitations": [
+    "known11-target QP feasibility excludes a claim of original-domain impossibility",
+    "positive extra training buffers make the surrogate stronger than the hard gate; surrogate feasibility is not proved",
+    "trace growth documents discovery activity, not an optimality gap or proof that more steps will succeed",
+    "all-state unsafe actions can be unreachable from roots; no end-to-end quality loss inferred from this diagnostic"
+  ],
+  "new_cached_head_forward_calls": 0,
+  "new_gradient_steps": 0,
+  "new_worlds": 0,
+  "root_action_achieved": 33,
+  "schema": "hepta-adam44-failure-diagnostic-result-v1",
+  "scope": "development conditional all-state errors; no root performance or infeasibility claim",
+  "unsafe_state_count_quantiles": {
+    "independent": {
+      "0": "11",
+      "100": "114",
+      "50": "64",
+      "90": "93",
+      "95": "97"
+    },
+    "learned": {
+      "0": "12",
+      "100": "116",
+      "50": "62",
+      "90": "95",
+      "95": "98"
+    }
+  }
+}
