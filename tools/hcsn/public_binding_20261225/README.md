@@ -20,15 +20,17 @@ The verifier pins the complete successor manifest bytes. This is an intentionall
 
 ## Independent replay on 2026-12-25
 
-The retained Linux x86-64 image was actually loaded and called **28,672 times** on the configured ai395 host through Hepta Runtime. All integer comparisons, box checks, and binary64 error-envelope checks passed. The original source files and historical binding remained unchanged. This is a new replay, not the previously archived Erlang recheck result.
+The retained Linux x86-64 image was actually loaded and called **28,672 times** on a configured Linux x86-64 CPU host through Hepta Runtime. All integer comparisons, box checks, and binary64 error-envelope checks passed. The original source files and historical binding remained unchanged. This is a new replay, not the previously archived Erlang recheck result.
 
 - `TESTS.json`: 5 test methods, 20 scenarios; 19 fail-closed cases and one accepted public-source case.
 - `results/VERIFY_REPORT.json`: new successor verification result and source digests.
 - `results/replay/QUALIFICATION.json`: full unchanged-qualifier output and actual environment.
 - `results/replay/TRACE.csv.gz`: all sequence steps; digest `07f349da7bd2834c2709786571bd93d46a990cb75434553d9c2e6ea7c46f78ff`.
-- `EVIDENCE.json`: execution identity and scope.
+- `EVIDENCE.json`: public execution scope and the predecessor observation digest.
 
 The negative cases alter each of the twelve source/predecessor files, attempt old-receipt substitution, inject an unissued issuer URI, remove the shared-image entry, add a duplicate schema field, and substitute symbolic/hard links. The historical binding is also run through the frozen qualifier and is rejected before its output directory is created.
+
+The public execution view omits local host aliases and job handles, retains the prior observation's digest, and preserves every reported numerical result. It describes the same retained replay; it is not a new execution or an issuer artifact.
 
 ## Reproduce
 
