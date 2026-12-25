@@ -42,7 +42,7 @@
 
 ## 复现
 
-在当前目录，以 `M4` 指向[方案中的 Git 仓库](SENSE_PLAN.md)，`HIA` 指向 Hepta 编译器的干净版本 `62649f3b05e84ef1309837de52958ca6df8fb923`，`W` 指向空的绝对路径。使用 Linux x86-64、GNU ld、Python 和 NumPy。执行以下命令，依次比较相应 JSON。训练和评分不复用输出目录。
+在当前目录，以 `M4` 指向[方案中的 Git 仓库](SENSE_PLAN.md)，`HIA` 指向 Hepta 编译器的干净版本 `62649f3b05e84ef1309837de52958ca6df8fb923`，`W` 指向空的绝对路径。使用 Linux x86-64、GNU ld、Python、NumPy 和 scikit-learn。执行以下命令，依次比较相应 JSON。训练和评分不复用输出目录。
 
 ```bash
 python3 -B - "$HIA" "$W" <<'PY'
