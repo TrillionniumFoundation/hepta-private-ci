@@ -215,6 +215,15 @@ class OriginalTaskDataSourceTests(unittest.TestCase):
             with self.subTest(literal=literal):
                 self.mutate(DATA, lambda source: source.replace(literal, 'b"wrong" /* ' + literal + ' */', 1))
 
+        for original, changed in (
+            ('Reader::new(&request_bytes, *b"HCSTREQ1")', 'Reader::new(&result_bytes, *b"HCSTREQ1")'),
+            ('Reader::new(&result_bytes, *b"HCSTRES1")', 'Reader::new(&request_bytes, *b"HCSTRES1")'),
+            ('*b"HCSTREQ1"', 'b"HCSTREQ1"'),
+            ('*b"HCSTRES1"', 'b"HCSTRES1"'),
+        ):
+            with self.subTest(original=original, changed=changed):
+                self.mutate(DATA, lambda source: source.replace(original, changed, 1))
+
     def test_complete_ledger_scope_source_and_cell_cut_must_all_match(self):
         self.check(DATA, "validate_against", (
             "ledger.validate_data()", "self.decode_data()?",

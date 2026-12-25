@@ -160,6 +160,7 @@ class OriginalEvaluationPanelClosureTests(unittest.TestCase):
         ):
             self.rejects(MEMBER, "fn read_original(", marker)
         self.rejects(MEMBER, "fn read_original(", "false", "true")
+        self.rejects(MEMBER, "fn read_original(", "let bytes = self.qualification.completed_bytes()?", "let bytes = Vec::new()")
         for effect in ("owner.qualify_or_readback()", "File::open(path)", "self.qualification.config = changed"):
             with self.assertRaises(PROOF.VerificationFailure):
                 self.verifies(MEMBER, (ROOT / MEMBER).read_text() + "\nfn bypass() { " + effect + "; }\n")
