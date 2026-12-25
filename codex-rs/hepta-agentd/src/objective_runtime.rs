@@ -59,6 +59,9 @@ pub(crate) use canonical_input::AgentdPublishedObjectiveWorkV1;
 mod publication;
 pub(crate) use publication::ObjectivePublicationResult;
 
+#[path = "objective_output_publication.rs"]
+mod output_publication;
+
 pub(crate) enum ObjectiveStartResult {
     Admitted(ObjectiveRunAdmission),
     Conflict {
