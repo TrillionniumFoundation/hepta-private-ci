@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.independent.finite-ndu.review-delivery.v1",
+  "reviewer": "recursive_ndu_review",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "suggested_directory": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/independent_review_v1",
+  "reviewed_source_index": {
+    "blob_sha": "1d008a2c262cba73777ab7c72093b4565c061074",
+    "bytes": 5876,
+    "sha256": "13cb79eea1eedb71948564e69f6b2235198f7dd6cb9af7780eea20b26a7dad30"
+  },
+  "files": [
+    {
+      "name": "REVIEW_ZH.md",
+      "blob_sha": "8954bdb21f8765c16e9cafc0955a557f5eb8ef65",
+      "bytes": 9047,
+      "sha256": "61380f42f2b73b4d7948aaa958b4ed40aabb8d0e9af9c385c667e80856c8979f",
+      "lines": 111,
+      "full_readback_equal": true
+    },
+    {
+      "name": "READ_IDENTITIES.json",
+      "blob_sha": "b91ffe1e18dcabe98e8428af17bde7b6fa0cc39d",
+      "bytes": 12042,
+      "sha256": "f3f3bf3efc8aba735dc81949934730ce94d4882693490291471da0e12eb1622b",
+      "lines": 375,
+      "full_readback_equal": true
+    },
+    {
+      "name": "HAND_ORACLES.json",
+      "blob_sha": "51174c1205ab5783de42de956931a0a4f53fda6a",
+      "bytes": 3830,
+      "sha256": "7b34b90ea9086117f829f67e040e18ca5e969f4f7a2e3ad96944f0214fb58b57",
+      "lines": 217,
+      "full_readback_equal": true
+    },
+    {
+      "name": "MANIFEST.json",
+      "blob_sha": "dd62958e2848e6b7b59cc10e2e2b0a1171760c25",
+      "bytes": 1201,
+      "sha256": "daf3a0eaf097128ac8c58867df2d5542eb6a33f5cf1fe24d4f2c2ae925ff440c",
+      "lines": 40,
+      "full_readback_equal": true
+    }
+  ],
+  "source_reads": {
+    "count": 20,
+    "bytes": 702433,
+    "first_last_full_equal": true,
+    "normal_ref_full_equal": 10
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "status": "fix_required",
+      "source": "finite_ndu_control_v1.js",
+      "line": 157,
+      "summary": "Only the enumerated maximum is checked against DP. Rename all_equal_to_dp to maximum_equal_to_dp and assert that field in C11.",
+      "Root_acknowledged": true,
+      "revision_reviewed": false
+    },
+    {
+      "id": "F2",
+      "status": "wording_correction_accepted",
+      "source": "FINITE_RECURSIVE_NDU_ZH.md",
+      "line": 153,
+      "summary": "Uniform strict contraction is sufficient, not necessary. Infinite-horizon terminal influence and cumulative rounding weights need separate conditions.",
+      "Root_acknowledged": true,
+      "revision_reviewed": false
+    }
+  ],
+  "new_algorithmic_blockers_found": 0,
+  "actual_candidate_execution": null,
+  "source_acceptance": "Conditional on F1 metadata correction and separate actual fixed checks; finite proof scope only.",
+  "publication_groups": [
+    {
+      "files": [
+        "REVIEW_ZH.md",
+        "READ_IDENTITIES.json"
+      ],
+      "lines": 486
+    },
+    {
+      "files": [
+        "HAND_ORACLES.json",
+        "MANIFEST.json",
+        "DELIVERY_INDEX.json"
+      ],
+      "line_cap": 499
+    }
+  ],
+  "Git_ref_changes": 0
+}

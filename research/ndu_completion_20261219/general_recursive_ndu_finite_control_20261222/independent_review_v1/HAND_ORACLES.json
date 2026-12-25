@@ -1,0 +1,217 @@
+{
+  "schema": "hepta.independent.finite-ndu.hand-oracles.v1",
+  "method": "Manual symbolic arithmetic and source-loop counting only; candidate functions not called.",
+  "cases": [
+    {
+      "id": "C01",
+      "expected": {
+        "value": "3/4",
+        "z": "0",
+        "physical_cost": "2"
+      },
+      "actual": null
+    },
+    {
+      "id": "C02",
+      "expected": {
+        "value": "3/4",
+        "z": "1/2",
+        "brackets": [
+          "1/2",
+          "3/2"
+        ],
+        "physical_cost": "2"
+      },
+      "actual": null
+    },
+    {
+      "id": "C03",
+      "expected": {
+        "value": "5/8",
+        "L": "3/2",
+        "zF": "5/8"
+      },
+      "actual": null
+    },
+    {
+      "id": "C04",
+      "expected": {
+        "value": "1",
+        "z": "1/2",
+        "zF": "1"
+      },
+      "actual": null
+    },
+    {
+      "id": "C05",
+      "expected": {
+        "value": "1/3",
+        "Sigma": "2/3",
+        "z": "0",
+        "residual": [
+          "-1/3",
+          "2/3",
+          "-1/3"
+        ]
+      },
+      "actual": null
+    },
+    {
+      "id": "C06",
+      "expected": {
+        "value": "3/4",
+        "Sigma": "4",
+        "z": "1/4"
+      },
+      "actual": null
+    },
+    {
+      "id": "C07",
+      "expected": {
+        "clip_after_mean": "1",
+        "mean_after_path_clip": "3/4",
+        "Q32_root_raw": [
+          "2147483648",
+          "4294967296"
+        ]
+      },
+      "actual": null
+    },
+    {
+      "id": "C08",
+      "expected": {
+        "raw": "0",
+        "error": "1/8589934592"
+      },
+      "actual": null
+    },
+    {
+      "id": "C09",
+      "expected": {
+        "raw": "-2",
+        "error": "1/8589934592"
+      },
+      "actual": null
+    },
+    {
+      "id": "C10",
+      "expected": {
+        "raw": [
+          "5755256177",
+          "4509715661",
+          "4294967296"
+        ]
+      },
+      "actual": null
+    },
+    {
+      "id": "C11",
+      "expected": {
+        "root": "7/4",
+        "DP": [
+          1,
+          1,
+          1
+        ],
+        "expected_cost": "3",
+        "maximum_cost": 4,
+        "maps_root_values_in_code_order": [
+          "0",
+          "0",
+          "0",
+          "1/4",
+          "0",
+          "3/2",
+          "0",
+          "7/4"
+        ]
+      },
+      "actual": null
+    },
+    {
+      "id": "C12",
+      "expected": {
+        "root": "1",
+        "DP": [
+          0,
+          1
+        ],
+        "first_root_maximum_map": [
+          0,
+          0
+        ],
+        "maps": 2
+      },
+      "actual": null
+    },
+    {
+      "id": "C13",
+      "expected": {
+        "rejection": "nonmonotone_driver"
+      },
+      "actual": null
+    },
+    {
+      "id": "C14",
+      "expected": {
+        "rejection": "covariance_floor"
+      },
+      "actual": null
+    },
+    {
+      "id": "C15",
+      "expected": {
+        "rejection": "increment_not_centered"
+      },
+      "actual": null
+    },
+    {
+      "id": "C16",
+      "expected": {
+        "rejection": "representation_incomplete"
+      },
+      "actual": null
+    },
+    {
+      "id": "C17",
+      "expected": {
+        "rejection": "pathwise_budget"
+      },
+      "actual": null
+    },
+    {
+      "id": "C18",
+      "expected": {
+        "rejection": "successor_budget_binding"
+      },
+      "actual": null
+    },
+    {
+      "id": "C19",
+      "expected": {
+        "rejection": "work_limit_integer_ops",
+        "integer_ops": 0
+      },
+      "actual": null
+    },
+    {
+      "id": "C20",
+      "expected": {
+        "rejection": "rational_not_canonical"
+      },
+      "actual": null
+    }
+  ],
+  "work_vector": {
+    "requests": 22,
+    "complete": 14,
+    "rejected": 8,
+    "actions": 44,
+    "atoms": 56,
+    "states": 33,
+    "policies": 10,
+    "q32_products": 6,
+    "neural_units": 2
+  },
+  "actual_execution": null
+}
