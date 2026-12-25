@@ -10,10 +10,15 @@ from byte_net import assess, causal, split, raw
 from cuda_learn import TRIALS, initialize, digest, CURVE_HASH, SOURCE, P, TEXT
 
 
-def upload(flat):
+def upload(flat, mode="hybrid"):
     if flat.dtype != np.dtype("f4") or flat.size != P or not np.isfinite(flat).all():
         raise ValueError("layout")
-    model = AgeModel()
+    if mode == "hybrid":
+        model = AgeModel()
+    else:
+        from longer import Variant
+
+        model = Variant(mode)
     ps = dict(model.named_parameters())
     pos = 0
     with torch.no_grad():
@@ -33,9 +38,9 @@ def flatten(net, grad=False):
     )
 
 
-def first(train, seed):
+def first(train, seed, mode="hybrid"):
     init, positions = initialize(seed)
-    net = upload(init)
+    net = upload(init, mode)
     if not np.array_equal(init, flatten(net)):
         raise ValueError("flatten")
     opt = torch.optim.AdamW(net.parameters(), lr=0.003, weight_decay=0.01)
@@ -64,6 +69,45 @@ def err(a, b):
     )
 
 
+def verify(gpu, a, train, val, test, mode="hybrid"):
+    i = gpu["seed"]
+    cpu, arrays = first(train, i, mode)
+    assert cpu["index"] == gpu["index"] and cpu["start"] == gpu["start"]
+    checks = {k: err(a[k + str(i)], v) for k, v in arrays.items()}
+    checks.update(
+        loss=abs(cpu["loss"] - gpu["loss"]), norm=abs(cpu["norm"] - gpu["norm"])
+    )
+    chosen = a["chosen" + str(i)]
+    assert digest(chosen.tobytes()) == gpu["params"]
+    if min(gpu["history"], key=lambda r: r[1])[0] != gpu["at"]:
+        raise ValueError("validation")
+    net = upload(chosen, mode).eval()
+    pred = []
+    for k, panel in [("val", val), ("test", test)]:
+        s = assess(net, panel)
+        with torch.no_grad():
+            arg = torch.cat([net(q).argmax(-1) for q in panel[0].split(64)]).flatten()
+        pred.extend(arg.tolist())
+        checks[k] = dict(
+            bpb=s["bpb"],
+            correct=s["correct"],
+            difference=abs(s["bpb"] - gpu[k]),
+        )
+    checks["causal"] = causal(net, test)
+    arg_gpu = a["argmax" + str(i)]
+    assert len(arg_gpu) == 65536 and gpu["correct"] == [
+        int((p == y.numpy().ravel()).sum())
+        for p, (_, y) in zip(np.split(arg_gpu, 2), (val, test), strict=True)
+    ]
+    checks["changed"] = int((arg_gpu != np.array(pred)).sum())
+    checks["pass"] = (
+        all(checks[k]["max"] < 0.001 for k in arrays)
+        and checks["loss"] < 0.0001
+        and max(checks[k]["difference"] for k in ["val", "test"]) < 0.001
+    )
+    return checks
+
+
 def run(text, archive=None):
     torch.set_num_threads(1)
     train, val, test = split(raw(text), "cpu")
@@ -82,44 +126,7 @@ def run(text, archive=None):
         )
         meta["archive_sha256"] = digest(Path(archive).read_bytes())
         for gpu in meta["records"]:
-            i = gpu["seed"]
-            cpu, arrays = first(train, i)
-            assert cpu["index"] == gpu["index"] and cpu["start"] == gpu["start"]
-            checks = {k: err(a[k + str(i)], v) for k, v in arrays.items()}
-            checks.update(
-                loss=abs(cpu["loss"] - gpu["loss"]), norm=abs(cpu["norm"] - gpu["norm"])
-            )
-            chosen = a["chosen" + str(i)]
-            assert digest(chosen.tobytes()) == gpu["params"]
-            if min(gpu["history"], key=lambda r: r[1])[0] != gpu["at"]:
-                raise ValueError("validation")
-            net = upload(chosen).eval()
-            pred = []
-            for k, panel in [("val", val), ("test", test)]:
-                s = assess(net, panel)
-                with torch.no_grad():
-                    arg = torch.cat(
-                        [net(q).argmax(-1) for q in panel[0].split(64)]
-                    ).flatten()
-                pred.extend(arg.tolist())
-                checks[k] = dict(
-                    bpb=s["bpb"],
-                    correct=s["correct"],
-                    difference=abs(s["bpb"] - gpu[k]),
-                )
-            checks["causal"] = causal(net, test)
-            arg_gpu = a["argmax" + str(i)]
-            assert len(arg_gpu) == 65536 and gpu["correct"] == [
-                int((p == y.numpy().ravel()).sum())
-                for p, (_, y) in zip(np.split(arg_gpu, 2), (val, test), strict=True)
-            ]
-            checks["changed"] = int((arg_gpu != np.array(pred)).sum())
-            checks["pass"] = (
-                all(checks[k]["max"] < 0.001 for k in arrays)
-                and checks["loss"] < 0.0001
-                and max(checks[k]["difference"] for k in ["val", "test"]) < 0.001
-            )
-            gpu["cpu"] = checks
+            gpu["cpu"] = verify(gpu, a, train, val, test)
         meta["pass"] = all(m["cpu"]["pass"] for m in meta["records"])
         return meta
 

@@ -1,0 +1,53 @@
+{
+  "control": "desktop",
+  "test": "factorial",
+  "flags": [
+    "-O3",
+    "-std=c++17",
+    "-arch=sm_89",
+    "-shared",
+    "-Xcompiler",
+    "-fPIC",
+    "-lcublas"
+  ],
+  "input": "5ae4212bb0bb1ec1fdb726e993f206a5cadc972350e69579e18565c0d70d0d75",
+  "curve": "87ce94b0d27c38a26c5c0fbfb9bfe7ee01c90817a6b618b26a7a4c028345fae6",
+  "driver": "7722ff38ac63e7658e1003dfc7d90343bfec70667488c758c327b38ceef2dd68",
+  "arm": {
+    "hybrid": {
+      "source": "c99f3dc52db68924afb1622282df2019bc83d1c77e1e4eeb0bbc3d0f0f1ef786",
+      "compile": "1a2ac87c89c-d253-2529b",
+      "bytes": 901528,
+      "binary": "8a0da23682e19f2c4f862ba890c0357f1f0a82da5d61e9a23b483f4f7ab46210"
+    },
+    "cross": {
+      "source": "c48fc1e9d95dab1b9d63e5502d2bcf3a9eb819f9ae5f5cbdf44d9293a37f1c4e",
+      "compile": "1a2ac909a05-d253-25401",
+      "bytes": 876952,
+      "binary": "336e7346a3eb1a6fa245181cae826d3cf60a8f254426df7e36273160adf4c281",
+      "LOGISTIC": 0,
+      "PHASE": 0
+    },
+    "sighybrid": {
+      "source": "c48fc1e9d95dab1b9d63e5502d2bcf3a9eb819f9ae5f5cbdf44d9293a37f1c4e",
+      "compile": "1a2ac90a90b-d253-25402",
+      "bytes": 901528,
+      "binary": "90c22dbb2f9782b8e91f55083f2162598a94e451dea6b5ef756d37468c0518a9",
+      "LOGISTIC": 1,
+      "PHASE": 1
+    },
+    "sigcross": {
+      "source": "c48fc1e9d95dab1b9d63e5502d2bcf3a9eb819f9ae5f5cbdf44d9293a37f1c4e",
+      "compile": "1a2ac90b989-d253-25404",
+      "bytes": 876952,
+      "binary": "fdf854feffddde0c9c77d050a0b5226e09aa9ec59de32217d00c6a765909eace",
+      "LOGISTIC": 1,
+      "PHASE": 0
+    }
+  },
+  "run": "1a2ac91e91c-d253-25436",
+  "exit": 0,
+  "sha": "e201424d50e8f01e333c456182bd5cabb1420bd9810e6dcbeb305b0164a1dc4b",
+  "bytes": 3139485,
+  "verified": true
+}
