@@ -478,3 +478,91 @@
       "path_calls_returned": 7,
       "counterfactual_calls_started": 5,
       "counterfactual_calls_returned": 2,
+      "linear_MAC": 115360,
+      "fixture_models": 3,
+      "bias_adds": 128,
+      "deliberate_cache_edits": 1,
+      "old_cases_replayed": 0
+    },
+    "actual": {
+      "path_calls_started": 20,
+      "path_calls_returned": 20,
+      "additional_suffix_calls_started": 40,
+      "additional_suffix_calls_returned": 40,
+      "linear_MAC": 487040,
+      "prefix_each": 9568,
+      "TI_path_each": 14496,
+      "suffix_delta_each": 4928,
+      "original_TI_context_pairs_checked": 200,
+      "complete_columns_per_context": 9,
+      "complete_column_leaves": 320,
+      "new_reward_exp": 40,
+      "score_integer_expression_units_reserved": 6578176,
+      "compare_integer_expression_units_reserved": 487424,
+      "context_column_records": 18,
+      "comparison_records": 18,
+      "nontrivial_comparison_vertices": 34,
+      "parameter_and_buffer_identity_bytes": 719184,
+      "public_copy_bytes": 2048,
+      "public_hash_bytes": 4096,
+      "old_reward_exponentials_recomputed": 0
+    },
+    "total_forward_linear_MAC": 602400,
+    "new_full_tree_calls": 0,
+    "new_training_updates": 0,
+    "new_reverse_calls": 0,
+    "new_random_draws": 0,
+    "new_LP_calls": 0,
+    "new_log_calls": 0
+  },
+  "old_work_not_replayed": [
+    "16/18 qualifications",
+    "30 path comparison",
+    "canonical 1920 path law",
+    "old 1920 reward exp",
+    "6D/12D or canonical LP",
+    "full-tree scoring",
+    "training/AD"
+  ],
+  "patches": [
+    {
+      "name": "GENERATE_OPT_IN.patch",
+      "hunks": 4,
+      "add": 15,
+      "del": 7,
+      "exact_forward_and_reverse": true
+    },
+    {
+      "name": "ENTRY_FROM_CANONICAL.patch",
+      "hunks": 6,
+      "add": 92,
+      "del": 104,
+      "exact_forward_and_reverse": true
+    }
+  ],
+  "source_first_last_readback": {
+    "files": 37,
+    "bytes": 448856,
+    "complete_and_equal": true,
+    "candidate_import_parse_AST_execution": false
+  },
+  "native_preparation": null,
+  "actual_qualification": null,
+  "actual_H": null,
+  "actual_result": null,
+  "actual_physical_budget": null,
+  "prior_results_admitted_inside_new_H": true,
+  "large_actual_read_scope": "Original whole files were accepted by Root. The author read full source and exact prior manifests/reviews, not retransmitted all actual LAW/RESULT bytes; new entry performs full pinned reads.",
+  "peer_review": {
+    "core_requested_from": "/root/runtime_hia",
+    "status": "pending",
+    "no_peer_success_claim": true
+  },
+  "superseded_metadata_drafts": [
+    {
+      "blob_sha": "f4bb8695884a8e8cc55f02b5246d54fb92f9ecff",
+      "reason": "Overlong copied parent hash; use final SOURCE_BINDINGS 78c53b2e. No executable payload changed."
+    }
+  ],
+  "role_boundary": "Root alone publishes refs, materializes host sources, fills actual AUTH and dispatches H. This package creates only immutable source blobs."
+}
