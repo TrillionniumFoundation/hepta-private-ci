@@ -1,0 +1,58 @@
+{
+  "dataset": "UCI Optical Recognition of Handwritten Digits; sklearn bundled 1797 subset",
+  "dataset_doi": "10.24432/C50P49",
+  "license": "CC BY 4.0",
+  "creators": [
+    "E. Alpaydin",
+    "C. Kaynak"
+  ],
+  "data_source": "installed sklearn.datasets.load_digits",
+  "sklearn_version": "1.8.0",
+  "subset_previously_used_in_project": true,
+  "split_seed": 202612254,
+  "splits": {
+    "model_fit": [
+      0,
+      512
+    ],
+    "critic_fit": [
+      512,
+      1024
+    ],
+    "validation": [
+      1024,
+      1280
+    ],
+    "confirmation": [
+      1280,
+      1797
+    ]
+  },
+  "npz_bytes": 49640,
+  "npz_sha256": "da44c1aef01f0c1461c572e634a1a13dc798b0384eefb03e1511e4ff6773a40f",
+  "arrays": {
+    "pixels": {
+      "shape": [
+        1797,
+        64
+      ],
+      "dtype": "uint8",
+      "sha256": "8f26b2bd9d135c256808f68f14fdabddde6d9c7f869ae419704b051f0f14b3b3"
+    },
+    "labels": {
+      "shape": [
+        1797
+      ],
+      "dtype": "uint8",
+      "sha256": "8ba4f891220f5e4c9c819638d1602d74b83618f167043c6da52a2a247841ddf0"
+    },
+    "order": {
+      "shape": [
+        1797
+      ],
+      "dtype": "int64",
+      "sha256": "8b84197aaf17d5ab5e5a7809b4a86e2ba9d4f1bfe8be678c28f269799d886444"
+    }
+  },
+  "scope": "No model training, prediction, validation selection or confirmation metric computed during data packaging."
+}
