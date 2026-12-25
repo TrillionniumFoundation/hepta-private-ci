@@ -1,0 +1,65 @@
+{
+  "schema": "portable-dual-witness-publication-manifest-v1",
+  "public_files": [
+    {
+      "name": "README.md",
+      "bytes": 3203,
+      "sha256": "2ba5f3c642a9a608c2d657fe6cd2b430735edaad1b0f67b5775d2065a9af2f0d"
+    },
+    {
+      "name": "THEORY.md",
+      "bytes": 4269,
+      "sha256": "1900178bf49aa97738d14224693b5a90c6b15fed4b0e5d1bb17f49631fd0ce10"
+    },
+    {
+      "name": "VERIFICATION.json",
+      "bytes": 2677,
+      "sha256": "71671c16876d8ecd20bd8c69a1367e1bd79775e553f660fe904ac9c92ac1c32b"
+    },
+    {
+      "name": "reference.example.json",
+      "bytes": 234,
+      "sha256": "99965f71a169a53853039e316b467cfc98052176ddd85549726ffe23f5250853"
+    },
+    {
+      "name": "verify_dual_witness.py",
+      "bytes": 17892,
+      "sha256": "c488fd3ad9f48b22a7fafda4b82f53a75df959f6746b0bbcc82acf51aaaec49f"
+    },
+    {
+      "name": "LINEAGE.json",
+      "bytes": 3344,
+      "sha256": "1d1b83e49007e0d077159bb2ddeef5a9cf775dfe6e04abf9b9c858b18c0166c2"
+    }
+  ],
+  "manifest_file": {
+    "name": "PUBLICATION_MANIFEST.json",
+    "self_hash_omitted": true
+  },
+  "source_checks": {
+    "lines": 271,
+    "single_letter_identifiers": 0,
+    "inline_comments": 0,
+    "future_imports": 0,
+    "hardcoded_private_paths": 0,
+    "solver_imports": 0,
+    "private_path_scan_passed": true
+  },
+  "review_boundary": "Style checks implement the CI rules communicated by the user; they do not assert a complete remote CI audit.",
+  "evidence_checks": {
+    "original_private_files_unchanged": true,
+    "both_exact_integer_lower_bounds_unchanged": true,
+    "science_protocol_pinned": true,
+    "evaluation_protocol_pinned": true,
+    "world_mapping_cross_checked": true
+  },
+  "publication_verification_cpu_seconds": 12.624387359,
+  "excludes": [
+    "Original executed source with historical absolute paths",
+    "Original RESULT and dual_witness vectors",
+    "Private routing descriptors and prior portable snapshots",
+    "Constraint rows, raw states, activations and model parameters",
+    "Checkpoints, market data and device paths"
+  ],
+  "scope": "Finite exposed development data; joint radius exclusion in a frozen real affine model; F64 conclusion is conditional on an unqualified backend arithmetic profile."
+}
