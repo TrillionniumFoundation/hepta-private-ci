@@ -1,0 +1,134 @@
+{
+  "schema": "ndu.same-mu.finite-policy-catalog-design.v1",
+  "status": "design_only_no_execution_request",
+  "reference_document": "PENALTY_MIXTURE_AND_FINITE_POLICY_LP_ZH.md",
+  "fixed_problem": {
+    "seed": 1103,
+    "P_count": 1078,
+    "C_count": 512,
+    "C_membership": "original exact ID mapping, no resampling",
+    "eta": 5,
+    "epsilon": [
+      1,
+      512
+    ],
+    "fee": [
+      1,
+      200000
+    ],
+    "primary": "mean_P(moment)",
+    "constraint_order": [
+      "moment",
+      "negative_quality",
+      "pixel",
+      "raw_MAC/18000"
+    ],
+    "constraint_vertices": 2048
+  },
+  "existing_saved_catalog": {
+    "final_arms": [
+      "mean600",
+      "full_root600",
+      "raw_selected600",
+      "CV_n1_600",
+      "CV_n2_600",
+      "same_mu600"
+    ],
+    "baseline": "original common initial model",
+    "columns_if_all_bound": 7,
+    "extra_forward": 0,
+    "admission": "all ID/metric/cost/source tables must already exist; completeness is unknown here",
+    "physical_mixture_approved": false
+  },
+  "new_fixed_generator_catalog": {
+    "generator": "original seed1103 initial generator; exact archived parameter identity required",
+    "actor": "original seed1103 initial actor; every visited original actor call retained and charged",
+    "columns": [
+      "baseline",
+      "S",
+      "T",
+      "TI",
+      "I",
+      "IT"
+    ],
+    "preferred_actions": {
+      "S": [
+        "STOP",
+        "STOP",
+        "STOP"
+      ],
+      "T": [
+        "T",
+        "STOP",
+        "STOP"
+      ],
+      "TI": [
+        "T",
+        "I",
+        "STOP"
+      ],
+      "I": [
+        "I",
+        "STOP",
+        "STOP"
+      ],
+      "IT": [
+        "I",
+        "STOP",
+        "T"
+      ]
+    },
+    "node_order": [
+      "root",
+      "after_T",
+      "after_I"
+    ],
+    "three_action_weights": "preferred 1/2, each other legal action 1/4",
+    "two_action_weights": "preferred 3/4, other legal action 1/4",
+    "canonical_qplus": "original legal-set and reserve-one rules retained; new profile unsupported until implemented and verified",
+    "full_support": true
+  },
+  "cost_design": {
+    "batches_at_most_64": 17,
+    "forward_linear_MAC": 696853696,
+    "leaf_exp_at_most": 344960,
+    "new_reverse": 0,
+    "new_updates": 0,
+    "five_extra_metric_fold_scalar_at_most": 13787620,
+    "law_counts_interval_internal_IO_costs": "not yet bounded; must be added before dispatch",
+    "whole_API_time_memory_integer_output_caps": null
+  },
+  "root_mixture": {
+    "context_independent": true,
+    "choice_before_trajectory": true,
+    "raw_18000_path_cap": "each positive-probability full path, including any new counted selector cost",
+    "same_selector_protocol_all_columns_required": true,
+    "old_baseline_column_preserved_only_if_its_actual_metric_identity_matches": true,
+    "selector_exp_moment_effect": "include every charged reward cost before exp; never reuse old moment unchanged",
+    "actual_weight_grid": null,
+    "old_96_parameter_Armijo": "not_evaluated unless a corresponding same-domain predictor is separately supplied"
+  },
+  "verification": {
+    "feasibility": "all 2048 original rows; exact raw cost separately",
+    "strict_uniform_gain": "c dot w < c_baseline",
+    "strict_same_mu_root": "all 512 moment rows strictly negative; distinct optional stage",
+    "no_improvement_certificate": "lambda>=0; c+G^T lambda >= c_baseline for every admitted column",
+    "new_column_necessary_condition": "negative reduced cost against a retained no-improvement certificate; not sufficient"
+  },
+  "unclosed": {
+    "complete_column_producer": null,
+    "physical_dispatcher_cost": null,
+    "model_runtime_admission": null,
+    "solver_and_independent_checker": null,
+    "root_weight_implementation": null,
+    "new_H": null
+  },
+  "forbidden": [
+    "USPS-based selection",
+    "modifying any frozen600 arm",
+    "interpolating model weights and calling it law mixture",
+    "using pointwise CE averages as a root moment",
+    "calling missing columns feasible",
+    "raising old resource caps silently"
+  ]
+}
