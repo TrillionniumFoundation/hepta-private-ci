@@ -11,10 +11,12 @@ from killed import Killed
 class Nominal(Killed):
     """An operational-clock problem. Debt units and old coupons stay fixed after issue."""
 
-    def __init__(self, growth, contract=Contract()):
+    def __init__(self, growth, contract=Contract(), *, reservation=0.0):
         p = contract
         if not (
             np.isfinite(growth)
+            and np.isfinite(reservation)
+            and reservation >= 0.0
             and all(np.isfinite(list(vars(p).values())))
             and 0 < p.delta < p.r - growth < p.q
             and 0 < p.delta < p.r < p.q
@@ -44,13 +46,24 @@ class Nominal(Killed):
         self.face = M = 1.0 if b == 0 else -np.expm1(-b * m) / (b * m)
         self.A = A = (1 - p.coupon / q) / m
         self.D = D = A * np.exp(-q * m)
-        self.cost = (1 - p.tax) * p.coupon * M + self.retire / m - p.coupon / (q * m) - D
+        # Subtract the normalized immediate exercise value before solving the ODE.
+        self.reservation = reservation
+        self.cost = (
+            self.p.r * reservation
+            + (1 - p.tax) * p.coupon * M
+            + self.retire / m
+            - p.coupon / (q * m)
+            - D
+        )
 
         def phi(t):
             return (ndtr(t * s) - np.exp((z * z - t * t) * s * s / 2) * ndtr(-z * s)) / (z + t)
 
         inv = phi(zq) + phi(-zq)
         self.B = (self.cost / self.eta + D * (phi(a) + phi(-a)) + p.coupon / (q * m) * inv) / (
+            p.delta / (self.eta - 1) + p.alpha / (m * M) * inv
+        )
+        self.boundary_response = (self.p.r / self.eta) / (
             p.delta / (self.eta - 1) + p.alpha / (m * M) * inv
         )
         self.Q = Q = (p.alpha * self.B / M - p.coupon / q) / m
@@ -108,7 +121,7 @@ class Nominal(Killed):
         )
 
     def moments(self, u, x):
-        """Killed survival, equity/B and normalized inventory loss at elapsed time u."""
+        """Killed survival, excess equity/B and normalized inventory loss at elapsed time u."""
         u, x = np.broadcast_arrays(np.asarray(u, float), np.asarray(x, float))
         if not np.all(np.isfinite(x) & np.isfinite(u) & (u >= 0) & (u <= 10) & (x > 0) & (x <= 2)):
             raise ValueError("positive release distance <=2 and age in [0,10] required")
