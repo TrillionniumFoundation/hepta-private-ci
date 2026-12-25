@@ -36,6 +36,26 @@ L_J=floor(Δmean_lower−(1/4)Δrisk_upper−(1/100)Δcalls_upper)。
 
 三个区间差合计至多损失 2(1+1/4+1/100)=63/25 个词。因此，若 ΔJ≥4/S32，则取 floor 前的下界至少为 4−63/25=37/25>1，故 L_J≥1，严格价值改善门通过。所有词和系数须以精确整数/有理算术计算，并在写入前检查有符号整数范围；本推导不替代其他价格或其他 native ABI 的验证。
 
+## 与当前 native 逐项取整公式的精确对应
+
+已读取固定 Runtime 提交 [1ee84ed 的 budget_contract.py](https://github.com/TrillionniumFoundation/hepta-runtime/blob/1ee84ed38eaf43e19bb5633b3e4c2a2b77a55b1e/experiments/weight/hia_ndu_owner_20261225_7b12/ndu_budget/budget_contract.py)。其独立整数 reference 使用
+
+L_native = dm − ceil(dr/4) − ceil(dn/100) − k，
+
+其中 dm、dr、dn 是上述外向区间差，k 是 edit_cost 的上界整数词。严格门还要求 L_native>epsilon_words。研究诊断 L_J 与这个原生公式必须分别命名；k=0 时 L_native 可比 L_J 小一个词，不能直接把前一节的单独 4/S32 价值余量声明成 native 充分条件。
+
+一个精确反例可用缩放后的指标写出。父/候选 mean 为 0.001 与 3.999，risk 为 0.999 与 0.001，calls 为 S32+0.999 与 S32+0.001；所有数字在此段均是 S32 倍真实指标，且每个区间是相应单值的外向量化。于是 dm=2、dr=dn=1，真实 S32ΔJ=4.25748，研究 L_J=1，native L_native=0。这个例子仅反驳“4/S32 单独保证 native 严格价值门”，其外向风险/调用预算本身不通过，不能用它反驳完整三项余量规则。
+
+对精确单值指标，三项差的误差分别小于 2；整数 dr 的除4取整最多再损失3/4词，整数 dn 的除100取整最多再损失99/100词。因此
+
+L_native > S32ΔJ − 213/50 − k。
+
+当 k=epsilon_words=0 时，ΔJ≥5/S32 是不依赖其他预算的简单充分条件，因为整数 L_native>0.74，故至少为1。一般地，ΔJ≥(5+k+epsilon_words)/S32 足以通过价值门；这仍是充分条件，不是最小必要余量。
+
+另一方面，完整的三项余量规则使 dm≥1、dr≤0、dn≤0；负数的 ceil 仍不大于0，故 k=epsilon_words=0 时 L_native≥dm≥1。原先三项余量与价值门联合通过的结论仍成立。若有非零 k 或 epsilon_words，可把均值充分余量提高到 (k+epsilon_words+2)/S32，同时保留另外两项余量；实际门还须满足登记的 mean_delta_floor、risk_delta_ceiling、calls_delta_ceiling、edit_cost_ceiling 和证据 flags，不能由数值分数替代。
+
+Runtime 允许输入非零宽度的观测区间。本节小于2词的论证只覆盖精确单值的量化误差；若父/候选区间还包含统计或物理误差，需另加入对应的保守差宽度 w_m、w_r、w_n。例如单独的价值充分条件应增加 w_m+w_r/4+w_n/100。实际每个数值和系数也必须落在原 native 有界整数域内，不能以任意精度宿主算术通过代替机器域验证。
+
 ## 一次求交与向内量化
 
 将两个 law 的上述预算余量、价值余量、候选分位条件以及 0≤q≤1 全部写成 a_i+b_i q≥d_i。b_i>0 给出下界，b_i<0 给出上界，b_i=0 则直接检查常数。精确求交得到 [L,U]。
