@@ -1,0 +1,39 @@
+{
+  "schema": "hepta-independent-readonly-mathematical-review-v1",
+  "reviewer": "wsp_math_ndu_1225",
+  "result": "no_identified_mathematical_blocker_with_stated_preconditions",
+  "files": [
+    {
+      "path": "root/price_act_stability_v1/MATHEMATICS.zh.md",
+      "bytes": 8360,
+      "sha256": "fd1ccdcd5b9bac4d21d87498d99a07eba0c64e1432ba621ae2e275696dab5e82"
+    },
+    {
+      "path": "root/price_act_stability_v1/real_bound.py",
+      "bytes": 3472,
+      "sha256": "2da702977dc6404e31ee40642defc78662d7a3dc7f9861f4192530e291420567"
+    }
+  ],
+  "checked_arguments": [
+    "Softmax tilt chord bound maximizes at Z=sqrt(R), giving sharp TV=tanh(omega/4); R=1 handled separately.",
+    "Order statistics are sup-norm nonexpansive; top1 and top1-minus-top2 bounds and range caps are valid.",
+    "Clamped entropy deficit lies in [0,7*epsilon/e]; difference of two deficits costs one interval width. The derivative bound and rational 21*omega/2 majorant are conservative under the stated epsilon range.",
+    "pi>3 and e>8/3 imply 1/sqrt(2*pi*e)<1/4; exact GELU is therefore 5/4-Lipschitz. ACT row-difference triangle bound and optional changed-ACT2 term are valid.",
+    "Observed parent machine margin needs both independently justified backend error bounds; helper deliberately reports only a conditional guarantee.",
+    "Protected pairwise logits in ker(P) differ by a common shift; exact real softmax/ACT invariance follows. Orthogonal nullspace decomposition keeps parent center and gives the stated necessary and sufficient ball intersection condition."
+  ],
+  "scope_and_remaining_conditions": [
+    "Only stated seven-option, fixed mask/encoder/ACT0/ACT2/bias profile is covered.",
+    "No private coefficient, actual ROCm rounding bound, source-head qualification or production authority is established by this review.",
+    "Exact real P-kernel does not imply a floating point kernel unless numerical residuals are bounded."
+  ],
+  "actual_execution": {
+    "source_reads": true,
+    "model_forward": 0,
+    "gradient_updates": 0,
+    "solver_checks": 0,
+    "DP": 0,
+    "qualification_reruns": 0,
+    "new_worlds": 0
+  }
+}
