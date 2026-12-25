@@ -1,0 +1,292 @@
+{
+  "schema": "hepta.wsp.pythia.frozen-comparison-summary.v1",
+  "status": "completed",
+  "source_sha256": "4f81c1869edb1d15695162913f6d7522cf6bd5067eed7be1b6dd6284380d706d",
+  "official_implementation_commit": "db1e0a38b067c41389243eae8ba3b708300ddb5d",
+  "model": "EleutherAI/pythia-14m",
+  "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "device": "cpu",
+  "seed": 20261225,
+  "tasks_requested": 6,
+  "tasks_evaluated": 6,
+  "methods": [
+    {
+      "method": "original",
+      "target_successes": 0,
+      "tasks": 6,
+      "heldout_prefix_hits": 0,
+      "heldout_prefix_count": 24,
+      "preservation_top1_mean": 1.0,
+      "preservation_kl_mean": 0.0,
+      "incremental_build_seconds_sum": 0.0,
+      "parent_inclusive_build_seconds_sum": 0.0,
+      "incremental_build_forward_calls": 0,
+      "parent_inclusive_build_forward_calls": 0,
+      "build_backward_calls": 0,
+      "delta_l2_mean": 0.0,
+      "delta_l0_each_task": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "method": "tp0_tau_0.9",
+      "target_successes": 0,
+      "tasks": 6,
+      "heldout_prefix_hits": 0,
+      "heldout_prefix_count": 24,
+      "preservation_top1_mean": 0.9861111144224802,
+      "preservation_kl_mean": 0.043451168263951935,
+      "incremental_build_seconds_sum": 0.4493129141628742,
+      "parent_inclusive_build_seconds_sum": 0.4493129141628742,
+      "incremental_build_forward_calls": 78,
+      "parent_inclusive_build_forward_calls": 78,
+      "build_backward_calls": 0,
+      "delta_l2_mean": 45.70759003914232,
+      "delta_l0_each_task": [
+        257,
+        257,
+        257,
+        257,
+        257,
+        257
+      ]
+    },
+    {
+      "method": "tp0_tau_0.5",
+      "target_successes": 0,
+      "tasks": 6,
+      "heldout_prefix_hits": 0,
+      "heldout_prefix_count": 24,
+      "preservation_top1_mean": 0.6666666666666666,
+      "preservation_kl_mean": 1.090905874967575,
+      "incremental_build_seconds_sum": 0.43237131321802735,
+      "parent_inclusive_build_seconds_sum": 0.43237131321802735,
+      "incremental_build_forward_calls": 78,
+      "parent_inclusive_build_forward_calls": 78,
+      "build_backward_calls": 0,
+      "delta_l2_mean": 25.37481606607935,
+      "delta_l0_each_task": [
+        257,
+        257,
+        257,
+        257,
+        257,
+        257
+      ]
+    },
+    {
+      "method": "tp0plus",
+      "target_successes": 0,
+      "tasks": 6,
+      "heldout_prefix_hits": 0,
+      "heldout_prefix_count": 24,
+      "preservation_top1_mean": 1.0,
+      "preservation_kl_mean": 0.03231724910438061,
+      "incremental_build_seconds_sum": 0.6248326264321804,
+      "parent_inclusive_build_seconds_sum": 0.6248326264321804,
+      "incremental_build_forward_calls": 72,
+      "parent_inclusive_build_forward_calls": 72,
+      "build_backward_calls": 0,
+      "delta_l2_mean": 1.0289867472294172,
+      "delta_l0_each_task": [
+        257,
+        257,
+        257,
+        257,
+        257,
+        257
+      ]
+    },
+    {
+      "method": "tp0plus_reverse",
+      "target_successes": 0,
+      "tasks": 6,
+      "heldout_prefix_hits": 0,
+      "heldout_prefix_count": 24,
+      "preservation_top1_mean": 0.777777781089147,
+      "preservation_kl_mean": 0.2879743129014969,
+      "incremental_build_seconds_sum": 0.002051827497780323,
+      "parent_inclusive_build_seconds_sum": 0.6268844539299607,
+      "incremental_build_forward_calls": 0,
+      "parent_inclusive_build_forward_calls": 72,
+      "build_backward_calls": 0,
+      "delta_l2_mean": 1.0289867471229552,
+      "delta_l0_each_task": [
+        257,
+        257,
+        257,
+        257,
+        257,
+        257
+      ]
+    },
+    {
+      "method": "tp0plus_random",
+      "target_successes": 0,
+      "tasks": 6,
+      "heldout_prefix_hits": 0,
+      "heldout_prefix_count": 24,
+      "preservation_top1_mean": 1.0,
+      "preservation_kl_mean": 0.03275816049426794,
+      "incremental_build_seconds_sum": 0.010399156715720892,
+      "parent_inclusive_build_seconds_sum": 0.6352317831479013,
+      "incremental_build_forward_calls": 0,
+      "parent_inclusive_build_forward_calls": 72,
+      "build_backward_calls": 0,
+      "delta_l2_mean": 1.0289867478672772,
+      "delta_l0_each_task": [
+        257,
+        257,
+        257,
+        257,
+        257,
+        257
+      ]
+    },
+    {
+      "method": "same_support_bp",
+      "target_successes": 1,
+      "tasks": 6,
+      "heldout_prefix_hits": 4,
+      "heldout_prefix_count": 24,
+      "preservation_top1_mean": 0.9861111144224802,
+      "preservation_kl_mean": 0.058289008835951485,
+      "incremental_build_seconds_sum": 9.574308196781203,
+      "parent_inclusive_build_seconds_sum": 9.574308196781203,
+      "incremental_build_forward_calls": 198,
+      "parent_inclusive_build_forward_calls": 198,
+      "build_backward_calls": 192,
+      "delta_l2_mean": 4.547093467731525,
+      "delta_l0_each_task": [
+        257,
+        257,
+        257,
+        257,
+        257,
+        257
+      ]
+    }
+  ],
+  "selected_rule_test": {
+    "target_successes": 1,
+    "heldout_prefix_hits": 4,
+    "preservation_top1_mean": 1.0,
+    "preservation_kl_mean": 0.00511140904078881,
+    "selection": [
+      {
+        "task": "color_1",
+        "selected": "original"
+      },
+      {
+        "task": "color_2",
+        "selected": "original"
+      },
+      {
+        "task": "number_1",
+        "selected": "original"
+      },
+      {
+        "task": "animal_1",
+        "selected": "original"
+      },
+      {
+        "task": "season_1",
+        "selected": "original"
+      },
+      {
+        "task": "direction_1",
+        "selected": "same_support_bp"
+      }
+    ]
+  },
+  "counts": {
+    "forward_calls": 1770,
+    "forward_sequences": 5004,
+    "input_tokens": 52350,
+    "backward_calls": 192,
+    "forbidden_backward_attempts": 0
+  },
+  "time_ledger": {
+    "scientific_body_seconds": 33.282148889964446,
+    "scientific_process_seconds": 33.97327122511342,
+    "dependency_preparation_v2_seconds": 261.2927414618898,
+    "earlier_range_plus_pip_failure_seconds": 639.9481682491023,
+    "measured_dependency_preparation_seconds": 901.2409097109921,
+    "model_preparation_seconds": 82.73822629498318,
+    "earlier_original_install_inner_timeout_seconds": 180,
+    "earlier_dry_run_inner_timeout_seconds": 60,
+    "earlier_two_attempt_elapsed_seconds_not_recovered": true,
+    "setup_is_not_method_build_time": true
+  },
+  "runtime": {
+    "cuda_available": false,
+    "distributed_available": true,
+    "python": "3.11.15 (main, Apr 14 2026, 14:28:36) [Clang 22.1.3 ]",
+    "torch_version": "2.9.1+cpu",
+    "versions": {
+      "huggingface-hub": "0.36.0",
+      "numpy": "2.3.5",
+      "safetensors": "0.5.2",
+      "tokenizers": "0.22.1",
+      "torch": "2.9.1+cpu",
+      "transformers": "4.57.1"
+    }
+  },
+  "audit": "POST_RUN_AUDIT.json",
+  "original_8_output_identities": [
+    {
+      "bytes": 1842,
+      "name": "source_receipt.json",
+      "sha256": "fe8852eb7b480229c0b44b6492e23c6fe0d9aa5d5fec26b090735f97b7d1b136"
+    },
+    {
+      "bytes": 1743,
+      "name": "fixture.json",
+      "sha256": "7111d7138eb062d58a000fc5d49e778d171d60a6c0f28f6c8e272c732e5cbc77"
+    },
+    {
+      "bytes": 2949,
+      "name": "protocol.json",
+      "sha256": "3033ea5550dac99a0694feffedee0e784dfa74952f4c08a48e08b4fc7821cd5c"
+    },
+    {
+      "bytes": 1070,
+      "name": "model_receipt.json",
+      "sha256": "edac44845d7dd7823d3a3a0af999d939295577d1238d29362480f3f8d2ec95ff"
+    },
+    {
+      "bytes": 88387,
+      "name": "results.json",
+      "sha256": "2a00eb1251482135351e671ed418447beaa1fdc5047ae294a719d72a14be3b5d"
+    },
+    {
+      "bytes": 146635,
+      "name": "patches.npz",
+      "sha256": "2bee6a98b643e011b483ede2d3eb3e655d97fe6e1e9f01c69c39f062312f279b"
+    },
+    {
+      "bytes": 20901,
+      "name": "patch_manifest.json",
+      "sha256": "1924237fd4e9b5879af4313b580ac7303417e7b592b9c7a5a7c4513d30ca5c77"
+    },
+    {
+      "bytes": 1199,
+      "name": "artifacts.json",
+      "sha256": "b74fcd55973f95274d902e531d64b2b9c32a259a202d53a410484b769ae4e1d9"
+    }
+  ],
+  "evidence_bundle_sha256": "591e242e9d8a778396da866f173ec8195523161d3eb767104cdf644204cf8eaa",
+  "scope": [
+    "Counterfactual next-token mechanism fixture; not factual truth accuracy",
+    "Six prespecified tasks; prefixes and shared preservation prompts are repeated measurements, not 24 independent trials",
+    "Official mechanism reproduction on an independent fixture; not paper table replication",
+    "Same 257 editable coordinates for BP and TP0+; not equal L2 radius, FLOPs, examples or optimization budget",
+    "Original source, model revision, six pinned distributions, seed and 32 BP steps unchanged",
+    "No population or full Hepta NDU quality claim; no extra scientific experiment after this frozen run"
+  ]
+}
