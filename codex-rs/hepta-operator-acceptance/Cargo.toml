@@ -5,6 +5,13 @@ name = "codex-hepta-operator-acceptance"
 version.workspace = true
 publish = false
 
+# Windows uses winapi-util in the cfg-gated durable_windows.rs module:
+# DirectoryIdentity::capture queries the retained handle's file information.
+# Keep this package-local unused-dependency allowance; dependency auditing
+# and the native Windows implementation remain unchanged.
+[package.metadata.cargo-shear]
+ignored = ["winapi-util"]
+
 [lib]
 name = "codex_hepta_operator_acceptance"
 path = "src/lib.rs"

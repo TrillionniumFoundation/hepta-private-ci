@@ -344,6 +344,7 @@ fn invalid_authentication_artifact_or_dataset_never_calls_any_port() {
         let expected_records = ledger.records().unwrap();
         let before = locked_bytes(&mut reader);
         let snapshot = ledger.snapshot().unwrap();
+        let before_witness = ledger.witness_frontier().unwrap();
         drop(reader);
         drop(ledger);
         let before_closed = closed_ledger_bytes(&path);
@@ -361,9 +362,14 @@ fn invalid_authentication_artifact_or_dataset_never_calls_any_port() {
         assert_eq!(after_records, expected_records);
         assert_eq!(locked_bytes(&mut reader), before);
         assert_eq!(ledger.snapshot().unwrap(), snapshot);
+        assert_eq!(ledger.witness_frontier().unwrap(), before_witness);
         drop(reader);
         drop(ledger);
         assert_eq!(closed_ledger_bytes(&path), before_closed);
+        let (reopened, reader) =
+            recover_ledger_with_reader(&path, &fixture, LedgerRecovery::Unacknowledged);
+        drop(reader);
+        assert!(reopened.records().unwrap().is_empty());
     }
 }
 
@@ -381,6 +387,7 @@ fn old_signed_evidence_cannot_enter_a_recomputed_new_authority_epoch() {
     let expected_records = ledger.records().unwrap();
     let before = locked_bytes(&mut reader);
     let snapshot = ledger.snapshot().unwrap();
+    let before_witness = ledger.witness_frontier().unwrap();
     drop(reader);
     drop(ledger);
     let before_closed = closed_ledger_bytes(&path);
@@ -398,9 +405,14 @@ fn old_signed_evidence_cannot_enter_a_recomputed_new_authority_epoch() {
     assert_eq!(after_records, expected_records);
     assert_eq!(locked_bytes(&mut reader), before);
     assert_eq!(ledger.snapshot().unwrap(), snapshot);
+    assert_eq!(ledger.witness_frontier().unwrap(), before_witness);
     drop(reader);
     drop(ledger);
     assert_eq!(closed_ledger_bytes(&path), before_closed);
+    let (reopened, reader) =
+        recover_ledger_with_reader(&path, &fixture, LedgerRecovery::Unacknowledged);
+    drop(reader);
+    assert!(reopened.records().unwrap().is_empty());
 }
 
 #[test]
@@ -479,6 +491,7 @@ fn ledger_conflict_and_capacity_cannot_report_learning_recorded() {
     let expected_records = ledger.records().unwrap();
     let before = locked_bytes(&mut reader);
     let snapshot = ledger.snapshot().unwrap();
+    let before_witness = ledger.witness_frontier().unwrap();
     let anchor = ledger.witness_frontier().unwrap().anchor;
     drop(reader);
     drop(ledger);
@@ -505,6 +518,7 @@ fn ledger_conflict_and_capacity_cannot_report_learning_recorded() {
     assert_eq!(after_records, expected_records);
     assert_eq!(locked_bytes(&mut reader), before);
     assert_eq!(ledger.snapshot().unwrap(), snapshot);
+    assert_eq!(ledger.witness_frontier().unwrap(), before_witness);
     drop(reader);
     drop(ledger);
     assert_eq!(closed_ledger_bytes(&path), before_closed);
