@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.controlled-qvi.lazy-qualification.protocol.v1",
+  "status_at_freeze": "source inspection only; no execution of this new qualification",
+  "original_tree_source_commit": "e0aab51ed0e5c2de1908b9ccad3314b463676675",
+  "data": "same three synthetic contexts from qualification_support.fixture; no benchmark inputs",
+  "teacher_sha256": "5b796d072b9b80a4e317132f229344f880b45e9982a4f96290caa2df3f2098de",
+  "independent_policy_uniform_seed": 202612260,
+  "cases": [
+    "seven prescribed legal routes, three rows each, inverse-CDF interval midpoint fixtures",
+    "seven static routes, same three rows, no actor calls",
+    "independent policy uniforms on the original actor",
+    "greedy original actor and three visible constant-logit fixtures",
+    "one seven-row mixed cohort with all seven terminal routes"
+  ],
+  "assertions": {
+    "maximum_state_output_probability_image_error": 2e-13,
+    "route_equality": "exact, against independent full-tree visible-policy decisions",
+    "image_u8": "exact equality to the selected full-tree leaf",
+    "token_sampling": "independent inverse CDF check with draws 0, 0.5, nextafter(1,0); mixed cohort uses linspace(0.1,0.9,7)",
+    "physical_spy": "one initial call; only realized branch ticks; one paired decoder per row; exactly realized controller rows including forced terminal Emit",
+    "integer_work": "dynamic 4+17*generation; static 3+16*generation; hard cap 38",
+    "invalid_contracts": "eight declared bad input, random-uniform, mode and route cases reject before initial state, step, actor or decoder"
+  },
+  "candidate_semantics": "sampled and greedy actors remain distinct; greedy is not asserted to improve utility; static bypass never evaluates the actor",
+  "sampling_assumption": "external control and token uniforms must be mutually independent and independent of targets/future outcomes; shape/range validation alone cannot certify independence",
+  "nonclaims": "coverage uniforms are not performance samples; this is no benchmark result, speedup measurement, native-runtime equivalence proof or population optimality guarantee",
+  "failure_policy": "retain first receipt and artifacts; fix through a newly frozen revision before rerunning"
+}
