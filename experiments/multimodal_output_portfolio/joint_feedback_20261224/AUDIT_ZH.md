@@ -1,6 +1,6 @@
 # Hepta 多模态输出组合的仓库审计
 
-2026-12-24。审计单位为 Git 提交，研究实现和生产能力分开判定。
+2026-12-24 至 25 日。审计单位为 Git 提交，研究实现和生产能力分开判定。
 
 ## 覆盖范围
 
@@ -41,13 +41,13 @@
 | 项 | 本次实际推进 | 还需满足的条件 |
 |---|---|---|
 | J1–J4、M1–M3 | 复用联合原子、正风险递推、工作量、三类控制定义。加入[中断交付](INTERRUPT_ZH.md)、[软策略校准](PROPER_ZH.md)和[反馈分解](INFORMATION_ZH.md)。在全部 73 种终止路径上保留终值和费用 | 学习的稀有转移与选择后的校准需新来源数据 |
-| E1、E2 | 已核验封存特征、物理状态、非空输入组合和掩码。224 个缺失特征干预加 16 个全输入原件。四个小编码器均有联合更新。[原 E64 和实际动力学](JOIN_ZH.md)同次更新，已逐条冷重放并验证末端五个张量的反向传播和重载 | 真正采集缺失、异步到达、未见设备和大规模编码器在线梯度 |
+| E1、E2 | 已核验封存特征、物理状态、非空输入组合和掩码。224 个缺失特征干预加 16 个全输入原件。四个小编码器均有联合更新。[原 E64 和实际动力学](JOIN_ZH.md)同次更新，已逐条冷重放并验证末端五个张量的反向传播和重载。后续[完整 E64](TOWER_ZH.md)从原始输入重建全部梯度 | 真正采集缺失、异步到达、未见设备和大规模持续训练 |
 | G1 | 真实 UTF-8、32×32 PNG、16 kHz 单声道 PCM、四帧 32×32 AVI。原样保留和合法性筛选覆盖本次有限树 | 自由生成、语义、配音同步、长视频、用户指定时长和质量评价 |
 | C1 | [bridge.rs](bridge.rs) 实际调用主干 Bellman 及 MP1，回填记录中的缓存。另以 [owner.rs](owner.rs) 在同一实验请求中完成 160 次自适应决策与 1,168 次预定路径确认 | 尚需在普通产品入口装配，执行实际资源限制和授权。实验直接拟合数据，不继承 verified dataset 的生产资格 |
 | C2 | [两阶段四头强度](RESOURCE_ZH.md)给出全局上界和分期控制对照。[显式下行驱动](DOWNSIDE_ZH.md)另做 2,016 次原生条件回归 | 独立样本上的概率校准、尾部覆盖和长时域预测误差 |
-| T1 | 22 块模型重建、115 个策略参数直接更新，18 个活跃块完成三组联合训练，已核对 1,728 次条件矩求解。[小编码器](RAW_ZH.md)和 [E64 后缀](ENCODER_ZH.md)已在有界目标上联合训练。[原始入口重放](JOIN_ZH.md)覆盖 1,743,756 个联合参数，[双机核验](REPLAY_ZH.md)复查六步参数 | 贯穿完整大编码器、动力学、原媒体解码器和真实交付的在线训练与一般递归 NDU |
+| T1 | 22 块模型重建、115 个策略参数直接更新，18 个活跃块完成三组联合训练，已核对 1,728 次条件矩求解。[小编码器](RAW_ZH.md)和 [E64 后缀](ENCODER_ZH.md)已在有界目标上联合训练。[原始入口重放](JOIN_ZH.md)覆盖 1,743,756 个联合参数，[双机核验](REPLAY_ZH.md)复查六步参数。[四塔和 Hepta](TOWER_RISK_ZH.md)在 745,196,716 个活动参数上重建两种风险梯度并更新，复评整数净值降低 | 大规模多步训练、真实交付持续改善与一般递归 NDU |
 | T2 | 显式模拟计费、固定方案、强单专家、风险中性、观测缓存及直接动作对照。[新参与者序列](SEMANTIC_ZH.md)上的直接效用组全部退化为常量，[校准](PROPER_ZH.md)后的优势随人群变号。[同权重对照](TRANSFER_RISK_ZH.md)三组均值为正，两组删一会变号 | 新参与者上相对最强同信息策略的质量与全成本净优势 |
-| H1 | HIA 小型整数分配器、[五选一和预算后继](NATIVE_ZH.md)通过直接后端、最终 ELF 与限定调用模型检查。[Q24 原生扣费](GRID_ZH.md)已覆盖 1,998 条表内路径 | 大张量、训练、实时设备和全路径成本 |
+| H1 | HIA 小型整数分配器、[五选一和预算后继](NATIVE_ZH.md)通过直接后端、最终 ELF 与限定调用模型检查。[Q24 原生扣费](GRID_ZH.md)已覆盖 1,998 条表内路径，另有[条件观测](SENSE_ZH.md)及[已付费的掩码分配](DISPATCH_ZH.md) | 大张量、训练、实时设备和全路径成本 |
 | P1–P3 | 保持研究权限及产品默认状态，未开启自动采用 | 正常 agentd 请求、可信独立评价、发布、回滚和跨进程冷恢复 |
 
 **工程取舍。** 保留现有 cell 与 owner 的边界。把系统目标、内容生成、观测条件价值、预算准入和实际结果分别记录。在下一阶段，首先把单路径执行器与原生预算 owner 接入同一条正常请求，做最强固定方案和零风险对照，再让独立评价决定是否更新。对无法覆盖的状态返回保留策略或明确拒绝。当前数据支持研究分支，不支持修改产品默认路由。
@@ -175,3 +175,12 @@
 - [Erlang 通道基准](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/12ef25af15e40b53b44b277e61d799f670127b4a/tools/hcsn/erlang_flow_20261224/BENCHMARKS.md) 的跨说话人语音，写两层和读出 74.17%，追加反传 74.33%，Transformer 对照同为 74.33%。达到 75% 验证目标的成对时间比较只有 3/6 折。[有限发放群体](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/31af5c359c3c2da46adbcfde94f5f2619c4abb1e/tools/hcsn/hx_strip_20261224/RENEWAL_AUDIO.md)在特定小群体下，逐特征方差校正后 71.78%，完整校正 71.82%，另一套反传模型 84.68%。读出校正和更大的表示能力必须分开比较。
 - [定点 HIA 前向](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/112f915f670bee4b1bb50156531bdcd006b264ee/tools/hcsn/hx_strip_20261224/RENEWAL_HIA.md) 的 623,232 个配对决定有一次首选不同，当前标量版较慢。说明账本精确与内容预测精确应分别验收。[双边界编辑](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/61837f87f577788bd51a484b7362584fe28174d8/tools/hcsn/paired_renewal_20261225/EDIT_RESULTS_ZH.md) 需要可见的完整轨迹和剩余列空间。[其跨演员对照](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/61837f87f577788bd51a484b7362584fe28174d8/tools/hcsn/paired_renewal_20261225/TRAJECTORY.md) 保留了直接按类别写入落后于原始时序核岭回归的结果。不能从可逆读出推得全部编码器和策略可由终值直接确定。
 - [另一路 HIA 改写](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/6a68f63c46134c40559648ef1bef86c5bb3c4c68) 更新 CI 对实际合并对象的绑定。本文只在独立分支验证构建、回执和价格，未修改该分支、主干默认路由或产品发布权限。
+
+## 第十五次增量核对
+
+纽约时间 12 月 25 日补核，主干仍为 c85ff8b89a7111f5deb37e0c42434ab78dac2026。远端列出 5,916 个分支头。到 [454b66b5](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/454b66b56e49175f5f31bf2b27d765f80df1b316)，相对此主干的 1,349 个文件均限于本实验目录，git diff --check 通过。早一版 [f623547c](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f623547c789e8a03455ad543f082a20bf1666126) 共 1,328 项，完整解包并离线核对了公开结果和小例，重新生成的 signal-exact.json 与 signal-quadratic.json 均与该提交逐字节一致。重新解包时曾发现水平偏好和后来的连续混合共用 level_eval.py 文件名，已按[原摘要恢复](historical_bilateral/level_eval.py)并分别校验。原结果文件没有更换。离线检查不包含上游私有权重、录制、云作业、完整二进制构建或真实产品部署。
+
+- [完成控制 102](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/324caec50a72096d981f135f1a25ca94c9b3ed8b/research/ndu_completion_20261219/continuation_102/ROOT_RECOVERY_ACTIVE_102.json)列明 12 个实际射线接口和 5 个实际执行结束检查通过，worker V2 与训练模式仍是源码阶段。三个事后外部 CE 增量均为负。不能把接口有效推成收益已经得到确认。
+- [配对首达的记忆分析](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/462148a7f86e82528c454a55c29c5e8b90ee5888/tools/hcsn/paired_renewal_20261225/MEMORY_ZH.md)在三个指定分支上比较了隐式导数和完整时间反传，最大差低于 2.10×10⁻¹²。第四组目标速率 .2 和 .8 在其共用驱动约束下不可达。强制端点拟合之前应验证动力学允许的可达集合。这个例子没有证明全模态语义目标可逆。
+- [七类细胞的共享读取方案](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68d5180bbc9602e38489528eb76b3cc565b6a800/research/seven_cell_20261224/DISTANCE_PLAN_ZH.md)在已知结果的 25 个任务上分开考察 L1、平方 L2 与联合读取。与本次的双预测执行类似，能重用哪部分计算要由真实物理读取和交付一致性决定。已见任务的成本比较不能替代未见人群的效用检验。
+- 同次读取的 hx-encoder 仍在第十四次列出的 112f915f。其他分支的更新没有写入本实验的模型、评估人群或 HIA 版本。未在同一安装上验证从普通 agentd 入口接受真实四模态请求到更新、独立评价、发布和冷恢复的全程。
