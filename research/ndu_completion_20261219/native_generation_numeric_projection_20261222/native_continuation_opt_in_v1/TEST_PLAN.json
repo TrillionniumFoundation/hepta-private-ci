@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.native-generation.complete-continuation.tests.v1",
+  "parent_ref": "b0ead07a5b12353935b4915f07644c05b5d2e014",
+  "package": "codex-hepta-infer-worker-host",
+  "target": "lib",
+  "source_groups": [
+    "production",
+    "tests"
+  ],
+  "new_test_count": 6,
+  "tests": [
+    {
+      "name": "native_app_server::generation::tests::continuation_cases::native_continuation_complete_table_changes_original_plan_and_begin",
+      "kind": "original_dp_and_owner_unit",
+      "expected": "Refine1/cost2 from original table; opt-in Refine0/cost1/value=F64(0.8-0.1); unsupported successor rejected; actual completion evidence still required"
+    },
+    {
+      "name": "native_app_server::generation::tests::continuation_cases::native_continuation_wrong_scope_or_missing_slot_rejects_before_session",
+      "kind": "worker_input_unit",
+      "expected": "six specified profile/task/observation/incomplete/illegal-slot rejections"
+    },
+    {
+      "name": "native_app_server::generation::tests::continuation_cases::native_continuation_query_keeps_default_bytes_and_binds_unvisited_payoffs",
+      "kind": "byte_binding_unit",
+      "expected": "None leaves exact original bytes/SHA; unvisited g changes model+query digest while action/value unchanged; second attachment rejects"
+    },
+    {
+      "name": "native_app_server::generation::tests::continuation_cases::native_continuation_query_rejects_a_different_original_session",
+      "kind": "private_binding_unit",
+      "expected": "receipt from session10 cannot attach to session9"
+    },
+    {
+      "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::projection_cases::native_loop::continuation_cases::native_continuation_real_numeric_loop_binds_complete_model_before_each_send",
+      "kind": "actual_local_sse_loop",
+      "expected": "concrete Q24 provider; new entry rejects incomplete input before effects; two sends Refine0 then Emit; complete scope/model present in both synced FinalUse records; cold journal read"
+    },
+    {
+      "name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::projection_cases::native_loop::continuation_cases::native_continuation_exact_loop_keeps_local_emit_and_bound_actual_output",
+      "kind": "actual_local_sse_exact_candidate_loop",
+      "expected": "concrete Q24 provider; one real Refine0 send; local Emit seals identical observed bytes; local receipt binds continuation query; no new decoder dispatch"
+    }
+  ],
+  "selection": {
+    "must_list_all_6_exact_names": true,
+    "each_run_exactly_one_test": true,
+    "zero_selected_is_failure": true,
+    "skip_is_not_pass": true
+  },
+  "proposed_build_argv": [
+    "cargo",
+    "test",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--lib",
+    "--offline",
+    "--locked",
+    "-j1",
+    "--no-run"
+  ],
+  "proposed_list_argv": [
+    "<Root-bound real lib-test artifact>",
+    "--list",
+    "--format",
+    "terse"
+  ],
+  "proposed_each_case_argv": [
+    "<same real lib-test artifact>",
+    "<one exact listed name>",
+    "--exact",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "runtime": {
+    "authority": "Root only; reuse authenticated actual process owner and offline workspace",
+    "new_H_request": null,
+    "budgets": "No new execution budget is set by this source patch.",
+    "codex_binary": "Actual existing CognitiveTestHost executable; do not substitute a fake worker."
+  },
+  "source_expected_work": {
+    "continuation_start_attempts": 15,
+    "continuation_start_returns": 7,
+    "continuation_start_rejections": 8,
+    "original_direct_session_construction": 1,
+    "total_original_solver_calls": 8,
+    "no_model_unit_cases": 4,
+    "actual_local_sse_cases": 2,
+    "native_send_count": 3,
+    "real_numeric_encoder_calls": 4,
+    "real_sequence_reader_calls": 4,
+    "original_cell_commits": 4,
+    "completed_native_paths": 2,
+    "local_exact_candidate_seals": 1,
+    "notes": "Counts derive from fixed source. Future failures preserve actual attempts, costs and original errors; no execution is asserted."
+  },
+  "regressions_to_keep": [
+    "existing native_generation tests",
+    "existing exact-candidate tests",
+    "existing concrete numeric full-loop test",
+    "original continuation eight tests"
+  ],
+  "obligations": [
+    "No TestProvider may replace the concrete provider in the two integration cases.",
+    "ObservedProvider only logs after the real produce call; it cannot manufacture a result.",
+    "No fixture/model/authority value is a deployment credential or semantic forecast certificate.",
+    "Root must preserve actual raw build/list/run output; previous 40/10 qualifications do not cover these six new tests."
+  ],
+  "actual": {
+    "build": null,
+    "listed_tests": null,
+    "case_results": null,
+    "local_sse_counts": null
+  }
+}
