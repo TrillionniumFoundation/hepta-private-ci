@@ -223,6 +223,7 @@ async fn run_with_admitted_evidence_store(
     let intelligence_invocation = config.intelligence_invocation_provider();
     let intelligence_physical = config.intelligence_physical_host();
     let objective_input_owner = config.objective_input_owner();
+    let predecision_input_owner = config.predecision_input_owner();
     let memory_federation_host_profile = config.memory_federation_host_profile();
     if episodic_snapshot_import.is_some()
         && (notes_objective.is_some() || desktop_objective.is_some() || neuron_generation.is_some())
@@ -333,6 +334,19 @@ async fn run_with_admitted_evidence_store(
         owner.require_identity(&identity)?;
         state.objective_input_owner.set(owner).map_err(|_| {
             AgentdError::Invalid("objective input owner already attached".to_string())
+        })?;
+    }
+    if let Some(owner) = predecision_input_owner {
+        owner
+            .require_identity(&identity)
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        if state.objective_input_owner.get().is_none() {
+            return Err(AgentdError::Invalid(
+                "predecision requires original objective capture".to_string(),
+            ));
+        }
+        state.predecision_input_owner.set(owner).map_err(|_| {
+            AgentdError::Invalid("predecision input owner already attached".to_string())
         })?;
     }
     if let Some(ingress) = episodic_snapshot_import {

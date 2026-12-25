@@ -190,6 +190,37 @@ class LiteralModuleScopeContract(unittest.TestCase):
                 noise = "mod nested {" * depth + "}" * depth
                 self.assertEqual(self.parsed(noise + TOP_LEVEL)[1], expected_opaque)
 
+    def test_path_preserving_conditional_effects_do_not_pollute_sibling_paths(self):
+        examples = [
+            "#[cfg_attr(not(windows), allow(dead_code))] enum Example { Value }",
+            '#[cfg_attr(unix, expect(dead_code, reason = "fixture"))] fn example() {}',
+            "#![cfg_attr(docsrs, feature(doc_cfg))]",
+            '#[cfg_attr(docsrs, doc(cfg(feature = "example")))] mod ordinary {}',
+            "#[cfg_attr(test, cfg_attr(unix, allow(dead_code)), doc(hidden))] mod ordinary {}",
+            "#[cfg_attr(test,)] mod ordinary {}",
+        ]
+        for text in examples:
+            with self.subTest(text=text):
+                self.assertEqual(
+                    self.parsed(text + "\n" + TOP_LEVEL), ({TARGET}, False)
+                )
+
+    def test_mixed_conditional_paths_and_unknown_effects_stay_opaque(self):
+        examples = [
+            '#[cfg_attr(test, allow(dead_code), path = "fixture.rs")] mod fixture;',
+            "#[cfg_attr(test, cfg_attr(unix, doc(hidden), unknown_rewriter))] mod fixture;",
+            "#[cfg_attr(test, allow::rewrite)] mod fixture;",
+            "#[cfg_attr(test, derive(Clone))] mod fixture;",
+            '#[cfg_attr(test, cfg_attr(unix, path = "fixture.rs"))] mod fixture;',
+            "#[cfg_attr(test, unknown!())] mod fixture;",
+            "#[allow::rewrite] mod fixture;",
+            "#![doc::rewrite] mod fixture;",
+            "#[cfg_attr(test, allow(dead_code)(unknown_rewriter))] mod fixture;",
+        ]
+        for text in examples:
+            with self.subTest(text=text):
+                self.assertTrue(self.parsed(text + "\n" + TOP_LEVEL)[1])
+
 
 class ExactTreeScopeContract(unittest.TestCase):
     def setUp(self):

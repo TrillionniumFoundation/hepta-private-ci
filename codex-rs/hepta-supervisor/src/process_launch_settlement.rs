@@ -92,6 +92,14 @@ impl<D: ProcessDriver> Supervisor<D> {
             self.settle_launch_refusal(agent_id, slot, proof)?;
             return Ok(true);
         }
+        if witness.bound_owner().is_some() {
+            crate::process_launch_witness::recover_bound_owner(
+                record.layout.run_root(),
+                &witness,
+                &record.lifecycle,
+            )?;
+            return Ok(false);
+        }
         // A lease is an ownership handoff, never an inference of absence.
         // Without one, even a later external lifecycle generation cannot
         // authorize OrphanMissing, another spawn, rollback or budget completion.

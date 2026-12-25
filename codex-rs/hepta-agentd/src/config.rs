@@ -192,6 +192,7 @@ pub struct AgentdConfig {
     #[cfg(target_os = "linux")]
     desktop_thread_tools: Option<crate::AgentdDesktopThreadToolRuntime>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
+    predecision_input_owner: Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     episodic_snapshot_import: Option<std::sync::Arc<crate::episodic_import::EpisodicImportIngress>>,
@@ -393,6 +394,7 @@ impl AgentdConfig {
             #[cfg(target_os = "linux")]
             desktop_thread_tools: None,
             objective_input_owner: None,
+            predecision_input_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             episodic_snapshot_import: None,
@@ -1175,6 +1177,36 @@ impl AgentdConfig {
         &self,
     ) -> Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>> {
         self.objective_input_owner.clone()
+    }
+
+    /// Capture the actual structured invocation through its original durable
+    /// owner. The independently configured Objective owner is mandatory.
+    /// This does not restore a legacy provider or grant decision/use authority.
+    pub fn with_predecision_input_owner(
+        mut self,
+        owner: std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>,
+    ) -> Result<Self, AgentdError> {
+        owner
+            .require_identity(&self.identity)
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        if self.predecision_input_owner.is_some() {
+            return Err(AgentdError::Invalid(
+                "predecision input owner already configured".to_string(),
+            ));
+        }
+        if self.objective_input_owner.is_none() {
+            return Err(AgentdError::Invalid(
+                "predecision requires original objective capture".to_string(),
+            ));
+        }
+        self.predecision_input_owner = Some(owner);
+        Ok(self)
+    }
+
+    pub(crate) fn predecision_input_owner(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>> {
+        self.predecision_input_owner.clone()
     }
 
     /// Select the validated host limits before the daemon composes federation.

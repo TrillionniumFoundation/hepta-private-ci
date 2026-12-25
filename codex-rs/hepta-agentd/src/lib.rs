@@ -4,6 +4,77 @@
 //! Server execution path, and exposes a small local lifecycle/control socket.
 //! It does not implement a second runtime kernel or a fleet-wide message bus.
 
+mod cell_semantic_number;
+#[cfg(unix)]
+mod cell_semantic_process;
+mod cell_semantic_source;
+mod cell_semantic_wire;
+#[cfg(unix)]
+pub use cell_semantic_process::SoftwarePredictionProcessConfigV1;
+#[cfg(unix)]
+pub use cell_semantic_process::SoftwarePredictionProcessV1;
+pub use cell_semantic_source::SemanticActivationV1;
+pub use cell_semantic_source::SemanticInferenceCostV1;
+pub use cell_semantic_source::SoftwarePredictionObservationV1;
+pub use cell_semantic_wire::SemanticEncoderIdentityV1;
+pub use cell_semantic_wire::SemanticPredictionResultV1;
+pub use cell_semantic_wire::SoftwareInferenceRequestV1;
+pub use cell_semantic_wire::SoftwarePublicCandidateV1;
+pub use cell_semantic_wire::SoftwarePublicViewV1;
+
+mod cell_head_artifact_publication;
+pub use cell_head_artifact_publication::CELL_HEAD_PUBLICATION_PROFILE_V1;
+pub use cell_head_artifact_publication::CellHeadPublicationErrorV1;
+pub use cell_head_artifact_publication::CellHeadPublicationPinsV1;
+pub use cell_head_artifact_publication::CellHeadPublicationSourceV1;
+pub use cell_head_artifact_publication::CellHeadPublishedShadowV1;
+pub use cell_head_artifact_publication::CellHeadShadowAdmissionV1;
+pub use cell_head_artifact_publication::CellHeadShadowAttemptV1;
+pub use cell_head_artifact_publication::CompletedCellHeadPublicationV1;
+pub use cell_head_artifact_publication::PublishedCellHeadArtifactV1;
+
+mod calibrated_cell_activation;
+mod cell_head_memory_source;
+mod cell_head_model_update_lease;
+mod cell_head_source_set_model_update_lease;
+#[cfg(unix)]
+mod cognitive_current_cut_host;
+mod predecision_input;
+
+pub use calibrated_cell_activation::CALIBRATED_CELL_ACTIVATION_PROFILE_V1;
+pub use calibrated_cell_activation::CALIBRATED_CELL_ACTIVATION_WIDTH_V1;
+pub use calibrated_cell_activation::CalibratedCellActivationErrorV1;
+pub use calibrated_cell_activation::CalibratedCellActivationProfileV1;
+pub use calibrated_cell_activation::CalibratedCellActivationV1;
+pub use calibrated_cell_activation::CalibratedCellProfileSpecV1;
+pub use cell_head_memory_source::CellHeadMemoryPayloadGroupV1;
+pub use cell_head_memory_source::CellHeadMemoryReplayEntryV1;
+pub use cell_head_memory_source::CellHeadMemoryReplayTargetV1;
+pub use cell_head_memory_source::CellHeadMemorySourceAuthorizationV1;
+pub use cell_head_memory_source::with_cell_head_memory_replay_v1;
+pub use cell_head_model_update_lease::CellHeadModelUpdateLeaseV1;
+pub use cell_head_model_update_lease::cell_head_model_update_binding_v1;
+pub use cell_head_source_set_model_update_lease::CellHeadSourceSetModelUpdateLeaseV1;
+pub use cell_head_source_set_model_update_lease::cell_head_source_set_model_update_binding_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::HostCurrentCutMemoryErrorV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::HostCurrentCutMemoryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::HostMemoryRecoveryScopeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::MemoryCurrentCutFrontierV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::RegistryMemoryAuthorityV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::host_memory_recovery_binding_v1;
+pub use predecision_input::AgentdObservedInvocationInputV1;
+pub use predecision_input::AgentdPredecisionInputOwnerV1;
+pub use predecision_input::PredecisionInputErrorV1;
+pub use predecision_input::PredecisionInputScopeV1;
+pub use predecision_input::descriptive_calibrated_request_bytes_v1;
+pub use predecision_input::descriptive_calibrated_request_from_bytes_v1;
+
 mod android_runtime;
 mod app_runtime;
 #[cfg(test)]

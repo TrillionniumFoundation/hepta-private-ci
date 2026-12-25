@@ -18,6 +18,7 @@ use crate::SupervisorEventKind;
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 use crate::lease::ProcessLease;
 use crate::lease::read_lease;
+#[cfg(not(unix))]
 use crate::lease::remove_lease;
 use crate::lease::validate_lease;
 use crate::lease::write_lease;
@@ -117,6 +118,8 @@ impl<D: ProcessDriver> Supervisor<D> {
         #[cfg(unix)]
         crate::process_exit_witness::acknowledge_startable(record.layout.run_root(), agent_id)?;
         #[cfg(unix)]
+        crate::process_absence_witness::acknowledge_startable(record.layout.run_root(), agent_id)?;
+        #[cfg(unix)]
         crate::process_launch_witness::check_startable(record.layout.run_root(), agent_id)?;
         if read_lease(record.layout.run_root())?.is_some() {
             return Err(SupervisorError::UnresolvedLease(agent_id.clone()));
@@ -191,6 +194,15 @@ impl<D: ProcessDriver> Supervisor<D> {
             release_id: release.release_id().clone(),
             identity: spawned.identity.clone(),
         };
+        #[cfg(unix)]
+        if let Err(error) =
+            crate::process_launch_witness::bind_owner(record.layout.run_root(), &launch, &lease)
+        {
+            // The retained return value is exact ownership; failure to persist it
+            // still cannot be classified as a pre-creation refusal.
+            let _ = spawned.process.kill();
+            return Err(error);
+        }
         if let Err(error) = write_lease(record.layout.run_root(), &lease) {
             let _ = spawned.process.kill();
             // A kill request is not an exit or absence proof. The Unix launch
@@ -250,6 +262,10 @@ impl<D: ProcessDriver> Supervisor<D> {
         if self.recover_observed_exit(agent_id, slot, record)? {
             return Ok(());
         }
+        #[cfg(unix)]
+        if self.recover_observed_absence(agent_id, slot, record)? {
+            return Ok(());
+        }
         let Some(lease) = read_lease(record.layout.run_root())? else {
             if is_live_lifecycle(record.lifecycle.lifecycle) {
                 let generation = self.transition_without_runtime(
@@ -278,8 +294,16 @@ impl<D: ProcessDriver> Supervisor<D> {
                     lease.spawn_generation <= unknown.decision.expected_lifecycle_generation
                 })
             });
+        #[cfg(unix)]
+        let launch_recovery_fenced = crate::process_launch_witness::recovered_owner_is_fenced(
+            record.layout.run_root(),
+            &lease,
+        )?;
+        #[cfg(not(unix))]
+        let launch_recovery_fenced = false;
+        let fenced_recovery = retired || launch_recovery_fenced;
         // Validate timing before adoption yields ownership of a live handle.
-        let recovery_deadline = if retired {
+        let recovery_deadline = if fenced_recovery {
             now
         } else {
             match record.lifecycle.lifecycle {
@@ -305,7 +329,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .map_err(|error| driver_error(agent_id, error))?
         {
             Adoption::Adopted(mut process) => {
-                if !retired && lease.release_id.as_str() != "unversioned" {
+                if !fenced_recovery && lease.release_id.as_str() != "unversioned" {
                     let needs_resolution = slot
                         .active_release
                         .as_ref()
@@ -362,8 +386,12 @@ impl<D: ProcessDriver> Supervisor<D> {
                         slot.active_release = Some(leased);
                     }
                 }
-                let mut cleanup_error = if retired { process.kill().err() } else { None };
-                let phase = if retired {
+                let mut cleanup_error = if fenced_recovery {
+                    process.kill().err()
+                } else {
+                    None
+                };
+                let phase = if fenced_recovery {
                     if cleanup_error.is_some() {
                         RuntimePhase::Stopping { deadline: now }
                     } else {
@@ -406,22 +434,36 @@ impl<D: ProcessDriver> Supervisor<D> {
                     generation: record.lifecycle.generation,
                     phase,
                     healthy: false,
-                    fenced: retired || cleanup_error.is_some(),
+                    fenced: fenced_recovery || cleanup_error.is_some(),
                     #[cfg(unix)]
                     pending_exit: None,
                     #[cfg(unix)]
                     pending_launch_ack: false,
                 });
-                slot.event(
-                    record.lifecycle.generation,
-                    SupervisorEventKind::OrphanAdopted,
-                );
+                let recovered_generation =
+                    if launch_recovery_fenced && is_live_lifecycle(record.lifecycle.lifecycle) {
+                        // Keep the exact owned handle even if the lifecycle CAS or
+                        // its acknowledgement fails; the recovery fence is durable.
+                        let failed = self.transition_without_runtime(
+                            agent_id,
+                            slot,
+                            record.lifecycle.generation,
+                            AgentLifecycle::Failed,
+                        )?;
+                        if let Some(runtime) = slot.runtime.as_mut() {
+                            runtime.generation = failed;
+                        }
+                        failed
+                    } else {
+                        record.lifecycle.generation
+                    };
+                slot.event(recovered_generation, SupervisorEventKind::OrphanAdopted);
                 if let Some(error) = cleanup_error {
                     // Adoption proved a real live child. Retain its fenced
                     // handle even when termination failed, so ticks can retry.
                     return Err(driver_error(agent_id, error));
                 }
-                if !retired && record.lifecycle.lifecycle == AgentLifecycle::Running {
+                if !fenced_recovery && record.lifecycle.lifecycle == AgentLifecycle::Running {
                     // A daemon can die after committing the Running lifecycle but before
                     // appending the matching release-state revision. The lease and exact
                     // agentd handshake prove the live release; close that crash window now.
@@ -429,18 +471,23 @@ impl<D: ProcessDriver> Supervisor<D> {
                 }
             }
             Adoption::Missing => {
-                remove_lease(record.layout.run_root(), &lease)?;
-                let generation = if is_live_lifecycle(record.lifecycle.lifecycle) {
-                    self.transition_without_runtime(
-                        agent_id,
-                        slot,
-                        record.lifecycle.generation,
-                        AgentLifecycle::Failed,
-                    )?
-                } else {
-                    record.lifecycle.generation
-                };
-                slot.event(generation, SupervisorEventKind::OrphanMissing);
+                #[cfg(unix)]
+                self.settle_missing_process(agent_id, slot, record, lease)?;
+                #[cfg(not(unix))]
+                {
+                    remove_lease(record.layout.run_root(), &lease)?;
+                    let generation = if is_live_lifecycle(record.lifecycle.lifecycle) {
+                        self.transition_without_runtime(
+                            agent_id,
+                            slot,
+                            record.lifecycle.generation,
+                            AgentLifecycle::Failed,
+                        )?
+                    } else {
+                        record.lifecycle.generation
+                    };
+                    slot.event(generation, SupervisorEventKind::OrphanMissing);
+                }
             }
             Adoption::Rejected => {
                 // A rejected identity is not proof of process absence. Keep

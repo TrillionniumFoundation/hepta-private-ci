@@ -26,6 +26,7 @@ pub(super) struct NativeCliOptions {
     pub context_query: Option<String>,
     pub context_delivery: NativeContextDelivery,
     pub final_use_authority_config: PathBuf,
+    pub observed_turn_output: Option<PathBuf>,
     pub intelligence: Option<IntelligenceCliOptions>,
     pub timeout_ms: u64,
 }
@@ -49,6 +50,7 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
     let mut context_query = None;
     let mut context_delivery = "attach".to_string();
     let mut final_use_authority_config = None;
+    let mut observed_turn_output = None;
     let mut intelligence_run_id = None;
     let mut intelligence_revision = None;
     let mut intelligence_context_digest = None;
@@ -75,6 +77,16 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
             "--context-delivery" => context_delivery = value,
             "--final-use-authority-config" => {
                 final_use_authority_config = Some(PathBuf::from(value));
+            }
+            "--observed-turn-output" => {
+                if observed_turn_output.is_some() {
+                    return Err("--observed-turn-output must be supplied at most once".into());
+                }
+                let path = PathBuf::from(value);
+                if !path.is_absolute() {
+                    return Err("--observed-turn-output must be absolute".into());
+                }
+                observed_turn_output = Some(path);
             }
             "--intelligence-run-id" => intelligence_run_id = Some(value),
             "--intelligence-revision" => intelligence_revision = Some(value.parse()?),
@@ -132,6 +144,7 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
         final_use_authority_config: final_use_authority_config
             .ok_or("--final-use-authority-config is required")?,
         intelligence,
+        observed_turn_output,
         timeout_ms,
     })))
 }

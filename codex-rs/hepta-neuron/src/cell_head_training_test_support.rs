@@ -16,13 +16,13 @@ use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
-pub(super) type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
-pub(super) const Q: i64 = 1 << 24;
+pub(in crate::cell_head_training) type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
+pub(in crate::cell_head_training) const Q: i64 = 1 << 24;
 static NEXT: AtomicU64 = AtomicU64::new(/*v*/ 0);
 
-pub(super) struct Temp(pub(super) PathBuf);
+pub(in crate::cell_head_training) struct Temp(pub(in crate::cell_head_training) PathBuf);
 impl Temp {
-    pub(super) fn new() -> TestResult<Self> {
+    pub(in crate::cell_head_training) fn new() -> TestResult<Self> {
         let root = std::env::temp_dir().join(format!(
             "hepta-training-owner-{}-{}",
             std::process::id(),
@@ -31,7 +31,7 @@ impl Temp {
         fs::create_dir(&root)?;
         Ok(Self(root))
     }
-    pub(super) fn file(&self, name: &str) -> TestResult<File> {
+    pub(in crate::cell_head_training) fn file(&self, name: &str) -> TestResult<File> {
         Ok(OpenOptions::new()
             .read(true)
             .write(true)
@@ -39,7 +39,7 @@ impl Temp {
             .truncate(false)
             .open(self.0.join(name))?)
     }
-    pub(super) fn write(&self, name: &str, bytes: &[u8]) -> TestResult {
+    pub(in crate::cell_head_training) fn write(&self, name: &str, bytes: &[u8]) -> TestResult {
         let mut file = OpenOptions::new()
             .write(true)
             .create(true)
@@ -51,7 +51,7 @@ impl Temp {
         File::open(&self.0)?.sync_all()?;
         Ok(())
     }
-    pub(super) fn witness(&self) -> TestResult<FileAnchorWitnessStore> {
+    pub(in crate::cell_head_training) fn witness(&self) -> TestResult<FileAnchorWitnessStore> {
         Ok(FileAnchorWitnessStore::open(
             self.file("training-witness")?,
             JournalScope {
@@ -62,14 +62,20 @@ impl Temp {
             /*max_records*/ 2,
         )?)
     }
-    pub(super) fn open(&self) -> TestResult<CellHeadTrainingJournalV1<FileAnchorWitnessStore>> {
+    pub(in crate::cell_head_training) fn open(
+        &self,
+    ) -> TestResult<CellHeadTrainingJournalV1<FileAnchorWitnessStore>> {
         Ok(CellHeadTrainingJournalV1::open(
             self.file("training")?,
             self.witness()?,
             owners(),
         )?)
     }
-    pub(super) fn change_policy(&self, source: bool, revision: u64) -> TestResult {
+    pub(in crate::cell_head_training) fn change_policy(
+        &self,
+        source: bool,
+        revision: u64,
+    ) -> TestResult {
         let mut policy: TestPolicy =
             serde_json::from_slice(&fs::read(self.0.join("fixture-authority-policy"))?)?;
         if source {
@@ -86,7 +92,7 @@ impl Drop for Temp {
     }
 }
 
-pub(super) fn owners() -> CellHeadTrainingOwnerBindingV1 {
+pub(in crate::cell_head_training) fn owners() -> CellHeadTrainingOwnerBindingV1 {
     CellHeadTrainingOwnerBindingV1 {
         training_owner_id: id("original-training-owner"),
         attempt_id: id("explicit-action-only-attempt"),
@@ -199,15 +205,15 @@ fn history_digest(history: &CellWitnessedHistoryV1) -> Digest32 {
     result
 }
 
-pub(super) struct Numerical {
-    pub(super) parent: CellHeadArtifactV1,
-    binding: CellActionHeadBindingV1,
-    supervision: CellActionHeadTrainingSpecV1,
-    pub(super) data: CellHeadUpdateDatasetV1,
-    pub(super) plan: CellHeadUpdatePlanV1,
+pub(in crate::cell_head_training) struct Numerical {
+    pub(in crate::cell_head_training) parent: CellHeadArtifactV1,
+    pub(in crate::cell_head_training) binding: CellActionHeadBindingV1,
+    pub(in crate::cell_head_training) supervision: CellActionHeadTrainingSpecV1,
+    pub(in crate::cell_head_training) data: CellHeadUpdateDatasetV1,
+    pub(in crate::cell_head_training) plan: CellHeadUpdatePlanV1,
 }
 impl Numerical {
-    pub(super) fn learner(&self) -> TestResult<CellHeadUpdateLearnerV1<'_>> {
+    pub(in crate::cell_head_training) fn learner(&self) -> TestResult<CellHeadUpdateLearnerV1<'_>> {
         Ok(CellHeadUpdateLearnerV1::new_for_action_only(
             &self.binding,
             &self.supervision,
@@ -216,7 +222,7 @@ impl Numerical {
             &self.plan,
         )?)
     }
-    pub(super) fn request(
+    pub(in crate::cell_head_training) fn request(
         &self,
         learner: &CellHeadUpdateLearnerV1<'_>,
     ) -> TestResult<CellUpdateRequestV1> {
@@ -257,11 +263,11 @@ struct TestPolicy {
     source_revision: u64,
     update_revision: u64,
 }
-pub(super) struct FixtureAuthority {
+pub(in crate::cell_head_training) struct FixtureAuthority {
     root: PathBuf,
     source: Source,
     queries: Vec<CellHistoricalCheckpointQueryV1>,
-    pub(super) reads: (u32, u32),
+    pub(in crate::cell_head_training) reads: (u32, u32),
 }
 impl FixtureAuthority {
     fn observe(
@@ -342,7 +348,10 @@ impl CellHeadTrainingAuthorizationOwnerV1 for FixtureAuthority {
     }
 }
 
-pub(super) fn numerical(temp: &Temp, mode: &str) -> TestResult<(Numerical, FixtureAuthority)> {
+pub(in crate::cell_head_training) fn numerical(
+    temp: &Temp,
+    mode: &str,
+) -> TestResult<(Numerical, FixtureAuthority)> {
     let (source, queries, history) = original_history(temp)?;
     let generation = Generation::new(/*value*/ 1)?;
     let profile = definition().semantic_digest()?;

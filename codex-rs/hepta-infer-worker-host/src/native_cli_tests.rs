@@ -2,6 +2,7 @@ use super::IntelligenceCliOptions;
 use super::Invocation;
 use super::NativeCliOptions;
 use super::parse;
+use pretty_assertions::assert_eq;
 use std::path::PathBuf;
 
 // A rooted drive-less path is not absolute on Windows.
@@ -69,6 +70,7 @@ fn complete_invocation_is_parsed_before_external_io() {
             context_query: None,
             context_delivery: super::NativeContextDelivery::Attach,
             final_use_authority_config: PathBuf::from("/authority.json"),
+            observed_turn_output: None,
             intelligence: Some(IntelligenceCliOptions {
                 run_id: "run-1".into(),
                 expected_revision: 3,
@@ -224,4 +226,37 @@ fn delivery_mode_is_checked_by_the_complete_parser_before_external_io() {
             .extend(["--context-delivery", mode, "--context-query", query].map(str::to_string));
         assert!(parse(arguments).is_err());
     }
+}
+
+#[test]
+fn observed_turn_export_requires_one_explicit_absolute_path() {
+    let mut arguments = required_arguments();
+    arguments.extend([
+        "--observed-turn-output".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+    ]);
+    let Invocation::Run(options) = parse(arguments.clone()).unwrap() else {
+        panic!("explicit observation export should run");
+    };
+    assert_eq!(
+        options.observed_turn_output,
+        Some(PathBuf::from(ABSOLUTE_JOURNAL_PATH))
+    );
+    arguments.extend([
+        "--observed-turn-output".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+    ]);
+    assert_eq!(
+        parse(arguments).unwrap_err().to_string(),
+        "--observed-turn-output must be supplied at most once"
+    );
+    let mut relative = required_arguments();
+    relative.extend([
+        "--observed-turn-output".to_string(),
+        "relative.json".to_string(),
+    ]);
+    assert_eq!(
+        parse(relative).unwrap_err().to_string(),
+        "--observed-turn-output must be absolute"
+    );
 }

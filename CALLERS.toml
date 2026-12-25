@@ -120,7 +120,7 @@ id = "cognitive_store_recovery_open"
 symbol = "CognitiveStore::open_with_recovery"
 definition_path = "codex-rs/hepta-memory/src/cognitive_store_recovery.rs"
 definition_markers = ["pub async fn open_with_recovery", "ProductionAuthorityVerifier", "CognitiveStoreOpenGuard::acquire_exclusive"]
-product_callers = ["codex-rs/hepta-agentd/src/production_protected_host.rs", "codex-rs/hepta-agentd/src/production_writer_host.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/production_protected_host.rs", "codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_host.rs"]
 caller_markers = ["CognitiveStore::open_with_recovery", "ProductionAuthorityVerifier"]
 
 [[boundary]]
@@ -175,6 +175,8 @@ call_pattern = '\bcandidate\s*\.\s*with_current\s*\('
 definition_path = "codex-rs/hepta-learning-artifacts/src/pinned.rs"
 definition_markers = ["pub struct VerifiedCurrentRegistryViewV1", "pub fn with_current", "with_verified_registry"]
 product_callers = [
+  "codex-rs/hepta-agentd/src/cell_head_artifact_publication.rs",
+  "codex-rs/hepta-agentd/src/cell_head_artifact_shadow.rs",
   "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
   "codex-rs/hepta-agentd/src/neural_cognitive_ranker.rs",
   "codex-rs/hepta-agentd/src/neuron_generation_update_selection.rs",
@@ -232,7 +234,7 @@ symbol = "FinalUseAuthority::claim"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
 definition_markers = ["pub fn claim(", "ControlRequired", "verify_exact_grant", "candidate.key.verify(&input, &signed.signature)", "used_nonces"]
-product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-prompt-registry/src/durable_relations.rs", "codex-rs/hepta-runtime/src/organs.rs", "codex-rs/hepta-memory/src/production_hos2_dispatch.rs", "codex-rs/hepta-memory/src/production_cognitive_entry.rs", "codex-rs/hepta-memory/src/production_typed_memory.rs", "codex-rs/hepta-neuron/src/runtime_ndu.rs", "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs"]
+product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-prompt-registry/src/durable_relations.rs", "codex-rs/hepta-runtime/src/organs.rs", "codex-rs/hepta-memory/src/production_hos2_dispatch.rs", "codex-rs/hepta-memory/src/production_cognitive_entry.rs", "codex-rs/hepta-memory/src/production_typed_memory.rs", "codex-rs/hepta-neuron/src/runtime_ndu.rs", "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs", "codex-rs/hepta-infer-worker-host/src/operator_final_use.rs"]
 caller_markers = ["authority", "binding"]
 
 [[boundary]]
@@ -489,7 +491,7 @@ symbol = "AuthorityLeaseVerifier::verify_use"
 call_pattern = '\bverifier\s*\.\s*verify_use\s*\('
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub struct AuthorityLeaseVerifier", "pub fn verify_use(", "LeaseVerifiedUseToken"]
-product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/authority_host_learning_resident_authority.rs", "codex-rs/hepta-agentd/src/deployment_issuer_dependencies.rs", "codex-rs/hepta-agentd/src/deployment_issuer_root.rs", "codex-rs/hepta-agentd/src/deployment_writer.rs", "codex-rs/hepta-agentd/src/deployment_writer_rotate.rs"]
+product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs", "codex-rs/hepta-agentd/src/authority_host_learning_resident_authority.rs", "codex-rs/hepta-agentd/src/deployment_issuer_dependencies.rs", "codex-rs/hepta-agentd/src/deployment_issuer_root.rs", "codex-rs/hepta-agentd/src/deployment_writer.rs", "codex-rs/hepta-agentd/src/deployment_writer_rotate.rs", "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs"]
 caller_markers = [".verify_use("]
 
 [[boundary]]
@@ -2651,3 +2653,13 @@ definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn with_verified_effect_batch<T>(", "token.validate_entry", "active_dispatches.fetch_add", "let result = consumer()"]
 product_callers = ["codex-rs/hepta-infer-worker-host/src/batched_neuron_execute.rs"]
 caller_markers = ["with_verified_effect_batch"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs"
+required = ["AuthorityLeaseVerifier", ".verify_use(", "self.check_owner", ".with_verified_use(token, &binding"]
+forbidden = ["permit_all", "AllowVerifier"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs"
+required = ["AuthorityLeaseVerifier", ".verify_use(", "self.check_owner", ".with_verified_use(token, &binding", "binding"]
+forbidden = ["permit_all", "AllowVerifier"]

@@ -121,6 +121,70 @@ def _tokens(text):
     return tokens, pairs
 
 
+PATH_PRESERVING_ATTRIBUTES = {
+    "cfg",
+    "allow",
+    "deny",
+    "warn",
+    "forbid",
+    "expect",
+    "doc",
+    "feature",
+    "recursion_limit",
+}
+
+
+def _attribute_arguments(body):
+    if (
+        len(body) < 3
+        or body[1][1] != "("
+        or body[-1][1] != ")"
+        or body[-1][2] != body[1][2] + 1
+    ):
+        return None
+    depth = body[1][2] + 1
+    arguments = [[]]
+    for token in body[2:-1]:
+        if token[2] < depth:
+            return None
+        if token[1] == "," and token[2] == depth:
+            arguments.append([])
+        else:
+            arguments[-1].append(token)
+    if not arguments[-1]:
+        arguments.pop()
+    return arguments
+
+
+def _path_preserving_attribute(body):
+    """Prove that every conditional effect leaves module paths unchanged.
+
+    Conditions are never evaluated. This is a narrow built-in allowlist, not
+    Rust's general inert-attribute category: path, derive, qualified attributes
+    and unknown macros remain unsupported. Includes in doc attributes still
+    pass through the separate embedded-input discovery.
+    """
+    if not body or body[0][0] != "identifier":
+        return False
+    name = body[0][1]
+    if name in PATH_PRESERVING_ATTRIBUTES:
+        if len(body) == 1:
+            return True
+        if body[1][1] == "=":
+            return len(body) >= 3
+        return _attribute_arguments(body) is not None
+    arguments = _attribute_arguments(body)
+    if name == "cfg_attr" and arguments and arguments[0]:
+        # Rust permits zero effects, but still requires the predicate's comma.
+        separator_depth = body[1][2] + 1
+        if not any(
+            token[1] == "," and token[2] == separator_depth for token in body[2:-1]
+        ):
+            return False
+        return all(_path_preserving_attribute(argument) for argument in arguments[1:])
+    return False
+
+
 def literal_module_paths(text: str) -> tuple[list[str], bool]:
     """Return literal spellings plus whether any module-path context is unknown."""
     # No module attribute can exist without its introducing token. Includes
@@ -154,8 +218,18 @@ def literal_module_paths(text: str) -> tuple[list[str], bool]:
             group.append((body, inner))
             cursor = end + 1
         names = [body[0][1] if body else "" for body, _ in group]
-        if "cfg_attr" in names and (
-            has_path or any(token[1] == "path" for body, _ in group for token in body)
+        if (
+            "cfg_attr" in names
+            and (
+                has_path
+                or any(token[1] == "path" for body, _ in group for token in body)
+            )
+            and any(
+                body
+                and body[0][1] == "cfg_attr"
+                and not _path_preserving_attribute(body)
+                for body, _ in group
+            )
         ):
             opaque = True
         declaration = cursor
@@ -165,15 +239,15 @@ def literal_module_paths(text: str) -> tuple[list[str], bool]:
                 declaration = pairs[declaration] + 1
         module = declaration < len(tokens) and tokens[declaration][1] == "mod"
         if module and any(
-            body and not inner and body[0][1] not in {"cfg", "path", "allow"}
+            body
+            and not inner
+            and body[0][1] != "path"
+            and not _path_preserving_attribute(body)
             for body, inner in group
         ):
             opaque = True
         if any(
-            inner
-            and body
-            and body[0][1]
-            not in {"cfg", "allow", "deny", "warn", "forbid", "doc", "recursion_limit"}
+            inner and body and not _path_preserving_attribute(body)
             for body, inner in group
         ):
             opaque = True

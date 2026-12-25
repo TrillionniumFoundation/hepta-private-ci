@@ -410,6 +410,7 @@ fn finite_document(observation: &NativeObservedTurnV1) -> Result<String> {
         teacher_answer,
         passive_answer,
         plain_without_cognitive_context,
+        final_answer: _,
         digest,
     } = observation;
     let answer = teacher_answer
@@ -551,6 +552,7 @@ fn passive_document(observation: &NativeObservedTurnV1) -> Result<String> {
         teacher_answer,
         passive_answer,
         plain_without_cognitive_context,
+        final_answer: _,
         digest,
     } = observation;
     let answer = passive_answer

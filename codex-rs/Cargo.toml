@@ -592,8 +592,18 @@ wildmatch = "2.6.1"
 winapi-util = "0.1.11"
 windows-native-keyring-store = "1.1.0"
 zbus-secret-service-keyring-store = { version = "1.0.1", features = ["crypto-rust"] }
-# Curated GitHub and plugin export ZIP archives need Stored and Deflate only.
-zip = { version = "=9.1.3", default-features = false, features = ["deflate"] }
+# Keep historical ZIP compatibility and the Bazel production feature set aligned.
+zip = { version = "=9.1.3", default-features = false, features = [
+    "aes-crypto",
+    "bzip2-rs",
+    "deflate",
+    "deflate64",
+    "lzma",
+    "ppmd",
+    "time",
+    "xz",
+    "zstd",
+] }
 zstd = "0.14.3"
 
 wiremock = "0.6"

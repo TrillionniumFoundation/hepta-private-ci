@@ -27,10 +27,17 @@ mod dual_completion;
 #[path = "cell_head_training_dual_material.rs"]
 mod dual_material;
 pub use dual_completion::CellHeadTrainingDualEvidenceV1;
+#[path = "cell_head_training_frame_store.rs"]
+mod frame_store;
 #[path = "cell_head_training_material.rs"]
 mod material;
+#[path = "cell_head_source_set_training_completion.rs"]
+mod source_set_completion;
+#[path = "cell_head_source_set_training.rs"]
+mod source_set_training;
 #[path = "cell_head_training_storage.rs"]
 mod storage;
+pub use source_set_training::*;
 
 use CellHeadTrainingErrorV1 as E;
 
@@ -252,3 +259,6 @@ impl<W: AnchorWitnessStore, A: CellHeadTrainingAuthorizationOwnerV1>
 #[cfg(test)]
 #[path = "cell_head_training_tests.rs"]
 mod tests;
+
+#[path = "cell_head_training_budgeted.rs"]
+pub mod budgeted;

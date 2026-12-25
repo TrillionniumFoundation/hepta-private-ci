@@ -207,3 +207,5 @@ impl<'de> Visitor<'de> for NodeVisitor {
 #[cfg(test)]
 #[path = "yaml_tests.rs"]
 mod tests;
+#[cfg(test)]
+mod typed_compat_tests;

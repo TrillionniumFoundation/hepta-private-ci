@@ -97,6 +97,17 @@ impl ExitWitness {
         self.phase == Phase::Completed
     }
 
+    pub(crate) fn phase_label(&self) -> &'static str {
+        match self.phase {
+            Phase::Observed => "observed",
+            Phase::Completed => "completed",
+        }
+    }
+
+    pub(crate) fn record_sha256(&self) -> &str {
+        &self.record_sha256
+    }
+
     pub(crate) fn fenced(&self) -> bool {
         self.already_fenced || self.expected.generation != self.runtime_generation
     }

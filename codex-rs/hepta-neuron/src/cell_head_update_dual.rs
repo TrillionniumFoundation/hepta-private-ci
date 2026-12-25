@@ -230,6 +230,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             plan: PlanRef::Dual(plan),
             target_channels: TargetChannels::ActionOnlyOneHot,
             statistics: None,
+            source_retention: None,
             bundle: context,
             dataset_digest: Digest32::of_bytes(&bytes),
             dataset_bytes: bytes.len() as u64,

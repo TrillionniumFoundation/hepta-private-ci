@@ -7,6 +7,7 @@ use crate::verify_neuron_feature_receipt_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+use pretty_assertions::assert_eq;
 use std::fs;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
@@ -266,6 +267,38 @@ fn cold_replay_rebuilds_the_receipt_and_rejects_a_changed_digest_or_partial_tail
 fn pending_receipt_budget_is_protected_from_other_appends_and_released_by_result() {
     let fixture = Fixture::new();
     let mut control = fixture.open();
+
+    // Pre-fill the real journal with idempotent legacy Submit entries, leaving
+    // room for several pending receipts at the unchanged 64 MiB boundary.
+    let filler = request("budget:legacy-filler");
+    checked(assign(&mut control, &filler));
+    let entry = format!(
+        "{}\n",
+        super::super::encode_event(&super::super::Event::Submit(
+            control
+                .get(filler.request_id.as_str())
+                .expect("assigned filler")
+                .request
+                .clone(),
+        )),
+    );
+    let headroom = 8 * MAX_EVENT_BYTES as u64;
+    let mut remaining = control
+        .journal_capacity_status()
+        .admissible_bytes
+        .checked_sub(headroom)
+        .expect("journal has room for pending receipts");
+    while remaining >= entry.len() as u64 {
+        let count = (remaining / entry.len() as u64).min(1024) as usize;
+        let chunk = entry.repeat(count);
+        checked(control.append(&chunk));
+        remaining -= chunk.len() as u64;
+    }
+    if remaining != 0 {
+        checked(control.append(&"\n".repeat(remaining as usize)));
+    }
+    assert_eq!(control.journal_capacity_status().admissible_bytes, headroom);
+
     let mut pending = 0;
     for index in 0..2048 {
         let req = request(&format!("budget:{index}"));

@@ -34,6 +34,10 @@ mod model;
 mod module_runtime;
 #[cfg(unix)]
 mod operator_launch;
+#[cfg(unix)]
+mod process_absence_settlement;
+#[cfg(unix)]
+mod process_absence_witness;
 mod process_deadline;
 #[cfg(unix)]
 mod process_exit_settlement;

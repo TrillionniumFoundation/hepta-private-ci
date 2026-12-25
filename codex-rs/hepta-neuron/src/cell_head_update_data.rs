@@ -46,7 +46,7 @@ pub(super) struct UpdateDatasetBinding<'a> {
     pub context_digest: Digest32,
     pub parent_artifact_digest: Digest32,
     pub proposal_base_digest: Digest32,
-    pub statistics: Option<&'a CellHeadActionOnlyStatisticsV1>,
+    pub statistics: Option<UpdateStatistics<'a>>,
 }
 
 impl<'a> CellHeadUpdateLearnerV1<'a> {
@@ -229,6 +229,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             plan: dual::PlanRef::Legacy(plan),
             target_channels: channels,
             statistics: binding.statistics,
+            source_retention: None,
             bundle: binding.proposal_base_digest,
             dataset_digest: Digest32::of_bytes(&bytes),
             dataset_bytes: bytes.len() as u64,

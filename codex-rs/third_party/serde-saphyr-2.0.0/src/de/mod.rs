@@ -70,6 +70,8 @@ mod cfg;
 mod commented_deser;
 mod deserializer;
 mod events;
+#[cfg(feature = "hepta-legacy-scalars")]
+mod hepta_typed;
 mod key_nodes;
 mod spanned_deser;
 mod tagged_deser;

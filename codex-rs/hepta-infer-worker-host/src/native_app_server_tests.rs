@@ -1542,3 +1542,8 @@ fn completed_message_without_streamed_deltas_is_retained() {
     assert!(!output.terminal_observed);
     assert_eq!(output.output, "Completed response");
 }
+
+#[path = "native_action_capture_tests.rs"]
+mod action_capture_tests;
+#[path = "native_final_answer_tests.rs"]
+mod final_answer_tests;

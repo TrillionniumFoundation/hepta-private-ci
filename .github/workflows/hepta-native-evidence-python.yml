@@ -5,6 +5,12 @@ on:
     paths:
       - qualification/native-agent-comparison/**
       - .github/workflows/hepta-native-evidence-python.yml
+  push:
+    branches:
+      - main
+    paths:
+      - 'qualification/native-agent-comparison/**'
+      - '.github/workflows/hepta-native-evidence-python.yml'
   workflow_dispatch:
 
 permissions:

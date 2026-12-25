@@ -21,11 +21,14 @@ use codex_hepta_contracts::AgentId;
 use codex_hepta_types::Digest32;
 
 use super::CodexTurnBinding;
+use super::NativeFinalAnswerRejectionV1;
+use super::NativeObservedFinalAnswerV1;
 use super::NativePassiveVisibleAnswerV1;
 use super::NativeRunOutput;
 use super::NativeTeacherProfileV1;
 use super::NativeVisibleTeacherAnswerV1;
 use super::NativeWorkerConfig;
+use super::PendingNativeMessageStream;
 use super::Result;
 use super::passive_capture::PendingPassiveAnswer;
 use super::teacher_capture::PendingTeacherAnswer;
@@ -75,6 +78,7 @@ pub struct NativeObservedTurnV1 {
     teacher_answer: Option<NativeVisibleTeacherAnswerV1>,
     passive_answer: Option<NativePassiveVisibleAnswerV1>,
     plain_without_cognitive_context: bool,
+    final_answer: std::result::Result<NativeObservedFinalAnswerV1, NativeFinalAnswerRejectionV1>,
     digest: Digest32,
 }
 
@@ -101,6 +105,13 @@ impl NativeObservedTurnV1 {
     /// Full durably settled NativeRunOutput, including actual accumulated text.
     pub fn output_payload(&self) -> &[u8] {
         &self.output_payload
+    }
+    /// Unique final item from this owner's explicitly enabled live lifecycle.
+    /// A terminal summary, durable replay or exported file cannot create it.
+    pub fn final_answer(
+        &self,
+    ) -> std::result::Result<&NativeObservedFinalAnswerV1, NativeFinalAnswerRejectionV1> {
+        self.final_answer.as_ref().map_err(|reason| *reason)
     }
     pub fn teacher_profile_digest(&self) -> Option<Digest32> {
         self.teacher_profile_digest
@@ -141,6 +152,10 @@ impl NativeObservedTurnV1 {
                 .passive_answer
                 .as_ref()
                 .map_or(/*default*/ 0, |answer| answer.message_payload().len())
+            + self.final_answer.as_ref().ok().map_or(
+                /*default*/ 0,
+                NativeObservedFinalAnswerV1::retained_bytes,
+            )
     }
 }
 
@@ -154,6 +169,7 @@ pub struct NativeTurnObservationOwnerV1 {
     capacity: NativeTurnCaptureCapacityV1,
     teacher_profile: Option<NativeTeacherProfileV1>,
     passive_visible_capture: bool,
+    final_answer_capture: bool,
     durable_material: bool,
     lexical_inputs: Option<Mutex<lexical::LexicalInputs>>,
     cell_inputs: Option<cell_input::CellInputs>,
@@ -165,6 +181,7 @@ struct CapturedTurns {
     rows: BTreeMap<String, NativeObservedTurnV1>,
     bytes: usize,
     capacity_refusals: u64,
+    final_answer_refusals: u64,
 }
 
 /// Retains the existing request and terminal event until durable settle.
@@ -176,6 +193,7 @@ pub(super) struct PendingNativeTurn {
     pub(super) event: RemoteAppServerObservedEvent,
     pub(super) teacher_answer: Option<PendingTeacherAnswer>,
     pub(super) passive_answer: Option<PendingPassiveAnswer>,
+    pub(super) messages: Option<PendingNativeMessageStream>,
     // Frozen by the actual run_once branch before constructing TurnStartParams.
     pub(super) plain_without_cognitive_context: bool,
 }
@@ -202,6 +220,7 @@ impl NativeTurnObservationOwnerV1 {
             capacity,
             teacher_profile: None,
             passive_visible_capture: false,
+            final_answer_capture: false,
             durable_material: false,
             lexical_inputs: None,
             cell_inputs: None,
@@ -222,6 +241,18 @@ impl NativeTurnObservationOwnerV1 {
     pub fn with_passive_visible_capture(mut self) -> Self {
         self.passive_visible_capture = true;
         self
+    }
+
+    /// Opt in before sharing this owner with a driver. The original event stream
+    /// is observed without changing the request, deadlines or model outcome.
+    /// This capability remains local and DENY_ALL; it grants no later use.
+    pub fn with_final_answer_capture(mut self) -> Self {
+        self.final_answer_capture = true;
+        self
+    }
+
+    pub(super) fn final_answer_enabled(&self) -> bool {
+        self.final_answer_capture
     }
 
     pub(super) fn passive_visible_enabled(&self) -> bool {
@@ -269,6 +300,13 @@ impl NativeTurnObservationOwnerV1 {
             .map_err(|_| "native turn capture owner poisoned")?
             .capacity_refusals)
     }
+    pub fn final_answer_refusals(&self) -> Result<u64> {
+        Ok(self
+            .state
+            .lock()
+            .map_err(|_| "native turn capture owner poisoned")?
+            .final_answer_refusals)
+    }
     pub fn get(&self, request_id: &str) -> Result<Option<NativeObservedTurnV1>> {
         Ok(self
             .state
@@ -305,6 +343,9 @@ impl NativeTurnObservationOwnerV1 {
         }
         if pending.passive_answer.is_some() && !self.passive_visible_capture {
             return Err("passive answer capture was not enabled on the live owner".into());
+        }
+        if pending.messages.is_some() && !self.final_answer_capture {
+            return Err("final answer capture was not enabled on the live owner".into());
         }
         let intent = &pending.binding.intent;
         let binding = intent
@@ -472,6 +513,21 @@ impl NativeTurnObservationOwnerV1 {
             }
             return Ok(());
         }
+        let final_answer = match pending.messages {
+            Some(messages) => messages.seal(
+                &pending.binding,
+                completed,
+                digest,
+                remaining.min(MAX_RECORD_BYTES)
+                    - pending.payload.len()
+                    - encoded.bytes.len()
+                    - projection_bytes,
+            ),
+            None => Err(NativeFinalAnswerRejectionV1::StreamUnavailable),
+        };
+        if self.final_answer_capture && final_answer.is_err() {
+            state.final_answer_refusals = state.final_answer_refusals.saturating_add(1);
+        }
         let value = NativeObservedTurnV1 {
             owner: self.agent_id.clone(),
             generation: self.generation,
@@ -486,6 +542,7 @@ impl NativeTurnObservationOwnerV1 {
             teacher_answer,
             passive_answer,
             plain_without_cognitive_context: pending.plain_without_cognitive_context,
+            final_answer,
             digest,
         };
         state.bytes += value.bytes();

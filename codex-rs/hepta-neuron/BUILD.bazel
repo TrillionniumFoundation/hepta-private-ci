@@ -81,3 +81,46 @@ rust_test(
         normal_dev = True,
     ),
 )
+
+rust_binary(
+    name = "native_sparse_memory",
+    testonly = True,
+    srcs = [
+        "examples/native_sparse_memory.rs",
+        "examples/support/native_sparse_cache.rs",
+        "examples/support/native_sparse_cache_tests.rs",
+        "examples/support/native_sparse_head.rs",
+        "examples/support/native_sparse_learning.rs",
+        "examples/support/native_sparse_tests.rs",
+        "examples/support/native_sparse_transport.rs",
+        "examples/support/native_sparse_types.rs",
+    ],
+    crate_name = "native_sparse_memory",
+    crate_root = "examples/native_sparse_memory.rs",
+    edition = "2024",
+    deps = [":hepta-neuron"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+rust_test(
+    name = "native_sparse_memory_tests",
+    srcs = [
+        "examples/native_sparse_memory.rs",
+        "examples/support/native_sparse_cache.rs",
+        "examples/support/native_sparse_cache_tests.rs",
+        "examples/support/native_sparse_head.rs",
+        "examples/support/native_sparse_learning.rs",
+        "examples/support/native_sparse_tests.rs",
+        "examples/support/native_sparse_transport.rs",
+        "examples/support/native_sparse_types.rs",
+    ],
+    crate_name = "native_sparse_memory_tests",
+    crate_root = "examples/native_sparse_memory.rs",
+    edition = "2024",
+    deps = [":hepta-neuron"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)

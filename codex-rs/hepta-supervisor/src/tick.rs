@@ -169,6 +169,64 @@ impl<D: ProcessDriver> Supervisor<D> {
         }
     }
 
+    #[cfg(unix)]
+    fn resume_failed_replacement_before_exit(
+        &self,
+        agent_id: &AgentId,
+        slot: &mut AgentSlot<D::Process>,
+        runtime: &AgentRuntime<D::Process>,
+        now: Instant,
+    ) -> Option<SupervisorError> {
+        let result = (|| -> Result<(), SupervisorError> {
+            let record = self.record(agent_id)?;
+            let lease = crate::lease::ProcessLease {
+                schema_version: crate::lease::PROCESS_LEASE_SCHEMA_VERSION,
+                agent_id: agent_id.clone(),
+                spawn_generation: runtime.spawn_generation,
+                release_id: runtime.release_id.clone(),
+                identity: runtime.identity.clone(),
+            };
+            let Some(attempt) = crate::process_launch_witness::replacement_attempt(
+                record.layout.run_root(),
+                &lease,
+            )?
+            else {
+                return Ok(());
+            };
+            let Some(budget) = crate::restart_budget::recover_restart_budget(
+                record.layout.run_root(),
+                self.config.restart_max_attempts,
+            )
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
+            else {
+                return Ok(());
+            };
+            let Some(claim) = budget.pending else {
+                return Ok(());
+            };
+            if claim.attempt != attempt || slot.restart_attempt != attempt {
+                return Err(SupervisorError::CorruptLease(
+                    "replacement launch does not own the pending restart claim".to_owned(),
+                ));
+            }
+            // Rehydrate the existing claim without replenishing its window or
+            // consuming another attempt. Successful health still completes it.
+            let not_before = deadline(now, claim.backoff)?;
+            slot.restart_not_before = Some(not_before);
+            slot.restart_pending = true;
+            slot.event(
+                record.lifecycle.generation,
+                SupervisorEventKind::RestartQueued,
+            );
+            slot.event(
+                record.lifecycle.generation,
+                SupervisorEventKind::AutomaticRestartQueued { attempt },
+            );
+            Ok(())
+        })();
+        result.err()
+    }
+
     fn tick_runtime(
         &mut self,
         agent_id: &AgentId,
@@ -234,11 +292,21 @@ impl<D: ProcessDriver> Supervisor<D> {
                 control_result.err()
             } else if !runtime.fenced
                 && slot.pending_control.is_none()
-                && matches!(runtime.phase, RuntimePhase::Running)
                 && slot.release_change.is_none()
                 && !slot.restart_pending
             {
-                self.queue_automatic_restart_before_exit(agent_id, slot, now)
+                if matches!(runtime.phase, RuntimePhase::Running) {
+                    self.queue_automatic_restart_before_exit(agent_id, slot, now)
+                } else {
+                    #[cfg(unix)]
+                    {
+                        self.resume_failed_replacement_before_exit(agent_id, slot, runtime, now)
+                    }
+                    #[cfg(not(unix))]
+                    {
+                        None
+                    }
+                }
             } else {
                 None
             };

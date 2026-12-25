@@ -421,6 +421,19 @@ mod tests {
             ),
             "OAuth discovery must preserve the executor transport failure: {error:#}"
         );
+        assert!(
+            error.chain().any(|cause| matches!(
+                cause.downcast_ref::<AuthError>(),
+                Some(AuthError::DiscoveryRequestFailed { url, source })
+                    if url.as_str() == "http://example.com/mcp"
+                        && matches!(
+                            source.downcast_ref::<ExecServerError>(),
+                            Some(ExecServerError::HttpRequest(reason))
+                                if reason == "expected discovery request failure"
+                        )
+            )),
+            "OAuth discovery must preserve the executor transport failure: {error:#}"
+        );
     }
 
     async fn spawn_oauth_discovery_server(metadata: serde_json::Value) -> TestServer {
@@ -638,6 +651,16 @@ mod tests {
             ),
             "OAuth discovery must preserve the cross-origin redirect rejection: {error:#}"
         );
+        assert!(
+            error.chain().any(|cause| matches!(
+                cause.downcast_ref::<AuthError>(),
+                Some(AuthError::DiscoveryRequestFailed { url, source })
+                    if url.as_str() == format!("{}/mcp", resource_server.uri())
+                        && source.to_string().contains("OAuth discovery redirect to non-same-origin URL rejected")
+                        && source.to_string().contains(&redirect_url)
+            )),
+            "OAuth discovery must preserve the cross-origin redirect rejection: {error:#}"
+        );
         redirect_target.verify().await;
         resource_server.verify().await;
     }
@@ -677,6 +700,15 @@ mod tests {
                     error.downcast_ref::<AuthError>(),
                     Some(AuthError::MetadataError(reason)) if reason.contains(status.as_str())
                 ),
+                "auth-status discovery must preserve HTTP {status}: {error:#}"
+            );
+            assert!(
+                error.chain().any(|cause| matches!(
+                    cause.downcast_ref::<AuthError>(),
+                    Some(AuthError::DiscoveryRequestFailed { url, source })
+                        if url.as_str() == format!("{}/mcp", server.uri())
+                            && source.to_string().contains(status.as_str())
+                )),
                 "auth-status discovery must preserve HTTP {status}: {error:#}"
             );
             server.verify().await;

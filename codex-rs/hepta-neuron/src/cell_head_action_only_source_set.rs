@@ -1,8 +1,10 @@
 //! Explicit multi-source algebra, preserving every original source context.
 
+use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::time::Instant;
 
+use super::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
 use super::CellHeadActionOnlyStatisticsV1;
 use super::CellHeadEvaluationV1;
 use super::CellHeadFitReceiptV1;
@@ -15,8 +17,10 @@ use super::RowIdentity;
 use super::TargetChannels;
 use super::core::MomentView;
 use super::core::StatisticsObjective;
+use crate::CellActionHeadBindingV1;
 use crate::CellActionHeadTrainingSpecV1;
 use crate::CellHeadArtifactV1;
+use crate::CellScopeV1;
 use codex_hepta_types::Digest32;
 
 pub const CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1: &str =
@@ -135,6 +139,61 @@ impl CellHeadActionOnlySourceSetV1 {
         &self.sources
     }
 
+    /// Private normalized membership for descriptive row export, not authority.
+    pub(crate) fn row_contexts(&self) -> BTreeMap<Digest32, Digest32> {
+        self.sources
+            .iter()
+            .flat_map(|source| {
+                source
+                    .rows
+                    .iter()
+                    .map(move |row| (row.row_id, source.context_digest))
+            })
+            .collect()
+    }
+
+    /// Descriptive export from the complete actual normalized private object.
+    /// Consumers must cold-validate these values; no inverse constructor exists.
+    pub(crate) fn observations(
+        &self,
+    ) -> crate::cell_head_source_set_observations::SourceSetObservation {
+        use crate::cell_head_source_set_observations::SourceObservation;
+        use crate::cell_head_source_set_observations::SourceSetObservation;
+        use crate::cell_head_source_set_observations::source_spec;
+        let rows = |values: &[RowIdentity]| {
+            values
+                .iter()
+                .map(|row| {
+                    (
+                        row.row_id.into_array(),
+                        row.input_digest.into_array(),
+                        row.content_digest.into_array(),
+                    )
+                })
+                .collect()
+        };
+        SourceSetObservation {
+            profile: CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1.to_owned(),
+            context: self.context_digest.into_array(),
+            digest: self.digest().into_array(),
+            sources: self
+                .sources
+                .iter()
+                .map(|source| SourceObservation {
+                    context: source.context_digest.into_array(),
+                    digest: source.digest().into_array(),
+                    supervision: source_spec(&source.supervision),
+                    rows: rows(&source.rows),
+                    gram_q48: source.gram_q48.clone(),
+                    rhs_q48: source.rhs_q48.clone(),
+                })
+                .collect(),
+            rows: rows(&self.rows),
+            gram_q48: self.gram_q48.clone(),
+            rhs_q48: self.rhs_q48.clone(),
+        }
+    }
+
     /// Remove an exact subset from its original source context. Full source
     /// removal also removes that context; removing the final source returns
     /// None. The remaining source commitments and moments are canonically
@@ -175,6 +234,42 @@ impl CellHeadActionOnlySourceSetV1 {
 
     pub fn digest(&self) -> Digest32 {
         self.moments().digest()
+    }
+
+    /// Check the complete original union, preserving the privately constructed
+    /// row-to-source assignment committed by this set. A new assignment is a
+    /// different context even when its aggregate moments happen to be equal.
+    /// This validates content only; the host must admit every original source.
+    pub(crate) fn validate_update_inputs(
+        &self,
+        binding: &CellActionHeadBindingV1,
+        head_scope: &CellScopeV1,
+        parent: &CellHeadArtifactV1,
+        samples: &[CellHeadFitSampleV1],
+    ) -> Result<(), CellHeadRidgeError> {
+        let first = &self.sources[0];
+        if first.parent != *parent.head()
+            || first.binding != *binding
+            || first.head_scope != *head_scope
+        {
+            return Err(CellHeadRidgeError::Binding);
+        }
+        crate::cell_head_ridge::validate_samples_for_targets(
+            parent.head(),
+            samples,
+            TargetChannels::ActionOnlyOneHot,
+        )?;
+        let mut rows: Vec<_> = samples
+            .iter()
+            .map(|sample| {
+                RowIdentity::from_sample(sample, CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1)
+            })
+            .collect();
+        rows.sort_by_key(|row| row.row_id.into_array());
+        if self.rows != rows {
+            return Err(CellHeadRidgeError::Samples);
+        }
+        Ok(())
     }
 
     /// Solve the union objective, adding the common parent's prior once. Value,

@@ -1385,11 +1385,42 @@ fn curated_zip_extraction_rejects_symlink_entries() {
 
 #[test]
 fn curated_zip_rejects_other_codecs_before_creating_the_entry() {
-    // Generated with Python zipfile to keep the production Bzip2 decoder disabled.
-    let bytes = include_bytes!("testdata/curated-plugins-bzip2.zip");
+    let mut writer = ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    let options = SimpleFileOptions::default().compression_method(CompressionMethod::Stored);
+    writer
+        .start_file("root/example.txt", options)
+        .expect("start unsupported codec fixture");
+    writer.write_all(b"fixture").expect("write fixture payload");
+    let mut bytes = writer.finish().expect("finish fixture").into_inner();
+    let (local_header, central_header) = {
+        let archive = ZipArchive::new(std::io::Cursor::new(&bytes)).expect("read fixture headers");
+        let entry = archive
+            .by_index_data(/*file_number*/ 0)
+            .expect("fixture entry");
+        (
+            entry.header_start() as usize,
+            entry.central_header_start() as usize,
+        )
+    };
+    // Deflate64 (method 9) stays outside the supported five-codec contract.
+    // Patch both headers so the metadata gate must reject it before decoding.
+    let deflate64 = 9_u16.to_le_bytes();
+    bytes[local_header + 8..local_header + 10].copy_from_slice(&deflate64);
+    bytes[central_header + 10..central_header + 12].copy_from_slice(&deflate64);
+    {
+        let archive =
+            ZipArchive::new(std::io::Cursor::new(&bytes)).expect("read unsupported fixture");
+        assert_eq!(
+            archive
+                .by_index_data(/*file_number*/ 0)
+                .expect("unsupported fixture entry")
+                .compression(),
+            CompressionMethod::DEFLATE64,
+        );
+    }
     let destination = tempdir().expect("staging directory");
 
-    let error = extract_zipball_to_dir(bytes, destination.path()).expect_err("reject other codec");
+    let error = extract_zipball_to_dir(&bytes, destination.path()).expect_err("reject other codec");
     assert!(error.contains("unsupported compression"));
     assert!(!destination.path().join("example.txt").exists());
 }

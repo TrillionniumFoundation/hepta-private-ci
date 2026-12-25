@@ -135,6 +135,7 @@ fn fixture() -> Fixture {
                 event,
                 teacher_answer: None,
                 passive_answer: None,
+                messages: None,
                 plain_without_cognitive_context: false,
             },
             &output,

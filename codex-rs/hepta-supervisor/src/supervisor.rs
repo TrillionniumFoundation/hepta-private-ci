@@ -131,6 +131,11 @@ impl<D: ProcessDriver> Supervisor<D> {
                 }
                 #[cfg(unix)]
                 crate::process_exit_witness::check_startable(record.layout.run_root(), &agent_id)?;
+                #[cfg(unix)]
+                crate::process_absence_witness::check_startable(
+                    record.layout.run_root(),
+                    &agent_id,
+                )?;
                 Ok(process_faults)
             });
             match result {

@@ -66,6 +66,18 @@ pub struct RecoveryDiagnostic {
     pub release_transaction_phase: Option<ReleaseTransactionPhase>,
     pub intent_sha256: Option<Sha256Digest>,
     pub release_transaction_sha256: Option<Sha256Digest>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub process_exit_witness_phase: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub process_exit_witness_sha256: Option<Sha256Digest>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub process_launch_witness_phase: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub process_launch_witness_sha256: Option<Sha256Digest>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub process_absence_witness_phase: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub process_absence_witness_sha256: Option<Sha256Digest>,
     pub blockers: Vec<RecoveryBlockerDiagnostic>,
 }
 
@@ -80,8 +92,17 @@ pub fn diagnose_recovery(
         release_transaction_phase: None,
         intent_sha256: None,
         release_transaction_sha256: None,
+        process_exit_witness_phase: None,
+        process_exit_witness_sha256: None,
+        process_launch_witness_phase: None,
+        process_launch_witness_sha256: None,
+        process_absence_witness_phase: None,
+        process_absence_witness_sha256: None,
         blockers: Vec::new(),
     };
+
+    #[cfg(unix)]
+    inspect_process_witnesses(run_root, &mut diagnostic);
 
     let intent = match read_signed_intent(run_root) {
         Ok(intent) => intent,
@@ -267,6 +288,106 @@ pub fn diagnose_recovery(
 
     diagnostic.blockers.sort_by_key(|blocker| blocker.kind);
     diagnostic
+}
+
+#[cfg(unix)]
+type ProcessWitnessObservation = (&'static str, String, bool);
+
+#[cfg(unix)]
+fn inspect_process_witnesses(run_root: &Path, diagnostic: &mut RecoveryDiagnostic) {
+    let launch = crate::process_launch_witness::read(run_root).and_then(|record| {
+        let Some(record) = record else {
+            return Ok(None);
+        };
+        let completed =
+            record.completed() && (!record.has_recovery_fence() || read_lease(run_root)?.is_none());
+        Ok(Some((
+            record.phase_label(),
+            record.record_sha256().to_owned(),
+            completed,
+        )))
+    });
+    if let Some((phase, digest)) =
+        inspect_process_witness(diagnostic, /*label*/ "main launch", launch)
+    {
+        diagnostic.process_launch_witness_phase = Some(phase);
+        diagnostic.process_launch_witness_sha256 = Some(digest);
+    }
+    let exit = crate::process_exit_witness::read(run_root).map(|record| {
+        record.map(|record| {
+            (
+                record.phase_label(),
+                record.record_sha256().to_owned(),
+                record.completed(),
+            )
+        })
+    });
+    if let Some((phase, digest)) =
+        inspect_process_witness(diagnostic, /*label*/ "observed exit", exit)
+    {
+        diagnostic.process_exit_witness_phase = Some(phase);
+        diagnostic.process_exit_witness_sha256 = Some(digest);
+    }
+    let absence = crate::process_absence_witness::read(run_root).map(|record| {
+        record.map(|record| {
+            (
+                record.phase_label(),
+                record.record_sha256().to_owned(),
+                record.completed(),
+            )
+        })
+    });
+    if let Some((phase, digest)) =
+        inspect_process_witness(diagnostic, /*label*/ "observed absence", absence)
+    {
+        diagnostic.process_absence_witness_phase = Some(phase);
+        diagnostic.process_absence_witness_sha256 = Some(digest);
+    }
+}
+
+#[cfg(unix)]
+fn inspect_process_witness(
+    diagnostic: &mut RecoveryDiagnostic,
+    label: &str,
+    observation: Result<Option<ProcessWitnessObservation>, crate::SupervisorError>,
+) -> Option<(String, Sha256Digest)> {
+    let (phase, raw_digest, completed) = match observation {
+        Ok(Some(observation)) => observation,
+        Ok(None) => return None,
+        Err(_) => {
+            diagnostic.recovery_required = true;
+            push_blocker(
+                diagnostic,
+                RecoveryBlockerKind::DurabilityFailure,
+                &format!("the {label} witness cannot be read and validated"),
+                RecoveryOperatorAction::PreserveBytesAndRepairDurableStorage,
+            );
+            return None;
+        }
+    };
+    let digest = match serde_json::from_value(serde_json::Value::String(raw_digest)) {
+        Ok(digest) => digest,
+        Err(_) => {
+            diagnostic.recovery_required = true;
+            push_blocker(
+                diagnostic,
+                RecoveryBlockerKind::DurabilityFailure,
+                &format!("the {label} witness digest is invalid"),
+                RecoveryOperatorAction::PreserveBytesAndRepairDurableStorage,
+            );
+            return None;
+        }
+    };
+    if !completed {
+        diagnostic.recovery_required = true;
+        push_blocker(
+            diagnostic,
+            RecoveryBlockerKind::ProcessAmbiguity,
+            &format!("the exact {label} witness has not reached durable completion"),
+            RecoveryOperatorAction::FenceExactProcessAndObserveExit,
+        );
+    }
+    Some((phase.to_owned(), digest))
 }
 
 fn push_blocker(

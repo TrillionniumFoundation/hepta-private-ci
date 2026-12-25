@@ -424,3 +424,6 @@ async fn objective_input_capture_bounds_before_clone_and_preserves_durable_repla
 
 #[path = "objective_input_replay_tests.rs"]
 mod replay;
+
+#[path = "predecision_input_tests.rs"]
+mod predecision;

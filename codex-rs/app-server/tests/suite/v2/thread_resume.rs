@@ -1278,10 +1278,26 @@ async fn thread_resume_preserves_acknowledged_model_effort_and_approvals_reviewe
 #[tokio::test]
 async fn cold_resume_reresolves_persisted_active_permission_profile() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    for history_mode in [ThreadHistoryMode::Legacy, ThreadHistoryMode::Paginated] {
+    for (history_mode, recovery_enabled) in [
+        (ThreadHistoryMode::Legacy, false),
+        (ThreadHistoryMode::Paginated, false),
+        (ThreadHistoryMode::Legacy, true),
+        (ThreadHistoryMode::Paginated, true),
+    ] {
         let codex_home = TempDir::new()?;
         let previous_workspace_root = TempDir::new()?;
-        write_dev_permission_config(&server.uri(), codex_home.path(), ":workspace")?;
+        let write_config = |extends: &str| {
+            let config = MockResponsesConfig::new(&server.uri())
+                .with_root_config("default_permissions = \":danger-full-access\"")
+                .with_extra_config(&format!("[permissions.dev]\nextends = \"{extends}\""));
+            let config = if recovery_enabled {
+                config.enable_feature(Feature::HeptaTurnRecovery)
+            } else {
+                config.disable_feature(Feature::HeptaTurnRecovery)
+            };
+            config.write(codex_home.path())
+        };
+        write_config(":workspace")?;
         let thread_id = {
             let mut mcp = TestAppServer::builder()
                 .with_codex_home(codex_home.path())
@@ -1307,7 +1323,7 @@ async fn cold_resume_reresolves_persisted_active_permission_profile() -> Result<
             thread_id
         };
 
-        write_dev_permission_config(&server.uri(), codex_home.path(), ":read-only")?;
+        write_config(":read-only")?;
         let mut mcp = TestAppServer::builder()
             .with_codex_home(codex_home.path())
             .without_managed_config()

@@ -1,3 +1,5 @@
+#[cfg(unix)]
+use super::tests::Fixture;
 use super::*;
 use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
@@ -201,5 +203,50 @@ fn unsealed_final_name_never_grants_admission_even_after_reopen()
     reopened.revoke_release(&agent, &release_id)?;
     assert!(reopened.resolve_release(&agent, &release_id).is_err());
     make_tree_removable(&final_root);
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn unsealed_release_root_cannot_be_resolved_or_first_allowed_after_reopen()
+-> Result<(), FleetRegistryError> {
+    let fixture = Fixture::new()?;
+    let release_id = ReleaseId::parse("interrupted-publication")?;
+    let installed =
+        fixture
+            .registry
+            .install_release(release_id.clone(), &fixture.source, Vec::new())?;
+    let catalog = fixture.registry.layout().releases_root();
+    let release_root = catalog.join(release_id.as_str());
+    let manifest = release_root.join(RELEASE_MANIFEST_FILE);
+    let before = std::fs::read(&manifest)?;
+    // Model interruption after rename but before sealing the private root.
+    set_mode(&release_root, /*mode*/ 0o700)?;
+    let reopened = FleetRegistry::open_existing(fixture.root.clone())?;
+    assert!(matches!(
+        resolve_catalog_release(catalog, &release_id),
+        Err(FleetRegistryError::Corrupt(_))
+    ));
+    assert!(matches!(
+        reopened.allow_release(&fixture.first, &release_id),
+        Err(FleetRegistryError::Corrupt(_))
+    ));
+    assert!(
+        !allowance_path(
+            reopened.layout().agent(&fixture.first).releases_root(),
+            &release_id,
+        )
+        .exists()
+    );
+    set_mode(&release_root, /*mode*/ 0o555)?;
+    sync_directory(&release_root)?;
+    sync_directory(catalog)?;
+    assert_eq!(std::fs::read(&manifest)?, before);
+    reopened.allow_release(&fixture.first, &release_id)?;
+    assert_eq!(
+        reopened.resolve_release(&fixture.first, &release_id)?,
+        installed
+    );
+    make_tree_removable(&release_root);
     Ok(())
 }

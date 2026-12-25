@@ -485,6 +485,180 @@ class DocumentInputTests(unittest.TestCase):
         )
         self.assertTrue(json.loads(result.stdout)["scope"]["native"])
 
+    def install_reviewed_input_fixture(self, folder, package):
+        relative = folder.removeprefix("codex-rs/")
+        self.write(
+            "codex-rs/Cargo.toml",
+            '[workspace]\nmembers=["leaf","host","other",'
+            + json.dumps(relative)
+            + "]\n",
+        )
+        self.write(
+            folder + "/Cargo.toml",
+            "[package]\nname=" + json.dumps(package) + '\nversion="0.1.0"\n',
+        )
+        self.write(folder + "/src/lib.rs", "pub fn fixture() {}\n")
+        self.write(
+            "codex-rs/leaf/Cargo.toml",
+            '[package]\nname="leaf"\nversion="0.1.0"\n[dependencies]\n'
+            + package
+            + '={path="../'
+            + relative
+            + '"}\n',
+        )
+
+    def test_reviewed_build_contracts_bind_paths_bodies_and_configuration_inputs(self):
+        contracts = (
+            ("third_party/native-tls-0.2.14-source-chain", "native-tls"),
+            ("third_party/starlark-0.14.2-blake3-backport", "starlark"),
+        )
+        for relative, package in contracts:
+            with self.subTest(package=package):
+                folder = "codex-rs/" + relative
+                path = folder + "/build.rs"
+                body = (SCRIPT.parents[1] / path).read_bytes()
+                inputs = {
+                    path,
+                    "codex-rs/Cargo.toml",
+                    "codex-rs/Cargo.lock",
+                    "codex-rs/rust-toolchain.toml",
+                    ".cargo/config.toml",
+                    "codex-rs/.cargo/config.toml",
+                }
+                configuration = {
+                    config_path: (SCRIPT.parents[1] / config_path).read_bytes()
+                    for config_path in (
+                        ".cargo/config.toml",
+                        "codex-rs/.cargo/config.toml",
+                        "codex-rs/rust-toolchain.toml",
+                    )
+                }
+                self.assertEqual(
+                    ci.reviewed_build_script_inputs(
+                        path, body, inputs | {self.doc}, configuration.__getitem__
+                    ),
+                    frozenset(inputs),
+                )
+                for changed_path, changed_body in (
+                    (path + ".other", body),
+                    (path, body + b"\n"),
+                    (path, body.replace(b"fn main()", b"fn changed()")),
+                ):
+                    self.assertIsNone(
+                        ci.reviewed_build_script_inputs(
+                            changed_path,
+                            changed_body,
+                            inputs,
+                            configuration.__getitem__,
+                        )
+                    )
+                if package == "starlark":
+                    changed_configuration = dict(configuration)
+                    changed_configuration[".cargo/config.toml"] += b"\n# changed\n"
+                    self.assertIsNone(
+                        ci.reviewed_build_script_inputs(
+                            path, body, inputs, changed_configuration.__getitem__
+                        )
+                    )
+                    self.assertIsNone(
+                        ci.reviewed_build_script_inputs(
+                            path,
+                            body,
+                            inputs | {".cargo/config"},
+                            configuration.__getitem__,
+                        )
+                    )
+                self.install_reviewed_input_fixture(folder, package)
+                self.write(path, body.decode("utf-8"))
+                for config_path, config_body in configuration.items():
+                    self.write(config_path, config_body.decode("utf-8"))
+                base = self.commit()
+                graph = ci.graph(self.root, base)
+                self.assertNotIn(package, graph.opaque_input_consumers)
+                self.assertIn((".cargo/config.toml", package), graph.external_inputs)
+                self.write(path, body.decode("utf-8") + "\n// body changed\n")
+                changed = ci.graph(self.root, self.commit())
+                self.assertIn(package, changed.opaque_input_consumers)
+                self.assertEqual(
+                    ci.select_packages([self.doc], graph, changed)["packages"],
+                    sorted(["leaf", "host", package]),
+                )
+                self.write(path, body.decode("utf-8"))
+                self.write(
+                    folder + "/src/lib.rs",
+                    'const X: &str = include_str!(concat!(env!("UNKNOWN"), "/input"));\n',
+                )
+                self.assertIn(
+                    package,
+                    ci.graph(self.root, self.commit()).opaque_input_consumers,
+                )
+
+    def test_reviewed_macro_keeps_all_inputs_and_rejects_changed_source_or_missing_input(
+        self,
+    ):
+        import re
+
+        folder = "codex-rs/third_party/starlark-0.14.2-blake3-backport"
+        path = folder + "/src/tests/go.rs"
+        body = (SCRIPT.parents[1] / path).read_bytes()
+        text = body.decode("utf-8")
+        offset = text.index("include_str!(")
+        inputs = {
+            folder + "/testcases/eval/go/" + name
+            for name in re.findall(r'\btest_case!\("([^"]+)"\)', text)
+        }
+        self.assertTrue(inputs)
+        self.assertEqual(
+            ci.reviewed_embedded_include(path, body, offset, "include_str", inputs),
+            frozenset(inputs),
+        )
+        for changed_body, changed_offset, changed_macro, tracked in (
+            (body + b"\n", offset, "include_str", inputs),
+            (body, offset + 1, "include_str", inputs),
+            (body, offset, "include", inputs),
+            (body, offset, "include_str", inputs - {min(inputs)}),
+        ):
+            self.assertIsNone(
+                ci.reviewed_embedded_include(
+                    path, changed_body, changed_offset, changed_macro, tracked
+                )
+            )
+        self.install_reviewed_input_fixture(folder, "starlark")
+        self.write(folder + "/src/lib.rs", '#[path = "tests/go.rs"] mod tests;\n')
+        self.write(path, text)
+        for input_path in inputs:
+            self.write(input_path, "# synthetic input\n")
+        base = self.commit()
+        graph = ci.graph(self.root, base)
+        self.assertNotIn("starlark", graph.opaque_input_consumers)
+        self.assertTrue(
+            {(input_path, "starlark") for input_path in inputs} <= graph.external_inputs
+        )
+        self.write(min(inputs), "# changed synthetic input\n")
+        self.assertEqual(
+            ci.plan(self.root, base, self.commit())["packages"],
+            ["host", "leaf", "starlark"],
+        )
+        self.write(path, text + "\n// body changed\n")
+        changed = ci.graph(self.root, self.commit())
+        self.assertIn("starlark", changed.opaque_input_consumers)
+        self.assertEqual(
+            ci.select_packages([self.doc], graph, changed)["packages"],
+            ["host", "leaf", "starlark"],
+        )
+
+    def test_conditional_doc_attribute_keeps_unknown_embedded_input_opaque(self):
+        self.write(
+            "codex-rs/leaf/src/lib.rs",
+            '#[cfg_attr(test, doc = include_str!(concat!(env!("UNKNOWN"), "/input")))]\n'
+            "mod ordinary {}\n",
+        )
+        base = self.commit()
+        self.write(self.doc, "# possible input change\n")
+        self.assertEqual(
+            ci.plan(self.root, base, self.commit())["packages"], ["host", "leaf"]
+        )
+
 
 class ExecutionShardTests(unittest.TestCase):
     def test_shards_run_every_selected_package_once(self):
@@ -528,6 +702,112 @@ class ExecutionShardTests(unittest.TestCase):
             with self.subTest(packages=packages):
                 with self.assertRaises(ValueError):
                     ci.execution_shard({**selected, "packages": packages}, 0, 4)
+
+    def test_v8_sandbox_feature_matches_verified_native_artifact(self):
+        for full_workspace in (False, True):
+            with self.subTest(full_workspace=full_workspace):
+                selected = {
+                    "packages": ["codex-core", "codex-v8-poc"],
+                    "full_workspace": full_workspace,
+                }
+                packages = (
+                    ["--workspace"]
+                    if full_workspace
+                    else ["-p", "codex-core", "-p", "codex-v8-poc"]
+                )
+                features = ["--features", "codex-v8-poc/sandbox"]
+                self.assertEqual(
+                    ci.execution_command(selected, "test"),
+                    ["just", "test", "--locked", *packages, *features],
+                )
+                self.assertEqual(
+                    ci.execution_command(selected, "clippy"),
+                    [
+                        "cargo",
+                        "clippy",
+                        "--locked",
+                        *packages,
+                        *features,
+                        "--all-targets",
+                        "--",
+                        "-D",
+                        "warnings",
+                    ],
+                )
+                self.assertEqual(
+                    ci.execution_command(selected, "fmt"),
+                    [
+                        "cargo",
+                        "fmt",
+                        *(["--all"] if full_workspace else packages),
+                        "--",
+                        "--check",
+                    ],
+                )
+                self.assertIsNone(ci.execution_command(selected, "plan"))
+                self.assertEqual(selected["packages"], ["codex-core", "codex-v8-poc"])
+
+    def test_v8_feature_follows_its_shard_without_changing_package_coverage(self):
+        packages = ["codex-core", "codex-v8-poc", "other", "unrelated"]
+        selected = {"packages": packages, "full_workspace": False}
+        shards = [ci.execution_shard(selected, index, 4) for index in range(4)]
+        actual = []
+        for shard in shards:
+            with self.subTest(shard=shard["index"]):
+                scoped = {**selected, "packages": shard["packages"]}
+                command = ci.execution_command(scoped, "test")
+                self.assertEqual(command[:3], ["just", "test", "--locked"])
+                assigned = [
+                    command[index + 1]
+                    for index, argument in enumerate(command)
+                    if argument == "-p"
+                ]
+                self.assertEqual(assigned, shard["packages"])
+                actual.extend(assigned)
+                self.assertEqual("--features" in command, "codex-v8-poc" in assigned)
+                if "codex-v8-poc" in assigned:
+                    self.assertEqual(
+                        command[-2:], ["--features", "codex-v8-poc/sandbox"]
+                    )
+                else:
+                    self.assertEqual(
+                        command, ["just", "test", "--locked", "-p", assigned[0]]
+                    )
+                self.assertNotIn("--features", ci.execution_command(scoped, "fmt"))
+        self.assertEqual(sorted(actual), packages)
+        self.assertEqual(len({shard["coverage_digest"] for shard in shards}), 1)
+
+    def test_full_workspace_v8_feature_keeps_one_intact_execution(self):
+        selected = {
+            "packages": ["codex-core", "codex-v8-poc"],
+            "full_workspace": True,
+        }
+        commands = [
+            ci.execution_command(
+                {
+                    **selected,
+                    "packages": ci.execution_shard(selected, index, 4)["packages"],
+                },
+                "test",
+            )
+            for index in range(4)
+        ]
+        self.assertEqual(
+            commands,
+            [
+                [
+                    "just",
+                    "test",
+                    "--locked",
+                    "--workspace",
+                    "--features",
+                    "codex-v8-poc/sandbox",
+                ],
+                None,
+                None,
+                None,
+            ],
+        )
 
 
 class RuntimeBinaryTests(unittest.TestCase):

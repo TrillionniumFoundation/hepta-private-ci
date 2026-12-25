@@ -1068,7 +1068,11 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
         let method = entry_data.compression();
         if !matches!(
             method,
-            CompressionMethod::Stored | CompressionMethod::Deflated
+            CompressionMethod::Stored
+                | CompressionMethod::Deflated
+                | CompressionMethod::Bzip2
+                | CompressionMethod::Zstd
+                | CompressionMethod::Xz
         ) {
             return Err(format!(
                 "curated plugins zip entry uses unsupported compression: {method:?}"
@@ -1237,3 +1241,7 @@ mod tests;
 #[cfg(test)]
 #[path = "startup_sync_zip_tests.rs"]
 mod zip_tests;
+
+#[cfg(test)]
+#[path = "startup_sync_compatibility_tests.rs"]
+mod compatibility_tests;

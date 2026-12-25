@@ -321,3 +321,7 @@ mod safe_yaml_parser_migration_tests;
 #[cfg(test)]
 #[path = "subagents_tests.rs"]
 mod normalized_metadata_regression_tests;
+
+#[cfg(test)]
+#[path = "subagents_yaml_tests.rs"]
+mod yaml_tests;

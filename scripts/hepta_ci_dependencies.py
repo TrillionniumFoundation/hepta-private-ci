@@ -30,10 +30,18 @@ from typing import Iterable
 
 try:
     from scripts.hepta_ci_module_paths import literal_module_paths
+    from scripts.hepta_ci_reviewed_inputs import (
+        reviewed_build_script_inputs,
+        reviewed_embedded_include,
+    )
 except ModuleNotFoundError as error:
     if error.name != "scripts":
         raise
     from hepta_ci_module_paths import literal_module_paths
+    from hepta_ci_reviewed_inputs import (
+        reviewed_build_script_inputs,
+        reviewed_embedded_include,
+    )
 
 OID = re.compile(r"[0-9a-f]{40}\Z")
 WORKSPACE = "codex-rs"
@@ -379,7 +387,8 @@ def embedded_inputs(
     @lru_cache(maxsize=None)
     def references(path: str):
         try:
-            text = tree.read(path).decode("utf-8")
+            body = tree.read(path)
+            text = body.decode("utf-8")
         except (subprocess.CalledProcessError, UnicodeDecodeError):
             # A comment can mention a nonexistent fragment. Preserve unknown
             # input dependence instead of either breaking unrelated prose work
@@ -391,7 +400,15 @@ def embedded_inputs(
             start = re.compile(r"\s*").match(text, include.end()).end()
             literal = INCLUDE_LITERAL.match(text, start)
             if literal is None:
-                opaque = True
+                reviewed = reviewed_embedded_include(
+                    path, body, include.start(), include.group("macro"), tracked
+                )
+                if reviewed is None:
+                    opaque = True
+                else:
+                    targets.update(reviewed)
+                    if include.group("macro") == "include":
+                        rust_sources.update(reviewed)
                 continue
             try:
                 relative = (
@@ -532,21 +549,30 @@ def _graph(root: Path, revision: str, tree: ExactTree) -> Graph:
     conservative = bool(root_manifest.get("replace"))
     source_inputs = cargo_source_inputs(manifests, owners)
     inputs, opaque = embedded_inputs(root, revision, owners, source_inputs, tree=tree)
-    # Build scripts are programs, not just include! declarations. They can read
-    # an input under another Cargo owner's directory, even without an include
-    # macro. Do not execute them or trust candidate-declared input lists while
-    # planning. Until trusted dep-info can narrow the set, select these owners
-    # (and their reverse consumers) for every nonempty exact-tree change set.
-    # Cargo's automatic build.rs is disabled only by package.build = false.
-    opaque |= frozenset(
-        owners[folder]
-        for folder, document in manifests.items()
-        if document["package"].get("build") is not False
-        and (
-            document["package"].get("build") is not None
-            or f"{folder}/build.rs" in paths
+    # Build scripts can read arbitrary files without include! declarations.
+    # Only a reviewed path AND full-body match supplies explicit inputs; neither
+    # Cargo rerun hints nor candidate-declared lists authorize a narrower scope.
+    # Every other script stays opaque for every nonempty change set. A reviewed
+    # build contract cannot erase an independent unknown module/include reason.
+    build_inputs, build_opaque = set(inputs), set(opaque)
+    for folder, document in manifests.items():
+        build = document["package"].get("build")
+        if build is False or (build is None and f"{folder}/build.rs" not in paths):
+            continue
+        path = posixpath.normpath(
+            posixpath.join(folder, build if isinstance(build, str) else "build.rs")
         )
-    )
+        try:
+            reviewed = reviewed_build_script_inputs(
+                path, tree.read(path), paths, tree.read
+            )
+        except subprocess.CalledProcessError:
+            reviewed = None
+        if reviewed is None:
+            build_opaque.add(owners[folder])
+        else:
+            build_inputs.update((input_path, owners[folder]) for input_path in reviewed)
+    inputs, opaque = frozenset(build_inputs), frozenset(build_opaque)
     return Graph(
         owners,
         edges,
@@ -722,12 +748,20 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
     if not selected["full_workspace"]:
         for package in selected["packages"]:
             packages.extend(["-p", package])
+    # Native Hepta CI resolves the verified ptrcomp_sandbox_release V8 pair.
+    # Keep this wrapper feature aligned without changing the selected packages.
+    features = (
+        ["--features", "codex-v8-poc/sandbox"]
+        if "codex-v8-poc" in selected["packages"]
+        else []
+    )
     if action == "test":
         return [
             "just",
             "test",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
         ]
     if action == "fmt":
         return [
@@ -743,6 +777,7 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
             "clippy",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
             "--all-targets",
             "--",
             "-D",

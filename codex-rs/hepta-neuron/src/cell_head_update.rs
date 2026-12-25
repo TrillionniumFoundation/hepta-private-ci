@@ -8,6 +8,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use crate::CellExecutionError;
+use crate::CellHeadActionOnlySourceSetV1;
 use crate::CellHeadActionOnlyStatisticsV1;
 use crate::CellHeadArtifactV1;
 use crate::CellUpdateCandidateV1;
@@ -31,6 +32,18 @@ mod action_head;
 #[path = "cell_head_update_statistics.rs"]
 mod statistics;
 
+#[path = "cell_head_update_source_set.rs"]
+mod source_set;
+
+#[path = "cell_head_update_source_retention.rs"]
+mod source_retention;
+
+#[path = "cell_head_source_rows.rs"]
+pub(crate) mod source_rows;
+
+#[path = "cell_head_update_observations.rs"]
+pub(crate) mod observations;
+
 #[path = "cell_head_update_request.rs"]
 pub(crate) mod request;
 
@@ -38,7 +51,19 @@ pub use action_head::CellActionHeadTrainingSpecV1;
 pub use data::CellHeadRetentionSampleV1;
 pub use data::CellHeadUpdateDatasetV1;
 pub use data::CellHeadUpdatePlanV1;
+pub use source_retention::CELL_HEAD_ACTION_ONLY_SOURCE_RETENTION_UPDATE_PROFILE_V1;
+pub use source_retention::CellHeadSourceRetentionGroupV1;
+pub use source_rows::CellHeadSourceRowObservationV1;
+pub use source_rows::CellHeadSourceRowsViewV1;
+pub use source_rows::DecodedCellHeadSourceRowsV1;
+pub use source_set::CELL_HEAD_ACTION_ONLY_SOURCE_SET_UPDATE_PROFILE_V1;
 pub use statistics::CELL_HEAD_ACTION_ONLY_STATISTICS_UPDATE_PROFILE_V1;
+
+#[derive(Clone, Copy)]
+enum UpdateStatistics<'a> {
+    Single(&'a CellHeadActionOnlyStatisticsV1),
+    SourceSet(&'a CellHeadActionOnlySourceSetV1),
+}
 
 /// Original admitted proposal observation, including NoUpdate and errors.
 /// This in-memory readback is not a physical cost meter or reward authority.
@@ -78,7 +103,8 @@ pub struct CellHeadUpdateLearnerV1<'a> {
     data: &'a CellHeadUpdateDatasetV1,
     plan: dual::PlanRef<'a>,
     target_channels: TargetChannels,
-    statistics: Option<&'a CellHeadActionOnlyStatisticsV1>,
+    statistics: Option<UpdateStatistics<'a>>,
+    source_retention: Option<source_retention::SourceRetentionPartition>,
     bundle: Digest32,
     dataset_digest: Digest32,
     dataset_bytes: u64,
@@ -112,8 +138,9 @@ impl CellHeadUpdateLearnerV1<'_> {
     }
     /// Legacy solver terms or dual proposal + reserved integer completion check,
     /// plus both retention heads' affine products. Separate dual receipt bins
-    /// remain authoritative; this sum is not a physical work meter. Excludes
-    /// construction, hashing, allocation and comparison overhead.
+    /// remain authoritative; strict source retention adds two per-row group-loss
+    /// accumulations and one comparison per source. This sum is not a physical
+    /// work meter. Excludes construction, hashing, allocation and comparison overhead.
     pub fn steps_bound(&self) -> u64 {
         self.steps
     }
@@ -202,37 +229,36 @@ impl CellHeadUpdateLearnerV1<'_> {
                 .map_err(|_| CellExecutionError::InvalidInput)
         };
         let encoded = match self.plan {
-            dual::PlanRef::Legacy(plan) => {
-                if let Some(statistics) = self.statistics {
-                    encode(
-                        statistics
-                            .fit(self.parent.head(), &plan.ridge)
+            dual::PlanRef::Legacy(plan) => match self.statistics {
+                Some(UpdateStatistics::Single(statistics)) => encode(
+                    statistics
+                        .fit(self.parent.head(), &plan.ridge)
+                        .map_err(|_| CellExecutionError::InvalidInput)?
+                        .artifact(),
+                ),
+                Some(UpdateStatistics::SourceSet(sources)) => encode(
+                    sources
+                        .fit(self.parent.head(), &plan.ridge)
+                        .map_err(|_| CellExecutionError::InvalidInput)?
+                        .artifact(),
+                ),
+                None => match self.target_channels {
+                    TargetChannels::ActionAndValue => encode(
+                        fit_cell_head_ridge(self.parent.head(), &plan.ridge, &self.data.training)
                             .map_err(|_| CellExecutionError::InvalidInput)?
                             .artifact(),
-                    )
-                } else {
-                    match self.target_channels {
-                        TargetChannels::ActionAndValue => encode(
-                            fit_cell_head_ridge(
-                                self.parent.head(),
-                                &plan.ridge,
-                                &self.data.training,
-                            )
-                            .map_err(|_| CellExecutionError::InvalidInput)?
-                            .artifact(),
-                        ),
-                        TargetChannels::ActionOnlyOneHot => encode(
-                            fit_cell_head_action_only_ridge(
-                                self.parent.head(),
-                                &plan.ridge,
-                                &self.data.training,
-                            )
-                            .map_err(|_| CellExecutionError::InvalidInput)?
-                            .artifact(),
-                        ),
-                    }
-                }
-            }
+                    ),
+                    TargetChannels::ActionOnlyOneHot => encode(
+                        fit_cell_head_action_only_ridge(
+                            self.parent.head(),
+                            &plan.ridge,
+                            &self.data.training,
+                        )
+                        .map_err(|_| CellExecutionError::InvalidInput)?
+                        .artifact(),
+                    ),
+                },
+            },
             dual::PlanRef::Dual(plan) => {
                 let (binding, supervision) = self
                     .action_context
@@ -258,7 +284,8 @@ impl CellHeadUpdateLearnerV1<'_> {
         let head = artifact.head();
         let mut before_error = 0_u128;
         let mut after_error = 0_u128;
-        for row in &self.data.retention {
+        let mut source_errors = [(0_u128, 0_u128); 16];
+        for (row_index, row) in self.data.retention.iter().enumerate() {
             check_elapsed(started, r.budget.maximum_elapsed_micros)?;
             calls.parent_retention += 1;
             let before = self
@@ -285,6 +312,8 @@ impl CellHeadUpdateLearnerV1<'_> {
             {
                 return Err(CellExecutionError::InvalidInput);
             }
+            let mut row_before_error = 0_u128;
+            let mut row_after_error = 0_u128;
             for ((before, after), target) in before
                 .action_logits_q24
                 .iter()
@@ -300,11 +329,25 @@ impl CellHeadUpdateLearnerV1<'_> {
                 if before.abs_diff(*after) > retention_delta {
                     return Err(CellExecutionError::InvalidInput);
                 }
-                before_error += u128::from(before.abs_diff(*target)).pow(2);
-                after_error += u128::from(after.abs_diff(*target)).pow(2);
+                row_before_error += u128::from(before.abs_diff(*target)).pow(2);
+                row_after_error += u128::from(after.abs_diff(*target)).pow(2);
+            }
+            before_error += row_before_error;
+            after_error += row_after_error;
+            if let Some(partition) = &self.source_retention {
+                let errors = &mut source_errors[usize::from(partition.row_sources[row_index])];
+                errors.0 += row_before_error;
+                errors.1 += row_after_error;
             }
         }
         if after_error.saturating_sub(before_error) > retention_error {
+            return Err(CellExecutionError::InvalidInput);
+        }
+        if let Some(partition) = &self.source_retention
+            && source_errors[..partition.source_count]
+                .iter()
+                .any(|(before, after)| after > before)
+        {
             return Err(CellExecutionError::InvalidInput);
         }
         let d = head.input_width();

@@ -1118,17 +1118,17 @@ mod tests {
     const FIRST_AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
     const SECOND_AGENT_ID: &str = "019153a4-3088-7e03-a56a-9b1964f75dd3";
 
-    struct Fixture {
+    pub(super) struct Fixture {
         _temp: TempDir,
-        root: HeptaFleetRoot,
-        registry: FleetRegistry,
-        first: AgentId,
+        pub(super) root: HeptaFleetRoot,
+        pub(super) registry: FleetRegistry,
+        pub(super) first: AgentId,
         second: AgentId,
-        source: PathBuf,
+        pub(super) source: PathBuf,
     }
 
     impl Fixture {
-        fn new() -> Result<Self, FleetRegistryError> {
+        pub(super) fn new() -> Result<Self, FleetRegistryError> {
             let temp = tempfile::tempdir()?;
             let root = HeptaFleetRoot::parse(temp.path().join("fleet"))
                 .map_err(|error| FleetRegistryError::Invalid(error.to_string()))?;

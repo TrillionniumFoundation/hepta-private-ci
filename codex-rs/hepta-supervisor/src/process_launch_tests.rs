@@ -788,3 +788,6 @@ fn tick_sweep_revalidates_peers_before_resuming_refusal() -> Result<(), Supervis
     assert_eq!(launch_fleet.get(), Some(&cached));
     Ok(())
 }
+
+#[path = "process_recovery_owner_tests.rs"]
+mod process_recovery_owner_tests;

@@ -4,25 +4,57 @@ on:
     paths:
       - apps/hepta-control-ui/**
       # Conservative gateway Cargo closure; drift-checked against the shared graph.
+      - codex-rs/async-utils/**
+      - codex-rs/execpolicy/**
       - codex-rs/execution-core/**
+      - codex-rs/ext/items/**
+      - codex-rs/file-system/**
+      - codex-rs/git-utils/**
+      - codex-rs/hepta-authbus/**
       - codex-rs/hepta-contracts/**
       - codex-rs/hepta-control-plane/**
+      - codex-rs/hepta-evidence/**
       - codex-rs/hepta-infer-core/**
       - codex-rs/hepta-native-gateway/**
       - codex-rs/hepta-ndu/**
       - codex-rs/hepta-neuron/**
+      - codex-rs/hepta-operator-acceptance/**
       - codex-rs/hepta-paths/**
       - codex-rs/hepta-plasticity/**
       - codex-rs/hepta-runtime/**
       - codex-rs/hepta-types/**
       - codex-rs/hepta-wire/**
+      - codex-rs/history/**
+      - codex-rs/http-client/**
+      - codex-rs/network-proxy/**
+      - codex-rs/protocol/**
+      - codex-rs/state/**
+      - codex-rs/third_party/native-tls-0.2.14-source-chain/**
+      - codex-rs/third_party/pagable-0.4.2-postcard-std/**
+      - codex-rs/third_party/rama-crypto-0.3.0-time-backport/**
+      - codex-rs/third_party/starlark-0.14.2-blake3-backport/**
       - codex-rs/utils/absolute-path/**
+      - codex-rs/utils/cache/**
+      - codex-rs/utils/home-dir/**
+      - codex-rs/utils/image/**
+      - codex-rs/utils/path-uri/**
       - codex-rs/utils/path-utils/**
+      - codex-rs/utils/pty/**
+      - codex-rs/utils/redacted-string/**
+      - codex-rs/utils/rustls-provider/**
+      - codex-rs/utils/string/**
+      - codex-rs/utils/time/**
       - codex-rs/utils/windows-private-state/**
       - codex-rs/Cargo.toml
       - codex-rs/Cargo.lock
+      - codex-rs/rust-toolchain
       - codex-rs/rust-toolchain.toml
       - codex-rs/.cargo/**
+      - .cargo/**
+      - Cargo.toml
+      - Cargo.lock
+      - rust-toolchain
+      - rust-toolchain.toml
       - codex-rs/.config/nextest.toml
       - justfile
       - scripts/run-nextest.py
@@ -31,7 +63,10 @@ on:
       - scripts/hepta_ci_exec.py
       - scripts/hepta_ci_git_objects.py
       - scripts/hepta_ci_module_paths.py
+      - scripts/hepta_ci_reviewed_inputs.py
       - scripts/test_hepta_ci_module_path_scopes.py
+      - scripts/tests/test_hepta_ci_dependencies.py
+      - research/pft_boundary_solver_20261214/psd_sum_replay/request.json
       - apps/hepta-native/resources/NATIVE-ASSETS.json
       - apps/hepta-native/resources/notices/Noto-Sans-CJK-2.004-OFL.txt
       - apps/hepta-native/resources/**

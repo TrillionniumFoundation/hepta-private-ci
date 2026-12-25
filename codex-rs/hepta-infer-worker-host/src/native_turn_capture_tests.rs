@@ -62,6 +62,7 @@ fn pending() -> (PendingNativeTurn, NativeRunOutput) {
             event,
             teacher_answer: None,
             passive_answer: None,
+            messages: None,
             plain_without_cognitive_context: false,
         },
         output,
@@ -157,4 +158,31 @@ fn unsuccessful_settlement_and_capacity_never_publish_a_success_sample() {
         .publish(&config(), "message-a", pending, &output)
         .unwrap();
     assert!(available.get("message-a").unwrap().is_some());
+}
+
+#[test]
+fn final_capture_is_opt_in_and_absence_preserves_the_original_settled_output() {
+    for enabled in [false, true] {
+        let owner = owner(1024 * 1024);
+        let owner = if enabled {
+            owner.with_final_answer_capture()
+        } else {
+            owner
+        };
+        let (pending, output) = pending();
+        owner
+            .publish(&config(), "message-a", pending, &output)
+            .unwrap();
+        let captured = owner.take("message-a").unwrap().unwrap();
+        pretty_assertions::assert_eq!(
+            captured.final_answer().err(),
+            Some(NativeFinalAnswerRejectionV1::StreamUnavailable)
+        );
+        pretty_assertions::assert_eq!(owner.final_answer_refusals().unwrap(), u64::from(enabled));
+        pretty_assertions::assert_eq!(owner.capacity_refusals().unwrap(), 0);
+        pretty_assertions::assert_eq!(
+            serde_json::from_slice::<NativeRunOutput>(captured.output_payload()).unwrap(),
+            output
+        );
+    }
 }

@@ -125,6 +125,8 @@ pub(crate) struct AgentdState {
         std::sync::OnceLock<Arc<crate::automation_effect_host::AgentdAutomationEffectHost>>,
     pub(crate) native_memory_cell: std::sync::OnceLock<Arc<crate::AgentdNativeMemoryCell>>,
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
+    pub(crate) predecision_input_owner:
+        std::sync::OnceLock<Arc<crate::AgentdPredecisionInputOwnerV1>>,
     pub(crate) objective_runtime:
         std::sync::OnceLock<Arc<crate::objective_runtime::ObjectiveRuntimeHost>>,
     plasticity_runtime: std::sync::OnceLock<
@@ -310,6 +312,7 @@ impl AgentdState {
             objective_runtime: std::sync::OnceLock::new(),
             native_memory_cell: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
+            predecision_input_owner: std::sync::OnceLock::new(),
             cognitive_ranker: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
             ordinary_memory: std::sync::OnceLock::new(),
@@ -942,6 +945,7 @@ impl AgentdState {
             if self.intuition_policy.get().is_some()
                 || self.intelligence_product.get().is_some()
                 || self.intelligence_invocation.get().is_some()
+                || self.predecision_input_owner.get().is_some()
             {
                 return Err(AgentdError::Protocol(
                     "agentd.intuition.service.canonical_composition_required".to_string(),
@@ -1025,6 +1029,52 @@ impl AgentdState {
         } else {
             None
         };
+
+        if self.predecision_input_owner.get().is_some() {
+            // Retain the same physical cutoff and File. Nonphysical capture is
+            // likewise bounded by this RunStart, never by a new request window.
+            let deadline = match physical_deadline {
+                Some(deadline) => deadline,
+                None => {
+                    let started = std::time::Instant::now();
+                    let now =
+                        crate::intelligence_run_start::wall_clock_micros().map_err(|error| {
+                            AgentdError::Protocol(format!("predecision clock: {error}"))
+                        })?;
+                    let original =
+                        crate::intelligence_run_start::RunStartProvenance::from_record(record)
+                            .map_err(|error| {
+                                AgentdError::Protocol(format!("predecision RunStart: {error}"))
+                            })?;
+                    let remaining = original
+                        .remaining_budget_at(now, request.budget.total_micros)
+                        .map_err(|error| {
+                            AgentdError::Protocol(format!("predecision budget: {error}"))
+                        })?;
+                    started
+                        .checked_add(std::time::Duration::from_micros(remaining))
+                        .ok_or_else(|| {
+                            AgentdError::Protocol("predecision deadline overflow".into())
+                        })?
+                }
+            };
+            crate::predecision_input::capture_canonical_input(
+                self,
+                record,
+                &request,
+                &intuition_request,
+                crate::predecision_input::CanonicalPredecisionCaptureV1 {
+                    runner,
+                    deadline,
+                    writer_custody: physical_custody
+                        .as_ref()
+                        .map(|custody| Arc::clone(&custody.writer)),
+                },
+            )
+            .await?;
+            self.require_current_run_start(record)
+                .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
+        }
 
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.

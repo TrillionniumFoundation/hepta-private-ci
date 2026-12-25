@@ -1,0 +1,44 @@
+name: NDU JSON transport output-budget regression
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "experiments/multimodal_output_portfolio/joint_hepta_20261029/v3/ndu_json_transport_20261106/**"
+      - "experiments/multimodal_output_portfolio/joint_hepta_20261029/v3/ndu_llm_confirmation/**"
+      - ".github/workflows/ndu-json-transport-output-budget.yml"
+  pull_request:
+    paths:
+      - "experiments/multimodal_output_portfolio/joint_hepta_20261029/v3/ndu_json_transport_20261106/**"
+      - "experiments/multimodal_output_portfolio/joint_hepta_20261029/v3/ndu_llm_confirmation/**"
+      - ".github/workflows/ndu-json-transport-output-budget.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  output-budget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Pull-request CI must test the source commit, not GitHub's synthetic merge ref.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Assert exact source checkout
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          actual="$(git rev-parse HEAD)"
+          test "$actual" = "$EXPECTED_HEAD"
+          printf 'EXACT_SOURCE_HEAD=%s\n' "$actual"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run adapter and real-process output-budget regressions
+        working-directory: experiments/multimodal_output_portfolio/joint_hepta_20261029/v3/ndu_json_transport_20261106/
+        run: python -B -m unittest -v test_adapter
+      - name: Run transport and ledger regressions
+        working-directory: experiments/multimodal_output_portfolio/joint_hepta_20261029/v3/
+        run: python -B -m unittest -v ndu_llm_confirmation.test_transport ndu_llm_confirmation.test_ledger

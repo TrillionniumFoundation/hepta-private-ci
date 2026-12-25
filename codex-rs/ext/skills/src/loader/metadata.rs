@@ -266,3 +266,7 @@ fn resolve_required_str(
     };
     resolve_str(Some(value), max_len, field)
 }
+
+#[cfg(test)]
+#[path = "metadata_parser_tests.rs"]
+mod metadata_parser_tests;

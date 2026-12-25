@@ -43,7 +43,10 @@ enum Phase {
     Invoking,
     BeforeCreation,
     SettledBeforeCreation,
+    OwnerBound,
+    RecoveringOwner,
     HandedOff,
+    FencedHandedOff,
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -92,11 +95,15 @@ impl LaunchWitness {
     }
 
     pub(crate) fn completed(&self) -> bool {
-        matches!(self.phase, Phase::SettledBeforeCreation | Phase::HandedOff)
+        matches!(
+            self.phase,
+            Phase::SettledBeforeCreation | Phase::HandedOff | Phase::FencedHandedOff
+        )
     }
 
     pub(crate) fn owns_handoff(&self, lease: &ProcessLease) -> bool {
-        self.phase == Phase::HandedOff && self.handed_off_lease.as_ref() == Some(lease)
+        matches!(self.phase, Phase::HandedOff | Phase::FencedHandedOff)
+            && self.handed_off_lease.as_ref() == Some(lease)
     }
 
     pub(crate) fn before_creation(&self) -> bool {
@@ -110,11 +117,46 @@ impl LaunchWitness {
         self.phase == Phase::SettledBeforeCreation
     }
 
-    fn durability_component(&self) -> &'static str {
-        if self.phase == Phase::HandedOff {
-            "launch_handoff"
+    pub(crate) fn bound_owner(&self) -> Option<&ProcessLease> {
+        if matches!(self.phase, Phase::OwnerBound | Phase::RecoveringOwner) {
+            self.handed_off_lease.as_ref()
         } else {
-            "launch_attempt"
+            None
+        }
+    }
+
+    pub(crate) fn recovery_fenced(&self, lease: &ProcessLease) -> bool {
+        self.phase == Phase::FencedHandedOff && self.handed_off_lease.as_ref() == Some(lease)
+    }
+
+    pub(crate) fn has_recovery_fence(&self) -> bool {
+        matches!(self.phase, Phase::RecoveringOwner | Phase::FencedHandedOff)
+    }
+
+    pub(crate) fn phase_label(&self) -> &'static str {
+        match self.phase {
+            Phase::Invoking => "invoking",
+            Phase::BeforeCreation => "before_creation",
+            Phase::SettledBeforeCreation => "settled_before_creation",
+            Phase::OwnerBound => "owner_bound",
+            Phase::RecoveringOwner => "recovering_owner",
+            Phase::HandedOff => "handed_off",
+            Phase::FencedHandedOff => "fenced_handed_off",
+        }
+    }
+
+    pub(crate) fn record_sha256(&self) -> &str {
+        &self.record_sha256
+    }
+
+    fn durability_component(&self) -> &'static str {
+        match self.phase {
+            Phase::OwnerBound => "launch_owner",
+            Phase::RecoveringOwner => "launch_recovery",
+            Phase::HandedOff | Phase::FencedHandedOff => "launch_handoff",
+            Phase::Invoking | Phase::BeforeCreation | Phase::SettledBeforeCreation => {
+                "launch_attempt"
+            }
         }
     }
 
@@ -165,7 +207,13 @@ impl LaunchWitness {
         }
         ReleaseId::parse(self.release_id.as_str().to_owned())?;
         match (self.phase, self.handed_off_lease.as_ref()) {
-            (Phase::HandedOff, Some(lease)) if self.matches_lease(lease) => {
+            (
+                Phase::OwnerBound
+                | Phase::RecoveringOwner
+                | Phase::HandedOff
+                | Phase::FencedHandedOff,
+                Some(lease),
+            ) if self.matches_lease(lease) => {
                 ProcessIdentity::new(lease.identity.system_id(), lease.identity.incarnation())?;
             }
             (Phase::Invoking | Phase::BeforeCreation | Phase::SettledBeforeCreation, None) => {}
@@ -396,7 +444,10 @@ pub(crate) fn record_before_creation(
 ) -> Result<AcknowledgedLaunch, SupervisorError> {
     let current = read(root)?.ok_or_else(|| corrupt("launch attempt disappeared"))?;
     if current.operation_sha256 != expected.operation_sha256
-        || current.phase == Phase::HandedOff
+        || !matches!(
+            current.phase,
+            Phase::Invoking | Phase::BeforeCreation | Phase::SettledBeforeCreation
+        )
         || read_lease(root)?.is_some()
     {
         return Err(corrupt(
@@ -480,11 +531,126 @@ pub(crate) fn handoff(root: &Path, lease: &ProcessLease) -> Result<(), Superviso
         return Ok(());
     }
     let mut completed = current.clone();
-    completed.phase = Phase::HandedOff;
+    completed.phase = if matches!(
+        current.phase,
+        Phase::RecoveringOwner | Phase::FencedHandedOff
+    ) {
+        Phase::FencedHandedOff
+    } else {
+        Phase::HandedOff
+    };
     completed.handed_off_lease = Some(lease.clone());
     completed.record_sha256 = completed.record_digest()?;
     publish(root, Some(&current), &completed)?;
     Ok(())
+}
+
+/// Records the exact returned owner before publishing the ordinary process lease.
+/// An error before this record is durable remains an unresolved generic launch.
+pub(crate) fn bind_owner(
+    root: &Path,
+    expected: &LaunchWitness,
+    lease: &ProcessLease,
+) -> Result<(), SupervisorError> {
+    let current = read(root)?.ok_or_else(|| corrupt("launch attempt disappeared"))?;
+    if current.operation_sha256 != expected.operation_sha256
+        || !matches!(current.phase, Phase::Invoking | Phase::OwnerBound)
+        || !current.matches_lease(lease)
+        || current
+            .handed_off_lease
+            .as_ref()
+            .is_some_and(|stored| stored != lease)
+        || read_lease(root)?.is_some()
+    {
+        return Err(corrupt(
+            "returned process owner does not match the pending launch",
+        ));
+    }
+    if current.phase == Phase::OwnerBound {
+        acknowledge(root, &current)?;
+        return Ok(());
+    }
+    let mut bound = current.clone();
+    bound.phase = Phase::OwnerBound;
+    bound.handed_off_lease = Some(lease.clone());
+    bound.record_sha256 = bound.record_digest()?;
+    publish(root, Some(&current), &bound)?;
+    Ok(())
+}
+
+/// Recovery of a returned owner is always fenced. Publish that decision before
+/// reconstructing a missing lease, so a second crash cannot turn it into readiness.
+pub(crate) fn recover_bound_owner(
+    root: &Path,
+    expected: &LaunchWitness,
+    lifecycle: &AgentLifecycleState,
+) -> Result<(), SupervisorError> {
+    let current = read(root)?.ok_or_else(|| corrupt("bound launch owner disappeared"))?;
+    if current != *expected {
+        return Err(corrupt("bound launch owner changed before recovery"));
+    }
+    let lease = current
+        .bound_owner()
+        .ok_or_else(|| corrupt("launch has no recoverable returned owner"))?
+        .clone();
+    crate::lease::validate_lease(
+        &lease,
+        &lifecycle.agent_id,
+        lifecycle.generation,
+        lifecycle.lifecycle,
+    )?;
+    if let Some(actual) = read_lease(root)?
+        && actual != lease
+    {
+        return Err(corrupt(
+            "bound launch cannot replace a foreign process lease",
+        ));
+    }
+    let proof = if current.phase == Phase::RecoveringOwner {
+        acknowledge(root, &current)?
+    } else {
+        let mut recovering = current.clone();
+        recovering.phase = Phase::RecoveringOwner;
+        recovering.record_sha256 = recovering.record_digest()?;
+        publish(root, Some(&current), &recovering)?
+    };
+    proof.guard()?;
+    if read_lease(root)?.is_none() {
+        crate::lease::write_lease(root, &lease)?;
+    }
+    proof.guard()?;
+    handoff(root, &lease)
+}
+
+pub(crate) fn recovered_owner_is_fenced(
+    root: &Path,
+    lease: &ProcessLease,
+) -> Result<bool, SupervisorError> {
+    let Some(record) = read(root)? else {
+        return Ok(false);
+    };
+    if record.recovery_fenced(lease) {
+        acknowledge(root, &record)?;
+        return Ok(true);
+    }
+    Ok(false)
+}
+
+/// Only the exact successful launch of a replacement can rehydrate its unfinished
+/// restart claim. A generic launch error or an unrelated old budget cannot do so.
+pub(crate) fn replacement_attempt(
+    root: &Path,
+    lease: &ProcessLease,
+) -> Result<Option<u32>, SupervisorError> {
+    let Some(record) = read(root)? else {
+        return Ok(None);
+    };
+    if record.phase == Phase::HandedOff && record.owns_handoff(lease) && record.restart_attempt > 0
+    {
+        acknowledge(root, &record)?;
+        return Ok(Some(record.restart_attempt));
+    }
+    Ok(None)
 }
 
 pub(crate) fn check_startable(root: &Path, agent_id: &AgentId) -> Result<(), SupervisorError> {

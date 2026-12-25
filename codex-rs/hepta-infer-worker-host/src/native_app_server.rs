@@ -81,6 +81,9 @@ use output_text::collect_agent_output;
 
 #[path = "native_turn_capture.rs"]
 mod capture;
+#[path = "native_turn_start_authority.rs"]
+mod turn_start_authority;
+pub use turn_start_authority::NativeTurnStartAuthorizationRequestV1;
 #[path = "native_context.rs"]
 mod context;
 pub use context::NativeContextDelivery;
@@ -112,6 +115,11 @@ pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use capture::native_byte_class64_feature_space_digest_v1;
+#[path = "native_final_answer.rs"]
+mod final_answer;
+pub use final_answer::NativeFinalAnswerRejectionV1;
+pub use final_answer::NativeObservedFinalAnswerV1;
+use final_answer::PendingNativeMessageStream;
 #[path = "native_turn_material.rs"]
 mod material_capture;
 #[path = "native_passive_output.rs"]
@@ -254,6 +262,16 @@ pub type TurnStartAuthorityFuture<'a> =
 /// final binding, but it cannot construct a VerifiedUseToken itself.
 pub trait TurnStartAuthorizer: Send + Sync {
     fn claim<'a>(&'a self, binding: FinalUseBinding) -> TurnStartAuthorityFuture<'a>;
+
+    /// Receives the driver's original typed request at the same claim boundary.
+    /// Existing authorizers keep their binding-only implementation; issuers that
+    /// require the full payload override this method and may reject `claim`.
+    fn claim_native_turn_start<'a>(
+        &'a self,
+        request: NativeTurnStartAuthorizationRequestV1<'a>,
+    ) -> TurnStartAuthorityFuture<'a> {
+        self.claim(request.binding().clone())
+    }
 }
 
 /// Local operator-selected connection, fenced by the existing Agent identity.
@@ -298,6 +316,7 @@ type ObservedTerminal = (
     RemoteAppServerObservedEvent,
     Option<PendingTeacherAnswer>,
     Option<PendingPassiveAnswer>,
+    Option<PendingNativeMessageStream>,
 );
 
 impl AppServerModelDriver {
@@ -776,20 +795,25 @@ impl AppServerModelDriver {
             }),
         };
         let request_receipt = adapt_request(adapted_at_ms, adapter_intent.clone())?;
-        let authority_binding = final_use_binding(
+        let authority_request = NativeTurnStartAuthorizationRequestV1::new(
             &self.config.agent_id,
+            &turn_params,
             &adapter_intent,
             &started.model,
             &started.model_provider,
         )?;
+        let authority_binding = authority_request.binding().clone();
         let authorizer = self
             .turn_start_authorizer
             .as_ref()
             .ok_or("runtime.codex turn/start final-use authorizer is required")?;
         let claim_budget = remaining_before(adapter_intent.deadline_ms, monotonic_deadline)?;
-        let verified_use = timeout(claim_budget, authorizer.claim(authority_binding.clone()))
-            .await
-            .map_err(|_| "final-use authority request exceeded runtime.codex deadline")??;
+        let verified_use = timeout(
+            claim_budget,
+            authorizer.claim_native_turn_start(authority_request),
+        )
+        .await
+        .map_err(|_| "final-use authority request exceeded runtime.codex deadline")??;
         let authority_epoch = verified_use.claimed_authority_epoch();
         let revocation_revision = verified_use.claimed_revocation_revision();
         let revocation_head_digest =
@@ -1259,7 +1283,7 @@ impl AppServerModelDriver {
         // Only a fresh terminal from this physical call can be published.
         // run_bound publishes it after the original durable settlement succeeds.
         if output.succeeded()
-            && let Ok(Some((event, teacher_answer, passive_answer))) = result
+            && let Ok(Some((event, teacher_answer, passive_answer, messages))) = result
         {
             *pending_capture = Some(PendingNativeTurn {
                 payload: turn_payload,
@@ -1267,6 +1291,7 @@ impl AppServerModelDriver {
                 event,
                 teacher_answer,
                 passive_answer,
+                messages,
                 plain_without_cognitive_context,
             });
         }
@@ -1292,6 +1317,13 @@ impl AppServerModelDriver {
             .as_ref()
             .filter(|owner| owner.passive_visible_enabled())
             .map(|_| PassiveAnswerCapture::new());
+        // Opt-in observation shares the existing bounded connection and deadline.
+        // Its final capability requires the actual start and complete item stream.
+        let mut messages = self
+            .observation_owner
+            .as_ref()
+            .filter(|owner| owner.final_answer_enabled())
+            .map(|_| PendingNativeMessageStream::new(turn_observation.binding()));
         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
         loop {
             let event = tokio::select! {
@@ -1319,6 +1351,9 @@ impl AppServerModelDriver {
                     .map_err(|_| LOCAL_DEADLINE_ELAPSED.to_string())?
                     .ok_or_else(|| "provider event stream ended".to_string())?,
             };
+            if let Some(messages) = &mut messages {
+                messages.observe(&event, turn_observation.binding());
+            }
             match event.event() {
                 AppServerEvent::ServerNotification(_) => {
                     if let Some(teacher) = &mut teacher {
@@ -1338,6 +1373,7 @@ impl AppServerModelDriver {
                                 event,
                                 teacher.and_then(TeacherAnswerCapture::finish),
                                 passive.and_then(PassiveAnswerCapture::finish),
+                                messages,
                             )
                         }));
                     }
@@ -1851,3 +1887,13 @@ mod tests;
 #[cfg(all(test, unix))]
 #[path = "native_run_cancellation_tests.rs"]
 mod cancellation_tests;
+
+#[path = "native_action_capture.rs"]
+mod action_capture;
+pub use action_capture::FrozenNativeActionTaskV1;
+pub use action_capture::NATIVE_ACTION_TASK_PROFILE_V1;
+pub use action_capture::NativeActionCaptureErrorV1;
+pub use action_capture::NativeActionOptionV1;
+pub use action_capture::NativeActionTaskSpecV1;
+pub use action_capture::NativeObservedActionChoiceV1;
+pub use action_capture::native_action_interpretation_digest_v1;
