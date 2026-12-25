@@ -1,0 +1,345 @@
+{
+  "abi": "Linux SysV AMD64",
+  "arguments_u64": {
+    "batch_cost": 5,
+    "control": 4,
+    "coupled_q24": 6,
+    "eligibility_q24": 3,
+    "finite_guard": 4,
+    "held_out": 3,
+    "lineage_edge": 5,
+    "lineage_pick": 5,
+    "local_credit": 5,
+    "mix_credit": 4,
+    "online_cdf": 4,
+    "paired_gate": 2,
+    "perceive": 4,
+    "pool_credit": 4,
+    "predict": 3,
+    "rank_guard": 4,
+    "read_batch": 4,
+    "read_gate": 4,
+    "remember": 4,
+    "shared_credit": 5,
+    "temporal_q24": 4,
+    "verify": 4
+  },
+  "artifacts": {
+    "batch_cost": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "68512d9e21a38e5b2884be8c96f2d1d05ebd801c11d235676db1852556bf18ac",
+      "elf": "44c72b28f05a2222a458495299c055698e295f1b2d7e6abcc0a3eb32d50cbdc5",
+      "elf_bytes": 13504,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "a305803bdbae4bfc0c2211c0423c818451658a5a12e3ebe5bb668cf8c35c0928",
+      "object": "9ed85d59d322408c187f79774b622fdb3bd292b04c4aa0eb96714cb8413545ad",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "batch_cost.hepta",
+      "source_sha256": "c1ab9091fa5b16185b838b56260f434c9f28c3062f87958a14db2ae826768d3e",
+      "symbols": {
+        "batch_cost": 847
+      },
+      "text_bytes": 944,
+      "text_sha256": "06388d2ab476839990f3d34fc09d51fee5916bc93e90df2052c72381173d468e"
+    },
+    "coupled_q24": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "3a353a6dcbcf386859152104fd3555e3380026e440c0bc8bcfa109721101065f",
+      "elf": "41dfc3ffd6c011122662034d1f7a39030e9d16953a4d05cef32b6d064b279f2b",
+      "elf_bytes": 13504,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "ab940a5d536dcf586aa0a3dd1fff6f5149ccbad5868014927c15215583c28756",
+      "object": "54b62bb14010a0802f365821dafa079b52a5bf2bd1b71d1803047e8942665a61",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "coupled_q24.hepta",
+      "source_sha256": "8c2e5008f7be5c05cee607051e3f3547c9607ff60540f4fc675a44d365967cbc",
+      "symbols": {
+        "coupled_q24": 1791
+      },
+      "text_bytes": 1898,
+      "text_sha256": "e0b655118f112e7e1d25a3be2535be64f739fa17830b2aa365638d48403bee60"
+    },
+    "credit": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "8a67a607873e62ec5a1aa1a5ed2093753a68242a47da6026d67d99ac8cd6a78d",
+      "elf": "e7bc52f8f42366f43ca5453ca1e4e7c79cb0f35f6e5f9fab57e743fbc555534b",
+      "elf_bytes": 13496,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "279ee84cff8de7c56819436a90fbf06cfb57516ce5a5ad26b1b4831387970caa",
+      "object": "9e24ea16162990dffd0be4b7b4da2cd4a7a27ed5761b691bfc66c4e32c5a1a05",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "local_credit.hepta",
+      "source_sha256": "3c980803baa5a1697808ea9c04e3e6b31506871fca70a611f8b8d1abf4a6a9a6",
+      "symbols": {
+        "local_credit": 1790
+      },
+      "text_bytes": 1887,
+      "text_sha256": "bba06c725f5e3dc1e95d1d171db0cc981019a5290a5c1bf8f2e63e7b1ebd0367"
+    },
+    "eligibility": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "eee24178657cff1251f7c15ea9b644353d7e50c6067d60030dd3e95a262514ef",
+      "elf": "599491c76f6b6b8dfa820815b5e3fd7e89f18ea585297ae2bbef1840a619dfc2",
+      "elf_bytes": 13504,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "8da45b26a1e63e087b578ddcbc9f55290ac274ac5a817c70442342cc96c0d88c",
+      "object": "6787ee563e1c681cc7b07a445733c75f422d69f303cde0100e74686b946c8c97",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "eligibility_q24.hepta",
+      "source_sha256": "b4ce94e1674e549de08cba11e13d7a0da2b5016026b689c644b91fbcb6bd2a63",
+      "symbols": {
+        "eligibility_q24": 1087
+      },
+      "text_bytes": 1164,
+      "text_sha256": "07e7164855daf95b76aa419fe9b59e06d617693d09f6a7f1ab722595aa2ce89a"
+    },
+    "finite_guard": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "4e9ea9a94310be8b21ef5539dcb6c0a1fd2118b0874d7efb9f5e310025c58e91",
+      "elf": "25d19276ab05ff6829c74adcf4d80be05a60349d67297bfe8b1add2613915f85",
+      "elf_bytes": 13504,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "9df2d459e23c3b224f25fd88157729ccf498bc38d9115cc59aba1a885b18fe2f",
+      "object": "dd7f86fbcc01e6b5c72860e81942cf61a18d2aca3814c379897b1f94e0d1078a",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "finite_guard.hepta",
+      "source_sha256": "1cdd222030a99f5f06f600ee2e9c68271ce99014a8403885edc0cef22610d92a",
+      "symbols": {
+        "finite_guard": 1215
+      },
+      "text_bytes": 1302,
+      "text_sha256": "5aa86e82f3bf9602d13d48d418c2f55900268e731edaaca7b5d6485d7e7f330f"
+    },
+    "held_out": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "5259a240ac4710f3a9d0d511f0b94939ef026969a47a628eb2462e372e39e1fd",
+      "elf": "cbe001625bdcace7642533fe43b432cc71a78ae50847c5449086164d9fd0ad02",
+      "elf_bytes": 13496,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "8a946e167eeed23a7e2337ae4007832349917e2eab0100ca856065a4ef3b3ddf",
+      "object": "43bdbf59630172a2c2adfb8865abd309a223b39d885a5920297cf9e19df2ad65",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "held_out.hepta",
+      "source_sha256": "a49d6bb85bbe540ffd99911fa4cc01eaab6170b88db1405a7696525c4d3016fb",
+      "symbols": {
+        "held_out": 852
+      },
+      "text_bytes": 929,
+      "text_sha256": "e641c6a1b1e4a8f7f65d92a56cf516c56f485b291137c60c204458f723e7f393"
+    },
+    "lineage_edge": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "76f681457d4e8d63e880871beae824e52d65462a02e9ab0a0e2568b01dc03fbd",
+      "elf": "ddb50ff86212c97b6b842155830578df17dc5b7fd43a8ee2843f2becdac4432e",
+      "elf_bytes": 13504,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "d1c5474a4db6747e08d1cfaa961edccdbe25d48e2d38d5629ba277a2f59d935c",
+      "object": "f13f0c4c98c56ece20469e4132fd12e91dd653af792f54e29b3f8ef270d0a073",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "lineage_edge.hepta",
+      "source_sha256": "77205412bea7fd5e76c7eedeb0f477250ac9e40bbc658bc462723f96513ad7f9",
+      "symbols": {
+        "lineage_edge": 1343
+      },
+      "text_bytes": 1440,
+      "text_sha256": "eacf5cb5bd78908169a12ed8f7542e1d9165d41546fe1471317d6d2d2eb648d0"
+    },
+    "lineage_pick": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "cd76cb111b745d88ef533d499937f7c8cbf9985a7775a6329c2bd2a95bab6164",
+      "elf": "147e23d7bce82c584d5b5ce1e41c4c4e90be1178fbd9e7b1697dc6ae18b5b01e",
+      "elf_bytes": 13504,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "547e26e1bbdc0badb2fe2c64a1a3a33c69784ff8f63b8d96275f75c1c615d515",
+      "object": "89ce626904fc45a2ab6d42bb80d702217ecd9c5ef6a093ce47d27996fd760448",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "lineage_pick.hepta",
+      "source_sha256": "e28ca2bd608a3744eec81a888d4338ba7a55075ce4367c7f08997f9655b52d83",
+      "symbols": {
+        "lineage_pick": 1074
+      },
+      "text_bytes": 1171,
+      "text_sha256": "4853096bfd5cb8129f7a0a6be2cf66cdbfcea0aab20253e9519e5a47594d95f6"
+    },
+    "mix_credit": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "cf6da14063e5e33cd855945ec35f644c12abdf6bf122db271c9e6ea59a344ca1",
+      "elf": "e9bd0889a21197e9148624ce7ca8ee40cee318d0bc9c5fd349810799e9710d35",
+      "elf_bytes": 13504,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "18d4f48626e5c82d4e2913db81aa49a80ac84a8da814f754476aeea672a8c22d",
+      "object": "ae406315059e2b6f73c9f24c2cc394db507b912a9d5fe95b8382dfb045ee6136",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "mix_credit.hepta",
+      "source_sha256": "4696c893458206323f8cefa87d81c2f236074d87841791499c9012a16ff7f39d",
+      "symbols": {
+        "mix_credit": 984
+      },
+      "text_bytes": 1071,
+      "text_sha256": "499e578f96ccaa3c7a97a5f577ea7671a618c5a36c7b538f500ff8f9070587cd"
+    },
+    "online_cdf": {
+      "assembly": "hepta.hia.program.v6",
+      "core": "8ba922838e46fa69d241be5064ae388fc35375e18a2b597cbc694aa50fb0ec58",
+      "elf": "67f094131b16004d945ed7194ec51cc20f86aa658fbc9ff90ac3aa7dc98f6ec9",
+      "elf_bytes": 13504,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "ae254de440ab7fab3a13fc206f623725ff83cb8be60b8181d4526651c7e5e517",
+      "object": "6aa37967aea74a13b57d7a5858f13e87ea94c11ab95943367a8343b273ff13e8",
+      "profile": "closed-ssa-integer-byte-resources-range-fill-64-v6",
+      "source": "online_cdf.hepta",
+      "source_sha256": "d0d893fc459e7709801c792d6d969cd06a99a74174ddee80848cc1fa9e0dd02f",
+      "symbols": {
+        "online_cdf": 988
+      },
+      "text_bytes": 1075,
+      "text_sha256": "08c0b881e520d9d15afbec6e5923c0ae84b0e2c669acf6fc769f1aceb6329e14"
+    },
+    "paired_gate": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "2149d91bb0a8a12a4a193825082cfde104b3a2a0e6b9eb80857e030cd7437e89",
+      "elf": "11aa36ecbed210d15a8e02e61bf90b66d50ff98f2ec5cf0906c9eb3edd1e26b3",
+      "elf_bytes": 13504,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "023ce6cb5368c9d75cbdcba4b75f740dc023883c4de0b99d0e1db62967a98348",
+      "object": "f7901386b7b53b0d05bdf35efca868d6e6f65af70bd63bef9ac1e88fcdd6b4b1",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "paired_gate.hepta",
+      "source_sha256": "bc3806ac1382876fa6508af992bf66b529746f2a247bb7f365b1fa043e945670",
+      "symbols": {
+        "paired_gate": 492
+      },
+      "text_bytes": 559,
+      "text_sha256": "1005b185aa2eda4deaba7893f05ff86b7287dddf4380ea5e9a239f9fb4339346"
+    },
+    "pool_credit": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "7c8cc295a0c503019edcb84055570fa6e98d4c928c4f8355aba8dd2fceb09d3f",
+      "elf": "9fed7c84c600924710c8b8392bfa29788c2933b47bc87122c61c31ee6b40a5ab",
+      "elf_bytes": 13504,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "a07b62c92ec7fb3e5d88176f5d36c7b0b058ea6a17d391c79e1ff93c9956a7ee",
+      "object": "6b5be4278dd616964cc6cd989f428a2cb59edadf55304a900cbd509adcc224ed",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "pool_credit.hepta",
+      "source_sha256": "51307dde495429de9559fd78d8ceb384352855df33d234b0f3e08f5502d94058",
+      "symbols": {
+        "pool_credit": 960
+      },
+      "text_bytes": 1047,
+      "text_sha256": "e3b89999d4e14900b72aeb4b787c42efff1c6fa56093cab72400a9a5e7183a33"
+    },
+    "rank_guard": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "93d784a94c7af9bf185f59449f1818e70df5fba349e0cee398afd20aeeaf4f24",
+      "elf": "5410d8717db516ee741f334b5492bf365c14ca0f4542c457a6a3be580901f5a7",
+      "elf_bytes": 13504,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "23a9048e48c5fd1acb73a278506c5c173da6ac4a0fc2f37bb15e3c54466a6813",
+      "object": "350258bed00eba6649f0f32ffe25b42ea3083208d181f9721e5c251f8bb0484a",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "rank_guard.hepta",
+      "source_sha256": "5a3d898e701bfb907a17dabb46036292584c54b870ec3c2bb9886b9a2d46e607",
+      "symbols": {
+        "rank_guard": 922
+      },
+      "text_bytes": 1009,
+      "text_sha256": "f31c9935452ec549e21d7dc7aa1581dafaaf470d0064cafd2d938d737aeb468b"
+    },
+    "read": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "0b12b477cce8c3108816b1b73b9993dcd87367f19e97e9172eed184b4583bfaf",
+      "elf": "8ce390ef93a8f5a1f02c4a18bb1009cbd01fff802070f4f945724cdadc62516d",
+      "elf_bytes": 13496,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "e745b4293d82bcdb8f6ae3b50d5989550c1d01701eebe2f32389180f65ac185e",
+      "object": "8463d7221d154d459d6d9ae17a4e63fd673fc3051522328e02fb63c57e419efc",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "read_gate.hepta",
+      "source_sha256": "d926e5fc7496397399622845b2c6b8dd7bfad54918f20f15150deed974dbcace",
+      "symbols": {
+        "read_gate": 1025
+      },
+      "text_bytes": 1112,
+      "text_sha256": "452990246dc86d89963cafdc86ff7a829f4d3a2b6b189ff4be957630130666b5"
+    },
+    "read_batch": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "ce8e5f907ba970310c89e7aa2e83f6ae37c50cc5e86133811a9ede28cb03d8d2",
+      "elf": "2413b6a88b7de0083ff12797d750b5258569adc9d100e0c8745aa140ee4567f1",
+      "elf_bytes": 17600,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "18c09d699c4e5c15168212cec8341edb8183a212923cd758540b2ce71b7f1ff1",
+      "object": "43ae57901241baf7b357bbb5dc496ac6731a8e6185322c3ec829fa865bad1ad6",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "read_special.hepta",
+      "source_sha256": "d54b7dc375b30c8e077dd5404824b728365d66cbdb988629543ee10ac0423d75",
+      "symbols": {
+        "read_batch": 6377
+      },
+      "text_bytes": 6464,
+      "text_sha256": "d4b58a6f19ec40ddcfecfbef783a6b1b7be06e6d5af805421dc1d0a2b61f1326"
+    },
+    "roles": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "18dfcc7830da1024545788a49bad1d6b671beb48a1b41b710b8b964ed1e30bb9",
+      "elf": "e7b9fd69a17ef665d2f9de1b2e75b5867232d89e083000c11e3855baf9ecf13c",
+      "elf_bytes": 17888,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "4430f1d2834044922dc4cc42ec715a62d93de30ed4b52340ece2d11361ff407d",
+      "object": "066ab19b425ef92074e3db950316651765725a44013f45f7a3437340557399bf",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "roles.hepta",
+      "source_sha256": "456773e8746036b2b612a323b8967f735ba9bf37757bba6bf2d47ad610acd6bb",
+      "symbols": {
+        "control": 5412,
+        "perceive": 5161,
+        "predict": 5335,
+        "remember": 5248,
+        "verify": 5499
+      },
+      "text_bytes": 5586,
+      "text_sha256": "6f8ef784fde5c67bfb4f315c864b6337ce4e385e8efff6ffa6c74871527ef9d8"
+    },
+    "shared_credit": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "57758e0dec91a283cf1309605ad1cf49b855d6bb4ecd9a3841b44d2a93879dce",
+      "elf": "16931863d9874a5ddcfb745571e98eb5d71ccbb013a6da37da01f752a9b286ea",
+      "elf_bytes": 13504,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "6ceaed32e741c3d9ecdce5cbcd86ba9544d1b55df3cc2b2b05c6d1d688df479c",
+      "object": "c7fb821d595d9d417abf517765c98271542cd373d7ffd9f0ecfe5c4789413f34",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "shared_credit.hepta",
+      "source_sha256": "127f3de20aa9f28ed8f64b0bdfdc973b685470bae33c83772410039f2008a5b9",
+      "symbols": {
+        "shared_credit": 1812
+      },
+      "text_bytes": 1909,
+      "text_sha256": "3c5c105fdd07a172b54c341f40afad5651b778bdb8af64a1b9a13d906dcfbed9"
+    },
+    "temporal": {
+      "assembly": "hepta.hia.program.v8",
+      "core": "8709c7e7fcdd585403ff5f6fb542eb115d1340ebd7611a311d8d2367f87cb2a1",
+      "elf": "9200f466133c11081f4b6d4c5ba4947914e42706e2061ca690d0d97f19e6aaa9",
+      "elf_bytes": 13504,
+      "implementation": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+      "machine_sha256": "8da0e3bd9c7a1be8a65b48fb874415f31c40f1c085d9c301e0e6bd3217a7da39",
+      "object": "1cbbb34f6b16d33804697ba2c64ec4772ddcb59c7171a4223c7e79276bf18b2a",
+      "profile": "closed-ssa-parameter-loan-returns-64-v8",
+      "source": "temporal_q24.hepta",
+      "source_sha256": "0096b3371c62746c67ec8c26a36256f459abe452b6dd91c2606c079c3faba3af",
+      "symbols": {
+        "temporal_q24": 3340
+      },
+      "text_bytes": 3427,
+      "text_sha256": "ccbbf86f3a911166b9205359e836f9db8745183e2c0cc425534648c4d7e5764e"
+    }
+  },
+  "authority": false,
+  "compiler": "62649f3b05e84ef1309837de52958ca6df8fb923",
+  "files": 309,
+  "production": false,
+  "return_type": "u64",
+  "tree": "5ce608adbd4992fe545ec1558fa1842155e6409b"
+}
