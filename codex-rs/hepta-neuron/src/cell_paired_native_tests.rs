@@ -16,6 +16,9 @@ const PHASE: &str = "HEPTA_TEST_PAIR_PHASE";
 const PEER: &str = "HEPTA_TEST_PAIR_SOCKET";
 const LIBRARY: &str = "508781d3dd892742fe79e1890b3615e3b58ed4e849cf283d48802ec2c451bee7";
 
+const LIVE: &str = "40e462a0df50ac53f7e460115363e6f9d1cdc54856f406f4d2f56ba51451a820";
+const EDIT: &str = "HEPTA_TEST_PAIR_EDIT";
+
 struct Port {
     peer: Option<UnixStream>,
     local: LiteralPort,
@@ -79,7 +82,11 @@ impl Port {
 impl CellMemNativePortV1 for Port {
     fn library_digest(&self) -> Digest32 {
         if self.peer.is_some() {
-            checked(LIBRARY.parse())
+            match std::env::var(EDIT) {
+                Ok(choice) if choice == "live" => checked(LIVE.parse()),
+                Err(std::env::VarError::NotPresent) => checked(LIBRARY.parse()),
+                _ => panic!("unknown register"),
+            }
         } else {
             self.local.library_digest()
         }
@@ -108,7 +115,7 @@ impl CellMemNativePortV1 for Port {
     }
 }
 
-fn open_owner(port: &Port) -> Journal {
+fn open_image(library: Digest32) -> Result<Journal, CellExecutionError> {
     let file = |name: &str| {
         checked(
             OpenOptions::new()
@@ -120,7 +127,7 @@ fn open_owner(port: &Port) -> Journal {
         )
     };
     let mut mem = mem_spec();
-    mem.definition.library_digest = port.library_digest();
+    mem.definition.library_digest = library;
     let witness = checked(FileAnchorWitnessStore::open(
         file("witness"),
         JournalScope {
@@ -130,13 +137,13 @@ fn open_owner(port: &Port) -> Journal {
         checked(Generation::new(/*value*/ 1)),
         /*max_records*/ 64,
     ));
-    checked(Journal::open_temporal_memory(
+    Journal::open_temporal_memory(
         file("state"),
         witness,
         binding::bound_spec(),
         mem,
         /*max_records*/ 64,
-    ))
+    )
 }
 
 fn persist(path: &str, bytes: &[u8]) {
@@ -194,7 +201,7 @@ fn values(mem: &CellMemReceiptV1) -> [Option<i32>; 2] {
 
 fn run_phase(phase: u8) {
     let mut port = Port::open(phase);
-    let mut owner = open_owner(&port);
+    let mut owner = checked(open_image(port.library_digest()));
     let mut model = RecordedModel::default();
     let q = 1_i32 << 24;
     match phase {
@@ -313,6 +320,25 @@ fn run_phase(phase: u8) {
         checked(owner.pending_mem(&mem_spec().scope)).is_some(),
         phase < 2
     );
+    if phase == 3 {
+        let head = owner.head;
+        drop(owner);
+        let original = port.library_digest();
+        let other = if original == checked(LIVE.parse()) {
+            LIBRARY
+        } else {
+            LIVE
+        };
+        let state = checked(std::fs::read("state"));
+        let witness = checked(std::fs::read("witness"));
+        assert!(matches!(
+            open_image(checked(other.parse())),
+            Err(CellExecutionError::JournalCorrupt)
+        ));
+        assert_eq!(checked(std::fs::read("state")), state);
+        assert_eq!(checked(std::fs::read("witness")), witness);
+        assert_eq!(checked(open_image(original)).head, head);
+    }
     port.finish(phase);
     persist(&format!("complete-{phase}"), b"ok");
 }
