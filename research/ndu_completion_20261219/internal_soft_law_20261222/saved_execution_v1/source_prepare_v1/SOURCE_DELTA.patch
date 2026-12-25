@@ -1,0 +1,84 @@
+--- a/materialize_sources.py
++++ b/materialize_sources.py
+@@ -10,14 +10,14 @@
+ import traceback
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-internal-soft-law-282018167c22-v1")
++PREP = ROOT / "saved_source_prepare_v1"
+-PREP = ROOT / "source_prepare_v1"
+ SELF, BUNDLE = PREP / "materialize_sources.py", PREP / "SOURCE_BUNDLE.json"
++TARGET, OUTPUT = ROOT / "saved_execution_source_v1", ROOT / "saved_source_prepare_result_v1"
+-TARGET, OUTPUT = ROOT / "execution_source_v1", ROOT / "source_prepare_result_v1"
+ PYTHON = Path("/usr/bin/python3.14")
+ PYTHON_PIN = dict(bytes=7477160, sha256="52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41")
++BUNDLE_PIN = dict(bytes=456369, sha256="c4e905574f833439d5399574337732d4ac321caffe3476dee2c32cf9ec6cdad8")
++MAP_PIN = dict(bytes=11124, sha256="edbb0317447a698198a0ede4b81bf2562eb0060230fbd7e0988e2cb092bd06e2")
++NAMES = ["run_saved_law.py","law_saved_study.py","law_capture_admission.py","conditional_law_inputs.py","conditional_law_fold.py","conditional_law_cases.py","evaluate_saved_law.py","saved_internal_law.py","saved_law_catalog.py","law_snapshot_decode.py","exact_law.py","positive_midpoint.py","rescore_arrays.py","law_run_checks.py","law_cases.py","law_format_cases.py","bootstrap.py","recovered_runtime.py","rescore_runtime.py","RUNTIME.json","EPOCH_BINDINGS.json","CURRENT_PROFILE_1.json","CURRENT_RUNTIME_ROOT_REVIEW.json","INPUT_PLAN.json","CAPTURE_SOURCE_FREEZE.json","CAPTURE_SOURCE_MANIFEST.json","CAPTURE_EXECUTION_PLAN.json","FEATURE.json","CONDITIONAL_Q32_RESULT.json","CONSUMER_PLAN.json","SOURCE_MANIFEST.json","SOURCE_FREEZE.json"]
+-BUNDLE_PIN = dict(bytes=355278, sha256="bdcaef3be5647b5440eaec9d8e241715c9379da5d9600415fd2da50a97c6cc54")
+-MAP_PIN = dict(bytes=10512, sha256="7551b77520c4f15c4457cd1921e2e0ee7b39de50bc45d5ff953295f1296a8a9e")
+-NAMES = ["law_full_metrics.py","capture_internal_law.py","saved_internal_law.py","saved_law_catalog.py","law_snapshot_decode.py","law_cases.py","law_format_cases.py","evaluate_saved_law.py","exact_law.py","positive_midpoint.py","INPUT_PLAN.json","CORE_SOURCE_MANIFEST.json","CORE_SOURCE_FREEZE.json","model.py","train.py","common.py","selected_metrics.py","training_shape.py","rescore_arrays.py","bootstrap.py","recovered_runtime.py","rescore_runtime.py","RUNTIME.json","EPOCH_BINDINGS.json","CURRENT_PROFILE_1.json","CURRENT_RUNTIME_ROOT_REVIEW.json","law_capture_study.py","law_run_checks.py","run_internal_law.py","EXECUTION_PLAN.json","SOURCE_FREEZE.json","SOURCE_MANIFEST.json"]
+ IO = dict(opens=0, read_calls=0, reserved_bytes=0, returned_bytes=0, write_attempts=0, write_calls=0,
+           write_reserved=0, write_returned=0, directory_syncs=0, reads=[], writes=[], cleanup_errors=[])
+ START = time.monotonic()
+@@ -29,6 +29,11 @@
+         raise ValueError(why)
+ 
+ 
++def plain_object(pairs):
++    need(len(pairs) == len({k for k, _ in pairs}), "duplicate_metadata_key")
++    return dict(pairs)
++
++
+ def pin(raw):
+     return dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+ 
+@@ -116,7 +121,7 @@
+     need(path.parent == (OUTPUT if report else TARGET)
+          and path.name in (("RESULT.json", "MANIFEST.json", "FINALIZATION_FAILED.json") if report else NAMES),
+          "only_exact_fixed_destinations")
++    need(time.monotonic() < (FINAL if report else WORK) and len(raw) <= ((1 << 20) if report else (80492 if path.name == "CONDITIONAL_Q32_RESULT.json" else 65536))
+-    need(time.monotonic() < (FINAL if report else WORK) and len(raw) <= ((1 << 20) if report else 65536)
+          and IO["write_attempts"] < 35 and IO["write_reserved"] + len(raw) <= 2 << 20,
+          "write_reservation_cap")
+     directory(path.parent)
+@@ -172,16 +177,26 @@
+             raw, observed = read(path, expected)
+             raw_inputs[path.name] = raw
+             record["input_before"][str(path)] = observed
++        bundle = json.loads(raw_inputs[BUNDLE.name], object_pairs_hook=plain_object)
++        need(set(bundle) == {"schema", "target", "total_files", "total_bytes", "map", "files"}
++             and set(bundle["map"]) == {"text", "bytes", "sha256"}
++             and {k: bundle["map"][k] for k in ("bytes", "sha256")} == MAP_PIN,
++             "exact_bundle_metadata_keys")
+-        bundle = json.loads(raw_inputs[BUNDLE.name])
+         need(bundle["schema"] == "hepta.internal-soft-law.fixed-source-bundle.v1"
+              and bundle["target"] == str(TARGET) and bundle["total_files"] == 32
++             and bundle["total_bytes"] == 415019, "fixed_bundle")
+-             and bundle["total_bytes"] == 322741, "fixed_bundle")
+         need(pin(bundle["map"]["text"].encode("utf-8")) == MAP_PIN, "original_map_complete_bytes")
++        mapping = json.loads(bundle["map"]["text"], object_pairs_hook=plain_object)
++        need(set(mapping) == {"schema", "source_root", "create_only", "files", "file_count", "bytes"}
++             and mapping["schema"] == "hepta.internal-soft-law.saved-materialization-map.v1",
++             "exact_fixed_map_metadata_keys")
++        need(mapping["source_root"] == str(TARGET) and mapping["create_only"] is True
++             and mapping["file_count"] == 32 and mapping["bytes"] == 415019
+-        mapping = json.loads(bundle["map"]["text"])
+-        need(mapping["source_root"] == str(TARGET) and mapping["mode"] == "create_only"
+-             and mapping["total_files"] == 32 and mapping["total_bytes"] == 322741
+              and len(mapping["files"]) == len(bundle["files"]) == 32, "fixed_original_map")
+         for item, row in zip(bundle["files"], mapping["files"]):
++            need(set(item) == {"relative", "bytes", "sha256", "blob_sha", "text"}
++                 and set(row) == {"relative", "destination", "bytes", "sha256", "blob_sha", "origin"}
++                 and type(item["bytes"]) is type(row["bytes"]) is int, "exact_member_metadata_keys")
+             name = item["relative"]
+             need(name in NAMES and "/" not in name and "\\" not in name and name not in (".", "..")
+                  and {k: item[k] for k in ("relative", "bytes", "sha256", "blob_sha")}
+@@ -190,7 +205,7 @@
+             raw = item["text"].encode("utf-8")
+             need(pin(raw) == {k: item[k] for k in ("bytes", "sha256")}, "UTF8_payload_pin")
+             payloads.append((name, raw))
++        need([n for n, _ in payloads] == NAMES and sum(len(v) for _, v in payloads) == 415019,
+-        need([n for n, _ in payloads] == NAMES and sum(len(v) for _, v in payloads) == 322741,
+              "all32_ordered_original_texts")
+         need(time.monotonic() < WORK, "before_materialization_deadline")
+         TARGET.mkdir(mode=0o700, exist_ok=False)
