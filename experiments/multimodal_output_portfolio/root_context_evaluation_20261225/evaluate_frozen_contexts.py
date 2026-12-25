@@ -63,7 +63,10 @@ def main():
                 old['target_map_bias'].copy(), old['target_labels'].copy(), old['target_templates'].copy())
             rng = np.random.Generator(np.random.PCG64(protocol['seed']))
             observed = np.zeros((protocol['context_count'], 64), dtype=np.float64)
-            observed[:, core.VISIBLE] = rng.uniform(.34, .66, (protocol['context_count'], len(core.VISIBLE)))
+            visible = np.asarray(core.VISIBLE)
+            if visible.dtype != np.bool_ or visible.shape != (64,) or int(visible.sum()) != 32:
+                raise ValueError('the frozen 32-of-64 visible mask contract changed')
+            observed[:, visible] = rng.uniform(.34, .66, (protocol['context_count'], int(visible.sum())))
             if any(np.array_equal(row, prior) for row in observed for prior in old['observed']):
                 raise AssertionError('new context exactly equals an old fitting context')
             arrays.update(observed=observed, mean=mean)
