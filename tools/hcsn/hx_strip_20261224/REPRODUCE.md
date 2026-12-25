@@ -650,3 +650,10 @@ done
 python "$src/check_pilot_dot.py" --object "$out/pilot_dot.o"
 )
 ```
+
+重启选择、条件积分与定价方程。默认校验重做每组的递推和差分，完整模式加做每一组的年龄空间积分。
+
+```bash
+python check_restart.py --full
+(cd "$out" && python "$src/check_restart.py" --save)
+```
