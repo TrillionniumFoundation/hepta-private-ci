@@ -1,0 +1,86 @@
+{
+  "base": "da54e0170b917e22cf2517d31e45cb28fd2ab9f6",
+  "candidate": "492551b206b1f20f4773c6ac447239be6a4c6988",
+  "before": {
+    "codex-rs/hepta-agentd/tests/support/learning_fit.rs": "9b2de73764c6b4d7fce4dc48313086a164a657ef5f2b8d3ef9798239ba18663d",
+    "codex-rs/hepta-agentd/tests/support/learning_orders.rs": "2d5b1d7a3a15799ff4337fa6551bb42d96f3b8c2de03085f31107ea738ffec40"
+  },
+  "after": {
+    "codex-rs/hepta-agentd/tests/support/learning_fit.rs": "9b2de73764c6b4d7fce4dc48313086a164a657ef5f2b8d3ef9798239ba18663d",
+    "codex-rs/hepta-agentd/tests/support/learning_orders.rs": "3fcfe38201f4287f44ac631e4c03d4f29c6b716c44b61e45e53c06610c0b7946"
+  },
+  "fix_code": 0,
+  "format_code": 0,
+  "fix_unchanged": true,
+  "manual_warnings_cleared": false,
+  "pre_format_test": {
+    "acquisition": {
+      "acknowledged": 84,
+      "counts": {
+        "control": 14,
+        "local_credit": 64,
+        "perceive": 251,
+        "predict": 640,
+        "read_gate": 84,
+        "remember": 167,
+        "verify": 2
+      },
+      "lock": "7be5db812a24e16ef5f16f542d15e79f8f1c39eafc575ef9e5ef86bd6070898d",
+      "orders": "b52a60b24705b94fc7b921dfa570d03e5b04d3faacfd4d32f031ce964e8a2978",
+      "paid_bytes": {
+        "sonar": 480,
+        "wheat-seeds": 80
+      },
+      "script": "071a9917f76f8fe5ccd755ec9dc7afc83896b1aa9d6ada2a636cd45516c8184c"
+    },
+    "authority": false,
+    "available": 20,
+    "calls": {
+      "evaluate": 10,
+      "evaluate_accept": 5,
+      "evaluate_retain": 5,
+      "evaluate_ties": 3,
+      "predict": 18,
+      "predict_accept": 15,
+      "predict_retain": 3,
+      "predict_ties": 0,
+      "recover": 5,
+      "recover_accept": 4,
+      "recover_retain": 1,
+      "recover_ties": 0
+    },
+    "code": "0918eae60cf62a4c6e1148ad6ebdd4a89bc239c79dcfa8aa927a4cf55d584d3b",
+    "fixture": true,
+    "loaded": 16,
+    "package": "c79bcc35c1e3ac912f3f981e76ef4fe3b33e11dfc619d5358e08e0e0ae01d641",
+    "used": [
+      "verify",
+      "lineage_pick"
+    ],
+    "command": "just test -p codex-hepta-agentd --locked",
+    "cases_s": {
+      "learning_runtime_no_update": 1.621,
+      "learning_runtime_qualified": 1.602,
+      "learning_fit::adopt_after_retention": 3.507,
+      "learning_fit::owner_fit_qualified_then_use": 3.527,
+      "learning_fit::owner_fit_distribution_change_retains_parent": 3.547,
+      "learning_fit::retain_on_equal_budget_mixed_probes": 4.402,
+      "learning_fit::adopt_two_successive_generations": 4.473,
+      "learning_fit::orders::release_only_confirmed_orders": 19.305
+    },
+    "passed": 335,
+    "skipped": 6,
+    "test_seconds": 24.124,
+    "total_seconds": 33.787,
+    "log_sha256": "1710c836b8a7db37aa70222d33c7e83f36a469d337b946591cc10af7038040bf"
+  },
+  "rejected_attempt": {
+    "passed": 334,
+    "failed": 1,
+    "skipped": 6,
+    "acknowledged": 31,
+    "order_list_released": false,
+    "reason": "64-record limit in the test host. A framework retry did not obtain another sequence.",
+    "log_sha256": "9d16df01e244e084adc22ca30fdc811d4f455ec01cab15e53602dfe136e60226"
+  }
+}
