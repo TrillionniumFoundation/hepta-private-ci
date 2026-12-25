@@ -32,6 +32,8 @@ python3 -B "$lab/replay.py" "$work/Hepta" "$work/Datasets" "$work/first"
 
 第五份 HIA 模块单独在[连续资格迹与离散误差实验](ELIGIBILITY.md)中构建，使用另一组十份公开序列。其复算指令另跑 5 项回归测试并检查全部参数的连续导数、原界反例、两个修正界、A/B 选择、C 计分和事后上限。CUDA 按该页选项执行或明确跳过。
 
+独立的[七项组合研究](FACTORIAL.md)复用首轮构建产物，用新四个来源跑 5 项机制测试及 1,088 个交付对照。[共享预算](SHARED.md)和[批量交付](BATCH.md)再分别构建 shared_credit、read_batch 与展开版本 read_special。时间实验调用与批量实验的两个导出版本需分开加载。
+
 ## 2　Rust 联合候选
 
 原工作区的 [Rust 工具链](../../codex-rs/rust-toolchain.toml) 为 1.96.0，使用 just 和 cargo-nextest 0.9.154。需要完整的 Cargo 工作区、docs/modules、仓内工具及依赖要求的 V8 二进制和匹配的绑定。测试先构建真实 CLI，三个 native terminal capture 测例需要它。依赖下载和构建开销单独计量。
