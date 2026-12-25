@@ -36,6 +36,8 @@
 
 [HIA 累计分布更新](RESTART_CDF.md)在 372,032 个文本位置复现三种策略的首选，整数结果逐位匹配 C++。单次更新带调用与检查开销，目前明显慢于同布局的 C++。
 
+[扩大平滑范围](RESTART_GRID.md)后，18 个候选的片段后验与边界在 1,024 步 Shakespeare 上达到 2.417286 位，换成切线 2.417274 位。Austen 上相对普通平滑的改善很小。
+
 ## 可直接运行的视听改写网络
 
 [调用示例与权重](AV_BOUNDARY.md) · [寻址](ROLL_ADDRESS.md) · [逐位与整字节决策](ROLL_DECISION.md) · [配对矩阵的一次写入](ROLL_FISHER.md) · [目标位监督](ROLL_BITS.md) · [HIA 混合与按位回退](ROLL_MIX.md)

@@ -820,3 +820,10 @@ PYTHONPATH="$HEPTA_SOURCE:$PYTHONPATH" python -c 'from hepta.cli import hia_main
 python check_cdf.py --object "$out/online_cdf.o"
 (cd "$out" && python "$src/cdf_validation.py" "$out/online_cdf.o" "$out")
 ```
+
+重放平滑选择，逐项核验训练表、旧网格、每步新目标和预测指纹。第二条在已生成在线记录的目录中另存结果。
+
+```bash
+python check_restart_grid.py --root "$out"
+(cd "$out" && for k in tiny austen;do python "$src/restart_grid.py" "$out" "$k";done)
+```
