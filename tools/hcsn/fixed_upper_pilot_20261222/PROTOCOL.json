@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.hcsn.fixed-H.closed-loop.pilot-protocol.v1",
+  "status": "sealed_before_new_fitting",
+  "purpose": "New discrete-time HCSN architecture pilot; not a replay of unknown normalized request",
+  "prior_information": "Previous fixed-L and old-model head outcomes known; development already exposed",
+  "seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ],
+  "data": {
+    "archive": "tools/hcsn/reflected_network_20261221/RAW_RESULTS.zip",
+    "archive_sha256": "94472892e6683380c82bc417c800b60b46fc2dcfd6655386feb2acaa89803dcd",
+    "fit_member": "inputs/fit_inputs.bin",
+    "development_member": "inputs/development_inputs.bin",
+    "expected_counts": [
+      5999,
+      1495
+    ],
+    "fit_rows": {
+      "count": 128,
+      "formula": "(37*i+17)%5999"
+    },
+    "development_rows": {
+      "count": 256,
+      "formula": "(53*i+11)%1495"
+    },
+    "shape": [
+      8,
+      5
+    ],
+    "preprocessing": "exact stored f32 converted to f64; 8 original observations each advance one step; no repetition",
+    "development_use": "all fixed endpoints evaluated only after fitting; no selection"
+  },
+  "network": {
+    "cells": 3,
+    "bins": 16,
+    "delay_bins": 4,
+    "input_size": 5,
+    "relaxation": 5,
+    "physics": "unchanged FixedUpperModel defaults",
+    "initial_state": "fixed B3 reset deposit at beta(midpoint cost)",
+    "controller_state": "y dot active mass",
+    "features": "final 6 actual-boundary Call/Risk, cell-major",
+    "coupling": "cap*tanh(raw_coupling)",
+    "initialization": "default_parameters plus PCG64(seed) 0.15*standard_normal in sorted parameter-key order",
+    "head": "same RNG afterwards, shape(7,10), 0.05*standard_normal"
+  },
+  "standardization": {
+    "fit": "initial fit features only",
+    "formula": "(x-mean)/max(population_std,1e-4)",
+    "frozen_during_joint": true,
+    "intercept": true,
+    "reservoir": "own fit statistics"
+  },
+  "arms": [
+    "hcsn_initial",
+    "hcsn_frozen_ce_newton",
+    "hcsn_frozen_ridge",
+    "hcsn_joint_adam",
+    "matched_tanh_reservoir_ce_newton"
+  ],
+  "frozen_ce": {
+    "objective": "sum CE + .5*lambda*||W-W0||^2",
+    "lambda": 1,
+    "max_iterations": 30,
+    "stationarity_relative": 1e-10,
+    "armijo_c": 0.0001,
+    "shrink": 0.5,
+    "max_backtracks": 20,
+    "solver": "exact Hessian Cholesky"
+  },
+  "ridge": {
+    "objective": "onehot squared residual + ||W-W0||^2",
+    "lambda": 1,
+    "solver": "augmented np.linalg.lstsq"
+  },
+  "joint": {
+    "objective": "mean CE + .5/128*||head-head0||^2 + .05/128*||body-body0||^2",
+    "updates": 60,
+    "batch_size": 16,
+    "order": "independent PCG64(seed+20000) permutation per epoch; cycle through128",
+    "head_lr": 0.03,
+    "controller_lr": 0.01,
+    "adam_beta": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-8,
+    "global_gradient_clip_l2": 5,
+    "selection": "fixed last update",
+    "trace": "all parameter/gradient states and batch losses"
+  },
+  "reservoir": {
+    "dimension": 6,
+    "B": "Normal(0,1/sqrt(5)), PCG64(seed+10000)",
+    "update": "r=.5*r+.5*tanh(B@u+.2*r)",
+    "initial": "zeros",
+    "head": "same head0 and frozen CE objective"
+  },
+  "recording": {
+    "retain": "all arms/seeds/endpoints/logits/head weights/joint full trajectory/input identities/residual extrema/work counts",
+    "timing": "separate features, optimization, evaluation; process wall and CPU",
+    "failures": "retain partial trace and exception; no silent retries"
+  },
+  "limits": {
+    "per_seed_wall_seconds": 600,
+    "packaging_reserve_seconds": 45,
+    "artifacts_bytes": 16777216,
+    "blas_threads": 1,
+    "route": "task-owned Colab CPU public data profile"
+  },
+  "interpretation": [
+    "development-only, no independent test",
+    "fixed head vs joint different trainable spaces",
+    "reservoir matches feature dimension, not dynamics",
+    "no time-to-quality or energy superiority conclusion from fixed-budget pilot"
+  ]
+}

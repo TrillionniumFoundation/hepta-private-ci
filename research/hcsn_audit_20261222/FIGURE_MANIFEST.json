@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "research_date": "2026-12-22",
+  "scope": "scalar stationary reference; no training or performance experiment",
+  "risk_semantics": "discounted source observable, not default probability",
+  "inputs": [
+    {
+      "path": "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py",
+      "sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+    },
+    {
+      "path": "research/hcsn_audit_20261222/plot_fixed_upper.py",
+      "sha256": "e11a37b62b1f01f307af402987e381dc45c2bcd4fcede5579d2dab0261a78821"
+    }
+  ],
+  "physical_parameters": {
+    "mu": -0.5,
+    "diffusion": 0.03125,
+    "discount": 0.5,
+    "reward": 1.0,
+    "delay": 0.1,
+    "upper": 1.75,
+    "reset": 0.2
+  },
+  "sampling": {
+    "choice_rule": "fixed declared constants, without parameter selection",
+    "positive_cost_range": [
+      0.01,
+      3.0
+    ],
+    "cost_grid": "geometric",
+    "cost_points": 201,
+    "field_costs": [
+      0.05,
+      0.2,
+      0.8
+    ],
+    "field_boundaries": [
+      -0.0478014330288388,
+      -0.2793896738555802,
+      -0.844183015367999
+    ],
+    "physical_x_range": [
+      -1.5,
+      1.75
+    ],
+    "field_points": 401,
+    "difference_points": 17,
+    "difference_scheme": "centered on separately solved boundaries",
+    "difference_relative_step": 1e-05
+  },
+  "figure_sampling_diagnostic": {
+    "maximum_derivative_relative_discrepancy": 1.1370106651478402e-10
+  },
+  "inverse_backend": "public FixedUpperModel.solve_cost with unchanged physical-cost acceptance checks",
+  "render": {
+    "size_inches": [
+      14.5,
+      5.3
+    ],
+    "png_dpi": 220
+  },
+  "software": {
+    "python": "3.12.16",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0"
+  },
+  "outputs": [
+    {
+      "path": "research/hcsn_audit_20261222/fixed_upper_stationary_operators.png",
+      "bytes": 355778,
+      "sha256": "210fec89b07533528abe05ab0eff765fb16ddb30c8a94fe9183299fa25c4e8bd"
+    },
+    {
+      "path": "research/hcsn_audit_20261222/fixed_upper_stationary_operators.svg",
+      "bytes": 147665,
+      "sha256": "1d926cc379e2426265be814cf3a32d0b5f3aaa155941cb28daaa5090eeaec8c2"
+    }
+  ]
+}

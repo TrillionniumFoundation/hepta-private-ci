@@ -1,0 +1,147 @@
+{
+  "dual_lower_bound_valid": true,
+  "exact": {
+    "actual_point_norm_squared": "45635421608216258453881315393537/40564819207303340847894502572032",
+    "all_rows_checked": 8,
+    "complementarity": "6755399441055745/40564819207303340847894502572032",
+    "dual_lower_bound": "172400481631039198603551635931133/162259276829213363391578010288128",
+    "dual_nonnegative": true,
+    "exact_linear_feasible": true,
+    "exact_operations": 132,
+    "gap": "27021597764222981/162259276829213363391578010288128",
+    "gap_identity": true,
+    "maximum_fraction_bits": 108,
+    "minimum_slack": "0",
+    "objective": "86200240815519612812574700077057/81129638414606681695789005144064",
+    "radius_reference_norm_squared": "21/4",
+    "stationarity_cost": "1/162259276829213363391578010288128",
+    "violated_indices": [],
+    "zero_feasible": true
+  },
+  "feasible_primal_upper_bound_valid": true,
+  "float_close_to_independent_optimum": true,
+  "independent_oracle": {
+    "counts": {
+      "infeasible": 15,
+      "kkt": 2,
+      "negative_dual": 53,
+      "singular": 23,
+      "subsets": 93
+    },
+    "maximum_fraction_bits": 6,
+    "objective": "17/16",
+    "operations": 8042,
+    "point": [
+      "-1",
+      "1/4",
+      "1/4"
+    ]
+  },
+  "maximum_coordinate_error": "1/9007199254740992",
+  "name": "grid_n3_v4",
+  "problem": {
+    "bounds": [
+      "-2/2",
+      "-2/2",
+      "-3/2",
+      "-1/2",
+      "-1/2",
+      "-3/2",
+      "-1/2",
+      "-2/2"
+    ],
+    "matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        -1
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        1
+      ]
+    ],
+    "name": "grid_n3_v4",
+    "reference": [
+      "-4/2",
+      "2/2",
+      "-1/2"
+    ]
+  },
+  "proposal": {
+    "active_indices": [
+      7,
+      0
+    ],
+    "exact_feasibility_claimed": false,
+    "model_quality_claimed": false,
+    "multipliers": [
+      "0x1.8000000000001p-1",
+      "0x1.ffffffffffff8p-3"
+    ],
+    "point": [
+      "-0x1.0000000000000p+0",
+      "0x1.ffffffffffffcp-3",
+      "0x1.0000000000002p-2"
+    ],
+    "status": "FLOAT_TOLERANCE_REACHED",
+    "trace": [
+      {
+        "full": true,
+        "query": 1,
+        "removed": null,
+        "row": 7,
+        "step": "0x1.aaaaaaaaaaaabp-1"
+      },
+      {
+        "full": true,
+        "query": 2,
+        "removed": null,
+        "row": 0,
+        "step": "0x1.ffffffffffff8p-3"
+      }
+    ],
+    "work": {
+      "full_steps": 2,
+      "linear_solves": 1,
+      "maximum_active_rows": 2,
+      "partial_steps": 0,
+      "qr_factorizations": 1,
+      "queries": 3,
+      "row_fetches": 2,
+      "singular_value_checks": 1,
+      "updates": 2
+    }
+  }
+}

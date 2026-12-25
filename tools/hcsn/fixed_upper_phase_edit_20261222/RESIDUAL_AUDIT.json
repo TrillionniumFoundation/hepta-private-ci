@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.hcsn.phase-edit.complete-residual-audit.v1",
+  "status": "passed",
+  "input_qualification": {
+    "filename": "QUALIFICATION.json",
+    "sha256": "b780769f0ac422d37e1bd5793b26db70c336aa37ef2877d8067fa34cc738c5c3"
+  },
+  "input_tensors": {
+    "filename": "QUALIFICATION.npz",
+    "sha256": "8bf37d19c23552e51f0a8bd077a85367e1e21781428d372e1b84a419343dd5d0"
+  },
+  "script_sha256": "1451cf0aa73a5e86c63f67e24a5d6d24312a1a4f6f38510f6acb2f6598adbb91",
+  "sources_sha256": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_phase_20261222/phase.py": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00",
+    "fixed_upper_phase_edit_20261222/implicit.py": "c0cb84240be3e8ed034b4f48db1b6a82259f648c0097b2d744f230c570051e2f",
+    "fixed_upper_phase_edit_20261222/edit.py": "58ee98d5f7e9ac9361f7637bcce89634fc343f3fa920f5e4659a7401a1a1fd50",
+    "fixed_upper_phase_edit_20261222/qualify.py": "b2200d66357fabd79018d674265fe5e9bdc59837abb597bdfac19585e617c6dd"
+  },
+  "verified_input_arrays": 27,
+  "anchors": 24,
+  "maxima": {
+    "bounds": 1.9106129186552584e-07,
+    "errors": 1.843861689998505e-07,
+    "actual_scalar": 5.551115123125783e-17,
+    "target_scalar": 1.1102230246251565e-16,
+    "actual_recovery": 2.7755575615628914e-17,
+    "target_recovery": 2.7755575615628914e-17
+  },
+  "maximum_error_minus_complete_bound": -1.5167083620388187e-12,
+  "declared_binary64_comparison_slack": 2e-12,
+  "work": {
+    "root_solver_calls": 0,
+    "neural_vjp_calls": 0,
+    "parameter_updates": 0,
+    "channel_evaluations": 144
+  },
+  "wall_seconds": 0.004933902993798256,
+  "utc_finished": "2026-12-23T03:56:12.965194+00:00",
+  "interpretation": [
+    "includes actual and target scalar/recovery residuals",
+    "additive audit of retained numerical anchors; original evidence unchanged",
+    "binary64 residual and lower-bound arithmetic is not an outward interval certificate"
+  ],
+  "tensor_artifact": {
+    "filename": "RESIDUAL_AUDIT.npz",
+    "sha256": "047813c857f7ad6b0136934fe960b65c7c1107ef088db1b04f01edeaf50d6938"
+  }
+}

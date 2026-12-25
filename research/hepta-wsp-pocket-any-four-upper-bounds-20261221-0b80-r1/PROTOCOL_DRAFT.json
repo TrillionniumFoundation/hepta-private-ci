@@ -1,0 +1,201 @@
+{
+  "binary_format": {
+    "index_in": "DETAILED_BOUNDS.private.json",
+    "no_header": true,
+    "order": "frozen witness order; target option then competitor; coordinate0..767",
+    "parts": [
+      {
+        "bytes": 72,
+        "meaning": "exact preactivation",
+        "scale": "2^-298",
+        "type": "signed little-endian integer"
+      },
+      {
+        "bytes": 50,
+        "meaning": "outward GELU lower",
+        "scale": "2^-128",
+        "type": "signed little-endian integer"
+      },
+      {
+        "bytes": 50,
+        "meaning": "outward GELU upper",
+        "scale": "2^-128",
+        "type": "signed little-endian integer"
+      }
+    ],
+    "record_bytes": 172,
+    "records": 47616
+  },
+  "budgets": {
+    "address_space_limit_bytes": 536870912,
+    "aggregate_output_bytes": 26214400,
+    "cpu_quota_percent": 100,
+    "cpu_seconds": 60,
+    "manifest_bytes": 65536,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "open_file_limit": 64,
+    "per_file_size_limit_bytes": 8388608,
+    "result_bytes": 8388608,
+    "supervisor_timeout_seconds": 120,
+    "wall_seconds": 90
+  },
+  "claim_scope": "Original exposed train32,31 fixed necessary competitors; complete ideal real-GELU graph at exact F32 parent word anchors; any\u22644 effective W1 rows plus W3, or explicit fixed-four/all-row relaxations; fixed current ACT; same nominal parent-centred layer/global budgets. Not all F32 admissions, not every unmerged LoRA factor realization, not deployed calibration, ACT protection, fresh generalization, trading gain, or whole-model impossibility.",
+  "cost_accounting": "RESULT retains analysis/anchor-writing observation before final JSON. A second terminal observation after all artifact fsync is written to preserved stdout, with analysis+finalization CPU/wall/maxRSS and aggregate bytes. Watchdog remains active through its stdout flush. Durable status+exit0 required for event completion; output bytes capped at25MiB in aggregate,8MiB per main file and64KiB manifest.",
+  "dependencies": {
+    "input_archive_sha256": "034f2a540beb5dbdb33e18ba8d22952be502a86576ce343a5cb28b2a548bbc56",
+    "prior_joint_archive_sha256": "e22c127e813592adb4fd534fd589bb39e040c90370bf8abc3c7d3f852435671a",
+    "prior_joint_commit": "f28757d87c03daa9ca815c6c2e210703b26b0e4e",
+    "prior_joint_library_file_id": "libfile_fde3_f-c7e671c99f6c8191817636f4650f96ea_8da960a3c0b48191a74898256d846263",
+    "semantics_commit": "bf415833ae2fc2f9549a276121aed82483b87f17"
+  },
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "HIP_VISIBLE_DEVICES": "",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "ROCR_VISIBLE_DEVICES": ""
+  },
+  "executable": "/usr/bin/python3",
+  "execution_root": "/tmp/wsp0b80-pocket-any-four-upper-bound-v1",
+  "failure_policy": "Execute at most once only after root review and status-only freeze. Preserve source, arithmetic, input, resource or output failure; no automatic retry, extra options, additional rows, changed witness, more bins, changed constants, larger radius, new optimizer/model call or552 rerun.",
+  "family": {
+    "ACT": "Fixed original current ACT effective words, charged to the same parent-centred global budget.",
+    "W3": "Shared 1x768 effective W3, w=w_parent+e. Arbitrary effective changes relax LoRA parameterization, no new factors are produced.",
+    "capture_H_role": "Original current ROCm H is used solely to report interval-enclosed coordinate/option/pair anchor discrepancies. It is never substituted for full ideal-parent H.",
+    "full_ideal_hidden": "For ALL 768 coordinates use real GELU(A*x+b). The parent anchor uses A_parent for ALL coordinates. Bias and encoder/X are fixed.",
+    "nominal_real_budget": {
+      "center": "original parent",
+      "global_relative": "1/400",
+      "per_layer_relative": "1/200",
+      "unchanged_from_prior_event": true
+    },
+    "parent": "Original full F32 norm-reference words decoded exactly, not approximate F64 effective matrices or real BA products.",
+    "prior_mixed_graph_role": "Prior saved fixed-four bounds are reference values and frozen witness selection. New fixed-four/any-four/all-row profiles share the new FULL ideal graph. Do not attribute old-to-new mixed/full differences solely to row selection.",
+    "protection": "ACT40 output protection is relaxed, not evaluated or promised.",
+    "raw_only": "Bounds constrain raw PRICE logits/top1, not the probability-affine V3 calibrated stack or trading value.",
+    "support": "A=A_parent+D; support of nonzero rows of D is fixed0..3, any set of at most4 rows, or all768, depending only on named analytic relaxation."
+  },
+  "fixed_algorithm": {
+    "GELU_L_denominator": 100,
+    "GELU_L_numerator": 113,
+    "Machin_atan_terms": 32,
+    "Taylor_even_degree": 32,
+    "Taylor_odd_degree": 33,
+    "full_parent_hidden_width": 768,
+    "grid_bits": 12,
+    "options_per_selected_row": 2,
+    "original_mask_for_reused_anchors": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "selected_wrong_rows": 31,
+    "sqrt_fractional_bits": 128,
+    "support_profiles": [
+      "fixed_rows_0_3",
+      "any_at_most_four_rows",
+      "all_768_rows_relaxation"
+    ],
+    "t_radius_bins": 64,
+    "training_rows": 32
+  },
+  "fixed_decision_rule": "For each named support profile, U<0 excludes correct top1 for the frozen competitor; U=0 excludes only if competitor<target. Otherwise unresolved. The reported32 top1 upper count subtracts only excluded wrong rows; unexamined row7 remains potentially correct.",
+  "host": "pocket4",
+  "idempotency_key": "wsp0b80-pocket-any-four-upper-bound-actual-v1",
+  "input_bytes": 6496285,
+  "input_bytes_definition": "53 original content files, excluding the separately hashed 7248-byte INPUT_MANIFEST.json. Includes only original PRICE32 numeric X/H/logits plus full parent/current three-layer weights and fixed source/receipt metadata. No 480 tensors.",
+  "input_files": 53,
+  "input_manifest_sha256": "6ce8c365abe294f6fb2593299d01d14c743030e423eb08f293165ba7f03ba755",
+  "input_root": "/tmp/wsp0b80-pocket-joint-bound-preparation-v1/inputs",
+  "old_budget_sha256": "ce8b8148bcf66153e24dd474967c1958b1a17735564e310bfc84e107460c3a57",
+  "old_noop_sha256": "eb06d6f229d4d2821faa7701bcaffa155f5bb3eabaf07116b11e3e59da2c914f",
+  "output_directory": "/tmp/wsp0b80-pocket-any-four-upper-bound-v1/output",
+  "output_files": [
+    "RESULT.json",
+    "DETAILED_BOUNDS.private.json",
+    "PARENT_ANCHORS.private.bin",
+    "OUTPUT_MANIFEST.json",
+    "durable original stdout/stderr and launch/status metadata"
+  ],
+  "planned_counts": {
+    "analytic_preactivation_dots": 47368,
+    "analytic_preactivation_scalar_products": 36378624,
+    "analytic_scalar_GELU_enclosures": 47368,
+    "anchor_binary_bytes": 8189952,
+    "distinct_GELU_grid_knots_upper_bound": 16384,
+    "failed552_output_reads": 0,
+    "fixed_bin_upper_bound_evaluations_upper_bound": 5952,
+    "full_layer_budget_checks": 3,
+    "historical480_tensor_reads": 0,
+    "new_SVD": 0,
+    "new_candidate": 0,
+    "new_encoder": 0,
+    "new_fit": 0,
+    "new_model_runtime_forward": 0,
+    "profile_pair_upper_bounds": 93,
+    "reused_X_pair_C_coefficients": 31,
+    "reused_prior_parent_anchor_intervals": 248,
+    "selected_pairs": 31,
+    "stored_full_parent_anchor_intervals": 47616,
+    "support_profiles": 3,
+    "support_threshold_bins_upper_bound": 1984
+  },
+  "prior_bytes": 1448435,
+  "prior_bytes_definition": "The five immutable prior/selection files listed in prior_event_files; distinct from original53 input bytes.",
+  "prior_event_files": [
+    {
+      "bytes": 26780,
+      "name": "joint_upper_bound.original.py",
+      "sha256": "90d9ca102d9c3c220d73ea9db20a455e753382b777e7f35908ddb36572e64e5b"
+    },
+    {
+      "bytes": 6758,
+      "name": "PROTOCOL_FROZEN.original.json",
+      "sha256": "0be8c43d38e884c34eba267b7c42465675db105ddfc452f9d35aac80342f3e94"
+    },
+    {
+      "bytes": 2442,
+      "name": "RESULT.original.json",
+      "sha256": "29ca208a499f2a39af1e549e6063cfb9e6afa1a318513944afbc70e7e75381d7"
+    },
+    {
+      "bytes": 1404262,
+      "name": "DETAILED_BOUNDS.original.json",
+      "sha256": "431862e2cc0e434f6de06d0126c73dff9b52cb685d3b640a8813c5ebaeb2981c"
+    },
+    {
+      "bytes": 8193,
+      "name": "PRIOR_WITNESS_SELECTION.json",
+      "sha256": "252fa5b1b7f30a97a18adc6200accb90571edf1df9f4d495f346af50e3249747"
+    }
+  ],
+  "prior_event_root": "/tmp/wsp0b80-pocket-any-four-upper-bound-v1/prior",
+  "prior_files": 5,
+  "purpose": "One bounded zero-fit necessary reachability calculation over any four W1 rows, with fixed-mask and all-row relaxations on the same full ideal parent graph. No science execution has occurred in this draft.",
+  "python_flags": [
+    "-S"
+  ],
+  "resource_planning": "Same 60 CPU-second/90 wall-second/512MiB cap as prior event. No runtime benchmark or pilot execution was used to set the cap. There is no guarantee of completion; retain a resource failure and do not rerun automatically.",
+  "review_status": {
+    "mathematics": "HIA static source/math review found no arithmetic/threshold issue. Requested finalization watchdog and terminal cost closure, now implemented without science execution.",
+    "science_runs": 0,
+    "source": "AST parsed only; no import/execution of the draft module"
+  },
+  "runtime_error_rule": "For a future candidate, full actual hidden-difference error norm eta and unmerged readout residual sigma would give actual margin <= U+(||w_parent||+r3)*eta+sigma, under a common graph and admissible nominal budget. Fixed current-versus-parent discrepancies include parameter changes and are not uniform future error bounds.",
+  "schema": "hepta-pocket-train32-any-four-W1-full-ideal-upper-bound-v1",
+  "selection": {
+    "common_support": "Each pair is separately relaxed; passing every pair does not establish a single shared support or joint feasibility.",
+    "rule": "One already saved strongest negative witness_competitor per originally wrong row, 31 pairs. Row7 was already correct and receives no new analytic evaluation. No adaptive witness replacement.",
+    "scope": "original exposed PRICE train32 only",
+    "selection_source": "prior/PRIOR_WITNESS_SELECTION.json",
+    "support_ordering": "top-k exact parent W3 squared words, with index tie break; used as a universal upper bound, not a claimed optimal circuit or candidate."
+  },
+  "source_sha256": "fab31cef01a650964444958bacb7913cc21cab9c2ac4afd8e6a8de311006d81e",
+  "status": "DRAFT_REQUIRES_ROOT_SOURCE_AND_PROTOCOL_REVIEW",
+  "support_mass_rule": "For B_k>0, a_S >= max(0, -(M+hi*D)/B_k-hi) is necessary. B_k=0 with base<0 excludes that bin; B_k=0 with base>=0 contributes threshold0. Take minimum across nonempty bins. Exact top-k squared mass strictly below threshold squared excludes k and fewer. Equality is not strengthened. Threshold0 gives no positive support requirement; a_S=0 does not imply D=0. No feasible support claim.",
+  "wall_guard_scope": "The 90-second Python watchdog begins after protocol/source/resource checks, before output-directory creation, and stays active through analytic computation, all artifact writes/fsync and terminal stdout flush. Durable supervisor120s additionally covers process setup and teardown; do not call its total wall a90s measurement."
+}
