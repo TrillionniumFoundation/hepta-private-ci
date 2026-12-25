@@ -1,0 +1,80 @@
+{
+  "schema": "ndu.worker-cache-rules-isolation.request-template.v3",
+  "status": "not_dispatchable_until_Root_fills_actual_AUTH_SHA_and_source_publication",
+  "key": "ndu-worker-v9-cache-isolation-282018167c22-v3",
+  "source_freeze": {
+    "bytes": 281,
+    "sha256": "eb61b1f132e698a26702b87cfbd06d3979291a23d4b715072ca224280311d617"
+  },
+  "execution": {
+    "executable": "/usr/bin/python3.14",
+    "argv": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/source_v3/isolate_cache.py",
+      "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/AUTH_v3.json",
+      "ROOT_ACTUAL_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1",
+    "stdin": ""
+  },
+  "limits": {
+    "H_seconds": 120,
+    "RSS_bytes": 268435456,
+    "CPU_percent": 100,
+    "source_work_seconds": 90,
+    "source_final_seconds": 110,
+    "read_requested_bytes": 536870912,
+    "write_requested_bytes": 167772160
+  },
+  "authority_requirements": {
+    "actual_AUTH": null,
+    "source_publication": null,
+    "known_H_inventory_complete": null,
+    "root_only_known_dispatcher": null,
+    "shared_inode_effect_ack": null,
+    "external_writer_exclusion": null,
+    "required_known_receipts": [
+      {
+        "job_id": "1a2adadcc24-d253-27436",
+        "request_digest": "ef7dfcd9ad402ca29e46e563e63110da0bf4426acab643b896707cf40466be0f",
+        "exit_code": 0
+      },
+      {
+        "job_id": "1a2add19e00-d253-27838",
+        "request_digest": "a4bd694375c7979e1b7fa7c7479592ba77c04923fae08fd127b246eec52c3914",
+        "exit_code": 1
+      },
+      {
+        "job_id": "1a2add65f7e-d253-278b6",
+        "request_digest": "d406d2135bdc21a8e839121a3a2a152608d10c12aebac46a445f0ea1bfdfb008",
+        "exit_code": 0
+      }
+    ]
+  },
+  "outputs": [
+    "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/repair_v3/JOURNAL.jsonl",
+    "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/repair_v3/RESULT.json",
+    "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/repair_v3/MANIFEST.json"
+  ],
+  "original_streams": "Root retains complete stdout and stderr including admission failure before output ownership; actual H integer exit/complete/durable/terminal/EOF are independent evidence.",
+  "dispatch_once": true,
+  "automatic_retry": false,
+  "replay_after_partial_namespace_change": false,
+  "success_conditions": [
+    "actual H integer exit 0 and complete/durable/terminal plus both EOF",
+    "RESULT passed true with phase complete and no first/cleanup error",
+    "three new distinct inodes, exact two aliases each; old nlink 11 and old SHA unchanged",
+    "journal records fully fsynced and complete source/input identity tail; all three output files fully received"
+  ],
+  "not_claimed": [
+    "global writer exclusion",
+    "unknown alias names or payload mutation",
+    "a new worker compiler/runtime epoch",
+    "Cargo or the 40 worker cases passing"
+  ],
+  "actual_request": null,
+  "actual_H": null,
+  "actual_result": null
+}
