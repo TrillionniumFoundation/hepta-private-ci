@@ -239,3 +239,164 @@ async fn revalidation_preserves_real_owner_drift_order_without_appending_before_
     assert_owner_decisions(&reopened, &access, &original).await;
     reopened.close().await;
 }
+
+#[test]
+fn kg_native_boundary_mapping_preserves_existing_corruption_messages() {
+    use codex_hepta_kg::KnowledgeGenerationErrorV2;
+
+    for context in [
+        "canonical hepta-kg V2 generation rejected SQLite projection",
+        "canonical hepta-kg V2 publication rejected SQLite projection",
+        "persisted KG generation failed canonical V2 validation",
+        "persisted KG generation failed canonical V2 query",
+        "KG current projection `agent_private` publication receipt failed canonical reconstruction",
+    ] {
+        let error = CognitiveStoreError::from_knowledge_generation(
+            KnowledgeGenerationErrorV2::NativeBoundary,
+            context,
+        );
+        assert!(matches!(
+            error,
+            CognitiveStoreError::NativeBoundary(message)
+                if message == format!("{context}: NativeBoundary"),
+        ));
+        for error in [
+            KnowledgeGenerationErrorV2::EmptyDigest("source_snapshot"),
+            KnowledgeGenerationErrorV2::DigestMismatch("generation"),
+            KnowledgeGenerationErrorV2::InvalidValidityWindow,
+            KnowledgeGenerationErrorV2::InvalidQueryLimit,
+            KnowledgeGenerationErrorV2::InvalidPredecessor,
+            KnowledgeGenerationErrorV2::AuthorityGranted,
+        ] {
+            let expected = format!("{context}: {error}");
+            assert!(matches!(
+                CognitiveStoreError::from_knowledge_generation(error, context),
+                CognitiveStoreError::Corrupt(message) if message == expected,
+            ));
+        }
+    }
+}
+
+async fn kg_publication_counts(store: &CognitiveStore) -> (i64, i64, i64, i64, i64, i64) {
+    sqlx::query_as(
+        "SELECT (SELECT COUNT(*) FROM kg_revision_entities),
+                (SELECT COUNT(*) FROM kg_revision_relations),
+                (SELECT COUNT(*) FROM kg_projection_generation_receipts),
+                (SELECT COUNT(*) FROM kg_projection_generation_semantics),
+                (SELECT COUNT(*) FROM kg_projection_generation_storage),
+                (SELECT COALESCE(SUM(generation), 0) FROM kg_projection)",
+    )
+    .fetch_one(&store.pool)
+    .await
+    .expect("read the original owner's KG publication rows")
+}
+
+#[tokio::test]
+async fn mapped_kg_failure_rolls_back_staged_owner_write_and_next_request_succeeds() {
+    use codex_hepta_kg::KnowledgeGenerationErrorV2;
+
+    let temp = TempDir::new().expect("temp dir");
+    let owner = agent_id(49);
+    let layout = layout(&temp, &owner);
+    let access = CognitiveAccess::agent_private(owner);
+    let store = CognitiveStore::open(&layout).await.expect("original owner");
+    let content = "Alpha causes Beta.";
+    let source = source(CognitiveScope::AgentPrivate, "kg-boundary-source", content);
+    let draft = MemoryDraft {
+        stable_key: "kg-boundary-memory".to_string(),
+        revision: MemoryRevisionDraft {
+            scope: CognitiveScope::AgentPrivate,
+            content: content.to_string(),
+            verification: MemoryVerification::Verified,
+            lifecycle: MemoryLifecycleState::Active,
+            valid_from_unix_seconds: 100,
+            valid_to_unix_seconds: None,
+            citations: Vec::new(),
+        },
+    };
+    let facts = KgFactSetDraft {
+        entities: ["alpha", "beta"]
+            .into_iter()
+            .map(|key| crate::KgEntityFactDraft {
+                key: key.to_string(),
+                entity_type: "concept".to_string(),
+                label: if key == "alpha" { "Alpha" } else { "Beta" }.to_string(),
+            })
+            .collect(),
+        relations: vec![crate::KgRelationFactDraft {
+            key: "alpha-causes-beta".to_string(),
+            from_entity_key: "alpha".to_string(),
+            to_entity_key: "beta".to_string(),
+            relation: crate::KgRelationSemanticV1::Causes.relation().to_string(),
+        }],
+    };
+
+    // Construct the public KG error at the shared conversion boundary. This
+    // tests real owner rollback, not a cross-crate native fault-injection seam.
+    let failed: Result<(), CognitiveStoreError> = async {
+        let mut transaction = store
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(crate::cognitive_store::unavailable)?;
+        store
+            .remember_with_kg_tx(&mut transaction, &access, &source, &draft, &facts)
+            .await?;
+        Err(CognitiveStoreError::from_knowledge_generation(
+            KnowledgeGenerationErrorV2::NativeBoundary,
+            "canonical hepta-kg V2 publication rejected SQLite projection",
+        ))
+    }
+    .await;
+    assert!(matches!(
+        failed,
+        Err(CognitiveStoreError::NativeBoundary(_))
+    ));
+    assert_eq!(immutable_row_counts(&store).await, (0, 0, 0, 0));
+    assert_eq!(kg_publication_counts(&store).await, (0, 0, 0, 0, 0, 0));
+
+    let receipt = store
+        .remember_with_kg(&access, &source, &draft, &facts)
+        .await
+        .expect("the next explicit request commits once");
+    assert_eq!(receipt.memory.id.revision, 1);
+    assert_eq!(receipt.projection.generation.get(), 1);
+    assert_eq!(immutable_row_counts(&store).await, (1, 1, 1, 1));
+    assert_eq!(kg_publication_counts(&store).await, (2, 1, 1, 1, 1, 1));
+    assert!(matches!(
+        store
+            .remember_with_kg(&access, &source, &draft, &facts)
+            .await,
+        Err(CognitiveStoreError::Conflict(_)),
+    ));
+    assert_eq!(immutable_row_counts(&store).await, (1, 1, 1, 1));
+    assert_eq!(kg_publication_counts(&store).await, (2, 1, 1, 1, 1, 1));
+
+    let request = crate::RetrievalRequest::new("Alpha", 200);
+    let original = store
+        .observe_memory_retrieval(&access, &request)
+        .await
+        .expect("a healthy public KG retrieval follows the mapped failure");
+    assert_eq!(
+        original
+            .channels()
+            .iter()
+            .find(|row| row.channel == super::RetrievalChannel::Causal)
+            .expect("the real typed KG channel")
+            .candidate_count,
+        1,
+    );
+    store.close().await;
+
+    let reopened = CognitiveStore::open(&layout)
+        .await
+        .expect("the original integrity-checking reopen remains usable");
+    let recovered = reopened
+        .observe_memory_retrieval(&access, &request)
+        .await
+        .expect("the next read after reopen");
+    assert_eq!(recovered, original);
+    assert_eq!(immutable_row_counts(&reopened).await, (1, 1, 1, 1));
+    assert_eq!(kg_publication_counts(&reopened).await, (2, 1, 1, 1, 1, 1));
+    reopened.close().await;
+}

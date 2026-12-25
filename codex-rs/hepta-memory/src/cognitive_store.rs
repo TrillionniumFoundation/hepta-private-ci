@@ -11,6 +11,7 @@ use std::time::UNIX_EPOCH;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
+use codex_hepta_kg::KnowledgeGenerationErrorV2;
 use codex_hepta_kg::publish_generation;
 use codex_hepta_paths::HeptaAgentLayout;
 use codex_state::SqliteConfig;
@@ -219,6 +220,19 @@ pub enum CognitiveStoreError {
     Unavailable(String),
     #[error("cognitive native execution failed integrity validation: {0}")]
     NativeBoundary(String),
+}
+
+impl CognitiveStoreError {
+    pub(crate) fn from_knowledge_generation(
+        error: KnowledgeGenerationErrorV2,
+        context: impl std::fmt::Display,
+    ) -> Self {
+        let message = format!("{context}: {error}");
+        match error {
+            KnowledgeGenerationErrorV2::NativeBoundary => Self::NativeBoundary(message),
+            _ => Self::Corrupt(message),
+        }
+    }
 }
 
 #[derive(Clone)]
@@ -1471,9 +1485,12 @@ async fn verify_current_projection_contents(
                 };
                 let publication =
                     publish_generation(predecessor.as_ref(), &canonical).map_err(|error| {
-                        CognitiveStoreError::Corrupt(format!(
-                            "KG current projection `{projection_scope}` publication receipt failed canonical reconstruction: {error}"
-                        ))
+                        CognitiveStoreError::from_knowledge_generation(
+                            error,
+                            format_args!(
+                                "KG current projection `{projection_scope}` publication receipt failed canonical reconstruction"
+                            ),
+                        )
                     })?;
                 if publication_sha256 != publication.publication_digest.to_string() {
                     return Err(CognitiveStoreError::Corrupt(format!(

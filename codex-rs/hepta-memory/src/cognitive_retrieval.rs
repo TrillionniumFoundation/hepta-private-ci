@@ -879,9 +879,10 @@ impl CognitiveStore {
                     .await?;
                     let verified =
                         VerifiedKnowledgeGenerationV2::new(generation).map_err(|error| {
-                            CognitiveStoreError::Corrupt(format!(
-                                "persisted KG generation failed canonical V2 validation: {error}"
-                            ))
+                            CognitiveStoreError::from_knowledge_generation(
+                                error,
+                                "persisted KG generation failed canonical V2 validation",
+                            )
                         })?;
                     entry.insert(RetrievalGeneration {
                         verified,
@@ -950,9 +951,10 @@ impl CognitiveStore {
                     })?,
                 })
                 .map_err(|error| {
-                    CognitiveStoreError::Corrupt(format!(
-                        "persisted KG generation failed canonical V2 query: {error}"
-                    ))
+                    CognitiveStoreError::from_knowledge_generation(
+                        error,
+                        "persisted KG generation failed canonical V2 query",
+                    )
                 })?;
             if query_result.omitted_count != 0 {
                 limit = RetrievalLimitObservation::LimitReached;
