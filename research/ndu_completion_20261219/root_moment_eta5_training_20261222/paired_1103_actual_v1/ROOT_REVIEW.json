@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.root.paired1103.actual-review.v1",
+  "user_date": "2026-12-22",
+  "actual_H": {
+    "id": "1a2ac306ec3-d253-24698",
+    "request_digest": "e2f97fe8c0c19d0fce0735c0a269ace6edeb6d1750f2f52eefd3e9bd45ac808d",
+    "terminal": {
+      "at_unix_ms": 1798185214320,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2ac306ec3-d253-24698",
+      "launch_nonce": "dcfb98eb9128ba9da693d383db7137da",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 68,
+          "stored": 68
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "actual_fresh_fits": 2,
+  "completed_optimizer_updates": 1200,
+  "updates_each": 600,
+  "batch_size": 64,
+  "shared_batch_sha256": "a2e6554ac42e14a717424757aa9cdae593bdb6251eb8a1beca990f10a25dab32",
+  "initial_parameter_identity_equal": true,
+  "source_inputs_before_passed": true,
+  "source_inputs_runtime_after_passed": true,
+  "elapsed_seconds": 27.83956544008106,
+  "root_model_exports_full_received": [
+    {
+      "original_relative_path": "mean_utility/1103_joint/actor.npz",
+      "name": "mean_utility__1103_joint__actor.npz.part001.b64",
+      "path": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/paired_1103_actual_v1/models/mean_utility__1103_joint__actor.npz.part001.b64",
+      "offset": 0,
+      "bytes": 7161,
+      "sha256": "30c9e548976938276908b8dc0e1f2e7e273f59be3e6655d3c0b411d84477f821"
+    },
+    {
+      "original_relative_path": "mean_utility/1103_joint/generator.npz",
+      "name": "mean_utility__1103_joint__generator.npz.part001.b64",
+      "path": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/paired_1103_actual_v1/models/mean_utility__1103_joint__generator.npz.part001.b64",
+      "offset": 0,
+      "bytes": 112482,
+      "sha256": "60d441a453a9c68b4c5f5a9016c9cd64056f336a6d7e24110355024b6887caef"
+    },
+    {
+      "original_relative_path": "mean_utility/1103_joint/initial_actor.npz",
+      "name": "mean_utility__1103_joint__initial_actor.npz.part001.b64",
+      "path": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/paired_1103_actual_v1/models/mean_utility__1103_joint__initial_actor.npz.part001.b64",
+      "offset": 0,
+      "bytes": 7148,
+      "sha256": "60001b384fc77a3f03dd0178ccf31d37231353089f98b90d0b456fffa8a51c7f"
+    },
+    {
+      "original_relative_path": "mean_utility/1103_joint/initial_generator.npz",
+      "name": "mean_utility__1103_joint__initial_generator.npz.part001.b64",
+      "path": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/paired_1103_actual_v1/models/mean_utility__1103_joint__initial_generator.npz.part001.b64",
+      "offset": 0,
+      "bytes": 67932,
+      "sha256": "5bae5f9a1dcd4b8caf0aa53beb1e92b2308a798dcd771bcf06e44d501fe833ac"
+    },
+    {
+      "original_relative_path": "root_moment_eta5/1103_joint/actor.npz",
+      "name": "root_moment_eta5__1103_joint__actor.npz.part001.b64",
+      "path": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/paired_1103_actual_v1/models/root_moment_eta5__1103_joint__actor.npz.part001.b64",
+      "offset": 0,
+      "bytes": 7149,
+      "sha256": "f863bd7d0785acc540621bf77c323fd1cc0990462a2e3c187809c0bc4d71724c"
+    },
+    {
+      "original_relative_path": "root_moment_eta5/1103_joint/generator.npz",
+      "name": "root_moment_eta5__1103_joint__generator.npz.part001.b64",
+      "path": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/paired_1103_actual_v1/models/root_moment_eta5__1103_joint__generator.npz.part001.b64",
+      "offset": 0,
+      "bytes": 112435,
+      "sha256": "c2bc4ccf0b19bbf11fb706d0feb8343da522d5b3c21059c1fd41a01703cc5f32"
+    }
+  ],
+  "pair_result_original": {
+    "bytes": 31005,
+    "sha256": "b08287a6076dfcf6c6fab64258739c594b74ae4a09073b93295851dd4204a3ee",
+    "stored_as": "PAIR_RESULT.json.b64",
+    "encoding": "base64 of exact original pretty JSON bytes, no numeric reserialization"
+  },
+  "scope": "Fixed one-seed in-domain mean-vs-root-moment training comparison; ordinary binary64. Three-endpoint scoring is a separate later result. No physical q+ or external-domain acceptance is implied.",
+  "negative_results_preserved": true,
+  "full_fit_journal_optimizer_arrays_received": false,
+  "automatic_retry": false
+}
