@@ -1000,7 +1000,7 @@ def main():
     parser.add_argument("--native-elf-shared", type=Path,
                         help="explicit HIA shared linker; independent of producer, archive and naming")
     modes = parser.add_mutually_exclusive_group()
-    modes.add_argument("--consumer-mode", choices=("all", "default", "native"), default="all",
+    modes.add_argument("--consumer-mode", choices=("all", "default", "native"), default=None,
                        help="complete consumer mode; common source/build/ABI gates always run")
     modes.add_argument("--feature-mode", choices=("both", "default", "native"),
                        help="compatible owner mode selection; both runs complete default/native consumers")
@@ -1013,6 +1013,8 @@ def main():
     args = parser.parse_args()
     if args.feature_mode is not None:
         args.consumer_mode = "all" if args.feature_mode == "both" else args.feature_mode
+    elif args.consumer_mode is None:
+        args.consumer_mode = "all"
     repo = args.repo.resolve(strict=True)
     if args.list_oracles:
         print(json.dumps(git_oracles(repo), indent=2))

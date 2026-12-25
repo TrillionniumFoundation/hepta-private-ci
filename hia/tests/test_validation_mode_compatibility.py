@@ -38,8 +38,16 @@ class ConsumerModeCompatibilityTests(unittest.TestCase):
 
     def test_conflicting_and_invalid_cli_modes_fail_before_any_output_or_execution(self):
         options = [
-            ("--feature-mode", "both", "--consumer-mode", "all"),
-            ("--consumer-mode", "native", "--feature-mode", "default"),
+            ("--feature-mode", feature, "--consumer-mode", consumer)
+            for feature in ("both", "default", "native")
+            for consumer in ("all", "default", "native")
+        ]
+        options += [
+            ("--consumer-mode", consumer, "--feature-mode", feature)
+            for consumer in ("all", "default", "native")
+            for feature in ("both", "default", "native")
+        ]
+        options += [
             ("--feature-mode", "all"),
             ("--consumer-mode", "both"),
         ]
