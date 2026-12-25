@@ -2676,7 +2676,8 @@ async fn spawn_agent_fork_last_n_turns_keeps_only_recent_turns() {
 
 #[tokio::test]
 async fn spawn_agent_fork_last_n_turns_drops_parent_startup_prefix_when_under_limit() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let harness = AgentControlHarness::new_with_mock_model(&server).await;
     let selected_capability_roots = vec![SelectedCapabilityRoot {
         id: "demo@1".to_string(),
         location: CapabilityRootLocation::Environment {
@@ -2755,10 +2756,14 @@ async fn spawn_agent_fork_last_n_turns_drops_parent_startup_prefix_when_under_li
         },
     );
     tokio::pin!(spawn);
-    tokio::select! {
-        result = &mut spawn => panic!("fork must pause before prompt submission: {result:?}"),
-        () = delivery.wait_until_entered() => {},
-    }
+    timeout(Duration::from_secs(5), async {
+        tokio::select! {
+            result = &mut spawn => panic!("fork must pause before prompt submission: {result:?}"),
+            () = delivery.wait_until_entered() => {},
+        }
+    })
+    .await
+    .expect("fork startup should reach the delivery boundary");
     let child_ids = harness
         .manager
         .list_thread_ids()
@@ -2798,12 +2803,14 @@ async fn spawn_agent_fork_last_n_turns_drops_parent_startup_prefix_when_under_li
 
     delivery.release();
     assert_eq!(
-        spawn
+        timeout(Duration::from_secs(5), spawn)
             .await
+            .expect("fork startup should finish after delivery is released")
             .expect("bounded forked spawn should drop startup prefix")
             .thread_id,
         child_thread_id
     );
+    wait_for_recorded_user_message(child_thread.as_ref(), "child task").await;
     let _ = harness
         .control
         .shutdown_live_agent(child_thread_id)
@@ -2817,7 +2824,8 @@ async fn spawn_agent_fork_last_n_turns_drops_parent_startup_prefix_when_under_li
 
 #[tokio::test]
 async fn spawn_agent_fork_last_n_turns_strips_parent_usage_hints() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let harness = AgentControlHarness::new_with_mock_model(&server).await;
     let mut parent_config = harness.config.clone();
     let _ = parent_config.features.enable(Feature::MultiAgentV2);
     parent_config.developer_instructions = Some("Parent developer instructions.".to_string());
@@ -2963,6 +2971,47 @@ async fn spawn_agent_fork_last_n_turns_strips_parent_usage_hints() {
         history_contains_text(history.raw_items(), "Preserved bounded developer context."),
         "bounded fork should preserve unrelated developer fragments"
     );
+
+    assert!(history.reference_context_item().is_none());
+    let child_thread = harness
+        .manager
+        .get_thread(child_thread_id)
+        .await
+        .expect("child thread should be registered");
+    // This real lifecycle event is emitted after canonical context rebuilding,
+    // so the existing bounded helper observes a completed stage, not a delay.
+    wait_for_recorded_user_message(&child_thread, "child task").await;
+    let rebuilt = child_thread.session.clone_history().await;
+    assert!(rebuilt.reference_context_item().is_some());
+    assert!(!history_contains_text(
+        rebuilt.raw_items(),
+        "Parent root guidance."
+    ));
+    assert!(!history_contains_text(
+        rebuilt.raw_items(),
+        "Parent developer instructions."
+    ));
+    for expected in [
+        "Child developer instructions.",
+        "Child subagent guidance.",
+        "Preserved bounded developer context.",
+    ] {
+        let occurrences = rebuilt
+            .raw_items()
+            .filter_map(|item| match item {
+                ResponseItem::Message { content, .. } => Some(content),
+                _ => None,
+            })
+            .flatten()
+            .map(|item| match item {
+                ContentItem::InputText { text } | ContentItem::OutputText { text } => {
+                    text.matches(expected).count()
+                }
+                ContentItem::InputImage { .. } | ContentItem::InputAudio { .. } => 0,
+            })
+            .sum::<usize>();
+        assert_eq!(occurrences, 1, "canonical child context: {expected}");
+    }
 
     let _ = harness
         .control
@@ -3841,6 +3890,7 @@ async fn resume_agent_from_rollout_reads_archived_rollout_path() {
         .get_thread(child_thread_id)
         .await
         .expect("child thread should exist");
+    wait_for_recorded_user_message(&child_thread, "hello").await;
     persist_thread_for_tree_resume(&child_thread, "persist before archiving").await;
     let _ = harness
         .control
@@ -3911,6 +3961,7 @@ async fn resume_agent_from_paginated_rollout_loads_model_context() {
         child_thread.config_snapshot().await.history_mode,
         ThreadHistoryMode::Paginated
     );
+    wait_for_recorded_user_message(&child_thread, "child task").await;
     timeout(
         Duration::from_secs(15),
         child_thread.subscribe_status().wait_for(

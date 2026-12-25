@@ -469,6 +469,10 @@ async fn responses_lite_does_not_expose_standalone_web_search_for_bedrock_provid
     let body = request.body_json();
     assert!(body.get("tools").is_none());
     assert!(!request.has_content_kinds(&["model.base_instructions"]));
+    assert!(request.input().iter().all(|item| {
+        item.get("internal_chat_message_metadata_passthrough")
+            .is_none()
+    }));
     let tools = additional_tools(&body)?;
     assert!(!has_namespaced_tool(tools, "web", "run"));
     assert!(!has_hosted_tool(tools, "web_search"));
