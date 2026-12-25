@@ -122,4 +122,10 @@ python3 verify_conditional_origin.py
 python3 verify_origin_gate.py
 python3 test_request_host.py
 python3 verify_request.py
+python3 verify_matched.py
+python3 verify_session.py
+python3 test_innovation_fee.py
+python3 verify_innovation.py
+python3 verify_heads.py
+python3 verify_qvi.py
 echo "Public replay passed"
