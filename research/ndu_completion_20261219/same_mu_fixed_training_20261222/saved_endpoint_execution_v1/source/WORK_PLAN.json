@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.same-mu.saved-endpoint-work-plan.v1",
+  "limits": {
+    "work_seconds": 20,
+    "final_seconds": 27,
+    "H_seconds": 30,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "source_and_original_file_read_calls": 128,
+    "source_and_original_returned_bytes": 20971520,
+    "uncompressed_selected_NPY_bytes": 1048576,
+    "output_write_reservations": 18874368,
+    "output_read_reservations_including_sentinels": 37748736,
+    "test_output_bytes": 65536,
+    "result_bytes": 1048576,
+    "endpoint_document_bytes": 16777216,
+    "qualification_bytes": 524288,
+    "manifest_bytes": 8192,
+    "late_failure_bytes": 65536
+  },
+  "normal_file_IO": {
+    "source_files_including_entry": 11,
+    "interpreter_files": 1,
+    "input_files": 8,
+    "passes": 2,
+    "file_attempts": 40,
+    "read_calls": 94,
+    "source_payload_bytes": 97752,
+    "original_input_bytes": 1446264,
+    "total_returned_bytes": 18042352,
+    "all_regular_single_link_stable_whole_SHA": true
+  },
+  "NPZ": {
+    "archives": 5,
+    "members": 17,
+    "raw_payload_bytes": 197056,
+    "reservation_bound": 232093,
+    "raw_bytes_to_pure_kernel": 128064,
+    "original_images_targets_labels_decoded": false,
+    "whole_inventory_checked": true,
+    "work_scope": "Full compressed inputs are counted in file I/O; internal ZIP codec work is process time. Original Reads.selected reserves member extent + EOF before reading."
+  },
+  "fixtures": {
+    "tests": 10,
+    "normal_kernel_calls": 10,
+    "complete": 6,
+    "specified_rejections": 4,
+    "registered_candidate_totals": {
+      "input_bytes": 2256,
+      "id_decodes": 60,
+      "word_decodes": 112,
+      "fraction_attempted": 697,
+      "fraction_returned": 696,
+      "comparisons": 39,
+      "integer_attempted": 78,
+      "integer_returned": 78,
+      "encoded_values": 189
+    },
+    "assertions": "Separate original unittest assertion work; no claim that assertions are included in candidate Book."
+  },
+  "actual_kernel": {
+    "calls": 1,
+    "normal_registered_work": {
+      "input_bytes": 128064,
+      "id_decodes": 3180,
+      "word_decodes": 10780,
+      "fraction_attempted": 37534,
+      "fraction_returned": 37534,
+      "comparisons": 4601,
+      "integer_attempted": 9202,
+      "integer_returned": 9202,
+      "encoded_values": 5647
+    },
+    "per_call_caps": {
+      "input_bytes": 128064,
+      "id_decodes": 3180,
+      "word_decodes": 10780,
+      "fraction_attempted": 65536,
+      "integer_attempted": 16384,
+      "comparisons": 8192,
+      "encoded_values": 6000
+    },
+    "fraction_bits": 4096,
+    "integer_bits": 8192
+  },
+  "aggregate_candidate_upper_bound": {
+    "instances": 11,
+    "basis": "At most ten fixed fixture calls then one actual call; each retains the unchanged core caps, including failed calls. The 20-second program deadline applies across all work.",
+    "fraction_attempted": 720896,
+    "integer_attempted": 180224,
+    "encoded_values": 66000
+  },
+  "adapter": {
+    "column_word_equalities": 6468,
+    "C512_ID_decodes": 512,
+    "full_score_receipt_rows": 34,
+    "producer_source_receipts": 62,
+    "current_payload_hashes": 9,
+    "current_original_buffer_hashes": 8,
+    "scope": "These bounded admission comparisons/byte hashes are separate from kernel Fraction work."
+  },
+  "new_work": {
+    "model_calls": 0,
+    "AD_calls": 0,
+    "optimizer_updates": 0,
+    "exp_calls": 0,
+    "log_calls": 0,
+    "LP_calls": 0,
+    "checkpoint_selection": 0
+  },
+  "runtime_scope": "Isolated fixed /usr/bin/python3.14 plus before/after source pins and loaded-module origin observation; no claim of a new 158/703-file profile. Neural producer runtime provenance is consumed from its closed original results.",
+  "normal_outputs": [
+    "TEST_OUTPUT.txt",
+    "QUALIFICATION.json",
+    "ENDPOINTS.json",
+    "RESULT.json",
+    "OUTPUT_MANIFEST.json"
+  ],
+  "late_failure_extra": "FINALIZATION_FAILED.json",
+  "actual_values": null
+}

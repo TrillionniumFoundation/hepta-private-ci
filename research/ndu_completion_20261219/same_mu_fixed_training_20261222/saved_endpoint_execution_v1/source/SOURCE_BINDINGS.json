@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.same-mu.saved-endpoint-source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "publication_root": "research/ndu_completion_20261219/same_mu_fixed_training_20261222/saved_endpoint_execution_v1",
+  "parent_runner": {
+    "name": "run_identity_fields.py",
+    "blob": "40ddbb437aef2931621dc0907d88d23eace9da72",
+    "bytes": 13871,
+    "sha256": "2dce8017df669dae8c0eeed1a474c342cfffda6f450bd7ab5076e4936086c377",
+    "whole_text_read": true
+  },
+  "delta": {
+    "hunks": 10,
+    "added": 178,
+    "deleted": 63,
+    "exact_forward": true,
+    "exact_reverse": true,
+    "candidate_execution": false
+  },
+  "reused": [
+    {
+      "name": "same_mu_saved_endpoints.py",
+      "blob": "c62045ab9b3d8679d64fb5b82361bd8fcb7246cb",
+      "bytes": 11069,
+      "sha256": "54c3bbeeb2b386cc4556fe98322562ab81cb2c1f1acfd4bddbfef9112fa10178",
+      "lines": 225,
+      "whole_text_read": true,
+      "reused_without_change": true
+    },
+    {
+      "name": "test_same_mu_saved_endpoints.py",
+      "blob": "13e96c35b18965e7dd20a2ac42d9b43e3b123d0a",
+      "bytes": 9571,
+      "sha256": "ce0f6e726271f68410b23a83a735ae3698cff442ab40e459274003999a386374",
+      "lines": 182,
+      "whole_text_read": true,
+      "reused_without_change": true
+    },
+    {
+      "name": "exact_cost.py",
+      "blob": "a0808ebb7f34256e03d6ec3e68bd633f9b33b859",
+      "bytes": 7310,
+      "sha256": "bbb9b6feef9b224bcd9c6f946948c1685a84e24f746db200d7cb292640a90fb6",
+      "lines": 153,
+      "whole_text_read": true,
+      "reused_without_change": true
+    },
+    {
+      "name": "bounded_npz.py",
+      "blob": "ee9d6bda8466531ac08013918f335bcd22fbcedc",
+      "bytes": 6799,
+      "sha256": "aa910b647e92ea4e118f1b19801d173e9add20d6fac8e99fd4c57a0c2f3910d0",
+      "lines": 149,
+      "whole_text_read": true,
+      "reused_without_change": true
+    },
+    {
+      "name": "baseline_io.py",
+      "blob": "a0abd75b4d0a311a216b996af97141de60172d44",
+      "bytes": 14473,
+      "sha256": "ce3d5b6a7ce49726600bd8da0f0a50eafc764e1b656d29e219bb8d785ebb59f3",
+      "lines": 278,
+      "whole_text_read": true,
+      "reused_without_change": true
+    },
+    {
+      "name": "PRODUCER_RECEIPT.json",
+      "blob": "8679b118e4189a2cb038fd57883ccec32cd1d63e",
+      "bytes": 6799,
+      "sha256": "5e74fe7f816356d7ffe33a650cd4d820a26a60edd53f7f2f353146c0fa74c790",
+      "lines": 1,
+      "whole_text_read": true,
+      "reused_without_change": true
+    },
+    {
+      "name": "KERNEL_MANIFEST.json",
+      "blob": "86099bf4e1ac6bede7ad2dc3a998dfa6b690f206",
+      "bytes": 2147,
+      "sha256": "31a527877ac5fd410dac80b709264e0df1417b7dd7b26e60424ac1f0a49c9d6f",
+      "lines": 67,
+      "whole_text_read": true,
+      "reused_without_change": true
+    },
+    {
+      "name": "ORACLES.json",
+      "blob": "e8c0dfd90953d245d9d10c84fda609e23a4d2f9f",
+      "bytes": 1506,
+      "sha256": "43a5e0ff74403b93d87e216c4d37a3db7e90fe9fd349549ea4b9735201d3610e",
+      "lines": 44,
+      "whole_text_read": true,
+      "reused_without_change": true
+    }
+  ],
+  "old_parser_source": {
+    "ref": "31ef028e31b828d6987b38128baf22d85ead1fb9",
+    "directory": "research/ndu_completion_20261219/staged_saved_npz_diagnostic_20261222/new_ce_v1/source/",
+    "called_surface": "baseline_io.Reads.selected/require_closed/report -> bounded_npz.npy; old read_pinned/read_file/selected/file APIs are not used"
+  },
+  "producer_inventory_source": {
+    "common": {
+      "blob": "1a8104b54f489ba08e613c5337a436985082496d",
+      "bytes": 7157,
+      "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952"
+    },
+    "support": {
+      "blob": "3b0b16e69f5f6cf901847f8b3c24a42c96000f42",
+      "bytes": 9036,
+      "sha256": "3130ca737f2b02cebc7628607020f168ce5635556041201e4bc122f267646ae3"
+    },
+    "purpose": "Original read_training fixes x,target,label,id; original full_score saves the eight endpoint arrays. Source read only; neither module is imported by this consumer."
+  },
+  "producer_actual": {
+    "ref": "f0a3647cc71bbb0f02b30bc18d5f904a6727109d",
+    "prefix": "research/ndu_completion_20261219/same_mu_fixed_training_20261222/actual_v1/",
+    "outer_original": {
+      "bytes": 618135,
+      "sha256": "76f296ecccf6e271472a6eaa80ed7837a82948a8317678b26fbaf200126c1f52"
+    },
+    "fit_original": {
+      "bytes": 256211,
+      "sha256": "1018d312d793f18ef8ef3d8148f2d4ebe178d02c5342820dd52d3378653d9d4c"
+    },
+    "manifest_original": {
+      "bytes": 2348,
+      "sha256": "e4817112600d900a0b1b2a1493fd3b58fcef591be2682c5481ecf7a46ff14d9b"
+    },
+    "author_received_whole_outer_and_fit_by_lossless_base64": true,
+    "author_read_NPZ_payloads": false
+  },
+  "source_only": true,
+  "current_H": null
+}
