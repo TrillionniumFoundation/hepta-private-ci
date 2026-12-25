@@ -1,0 +1,130 @@
+{
+  "schema": "fresh-v2-independent-primary-review-receipt-v1",
+  "date": "2026-12-25",
+  "completed": true,
+  "public_artifacts": [
+    {
+      "file": "fresh_v2_result_review.py",
+      "bytes": 28220,
+      "sha256": "8d9d9c65974aafde9a8226f0e6683210e93f943e46ebc67623351fa2092d6809"
+    },
+    {
+      "file": "FRESH2_RESULT_REVIEW_PREFLIGHT.json",
+      "bytes": 15195,
+      "sha256": "0c0800dee741303fbaccd811f4bab9fb2efefa9a5b44617a7cd0345480cd0e30"
+    },
+    {
+      "file": "FRESH2_RESULT_REVIEW.json",
+      "bytes": 604491,
+      "sha256": "dae0095de64ead524e9a4ce0b4b60601e6b0823cb3306fb1eaf3e3ad930f9b86"
+    },
+    {
+      "file": "FRESH2_RESULT_REVIEW.zh.md",
+      "bytes": 9303,
+      "sha256": "659a88f679fb2f676d2c8a6928475f18b0e389ad9db830a1d95098b2e648eccf"
+    }
+  ],
+  "reused_dependency": {
+    "file": "regret_result_review.py",
+    "bytes": 33825,
+    "sha256": "b8ff22cb6afc30e41c29ea8a5fb1149ec4c201f7439d1a6121a045a4b296008d",
+    "modified": false
+  },
+  "preflight_freeze_before_first_primary_artifact_read": true,
+  "outcome_access_authorization": {
+    "explicit_root_release": true,
+    "receipt": {
+      "bytes": 1039,
+      "sha256": "9ad1a1617817b23314ebe0a9ba59f3fe6fd922035ba981234c8fe88e6bac11bc"
+    },
+    "released_at_UTC": "2026-12-25T11:33:21.058182+00:00",
+    "independent_BP_candidate_read": false,
+    "BP_in_primary_family": false
+  },
+  "inputs": {
+    "primary_protocol": {
+      "bytes": 6978,
+      "sha256": "70cc6ee24bfc56a5a25569aa2b459e783129bf2a66357667759367eb7917cbe4"
+    },
+    "completed_primary_result": {
+      "bytes": 2003,
+      "sha256": "110c7f53449eb05108736968d6718601af572fd6ad448b4193718729110e43f3"
+    },
+    "primary_statistics": {
+      "bytes": 309810,
+      "sha256": "20e7085cd8b22b45e3b05a1a0b8968ce424b9bab0889a6b70c658ee265b0c4ba"
+    },
+    "history_count": 6992
+  },
+  "checks": {
+    "labels": 15,
+    "edited_labels": 12,
+    "distinct_parameter_vectors": 11,
+    "laws": 2,
+    "cohorts": 3,
+    "exact_metric_scalars": 540,
+    "top_level_manifest_pins": 4,
+    "world_member_pins": 512,
+    "action_member_pins": 512,
+    "PMF_member_pins": 512,
+    "primary_one_sided_comparisons": 96,
+    "bootstrap_saved_draw_values": 384000,
+    "bootstrap_percentile_values": 192
+  },
+  "outcomes": {
+    "pooled_both_budget_labels_per_law": 6,
+    "pooled_both_budget_distinct_vectors": 5,
+    "pooled_programmed_bias_labels_passing_both_baselines": 5,
+    "programmed_bias_labels_total": 6,
+    "OOD_both_budget_labels_per_law": 2,
+    "simultaneous_positive_mean": 0,
+    "simultaneous_positive_calls": 0
+  },
+  "execution": {
+    "attempts": 1,
+    "exit_code": 0,
+    "analysis_CPU_seconds": 6.821317105,
+    "new_Actor_calls": 0,
+    "new_worlds": 0,
+    "new_entropy": 0,
+    "new_fits": 0,
+    "new_PMFS": 0,
+    "new_bootstrap_draws": 0,
+    "source_and_preflight_identity_continuity": true
+  },
+  "preparation": {
+    "static_check": {
+      "file": "fresh_v2_result_review.py",
+      "bytes": 28220,
+      "sha256": "8d9d9c65974aafde9a8226f0e6683210e93f943e46ebc67623351fa2092d6809",
+      "lines": 376,
+      "parsed_and_compiled_without_execution": true,
+      "single_letter_identifiers": [],
+      "comments": [],
+      "CPU_seconds": 0.04954059999999999
+    },
+    "expected_release_gate_exit_code": 2,
+    "observed_release_gate_exit_code": 2,
+    "release_gate_run_path_accessed": false,
+    "release_gate_CPU_seconds": null,
+    "release_gate_CPU_note": "Not separately metered; expected no-data CLI refusal, not an execution failure.",
+    "release_receipt_lookup_note": "First checked code-root receipt location, absent; read the declared workspace full_bp_evaluation receipt. No BP candidate or fresh-v2 output was read during receipt lookup."
+  },
+  "failures": [],
+  "source_closure_note": "fresh_evaluation_v2/inputs.py reads ndu_ray_search/PROTOCOL.json without an expected identity; run.py does not include it among executed source identities. Current source-only identity matches the previously reviewed file. This review records the observed dependency but does not retroactively establish a pre-entropy pin or alter frozen primary sources.",
+  "limits": [
+    "Calls, fees and completion are pinned saved per-world summaries; no independent path replay",
+    "World files are content-hashed; no graph, original Actor, action legality or feature recomputation",
+    "Historical exclusion checks use stored signatures; no proposal generator or entropy replay",
+    "File identities and source flow do not authenticate historical wall-clock ordering",
+    "Only pooled fixed-family Hoeffding bounds are simultaneous; cohort metrics and bootstrap are descriptive",
+    "No population CVaR/J claim, no across-iteration 95% claim, and no BP secondary-family comparison"
+  ],
+  "retained_lineage": {
+    "original_independent_CDF_core_sha256": "b8ff22cb6afc30e41c29ea8a5fb1149ec4c201f7439d1a6121a045a4b296008d",
+    "fresh_v2_adaptation_sha256": "8d9d9c65974aafde9a8226f0e6683210e93f943e46ebc67623351fa2092d6809",
+    "post_freeze_source_edits": 0,
+    "primary_artifact_edits": 0
+  },
+  "publication_scope": "Use the separate FRESH2_PUBLICATION_MANIFEST.json bundle. Existing global manifest and README remain unchanged; no Git or Library operation."
+}

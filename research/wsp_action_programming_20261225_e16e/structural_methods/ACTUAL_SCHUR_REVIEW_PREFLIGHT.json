@@ -1,0 +1,129 @@
+{
+  "schema": "actual-schur-independent-review-preflight-v1",
+  "date": "2026-12-25",
+  "verifier_source": {
+    "file": "actual_schur_review.py",
+    "bytes": 23005,
+    "sha256": "697da8b1351411533c6d91b5e6c3a8434f30f7dd8f6d76a7ded02997ed03acfe"
+  },
+  "protocol": {
+    "schema": "hepta.wsp.actual-e6-readout-absorption.v1",
+    "date": "2026-12-25",
+    "research_role": "Actual checkpoint mechanism reproduction of fixed-readout G-Schur absorption; planned after both fresh512 aggregate outcomes were exposed; not a new confirmation trial",
+    "source_method": "NeuroCRISPR arXiv2612.29914v2 fixed linear readout absorption; independent implementation, not author benchmark reproduction",
+    "base_model_sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d",
+    "calibration": "All76984 original physical-state H48 rows from177 frozen development worlds; equal-world weight, uniform within each world; no fee-augmentation duplicates",
+    "candidate_family": "All48 single-neuron outgoing-column removals; compensate the other47 outgoing columns jointly for all4 original readouts, including learned belief logit; fixed bias and encoder",
+    "solver": "One weighted thin QR, then SVD least-squares on its48by48 triangular factor; rcond1e-12; reuse independent synthetic-tested schur_core.absorb_readout; compare direct full-row residual and Schur prediction",
+    "QR_qualification": "Maximum Gram discrepancy<=1e-12; finite orthogonal compression does not establish bit-exact function equivalence",
+    "selection": "Freeze all48 plans before shift probing; diagnostic minimum weighted four-logit squared error and minimum-error plan within original numerical radius, if one exists; tie by neuron index; keep duplicate labels",
+    "radius": "708199901541993/1125899906842624",
+    "radius_scope": "Joint delta in all4by48 outgoing weights; this is a separate192-coordinate readout class and not the original159 continuation-only profile; reporting radius feasibility is not production admission",
+    "negative_controls": [
+      "remove same neuron without compensation",
+      "cyclically permute the47 compensating columns"
+    ],
+    "shift_probe": "First16 IID and first16 OOD worlds in already completed fresh512-v2 manifest order; fixed32world exploratory stress set, not random resampling or unseen holdout",
+    "actual_forward": "Original source-bound Actor.predict for baseline and each fixed compensated/no-compensation/permuted model; report legal action differences and all4-logit errors; no policy selection on shift results",
+    "frozen_fields": "Original first layer,both biases,CTMC tables,confusion,state representation and public data; only4by48 readout weights vary in isolated in-memory diagnostic copies",
+    "new_neuron_behavior": "None; outgoing absorption only. An available readout slot alone does not establish useful programmable input response or protected-domain write capacity.",
+    "new_gradient_steps": 0,
+    "new_worlds": 0,
+    "new_PMFS": 0,
+    "population_or_NDU_quality_claim": false,
+    "production_adoption": false,
+    "CPU_soft_seconds": 220,
+    "CPU_hard_seconds": 240,
+    "wall_seconds": 300,
+    "address_space_bytes": 2147483648,
+    "output_bytes": 16777216,
+    "failure_rule": "Preserve partial plans, source pins, attempt costs and exception; no automatic retry, rank threshold adjustment or holdout-dependent reselection"
+  },
+  "executed_source_identities": {
+    "actual_schur/PROTOCOL.json": {
+      "bytes": 3076,
+      "sha256": "906f54e19b1231af3bdbf1fffa35c847bc07ed52d29bcfb9b8374f41eda262ee"
+    },
+    "actual_schur/run.py": {
+      "bytes": 12953,
+      "sha256": "eff0c233bea8e9d280db51f0ccb7a2f846e20790de3abe3ceb04919d0a0c5283"
+    },
+    "ndu_ray_search/reference_data.py": {
+      "bytes": 5856,
+      "sha256": "06f32930b980cb42b50247543b2fe12f0746227a72686eb08e94809fa34bab86"
+    },
+    "structural_methods/schur_core.py": {
+      "bytes": 15471,
+      "sha256": "9a2f7d0a70c96673f8bc3bab801c53e25763f0ad7919accb8ec1be03bcc48b38"
+    }
+  },
+  "INTENT": {
+    "bytes": 3994,
+    "sha256": "1aeb3934136f9be757d898989d7b2c987f2e27186afbf298e2d89ae39cdaf003"
+  },
+  "probe_intent": {
+    "bytes": 29364,
+    "sha256": "5e794c9308db5baa9f818a85d74444bddc0d8757463a369bc1a68a740a74dd12"
+  },
+  "scientific_protocol_sha256": "d4614bd44dfef980d168f26dac99e2c5ce0b63cf0618ff9917ff99ce12e20cbe",
+  "evaluation_protocol_sha256": "816261dec454f0d3075a65a6de8f7b76c685d13515d300745ec61356c85796bc",
+  "fresh2_RESULT": {
+    "bytes": 2003,
+    "sha256": "110c7f53449eb05108736968d6718601af572fd6ad448b4193718729110e43f3"
+  },
+  "fresh2_action_manifest": {
+    "bytes": 388405,
+    "sha256": "266030cb8bb2ac80c8b3327141f86ecbd26ba494c0f099cc4de6324dc6a5389c"
+  },
+  "input_descriptor": {
+    "bytes": 675,
+    "sha256": "15043be87b0984bde2915981cea738e0b2c55bf79048304f8510e8228dc88304"
+  },
+  "observed_unclosed_ray_protocol_dependency": {
+    "bytes": 2621,
+    "sha256": "050d8d4e5bf32ee4d23676152bc41211ec511b134dc993d0a195903aba6be552"
+  },
+  "numeric_outcomes_read_before_freeze": false,
+  "already_known": [
+    "Root reports completed actual-Schur CPU14.10367698,76984 calibration states,48 plans and32 exposed fresh-v2 stress worlds.",
+    "Read executed INTENT and PROBE_INTENT identities, labels, selected-plan pin and14605 stress-state count before verifier freeze.",
+    "Both fresh512 outcome sets and prior development studies are already exposed; no new holdout or preregistration claim."
+  ],
+  "methods": {
+    "compression": "Independently form weighted H48, thin QR, direct Gram, compare full-row and compressed fixed-parameter losses; no root Schur core import.",
+    "absorption": "For numerical full rank use independent inverse-Gram leave-one-column identity beta=-precision_retained_removed/precision_removed_removed and residual||removed_readout||^2/precision_removed_removed. Singular fallback uses numerical truncated projection and makes no exact-rank claim.",
+    "parameters": "Read all48 frozen4x48readouts, compare exact rational norms from installed parameter words, column zero, numeric radius decisions and frozen selections.",
+    "controls": "Reconstruct actual compensated/uncompensated/permuted model hashes from frozen parameters, detect repeated F64 subtraction/addition changes, independently recompute old-calibration control losses only.",
+    "stress": "Verify deterministic first16IID+first16OOD cases, member bindings, label/model hashes, source counters and necessary metric envelopes; no new Actor calls and no independent replay of unsaved per-state stress outputs.",
+    "capacity": "192outgoing-coordinate class separate from159. Observed activation calibration is not data-free; a zero outgoing column does not establish nonzero protected target capacity."
+  },
+  "tolerances": {
+    "rank_cutoff": 1e-12,
+    "Gram_maximum_absolute_error": 1e-12,
+    "scalar_absolute": 1e-12,
+    "scalar_relative": 1e-8,
+    "transfer_norm_allowance": "1e-8*(1+independent_transfer_norm)",
+    "spectrum_relative": 1e-9,
+    "spectrum_absolute": 1e-12
+  },
+  "limits": {
+    "total_additional_CPU_seconds": 20,
+    "CPU_soft_seconds": 18,
+    "CPU_hard_seconds": 19,
+    "cooperative_process_CPU_seconds": 17.5,
+    "address_space_bytes": 1073741824,
+    "wall_seconds": 60
+  },
+  "static_check": {
+    "file": "actual_schur_review.py",
+    "bytes": 23005,
+    "sha256": "697da8b1351411533c6d91b5e6c3a8434f30f7dd8f6d76a7ded02997ed03acfe",
+    "lines": 317,
+    "source_compiled_without_execution": true,
+    "single_letter_identifiers": [],
+    "comments": [],
+    "CPU_seconds": 0.017102404
+  },
+  "runtime_attempts_before_freeze": 0,
+  "public_scope": "Source, hashes and aggregates only. Original H/readout arrays, source checkpoint, model copies and world rows remain private."
+}

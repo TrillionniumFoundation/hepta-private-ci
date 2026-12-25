@@ -1,0 +1,339 @@
+{
+  "schema": "fresh-v2-independent-primary-review-preflight-v1",
+  "date": "2026-12-25",
+  "outcome_metadata_read_before_freeze": false,
+  "known_before_outcome_read": [
+    "Root reports completed fresh-v2 execution CPU 348.035 seconds; no fresh-v2 numerical outcomes seen by this sidecar.",
+    "Prior177 bias results and the earlier fresh-v1 experiment are exposed development information.",
+    "Root explicitly released fresh-v2 outcome access after separate full-BP candidate freeze; BP remains outside this primary family."
+  ],
+  "access_release_identity": {
+    "bytes": 1039,
+    "sha256": "9ad1a1617817b23314ebe0a9ba59f3fe6fd922035ba981234c8fe88e6bac11bc"
+  },
+  "access_release_declarations": {
+    "released_at_UTC": "2026-12-25T11:33:21.058182+00:00",
+    "parameter_freeze_validated": true,
+    "primary12family_unchanged": true,
+    "training_updates": 4096
+  },
+  "access_release_verification_scope": "Read root ACCESS_RELEASE.json only; did not independently inspect or evaluate BP candidate files.",
+  "verifier_source": {
+    "file": "fresh_v2_result_review.py",
+    "bytes": 28220,
+    "sha256": "8d9d9c65974aafde9a8226f0e6683210e93f943e46ebc67623351fa2092d6809"
+  },
+  "independent_CDF_core": {
+    "file": "regret_result_review.py",
+    "bytes": 33825,
+    "sha256": "b8ff22cb6afc30e41c29ea8a5fb1149ec4c201f7439d1a6121a045a4b296008d"
+  },
+  "primary_protocol_identity": {
+    "bytes": 6978,
+    "sha256": "70cc6ee24bfc56a5a25569aa2b459e783129bf2a66357667759367eb7917cbe4"
+  },
+  "primary_protocol": {
+    "schema": "hepta.wsp.fresh512-budget-bias.e16e.v2",
+    "date": "2026-12-25",
+    "frozen_before_new_entropy": true,
+    "namespace": "hepta-risk159-bias-confirm512-20261225-e16e-v2",
+    "worlds": 512,
+    "per_domain": 256,
+    "domains": [
+      "iid",
+      "ood"
+    ],
+    "domain_mixture": "equal, each source proposal independently conditioned on the fixed recorded historical exclusion set",
+    "historical_signatures": {
+      "count": 6992,
+      "bytes": 223744,
+      "sha256": "ceb722bca6f0359015d6cc4775175a21402aa6759a8efea2b8cdf607b0a3b84e"
+    },
+    "entropy": {
+      "calls": 1,
+      "bytes": 131072,
+      "seed_bits": 128,
+      "byteorder": "big",
+      "slots_per_domain": 4096,
+      "save_before_sampling": true
+    },
+    "peer_duplicates": "retain; do not add accepted peers to the exclusion set",
+    "proposal_distribution": "Unchanged source-bound IID/OOD proposal generator with six PCG64 choices",
+    "parameter_family": {
+      "controls": [
+        "e6",
+        "zero159",
+        "exact_fixed_eta_teacher"
+      ],
+      "labels": [
+        "all_policy_occupancy_bound_adam__base",
+        "all_policy_occupancy_bound_adam__budget_bias",
+        "all_policy_occupancy_bound_direct__base",
+        "all_policy_occupancy_bound_direct__budget_bias",
+        "original_support_adam__base",
+        "original_support_adam__budget_bias",
+        "original_support_direct__base",
+        "original_support_direct__budget_bias",
+        "teacher_occupancy_adam__base",
+        "teacher_occupancy_adam__budget_bias",
+        "teacher_occupancy_direct__base",
+        "teacher_occupancy_direct__budget_bias"
+      ],
+      "maximum_labels": 15,
+      "groups": [
+        "original unweighted support",
+        "teacher occupancy weighted regret",
+        "all-policy occupancy bound weighted regret"
+      ],
+      "methods": [
+        "direct convex fit",
+        "matched4096stepAdam"
+      ],
+      "paired_intervention": "Each frozen learned-law maximum-NDU base ray vs its three-bias program selected on original177 only; original-support Adam tau0 duplicate retained.",
+      "selection_after_sampling": false,
+      "candidate_filtering_after_sampling": false
+    },
+    "base_model": {
+      "bytes": 172222,
+      "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+    },
+    "source_interface": {
+      "bytes": 8569,
+      "sha256": "baa1448886666163e534eaf88c0a460ddd2740b47a0b5f9087fb48c168b30ffd"
+    },
+    "original_source_identity": {
+      "bytes": 3318,
+      "sha256": "513a41c9cf3066b22eefa288cb7a5c787d9f8e5fa7f8aa63e7c343c7dbc0f643"
+    },
+    "qualification_helper": {
+      "bytes": 5147,
+      "sha256": "f01f621b16f41eb6212d3c9c783e8ea0e297d2ce0d0790824226e31552661657"
+    },
+    "qualification_fixture": {
+      "bytes": 6586,
+      "sha256": "75b0519df67e91c42fc9b46eaee5d47b318d70dffcccd2b179b20e1ac21622b3"
+    },
+    "qualification": "Full original177 H49, outputs, masks, actions and scores byte identities before entropy; actual original Actor, not an approximate replacement",
+    "graph_order": "Save all selected public worlds before any graph; save all graphs before evaluating edited policies",
+    "risk_threshold": "84307385024375687/72057594037927936",
+    "radius": "708199901541993/1125899906842624",
+    "feature_contract": "H48,bias,canonical exact accumulated fee converted once to F64,remaining tick/6,rho/A,A",
+    "teacher": "Learned-law exact fixed-eta support teacher for reference only; no parameter fitting",
+    "laws": [
+      "learned",
+      "independent"
+    ],
+    "action_freeze": "Original E6 Actor and original single-state F64 residual forward; freeze actions before independent PMF evaluation",
+    "metrics": "Exact complete payoff PMFs; equal-world pooled loss CVaR95, expected payoff and calls, J=mean-CVaR95/4-calls/100",
+    "baselines": [
+      "e6",
+      "zero159"
+    ],
+    "inference": {
+      "paired_by_world": true,
+      "domain_stratified": true,
+      "family_alpha": 0.05,
+      "formal_population_target": "Pooled equal IID/OOD mixture only, 96 one-sided comparisons; domain-specific results are descriptive",
+      "hoeffding_mean_calls": "Simultaneous one-sided range bounds for all twelve edited policies, both laws, both baselines and both mean/calls directions",
+      "bootstrap_replicates": 4000,
+      "bootstrap_seed": 202612251124,
+      "bootstrap_scope": "Paired stratified descriptive 95% percentile intervals for mean and calls; approximate and not used to alter the candidate family",
+      "CVaR_population_claim": "No tight distribution-free claim from the finite empirical PMFs; empirical pooled CVaR remains a sample quantity",
+      "research_iteration_scope": "Conditional guarantee for this frozen second-experiment family only; no across-iteration95percent claim."
+    },
+    "execution": {
+      "CPU_soft_seconds": 540,
+      "CPU_hard_seconds": 560,
+      "wall_seconds": 600,
+      "address_space_bytes": 2147483648,
+      "per_file_bytes": 4194304,
+      "total_output_bytes": 134217728,
+      "blas_threads": 1
+    },
+    "failure_rule": "Keep the one entropy tape, all proposals, incomplete records and failures. No redraw, replacement, optional stopping, parameter change or outcome-dependent threshold change.",
+    "new_training_steps": 0,
+    "production_adoption": false,
+    "external_validity": "Fresh procedurally generated finite model worlds under the declared IID/OOD laws; not fresh financial-market labels or realized PnL",
+    "design_history": "Designed after the entire first fresh512 outcome and after original177 occupancy-regret/call-budget failures. Eight-regret-only fresh draft never acquired entropy or ran. Freeze all six existing base rays and all six common-bias outcomes, including duplicate unchanged outcomes; no filtering by future outcomes.",
+    "history_lineage": {
+      "schema": "hepta.wsp.fresh2.history.v1",
+      "count": 6992,
+      "bytes": 223744,
+      "sha256": "ceb722bca6f0359015d6cc4775175a21402aa6759a8efea2b8cdf607b0a3b84e",
+      "prior_history": {
+        "bytes": 207360,
+        "sha256": "2de8ed096b342846c066b686f6b9bc6be8ea6b04ef007479926aa2b235bc03b5"
+      },
+      "completed_fresh512_publics": {
+        "bytes": 740170,
+        "sha256": "7f2c28cc530862c736fed33be634804c913942a5fc83d0f0570987301473222f"
+      },
+      "new_peer_duplicates_retained_when_sampling": true,
+      "new_entropy_calls": 0
+    },
+    "prior_fresh_protocol": {
+      "bytes": 4196,
+      "sha256": "cb10ed15dfca6256dae4dfa66985c95c5404a74f1f82cdb23feed8daddd7c36e"
+    },
+    "program_result": {
+      "bytes": 162285,
+      "sha256": "a4c9003b5dbb7ca4ee06a95e8a7485429e814c87cbfe12ded2e0cbe5b89746ef"
+    },
+    "program_intent": {
+      "bytes": 3780,
+      "sha256": "8043d75168b64275232a1899ce937e47b2d7a2e52a09a9b1f206c97772e616a6"
+    },
+    "program_protocol": {
+      "bytes": 3122,
+      "sha256": "697797e4572f15876c481af914d8e7ec3e6e3df1d8894e599c59a40dcea7ed80"
+    },
+    "source_reuse": {
+      "worlds.py": {
+        "bytes": 9905,
+        "sha256": "db230a3ad99864a02073eb68b2902dae344953fe4a19e98d540d84fb5817a73f"
+      },
+      "statistics.py": {
+        "bytes": 6535,
+        "sha256": "299023096d98632d9f032505e0730f273689005c5134e6766791001551e8cfdf"
+      }
+    }
+  },
+  "executed_source_identities": {
+    "fresh_evaluation_v2/PROTOCOL.json": {
+      "bytes": 6978,
+      "sha256": "70cc6ee24bfc56a5a25569aa2b459e783129bf2a66357667759367eb7917cbe4"
+    },
+    "fresh_evaluation_v2/inputs.py": {
+      "bytes": 5779,
+      "sha256": "61647074f1281967525e7c73fa681eab3260129b73192d59ce595c705d74f8fb"
+    },
+    "fresh_evaluation_v2/run.py": {
+      "bytes": 7520,
+      "sha256": "e99c238dfe3fcae72aaf8abf015e63296a126f5a360d29bfcc60586727428ccd"
+    },
+    "fresh_evaluation/worlds.py": {
+      "bytes": 9905,
+      "sha256": "db230a3ad99864a02073eb68b2902dae344953fe4a19e98d540d84fb5817a73f"
+    },
+    "fresh_evaluation/statistics.py": {
+      "bytes": 6535,
+      "sha256": "299023096d98632d9f032505e0730f273689005c5134e6766791001551e8cfdf"
+    },
+    "ndu_ray_search/reference_data.py": {
+      "bytes": 5856,
+      "sha256": "06f32930b980cb42b50247543b2fe12f0746227a72686eb08e94809fa34bab86"
+    },
+    "ndu_ray_search/search.py": {
+      "bytes": 13507,
+      "sha256": "c13b245912515924b35438c5739aad29cc4b325e233108fe82c3fbc79f2f241e"
+    },
+    "ndu_ray_search/ray_math.py": {
+      "bytes": 3790,
+      "sha256": "cecbed525c7b0cce6f8c59a2b1067367a88485af16d2f6ef63a787b56963fa5a"
+    },
+    "ndu_ray_search/evaluate.py": {
+      "bytes": 12535,
+      "sha256": "c44e9c1d2c7df00d2ff1e492a150fab2fbfa9e1596882f9595b06ac504f0935a"
+    }
+  },
+  "source_only_observed_unclosed_dependency": {
+    "file": "ndu_ray_search/PROTOCOL.json",
+    "bytes": 2621,
+    "sha256": "050d8d4e5bf32ee4d23676152bc41211ec511b134dc993d0a195903aba6be552",
+    "scientific_protocol_sha256": "d4614bd44dfef980d168f26dac99e2c5ce0b63cf0618ff9917ff99ce12e20cbe",
+    "prior_evaluation_protocol_sha256": "816261dec454f0d3075a65a6de8f7b76c685d13515d300745ec61356c85796bc"
+  },
+  "source_closure_note": "fresh_evaluation_v2/inputs.py reads ndu_ray_search/PROTOCOL.json without an expected identity; run.py does not include it among executed source identities. Current source-only identity matches the previously reviewed file. This review records the observed dependency but does not retroactively establish a pre-entropy pin or alter frozen primary sources.",
+  "source_program_family_identity": {
+    "bytes": 2446,
+    "sha256": "72ff510a3a19f9683df8b8e5ef1d80ea372c1bba93329aef92c2739aeb64ae84"
+  },
+  "parameter_identities": {
+    "all_policy_occupancy_bound_adam__base": {
+      "bytes": 1272,
+      "sha256": "119ba56111b909411bf6e80a7d9cacf91bb1eeab3252adb4aedb6e99035acbf9"
+    },
+    "all_policy_occupancy_bound_adam__budget_bias": {
+      "bytes": 1272,
+      "sha256": "18ae6e34ccb59fcd57bb8b1f6fae99fd6e6aa38f80b085412f2c88ae2af74341"
+    },
+    "all_policy_occupancy_bound_direct__base": {
+      "bytes": 1272,
+      "sha256": "d8be617a8be1d012fa1cd064d193554b72970399a874ba993c65851e35456004"
+    },
+    "all_policy_occupancy_bound_direct__budget_bias": {
+      "bytes": 1272,
+      "sha256": "6299fb7d2241cd28fdcb42d7ec9945c73d52ef1c5d1bb61623da6401ed18ca13"
+    },
+    "original_support_adam__base": {
+      "bytes": 1272,
+      "sha256": "35b67641ed16eba59420cb920895bc56edc54bd99cdaf1ecfd9a72e08cc95d23"
+    },
+    "original_support_adam__budget_bias": {
+      "bytes": 1272,
+      "sha256": "35b67641ed16eba59420cb920895bc56edc54bd99cdaf1ecfd9a72e08cc95d23"
+    },
+    "original_support_direct__base": {
+      "bytes": 1272,
+      "sha256": "f551e8adf2e77ac69a79dd2c6c7d7066984feded3ce1728d534d3bbaa7382e89"
+    },
+    "original_support_direct__budget_bias": {
+      "bytes": 1272,
+      "sha256": "c5dd4ae75c8b33da6e813529e5617c723843f678a0055478aca65245327e50e3"
+    },
+    "teacher_occupancy_adam__base": {
+      "bytes": 1272,
+      "sha256": "f069d27339829302d9b53ab73cb8c53da0770e512059ce0caef3a7f7e680b60d"
+    },
+    "teacher_occupancy_adam__budget_bias": {
+      "bytes": 1272,
+      "sha256": "0020bf0da32de09d2fb4960dd169c97fffcf56d108b6721213895485299e025e"
+    },
+    "teacher_occupancy_direct__base": {
+      "bytes": 1272,
+      "sha256": "13fa4168968104c7c72973d8ebc1c90c1ee17480fae854d6894c75ce3ab6f9aa"
+    },
+    "teacher_occupancy_direct__budget_bias": {
+      "bytes": 1272,
+      "sha256": "cb3a6044e66ebe014aae7c3714bf1991d392c84a815dba68c7dcd19e01694d57"
+    }
+  },
+  "methods": {
+    "content_identity": "Completed result, INTENT, exact frozen family, four top-level manifest pins, every 512 world/action/PMF member, 6992 fixed historical signature hashes.",
+    "exact_metrics": "Independent complete loss CDF, left VaR95 and CVaR95 atom splitting, mean/calls/J/F_eta/eta_gap; pooled/IID/OOD; 15 labels; both laws.",
+    "primary_inference": "Exactly 96 oriented pooled one-sided mean/call comparisons; alpha=1/20, widths8/12; e^8>1920 by exact degree20 positive series; upward80-bit dyadic sqrt.",
+    "bootstrap": "Read pinned existing4000x96F64 draws; check column order and seed202612251124 declaration; independently sort/interpolate1/40,39/40 quantiles with2^-36 F64 tolerance; no resampling or RNG replay.",
+    "unchanged_alias": "Retain original_support_adam base and budget_bias labels, identical parameter/action/PMF checks; do not deduplicate primary family.",
+    "limits": "No Actor, teacher solve, fitting, generation, PMF traversal, entropy or new bootstrap draws. Saved calls aggregated exactly but paths not independently replayed. No population CVaR/J or across-iteration95percent claim."
+  },
+  "resource_limits": {
+    "CPU_soft_seconds": 55,
+    "CPU_hard_seconds": 58,
+    "cooperative_CPU_seconds": 52,
+    "address_space_bytes": 1073741824,
+    "wall_seconds": 120
+  },
+  "preparation_validation": {
+    "static": {
+      "file": "fresh_v2_result_review.py",
+      "bytes": 28220,
+      "sha256": "8d9d9c65974aafde9a8226f0e6683210e93f943e46ebc67623351fa2092d6809",
+      "lines": 376,
+      "parsed_and_compiled_without_execution": true,
+      "single_letter_identifiers": [],
+      "comments": [],
+      "CPU_seconds": 0.04954059999999999
+    },
+    "release_gate": {
+      "expected_exit_code": 2,
+      "observed_exit_code": 2,
+      "output": {
+        "completed": false,
+        "awaiting_root_release": true,
+        "run_path_accessed": false
+      }
+    },
+    "runtime_verification_attempts": 0
+  },
+  "public_data_policy": "Public summary contains aggregate scalars, labels and identities only; no world rows, full PMFs, weights, entropy, private paths or BP outcome."
+}

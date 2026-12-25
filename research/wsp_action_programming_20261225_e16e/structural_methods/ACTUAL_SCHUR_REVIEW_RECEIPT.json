@@ -1,0 +1,129 @@
+{
+  "schema": "actual-schur-independent-review-receipt-v1",
+  "date": "2026-12-25",
+  "completed": true,
+  "public_artifacts": [
+    {
+      "file": "actual_schur_review.py",
+      "bytes": 23005,
+      "sha256": "697da8b1351411533c6d91b5e6c3a8434f30f7dd8f6d76a7ded02997ed03acfe"
+    },
+    {
+      "file": "ACTUAL_SCHUR_REVIEW_PREFLIGHT.json",
+      "bytes": 7821,
+      "sha256": "7900bf61e8b411703157a5920c6db49c6552f904989d73ae798414748223a7ad"
+    },
+    {
+      "file": "ACTUAL_SCHUR_REVIEW_RESULT.json",
+      "bytes": 59301,
+      "sha256": "6bc0d276d6e41501ef19b923384131b88db86d966b746511b86b58e67b19b051"
+    },
+    {
+      "file": "ACTUAL_SCHUR_REVIEW.zh.md",
+      "bytes": 8396,
+      "sha256": "6e096b48700b992db550b4bf2d506e17ae97411466faed20d6dfac66d6787bb7"
+    }
+  ],
+  "execution": {
+    "attempts": 1,
+    "exit_code": 0,
+    "analysis_CPU_seconds": 0.967478006,
+    "process_CPU_seconds": 1.12132063,
+    "static_CPU_seconds": 0.017102404,
+    "failures": [],
+    "new_Actor_calls": 0,
+    "new_worlds": 0,
+    "new_training_steps": 0,
+    "new_PMFS": 0,
+    "original_files_modified": false
+  },
+  "input_identities": {
+    "INTENT": {
+      "bytes": 3994,
+      "sha256": "1aeb3934136f9be757d898989d7b2c987f2e27186afbf298e2d89ae39cdaf003"
+    },
+    "PLANS": {
+      "bytes": 34259,
+      "sha256": "cc55c9d42445dc21567f635395a2c9521f0738ee069535b65f735baa772c3240"
+    },
+    "RESULT": {
+      "bytes": 38969,
+      "sha256": "27b579bf734f4d135a47916c07893421816245e34b1de668087c7290173b6d4a"
+    },
+    "calibration": {
+      "base_model": {
+        "bytes": 172222,
+        "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+      },
+      "cache_manifest": {
+        "bytes": 24225,
+        "sha256": "e1922d6181a26b58296c0712354beb49e5c1c7f85a4ee7bdfdb572c36d2848c5"
+      },
+      "dataset": {
+        "bytes": 485319,
+        "sha256": "04fbbf7c6ba67347cbb26172c8b682877c4c49993a5f7e74ee5f4fdea1e4fc43"
+      },
+      "evaluation_protocol": {
+        "bytes": 1117,
+        "sha256": "816261dec454f0d3075a65a6de8f7b76c685d13515d300745ec61356c85796bc"
+      },
+      "input_descriptor": {
+        "bytes": 675,
+        "sha256": "15043be87b0984bde2915981cea738e0b2c55bf79048304f8510e8228dc88304"
+      },
+      "maximum_exact_world_weight_error": "7001/13060294804186362544128",
+      "scientific_protocol": {
+        "bytes": 5311,
+        "sha256": "d4614bd44dfef980d168f26dac99e2c5ce0b63cf0618ff9917ff99ce12e20cbe"
+      }
+    },
+    "preflight": {
+      "bytes": 7821,
+      "sha256": "7900bf61e8b411703157a5920c6db49c6552f904989d73ae798414748223a7ad"
+    }
+  },
+  "source_identities": {
+    "actual_schur/PROTOCOL.json": {
+      "bytes": 3076,
+      "sha256": "906f54e19b1231af3bdbf1fffa35c847bc07ed52d29bcfb9b8374f41eda262ee"
+    },
+    "actual_schur/run.py": {
+      "bytes": 12953,
+      "sha256": "eff0c233bea8e9d280db51f0ccb7a2f846e20790de3abe3ceb04919d0a0c5283"
+    },
+    "ndu_ray_search/reference_data.py": {
+      "bytes": 5856,
+      "sha256": "06f32930b980cb42b50247543b2fe12f0746227a72686eb08e94809fa34bab86"
+    },
+    "structural_methods/schur_core.py": {
+      "bytes": 15471,
+      "sha256": "9a2f7d0a70c96673f8bc3bab801c53e25763f0ad7919accb8ec1be03bcc48b38"
+    }
+  },
+  "verified": {
+    "plans": 48,
+    "inside_numeric_radius": 38,
+    "selected_neuron_both_labels": 39,
+    "calibration_states": 76984,
+    "calibration_worlds": 177,
+    "full_feature_numerical_rank": 48,
+    "all_reinstallation_word_mismatches": 0,
+    "probe_models_hashed": 6,
+    "unique_probe_models": 3,
+    "negative_controls_reconstructed": true
+  },
+  "not_independently_replayed": [
+    "Original32-world stress per-state Actor q/actions/logits, because only aggregate evidence was saved"
+  ],
+  "retained_limitations": [
+    "Floating-point numerical verification, not exact redundancy or exact-rank proof",
+    "Radius selection is over48 frozen unconstrained absorption plans, not all feasible192-dimensional programs",
+    "Protected calibration uses76984 observed activation rows and is not data-free",
+    "Outgoing zeros do not establish useful new detector response, protected-domain capacity, action invariance or quality admission",
+    "Fresh-v2 stress worlds and outcomes were already exposed; no holdout claim",
+    "Probe action/error aggregates cannot be independently reproduced without unsaved per-state outputs or forbidden new Actor calls",
+    "ndu_ray_search/PROTOCOL.json remains outside the executed source pin list; current dependency identity is separately recorded"
+  ],
+  "next_validation": "Separately authorized new validation-only run will pin all dependencies and save per-state evidence; no historical rewrite of the original experiment.",
+  "publication_performed_by_sidecar": false
+}

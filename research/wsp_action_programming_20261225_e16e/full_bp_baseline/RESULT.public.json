@@ -1,0 +1,304 @@
+{
+  "CPU_limit_seconds": 240,
+  "CPU_seconds": 10.865969008,
+  "artifacts": {
+    "CHECKPOINT.private.json.gz": {
+      "bytes": 162441,
+      "sha256": "01d612afd00cc7af2eabb20291874403fc932bc8449c711ace48f61c9ff8b80a"
+    },
+    "DELTA.f64le": {
+      "bytes": 34296,
+      "sha256": "4f88855240e3750aead49899c3739b80b551ec59a174d1fcda93318409a51d80"
+    },
+    "PARAMETERS.f64le": {
+      "bytes": 34296,
+      "sha256": "241581305a9e1de799f54e33388a98f241f41fac31cf4871fe4a0a332398e45c"
+    },
+    "RISK_COEFFICIENTS.f64le": {
+      "bytes": 96,
+      "sha256": "6f4c9f3abf0843731df1a8930185b166f6dc545e5c1ba514aa1c58ce17c779ff"
+    }
+  },
+  "attempts": 1,
+  "block_changes": {
+    "b1": {
+      "changed_words": 48,
+      "delta_norm": 0.029145287691941323
+    },
+    "continuation_b2": {
+      "changed_words": 3,
+      "delta_norm": 0.013635747661227316
+    },
+    "continuation_w2": {
+      "changed_words": 144,
+      "delta_norm": 0.1262577714736333
+    },
+    "risk_coefficients": {
+      "changed_words": 12,
+      "delta_norm": 0.040111055198433
+    },
+    "w1": {
+      "changed_words": 4080,
+      "delta_norm": 0.6140566722460699
+    }
+  },
+  "command_exit": 0,
+  "completed": true,
+  "completed_updates": 4096,
+  "cumulative_measured_CPU_seconds": 10.876062747,
+  "evaluation_performed": false,
+  "exact_checkpoint_radius": {
+    "norm_squared": "269266049279570744505064466653218180917/680564733841876926926749214863536422912",
+    "passed": true,
+    "radius_squared": "501547100544088579179142412049/1267650600228229401496703205376"
+  },
+  "exposure_status": {
+    "fresh1_previously_exposed": true,
+    "fresh2_entropy_already_exists": "user-reported ordering only; neither tape nor entropy metadata read",
+    "fresh2_outcomes_accessed_before_parameter_freeze": false,
+    "fresh2_worlds_PMFS_entropy_accessed": false,
+    "part_of_original_12_candidate_family": false,
+    "part_of_original_96_primary_comparisons": false,
+    "role": "secondary comparison fixed after fresh2 entropy but before any fresh2 outcome access"
+  },
+  "failed_attempts": 0,
+  "final_objective": 0.0013108783936485685,
+  "finite_training_objective_only": true,
+  "fit_CPU_seconds": 5.542640973,
+  "freeze_CPU_seconds": 0.010093739000000004,
+  "fresh2_accessed": false,
+  "gradient_check": {
+    "coordinates": [
+      {
+        "absolute_error": 1.0501907503346342e-13,
+        "block": "w1",
+        "coordinate": 0
+      },
+      {
+        "absolute_error": 2.0196886697798622e-13,
+        "block": "w1",
+        "coordinate": 2040
+      },
+      {
+        "absolute_error": 9.992484812683389e-13,
+        "block": "w1",
+        "coordinate": 4079
+      },
+      {
+        "absolute_error": 6.18706474941888e-14,
+        "block": "b1",
+        "coordinate": 4080
+      },
+      {
+        "absolute_error": 2.605428893465156e-13,
+        "block": "b1",
+        "coordinate": 4104
+      },
+      {
+        "absolute_error": 2.7377926314908763e-13,
+        "block": "b1",
+        "coordinate": 4127
+      },
+      {
+        "absolute_error": 5.68597686295691e-13,
+        "block": "continuation_w2",
+        "coordinate": 4128
+      },
+      {
+        "absolute_error": 2.1603378808077167e-14,
+        "block": "continuation_w2",
+        "coordinate": 4200
+      },
+      {
+        "absolute_error": 2.3749199221795303e-13,
+        "block": "continuation_w2",
+        "coordinate": 4271
+      },
+      {
+        "absolute_error": 2.292332990094792e-13,
+        "block": "continuation_b2",
+        "coordinate": 4272
+      },
+      {
+        "absolute_error": 1.1439460489981457e-13,
+        "block": "continuation_b2",
+        "coordinate": 4273
+      },
+      {
+        "absolute_error": 6.093736626411328e-13,
+        "block": "continuation_b2",
+        "coordinate": 4274
+      },
+      {
+        "absolute_error": 9.350606226810054e-13,
+        "block": "risk_coefficients",
+        "coordinate": 4275
+      },
+      {
+        "absolute_error": 5.847128337066465e-13,
+        "block": "risk_coefficients",
+        "coordinate": 4281
+      },
+      {
+        "absolute_error": 4.2683911960494925e-13,
+        "block": "risk_coefficients",
+        "coordinate": 4286
+      }
+    ],
+    "directional_absolute_error": 2.282991504176657e-13,
+    "epsilon": 3.814697265625e-06,
+    "finite_difference_forwards": 32,
+    "objective": 0.039855753152785174,
+    "passed": true,
+    "synthetic_backward_calls": 1
+  },
+  "maximum_observed_joint_norm": 0.6290078693827799,
+  "new_PMF_evaluations": 0,
+  "new_worlds": 0,
+  "numpy_version": "2.3.5",
+  "parameters_frozen": {
+    "bytes": 1351,
+    "sha256": "9cd7e0b92a46bdf496a60c98bbcf5a5a6c34cee6968241a43e6422ce74e50faf"
+  },
+  "preflight": {
+    "direct159_containment_max_absolute_error": 6.551562677786782e-16,
+    "editable_parameters": 4287,
+    "initial_forward_max_absolute_error": 5.551115123125783e-16,
+    "initial_loss": 0.0056285508236391954,
+    "original_affine_parameters": 159,
+    "original_zero159_loss": 0.0056285508236391954,
+    "source_shapes": [
+      [
+        48,
+        85
+      ],
+      [
+        48
+      ],
+      [
+        3,
+        48
+      ],
+      [
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  "preparation": {
+    "CPU_seconds": 4.961169634,
+    "adjustable_constraints": 2765,
+    "constraint_array_pins": {
+      "matrix": {
+        "bytes": 3517080,
+        "sha256": "c6eabc09d5f3ea7f5f11318c0a3b08d0a3f9b45ab3b49d215f0840bbe831ee16"
+      },
+      "rhs": {
+        "bytes": 22120,
+        "sha256": "259136c02b785ac55b936f77f87a019cc32d43feaa05c7fa7ee634a3a3a7a479"
+      },
+      "weights": {
+        "bytes": 22120,
+        "sha256": "775b40b258440d59f777dc28d9a362847b0b2619438184e9a482580c41e39d9e"
+      }
+    },
+    "counts": {
+      "original_represent_calls": 1052,
+      "original_row_forward_bit_checks": 1052
+    },
+    "exact_constraint_bytes_matched": true,
+    "new_PMFS": 0,
+    "new_worlds": 0,
+    "original_physical_charge_input_preserved": true,
+    "representation_independent_of_edited_tensors": true,
+    "source_bound_input_manifest": {
+      "bytes": 75146,
+      "sha256": "fb421dbbf05be21111f15a57300a812f3ba11c8edb816679a1abc0745f8dc2e3"
+    },
+    "support_rows": 1052,
+    "teacher_DPs": 0,
+    "training_inputs": {
+      "bytes": 704025,
+      "sha256": "732c1b9e1de5144b38ad4b5ccd120950a545669d1c87963798771be654248eaa"
+    },
+    "worlds": 177
+  },
+  "primary_family_changed": false,
+  "production_adoption": false,
+  "projection_steps": 4096,
+  "protocol": {
+    "bytes": 3872,
+    "sha256": "10121f0476316d6e5558a4bccb920695a5c1182583ee1bd75ceb9646a3a3f626"
+  },
+  "safe_radius": 0.6290078693827795,
+  "schema": "hepta.wsp.full-bp-fit-public.v1",
+  "source_freeze": {
+    "bytes": 2759,
+    "sha256": "77ce787f2489cbf8ff17512496f2da64b0f7534e146ab9e5c355f7929970e0b9"
+  },
+  "source_pins": {
+    "PROTOCOL.json": {
+      "bytes": 3872,
+      "sha256": "10121f0476316d6e5558a4bccb920695a5c1182583ee1bd75ceb9646a3a3f626"
+    },
+    "core.py": {
+      "bytes": 4912,
+      "sha256": "b89b577f6cde30a126aad758519e7beb468eaa269f8eda4269eaf7b17fdd407f"
+    },
+    "freeze.py": {
+      "bytes": 4002,
+      "sha256": "0f48460d1806a92a34f16296b5f51d64bdf29599ce5347394c552dfd173aac29"
+    },
+    "prepare.py": {
+      "bytes": 8698,
+      "sha256": "0b1da48ab5bbe318c29973f7d6bb9d958ff902ffd3b6ba78a12d4a3104c320b0"
+    },
+    "run.py": {
+      "bytes": 11578,
+      "sha256": "bb76d6ad6f079916f7fecb17c6e99075199ec22c819d4d04e4e289fe041c4817"
+    }
+  },
+  "trace": [
+    {
+      "CPU_seconds": 5.208442343,
+      "delta_norm": 0.6290078693827795,
+      "objective": 0.04439670748629687,
+      "step": 1
+    },
+    {
+      "CPU_seconds": 5.228414931,
+      "delta_norm": 0.6290078693827795,
+      "objective": 0.0019112796767667831,
+      "step": 16
+    },
+    {
+      "CPU_seconds": 5.300421404,
+      "delta_norm": 0.6290078693827796,
+      "objective": 0.0013684211402066767,
+      "step": 64
+    },
+    {
+      "CPU_seconds": 5.588386687,
+      "delta_norm": 0.6290078693827795,
+      "objective": 0.0013597600832865949,
+      "step": 256
+    },
+    {
+      "CPU_seconds": 6.720287444,
+      "delta_norm": 0.6290078693827794,
+      "objective": 0.0013072535982818962,
+      "step": 1024
+    },
+    {
+      "CPU_seconds": 10.747053224,
+      "delta_norm": 0.6290078693827796,
+      "objective": 0.0013108783936485685,
+      "step": 4096
+    }
+  ],
+  "training_encoder_backward_calls": 4096,
+  "wall_seconds": 11.054672104000929
+}
