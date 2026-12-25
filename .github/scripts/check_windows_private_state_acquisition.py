@@ -14,10 +14,10 @@ FIXTURES = ROOT / ".github/fixtures/windows-private-state-acquisition"
 PREFIX = "private_state_windows::directory::tests::"
 CREATION = PREFIX + "rejects_junction_before_creating_private_leaf"
 SUBSTITUTION = PREFIX + "rejects_ancestor_substitution_at_retained_open"
-SOURCE_SHA256 = "daee3d4bbc565346bbcc1b6e73a731816ba8f0b2cb33924b3d6de23358f88232"
+SOURCE_SHA256 = "5566974dcbe6ab6de23d12194e97b2dc2b5c220490189ecc67cbc1353b42efa3"
 PATCHES = {
     "unchecked-create": "1aaa031306a428ccfe8de916df7c4da31b2fb989df1a225d7ab66d057c146157",
-    "path-check-open": "9505dabd668429db4544db0060b0a90e5b2e22cc7bf05837b41d55e502500d7f",
+    "path-check-open": "4f43a6263a0478de9d6545d1de943b640e97be4f351234f9872c2880e86cdc2d",
 }
 COMMAND = [
     "just",
@@ -27,7 +27,8 @@ COMMAND = [
     "codex-utils-path",
     "--lib",
     "-E",
-    f"test({PREFIX})",
+    # Other directory regressions run in the full private-state step.
+    f"test({CREATION}) | test({SUBSTITUTION})",
     "--test-threads",
     "1",
     "--no-tests",

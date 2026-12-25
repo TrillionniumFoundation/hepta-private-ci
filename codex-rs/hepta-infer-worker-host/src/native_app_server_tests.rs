@@ -644,6 +644,15 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     const CORRECTION_MEMORY: &str = "verified kumquat orchard final-use marker";
     const CORRECTED_MEMORY: &str = "corrected kumquat orchard final-use marker";
 
+    let diagnostic_started = std::time::Instant::now();
+    let report_stage = |stage: &'static str| {
+        eprintln!(
+            "INFER_TEST_STAGE stage={stage} elapsed_ms={}",
+            diagnostic_started.elapsed().as_millis()
+        );
+    };
+    report_stage("mock_setup");
+
     let server = responses::start_mock_server().await;
     let mut completed_usage = responses::ev_completed("resp-cognitive-worker");
     completed_usage["response"]["usage"]["output_tokens"] = 7.into();
@@ -676,6 +685,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     } else {
         codex_utils_cargo_bin::cargo_bin("codex")?
     };
+    report_stage("host_start");
     let host = CognitiveTestHost::start(
         root.clone(),
         agent_id,
@@ -684,10 +694,12 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         &codex_executable,
     )
     .await?;
+    report_stage("seed_accepted_memory");
     let _accepted_memory = host
         .seed_verified_memory("worker-final-use-accept", ACCEPT_MEMORY)
         .await?;
 
+    report_stage("issuer_start");
     let authority_directory = tempfile::tempdir()?;
     let (authorizer, issuer) = crate::final_use_authorizer::tests::independent_test_authorizer(
         authority_directory.path(),
@@ -716,6 +728,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 8)
         .map_err(|error| format!("open physical worker journal: {error}"))?;
 
+    report_stage("accepted_run");
     let accepted = driver
         .run(
             &mut durable,
@@ -734,6 +747,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     );
     assert!(accepted.output.contains("fresh context accepted"));
     assert_eq!(accepted.observed_output_tokens, Some(7));
+    report_stage("accepted_run_assertions");
     let accepted_record = durable
         .native_record(ACCEPT_REQUEST_ID)
         .cloned()
@@ -812,9 +826,11 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         "physical model request must contain the exact verified cognitive context"
     );
 
+    report_stage("seed_tombstone_memory");
     let race_memory = host
         .seed_verified_memory("worker-final-use-race", RACE_MEMORY)
         .await?;
+    report_stage("tombstone_race");
     let hook = Arc::new(FinalRevalidationTestHook {
         request_id: RACE_REQUEST_ID,
         reached: tokio::sync::Notify::new(),
@@ -833,10 +849,13 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         &cancellation,
     );
     let mutation = async {
+        report_stage("tombstone_hook_wait");
         hook.reached.notified().await;
+        report_stage("tombstone_mutation");
         let result = host
             .tombstone(&race_memory, "revoked during final-use race")
             .await;
+        report_stage("tombstone_hook_release");
         hook.release.notify_one();
         result
     };
@@ -869,9 +888,11 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
             .is_some_and(|reason| reason.contains("cognitive final-use revalidation failed"))
     );
 
+    report_stage("seed_correction_memory");
     let correction_memory = host
         .seed_verified_memory("worker-final-use-correction-race", CORRECTION_MEMORY)
         .await?;
+    report_stage("correction_race");
     let correction_hook = Arc::new(FinalRevalidationTestHook {
         request_id: CORRECTION_REQUEST_ID,
         reached: tokio::sync::Notify::new(),
@@ -890,8 +911,11 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         &correction_cancellation,
     );
     let correction = async {
+        report_stage("correction_hook_wait");
         correction_hook.reached.notified().await;
+        report_stage("correction_mutation");
         let result = host.correct(&correction_memory, CORRECTED_MEMORY).await;
+        report_stage("correction_hook_release");
         correction_hook.release.notify_one();
         result
     };
@@ -935,6 +959,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         "tombstone/correction races must not add a physical Responses API request",
     );
 
+    report_stage("durable_reopen");
     drop(durable);
     let mut reopened = DurableInferenceControl::open(&journal, /*capacity*/ 8)
         .map_err(|error| format!("reopen journal after physical worker checks: {error}"))?;
@@ -1028,8 +1053,11 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     assert_eq!(plain_mock.requests().len(), 1);
     drop(for_replay);
     let _ = std::fs::remove_file(&journal);
+    report_stage("issuer_join");
     issuer.await??;
+    report_stage("host_shutdown");
     host.shutdown().await;
+    report_stage("complete");
     println!("\n{COMPLETED}");
     Ok(())
 }
