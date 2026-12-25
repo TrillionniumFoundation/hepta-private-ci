@@ -1,0 +1,10 @@
+--- candidate_v1/readback.py
++++ candidate_v2/readback.py
+@@ -74,6 +74,7 @@
+               "maxima":comparisons["maxima"],"external_constraint_diagnostic":
+               guards["external_constraint_diagnostic"]},sort_keys=True),flush=True)
+     except BaseException as exc:
++        status=1
+         failure={"status":"failed","exception":type(exc).__name__,"message":str(exc),
+                  "traceback":traceback.format_exc(),"reader_wall_seconds":time.monotonic()-start,
+                  "upstream_scientific_calls":0,"automatic_retry":False}
