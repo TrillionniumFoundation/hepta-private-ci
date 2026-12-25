@@ -1,0 +1,178 @@
+{
+  "scope": "Complete registered synthetic shared-pressure panel with preserved initial failure and timeout",
+  "resource": "CPU",
+  "provider": "configured_operator_host",
+  "cuda_available": false,
+  "cloud_attempt": {
+    "provider": "colab",
+    "requested_accelerator": "T4",
+    "outcome": "AUTH_KEYRING_LOCKED",
+    "observed_state": "PLANNED",
+    "remote_effects": false
+  },
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "machine": "x86_64",
+    "platform": "Linux",
+    "processor": "x86_64",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "torch": "2.5.1+cpu"
+  },
+  "frozen_payload_sha256": "e8feeeacfa51b783e1e70f232cb533ab20762d6158e6af7622b313403d6fd9da",
+  "source_sha256": {
+    "model.py": "85781016008a0360e72a442019c71cc5453ac4f16cdbc9b7673be041d9dc64ab",
+    "check.py": "9a4c5e96015c44743484c3ce65045ea994209be4f076fa441f9ea9794e9f4203",
+    "fit.py": "81390e55d0d56eeebc934e61c8eb43003605fc90684ad600f4b4998960e31170",
+    "torch_check.py": "dca5c59484b10430e50e33bb9bf77f4106dc44ac6e84f702f1cbd5ce72634a1b"
+  },
+  "initial_execution": {
+    "commands": [
+      {
+        "name": "conserved",
+        "arguments": [
+          "tools/hcsn/conserved_write_20261225/check.py",
+          "legacy_guarded_write.py"
+        ],
+        "working_directory": "source",
+        "exit_code": 1,
+        "seconds": 2.453878214582801
+      },
+      {
+        "name": "correlated_check",
+        "arguments": [
+          "check.py"
+        ],
+        "working_directory": "source/tools/hcsn/correlated_credit_20261225",
+        "exit_code": 0,
+        "seconds": 0.5378565760329366
+      },
+      {
+        "name": "torch_check",
+        "arguments": [
+          "torch_check.py"
+        ],
+        "working_directory": "source/tools/hcsn/correlated_credit_20261225",
+        "exit_code": 0,
+        "seconds": 2.294554442167282
+      },
+      {
+        "name": "correlated_fit",
+        "arguments": [
+          "fit.py",
+          "--out",
+          "results"
+        ],
+        "working_directory": "source/tools/hcsn/correlated_credit_20261225",
+        "timed_out": true,
+        "exit_code": null,
+        "seconds": 541.5994158471003
+      }
+    ],
+    "elapsed_seconds": 550.0660782479681,
+    "scientific_success": false,
+    "original_private_sha256": "270396e904ef852ed613219ff833f30e9b3ed9a82077d370262935e4cb44280f"
+  },
+  "continuation": {
+    "scope": "resume whole missing panels only; all scientific source and plan bytes unchanged",
+    "original_execution_sha256": "270396e904ef852ed613219ff833f30e9b3ed9a82077d370262935e4cb44280f",
+    "runner_sha256": "bf2111a7594da4905bb483e1126daea1499d71cf2a632d9852e178b24150d659",
+    "copied": [
+      {
+        "file": "seed_202612250_rho_0.0_n_256.json",
+        "sha256": "2af67f508d11dfc6694602a9dc0c6eefa791e1d4f20718c647bcbd8d201c5c86"
+      },
+      {
+        "file": "seed_202612250_rho_0.0_n_1024.json",
+        "sha256": "90a8e189151f63acbaae3c8ca8d8a36bd1cf30b0480a0ea2a240cfb60bf2670c"
+      },
+      {
+        "file": "seed_202612250_rho_0.75_n_256.json",
+        "sha256": "a8eda2e9ac8661c52e36c94ccf186c7f15adf055970eacd5a834388f9ca2e2d2"
+      },
+      {
+        "file": "seed_202612250_rho_0.75_n_1024.json",
+        "sha256": "1a9e9e523f783081bbfe3e4d3898fb11268d9733512afb1cfa1cf0bf13c354c4"
+      },
+      {
+        "file": "seed_202612251_rho_0.0_n_256.json",
+        "sha256": "0277f9e6b68a860708cbb2b1a0fbf659b9f0a41ada89206c371bf75bb838d83b"
+      },
+      {
+        "file": "seed_202612251_rho_0.0_n_1024.json",
+        "sha256": "0f15909ae400c471faedcaf6b0db49e63b3ac58ca6ea6088963b78d02c6a0348"
+      },
+      {
+        "file": "seed_202612251_rho_0.75_n_256.json",
+        "sha256": "f15aa4cb8bcd2578dad384ad64f61772af8b5a48212990bb8e0955ffe06f7efa"
+      },
+      {
+        "file": "seed_202612251_rho_0.75_n_1024.json",
+        "sha256": "ecbf9aa6022cf2f44c223f6103be0eeb357d451ec1ebc6f6bfd8ba6bd96a8772"
+      },
+      {
+        "file": "seed_202612252_rho_0.0_n_256.json",
+        "sha256": "78330b15b20be02fcaecbcd8c8646feebaea8175431da872d5611e4e18626af0"
+      },
+      {
+        "file": "seed_202612252_rho_0.0_n_1024.json",
+        "sha256": "28a9f6a7dbf8a5da2c1d9d5a36a159c9656462ba85a61cc1d44f63acdd6cbb3d"
+      },
+      {
+        "file": "seed_202612252_rho_0.75_n_256.json",
+        "sha256": "5b4734c8b6c1fafe569fc4e51e9964f73ec27bb5b58dbc552247e586fc2b3078"
+      },
+      {
+        "file": "seed_202612252_rho_0.75_n_1024.json",
+        "sha256": "d0613284fb94c160cde3ef49244923dd87c63dd3e7e20f05e7c452261833993f"
+      },
+      {
+        "file": "seed_202612253_rho_0.0_n_256.json",
+        "sha256": "9715279953d3f127c3e629dfc05409f6362fc3960cbdd757b596102806cef7fa"
+      }
+    ],
+    "resumed": [
+      {
+        "file": "seed_202612253_rho_0.0_n_1024.json",
+        "seconds": 64.81847459403798,
+        "sha256": "ae2d0520c185e02c7a5685ed09a250d51d8a87c43eced9305a024d14eacb97d0"
+      },
+      {
+        "file": "seed_202612253_rho_0.75_n_256.json",
+        "seconds": 29.953455210197717,
+        "sha256": "f3559dcf082fd1a8f40e6acea921d00d7cb8ac901f90de8b92d75929e0fce576"
+      },
+      {
+        "file": "seed_202612253_rho_0.75_n_1024.json",
+        "seconds": 44.473093619104475,
+        "sha256": "ef1bddf3c99948f3acb3d96d7c6199f89835a5ca96797b9020a4dd2cda613d4a"
+      }
+    ],
+    "complete": true,
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "elapsed_seconds": 139.2652575559914
+  },
+  "completed_panels": 16,
+  "completed_fits": 128,
+  "correlation_checks_success": true,
+  "torch_gradient_checks_success": true,
+  "original_conserved_success": false,
+  "original_conserved_source_sha256": "4bce0d9ee41cf33eaf935493c193f88da64939c9009c5a4ce879d6dd76ff2e7f",
+  "original_conserved_failure": "Torch 2.5.1 argsort requires dim= keyword with stable=True; corrected successor is tracked and verified separately",
+  "original_conserved_stderr_sha256": "cf31e9960fb4a197521d30a45a504db5a822de269dd375628c873c03418d095f",
+  "numerical_stderr_empty": true,
+  "timing_scope": "initialization, fitting and per-iteration validation; excludes final test",
+  "timing_limitations": "CPU workflow timings include common monitoring and setup; they are not pure kernel throughput or a universal training-speed claim",
+  "summary_source_sha256": "c11a12560a0fa5ce740967ad26220eaece686159cc8d43bff9a0431f1f33f32e"
+}

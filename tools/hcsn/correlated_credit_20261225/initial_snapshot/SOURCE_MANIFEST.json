@@ -1,0 +1,45 @@
+{
+  "scope": "Only the nine exact scientific source files from the original frozen payload; no broker or private execution data",
+  "original_complete_payload_sha256": "e8feeeacfa51b783e1e70f232cb533ab20762d6158e6af7622b313403d6fd9da",
+  "derived_source_archive_sha256": "0155d26143c4eb4fbbfa131c3a69fb92934b6dc70989b7da6f7bfa2d593a6356",
+  "derived_source_archive_bytes": 20376,
+  "source_files": {
+    "legacy_guarded_write.py": {
+      "bytes": 4061,
+      "sha256": "6e3c3605c1fb4f16d7026f6273b029b749258adb10162e8c250742cd5bf20060"
+    },
+    "tools/hcsn/conserved_write_20261225/check.py": {
+      "bytes": 9516,
+      "sha256": "8a325c3d14e613e03427cae66da0fe978939ebea77e65e74c6a515bb9e8830aa"
+    },
+    "tools/hcsn/conserved_write_20261225/conserved_write.py": {
+      "bytes": 7706,
+      "sha256": "4bce0d9ee41cf33eaf935493c193f88da64939c9009c5a4ce879d6dd76ff2e7f"
+    },
+    "tools/hcsn/correlated_credit_20261225/check.py": {
+      "bytes": 5043,
+      "sha256": "9a4c5e96015c44743484c3ce65045ea994209be4f076fa441f9ea9794e9f4203"
+    },
+    "tools/hcsn/correlated_credit_20261225/fit.py": {
+      "bytes": 9640,
+      "sha256": "81390e55d0d56eeebc934e61c8eb43003605fc90684ad600f4b4998960e31170"
+    },
+    "tools/hcsn/correlated_credit_20261225/model.py": {
+      "bytes": 6686,
+      "sha256": "85781016008a0360e72a442019c71cc5453ac4f16cdbc9b7673be041d9dc64ab"
+    },
+    "tools/hcsn/correlated_credit_20261225/torch_check.py": {
+      "bytes": 3084,
+      "sha256": "dca5c59484b10430e50e33bb9bf77f4106dc44ac6e84f702f1cbd5ce72634a1b"
+    },
+    "tools/hcsn/paired_renewal_20261225/active/guarded_check.py": {
+      "bytes": 2541,
+      "sha256": "cdf203e35930fe2e33107061083eac856b3ee74f5a615b7a700eddbf5efa9930"
+    },
+    "tools/hcsn/paired_renewal_20261225/active/guarded_write.py": {
+      "bytes": 7425,
+      "sha256": "20d48e07dce7d18c7ce4b99bec848bd0034881cbf3c477f617103d2e6f40611a"
+    }
+  },
+  "distinction": "The original payload hash commits to its runner plus sources; the derived archive hash commits only to this deterministic ZIP of source files. These are intentionally different artifacts."
+}

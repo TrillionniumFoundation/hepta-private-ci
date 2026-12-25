@@ -1,0 +1,63 @@
+{
+  "seeds": [
+    202612250,
+    202612251,
+    202612252,
+    202612253
+  ],
+  "rho": [
+    0.0,
+    0.75
+  ],
+  "rho_definition": "conditional Gaussian noise correlation given X",
+  "training_samples": [
+    256,
+    1024
+  ],
+  "validation_samples": 512,
+  "test_samples": 2048,
+  "steps": 12,
+  "dimension": 24,
+  "weight_norm": 0.4,
+  "tau": 0.25,
+  "nodes": 64,
+  "iterations": 24,
+  "prior_precision": 24.0,
+  "pressure_prior_precision": 1.0,
+  "validation_oracle_nll_allowance": 0.02,
+  "methods": [
+    "independent_em",
+    "independent_lbfgs",
+    "calibrated_em",
+    "calibrated_lbfgs",
+    "estimated_em",
+    "estimated_lbfgs",
+    "calibrated_autograd",
+    "estimated_autograd"
+  ],
+  "selection": "best observed validation NLL including the common initial point",
+  "timing": "initialization, fitting and per-iteration validation; excludes final test",
+  "scope": "synthetic endpoint supervision, one Gaussian common factor, no hidden writes",
+  "torch_version": "2.5.1+cpu",
+  "pilot": false,
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "machine": "x86_64",
+    "platform": "Linux",
+    "processor": "x86_64",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "sources_sha256": {
+    "model.py": "85781016008a0360e72a442019c71cc5453ac4f16cdbc9b7673be041d9dc64ab",
+    "check.py": "9a4c5e96015c44743484c3ce65045ea994209be4f076fa441f9ea9794e9f4203",
+    "fit.py": "81390e55d0d56eeebc934e61c8eb43003605fc90684ad600f4b4998960e31170",
+    "torch_check.py": "dca5c59484b10430e50e33bb9bf77f4106dc44ac6e84f702f1cbd5ce72634a1b"
+  }
+}

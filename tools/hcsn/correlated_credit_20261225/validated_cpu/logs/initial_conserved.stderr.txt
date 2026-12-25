@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "tools/hcsn/conserved_write_20261225/check.py", line 186, in <module>
+    print(json.dumps(run(legacy),allow_nan=False,indent=2))
+                     ^^^^^^^^^^^
+  File "tools/hcsn/conserved_write_20261225/check.py", line 113, in run
+    projected,vertex = cell.project(obj),cell.linear(obj)
+                                         ^^^^^^^^^^^^^^^^
+  File "tools/hcsn/conserved_write_20261225/conserved_write.py", line 92, in linear
+    order = value[:, :k].argsort(1, stable=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: argsort() received an invalid combination of arguments - got (int, stable=bool), but expected one of:
+ * (*, bool stable, int dim = -1, bool descending = False)
+ * (int dim = -1, bool descending = False)
+      didn't match because some of the keywords were incorrect: stable
+ * (name dim, bool descending = False)
+      didn't match because some of the keywords were incorrect: stable
+
