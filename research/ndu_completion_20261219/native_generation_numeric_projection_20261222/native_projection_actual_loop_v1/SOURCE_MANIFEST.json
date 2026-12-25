@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.native-projection.actual-loop.source-manifest.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_parent_ref": "7e2a6b898b55eaf77a1cf73427f97c5a07122700",
+  "required_base_candidate_index": "db41dfbc5db3375c15d9802cc23b32b036724ff8",
+  "files": [
+    {
+      "relative": "native_projection_actual_loop_v1/source/native_generation_projection_loop_tests.rs",
+      "blob_sha": "d443df5e74b2367ba00c532b21f7b74feb3de432",
+      "bytes": 17200,
+      "sha256": "0459fda21325f3205849def966b1cde9a4eb6bab60492ef566cb0d882ed26955",
+      "lines": 302,
+      "full_readback": "full_equal",
+      "last_full_read_equal": true
+    },
+    {
+      "relative": "native_projection_actual_loop_v1/materialized/native_generation_projection_tests.rs",
+      "blob_sha": "559b22567b12a80d1774298feadbe89a14c178a2",
+      "bytes": 8538,
+      "sha256": "a593011d4c9f137800e93ec0f2759cf679037d13abb774a480ad872b6fc17c06",
+      "lines": 160,
+      "full_readback": "full_equal",
+      "last_full_read_equal": true
+    },
+    {
+      "relative": "native_projection_actual_loop_v1/ATTACH_LOOP.patch",
+      "blob_sha": "dc5dbe0255ef474052581236e029521b18ea85bb",
+      "bytes": 371,
+      "sha256": "ab5892ea77f64495b9544061cd9c516046d37b6f7edd25f33cf7b0652a6a4c92",
+      "lines": 9,
+      "full_readback": "full_equal",
+      "last_full_read_equal": true
+    },
+    {
+      "relative": "native_projection_actual_loop_v1/SOURCE_MAP.json",
+      "blob_sha": "1b2207bd25145229217fcd1381c9bb85bca0b231",
+      "bytes": 16625,
+      "sha256": "041043db4d679e2d51218cec310b6b7328042cca1b0230d4decc44e19b415909",
+      "lines": 421,
+      "full_readback": "full_equal",
+      "last_full_read_equal": true
+    },
+    {
+      "relative": "native_projection_actual_loop_v1/TEST_PLAN.json",
+      "blob_sha": "c674d57be4eedf36fa2c2d351492cc5c16ae34d1",
+      "bytes": 6321,
+      "sha256": "1f5e0de5de41e229a930b128e53e331a422a5e861f0e5a0527d5ef4823155818",
+      "lines": 115,
+      "full_readback": "full_equal",
+      "last_full_read_equal": true
+    },
+    {
+      "relative": "native_projection_actual_loop_v1/DESIGN_ZH.md",
+      "blob_sha": "ece453b778cf775f50db7e3a19152d1cda5a3d39",
+      "bytes": 5690,
+      "sha256": "1b7fc4531b7b2391ee4da7e65c8594e28dd4cb07a59da676686d4ac6710bd269",
+      "lines": 42,
+      "full_readback": "full_equal",
+      "last_full_read_equal": true
+    }
+  ],
+  "payload_count": 6,
+  "payload_bytes": 54745,
+  "delta": {
+    "new_rust_files": 1,
+    "new_rust_lines": 302,
+    "modified_rust_files": 1,
+    "hunks": 1,
+    "added_to_parent": 3,
+    "deleted_from_parent": 0,
+    "total_actual_added": 305,
+    "total_actual_deleted": 0
+  },
+  "validation": {
+    "full_payload_first_last_equal": true,
+    "literal_attachment_forward_reverse_equal": true,
+    "old_TestProvider_constructions": 0,
+    "new_test_attributes": 1,
+    "real_loop_calls": 1,
+    "new_path_absent_in_fixed_base": true,
+    "dependencies": [
+      {
+        "ref": "7e2a6b898b55eaf77a1cf73427f97c5a07122700",
+        "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_host_v2_tests.rs",
+        "blob": "e4caf43d1b3c13b0dd307aa1803c4ae315c269ad",
+        "bytes": 16918,
+        "sha256": "d8b4831896bb0b40aae667cb7a3a4bc346c17f198aa74b5ac5084ccd2806c6b1",
+        "last_full_equal": true
+      },
+      {
+        "ref": "7e2a6b898b55eaf77a1cf73427f97c5a07122700",
+        "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
+        "blob": "c5c632bc1996f5fb47c2a02eeeafef9065740ded",
+        "bytes": 9732,
+        "sha256": "1c20a9472086dca7fd6a850a03add272cd456c68d0b50546c4cf1bf103d26ea9",
+        "last_full_equal": true
+      },
+      {
+        "ref": "7e2a6b898b55eaf77a1cf73427f97c5a07122700",
+        "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_generation_tests.rs",
+        "blob": "20d57471abc5627d99667c8bb846d9b688fcee16",
+        "bytes": 10169,
+        "sha256": "6de8e6be3372bb24454fa9a97cfec3e0d4c73c7d64df4c36be9e1df335380fcd",
+        "last_full_equal": true
+      },
+      {
+        "kind": "candidate_source",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_generation_projection_tests.rs",
+        "bytes": 8465,
+        "sha256": "52a706a72841b1ac872583555848419095ea210b449b0a910b531988adfc84bc",
+        "blob": "27af54c76c1f79cb5095ccc79b6a6adb7fdfe78b",
+        "lines": 157,
+        "first_read_equal": true,
+        "last_full_equal": true
+      }
+    ]
+  },
+  "actual": {
+    "Cargo": null,
+    "test": null,
+    "H": null
+  },
+  "permissions": {
+    "immutable_blobs_only": true,
+    "host_read": false,
+    "host_write": false,
+    "refs": false,
+    "AST": false,
+    "imports": false,
+    "model_execution": false
+  }
+}

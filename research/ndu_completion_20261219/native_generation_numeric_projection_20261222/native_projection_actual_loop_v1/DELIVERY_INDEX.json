@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.native-projection.actual-loop.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_only": true,
+  "fixed_parent_ref": "7e2a6b898b55eaf77a1cf73427f97c5a07122700",
+  "required_base_candidate_index": "db41dfbc5db3375c15d9802cc23b32b036724ff8",
+  "manifest": {
+    "relative": "native_projection_actual_loop_v1/SOURCE_MANIFEST.json",
+    "blob_sha": "657ab4a6985fd2988e1771f5a3e4ddf2695c361d",
+    "bytes": 4746,
+    "sha256": "81e9972232f2d638e11e9c845dac948690d30be31faafaf1ac41aba655d3b2b8",
+    "lines": 132,
+    "full_readback": "full_equal"
+  },
+  "files": [
+    {
+      "relative": "native_projection_actual_loop_v1/source/native_generation_projection_loop_tests.rs",
+      "blob_sha": "d443df5e74b2367ba00c532b21f7b74feb3de432",
+      "bytes": 17200,
+      "sha256": "0459fda21325f3205849def966b1cde9a4eb6bab60492ef566cb0d882ed26955",
+      "lines": 302,
+      "full_readback": "full_equal",
+      "last_full_read_equal": true
+    },
+    {
+      "relative": "native_projection_actual_loop_v1/materialized/native_generation_projection_tests.rs",
+      "blob_sha": "559b22567b12a80d1774298feadbe89a14c178a2",
+      "bytes": 8538,
+      "sha256": "a593011d4c9f137800e93ec0f2759cf679037d13abb774a480ad872b6fc17c06",
+      "lines": 160,
+      "full_readback": "full_equal",
+      "last_full_read_equal": true
+    },
+    {
+      "relative": "native_projection_actual_loop_v1/ATTACH_LOOP.patch",
+      "blob_sha": "dc5dbe0255ef474052581236e029521b18ea85bb",
+      "bytes": 371,
+      "sha256": "ab5892ea77f64495b9544061cd9c516046d37b6f7edd25f33cf7b0652a6a4c92",
+      "lines": 9,
+      "full_readback": "full_equal",
+      "last_full_read_equal": true
+    },
+    {
+      "relative": "native_projection_actual_loop_v1/SOURCE_MAP.json",
+      "blob_sha": "1b2207bd25145229217fcd1381c9bb85bca0b231",
+      "bytes": 16625,
+      "sha256": "041043db4d679e2d51218cec310b6b7328042cca1b0230d4decc44e19b415909",
+      "lines": 421,
+      "full_readback": "full_equal",
+      "last_full_read_equal": true
+    },
+    {
+      "relative": "native_projection_actual_loop_v1/TEST_PLAN.json",
+      "blob_sha": "c674d57be4eedf36fa2c2d351492cc5c16ae34d1",
+      "bytes": 6321,
+      "sha256": "1f5e0de5de41e229a930b128e53e331a422a5e861f0e5a0527d5ef4823155818",
+      "lines": 115,
+      "full_readback": "full_equal",
+      "last_full_read_equal": true
+    },
+    {
+      "relative": "native_projection_actual_loop_v1/DESIGN_ZH.md",
+      "blob_sha": "ece453b778cf775f50db7e3a19152d1cda5a3d39",
+      "bytes": 5690,
+      "sha256": "1b7fc4531b7b2391ee4da7e65c8594e28dd4cb07a59da676686d4ac6710bd269",
+      "lines": 42,
+      "full_readback": "full_equal",
+      "last_full_read_equal": true
+    },
+    {
+      "relative": "native_projection_actual_loop_v1/SOURCE_MANIFEST.json",
+      "blob_sha": "657ab4a6985fd2988e1771f5a3e4ddf2695c361d",
+      "bytes": 4746,
+      "sha256": "81e9972232f2d638e11e9c845dac948690d30be31faafaf1ac41aba655d3b2b8",
+      "lines": 132,
+      "full_readback": "full_equal"
+    }
+  ],
+  "payload_objects_with_manifest": 7,
+  "bytes_with_manifest": 59491,
+  "intended_change": "一个真实NumericProvider→原Q24/Cell→原Native AppServer SSE两步完成对照；仅测试文件与+3行模块附着",
+  "exact_test_name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::projection_cases::native_loop::native_projection_real_app_server_loop_persists_numerics_and_completes",
+  "no_production_changes": true,
+  "actual_build": null,
+  "actual_test": null
+}

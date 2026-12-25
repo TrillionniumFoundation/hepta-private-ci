@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.native-projection.actual-loop.test-plan.v1",
+  "state": "source_only_not_dispatched",
+  "target_crate": "codex-hepta-infer-worker-host",
+  "target_kind": "real library test artifact",
+  "expected_exact_names": [
+    "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::projection_cases::native_loop::native_projection_real_app_server_loop_persists_numerics_and_completes"
+  ],
+  "new_test_count": 1,
+  "source": {
+    "relative": "native_projection_actual_loop_v1/source/native_generation_projection_loop_tests.rs",
+    "blob_sha": "d443df5e74b2367ba00c532b21f7b74feb3de432",
+    "bytes": 17200,
+    "sha256": "0459fda21325f3205849def966b1cde9a4eb6bab60492ef566cb0d882ed26955",
+    "lines": 302,
+    "full_readback": "full_equal"
+  },
+  "definition": "两步真实Native loop：Refine(1)接收首个SSE JSON后状态0→2，再Emit接收第二个不同JSON并由原validator完成；具体 NativeProjectionStepProviderV1<NumericCellPort> 直接传入，无TestProvider或假receipt。",
+  "reuse": {
+    "numeric_helpers": "固定 db41dfbc 的 encoder/head/numeric_template/rounded_mean 与 NumericCellPort",
+    "cell_owner": "原 NativeCellHost::observe_source → CellPopulationRun/SequenceReaderHostV2/Unix FinalUse → witnessed readback",
+    "native_owner": "原 CognitiveTestHost + AppServerModelDriver + independent_test_authorizer + DurableInferenceControl",
+    "sse": "原 core_test_support::responses::start_mock_server / mount_sse_sequence"
+  },
+  "fixed_profile": {
+    "source_rows": 32,
+    "input_width": 128,
+    "output_width": 2,
+    "query_capacity_bytes": 4096,
+    "complete_hcsq_bytes": 980,
+    "task": "task",
+    "session_id": 9,
+    "generation": 1,
+    "modeled_budget": 3,
+    "remaining_refinements": 1,
+    "heads": [
+      "abstain",
+      "native:state:0:refine:0",
+      "native:state:0:refine:1",
+      "native:state:1:emit",
+      "native:state:2:emit"
+    ],
+    "executed_menus": [
+      [
+        "abstain",
+        "native:state:0:refine:0",
+        "native:state:0:refine:1"
+      ],
+      [
+        "abstain",
+        "native:state:2:emit"
+      ]
+    ],
+    "first_output": "{\"answer\":\"first answer\",\"detail\":\"actual first detail\"}",
+    "final_output": "{\"answer\":\"final answer\",\"detail\":\"actual final detail\"}"
+  },
+  "checks": [
+    "完成状态/两步action与费用/真实两次terminal correlation和owner authority/最终output digest",
+    "第二步完整query的状态2/remaining1/真实首输出digest与原prompt.previous_candidate",
+    "双digest、policy/model/source身份及两个query差异",
+    "从保存query字节独立重建32×2 Q24值、mask、坐标并精确比较完整980B HCSQ输入",
+    "从零Q/K/V加正负local head推得实际Q24 score与Q32 utility；完整本步catalog/原evaluator rows、resource和无拒绝",
+    "所有actual query-derived工作之和与provider.work全结构相等；恰2 Encoder/2 Reader，FinalUse无额外forward",
+    "两个Cell revision1/2、同scope/definition/writer epoch；原final-use source实际输入而非manifest dummy",
+    "保存的原owner record仍Dispatching、无turn/output且digest吻合；当前record真实Released/observation相同",
+    "冷重开原journal得到同两条evidence/current records；SSE请求仍2，不作重派"
+  ],
+  "expected_success_work": {
+    "new_numeric_encoder_calls": 2,
+    "new_numeric_reader_calls": 2,
+    "original_cell_commits": 2,
+    "original_native_sends": 2,
+    "encoder_macs_formula": "256 * (a1+a2), ai=ceil(actual complete query UTF8 bytes/128), 1<=ai<=32",
+    "encoder_macs_upper": 16384,
+    "reader_dot_macs_formula": "8 * (3*a1+2*a2)",
+    "reader_dot_macs_upper": 1280,
+    "reader_attention_products_formula": "3*a1*(a1+1)+2*a2*(a2+1)",
+    "reader_attention_products_upper": 5280,
+    "conversion_bytes_upper": 8192,
+    "cell_input_bytes": 1960,
+    "final_use_new_numeric_forward": 0,
+    "oracle_extra_model_forward": 0,
+    "excluded_from_arithmetic_upper": "原Cell推理/metrics、原Linux当前exe SHA选择、签发/authority验证、AppServer/CLI子进程、本地SSE、序列化/磁盘/网络loopback；非免费，不承诺这些费用为0"
+  },
+  "execution_requirements": {
+    "dispatcher": "Root only; this package contains no new runnable H/AUTH or owner",
+    "platform": "Linux original Unix/Cell path; no zero-match/skipped acceptance",
+    "artifact_gate": "完整db41dfbc基础和本overlay；实际Cargo JSON唯一lib test artifact、完整文件identity；Cargo.lock/default features保持",
+    "list_then_exact": "实际artifact --list后该完整名称恰1，再 --exact 该名称；完整exit/stdout/stderr和失败记录由原Owner保存",
+    "original_codex_executable": "沿 HEPTA_COGNITIVE_TEST_CODEX_EXE 或原runfiles/cargo_bin解析；实际可执行文件/来源由Root验证，本包不假定存在",
+    "original_host_fixture": "原runtime_profile调用Linux sha256sum选择当前测试可执行镜像（原门<=2GiB）；原依赖和哈希IO仍需计入实际owner",
+    "time_memory_disk": "由Root现有真实编译/测试Owner单独固定；本候选不扩大任何历史budget，未发布request",
+    "old_tests": "原12 numeric/journal与8 Native源码不变；本文件只新增1例，不把旧资格算作新例通过",
+    "compile_target_arguments_only": [
+      "test",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "--lib",
+      "--no-run",
+      "--offline",
+      "--locked",
+      "--message-format=json"
+    ],
+    "original_build_owner": "仅给真实crate/lib目标参数；Root沿既有有界串行Cargo owner接入，保留其-j1、offline/locked/default features、时间/内存/磁盘门。不得把目标参数片段当新的无界独立编译请求。"
+  },
+  "limitations": [
+    "有限定值Q24测试模型，不是部署权重",
+    "本地确定SSE输出是测试fixture，不是预训练模型推理效果",
+    "所选action仍来自原DP，新NDU是当次feasibility，不声称NDU全局最优或continuation更新",
+    "不覆盖默认CLI部署/全模态生成/物理总成本/任意模型权重",
+    "真实编译/运行均未知；任何断言不满足保留原失败，不降为宽松比较"
+  ],
+  "actual_build": null,
+  "actual_test": null
+}
