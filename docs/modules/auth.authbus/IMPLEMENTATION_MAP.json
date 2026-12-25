@@ -790,6 +790,99 @@
         "codex-rs/hepta-authbus",
         "codex-rs/hepta-authbus-p1-3-qualification"
       ]
+    },
+    "ordinary814": {
+      "scope": "historical_original_declaration_only_not_current_execution_qualification",
+      "commit": "814cd7566040fe1bb91d08d02352c39ba6a7eddf",
+      "path": "docs/modules/auth.authbus/IMPLEMENTATION_MAP.json",
+      "blob": "aa13764d51e895be1b4ab2decc079065a0ff7706",
+      "sha256": "7925cda128382700bda8515cef25744c797c704197e1528e0149ffe7114a0f0b",
+      "document": {
+        "schema": "hepta.module-implementation-map.v3",
+        "schemaVersion": 3,
+        "sourceBase": {
+          "commit": "2eb94fa0ae636ec4ecbde96a0f030534536962e3",
+          "tree": "c65ae3dcb1f808ef0a29e758618e2cf18c259e48"
+        },
+        "laneId": "LANE-A-FOUNDATION",
+        "module": "auth.authbus",
+        "owner": "identity-access",
+        "deputy": "security-authority",
+        "technicalGuide": "docs/modules/auth.authbus/TECHNICAL.md",
+        "declaredRoots": [
+          "codex-rs/hepta-authbus",
+          "codex-rs/hepta-authbus-p1-3-qualification"
+        ],
+        "resolvedRoots": [
+          "codex-rs/hepta-authbus",
+          "codex-rs/hepta-authbus-p1-3-qualification"
+        ],
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productCallerState": "not_composed",
+        "productionWriterState": "not_established",
+        "operations": [
+          {
+            "operation": "authenticate",
+            "nativeSymbol": "authenticate",
+            "sourcePath": "codex-rs/hepta-authbus/src/signed.rs",
+            "state": "source_implemented_not_product_composed",
+            "authority": "none",
+            "tests": [],
+            "sourcePathExists": true,
+            "designOperation": "authenticate",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "admit_authbus_message",
+            "nativeSymbol": "admit_authbus_message",
+            "sourcePath": "codex-rs/hepta-evidence/src/authbus_store.rs",
+            "state": "source_implemented_not_product_composed",
+            "authority": "none",
+            "tests": [],
+            "sourcePathExists": true,
+            "designOperation": "admit_authbus_message",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "enqueue_authbus_message",
+            "nativeSymbol": "enqueue_authbus_message",
+            "sourcePath": "codex-rs/hepta-evidence/src/authbus_outbox.rs",
+            "state": "source_implemented_not_product_composed",
+            "authority": "none",
+            "tests": [],
+            "sourcePathExists": true,
+            "designOperation": "enqueue_authbus_message",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          }
+        ],
+        "repositoryControlledGaps": [
+          "Bind every operation to an authenticated consumer callsite and owner store.",
+          "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+        ],
+        "externalEvidenceGates": [
+          "independent semantic review",
+          "product execution and target-host qualification",
+          "operator acceptance, canary, promotion and release"
+        ],
+        "claimBoundary": {
+          "nativeSourceMappingComplete": true,
+          "sourceRootPresent": true,
+          "productionImplementation": false,
+          "productExecutionProved": false,
+          "independentAcceptance": false,
+          "activation": false,
+          "release": false,
+          "implementedOperationMappingComplete": true
+        },
+        "sourceRoot": [
+          "codex-rs/hepta-authbus",
+          "codex-rs/hepta-authbus-p1-3-qualification"
+        ]
+      }
     }
   },
   "consolidationNavigation": {

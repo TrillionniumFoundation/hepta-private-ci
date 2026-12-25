@@ -31,7 +31,10 @@ the result is returned, and uncertain cancellation/settlement keeps the owner
 fenced. Source historical prose about a synchronous callback does not remove
 this managed-owner protocol.
 
-The normal migration chain ends at 23. Source's original pre-boundary and
+The normal migration chain ends at 24. The ordinary814 Replay migration numbered
+23 is appended as Current 24; its insert-guard migration numbered 24 corresponds
+to Current 23 through explicit lineage recognition. The completed original
+Current 1..23 chain remains unchanged; no migration 25 is introduced. Source's original pre-boundary and
 insert-guard numbers remain exact historical lineage identities, handled by
 the finite recognition/transition implementation; they are not replacement
 slots in the current chain. No old description or checksum is rewritten.
@@ -41,6 +44,31 @@ not proof that an external effect was undone.
 Both complete parent documents and their original ACK, conflict, recovery,
 retry-budget and native-fixture descriptions are retained below. Their prior
 test results do not certify a new physical HOS2 or recovered-device run.
+
+## Guarded recovery publication and replay lineage
+
+The explicit `CognitiveStore::open_with_recovery_guarded` route takes
+`CognitiveRecoveryPublication`. The Agentd host route is
+`AgentdProductionWriterHost::open_with_recovery_guarded`; it reaches the
+physical Memory store through the cognitive-store crate's
+`DurableCognitiveStore` re-export. This facade is not the cognitive-store
+crate's separate root in-memory model.
+
+Recovery publication requires the original live publication owner, an
+independently issued grant for the exact candidate and a fresh FinalUse claim.
+The verified effect boundary encloses publication and containing-directory
+durability. Recovery, a retained pathname, an earlier grant, or an observed
+receipt alone cannot publish the recovered database. Failure or uncertain
+publication remains fenced; the managed HOS2 ACK and native-entry barriers
+described above still apply.
+
+The explicit Replay capability preserves its own effect, scope and target
+profile. Unsupported managed targets are rejected before nonce consumption;
+the capability does not create a default protected-entry permission. Current
+grant/read/revoke and source-lifetime checks remain in force. Reauthorization
+uses the original bounded attempt and backoff policy; an empty bounded scan
+does not prove that the complete backlog is empty. Cancellation must settle the
+original transaction and owner fence before another attempt can proceed.
 
 ## Bound implementation files
 

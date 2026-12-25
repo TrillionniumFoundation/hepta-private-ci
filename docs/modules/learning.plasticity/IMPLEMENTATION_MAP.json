@@ -716,6 +716,38 @@
         "codex-rs/hepta-agentd/src/plasticity_host_replay_tests.rs::retained_replay_rechecks_current_owner_frontier"
       ],
       "authority": "retained_proposal_anchor_recommit_only"
+    },
+    {
+      "operation": "iteration_envelope_submission",
+      "nativeSymbol": "CanonicalIterationEnvelopeV1::verify_generator_submission",
+      "sourcePath": "codex-rs/hepta-agentd/src/iteration_envelope_wire.rs",
+      "state": "source_implemented_generator_submission_verification_current_candidate_qualification_pending_no_production_caller",
+      "authority": "generator_submission_evidence_only_host_policy_pin_required_no_activation",
+      "tests": [
+        "codex-rs/hepta-agentd/src/iteration_envelope_wire_tests.rs::authenticates_exact_generator_submission_with_separate_host_pin",
+        "codex-rs/hepta-agentd/src/iteration_envelope_wire_tests.rs::rejects_positional_top_level_envelope",
+        "codex-rs/hepta-agentd/src/iteration_envelope_wire_tests.rs::rejects_positional_compute_budget",
+        "codex-rs/hepta-agentd/src/iteration_envelope_wire_tests.rs::rejects_seconds_evidence_in_the_millisecond_submission_profile"
+      ],
+      "mappingClass": "delegated_composition",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/signed_evidence.rs",
+          "module": "learning.ledger",
+          "role": "existing_generator_signature_context_time_and_revocation_verifier"
+        }
+      ],
+      "designOperation": "iteration_envelope_submission",
+      "sourcePathExists": true,
+      "sourceBlob": "90d2171ed5d0686a0ac1b6ef40263c9ebb8a63ce",
+      "retainedOriginalTestAnchors": [
+        "codex-rs/hepta-agentd/src/iteration_envelope_wire_tests.rs::authenticates_exact_generator_submission_with_separate_host_pin",
+        "codex-rs/hepta-agentd/src/iteration_envelope_wire_tests.rs::rejects_positional_top_level_envelope",
+        "codex-rs/hepta-agentd/src/iteration_envelope_wire_tests.rs::rejects_positional_compute_budget",
+        "codex-rs/hepta-agentd/src/iteration_envelope_wire_tests.rs::rejects_seconds_evidence_in_the_millisecond_submission_profile"
+      ],
+      "qualificationScope": "source_mapping_only_no_new_test_execution_or_target_host_qualification",
+      "evidenceProfile": "explicit_generator_submission_unix_milliseconds_separate_from_current_typed_seconds_admission"
     }
   ],
   "repositoryControlledGaps": [
@@ -3016,6 +3048,1018 @@
         "record": "learning.plasticity",
         "previousMapBlob": "ca55c5f84f39502be8bcde743aa3f391dff0aa41",
         "scope": "source_navigation_only_no_execution_evidence_transferred"
+      }
+    },
+    "ordinary814": {
+      "scope": "historical_original_declaration_only_not_current_execution_qualification",
+      "commit": "814cd7566040fe1bb91d08d02352c39ba6a7eddf",
+      "path": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+      "blob": "aea30e72554eb70ea9cee9b605cec5ae09e38267",
+      "sha256": "f230b211f257fc79cd1725615dfa379df3c835380e763204519e1ebf0f89438f",
+      "document": {
+        "schema": "hepta.module-implementation-map.v3",
+        "schemaVersion": 3,
+        "sourceBase": {
+          "commit": "5ea246d4b14ef1bbd54a43c3f8fc8a09bab7a6ea",
+          "tree": "8e475cdeead310464f34e90599d28047c1651a46"
+        },
+        "laneId": "LANE-F-ADAPTIVE-POLICY",
+        "module": "learning.plasticity",
+        "owner": "learning-platform",
+        "deputy": "architecture",
+        "technicalGuide": "docs/modules/learning.plasticity/TECHNICAL.md",
+        "declaredRoots": [
+          "codex-rs/hepta-plasticity"
+        ],
+        "resolvedRoots": [
+          "codex-rs/hepta-plasticity"
+        ],
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productCallerState": "agentd_process_bootstrap_and_named_learning_producer_source_composed_self_iteration_trigger_not_product_composed_or_target_host_qualified",
+        "productionWriterState": "agentd_append_only_parameter_and_topology_anchor_fence_journal_plus_final_use_runtime_topology_executor_source_implemented_target_host_unproved",
+        "operations": [
+          {
+            "operation": "propose_v2",
+            "nativeSymbol": "propose_v2",
+            "sourcePath": "codex-rs/hepta-plasticity/src/parameter_v2.rs",
+            "state": "source_implemented_product_and_agentd_host_composed_not_target_host_qualified",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-plasticity/src/lib_tests.rs::v2_matches_canonical_golden_vectors_and_grants_no_authority"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "propose_v2",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "verify_parameter_proposal_v2",
+            "nativeSymbol": "verify_parameter_proposal_v2",
+            "sourcePath": "codex-rs/hepta-plasticity/src/parameter_v2.rs",
+            "state": "source_implemented_product_and_agentd_host_composed_not_target_host_qualified",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-plasticity/src/lib_tests.rs::read_validation_rejects_tampered_metrics_digest_and_profile",
+              "codex-rs/hepta-plasticity/src/lib_tests.rs::parameter_verifier_rejects_norm_capacity_before_layer_validation"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "verify_parameter_proposal_v2",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "generate_parameter_candidates_v3",
+            "nativeSymbol": "generate_parameter_candidates_v3",
+            "sourcePath": "codex-rs/hepta-plasticity/src/generator_v3.rs",
+            "state": "source_implemented_agentd_host_composed_not_target_host_qualified",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-plasticity/src/generator_v3.rs::tests::generator_is_deterministic_complete_and_content_identified",
+              "codex-rs/hepta-plasticity/src/generator_v3.rs::tests::generator_authorizes_the_maximum_bounded_signal_set"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "generate_parameter_candidates_v3",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "verify_generated_parameter_candidates_v3",
+            "nativeSymbol": "verify_generated_parameter_candidates_v3",
+            "sourcePath": "codex-rs/hepta-plasticity/src/generator_v3.rs",
+            "state": "source_implemented_agentd_host_composed_not_target_host_qualified",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-plasticity/src/generator_v3.rs::tests::generator_is_deterministic_complete_and_content_identified"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "verify_generated_parameter_candidates_v3",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "propose_topology_v2",
+            "nativeSymbol": "propose_topology_v2",
+            "sourcePath": "codex-rs/hepta-plasticity/src/topology_v2.rs",
+            "state": "source_implemented_governed_durable_host_composed_not_applied",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-plasticity/src/topology_v2.rs::tests::topology_v2_is_typed_deterministic_and_authority_free"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "propose_topology_v2",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "verify_topology_proposal_v2",
+            "nativeSymbol": "verify_topology_proposal_v2",
+            "sourcePath": "codex-rs/hepta-plasticity/src/topology_v2.rs",
+            "state": "source_implemented_governed_durable_host_composed_not_applied",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-plasticity/src/topology_v2.rs::tests::topology_verifier_rejects_duplicate_module_operation_with_drift"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "verify_topology_proposal_v2",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "plan_cell_split_v1",
+            "nativeSymbol": "plan_cell_split_v1",
+            "sourcePath": "codex-rs/hepta-plasticity/src/cell_split.rs",
+            "state": "source_implemented_proposal_only_independent_roles_and_fail_closed_guardrails",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-plasticity/src/cell_split_tests.rs::planner_emits_all_operations_and_no_change_competitor",
+              "codex-rs/hepta-plasticity/src/cell_split_tests.rs::planner_rejects_missing_signal_evidence_rollback_and_holdout",
+              "codex-rs/hepta-plasticity/src/cell_split_tests.rs::planner_rejects_stale_generation_and_generator_selection",
+              "codex-rs/hepta-plasticity/src/cell_split_tests.rs::planner_rejects_non_independent_roles_and_tampering",
+              "codex-rs/hepta-plasticity/src/cell_split_tests.rs::planner_is_deterministic_and_does_not_select"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "plan_cell_split_v1",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "verify_cell_split_v1",
+            "nativeSymbol": "verify_cell_split_v1",
+            "sourcePath": "codex-rs/hepta-plasticity/src/cell_split.rs",
+            "state": "source_implemented_deterministic_reconstruction_and_deny_all_validation",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-plasticity/src/cell_split_tests.rs::planner_rejects_non_independent_roles_and_tampering"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "verify_cell_split_v1",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "durableproposalregistry",
+            "nativeSymbol": "DurableProposalRegistry",
+            "sourcePath": "codex-rs/hepta-plasticity/src/durable_registry.rs",
+            "state": "source_implemented_anchored_plus_explicit_zero_complete_frame_unacknowledged_bootstrap_recovery",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-plasticity/src/durable_registry_tests.rs::append_reopen_and_anchor_preserve_exact_record",
+              "codex-rs/hepta-plasticity/src/durable_registry_tests.rs::resume_unacknowledged_bootstrap_repairs_only_pre_frame_crash_state",
+              "codex-rs/hepta-plasticity/src/durable_registry_tests.rs::resume_repairs_every_exact_partial_enrollment_header",
+              "codex-rs/hepta-plasticity/src/live_registry_integrity_tests.rs::every_parameter_positive_boundary_rejects_live_corruption_and_stays_poisoned",
+              "codex-rs/hepta-plasticity/src/live_registry_integrity_tests.rs::intact_parameter_queries_share_one_serialized_reader_across_threads",
+              "codex-rs/hepta-plasticity/src/registry_final_admission_tests.rs::parameter_final_admission_gates_insert_and_retry_without_poisoning_rejection",
+              "codex-rs/hepta-plasticity/src/registry_final_admission_tests.rs::parameter_corrupt_preflight_never_calls_final_admission",
+              "codex-rs/hepta-plasticity/src/registry_final_admission_tests.rs::parameter_postwrite_verification_rejects_callback_phase_corruption"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "durableproposalregistry",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-plasticity/src/durable_registry_append.rs",
+                "nativeSymbol": "append_v2_with_final_admission",
+                "role": "owner_local_final_admission_boundary"
+              }
+            ]
+          },
+          {
+            "operation": "authenticated_product_composition",
+            "nativeSymbol": "propose_authenticated_parameter_plasticity_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+            "state": "adapter_implemented_called_by_long_lived_agentd_owner_pairwise_roles_and_durable_no_change_terminal_not_target_host_qualified",
+            "authority": "proposal_append_only",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::authenticated_product_path_generates_evaluates_appends_and_commits_anchor",
+              "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::product_path_rejects_generator_evaluator_controller_collision",
+              "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::product_path_rejects_observer_evaluator_controller_collision",
+              "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::durable_v2_evaluation_digest_binds_governed_admission_context",
+              "codex-rs/hepta-learning-ledger/src/signed_evidence_tests.rs::observer_and_evaluator_require_pairwise_independence",
+              "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::no_admissible_update_is_independently_attested_and_durably_recorded",
+              "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::coverage_expiring_at_final_admission_preserves_writer_and_allows_valid_retry"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "authenticated_product_composition",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-intelligence-eval",
+                "module": "learning.eval",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-learning-ledger",
+                "module": "learning.ledger",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ]
+          },
+          {
+            "operation": "anchored_product_writer",
+            "nativeSymbol": "AnchoredPlasticityWriterV1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+            "state": "adapter_implemented_agentd_external_anchor_host_not_target_host_qualified",
+            "authority": "proposal_registry_only",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::anchor_commit_failure_poison_writer_after_durable_append",
+              "codex-rs/hepta-intelligence/src/plasticity_product.rs::tests::product_writer_refuses_unanchored_nonempty_bootstrap",
+              "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::live_registry_corruption_poison_writer_on_append_and_read_boundaries",
+              "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::final_admission_rejection_leaves_parameter_writer_healthy_and_file_unchanged"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "anchored_product_writer",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "parameter_mutation_policy",
+            "nativeSymbol": "verify_parameter_mutation_policy_v1",
+            "sourcePath": "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs",
+            "state": "source_implemented_typed_parameter_projection_bound_to_control_engineering_mutation_grammar",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs::tests::protected_surface_fails_closed",
+              "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs::tests::canonical_mutation_grammar_digest_is_mandatory_and_bound",
+              "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs::tests::authorization_rejects_inverted_request_bounds_inside_the_allowlist"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "parameter_mutation_policy",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "agentd_process_bootstrap",
+            "nativeSymbol": "load_plasticity_process_bootstrap_v1",
+            "sourcePath": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+            "state": "source_implemented_child_process_reconstructs_owner_native_stores_from_independent_receipts_not_target_host_qualified",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs::supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descriptor",
+              "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs::tests::descriptor_digest_rejects_byte_substitution",
+              "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs::tests::mutable_owner_hardlink_alias_is_rejected",
+              "codex-rs/hepta-agentd/src/plasticity_process_bootstrap_lineage_tests.rs::v1_registry_descriptor_rejects_pinned_but_unimplemented_lineage_fields",
+              "codex-rs/hepta-agentd/src/plasticity_process_bootstrap_lineage_tests.rs::v1_registry_descriptor_rejects_unimplemented_consumption_rollover_modes"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "agentd_process_bootstrap",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-learning-artifacts",
+                "module": "learning.artifacts",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-learning-ledger",
+                "module": "learning.ledger",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-ndu",
+                "module": "utility.ndu",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-neuron",
+                "module": "neuron.runtime",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ]
+          },
+          {
+            "operation": "agentd_plasticity_runtime_owner",
+            "nativeSymbol": "PlasticityRuntimeOwnerV1",
+            "sourcePath": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+            "state": "named_agentd_runtime_bootstrap_creates_long_lived_owner_and_state_held_producer_generation_fenced_bounded_queue_restart_reconcile_source_implemented_current_candidate_qualification_pending_not_target_host_qualified",
+            "authority": "proposal_registry_only",
+            "tests": [
+              "codex-rs/hepta-agentd/src/plasticity_runtime.rs::tests::runtime_queue_capacity_is_bounded",
+              "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs::agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently",
+              "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::parameter_owner_receipt_that_expires_during_preparation_cannot_be_appended",
+              "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::parameter_signature_that_expires_during_preparation_cannot_be_appended",
+              "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::final_clock_failure_or_regression_rejects_without_durable_effects",
+              "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs::parameter_losing_final_admission_preserves_registry_and_anchor_bytes",
+              "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs::topology_losing_final_admission_preserves_registry_and_anchor_bytes",
+              "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs::rejected_expired_parameter_cannot_be_revived_by_cross_request_clock_rollback",
+              "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs::rejected_revoked_topology_cannot_be_revived_by_cross_request_clock_rollback",
+              "codex-rs/hepta-agentd/src/state_plasticity_tests.rs::final_guard_pins_running_epoch_while_owner_starts_in_starting",
+              "codex-rs/hepta-agentd/src/state_plasticity_tests.rs::late_readiness_cannot_reopen_local_drain",
+              "codex-rs/hepta-agentd/src/state_plasticity_tests.rs::late_readiness_cannot_reopen_local_fence",
+              "codex-rs/hepta-agentd/src/state_plasticity_tests.rs::old_owner_cannot_adopt_restarted_running_epoch",
+              "codex-rs/hepta-agentd/src/state_plasticity_tests.rs::observed_fleet_drain_cannot_be_undone_by_history_rollback_and_late_probe"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "agentd_plasticity_runtime_owner",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-learning-artifacts",
+                "module": "learning.artifacts",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-learning-ledger",
+                "module": "learning.ledger",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-intelligence-eval",
+                "module": "learning.eval",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-agentd/src/state_plasticity.rs",
+                "nativeSymbol": "plasticity_final_admission_guard",
+                "role": "owner_local_final_admission_boundary"
+              }
+            ]
+          },
+          {
+            "operation": "agentd_named_parameter_submission",
+            "nativeSymbol": "AgentdLearningPlasticityProducerV1::submit_parameter",
+            "sourcePath": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+            "state": "named_non_test_agentd_learning_producer_source_implemented_calls_state_submission_final_owner_revalidation_not_target_host_executed_or_qualified",
+            "authority": "proposal_registry_only",
+            "tests": [
+              "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs::agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "agentd_named_parameter_submission",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-plasticity",
+                "module": "learning.plasticity",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-learning-ledger",
+                "module": "learning.ledger",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-intelligence-eval",
+                "module": "learning.eval",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ]
+          },
+          {
+            "operation": "agentd_named_topology_submission",
+            "nativeSymbol": "AgentdLearningPlasticityProducerV1::submit_topology",
+            "sourcePath": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+            "state": "named_non_test_agentd_learning_topology_producer_source_implemented_calls_state_submission_final_owner_revalidation_not_target_host_executed_or_qualified",
+            "authority": "proposal_registry_only",
+            "tests": [
+              "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs::agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "agentd_named_topology_submission",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-plasticity",
+                "module": "learning.plasticity",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-learning-ledger",
+                "module": "learning.ledger",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-intelligence-eval",
+                "module": "learning.eval",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ]
+          },
+          {
+            "operation": "agentd_parameter_host",
+            "nativeSymbol": "propose_agentd_plasticity_v1",
+            "sourcePath": "codex-rs/hepta-agentd/src/plasticity_host.rs",
+            "state": "host_entrypoint_called_by_long_lived_agentd_owner_with_real_append_ack_crash_registry_only_rollback_rejection_not_target_host_qualified",
+            "authority": "proposal_registry_only",
+            "tests": [
+              "codex-rs/hepta-agentd/src/plasticity_host.rs::tests::anchor_store_fence_is_monotonic_and_reopen_preserves_acknowledged_state",
+              "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::authenticated_product_path_generates_evaluates_appends_and_commits_anchor",
+              "codex-rs/hepta-agentd/src/plasticity_host.rs::tests::retained_external_anchor_blocks_rolled_back_registry_reopen",
+              "codex-rs/hepta-agentd/src/plasticity_host.rs::tests::real_append_ack_crash_then_registry_rollback_is_rejected_on_restart"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "agentd_parameter_host",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-learning-artifacts",
+                "module": "learning.artifacts",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-learning-ledger",
+                "module": "learning.ledger",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-intelligence-eval",
+                "module": "learning.eval",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ]
+          },
+          {
+            "operation": "agentd_owner_evidence_resolution",
+            "nativeSymbol": "resolve_agentd_plasticity_owner_evidence_set_v1",
+            "sourcePath": "codex-rs/hepta-agentd/src/plasticity_host.rs",
+            "state": "host_enforced_live_frontier_exact_signal_value_owner_allowlist_and_dynamic_ndu_neuron_broadcast_resolution",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-agentd/src/plasticity_host.rs::tests::owner_evidence_receipt_is_context_bound",
+              "codex-rs/hepta-agentd/src/plasticity_host.rs::tests::owner_evidence_rejects_context_substitution",
+              "codex-rs/hepta-agentd/src/plasticity_host.rs::tests::owner_evidence_set_includes_mutation_policy_and_canonical_kinds",
+              "codex-rs/hepta-agentd/src/plasticity_host.rs::tests::owner_evidence_policy_rejects_authenticated_wrong_owner",
+              "codex-rs/hepta-agentd/src/plasticity_host.rs::tests::owner_evidence_rejects_parameter_signal_value_substitution"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "agentd_owner_evidence_resolution",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-learning-artifacts",
+                "module": "learning.artifacts",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-learning-ledger",
+                "module": "learning.ledger",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-evidence",
+                "module": "kernel.evidence",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ]
+          },
+          {
+            "operation": "concrete_owner_evidence_adapters",
+            "nativeSymbol": "ConcretePlasticityOwnerEvidenceResolverV1",
+            "sourcePath": "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs",
+            "state": "dataset_policy_ndu_neuron_broadcast_and_parameter_signal_adapters_bind_live_frontiers_and_exact_values_fail_closed",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs::tests::concrete_dataset_and_policy_adapters_bind_live_frontiers",
+              "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs::tests::concrete_adapters_reject_rollback_frontiers_and_missing_dynamic_owner",
+              "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs::tests::dynamic_owner_adapters_bind_ndu_neuron_broadcast_and_exact_signal_values",
+              "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs::tests::dynamic_owner_adapters_reject_stale_wrong_owner_and_value_substitution",
+              "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs::tests::dynamic_owner_adapters_reject_ndu_rollback_and_unavailable_neuron_owner"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "concrete_owner_evidence_adapters",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-learning-artifacts",
+                "module": "learning.artifacts",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-learning-ledger",
+                "module": "learning.ledger",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ]
+          },
+          {
+            "operation": "topology_governed_admission",
+            "nativeSymbol": "admit_governed_topology_v1",
+            "sourcePath": "codex-rs/hepta-plasticity/src/topology_governance.rs",
+            "state": "source_implemented_typed_writer_handoff_validated",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-plasticity/src/topology_governance.rs::tests::governed_topology_binds_exact_writer_handoff",
+              "codex-rs/hepta-plasticity/src/topology_governance.rs::tests::writer_handoff_requires_distinct_owner_and_advancing_fence"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "topology_governed_admission",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "durable_topology_registry",
+            "nativeSymbol": "DurableTopologyProposalRegistryV1",
+            "sourcePath": "codex-rs/hepta-plasticity/src/topology_registry.rs",
+            "state": "source_implemented_anchored_plus_explicit_zero_complete_frame_unacknowledged_bootstrap_recovery",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-plasticity/src/topology_registry.rs::tests::topology_registry_reopen_and_old_idempotent_retry_preserve_original_frame",
+              "codex-rs/hepta-plasticity/src/topology_registry.rs::tests::topology_resume_unacknowledged_bootstrap_repairs_only_pre_frame_crash_state",
+              "codex-rs/hepta-plasticity/src/live_registry_integrity_tests.rs::every_topology_positive_boundary_rejects_live_corruption_and_stays_poisoned",
+              "codex-rs/hepta-plasticity/src/live_registry_integrity_tests.rs::intact_topology_queries_share_one_serialized_reader_across_threads",
+              "codex-rs/hepta-plasticity/src/registry_final_admission_tests.rs::topology_final_admission_gates_insert_and_retry_without_poisoning_rejection",
+              "codex-rs/hepta-plasticity/src/registry_final_admission_tests.rs::topology_corrupt_preflight_never_calls_final_admission",
+              "codex-rs/hepta-plasticity/src/registry_final_admission_tests.rs::topology_postwrite_verification_rejects_callback_phase_corruption"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "durable_topology_registry",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-plasticity/src/topology_registry_append.rs",
+                "nativeSymbol": "append_with_final_admission",
+                "role": "owner_local_final_admission_boundary"
+              }
+            ]
+          },
+          {
+            "operation": "authenticated_topology_product_composition",
+            "nativeSymbol": "propose_authenticated_topology_plasticity_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/topology_product.rs",
+            "state": "adapter_implemented_called_by_agentd_host_entrypoint_not_target_host_qualified",
+            "authority": "proposal_registry_only",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/topology_product.rs::tests::authenticated_topology_path_verifies_three_roles_and_persists_governed_record",
+              "codex-rs/hepta-learning-ledger/src/signed_evidence_tests.rs::observer_and_evaluator_require_pairwise_independence"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "authenticated_topology_product_composition",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-learning-ledger",
+                "module": "learning.ledger",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ]
+          },
+          {
+            "operation": "agentd_topology_host",
+            "nativeSymbol": "propose_agentd_topology_plasticity_v1",
+            "sourcePath": "codex-rs/hepta-agentd/src/topology_plasticity_host.rs",
+            "state": "host_entrypoint_called_by_long_lived_agentd_owner_external_anchor_not_target_host_qualified",
+            "authority": "proposal_registry_only",
+            "tests": [
+              "codex-rs/hepta-agentd/src/topology_plasticity_host.rs::tests::topology_anchor_store_preserves_fence_and_anchor",
+              "codex-rs/hepta-intelligence/src/topology_product.rs::tests::authenticated_topology_path_verifies_three_roles_and_persists_governed_record",
+              "codex-rs/hepta-agentd/src/topology_plasticity_host.rs::tests::topology_real_append_ack_crash_then_registry_rollback_is_rejected_on_restart",
+              "codex-rs/hepta-agentd/src/topology_plasticity_host_integrity_tests.rs::read_discovered_corruption_closes_topology_writer_and_preserves_both_files"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "agentd_topology_host",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-learning-artifacts",
+                "module": "learning.artifacts",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-learning-ledger",
+                "module": "learning.ledger",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ]
+          },
+          {
+            "operation": "agentd_anchor_fence_journal",
+            "nativeSymbol": "AdaptiveAnchorJournalV1",
+            "sourcePath": "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs",
+            "state": "source_implemented_append_only_checksum_journal_crash_tail_repair_monotonic_generation_fences_and_safe_bootstrap_resume",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs::tests::journal_preserves_committed_anchor_across_reopen_and_generation_rollover",
+              "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs::tests::journal_repairs_only_an_incomplete_crash_tail",
+              "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs::tests::journal_never_discards_a_complete_invalid_frame",
+              "codex-rs/hepta-agentd/src/plasticity_anchor_journal_integrity_tests.rs::live_journal_identical_ack_authenticates_the_full_trusted_history",
+              "codex-rs/hepta-agentd/src/plasticity_anchor_journal_integrity_tests.rs::live_journal_anchor_advance_rejects_lost_or_replaced_history_before_writing",
+              "codex-rs/hepta-agentd/src/plasticity_anchor_journal_integrity_tests.rs::live_journal_fence_advance_rejects_lost_or_replaced_history_before_writing",
+              "codex-rs/hepta-agentd/src/plasticity_anchor_journal_integrity_tests.rs::live_journal_retry_append_and_rollover_preserve_authenticated_history",
+              "codex-rs/hepta-agentd/src/plasticity_anchor_journal_integrity_tests.rs::live_journal_detects_valid_replacement_that_reopen_alone_cannot_authenticate"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "agentd_anchor_fence_journal",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-agentd/src/plasticity_anchor_journal_integrity.rs",
+                "nativeSymbol": "verify_file",
+                "role": "owner_local_live_journal_integrity"
+              }
+            ]
+          },
+          {
+            "operation": "structural_canary_controller",
+            "nativeSymbol": "StructuralCanaryControllerV1",
+            "sourcePath": "codex-rs/hepta-plasticity/src/topology_canary.rs",
+            "state": "source_implemented_durable_candidate_plan_history_bound_observation_only_no_topology_apply_authority",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-plasticity/src/topology_canary.rs::tests::canary_accepts_only_after_bounded_success_and_verified_rollback",
+              "codex-rs/hepta-plasticity/src/topology_canary.rs::tests::regression_budget_cannot_exceed_canary_horizon",
+              "codex-rs/hepta-plasticity/src/topology_canary.rs::tests::any_safety_violation_aborts_terminally",
+              "codex-rs/hepta-plasticity/src/topology_canary.rs::tests::receipt_binds_the_full_plan_and_observation_history",
+              "qualification/lane-f-shadow/tests/plasticity_structural_canary.rs::pls3_governed_topology_persists_then_accepts_bounded_canary",
+              "qualification/lane-f-shadow/tests/plasticity_structural_canary.rs::pls3_safety_violation_aborts_after_durable_admission",
+              "codex-rs/hepta-plasticity/src/topology_alternative_tests.rs::canary_plan_and_receipts_bind_the_registry_scope_and_writer_generation",
+              "codex-rs/hepta-plasticity/src/topology_alternative_tests.rs::canary_cumulative_regressions_cannot_decrease_or_advance_rejected_observation"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "structural_canary_controller",
+            "mappingClass": "owner_native",
+            "delegatedCallees": []
+          },
+          {
+            "operation": "authenticated_structural_canary_observation",
+            "nativeSymbol": "observe_authenticated_structural_canary_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
+            "state": "source_implemented_observer_signature_binds_exact_plan_and_observation_no_topology_apply_authority",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/topology_canary_product.rs::tests::payload_binds_every_caller_asserted_canary_fact"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "authenticated_structural_canary_observation",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-learning-ledger",
+                "module": "learning.ledger",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ]
+          },
+          {
+            "operation": "runtime_topology_execution",
+            "nativeSymbol": "apply_governed_topology",
+            "sourcePath": "codex-rs/hepta-runtime/src/lib.rs",
+            "state": "source_implemented_external_final_use_exact_handoff_migration_owner_and_live_cns_replacement_not_target_host_qualified",
+            "authority": "external_final_use_required",
+            "tests": [
+              "codex-rs/hepta-runtime/src/organs_tests.rs::governed_topology_requires_final_use_and_replaces_the_live_cns_generation",
+              "codex-rs/hepta-runtime/src/organs_tests.rs::revoked_final_use_never_mutates_the_live_topology",
+              "codex-rs/hepta-runtime/src/organs_tests.rs::topology_migration_owner_must_bind_exact_handoff_plan"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "runtime_topology_execution",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-contracts",
+                "module": "kernel.authority",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane",
+                "module": "control.runtime",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ]
+          },
+          {
+            "operation": "runtime_topology_recovery",
+            "nativeSymbol": "recover_governed_topology",
+            "sourcePath": "codex-rs/hepta-runtime/src/lib.rs",
+            "state": "source_implemented_external_recovery_final_use_exact_handoff_migration_owner_and_stopped_quarantined_forward_recovery_not_target_host_qualified",
+            "authority": "external_recovery_final_use_required",
+            "tests": [
+              "codex-rs/hepta-runtime/src/organs_tests.rs::authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_predecessor_semantics",
+              "codex-rs/hepta-runtime/src/organs_tests.rs::same_module_alternative_uses_exact_nonfirst_handoff_for_apply_and_fault_recovery"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "runtime_topology_recovery",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-contracts",
+                "module": "kernel.authority",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-control-plane",
+                "module": "control.runtime",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ]
+          },
+          {
+            "operation": "runtime_structural_canary_fault_rollback",
+            "nativeSymbol": "recover_governed_topology",
+            "sourcePath": "codex-rs/hepta-runtime/src/lib.rs",
+            "state": "qualification_composed_live_apply_with_migration_forced_stopped_host_fault_distinct_recovery_final_use_with_migration_rollforward_and_authenticated_observer_receipt_not_target_host_qualified",
+            "authority": "external_final_use_required_for_apply_and_rollback",
+            "tests": [
+              "codex-rs/hepta-runtime/src/organs_tests.rs::authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_predecessor_semantics"
+            ],
+            "sourcePathExists": true,
+            "designOperation": "runtime_structural_canary_fault_rollback",
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-contracts",
+                "module": "kernel.authority",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-learning-ledger",
+                "module": "learning.ledger",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-plasticity",
+                "module": "learning.plasticity",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ]
+          },
+          {
+            "operation": "iteration_envelope_submission",
+            "nativeSymbol": "verify_generator_submission",
+            "sourcePath": "codex-rs/hepta-agentd/src/iteration_envelope_wire.rs",
+            "state": "source_implemented_generator_submission_verification_current_candidate_qualification_pending_no_production_caller",
+            "authority": "generator_submission_evidence_only_host_policy_pin_required_no_activation",
+            "tests": [
+              "codex-rs/hepta-agentd/src/iteration_envelope_wire_tests.rs::authenticates_exact_generator_submission_with_separate_host_pin",
+              "codex-rs/hepta-agentd/src/iteration_envelope_wire_tests.rs::rejects_positional_top_level_envelope",
+              "codex-rs/hepta-agentd/src/iteration_envelope_wire_tests.rs::rejects_positional_compute_budget",
+              "codex-rs/hepta-agentd/src/iteration_envelope_wire_tests.rs::rejects_seconds_evidence_in_the_millisecond_submission_profile"
+            ],
+            "mappingClass": "delegated_composition",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-learning-ledger/src/signed_evidence.rs",
+                "module": "learning.ledger",
+                "role": "existing_generator_signature_context_time_and_revocation_verifier"
+              }
+            ],
+            "designOperation": "iteration_envelope_submission",
+            "sourcePathExists": true
+          }
+        ],
+        "repositoryControlledGaps": [
+          "Compose a real non-test control.engineering/self-iteration coordinator that submits frozen, independently evaluated next-generation parameter/topology requests through AgentdLearningPlasticityProducerV1; the repository now has process bootstrap, the named producer and lifetime E2E, but IterationEnvelopeV1 still has no production caller.",
+          "Run exact-head and deterministic synthetic-merge compilation, tests, strict lint, document verification, Agentd process qualification, Lane F qualification and the live-runtime structural-canary regression for this final source/document head.",
+          "Execute exact unified-candidate descriptor recovery, proposal lifetime and independent live-topology canary tests.",
+          "V1 still lacks a cross-generation consumption index and the corresponding rollover consumption contract. Descriptor source controls reject unimplemented lineage and rollover modes; they do not establish cross-generation replay prevention. The four historical known-gap demonstrations remain in original history only, outside the active module and this source-control map."
+        ],
+        "externalEvidenceGates": [
+          "independent semantic and security review",
+          "target-host execution with the anchor/fence journal placed in a rollback domain physically independent from each proposal registry, plus crash/recovery telemetry",
+          "operator acceptance and incident-recovery exercise",
+          "target-host topology application with production telemetry and a forced-fault rollback/reconciliation canary; the repository now contains a live-runtime source qualification but not deployment evidence",
+          "promotion, activation and release"
+        ],
+        "claimBoundary": {
+          "nativeSourceMappingComplete": true,
+          "sourceRootPresent": true,
+          "productionImplementation": false,
+          "productExecutionProved": false,
+          "independentAcceptance": false,
+          "activation": false,
+          "release": false,
+          "implementedOperationMappingComplete": true
+        },
+        "sourceRoot": [
+          "codex-rs/hepta-plasticity"
+        ],
+        "productCallers": [
+          {
+            "sourcePath": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+            "nativeSymbol": "compose_plasticity_runtime_v1",
+            "state": "explicit_process_bootstrap_not_autonomous_trigger"
+          },
+          {
+            "sourcePath": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+            "nativeSymbol": "AgentdLearningPlasticityProducerV1",
+            "state": "compiled_producer_trigger_not_product_composed"
+          }
+        ],
+        "sourceObjects": [
+          {
+            "path": "codex-rs/hepta-agentd/src/iteration_envelope_wire.rs",
+            "object": "a59c12cb5708ee6c706b05293944f9832aba8cb9"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/iteration_envelope_wire_tests.rs",
+            "object": "d8a480a8f02667e35952e508ea5a829f3fde7a43"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs",
+            "object": "d5f4af0452fb4dc8e1ef66204cf68a3b5522b9a8"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/plasticity_anchor_journal_integrity.rs",
+            "object": "dfaa7d544ddf8f1a104cdf1fbd78a2ac24c62d66"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/plasticity_anchor_journal_integrity_tests.rs",
+            "object": "65dd9f6cb6ad96b6ad6af1da5a717aa3e00573bf"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/plasticity_host.rs",
+            "object": "35829a8ba7533fafeed30a895a94870213e5c85d"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+            "object": "2069def4c4587dd8b517b41d4fbff2784237256d"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs",
+            "object": "886bb079a853ef39ccfc66cd6de8039d8a134522"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+            "object": "0b59134757fe505d3bd7e58de19bc2646b6101f4"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap_lineage_tests.rs",
+            "object": "35e305ed5ff8f97938d63b6c5ea06539e63de6c8"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+            "object": "f6688535d67b779475ea76d6601e2606f095a3ff"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/plasticity_runtime_admission_tests.rs",
+            "object": "2d4b7dc2b44f544f143ce08edf60ae217c99424c"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs",
+            "object": "7e6eab1378307f7705ae9a6f80d738230691f41e"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs",
+            "object": "fc7da6a02e8b5549194329cf0568bdab8396f5bc"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/state_plasticity.rs",
+            "object": "61f0774afe450f8fade0ee1b06e53223158d7fd2"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/state_plasticity_tests.rs",
+            "object": "b09b466fb0b6fc0b98869a055a60c0ad74462f07"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/topology_plasticity_host.rs",
+            "object": "5cbc9d52418ee20e2b56b9f28f2ea3b9d86e86a4"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/topology_plasticity_host_integrity_tests.rs",
+            "object": "25b2a7fbd364073faa66364e00138c3a56ea3168"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs",
+            "object": "6e5131ff40ee67caf25fea30c86bc65afbc48c1c"
+          },
+          {
+            "path": "codex-rs/hepta-contracts",
+            "object": "ac8978d3b1f0640c5d2ab5384b27aba3f7b65ab7"
+          },
+          {
+            "path": "codex-rs/hepta-control-plane",
+            "object": "eb0901e69e230b36def0518c7c25e3391d264420"
+          },
+          {
+            "path": "codex-rs/hepta-evidence",
+            "object": "5767948bbe4375263843222e61efa1217fd8eef7"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence-eval",
+            "object": "43e2fa65d058c1d8dd54f40809636001528b3030"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+            "object": "f23e3ec4c6e1e56f41e925086dd08e2a441b812b"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs",
+            "object": "b1edb46e1d21afd6ba5cc35ccee922b6e1175f59"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
+            "object": "52148b2b9968759782e76963eb16acc0b2e7c34d"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/topology_product.rs",
+            "object": "6a36d77c1c54026501afd1efc9fff189fbe9c281"
+          },
+          {
+            "path": "codex-rs/hepta-learning-artifacts",
+            "object": "ebb025d22365062ad627cc239fd4008d2f9243ba"
+          },
+          {
+            "path": "codex-rs/hepta-learning-ledger",
+            "object": "49b397cc05450a50e2b1f24f6a5d1b0854cfc401"
+          },
+          {
+            "path": "codex-rs/hepta-learning-ledger/src/signed_evidence.rs",
+            "object": "f29a194d07108c5c7a985c044a0d3378e057c85f"
+          },
+          {
+            "path": "codex-rs/hepta-learning-ledger/src/signed_evidence_tests.rs",
+            "object": "47b89623a0ae5f78d4435f9a7d1902680c43fb60"
+          },
+          {
+            "path": "codex-rs/hepta-ndu",
+            "object": "9da7160ebc0dcc7934ecb30fa58f808e38a5bb5c"
+          },
+          {
+            "path": "codex-rs/hepta-neuron",
+            "object": "50984c7537b6d92f9fa9bc4013d309f69e7af910"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity",
+            "object": "55ef9aeaa56864d6075b27e0fe8ab16fb9f17105"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/cell_split.rs",
+            "object": "17dc8627ce127fddd6ee56ef948b23b66855c96e"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/cell_split_codec.rs",
+            "object": "d9d282bc880c062ed1e6baeb8477ab6e987b635e"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/cell_split_tests.rs",
+            "object": "b03000c4e500f8f563f26108ead2fb2eca44b05a"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/durable_registry.rs",
+            "object": "58adf278ed5b9d63f498932d02daef9b192657db"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/durable_registry_append.rs",
+            "object": "be2e1ee5cbafd9f5e48e0d0a40b7c957a5a536a7"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/durable_registry_tests.rs",
+            "object": "4ea12293426a59a13853f1c4e09d28821835155b"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/generator_v3.rs",
+            "object": "2ed3b35ebf11c2d787d1aeb2d5e8dcbb008916ee"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/lib_tests.rs",
+            "object": "c2e8b56f1b16119630cb151b6fb4f166c5fc80b7"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/live_registry_integrity_tests.rs",
+            "object": "30134377914b5f5050f4fe8d461203b754c09dfc"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs",
+            "object": "fc067d124a0da6527db72b325abca54250c30e95"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/parameter_v2.rs",
+            "object": "f567f4ab60f687848876c75805fd1a90dd6b6412"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/registry_final_admission_tests.rs",
+            "object": "a39bfe10f3ad387168938266cf5fc82d18c05ad5"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/topology_alternative_tests.rs",
+            "object": "d804f3ea61c49d2ec84f63f6c15d72ba4014c410"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/topology_canary.rs",
+            "object": "331db9f5d8c7344ad4649f6f4021ad85cba834d2"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/topology_governance.rs",
+            "object": "552d2e89f05b948315e2371518a031b1d3e6487c"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/topology_registry.rs",
+            "object": "f87fafdf92bad48a44e1f78ab2e579034ce27b14"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/topology_registry_append.rs",
+            "object": "4a74a4615ab47cfa4e8389e60f8a3fb1cf46c89b"
+          },
+          {
+            "path": "codex-rs/hepta-plasticity/src/topology_v2.rs",
+            "object": "8484d9e9c5a4cc1a799337d0bf52fd466720e6ba"
+          },
+          {
+            "path": "codex-rs/hepta-runtime/src/lib.rs",
+            "object": "ff657064d9165c3ad82ce59cf1c61cddfb1d0098"
+          },
+          {
+            "path": "codex-rs/hepta-runtime/src/organs_tests.rs",
+            "object": "0ea453c96ebf5013f4e354dcb334783eda4c5bc3"
+          },
+          {
+            "path": "docs/modules/learning.plasticity/TECHNICAL.md",
+            "object": "cd8dcf7627aa1291a468607b96b8d5c69fec2908"
+          },
+          {
+            "path": "qualification/lane-f-shadow/tests/plasticity_structural_canary.rs",
+            "object": "0ba0c909396cfdee1a315e889f7708b785594dc6"
+          }
+        ]
       }
     }
   },

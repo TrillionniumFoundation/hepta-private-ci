@@ -902,6 +902,47 @@
       ],
       "delegatedCallees": [],
       "nominalDomain": "Source-added root export; actual declared parameter and owner types remain binding, with no implicit conversion from Current sealed receipts."
+    },
+    {
+      "operation": "propose_authenticated_parameter_plasticity_with_final_time_v1",
+      "designOperation": "propose_authenticated_parameter_plasticity_with_final_time_v1",
+      "nativeSymbol": "propose_authenticated_parameter_plasticity_with_final_time_v1",
+      "sourcePath": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_final_time_admission_current_candidate_qualification_pending_product_execution_not_proved",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::coverage_expiring_at_final_admission_preserves_writer_and_allows_valid_retry"
+      ],
+      "authority": "none",
+      "sourceBlob": "d346e5c61503f0058c203a0970445ea4e479d53f",
+      "retainedOriginalTestAnchors": [
+        "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::parameter_signature_that_expires_during_preparation_cannot_be_appended",
+        "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::final_clock_failure_or_regression_rejects_without_durable_effects",
+        "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::coverage_expiring_at_final_admission_preserves_writer_and_allows_valid_retry"
+      ],
+      "qualificationScope": "source_mapping_only_no_new_test_execution_or_target_host_qualification",
+      "evidenceProfile": "preserve_explicit_current_and_source16d_runtime_profiles_no_signed_time_conversion"
+    },
+    {
+      "operation": "propose_authenticated_topology_plasticity_with_final_time_v1",
+      "designOperation": "propose_authenticated_topology_plasticity_with_final_time_v1",
+      "nativeSymbol": "propose_authenticated_topology_plasticity_with_final_time_v1",
+      "sourcePath": "codex-rs/hepta-intelligence/src/topology_product.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_final_time_admission_current_candidate_qualification_pending_product_execution_not_proved",
+      "delegatedCallees": [],
+      "tests": [],
+      "authority": "none",
+      "sourceBlob": "6a36d77c1c54026501afd1efc9fff189fbe9c281",
+      "retainedOriginalTestAnchors": [
+        "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::topology_signature_that_expires_during_preparation_cannot_be_appended",
+        "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::final_clock_failure_or_regression_rejects_without_durable_effects"
+      ],
+      "qualificationScope": "source_mapping_only_no_new_test_execution_or_target_host_qualification",
+      "evidenceProfile": "preserve_explicit_current_and_source16d_runtime_profiles_no_signed_time_conversion"
     }
   ],
   "productCallers": [
@@ -3039,6 +3080,860 @@
         "scope": "source_navigation_only_no_execution_evidence_transferred"
       },
       "mappingSourceIdentityMode": "exact_blob"
+    },
+    "ordinary814": {
+      "scope": "historical_original_declaration_only_not_current_execution_qualification",
+      "commit": "814cd7566040fe1bb91d08d02352c39ba6a7eddf",
+      "path": "docs/modules/intelligence.control/IMPLEMENTATION_MAP.json",
+      "blob": "43d8e6d2ee514f1f786402212fa98c4aa7eee07e",
+      "sha256": "18a0e8dcf0f3064e410d0073294e593eb4d111f3a805337d02215f05172cdd69",
+      "document": {
+        "schema": "hepta.module-implementation-map.v3",
+        "schemaVersion": 3,
+        "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+        "sourceBase": {
+          "commit": "5ea246d4b14ef1bbd54a43c3f8fc8a09bab7a6ea",
+          "tree": "8e475cdeead310464f34e90599d28047c1651a46"
+        },
+        "observedAtHead": {
+          "commit": "5ea246d4b14ef1bbd54a43c3f8fc8a09bab7a6ea",
+          "tree": "8e475cdeead310464f34e90599d28047c1651a46"
+        },
+        "observedSourcePaths": [
+          "codex-rs/Cargo.lock",
+          "codex-rs/Cargo.toml",
+          "codex-rs/hepta-intelligence"
+        ],
+        "closedWorldPublicFunctions": true,
+        "laneId": "LANE-F-ADAPTIVE-POLICY",
+        "module": "intelligence.control",
+        "owner": "intelligence-platform",
+        "deputy": "qualification-plane",
+        "technicalGuide": "docs/modules/intelligence.control/TECHNICAL.md",
+        "declaredRoots": [
+          "codex-rs/hepta-intelligence"
+        ],
+        "resolvedRoots": [
+          "codex-rs/hepta-intelligence"
+        ],
+        "sourceRootPresent": true,
+        "productionImplementation": false,
+        "productCallerState": "configured_objective_ingress_routed_default_provider_absent",
+        "productionWriterState": "none_by_design_composition_facade",
+        "operations": [
+          {
+            "operation": "build_legal_candidates",
+            "designOperation": "build_legal_candidates",
+            "nativeSymbol": "build_legal_candidates",
+            "sourcePath": "codex-rs/hepta-intelligence/src/canonical.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_implemented_configured_objective_ingress_routed",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/canonical_tests.rs"
+            ],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "prepare_intelligence_run",
+            "designOperation": "prepare_intelligence_run",
+            "nativeSymbol": "prepare_intelligence_run",
+            "sourcePath": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [
+              {
+                "path": "codex-rs/hepta-objective",
+                "module": "objective.compiler",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-ndu",
+                "module": "utility.ndu",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-neuron",
+                "module": "neuron.runtime",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-prompt-optimizer",
+                "module": "prompt.optimizer",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-intuition",
+                "module": "intuition.policy",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-context-compiler",
+                "module": "context.compiler",
+                "role": "declared_module_dependency_not_callsite_proof"
+              },
+              {
+                "path": "codex-rs/hepta-intelligence-eval",
+                "module": "learning.eval",
+                "role": "declared_module_dependency_not_callsite_proof"
+              }
+            ],
+            "state": "source_implemented_configured_objective_ingress_routed",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/canonical_tests.rs",
+              "codex-rs/hepta-agentd/src/intelligence_product_tests.rs"
+            ],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "decide_boundary",
+            "designOperation": "decide_boundary",
+            "nativeSymbol": "decide_boundary",
+            "sourcePath": "codex-rs/hepta-intelligence/src/canonical.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_implemented_configured_objective_ingress_routed",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/canonical_tests.rs"
+            ],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "assemble_context",
+            "designOperation": "assemble_context",
+            "nativeSymbol": "assemble_context",
+            "sourcePath": "codex-rs/hepta-intelligence/src/canonical.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_implemented_configured_objective_ingress_routed",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/canonical_tests.rs"
+            ],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "validate_current_snapshot",
+            "designOperation": "validate_current_snapshot",
+            "nativeSymbol": "validate_current_snapshot",
+            "sourcePath": "codex-rs/hepta-intelligence/src/canonical.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_implemented_configured_objective_ingress_routed",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/canonical_tests.rs",
+              "codex-rs/hepta-agentd/src/intelligence_product_tests.rs"
+            ],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "compose",
+            "designOperation": "compose",
+            "nativeSymbol": "compose",
+            "sourcePath": "codex-rs/hepta-intelligence/src/lib.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_implemented_compatibility_not_product_routed",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/lib_tests.rs"
+            ],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "run_read_only_vertical",
+            "designOperation": "run_read_only_vertical",
+            "nativeSymbol": "run_read_only_vertical",
+            "sourcePath": "codex-rs/hepta-intelligence/src/vertical.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_implemented_compatibility_not_product_routed",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/vertical_tests.rs"
+            ],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "evaluated_candidate_signing_payload_v1",
+            "designOperation": "evaluated_candidate_signing_payload_v1",
+            "nativeSymbol": "evaluated_candidate_signing_payload_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_implemented_compatibility_not_product_routed",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs"
+            ],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "run_evaluated_shadow_v1",
+            "designOperation": "run_evaluated_shadow_v1",
+            "nativeSymbol": "run_evaluated_shadow_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_implemented_compatibility_not_product_routed",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs"
+            ],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "run_shadow_pipeline",
+            "designOperation": "run_shadow_pipeline",
+            "nativeSymbol": "run_shadow_pipeline",
+            "sourcePath": "codex-rs/hepta-intelligence/src/pipeline.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_implemented_compatibility_not_product_routed",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/pipeline_tests.rs",
+              "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs"
+            ],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "run_shadow_pipeline_v2",
+            "designOperation": "run_shadow_pipeline_v2",
+            "nativeSymbol": "run_shadow_pipeline_v2",
+            "sourcePath": "codex-rs/hepta-intelligence/src/pipeline_v2.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_implemented_compatibility_not_product_routed",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/pipeline_v2_tests.rs"
+            ],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "admit_ndu_stochastic_candidate_v1",
+            "designOperation": "admit_ndu_stochastic_candidate_v1",
+            "nativeSymbol": "admit_ndu_stochastic_candidate_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "append_observed_outcome_v2",
+            "designOperation": "append_observed_outcome_v2",
+            "nativeSymbol": "append_observed_outcome_v2",
+            "sourcePath": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "append_outcome_credit_v2",
+            "designOperation": "append_outcome_credit_v2",
+            "nativeSymbol": "append_outcome_credit_v2",
+            "sourcePath": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "canonical_ndu_stochastic_solver_digest_v1",
+            "designOperation": "canonical_ndu_stochastic_solver_digest_v1",
+            "nativeSymbol": "canonical_ndu_stochastic_solver_digest_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "compile_and_publish_objective_run_v1",
+            "designOperation": "compile_and_publish_objective_run_v1",
+            "nativeSymbol": "compile_and_publish_objective_run_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/objective_run.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "compile_exercised_prompt_context_v1",
+            "designOperation": "compile_exercised_prompt_context_v1",
+            "nativeSymbol": "compile_exercised_prompt_context_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "compile_prompt_registry_v2",
+            "designOperation": "compile_prompt_registry_v2",
+            "nativeSymbol": "compile_prompt_registry_v2",
+            "sourcePath": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "decide_authenticated_intuition_v1",
+            "designOperation": "decide_authenticated_intuition_v1",
+            "nativeSymbol": "decide_authenticated_intuition_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/intuition_qualification.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "decide_authenticated_intuition_v2",
+            "designOperation": "decide_authenticated_intuition_v2",
+            "nativeSymbol": "decide_authenticated_intuition_v2",
+            "sourcePath": "codex-rs/hepta-intelligence/src/intuition_qualification.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "evaluated_candidate_signing_payload_v2",
+            "designOperation": "evaluated_candidate_signing_payload_v2",
+            "nativeSymbol": "evaluated_candidate_signing_payload_v2",
+            "sourcePath": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "evaluated_shadow_production_decision_v2",
+            "designOperation": "evaluated_shadow_production_decision_v2",
+            "nativeSymbol": "evaluated_shadow_production_decision_v2",
+            "sourcePath": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "no_change_disposition_signing_payload_v1",
+            "designOperation": "no_change_disposition_signing_payload_v1",
+            "nativeSymbol": "no_change_disposition_signing_payload_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "observe_authenticated_structural_canary_v1",
+            "designOperation": "observe_authenticated_structural_canary_v1",
+            "nativeSymbol": "observe_authenticated_structural_canary_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "observe_prompt_delivery_v1",
+            "designOperation": "observe_prompt_delivery_v1",
+            "nativeSymbol": "observe_prompt_delivery_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "plasticity_admission_signing_payload_v1",
+            "designOperation": "plasticity_admission_signing_payload_v1",
+            "nativeSymbol": "plasticity_admission_signing_payload_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "prepare_prompt_delivery_v1",
+            "designOperation": "prepare_prompt_delivery_v1",
+            "nativeSymbol": "prepare_prompt_delivery_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "propose_authenticated_parameter_plasticity_v1",
+            "designOperation": "propose_authenticated_parameter_plasticity_v1",
+            "nativeSymbol": "propose_authenticated_parameter_plasticity_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "propose_authenticated_topology_plasticity_v1",
+            "designOperation": "propose_authenticated_topology_plasticity_v1",
+            "nativeSymbol": "propose_authenticated_topology_plasticity_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/topology_product.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "run_neuron_tick_v1",
+            "designOperation": "run_neuron_tick_v1",
+            "nativeSymbol": "run_neuron_tick_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "run_qualified_evaluated_shadow_v2",
+            "designOperation": "run_qualified_evaluated_shadow_v2",
+            "nativeSymbol": "run_qualified_evaluated_shadow_v2",
+            "sourcePath": "codex-rs/hepta-intelligence/src/intuition_qualification.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "structural_canary_observation_signing_payload_v1",
+            "designOperation": "structural_canary_observation_signing_payload_v1",
+            "nativeSymbol": "structural_canary_observation_signing_payload_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "topology_admission_signing_payload_v1",
+            "designOperation": "topology_admission_signing_payload_v1",
+            "nativeSymbol": "topology_admission_signing_payload_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/topology_product.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "topology_evaluation_signing_payload_v1",
+            "designOperation": "topology_evaluation_signing_payload_v1",
+            "nativeSymbol": "topology_evaluation_signing_payload_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/topology_product.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "topology_generation_signing_payload_v1",
+            "designOperation": "topology_generation_signing_payload_v1",
+            "nativeSymbol": "topology_generation_signing_payload_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/topology_product.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_navigation_only_product_binding_not_proved",
+            "delegatedCallees": [],
+            "tests": [],
+            "authority": "none"
+          },
+          {
+            "operation": "decide_authenticated_intuition_v3",
+            "designOperation": "decide_authenticated_intuition_v3",
+            "nativeSymbol": "decide_authenticated_intuition_v3",
+            "sourcePath": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_navigation_only_product_binding_not_proved",
+            "authority": "none",
+            "tests": [],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "decide_authenticated_intuition_with_proof_v3",
+            "designOperation": "decide_authenticated_intuition_with_proof_v3",
+            "nativeSymbol": "decide_authenticated_intuition_with_proof_v3",
+            "sourcePath": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_navigation_only_product_binding_not_proved",
+            "authority": "none",
+            "tests": [],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "group_cell_observation_from_evidence_v1",
+            "designOperation": "group_cell_observation_from_evidence_v1",
+            "nativeSymbol": "group_cell_observation_from_evidence_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/neuron_observation.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_navigation_only_product_binding_not_proved",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/neuron_observation_tests.rs"
+            ],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "run_shadow_pipeline_v3",
+            "designOperation": "run_shadow_pipeline_v3",
+            "nativeSymbol": "run_shadow_pipeline_v3",
+            "sourcePath": "codex-rs/hepta-intelligence/src/pipeline_v3.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_navigation_only_product_binding_not_proved",
+            "authority": "none",
+            "tests": [],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "suspend_after_ndu",
+            "designOperation": "suspend_after_ndu",
+            "nativeSymbol": "suspend_after_ndu",
+            "sourcePath": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+            "mappingClass": "owner_native",
+            "delegatedCallees": [],
+            "state": "source_navigation_only_product_binding_not_proved",
+            "authority": "none",
+            "tests": [
+              "codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs"
+            ],
+            "sourcePathExists": true
+          },
+          {
+            "operation": "propose_authenticated_parameter_plasticity_with_final_time_v1",
+            "designOperation": "propose_authenticated_parameter_plasticity_with_final_time_v1",
+            "nativeSymbol": "propose_authenticated_parameter_plasticity_with_final_time_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_implemented_final_time_admission_current_candidate_qualification_pending_product_execution_not_proved",
+            "delegatedCallees": [],
+            "tests": [
+              "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::parameter_signature_that_expires_during_preparation_cannot_be_appended",
+              "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::final_clock_failure_or_regression_rejects_without_durable_effects",
+              "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::coverage_expiring_at_final_admission_preserves_writer_and_allows_valid_retry"
+            ],
+            "authority": "none"
+          },
+          {
+            "operation": "propose_authenticated_topology_plasticity_with_final_time_v1",
+            "designOperation": "propose_authenticated_topology_plasticity_with_final_time_v1",
+            "nativeSymbol": "propose_authenticated_topology_plasticity_with_final_time_v1",
+            "sourcePath": "codex-rs/hepta-intelligence/src/topology_product.rs",
+            "sourcePathExists": true,
+            "mappingClass": "owner_native",
+            "state": "source_implemented_final_time_admission_current_candidate_qualification_pending_product_execution_not_proved",
+            "delegatedCallees": [],
+            "tests": [
+              "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::topology_signature_that_expires_during_preparation_cannot_be_appended",
+              "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::final_clock_failure_or_regression_rejects_without_durable_effects"
+            ],
+            "authority": "none"
+          }
+        ],
+        "productCallers": [
+          {
+            "caller": "AgentdIntelligenceProductRunnerV1",
+            "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+            "state": "authenticated_objective_ingress_routed_when_host_owned_provider_is_configured",
+            "entrypoint": "prepare_for_run_start"
+          },
+          {
+            "caller": "AgentdState::start_canonical_intelligence",
+            "sourcePath": "codex-rs/hepta-agentd/src/state.rs",
+            "state": "daemon_objective_ingress_freezes_exact_prepared_run_and_context",
+            "entrypoint": "start_canonical_intelligence"
+          },
+          {
+            "caller": "AppServerModelDriver::run_intelligence",
+            "sourcePath": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+            "state": "physical_turn_source_bound_waiting_for_daemon_prepared_binding"
+          }
+        ],
+        "productBoundary": {
+          "runLifecycleOwner": "runtime.agentd",
+          "runLifecycleSource": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+          "controlProtocolSource": "codex-rs/hepta-agent-protocol/src/lib.rs",
+          "physicalTurnSource": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+          "currentnessSource": "signed Agentd intelligence authority manifest",
+          "currentnessVerifier": "IntelligenceAuthorityVerifierV1"
+        },
+        "repositoryControlledGaps": [
+          "Provision a host-owned AgentdIntelligenceInvocationProviderV1 through AgentdConfig::with_intelligence_invocation_provider. config.rs defaults this provider to None and main.rs installs only the optional runner. The existing source route is state_control.rs::ObjectiveStart -> objective_runtime.rs::submit -> state.rs::start_canonical_intelligence -> intelligence_product_runner.rs::prepare_for_run_start; it does not establish default CLI execution or production qualification.",
+          "Complete durable product Decision/Outcome append and process-loss reconciliation, then exercise the daemon-prepared binding through the physical App Server caller; the authenticated ObjectiveStart-to-canonical-run route is now source-wired.",
+          "Make ambiguous Decision/Outcome append recovery survive Agentd process loss; PendingIntelligenceLedgerAppendV1 is currently only an in-memory replay object.",
+          "Obtain current exact-head and deterministic synthetic-merge green receipts for this candidate; prior candidate receipts are provenance only.",
+          "Run the real Agentd/App Server intelligence-bound product E2E, including turn/start lost-ack, dependency outage, restart and revocation races.",
+          "Qualify target-host hard resource termination; the pure in-process cognition worker discards late results but spawn_blocking cannot terminate a running blocking stage."
+        ],
+        "externalEvidenceGates": [
+          "independent semantic and security review",
+          "real-provider and target-host qualification",
+          "operator acceptance, canary, promotion and release"
+        ],
+        "claimBoundary": {
+          "nativeSourceMappingComplete": true,
+          "sourceRootPresent": true,
+          "productionImplementation": false,
+          "productExecutionProved": false,
+          "independentAcceptance": false,
+          "activation": false,
+          "release": false,
+          "implementedOperationMappingComplete": true
+        },
+        "sourceRoot": [
+          "codex-rs/hepta-intelligence"
+        ],
+        "sourceObjects": [
+          {
+            "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+            "object": "9da7daca31e12890781a09904d9c015b8f9b7cec"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+            "object": "d287cb7a77a06cf906252e1311bfd3f53fb74114"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+            "object": "3b44570e576fd0f5ca11710786fe7daafee7f8e1"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs",
+            "object": "7e6eab1378307f7705ae9a6f80d738230691f41e"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/state.rs",
+            "object": "86592f3d28ba979d59e6d40960584e0c7edb71b3"
+          },
+          {
+            "path": "codex-rs/hepta-context-compiler",
+            "object": "b0846ca16315bd5727a7913f1718173afa9bac21"
+          },
+          {
+            "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+            "object": "dc8a70dee49412934fea22e3ffd0a730f0380376"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence",
+            "object": "d1ad7728ed4174a8465f6a30a8ce59d379ffabeb"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence-eval",
+            "object": "43e2fa65d058c1d8dd54f40809636001528b3030"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/canonical.rs",
+            "object": "c2c55e42fd4045bba7727f4546349aaf8ddc4238"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+            "object": "91a5172d41ccb264aaaadb3875d64cc8a82ede9f"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs",
+            "object": "7e50d914aa43eb3e366276166f30375a8aa37e5b"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/canonical_tests.rs",
+            "object": "be41153edb66767c1ce03d772ab52afb96ac0621"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+            "object": "51f32b736c9aa0bc067776b3b4ca9c80a3cb42aa"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+            "object": "75d1029a2af9e87dd55aa0eb2297e0a1aea02f26"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/intuition_qualification.rs",
+            "object": "8ea881cf551be8e8e0ca7b34d94f6162bead8b47"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+            "object": "40161e3c560b02d61da60c4de1725db6b4178359"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/lib.rs",
+            "object": "b15a999d7160e0e13d1b86a4c8bde48dfd6ff070"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/lib_tests.rs",
+            "object": "e0a33c8ec1b07bb4168f200bdbbc1544e75e669f"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs",
+            "object": "64ce0c612f4212fa0465177a74036b1cf3667e22"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/neuron_observation.rs",
+            "object": "219b550851dbcdd239498a89af268b749d00471d"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/neuron_observation_tests.rs",
+            "object": "a3d80793b453df22350901033548f0b17d4b26d1"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
+            "object": "d8ec317e73cf73b8e971654d977ca436053a018f"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/objective_run.rs",
+            "object": "e06168476c00792fa1780cb0443e30042b0a2d84"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+            "object": "049ffa3eda42208084ef83da1a7b89d9e07aebff"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/pipeline.rs",
+            "object": "1230d9b7c5ce8882451eb4c04065534e987863c5"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/pipeline_tests.rs",
+            "object": "58691d4f8156eb862c04b5c3bfdb98dd04460dc7"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/pipeline_v2.rs",
+            "object": "0dbc20e5eb0dbee8775d8cc2a74577db13bf05b4"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/pipeline_v2_tests.rs",
+            "object": "9ff211c350b7b782a43d04c5f47dbd895f745623"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/pipeline_v3.rs",
+            "object": "15c1e916832d014c70feaadfca899fb842580a03"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+            "object": "f23e3ec4c6e1e56f41e925086dd08e2a441b812b"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs",
+            "object": "b1edb46e1d21afd6ba5cc35ccee922b6e1175f59"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+            "object": "6669282f4122ae9cffdf23262f28ea3126dfe52e"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+            "object": "ea15c55a6f7dc299f520fe2763f6e43e976ddc30"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
+            "object": "52148b2b9968759782e76963eb16acc0b2e7c34d"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/topology_product.rs",
+            "object": "6a36d77c1c54026501afd1efc9fff189fbe9c281"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/vertical.rs",
+            "object": "cbbe43b9ff95cafa798e1df0f5ac2cabd0d908b7"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/src/vertical_tests.rs",
+            "object": "3328de66e48dddf5416070e9c9538bdbb2874ad7"
+          },
+          {
+            "path": "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs",
+            "object": "ebd7313eeffd884a97dcb4f22487d1687af96ca2"
+          },
+          {
+            "path": "codex-rs/hepta-intuition",
+            "object": "347f60bb7deaf85536772d94b9cd37739ae97121"
+          },
+          {
+            "path": "codex-rs/hepta-ndu",
+            "object": "9da7160ebc0dcc7934ecb30fa58f808e38a5bb5c"
+          },
+          {
+            "path": "codex-rs/hepta-neuron",
+            "object": "50984c7537b6d92f9fa9bc4013d309f69e7af910"
+          },
+          {
+            "path": "codex-rs/hepta-objective",
+            "object": "2b21b5eb5db1386e817a80950e9fdb8f17b2c642"
+          },
+          {
+            "path": "codex-rs/hepta-prompt-optimizer",
+            "object": "6f83490dc5cd3609db06c88971eaaa50a363f8c6"
+          },
+          {
+            "path": "docs/modules/intelligence.control/TECHNICAL.md",
+            "object": "255133762234bb470a3ee24e1c7c84554f2688c0"
+          }
+        ]
+      }
     }
   },
   "consolidationNavigation": {

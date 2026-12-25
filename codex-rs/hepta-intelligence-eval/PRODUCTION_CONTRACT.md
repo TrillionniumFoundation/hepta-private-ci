@@ -22,6 +22,7 @@ Asserted `AuthenticatedPrincipalV1` values alone are not external authentication
 | Surface | Status | Permitted use |
 |---|---|---|
 | `ProductEvaluationRunnerV1::qualify_and_persist` | **Production ingress** | Builds the exact bound bundle internally, runs signed V2/V3 verification and requires durable evidence publication |
+| `product_source16d_v1::consume_product_qualification_v1` | **Explicit Source16d Product consumer** | Reconstructs the exact bound bundle and rechecks sealed qualification at current use time; preserves the stronger ordinary Current Action ingress |
 | `evaluation_signing_payload_v2` / `longitudinal_evaluation_signing_payload_v3` | **Public signer contracts** | External signers attest the exact runner-derived bundle/timing bytes |
 | `decide_with_signed_evidence_v2` | **Public signed-admission primitive** | Verifies the submitted bundle and metric gates but neither recomputes estimator inputs nor produces a sealed qualification receipt |
 | `revalidate_product_qualification_v1` | **Public current-use verifier** | Checks an existing sealed qualification against the exact signed decision under current host trust and time; consumes no new holdout and publishes no new evidence |
@@ -202,6 +203,38 @@ does not independently rerun the estimators. Host-owned storage, authenticated
 original rows, actual candidate artifact/execution binding and statistical
 independence remain separate obligations. This consumer check establishes no
 activation, release, simultaneous coverage or cross-generation gains.
+
+## Explicit Source16d Product consumption
+
+The ordinary Action consumer above continues to require the Current sealed
+qualification receipt and its current-use revalidation. The explicit
+`product_source16d_v1::consume_product_qualification_v1` interface is a separate
+Product-consumption profile; it does not downgrade the ordinary Action ingress
+to the signed-admission primitive or make its nominal receipts interchangeable.
+
+In that profile the consumer rechecks the exact frozen temporal plan,
+qualification receipt, estimator bundle and metric roles against the persisted
+signed V2 decision. A Product use requires a Qualification claim and exact
+candidate, baseline, objective, plan, evidence and decision identities.
+Longitudinal V3 admission remains a separate contract. Consumption grants no
+selection, activation, promotion or release authority.
+
+The Agentd Product branch is explicit in
+`src/intelligence_product_evaluation.rs`. The Product preparation interfaces
+retain the supplied product bytes, generation and host policy binding.
+Product bytes must be nonempty and at most 16 MiB, the generation must be
+nonzero, and the policy's byte/generation identity must match the supplied
+Product. A Product candidate is distinct from an ordinary Action identifier.
+The emitted use attestation is the Product V2 attestation; Action still
+delegates to `AgentdEvaluationSessionV1`.
+
+Preparation, RunStart and admission retain the Current bounded worker,
+absolute RunStart deadline, final snapshot and envelope checks. Only a Ready
+Product result exposes the consumed Product receipt. Action has no Product
+receipt, and reading back an evaluation result does not manufacture authority.
+These are source-interface statements for the named profiles. Historical
+component receipts do not qualify a newly integrated revision or a target-host
+deployment.
 
 ## CI closure evidence
 

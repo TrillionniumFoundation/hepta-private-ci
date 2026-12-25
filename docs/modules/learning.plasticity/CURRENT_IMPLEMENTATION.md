@@ -299,6 +299,52 @@ states must stay false until their own evidence exists. CI receipts must refer t
 exact source/merge candidate; source test names are not pass receipts.
 
 
+## Final admission, retained-file integrity and profile boundaries
+
+Current and the explicitly named Source16d runtime retain distinct evidence
+profiles. Current keeps its seconds-based clock contract, typed admission,
+dual queues, budgets, deadlines, custody and self-iteration boundaries.
+`plasticity_source16d_v1::runtime` and the canonical iteration-wire
+Generator-submission profile use Unix milliseconds. Already signed evidence
+must never be rescaled or silently moved between these profiles.
+
+The product adapters prepare and bound the proposed mutation before the final
+admission callback. History validation, insertion preflight and frame encoding
+precede that callback. Immediately before a new append or an idempotent retry,
+the owner checks current generation, stop/drain state, monotonic time, signed
+evidence lifetime and coverage. A failed or regressing clock, expired coverage,
+or cancellation before admission leaves the registry unchanged. The local
+final-admission guard remains held through the physical append and retained
+anchor update. Draining is irreversible for that runtime instance.
+
+A retained registry is not trusted from its filename or an earlier successful
+open. Positive observation, append and retry verify the live header, complete
+frame chain and exact end of file on the retained descriptor. The write path
+also verifies the resulting bytes. An unexpected change poisons the handle;
+subsequent work requires owner-led recovery. Verification uses a bounded
+streaming buffer, checks size/capacity before allocation and preserves the
+original exclusive-file-description contract.
+
+The original anchor journal keeps its 72-byte header, 81-byte frames and
+1,000,000-frame bound. It verifies complete retained bytes before acknowledging
+a minimum or fence and after each write. A readable, correctly checksummed
+journal does not itself prove independence from registry rollback; independent
+custody of the retained minimum is still required.
+
+Bootstrap may finish only an exact authorized partial header prefix.
+It cannot bless arbitrary bytes, repair a complete unacknowledged history,
+replace a poisoned owner, or reset a consumed generation. Parameter-policy
+bounds are checked before cloning and one immutable verified policy belongs to
+the generator signal loop.
+
+Final-time coverage and registry lineage are separate checks. A proposed
+generation must be exactly the checked next generation, and the runtime's
+monotonic high-water mark survives rejected attempts. Registry V1 does not
+supply a cross-generation consumption index. Proposal construction and
+persistence still grant no training, selection, installation, promotion or
+release authority. The corresponding original tests remain source coverage
+until a receipt identifies the exact integrated revision.
+
 ## Retained Source16d parent narrative
 
 The following complete parent narrative retains its original wording and historical source identities. Its claims are scoped to that parent/profile; the explicit consolidated route above governs name resolution. It is not a current qualification receipt.

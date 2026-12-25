@@ -186,6 +186,53 @@ The [current native implementation](../../../qualification/module-execution-doss
 
 [Shared concurrency and transaction requirements](../README.md#shared-concurrency-and-transactions) apply at the corresponding owner boundary.
 
+### Final temporal admission and live persistence contract
+
+The Current product adapters retain their ordinary entrypoints and additionally
+provide the explicit final-time parameter and topology interfaces. Preparation
+validates immutable policy and evidence, checks bounds before cloning, validates
+history, preflights insertion and encodes the frame. The once-only final
+admission callback then rechecks generation, stop/drain state, monotonic time,
+signed-evidence lifetime and current coverage immediately before the first
+durable effect. It also gates an idempotent retry. The runtime's local guard
+spans the physical append and independently retained anchor update.
+
+Current keeps its seconds-based evidence clock and existing typed admission,
+budgets, dual queues, custody, deadlines and self-iteration behavior. The
+explicit Source16d runtime and canonical iteration-wire submission contract
+use Unix milliseconds. Neither profile converts signed times into the other.
+A clock failure or regression and evidence expiring during preparation reject
+without a new durable proposal; the owner high-water mark is not reset by the
+rejection.
+
+Registry and anchor integrity is a live retained-descriptor obligation.
+Every positive read, retry and write checks the header, complete frame chain
+and exact file length; the write path verifies resulting bytes as well.
+The reader uses a bounded streaming buffer and preserves original allocation
+and capacity limits. Unexpected bytes cause sticky poison, not automatic
+repair. The original anchor format is a 72-byte header and 81-byte frames with
+a 1,000,000-frame bound. Its checksum and lock do not prove physical
+independence from the proposal registry; that is an external custody contract.
+
+Only an exact authorized partial bootstrap header may be completed.
+Complete unacknowledged history, arbitrary partial frames, rollback and
+competing-writer state must be reconciled through the original owner.
+A new generation is exactly the checked successor of the old generation.
+Registry V1 does not implement a cross-generation consumption index.
+
+The canonical iteration envelope retains all registered resource and policy
+fields. `CanonicalIterationEnvelopeV1::verify_generator_submission` requires
+an independently supplied nonzero host policy pin, matching objective and
+fresh Generator evidence over the exact canonical signing payload. This is
+Generator-submission evidence only: structural decoding and successful
+verification do not grant path, execution, selection, activation or release
+authority, and do not replace Current typed runtime admission.
+
+These interfaces are source capabilities. Product execution, target-host
+qualification and independent acceptance require receipts for their exact
+source and environment; retained component test results do not transfer
+automatically to a later integration.
+
 ## 8. Failure semantics, recovery and rollback
 
 Use the error/recovery path linked by the [current native implementation](../../../qualification/module-execution-dossiers/detail/learning.plasticity.md#8-current-native-implementation) and the module-specific fault cases in the [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/learning.plasticity.md). A source library or fixture cannot stand in for an unimplemented durable recovery or external reconciler.

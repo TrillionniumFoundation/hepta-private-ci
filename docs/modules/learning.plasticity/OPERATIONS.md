@@ -150,6 +150,53 @@ until a target-host telemetry stream and exact execution receipts exist.
 9. Resume only after the new current anchor is durably retained outside the registry
    rollback domain. A same-domain copy does not satisfy the external commit.
 
+## Final-admission and retained-owner operating rules
+
+Bootstrap must bind the exact registry identity, independently retained anchor,
+live generation and owner-authorized policy before accepting a producer.
+Keep the Current route from AgentdState to its state-held producer and lifetime
+runtime owner. A caller must not instantiate a second owner or bypass typed
+admission by calling an older Source16d entrypoint. Current seconds and explicit
+Source16d milliseconds are separate evidence profiles.
+
+Before admission, verify current stop/drain state, the next generation,
+monotonic owner time, signed-evidence expiry and final coverage. Preparation,
+history reads, insertion preflight and serialization are not admission. The
+once-only final check runs after these operations and while the final guard can
+remain held through append and anchor durability. Apply the same checks to a
+retry: an idempotent existing proposal is not permission to ignore a new
+cancellation, expired signature, stale generation or regressing clock.
+
+Treat a confirmed rejection before the final boundary as no durable proposal.
+Treat a successful append with an uncertain acknowledgement as an observation
+and reconciliation problem, never permission to append a different proposal.
+Do not convert uncertainty into success or retry by reopening a fresh registry.
+A drain request cannot be reversed on the same lifetime owner.
+
+Retained-descriptor integrity is checked on every positive observation and
+retry, before mutation and after writing. Unexpected header, frame, digest,
+length or end-of-file changes poison the owner. Preserve the descriptor and
+diagnostic evidence, stop that producer and use the original recovery path.
+A separate readable copy or matching path spelling does not clear poison.
+
+An interrupted empty-file bootstrap may resume only the exact authorized
+header prefix. A full header, complete unacknowledged history, unknown partial
+frame, changed retained minimum or competing writer requires explicit
+reconciliation; no operational script may truncate, rewrite or silently
+re-enrol it. Retain the independent anchor in a different rollback domain.
+The original bounded streaming checks and capacity limits apply during recovery
+as well as the steady-state path.
+
+## V1 rollover and consumption boundary
+
+A registry rollover is a new owner/generation transition with an independently
+retained minimum; it is not a reset of consumed work. Registry V1 has no global
+cross-generation consumption index. A host that cannot prove the intended
+consumption lineage must stop and obtain the missing owner evidence rather
+than infer safety from an empty new file. Parameter and topology proposals
+remain proposal-only outputs, and external acceptance, activation, promotion
+and release are separate owner decisions.
+
 ## Canary and qualification
 
 A production activation claim requires target-host execution evidence in addition to
