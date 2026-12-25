@@ -1,0 +1,40 @@
+hia-asm.v1 hepta.hia.program.v8 finite_guard
+exports(finite_guard)
+fn finite_guard(changes:u64,saved:u64,seen:u64,shifted:u64) -> (u64) effects(trap) entry(entry)
+block entry(changes:u64,saved:u64,seen:u64,shifted:u64)
+  limit:u64 = const() {"value":4096}
+  a:bool = compare.le(changes,limit)
+  b:bool = compare.le(saved,changes)
+  c:bool = compare.le(seen,changes)
+  ab:bool = bool.and(a,b)
+  abc:bool = bool.and(ab,c)
+  branch abc counts(changes,saved,seen,shifted) invalid()
+block counts(m:u64,k:u64,t:u64,v:u64)
+  two:u64 = const() {"value":2}
+  hi:u64 = int.mul.checked(t,two)
+  ok:bool = compare.le(v,hi)
+  branch ok bounds(m,k,t,v) invalid()
+block bounds(n:u64,s:u64,i:u64,y:u64)
+  scale:u64 = const() {"value":16}
+  multiplier:u64 = const() {"value":2}
+  penalty:u64 = const() {"value":17}
+  width:u64 = const() {"value":32}
+  vote:u64 = int.mul.checked(y,scale)
+  credit:u64 = int.mul.checked(s,multiplier)
+  floor:u64 = int.add.checked(vote,credit)
+  remain:u64 = int.sub.checked(n,i)
+  tail:u64 = int.mul.checked(remain,width)
+  ceiling:u64 = int.add.checked(floor,tail)
+  threshold:u64 = int.mul.checked(n,penalty)
+  certain:bool = compare.gt(floor,threshold)
+  possible:bool = compare.gt(ceiling,threshold)
+  stay:u64 = const() {"value":0}
+  read:u64 = const() {"value":1}
+  adopt:u64 = const() {"value":2}
+  check:u64 = select(possible,read,stay)
+  decision:u64 = select(certain,adopt,check)
+  ret(decision)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
