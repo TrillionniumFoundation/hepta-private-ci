@@ -1,6 +1,46 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V45 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+用户日期：2026-12-22，America/New_York。本页为 V46 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026；当前工作不改受保护 Final Native V3。
+
+## V46 当前增量：真实七策略硬约束最优组合与 worker 定位修复
+
+七个固定终点已在同一个新运行环境完整重评分，补齐全部逐输入pixel。H 1a2ad794fbe-d253-26dd3成功退出0，完整持久终态及双EOF；23个源码、25个输入和当前环境首末一致，七组18参数/3 buffers均未变化，9项资格符合预期。实际完成4877975872 forward linear MAC，0训练、AD、随机采样和root log。[完整原结果与Root审阅](seven_fixed_policy_catalog_20261222/rescore_v4/actual_v1/ROOT_REVIEW.json)，发表6a3f9639。
+
+固定提取器随后成功读取14个P1078/C512原NPZ，逐一验证112个成员的CRC、EOF、形状、字序和全部有限数值，形成42段534240 B原payload。四份原件全文保存于6c1103b0；这些内容构成实际LP输入，不以历史缺失pixel替代。[提取原件](seven_fixed_policy_catalog_20261222/raw_extraction_v2/actual_v1/ROOT_REVIEW.json)。
+
+### 实际有限目录最优解
+
+| 完整策略 | 精确权重 | 近似值 |
+| --- | --- | ---: |
+| mean600 | 235955053764687502109 / 272944197778741658197 | 0.8644809293801553 |
+| full_root600 | 36989144014054156088 / 272944197778741658197 | 0.13551907061984472 |
+| 其余五个策略 | 0 | 0 |
+
+P1078平均根风险矩从0.1802862628785541降至0.14333698414003382，降低20.4947832123%。C512同μ的全部2048条硬约束及512条独立raw MAC检查通过；像素仅一条活跃，C索引346、ID446。最坏同μ根矩比0.8091687055643528，对应log-free CE改善界[0.038166258887129455, 0.04716724537747724]。
+
+浮点仅提出基，BigInt精确验算原始、对偶、原七列reduced costs与零gap；六个活跃对偶乘子严格正、基可逆，故冻结目录最优解唯一。一次实际LP用了464848次计数整数操作、13个行列式、159708次计数浮点操作、2次pivot，最大4347位整数；没有新模型或训练。输入d03309df，完整结果94c2ca2f。[精确结果与证明](seven_fixed_policy_catalog_20261222/lp_v1/actual_seven_20261222/RESULT_ZH.md)，[原始有理数](seven_fixed_policy_catalog_20261222/lp_v1/actual_seven_20261222/RESULT.json)。
+
+该结论适用于固定binary64有限表上的完整策略根混合。实际root采样概率、内部soft routing量化、外部分布和完整四模态生成继续验证；像素活跃约束尤其要求重新检查有限精度分发。合法可观察输入状态的条件化组合及12变量精确求解器正在推进。
+
+### Worker v9 的实际结果及修复
+
+v9已结束：H 1a2ad708b9a-d253-26c75返回1，6/40通过，其余34项未运行。13份原件4319214 B已全文核收，完整1513行Cargo JSONL的35条错误均为observed_path_tests.rs中的assert_eq宏歧义。原120份来源首末一致，当前compiler profile首末符合固定输入。MODULES.json的60117 B已成功添加并完整回读。[完整原失败](generation_worker_observed_path_20261222/revision_09/actual_v1/ROOT_REVIEW.json)，发表ca93ce99。
+
+实际Rust源已新增显式pretty_assertions导入，提交81e3828d；35断言及4测试名称不变。原v9还保留old_cache、new_cache、warm与retained-root四项收尾错误。六条后续只读观察显示三组缓存路径目前共同指向同一inode、nlink17，payload SHA一致；它们不能补写为失败时的后置状态。[宏修复及当前观察](generation_worker_observed_path_20261222/macro_fix_v1/CURRENT_PACK_OBSERVATIONS.json)。限定三组已知路径的隔离修复源码已冻结，尚待执行；v10保留原40项目标，MODULES改为核读已有文件，不重新create。
+
+### 当前继续推进
+
+| 事项 | 当前状态 |
+| --- | --- |
+| 七终点同环境完整评分与真实有限目录最优解 | 已完成，原结果和零gap均已发表 |
+| 有限精度完整策略root dispatcher | 正在核实际硬约束与概率量化 |
+| 输入状态条件化组合 | 理论及12变量源码在审，实际feature提取/求解待执行 |
+| 原worker40项 | 宏源已修复，缓存隔离与后继完整执行待完成 |
+| encoder/Cell/worker任务验证完成接点 | 复用既有session的类型化候选及8用例已冻结，尚未运行 |
+| 薄AudioOwnerDriver新增4项 | 仍需要完整40项成功父输入 |
+| 真实四模态、外部域、同预算优势 | 继续开放；完整模型权重与云资源接入尚未闭合 |
+
+Colab授权锁定和Kaggle原未知提交状态保持，未凭未知提交重试。以下V45及更早章节是各自历史时点，本节与相应原件为当前增量。
 
 ## V45 当前增量：有限历史实验、七列精确 LP 与实际 worker 编译阻断
 
