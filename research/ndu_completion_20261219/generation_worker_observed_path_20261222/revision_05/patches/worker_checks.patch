@@ -1,0 +1,14 @@
+--- a/worker_checks.py
++++ b/worker_checks.py
+@@ -85,7 +85,10 @@
+             require(caught is None and returned is not None and receipt["passed"] is True and
+                     receipt["first_error"] is None, "successful_owned_command")
+             reservation["actual_owner_stdout_bytes_if_returned"] = len(returned["stdout"])
+-            require(returned["stdout"] == streams["stdout"] and returned["receipt"] == receipt,
++            returned_receipt_raw = (json.dumps(returned["receipt"], sort_keys=True,
++                separators=(",", ":"), allow_nan=False) + "\n").encode()
++            require(len(returned_receipt_raw) <= 1024 ** 2, "returned_receipt_byte_bound")
++            require(returned["stdout"] == streams["stdout"] and returned_receipt_raw == receipt_raw,
+                     "returned_and_persisted_command_same")
+         else:
+             require(type(caught) is RuntimeError and str(caught) == "owned_command_failed:" + name and

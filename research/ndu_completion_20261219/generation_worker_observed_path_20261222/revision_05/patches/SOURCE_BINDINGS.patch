@@ -1,0 +1,152 @@
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,11 +1,11 @@
+ {
+-  "schema": "ndu.worker.real-seventeen-source-bindings.v4",
+-  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4/source_v1",
+-  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4",
+-  "parent_source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3/source_v1",
++  "schema": "ndu.worker.real-seventeen-source-bindings.v5",
++  "source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5/source_v1",
++  "new_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v5",
++  "parent_source_root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4/source_v1",
+   "parent_freeze": {
+-    "bytes": 9533,
+-    "sha256": "db98d772304c66691b8b678cdf3216a407ee72df6570bc815e0898902c0b09e7"
++    "bytes": 10408,
++    "sha256": "6c3bbd56b87bb4c709ef3563796ffb6fb899b30dfa4fa50f33bea1a6e42e4f34"
+   },
+   "original_dependency_publication": "5a856178d8b9bb25d245f66f07692bebae75ec1e",
+   "original_failure_publication": "23366d8a722eed68b01e7b12f4869ab9b5fa04f6",
+@@ -69,12 +69,14 @@
+     "units": [
+       "hepta-runtime-job-1a2abe23064-d253-23c4a.service",
+       "hepta-runtime-job-1a2ac34f445-d253-24746.service",
+-      "hepta-runtime-job-1a2ac571375-d253-24c04.service"
++      "hepta-runtime-job-1a2ac571375-d253-24c04.service",
++      "hepta-runtime-job-1a2ac7d69b3-d253-25131.service"
+     ],
+     "retained_roots": [
+       "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1",
+       "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2",
+-      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3",
++      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4"
+     ],
+     "cwd_unknown_cap": 64,
+     "proves_no_retained_root_writer": false,
+@@ -113,7 +115,8 @@
+   "retained_failed_roots": [
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1",
+     "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v2",
+-    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3"
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v3",
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v4"
+   ],
+   "retained_v2_failure": {
+     "publication": "220ce93aa86e15a41003f80bbda7a5b9791731cb",
+@@ -167,10 +170,10 @@
+     },
+     "historical_H_job_id": "1a2ac487fa6-d253-24a31",
+     "historical_cases_passed": 6,
+-    "scope": "Historical six owned-file regressions of the v3 helper algorithm. v4 changes only exact UNITS/ROOTS constants; not a new execution or live-proc coverage proof.",
+-    "rerun_in_v4": false
++    "scope": "Historical six owned-file regressions of the v3 helper algorithm. v5 preserves that algorithm and binds four exact units/roots; not a new execution or a live-proc coverage proof.",
++    "rerun_in_v5": false
+   },
+-  "parent_source_publication": "665712e71710672aac8ff4e27512fb9878ea6a76",
++  "parent_source_publication": "795732207e33421e6a526f0a932ca42494085638",
+   "original_profile_production_commit": "f10639a7423c185d277c39a9b71375f44852fcbe",
+   "profile_delivery_index_scope": "Historical original five-file change. PROFILE_OVERLAY.json explicitly replaces only owner_tests with the following positive fixture fix.",
+   "positive_owner_fixture_fix": {
+@@ -193,7 +196,7 @@
+     "deleted_lines": 1,
+     "production_contract_unchanged": true
+   },
+-  "aggregate_root_count": 5,
++  "aggregate_root_count": 6,
+   "retained_v3_failure": {
+     "publication": "6b2e12d11cace17300acbe873e115f38195b8eca",
+     "root_review": {
+@@ -233,5 +236,80 @@
+     "additional_external_identity_bytes_per_pass": 3979799,
+     "full_read_payload_bytes_across_both_identity_and_semantic_passes": 15900130
+   },
+-  "external_identity_count": 24
++  "external_identity_count": 30,
++  "retained_v4_failure": {
++    "publication": "527df251dd719ec4f5a8886b9ef6edecd2742fd8",
++    "root_review": {
++      "blob": "b2c90e63ecb3eb48d50aa4a2a6f953d17d9dc212",
++      "bytes": 11830,
++      "sha256": "88477eca3d5d70bd66d3b080930f24df3a64fffc55ae066c59b48b3167c13498"
++    },
++    "result": {
++      "bytes": 3969682,
++      "sha256": "2f0fe412d6b4dbdf1f514a155cebb79870a2a79b6ef849326aaa72169dd271ec"
++    },
++    "manifest": {
++      "bytes": 938,
++      "sha256": "78f315f5558551e471235e11a8255b9dd71075fe57f8a2d3aaf53af2463635fd"
++    },
++    "receipt": {
++      "bytes": 5536,
++      "sha256": "f291d3f584faf50f966ad435187931a26e8d8e6ee427d4fb8981cfda20bdb9bf"
++    },
++    "stdout": {
++      "bytes": 680,
++      "sha256": "8c06abc03ec6170f2c4321c5ab1d5df51f34adf7df396d711907e4f5d665b40a"
++    },
++    "stderr": {
++      "bytes": 2935,
++      "sha256": "ad9d47620ae3392a1c96a572d3f8cc8afa8707e1badabb68e3b008f4c0a13ddb"
++    },
++    "H": {
++      "job_id": "1a2ac7d69b3-d253-25131",
++      "request_digest": "00b58dd820a9a647639ff4b19d739b27572cd4be2dab3adab4908be160ae12b1",
++      "exit_code": 1,
++      "complete": true,
++      "durable": true,
++      "terminal_confirmed": true,
++      "stdout_eof": true,
++      "stderr_eof": true,
++      "timed_out": false,
++      "cancelled": false
++    },
++    "framework_completed_cases": 0,
++    "native_profile_tests_observed": {
++      "passed": 6,
++      "failed": 0
++    },
++    "v4_command_process_group_absent": true,
++    "v1_historical_process_group_absent": false,
++    "new_failure_input_bytes_per_pass": 3979771,
++    "additional_external_identity_bytes_per_pass": 3990179,
++    "full_read_payload_bytes_across_both_identity_and_semantic_passes": 15939900,
++    "not_a_worker_build_or_runtime_pass": true
++  },
++  "receipt_comparison_fix": {
++    "candidate": {
++      "blob": "fca2d32e0b264b71f1071b77a99364df30c78016",
++      "bytes": 15911,
++      "sha256": "793894d8fd45eb021dcc1ca385ae84f4adb4e78b3fb6e0f1a09bd9fca04913eb"
++    },
++    "patch": {
++      "blob": "629f49540e2d288de76360614bf08782b6d70673",
++      "bytes": 962,
++      "sha256": "9acf32319c3a07b7320bcbcad499f9e315b99200923ef5af3d566b9faef279b6"
++    },
++    "source_manifest": {
++      "blob": "1f6a1748a199067f88d74c62831a350490548ac4",
++      "bytes": 2453,
++      "sha256": "6aff4122f037951f219f02d66659d87f1949372f4d21a29e42538649e99399f8"
++    },
++    "finite_values_use_original_write_json_bytes": true,
++    "nonfinite_returned_values_rejected": true,
++    "exact_stdout_preserved": true,
++    "fixture_cases": 8,
++    "fixture_actual": null,
++    "rerun_proc6_finish5_copy3": false,
++    "scope": "Only exact complete returned receipt serialization versus saved bytes. No selected-field equality; all original command checks remain."
++  }
+ }
