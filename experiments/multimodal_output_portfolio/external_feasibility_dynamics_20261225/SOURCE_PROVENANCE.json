@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.external-feasibility.source-provenance.v1",
+  "scientific_execution_at_handoff": 0,
+  "new_method": "Complete physical external CE VJP and feasibility-first restricted dynamics",
+  "new_source_math": [
+    "external_objective.py",
+    "external_adjoint.py",
+    "baseline_ce_pullback.py"
+  ],
+  "unchanged_upstream": [
+    {
+      "role": "physical model and weighted recursive NDU",
+      "commit": "c857bd006a0382c6ea1e16f495ad7d8a2733c91a",
+      "manifest_sha256": "94708180c32015a1358dcf739fcb205d631cb43662d8f0608813dc1eb97ae0a8"
+    },
+    {
+      "role": "fixed Emit and restricted78 validation, original call accounting",
+      "commit": "c718d1cb9052cc2c08ff9c3a0ac72dfecd32dd80",
+      "manifest_sha256": "e2d5475c24fe6f99f9b4ebb7374c0fd5d94ca06c5b83c88477c682d47476ca0e"
+    },
+    {
+      "role": "complete-array checkpoint serialization, exact environment and phase admission",
+      "commit": "2552ae17837f4bed220e63d180e86c56d2c9bd08",
+      "manifest_sha256": "b982415d462f5658166626e761977789d53ba45504086c93a4b6cd8fc56ac402"
+    }
+  ],
+  "upstream_functions_reused": {
+    "parent": [
+      "Anchor restricted78 and immutable-word contracts",
+      "frozen_reference.load/unchanged",
+      "Evaluator complete physical forward and original NDU objective",
+      "Store exact artifacts",
+      "projected_search.proposal and finite_dot",
+      "counting.trace_calls",
+      "candidates.save_model/load_model",
+      "diagnostics.decomposition",
+      "run_once.source_closure/phase_input"
+    ],
+    "continuation": [
+      "continuation_state.check_history/save_checkpoint/restore_checkpoint",
+      "continuation_training.initialize only",
+      "continuation_identity environment/phase guards",
+      "qualification fixture cache layout"
+    ],
+    "not_reused_as_new_external_derivative": [
+      "original weighted implicit NDU pullback (only Phase2/dual qualification)",
+      "old contraction terminal credits",
+      "old policy-selection sample outcomes"
+    ]
+  },
+  "audit_appendix": {
+    "file": "EXTERNAL_GRADIENT_AUDIT_ZH.md",
+    "sha256": "6bbe671b3008a9869a3438dfe0e9f3b654568c84dae32aee6595b7bf99be5632",
+    "scope": "independent algebra/source audit, not new numeric qualification"
+  },
+  "reviews_available_before_complete_handoff": [
+    {
+      "scope": "first two external core modules",
+      "sha256": "7a7aec430322113c7eb79fb8ea2ebed278ecc87daa6e734569d8a6ab1d71b865",
+      "numeric_execution": 0
+    },
+    {
+      "scope": "parent read three mathematical core modules; full method pending review",
+      "numeric_execution": 0
+    }
+  ],
+  "exposure_boundary": "Original fit, old selection and old evaluation were already inspected; the new method is not a retrospective reclassification of them.",
+  "claims_not_made": [
+    "real-world posterior learned",
+    "general constrained optimum or KKT",
+    "natural-media performance",
+    "new cloud execution",
+    "all blockers closed",
+    "prior transport failure repaired by deleting originals"
+  ],
+  "source_hash_policy": "complete own files in SOURCE_MANIFEST plus exact two immutable parent manifests and full transitive reference manifest",
+  "supervisor": "Separately frozen generated stdlib executor binds this completed manifest without a self-referential hash; root publication pins both artifacts."
+}
+

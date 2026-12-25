@@ -1,0 +1,90 @@
+{
+  "checked_source_identities": {
+    "actual_qvi": {
+      "bytes": 15187,
+      "path": "/tmp/hepta_theory_29c21622cfa1/frozen_emit_reference_closure_20261225/weighted_hcsn_integration_20261225/upstream/hepta_initial_state_20261225/qvi_batch.py",
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    "complete_physical_law": {
+      "bytes": 3979,
+      "path": "/tmp/hepta_theory_29c21622cfa1/frozen_emit_reference_closure_20261225/weighted_root_control_20261225/weighted_control_qualification_support.py",
+      "sha256": "cf0cd789b70c2d245084bd7ae266447b53e61606c742e5125c3dc6dfe0ffa314"
+    },
+    "fixed_anchor": {
+      "bytes": 5757,
+      "path": "/tmp/hepta_theory_29c21622cfa1/frozen_emit_dynamics_source_r2_20261225/anchor.py",
+      "sha256": "a994b5d230c1dfd730eca25bf8654e9b8b555cd89685402195ae7154bd65b365"
+    },
+    "theory": {
+      "bytes": 9028,
+      "path": "/tmp/hepta_frozen_head_envelope_29c21622cfa1/THEORY_ZH.md",
+      "sha256": "cadb5c871f44cdb5950309848ed8006b53ce413686d83748ecd5668790a85561"
+    },
+    "weighted_control": {
+      "bytes": 5494,
+      "path": "/tmp/hepta_theory_29c21622cfa1/frozen_emit_reference_closure_20261225/weighted_root_control_20261225/weighted_control_core.py",
+      "sha256": "4de9c8180cd84c11ac1509e5f70ec6e316f8c357e745aa5444702c7c632efeaf"
+    }
+  },
+  "checks": [
+    {
+      "claim": "real boundary box",
+      "finding": "With kappa=3/160 in (0,1), expansion r_t=rho*r0+kappa*sum (1-kappa)^j v bounds every coordinate by rho*r0 +/- (1-rho). Actual reset/FIFO only redistributes mass and uses the freshly relaxed boundary; no separate boundary reset invalidates this source-level real bound."
+    },
+    {
+      "claim": "fixed root",
+      "finding": "Initial boundary/deposit uses body68:76, encoder and adapter only. The frozen78 class leaves root encoded values, readout, head, actor and nominal target law fixed. Generation1 actor has eight variable normalized boundaries and seven fixed feature coordinates."
+    },
+    {
+      "claim": "head probability intervals",
+      "finding": "Apply one shared linear contrast W_k-W_y, not separately loosened logits; softmax inverse-monotonicity gives the stated p lower/upper bounds. Every attainable distribution satisfies the simplex/box intersection, which is nonempty because a real readout in the nonempty box supplies a witness."
+    },
+    {
+      "claim": "image lower bound",
+      "finding": "Squared distance to each sigmoid interval is a lower bound for each target atom; actual visible-copy error is retained (zero only for the stated completion contract). Relaxing each target atom separately is optimistic, not a simultaneous decoder construction."
+    },
+    {
+      "claim": "joint terminal moment",
+      "finding": "Token correctness, target/image correlation and image exponent are retained within each joint atom. Positive token factors justify replacing each MSE by its lower bound before the shared token-probability LP. L >= (1-chi)*B > 0."
+    },
+    {
+      "claim": "bounded-simplex LP",
+      "finding": "Lower-bound initialization and descending A_y capacity filling is optimal by a direct exchange argument. It respects the shared probability sum. Ties can use token index without changing the optimum value."
+    },
+    {
+      "claim": "recursive route/fee bound",
+      "finding": "At generation1, all entire net terminal moments at depth1/2 exceed T1/T2; minimizing their affine mixture over the actor interval loosens actor/quality coupling in the correct direction. Action/sign branches sum to one. The moment contains full cumulative work4/22/40, not remaining-only cost or a mean-cost correction."
+    },
+    {
+      "claim": "root pooled inequality",
+      "finding": "Multiplication by the fixed root probabilities and averaging moments over contexts gives the common-parameter class bound even though contexts were relaxed separately. CE decreasing in moment gives the direction of Eq10."
+    },
+    {
+      "claim": "infeasibility exclusion",
+      "finding": "CE>=CE_Emit3+delta implies Z<=exp(-eta*delta)*ZE. A strict lowerZ above that threshold excludes the entire declared real admissible class; failure of the inequality does not exhibit a feasible point."
+    },
+    {
+      "claim": "machine boundary",
+      "finding": "The draft explicitly separates intended real decimal constants from the actual F64 operation sequence. No evaluated or rigorous F64 full-box exclusion is claimed; every boundary/readout/logit/exp/sum rounding and valid output support must be enclosed before such a claim."
+    }
+  ],
+  "model_array_reads": 0,
+  "model_calls": 0,
+  "numerical_bound_evaluations": 0,
+  "precise_limits": [
+    "Only the finite known-law/frozen-head-and-actor profile and its admissible physical candidates are covered; not general Hepta architecture, learned posterior, population risk or natural four-media performance.",
+    "The target law stays the same on generated innovations only under this profile information contract; the argument cannot silently omit a posterior update if innovations become target-informative observations.",
+    "Each H_i is a conditional bound on the complete net reward including its prefix fees. It must not be implemented as an extra fee-discounted continuation and charged a second time.",
+    "The real-coordinate box is not an F64 range certificate. A later strict comparison needs a downward enclosure of lowerZ and upward enclosure of exp(-eta*delta)*ZE; overlap means no exclusion.",
+    "The fixed1e-10 gate is not itself a statistical or floating-point uncertainty certificate."
+  ],
+  "schema": "hepta.frozen-head-envelope.independent-read-review.v1",
+  "scientific_imports": 0,
+  "source_scope": "Full theory read; actual boundary/initial/step lines, actor/readout/work and original path-law contract inspected. Not a whole repository or whole upstream numerical re-audit.",
+  "status": "no_blocking_formula_or_scope_issue_found",
+  "theory_identity": {
+    "bytes": 9028,
+    "path": "/tmp/hepta_frozen_head_envelope_29c21622cfa1/THEORY_ZH.md",
+    "sha256": "cadb5c871f44cdb5950309848ed8006b53ce413686d83748ecd5668790a85561"
+  }
+}

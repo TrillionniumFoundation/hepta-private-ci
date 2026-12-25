@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.frozen-head-envelope.source-provenance.v1",
+  "status": "theory_draft_no_execution",
+  "source_study_commit": "2552ae17837f4bed220e63d180e86c56d2c9bd08",
+  "full_read": [
+    "weighted_control_core.py",
+    "all_boundary_core.py",
+    "conditional_terminal.py",
+    "target_law.py",
+    "frozen_emit source anchor.py/settings.py"
+  ],
+  "partial_source_read": {
+    "qvi_batch.py": "constants, state validation, full step equations and readout/rollout interface; not all adjoint/deposition routines reread for this proof"
+  },
+  "source_files": {
+    "weighted_control_core.py": {
+      "bytes": 5494,
+      "sha256": "4de9c8180cd84c11ac1509e5f70ec6e316f8c357e745aa5444702c7c632efeaf"
+    },
+    "all_boundary_core.py": {
+      "bytes": 4354,
+      "sha256": "7db7c8dc3c38c92405b73b0ceaad15c4fcbaa352433839e7aeedc37a34aef824"
+    },
+    "conditional_terminal.py": {
+      "bytes": 3734,
+      "sha256": "d65f8be7248ce1ca3acda34d6c9349670e267ddf6767e94a56a1bfaec53ac185"
+    },
+    "target_law.py": {
+      "bytes": 7126,
+      "sha256": "47dabce34edb47b05869d7f8e59d8eebe9dfc3a7730c642dd1631d282f420c9d"
+    },
+    "qvi_batch.py": {
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    }
+  },
+  "arrays_read_for_new_bound": 0,
+  "numerical_bound_evaluations": 0,
+  "source_model_calls": 0,
+  "scope": "Exact-real state/readout/head envelope; no F64 whole-class exclusion without outward arithmetic binding"
+}
