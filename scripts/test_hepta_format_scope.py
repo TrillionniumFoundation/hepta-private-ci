@@ -542,6 +542,15 @@ class FormatterScopeTests(unittest.TestCase):
         command = FMT.rust_file_command("codex-rs/explicit/src/lib.rs", check=False)
         self.assertEqual(command.args[command.args.index("--edition") + 1], "2021")
 
+    def test_build_json_is_not_treated_as_starlark(self):
+        self.assertFalse(FMT.is_buildifier_input("tools/hcsn/qualification/BUILD.json"))
+        self.assertTrue(FMT.is_buildifier_input("codex-rs/core/BUILD.bazel"))
+        self.assertTrue(FMT.is_buildifier_input("BUILD.bazel"))
+        groups = FMT.scoped_formatter_groups(
+            ["tools/hcsn/qualification/BUILD.json"], check=True
+        )
+        self.assertEqual(groups, ())
+
     def test_rust_does_not_guess_an_inherited_edition_without_its_owner(self):
         self.write("codex-rs/Cargo.toml", "[workspace]\nmembers=[]\n")
         self.write(
