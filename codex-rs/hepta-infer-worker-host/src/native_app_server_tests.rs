@@ -1062,6 +1062,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     let replay_store = codex_hepta_memory::CognitiveStore::open(&replay_layout).await?;
     let replay_owner = codex_hepta_memory::CognitiveAccess::agent_private(host.agent_id().clone());
     assert!(!captured.has_plain_visible_input_profile());
+    // The historical Memory V1 codec must not drop this finite teacher profile.
+    memory_tests::assert_teacher_profile_not_downgraded(&captured).await?;
     assert!(
         captured
             .save_plain_for_replay(
@@ -1285,6 +1287,9 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
             "ordinary text is not a finite action label"
         );
         if id == "native-lexical-first" {
+            // Reuse this existing ordinary physical capture. No second run or
+            // provider request is needed for the historical Memory round trip.
+            memory_tests::assert_capture_memory_round_trip(&observation).await?;
             let input = lexical_capture
                 .lexical_input(id)?
                 .ok_or("missing real pre-send input projection")?;
@@ -1547,3 +1552,6 @@ fn completed_message_without_streamed_deltas_is_retained() {
 mod action_capture_tests;
 #[path = "native_final_answer_tests.rs"]
 mod final_answer_tests;
+
+#[path = "native_turn_memory_tests.rs"]
+mod memory_tests;

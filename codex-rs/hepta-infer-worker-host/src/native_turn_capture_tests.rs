@@ -30,11 +30,15 @@ fn owner(maximum_payload_bytes: usize) -> NativeTurnObservationOwnerV1 {
 }
 
 fn pending() -> (PendingNativeTurn, NativeRunOutput) {
+    pending_with_text("bounded fixture input", "fixture observed output")
+}
+
+fn pending_with_text(input_text: &str, output_text: &str) -> (PendingNativeTurn, NativeRunOutput) {
     let params = TurnStartParams {
         thread_id: "thread-a".into(),
         client_user_message_id: Some("message-a".into()),
         input: vec![UserInput::Text {
-            text: "bounded fixture input".into(),
+            text: input_text.into(),
             text_elements: vec![],
         }],
         ..Default::default()
@@ -54,7 +58,7 @@ fn pending() -> (PendingNativeTurn, NativeRunOutput) {
     let mut agent_output = AgentOutput::default();
     assert!(observe_event(&mut output, &mut agent_output, &event, &binding).unwrap());
     output.owner_authority = NativeOwnerAuthority::ObservedReady;
-    output.output = "fixture observed output".into();
+    output.output = output_text.into();
     (
         PendingNativeTurn {
             payload,
@@ -185,4 +189,15 @@ fn final_capture_is_opt_in_and_absence_preserves_the_original_settled_output() {
             output
         );
     }
+}
+
+// Shared authored transport fixture; the existing real Agentd/App Server test
+// separately supplies the ordinary physical observation for the same round trip.
+pub(super) fn captured_turn(input_text: &str, output_text: &str) -> NativeObservedTurnV1 {
+    let available = owner(/*maximum_payload_bytes*/ 1024 * 1024);
+    let (pending, output) = pending_with_text(input_text, output_text);
+    available
+        .publish(&config(), "message-a", pending, &output)
+        .unwrap();
+    available.take("message-a").unwrap().unwrap()
 }

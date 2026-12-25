@@ -81,6 +81,13 @@ use output_text::collect_agent_output;
 
 #[path = "native_turn_capture.rs"]
 mod capture;
+#[path = "native_turn_memory.rs"]
+mod memory;
+pub use memory::MAX_NATIVE_MEMORY_DOCUMENT_BYTES_V1;
+pub use memory::NativeReplayTurnV1;
+pub use memory::NativeStoredTurnV1;
+pub use memory::NativeTurnReplayErrorV1;
+
 #[path = "native_turn_start_authority.rs"]
 mod turn_start_authority;
 pub use turn_start_authority::NativeTurnStartAuthorizationRequestV1;
