@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.root.remaining33.actual-review.v1",
+  "source_commit": "0a0c8f3727c97410b5a3af02e0afa1471eb4ee2a",
+  "job_id": "1a2af254e3e-d253-29c3a",
+  "request_digest": "2b368b75e04b596534b2376a7f788a06e7020b699225e73f36696fbe0fb56d65",
+  "H_complete": true,
+  "stdout_EOF": 189,
+  "stderr_EOF": 0,
+  "full_root_received_outputs": 39,
+  "all_output_bytes": 252713,
+  "result": {
+    "bytes": 80837,
+    "sha256": "806ca74676d4fd1ddc9f216e8cd9abbc1529a7f43522215d7b3ef9814ec315a6"
+  },
+  "passed": true,
+  "passed_cases": 33,
+  "groups": {
+    "audio": {
+      "expected": 23,
+      "observed_passed": 23
+    },
+    "memory": {
+      "expected": 3,
+      "observed_passed": 3
+    },
+    "negative_borrow": {
+      "expected": 3,
+      "observed_passed": 3
+    },
+    "runtime": {
+      "expected": 4,
+      "observed_passed": 4
+    }
+  },
+  "all_seven_owners_closed": true,
+  "negative_codes": [
+    "E0502",
+    "E0515",
+    "E0594"
+  ],
+  "negative_primary_lines": [
+    6,
+    6,
+    6
+  ],
+  "exact_positive_test_names": 30,
+  "inputs_before_after_equal": 19,
+  "artifacts_before_after_equal": 4,
+  "compiler_profiles_equal": true,
+  "elapsed_before_RESULT_seconds": 5.805747513,
+  "Cargo_calls": 0,
+  "C01_replay": 0,
+  "original_v16_passed": false,
+  "single_run40_passed": false,
+  "original_case_coverage": {
+    "expected": 40,
+    "covered": 40,
+    "partition": [
+      {
+        "count": 6,
+        "H": "1a2af053c97-d253-29971",
+        "group": "profile"
+      },
+      {
+        "count": 1,
+        "H": "1a2af20dcea-d253-29bed",
+        "group": "positive borrow with fixed host dependency path"
+      },
+      {
+        "count": 33,
+        "H": "1a2af254e3e-d253-29c3a",
+        "group": "three negative borrow and runtime/memory/audio"
+      }
+    ],
+    "meaning": "Separate actual stages; original failed v16 remains, no relabel as one successful40 run."
+  },
+  "new_native35_run": false,
+  "Golden_Rust2_run": false,
+  "real_model_or_decoder_calls": 0,
+  "IO": {
+    "read_bytes": 2557350171,
+    "read_calls": 2935,
+    "write_bytes": 152123,
+    "write_calls": 23
+  }
+}
