@@ -1,0 +1,5 @@
+# Attribution and reference replay
+
+The balanced-split local estimator improved mean fold CE versus the training-selected open loop, while most folds tied the zero-risk choice. Keep the previous study fixed. On the same dependent splits, separate the four weighting choices (uniform, E64 alone, compatible-word coverage alone, both) and three training objectives (mean, unit-risk on gains, unit-risk on absolute utility). Evaluate every choice on absolute unit-risk utility. Publish all combinations under both menus, including losses. Decompose the two feature contributions symmetrically, without counting the interaction twice.
+
+A second implementation will directly refit proposals and evaluate all terminals with exact fractional qualities on 16 fixed evenly spaced folds, including both end splits. It will independently choose a root and continuation for the combined weighting with unit risk on absolute payoffs. For that policy check the pooled evaluation values under both menus against the vector implementation. Include the worst individual absolute difference. No model, price or feature selection using evaluation outcomes.

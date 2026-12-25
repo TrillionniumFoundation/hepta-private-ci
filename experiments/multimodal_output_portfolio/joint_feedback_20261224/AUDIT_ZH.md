@@ -1,0 +1,121 @@
+# Hepta 多模态输出组合的仓库审计
+
+2026-12-24。审计单位为 Git 提交，研究实现和生产能力分开判定。
+
+## 覆盖范围
+
+| 主干版本 | 追踪条目 | 不同 blob | 文本 | 不透明条目 | 总字节 |
+|---|---:|---:|---:|---:|---:|
+| [实验冻结时](inventory.json) fd736034 | 18,340 | 17,656 | 17,862 | 478 | 313,551,852 |
+| [复核时](current-inventory.json) c85ff8b8 | 18,326 | 17,640 | 17,861 | 465 | 311,899,662 |
+
+[audit.py](audit.py) 读取完整树，对每条路径读取对象内容、核验对象标识、计算内容摘要和整树次序摘要，并核对文本、行数、扩展名、软链接与指定源码符号。后一次共有 4,446,618 行文本，含 6,970 个 Rust 文件、1,748 个 Python 文件。目录计数包括 codex-rs 10,423、research 4,943、tools 1,193、qualification 683、docs 244、experiments 89。主干两版差异为 66 件修改、14 件删除，涉及隐私清理。本研究分支已经合入后一次主干，相关 Rust 文件和调用点计数不变。
+
+初查有 5,896 个实际分支头，507 个名称含 ndu 或 portfolio。逐对象统计覆盖以上两份主干快照。按调用关系、模型来源和训练记录深入读了与本目标有关的实现及十个研究分支快照。未对每个远端分支、历史提交或全部压缩包内部内容做语义审计。代码字面命中能定位调用和缺口，无法排除所有动态注册路径。未全量执行产品 CI。
+
+## 从输入到交付的真实路径
+
+| 部位 | 代码证据与当前边界 | 对本项目的影响 |
+|---|---|---|
+| 编码与融合 | [multimodal_stem.rs](../../../codex-rs/hepta-neuron/src/multimodal_stem.rs) 提供 Q24 投影、模态身份、世代、缺失位、输入宽度上限 4096、单投影输出上限 1024。相关命中集中在定义、测试和导出 | 适合做受约束的融合层。原始多媒体编码、跨模态记忆和重建还需要独立实现 |
+| 动作头 | [cell_head.rs](../../../codex-rs/hepta-neuron/src/cell_head.rs) 允许 4096 输入和 16 动作。[head_learning_contract.rs](../../../codex-rs/hepta-neuron/src/head_learning_contract.rs) 的受限更新宽度为 64 | 五动作头可放入现有尺度。不能据此推定每个大张量都能用同一学习接口更新 |
+| 偏好与效用 | [preference.rs](../../../codex-rs/hepta-ndu/src/preference.rs)、[recursive.rs](../../../codex-rs/hepta-ndu/src/recursive.rs) 与 [NDU_FBSDE_SPEC](../../../docs/learning/NDU_FBSDE_SPEC.md) | 原递归入口处理有限期、标量、零噪声。主干另有条件矩和协方差回归。[显式 Z](DOWNSIDE_ZH.md) 已复用这些原生模块，带跳跃与用户相关的闭环尚无验证 |
+| 预测与估值 | [joint_world_model.rs](../../../codex-rs/hepta-bellman-operator/src/joint_world_model.rs)、[joint_entropic.rs](../../../codex-rs/hepta-bellman-operator/src/joint_entropic.rs)、[joint_action_table.rs](../../../codex-rs/hepta-bellman-operator/src/joint_action_table.rs) | 保留 outcome 与 successor 的联合原子，能做固定正风险递推和完整动作表工作量检查。主干指定符号只命中实现、测试和导出。本次通过独立实验入口调用 |
+| 状态与预算 | [modality_portfolio.rs](../../../codex-rs/hepta-ndu/src/modality_portfolio.rs)、[generation_rollout.rs](../../../codex-rs/hepta-ndu/src/generation_rollout.rs) | MP1 有真实版本、动作确认、预算和交付约束。其自身配置的 MAC 数与本次小型 HCSN 运行的真实硬件成本不等价 |
+| 产品入口 | [配置](../../../codex-rs/hepta-agentd/src/config.rs)、[产品执行器](../../../codex-rs/hepta-agentd/src/intelligence_product_runner.rs)、[普通入口](../../../codex-rs/hepta-agentd/src/main.rs) | 可安装执行器。默认调用提供方为空，扫描中显式调用注入只见定义，评价信任配置仅见定义及测试。在主干未找到普通请求经四种真实生成头完成独立评估、采用与冷恢复的证据 |
+
+## 应计入的既有研究
+
+[自然数据与编码](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/bfffb444e74313430427877dc5c433e64942b266/research/ndu_natural_p16_20261223/e64_verification) 已用 744,371,488 参数的固定编码器对 16 组受损输入执行 64 次四模态编码。第 2–12 节实验直接使用既有 4×768 特征。后续[编码器重载](ENCODER_ZH.md)重新执行全部输入，联合训练末端五个张量，冻结剩余主干。训练与评估参与者各八人，数据为 EPIC 的小型修复实验。
+
+[自然三臂](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bfffb444e74313430427877dc5c433e64942b266/research/ndu_natural_phase_20261223/FORMAL_THREE_ARM_RESULTS_ZH.md) 中可训练相位相对固定相位仅改善约 9.48×10⁻⁸，两者均低于 plain，且三组文本全空。既有 [head8 评价](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bfffb444e74313430427877dc5c433e64942b266/research/ndu_heldout_eval_audit_20261223/RESULTS_ZH.md) 已解决其固定全输入任务的空文本问题，输入配对收益微弱。
+
+[实际回溯更新](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/bfffb444e74313430427877dc5c433e64942b266/research/ndu_actual_backtracking_20261223) 选择步长 1/128。此前训练分区的合并 CE 从 0.28314194 升至 0.29054098。新四臂比较保持这一选择，不把它归为本次训练。[另一条递归训练线](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/86eb78a3f915f9f0b400f862d83d2657f458640b/experiments/multimodal_output_portfolio/recursive_training_20261224) 研究连续递归风险导数。本次直接优化实际整数分配，再做完整字节和控制检验。
+
+[既有 HIA 基准](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bfffb444e74313430427877dc5c433e64942b266/research/ndu_continuation_20261223/inference_benchmark/RESULTS_ZH.md) 在 172,035 条路径上报告预备 NumPy 每条 0.266878 ms，替换选择器后为 0.289448 ms，增加约 8.46%。本次能证明新的小内核在给定模型里的机器实现，尚无端到端提速证据。
+
+## 原验收项复核
+
+沿用 [主干阻塞清单](../native_joint_20261223/BLOCKERS_ZH.md)。同一结果在不同层次的作用如下。
+
+| 项 | 本次实际推进 | 还需满足的条件 |
+|---|---|---|
+| J1–J4、M1–M3 | 复用联合原子、正风险递推、工作量、三类控制定义。加入[中断交付](INTERRUPT_ZH.md)、[软策略校准](PROPER_ZH.md)和[反馈分解](INFORMATION_ZH.md)。在全部 73 种终止路径上保留终值和费用 | 学习的稀有转移与选择后的校准需新来源数据 |
+| E1、E2 | 已核验封存特征、物理状态、非空输入组合和掩码。224 个缺失特征干预加 16 个全输入原件。四个小编码器均有联合更新。[原 E64 和实际动力学](JOIN_ZH.md)同次更新，已逐条冷重放并验证末端五个张量的反向传播和重载 | 真正采集缺失、异步到达、未见设备和大规模编码器在线梯度 |
+| G1 | 真实 UTF-8、32×32 PNG、16 kHz 单声道 PCM、四帧 32×32 AVI。原样保留和合法性筛选覆盖本次有限树 | 自由生成、语义、配音同步、长视频、用户指定时长和质量评价 |
+| C1 | [bridge.rs](bridge.rs) 实际调用主干 Bellman 及 MP1，回填记录中的缓存。另以 [owner.rs](owner.rs) 在同一实验请求中完成 160 次自适应决策与 1,168 次预定路径确认 | 尚需在普通产品入口装配，执行实际资源限制和授权。实验直接拟合数据，不继承 verified dataset 的生产资格 |
+| C2 | [两阶段四头强度](RESOURCE_ZH.md)给出全局上界和分期控制对照。[显式下行驱动](DOWNSIDE_ZH.md)另做 2,016 次原生条件回归 | 独立样本上的概率校准、尾部覆盖和长时域预测误差 |
+| T1 | 22 块模型重建、115 个策略参数直接更新，18 个活跃块完成三组联合训练，已核对 1,728 次条件矩求解。[小编码器](RAW_ZH.md)和 [E64 后缀](ENCODER_ZH.md)已在有界目标上联合训练。[原始入口重放](JOIN_ZH.md)覆盖 1,743,756 个联合参数，[双机核验](REPLAY_ZH.md)复查六步参数 | 贯穿完整大编码器、动力学、原媒体解码器和真实交付的在线训练与一般递归 NDU |
+| T2 | 显式模拟计费、固定方案、强单专家、风险中性、观测缓存及直接动作对照。[新参与者序列](SEMANTIC_ZH.md)上的直接效用组全部退化为常量，[校准](PROPER_ZH.md)后的优势随人群变号。[同权重对照](TRANSFER_RISK_ZH.md)三组均值为正，两组删一会变号 | 新参与者上相对最强同信息策略的质量与全成本净优势 |
+| H1 | HIA 小型整数分配器、[五选一和预算后继](NATIVE_ZH.md)通过直接后端、最终 ELF 与限定调用模型检查。[Q24 原生扣费](GRID_ZH.md)已覆盖 1,998 条表内路径 | 大张量、训练、实时设备和全路径成本 |
+| P1–P3 | 保持研究权限及产品默认状态，未开启自动采用 | 正常 agentd 请求、可信独立评价、发布、回滚和跨进程冷恢复 |
+
+**工程取舍。** 保留现有 cell 与 owner 的边界。把系统目标、内容生成、观测条件价值、预算准入和实际结果分别记录。在下一阶段，首先把单路径执行器与原生预算 owner 接入同一条正常请求，做最强固定方案和零风险对照，再让独立评价决定是否更新。对无法覆盖的状态返回保留策略或明确拒绝。当前数据支持研究分支，不支持修改产品默认路由。
+
+## 12 月 24 日追加核对
+
+再次列举远端 5,905 个分支头，主干仍为 c85ff8b8。分支头清点与内容逐项检查的范围不同，完整路径和对象扫描指上列两个主干版本。对本次研究直接依赖的分支另外锁定源码和结果，并逐项核对。以下为指定提交时点的结论。
+
+| 相关工作 | 与本研究的接口 | 目前的证据边界 |
+|---|---|---|
+| [HCSN 解析路径](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cd2be7215941bdac16fb1941888adc202de74aec/tools/hcsn/hx_strip_20261224/ROLL_ERROR.md)、[延长 BP 对照](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cd2be7215941bdac16fb1941888adc202de74aec/tools/hcsn/hx_strip_20261224/ROLL_EXTEND.md) | cd2be721 的三状态重发给出有界驱动下整条边界路径的双向稳定性。另有 1,125 参数分类图及直接写入、校准、微调组合 | 解析路径的可逆性不保证主轴切分保留决策信息。这里直接复用 1775ba7c 的八帧双通道 BoundaryFlow，核对两份原特征清单。三状态重发和本实验用的动力学须分开验证 |
+| [NDU 输出完成控制](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/03da0ca306bf608a7c362be26d7fbe104faef8be/research/ndu_completion_20261219/CURRENT_RESEARCH_STATUS_ZH.md) | 03da0ca3 报告固定目标和约束下参考方向、三次真实模型更新、条件线段修正核 20 个案例 | 固定扰动下像素和 MAC 仍未通过。参考余项到实际模型、环境重建、原生等价复核各有未完成项。本目录的上界不覆盖那条分支的网络权重更新 |
+| [七类 Cell 迭代持久化](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/af406e7d8c3dbb814a1d3beab9a4d4b15213707d/research/seven_cell_20261224/ITERATION_PLAN_ZH.md) | af406e7d 规定先记录意图，再由原所有者核对并持久化回执，采用与保留都须完成交接和读回 | 该提交给出计划。不能把本目录的数值控制重放、局部核准入或独立评分当作普通任务接入证据 |
+
+[行动依赖控制](ENDOGENOUS_ZH.md)解决了草稿是否能影响后继读出的问题。[条件结算](FILL_ZH.md)对部分完成、到期和非法回执做了原生执行检查。[新数据](AV_RESULTS_ZH.md)与[后续压力试验](NOVEL_ZH.md)显示直接距离规则在跨脚本场景比当前 HCSN 分区可靠，且一个预先固定的陌生前缀分支具有净收益。四头同时改善、真实验收与普通服务闭环仍然独立。
+
+## 第二次增量核对
+
+仍为 5,905 个远端分支，主干 c85ff8b8，相关研究头有三处更新。以下核对针对版本间的增量，原有结论按提交保留。与本次实验关联最直接的变化如下。
+
+- [七类 Cell 的跨进程迭代](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e619d0b6e0a731ecacb4cb3abea92560e3980e82/research/seven_cell_20261224/ITERATION_ZH.md)已有运行记录。该分支新增可选的 [AgentdLearningOwnerV1](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e619d0b6e0a731ecacb4cb3abea92560e3980e82/codex-rs/hepta-agentd/src/learning_owner.rs)。核对 [汇总](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e619d0b6e0a731ecacb4cb3abea92560e3980e82/research/seven_cell_20261224/iteration_review.json)和逐代日志，首代采用 7 笔、次代保留 6 笔，换进程后确认，下一任务样本合计 7,104。测试中真正未见的科研任务为零。主机负责阶段来源和发布，默认 daemon 未接入。该分支改变了之前“只有计划”的状态，主干和本实验分支并未自动获得这条路径。若接入本模型，需要将生成器、统计量、候选表、费用和共同输入绑定在同一更新范围，并保持独立评价数据与训练隔离。
+- [连续边界记忆](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5a91afbe305821231e6d6733a0f595845a07d772/tools/hcsn/hx_strip_20261224/ROLL_MEMORY.md)说明给定初始状态、全程未饱和的消息和驱动范围时，三状态单元可以从整条轨迹恢复驱动。它不保证从最终读出恢复输入，也不直接覆盖这里的八帧 BoundaryFlow。两者都需要注意读出压缩后的信息损失。本次 [读出尺度试验](CONDITION_ZH.md)改变可训练头的输入，未据此声称反演成立。
+- [输出完成分支](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4e0ae50bd75ac3637f3b53b1ab102743432dda01/research/ndu_completion_20261219/affine_buffer_words_20261222/v1/review/ROOT_SOURCE_REVIEW_ZH.md)的 f1/f3 字缓冲源码审阅允许继续进行限定请求，尚有物理存储分离、执行器与留存产物等条件。不能把这项局部工作当作整个张量后端的实机证明。这里的 HIA 结果只依赖已固定、单独验证的扣账核。
+
+上述其他分支数据取自其已提交的报告和记录。本次独立执行的是本目录里的训练、交付和原生扣款。
+
+## 第三次增量核对
+
+远端清单仍为 5,905 个头。按实际取回的对象标识核对新版本，分支在列举和抓取期间仍有写入。研究目录 db707d36 对复核主干的差异只有该目录 621 个新增文件。经远端重新抓取并解包该目录，编译 Python 源码并运行 64 个公开和指定依赖的检查入口。后续提交需要重新验证。
+
+- [HCSN 视听边界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/ec7aeb0f5828d1f13267108820e821900b8cf3a2/tools/hcsn/hx_strip_20261224/AV_BOUNDARY.md)使用 1,152 个可学习配对系数和每地址八个重发单元。[历史消融设计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/ec7aeb0f5828d1f13267108820e821900b8cf3a2/tools/hcsn/hx_strip_20261224/ROLL_RESIDUAL_PLAN.md)也区分静态响应和跨时的再发行贡献。三个核心文件 roll_cell、killed、strip 与本次锁定的 5a91afbe 逐对象相同。该研究目标为配对和改写，本目录[条件增量](ROLL_BANK_ZH.md)直接比较联合输出效用。
+- [七类 Cell 的迁移比较](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68d5180bbc9602e38489528eb76b3cc565b6a800/research/seven_cell_20261224/DISCOVERY_ZH.md)在三个开发源接受更新后，固定父规则更换搜索程序，四个外层来源、两种底座只得到一胜五平两负。执行迭代与递归收益仍须分别判断。其 2,400 个外层输入预先冻结动作，评分程序与训练步骤隔离，尚无另一个独立受托评分人。
+- [输出完成控制的 r11](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8577a655c42ce24de69f249e185f0300093877b0/research/ndu_completion_20261219/physical_runtime_recovery_20261222/segmented_acquisition_v2/r11/actual_v1/README_ZH.md)实际复核了一个分段的完整读回和元数据。该段零安装、零模型运行。不能据此把原有执行器和整机接入缺口标记完成。
+
+## 第四次增量核对
+
+远端仍有 5,905 个分支头，主干仍为 c85ff8b8。本目录重新取回 35c87e06，目标目录 688 个新增文件，主干差异仅限该目录。解包后执行 Python 编译、65 个公开检查入口和 8 个额外测试入口，全部返回零。这里复核的是研究目录，未运行整仓集成检查。
+
+- [输出组合方法](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/32e2ae5e27f389ec9d1d569f3cc8bd6e648e5d07/research/ndu_completion_20261219/entropic_physical_budget_theory_20261222/NDU_ENTROPIC_PORTFOLIO_METHOD_ZH.md)以给定联合物理核、有限信息史、指数效用与期望物理预算求策略的初始混合。[有限参考](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/32e2ae5e27f389ec9d1d569f3cc8bd6e648e5d07/research/ndu_completion_20261219/entropic_physical_budget_reference_20261222/v1/actual_v1/RESULT.json)实际记录 14 例，passed 为真，未运行数值指数或对数，general_NDU_proved 为假。本次停止问题继续允许根部混合，并让三元观众关联未知，求相对矩比值，逐条路径仍须满足实际支出上限。
+- 同分支的[仿射字缓冲](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/32e2ae5e27f389ec9d1d569f3cc8bd6e648e5d07/research/ndu_completion_20261219/affine_buffer_words_20261222/v1/revision_03/actual_v1/README_ZH.md)在 f1 七项达到预期，f3 地址范围验证超时。新一版源码审阅不能替代整套实机验证。
+- [双极性边界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fd9ae25e10d6f1117fd59c0b8391e7aa36ef83e8/tools/hcsn/hx_strip_20261224/ROLL_CHANNEL.md)把相反驱动送入两套队列再差分。4,096 帧保持后直接写入的 64 次幂路由为 1,064/1,812 字节，原始输入 1,038/1,812。直接写入与局部迭代的演员等权差异区间分别为 [0.353,2.976] 和 [−1.020,2.359] 个百分点，两者都未穿过前端做反向传播。固定的三个重发核心源保持相同。此结果值得在端到端组合生成中独立检验。七类 Cell 对照的 68d5180b 未变。
+
+## 第五次增量核对
+
+主干仍为 c85ff8b8，分支数 5,905。检查 613c01df 的独立解包时发现旧时钟模块的摘要失配。三个新的评价或训练脚本使用了旧名。提交 41b8f920 恢复原件并为新研究单独命名，重新生成八份记录。与修复前比较，除耗时和程序摘要外，数值和控制决定全部相同。再取回 3fc0e90e，主干差异为该研究目录的 755 个新增文件，空白和格式差异检查通过。从该提交解包并编译全部 Python 源，75 个公开入口和 9 个另需依赖的检查全部通过。
+
+- [输出完成控制的 Brownian 变换](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a5321bd1ba5990401d3c47d8d63735fd385a084a/research/ndu_completion_20261219/entropic_physical_budget_theory_20261222/general_BSDE/v2/GENERAL_BSDE_LINEARIZATION_ZH.md)明确要求共同固定的单调函数。其线性化的策略聚合还需匹配根随机选择的信息流。本目录随时间改变系数的风险使用不同的条件变换，已单独推导幂递推，不能直接套用这个线性结论。
+- [RAVDESS 计划](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/13faf9c0360f6dc06e2909e49e65c27ab9ee7705/tools/hcsn/hx_strip_20261224/ROLL_RAV_PLAN.md)用 24 名外部演员的语音视听配对检索，限 6 种表演。这里的[外测](RAV_TRANSFER.md)采用全部 8 种语音表演，独立从原始发布核对分包，做有序字符及连续物理预测。二者不能合并计为同一指标。
+
+## 第六次增量核对
+
+主干仍是 c85ff8b8，远端 5,905 个分支头。取回本分支 25c096f0，相对复核主干只有本目录 788 个新增文件。解包、编译并运行 80 个公开入口和 9 个附加依赖测试。两个整数区间推导程序还各自从存档份额重算。第一次汇总命令将前一条输出与摘要命令接在同一行，未生成有效校验清单。修正命令后用 git show 逐个对照复算文件与远端内容，两份均逐字节相同。
+
+- [HCSN 六选配对](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6843003de31bca82072fddbbb89cb61fb9b6983c/tools/hcsn/hx_strip_20261224/ROLL_RAV.md)已完成 1,152 个视听片段的跨语料对应实验。之后的[置信度校准](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fd888072d528eddc1f7e3c648f94639c0c4e8509/tools/hcsn/hx_strip_20261224/ROLL_CALIBRATE.md)用兼容八步模型改变评分尺度，已经看过外测结果，固定半径 2 的源留出 NLL 增加 .122，外测却减少 .411。相关[债券面额模型](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fd888072d528eddc1f7e3c648f94639c0c4e8509/tools/hcsn/hx_strip_20261224/NOMINAL.md)处理按发行面额的移动边界。此处并未把它计为端到端生成收益。
+- [完成控制 V28](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c636c7770793e74de2189505f09f233064d17b9c/research/ndu_completion_20261219/CURRENT_RESEARCH_STATUS_ZH.md)记录 CRRA 参考 16 个案例、14 个精确线性规划，HIA 字缓冲 R4 的 10 个案例及 18 个有限求解结果。新的纯内点物理试验在该提交时未收齐，完整行动列还须保证同一可见历史上的动作一致及目录绑定。[增广控制推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c636c7770793e74de2189505f09f233064d17b9c/research/ndu_completion_20261219/entropic_physical_budget_theory_20261222/control_oracle/v2/CONTROL_ORACLE_ZH.md)对固定单调变换补充了短时一致性条件。本文[信号构造](SIGNAL_ZH.md)用直接的两期积分和整数区间证明，未假设任意状态依赖变换都自动满足那些条件。
+- 七类 Cell 研究头仍为 68d5180b。后续本目录的[跨语料检验](RAV_ZH.md)、[策略联合求解](REBALANCE_ZH.md)和[偏好限幅](BOUNDED_ZH.md)均观察到训练内外的差异。它们不能推导为默认 Agentd 的生成、采用和跨进程复用已通过。
+
+## 第七次增量核对
+
+远端仍为 5,905 个分支头。主干 c85ff8b8 未变。取回 054931ee 后，在独立解包中复跑公开检查、依赖检查和两份两期积分的整数区间复算，全部通过。再取回 6897506c，相对主干仍只新增本目录的文件，当前为 853 个。全仓主干清点、远端分支指针清点和本实验的实际运行是不同层次的证据。
+
+- [完整策略列第三版](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7f94ca3fb0e81fc90150bffeaebd488188c9bfcc/research/ndu_completion_20261219/complete_policy_column_20261222/actual_v3/README_ZH.md)40 项按预期完成，5 项返回、35 项按各自条件拒绝。[纯内点](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7f94ca3fb0e81fc90150bffeaebd488188c9bfcc/research/ndu_completion_20261219/e96_reference_projection_20261222/pure_interior_endpoint_20261222/science_actual_v1/README_ZH.md)新任务已经收齐。10 次试验中 3 个候选通过原均值五门，7 次在低成本阶段拒绝。后继[固定比例扰动](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7f94ca3fb0e81fc90150bffeaebd488188c9bfcc/research/ndu_completion_20261219/e96_pure_interior_saved_error_20261222/v1/actual_v1/README_ZH.md)在 512 个训练上下文上以 $1/512$ 混入任意概率律，3 个均值通过的点都通过鲁棒根效用、质量、MAC 检查，全部未通过鲁棒像素差检查。最坏像素差分别为正的 $1.3684\times10^{-8},3.2988\times10^{-9},1.1775\times10^{-8}$。这一结果表明组合效用提高与分头退化仍须同时检验。
+- [重置首达第三版的独立复核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7f94ca3fb0e81fc90150bffeaebd488188c9bfcc/research/ndu_completion_20261219/entropic_physical_budget_theory_20261222/reset_first_passage/v3_independent/REVIEW_ZH.md)修复有限菜单可测选择与增长界，要求完整联合首达核。它不提供实际解码或无限干预的误差控制。
+- [HCSN 无标签偏置编辑](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1890971b0eccbc31079101454075a22b8adb5b9d/tools/hcsn/hx_strip_20261224/NOMINAL_PILOT.md)在同一人的校准上有效，[类别构成压力测试](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1890971b0eccbc31079101454075a22b8adb5b9d/tools/hcsn/hx_strip_20261224/NOMINAL_SHIFT.md)中未见两人的前四类优先条件下，首层编辑由 82.78% 降至 80.60%。当前七种提案实验仅在原训练集上固定检测阈值，不使用外部测试者其他录制校准。
+
+## 第八次增量核对
+
+重新列出 5,905 个远端头。主干 c85ff8b8 和七类 Cell 头 68d5180b 均未变。本研究分支从远端取回 f8f98769，相对主干变更 935 个文件，空白检查通过。与上轮相比，HCSN 头变化 83 件，完成控制头变化 256 件。下述进展为各分支文件中的结果。
+
+- [HCSN 重启边界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/11b49aabaa83779224511b6913b6d95f76c47fe8/tools/hcsn/hx_strip_20261224/RESTART_WIRE.md)把最优停止边界作为每帧唯一输出，给出有界驱动下不依赖序列长度的稳定性界。权重重建例要求已知每层目标边界轨迹，目标有扰动时共享方程可能拒绝。它为前向输出过程提供了一种可反解的内部状态，不能直接解决仅有最终输出时中间轨迹的可识别性。这里只读了该分支的报告，本目录的双侧模型继续用原来绑定的再发行表。
+- [完成控制的 Rust 物化](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/818497e5ae5f5ee9d5f3ad11ecafb18d330bdeaf/research/ndu_completion_20261219/generation_owner_real_rust_20261222/materialization_v2/README.md)已生成 10,453 件候选树，尚未执行 Rust 八例及解码器测试。[133 件装配映射](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/818497e5ae5f5ee9d5f3ad11ecafb18d330bdeaf/research/ndu_completion_20261219/e96_robust_first_feasible_20261222/assembly_review_v1/PROTOCOL_ZH.md)要求实际新装配、32 例资格和后续模型调用，不能以既有资格代替。本目录对真实 GRID 信号的约束优化和实际扣费也没有完成该分支的这些门槛。

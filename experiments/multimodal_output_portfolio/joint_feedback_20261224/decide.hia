@@ -1,0 +1,21 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_recourse
+fn decide(stop:u32,text:u32,image:u32,audio:u32,video:u32) -> (u32) effects() entry(entry)
+block entry(stop:u32,text:u32,image:u32,audio:u32,video:u32)
+  a0:u32 = const() {"value":0}
+  c1:u32 = const() {"value":1}
+  b1:bool = compare.lt(text,stop)
+  a1:u32 = select(b1,c1,a0)
+  z1:u32 = select(b1,text,stop)
+  c2:u32 = const() {"value":2}
+  b2:bool = compare.lt(image,z1)
+  a2:u32 = select(b2,c2,a1)
+  z2:u32 = select(b2,image,z1)
+  c3:u32 = const() {"value":3}
+  b3:bool = compare.lt(audio,z2)
+  a3:u32 = select(b3,c3,a2)
+  z3:u32 = select(b3,audio,z2)
+  c4:u32 = const() {"value":4}
+  b4:bool = compare.lt(video,z3)
+  a4:u32 = select(b4,c4,a3)
+  ret(a4)
+end

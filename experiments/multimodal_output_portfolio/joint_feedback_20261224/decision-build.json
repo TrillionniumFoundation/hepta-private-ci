@@ -1,0 +1,121 @@
+{
+  "catalog": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "source": "031ce8754802030d2166f12db8996548462bd7ec3d7d9fea0f4611570931e061",
+  "workload": "21859d1564941cff94186d7e1b8a6d4c6185ef40cf5fa0397cae29f5507a3d8e",
+  "objective": "854c44e5e73c3805c27c74578441ad85e23a99a8a7c27b432765354655f9ce6b",
+  "cost": "a1b7dbbfd63aaa923ed4d853d1f0f86cd5fe8a6ba1df5eb7c5c8f53492029ed2",
+  "installation": {
+    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+  },
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+    }
+  },
+  "core": "33cb165250f1d0f207ff2eb21202f8a53fb7b9356c661e2b3a6b712d3e30edd3",
+  "core_admitted": true,
+  "adopted": false,
+  "build_receipt_sha256": "a3f246f65ff540dd0d7dba8498818ad3405c000226d07fd8039c9707ff40a772",
+  "shared": "9ba0d9e982b07a623c9a54f13fc8f0338e26a52d84fb407ea674f82267cee951",
+  "verification_receipt": "78535f7544e13dd7721ffa547c92012388ad217d81653df88bbec79d0fabd278",
+  "backend": "hia-direct",
+  "external_assembler": false,
+  "llvm": false,
+  "linker": true,
+  "checks": [
+    {
+      "claim": "core_admission",
+      "status": "proved",
+      "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+      "global_safety_proved": false,
+      "assumptions": [
+        "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+      ],
+      "unproved": [
+        "checker_soundness",
+        "whole_language_soundness",
+        "core_to_machine_refinement",
+        "abi_ffi_loading",
+        "native_resources",
+        "termination_outside_profile",
+        "concurrency_and_side_channels"
+      ],
+      "evidence": "93488df73d11ba14ac0711c9cc1358342c6dd9b878293c6c1ee674c0051a94e4"
+    },
+    {
+      "claim": "encoding_check",
+      "status": "proved",
+      "domain": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim",
+      "global_safety_proved": false,
+      "assumptions": [
+        "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully.",
+        "The retained Core/plan is rechecked and emitted with the same identified lowering, encoder and linkage implementation; matching bytes can preserve a common implementation defect."
+      ],
+      "unproved": [
+        "checker_soundness",
+        "whole_language_soundness",
+        "core_to_machine_refinement",
+        "abi_ffi_loading",
+        "native_resources",
+        "termination_outside_profile",
+        "concurrency_and_side_channels",
+        "independent_encoding_semantics"
+      ],
+      "evidence": "049980b1a8acc6dae604568a70b7e87c35de29a823360e9bc74cd05534e2c17b"
+    },
+    {
+      "claim": "lowering_refinement",
+      "status": "proved",
+      "domain": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions.",
+      "global_safety_proved": false,
+      "assumptions": [
+        "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully.",
+        "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address.",
+        "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call.",
+        "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract.",
+        "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved.",
+        "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI.",
+        "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made.",
+        "The Agent path admits only the final shared ELF of one unsigned scalar acyclic function and an empty foreign export manifest; the broader raw checker's borrowed-range support is not exposed here."
+      ],
+      "unproved": [
+        "checker_soundness",
+        "whole_language_soundness",
+        "termination_outside_profile",
+        "concurrency_and_side_channels",
+        "complete_hardware_isa_refinement",
+        "caller_ffi_loader_validity",
+        "resources_outside_machine_model",
+        "distinct_native_trap_codes"
+      ],
+      "evidence": "50d2c341bbdcabb50136124c46c4664c0aad70c57f8144a2dfbe56489676239b"
+    }
+  ]
+}

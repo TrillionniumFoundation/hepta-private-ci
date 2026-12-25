@@ -1,0 +1,1071 @@
+{
+  "checkpoint": "399b51aa93f064281326a0227d8e35c8a51bd04df9a8139f4e58ad17a8a5950e",
+  "elapsed_seconds": 49.49549785698764,
+  "evaluation": {
+    "arms": {
+      "budget": {
+        "actual": {
+          "audio": 0.9995888267075221,
+          "ce": 0.2675441316377515,
+          "fee": 0.1962890625,
+          "gross": 0.4650476595146517,
+          "image": 0.9178445067901299,
+          "nonempty": 1.0,
+          "pooled": 0.2673018803621539,
+          "stop": 0.25,
+          "text": 0.1770682335113257,
+          "valid": 1.0,
+          "video": 0.9176067750629333
+        },
+        "budget": 0.26720642739892275,
+        "immediate": {
+          "audio": 0.9995898669478951,
+          "ce": 0.34024117125274056,
+          "fee": 0.12890625,
+          "gross": 0.46914742125274056,
+          "image": 0.9178410691150439,
+          "nonempty": 1.0,
+          "pooled": 0.33987704822838793,
+          "stop": 1.0,
+          "text": 0.18362923035426906,
+          "valid": 1.0,
+          "video": 0.9176022821876402
+        },
+        "neutral": 0.2687585970146517
+      },
+      "fixed": {
+        "actual": {
+          "audio": 0.999588826745467,
+          "ce": 0.267544127332348,
+          "fee": 0.1962890625,
+          "gross": 0.46504765524047187,
+          "image": 0.9178445028779019,
+          "nonempty": 1.0,
+          "pooled": 0.26730187611853035,
+          "stop": 0.25,
+          "text": 0.1770682335113257,
+          "valid": 1.0,
+          "video": 0.9176067447437776
+        },
+        "budget": 0.2672064231537244,
+        "immediate": {
+          "audio": 0.9995898670551004,
+          "ce": 0.3402411678244561,
+          "fee": 0.12890625,
+          "gross": 0.4691474178244561,
+          "image": 0.9178410691150439,
+          "nonempty": 1.0,
+          "pooled": 0.3398770450317515,
+          "stop": 1.0,
+          "text": 0.18362923035426906,
+          "valid": 1.0,
+          "video": 0.9176022546541595
+        },
+        "neutral": 0.26875859274047187
+      },
+      "initial": {
+        "actual": {
+          "audio": 0.9995927978307614,
+          "ce": 0.2451167633465737,
+          "fee": 0.1962890625,
+          "gross": 0.4428358521214712,
+          "image": 0.917346316584101,
+          "nonempty": 1.0,
+          "pooled": 0.2446599200881104,
+          "stop": 0.25,
+          "text": 0.14172157859608162,
+          "valid": 1.0,
+          "video": 0.9171398095764992
+        },
+        "budget": 0.2445047087348982,
+        "immediate": {
+          "audio": 0.9995935232131873,
+          "ce": 0.30899633305644214,
+          "fee": 0.12890625,
+          "gross": 0.43790258305644214,
+          "image": 0.9173483524716055,
+          "nonempty": 1.0,
+          "pooled": 0.30813493039145573,
+          "stop": 1.0,
+          "text": 0.1338277579618524,
+          "valid": 1.0,
+          "video": 0.9171399989574823
+        },
+        "neutral": 0.2465467896214712
+      },
+      "neutral": {
+        "actual": {
+          "audio": 0.9995888240594526,
+          "ce": 0.26754416295093925,
+          "fee": 0.1962890625,
+          "gross": 0.4650476902540823,
+          "image": 0.9178446078083538,
+          "nonempty": 1.0,
+          "pooled": 0.26730191105315176,
+          "stop": 0.25,
+          "text": 0.1770682335113257,
+          "valid": 1.0,
+          "video": 0.9176069226082236
+        },
+        "budget": 0.2672064581354493,
+        "immediate": {
+          "audio": 0.999589864603148,
+          "ce": 0.34024118122603736,
+          "fee": 0.12890625,
+          "gross": 0.46914743122603736,
+          "image": 0.9178410397042804,
+          "nonempty": 1.0,
+          "pooled": 0.3398770572056997,
+          "stop": 1.0,
+          "text": 0.18362923035426906,
+          "valid": 1.0,
+          "video": 0.9176023937295251
+        },
+        "neutral": 0.2687586277540823
+      }
+    },
+    "comparisons": {
+      "budget_minus_fixed": {
+        "budget_delta": 4.245198359509317e-09,
+        "budget_losses": 2,
+        "budget_wins": 6,
+        "changed_actors": 0,
+        "changed_payloads": [
+          0,
+          14,
+          152,
+          43
+        ],
+        "checks": {
+          "audio": false,
+          "conditional": false,
+          "gross": true,
+          "image": true,
+          "nonempty": true,
+          "pooled": true,
+          "text": true,
+          "valid": true,
+          "video": true
+        },
+        "delta": {
+          "audio": -3.794486946873121e-11,
+          "ce": 4.3054034781775385e-09,
+          "fee": 0.0,
+          "gross": 4.274179843388737e-09,
+          "image": 3.912227986013761e-09,
+          "nonempty": 0.0,
+          "pooled": 4.243623563660037e-09,
+          "stop": 0.0,
+          "text": 0.0,
+          "valid": 0.0,
+          "video": 3.031915574158717e-08
+        },
+        "loo_pooled_range": [
+          9.427114644466883e-10,
+          7.415720204573262e-09
+        ],
+        "passed": false,
+        "range": [
+          -1.8144548585841136e-08,
+          2.7457282614218315e-08
+        ],
+        "ties": 0,
+        "wins": 6
+      },
+      "budget_minus_initial": {
+        "budget_delta": 0.02270171866402454,
+        "budget_losses": 3,
+        "budget_wins": 5,
+        "changed_actors": 0,
+        "changed_payloads": [
+          152,
+          152,
+          152,
+          152
+        ],
+        "checks": {
+          "audio": false,
+          "conditional": true,
+          "gross": true,
+          "image": true,
+          "nonempty": true,
+          "pooled": true,
+          "text": true,
+          "valid": true,
+          "video": true
+        },
+        "delta": {
+          "audio": -3.971123239243646e-06,
+          "ce": 0.02242736829117778,
+          "fee": 0.0,
+          "gross": 0.022211807393180516,
+          "image": 0.0004981902060288146,
+          "nonempty": 0.0,
+          "pooled": 0.0226419602740435,
+          "stop": 0.0,
+          "text": 0.03534665491524408,
+          "valid": 0.0,
+          "video": 0.0004669654864341011
+        },
+        "loo_pooled_range": [
+          0.014868907140560522,
+          0.03165664729346987
+        ],
+        "passed": false,
+        "range": [
+          -0.0399957218033303,
+          0.07813798306006944
+        ],
+        "ties": 0,
+        "wins": 5
+      },
+      "budget_minus_neutral": {
+        "budget_delta": -3.0736526546171206e-08,
+        "budget_losses": 6,
+        "budget_wins": 2,
+        "changed_actors": 0,
+        "changed_payloads": [
+          0,
+          148,
+          152,
+          152
+        ],
+        "checks": {
+          "audio": true,
+          "conditional": false,
+          "gross": false,
+          "image": false,
+          "nonempty": true,
+          "pooled": false,
+          "text": true,
+          "valid": true,
+          "video": false
+        },
+        "delta": {
+          "audio": 2.64806954142216e-09,
+          "ce": -3.1313187764947514e-08,
+          "fee": 0.0,
+          "gross": -3.073943061204787e-08,
+          "image": -1.010182238969648e-07,
+          "nonempty": 0.0,
+          "pooled": -3.069099785424356e-08,
+          "stop": 0.0,
+          "text": 0.0,
+          "valid": 0.0,
+          "video": -1.475452903187957e-07
+        },
+        "loo_pooled_range": [
+          -4.947425141788031e-08,
+          -1.1142218814264027e-08
+        ],
+        "passed": false,
+        "range": [
+          -1.6602430052969908e-07,
+          9.52497379302919e-08
+        ],
+        "ties": 0,
+        "wins": 2
+      },
+      "fixed_minus_initial": {
+        "budget_delta": 0.02270171441882618,
+        "budget_losses": 3,
+        "budget_wins": 5,
+        "changed_actors": 0,
+        "changed_payloads": [
+          152,
+          152,
+          152,
+          152
+        ],
+        "checks": {
+          "audio": false,
+          "conditional": true,
+          "gross": true,
+          "image": true,
+          "nonempty": true,
+          "pooled": true,
+          "text": true,
+          "valid": true,
+          "video": true
+        },
+        "delta": {
+          "audio": -3.971085294374177e-06,
+          "ce": 0.0224273639857743,
+          "fee": 0.0,
+          "gross": 0.022211803119000673,
+          "image": 0.0004981862938008286,
+          "nonempty": 0.0,
+          "pooled": 0.022641956030419935,
+          "stop": 0.0,
+          "text": 0.03534665491524408,
+          "valid": 0.0,
+          "video": 0.0004669351672783595
+        },
+        "loo_pooled_range": [
+          0.014868904765369756,
+          0.031656642608399815
+        ],
+        "passed": false,
+        "range": [
+          -0.03999572308707791,
+          0.07813796504622036
+        ],
+        "ties": 0,
+        "wins": 5
+      },
+      "fixed_minus_neutral": {
+        "budget_delta": -3.498172490568052e-08,
+        "budget_losses": 6,
+        "budget_wins": 2,
+        "changed_actors": 0,
+        "changed_payloads": [
+          0,
+          144,
+          152,
+          152
+        ],
+        "checks": {
+          "audio": true,
+          "conditional": false,
+          "gross": false,
+          "image": false,
+          "nonempty": true,
+          "pooled": false,
+          "text": true,
+          "valid": true,
+          "video": false
+        },
+        "delta": {
+          "audio": 2.6860144108908912e-09,
+          "ce": -3.561859124312505e-08,
+          "fee": 0.0,
+          "gross": -3.5013610455436606e-08,
+          "image": -1.0493045188297856e-07,
+          "nonempty": 0.0,
+          "pooled": -3.49346214179036e-08,
+          "stop": 0.0,
+          "text": 0.0,
+          "valid": 0.0,
+          "video": -1.7786444606038287e-07
+        },
+        "loo_pooled_range": [
+          -5.4159321472013744e-08,
+          -1.550622791279821e-08
+        ],
+        "passed": false,
+        "range": [
+          -1.6943451297546375e-07,
+          9.396599032207575e-08
+        ],
+        "ties": 0,
+        "wins": 2
+      },
+      "neutral_minus_initial": {
+        "budget_delta": 0.022701749400551086,
+        "budget_losses": 3,
+        "budget_wins": 5,
+        "changed_actors": 0,
+        "changed_payloads": [
+          152,
+          152,
+          152,
+          152
+        ],
+        "checks": {
+          "audio": false,
+          "conditional": true,
+          "gross": true,
+          "image": true,
+          "nonempty": true,
+          "pooled": true,
+          "text": true,
+          "valid": true,
+          "video": true
+        },
+        "delta": {
+          "audio": -3.973771308785068e-06,
+          "ce": 0.022427399604365544,
+          "fee": 0.0,
+          "gross": 0.022211838132611128,
+          "image": 0.0004982912242527116,
+          "nonempty": 0.0,
+          "pooled": 0.022641990965041353,
+          "stop": 0.0,
+          "text": 0.03534665491524408,
+          "valid": 0.0,
+          "video": 0.00046711303172441987
+        },
+        "loo_pooled_range": [
+          0.014868931895992837,
+          0.03165669676772129
+        ],
+        "passed": false,
+        "range": [
+          -0.03999581705306823,
+          0.07813805749579192
+        ],
+        "ties": 0,
+        "wins": 5
+      }
+    }
+  },
+  "first_evaluation_read_after_s": 43.875127018895,
+  "fit": {
+    "budget": {
+      "changed": {
+        "base.adapter_b": 16,
+        "base.adapter_w": 12288,
+        "base.head0_b": 16409,
+        "base.head0_w": 259595,
+        "base.head1_b": 3072,
+        "base.head1_w": 49152,
+        "base.head2_b": 16000,
+        "base.head2_w": 255997,
+        "base.head3_b": 12288,
+        "base.head3_w": 196608,
+        "base.policy_b": 5,
+        "base.policy_w": 110,
+        "phase.U_0": 4,
+        "phase.U_1": 16,
+        "phase.bias_0": 4,
+        "phase.bias_1": 4,
+        "projection.bias": 1,
+        "projection.weight": 41
+      },
+      "flat_checks": 0,
+      "flat_max_gradient_error": 0.0,
+      "flat_value_error": 0.0,
+      "max_block_gradient_norm": {
+        "base.adapter_b": 0.04063999371121961,
+        "base.adapter_w": 0.038808236223644134,
+        "base.head0_b": 0.0021504734616424374,
+        "base.head0_w": 0.0004308948415053583,
+        "base.head1_b": 0.0003731211661405066,
+        "base.head1_w": 7.451459381771365e-05,
+        "base.head2_b": 5.272447224514446e-06,
+        "base.head2_w": 1.0486134340551484e-06,
+        "base.head3_b": 0.0001905736553562781,
+        "base.head3_w": 3.8141892078785184e-05,
+        "base.policy_b": 0.024912668490332166,
+        "base.policy_w": 0.05461343372162631,
+        "phase.U_0": 0.00015618928746343995,
+        "phase.U_1": 0.05310803906552988,
+        "phase.bias_0": 0.08528763300241,
+        "phase.bias_1": 0.08765759210499317,
+        "projection.bias": 0.0007834990433559869,
+        "projection.weight": 0.00196458416124556
+      },
+      "max_feature_gradient": [
+        0.0104231952369194,
+        0.00939986932289018,
+        0.008508144665182685,
+        0.00820521706499341
+      ],
+      "seconds": 5.706406169105321,
+      "sha256": "0fac5385cfc827746a1339f1f7d550bc050a3c52867449d92119bae5f8ec4843",
+      "steps": [
+        {
+          "preclip_norm": 0.14517826578781476,
+          "utility_before": 0.261558038607748
+        },
+        {
+          "preclip_norm": 0.14732428390824207,
+          "utility_before": 0.262509454076959
+        },
+        {
+          "preclip_norm": 0.14957000950334023,
+          "utility_before": 0.2634777902002981
+        },
+        {
+          "preclip_norm": 0.1518899289246676,
+          "utility_before": 0.26446462005066107
+        },
+        {
+          "preclip_norm": 0.1542622104150738,
+          "utility_before": 0.26547089061616147
+        },
+        {
+          "preclip_norm": 0.15668038383972768,
+          "utility_before": 0.2664973560078513
+        }
+      ]
+    },
+    "fixed": {
+      "changed": {
+        "base.adapter_b": 16,
+        "base.adapter_w": 12288,
+        "base.head0_b": 16409,
+        "base.head0_w": 259594,
+        "base.head1_b": 3072,
+        "base.head1_w": 49152,
+        "base.head2_b": 16000,
+        "base.head2_w": 255998,
+        "base.head3_b": 12288,
+        "base.head3_w": 196608,
+        "base.policy_b": 5,
+        "base.policy_w": 110,
+        "phase.U_0": 4,
+        "phase.U_1": 16,
+        "phase.bias_0": 4,
+        "phase.bias_1": 4,
+        "projection.bias": 1,
+        "projection.weight": 41
+      },
+      "flat_checks": 8,
+      "flat_max_gradient_error": 1.083119095278652e-16,
+      "flat_value_error": 2.7755575615628914e-16,
+      "max_block_gradient_norm": {
+        "base.adapter_b": 0.040645403127528165,
+        "base.adapter_w": 0.038813359055351,
+        "base.head0_b": 0.0021505175478630516,
+        "base.head0_w": 0.0004310113877718198,
+        "base.head1_b": 0.0003731211919275653,
+        "base.head1_w": 7.451194009680814e-05,
+        "base.head2_b": 5.2724443759705094e-06,
+        "base.head2_w": 1.048567839211899e-06,
+        "base.head3_b": 0.0001905736682066333,
+        "base.head3_w": 3.812031658679e-05,
+        "base.policy_b": 0.024887647108511157,
+        "base.policy_w": 0.054558678396431325,
+        "phase.U_0": 0.00015714147315158577,
+        "phase.U_1": 0.053155361056124645,
+        "phase.bias_0": 0.08535995962544887,
+        "phase.bias_1": 0.08773534849244888,
+        "projection.bias": 0.000788271750476328,
+        "projection.weight": 0.0019765527425827075
+      },
+      "max_feature_gradient": [
+        0.010424154169682356,
+        0.009400663326863266,
+        0.008508306573526884,
+        0.008205186424777118
+      ],
+      "seconds": 7.158296746900305,
+      "sha256": "59e4cc486d06ded615f4a5d28af572b38e41019c3e0b01278b4e22c0fa6f4a2b",
+      "steps": [
+        {
+          "preclip_norm": 0.1452413834176245,
+          "utility_before": 0.2616262784832429
+        },
+        {
+          "preclip_norm": 0.14739044211630875,
+          "utility_before": 0.26257782626238213
+        },
+        {
+          "preclip_norm": 0.14963920620383284,
+          "utility_before": 0.2635462960075059
+        },
+        {
+          "preclip_norm": 0.15196225315412498,
+          "utility_before": 0.26453327092690754
+        },
+        {
+          "preclip_norm": 0.15433771615735303,
+          "utility_before": 0.26553969552938156
+        },
+        {
+          "preclip_norm": 0.15675911494304684,
+          "utility_before": 0.2665663146450191
+        }
+      ]
+    },
+    "neutral": {
+      "changed": {
+        "base.adapter_b": 16,
+        "base.adapter_w": 12288,
+        "base.head0_b": 16409,
+        "base.head0_w": 259378,
+        "base.head1_b": 3072,
+        "base.head1_w": 49152,
+        "base.head2_b": 16000,
+        "base.head2_w": 255999,
+        "base.head3_b": 12288,
+        "base.head3_w": 196608,
+        "base.policy_b": 5,
+        "base.policy_w": 110,
+        "phase.U_0": 4,
+        "phase.U_1": 16,
+        "phase.bias_0": 4,
+        "phase.bias_1": 4,
+        "projection.bias": 1,
+        "projection.weight": 41
+      },
+      "flat_checks": 8,
+      "flat_max_gradient_error": 0.0,
+      "flat_value_error": 5.551115123125783e-17,
+      "max_block_gradient_norm": {
+        "base.adapter_b": 0.04064231202112072,
+        "base.adapter_w": 0.038810234609281825,
+        "base.head0_b": 0.0021496370079961287,
+        "base.head0_w": 0.00043085360259281167,
+        "base.head1_b": 0.000372640566685448,
+        "base.head1_w": 7.436387184367411e-05,
+        "base.head2_b": 5.285031471272778e-06,
+        "base.head2_w": 1.0499124707562408e-06,
+        "base.head3_b": 0.000190377176220527,
+        "base.head3_w": 3.80084471563418e-05,
+        "base.policy_b": 0.025003603630755947,
+        "base.policy_w": 0.054848223701493636,
+        "phase.U_0": 0.00015654503932326734,
+        "phase.U_1": 0.05312936802426993,
+        "phase.bias_0": 0.08531675412824992,
+        "phase.bias_1": 0.08769249665825789,
+        "projection.bias": 0.0007852373709741874,
+        "projection.weight": 0.0019689416035501344
+      },
+      "max_feature_gradient": [
+        0.01353159291154773,
+        0.01229686183788284,
+        0.011173523075005904,
+        0.010706061527167174
+      ],
+      "seconds": 7.5617555640637875,
+      "sha256": "a1a3676e0922f9efbc0656078012ae438cce42feb712f475d75ecc5873fc499d",
+      "steps": [
+        {
+          "preclip_norm": 0.14531807971706234,
+          "utility_before": 0.26257654596914815
+        },
+        {
+          "preclip_norm": 0.14746402888079554,
+          "utility_before": 0.2635282917822641
+        },
+        {
+          "preclip_norm": 0.1497099855529534,
+          "utility_before": 0.2644969554009783
+        },
+        {
+          "preclip_norm": 0.15202990792686621,
+          "utility_before": 0.265484114013421
+        },
+        {
+          "preclip_norm": 0.15440224473353212,
+          "utility_before": 0.2664907274792214
+        },
+        {
+          "preclip_norm": 0.15682058715071331,
+          "utility_before": 0.2675175201169146
+        }
+      ]
+    }
+  },
+  "martingale": {
+    "condition": 19.922461649674666,
+    "drift": 2.3697948985101913e-16,
+    "max_exposure": 0.35937566596606496,
+    "min_eigen": 0.010501946003252284,
+    "reconstruction": 1.1449174941446927e-16,
+    "solves": 1728
+  },
+  "reference_trees": 16,
+  "train": {
+    "arms": {
+      "budget": {
+        "actual": {
+          "audio": 0.9997608678101897,
+          "ce": 0.28158931738896475,
+          "fee": 0.1962890625,
+          "gross": 0.47975744606139,
+          "image": 0.9381388638695738,
+          "nonempty": 1.0,
+          "pooled": 0.27913049364848563,
+          "stop": 0.25,
+          "text": 0.1927989308055226,
+          "valid": 1.0,
+          "video": 0.9361651827837433
+        },
+        "budget": 0.27890549929125064,
+        "immediate": {
+          "audio": 0.9997619085427608,
+          "ce": 0.3569139312138111,
+          "fee": 0.12890625,
+          "gross": 0.4858201812138111,
+          "image": 0.9381355209184368,
+          "nonempty": 1.0,
+          "pooled": 0.35330920923745196,
+          "stop": 1.0,
+          "text": 0.20250062437562438,
+          "valid": 1.0,
+          "video": 0.9361608983711693
+        },
+        "neutral": 0.28346838356139
+      },
+      "fixed": {
+        "actual": {
+          "audio": 0.9997608678084476,
+          "ce": 0.28158930537318405,
+          "fee": 0.1962890625,
+          "gross": 0.4797574339588436,
+          "image": 0.9381387655481106,
+          "nonempty": 1.0,
+          "pooled": 0.27913048142435454,
+          "stop": 0.25,
+          "text": 0.1927989308055226,
+          "valid": 1.0,
+          "video": 0.9361651842865778
+        },
+        "budget": 0.27890548706853013,
+        "immediate": {
+          "audio": 0.9997619085632068,
+          "ce": 0.3569139143599319,
+          "fee": 0.12890625,
+          "gross": 0.4858201643599319,
+          "image": 0.9381353813737504,
+          "nonempty": 1.0,
+          "pooled": 0.3533091921367215,
+          "stop": 1.0,
+          "text": 0.20250062437562438,
+          "valid": 1.0,
+          "video": 0.9361609030643763
+        },
+        "neutral": 0.2834683714588436
+      },
+      "initial": {
+        "actual": {
+          "audio": 0.9997589297723946,
+          "ce": 0.29127488839670784,
+          "fee": 0.1962890625,
+          "gross": 0.4894656929755706,
+          "image": 0.9377156818223186,
+          "nonempty": 1.0,
+          "pooled": 0.2905409769764495,
+          "stop": 0.25,
+          "text": 0.20849730781371406,
+          "valid": 1.0,
+          "video": 0.935764393141281
+        },
+        "budget": 0.29030691399156344,
+        "immediate": {
+          "audio": 0.9997596603456449,
+          "ce": 0.3669662701258216,
+          "fee": 0.12890625,
+          "gross": 0.4958725201258216,
+          "image": 0.9377165702243928,
+          "nonempty": 1.0,
+          "pooled": 0.36598236261241796,
+          "stop": 1.0,
+          "text": 0.21874757187257188,
+          "valid": 1.0,
+          "video": 0.9357660710736756
+        },
+        "neutral": 0.2931766304755706
+      },
+      "neutral": {
+        "actual": {
+          "audio": 0.9997608694391185,
+          "ce": 0.28156068718136146,
+          "fee": 0.1962890625,
+          "gross": 0.47972879164670584,
+          "image": 0.9381386016403026,
+          "nonempty": 1.0,
+          "pooled": 0.27910059428279804,
+          "stop": 0.25,
+          "text": 0.1927531544383351,
+          "valid": 1.0,
+          "video": 0.9361650899025502
+        },
+        "budget": 0.27887648878800053,
+        "immediate": {
+          "audio": 0.9997619101755246,
+          "ce": 0.35691387214661396,
+          "fee": 0.12890625,
+          "gross": 0.48582012214661396,
+          "image": 0.9381351492164471,
+          "nonempty": 1.0,
+          "pooled": 0.3533091485323046,
+          "stop": 1.0,
+          "text": 0.20250062437562438,
+          "valid": 1.0,
+          "video": 0.9361607959028178
+        },
+        "neutral": 0.2834397291467059
+      }
+    },
+    "comparisons": {
+      "budget_minus_fixed": {
+        "budget_delta": 1.2222720502386153e-08,
+        "budget_losses": 5,
+        "budget_wins": 3,
+        "changed_actors": 0,
+        "changed_payloads": [
+          0,
+          7,
+          152,
+          40
+        ],
+        "checks": {
+          "audio": true,
+          "conditional": false,
+          "gross": true,
+          "image": true,
+          "nonempty": true,
+          "pooled": true,
+          "text": true,
+          "valid": true,
+          "video": false
+        },
+        "delta": {
+          "audio": 1.7420509479393331e-12,
+          "ce": 1.2015780703755752e-08,
+          "fee": 0.0,
+          "gross": 1.2102546353975896e-08,
+          "image": 9.832146319332935e-08,
+          "nonempty": 0.0,
+          "pooled": 1.222413109625009e-08,
+          "stop": 0.0,
+          "text": 0.0,
+          "valid": 0.0,
+          "video": -1.5028345234924245e-09
+        },
+        "loo_pooled_range": [
+          -4.417259891198455e-10,
+          1.5360944238818064e-08
+        ],
+        "passed": false,
+        "range": [
+          -9.80000730566033e-09,
+          9.809532963700462e-08
+        ],
+        "ties": 0,
+        "wins": 3
+      },
+      "budget_minus_initial": {
+        "budget_delta": -0.011401414700312806,
+        "budget_losses": 6,
+        "budget_wins": 2,
+        "changed_actors": 0,
+        "changed_payloads": [
+          151,
+          152,
+          152,
+          152
+        ],
+        "checks": {
+          "audio": true,
+          "conditional": false,
+          "gross": false,
+          "image": true,
+          "nonempty": true,
+          "pooled": false,
+          "text": false,
+          "valid": true,
+          "video": true
+        },
+        "delta": {
+          "audio": 1.938037795135017e-06,
+          "ce": -0.009685571007743088,
+          "fee": 0.0,
+          "gross": -0.009708246914180596,
+          "image": 0.0004231820472552217,
+          "nonempty": 0.0,
+          "pooled": -0.01141048332796385,
+          "stop": 0.0,
+          "text": -0.01569837700819146,
+          "valid": 0.0,
+          "video": 0.00040078964246226256
+        },
+        "loo_pooled_range": [
+          -0.024646188946571834,
+          -0.003122616827809066
+        ],
+        "passed": false,
+        "range": [
+          -0.06818627015793233,
+          0.09222925088418477
+        ],
+        "ties": 0,
+        "wins": 2
+      },
+      "budget_minus_neutral": {
+        "budget_delta": 2.9010503250104236e-05,
+        "budget_losses": 3,
+        "budget_wins": 5,
+        "changed_actors": 0,
+        "changed_payloads": [
+          1,
+          137,
+          152,
+          152
+        ],
+        "checks": {
+          "audio": false,
+          "conditional": true,
+          "gross": true,
+          "image": true,
+          "nonempty": true,
+          "pooled": true,
+          "text": true,
+          "valid": true,
+          "video": true
+        },
+        "delta": {
+          "audio": -1.6289287696480415e-09,
+          "ce": 2.8630207603297375e-05,
+          "fee": 0.0,
+          "gross": 2.8654414684137208e-05,
+          "image": 2.6222927118624284e-07,
+          "nonempty": 0.0,
+          "pooled": 2.9899365687591217e-05,
+          "stop": 0.0,
+          "text": 4.57763671875e-05,
+          "valid": 0.0,
+          "video": 9.288119307004905e-08
+        },
+        "loo_pooled_range": [
+          3.18634483797986e-08,
+          3.4776419448656615e-05
+        ],
+        "passed": false,
+        "range": [
+          -9.07390241278172e-08,
+          0.00022882245419578173
+        ],
+        "ties": 0,
+        "wins": 5
+      },
+      "fixed_minus_initial": {
+        "budget_delta": -0.011401426923033309,
+        "budget_losses": 6,
+        "budget_wins": 2,
+        "changed_actors": 0,
+        "changed_payloads": [
+          151,
+          152,
+          152,
+          152
+        ],
+        "checks": {
+          "audio": true,
+          "conditional": false,
+          "gross": false,
+          "image": true,
+          "nonempty": true,
+          "pooled": false,
+          "text": false,
+          "valid": true,
+          "video": true
+        },
+        "delta": {
+          "audio": 1.938036053084069e-06,
+          "ce": -0.009685583023523792,
+          "fee": 0.0,
+          "gross": -0.00970825901672695,
+          "image": 0.00042308372579202835,
+          "nonempty": 0.0,
+          "pooled": -0.011410495552094946,
+          "stop": 0.0,
+          "text": -0.01569837700819146,
+          "valid": 0.0,
+          "video": 0.00040079114529678606
+        },
+        "loo_pooled_range": [
+          -0.02464620265359574,
+          -0.0031226318260224595
+        ],
+        "passed": false,
+        "range": [
+          -0.06818626035792502,
+          0.0922292509757584
+        ],
+        "ties": 0,
+        "wins": 2
+      },
+      "fixed_minus_neutral": {
+        "budget_delta": 2.899828052960185e-05,
+        "budget_losses": 4,
+        "budget_wins": 4,
+        "changed_actors": 0,
+        "changed_payloads": [
+          1,
+          139,
+          152,
+          152
+        ],
+        "checks": {
+          "audio": false,
+          "conditional": true,
+          "gross": true,
+          "image": true,
+          "nonempty": true,
+          "pooled": true,
+          "text": true,
+          "valid": true,
+          "video": true
+        },
+        "delta": {
+          "audio": -1.6306708205959808e-09,
+          "ce": 2.861819182259362e-05,
+          "fee": 0.0,
+          "gross": 2.8642312137783232e-05,
+          "image": 1.639078079929135e-07,
+          "nonempty": 0.0,
+          "pooled": 2.9887141556494967e-05,
+          "stop": 0.0,
+          "text": 4.57763671875e-05,
+          "valid": 0.0,
+          "video": 9.438402759354148e-08
+        },
+        "loo_pooled_range": [
+          1.7729130163957052e-08,
+          3.476142123526316e-05
+        ],
+        "passed": false,
+        "range": [
+          -9.064745049025547e-08,
+          0.00022882295372028683
+        ],
+        "ties": 0,
+        "wins": 4
+      },
+      "neutral_minus_initial": {
+        "budget_delta": -0.01143042520356291,
+        "budget_losses": 6,
+        "budget_wins": 2,
+        "changed_actors": 0,
+        "changed_payloads": [
+          151,
+          152,
+          152,
+          152
+        ],
+        "checks": {
+          "audio": true,
+          "conditional": false,
+          "gross": false,
+          "image": true,
+          "nonempty": true,
+          "pooled": false,
+          "text": false,
+          "valid": true,
+          "video": true
+        },
+        "delta": {
+          "audio": 1.939666723904665e-06,
+          "ce": -0.009714201215346385,
+          "fee": 0.0,
+          "gross": -0.009736901328864733,
+          "image": 0.00042291981798403544,
+          "nonempty": 0.0,
+          "pooled": -0.01144038269365144,
+          "stop": 0.0,
+          "text": -0.01574415337537896,
+          "valid": 0.0,
+          "video": 0.0004006967612691925
+        },
+        "loo_pooled_range": [
+          -0.02467969925942709,
+          -0.0031573932472577226
+        ],
+        "passed": false,
+        "range": [
+          -0.06818628467817506,
+          0.0922293416232089
+        ],
+        "ties": 0,
+        "wins": 2
+      }
+    }
+  },
+  "trained_trees": 48,
+  "training_passes": 144
+}
