@@ -1,0 +1,53 @@
+--- original/qualification/robust_boundaries.py
++++ external/qualification/external_boundaries.py
+@@ -1,4 +1,4 @@
++"""Twenty-four source-bound external-interface cases; no model, data or NPZ decode."""
+-"""Thirty-two source-bound finite successor cases; no model, old data or NPZ decode."""
+ import argparse
+ import ctypes
+ from fractions import Fraction as F
+@@ -77,13 +77,13 @@
+     a.cache.mkdir()
+     a.output.mkdir(exist_ok=False)
+     sys.path[:0]=[str(a.root/"source"),str(a.root/"execution"),str(a.root/"qualification"),str(a.root)]
++    from external_interface_cases import execute,CASES
++    outcomes=[];failure=None;fixture_work={}
+-    from robust_state_cases import execute,CASES
+-    outcomes=[];failure=None
+     def checkpoint():
+         if time.perf_counter_ns()-wall>=100000000000:
++            raise TimeoutError("fixed_external_interface_qualification_deadline")
+-            raise TimeoutError("fixed_robust_qualification_deadline")
+     try:
++        execute(a.root,checkpoint,outcomes,fixture_work)
+-        execute(a.root,checkpoint,outcomes)
+         checkpoint()
+         if before!=pins() or runtime_before!=runtime_pins() or library.fegetround()!=0:
+             raise ValueError("complete_state_source_runtime_and_rounding_unchanged")
+@@ -100,18 +100,17 @@
+         checkpoint()
+     except BaseException as error:
+         failure=dict(type=type(error).__name__,message=str(error),traceback=traceback.format_exc())
++    result=dict(schema="ndu.external-fixed-three.interface-result.v1",
+-    result=dict(schema="hepta.e96.robust-first-feasible.boundary-result.v1",
+         passed=failure is None,failure=failure,cases=outcomes,expected_names=list(CASES),
+         source_manifest_sha256=a.manifest_sha256,source_files=before,
+         runtime_identity=dict(bytes=len(runtime_raw),sha256=a.runtime_sha256),runtime_files=runtime_before,
++        fixture_work=fixture_work, model_calls=0,reverse_API_calls=0,LP_solves=0,
++        NPZ_decodes=0,original_inputs_read=0,real_endpoint_calls=0,exp_log_calls=0,
++        physical_acceptance_proved=False,fixture_statistics_are_not_actual_model_work=True,
++        complete_source_freeze_contains_this_entry=True,expected_new_cases=24,
++        old_32_case_qualification_rerun=False,actual_external_archives_opened=0,
++        scope="Canonical root-grid decimal, exact three-valued eight predicates, fixed pair/ID and H guards, inventory, parent cleanup and partial-read interfaces only.",
++        uncovered="Actual converter/archives/cohort/model/forward/CE/complete parent numerical refold and population assumptions require separate source and actual evidence.",
+-        model_calls=0,reverse_API_calls=0,LP_solves=0,NPZ_decodes=0,original_inputs_read=0,
+-        real_endpoint_calls=0,exp_log_calls=0,
+-        synthetic_scalars_words_and_states_only=True,physical_acceptance_proved=False,
+-        class_extraction="Whole frozen definitions only: robust Work/StagedAcceptance, CrossRunState/source_closure, ClosedOrigin and inherited BaselineReuse. Explicit synthetic Tensor/FixedState/OriginalCE/selected-NPY services; actual new Search/decision/OriginAudit/parent robust and IO guards run.",
+-        fixture_statistics_are_not_actual_model_NPZ_or_dense_work=True,
+-        complete_source_freeze_contains_this_entry=True, expected_new_cases=32,
+-        old_ten_case_qualification_rerun=False, external_runtime_RNG_semantics_proved=False,
+-        actual_origin_artifacts_opened=0, real_gzip_inputs_are_synthetic_memory_only=True,
+         cpu_before_result_ns=time.process_time_ns()-cpu,wall_before_result_ns=time.perf_counter_ns()-wall)
+     raw=(json.dumps(result,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+     if len(raw)>1<<20:raise ValueError("bounded_state_qualification_RESULT")
