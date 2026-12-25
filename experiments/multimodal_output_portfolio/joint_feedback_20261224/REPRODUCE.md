@@ -800,3 +800,29 @@ python3 timing_prepare.py
 ~~~
 
 前两个程序各自放在独立空目录，由授权的 T4 运行环境调用。分别运行 python3 pooled_public.py 和 python3 pooled_feedback_public.py，结果都以排他创建方式写至各自的 results.json。收集后比对相同数组摘要、训练批次哈希、设备、参数和统计量。保持私有运行文件在授权环境内。第三次运行没有 GPU 成果，在新的工作副本将原 timing-cpu.json 另行留存，再用 python3 timing_cpu.py 调用上述 timing_public.py。两条本地求值路径在同一权重上比较。重跑会改变时间、运行时回执或舍入差异。原始文件和新运行分开保存。
+
+## 39　全维度交换、观测设计与保护分流
+
+接第 37 节的完整术语表、训练缓存与单线程运行环境。预先保留原版 GRID_ROOT 数据及上述 DEBIT。按前述 HIA 直接生成流程使用 circulate.hia 和 python3 circulate.py 的 500 例输出，成本预期 1,500 次，三个 claims、相同 profiles 及 ELF 摘要见 circulate-build.json。将复核后的动态库绝对路径设为 CIRCULATE。以下命令写入新的工作副本及私有数据目录。原记录单独保留。依赖的源码和训练时长会参与摘要，独立重跑时须将所有后续步骤绑定到同一组新记录。
+
+~~~
+python3 native_circulate.py "$CIRCULATE"
+python3 test_exchange.py
+python3 test_exchange_book.py "$DEBIT" "$CIRCULATE"
+python3 exchange_fit.py
+python3 exchange_live.py dev "$DEBIT" "$CIRCULATE"
+python3 exchange_eval.py dev
+python3 exchange_margins.py dev
+python3 verify_exchange.py
+python3 vintage.py write
+python3 vintage_eval.py "$DEBIT"
+python3 verify_vintage.py
+python3 test_switching.py
+python3 switching_fit.py
+python3 switching_live.py dev "$DEBIT" "$CIRCULATE"
+python3 switching_eval.py dev
+python3 switching_bound.py
+python3 verify_switching.py
+~~~
+
+只读复核需要标准库的 verify_exchange.py、verify_vintage.py 和 verify_switching.py。另可用 python3 vintage.py 重算整数表。全部以本实验目录为当前目录。原始模型及逐条记录均未提交。
