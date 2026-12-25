@@ -1,0 +1,50 @@
+{
+  "schema": "hepta-rust-gate-v1",
+  "stage": "sequence_parameters_v3",
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--test",
+    "sequence_parameters",
+    "--locked",
+    "--test-threads",
+    "4"
+  ],
+  "base_commit": "f38fe63c81563e378ca9999506b760b3df6ae3af",
+  "source_manifest": "source_final_v3.json",
+  "before_files": {
+    "codex-rs/hepta-agentd/tests/sequence_parameters.rs": "9d4e4c9e7a80cecdb601d44cc28c624f235b3c6a6ff960b1c62a43c6e3e6a567",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/affine_tests.rs": "c783a295c863c3d7dcb51ad90fd58cc191a9c675cdd1d2641f1888ee0357c87d",
+    "codex-rs/hepta-infer-worker-host/src/affine_parameter_profile_v1.rs": "9b170a204e5d97286e0edffd192f18344b6fe7d03ed347376004d0b13890cc06",
+    "codex-rs/hepta-infer-worker-host/src/lib.rs": "aa32b4d0370f9e8bdaa2db442a88645e4a968922b4b717c5d2641838a5d91420"
+  },
+  "started_utc": "2026-12-25T14:47:23.764557+00:00",
+  "runner": "rog",
+  "toolchain": "1.96.0-x86_64-unknown-linux-gnu",
+  "build_jobs": 4,
+  "test_threads": 4,
+  "profile": "local",
+  "tests_run": false,
+  "exit_code": 0,
+  "seconds": 186.43735470995307,
+  "finished_utc": "2026-12-25T14:50:30.202612+00:00",
+  "after_files": {
+    "codex-rs/hepta-agentd/tests/sequence_parameters.rs": "9d4e4c9e7a80cecdb601d44cc28c624f235b3c6a6ff960b1c62a43c6e3e6a567",
+    "codex-rs/hepta-agentd/tests/sequence_parameters/affine_tests.rs": "c783a295c863c3d7dcb51ad90fd58cc191a9c675cdd1d2641f1888ee0357c87d",
+    "codex-rs/hepta-infer-worker-host/src/affine_parameter_profile_v1.rs": "9b170a204e5d97286e0edffd192f18344b6fe7d03ed347376004d0b13890cc06",
+    "codex-rs/hepta-infer-worker-host/src/lib.rs": "aa32b4d0370f9e8bdaa2db442a88645e4a968922b4b717c5d2641838a5d91420"
+  },
+  "source_identity_stable": true,
+  "logs": {
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 79429,
+      "sha256": "aed252b7d93d9c35e2c51c2a974b44494e5526acd1e4f12e637ea26f84256956"
+    }
+  }
+}

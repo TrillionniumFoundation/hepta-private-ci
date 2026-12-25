@@ -1,0 +1,26 @@
+{
+  "schema": "hepta-rust-environment-failure-v1",
+  "source_gate": "agentd_full_combined.json",
+  "source_gate_sha256": "8379111a9ac2138dd016daf2580a03c12b4ee769e4e830af4a882693a08726a5",
+  "failures": [
+    {
+      "name": "actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+      "class": "codex-hepta-agentd::native_terminal_capture_driver",
+      "missing_codex_binary": true
+    },
+    {
+      "name": "actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+      "class": "codex-hepta-agentd::native_terminal_capture_durable_driver",
+      "missing_codex_binary": true
+    },
+    {
+      "name": "cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+      "class": "codex-hepta-agentd::native_terminal_capture_durable_history",
+      "missing_codex_binary": true
+    }
+  ],
+  "failure_count": 3,
+  "all_failures_missing_codex_binary": true,
+  "remedy": "Build pinned workspace package codex-cli binary codex into the same private CARGO_TARGET_DIR, then rerun the unfiltered package gate.",
+  "source_changes": false
+}
