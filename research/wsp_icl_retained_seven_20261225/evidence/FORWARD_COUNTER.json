@@ -1,0 +1,51 @@
+{
+  "counts": {
+    "full_parameter_digest_passes": 1,
+    "forward_attempts": 2304,
+    "forward_sequence_rows": 61122,
+    "forward_input_token_slots": 372583,
+    "forward_completions": 2304,
+    "perplexity_evaluations": 9,
+    "generation_evaluation_attempts": 66,
+    "generation_evaluation_completions": 66,
+    "generation_scored_rows": 9612,
+    "parameter_write_tensor_attempts": 99,
+    "parameter_write_word_attempts": 4514038,
+    "parameter_write_tensors": 99,
+    "parameter_write_words": 4514038,
+    "restored_parameter_words": 4502390,
+    "bitwise_edit_rollbacks": 8
+  },
+  "active_operation": {
+    "kind": "perplexity",
+    "label": "antonym_gemini150_s0/value_only",
+    "bounds": {
+      "forward_calls": [
+        0,
+        24
+      ],
+      "windows": 24,
+      "window_tokens": 512
+    },
+    "counters_before": {
+      "full_parameter_digest_passes": 1,
+      "forward_attempts": 2283,
+      "forward_sequence_rows": 61101,
+      "forward_input_token_slots": 361831,
+      "forward_completions": 2283,
+      "perplexity_evaluations": 9,
+      "generation_evaluation_attempts": 66,
+      "generation_evaluation_completions": 66,
+      "generation_scored_rows": 9612,
+      "parameter_write_tensor_attempts": 99,
+      "parameter_write_word_attempts": 4514038,
+      "parameter_write_tensors": 99,
+      "parameter_write_words": 4514038,
+      "restored_parameter_words": 4502390,
+      "bitwise_edit_rollbacks": 8
+    },
+    "completed": false
+  },
+  "definition": "model forward function returns; final CUDA synchronization not implied",
+  "unpersisted_completions_upper_bound_if_hard_killed": 31
+}

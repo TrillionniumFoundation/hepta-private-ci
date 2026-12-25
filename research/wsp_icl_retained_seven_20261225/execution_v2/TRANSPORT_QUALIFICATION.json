@@ -1,0 +1,56 @@
+{
+  "schema": "hepta-icl-transport-qualification-v2",
+  "prepare_sha256": "bfb275f5e614bafa9e0bb4b11ffd9d384c7c4eaea65073f0b939237c7e6e1152",
+  "cases": [
+    {
+      "case": "two503_then_success",
+      "mock_requests": 3,
+      "published_input": true,
+      "simulated_backoffs": [
+        1.0,
+        2.0
+      ],
+      "error_type": null,
+      "qualified": true
+    },
+    {
+      "case": "retry_after_outside_budget",
+      "mock_requests": 1,
+      "published_input": false,
+      "simulated_backoffs": [],
+      "error_type": "RuntimeError",
+      "qualified": true
+    },
+    {
+      "case": "permission_failure_not_retried",
+      "mock_requests": 1,
+      "published_input": false,
+      "simulated_backoffs": [],
+      "error_type": "HTTPError",
+      "qualified": true
+    },
+    {
+      "case": "three503_exhausted",
+      "mock_requests": 3,
+      "published_input": false,
+      "simulated_backoffs": [
+        1.0,
+        2.0
+      ],
+      "error_type": "HTTPError",
+      "qualified": true
+    },
+    {
+      "case": "content_hash_failure_not_retried",
+      "mock_requests": 1,
+      "published_input": false,
+      "simulated_backoffs": [],
+      "error_type": "AssertionError",
+      "qualified": true
+    }
+  ],
+  "actual_network_requests": 0,
+  "model_executions": 0,
+  "gradient_updates": 0,
+  "dependency_installs": 0
+}

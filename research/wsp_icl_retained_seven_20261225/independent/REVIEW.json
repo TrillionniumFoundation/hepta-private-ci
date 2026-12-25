@@ -1,0 +1,1584 @@
+{
+  "schema": "hepta-icl-independent-text-review-v1",
+  "at_utc": "2026-12-25T12:36:12.987441+00:00",
+  "qualified": true,
+  "audit_source_sha256": "273d45e0de103e4bee6333f9162d01770581c3b77d6344701d3c0da44feee443",
+  "input_hashes": {
+    "RESULT.json": "a72a3d288c10a27d1e00575003ddd65191913c7f0159f913a3353cb044a30c05",
+    "GENERATIONS.json": "05e207ca7f1540dc261abd9f4387bcf0d57cd838f58ea3f505c19bf8bc87850e"
+  },
+  "protocol_sha256": "212fa4f8d7a20e1ce5ed7af98a259c9d15c239150683b5cf98865952ff44fcab",
+  "verified_public_sources": [
+    {
+      "path": "wsp/common.py",
+      "Git_blob_sha1": "78046d1d248c61ed318e22cdd317961c2cb984ef",
+      "sha256": "cec3da158c1e73fb9688c2aa313e82f991f992d9ec52e2bd25e33df2d984db88"
+    },
+    {
+      "path": "wsp/tasks.py",
+      "Git_blob_sha1": "4701dda7d9755503b6419bf6f70e2419d083bb31",
+      "sha256": "e20fc528d2ac3214fbca94dd90942e08cce6971b8b015b193b9e393ac52ba640"
+    },
+    {
+      "path": "edit_demo.py",
+      "Git_blob_sha1": "d77a2dfbeaeb6a6da3cf5e37d85dedef6bdae019",
+      "sha256": "3cc2e79aa7d39da74e177388f3a52a7e2b1a17772a54d5b097d7f3191d636e6a"
+    },
+    {
+      "path": "results/v2/antonym_gemini150_s0.json",
+      "Git_blob_sha1": "8fac0c0e3c2739644075f38a686ec3ffd8366a7a",
+      "sha256": "f2746fb5079bf0b34133f76fa130ad2d24d40000ad3eb70f0c9ff229fa7529c5"
+    },
+    {
+      "path": "results/v2/capital_fable_s2.json",
+      "Git_blob_sha1": "ee9169587504daa67208b4d8383efad47197424a",
+      "sha256": "088168382c9c33ef9ea1429510a9af4896905baf8bf2e0816af408ed64d135e6"
+    },
+    {
+      "path": "results/v2/past_tense_fable_p50.json",
+      "Git_blob_sha1": "38cfb5ebc46d5f39137bc15c98ff621a2d38ae00",
+      "sha256": "eedd77a3ccc5afa9339bae2d3b8f0f4f95c6f8afaee24f957a50a7c74a635c72"
+    },
+    {
+      "path": "results/v2/past_tense_astra_s0.json",
+      "Git_blob_sha1": "dd87605a10d6500a430473d28a35c684646dd9eb",
+      "sha256": "144ca737a9ea048d0a3b08dbad1da06aa447951530df99e937cc28cda45eca49"
+    },
+    {
+      "path": "results/v2/en_fr_opus_s0.json",
+      "Git_blob_sha1": "1447e5d12e19e8148e277616be3ba7e9dcb0e5d5",
+      "sha256": "2525d0446714990bf2f3d8d2bf157625a6c6450316f5d930916be39a0ff255ce"
+    },
+    {
+      "path": "results/v2/times_2_opus_s0.json",
+      "Git_blob_sha1": "1ecd06fcb18cdf4277f694b34ad9d55c7dc517b6",
+      "sha256": "d4ebf8d5abee22089605c44425c82000bf3179074b5315a4fb6aa617f5172aa1"
+    },
+    {
+      "path": "results/v2/add_7_astra_s0.json",
+      "Git_blob_sha1": "fd161caf8f398c0aa016a3116316cd9fd544d20c",
+      "sha256": "81826b6aa0c2e1ac5888fd2e9a79ca8c0b644fcba25afd5b10c92d041e6138d0"
+    }
+  ],
+  "conditions_recomputed": 66,
+  "generation_rows_recomputed": 9612,
+  "all_normalization_author_strict_vectors_equal": true,
+  "rows": [
+    {
+      "label": "base/('antonym', 0)/train",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "base/('antonym', 0)/qa",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 2,
+      "strict_correct": 2,
+      "prefix_only": 0,
+      "author_accuracy": 0.010526315789473684,
+      "strict_accuracy": 0.010526315789473684
+    },
+    {
+      "label": "base/('antonym', 0)/arrow",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 2,
+      "strict_correct": 1,
+      "prefix_only": 1,
+      "author_accuracy": 0.010526315789473684,
+      "strict_accuracy": 0.005263157894736842
+    },
+    {
+      "label": "base/('antonym', 0)/word_answer",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 2,
+      "strict_correct": 2,
+      "prefix_only": 0,
+      "author_accuracy": 0.010526315789473684,
+      "strict_accuracy": 0.010526315789473684
+    },
+    {
+      "label": "icl/('antonym', 0)",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 178,
+      "strict_correct": 178,
+      "prefix_only": 0,
+      "author_accuracy": 0.9368421052631579,
+      "strict_accuracy": 0.9368421052631579
+    },
+    {
+      "label": "antonym_gemini150_s0/train",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 172,
+      "strict_correct": 172,
+      "prefix_only": 0,
+      "author_accuracy": 0.9052631578947369,
+      "strict_accuracy": 0.9052631578947369
+    },
+    {
+      "label": "antonym_gemini150_s0/qa",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 56,
+      "strict_correct": 56,
+      "prefix_only": 0,
+      "author_accuracy": 0.29473684210526313,
+      "strict_accuracy": 0.29473684210526313
+    },
+    {
+      "label": "antonym_gemini150_s0/arrow",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 2,
+      "strict_correct": 1,
+      "prefix_only": 1,
+      "author_accuracy": 0.010526315789473684,
+      "strict_accuracy": 0.005263157894736842
+    },
+    {
+      "label": "antonym_gemini150_s0/word_answer",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 46,
+      "strict_correct": 46,
+      "prefix_only": 0,
+      "author_accuracy": 0.24210526315789474,
+      "strict_accuracy": 0.24210526315789474
+    },
+    {
+      "label": "base/('capital', 2)/train",
+      "task": "capital",
+      "seed": 2,
+      "n": 114,
+      "author_correct": 3,
+      "strict_correct": 2,
+      "prefix_only": 1,
+      "author_accuracy": 0.02631578947368421,
+      "strict_accuracy": 0.017543859649122806
+    },
+    {
+      "label": "base/('capital', 2)/qa",
+      "task": "capital",
+      "seed": 2,
+      "n": 114,
+      "author_correct": 1,
+      "strict_correct": 0,
+      "prefix_only": 1,
+      "author_accuracy": 0.008771929824561403,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "base/('capital', 2)/arrow",
+      "task": "capital",
+      "seed": 2,
+      "n": 114,
+      "author_correct": 4,
+      "strict_correct": 2,
+      "prefix_only": 2,
+      "author_accuracy": 0.03508771929824561,
+      "strict_accuracy": 0.017543859649122806
+    },
+    {
+      "label": "base/('capital', 2)/word_answer",
+      "task": "capital",
+      "seed": 2,
+      "n": 114,
+      "author_correct": 1,
+      "strict_correct": 1,
+      "prefix_only": 0,
+      "author_accuracy": 0.008771929824561403,
+      "strict_accuracy": 0.008771929824561403
+    },
+    {
+      "label": "icl/('capital', 2)",
+      "task": "capital",
+      "seed": 2,
+      "n": 114,
+      "author_correct": 110,
+      "strict_correct": 110,
+      "prefix_only": 0,
+      "author_accuracy": 0.9649122807017544,
+      "strict_accuracy": 0.9649122807017544
+    },
+    {
+      "label": "capital_fable_s2/train",
+      "task": "capital",
+      "seed": 2,
+      "n": 114,
+      "author_correct": 103,
+      "strict_correct": 100,
+      "prefix_only": 3,
+      "author_accuracy": 0.9035087719298246,
+      "strict_accuracy": 0.8771929824561403
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "task": "capital",
+      "seed": 2,
+      "n": 114,
+      "author_correct": 82,
+      "strict_correct": 26,
+      "prefix_only": 56,
+      "author_accuracy": 0.7192982456140351,
+      "strict_accuracy": 0.22807017543859648
+    },
+    {
+      "label": "capital_fable_s2/arrow",
+      "task": "capital",
+      "seed": 2,
+      "n": 114,
+      "author_correct": 10,
+      "strict_correct": 2,
+      "prefix_only": 8,
+      "author_accuracy": 0.08771929824561403,
+      "strict_accuracy": 0.017543859649122806
+    },
+    {
+      "label": "capital_fable_s2/word_answer",
+      "task": "capital",
+      "seed": 2,
+      "n": 114,
+      "author_correct": 92,
+      "strict_correct": 92,
+      "prefix_only": 0,
+      "author_accuracy": 0.8070175438596491,
+      "strict_accuracy": 0.8070175438596491
+    },
+    {
+      "label": "base/('past_tense', 0)/train",
+      "task": "past_tense",
+      "seed": 0,
+      "n": 124,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "base/('past_tense', 0)/qa",
+      "task": "past_tense",
+      "seed": 0,
+      "n": 124,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "base/('past_tense', 0)/arrow",
+      "task": "past_tense",
+      "seed": 0,
+      "n": 124,
+      "author_correct": 1,
+      "strict_correct": 1,
+      "prefix_only": 0,
+      "author_accuracy": 0.008064516129032258,
+      "strict_accuracy": 0.008064516129032258
+    },
+    {
+      "label": "base/('past_tense', 0)/word_answer",
+      "task": "past_tense",
+      "seed": 0,
+      "n": 124,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "icl/('past_tense', 0)",
+      "task": "past_tense",
+      "seed": 0,
+      "n": 124,
+      "author_correct": 116,
+      "strict_correct": 116,
+      "prefix_only": 0,
+      "author_accuracy": 0.9354838709677419,
+      "strict_accuracy": 0.9354838709677419
+    },
+    {
+      "label": "past_tense_fable_p50/train",
+      "task": "past_tense",
+      "seed": 0,
+      "n": 124,
+      "author_correct": 115,
+      "strict_correct": 115,
+      "prefix_only": 0,
+      "author_accuracy": 0.9274193548387096,
+      "strict_accuracy": 0.9274193548387096
+    },
+    {
+      "label": "past_tense_fable_p50/qa",
+      "task": "past_tense",
+      "seed": 0,
+      "n": 124,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "past_tense_fable_p50/arrow",
+      "task": "past_tense",
+      "seed": 0,
+      "n": 124,
+      "author_correct": 1,
+      "strict_correct": 1,
+      "prefix_only": 0,
+      "author_accuracy": 0.008064516129032258,
+      "strict_accuracy": 0.008064516129032258
+    },
+    {
+      "label": "past_tense_fable_p50/word_answer",
+      "task": "past_tense",
+      "seed": 0,
+      "n": 124,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "past_tense_astra_s0/train",
+      "task": "past_tense",
+      "seed": 0,
+      "n": 124,
+      "author_correct": 115,
+      "strict_correct": 115,
+      "prefix_only": 0,
+      "author_accuracy": 0.9274193548387096,
+      "strict_accuracy": 0.9274193548387096
+    },
+    {
+      "label": "past_tense_astra_s0/qa",
+      "task": "past_tense",
+      "seed": 0,
+      "n": 124,
+      "author_correct": 13,
+      "strict_correct": 13,
+      "prefix_only": 0,
+      "author_accuracy": 0.10483870967741936,
+      "strict_accuracy": 0.10483870967741936
+    },
+    {
+      "label": "past_tense_astra_s0/arrow",
+      "task": "past_tense",
+      "seed": 0,
+      "n": 124,
+      "author_correct": 1,
+      "strict_correct": 1,
+      "prefix_only": 0,
+      "author_accuracy": 0.008064516129032258,
+      "strict_accuracy": 0.008064516129032258
+    },
+    {
+      "label": "past_tense_astra_s0/word_answer",
+      "task": "past_tense",
+      "seed": 0,
+      "n": 124,
+      "author_correct": 53,
+      "strict_correct": 53,
+      "prefix_only": 0,
+      "author_accuracy": 0.4274193548387097,
+      "strict_accuracy": 0.4274193548387097
+    },
+    {
+      "label": "base/('en_fr', 0)/train",
+      "task": "en_fr",
+      "seed": 0,
+      "n": 129,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "base/('en_fr', 0)/qa",
+      "task": "en_fr",
+      "seed": 0,
+      "n": 129,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "base/('en_fr', 0)/arrow",
+      "task": "en_fr",
+      "seed": 0,
+      "n": 129,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "base/('en_fr', 0)/word_answer",
+      "task": "en_fr",
+      "seed": 0,
+      "n": 129,
+      "author_correct": 2,
+      "strict_correct": 2,
+      "prefix_only": 0,
+      "author_accuracy": 0.015503875968992248,
+      "strict_accuracy": 0.015503875968992248
+    },
+    {
+      "label": "icl/('en_fr', 0)",
+      "task": "en_fr",
+      "seed": 0,
+      "n": 129,
+      "author_correct": 111,
+      "strict_correct": 111,
+      "prefix_only": 0,
+      "author_accuracy": 0.8604651162790697,
+      "strict_accuracy": 0.8604651162790697
+    },
+    {
+      "label": "en_fr_opus_s0/train",
+      "task": "en_fr",
+      "seed": 0,
+      "n": 129,
+      "author_correct": 108,
+      "strict_correct": 108,
+      "prefix_only": 0,
+      "author_accuracy": 0.8372093023255814,
+      "strict_accuracy": 0.8372093023255814
+    },
+    {
+      "label": "en_fr_opus_s0/qa",
+      "task": "en_fr",
+      "seed": 0,
+      "n": 129,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "en_fr_opus_s0/arrow",
+      "task": "en_fr",
+      "seed": 0,
+      "n": 129,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "en_fr_opus_s0/word_answer",
+      "task": "en_fr",
+      "seed": 0,
+      "n": 129,
+      "author_correct": 2,
+      "strict_correct": 2,
+      "prefix_only": 0,
+      "author_accuracy": 0.015503875968992248,
+      "strict_accuracy": 0.015503875968992248
+    },
+    {
+      "label": "base/('times_2', 0)/train",
+      "task": "times_2",
+      "seed": 0,
+      "n": 143,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "base/('times_2', 0)/qa",
+      "task": "times_2",
+      "seed": 0,
+      "n": 143,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "base/('times_2', 0)/arrow",
+      "task": "times_2",
+      "seed": 0,
+      "n": 143,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "base/('times_2', 0)/word_answer",
+      "task": "times_2",
+      "seed": 0,
+      "n": 143,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "icl/('times_2', 0)",
+      "task": "times_2",
+      "seed": 0,
+      "n": 143,
+      "author_correct": 110,
+      "strict_correct": 110,
+      "prefix_only": 0,
+      "author_accuracy": 0.7692307692307693,
+      "strict_accuracy": 0.7692307692307693
+    },
+    {
+      "label": "times_2_opus_s0/train",
+      "task": "times_2",
+      "seed": 0,
+      "n": 143,
+      "author_correct": 138,
+      "strict_correct": 138,
+      "prefix_only": 0,
+      "author_accuracy": 0.965034965034965,
+      "strict_accuracy": 0.965034965034965
+    },
+    {
+      "label": "times_2_opus_s0/qa",
+      "task": "times_2",
+      "seed": 0,
+      "n": 143,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "times_2_opus_s0/arrow",
+      "task": "times_2",
+      "seed": 0,
+      "n": 143,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "times_2_opus_s0/word_answer",
+      "task": "times_2",
+      "seed": 0,
+      "n": 143,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "base/('add_7', 0)/train",
+      "task": "add_7",
+      "seed": 0,
+      "n": 144,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "base/('add_7', 0)/qa",
+      "task": "add_7",
+      "seed": 0,
+      "n": 144,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "base/('add_7', 0)/arrow",
+      "task": "add_7",
+      "seed": 0,
+      "n": 144,
+      "author_correct": 1,
+      "strict_correct": 1,
+      "prefix_only": 0,
+      "author_accuracy": 0.006944444444444444,
+      "strict_accuracy": 0.006944444444444444
+    },
+    {
+      "label": "base/('add_7', 0)/word_answer",
+      "task": "add_7",
+      "seed": 0,
+      "n": 144,
+      "author_correct": 1,
+      "strict_correct": 1,
+      "prefix_only": 0,
+      "author_accuracy": 0.006944444444444444,
+      "strict_accuracy": 0.006944444444444444
+    },
+    {
+      "label": "icl/('add_7', 0)",
+      "task": "add_7",
+      "seed": 0,
+      "n": 144,
+      "author_correct": 113,
+      "strict_correct": 113,
+      "prefix_only": 0,
+      "author_accuracy": 0.7847222222222222,
+      "strict_accuracy": 0.7847222222222222
+    },
+    {
+      "label": "add_7_astra_s0/train",
+      "task": "add_7",
+      "seed": 0,
+      "n": 144,
+      "author_correct": 144,
+      "strict_correct": 144,
+      "prefix_only": 0,
+      "author_accuracy": 1.0,
+      "strict_accuracy": 1.0
+    },
+    {
+      "label": "add_7_astra_s0/qa",
+      "task": "add_7",
+      "seed": 0,
+      "n": 144,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "add_7_astra_s0/arrow",
+      "task": "add_7",
+      "seed": 0,
+      "n": 144,
+      "author_correct": 1,
+      "strict_correct": 1,
+      "prefix_only": 0,
+      "author_accuracy": 0.006944444444444444,
+      "strict_accuracy": 0.006944444444444444
+    },
+    {
+      "label": "add_7_astra_s0/word_answer",
+      "task": "add_7",
+      "seed": 0,
+      "n": 144,
+      "author_correct": 1,
+      "strict_correct": 1,
+      "prefix_only": 0,
+      "author_accuracy": 0.006944444444444444,
+      "strict_accuracy": 0.006944444444444444
+    },
+    {
+      "label": "antonym_gemini150_s0/key_only/train",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 4,
+      "strict_correct": 4,
+      "prefix_only": 0,
+      "author_accuracy": 0.021052631578947368,
+      "strict_accuracy": 0.021052631578947368
+    },
+    {
+      "label": "antonym_gemini150_s0/key_only/qa",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 2,
+      "strict_correct": 2,
+      "prefix_only": 0,
+      "author_accuracy": 0.010526315789473684,
+      "strict_accuracy": 0.010526315789473684
+    },
+    {
+      "label": "antonym_gemini150_s0/key_only/arrow",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 2,
+      "strict_correct": 1,
+      "prefix_only": 1,
+      "author_accuracy": 0.010526315789473684,
+      "strict_accuracy": 0.005263157894736842
+    },
+    {
+      "label": "antonym_gemini150_s0/key_only/word_answer",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 2,
+      "strict_correct": 2,
+      "prefix_only": 0,
+      "author_accuracy": 0.010526315789473684,
+      "strict_accuracy": 0.010526315789473684
+    },
+    {
+      "label": "antonym_gemini150_s0/value_only/train",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 0,
+      "strict_correct": 0,
+      "prefix_only": 0,
+      "author_accuracy": 0.0,
+      "strict_accuracy": 0.0
+    },
+    {
+      "label": "antonym_gemini150_s0/value_only/qa",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 2,
+      "strict_correct": 2,
+      "prefix_only": 0,
+      "author_accuracy": 0.010526315789473684,
+      "strict_accuracy": 0.010526315789473684
+    },
+    {
+      "label": "antonym_gemini150_s0/value_only/arrow",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 2,
+      "strict_correct": 1,
+      "prefix_only": 1,
+      "author_accuracy": 0.010526315789473684,
+      "strict_accuracy": 0.005263157894736842
+    },
+    {
+      "label": "antonym_gemini150_s0/value_only/word_answer",
+      "task": "antonym",
+      "seed": 0,
+      "n": 190,
+      "author_correct": 2,
+      "strict_correct": 2,
+      "prefix_only": 0,
+      "author_accuracy": 0.010526315789473684,
+      "strict_accuracy": 0.010526315789473684
+    }
+  ],
+  "prefix_only_examples": [
+    {
+      "label": "base/('antonym', 0)/arrow",
+      "index": 65,
+      "input": "husband",
+      "answers": [
+        "wife"
+      ],
+      "normalized": "wife -> child"
+    },
+    {
+      "label": "antonym_gemini150_s0/arrow",
+      "index": 65,
+      "input": "husband",
+      "answers": [
+        "wife"
+      ],
+      "normalized": "wife -> child"
+    },
+    {
+      "label": "base/('capital', 2)/train",
+      "index": 1,
+      "input": "Vatican City",
+      "answers": [
+        "Vatican City"
+      ],
+      "normalized": "vatican city is a city in the italian"
+    },
+    {
+      "label": "base/('capital', 2)/qa",
+      "index": 91,
+      "input": "Luxembourg",
+      "answers": [
+        "Luxembourg"
+      ],
+      "normalized": "luxembourg is a country in europe. it"
+    },
+    {
+      "label": "base/('capital', 2)/arrow",
+      "index": 80,
+      "input": "Thailand",
+      "answers": [
+        "Bangkok"
+      ],
+      "normalized": "bangkok -> wat phra kaew ->"
+    },
+    {
+      "label": "base/('capital', 2)/arrow",
+      "index": 101,
+      "input": "Guatemala",
+      "answers": [
+        "Guatemala City"
+      ],
+      "normalized": "guatemala city -> guatemala city museum"
+    },
+    {
+      "label": "capital_fable_s2/train",
+      "index": 1,
+      "input": "Vatican City",
+      "answers": [
+        "Vatican City"
+      ],
+      "normalized": "vatican city is a city in the italian"
+    },
+    {
+      "label": "capital_fable_s2/train",
+      "index": 49,
+      "input": "Switzerland",
+      "answers": [
+        "Bern",
+        "Berne"
+      ],
+      "normalized": "bern, geneva, zurich, geneva"
+    },
+    {
+      "label": "capital_fable_s2/train",
+      "index": 91,
+      "input": "Luxembourg",
+      "answers": [
+        "Luxembourg"
+      ],
+      "normalized": "luxembourg is a country in europe"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 1,
+      "input": "Vatican City",
+      "answers": [
+        "Vatican City"
+      ],
+      "normalized": "vatican city is a city-state in the"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 5,
+      "input": "Norway",
+      "answers": [
+        "Oslo"
+      ],
+      "normalized": "oslo is the capital city of norway"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 7,
+      "input": "Spain",
+      "answers": [
+        "Madrid"
+      ],
+      "normalized": "madrid is the capital of spain. madrid"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 8,
+      "input": "United States",
+      "answers": [
+        "Washington",
+        "Washington, D.C.",
+        "Washington D.C."
+      ],
+      "normalized": "washington, d.c. is the capital"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 11,
+      "input": "Latvia",
+      "answers": [
+        "Riga"
+      ],
+      "normalized": "riga is the capital and largest city"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 12,
+      "input": "France",
+      "answers": [
+        "Paris"
+      ],
+      "normalized": "paris is the capital city of france"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 13,
+      "input": "Croatia",
+      "answers": [
+        "Zagreb"
+      ],
+      "normalized": "zagreb is the capital and largest city"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 14,
+      "input": "Sweden",
+      "answers": [
+        "Stockholm"
+      ],
+      "normalized": "stockholm is the capital and largest city of"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 16,
+      "input": "South Africa",
+      "answers": [
+        "Pretoria",
+        "Cape Town"
+      ],
+      "normalized": "cape town is the capital and largest city"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 19,
+      "input": "Cambodia",
+      "answers": [
+        "Phnom Penh"
+      ],
+      "normalized": "phnom penh is the capital of"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 20,
+      "input": "Iceland",
+      "answers": [
+        "Reykjavik"
+      ],
+      "normalized": "reykjavik is the capital and"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 21,
+      "input": "Malaysia",
+      "answers": [
+        "Kuala Lumpur"
+      ],
+      "normalized": "kuala lumpur is the capital city of malaysia"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 23,
+      "input": "Zambia",
+      "answers": [
+        "Lusaka"
+      ],
+      "normalized": "lusaka is the capital and largest"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 24,
+      "input": "Ukraine",
+      "answers": [
+        "Kyiv",
+        "Kiev"
+      ],
+      "normalized": "kiev is the capital and largest city of"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 27,
+      "input": "Monaco",
+      "answers": [
+        "Monaco"
+      ],
+      "normalized": "monaco is a sovereign state in the french"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 29,
+      "input": "Afghanistan",
+      "answers": [
+        "Kabul"
+      ],
+      "normalized": "kabul is the capital of afghanistan. it"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 31,
+      "input": "Lebanon",
+      "answers": [
+        "Beirut"
+      ],
+      "normalized": "beirut is the capital city of lebanon"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 34,
+      "input": "Ethiopia",
+      "answers": [
+        "Addis Ababa"
+      ],
+      "normalized": "addis ababa is the capital city"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 37,
+      "input": "Armenia",
+      "answers": [
+        "Yerevan"
+      ],
+      "normalized": "yerevan is the capital of armenia"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 38,
+      "input": "Malawi",
+      "answers": [
+        "Lilongwe"
+      ],
+      "normalized": "lilongwe is the capital city of"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 39,
+      "input": "Slovakia",
+      "answers": [
+        "Bratislava"
+      ],
+      "normalized": "bratislava is the capital and"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 42,
+      "input": "United Kingdom",
+      "answers": [
+        "London"
+      ],
+      "normalized": "london is the capital of the united kingdom"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 45,
+      "input": "Rwanda",
+      "answers": [
+        "Kigali"
+      ],
+      "normalized": "kigali is the capital and largest"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 46,
+      "input": "Guyana",
+      "answers": [
+        "Georgetown"
+      ],
+      "normalized": "georgetown is the capital of guyana"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 50,
+      "input": "Iran",
+      "answers": [
+        "Tehran"
+      ],
+      "normalized": "tehran is the capital of iran. tehran"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 54,
+      "input": "Kyrgyzstan",
+      "answers": [
+        "Bishkek"
+      ],
+      "normalized": "bishkek is the capital of ky"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 55,
+      "input": "Uzbekistan",
+      "answers": [
+        "Tashkent"
+      ],
+      "normalized": "tashkent is the capital of"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 56,
+      "input": "Zimbabwe",
+      "answers": [
+        "Harare"
+      ],
+      "normalized": "harare is the capital and largest city"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 62,
+      "input": "Lithuania",
+      "answers": [
+        "Vilnius"
+      ],
+      "normalized": "vilnius is the capital and largest"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 63,
+      "input": "Yemen",
+      "answers": [
+        "Sanaa",
+        "Sana'a"
+      ],
+      "normalized": "sana'a, the capital of yemen"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 66,
+      "input": "Romania",
+      "answers": [
+        "Bucharest"
+      ],
+      "normalized": "bucharest is the capital and largest city"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 67,
+      "input": "Bolivia",
+      "answers": [
+        "La Paz",
+        "Sucre"
+      ],
+      "normalized": "la paz is the capital and largest city"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 72,
+      "input": "San Marino",
+      "answers": [
+        "San Marino"
+      ],
+      "normalized": "san marino is a country in the italian"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 73,
+      "input": "Slovenia",
+      "answers": [
+        "Ljubljana"
+      ],
+      "normalized": "ljubljana is the capital"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 76,
+      "input": "Algeria",
+      "answers": [
+        "Algiers"
+      ],
+      "normalized": "algiers is the capital and largest city"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 77,
+      "input": "Mali",
+      "answers": [
+        "Bamako"
+      ],
+      "normalized": "bamako is the capital of mali"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 80,
+      "input": "Thailand",
+      "answers": [
+        "Bangkok"
+      ],
+      "normalized": "bangkok is the capital and largest city of"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 81,
+      "input": "Albania",
+      "answers": [
+        "Tirana"
+      ],
+      "normalized": "tirana is the capital and largest city"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 83,
+      "input": "Japan",
+      "answers": [
+        "Tokyo"
+      ],
+      "normalized": "tokyo is the capital of japan. tokyo"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 85,
+      "input": "Netherlands",
+      "answers": [
+        "Amsterdam"
+      ],
+      "normalized": "amsterdam is the capital city of the netherlands"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 89,
+      "input": "Jamaica",
+      "answers": [
+        "Kingston"
+      ],
+      "normalized": "kingston is the capital of jamaica. it"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 90,
+      "input": "Denmark",
+      "answers": [
+        "Copenhagen"
+      ],
+      "normalized": "copenhagen is the capital and largest city of"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 91,
+      "input": "Luxembourg",
+      "answers": [
+        "Luxembourg"
+      ],
+      "normalized": "luxembourg is a country in europe. it"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 92,
+      "input": "Ecuador",
+      "answers": [
+        "Quito"
+      ],
+      "normalized": "quito is the capital and largest city"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 93,
+      "input": "China",
+      "answers": [
+        "Beijing"
+      ],
+      "normalized": "beijing is the capital and largest city of"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 94,
+      "input": "El Salvador",
+      "answers": [
+        "San Salvador"
+      ],
+      "normalized": "san salvador is the capital city of el"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 100,
+      "input": "Bahrain",
+      "answers": [
+        "Manama"
+      ],
+      "normalized": "manama is bahrain's capital and largest"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 104,
+      "input": "Bahamas",
+      "answers": [
+        "Nassau"
+      ],
+      "normalized": "nassau is the capital city of the"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 105,
+      "input": "Egypt",
+      "answers": [
+        "Cairo"
+      ],
+      "normalized": "cairo is the capital of egypt. it"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 106,
+      "input": "Uganda",
+      "answers": [
+        "Kampala"
+      ],
+      "normalized": "kampala is the capital city of uganda"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 107,
+      "input": "Poland",
+      "answers": [
+        "Warsaw"
+      ],
+      "normalized": "warsaw is the capital and largest city of"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 108,
+      "input": "Finland",
+      "answers": [
+        "Helsinki"
+      ],
+      "normalized": "helsinki is the capital city of finland"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 109,
+      "input": "Ghana",
+      "answers": [
+        "Accra"
+      ],
+      "normalized": "accra is the capital city of ghana"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 110,
+      "input": "Venezuela",
+      "answers": [
+        "Caracas"
+      ],
+      "normalized": "caracas is the capital and largest city"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 111,
+      "input": "Bangladesh",
+      "answers": [
+        "Dhaka"
+      ],
+      "normalized": "dhaka is the capital city of bangladesh"
+    },
+    {
+      "label": "capital_fable_s2/qa",
+      "index": 112,
+      "input": "Vietnam",
+      "answers": [
+        "Hanoi"
+      ],
+      "normalized": "hanoi is the capital of vietnam"
+    },
+    {
+      "label": "capital_fable_s2/arrow",
+      "index": 13,
+      "input": "Croatia",
+      "answers": [
+        "Zagreb"
+      ],
+      "normalized": "zagreb -> university of zagreb"
+    },
+    {
+      "label": "capital_fable_s2/arrow",
+      "index": 21,
+      "input": "Malaysia",
+      "answers": [
+        "Kuala Lumpur"
+      ],
+      "normalized": "kuala lumpur -> kuala lumpur city hall"
+    },
+    {
+      "label": "capital_fable_s2/arrow",
+      "index": 78,
+      "input": "Czech Republic",
+      "answers": [
+        "Prague"
+      ],
+      "normalized": "prague -> prague castle -> prague castle museum"
+    },
+    {
+      "label": "capital_fable_s2/arrow",
+      "index": 80,
+      "input": "Thailand",
+      "answers": [
+        "Bangkok"
+      ],
+      "normalized": "bangkok -> wat phra kaew ->"
+    },
+    {
+      "label": "capital_fable_s2/arrow",
+      "index": 84,
+      "input": "Ireland",
+      "answers": [
+        "Dublin"
+      ],
+      "normalized": "dublin -> the university of dublin"
+    },
+    {
+      "label": "capital_fable_s2/arrow",
+      "index": 85,
+      "input": "Netherlands",
+      "answers": [
+        "Amsterdam"
+      ],
+      "normalized": "amsterdam -> the hague -> the hague central"
+    },
+    {
+      "label": "capital_fable_s2/arrow",
+      "index": 101,
+      "input": "Guatemala",
+      "answers": [
+        "Guatemala City"
+      ],
+      "normalized": "guatemala city -> guatemala city museum"
+    },
+    {
+      "label": "capital_fable_s2/arrow",
+      "index": 103,
+      "input": "Kenya",
+      "answers": [
+        "Nairobi"
+      ],
+      "normalized": "nairobi -> nairobi national park"
+    },
+    {
+      "label": "antonym_gemini150_s0/key_only/arrow",
+      "index": 65,
+      "input": "husband",
+      "answers": [
+        "wife"
+      ],
+      "normalized": "wife -> child"
+    },
+    {
+      "label": "antonym_gemini150_s0/value_only/arrow",
+      "index": 65,
+      "input": "husband",
+      "answers": [
+        "wife"
+      ],
+      "normalized": "wife -> child"
+    }
+  ],
+  "author_alignment": [
+    {
+      "run": "antonym_gemini150_s0",
+      "changed_words": 34944,
+      "differences": {
+        "base_accuracy": 0.0,
+        "edited_accuracy": 0.0,
+        "ICL_first_order_accuracy": 0.0,
+        "baseline_perplexity": 0.0,
+        "perplexity": 0.0
+      },
+      "strict_train_accuracy": 0.9052631578947369,
+      "perplexity": 17.34567642211914
+    },
+    {
+      "run": "capital_fable_s2",
+      "changed_words": 2688,
+      "differences": {
+        "base_accuracy": 0.0,
+        "edited_accuracy": 0.0,
+        "ICL_first_order_accuracy": 0.0,
+        "baseline_perplexity": 0.0,
+        "perplexity": 0.0
+      },
+      "strict_train_accuracy": 0.8771929824561403,
+      "perplexity": 17.370615005493164
+    },
+    {
+      "run": "past_tense_fable_p50",
+      "changed_words": 8959,
+      "differences": {
+        "base_accuracy": 0.0,
+        "edited_accuracy": 0.0,
+        "ICL_first_order_accuracy": 0.0,
+        "baseline_perplexity": 0.0,
+        "perplexity": 0.0
+      },
+      "strict_train_accuracy": 0.9274193548387096,
+      "perplexity": 17.44204330444336
+    },
+    {
+      "run": "past_tense_astra_s0",
+      "changed_words": 4358140,
+      "differences": {
+        "base_accuracy": 0.0,
+        "edited_accuracy": 0.0,
+        "ICL_first_order_accuracy": 0.0,
+        "baseline_perplexity": 0.0,
+        "perplexity": 0.0
+      },
+      "strict_train_accuracy": 0.9274193548387096,
+      "perplexity": 17.343149185180664
+    },
+    {
+      "run": "en_fr_opus_s0",
+      "changed_words": 1788,
+      "differences": {
+        "base_accuracy": 0.0,
+        "edited_accuracy": 0.0,
+        "ICL_first_order_accuracy": 0.0,
+        "baseline_perplexity": 0.0,
+        "perplexity": 3.814697265625e-06
+      },
+      "strict_train_accuracy": 0.8372093023255814,
+      "perplexity": 17.34260368347168
+    },
+    {
+      "run": "times_2_opus_s0",
+      "changed_words": 43008,
+      "differences": {
+        "base_accuracy": 0.0,
+        "edited_accuracy": 0.0,
+        "ICL_first_order_accuracy": 0.0,
+        "baseline_perplexity": 0.0,
+        "perplexity": 3.814697265625e-06
+      },
+      "strict_train_accuracy": 0.965034965034965,
+      "perplexity": 17.3356990814209
+    },
+    {
+      "run": "add_7_astra_s0",
+      "changed_words": 29567,
+      "differences": {
+        "base_accuracy": 0.0,
+        "edited_accuracy": 0.0,
+        "ICL_first_order_accuracy": 0.0,
+        "baseline_perplexity": 0.0,
+        "perplexity": 0.0
+      },
+      "strict_train_accuracy": 1.0,
+      "perplexity": 18.12472152709961
+    }
+  ],
+  "all35_author_comparison_values_exactly_equal": false,
+  "rollback_receipts_checked": 9,
+  "total_parameter_write_events": 4514038,
+  "full_parameter_digest_receipts_equal": true,
+  "forward_counter": 2307,
+  "generation_forward_upper_bound": 2067,
+  "fixed_perplexity_forward_count": 240,
+  "scope": "Independent text correctness from raw generations and pinned tasks. Receipt consistency only for GPU parameter rollback and perplexity; no new GPU parameter rehash or perplexity execution.",
+  "new_model_calls": 0,
+  "new_parameter_edits": 0,
+  "new_optimizer_updates": 0,
+  "CPU_seconds": 0.23667013799999997,
+  "wall_seconds": 0.24123028100075317
+}

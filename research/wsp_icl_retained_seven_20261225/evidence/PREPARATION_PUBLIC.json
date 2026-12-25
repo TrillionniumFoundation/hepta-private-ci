@@ -1,0 +1,177 @@
+{
+  "schema": "hepta-icl-public-preparation-v1",
+  "completed": true,
+  "science_submissions": 1,
+  "private_Hepta_inputs": false,
+  "download_failures": [],
+  "total_wall_seconds": 240.57608394500005,
+  "base_environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130",
+    "CUDA_version": "13.0",
+    "CUDA_available": true,
+    "accelerator": "Tesla T4"
+  },
+  "dependency_closure": [
+    {
+      "package": "transformers",
+      "requires": "filelock",
+      "version": "3.20.0"
+    },
+    {
+      "package": "transformers",
+      "requires": "huggingface-hub<1.0,>=0.34.0",
+      "version": "0.36.0"
+    },
+    {
+      "package": "transformers",
+      "requires": "numpy>=1.17",
+      "version": "2.4.6"
+    },
+    {
+      "package": "transformers",
+      "requires": "packaging>=20.0",
+      "version": "25.0"
+    },
+    {
+      "package": "transformers",
+      "requires": "pyyaml>=5.1",
+      "version": "6.0.3"
+    },
+    {
+      "package": "transformers",
+      "requires": "regex!=2019.12.17",
+      "version": "2025.11.3"
+    },
+    {
+      "package": "transformers",
+      "requires": "requests",
+      "version": "2.32.5"
+    },
+    {
+      "package": "transformers",
+      "requires": "tokenizers<=0.23.0,>=0.22.0",
+      "version": "0.22.1"
+    },
+    {
+      "package": "transformers",
+      "requires": "safetensors>=0.4.3",
+      "version": "0.7.0"
+    },
+    {
+      "package": "transformers",
+      "requires": "tqdm>=4.27",
+      "version": "4.67.1"
+    },
+    {
+      "package": "tokenizers",
+      "requires": "huggingface-hub>=0.16.4,<2.0",
+      "version": "0.36.0"
+    },
+    {
+      "package": "huggingface-hub",
+      "requires": "filelock",
+      "version": "3.20.0"
+    },
+    {
+      "package": "huggingface-hub",
+      "requires": "fsspec>=2023.5.0",
+      "version": "2025.10.0"
+    },
+    {
+      "package": "huggingface-hub",
+      "requires": "packaging>=20.9",
+      "version": "25.0"
+    },
+    {
+      "package": "huggingface-hub",
+      "requires": "pyyaml>=5.1",
+      "version": "6.0.3"
+    },
+    {
+      "package": "huggingface-hub",
+      "requires": "requests",
+      "version": "2.32.5"
+    },
+    {
+      "package": "huggingface-hub",
+      "requires": "tqdm>=4.42.1",
+      "version": "4.67.1"
+    },
+    {
+      "package": "huggingface-hub",
+      "requires": "typing-extensions>=3.7.4.3",
+      "version": "4.15.0"
+    },
+    {
+      "package": "huggingface-hub",
+      "requires": "hf-xet<2.0.0,>=1.1.3; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"arm64\" or platform_machine == \"aarch64\"",
+      "version": "1.2.0"
+    },
+    {
+      "package": "requests",
+      "requires": "charset_normalizer<4,>=2",
+      "version": "3.4.4"
+    },
+    {
+      "package": "requests",
+      "requires": "idna<4,>=2.5",
+      "version": "3.11"
+    },
+    {
+      "package": "requests",
+      "requires": "urllib3<3,>=1.21.1",
+      "version": "2.5.0"
+    },
+    {
+      "package": "requests",
+      "requires": "certifi>=2017.4.17",
+      "version": "2025.11.12"
+    }
+  ],
+  "dependency_install_wall_seconds": 13.393119304000038,
+  "preparation_wall_seconds": 37.925654785000006,
+  "science_wall_limit_at_launch_seconds": 480,
+  "science_exit_code": 0,
+  "science_summary": {
+    "schema": "hepta-icl-retained-seven-replay-v1",
+    "completed": true,
+    "counts": {
+      "full_parameter_digest_passes": 2,
+      "forward_attempts": 2307,
+      "forward_sequence_rows": 61125,
+      "forward_input_token_slots": 374119,
+      "forward_completions": 2307,
+      "perplexity_evaluations": 10,
+      "generation_evaluation_attempts": 66,
+      "generation_evaluation_completions": 66,
+      "generation_scored_rows": 9612,
+      "parameter_write_tensor_attempts": 99,
+      "parameter_write_word_attempts": 4514038,
+      "parameter_write_tensors": 99,
+      "parameter_write_words": 4514038,
+      "restored_parameter_words": 4514038,
+      "bitwise_edit_rollbacks": 9
+    },
+    "CPU_seconds": 192.11694965799998,
+    "wall_seconds": 198.95890565900004,
+    "peak_RSS_KiB": 4647348,
+    "error_type": null,
+    "error": null,
+    "mismatches": [],
+    "full_parameter_rollback": true,
+    "result_sha256": "a72a3d288c10a27d1e00575003ddd65191913c7f0159f913a3353cb044a30c05",
+    "new_editor_calls": 0,
+    "gradient_updates": 0,
+    "completed_runs": 7
+  },
+  "preparation_process_CPU_seconds": 10.052239984,
+  "all_child_CPU_seconds": 208.085897,
+  "preparation_peak_RSS_KiB": 531052,
+  "original_receipt_sha256": "16f7aac4e4877134bb0c4b16734d893dcd3e4f9ccf6670c8bc37d211680f0467",
+  "original_receipt_bytes": 25905,
+  "downloaded_file_count": 46,
+  "downloaded_bytes_sum": 1089387656,
+  "scope": "Public metadata projection; no raw weights or dataset bytes"
+}
