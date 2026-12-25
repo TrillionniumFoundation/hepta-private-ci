@@ -115,6 +115,9 @@ JOINT_GENERATION_SOURCE_SEALS_INDEX = (
     "qa/repository-consolidation/20261126/joint-generation-source-seals/raw-evidence-storage.json"
 )
 INDEX_SHA256 = {
+    "qa/repository-consolidation/formatter-companion-source-v1/raw-evidence-storage.json": (
+        "2a66ce2ff8904abcac635b9437bede2162af4cfc3bee09267a70d8820773690c"
+    ),
     "qa/repository-consolidation/20261127/historical-caller-source-views/raw-evidence-storage.json": (
         "8cf0829b64c4f1314ae57ea08d80dfa0fdc7f9ce557bd8f73e74d982c8cbf577"
     ),

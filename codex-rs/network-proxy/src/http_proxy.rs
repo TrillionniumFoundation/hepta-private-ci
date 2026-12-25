@@ -1252,7 +1252,12 @@ mod tests {
             policy.set_allowed_domains(vec!["example.com".to_string()]);
             policy
         };
-        let state = Arc::new(network_proxy_state_with_example_dns(policy));
+        let mut state = network_proxy_state_with_example_dns(policy);
+        state.set_dns_lookup_for_test(|host, port| {
+            assert_eq!((host, port), ("example.com", 443));
+            Ok(vec![([8, 8, 8, 8], port).into()])
+        });
+        let state = Arc::new(state);
         state.set_network_mode(NetworkMode::Limited).await.unwrap();
 
         let req = Request::builder()
@@ -1305,9 +1310,12 @@ mod tests {
 
     #[tokio::test]
     async fn http_connect_accept_passes_environment_id_to_decider() {
-        let state = Arc::new(network_proxy_state_with_example_dns(
-            NetworkProxyConfig::default(),
-        ));
+        let mut state = network_proxy_state_with_example_dns(NetworkProxyConfig::default());
+        state.set_dns_lookup_for_test(|host, port| {
+            assert_eq!((host, port), ("example.com", 443));
+            Ok(vec![([8, 8, 8, 8], port).into()])
+        });
+        let state = Arc::new(state);
         let seen_environment_id = Arc::new(Mutex::new(None));
         let decider: Arc<dyn NetworkPolicyDecider> = Arc::new({
             let seen_environment_id = seen_environment_id.clone();

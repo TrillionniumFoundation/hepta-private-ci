@@ -1229,7 +1229,8 @@ async fn lineage_mutation_is_principal_scoped_with_security_revocation_exception
             /*sequence*/ 1
         )
         .await,
-        Err(EvidenceError::InvalidRecord(_))
+        Err(EvidenceError::InvalidRecord(message))
+            if message == "qualification predecessor evidence cannot be corrected or revoked by another principal or role"
     ));
 
     let forged_revocation = lineage(
@@ -1249,7 +1250,8 @@ async fn lineage_mutation_is_principal_scoped_with_security_revocation_exception
             /*sequence*/ 1
         )
         .await,
-        Err(EvidenceError::InvalidRecord(_))
+        Err(EvidenceError::InvalidRecord(message))
+            if message == "qualification predecessor evidence cannot be corrected or revoked by another principal or role"
     ));
 
     let (security, security_key) = issuer("principal:lineage-security", /*seed*/ 24);

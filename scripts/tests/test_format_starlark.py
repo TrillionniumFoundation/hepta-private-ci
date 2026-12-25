@@ -58,6 +58,11 @@ class StarlarkSelectionTests(unittest.TestCase):
             destination = self.root / relative
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / relative, destination)
+        support = load_formatter(
+            ROOT / "scripts/format_test_support.py", "format_archive_support"
+        )
+        self.addCleanup(sys.modules.pop, "format_archive_support", None)
+        support.copy_formatter_archive_fixture(self.original, self.root)
         self.formatter = load_formatter(
             self.root / "scripts/format.py", "format_subject"
         )

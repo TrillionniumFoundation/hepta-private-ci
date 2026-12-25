@@ -21,8 +21,11 @@ sys.modules[SPEC.name] = PROOF
 SPEC.loader.exec_module(PROOF)
 PREFIX = "codex-rs/hepta-intelligence-eval/src/"
 OWNER = PREFIX + "fenced_holdout.rs"
-EXECUTION = PREFIX + "product_execution.rs"
-RELEASE = PREFIX + "product_holdout_release.rs"
+SOURCE_OWNER = PREFIX + "fenced_holdout_source16d.rs"
+CURRENT_EXECUTION = PREFIX + "product_execution.rs"
+CURRENT_RELEASE = PREFIX + "product_holdout_release.rs"
+EXECUTION = PREFIX + "product_source16d_v1/product_execution.rs"
+RELEASE = PREFIX + "product_source16d_v1/product_holdout_release.rs"
 REPLAY = PREFIX + "fenced_holdout_file_replay.rs"
 RAW_ID = "product_original_holdout_consumption_read"
 EXECUTION_ID = "product_original_holdout_execution_read"
@@ -83,10 +86,24 @@ class CurrentHoldoutErrorLatchSourceClosureTests(unittest.TestCase):
         self.assertEqual(source.count(original), 1, original)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            # The Source extension is a live file of the existing owner guard.
+            # Keep the registered guard unchanged, including every live binding.
+            row = self.rows[OWNER if path == SOURCE_OWNER else path]
+            fixture_paths = {row["path"]}
+            for guard in (row, *row.get("additional_guards", ())):
+                successor = guard.get("guard_successor")
+                if successor is None:
+                    fixture_paths.add(guard["path"])
+                else:
+                    fixture_paths.update(item["path"] for item in successor["live"])
+            self.assertIn(path, fixture_paths)
+            for relative in sorted(fixture_paths):
+                fixture = root / relative
+                fixture.parent.mkdir(parents=True, exist_ok=True)
+                fixture.write_bytes((ROOT / relative).read_bytes())
             target = root / path
-            target.parent.mkdir(parents=True)
             target.write_text(source)
-            manifest = {"protected_file": [self.rows[path]]}
+            manifest = {"protected_file": [row]}
             PROOF._verify_protected_files(root, manifest)
             target.write_text(
                 source.replace(original, changed, 1)
@@ -116,13 +133,13 @@ class CurrentHoldoutErrorLatchSourceClosureTests(unittest.TestCase):
             RAW_LATCH.replace("return Err", "let ignored = Err"),
         ):
             with self.subTest(replacement=changed):
-                self.rejects(OWNER, RAW_LATCH, changed)
+                self.rejects(SOURCE_OWNER, RAW_LATCH, changed)
         current = "let current = match self.store.load(self.binding)"
-        source = (ROOT / OWNER).read_text()
+        source = (ROOT / SOURCE_OWNER).read_text()
         start = source.index(RAW_LATCH)
         end = source.index(current, start) + len(current)
         span = source[start:end]
-        self.rejects(OWNER, span, current + "\n        " + RAW_LATCH)
+        self.rejects(SOURCE_OWNER, span, current + "\n        " + RAW_LATCH)
 
     def test_indeterminate_read_latches_original_store_error_before_return(self):
         for changed in (
@@ -132,15 +149,15 @@ class CurrentHoldoutErrorLatchSourceClosureTests(unittest.TestCase):
             "self.poisoned = true;",
         ):
             with self.subTest(replacement=changed):
-                self.rejects(OWNER, LATCH_ASSIGNMENT, changed)
+                self.rejects(SOURCE_OWNER, LATCH_ASSIGNMENT, changed)
         self.rejects(
-            OWNER,
+            SOURCE_OWNER,
             STORE_UNCERTAIN,
             "return Err(FencedHoldoutError::Indeterminate);",
         )
         span = LATCH_ASSIGNMENT + "\n                " + STORE_UNCERTAIN
         self.rejects(
-            OWNER, span, STORE_UNCERTAIN + "\n                " + LATCH_ASSIGNMENT
+            SOURCE_OWNER, span, STORE_UNCERTAIN + "\n                " + LATCH_ASSIGNMENT
         )
 
     def test_latch_cannot_be_exported_or_reset_on_a_live_owner(self):
@@ -158,7 +175,7 @@ class CurrentHoldoutErrorLatchSourceClosureTests(unittest.TestCase):
             "self.read_error.replace(FinalHoldoutCasStoreError::Rejected);",
         ):
             with self.subTest(reset=reset):
-                self.rejects(OWNER, RAW_LATCH, reset + "\n        " + RAW_LATCH)
+                self.rejects(SOURCE_OWNER, RAW_LATCH, reset + "\n        " + RAW_LATCH)
 
     def test_consumption_rejects_uncertainty_before_candidate_or_cas(self):
         for changed in (
@@ -168,10 +185,10 @@ class CurrentHoldoutErrorLatchSourceClosureTests(unittest.TestCase):
             CONSUME_LATCH.replace("return Err", "let ignored = Err"),
         ):
             with self.subTest(replacement=changed):
-                self.rejects(OWNER, CONSUME_LATCH, changed)
+                self.rejects(SOURCE_OWNER, CONSUME_LATCH, changed)
         candidate = "let mut candidate = self.journal.clone();"
         span = CONSUME_LATCH + "\n        " + candidate
-        self.rejects(OWNER, span, candidate + "\n        " + CONSUME_LATCH)
+        self.rejects(SOURCE_OWNER, span, candidate + "\n        " + CONSUME_LATCH)
 
     def test_poison_observation_includes_latched_read_uncertainty(self):
         expression = "\n        self.poisoned || self.read_error.is_some()\n"
@@ -185,7 +202,7 @@ class CurrentHoldoutErrorLatchSourceClosureTests(unittest.TestCase):
 
     def test_execution_wrapper_is_private_and_keeps_same_owner_plan_and_refusal(self):
         self.rejects(
-            OWNER,
+            SOURCE_OWNER,
             "pub(crate) fn read_consumption_for_execution(",
             "pub fn read_consumption_for_execution(",
         )
@@ -206,41 +223,100 @@ class CurrentHoldoutErrorLatchSourceClosureTests(unittest.TestCase):
             "if false {\n" + EXECUTION_MATCH + "\n}",
         ):
             with self.subTest(replacement=changed):
-                self.rejects(OWNER, EXECUTION_MATCH, changed)
+                self.rejects(SOURCE_OWNER, EXECUTION_MATCH, changed)
 
     def test_diagnostics_stay_internal_while_release_and_execution_use_fenced_reads(self):
-        expected = {RAW_ID: (), EXECUTION_ID: (EXECUTION, RELEASE)}
-        paths = (OWNER, RELEASE, EXECUTION, PREFIX + "product_runner.rs")
+        expected = {
+            RAW_ID: (SOURCE_OWNER,),
+            EXECUTION_ID: (
+                CURRENT_EXECUTION, CURRENT_RELEASE, EXECUTION, RELEASE
+            ),
+        }
+        definitions = {RAW_ID: OWNER, EXECUTION_ID: SOURCE_OWNER}
+        paths = (
+            OWNER, SOURCE_OWNER, CURRENT_RELEASE, CURRENT_EXECUTION,
+            RELEASE, EXECUTION, PREFIX + "product_runner.rs",
+        )
         sources = {
             path: PROOF._strip_cfg_test_items(
                 PROOF._strip_rust_non_code((ROOT / path).read_text())
             )
             for path in paths
         }
+        # The production verifier uses the real module graph for these
+        # cross-module owners. Build that same index over the complete Eval src
+        # closure, while keeping this fixture's original bounded caller census.
+        raw_sources = {
+            path.relative_to(ROOT).as_posix(): path.read_text()
+            for path in PROOF._source_files(ROOT, (PREFIX,))
+        }
+
+        def nominal_model(raw):
+            lexical = {
+                path: PROOF._strip_rust_non_code(text)
+                for path, text in raw.items()
+            }
+            code = {
+                path: PROOF._strip_cfg_test_items(text)
+                for path, text in lexical.items()
+            }
+            return PROOF._build_nominal_index(ROOT, code, raw, lexical)
+
+        model = nominal_model(raw_sources)
         for identifier, callers in expected.items():
             boundary = self.boundaries[identifier]
             with self.subTest(boundary=identifier):
                 self.assertEqual(boundary.product_callers, callers)
                 self.assertEqual(boundary.receiver_type, "FencedFinalHoldoutOwnerV1")
-                self.assertEqual(boundary.definition_path, OWNER)
-                PROOF._verify_boundary(ROOT, boundary, sources, ())
+                self.assertEqual(boundary.definition_path, definitions[identifier])
+                PROOF._verify_boundary(ROOT, boundary, sources, (), nominal_index=model)
                 # Both directions matter: removing a real caller and inventing
                 # a caller for a closed boundary must be rejected.
                 invalid_callers = () if callers else (RELEASE,)
                 mismatch = "unexpected" if callers else "missing"
                 with self.assertRaisesRegex(PROOF.VerificationFailure, mismatch):
                     PROOF._verify_boundary(
-                        ROOT, replace(boundary, product_callers=invalid_callers), sources, ()
+                        ROOT, replace(boundary, product_callers=invalid_callers), sources, (),
+                        nominal_index=model
                     )
+                if identifier == RAW_ID:
+                    # Preserve the original empty-caller negative control as an
+                    # isolated source census; it grants no production caller.
+                    closed_sources = {
+                        path: code for path, code in sources.items()
+                        if path not in callers
+                    }
+                    closed_boundary = replace(boundary, product_callers=())
+                    PROOF._verify_boundary(ROOT, closed_boundary, closed_sources, (), nominal_index=model)
+                    with self.assertRaisesRegex(PROOF.VerificationFailure, "missing"):
+                        PROOF._verify_boundary(
+                            ROOT,
+                            replace(closed_boundary, product_callers=(RELEASE,)),
+                            closed_sources,
+                            (),
+                            nominal_index=model,
+                        )
                 injected = dict(sources)
                 injected[PREFIX + "unregistered_holdout_read.rs"] = (
-                    "fn bypass<S: FinalHoldoutCasStoreV1>(owner: &mut FencedFinalHoldoutOwnerV1<S>, "
+                    "use crate::{FinalHoldoutCasStoreV1, FencedFinalHoldoutOwnerV1, "
+                    "CrossFoldPlanReceiptV1};\n"
+                    + "fn bypass<S: FinalHoldoutCasStoreV1>(owner: &mut FencedFinalHoldoutOwnerV1<S>, "
                     "plan: &CrossFoldPlanReceiptV1) { "
                     + boundary.symbol
                     + "(owner, plan); }"
                 )
+                injected_raw = dict(raw_sources)
+                injected_raw[PREFIX + "unregistered_holdout_read.rs"] = injected[
+                    PREFIX + "unregistered_holdout_read.rs"
+                ]
+                # Only the negative fixture adds this module in memory. The
+                # original repository and its caller permissions remain intact.
+                injected_raw[PREFIX + "lib.rs"] += "\nmod unregistered_holdout_read;\n"
+                injected_model = nominal_model(injected_raw)
                 with self.assertRaisesRegex(PROOF.VerificationFailure, "unexpected"):
-                    PROOF._verify_boundary(ROOT, boundary, injected, ())
+                    PROOF._verify_boundary(
+                        ROOT, boundary, injected, (), nominal_index=injected_model
+                    )
 
     def test_all_three_execution_observations_use_the_fenced_execution_entry(self):
         source = (ROOT / EXECUTION).read_text()

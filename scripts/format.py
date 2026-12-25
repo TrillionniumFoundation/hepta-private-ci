@@ -412,6 +412,10 @@ def verified_original_evidence_paths() -> frozenset[str]:
             raise ValueError(
                 f"cannot verify original evidence {relative!r}: {error}"
             ) from error
+
+    retained = runpy.run_path(str(Path(__file__).with_name("hepta_retained_rust.py")))
+    preformat = None if archived is None else archived.get(retained["PREFORMAT"])
+    retained["verify_companion_storage"](root, preformat)
     return frozenset(ORIGINAL_EVIDENCE_FILES)
 
 
@@ -1015,6 +1019,24 @@ def rust_file_command(
     source = (REPO_ROOT / path).resolve()
     if not source.is_relative_to(REPO_ROOT.resolve()):
         raise ValueError("Rust formatting source escapes repository")
+    if path in {
+        "qualification/hcsn_training/native_fixture.rs",
+        "qualification/hcsn_training/supervisor_fixture.rs",
+    }:
+        helper = Path(__file__).with_name("hepta_retained_rust.py")
+        retained = runpy.run_path(str(helper))
+        retained["verify_historical_fixture"](REPO_ROOT, path)
+        return Command(
+            (
+                sys.executable,
+                str(helper),
+                "--root",
+                str(REPO_ROOT),
+                "--historical-fixture",
+                str(REPO_ROOT / path),
+            ),
+            REPO_ROOT,
+        )
     manifest = next(
         (
             parent / "Cargo.toml"
