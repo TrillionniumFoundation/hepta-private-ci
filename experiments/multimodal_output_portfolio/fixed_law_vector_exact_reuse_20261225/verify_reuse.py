@@ -37,6 +37,7 @@ def main(args):
               "source_commit": args.source_commit, "execution": execution.key,
               "training": 0, "private_inputs": 0, "old_fourteen_case_suite_runs": 0}
     journal = None
+    ref = None
     try:
         from reuse_dependencies import reference
         ref = reference()
@@ -84,7 +85,7 @@ def main(args):
             journal.emit("qualification_failed", error=repr(error))
     finally:
         result["wall_seconds"] = time.perf_counter() - started
-        (args.output / "RESULT.json").write_text(json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n")
+        (args.output / "RESULT.json").write_text(json.dumps(result if ref is None else ref.recording.plain(result), sort_keys=True, indent=2, allow_nan=False) + "\n")
         files = {str(p.relative_to(args.output)): {"bytes": p.stat().st_size,
                  "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
                  for p in sorted(args.output.rglob("*")) if p.is_file()}

@@ -1,0 +1,106 @@
+{
+  "ownership": {
+    "nominal_zero_child": {
+      "bounds": [
+        "3/4"
+      ],
+      "law_ids": [
+        "l1"
+      ],
+      "model_id": "5caa9f753bd898c323dd52fd4c2d609b6d5ba0000926216ff8bbc34024a6c3c7",
+      "node": "p",
+      "nominal_utility": 0.07192051811294523,
+      "nominal_zero_extension": true,
+      "record": 5,
+      "remaining_work": 2
+    },
+    "omitted_baseline_ordinal": 31,
+    "reassembled": {
+      "bounds": [
+        "1/2"
+      ],
+      "law_ids": [
+        "l0"
+      ],
+      "model_id": "ae0fcbf998b1edc82a114e635950979d71bec27db93a872bbd40b9afe77d58fa",
+      "node": "r",
+      "nominal_utility": 0.1457729409529435,
+      "nominal_zero_extension": false,
+      "record": 19,
+      "remaining_work": 3
+    },
+    "refusal_count": 14,
+    "refusals": [
+      {
+        "error": "ValueError('A complete root baseline from this exact compilation is required')",
+        "name": "foreign_baseline"
+      },
+      {
+        "error": "ValueError('The baseline must be a complete root witness from this exact compilation')",
+        "name": "copied_record"
+      },
+      {
+        "error": "ValueError('An issued completed exact-reuse owner is required')",
+        "name": "copied_owner"
+      },
+      {
+        "error": "ValueError('An issued selection of this exact compiled model and history is required')",
+        "name": "copied_selection"
+      },
+      {
+        "error": "ValueError('An issued selection of this exact compiled model and history is required')",
+        "name": "foreign_selection"
+      },
+      {
+        "error": "ValueError('A replacement must originate from this exact parent/event promise')",
+        "name": "different_parent"
+      },
+      {
+        "error": "ValueError('A replacement must originate from this exact parent/event promise')",
+        "name": "wrong_event"
+      },
+      {
+        "error": "ValueError('Only the actual public binary event is accepted')",
+        "name": "bool_event"
+      },
+      {
+        "error": "LawViolation('The observation is impossible under every still-active fixed law')",
+        "name": "impossible_event"
+      },
+      {
+        "error": "ValueError('A stopped witness has no continuation')",
+        "name": "event_after_stop"
+      },
+      {
+        "error": "ValueError('Root promises cannot omit or reorder a declared law')",
+        "name": "missing_root_law"
+      },
+      {
+        "error": "ValueError('Root promises cannot omit or reorder a declared law')",
+        "name": "root_law_order"
+      },
+      {
+        "error": "ValueError('A selection cannot expand its compiled hard work class')",
+        "name": "larger_work_class"
+      },
+      {
+        "error": "ValueError('An issued selection of this exact compiled model and history is required')",
+        "name": "reset_child_promise"
+      }
+    ],
+    "replanned": {
+      "bounds": [
+        "1/2"
+      ],
+      "law_ids": [
+        "l0"
+      ],
+      "model_id": "ae0fcbf998b1edc82a114e635950979d71bec27db93a872bbd40b9afe77d58fa",
+      "node": "m",
+      "nominal_utility": 0.15892401997441172,
+      "nominal_zero_extension": false,
+      "record": 4,
+      "remaining_work": 2
+    }
+  }
+}
