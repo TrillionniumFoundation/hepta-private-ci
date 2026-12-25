@@ -7,10 +7,12 @@
 | `looped_replay/` | Colab 官方 LoopedWSP 权重、循环消融、独立 BFS | 已写权重的机制复现 |
 | `ndu_budget_lp/` | 276 阈值三预算占用流、精确策略验证与上界 | 固定 396 节点来源世界 |
 | `root_coin_math/` | 9 概率表示、16 格点组合、K/K+1 精确边界 | 固定根混合和续行策略 |
+| `continuation159_fixed_decoder/` | 正概率终端状态给出固定解码冲突 | 原 159 continuation 合同无法实现指定新目标 |
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
 组合可能意外向上舍入而超预算。新策略 primary J 优于旧 support_safe，但 secondary J
-更差，完整保留该负面结果。新的求解域尚不能等同于原 159 参数网络。
+更差，完整保留该负面结果。新的求解域尚不能等同于原 159 参数网络。新检查进一步
+证明旧固定终端解码合同阻止该指定策略落入原 159 类；这不等于所有 159 策略都无效。
 
 本轮实际 Pocket4 读取于 2026-12-25 08:36:47 EST：trainer service 活跃，调度器
 0 RUNNING、114 COMPLETED、2 FAILED；当时捕获段 187 FAILURE、0 QUOTE。
