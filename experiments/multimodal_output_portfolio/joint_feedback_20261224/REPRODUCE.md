@@ -678,3 +678,16 @@ python3 bounded_live.py "$DEBIT"
 python3 bounded_eval.py
 python3 verify_bounded.py
 ~~~
+
+## 32　独立英文
+
+使用第 31 节的 Python 环境、CREMA 源码索引及外部算子依赖。另将 [EWT r2.16](https://github.com/UniversalDependencies/UD_English-EWT/tree/r2.16) 三个原版 en_ewt-ud-*.conllu 文件置于私有 EWT_ROOT 下，将该绝对路径导出为环境变量。目录还将写入本地模型与预测，避免与源码同目录。文件对象和切分统计随 ewt-data.json 固定。单独运行 verify_ewt 只需标准库。拟合记录含机器时间，重跑须顺序刷新下游文件。
+
+~~~
+python3 ewt_data.py
+python3 test_ewt.py
+python3 ewt_count.py
+python3 ewt_fit.py
+python3 ewt_eval.py
+python3 verify_ewt.py
+~~~
