@@ -582,6 +582,7 @@ async fn turn_start_forwards_client_metadata_to_responses_websocket_request_body
     assert_eq!(warmup["generate"].as_bool(), Some(false));
     assert_eq!(request["type"].as_str(), Some("response.create"));
     assert_eq!(websocket_server.handshakes().len(), 2);
+    assert!(request.get("previous_response_id").is_none());
     assert!(request["previous_response_id"].is_null());
 
     let metadata = request["client_metadata"]["x-codex-turn-metadata"]

@@ -256,3 +256,7 @@ impl Drop for ControlSocketFileGuard {
         }
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "unix_socket_peer_tests.rs"]
+mod peer_auth_tests;
