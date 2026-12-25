@@ -1,0 +1,141 @@
+--- a/run_native35.py
++++ b/run_native35.py
+@@ -1,4 +1,4 @@
+-"""Native35: independent unit29 and CLI6, unchanged original Owner and offline Cargo."""
++"""Native35 resume: one fixture repair, then the original unit29 and separate CLI6."""
+ from pathlib import Path
+ from hashlib import sha256
+ import importlib
+@@ -10,14 +10,15 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v3")
++SOURCE = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v4")
+ OLD_SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+ TREE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1")
+ TARGET = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1")
+ CACHE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home")
+ PROFILE = Path("/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json")
+-UNIT_OUTPUT = ROOT / "unit29_v3"
+-CLI_OUTPUT = ROOT / "cli6_v3"
++UNIT_OUTPUT = ROOT / "unit29_v4"
++CLI_OUTPUT = ROOT / "cli6_v4"
++FAILED_OUTPUT = ROOT / "unit29_v3"
+ V16_OUTPUT = OLD_SOURCE.parent / "validation_run_v1"
+ C01_OUTPUT = Path("/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1/probe_run_v1")
+ REMAINING_OUTPUT = Path("/home/qian-qi/.cache/ndu-worker-v16-remaining33-282018167c22-v1/run_v1")
+@@ -86,6 +87,14 @@
+     "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/empty_git_config": {
+         "bytes": 0,
+         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v3/RESULT.json": {
++        "bytes": 1299038,
++        "sha256": "7cb64657a23f91ed972d8d90987e0510084a275d2cf38f8bb4f168b9f9d53f80"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v3/SOURCE_TREE.json": {
++        "bytes": 1788354,
++        "sha256": "37d0a16d92bdd721b94019d41443c37407d188c51b548f34c37c5320493a951f"
+     }
+ }
+ RUNTIME_NAMES = {"run_native35.py", "native35_install.py", "native35_tests.py", "native35_disk.py",
+@@ -97,7 +106,7 @@
+ WORK = START + (1680 if STAGE == "unit29" else 540)
+ FINAL = START + (1760 if STAGE == "unit29" else 580)
+ OUTPUT = UNIT_OUTPUT if STAGE == "unit29" else CLI_OUTPUT
+-AUTH_PATH = ROOT / "transport_v3" / ("AUTH." + STAGE + ".json")
++AUTH_PATH = ROOT / "transport_v4" / ("AUTH." + STAGE + ".json")
+ BOOT = {"read_bytes": 0, "read_calls": 0, "write_bytes": 0}
+ BOOT_SEEN = {}
+ META_WRITTEN = 0
+@@ -258,6 +267,63 @@
+          {k: r["pin"] for k, r in snapshots[1]["files"].items()}, "same_closed_owned_cache_content")
+     return parent, artifacts, {"files": {k: r["pin"] for k, r in snapshots[-1]["files"].items()}}
+ 
++def retained_native29_failure(raw, parents):
++    failed = json.loads(raw[str(FAILED_OUTPUT / "RESULT.json")])
++    tree = json.loads(raw[str(FAILED_OUTPUT / "SOURCE_TREE.json")])
++    need(failed["schema"] == "hepta.native35.stage.v1" and failed["stage"] == "unit29" and
++         failed["passed"] is False and failed["passed_cases"] == 0 and
++         failed["source_freeze_sha256"] ==
++             "b90254ac61a4fb1d60d4a20be7744d4dfd4dca36f5cb0f91c10a9ef6efffe1a9" and
++         failed["source_before"] == failed["source_after"] and
++         failed["inputs_before"] == failed["inputs_after"] and
++         failed["cleanup_errors"] == failed["python_cleanup"] == [] and
++         failed["phases"] == {"admission": "completed", "install": "completed",
++                              "compile": "incomplete", "tests": "not_run"} and
++         failed["Cargo_calls"] == failed["actual_owner_attempts"] == 1 and
++         failed["parents"]["pins"] == {k: v for k, v in parents.items() if k != "native29_v3"} and
++         failed["source_tree_manifest"] == EXTERNAL[str(FAILED_OUTPUT / "SOURCE_TREE.json")] and
++         failed["tree_after_complete"] is True and
++         len(tree) == 10494 and sum(r["bytes"] for r in tree.values()) == 110737394,
++         "actual_native29_v3_failed_compile_and_installed_tree")
++    need(failed["install"]["complete"] is failed["install"]["before_complete"] is True and
++         failed["install"]["first_error"] is None and len(failed["install"]["writes"]) == 54 and
++         sum(r["pin"]["bytes"] for r in failed["install"]["writes"]) == 719819 and
++         all(tree[r["path"]] == {"mode": "100644", **r["pin"]}
++             for r in failed["install"]["writes"]), "retained_v3_complete_54_write_install")
++    need(len(failed["commands"]) == 1 and
++         failed["commands"][0]["name"] == "compile_native35_three_lib_tests",
++         "one_actual_failed_native_Cargo")
++    command = failed["commands"][0]
++    receipt = command["receipt"]
++    need(command["complete"] is False and command["expected_exit"] == 0 and
++         command["validation_error"] == {"type": "RuntimeError", "message": "actual_expected_exit"} and
++         receipt["returncode"] == 101 and
++         receipt["passed"] is False and
++         all(receipt[k] is True for k in
++             ("started", "wait_returned", "waitpid_ECHILD", "process_group_absent")) and
++         receipt["eof"] == {"stdout": True, "stderr": True} and receipt["cleanup_error"] is None and
++         receipt["first_error"] == {"type": "RuntimeError", "message": "child_exit_nonzero"} and
++         failed["first_error"] == {"type": "RuntimeError", "message": "actual_expected_exit"},
++         "retained_compile_101_original_owner_closed")
++    need(all(failed["compiler_snapshots"][side] == EXTERNAL[str(PROFILE)]
++             for side in ("before", "after")),
++         "retained_same_full_compiler_profile_pins")
++    return failed
++
++
++def failed_summary(failed):
++    command = failed["commands"][0]
++    return {"result": EXTERNAL[str(FAILED_OUTPUT / "RESULT.json")],
++        "source_tree": EXTERNAL[str(FAILED_OUTPUT / "SOURCE_TREE.json")],
++        "source_freeze_sha256": failed["source_freeze_sha256"], "passed": False,
++        "passed_cases": 0, "phases": failed["phases"], "first_error": failed["first_error"],
++        "install_writes": len(failed["install"]["writes"]), "compile_returncode": 101,
++        "receipt": command["receipt_pin"], "stdout": command["stdout_pin"],
++        "stderr": command["stderr_pin"], "original_unit":
++            "hepta-runtime-job-1a2af8d6cf7-d253-2a541.service",
++        "complete_current_tree_and_backup_rechecks_required": True}
++
++
+ def environment(profile):
+     toolchain = Path(profile["toolchain"])
+     env = {"PATH": str(toolchain / "bin") + ":/usr/bin:/bin", "LANG": "C.UTF-8",
+@@ -331,7 +397,8 @@
+                  "target": str(TARGET), "cache": str(CACHE)}
+         paths = {**roots, "output_root": str(OUTPUT), "authority": str(AUTH_PATH)}
+         parents = {name: EXTERNAL[str(path / "RESULT.json")] for name, path in
+-                   (("v16", V16_OUTPUT), ("C01", C01_OUTPUT), ("remaining33", REMAINING_OUTPUT))}
++                   (("v16", V16_OUTPUT), ("C01", C01_OUTPUT), ("remaining33", REMAINING_OUTPUT),
++                    ("native29_v3", FAILED_OUTPUT))}
+         need(freeze["schema"] == "hepta.native35.source-freeze.v1" and
+              freeze["roots"] == roots and freeze["external_files"] == EXTERNAL and
+              set(freeze["files"]) == RUNTIME_NAMES, "complete_fixed_native_source_closure")
+@@ -358,7 +425,8 @@
+         inputs, install, tests = loaded["worker_inputs"], loaded["native35_install"], loaded["native35_tests"]
+         disk, proc = loaded["native35_disk"], loaded["native35_proc"]
+         need(bio.SOURCE == OLD_SOURCE and inputs.TREE == TREE and inputs.CACHE == CACHE and
+-             disk.RUN_ROOT == ROOT and not checks.OBSERVED and not checks.RESERVATIONS and
++             disk.RUN_ROOT == ROOT and install.FAILED_OUTPUT == FAILED_OUTPUT and
++             not checks.OBSERVED and not checks.RESERVATIONS and
+              not inputs.CACHE_PASSES and bio.READ_CAP == 8 * 1024 ** 3 and
+              bio.READ_CALL_CAP == 200000 and bio.WRITE_CAP == 1024 ** 3,
+              "unchanged_owner_io_and_explicit_current_paths")
+@@ -370,6 +438,11 @@
+         result["parents"] = {"pins": parents, "old_v16_passed": False,
+             "separate_observed_case_counts": [6, 1, 33], "old_compile_receipt": parent["commands"][1]["receipt_pin"],
+             "remaining33_separate_actual": True}
++        failed = retained_native29_failure(before_raw, parents)
++        result["retained_native29_v3"] = failed_summary(failed)
