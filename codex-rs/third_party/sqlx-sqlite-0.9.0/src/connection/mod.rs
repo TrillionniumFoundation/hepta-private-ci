@@ -48,6 +48,9 @@ pub(crate) mod execute;
 mod executor;
 mod explain;
 mod handle;
+mod lifecycle;
+pub use lifecycle::SqliteConnectionObligation;
+pub use lifecycle::SqliteConnectionObserver;
 pub(crate) mod intmap;
 #[cfg(feature = "preupdate-hook")]
 mod preupdate_hook;
