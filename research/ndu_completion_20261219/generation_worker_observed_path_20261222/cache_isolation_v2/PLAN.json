@@ -1,0 +1,105 @@
+{
+  "schema": "ndu.worker-cache-isolation.plan.v2",
+  "key": "ndu-worker-v9-cache-isolation-282018167c22-v2",
+  "source_root": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/source_v2",
+  "output_root": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/repair_v2",
+  "authority": "/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1/AUTH_v2.json",
+  "python": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "original_result": {
+    "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v9/validation_run_v1/RESULT.json",
+    "bytes": 2428670,
+    "sha256": "5a546c3c9525bb6e3ce3cea269d83b2dd853f9a1784389e91157127fe8dcdd82",
+    "git_blob": "1427e031f6ad600c01e087262c8539e0b57d746d"
+  },
+  "payload": {
+    "bytes": 30241817,
+    "sha256": "e99fa02d528f1a44d1e371af92cd63c149ead8952a7146ab6bd539c6e8cf2dab"
+  },
+  "primary_relative": "git/db/crossterm-ce0318b92aca4e8d/objects/pack/pack-ca81f07bb3ca7102b9a5342efe62e575bafcd55e.pack",
+  "alias_relative": "git/checkouts/crossterm-ce0318b92aca4e8d/45fecb9/.git/objects/pack/pack-ca81f07bb3ca7102b9a5342efe62e575bafcd55e.pack",
+  "groups": [
+    {
+      "label": "old_owned_v2",
+      "root": "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/execution_assets_v1/cargo_home"
+    },
+    {
+      "label": "active_cache_v6",
+      "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home"
+    },
+    {
+      "label": "retained_cache_v1",
+      "root": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1/dependency_run_v1/cargo_home"
+    }
+  ],
+  "stage_name": ".ndu_pack_isolation_282018167c22_v2",
+  "current_observation": {
+    "provenance": "Root's six completed h_file_info results, supplied in conversation; this is a later observation, not v9 failure-time metadata.",
+    "version": "66306:57965134:30241817:1798190243121268628:1798206266651111468",
+    "stamp": [
+      "66306",
+      "57965134",
+      "33152",
+      "1000",
+      "1000",
+      "17",
+      "30241817",
+      "1798190243121268628",
+      "1798206266651111468"
+    ],
+    "xattr_names": [],
+    "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "caps": {
+    "h_seconds": 120,
+    "work_seconds": 90,
+    "final_seconds": 110,
+    "rss_bytes": 268435456,
+    "cpu_percent": 100,
+    "chunk_bytes": 1048576,
+    "read_bytes": 402653184,
+    "write_requested_bytes": 134217728,
+    "read_calls": 512,
+    "write_calls": 512,
+    "opens": 512,
+    "metadata_calls": 4096,
+    "namespace_mutations": 64,
+    "fsync_calls": 128,
+    "journal_bytes": 1048576,
+    "result_bytes": 1048576,
+    "manifest_bytes": 65536,
+    "new_payload_bytes": 90725451,
+    "peak_extra_payload_bytes_by_name": 211692719,
+    "work_read_bytes": 369098752,
+    "work_write_requested_bytes": 100663296,
+    "work_read_calls": 448,
+    "work_write_calls": 448,
+    "work_opens": 448,
+    "work_metadata_calls": 3584,
+    "work_namespace_mutations": 48,
+    "work_fsync_calls": 112
+  },
+  "constraints": {
+    "source_files": [
+      "isolate_cache.py",
+      "PLAN.json"
+    ],
+    "only_six_names_and_three_stage_directories": true,
+    "old_inode_open_readonly": true,
+    "unknown_names_addressed": false,
+    "unknown_names_payload_written": false,
+    "old_inode_nlink_and_ctime_change_acknowledged": true,
+    "automatic_rollback": false,
+    "automatic_replay": false,
+    "retained_old_metadata_restored": false,
+    "success_expected_old_nlink": 11,
+    "known_task_single_dispatcher_required": true,
+    "known_related_H_terminal_evidence_required": true,
+    "external_writer_exclusion": null,
+    "atomic_CAS_claimed": false,
+    "interference_detection_is_observational": true
+  }
+}
