@@ -21,7 +21,7 @@ METHODS = ("write", "bp", "hybrid", "head")
 def recurrent(x, mode):
     # The three controls remove a channel or the unavailable population.
     if mode in MODES[:4]:
-        return 6 * (flow(x)[0] - .375) if mode == "dual" else 6 * (flow(x, mode=mode)[0] - .375)
+        return 6 * (flow(x, mode=mode)[0] - .375)
     h = torch.zeros_like(x[0])
     out = []
     for u in x.unbind(0):
@@ -118,7 +118,7 @@ def stamp(device):
     return perf_counter()
 
 
-def fit(parts, mode, method, seed, epochs=16):
+def fit(parts, mode, method, seed, epochs=16, batch_size=128):
     (x,y), valid, test = parts
     device = x.device
     torch.manual_seed(seed)
@@ -141,7 +141,7 @@ def fit(parts, mode, method, seed, epochs=16):
                                 weight_decay=.001)
         target = F.one_hot(y,10).to(x)
         for step in range(1,epochs+1):
-            for ix in torch.randperm(len(x), generator=gen, device=device).split(128):
+            for ix in torch.randperm(len(x), generator=gen, device=device).split(batch_size):
                 opt.zero_grad(set_to_none=True)
                 loss = F.mse_loss(net(x[ix]),target[ix])
                 loss.backward()
