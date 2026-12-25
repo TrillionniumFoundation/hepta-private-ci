@@ -613,3 +613,18 @@ python "$src/check_nominal_audio.py" --replay "$shd" "$out"
 )
 )
 ```
+
+使用以上未改动的 200 套权重及输出目录。检查点按原始内容摘要核验。校准实验只读取未标注片段编辑参数。
+
+```bash
+(
+cd "$out"
+for split in official fold; do
+  for i in {0..4}; do
+    python "$src/nominal_edit.py" "$shd" "$out" "$split" "$i"
+    python "$src/nominal_pilot.py" "$shd" "$out" "$split" "$i"
+  done
+done
+python "$src/check_nominal_edit.py"
+)
+```
