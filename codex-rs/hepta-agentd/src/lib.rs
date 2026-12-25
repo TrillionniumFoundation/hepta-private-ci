@@ -36,6 +36,7 @@ mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
+mod learning_owner;
 mod neuron_runtime;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
@@ -241,6 +242,10 @@ pub use lane_b_runtime::RunReceipt;
 pub use lane_b_runtime::RunRecovery;
 pub use lane_b_runtime::RunSnapshot;
 pub use lane_b_runtime::RuntimeComposition;
+pub use learning_owner::AgentdLearningActionV1;
+pub use learning_owner::AgentdLearningBindingV1;
+pub use learning_owner::AgentdLearningErrorV1;
+pub use learning_owner::AgentdLearningOwnerV1;
 pub use neuron_runtime::AgentdNeuronOwner;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
