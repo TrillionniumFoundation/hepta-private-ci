@@ -1832,3 +1832,7 @@ fn sqlx_error(error: sqlx::Error) -> DurableOperationError {
 #[cfg(test)]
 #[path = "durable_store_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "durable_store_constructor_tests.rs"]
+mod constructor_tests;

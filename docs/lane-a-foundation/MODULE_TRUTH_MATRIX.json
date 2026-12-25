@@ -199,8 +199,9 @@
           "mustContain": [
             "pub struct FinalUseApprovalVerifier",
             "pub struct FinalUseRevocationFeedVerifier",
-            "verify_strict",
-            "update_revocations"
+            "update_revocations",
+            "verify_key_ring(",
+            "candidate.key.verify(input, signature)"
           ]
         },
         {
@@ -233,8 +234,17 @@
           "path": "codex-rs/hepta-contracts/src/final_use_claim.rs",
           "mustContain": [
             "pub fn claim(",
-            ".verify_strict(",
-            "claim_verified"
+            "claim_verified",
+            "self.verify_exact_grant(signed, expected)?",
+            "candidate.key.verify(&input, &signed.signature)"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-contracts/src/authority_authentication.rs",
+          "mustContain": [
+            "pub(crate) enum PinnedAuthorityKey",
+            "key.verify_strict(message, &signature)",
+            "key.verify_exact_message(message, signature)"
           ]
         }
       ]
@@ -306,10 +316,11 @@
         {
           "path": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
           "mustContain": [
-            "BEGIN IMMEDIATE",
             "expected_predecessor",
-            "ProductionTargetOutcome::NotApplied",
-            "observe_terminal"
+            "observe_terminal",
+            "CognitiveSourceWriteTransaction::begin(&self.store)",
+            ".apply_transaction(&mut write.transaction, &request)",
+            "write.settle(result.commit).await"
           ]
         },
         {
@@ -358,6 +369,29 @@
             "pub use durable_store::DurableOperationStore;",
             "pub use durable_model::OperationIntentV1 as DurableOperationIntentV1;",
             "pub use model::OperationIntentV1;"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/production_cognitive_source_write.rs",
+          "mustContain": [
+            "pub(crate) async fn begin(",
+            ".begin_write_transaction()",
+            "pub(crate) async fn apply_transaction(",
+            "ProductionTargetOutcome::NotApplied",
+            "expected_predecessor.is_some()",
+            "Self::insert_terminal_proof_tx",
+            "transaction.commit().await",
+            "transaction.rollback().await",
+            "attempt.acknowledge()"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_store_gate.rs",
+          "mustContain": [
+            "pub(crate) async fn begin_write_transaction(",
+            "self.commit_gate.require_open()",
+            "begin_with(\"BEGIN IMMEDIATE\")",
+            "publication.begin_writes().await"
           ]
         }
       ]
@@ -514,7 +548,9 @@
             "pub struct SignedMessageClaims",
             "pub struct AuthenticatedMessage",
             "pub fn authenticate(",
-            ".verify_strict("
+            ".verifying_key",
+            ".signing_bytes_for(issuer.verifying_key.algorithm())",
+            ".map_err(|_| Error::InvalidSignature)?"
           ]
         },
         {
@@ -602,6 +638,16 @@
             "pub struct AuthBusReadPort",
             "pub async fn bootstrap_new(",
             "pub async fn open("
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-authbus/src/crypto.rs",
+          "mustContain": [
+            "pub enum AuthBusVerifyingKey",
+            "(Self::Ed25519(key), AuthBusSignature::Ed25519(bytes))",
+            ".verify_strict(message, &ed25519_dalek::Signature::from_bytes(bytes))",
+            ".verify_exact_message(message, bytes.as_slice())",
+            "_ => Err(Error::InvalidSignature)"
           ]
         }
       ],

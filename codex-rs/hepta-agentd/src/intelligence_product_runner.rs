@@ -7,6 +7,12 @@ pub(super) struct AgentdPreparationModeV1 {
     pub(super) prompt_delivery: Option<crate::AgentdIntelligencePromptDeliveryV1>,
     pub(super) writer_custody: Option<std::sync::Arc<std::fs::File>>,
     pub(super) original_deadline: Option<Instant>,
+    #[cfg(any(unix, test))]
+    pub(super) objective_publication:
+        Option<super::checkpointed_preparation::CheckpointedObjectiveValidationV1>,
+    #[cfg(unix)]
+    pub(super) checkpointed_custody:
+        Option<crate::AgentdCheckpointedIntelligenceInvocationContextV1>,
 }
 
 impl AgentdIntelligenceProductRunnerV1 {
@@ -115,6 +121,10 @@ impl AgentdIntelligenceProductRunnerV1 {
                 prompt_delivery: None,
                 writer_custody: None,
                 original_deadline: None,
+                #[cfg(any(unix, test))]
+                objective_publication: None,
+                #[cfg(unix)]
+                checkpointed_custody: None,
             },
         )
         .await
@@ -138,6 +148,10 @@ impl AgentdIntelligenceProductRunnerV1 {
                 prompt_delivery: None,
                 writer_custody: None,
                 original_deadline: None,
+                #[cfg(any(unix, test))]
+                objective_publication: None,
+                #[cfg(unix)]
+                checkpointed_custody: None,
             },
         )
         .await
@@ -161,6 +175,10 @@ impl AgentdIntelligenceProductRunnerV1 {
                 prompt_delivery: None,
                 writer_custody: None,
                 original_deadline: None,
+                #[cfg(any(unix, test))]
+                objective_publication: None,
+                #[cfg(unix)]
+                checkpointed_custody: None,
             },
         )
         .await
@@ -191,6 +209,10 @@ impl AgentdIntelligenceProductRunnerV1 {
                 prompt_delivery: Some(prompt),
                 writer_custody: Some(writer_custody),
                 original_deadline: Some(deadline),
+                #[cfg(any(unix, test))]
+                objective_publication: None,
+                #[cfg(unix)]
+                checkpointed_custody: None,
             },
         )
         .await
@@ -372,6 +394,10 @@ impl AgentdIntelligenceProductRunnerV1 {
                     prompt_delivery: prompt,
                     writer_custody: Some(writer),
                     original_deadline: Some(context.deadline()),
+                    #[cfg(any(unix, test))]
+                    objective_publication: None,
+                    #[cfg(unix)]
+                    checkpointed_custody: None,
                 },
             )
             .await

@@ -57,6 +57,19 @@ SECTIONS = [
     "## Verification",
     "## Integration prerequisites",
 ]
+PLATFORM_TYPES_SECTIONS = [
+    "## Current executable contract",
+    "## Public symbols and source bindings",
+    "## Authority boundary",
+    "## Canonical compatibility",
+    "## Registry and numeric-profile admission",
+    "## Q32 semantic split",
+    "## Durability and activation",
+    "## Target-only design",
+    "## Known limits and non-claims",
+    "## Verification",
+    "## Integration prerequisites",
+]
 MIGRATIONS = [
     "0001_governance.sql",
     "0002_provider_evidence.sql",
@@ -398,8 +411,17 @@ def validate_source_specific(root: Path = ROOT) -> None:
         ],
         "codex-rs/hepta-authbus/src/signed.rs": [
             "pub fn authenticate(",
-            ".verify_strict(",
+            ".verifying_key",
+            ".signing_bytes_for(issuer.verifying_key.algorithm())",
+            ".map_err(|_| Error::InvalidSignature)?",
             "pub struct AuthenticatedMessage",
+        ],
+        "codex-rs/hepta-authbus/src/crypto.rs": [
+            "pub enum AuthBusVerifyingKey",
+            "(Self::Ed25519(key), AuthBusSignature::Ed25519(bytes))",
+            ".verify_strict(message, &ed25519_dalek::Signature::from_bytes(bytes))",
+            ".verify_exact_message(message, bytes.as_slice())",
+            "_ => Err(Error::InvalidSignature)",
         ],
         "codex-rs/hepta-evidence/src/authbus_store.rs": [
             "pub async fn admit_authbus_message(",

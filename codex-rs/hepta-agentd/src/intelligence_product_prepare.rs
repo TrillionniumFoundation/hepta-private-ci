@@ -17,7 +17,42 @@ impl AgentdIntelligenceProductRunnerV1 {
             prompt_delivery,
             writer_custody,
             original_deadline,
+            #[cfg(any(unix, test))]
+            objective_publication,
+            #[cfg(unix)]
+            checkpointed_custody,
         } = mode;
+        #[cfg(any(unix, test))]
+        if objective_publication.is_some()
+            != run_start
+                .as_ref()
+                .is_some_and(|original| original.is_checkpointed())
+        {
+            return Err(AgentdIntelligenceProductError::Run(
+                crate::AgentRunError::MixedSnapshot,
+            ));
+        }
+        #[cfg(unix)]
+        if objective_publication
+            .as_ref()
+            .is_some_and(|publication| publication.is_authenticated_replay())
+            != checkpointed_custody
+                .as_ref()
+                .is_some_and(|context| context.authenticated_replay())
+        {
+            return Err(AgentdIntelligenceProductError::Run(
+                crate::AgentRunError::MixedSnapshot,
+            ));
+        }
+        #[cfg(unix)]
+        if let Some(context) = &checkpointed_custody {
+            let original = run_start
+                .as_ref()
+                .ok_or(AgentdIntelligenceProductError::Run(
+                    crate::AgentRunError::MixedSnapshot,
+                ))?;
+            context.require_provenance(original)?;
+        }
         let prompt_delivery = prompt_delivery.map(std::sync::Arc::new);
         if let Some(prompt) = &prompt_delivery {
             prompt
@@ -26,6 +61,10 @@ impl AgentdIntelligenceProductRunnerV1 {
         }
         let worker_prompt_delivery = prompt_delivery.clone();
         let final_writer_custody = writer_custody.clone();
+        #[cfg(unix)]
+        let worker_checkpointed_custody = checkpointed_custody.clone();
+        #[cfg(unix)]
+        let final_checkpointed_custody = checkpointed_custody.clone();
         let candidate_ids = request
             .legal_candidates
             .candidates
@@ -120,6 +159,10 @@ impl AgentdIntelligenceProductRunnerV1 {
         let (outcome, canonical_request_digest) = self
             .run_owner_work_until(worker_deadline, move || {
                 let _writer_custody = writer_custody;
+                #[cfg(unix)]
+                if let Some(context) = &worker_checkpointed_custody {
+                    context.require_live_for_preparation()?;
+                }
                 if let (Some(original), Some((entered, deadline))) =
                     (&worker_original, durable_window)
                 {
@@ -177,9 +220,12 @@ impl AgentdIntelligenceProductRunnerV1 {
                     }
                 };
                 let commitment_request = request.clone();
+                let owner_ports = AgentdOwnerPortsV1::new(inputs, evaluation_session)
+                    .with_prompt_delivery(worker_prompt_delivery);
+                #[cfg(any(unix, test))]
+                let owner_ports = owner_ports.with_objective_publication(objective_publication);
                 let mut ports = ObservedAgentdOwnerPortsV1::new(
-                    AgentdOwnerPortsV1::new(inputs, evaluation_session)
-                        .with_prompt_delivery(worker_prompt_delivery),
+                    owner_ports,
                     std::sync::Arc::clone(&worker_telemetry),
                 );
                 let mut oracle = FileBackedFreshnessOracleV1::new(
@@ -190,7 +236,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 .with_telemetry(std::sync::Arc::clone(&worker_telemetry));
                 // Reuse the existing absolute-window continuation without pausing or
                 // rerunning any owner stage. Each stage retains its original budget.
-                suspend_after_ndu(request, &mut ports, &mut oracle, worker_deadline)
+                let result = suspend_after_ndu(request, &mut ports, &mut oracle, worker_deadline)
                     .and_then(codex_hepta_intelligence::CanonicalNduPrefixV1::resume)
                     .and_then(|outcome| {
                         let canonical_request_digest =
@@ -200,9 +246,18 @@ impl AgentdIntelligenceProductRunnerV1 {
                         Ok((outcome, canonical_request_digest))
                     })
                     .inspect_err(|error| worker_telemetry.record_canonical_error(error))
-                    .map_err(AgentdIntelligenceProductError::Canonical)
+                    .map_err(AgentdIntelligenceProductError::Canonical);
+                #[cfg(unix)]
+                if let Some(context) = &worker_checkpointed_custody {
+                    context.require_live_for_preparation()?;
+                }
+                result
             })
             .await?;
+        #[cfg(unix)]
+        if let Some(context) = &checkpointed_custody {
+            context.require_live_for_preparation()?;
+        }
         if let (Some(original), Some((entered, deadline))) = (&run_start, durable_window) {
             let now = crate::intelligence_run_start::wall_clock_micros()?;
             if now < entered {
@@ -223,15 +278,24 @@ impl AgentdIntelligenceProductRunnerV1 {
                 let final_telemetry = std::sync::Arc::clone(&self.telemetry);
                 self.run_owner_work_until(worker_deadline, move || {
                     let _writer_custody = final_writer_custody;
+                    #[cfg(unix)]
+                    if let Some(context) = &final_checkpointed_custody {
+                        context.require_live_for_preparation()?;
+                    }
                     let mut oracle = FileBackedFreshnessOracleV1::new(
                         authority_file,
                         authority_verifier,
                         authority_rollback,
                     )
                     .with_telemetry(std::sync::Arc::clone(&final_telemetry));
-                    validate_current_snapshot(&final_snapshot, &mut oracle)
+                    let result = validate_current_snapshot(&final_snapshot, &mut oracle)
                         .inspect_err(|error| final_telemetry.record_canonical_error(error))
-                        .map_err(AgentdIntelligenceProductError::Canonical)
+                        .map_err(AgentdIntelligenceProductError::Canonical);
+                    #[cfg(unix)]
+                    if let Some(context) = &final_checkpointed_custody {
+                        context.require_live_for_preparation()?;
+                    }
+                    result
                 })
                 .await?;
                 let dispatch_proposal_digest = canonical_dispatch_proposal_digest_v2(

@@ -3047,3 +3047,8 @@ pub use codex_hepta_evidence::metrics_sink::DurablePhaseMetricSinkV1;
 
 #[cfg(test)]
 mod transitive_resource_tests;
+
+#[cfg(unix)]
+pub use checkpointed_objective_host::AgentdCheckpointedIntelligenceInvocationContextV1;
+#[cfg(unix)]
+pub use checkpointed_objective_host::AgentdCheckpointedIntelligenceInvocationProviderV1;

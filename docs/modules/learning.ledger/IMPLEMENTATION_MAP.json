@@ -344,6 +344,60 @@
       "sourceSemantics": "Compares the exact original signed event and predecessor against the existing verified ledger/witness; distinguishes acknowledged from committed-unacknowledged. No append, witness advance, new authority or current eligibility is inferred.",
       "sourcePathExists": true,
       "sourceBlob": "7e8833a7bd438ca4b57c4ecf3dbaab4f5a29a028"
+    },
+    {
+      "operation": "open_checkpointed_run_start_store",
+      "designOperation": "open_checkpointed_run_start_store",
+      "nativeSymbol": "open",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/run_start_store.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/run_start_store_tests.rs::rotates_at_capacity_and_reopens_one_global_chain",
+        "codex-rs/hepta-learning-ledger/src/run_start_store_tests.rs::writer_lease_survives_active_segment_release_and_handoff",
+        "codex-rs/hepta-learning-ledger/src/run_start_store_tests.rs::writer_lease_fences_another_process_during_rotation",
+        "codex-rs/hepta-learning-ledger/src/run_start_store_tests.rs::non_regular_directory_writer_lease_is_rejected_before_history_mutation"
+      ],
+      "state": "source_implemented_qualification_pending",
+      "authority": "none",
+      "sourcePathExists": true,
+      "sourceBlob": "6b1addb1ddc1577130a0c2afbc7307b52ac7bbb8",
+      "sourceSemantics": "Explicit opt-in checkpointed_run_start::DurableRunStartStore::open opens the caller-selected root, retains the stable directory writer lease across rotation and compaction, recovers the complete local chain and reconciles the external checkpoint owner. Product callers must supply a separately owned checkpoint domain and root; this entry does not select or migrate the default RunStart/history root."
+    },
+    {
+      "operation": "compact_checkpointed_run_start_history",
+      "designOperation": "compact_checkpointed_run_start_history",
+      "nativeSymbol": "compact_expired_prefix",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/run_start_store.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/run_start_store_tests.rs::expired_prefix_compacts_to_checkpoint_bound_replay_index",
+        "codex-rs/hepta-learning-ledger/src/run_start_store_tests.rs::committed_compaction_cannot_be_replaced_by_older_valid_summary",
+        "codex-rs/hepta-learning-ledger/src/run_start_store_tests.rs::compacted_count_must_fit_authenticated_payload_before_allocation"
+      ],
+      "state": "source_implemented_qualification_pending",
+      "authority": "none",
+      "sourcePathExists": true,
+      "sourceBlob": "6b1addb1ddc1577130a0c2afbc7307b52ac7bbb8",
+      "sourceSemantics": "Explicit checkpointed_run_start::DurableRunStartStore::compact_expired_prefix retires only a contiguous expired sealed prefix after checkpoint reconciliation and compare-and-swap. It retains authenticated replay-index identities while removing the compacted full run/conflict records; the summary cannot substitute for default retained-file history, full RunStart records or Initial Root observations."
+    },
+    {
+      "operation": "lookup_run_start_replay_identity",
+      "designOperation": "lookup_run_start_replay_identity",
+      "nativeSymbol": "index_entry",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/run_start_store.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/run_start_store_tests.rs::indexed_replay_identity_survives_rotation_compaction_and_reopen",
+        "codex-rs/hepta-learning-ledger/src/run_start_store_tests.rs::indexed_replay_lookup_rejects_uncertain_checkpoint_state"
+      ],
+      "state": "source_implemented_qualification_pending",
+      "authority": "none",
+      "sourcePathExists": true,
+      "sourceBlob": "6b1addb1ddc1577130a0c2afbc7307b52ac7bbb8",
+      "sourceSemantics": "Explicit checkpointed_run_start::DurableRunStartStore::index_entry returns a retained replay-index identity only after the store's ready check. That identity survives permitted checkpointed rotation and compaction, but is not the full historical record, a current admission, or permission to replay execution."
     }
   ],
   "repositoryControlledGaps": [

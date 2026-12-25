@@ -11,7 +11,7 @@
     "codex-rs/hepta-objective"
   ],
   "authorityDelta": "none",
-  "productCallerState": "source_composed_authenticated_agentd_not_activated",
+  "productCallerState": "default_authenticated_and_explicit_checkpointed_host_source_composed_not_activated",
   "productionWriterState": "not_applicable_stateless",
   "operations": [
     {
@@ -311,6 +311,202 @@
       "delegatedCallees": [],
       "sourcePathExists": true,
       "sourceBlob": "9a04b17f4b18ed352bdb285f0334b00755e6866e"
+    },
+    {
+      "operation": "encode_authenticated_objective_function_v1",
+      "nativeSymbol": "codex_hepta_objective::encode_authenticated_objective_function_v1",
+      "sourcePath": "codex-rs/hepta-objective/src/objective_function_v1.rs",
+      "inputs": [
+        "ObjectiveCompileReceipt",
+        "ObjectiveSourceEnvelopeV1",
+        "ObjectiveAdmissionProfileV1",
+        "ObjectiveAdmissionContextV1",
+        "ObjectiveAdmissionReceiptV1"
+      ],
+      "outputs": [
+        "canonical ObjectiveFunctionV1 bytes",
+        "ObjectiveFunctionV1 protocol digest",
+        "native semantic digest binding"
+      ],
+      "state": "source_implemented_compatibility_revalidation_projection",
+      "authority": "none",
+      "tests": [
+        {
+          "path": "codex-rs/hepta-objective/src/objective_function_v1_strict_tests.rs",
+          "symbol": "projection_rejects_source_resource_drift"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_function_v1_strict_tests.rs",
+          "symbol": "projection_rejects_native_lowering_drift"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_function_v1_strict_tests.rs",
+          "symbol": "projection_rejects_source_deadline_drift"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_function_v1_strict_tests.rs",
+          "symbol": "compatibility_projection_preserves_submillisecond_deadline_rejection"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_function_v1_strict_tests.rs",
+          "symbol": "authenticated_projection_rejects_each_source_field_mutation"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_function_v1_strict_tests.rs",
+          "symbol": "authenticated_projection_preserves_equivalent_source_ordering"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_function_v1_strict_tests.rs",
+          "symbol": "decoder_accepts_exact_action_and_soft_weight_boundaries"
+        }
+      ],
+      "designOperation": "encode_authenticated_objective_function_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-objective/src/objective_function_v1.rs",
+          "symbol": "encode_objective_function_v1",
+          "role": "crate_internal_validated_projection"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_function_v1.rs",
+          "symbol": "decode_objective_function_v1",
+          "role": "source_declaration"
+        }
+      ],
+      "sourcePathExists": true,
+      "productRole": "compatibility_revalidation_not_checkpointed_product_path"
+    },
+    {
+      "operation": "validate_admission_profile_v1",
+      "nativeSymbol": "ValidatedAdmissionProfileV1::new",
+      "sourcePath": "codex-rs/hepta-objective/src/validated_admission.rs",
+      "inputs": [
+        "ObjectiveAdmissionProfileV1"
+      ],
+      "outputs": [
+        "opaque generation-local ValidatedAdmissionProfileV1",
+        "profile digest/revision/compiler-contract reuse key",
+        "static source indexes and collision proofs"
+      ],
+      "state": "source_implemented_generation_local_static_validation",
+      "authority": "none_static_validation_only",
+      "tests": [
+        {
+          "path": "codex-rs/hepta-objective/src/validated_admission_tests.rs",
+          "symbol": "validated_profile_builds_indexes_and_rejects_duplicate_targets"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/validated_admission_tests.rs",
+          "symbol": "frozen_profile_reuse_never_caches_authentication_time_or_profile_selection"
+        }
+      ],
+      "designOperation": "validate_admission_profile_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourcePathExists": true,
+      "reuseBoundary": "static profile validation and indexes only; no authentication, time, revocation, generation, fence or final-use authority"
+    },
+    {
+      "operation": "compile_authoritative_objective_v1",
+      "nativeSymbol": "codex_hepta_objective::compile_authoritative_objective_v1",
+      "sourcePath": "codex-rs/hepta-objective/src/validated_admission.rs",
+      "inputs": [
+        "ObjectiveSourceEnvelopeV1",
+        "ValidatedAdmissionProfileV1",
+        "fresh ObjectiveAdmissionContextV1"
+      ],
+      "outputs": [
+        "opaque ProofBearingObjectiveCompileV1"
+      ],
+      "state": "source_implemented_explicit_checkpointed_compile",
+      "authority": "deny_all",
+      "tests": [
+        {
+          "path": "codex-rs/hepta-objective/src/validated_admission_tests.rs",
+          "symbol": "proof_binds_source_profile_context_and_compiler_contract"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/validated_admission_tests.rs",
+          "symbol": "frozen_profile_reuse_never_caches_authentication_time_or_profile_selection"
+        }
+      ],
+      "designOperation": "compile_authoritative_objective_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-objective/src/validated_admission.rs",
+          "symbol": "admit_validated_objective_v1",
+          "role": "request_local_authenticated_admission_and_private_proof"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/validated_admission.rs",
+          "symbol": "compile_validated_objective_v1",
+          "role": "consume_admission_and_compile_once"
+        }
+      ],
+      "sourcePathExists": true
+    },
+    {
+      "operation": "encode_proof_bearing_objective_function_v1",
+      "nativeSymbol": "codex_hepta_objective::encode_proof_bearing_objective_function_v1",
+      "sourcePath": "codex-rs/hepta-objective/src/proof_projection.rs",
+      "inputs": [
+        "opaque ProofBearingObjectiveCompileV1",
+        "ObjectiveSourceEnvelopeV1",
+        "ValidatedAdmissionProfileV1"
+      ],
+      "outputs": [
+        "canonical ObjectiveFunctionV1 bytes",
+        "protocol digest and native semantic digest binding"
+      ],
+      "state": "source_implemented_explicit_checkpointed_projection",
+      "authority": "none",
+      "tests": [
+        {
+          "path": "codex-rs/hepta-objective/src/proof_projection_tests.rs",
+          "symbol": "proof_projection_matches_independent_authenticated_recompilation"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/proof_projection_tests.rs",
+          "symbol": "proof_projection_rejects_metadata_intent_and_profile_substitution"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/proof_projection_tests.rs",
+          "symbol": "frozen_profile_does_not_cache_authentication_or_freshness"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/proof_projection_tests.rs",
+          "symbol": "proof_projection_rejects_conflict_but_preserves_explicit_abstain"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_function_v1_strict_tests.rs",
+          "symbol": "proof_bearing_microsecond_deadline_has_conservative_millisecond_projection"
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/checkpointed_objective_run_tests.rs",
+          "symbol": "authenticated_objective_is_durable_before_product_receipt_returns"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/objective_product_e2e.rs",
+          "symbol": "signed_compiled_objective_executes_once_reaches_terminal_and_does_not_resurrect"
+        }
+      ],
+      "designOperation": "encode_proof_bearing_objective_function_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-objective/src/objective_function_v1.rs",
+          "symbol": "encode_validated_profile_objective_function_v1",
+          "role": "strict_native_source_receipt_and_protocol_projection"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_function_v1.rs",
+          "symbol": "decode_objective_function_v1",
+          "role": "strict_canonical_wire_revalidation"
+        }
+      ],
+      "sourcePathExists": true
     }
   ],
   "canonicalReadinessProtocols": [
@@ -525,5 +721,84 @@
     "codex-rs/hepta-objective/src/source_envelope_v1_tests.rs",
     "codex-rs/hepta-objective/src/source_envelope_validation.rs",
     "docs/modules/objective.compiler/TECHNICAL.md"
+  ],
+  "status": {
+    "implemented": true,
+    "composed": true,
+    "qualified": false
+  },
+  "generatedCurrentState": {
+    "schema": "hepta.objective-compiler-current-state.v2",
+    "schemaVersion": 2,
+    "manifestPath": "docs/modules/objective.compiler/CURRENT_STATE.json",
+    "manifestSha256": "8aa306955e08ed3fa1eeea04b50940ab8995e8c03ec65bec92c52df9daddf299",
+    "implementationState": {
+      "core": "source_complete",
+      "productComposition": "default_authenticated_and_explicit_checkpointed_host_source_composed_not_activated",
+      "semanticHardening": "default_compatibility_preserved_checkpointed_source_pending_exact_candidate_receipts",
+      "qualificationEvidence": "dynamic_receipt_projection_required",
+      "independentAcceptance": "external_receipt_required",
+      "canaryPromotionRollback": "source_policy_not_activated"
+    },
+    "truth": {
+      "productionImplementation": false,
+      "accepted": false,
+      "activated": false,
+      "released": false
+    },
+    "evidenceProjection": {
+      "schema": "hepta.objective-evidence-projection.v2",
+      "producer": "scripts/hepta-objective-evidence-project.py",
+      "dynamicClaims": [
+        "sourceHeadQualification",
+        "syntheticMergeQualification",
+        "targetHostMeasurement"
+      ],
+      "manualPassFieldsForbidden": true
+    },
+    "requiredChecks": [
+      "Hepta objective admission qualification",
+      "Hepta objective product composition / source-head",
+      "Hepta objective product composition / synthetic-merge",
+      "Hepta Lane D semantic conformance",
+      "objective.compiler current-state projection",
+      "Agentd objective product E2E",
+      "strict objective clippy",
+      "objective release guard"
+    ],
+    "externalGates": [
+      "selected deployment target-host measurement and resource-policy acceptance",
+      "independent semantic and security review",
+      "operator acceptance",
+      "canary observation",
+      "promotion approval",
+      "rollback authority validation",
+      "release authority approval"
+    ]
+  },
+  "checkpointedProductOperations": [
+    "decode_source_envelope_json_v1",
+    "validate_structure",
+    "validate_admission_profile_v1",
+    "compile_authoritative_objective_v1",
+    "encode_proof_bearing_objective_function_v1",
+    "decode_objective_function_v1"
+  ],
+  "checkpointedProductCallerEvidence": [
+    {
+      "path": "codex-rs/hepta-agentd/src/checkpointed_objective_host.rs",
+      "symbol": "CheckpointedObjectiveRuntimeHost::submit",
+      "semantics": "explicit State/profile and separately owned root; fresh signed authentication; durable proof publication before current admission-only validation and explicit floor runtime handoff"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/checkpointed_objective_run.rs",
+      "symbol": "compile_and_publish_validated_objective_run_v1",
+      "semantics": "opaque validated profile, fresh authoritative compile, proof-bearing protocol projection and destination-owned V3/V2 append; no default-journal claim"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/run_start_checkpointed.rs",
+      "symbol": "DurableRunStartJournal",
+      "semantics": "explicit checkpointed_run_start namespace only; proof-bearing records do not replace default retained FD/history/Initial Root"
+    }
   ]
 }

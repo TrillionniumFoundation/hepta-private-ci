@@ -50,6 +50,8 @@ pub(crate) struct RunStartProvenance {
     projection: crate::RunSnapshot,
     observed_at_unix_micros: u64,
     deadline_unix_micros: u64,
+    #[cfg(any(unix, test))]
+    checkpointed_binding: Option<Digest32>,
 }
 
 impl RunStartProvenance {
@@ -74,6 +76,8 @@ impl RunStartProvenance {
             projection,
             observed_at_unix_micros: record.admission.observed_at_unix_micros,
             deadline_unix_micros: record.admission.deadline_unix_micros,
+            #[cfg(any(unix, test))]
+            checkpointed_binding: None,
         })
     }
 
@@ -260,3 +264,7 @@ fn original_record_digest(record: &RunStartRecordV1) -> Digest32 {
 #[cfg(test)]
 #[path = "intelligence_run_start_tests.rs"]
 mod tests;
+
+#[cfg(any(unix, test))]
+#[path = "intelligence_checkpointed_run_start.rs"]
+mod checkpointed;

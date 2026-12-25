@@ -371,6 +371,18 @@ impl SqliteConfig {
         result
     }
 
+    /// Open an authoritative operation/destination owner with four connections.
+    /// The current durable evidence policy applies to every connection.
+    /// Callers remain responsible for migrations, integrity checks, and closure.
+    pub async fn open_operation_owner_pool(path: &Path) -> Result<SqlitePool, Error> {
+        const OPERATION_OWNER_POOL_CAPACITY: u32 = 4;
+
+        SqlitePoolOptions::new()
+            .max_connections(OPERATION_OWNER_POOL_CAPACITY)
+            .connect_with(durable_evidence_path_options(path))
+            .await
+    }
+
     /// Open an evidence pool with a mandatory owner-provided commit predicate.
     ///
     /// The same callback is installed on every initial and replacement connection.

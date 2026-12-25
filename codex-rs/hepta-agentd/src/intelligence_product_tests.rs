@@ -429,6 +429,15 @@ fn fixture_with_envelope(
 ) -> Fixture {
     let profile = objective_profile();
     let objective_context = objective_context(&profile, &envelope);
+    fixture_with_admitted_envelope(owners, envelope, profile, objective_context)
+}
+
+fn fixture_with_admitted_envelope(
+    owners: Vec<OwnerBindingV1>,
+    envelope: ObjectiveSourceEnvelopeV1,
+    profile: ObjectiveAdmissionProfileV1,
+    objective_context: ObjectiveAdmissionContextV1,
+) -> Fixture {
     let objective = admit_and_compile_objective_v1(&envelope, &profile, &objective_context)
         .expect("objective admission")
         .compile_result
@@ -1666,3 +1675,6 @@ impl AgentdIntelligenceProductRunnerV1 {
 
 #[path = "objective_publication_validation_tests.rs"]
 mod objective_publication_validation;
+
+#[path = "intelligence_checkpointed_preparation_tests.rs"]
+pub(super) mod checkpointed_preparation;

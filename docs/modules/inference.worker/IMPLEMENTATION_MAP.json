@@ -64,6 +64,27 @@
           "symbol": "pub fn settle_native(",
           "buildTarget": "codex-hepta-infer-core::durable_control::native",
           "ownerModule": "inference.control"
+        },
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor.rs",
+          "symbol": "from_handoff",
+          "buildTarget": "codex-hepta-infer-worker-host::native_app_server",
+          "ownerModule": "inference.worker"
+        },
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor.rs",
+          "symbol": "validate_receipt",
+          "buildTarget": "codex-hepta-infer-worker-host::native_app_server",
+          "ownerModule": "inference.worker"
+        },
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor.rs",
+          "symbol": "accept_dispatch",
+          "buildTarget": "codex-hepta-infer-worker-host::native_app_server",
+          "ownerModule": "inference.worker"
         }
       ],
       "tests": [
@@ -76,9 +97,27 @@
           "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
           "kind": "matching_native_events_and_usage",
           "command": "just test -p codex-hepta-infer-worker-host --lib"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor_tests.rs",
+          "symbol": "runtime_generation_is_bound_to_handoff_not_process_spawn",
+          "kind": "exact_handoff_dispatch_fencing",
+          "command": "just test -p codex-hepta-infer-worker-host --lib"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor_tests.rs",
+          "symbol": "dispatch_acknowledgement_cannot_drift_or_authorize_replay",
+          "kind": "exact_handoff_dispatch_fencing",
+          "command": "just test -p codex-hepta-infer-worker-host --lib"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor_tests.rs",
+          "symbol": "dispatch_revision_overflow_and_invalid_handoff_are_rejected",
+          "kind": "exact_handoff_dispatch_fencing",
+          "command": "just test -p codex-hepta-infer-worker-host --lib"
         }
       ],
-      "sourceSemantics": "Reserves through durable inference.control, calls the actual private Agent/App Server once, and commits matching terminal/output/optional-token observations before returning. Reopen and duplicate paths consume the journal without invoking the provider again.",
+      "sourceSemantics": "Reserves through durable inference.control, calls the actual private Agent/App Server once, and commits matching terminal/output/optional-token observations before returning. Reopen and duplicate paths consume the journal without invoking the provider again. The explicit intelligence handoff uses RetainedIntelligenceRun::from_handoff, validate_receipt and accept_dispatch in native_run_monitor. These retain the original process/lifecycle binding, require a newly committed non-idempotent dispatch at exactly the next checked revision, and reject changed identities, terminal or cancellation fields before final use and send. This typed successor replaces the historical matches_new_dispatch predicate; it does not create another durable run owner.",
       "operation": "run",
       "nativeSymbol": "pub async fn run(",
       "sourcePath": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",

@@ -71,7 +71,10 @@ def validate_matrix(matrix: dict[str, Any], root: Path = ROOT) -> dict[str, Any]
             if not isinstance(row.get(field), str) or not (root / row[field]).is_file():
                 raise VerificationError(f"{module}: missing {field}")
         current = read_text(root / row["currentSpecification"])
-        positions = [current.find(heading) for heading in SECTIONS]
+        section_order = (
+            PLATFORM_TYPES_SECTIONS if module == "platform.types" else SECTIONS
+        )
+        positions = [current.find(heading) for heading in section_order]
         if -1 in positions or positions != sorted(positions):
             raise VerificationError(
                 f"{module}: current-contract sections missing/out of order"

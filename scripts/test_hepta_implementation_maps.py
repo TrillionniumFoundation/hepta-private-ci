@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -1157,6 +1158,58 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
         self.git("update-index", "--assume-unchanged", "README.md")
         with self.assertRaisesRegex(SystemExit, "FAIL_HEPTA_IMPLEMENTATION_MAPS"):
             maps.verify(selected_modules=["alpha"])
+
+    def test_scoped_verify_checks_only_selected_registered_modules(self):
+        self.rows["beta"]["laneId"] = "wrong-lane"
+        self.change_maps()
+
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            maps.verify(selected_modules=["alpha"])
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["modules"], 1)
+        self.assertEqual(result["maps"], 1)
+        self.assertEqual(result["selectedModules"], ["alpha"])
+        self.assertEqual(len(maps.load("docs/modules/MODULES.json")["modules"]), 2)
+        self.assertEqual(result["moduleSelection"], "explicit")
+        self.reject()
+
+    def test_scoped_verify_rejects_unknown_and_duplicate_modules(self):
+        with self.assertRaisesRegex(SystemExit, "unknown modules"):
+            maps.verify(selected_modules=["missing"])
+        with self.assertRaisesRegex(
+            SystemExit, "module selection must contain distinct nonempty identities"
+        ):
+            maps.verify(selected_modules=["alpha", "alpha"])
+
+    def test_cli_routes_module_selection_to_verify(self):
+        with (
+            patch.object(
+                sys,
+                "argv",
+                ["hepta-implementation-maps.py", "--module", "alpha", "verify"],
+            ),
+            patch.object(maps, "verify") as verify,
+        ):
+            maps.main()
+        verify.assert_called_once_with(
+            selected_modules=["alpha"],
+            expected_sha=None,
+            expected_tree=None,
+            profile="qualification",
+        )
+
+    def test_development_profile_preserves_module_selection_on_dirty_navigation(self):
+        self.write("README.md", "work in progress\n")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            maps.verify(selected_modules=["alpha"], profile="development")
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["selectedModules"], ["alpha"])
+        self.assertEqual(result["verificationProfile"], "development")
+        self.assertFalse(result["historicalEvidenceRevalidated"])
+        with self.assertRaisesRegex(SystemExit, "dirty|clean"):
+            maps.verify(selected_modules=["alpha"], profile="qualification")
 
 
 class PublicReexportInventoryTests(unittest.TestCase):

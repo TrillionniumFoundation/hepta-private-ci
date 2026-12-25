@@ -6,6 +6,9 @@ pub(super) struct AgentdOwnerPortsV1 {
     objective_envelope: Option<ObjectiveSourceEnvelopeV1>,
     objective_profile: Option<ObjectiveAdmissionProfileV1>,
     objective_context: Option<ObjectiveAdmissionContextV1>,
+    #[cfg(any(unix, test))]
+    objective_publication:
+        Option<super::checkpointed_preparation::CheckpointedObjectiveValidationV1>,
     utility_contributions: Option<ContributionSet>,
     utility_profile: Option<UtilityProfile>,
     utility_scalarization: Option<Option<ScalarizationProfile>>,
@@ -33,6 +36,8 @@ impl AgentdOwnerPortsV1 {
             objective_envelope: Some(value.objective_envelope),
             objective_profile: Some(value.objective_profile),
             objective_context: Some(value.objective_context),
+            #[cfg(any(unix, test))]
+            objective_publication: None,
             utility_contributions: Some(value.utility_contributions),
             utility_profile: Some(value.utility_profile),
             utility_scalarization: Some(value.utility_scalarization),
@@ -57,6 +62,15 @@ impl AgentdOwnerPortsV1 {
         prompt: Option<std::sync::Arc<crate::AgentdIntelligencePromptDeliveryV1>>,
     ) -> Self {
         self.prompt_delivery = prompt;
+        self
+    }
+
+    #[cfg(any(unix, test))]
+    pub(super) fn with_objective_publication(
+        mut self,
+        publication: Option<super::checkpointed_preparation::CheckpointedObjectiveValidationV1>,
+    ) -> Self {
+        self.objective_publication = publication;
         self
     }
 
@@ -140,6 +154,54 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             "objective context",
         )?;
         let started = Instant::now();
+        #[cfg(any(unix, test))]
+        if let Some(publication) = self.objective_publication.take() {
+            use super::checkpointed_preparation::CheckpointedObjectiveValidationV1;
+            let output_digest = match publication {
+                CheckpointedObjectiveValidationV1::CurrentAdmission(publication) => {
+                    let profile = codex_hepta_objective::ValidatedAdmissionProfileV1::new(profile)
+                        .map_err(|_| Self::reject(input.stage, "checkpointed objective profile"))?;
+                    let receipt = publication
+                        .validate_admission(
+                            &envelope,
+                            &profile,
+                            &context,
+                            &input.run_id,
+                            input.objective_digest,
+                        )
+                        .map_err(|_| {
+                            Self::reject(input.stage, "checkpointed objective publication")
+                        })?;
+                    if receipt.authority.grants_any() {
+                        return Err(Self::reject(
+                            input.stage,
+                            "checkpointed objective authority",
+                        ));
+                    }
+                    receipt.output_digest
+                }
+                #[cfg(unix)]
+                CheckpointedObjectiveValidationV1::AuthenticatedReplay {
+                    run_id,
+                    objective_digest,
+                } => {
+                    // The host authenticated the exact durable replay and its
+                    // current proof/profile before creating the retained context.
+                    // This stage consumes that publication, not a new source admission.
+                    if run_id != input.run_id || objective_digest != input.objective_digest {
+                        return Err(Self::reject(input.stage, "checkpointed replay binding"));
+                    }
+                    objective_digest
+                }
+            };
+            Self::within_budget(input, started)?;
+            return Self::receipt(
+                input,
+                "objective.compiler",
+                output_digest,
+                CanonicalPortDecisionV1::Continue,
+            );
+        }
         let outcome = admit_and_compile_objective_v1(&envelope, &profile, &context)
             .map_err(|_| Self::reject(input.stage, "objective admission"))?;
         Self::within_budget(input, started)?;

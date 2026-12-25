@@ -36,7 +36,7 @@ impl CurrentFixture {
             "issuer_id": self.record.authentication.issuer_id.as_str(), "key_epoch": epoch,
             "public_key_hex": self.key.verifying_key().as_bytes().iter()
                 .map(|byte| format!("{byte:02x}")).collect::<String>(),
-            "revoked": revoked, "thread_ids": []
+            "revoked": revoked, "thread_ids": ["current-objective-test"]
         });
         std::fs::write(
             &self.trust_file,

@@ -1,6 +1,14 @@
 name: Synapse Linux ARM64 qualification
 
 on:
+  pull_request:
+    paths:
+      - .github/workflows/synapse-linux-arm64.yml
+      - codex-rs/hepta-matrix-store/**
+      - codex-rs/hepta-matrixd/tests/real_synapse_e2e.rs
+      - codex-rs/hepta-matrixd/tests/fixtures/linux_qualification/**
+      - codex-rs/hepta-matrixd/tests/fixtures/linux_synapse/**
+      - codex-rs/hepta-matrixd/tests/fixtures/run-hermetic-synapse-linux.py
   workflow_dispatch:
   workflow_call:
 
@@ -18,7 +26,7 @@ jobs:
     # The two cold targets run sequentially. Original case deadlines stay in the runner.
     timeout-minutes: 360
     env:
-      EXPECTED_SOURCE: ${{ github.sha }}
+      EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
       PYTHONDONTWRITEBYTECODE: "1"
       GIT_NO_LAZY_FETCH: "1"
       GIT_TERMINAL_PROMPT: "0"
@@ -33,7 +41,7 @@ jobs:
       - name: Check out the workflow source commit
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
 
       - name: Install the source producer toolchain

@@ -589,6 +589,8 @@ fn acl_repair_rejects_replaced_path_with_different_object_type() -> Result<()> {
             (actual_dacl_bytes(&moved)?, actual_dacl_bytes(&path)?),
             (original_dacl, replacement_dacl),
         );
+        // Names can change while the exact original object remains comparable.
+        drop(deny::open_acl_repair_handle(&pinned, &moved)?);
         let (data_path, expected) = if original_is_directory {
             (&path, b"replacement data".as_slice())
         } else {

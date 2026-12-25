@@ -62,6 +62,10 @@ jobs:
           python3 .github/scripts/test_hepta_blocking_ci_fanin.py
           python3 .github/scripts/test_hepta_runner_disk.py
           python3 -m unittest discover -s qa/hepta-p0-p7-readiness -p 'test_*.py' -v
+          # The scale-evidence matrix validator is a Python qualification gate,
+          # not a Rust package: run its rejection tests on every PR, including
+          # when native owners are unaffected and hepta-scoped is skipped.
+          python3 -m unittest discover -v -s qa/meta-network-scale -p 'test_scale_matrix.py'
           args=(--head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT")
           if [ "$EVENT_NAME" = "pull_request" ]; then
             args+=(--base "$BASE_SHA")
@@ -193,12 +197,27 @@ jobs:
       - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
       - run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
       - name: Resolve verified V8 artifacts for affected host crates
+        id: v8_ready
         env:
           CODEX_REPO_ROOT: ${{ github.workspace }}
           PYTHONPATH: scripts
         run: python3 scripts/hepta_ci_v8.py
 
+      - name: Check formatting of this shard of exact affected Cargo owners
+        if: ${{ !cancelled() && steps.v8_ready.outcome == 'success' }}
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+          SHARD_INDEX: ${{ matrix.shard }}
+        run: >-
+          python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
+          --shard-count 4 --shard-index "$SHARD_INDEX"
+          --action fmt --record-output "$RUNNER_TEMP/impact-fmt.json"
+
       - name: Test this shard of the exact affected owners and reverse consumers
+        if: ${{ !cancelled() && steps.v8_ready.outcome == 'success' }}
         env:
           SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -228,6 +247,19 @@ jobs:
           just test --locked -p codex-hepta-supervisor --features qualification,production-authority --lib --test authority_distribution --test production_caller --test qualification_256 --retries 0
           git diff --exit-code
 
+      - name: Clippy correctness of this shard of exact affected Cargo owners
+        if: ${{ !cancelled() && steps.v8_ready.outcome == 'success' }}
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+          SHARD_INDEX: ${{ matrix.shard }}
+        run: >-
+          python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
+          --shard-count 4 --shard-index "$SHARD_INDEX"
+          --action clippy --record-output "$RUNNER_TEMP/impact-clippy.json"
+
       - name: Record disk and target usage after native checks
         if: always()
         run: >-
@@ -242,6 +274,8 @@ jobs:
           path: |
             ${{ runner.temp }}/cargo-impact.json
             ${{ runner.temp }}/impact-test.json*
+            ${{ runner.temp }}/impact-fmt.json*
+            ${{ runner.temp }}/impact-clippy.json*
             ${{ runner.temp }}/scoped-disk-*.json
           if-no-files-found: error
           retention-days: 14

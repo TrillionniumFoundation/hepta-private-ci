@@ -16,7 +16,7 @@ use crate::AgentdProductQualifiedInvocationV1;
 use crate::intelligence_run_start::RunStartProvenance;
 use crate::intelligence_run_start::wall_clock_micros;
 
-const MAX_INVOCATION_MICROS: u64 = 30_000_000;
+pub(super) const MAX_INVOCATION_MICROS: u64 = 30_000_000;
 
 #[derive(Clone)]
 struct InvocationWindow {

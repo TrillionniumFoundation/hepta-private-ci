@@ -940,6 +940,22 @@
       "tests": [],
       "authority": "none",
       "sourceBlob": "ae93679428c7f692dbda11a709addcaafec41bc7"
+    },
+    {
+      "operation": "compile_and_publish_validated_objective_run_v1",
+      "designOperation": "compile_and_publish_validated_objective_run_v1",
+      "nativeSymbol": "compile_and_publish_validated_objective_run_v1",
+      "sourcePath": "codex-rs/hepta-intelligence/src/checkpointed_objective_run.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_navigation_only_product_binding_not_proved",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-intelligence/src/checkpointed_objective_run_tests.rs"
+      ],
+      "authority": "none",
+      "sourceBlob": "4ca015a9db4d5554567c97ced7a68c6c7d247a8f",
+      "sourceSemantics": "The public checkpointed_objective_run::compile_and_publish_validated_objective_run_v1 facade accepts a validated profile, borrows the opaque proof-bearing compilation result for protocol projection, then consumes it with into_parts and appends the exact admission proof with a run or conflict through the caller-supplied checkpointed RunStartJournal. It is an explicit opt-in namespace; the default objective_run publication API, conflict replay, retained-file history and Initial Root observations remain separate. Publication grants no effect, activation or release authority."
     }
   ],
   "productCallers": [

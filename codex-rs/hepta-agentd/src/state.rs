@@ -1507,3 +1507,7 @@ pub(crate) fn checkpointed_objective_test_fixture()
 -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
     isolation_tests::fixture()
 }
+
+#[cfg(unix)]
+#[path = "state_checkpointed_intelligence.rs"]
+mod checkpointed_intelligence;

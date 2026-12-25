@@ -1,0 +1,31 @@
+# Hepta Weight-Space Programming：2026-12-25 增量研究
+
+本目录保存本轮新完成的工作；已有 B49、159 参数、SCAN 与 HeptaTrader 实验各自保留原来源。
+
+| 目录 | 本轮结果 | 适用范围 |
+| --- | --- | --- |
+| `looped_replay/` | Colab 官方 LoopedWSP 权重、循环消融、独立 BFS | 已写权重的机制复现 |
+| `ndu_budget_lp/` | 276 阈值三预算占用流、精确策略验证与上界 | 固定 396 节点来源世界 |
+| `root_coin_math/` | 9 概率表示、16 格点组合、K/K+1 精确边界 | 固定根混合和续行策略 |
+| `continuation159_fixed_decoder/` | 正概率终端状态给出固定解码冲突 | 原 159 continuation 合同无法实现指定新目标 |
+
+新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
+组合可能意外向上舍入而超预算。新策略 primary J 优于旧 support_safe，但 secondary J
+更差，完整保留该负面结果。新的求解域尚不能等同于原 159 参数网络。新检查进一步
+证明旧固定终端解码合同阻止该指定策略落入原 159 类；这不等于所有 159 策略都无效。
+
+本轮实际 Pocket4 读取于 2026-12-25 08:36:47 EST：trainer service 活跃，调度器
+0 RUNNING、114 COMPLETED、2 FAILED；当时捕获段 187 FAILURE、0 QUOTE。
+权重检查已经完成；生产 HeptaTrader 的端到端能力改善尚未取得验证。
+
+公开 Git 保存程序、协议、摘要与获上游 MIT 授权的公开材料；私有 checkpoint、
+输入、完整 PMF、主机日志和云账号绑定保存在私有交付中。
+
+## 来源
+
+- [Looped Weight-Space Programming，2026-12-24](https://arxiv.org/abs/2612.41432)
+- [Weight-Space Programming as Knowledge Editing，2026-12-22](https://arxiv.org/abs/2612.36214)
+- [Exploring Weight-Space Programming，2026-11-06](https://arxiv.org/abs/2611.09382)
+- [Hepta owned lease 实现](https://github.com/TrillionniumFoundation/Hepta/commit/5b486bb60da16f0444f8f894c1e6f792af6bf861)
+
+三篇最新论文均为预印本。论文结果、旧仓库结果和本轮新测量分别归属其来源。

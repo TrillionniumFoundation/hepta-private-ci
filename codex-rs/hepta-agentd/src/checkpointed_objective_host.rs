@@ -58,6 +58,11 @@ mod owned_root;
 use checkpoint::ObjectiveRunStartCheckpointFile;
 use owned_root::ObjectiveRunStartOwnedRoot;
 
+#[path = "checkpointed_objective_canonical.rs"]
+mod canonical;
+pub use canonical::AgentdCheckpointedIntelligenceInvocationContextV1;
+pub use canonical::AgentdCheckpointedIntelligenceInvocationProviderV1;
+
 #[path = "checkpointed_objective_replay.rs"]
 mod replay;
 use replay::ObjectiveReplayPublication;
@@ -83,6 +88,8 @@ pub(crate) struct ObjectiveRuntimeHost {
 struct ObjectiveHostState {
     journal: DurableRunStartStore,
     replay_frontier: ObjectiveReplayFrontier,
+    canonical: Option<Arc<canonical::CheckpointedCanonicalCompositionV1>>,
+    canonical_sealed: bool,
 }
 
 #[derive(Default)]
@@ -133,6 +140,8 @@ impl ObjectiveRuntimeHost {
             state: Mutex::new(ObjectiveHostState {
                 journal,
                 replay_frontier,
+                canonical: None,
+                canonical_sealed: false,
             }),
         })
     }
@@ -151,6 +160,7 @@ impl ObjectiveRuntimeHost {
             return Ok(());
         }
         require_compatibility_mode(agentd)?;
+        let canonical = self.seal_canonical_configuration()?;
         self.owned_root
             .require_identity(agentd.identity(), self.profile_digest)?;
         let trust = authbus_ingress::attached(agentd)?.trust(agentd)?;
@@ -178,7 +188,9 @@ impl ObjectiveRuntimeHost {
                 // compiler upgrade, without blocking unrelated current runs.
                 continue;
             }
-            if authentication_is_current(record, &trust, agentd.identity(), now_ms)? {
+            if authentication_is_current(record, &trust, agentd.identity(), now_ms)?
+                && canonical.is_none()
+            {
                 agentd.start_checkpointed_run_start_record(record)?;
             }
         }
@@ -192,6 +204,7 @@ impl ObjectiveRuntimeHost {
         current_generation: u64,
     ) -> Result<ObjectiveStartResult, AgentdError> {
         require_compatibility_mode(agentd)?;
+        let canonical = self.seal_canonical_configuration()?;
         self.owned_root
             .require_identity(agentd.identity(), self.profile_digest)?;
         authbus_ingress::require_ready(agentd)?;
@@ -408,11 +421,32 @@ impl ObjectiveRuntimeHost {
                 // it must not re-admit old source bytes or extend its deadline.
                 // Admission-only validation is not a runtime capability.
                 // The original two currentness checks and floor cutoff follow.
-                let admitted = agentd.start_checkpointed_run_start_record(&record)?;
-                (
-                    "compiled",
-                    Some(execution_binding_for_receipt(&record, &admitted)?),
-                )
+                let outcome = match canonical {
+                    Some(composition) => {
+                        self.prepare_checkpointed_canonical(
+                            agentd,
+                            &record,
+                            composition,
+                            publication.disposition == RunStartAppendDisposition::IdempotentReplay,
+                        )
+                        .await?
+                    }
+                    None => canonical::CheckpointedCanonicalAdmissionV1::Ready(Box::new(
+                        agentd.start_checkpointed_run_start_record(&record)?,
+                    )),
+                };
+                match outcome {
+                    canonical::CheckpointedCanonicalAdmissionV1::Ready(admitted) => (
+                        "compiled",
+                        Some(execution_binding_for_receipt(&record, &admitted)?),
+                    ),
+                    canonical::CheckpointedCanonicalAdmissionV1::Abstained => {
+                        ("canonical_abstained", None)
+                    }
+                    canonical::CheckpointedCanonicalAdmissionV1::SlowPath => {
+                        ("canonical_slow_path", None)
+                    }
+                }
             }
             RunStartObjectiveDispositionV1::ExplicitAbstain => ("explicit_abstain", None),
         };

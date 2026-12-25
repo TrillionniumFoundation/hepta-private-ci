@@ -71,6 +71,38 @@ def engineering_shell(name: str) -> str:
 
 
 class NativeFeedbackPolicyTests(unittest.TestCase):
+    def test_blocking_scoped_native_checks_require_fmt_test_and_clippy(self):
+        workflow = (ROOT / ".github/workflows/blocking-ci.yml").read_text()
+        scoped = workflow.split("  hepta-scoped:\n", 1)[1].split(
+            "  windows-scope-wal:\n", 1
+        )[0]
+        required = (
+            "Check formatting of this shard of exact affected Cargo owners",
+            "Test this shard of the exact affected owners and reverse consumers",
+            "Clippy correctness of this shard of exact affected Cargo owners",
+        )
+        for name in required:
+            self.assertIn("      - name: " + name + "\n", scoped)
+        self.assertIn("--action fmt --record-output", scoped)
+        self.assertIn("--action clippy --record-output", scoped)
+        self.assertIn("impact-fmt.json*", scoped)
+        self.assertIn("impact-test.json*", scoped)
+        self.assertIn("impact-clippy.json*", scoped)
+        self.assertIn("id: v8_ready", scoped)
+        self.assertIn("shard: [0, 1, 2, 3]", scoped)
+        self.assertEqual(
+            scoped.count('--shard-count 4 --shard-index "$SHARD_INDEX"'), 3
+        )
+        self.assertEqual(scoped.count("steps.v8_ready.outcome == 'success'"), 3)
+        self.assertLess(
+            scoped.index(
+                "Check formatting of this shard of exact affected Cargo owners"
+            ),
+            scoped.index(
+                "Clippy correctness of this shard of exact affected Cargo owners"
+            ),
+        )
+
     def test_native_feedback_precedes_document_gate(self):
         text = WORKFLOW.read_text()
         self.assertLess(

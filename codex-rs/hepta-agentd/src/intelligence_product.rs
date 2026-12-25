@@ -351,3 +351,10 @@ pub(crate) use tests::objective_profile as test_objective_profile;
 #[cfg(test)]
 #[path = "intelligence_evaluation_tests.rs"]
 mod evaluation_tests;
+
+#[cfg(any(unix, test))]
+#[path = "intelligence_checkpointed_preparation.rs"]
+mod checkpointed_preparation;
+
+#[cfg(all(test, unix))]
+pub(crate) use tests::checkpointed_preparation::checkpointed_host_fixture;

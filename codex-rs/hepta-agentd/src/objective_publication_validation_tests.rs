@@ -6,7 +6,7 @@ use codex_hepta_intelligence::CanonicalStageV1;
 use codex_hepta_objective::ValidatedAdmissionProfileV1;
 use pretty_assertions::assert_eq;
 
-fn published_fixture_record(
+pub(super) fn published_fixture_record(
     value: &Fixture,
     generation: u64,
     fence_digest: Digest32,
