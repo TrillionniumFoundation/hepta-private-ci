@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.worker-ordinary-total-memory-regression-plan.v1",
+  "status": "planned_not_run",
+  "target_crate": "codex-hepta-infer-worker-host",
+  "test_file": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+  "new_test_count": 3,
+  "new_test_names": [
+    "ordinary_run_total_memory_boundary_includes_other_loaded_models",
+    "ordinary_failed_run_total_memory_overrun_fences_the_worker",
+    "ordinary_cancelled_run_keeps_no_dispatch_and_selected_residency"
+  ],
+  "case_iterations": 6,
+  "cases": [
+    {
+      "test": "ordinary_run_total_memory_boundary_includes_other_loaded_models",
+      "selected_resident": 1024,
+      "other_resident": 1024,
+      "grant": 4096,
+      "reported": 512,
+      "expected": "Succeeded; returned selected memory 1024; driver calls 1"
+    },
+    {
+      "test": "ordinary_run_total_memory_boundary_includes_other_loaded_models",
+      "selected_resident": 1024,
+      "other_resident": 1024,
+      "grant": 4096,
+      "reported": 3072,
+      "expected": "Succeeded at aggregate 4096; returned selected memory 3072"
+    },
+    {
+      "test": "ordinary_run_total_memory_boundary_includes_other_loaded_models",
+      "selected_resident": 1024,
+      "other_resident": 1024,
+      "grant": 4096,
+      "reported": 3073,
+      "expected": "ModelCapacity; poisoned; next run/unload IndeterminateLifecycle; driver calls remain 1"
+    },
+    {
+      "test": "ordinary_run_total_memory_boundary_includes_other_loaded_models",
+      "selected_resident": 1024,
+      "other_resident": 1024,
+      "grant": 4096,
+      "reported": "u64::MAX",
+      "expected": "checked sum overflow -> ModelCapacity and poison; not wrapped pass"
+    },
+    {
+      "test": "ordinary_failed_run_total_memory_overrun_fences_the_worker",
+      "driver_terminal": true,
+      "driver_succeeded": false,
+      "reported": 3073,
+      "expected": "ModelCapacity retained; failed terminal cannot bypass memory fence"
+    },
+    {
+      "test": "ordinary_cancelled_run_keeps_no_dispatch_and_selected_residency",
+      "cancelled": true,
+      "expected": "Cancelled; no driver call; returned resident 1024; zero tokens; not poisoned"
+    }
+  ],
+  "commands": [
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "--lib",
+      "--",
+      "--exact",
+      "model_worker::tests::ordinary_run_total_memory_boundary_includes_other_loaded_models",
+      "--test-threads=1"
+    ],
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "--lib",
+      "--",
+      "--exact",
+      "model_worker::tests::ordinary_failed_run_total_memory_overrun_fences_the_worker",
+      "--test-threads=1"
+    ],
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "--lib",
+      "--",
+      "--exact",
+      "model_worker::tests::ordinary_cancelled_run_keeps_no_dispatch_and_selected_residency",
+      "--test-threads=1"
+    ]
+  ],
+  "runtime_and_request": "Root reuses reviewed real workspace/Cargo.lock/offline dependency owner; no new owner or request is dispatched by this source package",
+  "old_eight_owner_tests_do_not_cover_this_patch": true,
+  "whole_workspace_pass_claim": false
+}

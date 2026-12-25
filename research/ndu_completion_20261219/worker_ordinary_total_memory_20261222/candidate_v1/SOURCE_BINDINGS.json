@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.worker-ordinary-total-memory-source.v1",
+  "status": "source_only_uncompiled",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "scope_ref": "e167b8595493fa045abe03a34f76531b1cc6248b",
+  "parent_ref": "f10794e6d76662f112811970ae2aa9d79e185d4a",
+  "parents": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "ref": "f10794e6d76662f112811970ae2aa9d79e185d4a",
+      "git_blob": "025e906c4b4da71bd1bd0a56f7d1783c2179ca5a",
+      "bytes": 38291,
+      "sha256": "bbc7c0e2fdb0830bb8c556768eac42ecf34840936e32736e6ace925a520903d6",
+      "first_last_full_equal": true,
+      "e167_same_blob": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+      "ref": "f10794e6d76662f112811970ae2aa9d79e185d4a",
+      "git_blob": "44392f752d160c322bd9d637776571e5e3899847",
+      "bytes": 29466,
+      "sha256": "9228b3bb56ba4c1d3bee142ce115db26bf1266b4ea8dcf914cbce0b1db2f7201",
+      "first_last_full_equal": true,
+      "e167_same_blob": true
+    }
+  ],
+  "changes": [
+    {
+      "name": "source/model_worker.rs",
+      "bytes": 38855,
+      "sha256": "cf30f9990630233665c5b3f0a26f306c0d3a3783970634b864eb6623a6f90760",
+      "blob_sha": "da6edd38ddd35b39d2c200909891e573ff19fe88",
+      "lines": 1058,
+      "full_readback_equal": true,
+      "target": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "parent_blob": "025e906c4b4da71bd1bd0a56f7d1783c2179ca5a"
+    },
+    {
+      "name": "source/model_worker_tests.rs",
+      "bytes": 33500,
+      "sha256": "77772ef16ac3946aff726cea5e2e6e943a5891d6b1adcbeb01bb98ede514ddbd",
+      "blob_sha": "604d6f114f89128177bd08d0376cc3e1bd8318a5",
+      "lines": 959,
+      "full_readback_equal": true,
+      "target": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+      "parent_blob": "44392f752d160c322bd9d637776571e5e3899847"
+    }
+  ],
+  "literal_diff": {
+    "production": {
+      "hunks": 2,
+      "added": 14,
+      "deleted": 1
+    },
+    "tests": {
+      "hunks": 1,
+      "added": 105,
+      "deleted": 0
+    },
+    "forward_and_reverse_exact": true,
+    "total_changed_lines": 120
+  },
+  "related_fixed_sources": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_generation.rs",
+      "blob": "a1b4282c9be9fa272bb0b7a8c0dfbdd723dfe4e4",
+      "bytes": 10142,
+      "scope": "GenerationWorkerSessionV1::execute calls ordinary worker.run"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "blob": "c01252bb6afd3b55fc44b592733cb1760938406c",
+      "bytes": 1808,
+      "scope": "actual target codex-hepta-infer-worker-host"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "blob": "b7b8ec852f1c98b870187de0e4c09a6301fd68fb",
+      "bytes": 9159,
+      "scope": "pub mod model_worker; real test namespace"
+    }
+  ],
+  "scope_notes": [
+    "selected-model observed_memory_bytes output field is unchanged",
+    "ordinary run only; feature path already sums other residents",
+    "post-return admission and poison gate, not a preventive OS memory limit",
+    "no physical usage claim beyond driver's observed values",
+    "Cargo/BUILD/authority/HIA/FinalNative/research profiles unchanged"
+  ],
+  "candidate_executed": false,
+  "cargo_executed": false,
+  "tests_executed": false,
+  "model_executed": false,
+  "publication": {
+    "root_only": true,
+    "new_production_lines": 120,
+    "requires_actual_parent_identity_recheck": true
+  }
+}
