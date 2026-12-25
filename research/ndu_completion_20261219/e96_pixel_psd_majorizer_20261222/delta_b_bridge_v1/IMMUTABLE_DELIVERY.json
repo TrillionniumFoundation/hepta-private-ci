@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.e96.delta-B.immutable-delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "prefix": "research/ndu_completion_20261219/e96_pixel_psd_majorizer_20261222/delta_b_bridge_v1/",
+  "status": "SOURCE_ONLY; not dispatched, qualified, or ROG-materialized",
+  "files": {
+    "DELTA_B_BRIDGE_ZH.md": {
+      "blob": "05580fff085eebdec7af761064920f5580d23468",
+      "bytes": 16198,
+      "sha256": "09d6169440b21fbd8d9fbff05a382e54de54d4c9157c275727b11ed3b8bd207e",
+      "lines": 207,
+      "full_readback_equal": true
+    },
+    "certified_activations.py": {
+      "blob": "2802602f0e2e69e7effc677f8628ebf9521abd8e",
+      "bytes": 3349,
+      "sha256": "209b0d81bcea34612071dc0b888c08a99ad403b1161053d3ab7febff45058248",
+      "lines": 94,
+      "full_readback_equal": true
+    },
+    "pixel_ideal_gradient.py": {
+      "blob": "006308928b9eb422c9b052e0bc0dd3956c8677db",
+      "bytes": 4954,
+      "sha256": "75980e934ce17593b3cf7908db62f56554ba61adcb202fd0323cf0a6e2b13c18",
+      "lines": 110,
+      "full_readback_equal": true
+    },
+    "VERIFICATION_ROUTE_ZH.md": {
+      "blob": "be8cc22008a430ec0dfeeea0c917dd680731f3b8",
+      "bytes": 11102,
+      "sha256": "239c75fe93a1d213e9f0e26406de0258abf5754c91fce51c2fc345b3874d9b9b",
+      "lines": 101,
+      "full_readback_equal": true
+    },
+    "bridge_bounds.py": {
+      "blob": "1ae1a2d2fbdfbab891e35fed7c8ebabe58a0f001",
+      "bytes": 4342,
+      "sha256": "b99eed48349f8eaf59c1deeb549205ec4f38bd9c14760c40c4c0dc885e952e60",
+      "lines": 85,
+      "full_readback_equal": true
+    },
+    "EXTERNAL_SUPPORT_AND_FALSIFICATION_ZH.md": {
+      "blob": "c60bc51b6fd44fa8082268a64b0b31b125c30d7b",
+      "bytes": 9556,
+      "sha256": "bb79f777d3d4efa67c65087b016443cc03ca22ecae992e0b5ecc6d7f4844e0ab",
+      "lines": 109,
+      "full_readback_equal": true
+    },
+    "SOURCE_BINDINGS.json": {
+      "blob": "5f908fd3d923836183949d7aa96401517e2dce38",
+      "bytes": 11359,
+      "sha256": "a0c3d33bf2eae261b6e1127f4ddae7b08b1a6c195a2ff4c0772b11f2e1f88041",
+      "lines": 251,
+      "full_readback_equal": true
+    },
+    "PUBLICATION_GROUPS.json": {
+      "blob": "6d0562d20de54b916cfc6f2c884c7ca254d18103",
+      "bytes": 737,
+      "sha256": "009b838caf88a5396dedb54346c936a6a636e0a2089b974466c6329ce0c717dc",
+      "lines": 34,
+      "full_readback_equal": true
+    },
+    "SOURCE_MANIFEST.json": {
+      "blob": "19b9c126f0a5b805bcd810c0bbf52abcddf54fec",
+      "bytes": 1720,
+      "sha256": "6702a3e97902ff62913046578d54bfd44a7eeddb83063a21776eec06216f6edd",
+      "lines": 54,
+      "full_readback_equal": true
+    }
+  },
+  "groups": [
+    {
+      "group": "A",
+      "files": [
+        "DELTA_B_BRIDGE_ZH.md",
+        "VERIFICATION_ROUTE_ZH.md",
+        "EXTERNAL_SUPPORT_AND_FALSIFICATION_ZH.md"
+      ],
+      "actual_lines": 417
+    },
+    {
+      "group": "B",
+      "files": [
+        "certified_activations.py",
+        "pixel_ideal_gradient.py",
+        "bridge_bounds.py"
+      ],
+      "actual_lines": 289
+    },
+    {
+      "group": "C",
+      "files": [
+        "SOURCE_BINDINGS.json",
+        "PUBLICATION_GROUPS.json",
+        "SOURCE_MANIFEST.json"
+      ],
+      "actual_lines": 339
+    }
+  ],
+  "summary": {
+    "total_files": 9,
+    "total_bytes": 63317,
+    "static_dependencies": 18,
+    "new_modules": 3,
+    "ideal_gradient": "96 certified intervals via fixed-context analytic chain; no AD correctness assumption",
+    "machine_bridge": "Requires actual-point certification or a separate whole-domain kernel proof; not provided by library hashes",
+    "nonzero_window": "Explicit quadratic sufficient intervals with nonzero lower radius when constant error floor is positive; original eight slots may all miss",
+    "external_scope": "Training finite epsilon-simplex has no off-support guarantee; external original CE remains null",
+    "new_fields": {
+      "delta": null,
+      "B": null,
+      "qualification": null,
+      "endpoint": null
+    },
+    "next_gap": "Derive a correlated paired ideal-increment enclosure to avoid independent absolute endpoint error floors; still no future machine claim.",
+    "execution_ready": false,
+    "H": 0,
+    "model": 0,
+    "AD": 0,
+    "LP": 0,
+    "SMT": 0,
+    "new_exp_log_execution": 0,
+    "Git_ref_write": 0
+  }
+}

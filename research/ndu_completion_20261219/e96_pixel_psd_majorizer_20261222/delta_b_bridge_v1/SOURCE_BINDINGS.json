@@ -1,0 +1,251 @@
+{
+  "schema": "hepta.e96.ideal-pixel-delta-B.source-bindings.v1",
+  "status": "SOURCE_ONLY",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_Git_prefix": "research/ndu_completion_20261219/e96_pixel_psd_majorizer_20261222/delta_b_bridge_v1/",
+  "execution_ready": false,
+  "new_scope": "Conditional proofs and three arithmetic components; no CLI, source/data admission owner, runtime dispatch, or new qualification.",
+  "immutable_prior_sources_changed": false,
+  "current_actions": {
+    "H_calls": 0,
+    "physical_forward": 0,
+    "AD": 0,
+    "LP": 0,
+    "SMT": 0,
+    "exp_log_execution": 0,
+    "Python_import_AST_or_candidate_execution": 0,
+    "Git_ref_writes": 0
+  },
+  "fixed_scope": {
+    "training_seeds": [
+      7103,
+      8207,
+      9301
+    ],
+    "training_rows": 512,
+    "columns": 96,
+    "coordinate_order": [
+      "output_bias64",
+      "hidden_bias32"
+    ],
+    "r": "1/16",
+    "eta": 5,
+    "epsilon": "1/512",
+    "slots": 8
+  },
+  "new_component_imports": {
+    "certified_activations.py": [
+      "interval_math.py"
+    ],
+    "pixel_ideal_gradient.py": [
+      "interval_math.py",
+      "certified_activations.py"
+    ],
+    "bridge_bounds.py": [
+      "fractions.Fraction",
+      "saved_error_budget.py",
+      "certified_activations.py"
+    ]
+  },
+  "fully_read_Git_dependencies": [
+    {
+      "path": "research/ndu_completion_20261219/staged_saved_npz_diagnostic_20261222/new_ce_v1/source/interval_math.py",
+      "ref": "31ef028e31b828d6987b38128baf22d85ead1fb9",
+      "blob": "e602cbbee55e7abc69d06f7057bfe49cd2abddd1",
+      "bytes": 7826,
+      "sha256": "d676ccf409997dc7ffd40c9490a79b242c38de478416eba20105a611b1fa017d",
+      "lines": 241,
+      "role": "ideal_activation_library",
+      "complete_Git_read": true
+    },
+    {
+      "path": "research/ndu_completion_20261219/e96_reference_projection_20261222/saved_error_diagnostic_v1/core/saved_error_math.py",
+      "ref": "3c844e36bdc95d4d73621f5a279b4b2d0b9107a1",
+      "blob": "7637d31abbd0e3087596175c20b3b7158b8b0810",
+      "bytes": 5282,
+      "sha256": "a19899b7e31a44d74a35e0608375dfe860eb99deb3c4b56ba25f58e1e45edd00",
+      "lines": 110,
+      "role": "same_weight_aggregation_analysis",
+      "complete_Git_read": true
+    },
+    {
+      "path": "research/ndu_completion_20261219/e96_reference_projection_20261222/saved_error_diagnostic_v1/core/saved_error_budget.py",
+      "ref": "3c844e36bdc95d4d73621f5a279b4b2d0b9107a1",
+      "blob": "c84c166faf1bca76f31222e377f709a1175523e2",
+      "bytes": 6869,
+      "sha256": "c91e9302715231de5ae3a9bdfacf53a3f59b12ddfd12a682a707c351a5af5fd5",
+      "lines": 155,
+      "role": "exact_consumption_library",
+      "complete_Git_read": true
+    },
+    {
+      "path": "research/ndu_completion_20261219/staged_saved_npz_diagnostic_20261222/new_ce_v1/source/npz_ce_budget.py",
+      "ref": "31ef028e31b828d6987b38128baf22d85ead1fb9",
+      "blob": "388ebfe9184106ca13de1800b4b163b6be15badb",
+      "bytes": 6205,
+      "sha256": "e59a2f0868a9af2af82a3caa72348972a27d537b73a021eff6fcd44e201b248a",
+      "lines": 112,
+      "role": "CE_reuse_budget_analysis_only",
+      "complete_Git_read": true
+    },
+    {
+      "path": "research/ndu_completion_20261219/staged_saved_npz_diagnostic_20261222/new_ce_v1/references/root_acceptance.py",
+      "ref": "31ef028e31b828d6987b38128baf22d85ead1fb9",
+      "blob": "c5f89d6928804f57157ed42e0a2cf1492ee93674",
+      "bytes": 5527,
+      "sha256": "4a0714ecd4707ec0eb9d622d61bacef68fd851e3323b829a17e4b9daadae6852",
+      "lines": 90,
+      "role": "original_actual_moment_analysis",
+      "complete_Git_read": true
+    },
+    {
+      "path": "research/ndu_completion_20261219/staged_saved_npz_diagnostic_20261222/new_ce_v1/source/saved_ce_functions.py",
+      "ref": "31ef028e31b828d6987b38128baf22d85ead1fb9",
+      "blob": "bb764491c83553d1ea9a686b1a9492dd630fbf11",
+      "bytes": 1514,
+      "sha256": "818f2cd80f64e4faa05f8cdc1f3c002b7b8de1ed24e2af694d4b9a427ef609b7",
+      "lines": 37,
+      "role": "original_verbatim_CE_functions_analysis",
+      "complete_Git_read": true
+    }
+  ],
+  "previous_complete_native_source_snapshots": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-pixel-psd-majorizer-282018167c22-v1/review_v1/PSD_MAJORANT_ZH.md",
+      "bytes": 15635,
+      "sha256": "df18d1abc3b4622116bad02969f54db84f527a50649b5e9abdd86214fef16c06",
+      "previous_version": "66306:27848350:15635:1798169047590059186:1798169047590059186",
+      "previous_complete_read": true,
+      "current_review": "Full cached text statically reread and byte identity checked; no new H read."
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-pure-interior-endpoint-runtime-282018167c22-v1/frozen_v1/source/references/model.py",
+      "bytes": 9383,
+      "sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891",
+      "previous_version": "66306:36231229:9383:1798154919839142490:1798154919839142490",
+      "previous_complete_read": true,
+      "current_review": "Full cached text statically reread and byte identity checked; no new H read."
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-pure-interior-endpoint-runtime-282018167c22-v1/frozen_v1/source/reference_graph.py",
+      "bytes": 9079,
+      "sha256": "91c6baea1729981683b238de09449117196af2559a02066a582cf62c4482c6bf",
+      "previous_version": "66306:35813786:9079:1798154919837226517:1798154919837226517",
+      "previous_complete_read": true,
+      "current_review": "Full cached text statically reread and byte identity checked; no new H read."
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-pure-interior-endpoint-runtime-282018167c22-v1/frozen_v1/source/endpoint_row.py",
+      "bytes": 7242,
+      "sha256": "80d8bcd749dec4f9d00137339f8d71e1086be5df0b05046e3ae6b93ba5304552",
+      "previous_version": "66306:35813769:7242:1798154919824784748:1798154919824784748",
+      "previous_complete_read": true,
+      "current_review": "Full cached text statically reread and byte identity checked; no new H read."
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-pure-interior-endpoint-runtime-282018167c22-v1/frozen_v1/source/row_metrics.py",
+      "bytes": 8047,
+      "sha256": "b986c5004ce9a4f37f55785273538dc9c0a38d4c23a7b9c43820c65ea5dfc0af",
+      "previous_version": "66306:35813791:8047:1798154919843817896:1798154919843817896",
+      "previous_complete_read": true,
+      "current_review": "Full cached text statically reread and byte identity checked; no new H read."
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-pure-interior-endpoint-runtime-282018167c22-v1/frozen_v1/source/exact_law.py",
+      "bytes": 5502,
+      "sha256": "7d55d8a2905880359ae0d736a65183cb523162fd457b22ea8fe03d79cd3fe436",
+      "previous_version": "66306:35813773:5502:1798154919826690161:1798154919826690161",
+      "previous_complete_read": true,
+      "current_review": "Full cached text statically reread and byte identity checked; no new H read."
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-pure-interior-endpoint-runtime-282018167c22-v1/frozen_v1/source/endpoint_law.py",
+      "bytes": 1013,
+      "sha256": "8a6003079e24018f610ed6b4ecb720f79c81a760c05b645ceee9b04d42073714",
+      "previous_version": "66306:35813765:1013:1798154919821979799:1798154919821979799",
+      "previous_complete_read": true,
+      "current_review": "Full cached text statically reread and byte identity checked; no new H read."
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-pure-interior-endpoint-runtime-282018167c22-v1/frozen_v1/source/row_ops.py",
+      "bytes": 5297,
+      "sha256": "6d0366f9cd3adb29f8a3c8ae14870c8bd1b054a25cd90608f4860bb1be42a5d2",
+      "previous_version": "66306:35813792:5297:1798154919844820236:1798154919844820236",
+      "previous_complete_read": true,
+      "current_review": "Full cached text statically reread and byte identity checked; no new H read."
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-pure-interior-endpoint-runtime-282018167c22-v1/frozen_v1/source/e96_bias_edit.py",
+      "bytes": 6245,
+      "sha256": "eb07e1228b622b4718ae3d29331fbc3e34bc488e6a5dc88e0faa0ccc38bb19b3",
+      "previous_version": "66306:35813753:6245:1798154919814361443:1798154919814361443",
+      "previous_complete_read": true,
+      "current_review": "Full cached text statically reread and byte identity checked; no new H read."
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-pure-interior-endpoint-runtime-282018167c22-v1/frozen_v1/source/endpoint_metrics.py",
+      "bytes": 6017,
+      "sha256": "6014097a2f2d36071ac10ad180ae1d40cd4c382bf9618418f496208831eb3231",
+      "previous_version": "66306:35813766:6017:1798154919822909882:1798154919822909882",
+      "previous_complete_read": true,
+      "current_review": "Full cached text statically reread and byte identity checked; no new H read."
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-e96-saved-pixel-decomposition-source-282018167c22-v1/core_review_v1/pixel_row.py",
+      "bytes": 9152,
+      "sha256": "8812ef827e3f6262f850f9a25d8b3ae8349bad70b653c4639b24139befd3c8e2",
+      "previous_version": "66306:33880049:9152:1798164225929476914:1798164225929721343",
+      "previous_complete_read": true,
+      "current_review": "Full cached text statically reread and byte identity checked; no new H read."
+    }
+  ],
+  "sharp_quarter": {
+    "blob": "1910810d7b4a22ef606d0870a95b13363420ed90",
+    "bytes": 9307,
+    "sha256": "e8049262883f802520317bfded1eb4a7a76fcef55d0f30d1ffeace9256d2e4e8",
+    "lines": 116,
+    "current_review": "Full retained immutable text; original frozen proof unchanged."
+  },
+  "component_limits": {
+    "grid_bits": 160,
+    "input_interval_integer_bits": 4096,
+    "internal_interval_integer_bits": 16384,
+    "sigmoid_taylor_domain": "original exp [-32,32]; adapter input [-20,20]",
+    "sigmoid_max_original_ticks": 222,
+    "tanh_max_original_ticks": 226,
+    "gradient_row_max_original_ticks": 366026,
+    "value_row_max_original_ticks": 317706,
+    "gradient_row_reservation": 400000,
+    "value_row_reservation": 350000,
+    "gradient_row_max_new_exp": 960,
+    "three_seed_gradient_row_reservations": 614400000,
+    "old_CE_budget_not_reused_for_gradient": true,
+    "linear_error_bounds_max_Fraction_returns": 865,
+    "point_residual_max_Fraction_returns": 8,
+    "Fraction_return_bits": 16384,
+    "whole_job_budget_frozen": false
+  },
+  "actual_fields": {
+    "delta": null,
+    "B": null,
+    "ideal_gradient_intervals": null,
+    "certified_machine_error": null,
+    "new_reference_Armijo_external": null,
+    "new_endpoint_acceptance": null,
+    "new_qualification_result": null
+  },
+  "external_observation": {
+    "source": "Root messages only; not independently reread by this agent in this package",
+    "job_id": "1a2aba86cc6-d253-235a1",
+    "selected_slots": {
+      "7103": 4,
+      "8207": 6,
+      "9301": 4
+    },
+    "CE_in_original_experiment": null,
+    "new_CE_diagnostic": null,
+    "independent_actual_source_join": null
+  },
+  "failure_contract": "Future caller must reserve full blocks before computation, register every Work, preserve ordinary need/IO/checkpoint primary errors and partial original COUNTS, never reset limits or fill unknown bounds with zero.",
+  "source_storage": "Immutable UTF-8 blobs only; no ROG materialization is claimed."
+}
