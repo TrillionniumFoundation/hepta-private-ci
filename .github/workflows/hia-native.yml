@@ -173,7 +173,9 @@ jobs:
         env:
           HIA_SOURCE: "${{ github.workspace }}/compiler"
         run: |
-          timeout 7200s python3 source/hia/validate.py \
+          # The full owner inventory includes the original long SQLite and KG soaks.
+          # Keep 30 minutes of the four-hour job for setup and evidence retention.
+          timeout 12600s python3 source/hia/validate.py \
             --feature-mode "${{ matrix.feature_mode }}" \
             --operations-original-workspace "${{ runner.temp }}/hia-native-original-operations-claim" \
             --output "${{ runner.temp }}/hia-native-${{ matrix.feature_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
