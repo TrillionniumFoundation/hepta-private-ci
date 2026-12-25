@@ -784,3 +784,12 @@ python restart_pair_package.py "$out/pair_job.py"
 python check_restart_information.py --full
 (cd "$out" && for i in {0..3}; do python "$src/restart_information.py" "$i"; done)
 ```
+
+比较四种单位范数读出与完整路径。
+
+```bash
+python check_restart_probe.py
+python restart_probe_package.py "$out/probe_job.py"
+(cd "$out" && python -c 'import probe_job as a; a.compare(a.create(True),123,True,32,512,3)')
+(cd "$out" && python probe_job.py)
+```
