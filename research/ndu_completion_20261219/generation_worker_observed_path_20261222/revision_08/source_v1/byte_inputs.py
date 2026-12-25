@@ -183,3 +183,63 @@ def tree_identities(root, expected, deadline):
             rel = path.relative_to(root).as_posix()
             require(rel in expected, "unexpected_tree_member:" + rel)
             row = expected[rel]
+            if row["mode"] == "120000":
+                before = path.lstat()
+                require(stat.S_ISLNK(before.st_mode), "expected_symlink")
+                data = os.readlink(path).encode("utf-8", "strict")
+                resolved = path.resolve(strict=True)
+                require(resolved == root or root in resolved.parents,
+                        "tree_symlink_resolved_containment:" + rel)
+                check_time(deadline)
+                require(stamp(path.lstat()) == stamp(before), "stable_symlink")
+                observed = {"mode": "120000", "bytes": len(data), "sha256": sha256(data).hexdigest()}
+            else:
+                observed = file_identity(path, deadline)
+                executable = bool(path.stat().st_mode & 0o111)
+                observed["mode"] = "100755" if executable else "100644"
+            require(observed == {k: row[k] for k in ("mode", "bytes", "sha256")}, "tree_bytes:" + rel)
+            actual[rel] = observed
+            total += observed["bytes"]
+            require(len(actual) <= COUNT_LIMIT and total <= TREE_LIMIT, "whole_tree_bound")
+    require(set(actual) == set(expected), "whole_tree_complete")
+    check_time(deadline)
+    return actual
+
+
+def exact_patch(original, patch, target):
+    lines = patch.decode("utf-8").splitlines(keepends=True)
+    require(len(lines) >= 3 and lines[0].strip() == "--- a/" + target
+            and lines[1].strip() == "+++ b/" + target, "patch_target")
+    old = original.decode("utf-8").splitlines(keepends=True)
+    out, cursor, index, hunks = [], 0, 2, 0
+    while index < len(lines):
+        match = re.fullmatch(r"@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@[^\n]*\n", lines[index])
+        require(match is not None, "literal_hunk_header")
+        old_start, old_count = int(match[1]), int(match[2] or 1)
+        new_start, new_count = int(match[3]), int(match[4] or 1)
+        position = old_start - (1 if old_count else 0)
+        require(cursor <= position <= len(old), "literal_hunk_position")
+        out.extend(old[cursor:position])
+        cursor = position
+        require(len(out) == new_start - (1 if new_count else 0), "literal_new_position")
+        index += 1
+        used_old = used_new = 0
+        while index < len(lines) and not lines[index].startswith("@@ "):
+            line = lines[index]
+            require(line[0] in " +-", "patch_line_kind")
+            if line[0] in " -":
+                require(cursor < len(old) and old[cursor] == line[1:], "literal_hunk_old_bytes")
+                cursor += 1
+                used_old += 1
+            if line[0] in " +":
+                out.append(line[1:])
+                used_new += 1
+            index += 1
+        require((used_old, used_new) == (old_count, new_count), "literal_hunk_lengths")
+        hunks += 1
+    require(hunks > 0, "nonempty_patch")
+    return ("".join(out + old[cursor:])).encode("utf-8")
+
+
+def blob_id(data):
+    return sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
