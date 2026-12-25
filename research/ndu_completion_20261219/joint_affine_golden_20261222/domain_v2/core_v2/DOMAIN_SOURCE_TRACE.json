@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.joint-affine-golden.domain-source-trace.v2",
+  "scope": "Readonly source and original artifact inspection; no inference, imports, AST, candidate execution or H",
+  "source_training_ref": "36e9ddd099e09688593bccf2c32d1dfabc39ac99",
+  "fixture_snapshot_ref": "23bb527445aa3aec98822a33e98204f6bb5c9687",
+  "sources": [
+    {
+      "path": "original/joint_protocol.json",
+      "blob_sha": "e6bc91af1eb5cafe007c687931f2370bb57fddcb",
+      "bytes": 12063,
+      "sha256": "1c6ffc51d8d9df8f57bb350dd9d80a264b889a14882da553c63e60c547a18606"
+    },
+    {
+      "path": "original/joint_train.py",
+      "blob_sha": "8d6b7ff4bed6616d6e1ddb779aa470fc2be1ef60",
+      "bytes": 12375,
+      "sha256": "d39ee3de7b459c72aa7263ed804b391b2487f1a7685a373ca478f2404a59f3f4"
+    },
+    {
+      "path": "original/joint_data.py",
+      "blob_sha": "0d3fd09c30665ff43765bbd7e4fc7d9609766dc2",
+      "bytes": 7199,
+      "sha256": "53292842debef33b6c54992b7b0dba80262ba2ee836bfc6fba14ca5c9b5e6e68"
+    },
+    {
+      "path": "original/joint_model.py",
+      "blob_sha": "a510c0655da759107607e16b79ff9c47aaa6ae8e",
+      "bytes": 10575,
+      "sha256": "250ec083ce30e11ea55c0347ed2fbc549be02a514e97c6da472699820afd3284"
+    },
+    {
+      "path": "original/JOINT_MODEL_FREEZE.json",
+      "blob_sha": "a79808b7954ea1ffc6c93d5706679413c51b167a",
+      "bytes": 92488,
+      "sha256": "982ccd42b472072aa860e6c0d203fab72a740bd8bef120bc6e01197b1befa29c"
+    }
+  ],
+  "original_model": {
+    "normal_ref": "9adab611ccd87bc0f67dfe57dbec6609f84c8765",
+    "path": "research/ndu_completion_20261219/joint_affine_model_extract_20261222/actual_v1/originals/fit_11_model_affine_markov.json.part001.b64",
+    "transport_blob": "11a131fd674b2aa315c882aca359f5f04febecce",
+    "bytes": 413193,
+    "sha256": "18945a192089b98a85570fe0e1337458d73ebc1754684bc3e9b1ea09fd7c245d",
+    "readonly_decode": true,
+    "inference_run": false
+  },
+  "training_durations": [
+    0.25,
+    0.5
+  ],
+  "ood_durations": [
+    0.25,
+    0.75,
+    1.5
+  ],
+  "exported_durations": [
+    0.25,
+    0.5,
+    0.75,
+    1.5
+  ],
+  "drives": [
+    -1,
+    0,
+    1
+  ],
+  "table_count": 12,
+  "source_links": [
+    {
+      "path": "joint_protocol.json",
+      "lines": "46-98",
+      "claim": "Two declared duration sets; neither includes1.0."
+    },
+    {
+      "path": "joint_data.py",
+      "lines": "23-45",
+      "claim": "Domain chosen by split; every duration drawn from that domain list."
+    },
+    {
+      "path": "joint_train.py",
+      "lines": "154-158",
+      "claim": "Final export durations are exactly train/OOD union."
+    },
+    {
+      "path": "joint_model.py",
+      "lines": "42-67,179-199",
+      "claim": "FullGenerator.transition uses torch.matrix_exp(dt*generator); export loops union durations and all3drives."
+    },
+    {
+      "path": "joint_inference_package.py",
+      "blob_sha": "ffe807050e13924b0d97f39e776f4c97dd99cc8b",
+      "lines": "67-87",
+      "claim": "Later inspected fixture snapshot uses dt1.0 at slot2. Not a source in the training MODEL_FREEZE."
+    },
+    {
+      "path": "joint_deploy.py",
+      "blob_sha": "2932f1207d7a4a70e5eaddc976f23d088daa0de6",
+      "lines": "69-74",
+      "claim": "Future bank table lookup requires(1.0,0), absent in original artifact."
+    },
+    {
+      "path": "joint_native_policy.rs",
+      "blob_sha": "e528f353efa2ddefd6d00d4c29c8126ced946c7a",
+      "lines": "263-278",
+      "claim": "Original model validation checks all6 requested table keys and rejects missing public transition context."
+    }
+  ],
+  "original_fixture_durations": [
+    0.25,
+    0.5,
+    1,
+    1.5,
+    0.5,
+    0.25
+  ],
+  "positive_fixture_durations": [
+    0.25,
+    0.5,
+    0.75,
+    1.5,
+    0.5,
+    0.25
+  ],
+  "original_fixture_missing": [
+    {
+      "interval": 2,
+      "dt": 1,
+      "drive": 0
+    }
+  ],
+  "model_content_changed": false,
+  "table_recomputed": false,
+  "general_public_domain": "Rust Public::validate permits any finite0<dt<=2; that syntactic domain is larger than the finite policy artifact domain.",
+  "first_introduction_commit_established": false,
+  "potential_new_table": "Stored generator['0'] defines exp(1.0*Q0). A future fixed-dtype/library matrix_exp stage could export it, but requires new model identity and checks; no such stage is in this revision."
+}

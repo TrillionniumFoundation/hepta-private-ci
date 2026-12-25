@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.joint-affine-golden.domain-plan.v2",
+  "status": "source-only; all actual NumPy and Rust results null",
+  "blocked_parent_index": "207d40e995ed7680a62fefb912d714a9f8e4e961",
+  "old_v1_dispatched": false,
+  "model": {
+    "bytes": 413193,
+    "sha256": "18945a192089b98a85570fe0e1337458d73ebc1754684bc3e9b1ea09fd7c245d",
+    "parameter_count": 6436,
+    "network": [
+      85,
+      48,
+      4
+    ],
+    "weights_changed": false,
+    "tables_changed": false
+  },
+  "fixture": {
+    "original_blob": "ffe807050e13924b0d97f39e776f4c97dd99cc8b",
+    "parameterized_blob": "3d14616ba8be124b98fc904c1089d53642979995",
+    "default_third_duration": 1,
+    "positive_third_duration": 0.75,
+    "drive": [
+      -1,
+      1,
+      0,
+      -1,
+      1,
+      0
+    ],
+    "actions": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "observations": [
+      0,
+      1
+    ],
+    "construction": "Each call uses unchanged initial/due_request/successor. Do not mutate duration on precomputed states.",
+    "engineering_fixture_only": true,
+    "cohort_or_heldout": false
+  },
+  "python_cases": [
+    {
+      "name": "P14_table_domain_dt075",
+      "duration": [
+        0.25,
+        0.5,
+        0.75,
+        1.5,
+        0.5,
+        0.25
+      ],
+      "domain": "accept",
+      "ordered_indices": "0..13",
+      "predictions": 14,
+      "fields": 700
+    },
+    {
+      "name": "N1_original_dt100",
+      "duration": [
+        0.25,
+        0.5,
+        1,
+        1.5,
+        0.5,
+        0.25
+      ],
+      "domain": "specified rejection",
+      "missing": {
+        "interval": 2,
+        "dt": 1,
+        "drive": 0
+      },
+      "error": "missing_public_transition_context:2:1.0:0",
+      "stage": "new finite table-key admission before NumpyPolicy.predict",
+      "predictions": 0,
+      "not_claimed": "Does not execute or claim an observed KeyError from original predict; that failure was established by source/table lookup."
+    }
+  ],
+  "rust_exact_names": [
+    "tests::trained_fit11_affine_numpy_golden_covers_fourteen_public_states",
+    "tests::affine_golden_rejects_empty_duplicate_wrong_family_and_changed_history"
+  ],
+  "rust_cases": {
+    "positive_predictions": 14,
+    "compared_scalars": 700,
+    "strict_absolute_error_bound": 5e-12,
+    "negative_domain": "Original Policy::validate receives original dt1.0 public and must return exactly missing public transition context; Public::validate itself must accept it.",
+    "negative_domain_predict_calls": 0,
+    "negative_format_mutations": 6,
+    "exact_test_count": 2,
+    "empty_filter_forbidden": true,
+    "unchanged_policy": "e528f353efa2ddefd6d00d4c29c8126ced946c7a",
+    "unchanged_task": "1c12a35246c58c9a8f3e73a7392a60fba09ae60f"
+  },
+  "expected_python_work": {
+    "fixture_calls": 2,
+    "fixture_rows_constructed": 28,
+    "fixture_initial_states": 4,
+    "fixture_successor_calls": 24,
+    "fixture_due_calls": 24,
+    "source_table_key_rows": 12,
+    "expected_table_keys": 12,
+    "domain_membership_checks": 12,
+    "positive_domain_returns": 1,
+    "negative_domain_rejections": 1,
+    "negative_predict_calls": 0,
+    "policy_initializations": 1,
+    "prediction_returns": 14,
+    "serialized_numeric_fields": 700,
+    "table_vector_products": 84,
+    "head_mac": 59808,
+    "table_mac": 91476,
+    "threshold_mac": 4356,
+    "confusion_mac": 80,
+    "source_matmul_mac": 155720,
+    "head_tanh_scalars": 672,
+    "belief_exp_scalars": 14,
+    "ctmc_matrix_exponentials": 0,
+    "training_updates": 0,
+    "reverse_calls": 0,
+    "policy_exports": 0,
+    "packet_opens": 0,
+    "cohort_reads": 0
+  },
+  "incremental_cost": "One additional public fixture construction (two histories,12 successor and12 due calls), finite12-row domain key table,12 membership checks,12 expected keys; no additional model matrix products or nonlinear evaluations. Rust adds one original full model validation, so validation CPU/reads of in-memory arrays are not free; actual time/runtime fees remain in the outer.",
+  "semantics": "Replacing1.0 by0.75 changes elapsed/public features and therefore predictions. The new fourteen positive values require a new real NumPy producer and separate real Rust execution. No existing golden/result is relabeled.",
+  "unknown_actual": {
+    "producer_H": null,
+    "producer_manifest": null,
+    "Rust_H": null,
+    "tolerance_pass": null
+  },
+  "retained_general_domain_gap": "The unchanged exported fit11 artifact does not support arbitrary0<dt<=2 or dt1.0. An expanded table artifact would be a separately pinned model with newly paid matrix_exp and qualification; no extension here."
+}
