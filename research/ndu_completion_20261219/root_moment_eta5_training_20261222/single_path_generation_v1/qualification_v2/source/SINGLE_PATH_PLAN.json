@@ -1,0 +1,187 @@
+{
+ "schema": "hepta.single-path.fixed-qualification-plan.v2",
+ "source_only": true,
+ "actual_run": null,
+ "fixture": "Three fixed original constructors with one nonzero power-of-two coefficient per generator output row, six nonzero actor weights, nonzero distinct mean and power-of-two scale; nonconstant dyadic public input. Complete formulas are frozen in single_path_cases.py. Image-head offsets [-1/2,0,1/2]. No RNG.",
+ "registered_names": [
+  "P01_STOP",
+  "P02_T",
+  "P03_TI",
+  "P04_I",
+  "P05_IT",
+  "P06_root_boundaries_and_whole_model",
+  "P07_unused_ticket_and_no_full_tree",
+  "P08_paid_full_tree_reference",
+  "P09_bad_root_counts",
+  "P10_bad_uint32",
+  "P11_bool_uint52",
+  "P12_wrong_public_shape",
+  "P13_changed_parameter_shape",
+  "P14_nonfinite_public",
+  "P15_zero_mac_cap",
+  "P16_partial_mac_cap"
+ ],
+ "cases": [
+  {
+   "name": "P01_STOP",
+   "kind": "normal",
+   "route": "STOP",
+   "leaf": 0,
+   "token": 0,
+   "MAC": 6080,
+   "initial_token": 0
+  },
+  {
+   "name": "P02_T",
+   "kind": "normal",
+   "route": "T",
+   "leaf": 100,
+   "token": 0,
+   "MAC": 9568,
+   "initial_token": 9
+  },
+  {
+   "name": "P03_TI",
+   "kind": "normal",
+   "route": "TI",
+   "leaf": 119,
+   "token": 9,
+   "MAC": 14496,
+   "initial_token": 0
+  },
+  {
+   "name": "P04_I",
+   "kind": "normal",
+   "route": "I",
+   "leaf": 219,
+   "token": 9,
+   "MAC": 11296,
+   "initial_token": 9
+  },
+  {
+   "name": "P05_IT",
+   "kind": "normal",
+   "route": "IT",
+   "leaf": 229,
+   "token": 9,
+   "MAC": 14496,
+   "initial_token": 0
+  },
+  {
+   "name": "P06_root_boundaries_and_whole_model",
+   "kind": "normal",
+   "pure_integer_checks": 6,
+   "returned_path_calls": 3,
+   "MAC": 18240
+  },
+  {
+   "name": "P07_unused_ticket_and_no_full_tree",
+   "kind": "normal",
+   "returned_path_calls": 2,
+   "MAC": 12160
+  },
+  {
+   "name": "P08_paid_full_tree_reference",
+   "kind": "normal",
+   "original_full_tree_calls": 1,
+   "MAC": 646432,
+   "independent_Fraction_nodes": 17,
+   "node_probability_values": 107,
+   "actual_image_comparisons": 5,
+   "actor_feature_comparisons": 9,
+   "reference_exports": 36,
+   "reference_export_values": 1611
+  },
+  {
+   "name": "P09_bad_root_counts",
+   "kind": "expected_rejection",
+   "code": "root_count_table",
+   "MAC": 0
+  },
+  {
+   "name": "P10_bad_uint32",
+   "kind": "expected_rejection",
+   "code": "root_uint32_ticket",
+   "MAC": 0
+  },
+  {
+   "name": "P11_bool_uint52",
+   "kind": "expected_rejection",
+   "code": "four_external_uint52_tickets",
+   "MAC": 0
+  },
+  {
+   "name": "P12_wrong_public_shape",
+   "kind": "expected_rejection",
+   "code": "single_public_input",
+   "MAC": 0
+  },
+  {
+   "name": "P13_changed_parameter_shape",
+   "kind": "expected_rejection",
+   "code": "training_parameter_layout:theta.encoder__0__weight",
+   "MAC": 0
+  },
+  {
+   "name": "P14_nonfinite_public",
+   "kind": "expected_rejection",
+   "code": "finite_input",
+   "MAC": 0
+  },
+  {
+   "name": "P15_zero_mac_cap",
+   "kind": "expected_rejection",
+   "code": "single_path_mac_limit",
+   "MAC": 0
+  },
+  {
+   "name": "P16_partial_mac_cap",
+   "kind": "expected_rejection",
+   "code": "single_path_forward_budget",
+   "MAC": 6080,
+   "rejected_before": "text_refiner.0",
+   "unexecuted_MAC": 2880
+  }
+ ],
+ "expected": {
+  "cases": 16,
+  "normal": 8,
+  "rejection": 8,
+  "generate_calls": 18,
+  "generate_returned": 10,
+  "generate_rejected": 8,
+  "paid_reference_tree": 1,
+  "total_linear_MAC": 738848,
+  "core_Q52_calls": 29,
+  "core_ratio_division_reservations_each": 185,
+  "original_18_case_reuse": false,
+  "old_selected_12_reuse": false,
+  "feature_export_records": 15,
+  "feature_export_values": 1440,
+  "core_float_export_values": 1625,
+  "reference_observation_exports": 36,
+  "reference_observation_values": 1611,
+  "full_reference_images": 5,
+  "full_reference_actor_features": 9
+ },
+ "no_future_claims": [
+  "actual weights",
+  "actual snapshot equality",
+  "conditional uniform ticket law",
+  "decoder completion",
+  "physical total budget",
+  "general batch/single-path word equality"
+ ],
+ "permitted_future_execution": "fixed new qualification under existing physical epoch only; actual request remains absent until Root binds complete source closure",
+ "reference_observation": {
+  "source": "the one existing tree/actions result",
+  "image_actual": 320,
+  "image_reference": 320,
+  "actor_feature_reference": 864,
+  "probability_reference": 107,
+  "total": 1611,
+  "raw_value_bytes": 12888,
+  "second_forward": false
+ },
+ "revision_boundary": "The unexecuted zero-weight v1 source is preserved. v2 replaces its fixture and records actor raw features, without using real checkpoints or replaying v1."
+}
