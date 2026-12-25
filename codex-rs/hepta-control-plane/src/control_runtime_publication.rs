@@ -78,6 +78,19 @@ pub struct ControlRuntimePublicationPayloadV1 {
     pub bytes: Vec<u8>,
 }
 
+/// Inputs for a control-runtime publication before its sequence and digest are assigned.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ControlRuntimePublicationRequestV1 {
+    pub owner_id: StableId,
+    pub expected: ControlRuntimePublicationHeadV1,
+    pub policy_epoch: u64,
+    pub kind: ControlRuntimePublicationKindV1,
+    pub subject_digest: Digest32,
+    pub payload: Vec<u8>,
+    pub journal_head: PlannerJournalHeadV1,
+    pub occurred_at_micros: u64,
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ControlRuntimePublicationV1 {
     pub owner_id: StableId,
@@ -93,6 +106,63 @@ pub struct ControlRuntimePublicationV1 {
 }
 
 impl ControlRuntimePublicationV1 {
+    /// Constructs a publication from the original eight V1 positional inputs.
+    ///
+    /// This explicit legacy entry point coexists with the current typed-payload constructor.
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "The explicit legacy V1 entry point retains all eight original positional inputs"
+    )]
+    pub fn new_positional_v1(
+        owner_id: StableId,
+        expected: ControlRuntimePublicationHeadV1,
+        policy_epoch: u64,
+        kind: ControlRuntimePublicationKindV1,
+        subject_digest: Digest32,
+        payload: Vec<u8>,
+        journal_head: PlannerJournalHeadV1,
+        occurred_at_micros: u64,
+    ) -> Result<Self, ControlRuntimePublicationErrorV1> {
+        Self::from_request(ControlRuntimePublicationRequestV1 {
+            owner_id,
+            expected,
+            policy_epoch,
+            kind,
+            subject_digest,
+            payload,
+            journal_head,
+            occurred_at_micros,
+        })
+    }
+
+    /// Validates all original named inputs through the current typed-payload constructor.
+    pub fn from_request(
+        request: ControlRuntimePublicationRequestV1,
+    ) -> Result<Self, ControlRuntimePublicationErrorV1> {
+        let ControlRuntimePublicationRequestV1 {
+            owner_id,
+            expected,
+            policy_epoch,
+            kind,
+            subject_digest,
+            payload,
+            journal_head,
+            occurred_at_micros,
+        } = request;
+        Self::new(
+            owner_id,
+            expected,
+            policy_epoch,
+            kind,
+            ControlRuntimePublicationPayloadV1 {
+                subject_digest,
+                bytes: payload,
+            },
+            journal_head,
+            occurred_at_micros,
+        )
+    }
+
     pub fn new(
         owner_id: StableId,
         expected: ControlRuntimePublicationHeadV1,
