@@ -865,3 +865,11 @@ python check_restart_jet_fit.py
 python check_restart_jet_fit.py --root "$out"
 (cd "$out" && python "$src/restart_jet_fit.py" .)
 ```
+
+有限群体的期望和梯度。第一条含最大规模的全计数求和。后两条在独立输出目录中重建，CPU 抽样会有环境相关的随机数差异。
+
+```bash
+python check_renewal.py --full
+(cd "$out" && python "$src/renewal_exact.py")
+(cd "$out" && python -c 'import json,renewal_job as r;print(json.dumps(r.run("cpu",16384),allow_nan=False,separators=(",",":")))' > renewal_cpu.json)
+```
