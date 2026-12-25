@@ -12,6 +12,12 @@ fn fresh(binding: &Binding) -> TestResult<Owner> {
     .expect("new continuation journal"))
 }
 
+pub(super) struct CompletedRound {
+    pub(super) storage: tempfile::TempDir,
+    pub(super) rule: Digest32,
+    pub(super) head: Digest32,
+}
+
 pub(super) async fn second_round(
     lane: &mut AgentdLearningHandleV1,
     host: &mut host::DriverHost,
@@ -20,7 +26,7 @@ pub(super) async fn second_round(
     previous: &Fit,
     done: &Snapshot,
     history: Vec<Capture>,
-) -> TestResult<()> {
+) -> TestResult<CompletedRound> {
     let state = LearningIterationCoordinatorV1::from_snapshot(done.clone())?;
     let selected = state.next_task_bundle().ok_or("previous selection")?;
     let source = history.last().ok_or("last task")?.clone();
@@ -74,7 +80,9 @@ pub(super) async fn second_round(
         fitted: None,
         evaluation: None,
         used: None,
-        storage: tempfile::tempdir()?,
+        storage: tempfile::Builder::new()
+            .prefix("next")
+            .tempdir_in(previous.storage.path())?,
         dispatched: Vec::new(),
     };
     let dir = ports.storage.path().to_path_buf();
@@ -136,5 +144,9 @@ pub(super) async fn second_round(
     assert_eq!(host.records().await?.len(), 16);
     assert!(matches!(&final_state.receipts[5].observation,
         Obs::RetainedModelNextUse { retained_bundle, .. } if *retained_bundle==selected.digest()?));
-    Ok(())
+    Ok(CompletedRound {
+        storage: ports.storage,
+        rule,
+        head: final_state.head_digest,
+    })
 }

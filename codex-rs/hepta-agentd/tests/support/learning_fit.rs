@@ -550,7 +550,7 @@ async fn exercise(key: &'static str) -> TestResult<()> {
     assert_eq!(host.records().await?.len(), 10);
     let mut history = ports.captures.clone();
     history.extend([b1, b2, ports.used.clone().ok_or("C")?]);
-    continuation::second_round(
+    let second = continuation::second_round(
         &mut lane,
         &mut host,
         &mut control,
@@ -584,7 +584,7 @@ async fn exercise(key: &'static str) -> TestResult<()> {
         .clone();
     assert_eq!(chosen.digest()?.as_array(), selected.as_slice());
     drop(recovered);
-    restart::confirm(key, &ports, &binding, &done, &chosen)
+    restart::confirm(key, &ports, &binding, &done, &chosen, &second)
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
