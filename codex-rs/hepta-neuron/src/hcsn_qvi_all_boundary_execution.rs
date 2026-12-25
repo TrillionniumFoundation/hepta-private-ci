@@ -109,6 +109,8 @@ impl HcsnQviAllBoundaryControlModelV2 {
                 13 => generation as f64 / 2.0,
                 _ => remaining as f64 / 38.0,
             });
+            #[cfg(test)]
+            crate::hcsn_qvi_execution_spy::record(/*index*/ 3);
             let logits: [f64; 3] = std::array::from_fn(|j| {
                 features
                     .iter()

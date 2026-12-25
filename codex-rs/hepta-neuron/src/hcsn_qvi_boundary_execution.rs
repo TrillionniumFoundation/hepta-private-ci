@@ -59,6 +59,8 @@ impl HcsnQviBoundaryOutputModelV2 {
                 .sum::<f64>();
             (sum + self.parameters.encoder_bias[j]).tanh()
         });
+        #[cfg(test)]
+        crate::hcsn_qvi_execution_spy::record(/*index*/ 0);
         let initial = self.initial.encode(
             &self.model,
             &HcsnQviInitialInputV1 {
@@ -86,6 +88,10 @@ impl HcsnQviBoundaryOutputModelV2 {
 }
 
 impl BoundaryCursor<'_> {
+    pub(crate) fn input_digest(&self) -> Digest32 {
+        self.input_digest
+    }
+
     pub(crate) fn encoded(&self) -> [f64; 5] {
         self.encoded
     }
@@ -118,6 +124,8 @@ impl BoundaryCursor<'_> {
         }
         let mut next = self.clone();
         while next.executed_ticks < depth {
+            #[cfg(test)]
+            crate::hcsn_qvi_execution_spy::record(/*index*/ 1);
             let tick = next.owner.model.step(&next.state, driver)?;
             next.state = tick.state;
             for (cell, total) in next.event_count.iter_mut().enumerate() {
@@ -151,6 +159,8 @@ impl BoundaryCursor<'_> {
         let boundary_features = state
             .boundary
             .map(|b| 2.0 * (b - qvi::LOW) / qvi::SPAN - 1.0);
+        #[cfg(test)]
+        crate::hcsn_qvi_execution_spy::record(/*index*/ 2);
         let logits: [f64; 42] = std::array::from_fn(|j| {
             boundary_features
                 .iter()

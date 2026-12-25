@@ -232,6 +232,7 @@ impl HcsnQviBoundaryPairedOutputV2 {
 
 #[path = "hcsn_qvi_boundary_execution.rs"]
 mod execution;
+pub(crate) use execution::BoundaryCursor;
 
 #[cfg(test)]
 #[path = "hcsn_qvi_boundary_output_tests.rs"]
